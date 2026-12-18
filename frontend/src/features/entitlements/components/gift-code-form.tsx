@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { getApiErrorMessage } from "@/lib/utils";
 import { useRedeemGiftCode } from "../api/token-balance";
-import { spokenMatches } from "./launch-allowance";
+import { spokenMatches } from "../spoken-matches";
 
 /**
  * «عندك كود؟» — type it, and know on the spot.

@@ -30,9 +30,11 @@ export function ScannableQr({
   value,
   size = 88,
   enlargedTitle = "كبّر رمز QR للانضمام",
+  dialogTitle,
   hint = "اضغط على الكود عشان تكبّره",
   level = "M",
   fluid = false,
+  enlargedVariant = "default",
   className,
 }: {
   /** The join URL. Rendered as-is, inline and enlarged, never transformed. */
@@ -40,13 +42,18 @@ export function ScannableQr({
   /** Inline pixel size. The enlarged size is viewport-responsive, not this. */
   size?: number;
   enlargedTitle?: string;
+  /** The dialog's visible title. Defaults to `enlargedTitle`, which stays the trigger's label. */
+  dialogTitle?: string;
   hint?: string;
   /** Fill the box instead of taking `size`, for a screen that is short. */
   fluid?: boolean;
   level?: "L" | "M" | "Q" | "H";
+  /** "ticket" frames the enlarged dialog like the challenge lobby's join ticket. */
+  enlargedVariant?: "default" | "ticket";
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const ticket = enlargedVariant === "ticket";
 
   return (
     <>
@@ -75,15 +82,35 @@ export function ScannableQr({
             a real quiet zone the scanner needs, not decoration. */}
         <DialogContent
           data-testid="qr-enlarged-dialog"
-          className="sm:max-w-[min(90vw,90vh,32rem)]"
+          data-variant={enlargedVariant}
+          className={cn(
+            "sm:max-w-[min(calc(90vw/var(--host-zoom,1)),calc(90vh/var(--host-zoom,1)),32rem)]",
+            // The lobby ticket's frame: gold border, 22px corners, two-layer offset shadow.
+            ticket &&
+              "gap-0 overflow-hidden rounded-[22px] border-8 border-lobby-gold bg-white p-0 text-lobby-ink ring-0 shadow-[7px_8px_0_hsl(var(--lobby-shadow-1)),14px_16px_0_hsl(var(--lobby-shadow-2))]",
+          )}
         >
-          <DialogHeader>
-            <DialogTitle className="text-center text-body font-black">
-              {enlargedTitle}
+          <DialogHeader
+            className={cn(
+              ticket && "bg-lobby-gold px-12 pb-2 pt-3",
+            )}
+          >
+            <DialogTitle
+              className={cn(
+                "text-center text-body font-black",
+                ticket && "font-display text-[18px] font-extrabold leading-[34px]",
+              )}
+            >
+              {dialogTitle ?? enlargedTitle}
             </DialogTitle>
           </DialogHeader>
-          <div className="flex items-center justify-center px-2 pb-2">
-            <div className="w-full max-w-[min(80vw,80vh,26rem)] rounded-2xl bg-white p-4 sm:p-6">
+          <div
+            className={cn(
+              "flex items-center justify-center px-2 pb-2",
+              ticket && "px-4 pb-4 pt-4",
+            )}
+          >
+            <div className="w-full max-w-[min(calc(80vw/var(--host-zoom,1)),calc(80vh/var(--host-zoom,1)),26rem)] rounded-2xl bg-white p-4 sm:p-6">
               <QRCodeSVG
                 value={value}
                 level={level}

@@ -11,6 +11,8 @@ import {
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { ChallengePreflight } from "./challenge-preflight";
+import { ChallengeLobby } from "./challenge-lobby";
+import { useChallengeLobby } from "../lobby-challenges";
 import { MATCH_DOUBLE_VISIBLE } from "../double-visibility";
 import { localizeMatchError } from "../errors/match-errors";
 import { teamName } from "../presentation";
@@ -35,6 +37,7 @@ export function UnifiedPreflightStage({
   // A phone renders this stage too, and it has no user session: fetching the
   // catalog from a participant surface 401s and bounces the player to /login.
   const worlds = usePlayableWorlds(actor === "controller");
+  const showsLobby = useChallengeLobby(actor);
   const [launching, setLaunching] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [error, setError] = useState<string>();
@@ -125,8 +128,13 @@ export function UnifiedPreflightStage({
     return <PreflightWaiting preflight={preflight} />;
   }
 
+  // The challenge lobby, an experiment on the challenges in its list, on a
+  // screen wide enough for it. Everything else keeps the old preflight. The
+  // shell reads the same hook to paint the page behind it.
+  const Preflight = showsLobby ? ChallengeLobby : ChallengePreflight;
+
   return (
-    <ChallengePreflight
+    <Preflight
       preflight={preflight}
       sessionId={snapshot.sessionId}
       {...(selectingTeamId

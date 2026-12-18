@@ -170,6 +170,8 @@ describe('World Content architecture', () => {
       'modules/live-game-sessions/domain/ryo-gameplay.plugin.ts',
       'modules/live-game-sessions/domain/safe-question-media.spec.ts',
       'modules/live-game-sessions/domain/safe-question-media.ts',
+      // أفضل 5's content shape and its card figure split.
+      'modules/live-game-sessions/domain/top5-content.ts',
       'modules/live-game-sessions/domain/top5-keep-or-give.plugin.ts',
       'modules/live-game-sessions/live-game-sessions.module.ts',
       'modules/live-game-sessions/presentation/gameplay-runtime.dto.ts',

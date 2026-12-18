@@ -126,9 +126,9 @@ describe("the worlds page reads availability from the catalog", () => {
   it("announces an upcoming World without making it selectable", () => {
     renderHome();
     const card = screen.getByTestId("upcoming-world-movies");
-    expect(card).toHaveAttribute("aria-disabled", "true");
+    // A plain name pill under «عوالم جاية»: nothing to press, nothing to pick.
+    expect(card.tagName).toBe("LI");
     expect(card).toHaveTextContent("الأفلام");
-    expect(card).toHaveTextContent("قريبًا");
     expect(within(card).queryByRole("button")).toBeNull();
     expect(within(card).queryByRole("link")).toBeNull();
   });
@@ -151,11 +151,20 @@ describe("the worlds page reads availability from the catalog", () => {
   it("invites a World suggestion as a sticker with a real link out", () => {
     renderHome();
     const box = screen.getByTestId("suggest-world");
-    expect(box).toHaveTextContent("في بالك عالم تبي نضيفه بعده؟");
+    expect(box).toHaveTextContent("في بالك عالم تبينا نضيفه؟ قول لنا");
     const link = within(box).getByRole("link", { name: /اقترحه علينا في تيك توك/ });
-    expect(link).toHaveAttribute("href", "https://www.tiktok.com/@akwaansa");
+    expect(link).toHaveAttribute("href", "https://www.tiktok.com/@playakwaan");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link.className).toContain("shadow-[3px_4px_0");
+    expect(
+      within(box).getByRole("link", { name: "اقترحه علينا في إنستقرام @playakwaan" }),
+    ).toHaveAttribute("href", "https://www.instagram.com/playakwaan/");
+    expect(
+      within(box).getByRole("link", { name: "اقترحه علينا في سناب شات playakwaan" }),
+    ).toHaveAttribute("href", "https://www.snapchat.com/add/playakwaan");
+    for (const item of within(box).getAllByRole("link")) {
+      expect(item.querySelector("svg")).not.toBeNull();
+    }
   });
 
   it("hides the whole section when nothing is coming", () => {
@@ -166,17 +175,14 @@ describe("the worlds page reads availability from the catalog", () => {
     expect(screen.queryByText("قريبًا")).toBeNull();
   });
 
-  it("falls back to the neutral placeholder when a World has no artwork", () => {
+  it("names a World with no artwork without a broken image", () => {
     renderHome();
     const card = screen.getByTestId("upcoming-world-movies");
-    // The neutral dashed plate, not a broken image and not a blank hole.
     expect(card.querySelector("img")).toBeNull();
-    expect(card.querySelector("svg")).toBeTruthy();
     expect(card).toHaveTextContent("الأفلام");
-    expect(card).toHaveTextContent("قريبًا");
   });
 
-  it("keeps a World's own artwork hidden until it opens: every upcoming card wears one plate", () => {
+  it("keeps a World's own artwork hidden until it opens: an upcoming World is its name only", () => {
     setCatalog([
       MUSIC_AVAILABLE,
       world("series", "المسلسلات", 6, "upcoming", {
@@ -187,9 +193,8 @@ describe("the worlds page reads availability from the catalog", () => {
     renderHome();
     const card = screen.getByTestId("upcoming-world-series");
     expect(card.querySelector("img")).toBeNull();
-    expect(within(card).getByTestId("upcoming-world-plate").querySelector("svg")).toBeTruthy();
+    expect(card.querySelector("[data-has-artwork]")).toBeNull();
     expect(card).toHaveTextContent("المسلسلات");
-    expect(card).toHaveTextContent("قريبًا");
   });
 
   it("keeps every piece of artwork inside its own circle", () => {

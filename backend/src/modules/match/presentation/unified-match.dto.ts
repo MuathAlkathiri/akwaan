@@ -114,6 +114,25 @@ export class LaunchUnifiedChallengeDto {
   selectingTeamId?: string;
 }
 
+/**
+ * The picker's phone choosing the next challenge. A position and nothing else:
+ * the selecting team is the server's to derive, never the phone's to claim.
+ */
+export class PickUnifiedChallengeDto extends MatchCommandDto {
+  @ApiProperty({
+    minimum: 0,
+    maximum: MATCH_WORLD_OCCURRENCE_COUNT - 1,
+  })
+  @IsInt()
+  @Min(0)
+  @Max(MATCH_WORLD_OCCURRENCE_COUNT - 1)
+  occurrenceIndex!: number;
+
+  @ApiProperty({ enum: WorldChallengeSlotKey })
+  @IsEnum(WorldChallengeSlotKey)
+  slotKey!: WorldChallengeSlotKey;
+}
+
 export class ArmBoardDoubleDto extends MatchCommandDto {
   @ApiProperty({ description: 'The current selecting team' })
   @IsString()

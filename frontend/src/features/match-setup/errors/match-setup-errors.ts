@@ -81,6 +81,12 @@ const ISSUES: Record<string, SetupIssue> = {
     message: "أحد النطاقات ما يصلح لأي تحدي في هذا العالم. اختار بديل.",
     scope: "occurrence",
   },
+  // Four Scopes that cannot fill one challenge for this account. The server
+  // sends the exact sentence naming the Scope; this is only its fallback.
+  MATCH_SCOPE_CONTENT_SHORT: {
+    message: "أحد النطاقات ما فيه أسئلة كافية، اختر نطاق ثاني.",
+    scope: "occurrence",
+  },
   SCOPE_NOT_SELECTABLE: {
     message: "أحد النطاقات مو متاح للاختيار. اختار بديل.",
     scope: "occurrence",
@@ -161,7 +167,12 @@ export function toMatchSetupError(
 ): MatchSetupError {
   if (axios.isAxiosError(error)) {
     const data = error.response?.data as
-      | { code?: string; message?: string | string[] }
+      | {
+          code?: string;
+          message?: string | string[];
+          /** What the server adds for the host, when it has it. */
+          details?: { userMessage?: string; occurrenceIndex?: number };
+        }
       | undefined;
     const code = data?.code ?? error.code ?? "NETWORK_ERROR";
     const raw = Array.isArray(data?.message)
@@ -169,21 +180,39 @@ export function toMatchSetupError(
       : (data?.message ?? "");
     const issue = ISSUES[code];
     const occurrenceIndex =
+      (isOccurrenceIndex(data?.details?.occurrenceIndex)
+        ? data.details.occurrenceIndex
+        : undefined) ??
       readOccurrenceIndex(raw) ??
       (issue?.scope === "occurrence" ? fallbackOccurrenceIndex : undefined);
+    const serverMessage =
+      code === "MATCH_SCOPE_CONTENT_SHORT" && data?.details?.userMessage
+        ? data.details.userMessage
+        : undefined;
     return {
       code,
-      message: issue
-        ? withOccurrence(issue.message, occurrenceIndex)
-        : error.response
-          ? UNKNOWN_MESSAGE
-          : NETWORK_MESSAGE,
+      message: serverMessage
+        ? withOccurrence(serverMessage, occurrenceIndex)
+        : issue
+          ? withOccurrence(issue.message, occurrenceIndex)
+          : error.response
+            ? UNKNOWN_MESSAGE
+            : NETWORK_MESSAGE,
       ...(occurrenceIndex !== undefined ? { occurrenceIndex } : {}),
       // Nothing partial is ever created, so every failure here is safe to retry.
       retryable: true,
     };
   }
   return { code: "UNKNOWN_ERROR", message: UNKNOWN_MESSAGE, retryable: true };
+}
+
+function isOccurrenceIndex(value: unknown): value is number {
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= 2
+  );
 }
 
 /** The backend states the index in prose; this is the only place that is read. */

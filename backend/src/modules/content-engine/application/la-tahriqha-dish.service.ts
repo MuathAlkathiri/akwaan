@@ -1,10 +1,19 @@
 import { existsSync, readFileSync } from 'fs';
 import { dirname, join, resolve } from 'path';
-import { Injectable, Optional } from '@nestjs/common';
+import { Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { FactVerificationResult } from '../domain/fact-verification.types';
 import {
+  FOOD_PANTRY_PATH,
+  foodPantryKeys,
+  foodPantryProblems,
+  readFoodPantry,
+} from '../domain/food-pantry';
+import {
   composeDishItem,
+  composeTypedDishItem,
+  typedDishDrawOrder,
+  verifyTypedDishAgainstRecord,
   dishDrawOrder,
   dishRecordProblems,
   dishRecordsPath,
@@ -42,7 +51,9 @@ export class LaTahriqhaDishUnavailableError extends Error {
  */
 @Injectable()
 export class LaTahriqhaDishService {
+  private readonly logger = new Logger(LaTahriqhaDishService.name);
   private cache = new Map<string, DishRecord[]>();
+  private pantryCache?: { keys: Set<string> | null; problems: string[] };
 
   constructor(@Optional() private readonly config?: ConfigService) {}
 
@@ -63,6 +74,63 @@ export class LaTahriqhaDishService {
     }
     this.cache.set(scopeKey, rows);
     return rows;
+  }
+
+  /**
+   * Whether typed dishes are generated (`ENGINE_LA_TAHRIQHA_TYPED_ENABLED`,
+   * default off). When on, typed items are produced in addition to cards.
+   */
+  typedEnabled(): boolean {
+    const value = this.config
+      ?.get<string>('ENGINE_LA_TAHRIQHA_TYPED_ENABLED')
+      ?.toString()
+      .trim()
+      .toLowerCase();
+    return ['true', '1', 'yes', 'on'].includes(value ?? '');
+  }
+
+  /**
+   * The Food pantry (`content-sources/food/pantry.json`, read like the dish
+   * files). `keys` is null, with the reasons, when the file is missing,
+   * unreadable or invalid: typed composition then yields nothing, and cards
+   * are unaffected.
+   */
+  pantry(): { keys: Set<string> | null; problems: string[] } {
+    if (this.pantryCache) return this.pantryCache;
+    const file = join(this.authoringRoot(), FOOD_PANTRY_PATH);
+    let result: { keys: Set<string> | null; problems: string[] };
+    if (!existsSync(file)) {
+      result = { keys: null, problems: [`${FOOD_PANTRY_PATH} does not exist`] };
+    } else {
+      try {
+        const parsed = readFoodPantry(
+          JSON.parse(readFileSync(file, 'utf8')) as unknown,
+        );
+        const problems = foodPantryProblems(parsed);
+        result = problems.length
+          ? { keys: null, problems }
+          : { keys: foodPantryKeys(parsed), problems: [] };
+      } catch (error) {
+        result = {
+          keys: null,
+          problems: [`${FOOD_PANTRY_PATH} cannot be read: ${String(error)}`],
+        };
+      }
+    }
+    if (!result.keys) {
+      this.logger.warn(
+        `typed لا تحرقها has no pantry, so it composes nothing: ${result.problems.join('; ')}`,
+      );
+    }
+    this.pantryCache = result;
+    return result;
+  }
+
+  /** The records usable as typed dishes (empty without a valid pantry). */
+  typedRecords(scopeKey: string, seed = 'typed'): DishRecord[] {
+    const keys = this.pantry().keys;
+    if (!keys) return [];
+    return typedDishDrawOrder(this.allRecords(scopeKey), seed, scopeKey, keys);
   }
 
   /** The records the engine may draw from. */
@@ -122,6 +190,15 @@ export class LaTahriqhaDishService {
     place?: { seed: string; ordinal: number };
     usedEntityIds?: readonly string[];
   }): ComposedDishItem {
+    const place = input.place ?? { seed: input.seed, ordinal: 0 };
+    // Switch on: typed dishes accompany the cards, every second slot of a
+    // batch (odd ordinals) a typed one while the Scope has typed dishes left.
+    // A slot that cannot be typed falls back to its card dish.
+    const typed = this.composeTypedSlot(input.scopeKey, place, input);
+    if (typed) return typed;
+    // The card side stays card-based: `assertCanFill` and this refusal count
+    // card dishes only, so a Scope holding only typed-only records still
+    // reports no approved (card) dish for a slot that is not typed.
     const records = this.records(input.scopeKey);
     if (!records.length) {
       throw new LaTahriqhaDishUnavailableError(
@@ -129,7 +206,6 @@ export class LaTahriqhaDishService {
         `${dishRecordsPath(input.scopeKey)} holds no dish the owner approved`,
       );
     }
-    const place = input.place ?? { seed: input.seed, ordinal: 0 };
     const record = pickDishRecord(
       records,
       place,
@@ -148,6 +224,29 @@ export class LaTahriqhaDishService {
     return item;
   }
 
+  private composeTypedSlot(
+    scopeKey: string,
+    place: { seed: string; ordinal: number },
+    input: { seed: string; usedEntityIds?: readonly string[] },
+  ): ComposedDishItem | null {
+    if (!this.typedEnabled() || place.ordinal % 2 !== 1) return null;
+    const keys = this.pantry().keys;
+    if (!keys) return null;
+    // All records, not `records()`: a typed-only record carries no card data
+    // and would fail the card rules (spec §5.2).
+    const order = typedDishDrawOrder(
+      this.allRecords(scopeKey),
+      place.seed,
+      scopeKey,
+      keys,
+      input.usedEntityIds,
+    );
+    const record = order[Math.floor(place.ordinal / 2)];
+    return record
+      ? composeTypedDishItem(record, input.seed, scopeKey, keys)
+      : null;
+  }
+
   /**
    * The fact check for a composed dish, against its record. `null` for any
    * candidate that is not one.
@@ -160,6 +259,16 @@ export class LaTahriqhaDishService {
       candidate.authoring as { laTahriqhaDish?: LaTahriqhaDishStamp } | null
     )?.laTahriqhaDish;
     if (!stamp?.scopeKey) return null;
+    if (stamp.inputMode === 'typed') {
+      return verifyTypedDishAgainstRecord({
+        stamp,
+        mechanicPayload: (
+          candidate.draft as { mechanicPayload?: unknown } | null
+        )?.mechanicPayload,
+        records: this.allRecords(stamp.scopeKey),
+        pantryKeys: this.pantry().keys,
+      });
+    }
     return verifyDishAgainstRecord({
       stamp,
       mechanicPayload: (candidate.draft as { mechanicPayload?: unknown } | null)

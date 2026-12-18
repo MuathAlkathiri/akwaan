@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { useLiveSession } from "../hooks/live-session-context";
 import { useMobileParticipantId } from "../match/components/mobile-gameplay-shell";
 import type { GameplayRuntimeSnapshot } from "../model";
+import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
 
 /**
  * Before القنبلة starts, each team's captain chooses who holds its bomb first.
@@ -29,6 +30,8 @@ export interface BombHolderSetupTeam {
 
 export const CHOOSE_BOMB_HOLDER_COMMAND = "choose-bomb-holder";
 export const START_BOMB_COMMAND = "start-bomb-challenge";
+/** The server's grant of the Start to this device (the picker's phone). */
+export const START_BOMB_ACTION = `mode:${START_BOMB_COMMAND}`;
 
 function readSetup(
   modeState: unknown,
@@ -107,6 +110,44 @@ export function BombHolderSetup({
     if (!allReady) setStarting(false);
   }, [allReady]);
 
+  const startHere = runtime.availableActions.includes(START_BOMB_ACTION);
+  const start = () => {
+    if (!allReady || starting) return;
+    setStarting(true);
+    gameplayCommand("gameplay-command", {
+      roundId: runtime.activeRound?.id,
+      commandType: START_BOMB_COMMAND,
+      payload: {},
+    });
+  };
+  // The picker's phone, once the server gives it the Start: the reference's
+  // gold «ابدأ التحدي», off (with why) until both teams have a holder.
+  const phoneStart = startHere ? (
+    <div className="mt-2 flex flex-col items-center gap-2">
+      <button
+        type="button"
+        data-testid="bomb-holder-phone-start"
+        disabled={!allReady || starting || connection !== "connected"}
+        aria-busy={starting || undefined}
+        onClick={start}
+        className={PHONE_GOLD_BUTTON}
+      >
+        {starting && (
+          <Loader2
+            className="size-6 animate-spin motion-reduce:animate-none"
+            aria-hidden
+          />
+        )}
+        ابدأ التحدي
+      </button>
+      {!allReady && (
+        <p className="m-0 text-center font-play text-[18px] font-medium leading-7 text-brand-slate">
+          ما يبدأ الوقت لين يختار الفريقين.
+        </p>
+      )}
+    </div>
+  ) : null;
+
   if (actor === "participant") {
     const mine = setup.find((team) =>
       people.some(
@@ -165,6 +206,23 @@ export function BombHolderSetup({
               );
             })}
           </ul>
+          {allReady && phoneStart}
+        </section>
+      );
+    }
+    if (phoneStart) {
+      return (
+        <section
+          dir="rtl"
+          data-testid="bomb-holder-phone-ready"
+          className="flex flex-col gap-3 text-center"
+        >
+          <p className="m-0 font-play text-[24px] font-bold leading-9">
+            {mine.holderParticipantId
+              ? `القنبلة مع ${nameOf(mine.holderParticipantId)}`
+              : `الاختيار عند ${nameOf(chooserOf(mine) ?? null)}`}
+          </p>
+          {phoneStart}
         </section>
       );
     }
@@ -178,7 +236,10 @@ export function BombHolderSetup({
         }
         body={
           allReady
-            ? "الفريقين جاهزين — ننتظر المضيف يبدأ التحدي."
+            ? runtime.navigator
+              ? // Contract v5: the phone that starts it, by name.
+                `الفريقين جاهزين — ننتظر ${nameOf(runtime.navigator.participantId)} يبدأ التحدي.`
+              : "الفريقين جاهزين — ننتظر المضيف يبدأ التحدي."
             : "ما يبدأ الوقت لين يختار الفريقين."
         }
       />
@@ -192,7 +253,7 @@ export function BombHolderSetup({
       data-testid="bomb-holder-setup"
       data-ready={allReady}
       // Read from across a room: centred, and larger on a room-sized screen.
-      className="mx-auto flex min-h-[60vh] w-full max-w-3xl flex-col justify-center gap-4 py-6 lg:max-w-5xl lg:gap-6"
+      className="mx-auto flex min-h-[calc(60vh/var(--host-zoom,1))] w-full max-w-3xl flex-col justify-center gap-4 py-6 lg:max-w-5xl lg:gap-6"
     >
       <h2 className="flex items-center justify-center gap-2 text-center text-h3 font-black md:text-h2">
         <Bomb className="size-7 lg:size-9" aria-hidden />
@@ -274,15 +335,7 @@ export function BombHolderSetup({
         disabled={!allReady || starting || connection !== "connected"}
         data-testid="bomb-holder-start"
         data-ready={allReady}
-        onClick={() => {
-          if (!allReady || starting) return;
-          setStarting(true);
-          gameplayCommand("gameplay-command", {
-            roundId: runtime.activeRound?.id,
-            commandType: START_BOMB_COMMAND,
-            payload: {},
-          });
-        }}
+        onClick={start}
         className="mx-auto h-12 min-w-56 gap-2 text-body font-black lg:h-16 lg:min-w-72 lg:text-h3"
       >
         {starting ? (

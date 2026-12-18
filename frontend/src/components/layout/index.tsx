@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AkwaanBackground } from "@/components/akwaan/akwaan-background";
 import { cn } from "@/lib/utils";
 import { MATCH_SETUP_ROUTE } from "@/features/match-setup";
+import { useHostScale } from "./use-host-scale";
 
 /**
  * The player journey: home, a World, and the Match itself. These screens own their
@@ -30,6 +31,15 @@ export function isAdminPath(pathname: string) {
 
 export function isAuthPath(pathname: string) {
   return pathname === "/login";
+}
+
+/**
+ * The public pages drawn edge to edge (batch 8): مبارياتي, الأسعار and the
+ * login. Each opens on its own banner of rays under the header, so the shell
+ * neither pads them nor paints its backdrop behind them.
+ */
+export function isPublicPagePath(pathname: string) {
+  return pathname === "/matches" || pathname === "/shop" || isAuthPath(pathname);
 }
 
 /**
@@ -58,7 +68,7 @@ export function isFullscreenTutorialPreviewPath(pathname: string) {
  */
 export function hasCosmicBackground(pathname: string) {
   if (
-    isAuthPath(pathname) ||
+    isPublicPagePath(pathname) ||
     pathname.startsWith("/admin") ||
     pathname.startsWith("/join/") ||
     pathname.startsWith("/live-sessions/")
@@ -80,12 +90,24 @@ export function isMatchPath(pathname: string) {
   // site chrome, and a host who lands there has not started anything yet.
   return (
     (pathname.startsWith("/matches/") && pathname !== MATCH_SETUP_ROUTE) ||
-    pathname.startsWith("/join/")
+    pathname.startsWith("/join/") ||
+    isHostScreensBenchPath(pathname)
   );
 }
 
 export function isHostMatchPath(pathname: string) {
-  return pathname.startsWith("/matches/") && pathname !== MATCH_SETUP_ROUTE;
+  return (
+    (pathname.startsWith("/matches/") && pathname !== MATCH_SETUP_ROUTE) ||
+    isHostScreensBenchPath(pathname)
+  );
+}
+
+/**
+ * The development bench that renders the host's Match screens from fixtures
+ * (`app/dev/host-screens`). It is laid out exactly like a Match.
+ */
+export function isHostScreensBenchPath(pathname: string) {
+  return pathname.startsWith("/dev/host-screens");
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -97,11 +119,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const isAuth = isAuthPath(pathname);
   const isFullscreenTutorialPreview = isFullscreenTutorialPreviewPath(pathname);
   const isAdmin = isAdminPath(pathname);
+  // Host screens are drawn to the size of the room's screen.
+  useHostScale(pathname);
   // The retired identity painted a dark purple canvas behind every authenticated
   // player screen. Akwaan is one warm room: the surface comes from the tokens, and
   // nothing paints over it.
+  const isPublicPage = isPublicPagePath(pathname);
   const bare =
-    isJourney || isMatch || isAuth || isAdmin || isStoryPath(pathname);
+    isJourney ||
+    isMatch ||
+    isPublicPage ||
+    isAdmin ||
+    isStoryPath(pathname);
   const hasBackground = hasCosmicBackground(pathname);
   const hasPageArtwork = hasBackground;
 
@@ -115,8 +144,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {hasPageArtwork && <AkwaanBackground />}
       {/* The live Match renders its own header HUD from inside the session (so the
           score can reach it); the shell supplies the header everywhere else. */}
-      {!isAuth &&
-        !isAdmin &&
+      {!isAdmin &&
         !isPairedMatch &&
         !isHostMatch &&
         !isFullscreenTutorialPreview && <Header merged={hasPageArtwork} />}
@@ -124,9 +152,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         data-testid="app-main"
         className={cn(
           "relative z-10 flex-1",
-          isAuth || isAdmin
+          isPublicPage && "flex flex-col",
+          isAdmin
             ? "min-h-screen"
-            : !isPairedMatch && "min-h-[calc(100vh-5.5rem)]",
+            : !isPairedMatch &&
+                "min-h-[calc(100vh/var(--host-zoom,1)_-_5.5rem)]",
         )}
       >
         {bare ? (

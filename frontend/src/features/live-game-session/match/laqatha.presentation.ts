@@ -1,5 +1,11 @@
 export const LAQATHA_MODE_KEY = "laqatha";
 export const LAQATHA_CHALLENGE_NAME = "القطها";
+/** The claimant's answer window (LAQATHA_CLAIM_SECONDS on the server). */
+export const LAQATHA_CLAIM_MS = 25_000;
+/** One clue's window (LAQATHA_REVEAL_SECONDS on the server). */
+export const LAQATHA_CLUE_MS = 10_000;
+/** The command that moves past a resolved movie. */
+export const LAQATHA_ADVANCE_COMMAND = "advance-laqatha";
 
 export interface LaqathaClueView {
   order: number;
@@ -17,8 +23,14 @@ export interface LaqathaView {
   currentReward: number;
   clues: LaqathaClueView[];
   claimOwnerTeamId?: string;
+  /** The one player who grabbed and types the answer. */
+  claimOwnerParticipantId?: string;
   failedTeamIds: string[];
+  /** What a team that already missed this movie wrote, judged wrong. */
+  failedAnswers: Record<string, string>;
   deadlineAt?: string;
+  /** The first movie's clue 1 opens here, behind the 3-2-1 count. */
+  visibleFrom?: string;
   canClaim: boolean;
   canSubmit: boolean;
   attemptUsed: boolean;
@@ -63,9 +75,16 @@ export function readLaqathaView(
     ...(typeof state.claimOwnerTeamId === "string"
       ? { claimOwnerTeamId: state.claimOwnerTeamId }
       : {}),
+    ...(typeof state.claimOwnerParticipantId === "string"
+      ? { claimOwnerParticipantId: state.claimOwnerParticipantId }
+      : {}),
     failedTeamIds: json<string[]>(state.failedTeamIdsJson, []),
+    failedAnswers: json<Record<string, string>>(state.failedAnswersJson, {}),
     ...(typeof state.deadlineAt === "string"
       ? { deadlineAt: state.deadlineAt }
+      : {}),
+    ...(typeof state.visibleFrom === "string"
+      ? { visibleFrom: state.visibleFrom }
       : {}),
     canClaim: state.canClaim === true,
     canSubmit: state.canSubmit === true,

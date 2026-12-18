@@ -374,6 +374,34 @@ describe("unified board", () => {
     expect(mocks.prepare).not.toHaveBeenCalled();
   });
 
+  it("shows a position the catalogue cannot fill as «غير متاح», and it cannot be tapped", async () => {
+    const positions = OCCURRENCE_WORLDS.flatMap((worldId, occurrenceIndex) =>
+      SLOTS.map((slotKey, index) =>
+        position(occurrenceIndex, worldId, slotKey, index, {
+          ...(occurrenceIndex === 0 && slotKey === "slot_2"
+            ? {
+                status: "unavailable" as const,
+                unavailableReason: "content_short" as const,
+              }
+            : {}),
+        }),
+      ),
+    );
+    renderBoard(unifiedMatch({ positions }));
+
+    const short = tile("0#slot_2");
+    expect(short.tagName).toBe("ARTICLE");
+    expect(short.textContent).toContain("غير متاح");
+    expect(short.getAttribute("aria-label")).toContain(
+      "ما فيه أسئلة كافية لهالتحدي",
+    );
+    expect(short.textContent).not.toContain("خلّصتوها");
+    await userEvent.click(short);
+    expect(mocks.prepare).not.toHaveBeenCalled();
+    // The same mechanic in another occurrence is still there to pick.
+    expect(tile("1#slot_2").tagName).toBe("BUTTON");
+  });
+
   it("tells a broken position apart from an unimplemented mechanic", () => {
     const positions = OCCURRENCE_WORLDS.flatMap((worldId, occurrenceIndex) =>
       SLOTS.map((slotKey, index) =>
@@ -651,9 +679,8 @@ describe("unified board", () => {
 
     expect(screen.queryByTestId("unified-board")).toBeNull();
     const complete = screen.getByTestId("unified-match-complete");
-    expect(complete.textContent).toContain("انتهت المباراة");
-    expect(complete.textContent).toContain("12/12 تحديًا مكتمل");
-    expect(complete.textContent).toContain("الفائز: أسود الشمال");
+    expect(complete.textContent).toContain("المباراة لأسود الشمال!");
+    expect(complete.textContent).not.toContain("أبطال الأكوان");
     // All twelve are still listed, grouped by occurrence.
     expect(screen.getAllByTestId(/^complete-occurrence-/)).toHaveLength(3);
     expect(screen.getAllByTestId(/^complete-position-/)).toHaveLength(12);

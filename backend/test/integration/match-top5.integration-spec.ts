@@ -68,6 +68,7 @@ import {
   MATCH_REPOSITORY,
   MatchRepository,
 } from '../../src/modules/match/persistence/match.repository';
+import { waitForRyoItemVisible } from '../helpers/ryo-reveal';
 
 type MatchBearingSnapshot = LiveGameSessionSnapshot & {
   match: NonNullable<LiveGameSessionSnapshot['match']> & {
@@ -876,6 +877,10 @@ describe('Match Top 5 integration', () => {
         assigned.answererParticipantId,
         assigned.deciderParticipantId,
       );
+      await waitForRyoItemVisible(
+        (await runtimeState(sessionId)).activeRound?.interaction?.prompt
+          .visibleFrom,
+      );
 
       if (item === 0) {
         // A teammate of the answerer is on the answering team and still refused.
@@ -954,7 +959,7 @@ describe('Match Top 5 integration', () => {
     );
   }, 120_000);
 
-  it('refuses unplayable content and leaves the board position free', async () => {
+  it('refuses unplayable content without stranding the Match', async () => {
     const { sessionId } = await startSession();
     const created = await createUnified(sessionId, [
       {
@@ -1004,11 +1009,13 @@ describe('Match Top 5 integration', () => {
     ).toEqual([]);
     expect(after.gameplay).toBeUndefined();
 
-    // Backing out returns to the board with the position still free.
+    // Backing out returns to the board, which says the catalogue has nothing
+    // for this position rather than offering it again (owner, 2026-12-16).
     const cancelled = await challengeCommand(sessionId, 'cancel');
     expect(cancelled.match.stage.key).toBe(MatchStage.BOARD);
-    expect(positionOf(cancelled, '0#slot_1').status).toBe(
-      MatchSlotStatus.AVAILABLE,
-    );
+    expect(positionOf(cancelled, '0#slot_1')).toMatchObject({
+      status: MatchSlotStatus.UNAVAILABLE,
+      unavailableReason: 'content_short',
+    });
   }, 60_000);
 });

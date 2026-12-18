@@ -27,6 +27,11 @@ export interface MatchSelectableContentItem {
   media?: unknown;
   /** `mechanicPayload.variant`, when the mechanic authored one. */
   mechanicVariant?: string;
+  /**
+   * «لا تحرقها» only: `mechanicPayload.inputMode`, with absent read as
+   * `cards`. Set on every la-tahriqha item, absent on every other.
+   */
+  laTahriqhaInputMode?: 'cards' | 'typed';
   /** `mechanicPayload.authorSafetyConfirmation`, when the mechanic requires it. */
   authorSafetyConfirmation?: boolean;
   /** `mechanicPayload.comboStage`, when the mechanic authored a Combo stage. */
@@ -61,8 +66,17 @@ export interface MatchSelectableContentItem {
  * without the players' phones.
  */
 export interface MatchChallengeLaunchRequirements {
-  /** Exactly this many distinct ContentItems, chosen by the server. */
+  /**
+   * Exactly this many distinct ContentItems, chosen by the server — or at least
+   * this many, when `preferredContentItemCount` asks for more.
+   */
   contentItemCount: number;
+  /**
+   * How many items to draw when the unseen pool allows it. With this set,
+   * `contentItemCount` is the floor: a pool between the two plays what it has,
+   * and only a pool under the floor is refused (or counted as spent).
+   */
+  preferredContentItemCount?: number;
   /**
    * Minimum selectable inventory required to begin, without drawing or reserving
    * that inventory. On-demand mechanics use this independently of
@@ -159,6 +173,23 @@ export interface MatchChallengeLaunchContext {
   challengeTypeSlug: string;
   contentItemIds: string[];
   startingTeamId?: string;
+  /**
+   * The team that picked this position on the board, whoever pressed launch —
+   * a phone or the big screen. Always filled from the Match when it knows;
+   * unlike `startingTeamId`, it never changes who opens a mechanic.
+   */
+  pickingTeamId?: string;
+  /**
+   * The phone that picked this position, when one did — the Match picker read
+   * before the launch. Bomb lets this phone press its own Start.
+   */
+  pickerParticipantId?: string;
+  /**
+   * How many challenges of this same mechanic this Match has already played.
+   * A mechanic that rotates a team role per challenge (Bomb's automatic
+   * holder) counts from it, so each new challenge moves to the next player.
+   */
+  playedBefore?: number;
 }
 
 export interface MatchChallengeCompletionSummary {

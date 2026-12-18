@@ -13,6 +13,10 @@ import {
   resolutionRevealEndsAt,
 } from './resolution-pacing';
 import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
+import {
   MOVING_XO_CELL_COUNT,
   MOVING_XO_MODE_KEY,
   MovingXoBoard,
@@ -132,6 +136,19 @@ export interface MovingXoResult {
   decisivePhase: boolean;
   /** The board as it finished, so the result screen can show the line. */
   board: MovingXoBoard;
+  /** Right answers per team, for «جاوبوا 5 صح». */
+  correctByTeam: Record<string, number>;
+  /** Every answer a player gave; empty on a challenge from before batch 7. */
+  answerLog: MovingXoAnswerLogEntry[];
+  /** Who placed the winning mark; null on a draw or an older challenge. */
+  decidingParticipantId: string | null;
+}
+
+export interface MovingXoAnswerLogEntry {
+  participantId: string;
+  teamId: string;
+  correct: boolean;
+  at: string;
 }
 
 interface MovingXoRuntime {
@@ -161,6 +178,26 @@ interface MovingXoRuntime {
    * started before turns were assigned, which keeps the open-team rule.
    */
   teamActionJson?: string;
+  /**
+   * The first puzzle opens behind the shared 3-2-1 count: it is playable, and
+   * its clock runs, from this instant. Absent on every later puzzle.
+   */
+  visibleFrom?: string | null;
+  /** Right answers per team over the whole challenge, for the result. */
+  correctByTeam?: Record<string, number>;
+  /**
+   * Every answer a player gave, oldest first, for the end-of-Match titles
+   * (batch 7). Absent on a challenge started before it existed.
+   */
+  answerLog?: MovingXoAnswerLogEntry[];
+  /** Who placed the mark that won it: «مخ ومخيخ». Set only on a win. */
+  decidingParticipantId?: string | null;
+  /**
+   * The placement that last committed, JSON, public: who placed where, the
+   * cell its oldest mark left (null for a fresh mark), whether it opened
+   * الحسم, and when. The room's screen draws the move from it.
+   */
+  lastMoveJson?: string | null;
   /**
    * The answer that last resolved, JSON, public. Written only when an answer
    * resolves — never while its question is open — and cleared when the next
@@ -252,19 +289,29 @@ function opponentOf(runtime: MovingXoRuntime): string {
   );
 }
 
-/** When the question the current reveal describes resolved, if one is up. */
-function lastRevealResolvedAt(runtime: MovingXoRuntime): string | undefined {
-  if (typeof runtime.lastAnswerRevealJson !== 'string') return undefined;
+function resolvedAtOf(json: string | null | undefined): string | undefined {
+  if (typeof json !== 'string') return undefined;
   try {
-    const reveal = JSON.parse(runtime.lastAnswerRevealJson) as {
-      resolvedAt?: unknown;
-    };
-    return typeof reveal?.resolvedAt === 'string'
-      ? reveal.resolvedAt
+    const parsed = JSON.parse(json) as { resolvedAt?: unknown };
+    return typeof parsed?.resolvedAt === 'string'
+      ? parsed.resolvedAt
       : undefined;
   } catch {
     return undefined;
   }
+}
+
+/**
+ * When the moment the room is still looking at resolved: the last answer's
+ * reveal or the last move, whichever is later. The next puzzle's clock waits
+ * for its beat to come down.
+ */
+function lastRevealResolvedAt(runtime: MovingXoRuntime): string | undefined {
+  const answered = resolvedAtOf(runtime.lastAnswerRevealJson);
+  const moved = resolvedAtOf(runtime.lastMoveJson);
+  if (!answered) return moved;
+  if (!moved) return answered;
+  return Date.parse(moved) > Date.parse(answered) ? moved : answered;
 }
 
 function deadline(now: Date, seconds: number): string {
@@ -490,6 +537,8 @@ function revealOf(
     : String(payload.answer ?? '');
   return JSON.stringify({
     teamId,
+    contentItemId: question.contentItemId,
+    answerMode: question.answerMode,
     submittedAnswer,
     correct,
     correctAnswer,
@@ -539,7 +588,7 @@ function handle(
     }
     const question = parseQuestion(runtime, command.payload);
     // The clock is not started here. `prepareNextPresentation` opens a fresh
-    // Fair-Start checkpoint and `activatePresentation` anchors the 15 seconds to
+    // Fair-Start checkpoint and `activatePresentation` anchors the 60 seconds to
     // the moment a surface is actually showing the puzzle.
     return {
       ...base,
@@ -548,6 +597,7 @@ function handle(
           ...openTurn(runtime, context),
           phase: 'answering',
           question,
+          visibleFrom: null,
           presentedContentItemIds: [
             ...runtime.presentedContentItemIds,
             question.contentItemId,
@@ -613,11 +663,26 @@ function handle(
       );
     }
 
+    // The first puzzle sits behind the 3-2-1 count: nothing is answerable
+    // before it is on screen.
+    assertChallengeItemVisible(runtime.visibleFrom, now);
+
     const question = runtime.question;
     if (!question) {
       return fail('MOVING_XO_NO_QUESTION', 'No puzzle is currently presented');
     }
     const correct = isCorrect(question, command.payload);
+    const answerLog = context.submitterParticipantId
+      ? [
+          ...(runtime.answerLog ?? []),
+          {
+            participantId: context.submitterParticipantId,
+            teamId: runtime.activeTeamId,
+            correct,
+            at: now.toISOString(),
+          },
+        ]
+      : runtime.answerLog;
     const lastAnswerRevealJson = revealOf(
       question,
       command.payload,
@@ -637,6 +702,12 @@ function handle(
             phase: 'placement',
             pendingMove: true,
             question: null,
+            ...(answerLog ? { answerLog } : {}),
+            correctByTeam: {
+              ...(runtime.correctByTeam ?? {}),
+              [runtime.activeTeamId]:
+                (runtime.correctByTeam?.[runtime.activeTeamId] ?? 0) + 1,
+            },
             // The placement window opens under the reveal card this answer
             // just put up, so it starts when the card comes down: the room
             // gets its full ten seconds of looking at the board.
@@ -656,7 +727,11 @@ function handle(
     return {
       ...base,
       runtimeState: validateRuntime(
-        asState({ ...passed.runtime, lastAnswerRevealJson }),
+        asState({
+          ...passed.runtime,
+          ...(answerLog ? { answerLog } : {}),
+          lastAnswerRevealJson,
+        }),
       ),
       effects: passed.effects,
       eventType: 'moving_xo_answer_wrong',
@@ -726,6 +801,13 @@ function handle(
       fail('MOVING_XO_ILLEGAL_PLACEMENT', `Illegal placement: ${issue}`);
     }
 
+    // The mark that leaves, if the team already holds three (never in الحسم).
+    const fromCell = expiringCellFor(
+      runtime.board,
+      runtime.activeTeamId,
+      runtime.decisivePhase,
+    );
+
     // One atomic transition, then resolve in the order §23.11 fixes: win first,
     // then a full board in الحسم, then continue.
     const board = applyPlacement(
@@ -740,12 +822,23 @@ function handle(
       successfulMoveCount,
       runtime.decisivePhase,
     );
+    const lastMoveJson = JSON.stringify({
+      teamId: runtime.activeTeamId,
+      cell,
+      fromCell: fromCell ?? null,
+      decisiveStarted:
+        resolution.kind === 'continue' &&
+        resolution.decisivePhase &&
+        !runtime.decisivePhase,
+      resolvedAt: now.toISOString(),
+    });
     const placed = {
       ...runtime,
       board,
       successfulMoveCount,
       pendingMove: false,
       question: null,
+      lastMoveJson,
     };
 
     if (resolution.kind === 'win' || resolution.kind === 'draw') {
@@ -759,6 +852,10 @@ function handle(
             outcome: resolution.kind,
             winningTeamId:
               resolution.kind === 'win' ? resolution.winningTeamId : null,
+            decidingParticipantId:
+              resolution.kind === 'win'
+                ? (context.submitterParticipantId ?? null)
+                : null,
           }),
         ),
         eventType:
@@ -833,6 +930,9 @@ function projectPublic(state: GameplayModeState): GameplayModeState {
     winningTeamId: runtime.winningTeamId,
     questionsPresented: runtime.presentedContentItemIds.length,
     lastAnswerRevealJson: runtime.lastAnswerRevealJson ?? null,
+    lastMoveJson: runtime.lastMoveJson ?? null,
+    visibleFrom: runtime.visibleFrom ?? null,
+    correctByTeam: runtime.correctByTeam ?? {},
     // Prompt, media and the choice list; `acceptedAnswers` and `correctOptionId`
     // are dropped by construction rather than by a deny list.
     question: projectQuestion(runtime.question),
@@ -866,6 +966,9 @@ export function movingXoResult(
     questionsPresented: runtime.presentedContentItemIds?.length ?? 0,
     decisivePhase: Boolean(runtime.decisivePhase),
     board: runtime.board,
+    correctByTeam: { ...(runtime.correctByTeam ?? {}) },
+    answerLog: [...(runtime.answerLog ?? [])],
+    decidingParticipantId: runtime.decidingParticipantId ?? null,
   };
 }
 
@@ -936,19 +1039,35 @@ export const MOVING_XO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   },
   requiredPresentationSurfaces: ({ runtimeState }) =>
     runtimeState.phase === 'answering' ? [{ capability: 'shared' }] : undefined,
-  activatePresentation: (state, now) => {
+  activatePresentation: (state, now, context) => {
     const runtime = runtimeOf(state);
     // Only the question window is Fair-Started. The placement clock starts from
     // the correct answer, on a surface that is by then demonstrably live.
     if (runtime.phase !== 'answering' || runtime.deadlineAt) return state;
-    // A wrong answer or a timeout opens the next puzzle at once, under the card
-    // for the question it just resolved, so the window starts when that card
-    // comes down. After a correct answer the placement window has already
-    // spent the beat, and this starts at `now` as before.
+    // The first puzzle opens behind the shared count («3، 2، 1، يلا!»): it is
+    // visible, answerable and timed from `visibleFrom`.
+    const counted =
+      context?.presentationKind !== 'recurring' &&
+      runtime.presentedContentItemIds.length === 1;
+    if (counted) {
+      const opensAt = challengeCountVisibleFrom(now);
+      return validateRuntime(
+        asState({
+          ...runtime,
+          visibleFrom: opensAt.toISOString(),
+          deadlineAt: deadline(opensAt, MOVING_XO_QUESTION_SECONDS),
+        }),
+      );
+    }
+    // A wrong answer, a timeout or a move opens the next puzzle at once, under
+    // the room's beat for what just resolved, so the window starts when that
+    // beat comes down. After a correct answer the placement window has already
+    // spent the answer's beat; the move's own beat still comes first.
     const start = clockStartAfterReveal(now, lastRevealResolvedAt(runtime));
     return validateRuntime(
       asState({
         ...runtime,
+        visibleFrom: null,
         deadlineAt: deadline(start, MOVING_XO_QUESTION_SECONDS),
       }),
     );

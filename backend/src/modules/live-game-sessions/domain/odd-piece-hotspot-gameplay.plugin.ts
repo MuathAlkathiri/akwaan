@@ -12,8 +12,18 @@ import {
   GameplayModeState,
   GameplayPluginContext,
 } from './gameplay-mode.plugin';
+import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
 import { LiveSessionDomainError } from './live-session.errors';
 import {
+  captainOrRotatingPlayer,
+  nextLastHolderId,
+  TeamNavigator,
+} from './team-navigator';
+import {
+  EligibleParticipant,
   assertTeamActionAuthorized,
   assignNextTeamActionOrHold,
   assignmentFor,
@@ -29,8 +39,42 @@ import {
 export const ODD_PIECE_MODE_KEY = 'odd-piece';
 export const ODD_PIECE_HOTSPOT_MODE_KEY = ODD_PIECE_MODE_KEY;
 export const ODD_PIECE_HOTSPOT_VERSION = 2;
-export const ODD_PIECE_HOTSPOT_DEFAULT_DISCUSSION_SECONDS = 30;
-export const ODD_PIECE_HOTSPOT_DEFAULT_ANSWER_SECONDS = 5;
+
+/** A positive number of seconds from the environment, else the default. */
+function secondsFromEnv(name: string, fallback: number): number {
+  const configured = Number(process.env[name]);
+  return Number.isFinite(configured) && configured > 0 ? configured : fallback;
+}
+
+/**
+ * The picture's clocks are code, not data (owner decision 2026-12-18): the
+ * World's `defaultPresentation.timerSeconds` no longer drives the runtime.
+ *
+ * - search: both teams look for the piece (60 s);
+ * - claim: the team that pressed «لقيناها!» has this long to tap (5 s);
+ * - steal: after a wrong tap or a lapsed claim, the other team taps (10 s).
+ */
+export const ODD_PIECE_SEARCH_SECONDS = secondsFromEnv(
+  'ODD_PIECE_SEARCH_SECONDS',
+  60,
+);
+export const ODD_PIECE_CLAIM_SECONDS = secondsFromEnv(
+  'ODD_PIECE_CLAIM_SECONDS',
+  5,
+);
+export const ODD_PIECE_STEAL_SECONDS = secondsFromEnv(
+  'ODD_PIECE_STEAL_SECONDS',
+  10,
+);
+/** A revealed picture holds this long before play moves on by itself. */
+export const ODD_PIECE_REVEAL_HOLD_SECONDS = 20;
+/** Moves past a revealed picture: the host, the navigator's phone, or the timer. */
+export const ODD_PIECE_ADVANCE_COMMAND = 'advance-odd-piece-hotspot';
+/** The runtime phase that holds a revealed picture on screen. */
+export const ODD_PIECE_REVEAL_PHASE = 'revealed';
+export const ODD_PIECE_HOTSPOT_DEFAULT_DISCUSSION_SECONDS =
+  ODD_PIECE_SEARCH_SECONDS;
+export const ODD_PIECE_HOTSPOT_DEFAULT_ANSWER_SECONDS = ODD_PIECE_CLAIM_SECONDS;
 
 export interface OddPieceHotspotPuzzle {
   id: string;
@@ -56,6 +100,18 @@ export interface OddPieceHotspotAttempt {
   teamId: string;
   correct: boolean;
   outcome: 'correct' | 'wrong' | 'timeout';
+  /**
+   * The player who tapped. Absent on a lapsed window and on an attempt from
+   * before batch 7.
+   */
+  participantId?: string;
+  /**
+   * Where the team tapped, 0..1 across and down the picture. Absent on a
+   * lapsed window and on attempts from runtimes older than the reveal pins.
+   * Projected only once the picture is revealed — never before, to anyone.
+   */
+  x?: number;
+  y?: number;
 }
 
 export interface OddPieceHotspotResult {
@@ -381,6 +437,58 @@ function deadlineIsPast(state: GameplayModeState, now: Date): boolean {
   );
 }
 
+/** The other team's window after a miss: the state's own, else the code's. */
+function stealSeconds(state: GameplayModeState): number {
+  const configured = Number(state.stealSeconds);
+  return Number.isFinite(configured) && configured > 0
+    ? configured
+    : ODD_PIECE_STEAL_SECONDS;
+}
+
+/** A revealed picture's hold: then the scheduler moves the room on. */
+function revealHoldDeadline(now: Date): string {
+  return new Date(
+    now.getTime() + ODD_PIECE_REVEAL_HOLD_SECONDS * 1000,
+  ).toISOString();
+}
+
+/**
+ * Who moves the room past a revealed picture from their phone.
+ *
+ * The team that found the piece navigates; when nobody did, the teams take it
+ * in turn by picture. Within the team: its captain while connected, otherwise
+ * its players take turns (`captainOrRotatingPlayer`).
+ */
+export function oddPieceNavigator(input: {
+  runtimeState: GameplayModeState;
+  participants: readonly EligibleParticipant[];
+  captains?: Readonly<Record<string, string | undefined>>;
+}): TeamNavigator | undefined {
+  const runtime = input.runtimeState;
+  let teams: string[];
+  let latest: OddPieceHotspotResult | undefined;
+  try {
+    teams = teamsOf(runtime);
+    latest = resultsOf(runtime).at(-1);
+  } catch {
+    return undefined;
+  }
+  const index = Number(runtime.currentPuzzleIndex) || 0;
+  const teamId =
+    latest?.winnerTeamId && teams.includes(latest.winnerTeamId)
+      ? latest.winnerTeamId
+      : teams[index % teams.length];
+  return captainOrRotatingPlayer({
+    teamId,
+    participants: input.participants,
+    captainId: teamId ? input.captains?.[teamId] : undefined,
+    lastHolderId:
+      typeof runtime.navigatorLastId === 'string'
+        ? runtime.navigatorLastId
+        : undefined,
+  });
+}
+
 function challengeResult(
   state: GameplayModeState,
 ): OddPieceHotspotChallengeResult {
@@ -463,7 +571,11 @@ export const ODD_PIECE_HOTSPOT_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   deadline: {
     source: 'runtime-state',
     commandType: 'expire-odd-piece-hotspot-discussion',
-    commandTypeByPhase: { answering: 'expire-odd-piece-hotspot-answer' },
+    commandTypeByPhase: {
+      answering: 'expire-odd-piece-hotspot-answer',
+      // A revealed picture moves on by itself when its hold ends.
+      [ODD_PIECE_REVEAL_PHASE]: ODD_PIECE_ADVANCE_COMMAND,
+    },
     activePhases: ['open', 'answering'],
     requiresPresentationActivation: true,
   },
@@ -486,10 +598,12 @@ export const ODD_PIECE_HOTSPOT_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     )
       return {
         type,
+        // The advance: the host, the scheduler when the hold ends (as the
+        // host), or the navigator from their phone (`oddPieceNavigator`).
         authorization: type.startsWith('expire-')
           ? 'internal'
-          : type === 'advance-odd-piece-hotspot'
-            ? 'controller'
+          : type === ODD_PIECE_ADVANCE_COMMAND
+            ? 'controller-or-navigator'
             : 'connected-player',
         allowedRoundStatuses: ['active'],
         validatePayload: noPayload,
@@ -503,18 +617,29 @@ export const ODD_PIECE_HOTSPOT_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       };
     return undefined;
   },
-  activatePresentation: (state, now, context) =>
-    validateState({
+  // The first picture opens behind the shared one-time count («3، 2، 1،
+  // يلا!»): it becomes visible at `visibleFrom`, its search clock starts
+  // there, and no «لقيناها!» is accepted before it.
+  activatePresentation: (state, now, context) => {
+    const counted =
+      context?.presentationKind !== 'recurring' &&
+      Number(state.currentPuzzleIndex ?? 0) === 0;
+    const opensAt = counted ? challengeCountVisibleFrom(now) : now;
+    const opened: GameplayModeState = {
       ...state,
       phase: 'open',
       deadlineAt: new Date(
-        now.getTime() + Number(state.discussionSeconds) * 1000,
+        opensAt.getTime() + Number(state.discussionSeconds) * 1000,
       ).toISOString(),
       answerOwnerTeamId: null,
       presentationReadyParticipantIdsJson: JSON.stringify(
         context.presentationReadyParticipantIds ?? [],
       ),
-    }),
+    };
+    if (counted) opened.visibleFrom = opensAt.toISOString();
+    else delete opened.visibleFrom;
+    return validateState(opened);
+  },
   handleCommand: (context, command) => {
     const outcome = reduceOddPieceHotspot(context, command);
     return {
@@ -585,6 +710,10 @@ function reduceOddPieceHotspot(
           'ODD_PIECE_DISCUSSION_CLOSED',
           'The discussion window is closed',
         );
+      assertChallengeItemVisible(
+        typeof state.visibleFrom === 'string' ? state.visibleFrom : null,
+        now,
+      );
       if (attemptedTeams.has(teamId))
         throw new LiveSessionDomainError(
           'ODD_PIECE_ATTEMPT_USED',
@@ -636,6 +765,11 @@ function reduceOddPieceHotspot(
           teamId,
           correct,
           outcome: correct ? 'correct' : 'wrong',
+          ...(context.submitterParticipantId
+            ? { participantId: context.submitterParticipantId }
+            : {}),
+          x: point.x,
+          y: point.y,
         } as OddPieceHotspotAttempt,
       ];
       if (correct || nextAttempts.length >= 2) {
@@ -653,7 +787,7 @@ function reduceOddPieceHotspot(
             attemptsJson: JSON.stringify(nextAttempts),
             resultsJson: JSON.stringify([...resultsOf(state), itemResult]),
             answerOwnerTeamId: null,
-            deadlineAt: null,
+            deadlineAt: revealHoldDeadline(now),
           },
           'odd-piece-hotspot-resolved',
         );
@@ -666,7 +800,7 @@ function reduceOddPieceHotspot(
           attemptsJson: JSON.stringify(nextAttempts),
           answerOwnerTeamId: opponent,
           deadlineAt: new Date(
-            now.getTime() + Number(state.answerSeconds) * 1000,
+            now.getTime() + stealSeconds(state) * 1000,
           ).toISOString(),
         },
         'odd-piece-hotspot-opponent-opened',
@@ -690,7 +824,7 @@ function reduceOddPieceHotspot(
           ...state,
           phase: 'revealed',
           resultsJson: JSON.stringify([...resultsOf(state), itemResult]),
-          deadlineAt: null,
+          deadlineAt: revealHoldDeadline(now),
         },
         'odd-piece-hotspot-discussion-expired',
       );
@@ -728,7 +862,7 @@ function reduceOddPieceHotspot(
             attemptsJson: JSON.stringify(nextAttempts),
             resultsJson: JSON.stringify([...resultsOf(state), itemResult]),
             answerOwnerTeamId: null,
-            deadlineAt: null,
+            deadlineAt: revealHoldDeadline(now),
           },
           'odd-piece-hotspot-answer-expired',
         );
@@ -743,18 +877,30 @@ function reduceOddPieceHotspot(
           attemptsJson: JSON.stringify(nextAttempts),
           answerOwnerTeamId: opponent,
           deadlineAt: new Date(
-            now.getTime() + Number(state.answerSeconds) * 1000,
+            now.getTime() + stealSeconds(state) * 1000,
           ).toISOString(),
         },
         'odd-piece-hotspot-opponent-opened',
       );
     }
-    if (command.type === 'advance-odd-piece-hotspot') {
+    if (command.type === ODD_PIECE_ADVANCE_COMMAND) {
       if (state.phase !== 'revealed')
         throw new LiveSessionDomainError(
           'ODD_PIECE_NOT_REVEALED',
           'Resolve this puzzle first',
         );
+      // Whoever moved the room on, the navigator's turn was used: the next
+      // reveal goes to the next player of that team (unless its captain is here).
+      const lastNavigator = nextLastHolderId(
+        oddPieceNavigator({
+          runtimeState: state,
+          participants: context.eligibleParticipants ?? [],
+        }),
+        typeof state.navigatorLastId === 'string'
+          ? state.navigatorLastId
+          : undefined,
+      );
+      if (lastNavigator) state.navigatorLastId = lastNavigator;
       const nextIndex = Number(state.currentPuzzleIndex) + 1;
       if (nextIndex >= 3)
         return commandResult(
@@ -774,6 +920,7 @@ function reduceOddPieceHotspot(
           attemptsJson: '[]',
           answerOwnerTeamId: null,
           deadlineAt: null,
+          visibleFrom: null,
         },
         'odd-piece-hotspot-puzzle-prepared',
         true,
@@ -807,10 +954,39 @@ function projectHotspotRuntimeState(
     prompt: puzzle.prompt,
     modifiedImageJson: JSON.stringify(modifiedImage),
     answerOwnerTeamId: state.answerOwnerTeamId ?? null,
+    // Where a team tapped is the reveal's: before it, nobody (the room, the
+    // opponent, the team itself) is sent a coordinate.
     attemptsJson: revealed ? (state.attemptsJson ?? '[]') : '[]',
+    // Which team has spent its tap, and how — never where. The room's screen
+    // says «غلط! الفرصة للفريق الثاني» from this.
+    spentAttemptsJson: JSON.stringify(
+      attemptsOf(state).map((attempt) => ({
+        teamId: attempt.teamId,
+        outcome: attempt.outcome,
+      })),
+    ),
     resultsJson: revealed ? (state.resultsJson ?? '[]') : '[]',
     deadlineAt: state.deadlineAt ?? null,
+    visibleFrom:
+      typeof state.visibleFrom === 'string' ? state.visibleFrom : null,
   };
+  // Whose phone taps for each team while a picture is live, so the room's
+  // screen can say «سارة تلمسها». Who holds the turn is no secret.
+  if (!revealed && typeof state.teamActionJson === 'string') {
+    try {
+      const assignments = parseTeamActionAssignments(state.teamActionJson);
+      base.holdersJson = JSON.stringify(
+        Object.fromEntries(
+          teamsOf(state).flatMap((teamId) => {
+            const held = assignmentFor(assignments, oddPieceAction(teamId));
+            return held ? [[teamId, held.participantId]] : [];
+          }),
+        ),
+      );
+    } catch {
+      // A malformed assignment names nobody; the screen falls back to the team.
+    }
+  }
   if (revealed) {
     base.revealJson = JSON.stringify({
       originalImage: puzzle.originalImage,

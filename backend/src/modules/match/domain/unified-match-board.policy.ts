@@ -142,13 +142,13 @@ export class UnifiedMatchBoardPolicy {
    *
    * The second exception is the same idea: an open position whose every
    * question this account has already been shown («خلّصتوها ✓», owner
-   * 2026-12-11). It can never be played without a repeat, so it does not hold
-   * the Match open either. The caller works that out from the content; the
+   * 2026-12-11), or one the catalogue has too few questions for («غير متاح»,
+   * owner 2026-12-16). Neither can be played, so neither holds the Match open. The caller works that out from the content; the
    * board itself knows nothing about questions.
    */
   isComplete(
     positions: readonly UnifiedMatchBoardPosition[],
-    spentPositionKeys: ReadonlySet<string> = new Set(),
+    unplayablePositionKeys: ReadonlySet<string> = new Set(),
   ): boolean {
     return (
       positions.length === MATCH_UNIFIED_BOARD_POSITION_COUNT &&
@@ -157,7 +157,7 @@ export class UnifiedMatchBoardPolicy {
           position.status === MatchSlotStatus.COMPLETED ||
           (position.status === MatchSlotStatus.AVAILABLE &&
             (isRetiredMechanic(position.challengeTypeSlug) ||
-              spentPositionKeys.has(position.positionKey))),
+              unplayablePositionKeys.has(position.positionKey))),
       )
     );
   }

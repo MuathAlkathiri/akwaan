@@ -1,7 +1,12 @@
 import { readFileSync } from 'fs';
 import { join, resolve } from 'path';
 import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
+  composeTypedDishItem,
+  typedDishProblems,
+  typedDishDrawOrder,
+  verifyTypedDishAgainstRecord,
   composeDishItem,
   dishCanReturn,
   dishCardProblems,
@@ -533,5 +538,234 @@ describe('the Food dish files', () => {
     for (const dish of dishes.filter((d) => d.status === 'pending')) {
       expect(usableDishRecords([dish])).toEqual([]);
     }
+  });
+});
+
+describe('a typed لا تحرقها dish', () => {
+  const KEYS = ['رز', 'عدس', 'معكرونة', 'حمص حب', 'صلصة طماطم'];
+  const pantry = new Set(
+    [...KEYS, 'بصل مقلي', 'كمون', 'ملح', 'بصل', 'كشري'].map(normalizeAnswer),
+  );
+  const typed = (over: Partial<DishRecord> = {}): DishRecord =>
+    record({
+      singleRecipe: true,
+      typedKeys: KEYS,
+      nameKeys: [],
+      coreCheck: { keys: [...KEYS].reverse(), sourceIds: ['a', 'b'] },
+      sources: ['a', 'b', 'c'].map((id) => ({
+        id,
+        name: id,
+        url: `https://example.org/${id}`,
+      })),
+      ...over,
+    });
+
+  it('is usable when single-recipe, at least five pantry keys, and the core check agrees', () => {
+    expect(typedDishProblems(typed(), pantry)).toEqual([]);
+  });
+
+  it('accepts every true core ingredient: seven keys are drawn, composed and verified', () => {
+    const SEVEN = [...KEYS, 'بصل مقلي', 'كمون'];
+    const seven = typed({
+      typedKeys: SEVEN,
+      coreCheck: { keys: [...SEVEN].reverse(), sourceIds: ['a', 'b'] },
+    });
+    expect(typedDishProblems(seven, pantry)).toEqual([]);
+    const item = composeTypedDishItem(seven, 's', 'x', pantry);
+    expect(item).not.toBeNull();
+    expect(item!.payload.ingredientKeys).toEqual(SEVEN.map(normalizeAnswer));
+    expect(item!.stamp.correct).toEqual(SEVEN.map(normalizeAnswer));
+    const result = verifyTypedDishAgainstRecord({
+      stamp: item!.stamp,
+      mechanicPayload: item!.payload,
+      records: [seven],
+      pantryKeys: pantry,
+    });
+    expect(result.state).toBe('SUPPORTED');
+    // the core check must still name all seven, not five of them
+    expect(
+      codes(
+        typedDishProblems(
+          typed({
+            typedKeys: SEVEN,
+            coreCheck: { keys: KEYS, sourceIds: ['a', 'b'] },
+          }),
+          pantry,
+        ),
+      ),
+    ).toContain('TYPED_CORE_CHECK_MISMATCH');
+    // an item carrying only five of the record's seven is not supported
+    const short = verifyTypedDishAgainstRecord({
+      stamp: item!.stamp,
+      mechanicPayload: { ...item!.payload, ingredientKeys: KEYS },
+      records: [seven],
+      pantryKeys: pantry,
+    });
+    expect(short.state).not.toBe('SUPPORTED');
+  });
+
+  it('is never drawn without singleRecipe', () => {
+    expect(
+      codes(typedDishProblems(typed({ singleRecipe: undefined }), pantry)),
+    ).toContain('TYPED_NOT_SINGLE_RECIPE');
+    expect(
+      composeTypedDishItem(typed({ singleRecipe: false }), 's', 'x', pantry),
+    ).toBeNull();
+  });
+
+  it('refuses a core check of six keys or one that differs from typedKeys', () => {
+    expect(
+      codes(
+        typedDishProblems(
+          typed({
+            coreCheck: { keys: [...KEYS, 'بصل مقلي'], sourceIds: ['a', 'b'] },
+          }),
+          pantry,
+        ),
+      ),
+    ).toContain('TYPED_CORE_CHECK_MISMATCH');
+    expect(
+      codes(
+        typedDishProblems(
+          typed({
+            coreCheck: {
+              keys: [...KEYS.slice(0, 4), 'بصل مقلي'],
+              sourceIds: ['a', 'b'],
+            },
+          }),
+          pantry,
+        ),
+      ),
+    ).toContain('TYPED_CORE_CHECK_MISMATCH');
+  });
+
+  it('needs two core-check sources that exist in the record', () => {
+    expect(
+      codes(
+        typedDishProblems(
+          typed({ coreCheck: { keys: KEYS, sourceIds: ['a'] } }),
+          pantry,
+        ),
+      ),
+    ).toContain('TYPED_CORE_SOURCES_TOO_FEW');
+    expect(
+      codes(
+        typedDishProblems(
+          typed({ coreCheck: { keys: KEYS, sourceIds: ['a', 'zzz'] } }),
+          pantry,
+        ),
+      ),
+    ).toContain('TYPED_CORE_SOURCE_UNKNOWN');
+  });
+
+  it('refuses a name key outside the pantry (a misspelling would burn)', () => {
+    const problems = codes(
+      typedDishProblems(typed({ nameKeys: ['كشريي'] }), pantry),
+    );
+    expect(problems).toContain('TYPED_NAME_KEY_NOT_IN_PANTRY');
+    expect(typedDishProblems(typed({ nameKeys: ['كشري'] }), pantry)).toEqual(
+      [],
+    );
+    expect(
+      composeTypedDishItem(typed({ nameKeys: ['كشريي'] }), 's', 'x', pantry),
+    ).toBeNull();
+  });
+
+  it('refuses a staple, a name key, a key outside the pantry, and fewer than five distinct', () => {
+    const swap = (last: string) => [...KEYS.slice(0, 4), last];
+    expect(
+      codes(
+        typedDishProblems(
+          typed({
+            typedKeys: swap('ملح'),
+            coreCheck: { keys: swap('ملح'), sourceIds: ['a', 'b'] },
+          }),
+          pantry,
+        ),
+      ),
+    ).toContain('TYPED_KEY_IS_STAPLE');
+    expect(
+      codes(typedDishProblems(typed({ nameKeys: ['رز'] }), pantry)),
+    ).toContain('TYPED_KEY_IN_DISH_NAME');
+    expect(
+      codes(
+        typedDishProblems(
+          typed({
+            typedKeys: swap('فلفل'),
+            coreCheck: { keys: swap('فلفل'), sourceIds: ['a', 'b'] },
+          }),
+          pantry,
+        ),
+      ),
+    ).toContain('TYPED_KEY_NOT_IN_PANTRY');
+    expect(
+      codes(typedDishProblems(typed({ typedKeys: KEYS.slice(0, 4) }), pantry)),
+    ).toContain('TYPED_KEY_COUNT');
+    expect(
+      codes(
+        typedDishProblems(
+          typed({ typedKeys: [...KEYS.slice(0, 4), 'رز'] }),
+          pantry,
+        ),
+      ),
+    ).toContain('TYPED_KEY_COUNT');
+  });
+
+  it('composes a payload that passes the runtime contract, with its own identity', () => {
+    const item = composeTypedDishItem(typed(), 'seed', 'arab-cuisine', pantry);
+    expect(item).not.toBeNull();
+    expect(item!.payload).toMatchObject({
+      variant: 'la-tahriqha',
+      inputMode: 'typed',
+      dishName: { ar: 'كشري' },
+    });
+    expect(new Set(item!.payload.ingredientKeys)).toEqual(
+      new Set(KEYS.map(normalizeAnswer)),
+    );
+    expect(validateLaTahriqhaPayload(item!.payload, pantry)).toEqual([]);
+    expect(item!.entityId).toBe(
+      dishEntityId('arab-cuisine', 'koshary', 'typed'),
+    );
+    expect(item!.entityId).not.toBe(dishEntityId('arab-cuisine', 'koshary'));
+    expect(item!.entityId.endsWith(':typed')).toBe(true);
+    expect(item!.stamp.inputMode).toBe('typed');
+  });
+
+  it('draws typed-usable records in a typed order of its own', () => {
+    const order = typedDishDrawOrder(
+      [typed(), record({ dishKey: 'plain' })],
+      'seed',
+      'x',
+      pantry,
+    );
+    expect(order.map((r) => r.dishKey)).toEqual(['koshary']);
+    const used = [dishEntityId('x', 'koshary', 'typed')];
+    expect(typedDishDrawOrder([typed()], 'seed', 'x', pantry, used)).toEqual(
+      [],
+    );
+    // a cards identity does not use up the typed one
+    expect(
+      typedDishDrawOrder([typed()], 'seed', 'x', pantry, [
+        dishEntityId('x', 'koshary'),
+      ]),
+    ).toHaveLength(1);
+  });
+
+  it('needs no card data: a typed-only record is drawn, composed and verified', () => {
+    const only = typed({ canonical: [], distractors: [] });
+    expect(typedDishProblems(only, pantry)).toEqual([]);
+    expect(typedDishDrawOrder([only], 's', 'x', pantry)).toHaveLength(1);
+    const item = composeTypedDishItem(only, 's', 'x', pantry);
+    expect(item).not.toBeNull();
+    const result = verifyTypedDishAgainstRecord({
+      stamp: item!.stamp,
+      mechanicPayload: item!.payload,
+      records: [only],
+      pantryKeys: pantry,
+    });
+    expect(result.state).toBe('SUPPORTED');
+    expect(
+      typedDishProblems(typed({ status: 'pending' }), pantry).map((p) => p.code),
+    ).toContain('DISH_NOT_APPROVED');
   });
 });

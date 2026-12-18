@@ -31,6 +31,14 @@ async function refusedWith(attempt: Promise<unknown>, code: string) {
 
 /** The feedback code: 50 uses, two Matches, once per account. */
 describe('a gift code', () => {
+  it('is listed as used by the account that used it, and no other', async () => {
+    const { service } = gifts();
+    await service.create({ code: 'BETA', tokens: 2, maxRedemptions: 50 });
+    await service.redeem('acc-1', 'beta');
+    await expect(service.redeemedBy('acc-1')).resolves.toEqual(['BETA']);
+    await expect(service.redeemedBy('acc-2')).resolves.toEqual([]);
+  });
+
   it('adds its Matches and says how many', async () => {
     const { service, grant } = gifts();
     await service.create({ code: 'feedback', tokens: 2, maxRedemptions: 50 });

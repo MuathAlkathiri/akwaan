@@ -10,8 +10,10 @@ import {
 import {
   createConfiguredMatch,
   MatchSetupFailure,
+  type ConfiguredMatchCreation,
 } from "../api/create-configured-match";
 import { createUnifiedMatch } from "../api/unified-match.api";
+import { matchBoardRoute } from "../routes";
 import {
   createDraft,
   isDraftComplete,
@@ -25,8 +27,9 @@ import {
   writeStoredDraft,
 } from "./match-setup-storage";
 
-/** The route a created Match hands off to. */
-export const matchBoardRoute = (sessionId: string) => `/matches/${sessionId}`;
+export type MatchLaunchResult =
+  | { ok: true; created: ConfiguredMatchCreation }
+  | { ok: false; failure: MatchSetupFailure };
 
 const DEFAULT_DEPENDENCIES = {
   createSession: createLiveSession,
@@ -80,15 +83,23 @@ export function useMatchSetup(
     [],
   );
 
-  const start = useCallback(async () => {
-    if (inFlight.current || !isDraftComplete(draft)) return;
+  /**
+   * Creates a Match from a complete plan and opens its room. Answers
+   * `undefined` when there was nothing to do: another creation is in flight, or
+   * the plan is incomplete. The draft on screen is not involved, so a plan
+   * drawn for the host never replaces the one they were building.
+   */
+  const launch = useCallback(async (
+    plan: MatchSetupDraft,
+  ): Promise<MatchLaunchResult | undefined> => {
+    if (inFlight.current || !isDraftComplete(plan)) return undefined;
     inFlight.current = true;
     setSubmitting(true);
     setRolledBack(false);
     dispatch({ type: "clear-issue" });
     try {
       const resolved = { ...DEFAULT_DEPENDENCIES, ...dependencies };
-      const created = await createConfiguredMatch(draft, resolved);
+      const created = await createConfiguredMatch(plan, resolved);
       // The phones still sitting in the host's previous game move into this
       // one by themselves, so a room playing again does not scan again. Best
       // effort and not awaited: the Match exists either way, and the QR in the
@@ -109,7 +120,7 @@ export function useMatchSetup(
       // Cleared only now that a Match actually exists.
       clearStoredDraft();
       router.push(matchBoardRoute(created.sessionId));
-      return created;
+      return { ok: true, created };
     } catch (cause) {
       const failure =
         cause instanceof MatchSetupFailure
@@ -123,22 +134,31 @@ export function useMatchSetup(
               false,
             );
       setRolledBack(failure.sessionRolledBack);
-      dispatch({
-        type: "report-issue",
-        message: failure.detail.message,
-        code: failure.detail.code,
-        ...(failure.detail.occurrenceIndex !== undefined
-          ? { occurrenceIndex: failure.detail.occurrenceIndex }
-          : {}),
-      });
-      return undefined;
+      return { ok: false, failure };
     } finally {
       inFlight.current = false;
       setSubmitting(false);
     }
-  }, [dependencies, draft, router]);
+  }, [dependencies, router]);
 
-  return { draft, act, start, submitting, rolledBack, restored };
+  /** Launches the draft on screen; a refusal is shown against it. */
+  const start = useCallback(async () => {
+    const result = await launch(draft);
+    if (!result) return undefined;
+    if (result.ok) return result.created;
+    const { detail } = result.failure;
+    dispatch({
+      type: "report-issue",
+      message: detail.message,
+      code: detail.code,
+      ...(detail.occurrenceIndex !== undefined
+        ? { occurrenceIndex: detail.occurrenceIndex }
+        : {}),
+    });
+    return undefined;
+  }, [draft, launch]);
+
+  return { draft, act, start, launch, submitting, rolledBack, restored };
 }
 
 export type MatchSetupController = ReturnType<typeof useMatchSetup>;

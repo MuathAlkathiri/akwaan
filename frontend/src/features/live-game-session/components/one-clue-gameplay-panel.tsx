@@ -1,7 +1,12 @@
 "use client";
 
+/**
+ * بدليل واحد's design is NOT APPROVED (owner hold, 2026-12-17). Do not change, redesign
+ * or move it to the challenge lobby until the owner decides. See
+ * `PAUSED_CHALLENGE_KEYS` in `frontend/src/features/live-game-session/match/lobby-challenges.ts`.
+ */
+
 import { useEffect, useState } from "react";
-import { Lock } from "lucide-react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { Badge } from "@/components/ui/badge";
 import { ChallengeCountdown } from "../match/components/challenge-countdown";
@@ -18,6 +23,7 @@ import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { WatchOnly } from "./watch-only";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 interface OneClueItem {
   id: string;
@@ -130,6 +136,24 @@ export function OneClueGameplayPanel({
     setAnswer("");
   };
 
+  // This team has answered, right or wrong, and the next clues are not for it.
+  const out = eliminated.includes(actorTeamId);
+  if (
+    phone &&
+    !revealed &&
+    actorTeamId &&
+    (out || state.ownAnswerLocked === true)
+  ) {
+    return (
+      <WatchTheTv
+        testId="one-clue-phone-status"
+        note={
+          out ? "إجابة غير صحيحة — خرجتم من هذا السؤال" : "تم تثبيت إجابتكم"
+        }
+      />
+    );
+  }
+
   return (
     <ChallengeFrame
       scope={runtimeScopeName(runtime)}
@@ -152,7 +176,10 @@ export function OneClueGameplayPanel({
           </div>
         ) : null
       }
-      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"}
+      // The whole region on the shared screen: in `max-w-6xl` five long clues
+      // each wrapped to a second line and pushed the way back to the board
+      // below the television's edge, even at the smallest zoom.
+      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full"}
     >
       <div
         className={
@@ -303,14 +330,6 @@ export function OneClueGameplayPanel({
             }
             data-testid="one-clue-phone-status"
           >
-            {phone && state.ownAnswerLocked === true && (
-              <span
-                aria-hidden
-                className="grid size-14 place-items-center rounded-full border border-brand-gold/40 bg-brand-gold/10"
-              >
-                <Lock className="size-6 text-brand-gold" />
-              </span>
-            )}
             <p
               className={
                 phone
@@ -321,16 +340,9 @@ export function OneClueGameplayPanel({
               {eliminated.includes(actorTeamId)
                 ? "إجابة غير صحيحة — خرجتم من هذا السؤال"
                 : state.ownAnswerLocked
-                  ? phone
-                    ? "تم تثبيت إجابتكم"
-                    : "تم تثبيت إجابتك"
+                  ? "تم تثبيت إجابتك"
                   : `${nameOf(assigned[actorTeamId])} يثبت إجابة الفريق`}
             </p>
-            {phone && state.ownAnswerLocked === true && (
-              <p className="text-small font-bold text-muted-foreground">
-                ننتظر بقية الفرق…
-              </p>
-            )}
           </div>
         )}
 

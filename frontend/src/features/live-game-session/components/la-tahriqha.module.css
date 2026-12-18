@@ -1,0 +1,74 @@
+/* «لا تحرقها»: the reveal turns the slots over one by one. */
+@keyframes flip {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  60% {
+    transform: rotateX(-14deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+.flip {
+  animation: flip 0.42s ease-out both;
+}
+
+/* The covered dish's lid rattles now and then while the teams write. */
+@keyframes lid {
+  0%,
+  78%,
+  100% {
+    transform: rotate(0);
+  }
+  84% {
+    transform: rotate(-3deg);
+  }
+  90% {
+    transform: rotate(3deg);
+  }
+  96% {
+    transform: rotate(-2deg);
+  }
+}
+.lid {
+  animation: lid 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* A refused pick: the gold message shakes its head once. */
+@keyframes no {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(7px);
+  }
+  50% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+.no {
+  animation: no 0.35s ease-out both;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip,
+  .lid,
+  .no {
+    animation: none;
+  }
+}

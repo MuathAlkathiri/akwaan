@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { ClosestGameplayPanel } from "@/features/live-game-session/components/closest-gameplay-panel";
@@ -8,6 +8,9 @@ import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model
 
 /**
  * مين أقرب on a player's phone.
+ *
+ * Redesign batch 2: the phone answers with the pointer «المؤشر» (− and +,
+ * then the gold lock button); there is no free-text box any more.
  *
  * The mechanic did not change: the same command, the same authoritative
  * submission status, the same deadline. What changed is which surface renders
@@ -44,6 +47,7 @@ const runtimeWith = (
         id: "item-1",
         prompt: { ar: "كم طول برج المملكة بالمتر؟" },
         media: { type: "image", url: "https://cdn.test/tower.jpg" },
+        slider: { mode: "numeric-range", min: 0, max: 600, step: 1 },
       }),
       teamIdsJson: JSON.stringify(["team-alpha", "team-beta"]),
       submissionStatusJson: JSON.stringify({
@@ -126,15 +130,14 @@ describe("the phone is a controller", () => {
     const slider = screen.getByTestId("closest-estimate-slider");
     expect(slider).toHaveAttribute("min", "1950");
     // Nothing has been chosen yet, so nothing claims to be this team's estimate.
-    expect(screen.queryByTestId("closest-value-bubble")).toBeNull();
+    expect(screen.getByTestId("closest-value")).toHaveTextContent("؟");
     fireEvent.change(slider, { target: { value: "1950" } });
-    const bubble = screen.getByTestId("closest-value-bubble");
-    // The value sits in its own gold box above the slider, not on the thumb.
-    expect(bubble.tagName).toBe("OUTPUT");
     fireEvent.change(slider, { target: { value: "2000" } });
-    expect(bubble).toHaveTextContent("سنة");
+    // Not authored as a year, so it is grouped like any quantity.
+    expect(screen.getByTestId("closest-value")).toHaveTextContent("2,000");
+    expect(screen.getByTestId("closest-phone-pointer")).toHaveTextContent("سنة");
     expect(gameplayCommand).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "إرسال الإجابة" }));
+    fireEvent.click(screen.getByTestId("closest-submit"));
     expect(gameplayCommand).toHaveBeenCalledTimes(1);
     expect(gameplayCommand).toHaveBeenCalledWith(
       "gameplay-command",
@@ -178,38 +181,55 @@ describe("the phone is a controller", () => {
         }),
       }),
     );
-    expect(screen.getByText("السلاح الأول")).toBeInTheDocument();
-    expect(screen.getByText("السلاح الثاني")).toBeInTheDocument();
-    expect(screen.getByText("20 ضرر")).toBeInTheDocument();
-    expect(screen.getByText("80 ضرر")).toBeInTheDocument();
-  });
-  it("makes the numeric answer the one dominant control", () => {
-    renderPhone();
-    const input = screen.getByTestId("closest-estimate-input");
-    expect(input).toBeInTheDocument();
-    // Exactly one place to type, and one place to send.
-    expect(screen.getAllByRole("textbox")).toHaveLength(1);
-    expect(screen.getAllByRole("button")).toHaveLength(1);
-    expect(input.className).toContain("h-20");
-    expect(input.className).toContain("text-h2");
+    const pointer = screen.getByTestId("closest-phone-pointer");
+    expect(pointer).toHaveTextContent("السلاح الأول: 20 ضرر");
+    expect(pointer).toHaveTextContent("السلاح الثاني: 80 ضرر");
   });
 
-  it("keeps the decimal keyboard and the existing numeric semantics", () => {
+  it("shows the same two references on the room's screen", () => {
+    renderHost(
+      runtimeWith({
+        currentItemJson: JSON.stringify({
+          id: "references",
+          prompt: { ar: "قدّر ضرر السلاح الثالث" },
+          slider: {
+            mode: "numeric-range",
+            min: 20,
+            max: 80,
+            step: 1,
+            unit: "ضرر",
+            leftAnchor: "السلاح الأول",
+            rightAnchor: "السلاح الثاني",
+          },
+        }),
+      }),
+    );
+    const question = screen.getByTestId("closest-tv-question");
+    expect(question).toHaveTextContent("السلاح الأول: 20 ضرر");
+    expect(question).toHaveTextContent("السلاح الثاني: 80 ضرر");
+  });
+  it("makes the pointer the one control: no text box", () => {
     renderPhone();
-    const input = screen.getByTestId("closest-estimate-input");
-    expect(input).toHaveAttribute("inputMode", "decimal");
-    expect(input).toHaveAttribute("dir", "ltr");
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.queryByRole("spinbutton")).toBeNull();
+    expect(screen.getAllByRole("slider")).toHaveLength(1);
+    // − and + beside the pointer, and the one button that locks it in.
+    expect(screen.getByTestId("closest-step-down")).toBeInTheDocument();
+    expect(screen.getByTestId("closest-step-up")).toBeInTheDocument();
+    expect(screen.getByTestId("closest-submit")).toBeInTheDocument();
   });
 
-  it("puts the send button in the shared thumb action area", () => {
+  it("counts a step with − or + as the choice", () => {
     renderPhone();
-    const area = screen.getByTestId("mobile-action-area");
-    expect(within(area).getByTestId("closest-submit")).toBeInTheDocument();
+    expect(screen.getByTestId("closest-submit")).toBeDisabled();
+    fireEvent.click(screen.getByTestId("closest-step-up"));
+    expect(screen.getByTestId("closest-submit")).toBeEnabled();
+    expect(screen.getByTestId("closest-value")).not.toHaveTextContent("؟");
   });
 
   it("submits the exact command the mechanic already used", () => {
     const { gameplayCommand } = renderPhone();
-    fireEvent.change(screen.getByTestId("closest-estimate-input"), {
+    fireEvent.change(screen.getByTestId("closest-estimate-slider"), {
       target: { value: "302" },
     });
     fireEvent.click(screen.getByTestId("closest-submit"));
@@ -223,7 +243,7 @@ describe("the phone is a controller", () => {
 
   it("cannot be made to send twice", () => {
     const { gameplayCommand } = renderPhone();
-    fireEvent.change(screen.getByTestId("closest-estimate-input"), {
+    fireEvent.change(screen.getByTestId("closest-estimate-slider"), {
       target: { value: "302" },
     });
     const send = screen.getByTestId("closest-submit");
@@ -243,32 +263,24 @@ describe("the phone is a controller", () => {
         }),
       }),
     );
-    const status = screen.getByTestId("closest-phone-status");
-    expect(status).toHaveTextContent("تم إرسال إجابتكم");
-    expect(status).toHaveTextContent("بانتظار الفريق الثاني…");
-    // The form is gone: there is nothing left to submit.
-    expect(screen.queryByTestId("closest-estimate-input")).toBeNull();
+    const locked = screen.getByTestId("closest-phone-locked");
+    // What the other team is doing, by name.
+    expect(locked).toHaveTextContent("صقور الرياض");
+    // The pointer is gone: there is nothing left to submit.
+    expect(screen.queryByTestId("closest-estimate-slider")).toBeNull();
+    expect(screen.queryByTestId("closest-submit")).toBeNull();
   });
 
-  it("keeps the authoritative countdown and adds no second one", () => {
+  it("adds no second countdown", () => {
     renderPhone();
-    expect(screen.getAllByTestId("challenge-countdown")).toHaveLength(1);
+    expect(screen.queryAllByRole("timer").length).toBeLessThanOrEqual(1);
+    expect(screen.queryByTestId("challenge-countdown")).toBeNull();
   });
 
-  it("uses the compact challenge frame", () => {
+  it("draws its own phone screen, not the old challenge frame", () => {
     renderPhone();
-    // Compact is a real mode: the phone's own card, not a shrunken screen.
-    expect(screen.getByTestId("challenge-frame")).toHaveAttribute(
-      "data-frame-surface",
-      "phone",
-    );
-    // Progress stays; the challenge name does not, because the shell says it.
-    expect(screen.getByTestId("challenge-frame")).toHaveTextContent(
-      "السؤال 1 من 3",
-    );
-    expect(screen.getByTestId("challenge-frame")).not.toHaveTextContent(
-      "مين أقرب",
-    );
+    expect(screen.queryByTestId("challenge-frame")).toBeNull();
+    expect(screen.getByTestId("closest-phone-pointer")).toBeInTheDocument();
   });
 });
 
@@ -282,7 +294,7 @@ describe("the phone does not restate the shared screen", () => {
   it("carries no per-team submission scoreboard", () => {
     renderPhone();
     expect(screen.queryByTestId("closest-submission-status")).toBeNull();
-    expect(screen.getByTestId("challenge-frame")).not.toHaveTextContent(
+    expect(screen.getByTestId("closest-phone-pointer")).not.toHaveTextContent(
       "صقور الرياض",
     );
   });
@@ -290,10 +302,9 @@ describe("the phone does not restate the shared screen", () => {
   it("keeps the question on the phone, at phone scale", () => {
     renderPhone();
     // Present, but not the shared screen's hero treatment.
-    const heading = screen.getByRole("heading", { level: 2 });
+    const heading = screen.getByRole("heading", { level: 1 });
     expect(heading).toHaveTextContent("كم طول برج المملكة بالمتر؟");
-    expect(heading.className).toContain("text-h3");
-    expect(heading.className).not.toContain("text-display");
+    expect(heading.className).toContain("text-[24px]");
   });
 
   it("reduces the reveal to the one fact, not the host recap", () => {
@@ -309,9 +320,12 @@ describe("the phone does not restate the shared screen", () => {
         }),
       }),
     );
-    expect(screen.getByTestId("closest-phone-reveal")).toHaveTextContent("302");
-    // The full host recap block is not rendered on a phone.
-    expect(screen.queryByTestId("closest-item-reveal")).toBeNull();
+    const after = screen.getByTestId("ryo-phone-after");
+    expect(after).toHaveTextContent("302");
+    // Neither team's own number: the room's reveal is on the TV only.
+    expect(after).not.toHaveTextContent("300");
+    expect(after).not.toHaveTextContent("250");
+    expect(screen.queryByTestId("closest-tv-reveal")).toBeNull();
   });
 });
 
@@ -345,30 +359,30 @@ describe("privacy is unchanged: the phone gains nothing", () => {
         }),
       }),
     );
-    const status = screen.getByTestId("closest-phone-status");
-    expect(status.textContent).not.toMatch(/\d/);
+    const locked = screen.getByTestId("closest-phone-locked");
+    expect(locked.textContent).not.toMatch(/\d/);
   });
 });
 
-describe("the host is untouched", () => {
-  it("keeps the full prompt, the media and the shared context", () => {
+describe("the room's screen", () => {
+  it("keeps the full prompt, the media and both teams", () => {
     renderHost();
-    expect(screen.getByRole("heading", { level: 2 }).className).toContain(
-      "text-display",
+    expect(screen.getByTestId("closest-tv-question")).toHaveTextContent(
+      "كم طول برج المملكة بالمتر؟",
     );
-    expect(document.querySelector("img")).not.toBeNull();
-    expect(screen.getByTestId("closest-submission-status")).toBeInTheDocument();
+    expect(document.querySelector("img")?.getAttribute("src")).toBe(
+      "https://cdn.test/tower.jpg",
+    );
+    expect(screen.getAllByTestId(/^play-field-team-/)).toHaveLength(2);
   });
 
-  it("keeps its own non-compact frame", () => {
+  it("has no pointer of its own", () => {
     renderHost();
-    expect(screen.getByTestId("challenge-frame")).toHaveAttribute(
-      "data-frame-surface",
-      "screen",
-    );
+    expect(screen.queryByTestId("closest-estimate-slider")).toBeNull();
+    expect(screen.queryByTestId("closest-submit")).toBeNull();
   });
 
-  it("keeps the full recap", () => {
+  it("keeps the full reveal", () => {
     renderHost(
       runtimeWith({
         phase: "revealed",
@@ -381,11 +395,11 @@ describe("the host is untouched", () => {
         }),
       }),
     );
-    const recap = screen.getByTestId("closest-item-reveal");
-    expect(recap).toHaveTextContent("302");
-    expect(recap).toHaveTextContent("300");
-    expect(recap).toHaveTextContent("250");
-    expect(screen.queryByTestId("closest-phone-reveal")).toBeNull();
+    const reveal = screen.getByTestId("closest-tv-reveal");
+    expect(screen.getByTestId("closest-answer")).toHaveTextContent("302");
+    expect(reveal).toHaveTextContent("300");
+    expect(reveal).toHaveTextContent("250");
+    expect(screen.queryByTestId("ryo-phone-after")).toBeNull();
   });
 
   it("renders no phone action area", () => {

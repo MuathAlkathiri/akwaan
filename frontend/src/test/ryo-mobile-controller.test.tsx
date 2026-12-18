@@ -121,16 +121,18 @@ function renderPhone(runtime = runtimeWith(), gameplayCommand = vi.fn()) {
 }
 
 describe("اقرأ خصمك phone controller", () => {
-  it("uses the compact controller without shared-screen lock spectacle", () => {
+  it("draws the phone's own choose screen, without the room's stage", () => {
     renderPhone();
     expect(screen.getByTestId("ryo-phone-controller")).toBeInTheDocument();
-    expect(screen.getByTestId("challenge-frame")).toHaveAttribute(
-      "data-frame-surface",
-      "phone",
-    );
+    expect(screen.getByTestId("ryo-phone-choose")).toBeInTheDocument();
     expect(screen.getByText(ITEM.prompt.ar)).toBeInTheDocument();
-    expect(screen.queryByTestId("ryo-lock-indicators")).toBeNull();
-    expect(screen.queryByText("اقرأ خصمك")).toBeNull();
+    expect(screen.queryByTestId("teams-stage")).toBeNull();
+    expect(screen.queryByTestId("drawn-phone")).toBeNull();
+    // The phone's ring, not the shared countdown face.
+    expect(screen.getByTestId("ring-timer")).toHaveAttribute(
+      "aria-label",
+      "باقي 25 ثانية",
+    );
   });
 
   it("submits the projected option id exactly once and exposes a pending state", () => {
@@ -199,12 +201,15 @@ describe("اقرأ خصمك phone controller", () => {
     expect(screen.getByText("جارٍ تثبيت اختيارك…")).toBeInTheDocument();
   });
 
-  it("shows teammates the holder's controls locked, and spectators none", () => {
+  it("shows teammates the options without buttons and whose turn it is, and spectators none", () => {
     const { rerender } = renderPhone(runtimeWith({ assigned: false }));
-    const watch = screen.getByTestId("ryo-phone-watching");
-    expect(watch).toHaveAttribute("data-watch-only", "true");
-    expect(watch).toHaveTextContent("لاعب ألفا");
-    expect(screen.getByTestId("ryo-phone-answer-controls")).toBeInTheDocument();
+    expect(screen.getByTestId("ryo-phone-turn-line")).toHaveTextContent(
+      "الدور على لاعب ألفا",
+    );
+    const preview = screen.getByTestId("ryo-phone-answer-preview");
+    expect(preview).toHaveTextContent("ثمانية");
+    expect(within(preview).queryAllByRole("button")).toHaveLength(0);
+    expect(screen.queryByTestId("ryo-phone-answer-controls")).toBeNull();
     rerender(
       <LiveSessionContext.Provider value={context()}>
         <MobileGameplayShell participantId="p-answerer">
@@ -265,24 +270,15 @@ describe("اقرأ خصمك phone controller", () => {
         </MobileGameplayShell>
       </LiveSessionContext.Provider>,
     );
-    // The phone draws the same three beats as the stage; the shared card no
-    // longer covers اقرأ خصمك. This item resolved long ago, so every beat is in.
+    // The shared card does not cover اقرأ خصمك: its phone has its own
+    // after-question screen, from this phone's own team's side.
     expect(screen.queryByTestId("question-reveal")).toBeNull();
-    const reveal = screen.getByTestId("ryo-staged-reveal");
-    expect(reveal).toHaveAttribute("data-beat", "point");
-    const answer = screen.getByTestId("ryo-reveal-answer");
-    expect(answer).toHaveAttribute("data-verdict", "wrong");
-    expect(answer).toHaveTextContent("ثمانية");
-    expect(answer).toHaveTextContent("تسعة");
-    expect(screen.getByTestId("ryo-reveal-read")).toHaveTextContent(
-      "متأكد منهم",
-    );
-    expect(screen.getByTestId("ryo-reveal-read-verdict")).toHaveTextContent(
-      "قراءة خاطئة",
-    );
-    expect(screen.getByTestId("ryo-reveal-point")).toHaveTextContent("+1");
-    // A player is never offered «التالي»: that is the host's.
-    expect(screen.queryByTestId("ryo-reveal-next")).toBeNull();
+    const after = screen.getByTestId("ryo-phone-after");
+    expect(after).toHaveAttribute("data-delta", "0");
+    expect(after).toHaveTextContent("جاوبتوا غلط");
+    expect(after).toHaveTextContent("الجواب الصح: ثمانية");
+    // Moving the room on is the server's to grant; this phone has no grant.
+    expect(screen.queryByTestId("ryo-phone-next")).toBeNull();
     expect(screen.queryByTestId("ryo-phone-decision-controls")).toBeNull();
   });
 
@@ -327,7 +323,7 @@ describe("اقرأ خصمك phone controller", () => {
       </LiveSessionContext.Provider>,
     );
     expect(screen.queryByTestId("ryo-phone-answer-controls")).toBeNull();
-    expect(screen.getByTestId("ryo-phone-waiting")).toBeInTheDocument();
+    expect(screen.getByTestId("ryo-phone-locked")).toBeInTheDocument();
 
     rerender(
       <LiveSessionContext.Provider value={context()}>
@@ -356,27 +352,118 @@ describe("اقرأ خصمك phone controller", () => {
 });
 
 describe("اقرأ خصمك on the phone, with its Scope", () => {
-  it("stamps the question's Scope on the card", () => {
+  it("leaves the Scope to the room's screen", () => {
     renderPhone({
       ...runtimeWith(),
       scope: { name: "دوري أبطال أوروبا" },
     } as GameplayRuntimeSnapshot);
-
-    expect(
-      within(screen.getByTestId("challenge-frame")).getByTestId("scope-tab"),
-    ).toHaveTextContent("دوري أبطال أوروبا");
-  });
-
-  it("draws no tab on the closing card, nor for an older session", () => {
-    renderPhone({
-      ...runtimeWith({ item: null, phase: "completed", itemIndex: 2 }),
-      scope: { name: "دوري أبطال أوروبا" },
-    } as GameplayRuntimeSnapshot);
     expect(screen.queryByTestId("scope-tab")).toBeNull();
   });
+});
 
-  it("draws no tab when the runtime names no Scope", () => {
-    renderPhone();
-    expect(screen.queryByTestId("scope-tab")).toBeNull();
+describe("اقرأ خصمك phone: count, lock and the way on", () => {
+  const resolvedOutcome = {
+    correct: true,
+    decision: "trust",
+    decisionSubmitted: true,
+    answerSubmitted: true,
+    selectedAnswer: "ثمانية",
+    correctAnswer: "ثمانية",
+    itemIndex: 0,
+    answeringTeamId: "team-a",
+    opposingTeamId: "team-b",
+    pointsByTeamJson: JSON.stringify({ "team-a": 1, "team-b": -1 }),
+  };
+  const held = (actions: string[], navigator?: Record<string, unknown>) =>
+    ({
+      ...runtimeWith({ outcome: resolvedOutcome, phase: "between_items" }),
+      availableActions: actions,
+      ...(navigator ? { ryoNavigator: navigator } : {}),
+    }) as unknown as GameplayRuntimeSnapshot;
+
+  it("hides every control during the count, even with submission allowed", () => {
+    const counting = runtimeWith();
+    counting.activeRound!.interaction!.prompt!.visibleFrom =
+      "2026-09-05T12:00:01.000Z";
+    vi.useFakeTimers({ now: Date.parse("2026-09-05T12:00:00.000Z") });
+    try {
+      renderPhone(counting);
+      expect(screen.getByTestId("ryo-phone-count")).toBeInTheDocument();
+      // 1.65 s into the count: the third face, «1».
+      expect(screen.getByTestId("challenge-count")).toHaveAttribute(
+        "data-step",
+        "2",
+      );
+      expect(screen.queryByTestId("ryo-phone-answer-controls")).toBeNull();
+      expect(screen.queryByText("ثمانية")).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("shows its own pick once locked, and who is still choosing", () => {
+    const command = vi.fn();
+    const { rerender } = renderPhone(runtimeWith(), command);
+    fireEvent.click(screen.getByRole("button", { name: "ثمانية" }));
+    rerender(
+      <LiveSessionContext.Provider value={context(command)}>
+        <MobileGameplayShell participantId="p-answerer">
+          <RyoGameplayPanel
+            runtime={runtimeWith({ submissions: [{ kind: "answer" }] })}
+          />
+        </MobileGameplayShell>
+      </LiveSessionContext.Provider>,
+    );
+    expect(screen.getByTestId("ryo-phone-locked-pick")).toHaveTextContent(
+      "ثمانية",
+    );
+    expect(screen.getByTestId("ryo-phone-locked")).toHaveTextContent(
+      "بيتا للحين يقرونكم",
+    );
+  });
+
+  it("gives only the navigator the button, and tells everyone else who moves the room on", () => {
+    const command = vi.fn();
+    const { rerender } = renderPhone(
+      held(["mode:advance-ryo-item"], {
+        teamId: "team-a",
+        participantId: "p-answerer",
+        isCaptain: true,
+      }),
+      command,
+    );
+    const next = screen.getByTestId("ryo-phone-next");
+    expect(next).toHaveTextContent("السؤال اللي بعده");
+    fireEvent.click(next);
+    expect(command).toHaveBeenCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "advance-ryo-item",
+      payload: {},
+    });
+    expect(screen.getByTestId("ryo-phone-after")).toHaveTextContent(
+      "جاوبتوا صح: ثمانية",
+    );
+    rerender(
+      <LiveSessionContext.Provider value={context()}>
+        <MobileGameplayShell participantId="p-decider">
+          <RyoGameplayPanel
+            runtime={held([], {
+              teamId: "team-a",
+              participantId: "p-answerer",
+              isCaptain: true,
+            })}
+          />
+        </MobileGameplayShell>
+      </LiveSessionContext.Provider>,
+    );
+    expect(screen.queryByTestId("ryo-phone-next")).toBeNull();
+    expect(screen.getByTestId("ryo-phone-navigator")).toHaveTextContent(
+      "كابتن ألفا ينقلنا للسؤال اللي بعده",
+    );
+    // The reading team doubted a team that knew it: −1.
+    const after = screen.getByTestId("ryo-phone-after");
+    expect(after).toHaveAttribute("data-delta", "-1");
+    expect(after).toHaveTextContent("طلعوا يعرفونها!");
+    expect(after).toHaveTextContent("شكّيتوا في ألفا وجاوبوا صح: ثمانية");
   });
 });

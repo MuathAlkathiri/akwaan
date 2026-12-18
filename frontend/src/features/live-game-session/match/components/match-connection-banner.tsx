@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { PhoneOffline } from "./lobby-phone";
 import {
+  matchErrorIsHandledInPlace,
   matchErrorIsRecoverable,
   matchErrorMessage,
 } from "../errors/match-errors";
@@ -51,6 +53,9 @@ export function MatchConnectionBanner({ phone = false }: { phone?: boolean }) {
   const lost = useLostConnection(connection);
   // A strip pinned over the top, not a row in the page: the last screen stays
   // exactly where it was, and what is safe is said before anything else.
+  // A phone gives the whole screen to it (JoinOffline): the player cannot do
+  // anything until it is back, and it goes back to its place by itself.
+  if (lost && phone) return <PhoneOffline />;
   if (lost)
     return (
       <aside
@@ -77,6 +82,8 @@ export function MatchConnectionBanner({ phone = false }: { phone?: boolean }) {
   // A race the client already recovered from is not something the room needs
   // to read about; see `matchErrorIsRecoverable`.
   if (matchErrorIsRecoverable(error.code)) return null;
+  // A refusal the challenge screen already shows in place.
+  if (matchErrorIsHandledInPlace(error.code)) return null;
   const message =
     matchErrorMessage(error.code) ??
     "ما قدرنا ننفّذ آخر حركة. المباراة محفوظة.";

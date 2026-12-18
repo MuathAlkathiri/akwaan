@@ -1,12 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import {
-  act,
-  fireEvent,
-  render,
-  screen,
-  within,
-} from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 beforeAll(() => {
@@ -17,17 +11,29 @@ beforeAll(() => {
   window.HTMLMediaElement.prototype.pause = vi.fn();
 });
 
+/** The server's clock when the snapshot was sent, and when it arrived. */
+const SERVER_NOW = "2026-01-01T00:00:10.000Z";
+const SERVER_NOW_MS = Date.parse(SERVER_NOW);
+
 const mocks = vi.hoisted(() => ({
   gameplay: undefined as unknown,
   gameplayCommand: vi.fn(),
   connection: "connected" as string,
+  /** The device clock. The snapshot arrived at `SERVER_NOW` on it. */
   nowMs: Date.parse("2026-01-01T00:00:10.000Z"),
   reducedMotion: false,
 }));
 
+// The clock is frozen the way the host-screen bench freezes it: the snapshot's
+// server timestamp and its arrival agree, so the server's "now" is `nowMs`.
 vi.mock(
   "@/features/live-game-session/hooks/live-session-clock-context",
-  () => ({ useLiveSessionClock: () => mocks.nowMs }),
+  async (importOriginal) => ({
+    ...(await importOriginal<
+      typeof import("@/features/live-game-session/hooks/live-session-clock-context")
+    >()),
+    useLiveSessionClock: () => mocks.nowMs,
+  }),
 );
 
 vi.mock("@/features/live-game-session/hooks/live-session-context", () => ({
@@ -42,19 +48,20 @@ vi.mock("@/features/live-game-session/hooks/live-session-context", () => ({
       ],
       participants: [],
     },
-    snapshotReceivedAtMs: mocks.nowMs,
+    snapshotReceivedAtMs: Date.parse("2026-01-01T00:00:10.000Z"),
     gameplayCommand: mocks.gameplayCommand,
     connection: mocks.connection,
   }),
 }));
 
-import { RESOLUTION_REVEAL_MS } from "@/features/live-game-session/match/resolution-pacing";
 import { MarhalaScreen } from "@/features/live-game-session/components/marhala-screen";
 import { MarhalaPhonePanel } from "@/features/live-game-session/components/marhala-phone-panel";
 import { MatchGameplayRenderer } from "@/features/live-game-session/match/match-stage-router";
 import {
+  MARHALA_DICE_MS,
+  MARHALA_LADDER_MS,
   MARHALA_MODE_KEY,
-  marhalaBandValues,
+  MARHALA_STEP_MS,
 } from "@/features/live-game-session/match/marhala.presentation";
 
 /**
@@ -67,6 +74,8 @@ import {
  */
 
 const DEADLINE = "2026-01-01T00:00:40.000Z";
+const ago = (ms: number) => new Date(SERVER_NOW_MS - ms).toISOString();
+const ahead = (ms: number) => new Date(SERVER_NOW_MS + ms).toISOString();
 
 /** The shared projection: what `publicState` publishes with no actor. */
 const sharedState = (overrides: Record<string, unknown> = {}) => ({
@@ -97,6 +106,32 @@ const questionState = (overrides: Record<string, unknown> = {}) =>
     ...overrides,
   });
 
+const OPTIONS = [
+  { id: "opt-a", label: { ar: "Uroboros" } },
+  { id: "opt-b", label: { ar: "Las Plagas" } },
+  { id: "opt-c", label: { ar: "T-Virus" } },
+  { id: "opt-d", label: { ar: "G-Virus" } },
+];
+
+/** A right answer waiting for «ارموا النرد». */
+const rollingState = (overrides: Record<string, unknown> = {}) =>
+  sharedState({
+    phase: "rolling",
+    selectedDifficulty: "medium",
+    possibleLandingsJson: JSON.stringify([7, 8, 9]),
+    deadlineAt: ahead(4_000),
+    pendingTurnJson: JSON.stringify({
+      turnNumber: 3,
+      teamId: "team-alpha",
+      difficulty: "medium",
+      correct: true,
+      resolvedBy: "answer",
+      correctAnswer: "Las Plagas",
+      resolvedAt: ago(1_000),
+    }),
+    ...overrides,
+  });
+
 const runtime = (modeState: Record<string, unknown>, actions: string[] = []) =>
   ({
     runtimeId: "runtime-1",
@@ -109,10 +144,10 @@ const runtime = (modeState: Record<string, unknown>, actions: string[] = []) =>
     modeState,
   }) as never;
 
-/** Which tile a team's token is currently drawn on, straight from the DOM. */
+/** Which station a team's token is currently drawn on, straight from the DOM. */
 const tokenTile = (teamId: string): number | undefined => {
   const token = screen.queryByTestId(`marhala-token-${teamId}`);
-  const position = token?.getAttribute("data-token-position");
+  const position = token?.getAttribute("data-position");
   return position ? Number(position) : undefined;
 };
 
@@ -120,21 +155,21 @@ beforeEach(() => {
   mocks.gameplay = undefined;
   mocks.gameplayCommand.mockReset();
   mocks.connection = "connected";
-  mocks.nowMs = Date.parse("2026-01-01T00:00:10.000Z");
+  mocks.nowMs = SERVER_NOW_MS;
+  mocks.reducedMotion = false;
   window.matchMedia = ((query: string) => ({
-    matches: mocks.reducedMotion && query.includes("reduced-motion"),
+    matches: mocks.reducedMotion && query.includes("reduce"),
     media: query,
     addEventListener: () => undefined,
     removeEventListener: () => undefined,
   })) as never;
-  mocks.reducedMotion = false;
 });
 
 describe("routing a live المرحلة runtime", () => {
   it("gives the shared screen the board rather than the unsupported notice", () => {
     mocks.gameplay = runtime(sharedState());
     render(<MatchGameplayRenderer actor="shared-screen" />);
-    expect(screen.getByTestId("marhala-screen")).toBeInTheDocument();
+    expect(screen.getByTestId("marhala-tv-level")).toBeInTheDocument();
     expect(screen.getByTestId("marhala-board")).toBeInTheDocument();
     expect(screen.queryByTestId("runtime-renderer-missing")).toBeNull();
   });
@@ -145,7 +180,7 @@ describe("routing a live المرحلة runtime", () => {
       ["mode:choose-marhala-difficulty"],
     );
     render(<MatchGameplayRenderer actor="participant" />);
-    expect(screen.getByTestId("marhala-phone")).toBeInTheDocument();
+    expect(screen.getByTestId("marhala-phone-level")).toBeInTheDocument();
     expect(screen.queryByTestId("marhala-board")).toBeNull();
   });
 
@@ -154,7 +189,7 @@ describe("routing a live المرحلة runtime", () => {
     // says so rather than being mapped onto Marhala.
     mocks.gameplay = runtime(sharedState());
     const { rerender } = render(<MatchGameplayRenderer actor="controller" />);
-    expect(screen.getByTestId("marhala-screen")).toBeInTheDocument();
+    expect(screen.getByTestId("marhala-tv-level")).toBeInTheDocument();
 
     mocks.gameplay = {
       ...(runtime(sharedState()) as unknown as Record<string, unknown>),
@@ -162,7 +197,7 @@ describe("routing a live المرحلة runtime", () => {
     };
     rerender(<MatchGameplayRenderer actor="controller" />);
     expect(screen.getByTestId("runtime-renderer-missing")).toBeInTheDocument();
-    expect(screen.queryByTestId("marhala-screen")).toBeNull();
+    expect(screen.queryByTestId("marhala-tv-level")).toBeNull();
   });
 });
 
@@ -170,53 +205,27 @@ describe("the shared screen during the decision", () => {
   const renderScreen = (state = sharedState()) =>
     render(<MarhalaScreen runtime={runtime(state)} />);
 
-  it("shows the board, both positions and whose turn it is", () => {
+  it("shows the board, both positions and the question to the room", () => {
     renderScreen();
-    expect(screen.getByTestId("marhala-board")).toBeInTheDocument();
-    expect(screen.getByTestId("marhala-token-team-alpha")).toHaveAttribute(
-      "data-token-position",
-      "5",
-    );
-    expect(screen.getByTestId("marhala-token-team-beta")).toHaveAttribute(
-      "data-token-position",
-      "1",
-    );
-    expect(screen.getByTestId("marhala-standing-team-alpha")).toHaveAttribute(
-      "data-standing-active",
-      "true",
-    );
-    expect(screen.getByTestId("marhala-turn-chip")).toHaveTextContent("دور");
+    const level = screen.getByTestId("marhala-tv-level");
+    expect(level).toHaveTextContent("وش تختارون؟");
+    expect(within(level).getByTestId("marhala-board")).toBeInTheDocument();
+    expect(tokenTile("team-alpha")).toBe(5);
+    expect(tokenTile("team-beta")).toBe(1);
+    expect(level).toHaveTextContent("ألفا");
+    expect(level).toHaveTextContent("بيتا");
   });
 
-  it("tells the three bands apart by risk, never by where they could land", () => {
+  it("names the three levels by the die each one rolls", () => {
     renderScreen();
-    // The Product decision: the room weighs risk against reward, and finds out
-    // where it actually landed only after the question is answered.
-    expect(
-      document.querySelector("[data-testid^='marhala-landing-']"),
-    ).toBeNull();
-    expect(screen.getByTestId("marhala-band-easy-risk")).toHaveAttribute(
-      "data-band-risk",
-      "steady",
-    );
-    expect(screen.getByTestId("marhala-band-medium-risk")).toHaveAttribute(
-      "data-band-risk",
-      "balanced",
-    );
-    expect(screen.getByTestId("marhala-band-hard-risk")).toHaveAttribute(
-      "data-band-risk",
-      "bold",
-    );
-    // All three are still offered, and still named by the movement they buy.
-    for (const band of ["easy", "medium", "hard"]) {
-      expect(screen.getByTestId(`marhala-band-${band}`)).toBeInTheDocument();
-    }
-    expect(screen.getByTestId("marhala-band-hard")).toHaveTextContent("4 – 6");
+    const chips = screen.getByTestId("marhala-level-chips");
+    expect(chips).toHaveTextContent("سهل");
+    expect(chips).toHaveTextContent("النرد 1 أو 2");
+    expect(chips).toHaveTextContent("النرد 2 إلى 4");
+    expect(chips).toHaveTextContent("النرد 4 إلى 6");
   });
 
-  it("ranks risk from the server's ranges, not from the band's name", () => {
-    // A rebalance that makes سهل the furthest-reaching band must re-rank the
-    // room's reading of the choice rather than leave a stale caption behind.
+  it("reads the dice from the server's ranges, not from the band's name", () => {
     renderScreen(
       sharedState({
         movementRangesJson: JSON.stringify({
@@ -226,88 +235,78 @@ describe("the shared screen during the decision", () => {
         }),
       }),
     );
-    expect(screen.getByTestId("marhala-band-easy-risk")).toHaveAttribute(
-      "data-band-risk",
-      "bold",
-    );
-    expect(screen.getByTestId("marhala-band-hard-risk")).toHaveAttribute(
-      "data-band-risk",
-      "steady",
+    expect(screen.getByTestId("marhala-level-chips")).toHaveTextContent(
+      "النرد 5 إلى 9",
     );
   });
 
-  it("shows a band the server has run out of as spent, not as an option", () => {
+  it("strikes out a level the server has run out of, without hiding it", () => {
     renderScreen(
       sharedState({
         availableDifficultiesJson: JSON.stringify(["easy", "medium"]),
       }),
     );
-    expect(screen.getByTestId("marhala-band-hard")).toHaveAttribute(
-      "data-band-available",
-      "false",
-    );
-    expect(screen.getByTestId("marhala-band-hard-spent")).toHaveTextContent(
-      "لا أسئلة جديدة",
-    );
-    // And it is not dressed up as selectable by showing its destinations.
-    expect(
-      within(screen.getByTestId("marhala-band-hard")).queryByTestId(
-        "marhala-landing-9",
-      ),
-    ).toBeNull();
+    const chips = [
+      ...screen.getByTestId("marhala-level-chips").children,
+    ] as HTMLElement[];
+    expect(chips).toHaveLength(3);
+    const hard = chips.find((chip) => chip.textContent?.includes("صعب"))!;
+    const easy = chips.find((chip) => chip.textContent?.includes("سهل"))!;
+    expect(hard.className).toContain("line-through");
+    expect(easy.className).not.toContain("line-through");
   });
 
-  it("does not invent availability the server withheld", () => {
-    renderScreen(
-      sharedState({ availableDifficultiesJson: JSON.stringify([]) }),
-    );
-    for (const band of ["easy", "medium", "hard"]) {
-      expect(screen.getByTestId(`marhala-band-${band}`)).toHaveAttribute(
-        "data-band-available",
-        "false",
-      );
-    }
-  });
-
-  it("shows no question before a band is committed", () => {
+  it("shows no question and rings no stations before a band is committed", () => {
     renderScreen();
-    expect(screen.queryByTestId("marhala-question")).toBeNull();
-    expect(screen.getByTestId("marhala-decision")).toBeInTheDocument();
+    expect(screen.queryByTestId("marhala-tv-question")).toBeNull();
+    expect(
+      document.querySelector("[data-testid^='marhala-candidate-']"),
+    ).toBeNull();
   });
 });
 
 describe("the shared screen with a question open", () => {
-  it("keeps the board and adds the prompt beside it", () => {
+  it("keeps the board and puts the prompt on top", () => {
     render(<MarhalaScreen runtime={runtime(questionState())} />);
-    expect(screen.getByTestId("marhala-board")).toBeInTheDocument();
-    expect(screen.getByTestId("marhala-question")).toHaveTextContent(
-      "ما اسم هذه اللعبة؟",
-    );
+    const question = screen.getByTestId("marhala-tv-question");
+    expect(question).toHaveTextContent("ما اسم هذه اللعبة؟");
+    expect(within(question).getByTestId("marhala-board")).toBeInTheDocument();
     // The decision is over; its comparison is gone rather than lingering.
-    expect(screen.queryByTestId("marhala-decision")).toBeNull();
+    expect(screen.queryByTestId("marhala-level-chips")).toBeNull();
   });
 
-  it("names the chosen band and its movement range", () => {
+  it("rings the stations the chosen band could reach", () => {
     render(<MarhalaScreen runtime={runtime(questionState())} />);
-    const chip = screen.getByTestId("marhala-selected-band");
-    expect(chip).toHaveTextContent("متوسط");
-    expect(chip).toHaveTextContent("2 – 4");
+    for (const position of [7, 8, 9]) {
+      expect(
+        screen.getByTestId(`marhala-candidate-${position}`),
+      ).toBeInTheDocument();
+    }
+    expect(screen.queryByTestId("marhala-candidate-10")).toBeNull();
   });
 
-  it("never paints the tiles that band could still reach", () => {
-    render(<MarhalaScreen runtime={runtime(questionState())} />);
-    // The server still sends `possibleLandingsJson`; the screen simply stops
-    // spending it, so the room keeps the uncertainty until the answer lands.
-    expect(document.querySelector("[data-tile-highlighted]")).toBeNull();
-    expect(screen.getByTestId("marhala-screen")).not.toHaveTextContent(
-      "الإجابة الصحيحة تنقلهم",
+  it("shows the four choices across the top, none of them marked", () => {
+    render(
+      <MarhalaScreen
+        runtime={runtime(
+          questionState({ questionOptionsJson: JSON.stringify(OPTIONS) }),
+        )}
+      />,
     );
+    const row = screen.getByTestId("marhala-options");
+    expect(row).toHaveTextContent("Las Plagas");
+    for (const option of OPTIONS) {
+      expect(screen.getByTestId(`marhala-option-${option.id}`)).toHaveAttribute(
+        "data-state",
+        "plain",
+      );
+    }
   });
 
   it("counts down from the server's own deadline", () => {
     render(<MarhalaScreen runtime={runtime(questionState())} />);
     // 30 seconds between the snapshot's server timestamp and the deadline.
-    expect(screen.getByTestId("challenge-countdown")).toHaveTextContent("30");
+    expect(screen.getByTestId("marhala-timer")).toHaveTextContent("30");
   });
 
   it("shows a light preparing state if a reconnect lands on a pending draw", () => {
@@ -321,432 +320,399 @@ describe("the shared screen with a question open", () => {
         )}
       />,
     );
-    expect(screen.getByTestId("marhala-pending")).toHaveTextContent(
-      "نجهّز السؤال…",
-    );
-    // The board and the committed choice stay; no question is fabricated.
-    expect(screen.getByTestId("marhala-board")).toBeInTheDocument();
-    expect(screen.getByTestId("marhala-pending")).toHaveTextContent("صعب");
-    expect(screen.queryByTestId("marhala-question")).toBeNull();
+    const pending = screen.getByTestId("marhala-tv-pending");
+    expect(pending).toHaveTextContent("نجهّز السؤال…");
+    expect(pending).toHaveTextContent("ألفا على 5");
+    // The board stays; no question is fabricated.
+    expect(within(pending).getByTestId("marhala-board")).toBeInTheDocument();
+    expect(screen.queryByTestId("marhala-tv-question")).toBeNull();
+  });
+
+  it("waits for the throw after a right answer, with the answer and no roll", () => {
+    render(<MarhalaScreen runtime={runtime(rollingState())} />);
+    const roll = screen.getByTestId("marhala-tv-roll");
+    expect(roll).toHaveTextContent("صح عليهم!");
+    expect(roll).toHaveTextContent("Las Plagas");
+    expect(roll).toHaveTextContent("يرمون النرد");
+    // The token has not moved: the roll is the server's, and it has none yet.
+    expect(tokenTile("team-alpha")).toBe(5);
   });
 });
 
-/**
- * Step past the answer beat every resolved turn now leads with.
- *
- * المرحلة reveals what the answer was before it moves anything, so the movement
- * assertions below start one beat later than they used to. The beat itself is
- * asserted in `marhala-answer-reveal.test.tsx`.
- */
-const pastAnswerReveal = () =>
-  act(() => void vi.advanceTimersByTime(RESOLUTION_REVEAL_MS));
+describe("the count before the first choice", () => {
+  const counting = () =>
+    sharedState({
+      turnNumber: 1,
+      positionsJson: JSON.stringify({ "team-alpha": 1, "team-beta": 1 }),
+      visibleFrom: ahead(1_700),
+    });
 
-describe("a resolved turn on the shared screen", () => {
-  const turn = (overrides: Record<string, unknown> = {}) => ({
-    turnNumber: 3,
-    teamId: "team-alpha",
-    difficulty: "medium",
-    correct: true,
-    resolvedBy: "answer",
-    movement: 3,
-    baseLanding: 8,
-    tile: "normal",
-    finalLanding: 8,
+  it("counts the room in on the server's clock", () => {
+    render(<MarhalaScreen runtime={runtime(counting())} />);
+    expect(screen.getByTestId("marhala-tv-count")).toBeInTheDocument();
+    expect(screen.queryByTestId("marhala-tv-level")).toBeNull();
+  });
+
+  it("counts on the phones too", () => {
+    render(
+      <MarhalaPhonePanel
+        runtime={runtime(
+          { ...counting(), actorTeamId: "team-alpha", isActiveTeam: true },
+          ["mode:choose-marhala-difficulty"],
+        )}
+      />,
+    );
+    expect(screen.getByTestId("marhala-phone-count")).toBeInTheDocument();
+    expect(screen.queryByTestId("marhala-difficulty-easy")).toBeNull();
+  });
+
+  it("goes straight to the choice once the count is over", () => {
+    render(
+      <MarhalaScreen
+        runtime={runtime({ ...counting(), visibleFrom: ago(1) })}
+      />,
+    );
+    expect(screen.queryByTestId("marhala-tv-count")).toBeNull();
+    expect(screen.getByTestId("marhala-tv-level")).toBeInTheDocument();
+  });
+
+  it("never counts again once a turn has been played", () => {
+    render(
+      <MarhalaScreen
+        runtime={runtime({
+          ...counting(),
+          lastTurnJson: JSON.stringify({
+            turnNumber: 1,
+            teamId: "team-beta",
+            difficulty: "easy",
+            correct: false,
+            resolvedBy: "answer",
+          }),
+        })}
+      />,
+    );
+    expect(screen.queryByTestId("marhala-tv-count")).toBeNull();
+  });
+});
+
+/** A turn by ألفا that resolved `elapsedMs` before the server's now. */
+const turn = (overrides: Record<string, unknown> = {}) => ({
+  turnNumber: 3,
+  teamId: "team-alpha",
+  difficulty: "medium",
+  correct: true,
+  resolvedBy: "answer",
+  movement: 3,
+  fromPosition: 5,
+  baseLanding: 8,
+  tile: "normal",
+  finalLanding: 8,
+  resolvedAt: SERVER_NOW,
+  ...overrides,
+});
+
+const MISS = {
+  correct: false,
+  movement: undefined,
+  fromPosition: undefined,
+  baseLanding: undefined,
+  tile: undefined,
+  finalLanding: undefined,
+};
+
+/**
+ * The state right after a turn resolved: the next team is up, the positions are
+ * already the server's final ones, and the record of the turn rides along.
+ */
+const resolvedState = (
+  record: Record<string, unknown>,
+  positions: Record<string, number>,
+  overrides: Record<string, unknown> = {},
+) =>
+  sharedState({
+    activeTeamId: "team-beta",
+    turnNumber: 4,
+    positionsJson: JSON.stringify(positions),
+    lastTurnJson: JSON.stringify(turn(record)),
     ...overrides,
   });
 
-  it("shows no movement for a wrong answer", () => {
-    render(
-      <MarhalaScreen
-        runtime={runtime(
-          sharedState({
-            lastTurnJson: JSON.stringify(
-              turn({
-                correct: false,
-                movement: undefined,
-                baseLanding: undefined,
-                tile: undefined,
-                finalLanding: undefined,
-              }),
-            ),
+/** Render the shared screen with the server's clock `elapsedMs` past resolution. */
+const screenAt = (state: Record<string, unknown>, elapsedMs: number) => {
+  mocks.nowMs = SERVER_NOW_MS + elapsedMs;
+  return render(<MarhalaScreen runtime={runtime(state)} />);
+};
+
+describe("a missed turn on the shared screen", () => {
+  it("reveals the miss and moves nobody", () => {
+    screenAt(resolvedState(MISS, { "team-alpha": 5, "team-beta": 1 }), 1_000);
+    const wrong = screen.getByTestId("marhala-tv-wrong");
+    expect(wrong).toHaveTextContent("غلطوا، ما يتحركون");
+    expect(tokenTile("team-alpha")).toBe(5);
+    expect(screen.queryByTestId("marhala-tv-move")).toBeNull();
+  });
+
+  it("says the clock ran out when nothing was sent", () => {
+    screenAt(
+      resolvedState(
+        { ...MISS, resolvedBy: "timeout" },
+        { "team-alpha": 5, "team-beta": 1 },
+      ),
+      1_000,
+    );
+    expect(screen.getByTestId("marhala-tv-wrong")).toHaveTextContent(
+      "خلص وقتهم، ما يتحركون",
+    );
+  });
+
+  it("marks the right choice and the one they chose on the question it answered", () => {
+    screenAt(
+      resolvedState(
+        {
+          ...MISS,
+          submittedOptionId: "opt-c",
+          correctOptionId: "opt-b",
+          correctAnswer: "Las Plagas",
+        },
+        { "team-alpha": 5, "team-beta": 1 },
+        {
+          revealQuestionJson: JSON.stringify({
+            prompt: { ar: "وش اسم الطفيليات؟" },
+            options: OPTIONS,
           }),
-        )}
-      />,
+        },
+      ),
+      1_000,
     );
-    const line = screen.getByTestId("marhala-last-turn");
-    expect(line).toHaveAttribute("data-turn-outcome", "wrong");
-    expect(line).toHaveTextContent("بقوا مكانهم");
-    expect(screen.queryByTestId("marhala-movement-reveal")).toBeNull();
-    // The token is exactly where the projection says, with no punishment move.
-    expect(screen.getByTestId("marhala-token-team-alpha")).toHaveAttribute(
-      "data-token-position",
-      "5",
+    const wrong = screen.getByTestId("marhala-tv-wrong");
+    expect(wrong).toHaveTextContent("وش اسم الطفيليات؟");
+    expect(screen.getByTestId("marhala-option-opt-b")).toHaveAttribute(
+      "data-state",
+      "right",
+    );
+    expect(screen.getByTestId("marhala-option-opt-c")).toHaveAttribute(
+      "data-state",
+      "wrong",
+    );
+    expect(screen.getByTestId("marhala-option-opt-a")).toHaveAttribute(
+      "data-state",
+      "plain",
     );
   });
 
-  it("shows no movement for a timeout, and says the clock ran out", () => {
-    render(
-      <MarhalaScreen
-        runtime={runtime(
-          sharedState({
-            lastTurnJson: JSON.stringify(
-              turn({
-                correct: false,
-                resolvedBy: "timeout",
-                movement: undefined,
-                baseLanding: undefined,
-                tile: undefined,
-                finalLanding: undefined,
-              }),
-            ),
-          }),
-        )}
-      />,
+  it("names the answer of a typed question it missed", () => {
+    screenAt(
+      resolvedState(
+        { ...MISS, correctAnswer: "جي تي إي" },
+        { "team-alpha": 5, "team-beta": 1 },
+      ),
+      1_000,
     );
-    const line = screen.getByTestId("marhala-last-turn");
-    expect(line).toHaveAttribute("data-turn-outcome", "timeout");
-    expect(line).toHaveTextContent("خلص وقت");
+    expect(screen.getByTestId("marhala-tv-wrong")).toHaveTextContent(
+      "الجواب جي تي إي",
+    );
   });
 
-  it("reports a correct turn with the server's roll and final tile", () => {
-    render(
-      <MarhalaScreen
-        runtime={runtime(
-          sharedState({
-            positionsJson: JSON.stringify({
-              "team-alpha": 8,
-              "team-beta": 1,
-            }),
-            lastTurnJson: JSON.stringify(turn()),
-          }),
-        )}
-      />,
-    );
-    const line = screen.getByTestId("marhala-last-turn");
-    expect(line).toHaveAttribute("data-turn-outcome", "correct");
-    expect(line).toHaveTextContent("3");
-    expect(line).toHaveTextContent("8");
-  });
-
-  it("adopts the authoritative position on a reconnect instead of replaying", () => {
-    // A fresh mount has no idea where the token was, so it shows where the server
-    // says it is. Nothing is animated from an invented starting tile.
-    render(
-      <MarhalaScreen
-        runtime={runtime(
-          sharedState({
-            positionsJson: JSON.stringify({ "team-alpha": 13, "team-beta": 1 }),
-            lastTurnJson: JSON.stringify(
-              turn({
-                movement: 3,
-                baseLanding: 8,
-                tile: "boost",
-                finalLanding: 13,
-              }),
-            ),
-          }),
-        )}
-      />,
-    );
-    expect(screen.getByTestId("marhala-token-team-alpha")).toHaveAttribute(
-      "data-token-position",
-      "13",
-    );
-    expect(screen.queryByTestId("marhala-movement-reveal")).toBeNull();
-  });
-
-  it("replays a turn it watched, tile by tile, then the boost", () => {
-    vi.useFakeTimers();
-    try {
-      const { rerender } = render(
-        <MarhalaScreen runtime={runtime(questionState())} />,
-      );
-      // The token is on 5 and the room has been watching it there.
-      expect(tokenTile("team-alpha")).toBe(5);
-
-      rerender(
-        <MarhalaScreen
-          runtime={runtime(
-            sharedState({
-              positionsJson: JSON.stringify({
-                "team-alpha": 13,
-                "team-beta": 1,
-              }),
-              lastTurnJson: JSON.stringify(
-                turn({
-                  movement: 3,
-                  baseLanding: 8,
-                  tile: "boost",
-                  finalLanding: 13,
-                }),
-              ),
-            }),
-          )}
-        />,
-      );
-      pastAnswerReveal();
-
-      // The roll is revealed first, with the token still where it was.
-      expect(screen.getByTestId("marhala-movement-reveal")).toHaveAttribute(
-        "data-movement",
-        "3",
-      );
-      expect(tokenTile("team-alpha")).toBe(5);
-
-      // Sampled rather than timed: the assertion is the *path*, not the pace.
-      const path: number[] = [5];
-      let announcedOn: number | undefined;
-      for (let sample = 0; sample < 24; sample += 1) {
-        act(() => void vi.advanceTimersByTime(200));
-        const tile = tokenTile("team-alpha");
-        if (tile !== undefined && tile !== path[path.length - 1]) {
-          path.push(tile);
-        }
-        if (
-          announcedOn === undefined &&
-          screen.queryByTestId("marhala-effect-boost")
-        ) {
-          announcedOn = tile;
-        }
-      }
-
-      // Walked 6 → 7 → 8, and only then the boost's destination. Never a jump
-      // straight to 13 just because the server had already committed it.
-      expect(path).toEqual([5, 6, 7, 8, 13]);
-      // And the room heard "قفزة" while the token still stood on the tile that
-      // fired it, which is what makes the jump legible.
-      expect(announcedOn).toBe(8);
-      expect(tokenTile("team-alpha")).toBe(13);
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
-  it("replays a trap the same way: base landing first, then the fall back", () => {
-    vi.useFakeTimers();
-    try {
-      const { rerender } = render(
-        <MarhalaScreen
-          runtime={runtime(
-            questionState({
-              positionsJson: JSON.stringify({
-                "team-alpha": 6,
-                "team-beta": 1,
-              }),
-            }),
-          )}
-        />,
-      );
-      expect(tokenTile("team-alpha")).toBe(6);
-
-      rerender(
-        <MarhalaScreen
-          runtime={runtime(
-            sharedState({
-              positionsJson: JSON.stringify({
-                "team-alpha": 7,
-                "team-beta": 1,
-              }),
-              lastTurnJson: JSON.stringify(
-                turn({
-                  movement: 3,
-                  baseLanding: 9,
-                  tile: "trap",
-                  finalLanding: 7,
-                }),
-              ),
-            }),
-          )}
-        />,
-      );
-      pastAnswerReveal();
-
-      const path: number[] = [6];
-      let announcedOn: number | undefined;
-      for (let sample = 0; sample < 24; sample += 1) {
-        act(() => void vi.advanceTimersByTime(200));
-        const tile = tokenTile("team-alpha");
-        if (tile !== undefined && tile !== path[path.length - 1]) {
-          path.push(tile);
-        }
-        if (
-          announcedOn === undefined &&
-          screen.queryByTestId("marhala-effect-trap")
-        ) {
-          announcedOn = tile;
-        }
-      }
-      // Forward to the tile the roll bought, and only then dragged back — the
-      // hazard is a consequence the room watches happen, not a smaller roll.
-      expect(path).toEqual([6, 7, 8, 9, 7]);
-      expect(announcedOn).toBe(9);
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
-  it("dispatches nothing while replaying, so no turn depends on a timer", () => {
-    vi.useFakeTimers();
-    try {
-      const { rerender } = render(
-        <MarhalaScreen runtime={runtime(questionState())} />,
-      );
-      rerender(
-        <MarhalaScreen
-          runtime={runtime(
-            sharedState({
-              positionsJson: JSON.stringify({
-                "team-alpha": 13,
-                "team-beta": 1,
-              }),
-              lastTurnJson: JSON.stringify(
-                turn({
-                  movement: 3,
-                  baseLanding: 8,
-                  tile: "boost",
-                  finalLanding: 13,
-                }),
-              ),
-            }),
-          )}
-        />,
-      );
-      pastAnswerReveal();
-      // Drained frame by frame, the way the screen actually advances.
-      for (let sample = 0; sample < 24; sample += 1) {
-        act(() => void vi.advanceTimersByTime(200));
-      }
-
-      // Turn advancement, scoring, the next question and the tile resolution all
-      // happened server-side before this screen ever saw the turn. A finished
-      // animation must therefore command nothing at all.
-      expect(mocks.gameplayCommand).not.toHaveBeenCalled();
-      expect(tokenTile("team-alpha")).toBe(13);
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
-  it("presents the outcome in one step under reduced motion", () => {
-    vi.useFakeTimers();
-    mocks.reducedMotion = true;
-    window.matchMedia = ((query: string) => ({
-      matches: query.includes("reduced-motion"),
-      media: query,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-    })) as never;
-    const { rerender } = render(
-      <MarhalaScreen runtime={runtime(questionState())} />,
-    );
-    rerender(
-      <MarhalaScreen
-        runtime={runtime(
-          sharedState({
-            positionsJson: JSON.stringify({ "team-alpha": 13, "team-beta": 1 }),
-            lastTurnJson: JSON.stringify(
-              turn({
-                movement: 3,
-                baseLanding: 8,
-                tile: "boost",
-                finalLanding: 13,
-              }),
-            ),
-          }),
-        )}
-      />,
-    );
-    pastAnswerReveal();
-    // No walk: the token is on its final tile from the first paint, while the
-    // centre holds the authoritative movement briefly instead of reeling.
-    expect(screen.getByTestId("marhala-token-team-alpha")).toHaveAttribute(
-      "data-token-position",
-      "13",
-    );
-    expect(screen.getByTestId("marhala-movement-roll")).toHaveAttribute(
-      "data-roll-settled",
-      "true",
-    );
-    // Then the standing record, readable for the rest of the turn.
-    act(() => {
-      vi.advanceTimersByTime(1200);
-    });
-    expect(screen.getByTestId("marhala-last-turn")).toHaveTextContent("قفزة");
-    vi.useRealTimers();
+  it("hands the screen to the next turn once the reveal is over", () => {
+    screenAt(resolvedState(MISS, { "team-alpha": 5, "team-beta": 1 }), 3_000);
+    expect(screen.queryByTestId("marhala-tv-wrong")).toBeNull();
+    expect(screen.getByTestId("marhala-tv-level")).toBeInTheDocument();
   });
 });
 
-describe("the race ending on the shared screen", () => {
-  it("names the winning team", () => {
-    render(
-      <MarhalaScreen
-        runtime={runtime(
-          sharedState({
-            phase: "completed",
-            positionsJson: JSON.stringify({ "team-alpha": 16, "team-beta": 9 }),
-            resultJson: JSON.stringify({
-              winnerTeamId: "team-alpha",
-              endedBy: "finish",
-              positions: { "team-alpha": 16, "team-beta": 9 },
-              turnsPlayed: 7,
-            }),
-          }),
-        )}
-      />,
-    );
-    expect(screen.getByTestId("marhala-finished")).toHaveTextContent("ألفا");
+describe("a move narrated on the shared screen", () => {
+  /** 4 → 6 on a roll of 2, then the ladder to 11. */
+  const LADDER = {
+    movement: 2,
+    fromPosition: 4,
+    baseLanding: 6,
+    tile: "boost",
+    finalLanding: 11,
+  };
+  const ladderState = () =>
+    resolvedState(LADDER, { "team-alpha": 11, "team-beta": 1 });
+
+  it("rolls the dice with the token still where it was", () => {
+    screenAt(ladderState(), 500);
+    expect(screen.getByTestId("marhala-tv-move")).toBeInTheDocument();
+    expect(tokenTile("team-alpha")).toBe(4);
+    expect(screen.queryByTestId("marhala-route-lit")).toBeNull();
   });
 
-  it("says the questions ran out, without a loser and without a reward", () => {
-    render(
-      <MarhalaScreen
-        runtime={runtime(
-          sharedState({
-            phase: "completed",
-            resultJson: JSON.stringify({
-              winnerTeamId: null,
-              endedBy: "content-exhausted",
-              positions: { "team-alpha": 5, "team-beta": 1 },
-              turnsPlayed: 4,
-            }),
-          }),
-        )}
-      />,
-    );
-    const panel = screen.getByTestId("marhala-exhausted");
-    expect(panel).toHaveTextContent("خلصت الأسئلة الجديدة لهالتحدي");
-    expect(panel).toHaveTextContent("ما انحسبت نقطة");
-    expect(screen.queryByTestId("marhala-finished")).toBeNull();
-  });
-
-  it("never prints a raw technical label", () => {
-    render(
-      <MarhalaScreen
-        runtime={runtime(
-          sharedState({
-            phase: "completed",
-            resultJson: JSON.stringify({
-              winnerTeamId: null,
-              endedBy: "content-exhausted",
-              positions: {},
-              turnsPlayed: 2,
-            }),
-          }),
-        )}
-      />,
-    );
-    const text = screen.getByTestId("marhala-screen").textContent ?? "";
-    for (const leak of [
-      "winnerTeamId",
-      "endedBy",
-      "content-exhausted",
-      "challenge.win",
-      "MATCH_CONTENT_EXHAUSTED_FOR_ACCOUNT",
-      "marhalaDifficulty",
-      "question-pending",
-    ]) {
-      expect(text).not.toContain(leak);
+  it("walks one station per hop, on the server's clock", () => {
+    const path: number[] = [];
+    for (
+      let elapsed = 0;
+      elapsed < MARHALA_DICE_MS + 2 * MARHALA_STEP_MS + MARHALA_LADDER_MS + 1_000;
+      elapsed += 100
+    ) {
+      const { unmount } = screenAt(ladderState(), elapsed);
+      const at = tokenTile("team-alpha")!;
+      if (path.at(-1) !== at) path.push(at);
+      unmount();
     }
+    // Walked 5 → 6, and only then the ladder's destination. Never a jump
+    // straight to 11 just because the server had already committed it.
+    expect(path).toEqual([4, 5, 6, 11]);
+  });
+
+  it("lights the ladder while the token climbs it, and says where it went", () => {
+    screenAt(ladderState(), MARHALA_DICE_MS + 2 * MARHALA_STEP_MS + 100);
+    expect(screen.getByTestId("marhala-route-lit")).toBeInTheDocument();
+    expect(screen.getByTestId("marhala-tv-move")).toHaveTextContent(
+      "قفزة! طلعوا لـ 11",
+    );
+    expect(screen.getByTestId("marhala-tv-move")).toHaveTextContent(
+      "باقي لهم 10 خطوات للنهاية",
+    );
+  });
+
+  it("names a slide, the roll and where the roll had landed", () => {
+    screenAt(
+      resolvedState(
+        {
+          movement: 3,
+          fromPosition: 9,
+          baseLanding: 12,
+          tile: "trap",
+          finalLanding: 5,
+        },
+        { "team-alpha": 5, "team-beta": 1 },
+      ),
+      MARHALA_DICE_MS + 3 * MARHALA_STEP_MS + 100,
+    );
+    const move = screen.getByTestId("marhala-tv-move");
+    expect(move).toHaveTextContent("زحلقة! نزلوا لـ 5");
+    expect(move).toHaveTextContent("طلع لهم 3 ووقفوا على 12");
+    expect(move).toHaveTextContent("نزلوا 7 خطوات");
+    expect(tokenTile("team-alpha")).toBe(5);
+  });
+
+  it("names a plain move by the server's roll", () => {
+    screenAt(
+      resolvedState(
+        { correctAnswer: "جي تي إي" },
+        { "team-alpha": 8, "team-beta": 1 },
+      ),
+      MARHALA_DICE_MS + 3 * MARHALA_STEP_MS + 100,
+    );
+    const move = screen.getByTestId("marhala-tv-move");
+    expect(move).toHaveTextContent("صح عليهم! طلع لهم 3");
+    expect(move).toHaveTextContent("الجواب جي تي إي");
+    expect(tokenTile("team-alpha")).toBe(8);
+  });
+
+  it("calls the finish when the move reaches it", () => {
+    screenAt(
+      resolvedState(
+        {
+          movement: 4,
+          fromPosition: 18,
+          baseLanding: 21,
+          tile: "finish",
+          finalLanding: 21,
+        },
+        { "team-alpha": 21, "team-beta": 1 },
+      ),
+      MARHALA_DICE_MS + 3 * MARHALA_STEP_MS + 100,
+    );
+    const move = screen.getByTestId("marhala-tv-move");
+    expect(move).toHaveTextContent("وصلوا النهاية!");
+    expect(move).toHaveTextContent("ما لحقوا");
+  });
+
+  it("lands on the same beat on every screen, whenever it mounted", () => {
+    // The beat is a pure function of the server's clock: a screen that reloads
+    // mid-move picks the move up exactly where the others are.
+    const elapsed = MARHALA_DICE_MS + MARHALA_STEP_MS / 2;
+    const first = screenAt(ladderState(), elapsed);
+    const seen = tokenTile("team-alpha");
+    first.unmount();
+    screenAt(ladderState(), elapsed);
+    expect(tokenTile("team-alpha")).toBe(seen);
+    expect(seen).toBe(5);
+  });
+
+  it("shows the authoritative position once the narration is over", () => {
+    screenAt(ladderState(), 30_000);
+    expect(screen.queryByTestId("marhala-tv-move")).toBeNull();
+    expect(screen.getByTestId("marhala-tv-level")).toBeInTheDocument();
+    expect(tokenTile("team-alpha")).toBe(11);
+  });
+
+  it("narrates nothing for a record without a resolution time", () => {
+    // An older record, or one from before batch 5: no invented starting tile.
+    screenAt(
+      resolvedState(
+        { ...LADDER, resolvedAt: undefined },
+        { "team-alpha": 11, "team-beta": 1 },
+      ),
+      500,
+    );
+    expect(screen.queryByTestId("marhala-tv-move")).toBeNull();
+    expect(tokenTile("team-alpha")).toBe(11);
+  });
+
+  it("dispatches nothing while narrating, so no turn depends on a timer", () => {
+    for (let elapsed = 0; elapsed < 6_000; elapsed += 250) {
+      screenAt(ladderState(), elapsed).unmount();
+    }
+    // Turn advancement, scoring, the next question and the tile resolution all
+    // happened server-side before this screen ever saw the turn.
+    expect(mocks.gameplayCommand).not.toHaveBeenCalled();
+  });
+
+  it("animates the hop, and holds it still under reduced motion", () => {
+    const hopping = MARHALA_DICE_MS + 10;
+    const { unmount } = screenAt(ladderState(), hopping);
+    expect(
+      screen.getByTestId("marhala-token-team-alpha").style.transition,
+    ).not.toBe("");
+    unmount();
+    mocks.reducedMotion = true;
+    screenAt(ladderState(), hopping);
+    expect(screen.getByTestId("marhala-token-team-alpha").style.transition).toBe(
+      "",
+    );
+    // Still on the same beat: reduced motion changes how, never where.
+    expect(tokenTile("team-alpha")).toBe(5);
+  });
+});
+
+describe("the race ending", () => {
+  const completed = () =>
+    sharedState({
+      phase: "completed",
+      positionsJson: JSON.stringify({ "team-alpha": 21, "team-beta": 9 }),
+      resultJson: JSON.stringify({
+        winnerTeamId: "team-alpha",
+        endedBy: "finish",
+        positions: { "team-alpha": 21, "team-beta": 9 },
+        turnsPlayed: 7,
+      }),
+    });
+
+  it("leaves the shared screen to the result stage", () => {
+    const { container } = render(
+      <MarhalaScreen runtime={runtime(completed())} />,
+    );
+    // Only the screen's empty root is left: the result stage draws the end.
+    expect(container.firstElementChild).toBeEmptyDOMElement();
+  });
+
+  it("points a phone at the screen", () => {
+    render(
+      <MarhalaPhonePanel
+        runtime={runtime({
+          ...completed(),
+          actorTeamId: "team-alpha",
+          isActiveTeam: true,
+        })}
+      />,
+    );
+    expect(screen.getByTestId("marhala-phone-completed")).toHaveTextContent(
+      "النتيجة على الشاشة",
+    );
   });
 });
 
@@ -757,34 +723,57 @@ describe("the active team's phone", () => {
     isActiveTeam: true,
   });
 
-  it("offers the three bands with their ranges and destinations", () => {
+  it("offers the three bands with their dice and the stations they reach", () => {
     render(
       <MarhalaPhonePanel
         runtime={runtime(activeState(), ["mode:choose-marhala-difficulty"])}
       />,
     );
-    expect(screen.getByTestId("marhala-band-choices")).toBeInTheDocument();
-    expect(screen.getByTestId("marhala-choose-easy")).toHaveTextContent("1 – 2");
-    expect(screen.getByTestId("marhala-choose-medium")).toHaveTextContent(
-      "2 – 4",
+    expect(screen.getByTestId("marhala-phone-level")).toBeInTheDocument();
+    const easy = screen.getByTestId("marhala-difficulty-easy");
+    expect(easy).toHaveTextContent("النرد 1 أو 2");
+    // From 5: سهل reaches 6 or 7.
+    expect(easy).toHaveTextContent("67");
+    expect(screen.getByTestId("marhala-difficulty-medium")).toHaveTextContent(
+      "النرد 2 إلى 4",
     );
-    expect(screen.getByTestId("marhala-choose-hard")).toHaveTextContent("4 – 6");
+    const hard = screen.getByTestId("marhala-difficulty-hard");
+    expect(hard).toHaveTextContent("النرد 4 إلى 6");
+    // Station 10 is a ladder: said by its kind, not only its colour.
+    expect(hard.querySelector("[data-kind='up']")).toHaveTextContent("10");
     // The phone is an input surface: no board on it.
     expect(screen.queryByTestId("marhala-board")).toBeNull();
   });
 
-  it("sends the chosen band through the existing command client", () => {
+  it("sends the chosen band at once, through the existing command client", () => {
     render(
       <MarhalaPhonePanel
         runtime={runtime(activeState(), ["mode:choose-marhala-difficulty"])}
       />,
     );
-    fireEvent.click(screen.getByTestId("marhala-choose-hard"));
-    fireEvent.click(screen.getByTestId("marhala-confirm-difficulty"));
+    fireEvent.click(screen.getByTestId("marhala-difficulty-hard"));
+    expect(mocks.gameplayCommand).toHaveBeenCalledTimes(1);
     expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
       roundId: "round-1",
       commandType: "choose-marhala-difficulty",
       payload: { difficulty: "hard" },
+    });
+  });
+
+  it("echoes the assignment it was handed, so a stale phone is refused", () => {
+    render(
+      <MarhalaPhonePanel
+        runtime={runtime(
+          { ...activeState(), ownAssignmentSequence: 3 },
+          ["mode:choose-marhala-difficulty"],
+        )}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("marhala-difficulty-easy"));
+    expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "choose-marhala-difficulty",
+      payload: { difficulty: "easy", assignmentSequence: 3 },
     });
   });
 
@@ -799,15 +788,33 @@ describe("the active team's phone", () => {
         )}
       />,
     );
-    const hard = screen.getByTestId("marhala-choose-hard");
+    const hard = screen.getByTestId("marhala-difficulty-hard");
     expect(hard).toBeDisabled();
-    expect(hard).toHaveTextContent("لا أسئلة جديدة");
-    hard.click();
+    expect(hard).toHaveTextContent("خلصت أسئلته");
+    fireEvent.click(hard);
     expect(mocks.gameplayCommand).not.toHaveBeenCalled();
   });
 
-  it("takes the answer through the shared match input, and sends no answers back down", () => {
+  it("shows a teammate the same choice, read-only", () => {
     render(
+      <MarhalaPhonePanel
+        runtime={runtime(
+          { ...activeState(), isAssignedActor: false },
+          ["mode:choose-marhala-difficulty"],
+        )}
+      />,
+    );
+    const medium = screen.getByTestId("marhala-difficulty-medium");
+    expect(medium).toBeDisabled();
+    expect(screen.getByTestId("marhala-phone-level")).toHaveTextContent(
+      "القرار عند",
+    );
+    fireEvent.click(medium);
+    expect(mocks.gameplayCommand).not.toHaveBeenCalled();
+  });
+
+  it("takes a typed answer, and sends no answers back down", () => {
+    const { container } = render(
       <MarhalaPhonePanel
         runtime={runtime(
           { ...questionState(), actorTeamId: "team-alpha", isActiveTeam: true },
@@ -817,29 +824,177 @@ describe("the active team's phone", () => {
     );
     const form = screen.getByTestId("marhala-answer-form");
     expect(form).toHaveTextContent("ما اسم هذه اللعبة؟");
-    expect(screen.getByLabelText("الإجابة")).toBeInTheDocument();
-    // The projection carries a prompt and never accepted answers; there is
-    // nothing on this phone that could leak one.
-    expect(form.textContent).not.toContain("acceptedAnswers");
+    expect(container).toHaveTextContent("سؤال متوسط");
+    const input = container.querySelector("#marhala-answer") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "  جي تي إي " } });
+    fireEvent.click(screen.getByTestId("marhala-answer-submit"));
+    expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "submit-marhala-answer",
+      payload: { answer: "جي تي إي" },
+    });
+    expect(screen.getByTestId("marhala-phone-submitted")).toBeInTheDocument();
   });
 
   it("cannot choose a second band while the draw is pending", () => {
     render(
       <MarhalaPhonePanel
         runtime={runtime(
-          {
-            ...activeState({
-              phase: "question-pending",
-              selectedDifficulty: "hard",
-            }),
-          },
+          activeState({
+            phase: "question-pending",
+            selectedDifficulty: "hard",
+          }),
           ["mode:choose-marhala-difficulty"],
         )}
       />,
     );
     expect(screen.getByTestId("marhala-phone-pending")).toBeInTheDocument();
-    expect(screen.queryByTestId("marhala-band-choices")).toBeNull();
-    expect(screen.queryByTestId("marhala-choose-hard")).toBeNull();
+    expect(screen.queryByTestId("marhala-phone-level")).toBeNull();
+    expect(screen.queryByTestId("marhala-difficulty-hard")).toBeNull();
+  });
+
+  it("throws the dice on «ارموا النرد» after a right answer", () => {
+    render(
+      <MarhalaPhonePanel
+        runtime={runtime(
+          { ...rollingState(), actorTeamId: "team-alpha", isActiveTeam: true },
+          ["mode:roll-marhala-dice"],
+        )}
+      />,
+    );
+    const throwScreen = screen.getByTestId("marhala-phone-throw");
+    expect(throwScreen).toHaveTextContent("يطلع لكم من 2 إلى 4");
+    fireEvent.click(screen.getByTestId("marhala-roll"));
+    expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "roll-marhala-dice",
+      payload: {},
+    });
+  });
+
+  it("leaves the throw to the holder: a teammate sees who throws", () => {
+    render(
+      <MarhalaPhonePanel
+        runtime={runtime(
+          {
+            ...rollingState(),
+            actorTeamId: "team-alpha",
+            isActiveTeam: true,
+            isAssignedActor: false,
+          },
+          ["mode:roll-marhala-dice"],
+        )}
+      />,
+    );
+    expect(screen.queryByTestId("marhala-roll")).toBeNull();
+    expect(screen.getByTestId("marhala-roll-holder")).toHaveTextContent(
+      "يرمي النرد",
+    );
+  });
+});
+
+describe("a phone while the room watches a turn", () => {
+  const phoneAt = (
+    state: Record<string, unknown>,
+    teamId: "team-alpha" | "team-beta",
+    elapsedMs: number,
+  ) => {
+    mocks.nowMs = SERVER_NOW_MS + elapsedMs;
+    return render(
+      <MarhalaPhonePanel
+        runtime={runtime({
+          ...state,
+          actorTeamId: teamId,
+          isActiveTeam: state.activeTeamId === teamId,
+        })}
+      />,
+    );
+  };
+  const LADDER = {
+    movement: 2,
+    fromPosition: 4,
+    baseLanding: 6,
+    tile: "boost",
+    finalLanding: 11,
+  };
+
+  it("shows the mover the server's roll, never a number of its own", () => {
+    phoneAt(
+      resolvedState(LADDER, { "team-alpha": 11, "team-beta": 1 }),
+      "team-alpha",
+      500,
+    );
+    const throwScreen = screen.getByTestId("marhala-phone-throw");
+    expect(throwScreen).toHaveAttribute("data-rolled", "2");
+    expect(throwScreen).toHaveTextContent("طلع لكم 2");
+    expect(screen.queryByTestId("marhala-roll")).toBeNull();
+  });
+
+  it("tells the mover where the ladder took them", () => {
+    phoneAt(
+      resolvedState(LADDER, { "team-alpha": 11, "team-beta": 1 }),
+      "team-alpha",
+      MARHALA_DICE_MS + 2 * MARHALA_STEP_MS + 100,
+    );
+    const up = screen.getByTestId("marhala-phone-up");
+    expect(up).toHaveTextContent("صرتوا على 11");
+    expect(up).toHaveTextContent("باقي لكم 10 خطوات");
+  });
+
+  it("tells the mover where the slide dropped them", () => {
+    phoneAt(
+      resolvedState(
+        {
+          movement: 3,
+          fromPosition: 9,
+          baseLanding: 12,
+          tile: "trap",
+          finalLanding: 5,
+        },
+        { "team-alpha": 5, "team-beta": 1 },
+      ),
+      "team-alpha",
+      MARHALA_DICE_MS + 3 * MARHALA_STEP_MS + 100,
+    );
+    expect(screen.getByTestId("marhala-phone-down")).toHaveTextContent(
+      "رجعتوا لـ 5",
+    );
+  });
+
+  it("tells the mover a plain move's station", () => {
+    phoneAt(
+      resolvedState({}, { "team-alpha": 8, "team-beta": 1 }),
+      "team-alpha",
+      MARHALA_DICE_MS + 3 * MARHALA_STEP_MS + 100,
+    );
+    expect(screen.getByTestId("marhala-phone-moved")).toHaveTextContent(
+      "صرتوا على 8",
+    );
+  });
+
+  it("tells the team that missed, with the answer", () => {
+    phoneAt(
+      resolvedState(
+        { ...MISS, correctAnswer: "Las Plagas" },
+        { "team-alpha": 5, "team-beta": 1 },
+      ),
+      "team-alpha",
+      1_000,
+    );
+    const wrong = screen.getByTestId("marhala-phone-wrong");
+    expect(wrong).toHaveTextContent("ما تتحركون");
+    expect(wrong).toHaveTextContent("Las Plagas");
+  });
+
+  it("tells the other team the turn is theirs after a miss", () => {
+    phoneAt(
+      resolvedState(MISS, { "team-alpha": 5, "team-beta": 1 }),
+      "team-beta",
+      1_000,
+    );
+    const next = screen.getByTestId("marhala-phone-next");
+    expect(next).toHaveTextContent("جاكم الدور");
+    expect(next).toHaveTextContent("ألفا غلطوا");
   });
 });
 
@@ -856,12 +1011,12 @@ describe("what a phone can and cannot see", () => {
       acceptedAnswers: JSON.stringify(["جي تي إي", "GTA"]),
       questionAcceptedAnswers: "جي تي إي",
     };
-    render(
+    const { container } = render(
       <MarhalaPhonePanel
         runtime={runtime(contaminated, ["mode:submit-marhala-answer"])}
       />,
     );
-    const text = screen.getByTestId("marhala-phone").textContent ?? "";
+    const text = container.textContent ?? "";
     expect(text).toContain("ما اسم هذه اللعبة؟");
     expect(text).not.toContain("جي تي إي");
     expect(text).not.toContain("GTA");
@@ -869,13 +1024,11 @@ describe("what a phone can and cannot see", () => {
   });
 
   it("prints no raw technical label on a phone either", () => {
-    render(
+    const { container } = render(
       <MarhalaPhonePanel
         runtime={runtime(
           {
             ...sharedState({
-              phase: "question-pending",
-              selectedDifficulty: "hard",
               availableDifficultiesJson: JSON.stringify(["easy"]),
             }),
             actorTeamId: "team-alpha",
@@ -885,14 +1038,36 @@ describe("what a phone can and cannot see", () => {
         )}
       />,
     );
-    const text = screen.getByTestId("marhala-phone").textContent ?? "";
+    const text = container.textContent ?? "";
     for (const leak of [
-      "question-pending",
+      "difficulty-choice",
       "marhalaDifficulty",
       "availableDifficulties",
       "isActiveTeam",
       "mode:choose-marhala-difficulty",
       "easy",
+      "hard",
+    ]) {
+      expect(text).not.toContain(leak);
+    }
+  });
+
+  it("prints no raw technical label on the shared screen", () => {
+    const { container } = render(
+      <MarhalaScreen
+        runtime={runtime(
+          sharedState({
+            phase: "question-pending",
+            selectedDifficulty: "hard",
+          }),
+        )}
+      />,
+    );
+    const text = container.textContent ?? "";
+    for (const leak of [
+      "question-pending",
+      "selectedDifficulty",
+      "team-alpha",
       "hard",
     ]) {
       expect(text).not.toContain(leak);
@@ -909,10 +1084,11 @@ describe("the opposing team's phone", () => {
 
   it("waits during the other team's decision", () => {
     render(<MarhalaPhonePanel runtime={runtime(opposingState(), [])} />);
-    expect(screen.getByTestId("marhala-phone-waiting")).toHaveTextContent(
-      "دور الفريق الآخر",
-    );
-    expect(screen.queryByTestId("marhala-band-choices")).toBeNull();
+    const waiting = screen.getByTestId("marhala-phone-waiting");
+    expect(waiting).toHaveTextContent("الدور على ألفا");
+    expect(waiting).toHaveTextContent("عيونكم على الشاشة");
+    expect(waiting).toHaveTextContent("أنتم على 1");
+    expect(screen.queryByTestId("marhala-phone-level")).toBeNull();
   });
 
   it("cannot choose a band even if the action name is present", () => {
@@ -924,7 +1100,7 @@ describe("the opposing team's phone", () => {
         runtime={runtime(opposingState(), ["mode:choose-marhala-difficulty"])}
       />,
     );
-    expect(screen.queryByTestId("marhala-choose-easy")).toBeNull();
+    expect(screen.queryByTestId("marhala-difficulty-easy")).toBeNull();
     expect(mocks.gameplayCommand).not.toHaveBeenCalled();
   });
 
@@ -939,15 +1115,28 @@ describe("the opposing team's phone", () => {
     );
     expect(screen.queryByTestId("marhala-answer-form")).toBeNull();
     expect(screen.getByTestId("marhala-phone-waiting")).toHaveTextContent(
-      "الفريق الآخر يجيب",
+      "الدور على ألفا",
     );
+  });
+
+  it("cannot throw the active team's dice", () => {
+    render(
+      <MarhalaPhonePanel
+        runtime={runtime(
+          { ...rollingState(), actorTeamId: "team-beta", isActiveTeam: false },
+          ["mode:roll-marhala-dice"],
+        )}
+      />,
+    );
+    expect(screen.queryByTestId("marhala-roll")).toBeNull();
+    expect(screen.getByTestId("marhala-phone-waiting")).toBeInTheDocument();
   });
 
   it("adopts the action set of whatever state it reconnects into", () => {
     const { rerender } = render(
       <MarhalaPhonePanel runtime={runtime(opposingState(), [])} />,
     );
-    expect(screen.queryByTestId("marhala-band-choices")).toBeNull();
+    expect(screen.queryByTestId("marhala-phone-level")).toBeNull();
 
     // The turn passes: the same phone becomes the active one purely because the
     // server said so in the next snapshot.
@@ -963,21 +1152,28 @@ describe("the opposing team's phone", () => {
         )}
       />,
     );
-    expect(screen.getByTestId("marhala-band-choices")).toBeInTheDocument();
+    expect(screen.getByTestId("marhala-phone-level")).toBeInTheDocument();
+    expect(screen.getByTestId("marhala-difficulty-easy")).toBeEnabled();
   });
 });
 
 describe("multimodal question presentation (image, audio, text)", () => {
+  const questionImage = () =>
+    within(screen.getByTestId("marhala-question-image")).getByRole("img");
+
   it("renders pure text question without image or audio container", () => {
-    const textState = questionState({
-      questionPrompt: JSON.stringify({
-        ar: "ما اسم بطل لعبة GTA San Andreas؟",
-      }),
-    });
-
-    render(<MarhalaScreen runtime={runtime(textState)} />);
-
-    expect(screen.getByTestId("marhala-question")).toHaveTextContent(
+    render(
+      <MarhalaScreen
+        runtime={runtime(
+          questionState({
+            questionPrompt: JSON.stringify({
+              ar: "ما اسم بطل لعبة GTA San Andreas؟",
+            }),
+          }),
+        )}
+      />,
+    );
+    expect(screen.getByTestId("marhala-tv-question")).toHaveTextContent(
       "ما اسم بطل لعبة GTA San Andreas؟",
     );
     expect(screen.queryByTestId("marhala-question-image")).toBeNull();
@@ -995,21 +1191,16 @@ describe("multimodal question presentation (image, audio, text)", () => {
     });
 
     const { unmount } = render(<MarhalaScreen runtime={runtime(imageState)} />);
-
-    expect(screen.getByTestId("marhala-question-image")).toBeInTheDocument();
-    const img = screen.getByRole("img");
-    expect(img).toHaveAttribute(
+    expect(screen.getByTestId("marhala-tv-image")).toHaveTextContent(
+      "من هذه الشخصية؟",
+    );
+    expect(questionImage()).toHaveAttribute(
       "src",
       "https://media.akwaan.com/images/tracer.webp",
     );
-    expect(img).toHaveAttribute("alt", "صورة ترايسر");
-    expect(screen.getByTestId("marhala-question")).toHaveTextContent(
-      "من هذه الشخصية؟",
-    );
-
+    expect(questionImage()).toHaveAttribute("alt", "صورة ترايسر");
     unmount();
 
-    // Also renders on phone panel
     render(
       <MarhalaPhonePanel
         runtime={runtime(
@@ -1018,29 +1209,27 @@ describe("multimodal question presentation (image, audio, text)", () => {
         )}
       />,
     );
-    expect(screen.getByTestId("marhala-question-image")).toBeInTheDocument();
-    expect(screen.getByRole("img")).toHaveAttribute(
+    expect(questionImage()).toHaveAttribute(
       "src",
       "https://media.akwaan.com/images/tracer.webp",
     );
   });
 
   it("handles image error gracefully without crashing", () => {
-    const brokenImageState = questionState({
-      questionPrompt: JSON.stringify({ ar: "من هذه الشخصية؟" }),
-      questionMediaJson: JSON.stringify({
-        type: "image",
-        url: "https://media.akwaan.com/images/broken.webp",
-      }),
-    });
-
-    render(<MarhalaScreen runtime={runtime(brokenImageState)} />);
-
-    const img = screen.getByRole("img");
-    act(() => {
-      img.dispatchEvent(new Event("error"));
-    });
-
+    render(
+      <MarhalaScreen
+        runtime={runtime(
+          questionState({
+            questionPrompt: JSON.stringify({ ar: "من هذه الشخصية؟" }),
+            questionMediaJson: JSON.stringify({
+              type: "image",
+              url: "https://media.akwaan.com/images/broken.webp",
+            }),
+          }),
+        )}
+      />,
+    );
+    fireEvent.error(questionImage());
     expect(screen.getByTestId("marhala-image-unavailable")).toHaveTextContent(
       "ما قدرنا نحمّل الصورة",
     );
@@ -1056,19 +1245,16 @@ describe("multimodal question presentation (image, audio, text)", () => {
     });
 
     const { unmount } = render(<MarhalaScreen runtime={runtime(audioState)} />);
-
     expect(screen.getByTestId("marhala-question-audio")).toBeInTheDocument();
     expect(screen.getByTestId("marhala-audio-play-button")).toBeInTheDocument();
     expect(
       screen.getByTestId("marhala-audio-restart-button"),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("marhala-question")).toHaveTextContent(
+    expect(screen.getByTestId("marhala-tv-image")).toHaveTextContent(
       "صوت أي شخصية هذا؟",
     );
-
     unmount();
 
-    // Also renders on phone panel
     render(
       <MarhalaPhonePanel
         runtime={runtime(
@@ -1081,160 +1267,55 @@ describe("multimodal question presentation (image, audio, text)", () => {
   });
 
   it("clears old media when changing to a new text-only question", () => {
-    const imageState = questionState({
-      questionPrompt: JSON.stringify({ ar: "سؤال صورة" }),
-      questionMediaJson: JSON.stringify({
-        type: "image",
-        url: "https://media.akwaan.com/images/pic.webp",
-      }),
-    });
-
     const { rerender } = render(
-      <MarhalaScreen runtime={runtime(imageState)} />,
+      <MarhalaScreen
+        runtime={runtime(
+          questionState({
+            questionPrompt: JSON.stringify({ ar: "سؤال صورة" }),
+            questionMediaJson: JSON.stringify({
+              type: "image",
+              url: "https://media.akwaan.com/images/pic.webp",
+            }),
+          }),
+        )}
+      />,
     );
     expect(screen.getByTestId("marhala-question-image")).toBeInTheDocument();
 
-    const nextTextState = questionState({
-      questionPrompt: JSON.stringify({ ar: "سؤال نصي جديد" }),
-      questionMediaJson: undefined,
-    });
-
-    rerender(<MarhalaScreen runtime={runtime(nextTextState)} />);
+    rerender(
+      <MarhalaScreen
+        runtime={runtime(
+          questionState({
+            questionPrompt: JSON.stringify({ ar: "سؤال نصي جديد" }),
+            questionMediaJson: undefined,
+          }),
+        )}
+      />,
+    );
     expect(screen.queryByTestId("marhala-question-image")).toBeNull();
-    expect(screen.getByTestId("marhala-question")).toHaveTextContent(
+    expect(screen.getByTestId("marhala-tv-question")).toHaveTextContent(
       "سؤال نصي جديد",
     );
   });
 
   it("preserves zero answer leakage in DOM elements", () => {
-    const imageState = questionState({
-      questionPrompt: JSON.stringify({ ar: "من هذه الشخصية؟" }),
-      questionMediaJson: JSON.stringify({
-        type: "image",
-        url: "https://media.akwaan.com/images/asset-123.webp",
-        altText: "شخصية مميزة",
-      }),
-    });
-
     const { container } = render(
-      <MarhalaScreen runtime={runtime(imageState)} />,
+      <MarhalaScreen
+        runtime={runtime(
+          questionState({
+            questionPrompt: JSON.stringify({ ar: "من هذه الشخصية؟" }),
+            questionMediaJson: JSON.stringify({
+              type: "image",
+              url: "https://media.akwaan.com/images/asset-123.webp",
+              altText: "شخصية مميزة",
+            }),
+          }),
+        )}
+      />,
     );
-
-    // Ensure hidden filenames or answers are never in text content
+    // Hidden filenames or answers never reach the text content.
     expect(container.textContent).not.toContain("asset-123.webp");
     expect(container.textContent).not.toContain("https://");
-  });
-});
-
-describe("the movement beat over the board", () => {
-  const renderScreen = (state = sharedState()) =>
-    render(<MarhalaScreen runtime={runtime(state)} />);
-  const turn = (overrides: Record<string, unknown> = {}) => ({
-    turnNumber: 3,
-    teamId: "team-alpha",
-    difficulty: "medium",
-    correct: true,
-    resolvedBy: "answer",
-    ...overrides,
-  });
-
-  it("stays out of the way when nothing is moving", () => {
-    // A calm board is sixteen readable squares. Whose turn it is already sits in
-    // the screen header, so an overlay repeating it would cover four squares for
-    // nothing — it appears only for the movement beat.
-    renderScreen();
-    expect(screen.queryByTestId("marhala-board-centre")).toBeNull();
-    expect(screen.getByTestId("marhala-screen")).toHaveTextContent("ألفا");
-  });
-
-  it("settles the roll on the server's movement, never a value of its own", () => {
-    vi.useFakeTimers();
-    try {
-      const { rerender } = render(
-        <MarhalaScreen runtime={runtime(questionState())} />,
-      );
-      rerender(
-        <MarhalaScreen
-          runtime={runtime(
-            sharedState({
-              positionsJson: JSON.stringify({
-                "team-alpha": 13,
-                "team-beta": 1,
-              }),
-              lastTurnJson: JSON.stringify(
-                turn({
-                  movement: 3,
-                  baseLanding: 8,
-                  tile: "boost",
-                  finalLanding: 13,
-                }),
-              ),
-            }),
-          )}
-        />,
-      );
-      pastAnswerReveal();
-      const roll = () => screen.getByTestId("marhala-movement-roll");
-      // Reel through the beat, then hold on the committed number.
-      act(() => void vi.advanceTimersByTime(820));
-      expect(roll()).toHaveAttribute("data-roll-settled", "true");
-      expect(roll()).toHaveAttribute("data-roll-value", "3");
-      const centre = screen.getByTestId("marhala-board-centre");
-      expect(centre).toHaveTextContent("طلع لهم 3");
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
-  it("converges on the authoritative position when a snapshot outruns the replay", () => {
-    vi.useFakeTimers();
-    try {
-      const { rerender } = render(
-        <MarhalaScreen runtime={runtime(questionState())} />,
-      );
-      rerender(
-        <MarhalaScreen
-          runtime={runtime(
-            sharedState({
-              positionsJson: JSON.stringify({
-                "team-alpha": 13,
-                "team-beta": 1,
-              }),
-              lastTurnJson: JSON.stringify(
-                turn({
-                  movement: 3,
-                  baseLanding: 8,
-                  tile: "boost",
-                  finalLanding: 13,
-                }),
-              ),
-            }),
-          )}
-        />,
-      );
-      pastAnswerReveal();
-      // A newer snapshot lands mid-replay: the next turn has already begun.
-      rerender(
-        <MarhalaScreen
-          runtime={runtime(
-            sharedState({
-              turnNumber: 4,
-              activeTeamId: "team-beta",
-              positionsJson: JSON.stringify({
-                "team-alpha": 13,
-                "team-beta": 6,
-              }),
-            }),
-          )}
-        />,
-      );
-      act(() => void vi.advanceTimersByTime(4000));
-      // Server truth wins; no animation holds a token behind.
-      expect(tokenTile("team-alpha")).toBe(13);
-      expect(tokenTile("team-beta")).toBe(6);
-    } finally {
-      vi.useRealTimers();
-    }
   });
 });
 
@@ -1243,9 +1324,10 @@ describe("the frontend never becomes a second source of truth", () => {
     "src/features/live-game-session/match/marhala.presentation.ts",
     "src/features/live-game-session/match/components/marhala-board.tsx",
     "src/features/live-game-session/components/marhala-screen.tsx",
+    "src/features/live-game-session/components/marhala-tv-screen.tsx",
     "src/features/live-game-session/components/marhala-phone-panel.tsx",
-    "src/features/live-game-session/hooks/use-marhala-turn-replay.ts",
-    "src/features/live-game-session/match/components/marhala-movement-roll.tsx",
+    "src/features/live-game-session/components/marhala-phone-screen.tsx",
+    "src/features/live-game-session/components/marhala-question-media.tsx",
   ];
 
   it.each(sources)("resolves no gameplay of its own in %s", (relative) => {
@@ -1254,200 +1336,5 @@ describe("the frontend never becomes a second source of truth", () => {
     // could invent one here would let the board disagree with the runtime.
     expect(source).not.toContain("Math.random");
     expect(source).not.toContain("crypto.getRandomValues");
-  });
-});
-
-describe("the movement roll only reels what the band can produce", () => {
-  const RANGES = {
-    easy: { min: 1, max: 2 },
-    medium: { min: 2, max: 4 },
-    hard: { min: 4, max: 6 },
-  } as const;
-
-  /**
-   * Every value the reel put on screen across the whole beat, in order.
-   *
-   * Sampled rather than timed: the assertion is *which numbers were shown*, not
-   * the pace they were shown at.
-   */
-  const reelValues = (
-    band: keyof typeof RANGES,
-    movement: number,
-    reduced = false,
-  ): { seen: number[]; final: string | null; settledAt: number | null } => {
-    mocks.reducedMotion = reduced;
-    window.matchMedia = ((query: string) => ({
-      matches: reduced && query.includes("reduce"),
-      media: query,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-    })) as never;
-    vi.useFakeTimers();
-    try {
-      const { rerender } = render(
-        <MarhalaScreen
-          runtime={runtime(
-            sharedState({
-              phase: "question",
-              selectedDifficulty: band,
-              positionsJson: JSON.stringify({
-                "team-alpha": 1,
-                "team-beta": 1,
-              }),
-            }),
-          )}
-        />,
-      );
-      rerender(
-        <MarhalaScreen
-          runtime={runtime(
-            sharedState({
-              positionsJson: JSON.stringify({
-                "team-alpha": 1 + movement,
-                "team-beta": 1,
-              }),
-              lastTurnJson: JSON.stringify({
-                turnNumber: 3,
-                teamId: "team-alpha",
-                difficulty: band,
-                correct: true,
-                resolvedBy: "answer",
-                movement,
-                baseLanding: 1 + movement,
-                tile: "normal",
-                finalLanding: 1 + movement,
-              }),
-            }),
-          )}
-        />,
-      );
-      pastAnswerReveal();
-      const seen: number[] = [];
-      let settledAt: number | null = null;
-      for (let elapsed = 0; elapsed <= 820; elapsed += 30) {
-        const node = screen.queryByTestId("marhala-movement-roll");
-        const value = node?.getAttribute("data-roll-value");
-        if (value) seen.push(Number(value));
-        if (
-          settledAt === null &&
-          node?.getAttribute("data-roll-settled") === "true"
-        ) {
-          settledAt = elapsed;
-        }
-        act(() => void vi.advanceTimersByTime(30));
-      }
-      const node = screen.queryByTestId("marhala-movement-roll");
-      return {
-        seen,
-        final: node?.getAttribute("data-roll-value") ?? null,
-        settledAt,
-      };
-    } finally {
-      vi.useRealTimers();
-      mocks.reducedMotion = false;
-    }
-  };
-
-  it.each([["easy", 2] as const, ["medium", 3] as const, ["hard", 5] as const])(
-    "reels only %s's own values",
-    (band, movement) => {
-      const { seen, final } = reelValues(band, movement);
-      const allowed = marhalaBandValues(RANGES[band]);
-      expect(seen.length).toBeGreaterThan(1);
-      // Not one frame offered a number this band cannot produce — no 1–6 die.
-      for (const value of seen) {
-        expect(allowed).toContain(value);
-      }
-      // And it ends on exactly what the server committed.
-      expect(final).toBe(String(movement));
-    },
-  );
-
-  it("never shows a value from another band", () => {
-    // سهل can only ever produce 1 or 2. A d6 reel would show 5 or 6 here.
-    const { seen } = reelValues("easy", 2);
-    expect(seen).not.toContain(4);
-    expect(seen).not.toContain(5);
-    expect(seen).not.toContain(6);
-    expect(seen).not.toContain(3);
-  });
-
-  it("actually reels rather than holding one number", () => {
-    const { seen } = reelValues("hard", 5);
-    expect(new Set(seen).size).toBeGreaterThan(1);
-  });
-
-  it("settles within the reveal beat, then holds the authoritative value", () => {
-    const { settledAt, final } = reelValues("medium", 4);
-    expect(settledAt).not.toBeNull();
-    expect(settledAt!).toBeLessThanOrEqual(820);
-    expect(final).toBe("4");
-  });
-
-  it("skips the reel under reduced motion and presents the result at once", () => {
-    const { seen, settledAt } = reelValues("hard", 6, true);
-    // One value, the server's, settled from the very first frame — no cycling
-    // and nothing that could ever show a number the band cannot produce.
-    expect(seen.length).toBeGreaterThan(0);
-    expect(new Set(seen)).toEqual(new Set([6]));
-    expect(settledAt).toBe(0);
-  });
-
-  it("hands the pawn replay the authoritative landing, not the reel's value", () => {
-    vi.useFakeTimers();
-    try {
-      const { rerender } = render(
-        <MarhalaScreen
-          runtime={runtime(
-            sharedState({
-              phase: "question",
-              selectedDifficulty: "hard",
-              positionsJson: JSON.stringify({
-                "team-alpha": 1,
-                "team-beta": 1,
-              }),
-            }),
-          )}
-        />,
-      );
-      rerender(
-        <MarhalaScreen
-          runtime={runtime(
-            sharedState({
-              positionsJson: JSON.stringify({
-                "team-alpha": 2,
-                "team-beta": 1,
-              }),
-              lastTurnJson: JSON.stringify({
-                turnNumber: 3,
-                teamId: "team-alpha",
-                difficulty: "hard",
-                correct: true,
-                resolvedBy: "answer",
-                movement: 5,
-                baseLanding: 6,
-                tile: "trap",
-                finalLanding: 2,
-              }),
-            }),
-          )}
-        />,
-      );
-      pastAnswerReveal();
-      // The token does not move while the roll is still reeling.
-      expect(tokenTile("team-alpha")).toBe(1);
-      const path: number[] = [1];
-      for (let sample = 0; sample < 40; sample += 1) {
-        act(() => void vi.advanceTimersByTime(200));
-        const tile = tokenTile("team-alpha");
-        if (tile !== undefined && tile !== path[path.length - 1]) {
-          path.push(tile);
-        }
-      }
-      // Walked 2→6 on the server's roll of 5, then the trap's own destination.
-      expect(path).toEqual([1, 2, 3, 4, 5, 6, 2]);
-    } finally {
-      vi.useRealTimers();
-    }
   });
 });

@@ -1,3 +1,9 @@
+/**
+ * بدليل واحد's design is NOT APPROVED (owner hold, 2026-12-17). Do not change, redesign
+ * or move it to the challenge lobby until the owner decides. See
+ * `PAUSED_CHALLENGE_KEYS` in `frontend/src/features/live-game-session/match/lobby-challenges.ts`.
+ */
+
 import { idsFrom } from './gameplay-content-ids';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
@@ -57,6 +63,11 @@ export interface OneClueItemResult {
   points: Record<string, number>;
   winnerTeamIds: string[];
   resolvedAt: string;
+  /**
+   * The player who locked each team's answer (batch 7). Absent on a result
+   * from before it, and for a team that never answered.
+   */
+  answeredBy?: Record<string, string>;
 }
 
 function fail(message: string): never {
@@ -292,6 +303,14 @@ function resolveStage(
     ),
     winnerTeamIds: correctTeams,
     resolvedAt: now.toISOString(),
+    answeredBy: Object.fromEntries(
+      teams.flatMap((teamId) => {
+        const participantId = lockedAnswers[teamId]?.participantId;
+        return typeof participantId === 'string' && participantId
+          ? [[teamId, participantId]]
+          : [];
+      }),
+    ),
   };
   return {
     runtimeState: validateRuntime({

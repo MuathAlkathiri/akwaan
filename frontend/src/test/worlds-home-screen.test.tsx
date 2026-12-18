@@ -198,7 +198,9 @@ describe("home is a dashboard of Worlds", () => {
     // lets a search result show «أكوان» rather than the bare domain.
     const lead = headline.nextElementSibling;
     expect(lead?.tagName).toBe("P");
-    expect(lead).toHaveTextContent(/^أكوان لعبة تحديات جماعية/);
+    expect(lead).toHaveTextContent(
+      /^أكوان لعبة تحديات جماعية للمّة، وكل عالم له تحديه الخاص\. شاشة وحدة للكل، جوال لكل لاعب، وفريق ضد فريق\.$/,
+    );
     // Each active World is a circular portal button keyed by its name.
     expect(
       screen.getByRole("button", { name: "كرة القدم" }),
@@ -225,7 +227,7 @@ describe("home is a dashboard of Worlds", () => {
       ["ألعاب الفيديو", "المرحلة"],
       ["تاريخ", "من أول نغمة"],
     ] as const) {
-      const card = screen.getByRole("button", { name }).parentElement!;
+      const card = screen.getByRole("button", { name }).closest<HTMLElement>("[data-testid=world-card]")!;
       expect(within(card).getByTestId("world-signature")).toHaveTextContent(label);
     }
     // Every caption reserves the same rows, so none is taller than another.
@@ -235,7 +237,7 @@ describe("home is a dashboard of Worlds", () => {
       // Two rows only: the name and the challenge pill. No Scope slots.
       expect(caption.children).toHaveLength(2);
       // The name: one line, never wrapped, never cut with an ellipsis.
-      expect(caption.children[0]).toHaveClass("h-[1lh]");
+      expect(caption.children[0]).toHaveClass("h-8");
       expect(within(caption).getByTestId("world-name").firstElementChild).toHaveClass(
         "whitespace-nowrap",
       );
@@ -252,7 +254,7 @@ describe("home is a dashboard of Worlds", () => {
     renderHome();
 
     const finished = screen.getByRole("button", { name: "كرة القدم" })
-      .parentElement!;
+      .closest<HTMLElement>("[data-testid=world-card]")!;
     // «ختمته! (كأس) عالم جديد بانتظارك»: an achievement, not an empty count.
     const badge = within(finished).getByTestId("world-finished");
     expect(badge).toHaveTextContent("ختمته!");
@@ -262,7 +264,7 @@ describe("home is a dashboard of Worlds", () => {
     ).toHaveTextContent("عالم جديد بانتظارك");
     expect(within(finished).queryByText("0")).toBeNull();
 
-    const open = screen.getByRole("button", { name: "أنمي" }).parentElement!;
+    const open = screen.getByRole("button", { name: "أنمي" }).closest<HTMLElement>("[data-testid=world-card]")!;
     expect(within(open).getByTestId("world-remaining")).toHaveTextContent(
       "12سؤال",
     );
@@ -278,7 +280,7 @@ describe("home is a dashboard of Worlds", () => {
       usableSlots: entry.usableSlots.filter((slot) => slot.family !== "signature"),
     }));
     renderHome();
-    const card = screen.getByRole("button", { name: "تاريخ" }).parentElement!;
+    const card = screen.getByRole("button", { name: "تاريخ" }).closest<HTMLElement>("[data-testid=world-card]")!;
     expect(within(card).getByTestId("world-signature")).toBeEmptyDOMElement();
   });
 
@@ -514,15 +516,14 @@ describe("home is a dashboard of Worlds", () => {
     // The names come from the catalog now, not from a list in this file.
     renderHome();
 
+    const upcoming = screen.getByTestId("upcoming-worlds");
     for (const label of ["الأفلام", "المسلسلات"]) {
-      expect(
-        screen.getByText(label).closest("[aria-disabled]"),
-      ).toHaveAttribute("aria-disabled", "true");
+      expect(within(upcoming).getByText(label)).toBeInTheDocument();
       expect(
         screen.queryByRole("button", { name: label }),
       ).not.toBeInTheDocument();
     }
-    expect(screen.getAllByText("قريبًا")).toHaveLength(2);
+    expect(within(upcoming).queryAllByRole("button")).toHaveLength(0);
   });
 
   it("does not infer an active Match from local browser state", () => {

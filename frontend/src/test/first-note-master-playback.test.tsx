@@ -11,6 +11,7 @@
  * No network, no runtime, no DB.
  */
 import { render, screen, act } from "@testing-library/react";
+import { useEffect, useState, type ComponentProps } from "react";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 
 const session = vi.hoisted(() => ({
@@ -42,6 +43,34 @@ vi.mock("@/features/live-game-session/hooks/live-session-context", () => ({
 
 import { FirstNoteGameplayPanel } from "@/features/live-game-session/components/first-note-gameplay-panel";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
+
+/**
+ * The room's screen never starts the clip by itself: the answering phone's
+ * «شغّلوا المقطع» does, as a new `clipPlaySequence`. This stands in for one
+ * press arriving just after the screen mounted, and keeps it — re-renders
+ * deliver the same number, so they must not play again.
+ */
+function PressedPanel(props: ComponentProps<typeof FirstNoteGameplayPanel>) {
+  const [presses, setPresses] = useState(0);
+  useEffect(() => {
+    setPresses(1);
+  }, []);
+  const modeState = props.runtime.modeState as Record<string, unknown>;
+  return (
+    <FirstNoteGameplayPanel
+      {...props}
+      runtime={
+        {
+          ...props.runtime,
+          modeState: {
+            ...modeState,
+            clipPlaySequence: Number(modeState.clipPlaySequence ?? 0) + presses,
+          },
+        } as GameplayRuntimeSnapshot
+      }
+    />
+  );
+}
 
 const MASTER = "https://cdn.akwaan.test/music/mus-not-001-master.mp3";
 
@@ -140,7 +169,7 @@ describe("bounded Master playback", () => {
     "stops at the authoritative bid of %i seconds",
     (seconds) => {
       render(
-        <FirstNoteGameplayPanel
+        <PressedPanel
           runtime={runtime(state({ finalBidSeconds: seconds, answerOwnerTeamId: "team-a" }))}
           actor="shared-screen"
         />,
@@ -157,9 +186,50 @@ describe("bounded Master playback", () => {
     },
   );
 
+  it.each([
+    ["no bid in the state", {}],
+    ["a bid above the limit", { finalBidSeconds: 240 }],
+    ["a steal with no length of its own", { phase: "steal" }],
+  ])("pauses at 15 s with %s, and shows 15 s as the length", (_, over) => {
+    render(
+      <PressedPanel
+        runtime={runtime(state({ answerOwnerTeamId: "team-a", ...over }))}
+        actor="shared-screen"
+      />,
+    );
+    expect(playCalls).toBe(1);
+    expect(screen.getByTestId("first-note-progress")).toHaveAttribute(
+      "max",
+      "15",
+    );
+    expect(screen.getByTestId("first-note-clock")).toHaveTextContent(
+      "0:00 / 0:15",
+    );
+    // The file's own four-minute length is never offered to the room.
+    expect(el()).not.toHaveAttribute("controls");
+
+    advanceTo(14.9);
+    expect(paused).toHaveLength(0);
+    advanceTo(15.2);
+    expect(paused).toHaveLength(1);
+    expect(el().currentTime).toBe(15);
+  });
+
+  it("shows the clip's own length for a shorter bid", () => {
+    render(
+      <PressedPanel
+        runtime={runtime(state({ finalBidSeconds: 7, answerOwnerTeamId: "team-a" }))}
+        actor="shared-screen"
+      />,
+    );
+    expect(screen.getByTestId("first-note-clock")).toHaveTextContent(
+      "0:00 / 0:07",
+    );
+  });
+
   it("starts again from 0 when play is pressed on a finished clip", () => {
     render(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(state({ finalBidSeconds: 7, answerOwnerTeamId: "team-a" }))}
         actor="shared-screen"
       />,
@@ -177,7 +247,7 @@ describe("bounded Master playback", () => {
 
   it("plays on from a point the viewer seeked to below the boundary", () => {
     render(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(state({ finalBidSeconds: 7, answerOwnerTeamId: "team-a" }))}
         actor="shared-screen"
       />,
@@ -192,7 +262,7 @@ describe("bounded Master playback", () => {
 
   it("plays only the first 15s of a Master that is physically longer", () => {
     render(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(state({ finalBidSeconds: 15, answerOwnerTeamId: "team-a" }))}
         actor="shared-screen"
       />,
@@ -207,7 +277,7 @@ describe("bounded Master playback", () => {
     const urls = new Set<string>();
     for (const seconds of [1, 4, 9, 15]) {
       const { unmount } = render(
-        <FirstNoteGameplayPanel
+        <PressedPanel
           runtime={runtime(state({ finalBidSeconds: seconds, answerOwnerTeamId: "team-a" }))}
           actor="shared-screen"
         />,
@@ -223,7 +293,7 @@ describe("bounded Master playback", () => {
 describe("steal", () => {
   it("reuses the same Master and the same winning bid, granting no extra audio", () => {
     const { rerender } = render(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(state({ finalBidSeconds: 3, answerOwnerTeamId: "team-a" }))}
         actor="shared-screen"
       />,
@@ -234,7 +304,7 @@ describe("steal", () => {
 
     // A wrong answer hands the opponent the one steal attempt.
     rerender(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(
           state({ phase: "steal", finalBidSeconds: 3, answerOwnerTeamId: "team-b" }),
         )}
@@ -243,9 +313,6 @@ describe("steal", () => {
     );
     expect(el().getAttribute("src")).toBe(answeringSrc);
     expect(el()).toHaveAttribute("data-clip-seconds", "3");
-    expect(screen.getByTestId("first-note-answer-phase")).toHaveTextContent(
-      "مدة المقطع: 3 ثواني",
-    );
 
     // Same authorisation, so the steal must not re-trigger a fresh play.
     expect(playCalls).toBe(1);
@@ -260,18 +327,18 @@ describe("idempotency and cleanup", () => {
       runtime: runtime(state({ finalBidSeconds: 5, answerOwnerTeamId: "team-a" })),
       actor: "shared-screen" as const,
     };
-    const { rerender } = render(<FirstNoteGameplayPanel {...props} />);
+    const { rerender } = render(<PressedPanel {...props} />);
     expect(playCalls).toBe(1);
 
     // A duplicate socket update / reconnect adoption carrying identical state.
     rerender(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(state({ finalBidSeconds: 5, answerOwnerTeamId: "team-a" }))}
         actor="shared-screen"
       />,
     );
     rerender(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(state({ finalBidSeconds: 5, answerOwnerTeamId: "team-a" }))}
         actor="shared-screen"
       />,
@@ -281,13 +348,13 @@ describe("idempotency and cleanup", () => {
 
   it("preserves the authoritative bid across a reconnect re-render", () => {
     const { rerender } = render(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(state({ finalBidSeconds: 2, answerOwnerTeamId: "team-a" }))}
         actor="shared-screen"
       />,
     );
     rerender(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(state({ finalBidSeconds: 2, answerOwnerTeamId: "team-a" }))}
         actor="shared-screen"
       />,
@@ -299,7 +366,7 @@ describe("idempotency and cleanup", () => {
 
   it("stops audio when the stage unmounts", () => {
     const { unmount } = render(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(state({ finalBidSeconds: 6, answerOwnerTeamId: "team-a" }))}
         actor="shared-screen"
       />,
@@ -313,7 +380,7 @@ describe("idempotency and cleanup", () => {
 describe("projection privacy", () => {
   it("renders no Master audio element on a player's phone", () => {
     render(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(
           // A phone's projection carries no audioJson at all; even were one to
           // arrive, the surface must not mount a player-side player.
@@ -333,7 +400,7 @@ describe("Master audio URL resolution", () => {
 
   const renderWith = (url: string) =>
     render(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(
           state({
             finalBidSeconds: 4,
@@ -361,7 +428,7 @@ describe("Master audio URL resolution", () => {
 
   it("resolves the auction-phase preload element the same way", () => {
     render(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(
           state({ phase: "auction", biddingTeamId: "team-a", audioJson: audioJson(RELATIVE) }),
         )}
@@ -386,7 +453,7 @@ describe("Master audio URL resolution", () => {
 
   it("mounts no audio on a phone even when the URL resolves", () => {
     render(
-      <FirstNoteGameplayPanel
+      <PressedPanel
         runtime={runtime(
           state({ finalBidSeconds: 4, answerOwnerTeamId: "team-a", audioJson: audioJson(RELATIVE) }),
         )}
@@ -396,5 +463,44 @@ describe("Master audio URL resolution", () => {
     expect(screen.queryByTestId("first-note-audio")).toBeNull();
     expect(screen.queryByTestId("first-note-audio-preload")).toBeNull();
     expect(playCalls).toBe(0);
+  });
+});
+
+describe("the answering phone starts the clip", () => {
+  it("never plays by itself, nor for a press it found already made", () => {
+    // A screen that arrives (or reloads) after a press does not replay it.
+    render(
+      <FirstNoteGameplayPanel
+        runtime={runtime(
+          state({ finalBidSeconds: 5, answerOwnerTeamId: "team-a", clipPlaySequence: 2 }),
+        )}
+        actor="shared-screen"
+      />,
+    );
+    expect(playCalls).toBe(0);
+  });
+
+  it("plays from the start for every new press, as often as the team asks", () => {
+    const at = (presses: number) =>
+      runtime(
+        state({
+          finalBidSeconds: 5,
+          answerOwnerTeamId: "team-a",
+          clipPlaySequence: presses,
+        }),
+      );
+    const { rerender } = render(
+      <FirstNoteGameplayPanel runtime={at(0)} actor="shared-screen" />,
+    );
+    rerender(<FirstNoteGameplayPanel runtime={at(1)} actor="shared-screen" />);
+    expect(playCalls).toBe(1);
+    advanceTo(5);
+    expect(paused).toEqual([5]);
+    rerender(<FirstNoteGameplayPanel runtime={at(2)} actor="shared-screen" />);
+    expect(playCalls).toBe(2);
+    expect(el().currentTime).toBe(0);
+    // The same number again is not a press.
+    rerender(<FirstNoteGameplayPanel runtime={at(2)} actor="shared-screen" />);
+    expect(playCalls).toBe(2);
   });
 });

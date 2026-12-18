@@ -22,6 +22,8 @@ const mocks = vi.hoisted(() => ({
   createMatch: vi.fn(),
   cancelSession: vi.fn(),
   takeOverPlayers: vi.fn(),
+  scopeAvailability: vi.fn(),
+  scopeCheck: vi.fn(),
 }));
 
 /** Every server call the wizard could possibly make, counted in one place. */
@@ -48,6 +50,16 @@ vi.mock("@/features/match-setup/api/unified-match.api", () => ({
   createUnifiedMatch: mocks.createMatch,
   markLiveSessionReady: mocks.markReady,
   startLiveSession: mocks.startSession,
+}));
+
+// The setup reads about the host's own account (used-up Scopes, whether four
+// Scopes can fill the board). Reads, not creation: they are not server calls in
+// the sense the negative assertions above count.
+vi.mock("@/features/match-setup/api/setup-content-check", () => ({
+  useScopeAvailability: (worldIds: string[]) =>
+    mocks.scopeAvailability(worldIds),
+  useScopeCheck: (worldId: string, selectedScopeIds: string[]) =>
+    mocks.scopeCheck(worldId, selectedScopeIds),
 }));
 
 vi.mock("@/components/auth/require-auth", () => ({
@@ -180,6 +192,9 @@ beforeEach(() => {
   mocks.createMatch.mockResolvedValue(boardSnapshot("session-1"));
   mocks.cancelSession.mockResolvedValue({ sessionId: "session-1", revision: 3 });
   mocks.takeOverPlayers.mockResolvedValue({ invitedPlayerCount: 0 });
+  // Nothing used up, and any four Scopes can fill the board.
+  mocks.scopeAvailability.mockReturnValue({ data: undefined });
+  mocks.scopeCheck.mockReturnValue({ data: { ok: true }, isFetching: false });
 });
 
 /** Picks a World, then its first four offered Scopes, then continues. */
@@ -240,6 +255,16 @@ describe("pre-match setup wizard", () => {
     // No sequential stage is ever rendered here.
     expect(screen.queryByText(/رمية الاختيار/)).toBeNull();
     expect(serverCalls()).toBe(0);
+  });
+
+  it("says once, on the first World only, that a big screen is better", async () => {
+    const user = userEvent.setup();
+    render(<MatchSetupWizard />);
+    expect(screen.getByTestId("big-screen-note")).toHaveTextContent(
+      "أكوان أحلى على شاشة كبيرة مشتركة أو لابتوب",
+    );
+    await configureOccurrence(user, "انمي", ANIME_FIRST_FOUR);
+    expect(screen.queryByTestId("big-screen-note")).toBeNull();
   });
 
   it("opens directly on Scopes when a World comes from the home card", async () => {
@@ -559,6 +584,144 @@ describe("pre-match setup wizard", () => {
       await waitFor(() => expect(screen.getByRole("alert")).toBeTruthy());
       expect(screen.getByTestId("match-setup-wizard").dataset.step).toBe("scopes");
       expect(screen.getByRole("alert").textContent).toContain("مباراة قائمة");
+    });
+  });
+
+  describe("used-up Scopes and short boards (owner, 2026-12-15)", () => {
+    const availability = (
+      rows: Array<{
+        worldId: string;
+        spentScopeIds?: string[];
+        openScopeCount: number;
+      }>,
+    ) => ({
+      data: new Map(
+        rows.map((row) => [
+          row.worldId,
+          { spentScopeIds: [], ...row },
+        ]),
+      ),
+    });
+
+    it("does not offer a Scope this account has used up", async () => {
+      const user = userEvent.setup();
+      mocks.scopeAvailability.mockReturnValue(
+        availability([
+          {
+            worldId: ANIME,
+            spentScopeIds: ["anime-scope-1"],
+            openScopeCount: 7,
+          },
+        ]),
+      );
+      render(<MatchSetupWizard />);
+
+      await user.click(screen.getByRole("button", { name: "انمي" }));
+      expect(screen.getAllByTestId("scope-capsule")).toHaveLength(7);
+      expect(screen.queryByRole("button", { name: "نطاق أنمي 1" })).toBeNull();
+    });
+
+    it("cannot pick a World with fewer than four unused Scopes left", async () => {
+      const user = userEvent.setup();
+      mocks.scopeAvailability.mockReturnValue(
+        availability([
+          { worldId: ANIME, openScopeCount: 8 },
+          { worldId: FOOTBALL, openScopeCount: 3 },
+        ]),
+      );
+      render(<MatchSetupWizard />);
+
+      const football = screen.getByRole("button", { name: "كرة القدم" });
+      expect(football).toBeDisabled();
+      expect(screen.getByTestId("world-used-up")).toHaveTextContent(
+        "ما بقى فيه 4 نطاقات جديدة لكم",
+      );
+      await user.click(football);
+      expect(screen.getByTestId("match-setup-wizard").dataset.step).toBe(
+        "world",
+      );
+      expect(screen.getByRole("button", { name: "انمي" })).not.toBeDisabled();
+    });
+
+    it("blocks Continue and names the Scope when four cannot fill the board", async () => {
+      const user = userEvent.setup();
+      mocks.scopeCheck.mockImplementation(
+        (_worldId: string, ids: string[]) =>
+          ids.length === 4
+            ? {
+                data: {
+                  ok: false,
+                  shortfall: {
+                    scopeId: "anime-scope-2",
+                    scopeName: "الخدع البصرية",
+                    message:
+                      "نطاق الخدع البصرية ما فيه أسئلة كافية، اختر نطاق ثاني",
+                  },
+                },
+                isFetching: false,
+              }
+            : { data: undefined, isFetching: false },
+      );
+      render(<MatchSetupWizard />);
+
+      await configureOccurrence(user, "انمي", ANIME_FIRST_FOUR, {
+        confirm: false,
+      });
+      expect(mocks.scopeCheck).toHaveBeenLastCalledWith(
+        ANIME,
+        expect.arrayContaining(["anime-scope-0", "anime-scope-3"]),
+      );
+      expect(screen.getByTestId("scope-shortfall")).toHaveTextContent(
+        "نطاق الخدع البصرية ما فيه أسئلة كافية، اختر نطاق ثاني",
+      );
+      expect(screen.getByTestId("scope-shortfall").textContent).not.toContain(
+        "سكوب",
+      );
+      expect(screen.getByRole("button", { name: "متابعة" })).toBeDisabled();
+    });
+
+    it("holds Continue while the server is still checking", async () => {
+      const user = userEvent.setup();
+      mocks.scopeCheck.mockReturnValue({ data: undefined, isFetching: true });
+      render(<MatchSetupWizard />);
+
+      await configureOccurrence(user, "انمي", ANIME_FIRST_FOUR, {
+        confirm: false,
+      });
+      expect(screen.getByRole("button", { name: "متابعة" })).toBeDisabled();
+      expect(screen.getByText("نتأكد إن الأسئلة تكفي...")).toBeTruthy();
+    });
+
+    it("shows the server's own sentence when Match creation finds a short board", async () => {
+      const user = userEvent.setup();
+      mocks.createMatch.mockRejectedValue({
+        isAxiosError: true,
+        code: undefined,
+        response: {
+          status: 400,
+          data: {
+            code: "MATCH_SCOPE_CONTENT_SHORT",
+            message: "World occurrence 1: moving-xo is short",
+            details: {
+              occurrenceIndex: 1,
+              userMessage:
+                "نطاق الخدع البصرية ما فيه أسئلة كافية، اختر نطاق ثاني",
+            },
+          },
+        },
+        message: "Bad Request",
+      });
+      render(<MatchSetupWizard />);
+
+      await configureWholeMatch(user);
+      await user.click(screen.getByRole("button", { name: "جهّز الغرفة" }));
+
+      await waitFor(() =>
+        expect(screen.getByRole("alert").textContent).toContain(
+          "نطاق الخدع البصرية ما فيه أسئلة كافية، اختر نطاق ثاني",
+        ),
+      );
+      expect(screen.getByRole("alert").textContent).toContain("العالم الثاني");
     });
   });
 

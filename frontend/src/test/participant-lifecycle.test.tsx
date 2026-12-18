@@ -259,8 +259,9 @@ describe("a phone waits instead of showing the host board", () => {
     expect(waiting.dataset.matchComplete).toBe("true");
     // Told from this phone's side: its team won, and both totals are shown.
     expect(waiting.dataset.matchOutcome).toBe("win");
-    expect(waiting.textContent).toContain("فزتم بالمباراة!");
-    expect(waiting.textContent).toContain("فريقكم");
+    expect(waiting.textContent).toContain("كفو! المباراة لكم");
+    // One way to share, on every phone.
+    expect(screen.getByTestId("match-share")).toHaveTextContent("شاركوا النتيجة");
     expect(screen.queryByTestId("unified-match-complete")).toBeNull();
   });
 });

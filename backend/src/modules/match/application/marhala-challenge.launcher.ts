@@ -7,6 +7,7 @@ import {
 import {
   MARHALA_GAMEPLAY_PLUGIN,
   marhalaResult,
+  marhalaTurns,
 } from '../../live-game-sessions/domain/marhala-gameplay.plugin';
 import { MARHALA_MODE_KEY } from '../../live-game-sessions/domain/marhala-board';
 import { StartMarhalaGameplay } from '../../live-game-sessions/application/start-marhala-gameplay.use-case';
@@ -17,6 +18,10 @@ import {
   MatchChallengeLaunchContext,
   MatchChallengeLauncher,
 } from './challenge-launcher.registry';
+import {
+  sumByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 /**
  * "المرحلة" on a Match board.
@@ -127,6 +132,15 @@ export class MarhalaChallengeLauncher
     runtime: GameplayRuntimeState,
   ): MatchChallengeCompletionSummary {
     const result = marhalaResult(runtime.runtimeState ?? {});
+    const turns = marhalaTurns(runtime.runtimeState ?? {});
+    // Squares a right answer actually moved the team, trap or boost included:
+    // «الأصنصير».
+    const steps = (turn: (typeof turns)[number]) =>
+      turn.correct &&
+      typeof turn.finalLanding === 'number' &&
+      typeof turn.fromPosition === 'number'
+        ? turn.finalLanding - turn.fromPosition
+        : 0;
     return {
       challengeKey: this.key,
       // The mechanic's own verdict, verbatim. A race nobody finished has no
@@ -138,6 +152,26 @@ export class MarhalaChallengeLauncher
         endedBy: result?.endedBy ?? 'finish',
         positions: result?.positions ?? {},
         turnsPlayed: result?.turnsPlayed ?? 0,
+        turns: turns.map((turn) => ({
+          turnNumber: turn.turnNumber,
+          teamId: turn.teamId,
+          participantId: turn.participantId ?? null,
+          correct: turn.correct,
+          steps: steps(turn),
+        })),
+        playerStats: tallyPlayerStats(
+          turns.map((turn) => ({
+            participantId: turn.participantId,
+            correct: turn.correct,
+            at: turn.resolvedAt,
+          })),
+        ),
+        titleStat: sumByParticipant(
+          turns.map((turn) => ({
+            participantId: turn.participantId,
+            value: steps(turn),
+          })),
+        ),
       },
     };
   }

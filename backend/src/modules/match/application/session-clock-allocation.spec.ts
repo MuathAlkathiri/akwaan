@@ -34,6 +34,7 @@ describe('allocateSessionClocksForLaunch', () => {
         create: jest.fn(),
         findById: jest.fn().mockResolvedValue(stored),
         findOwnedSessionRefs: jest.fn(),
+        findTitleRosters: jest.fn(),
         findRecentlyActiveOwnedSessionIds: jest.fn(),
         findSessionIdsInBombCountdown: jest.fn(),
         save: jest.fn().mockImplementation(() => {

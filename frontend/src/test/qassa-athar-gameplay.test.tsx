@@ -6,7 +6,9 @@ import { MobileGameplayShell } from "@/features/live-game-session/match/componen
 import {
   normalizeArabicSearch,
   type QassaAtharColumnView,
+  qassaAtharChips,
   qassaAtharClueText,
+  qassaAtharLegsLabel,
   qassaAtharTableDensity,
   readQassaAtharView,
   searchQassaAtharAnimals,
@@ -218,17 +220,46 @@ const renderScreen = (
 };
 
 describe("the خمّن المخفي table on the shared screen", () => {
-  it("draws each guess with the verdict it was sent, in words as well as colour", () => {
+  it("draws each guess with what each cell means, in words as well as colour", () => {
     renderScreen();
     expect(screen.getByTestId("qassa-athar-row-1")).toHaveTextContent("الأسد");
-    const size = screen.getByTestId("qassa-athar-cell-1-weightKg");
-    expect(size).toHaveTextContent("190 كجم");
-    expect(size).toHaveAttribute("data-verdict", "higher");
-    expect(screen.getByTestId("qassa-athar-cell-1-legs")).toHaveAttribute(
-      "data-verdict",
-      "lower",
+    const weight = screen.getByTestId("qassa-athar-cell-1-weightKg");
+    expect(weight).toHaveTextContent("أثقل من 190 كجم");
+    expect(weight).toHaveAttribute("data-tone", "hint");
+    const legs = screen.getByTestId("qassa-athar-cell-1-legs");
+    expect(legs).toHaveTextContent("أقل من 8");
+    expect(legs).toHaveAttribute("data-verdict", "lower");
+    // Red is for a miss only; the diet cell drops «ياكل».
+    const diet = screen.getByTestId("qassa-athar-cell-1-diet");
+    expect(diet).toHaveAttribute("data-tone", "miss");
+    expect(diet).toHaveTextContent("لحم");
+    expect(diet).not.toHaveTextContent("ياكل");
+    expect(screen.getByTestId("qassa-athar-cell-1-class")).toHaveAttribute(
+      "data-tone",
+      "match",
     );
-    expect(screen.getByTestId("qassa-athar-legend")).toBeInTheDocument();
+  });
+
+  it("never cuts a value: a column holds its widest value", () => {
+    renderScreen();
+    const table = screen.getByTestId("qassa-athar-table");
+    expect(table.style.gridTemplateColumns).toContain("minmax(max-content");
+  });
+
+  it("always draws the eight slots, grouped by their points", () => {
+    renderScreen();
+    // Row 1 is a guess, 2 a timeout, 3 the turn; 4 to 8 wait empty.
+    for (const slot of [4, 5, 6, 7, 8]) {
+      expect(screen.getByTestId(`qassa-athar-empty-${slot}`)).toBeInTheDocument();
+    }
+    expect(screen.getByTestId("qassa-athar-group-3")).toHaveAttribute(
+      "data-state",
+      "current",
+    );
+    expect(screen.getByTestId("qassa-athar-group-2")).toHaveAttribute(
+      "data-state",
+      "future",
+    );
   });
 
   it("draws whatever columns the server declares, a sixth one included", () => {
@@ -269,26 +300,31 @@ describe("the خمّن المخفي table on the shared screen", () => {
       "السرعة",
     ]);
     const speed = screen.getByTestId("qassa-athar-cell-1-speed");
-    expect(speed).toHaveTextContent("سريع");
+    expect(speed).toHaveTextContent("أقل من سريع");
     expect(speed).toHaveTextContent("السرعة المخفي أقل");
   });
 
   it("keeps a timed-out turn as a row, so the guess number still counts", () => {
     renderScreen();
-    expect(screen.getByTestId("qassa-athar-row-2")).toHaveTextContent(
-      "انتهى الوقت",
-    );
+    const row = screen.getByTestId("qassa-athar-row-2");
+    expect(row).toHaveAttribute("data-kind", "timeout");
+    expect(row).toHaveTextContent("صقور الرياض");
+    expect(row).toHaveTextContent("خلص وقتهم");
   });
 
   it("shows whose turn it is and never names the hidden animal mid-round", () => {
     renderScreen();
     expect(screen.getByTestId("qassa-athar-turn-row")).toHaveTextContent(
-      "أسود الشمال",
+      "أسود الشمال يختارون...",
     );
-    expect(screen.queryByTestId("qassa-athar-reveal")).not.toBeInTheDocument();
-    expect(screen.getByTestId("qassa-athar-points")).toHaveTextContent(
-      "3 نقاط",
+    expect(screen.getByTestId("play-title")).toHaveTextContent(
+      "وش الحيوان المخفي؟",
     );
+    expect(screen.getByTestId("play-subtitle")).toHaveTextContent(
+      "الجولة 1 من 3، التخمين 3 من 8",
+    );
+    expect(screen.getByText("القرار عند مُعاذ")).toBeInTheDocument();
+    expect(screen.queryByText("الجمل")).not.toBeInTheDocument();
   });
 
   it("offers no way to guess from the shared screen", () => {
@@ -297,57 +333,60 @@ describe("the خمّن المخفي table on the shared screen", () => {
     expect(screen.queryByTestId("qassa-athar-submit")).not.toBeInTheDocument();
   });
 
+  it("headlines a guess that just landed while its row turns over", () => {
+    renderScreen(
+      baseState({
+        rowsJson: JSON.stringify([guess(1, "lion", "الأسد")]),
+        guessNumber: 2,
+        activeTeamId: B,
+        // The turn's clock started a second ago.
+        deadlineAt: "2026-12-11T18:01:09.000Z",
+      }),
+    );
+    expect(screen.getByTestId("qassa-athar-tv-guess")).toBeInTheDocument();
+    expect(screen.getByTestId("play-title")).toHaveTextContent("خمّنوا الأسد!");
+    expect(screen.getByTestId("play-subtitle")).toHaveTextContent(
+      "باقي الأكل، البيئة، الوزن والأرجل",
+    );
+    expect(screen.getByText("مو هي")).toBeInTheDocument();
+    expect(screen.getByText("جاهم الدور")).toBeInTheDocument();
+  });
+
   it("reveals the animal and the winner once the round is won", () => {
-    renderScreen(wonState(), [ADVANCE]);
-    expect(screen.getByTestId("qassa-athar-reveal-name")).toHaveTextContent(
-      "الجمل",
+    renderScreen(wonState());
+    expect(screen.getByTestId("play-title")).toHaveTextContent("الجمل!");
+    expect(screen.getByTestId("play-subtitle")).toHaveTextContent(
+      "أسود الشمال عرفوه من التخمين 3، ولهم 3 نقاط",
     );
-    expect(screen.getByTestId("qassa-athar-reveal")).toHaveTextContent(
-      "أسود الشمال",
+    expect(screen.getByTestId("qassa-athar-row-3")).toHaveAttribute(
+      "data-correct",
+      "true",
     );
-    expect(screen.getByTestId(`qassa-athar-status-${A}`)).toHaveTextContent(
-      "كسبوا الجولة",
-    );
+    expect(screen.getByText("عرفوه!")).toBeInTheDocument();
   });
 
   it("moves to the next round only when the server allows it", () => {
     const { cmd } = renderScreen(wonState(), [ADVANCE]);
-    fireEvent.click(screen.getByTestId("qassa-athar-advance"));
+    const next = screen.getByTestId("navigator-next");
+    expect(next).toHaveTextContent("الجولة 2");
+    fireEvent.click(next);
     expect(cmd).toHaveBeenCalledWith(
       "gameplay-command",
       expect.objectContaining({ commandType: "advance-qassa-athar" }),
     );
   });
 
-  it("hides the advance control when the action is not available", () => {
-    renderScreen(wonState(), []);
-    expect(screen.queryByTestId("qassa-athar-advance")).not.toBeInTheDocument();
+  it("draws the way on still when the action is not available", () => {
+    renderScreen(wonState());
+    expect(screen.getByTestId("navigator-next").tagName).not.toBe("BUTTON");
   });
 
-  it("says nobody found it when the eight guesses run out", () => {
+  it("says nobody found it, and what the animal was, when the eight guesses run out", () => {
     renderScreen(
-      wonState({
+      baseState({
         phase: "exhausted",
-        revealJson: JSON.stringify({
-          roundIndex: 0,
-          outcome: "exhausted",
-          animalId: "camel",
-          nameAr: "الجمل",
-          winnerTeamId: null,
-          points: 0,
-          guessesUsed: 8,
-        }),
-      }),
-    );
-    const reveal = screen.getByTestId("qassa-athar-reveal");
-    expect(reveal).toHaveTextContent("الجمل");
-    expect(reveal).toHaveTextContent("ما أحد عرفه");
-  });
-
-  it("closes the table with the animal's own row when nobody found it", () => {
-    renderScreen(
-      wonState({
-        phase: "exhausted",
+        deadlineAt: null,
+        guessNumber: 8,
         revealJson: JSON.stringify({
           roundIndex: 0,
           outcome: "exhausted",
@@ -357,97 +396,39 @@ describe("the خمّن المخفي table on the shared screen", () => {
           points: 0,
           guessesUsed: 8,
           answerCells: [
-            {
-              column: "class",
-              value: "mammal",
-              labelAr: "ثدييات",
-              verdict: "match",
-            },
-            {
-              column: "diet",
-              value: "herbivore",
-              labelAr: "ياكل نبات",
-              verdict: "match",
-            },
-            {
-              column: "habitat",
-              value: "desert",
-              labelAr: "صحراء",
-              verdict: "match",
-            },
-            {
-              column: "weightKg",
-              value: "large",
-              labelAr: "500 كجم",
-              verdict: "match",
-            },
+            { column: "class", value: "mammal", labelAr: "ثدييات", verdict: "match" },
+            { column: "diet", value: "herbivore", labelAr: "ياكل نبات", verdict: "match" },
+            { column: "habitat", value: "desert", labelAr: "صحراء", verdict: "match" },
+            { column: "weightKg", value: 600, labelAr: "600 كجم", verdict: "match" },
             { column: "legs", value: 4, labelAr: "4", verdict: "match" },
           ],
         }),
       }),
     );
-    expect(screen.getByTestId("qassa-athar-answer-row")).toHaveTextContent(
-      "الجمل",
+    expect(screen.getByTestId("play-title")).toHaveTextContent(
+      "محد عرفه! الجمل",
     );
-    const habitat = screen.getByTestId("qassa-athar-cell-answer-habitat");
-    expect(habitat).toHaveTextContent("صحراء");
-    expect(habitat).toHaveAttribute("data-verdict", "match");
-  });
-
-  it("adds no answer row to a round that was won", () => {
-    renderScreen(wonState());
-    expect(
-      screen.queryByTestId("qassa-athar-answer-row"),
-    ).not.toBeInTheDocument();
-  });
-
-  it("names the challenge winner at the end, or a tie", () => {
-    renderScreen(
-      baseState({
-        phase: "completed",
-        deadlineAt: null,
-        resultJson: JSON.stringify({
-          winnerTeamId: B,
-          tie: false,
-          totals: { [A]: 2, [B]: 5 },
-        }),
-      }),
+    expect(screen.getByTestId("play-subtitle")).toHaveTextContent(
+      "ثدييات، ياكل نبات، صحراء، 600 كجم، 4 أرجل",
     );
-    expect(screen.getByTestId("qassa-athar-recap-winner")).toHaveTextContent(
-      "صقور الرياض",
-    );
-  });
-
-  it("shows a tie as a tie", () => {
-    renderScreen(
-      baseState({
-        phase: "completed",
-        deadlineAt: null,
-        resultJson: JSON.stringify({
-          winnerTeamId: null,
-          tie: true,
-          totals: { [A]: 3, [B]: 3 },
-        }),
-      }),
-    );
-    expect(screen.getByTestId("qassa-athar-tie")).toBeInTheDocument();
+    expect(screen.getAllByText("ما عرفوه")).toHaveLength(2);
   });
 });
 
 describe("the phone the decision sits with", () => {
-  it("sums up what is known so far", () => {
+  it("sums up what is known so far, as chips", () => {
     renderPhone(deciderState());
-    const summary = screen.getByTestId("qassa-athar-summary");
-    expect(summary).toHaveTextContent("ثدييات");
-    expect(summary).toHaveTextContent("مو سهول أفريقيا");
-    expect(summary).toHaveTextContent("الوزن أكثر من الأسد");
+    const chips = screen.getByTestId("qassa-athar-chips");
+    expect(chips).toHaveTextContent("ثدييات");
+    expect(chips).toHaveTextContent("سهول أفريقيا");
+    expect(chips).toHaveTextContent("أثقل من 190 كجم");
   });
 
   it("sends the chosen animal with the assignment it was given", () => {
     const { cmd } = renderPhone(deciderState());
     fireEvent.click(screen.getByTestId("qassa-athar-animal-camel"));
     expect(screen.getByTestId("qassa-athar-submit")).toHaveTextContent(
-      "خمّنوا: الجمل",
+      "خمّنوا الجمل",
     );
     fireEvent.click(screen.getByTestId("qassa-athar-submit"));
     expect(cmd).toHaveBeenCalledTimes(1);
@@ -472,6 +453,9 @@ describe("the phone the decision sits with", () => {
   it("sends nothing until an animal is chosen", () => {
     const { cmd } = renderPhone(deciderState());
     expect(screen.getByTestId("qassa-athar-submit")).toBeDisabled();
+    expect(screen.getByTestId("qassa-athar-submit")).toHaveTextContent(
+      "اختاروا حيوان",
+    );
     fireEvent.click(screen.getByTestId("qassa-athar-submit"));
     expect(cmd).not.toHaveBeenCalled();
   });
@@ -501,28 +485,29 @@ describe("the phone the decision sits with", () => {
 });
 
 describe("the other phones", () => {
-  it("tells a teammate who the decision sits with, and gives no controls", () => {
+  it("shows a teammate the list without buttons, and who decides", () => {
     renderPhone(baseState({ actorTeamId: A, isAssignedActor: false }), "p-2");
-    expect(screen.getByTestId("qassa-athar-waiting")).toHaveTextContent(
+    expect(screen.getByTestId("qassa-athar-decider")).toHaveTextContent(
       "القرار عند مُعاذ",
     );
     expect(screen.queryByTestId("qassa-athar-submit")).not.toBeInTheDocument();
-    expect(screen.getByTestId("qassa-athar-summary")).toBeInTheDocument();
+    expect(screen.getByTestId("qassa-athar-animal-camel")).toBeDisabled();
   });
 
-  it("tells the waiting team the other team is choosing", () => {
+  it("tells the waiting team whose turn it is", () => {
     renderPhone(baseState({ actorTeamId: B, isAssignedActor: false }), "p-3");
-    expect(screen.getByTestId("qassa-athar-waiting")).toHaveTextContent(
-      "أسود الشمال يختارون…",
+    expect(screen.getByTestId("qassa-athar-phone-wait")).toHaveTextContent(
+      "الدور على أسود الشمال",
+    );
+    expect(screen.getByTestId("qassa-athar-phone-wait")).toHaveTextContent(
+      "فكروا في تخمينكم الجاي",
     );
     expect(screen.queryByTestId("qassa-athar-search")).not.toBeInTheDocument();
   });
 
   it("shows the reveal on the phone too", () => {
     renderPhone(wonState({ actorTeamId: B, isAssignedActor: false }), "p-3");
-    expect(screen.getByTestId("qassa-athar-reveal-name")).toHaveTextContent(
-      "الجمل",
-    );
+    expect(screen.getByTestId("ryo-phone-after")).toHaveTextContent("الجمل!");
   });
 });
 
@@ -658,5 +643,23 @@ describe("the helpers", () => {
     expect(qassaAtharTableDensity(4)).toBe("roomy");
     expect(qassaAtharTableDensity(6)).toBe("snug");
     expect(qassaAtharTableDensity(8)).toBe("tight");
+  });
+});
+
+describe("the batch-5 wording", () => {
+  it("merges two weight bounds into one chip, and words legs", () => {
+    const chips = qassaAtharChips([
+      { column: "legs", kind: "confirmed", value: 4, labelAr: "4" },
+      { column: "diet", kind: "excluded", value: "carnivore", labelAr: "ياكل لحم" },
+      { column: "weightKg", kind: "above", value: 199, labelAr: "199 كجم", animalId: "lion", animalNameAr: "الأسد" },
+      { column: "weightKg", kind: "below", value: 4000, labelAr: "4 طن", animalId: "elephant", animalNameAr: "الفيل" },
+    ] as never);
+    expect(chips.map((chip) => [chip.tone, chip.text])).toEqual([
+      ["match", "4 أرجل"],
+      ["miss", "لحم"],
+      ["hint", "بين 199 كجم و4 طن"],
+    ]);
+    expect(qassaAtharLegsLabel(2)).toBe("رجلين");
+    expect(qassaAtharLegsLabel(0)).toBe("بدون أرجل");
   });
 });

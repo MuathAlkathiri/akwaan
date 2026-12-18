@@ -1,4 +1,7 @@
 import {
+  BOMB_BOOM_HOLD_MS,
+  BOMB_BOOM_PHASE,
+  BOMB_FINISH_BOOM_COMMAND,
   BOMB_GAMEPLAY_PLUGIN,
   BOMB_MODE_KEY,
   bombTerminalSummary,
@@ -123,6 +126,37 @@ describe('Bomb gameplay rules', () => {
     }).toEqual(runtimeState);
   });
 
+  it('credits a correct answer to the player holding the bomb (batch 7)', () => {
+    const answered = BOMB_GAMEPLAY_PLUGIN.handleCommand!(
+      {
+        sessionId: 's',
+        runtimeId: 'r',
+        activeTeamId: 'team-a',
+        submitterParticipantId: 'holder-a',
+        now: new Date('2026-01-01T00:00:05.000Z'),
+      },
+      {
+        type: 'submit-answer',
+        payload: { answer: 'ميسي' },
+        runtimeState,
+        roundState: round(),
+      },
+    );
+    expect(
+      bombTerminalSummary({ ...answered.runtimeState, resultJson: '{}' }),
+    ).toMatchObject([
+      {
+        outcome: 'correct',
+        participantId: 'holder-a',
+        answeredAt: '2026-01-01T00:00:05.000Z',
+      },
+    ]);
+    // A skip credits nobody.
+    expect(
+      bombTerminalSummary({ ...run('skip').runtimeState, resultJson: '{}' })[0],
+    ).not.toHaveProperty('participantId');
+  });
+
   it('requires the shared surface for its one initial Fair-Start', () => {
     expect(
       BOMB_GAMEPLAY_PLUGIN.requiredPresentationSurfaces?.({
@@ -219,15 +253,46 @@ describe('Bomb gameplay rules', () => {
     });
 
     /** The Option A change, and the only rule-adjacent behaviour that moved. */
-    it('ends the challenge — not the live session — when the clock expires', () => {
+    it('ends the challenge — not the live session — when the clock expires, after the boom', () => {
       const result = run('expire-team');
 
       expect(result.eventType).toBe('bomb-clock-expired');
-      expect(result.roundState.phase).toBe('completed');
+      // The final boom holds the room first; nothing more is asked meanwhile.
+      expect(result.roundState.phase).toBe(BOMB_BOOM_PHASE);
       expect(result.roundState.endedBy).toBe('clock-expired');
+      expect(typeof result.runtimeState.boomUntil).toBe('string');
       // The session must survive so the Match can score and reopen the board.
       expect(result.effects).not.toContainEqual(
         expect.objectContaining({ type: 'finish-live-session' }),
+      );
+      expect(() =>
+        run('submit-answer', { answer: 'ميسي' }, { phase: BOMB_BOOM_PHASE }),
+      ).toThrow(expect.objectContaining({ code: 'BOMB_ROUND_COMPLETE' }));
+      expect(() => run('skip', {}, { phase: BOMB_BOOM_PHASE })).toThrow(
+        expect.objectContaining({ code: 'BOMB_ROUND_COMPLETE' }),
+      );
+
+      // When the hold ends, the server completes the round as before.
+      const finished = BOMB_GAMEPLAY_PLUGIN.handleCommand(
+        { sessionId: 's', runtimeId: 'r', activeTeamId: 'team-a' },
+        {
+          type: BOMB_FINISH_BOOM_COMMAND,
+          payload: {},
+          runtimeState: result.runtimeState,
+          roundState: result.roundState,
+        },
+      );
+      expect(finished.roundState.phase).toBe('completed');
+      expect(finished.roundState.endedBy).toBe('clock-expired');
+      expect(finished.runtimeState).not.toHaveProperty('boomUntil');
+    });
+
+    it('lets only the server end the boom, and only while it is on screen', () => {
+      expect(
+        BOMB_GAMEPLAY_PLUGIN.command(BOMB_FINISH_BOOM_COMMAND),
+      ).toMatchObject({ authorization: 'internal' });
+      expect(() => run(BOMB_FINISH_BOOM_COMMAND)).toThrow(
+        expect.objectContaining({ code: 'BOMB_NO_BOOM' }),
       );
     });
 
@@ -309,25 +374,43 @@ describe('Bomb gameplay rules', () => {
       expect(result.runtimeState.outcomeHistoryJson).toBeUndefined();
     });
 
-    it('skip and timeout never publish an answer', () => {
+    it('a skip never publishes an answer', () => {
       // Questions come back: `questionIndex` wraps around the list, so an
-      // answer shown on a skip or a timeout could be read before it returns.
-      for (const [type, outcome] of [
-        ['skip', 'skipped'],
-        ['expire-team', 'timeout'],
-      ] as const) {
-        const result = runAt(type);
-        const view = projected(result.runtimeState);
-        expect(outcomeOf(result.runtimeState)).toEqual({
-          itemIndex: 0,
-          teamId: 'team-a',
-          outcome,
-          resolvedAt: NOW.toISOString(),
-        });
-        expect(view).not.toHaveProperty('outcomeHistoryJson');
-        expect(JSON.stringify(view)).not.toContain('ميسي');
-        expect(JSON.stringify(view)).not.toContain('رونالدو');
-      }
+      // answer shown on a skip could be read before it returns.
+      const result = runAt('skip');
+      const view = projected(result.runtimeState);
+      expect(outcomeOf(result.runtimeState)).toEqual({
+        itemIndex: 0,
+        teamId: 'team-a',
+        outcome: 'skipped',
+        resolvedAt: NOW.toISOString(),
+      });
+      expect(view).not.toHaveProperty('outcomeHistoryJson');
+      expect(JSON.stringify(view)).not.toContain('ميسي');
+      expect(JSON.stringify(view)).not.toContain('رونالدو');
+    });
+
+    it('the final boom tells the room the answer of the question on screen', () => {
+      // The clock that runs out ends the challenge: nothing is asked again
+      // after it, so the answer can be shown. Only the display spelling — the
+      // other accepted spellings stay private.
+      const result = runAt('expire-team');
+      expect(outcomeOf(result.runtimeState)).toEqual({
+        itemIndex: 0,
+        teamId: 'team-a',
+        outcome: 'timeout',
+        correctAnswer: 'ميسي',
+        resolvedAt: NOW.toISOString(),
+        boom: true,
+      });
+      expect(result.roundState.endedBy).toBe('clock-expired');
+      // The room holds the boom for BOMB_BOOM_HOLD_MS before the result.
+      expect(projected(result.runtimeState).boomUntil).toBe(
+        new Date(NOW.getTime() + BOMB_BOOM_HOLD_MS).toISOString(),
+      );
+      const view = projected(result.runtimeState);
+      expect(view).not.toHaveProperty('outcomeHistoryJson');
+      expect(JSON.stringify(view)).not.toContain('رونالدو');
     });
 
     it('the team clock is not paused by any of them', () => {
@@ -501,6 +584,229 @@ describe('Bomb gameplay rules', () => {
         mediaUrl: '/img/crest.webp',
         imageUrl: '/img/crest.webp',
       });
+    });
+  });
+
+  describe('itemIndex guard and invisible format marks', () => {
+    it('strips invisible format characters from heard on an incorrect answer and matches RLM-prefixed answers', () => {
+      const rlmRuntime = {
+        phase: 'ready',
+        questionIndex: 0,
+        questionsJson: JSON.stringify([
+          {
+            id: 'q-rlm',
+            prompt: 'وش هذا الحيوان؟',
+            items: [
+              {
+                prompt: 'وش هذا الحيوان؟',
+                acceptedAnswers: ['النسر', 'Eagle'],
+              },
+              {
+                prompt: 'وش هذا؟',
+                acceptedAnswers: ['الدب', 'Bear'],
+              },
+            ],
+          },
+        ]),
+      };
+      const rlmRound = {
+        phase: 'presenting',
+        questionId: 'q-rlm',
+        prompt: 'وش هذا الحيوان؟',
+        itemIndex: 0,
+        itemCount: 2,
+        mediaType: 'none',
+        mediaUrl: '',
+        imageUrl: '',
+        altText: '',
+        answersJson: JSON.stringify(['النسر', 'Eagle']),
+      };
+
+      const matched = BOMB_GAMEPLAY_PLUGIN.handleCommand!(
+        {} as never,
+        {
+          type: 'submit-answer',
+          payload: { answer: '\u200Fالنسر', itemIndex: 0 },
+          runtimeState: rlmRuntime,
+          roundState: rlmRound,
+        } as never,
+      );
+      expect(matched.eventType).toBe('bomb-answer-correct');
+
+      const missed = BOMB_GAMEPLAY_PLUGIN.handleCommand!(
+        {} as never,
+        {
+          type: 'submit-answer',
+          payload: { answer: '\u200Fالصقر', itemIndex: 0 },
+          runtimeState: rlmRuntime,
+          roundState: rlmRound,
+        } as never,
+      );
+      expect(missed.eventType).toBe('bomb-answer-incorrect');
+      expect(missed.eventPayload).toMatchObject({ heard: 'الصقر' });
+    });
+
+    it('accepts optional itemIndex on submit-answer and skip validators', () => {
+      const submitDef = BOMB_GAMEPLAY_PLUGIN.command('submit-answer')!;
+      const skipDef = BOMB_GAMEPLAY_PLUGIN.command('skip')!;
+
+      expect(
+        submitDef.validatePayload({ answer: 'ميسي', itemIndex: 0 }),
+      ).toEqual({
+        answer: 'ميسي',
+        itemIndex: 0,
+      });
+      expect(
+        submitDef.validatePayload({ answer: 'ميسي', itemIndex: '2' }),
+      ).toEqual({
+        answer: 'ميسي',
+        itemIndex: 2,
+      });
+      expect(submitDef.validatePayload({ answer: 'ميسي' })).toEqual({
+        answer: 'ميسي',
+      });
+      expect(skipDef.validatePayload({})).toEqual({});
+      expect(skipDef.validatePayload({ itemIndex: 1 })).toEqual({
+        itemIndex: 1,
+      });
+      expect(skipDef.validatePayload({ itemIndex: '3' })).toEqual({
+        itemIndex: 3,
+      });
+
+      expect(() =>
+        submitDef.validatePayload({ answer: 'ميسي', itemIndex: -1 }),
+      ).toThrow(/itemIndex/);
+      expect(() => skipDef.validatePayload({ itemIndex: -1 })).toThrow(
+        /itemIndex/,
+      );
+      expect(() => skipDef.validatePayload({ extra: 1 })).toThrow();
+    });
+
+    it('refuses a stale submit-answer quietly with BOMB_ITEM_MOVED_ON', () => {
+      expect(() =>
+        run(
+          'submit-answer',
+          { answer: 'ميسي', itemIndex: 0 },
+          { itemIndex: 1 },
+        ),
+      ).toThrow(expect.objectContaining({ code: 'BOMB_ITEM_MOVED_ON' }));
+    });
+
+    it('refuses a stale skip quietly with BOMB_ITEM_MOVED_ON', () => {
+      expect(() => run('skip', { itemIndex: 0 }, { itemIndex: 1 })).toThrow(
+        expect.objectContaining({ code: 'BOMB_ITEM_MOVED_ON' }),
+      );
+    });
+
+    it('behaves as before when itemIndex matches or is absent', () => {
+      const answeredWithIndex = run('submit-answer', {
+        answer: 'ميسي',
+        itemIndex: 0,
+      });
+      expect(answeredWithIndex.eventType).toBe('bomb-answer-correct');
+      expect(answeredWithIndex.roundState.itemIndex).toBe(1);
+
+      const skippedWithIndex = run('skip', { itemIndex: 0 });
+      expect(skippedWithIndex.eventType).toBe('bomb-item-skipped');
+      expect(skippedWithIndex.roundState.itemIndex).toBe(1);
+      expect(skippedWithIndex.effects).toContainEqual({
+        type: 'adjust-active-team-time',
+        deltaMs: -3000,
+      });
+
+      const answeredWithoutIndex = run('submit-answer', { answer: 'ميسي' });
+      expect(answeredWithoutIndex.eventType).toBe('bomb-answer-correct');
+
+      const skippedWithoutIndex = run('skip', {});
+      expect(skippedWithoutIndex.eventType).toBe('bomb-item-skipped');
+    });
+  });
+
+  describe('skip via and compact mic evidence in runtime events', () => {
+    it('accepts optional via and clientJson on skip and stores them on bomb-item-skipped', () => {
+      const skipDef = BOMB_GAMEPLAY_PLUGIN.command('skip')!;
+      const clientJson = JSON.stringify({
+        src: 'final',
+        eng: 'ios',
+        cont: false,
+        engines: 2,
+        errors: ['no-speech'],
+        extraSecret: 'drop-me',
+      });
+      expect(
+        skipDef.validatePayload({ itemIndex: 0, via: 'voice', clientJson }),
+      ).toEqual({
+        itemIndex: 0,
+        via: 'voice',
+        clientJson,
+      });
+      expect(() => skipDef.validatePayload({ via: 'telepathy' })).toThrow();
+
+      const skipped = run('skip', { itemIndex: 0, via: 'voice', clientJson });
+      expect(skipped.eventType).toBe('bomb-item-skipped');
+      expect(skipped.eventPayload.via).toBe('voice');
+      expect(JSON.parse(String(skipped.eventPayload.mic))).toEqual({
+        src: 'final',
+        eng: 'ios',
+        cont: false,
+        engines: 2,
+        errors: ['no-speech'],
+      });
+    });
+
+    it('stores compact mic evidence on correct and incorrect answers, drops unknown keys, and caps at 300 chars', () => {
+      const spokenJson = JSON.stringify({
+        src: 'final',
+        eng: 'android',
+        cont: true,
+        hearMs: 420,
+        interims: 3,
+        engines: 1,
+        errors: ['network'],
+        rawAudio: 'never-keep',
+      });
+      const hit = run('submit-answer', {
+        answer: 'ميسي',
+        itemIndex: 0,
+        clientJson: spokenJson,
+      });
+      expect(hit.eventType).toBe('bomb-answer-correct');
+      expect(JSON.parse(String(hit.eventPayload.mic))).toEqual({
+        src: 'final',
+        eng: 'android',
+        cont: true,
+        engines: 1,
+        errors: ['network'],
+      });
+
+      const typedMiss = run('submit-answer', {
+        answer: 'خطأ',
+        itemIndex: 0,
+        clientJson: JSON.stringify({ src: 'typed' }),
+      });
+      expect(typedMiss.eventType).toBe('bomb-answer-incorrect');
+      expect(JSON.parse(String(typedMiss.eventPayload.mic))).toEqual({
+        src: 'typed',
+      });
+      expect(typedMiss.eventPayload).not.toHaveProperty('correctAnswer');
+
+      const hugeErrors = Array.from(
+        { length: 10 },
+        (_, i) => `err-${i}-${'x'.repeat(60)}`,
+      );
+      const capped = run('submit-answer', {
+        answer: 'ميسي',
+        itemIndex: 0,
+        clientJson: JSON.stringify({
+          src: 'final',
+          eng: 'desktop',
+          cont: true,
+          engines: 4,
+          errors: hugeErrors,
+        }),
+      });
+      expect(String(capped.eventPayload.mic).length).toBeLessThanOrEqual(300);
+      expect(() => JSON.parse(String(capped.eventPayload.mic))).not.toThrow();
     });
   });
 });

@@ -215,6 +215,12 @@ export interface MatchChallengeResult {
   completedAt: Date;
 }
 
+/** One stage the Match entered, and when. */
+export interface MatchStageEntry {
+  stage: MatchStage;
+  enteredAt: Date;
+}
+
 export interface MatchState {
   id: string;
   liveSessionId: string;
@@ -223,6 +229,12 @@ export interface MatchState {
   status: MatchStatus;
   stage: MatchStage;
   stageEnteredAt: Date;
+  /**
+   * Every stage entered, oldest first, so the time between stages can be
+   * measured (`ai/scripts/match_stage_times.py`). Never read by gameplay and
+   * never sent to a client. Absent on a Match stored before it existed.
+   */
+  stageHistory?: MatchStageEntry[];
   teams: MatchTeam[];
   /** Exactly one server-owned Double token per team for the whole Match. */
   teamDoubles: MatchTeamDouble[];
@@ -236,6 +248,13 @@ export interface MatchState {
   configuredBoardPositions: MatchBoardPositionConfiguration[];
   /** Unified only: the team whose turn it is to choose a board position. */
   selectingTeamId?: string;
+  /**
+   * Unified only: per team, the last player who picked a challenge standing in
+   * for an absent captain. The next pick from that team goes to the next
+   * connected player after them (`captainOrRotatingPlayer`). Absent on a Match
+   * stored before it existed, which simply starts each rotation at the top.
+   */
+  pickerRotation?: Record<string, string>;
   /**
    * Unified only: the position waiting on phones. At most one, ever — the
    * `preflight` stage is what enforces that.
@@ -261,6 +280,8 @@ export interface MatchState {
 }
 
 const MAX_PROCESSED_COMMANDS = 200;
+/** Twelve challenges enter about 48 stages; the rest is room for cancelled ones. */
+const MAX_STAGE_HISTORY = 200;
 const NEXT_CHALLENGE_DOUBLE_POSITION = '__next__';
 
 /**
@@ -347,6 +368,7 @@ export class Match {
       status: MatchStatus.ACTIVE,
       stage: MatchStage.BOARD,
       stageEnteredAt: input.now,
+      stageHistory: [{ stage: MatchStage.BOARD, enteredAt: input.now }],
       teams: input.teams.map((team) => ({ ...team })),
       teamDoubles: input.teams.map((team) => ({
         teamId: team.id,
@@ -458,6 +480,37 @@ export class Match {
   get selectingTeamId(): string | undefined {
     return this.state.selectingTeamId;
   }
+  /** Unified only: each team's last stand-in picker (see `pickerRotation`). */
+  get pickerRotation(): Readonly<Record<string, string>> {
+    return this.state.pickerRotation ?? {};
+  }
+
+  /**
+   * The team whose player chooses the next challenge from their phone, at the
+   * stages where a choice is being made or is about to be.
+   *
+   * On the result screen it is the team the continue will hand selection to —
+   * the choice is made from there in one step. On the board and in preflight it
+   * is the selecting team (the preflight's own, when it recorded one).
+   */
+  pickingTeamId(): string | undefined {
+    if (this.state.status !== MatchStatus.ACTIVE) return undefined;
+    const selecting = this.state.selectingTeamId;
+    if (this.state.stage === MatchStage.CHALLENGE_RESULT) {
+      return selecting
+        ? unifiedMatchBoardPolicy.nextSelectingTeamId(
+            this.state.teams.map((team) => team.id),
+            selecting,
+          )
+        : undefined;
+    }
+    if (this.state.stage === MatchStage.PREFLIGHT) {
+      return this.state.pendingChallenge?.selectingTeamId ?? selecting;
+    }
+    if (this.state.stage === MatchStage.BOARD) return selecting;
+    return undefined;
+  }
+
   /** Unified only: the position chosen and waiting on its phones. */
   get pendingChallenge(): MatchPendingChallenge | undefined {
     return this.state.pendingChallenge;
@@ -511,8 +564,20 @@ export class Match {
     doubleAssignments?: TeamActionAssignmentState;
   }): void {
     this.assertStage([MatchStage.BOARD, MatchStage.PREFLIGHT]);
-    const occurrence = this.requireLaunchableOccurrence(input.occurrenceIndex);
     this.assertSelectionAuthority(input.selectingTeamId);
+    this.assertPositionOpen(input);
+  }
+
+  /**
+   * The position exists and has not been played or taken, whatever the stage.
+   * The picker's phone checks this on the result screen, before the Match
+   * leaves it, so a bad pick never moves anything.
+   */
+  assertPositionOpen(input: {
+    occurrenceIndex: number;
+    slotKey: WorldChallengeSlotKey;
+  }): void {
+    const occurrence = this.requireLaunchableOccurrence(input.occurrenceIndex);
     const slot = occurrence.slots[input.slotKey];
     if (!slot) {
       throw new MatchDomainError(
@@ -791,11 +856,22 @@ export class Match {
     selectingTeamId?: string;
     /** The World's question backdrop artwork, when it has one. */
     questionBackdropUrl?: string;
+    /**
+     * Who was picking for the selecting team when this launched. A stand-in
+     * (not the captain) moves that team's rotation on to the next player.
+     */
+    pickedBy?: { teamId: string; participantId: string; isCaptain: boolean };
   }): void {
     if (this.replay(input.commandId)) return;
     // A launch may come straight from the board, or from a preflight that has
     // just satisfied its phone requirement.
     this.assertStage([MatchStage.BOARD, MatchStage.PREFLIGHT]);
+    if (input.pickedBy && !input.pickedBy.isCaptain) {
+      this.state.pickerRotation = {
+        ...(this.state.pickerRotation ?? {}),
+        [input.pickedBy.teamId]: input.pickedBy.participantId,
+      };
+    }
     const occurrence = this.requireLaunchableOccurrence(input.occurrenceIndex);
     this.assertSelectionAuthority(input.selectingTeamId);
     if (occurrence.selectedScopeIds.length !== MATCH_SCOPES_PER_OCCURRENCE) {
@@ -1004,8 +1080,8 @@ export class Match {
   continueFromChallengeResult(input: {
     commandId: string;
     now: Date;
-    /** Open positions with nothing unseen left for this account. */
-    spentPositionKeys?: ReadonlySet<string>;
+    /** Open positions with no questions to play: used up, or never enough. */
+    unplayablePositionKeys?: ReadonlySet<string>;
   }): {
     stage: MatchStage;
   } {
@@ -1021,7 +1097,7 @@ export class Match {
     if (
       unifiedMatchBoardPolicy.isComplete(
         this.unifiedBoard(),
-        input.spentPositionKeys,
+        input.unplayablePositionKeys,
       )
     ) {
       this.state.status = MatchStatus.COMPLETED;
@@ -1181,6 +1257,13 @@ export class Match {
   serialize(): MatchState {
     return {
       ...this.state,
+      ...(this.state.stageHistory
+        ? {
+            stageHistory: this.state.stageHistory.map((entry) => ({
+              ...entry,
+            })),
+          }
+        : {}),
       teams: this.state.teams.map((team) => ({ ...team })),
       teamDoubles: this.state.teamDoubles.map((token) => ({ ...token })),
       selections: this.state.selections.map((selection) => ({ ...selection })),
@@ -1198,6 +1281,9 @@ export class Match {
       configuredBoardPositions: this.state.configuredBoardPositions.map(
         (position) => ({ ...position }),
       ),
+      ...(this.state.pickerRotation
+        ? { pickerRotation: { ...this.state.pickerRotation } }
+        : {}),
       ...(this.state.pendingChallenge
         ? {
             pendingChallenge: {
@@ -1322,6 +1408,13 @@ export class Match {
   }
 
   private enterStage(stage: MatchStage, now: Date): void {
+    // A Match stored before the history existed starts it at the stage it is in.
+    const history = this.state.stageHistory ?? [
+      { stage: this.state.stage, enteredAt: this.state.stageEnteredAt },
+    ];
+    this.state.stageHistory = [...history, { stage, enteredAt: now }].slice(
+      -MAX_STAGE_HISTORY,
+    );
     this.state.stage = stage;
     this.state.stageEnteredAt = now;
   }

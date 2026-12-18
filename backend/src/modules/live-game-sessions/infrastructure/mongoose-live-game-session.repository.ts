@@ -10,6 +10,7 @@ import {
   LiveGameSessionRepository,
   OwnedSessionStatus,
   OwnedSessionRef,
+  SessionTitleRoster,
 } from '../domain/live-game-session.repository';
 import { LiveSessionConcurrencyError } from '../domain/live-session.errors';
 import {
@@ -50,6 +51,69 @@ export class MongooseLiveGameSessionRepository implements LiveGameSessionReposit
       status: row.status as OwnedSessionStatus,
       expiresAt: new Date(row.expiresAt),
     }));
+  }
+
+  async findTitleRosters(sessionIds: string[]): Promise<SessionTitleRoster[]> {
+    if (!sessionIds.length) return [];
+    const rows = await this.model
+      .find(
+        { sessionId: { $in: sessionIds } },
+        {
+          _id: 0,
+          sessionId: 1,
+          'state.participants.id': 1,
+          'state.participants.displayName': 1,
+          'state.participants.avatarKey': 1,
+          'state.participants.teamId': 1,
+          'state.teams.id': 1,
+          'state.teams.name': 1,
+          'state.teams.captainParticipantId': 1,
+        },
+      )
+      .lean()
+      .exec();
+    const text = (value: unknown): string | undefined =>
+      typeof value === 'string' && value.length > 0 ? value : undefined;
+    return rows.map((row) => {
+      const state = (row.state ?? {}) as unknown as {
+        participants?: Array<Record<string, unknown>>;
+        teams?: Array<Record<string, unknown>>;
+      };
+      return {
+        sessionId: row.sessionId,
+        participants: (Array.isArray(state.participants)
+          ? state.participants
+          : []
+        ).flatMap((participant) => {
+          const id = text(participant?.id);
+          if (!id) return [];
+          const avatarKey = text(participant.avatarKey);
+          const teamId = text(participant.teamId);
+          return [
+            {
+              id,
+              displayName: text(participant.displayName) ?? '',
+              ...(avatarKey ? { avatarKey } : {}),
+              ...(teamId ? { teamId } : {}),
+            },
+          ];
+        }),
+        teams: (Array.isArray(state.teams) ? state.teams : []).flatMap(
+          (team) => {
+            const id = text(team?.id);
+            if (!id) return [];
+            const captain = text(team.captainParticipantId);
+            return [
+              {
+                id,
+                name: text(team.name) ?? '',
+                ...(captain ? { captainParticipantId: captain } : {}),
+              },
+            ];
+          },
+        ),
+      };
+    });
   }
 
   async findSessionIdsInBombCountdown(): Promise<string[]> {

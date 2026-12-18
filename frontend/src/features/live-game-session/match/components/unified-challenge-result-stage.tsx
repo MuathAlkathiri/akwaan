@@ -5,6 +5,8 @@ import { ArrowLeft, RefreshCw } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
+import { ChallengeRayColorContext } from "../../components/ryo-tv-screen";
+import { worldRayColor } from "../lobby-world-rays";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
@@ -15,6 +17,8 @@ import {
 import { useLiveSession } from "../../hooks/live-session-context";
 import { localizeMatchError } from "../errors/match-errors";
 import { teamName } from "../presentation";
+import { pickerTvLine, readPicker } from "../next-pick";
+import { PlayerAvatar } from "./stage/player-badge";
 import {
   ChallengeResultActionContext,
   type ChallengeResultContinueAction,
@@ -47,9 +51,15 @@ import type { MatchActor, MatchChallengeResult } from "../types";
  * The host's continue button is the only thing that moves the Match on, and it
  * awards nothing, so pressing it twice is safe.
  */
-/** Mechanics whose recap renders `ChallengeWinnerBanner` directly on the canvas. */
+/**
+ * Mechanics whose recap renders `ChallengeWinnerBanner` directly on the canvas,
+ * and the host's continue button with it.
+ */
 const BANNER_RECAP_KEYS = new Set([
+  "marhala",
   "read-your-opponent",
+  "combo",
+  "laqatha",
   "closest",
   "bomb",
   "odd-piece",
@@ -58,10 +68,8 @@ const BANNER_RECAP_KEYS = new Set([
   "first-note",
   "moving-xo",
   "qassa-athar",
+  "top-5",
 ]);
-
-/** Mechanics whose recap lays out its own cards without an outer surface wrapper. */
-const CANVAS_RECAP_KEYS = new Set([...BANNER_RECAP_KEYS, "top-5"]);
 
 export function UnifiedChallengeResultStage({
   actor,
@@ -143,11 +151,27 @@ export function UnifiedChallengeResultStage({
   const isFinalPosition =
     match.unified.board.completedPositionCount >=
     match.unified.board.totalPositionCount;
-  const continueLabel = isFinalPosition ? "إنهاء المباراة" : "العودة إلى الأكوان";
-  const usesCanvasLayout = CANVAS_RECAP_KEYS.has(result.challengeKey);
-  const bannerOwnsContinue =
-    BANNER_RECAP_KEYS.has(result.challengeKey) ||
-    (previewOnly && result.challengeKey === "top-5");
+  // «اقرأ خصمك» draws its own full result canvas: no navy header above it,
+  // and its way on is named for where the room goes next.
+  const ownCanvas =
+    result.challengeKey === "read-your-opponent" ||
+    result.challengeKey === "marhala" ||
+    result.challengeKey === "combo" ||
+    result.challengeKey === "laqatha" ||
+    result.challengeKey === "qassa-athar" ||
+    result.challengeKey === "odd-piece" ||
+    result.challengeKey === "first-note" ||
+    result.challengeKey === "moving-xo" ||
+    result.challengeKey === "la-tahriqha" ||
+    result.challengeKey === "top-5";
+  const continueLabel = isFinalPosition
+    ? "إنهاء المباراة"
+    : ownCanvas
+      ? "التحدي الجاي"
+      : "العودة للوحة";
+  const resultWorld = worlds.data?.find((world) => world.id === result.worldId);
+  const usesCanvasLayout = BANNER_RECAP_KEYS.has(result.challengeKey);
+  const bannerOwnsContinue = usesCanvasLayout;
   const continueAction: ChallengeResultContinueAction | null = previewOnly
     ? { label: continueLabel, inert: true }
     : actor === "controller"
@@ -157,6 +181,35 @@ export function UnifiedChallengeResultStage({
           onClick: () => void advance(),
         }
       : null;
+
+  // Who picks next from their phone, under the result on the room's screen.
+  const picker = readPicker(match);
+  const pickerPerson = picker
+    ? snapshot.participants.find((person) => person.id === picker.participantId)
+    : undefined;
+  const pickerLine =
+    picker && !isFinalPosition && actor !== "participant"
+      ? pickerTvLine({
+          isCaptain: picker.isCaptain,
+          teamName: teamName(snapshot, picker.teamId),
+          ...(pickerPerson ? { personName: pickerPerson.displayName } : {}),
+        })
+      : undefined;
+  // «أفضل 5» names the picker under its own way on.
+  const pickerBadge =
+    pickerLine && picker && result.challengeKey !== "top-5" ? (
+    <p
+      data-testid="challenge-result-picker"
+      className="mx-auto inline-flex min-h-[52px] items-center gap-3 self-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white py-1 pe-6 ps-1.5 font-play text-[24px] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+    >
+      <PlayerAvatar
+        avatarKey={pickerPerson?.avatarKey}
+        slot={teamIdentityOf(picker.teamId, snapshot.teams).slot}
+        size={44}
+      />
+      {pickerLine}
+    </p>
+  ) : null;
 
   const eyebrow = [occurrenceLabel(result.occurrenceIndex), result.worldName]
     .filter(Boolean)
@@ -168,9 +221,15 @@ export function UnifiedChallengeResultStage({
 
   return (
     <div
-      className="stage-center mx-auto flex w-full max-w-6xl flex-col gap-4"
+      className={cn(
+        "stage-center mx-auto flex w-full flex-col gap-4",
+        // Ten cards in two columns: the whole width of the room's screen, so
+        // each card is one line and the stage does not have to shrink to fit.
+        result.challengeKey === "top-5" ? "max-w-none" : "max-w-6xl",
+      )}
       data-testid="unified-challenge-result"
     >
+      {!ownCanvas && (
       <header
         data-testid="challenge-result-header"
         className="relative isolate flex flex-wrap items-center justify-between gap-x-6 gap-y-2 overflow-hidden rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-navy))] px-6 py-3.5 text-white"
@@ -205,13 +264,18 @@ export function UnifiedChallengeResultStage({
           {headerBadge}
         </p>
       </header>
+      )}
 
       <ChallengeResultActionContext.Provider
         value={bannerOwnsContinue ? continueAction : null}
       >
         {usesCanvasLayout ? (
           <div className="flex min-h-0 flex-1 flex-col">
-            <ChallengeResultBody result={result} previewOnly={previewOnly} />
+            <ChallengeRayColorContext.Provider
+              value={worldRayColor(resultWorld?.slug)}
+            >
+              <ChallengeResultBody result={result} previewOnly={previewOnly} />
+            </ChallengeRayColorContext.Provider>
           </div>
         ) : (
           <section className="surface-card p-4 sm:p-5">
@@ -219,6 +283,8 @@ export function UnifiedChallengeResultStage({
           </section>
         )}
       </ChallengeResultActionContext.Provider>
+
+      {pickerBadge}
 
       {error && (
         <Alert variant="destructive" role="alert">
@@ -247,13 +313,13 @@ export function UnifiedChallengeResultStage({
               {continueAction.label}
             </Button>
           </div>
-        ) : (
+        ) : pickerBadge ? null : (
           <p className="text-center text-small font-bold text-muted-foreground">
             بانتظار المضيف للمتابعة…
           </p>
         ))}
 
-      {bannerOwnsContinue && !continueAction && (
+      {bannerOwnsContinue && !continueAction && !pickerBadge && (
         <p className="text-center text-small font-bold text-muted-foreground">
           بانتظار المضيف للمتابعة…
         </p>
@@ -284,37 +350,91 @@ function ChallengeResultBody({
     case "rakkibha":
       return <RakkibhaResultRecap result={result} snapshot={snapshot} />;
     case "moving-xo":
-      return <MovingXoResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <MovingXoResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "qassa-athar":
-      return <QassaAtharResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <QassaAtharResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "top-5":
       return (
         <Top5ResultReveal
           result={result}
           snapshot={snapshot}
-          {...(previewOnly ? { stepMs: 0 } : {})}
+          {...(previewOnly ? { stepMs: 0, sound: false } : {})}
         />
       );
     case "read-your-opponent":
-      return <RyoResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <RyoResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "closest":
       return <ClosestResultRecap result={result} snapshot={snapshot} />;
     case "one-clue":
       return <OneClueResultRecap result={result} snapshot={snapshot} />;
     case "combo":
-      return <ComboResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <ComboResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "marhala":
-      return <MarhalaResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <MarhalaResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "odd-piece":
-      return <OddPieceResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <OddPieceResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "laqatha":
-      return <LaqathaResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <LaqathaResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "ekshifni":
       return <EkshifniResultRecap result={result} snapshot={snapshot} />;
     case "la-tahriqha":
-      return <LaTahriqhaResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <LaTahriqhaResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     case "first-note":
-      return <FirstNoteResultRecap result={result} snapshot={snapshot} />;
+      return (
+        <FirstNoteResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
     default:
       return (
         <div

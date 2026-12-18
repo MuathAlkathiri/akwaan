@@ -40,6 +40,7 @@ import { MovingXoPhonePanel } from "../components/moving-xo-phone-panel";
 import { QASSA_ATHAR_MODE_KEY } from "./qassa-athar.presentation";
 import { QassaAtharGameplayPanel } from "../components/qassa-athar-gameplay-panel";
 import { WaitingRoom } from "../components/waiting-room";
+import { JoinWait } from "./components/lobby-phone";
 import { useLiveSession } from "../hooks/live-session-context";
 import {
   useRecurringQuestionTransition,
@@ -47,10 +48,15 @@ import {
 } from "../hooks/use-recurring-question-transition";
 import { MatchConnectionBanner } from "./components/match-connection-banner";
 import { UnifiedBoard } from "./components/unified-board";
+import { useLaptopBoard } from "./components/use-laptop-board";
 import { UnifiedChallengeResultStage } from "./components/unified-challenge-result-stage";
 import { UnifiedChallengeStage } from "./components/unified-challenge-stage";
 import { UnifiedMatchComplete } from "./components/unified-match-complete";
 import { ParticipantWaiting } from "./components/participant-waiting";
+import {
+  usePhoneNextPick,
+  usePhonePickerStart,
+} from "./components/next-pick-stage";
 import { UnifiedPreflightStage } from "./components/unified-preflight-stage";
 import type { MatchActor } from "./types";
 import { CountdownSurfaceProvider } from "./components/countdown-presentation";
@@ -77,7 +83,13 @@ export function MatchStageRouter({
   /** A phone, so its waiting screen can name the team it belongs to. */
   participantId?: string;
 }) {
+  const laptopScreen = useLaptopBoard();
   const { snapshot, error, resync } = useLiveSession();
+  // Picking and starting the next challenge from a phone; `null` keeps the
+  // phone's own wait (no picker named, or an older server).
+  const phoneParticipant = actor === "participant" ? participantId : undefined;
+  const phonePick = usePhoneNextPick(phoneParticipant);
+  const phoneStart = usePhonePickerStart(phoneParticipant);
 
   if (!snapshot) {
     return (
@@ -104,15 +116,20 @@ export function MatchStageRouter({
     ? snapshot.teams.find((team) => team.id === phoneTeamId)?.name
     : undefined;
 
+  const laptopBoard =
+    laptopScreen &&
+    !isPhone &&
+    stage === "board" &&
+    snapshot.status !== "waiting" &&
+    snapshot.status !== "ready";
+
   let content: React.ReactNode;
   // Before the session starts, nobody is playing: the screens show the room
   // filling up rather than a board with nothing on it. A phone keeps the waiting
   // screen it already lands on after joining.
   if (snapshot.status === "waiting" || snapshot.status === "ready") {
     content = isPhone ? (
-      <ParticipantWaiting
-        {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
-      />
+      <JoinWait {...(participantId ? { participantId } : {})} />
     ) : (
       <WaitingRoom />
     );
@@ -124,9 +141,11 @@ export function MatchStageRouter({
     // The board is the host's screen. A phone between challenges waits instead,
     // on the page it joined on, with its socket open.
     content = isPhone ? (
-      <ParticipantWaiting
-        {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
-      />
+      (phonePick ?? (
+        <ParticipantWaiting
+          {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
+        />
+      ))
     ) : (
       <UnifiedBoard actor={actor} />
     );
@@ -140,6 +159,8 @@ export function MatchStageRouter({
       <ParticipantWaiting
         {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
       />
+    ) : isPhone && phoneStart ? (
+      phoneStart
     ) : (
       <UnifiedPreflightStage
         actor={actor}
@@ -152,7 +173,7 @@ export function MatchStageRouter({
     // A phone gets one screen that is both the result and the wait for whatever
     // comes next — no second page, no redirect, same socket.
     content = isPhone ? (
-      <ParticipantWaiting
+      phonePick ?? <ParticipantWaiting
         {...(match.challengeResult
           ? { challengeResult: match.challengeResult }
           : {})}
@@ -167,6 +188,7 @@ export function MatchStageRouter({
         matchComplete
         {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
         {...(phoneTeamId ? { teamId: phoneTeamId } : {})}
+        {...(participantId ? { participantId } : {})}
       />
     ) : (
       <UnifiedMatchComplete actor={actor} />
@@ -179,10 +201,16 @@ export function MatchStageRouter({
       className={cn(
         "mx-auto flex w-full flex-col gap-4",
         // The board and a challenge in play are laid out across the whole
-        // region; a result or the final score reads better in one column.
-        stage === "board" || stage === "challenge"
+        // region; a result or the final score reads better in one column —
+        // except أفضل 5, whose result is two teams' ten cards side by side.
+        stage === "board" ||
+          stage === "challenge" ||
+          (stage === "match_complete" && !isPhone) ||
+          snapshot?.match?.challengeResult?.challengeKey === "top-5"
           ? "max-w-[92rem]"
           : "max-w-6xl",
+        // The laptop board spreads its three Worlds across the whole screen.
+        laptopBoard && "max-w-none",
         // Every stage measures itself against the height the shell hands
         // down (the board sizes its Worlds to it, a challenge centres in it).
         // This element is in the middle of that chain, so it has to pass the
@@ -289,6 +317,9 @@ function MatchAbsent({ actor }: { actor: MatchActor }) {
  * pause rather than the rest of the match.
  */
 const PRESENTATION_RESYNC_GRACE_MS = 2_500;
+/** A non-acknowledging «اقرأ خصمك» surface: every 400 ms, at most 12 times. */
+const SPECTATOR_RESYNC_MS = 400;
+const SPECTATOR_RESYNC_ATTEMPTS = 12;
 
 /**
  * The runtime in progress, routed by its own mode key.
@@ -450,11 +481,29 @@ export function MatchGameplayRenderer({ actor }: { actor: MatchActor }) {
   // re-arms until the next wait begins. It never reloads the page, never
   // navigates and never touches gameplay.
   const awaitingAuthoritativeState = awaiting || !gameplay;
+  // A «اقرأ خصمك» surface the server is not waiting on (a teammate's phone)
+  // sends no acknowledgement, so no reply carries the activation to it; at the
+  // ordinary grace it joined the 2.65 s count late or only at «يلا!». It asks
+  // sooner, a few times, while the wait lasts — still only reads.
+  const quickSpectator =
+    awaiting &&
+    gameplay?.mode.key === "read-your-opponent" &&
+    gameplay.presentationSurface?.required === false;
   useEffect(() => {
     if (!awaitingAuthoritativeState || !resync) return;
+    if (quickSpectator) {
+      let attempts = 0;
+      const timer = setInterval(() => {
+        attempts += 1;
+        resync();
+        if (attempts >= SPECTATOR_RESYNC_ATTEMPTS) clearInterval(timer);
+      }, SPECTATOR_RESYNC_MS);
+      return () => clearInterval(timer);
+    }
     const timer = setTimeout(resync, PRESENTATION_RESYNC_GRACE_MS);
     return () => clearTimeout(timer);
   }, [
+    quickSpectator,
     awaitingAuthoritativeState,
     resync,
     gameplay?.revision,
@@ -584,10 +633,10 @@ function renderMechanic(
     case EKSHIFNI_MODE_KEY:
       return <EkshifniGameplayPanel runtime={runtime} actor={actor} />;
     // One panel for every surface: the server already decided what each of them
-    // may know about the eight cards, so this only chooses a size, never a
-    // secret. The shell tells the panel whether it is a phone.
+    // may know about the dish and the picks, so this only chooses a screen,
+    // never a secret.
     case LA_TAHRIQHA_MODE_KEY:
-      return <LaTahriqhaGameplayPanel runtime={runtime} />;
+      return <LaTahriqhaGameplayPanel runtime={runtime} actor={actor} />;
     case FIRST_NOTE_MODE_KEY:
       return <FirstNoteGameplayPanel runtime={runtime} actor={actor} />;
     // Moving XO keeps its public board on the room screen and gives phones only
@@ -601,7 +650,7 @@ function renderMechanic(
     // One panel for every surface: the server never projects the hidden
     // animal, and tells each phone whether the guess is its own to send.
     case QASSA_ATHAR_MODE_KEY:
-      return <QassaAtharGameplayPanel runtime={runtime} />;
+      return <QassaAtharGameplayPanel runtime={runtime} actor={actor} />;
     default:
       // The server started a mechanic this client has no screen for. Saying so is
       // the only honest option: the runtime is real and running.

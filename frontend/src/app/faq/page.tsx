@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqPriceAnswer } from "@/features/payments/components/faq-price-answer";
+import { priceAnswer } from "@/features/payments/components/price-answer";
 
 export const metadata: Metadata = {
   title: "الأسئلة الشائعة",
@@ -7,13 +9,17 @@ export const metadata: Metadata = {
     "أجوبة سريعة عن أكوان: كم لاعب تحتاج اللعبة، هل كل واحد يحتاج حساب، هل تشتغل على أي جوال، وش يصير لو انقطع أحد، وكم تطول المباراة.",
 };
 
+const PRICE_QUESTION = "كم تكلفة أكوان؟";
+
 /**
  * The questions a first-time visitor actually asks, in their own words.
  *
  * One array feeds both the page and its `FAQPage` structured data, so a search
  * engine and a reader can never be told two different things. The cost answer
  * follows `claude/akwaan-pricing-launch-decisions.md` and names no date for
- * when buying opens, because that waits on a condition, not a calendar.
+ * when buying opens, because that waits on a condition, not a calendar. It
+ * holds no figures here either: the page fills them in from the shop's prices,
+ * and the structured data points at the shop instead.
  */
 const FAQ = [
   {
@@ -62,14 +68,13 @@ const FAQ = [
       "المحتوى اللي لعبته في تحدي معيّن ما يرجع لك في نفس التحدي مرة ثانية على نفس الحساب. فالمباراة الجديدة تجيب محتوى جديد، وفتح حساب ثاني ما يفيد في شيء لأن الحساب نفسه هو اللي يُحسب عليه.",
   },
   {
-    question: "كم تكلفة أكوان؟",
-    answer:
-      "الحين أكوان في تجربة مغلقة، واللعب فيها بكود دعوة. ولما ينفتح الشراء: المباراة بـ12 ريال، وثلاث مباريات بـ25، وست مباريات بـ45، بدون اشتراك ولا تجديد تلقائي. اللي يحتاج مباريات هو المضيف بس، وباقي اللاعبين ينضمون بدون أي رسوم.",
+    question: PRICE_QUESTION,
+    answer: priceAnswer(),
   },
   {
     question: "متى تنطلق أكوان؟",
     answer:
-      "الحين فيه تجربة مغلقة بالدعوة طول ديسمبر، والإطلاق العام يوم 1 يناير 2027 على playakwaan.com.",
+      "أكوان متاحة الحين للكل على playakwaan.com. كل حساب جديد له مباراة مجانية، وكود BETA يعطيك مباراتين زيادة لفترة محدودة.",
   },
 ] as const;
 
@@ -128,7 +133,7 @@ export default function FaqPage() {
                 </span>
               </summary>
               <p className="px-5 pb-6 text-body text-brand-navy sm:px-6">
-                {answer}
+                {question === PRICE_QUESTION ? <FaqPriceAnswer /> : answer}
               </p>
             </details>
           ))}

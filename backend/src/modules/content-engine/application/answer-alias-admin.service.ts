@@ -13,6 +13,7 @@ import {
   ANSWER_ALIAS_MAX_SCOPES,
   aliasScopesOverlap,
   isAnswerAliasKind,
+  type AnswerAliasKind,
   validateAliasEntry,
 } from '../../world-content/domain/answer-alias.policy';
 import { ANSWER_KEY_MAX_LENGTH } from '../../world-content/domain/answer-autocomplete.policy';
@@ -194,7 +195,16 @@ export class AnswerAliasAdminService {
     }
   }
 
-  async importCharacters(worldId: string, rows: unknown, actorId: string) {
+  importCharacters(worldId: string, rows: unknown, actorId: string) {
+    return this.importNames(worldId, rows, actorId, 'character');
+  }
+
+  async importNames(
+    worldId: string,
+    rows: unknown,
+    actorId: string,
+    kind: AnswerAliasKind = 'character',
+  ) {
     const id = this.worldId(worldId);
     if (
       !Array.isArray(rows) ||
@@ -263,7 +273,7 @@ export class AnswerAliasAdminService {
       const same = known.find(
         (name) =>
           name.canonicalKey === entry.canonicalKey &&
-          name.kind === 'character' &&
+          name.kind === kind &&
           name.scopeIds.join() === scopes.join() &&
           name.forms.length === forms.length &&
           name.forms.every((form) => forms.includes(form)),
@@ -287,14 +297,14 @@ export class AnswerAliasAdminService {
 
       known.push({
         canonicalKey: entry.canonicalKey,
-        kind: 'character',
+        kind,
         forms,
         scopeIds: scopes,
       });
       writes.push({
         ...entry,
         worldId: id,
-        kind: 'character',
+        kind,
         // A World-wide name stores no scopeIds, like one saved by hand.
         ...(scopes.length
           ? { scopeIds: scopes.map((scope) => new Types.ObjectId(scope)) }

@@ -21,10 +21,31 @@ const config = {
       },
     },
     extend: {
+      // Viewport heights that survive the host zoom (`components/layout/host-scale.ts`).
+      // A zoomed page multiplies `100vh` by its zoom, so a host screen drawn at
+      // 1.5× made every `min-h-screen` one and a half screens tall. Divided back
+      // out here; `--host-zoom` is unset off host screens, where nothing changes.
+      height: {
+        screen: "calc(100vh / var(--host-zoom, 1))",
+        dvh: "calc(100dvh / var(--host-zoom, 1))",
+      },
+      minHeight: {
+        screen: "calc(100vh / var(--host-zoom, 1))",
+        dvh: "calc(100dvh / var(--host-zoom, 1))",
+      },
+      maxHeight: {
+        screen: "calc(100vh / var(--host-zoom, 1))",
+        dvh: "calc(100dvh / var(--host-zoom, 1))",
+      },
       fontFamily: {
         sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
+        // Raw Lalezar: the challenge setup screen's name and «كيف تنلعب» only.
+        lalezar: ["var(--font-lalezar)", "var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
+        // Google Sans: the play screens (question, phone, result). `--font-play`
+        // is set in globals.css (Latin cut first, then Arabic).
+        play: ["var(--font-play)", "var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       // The type scale. Like the colours below, sizes are named once here so no
       // component carries a pixel size of its own (`text-[Npx]`). Six steps with
@@ -56,6 +77,22 @@ const config = {
         prose: "1.65",
       },
       colors: {
+        // The challenge lobby's palette (`--lobby-*` in globals.css).
+        lobby: {
+          bg: "hsl(var(--lobby-bg))",
+          ink: "hsl(var(--lobby-ink))",
+          waiting: "hsl(var(--lobby-waiting))",
+          gold: "hsl(var(--lobby-gold))",
+          "card-1": "hsl(var(--lobby-card-1))",
+          "card-2": "hsl(var(--lobby-card-2))",
+          "card-3": "hsl(var(--lobby-card-3))",
+          line: "hsl(var(--lobby-line))",
+          panel: "hsl(var(--lobby-panel))",
+          "shadow-1": "hsl(var(--lobby-shadow-1))",
+          "shadow-2": "hsl(var(--lobby-shadow-2))",
+        },
+        "team-a": "hsl(var(--team-a))",
+        "team-b": "hsl(var(--team-b))",
         brand: {
           navy: "hsl(var(--brand-navy))",
           purple: "hsl(var(--brand-purple))",
@@ -68,6 +105,10 @@ const config = {
           wash: "#EFECF8",
           mist: "#E3DFF0",
           dash: "#B9B2D9",
+          // A choice already used up (played or unavailable): a dashed
+          // lavender outline and muted ink, transparent inside.
+          spent: "#A99FE0",
+          "spent-ink": "#5B5870",
           plum: "#4B4380",
           slate: "#4A5468",
           bronze: "#7A5C14",
@@ -186,6 +227,10 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
+        // A ring breathing out of what the lobby is waiting on, in that team's colour (`--lobby-pulse`).
+        "lobby-pulse": {
+          "50%": { boxShadow: "0 0 0 7px hsl(var(--lobby-pulse, var(--team-a)) / 0.22)" },
+        },
         "accordion-down": {
           from: { height: "0" },
           to: { height: "var(--radix-accordion-content-height)" },
@@ -196,6 +241,7 @@ const config = {
         },
       },
       animation: {
+        "lobby-pulse": "lobby-pulse 1.6s ease-in-out infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },

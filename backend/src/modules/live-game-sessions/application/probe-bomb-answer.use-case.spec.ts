@@ -27,6 +27,7 @@ function harness(
     allocatedMs?: number;
     authorised?: boolean;
     submit?: jest.Mock;
+    visibleFrom?: string;
   } = {},
 ) {
   let now = START + 1_000;
@@ -61,6 +62,9 @@ function harness(
         questionsJson: JSON.stringify([
           { id: 'q1', prompt: 'من؟', items: pool },
         ]),
+        ...(overrides.visibleFrom
+          ? { visibleFrom: overrides.visibleFrom }
+          : {}),
       },
       activeRound: {
         id: 'round-1',
@@ -184,6 +188,20 @@ describe('probing a Bomb answer while it is still being spoken', () => {
 
     await expect(probe('جيرايا')).resolves.toEqual({ matched: false });
     expect(submit).not.toHaveBeenCalled();
+  });
+
+  it('hears nothing during the count before the first picture, then judges as usual', async () => {
+    const { probe, submit, advance } = harness({
+      visibleFrom: new Date(START + 3_000).toISOString(),
+    });
+
+    // "Not yet", like every other refusal: the mic keeps listening.
+    await expect(probe('جيرايا')).resolves.toEqual({ matched: false });
+    expect(submit).not.toHaveBeenCalled();
+
+    advance(2_000);
+    await expect(probe('جيرايا')).resolves.toMatchObject({ matched: true });
+    expect(submit).toHaveBeenCalledTimes(1);
   });
 
   it('ignores a round that is not presenting, and any other mechanic', async () => {

@@ -31,6 +31,20 @@ export function generateJoinCode(length = 7): string {
   ).join('');
 }
 
+/**
+ * The room's hard size: 12 players, 6 a side. A party game on one screen stops
+ * being playable past this — names no longer fit the board and a team of eight
+ * never gets the phone. It is the server's limit, not the screen's: a join
+ * access that asks for more (every room opened before this rule asked for 24
+ * and 12) is held to it, so no client can widen it.
+ */
+export const LIVE_SESSION_MAX_PLAYERS = 12;
+export const LIVE_SESSION_MAX_TEAM_PLAYERS = 6;
+
+function capped(requested: number | undefined, limit: number): number {
+  return requested === undefined ? limit : Math.min(requested, limit);
+}
+
 export function normalizeJoinCode(code: string): string {
   return code.trim().toUpperCase();
 }
@@ -63,8 +77,11 @@ export class LiveSessionJoinAccess {
       normalizedCode: normalizeJoinCode(input.publicCode),
       assignmentPolicy: input.assignmentPolicy,
       teamScopeId: input.teamScopeId,
-      maximumParticipantCount: input.maximumParticipantCount,
-      teamCapacity: input.teamCapacity,
+      maximumParticipantCount: capped(
+        input.maximumParticipantCount,
+        LIVE_SESSION_MAX_PLAYERS,
+      ),
+      teamCapacity: capped(input.teamCapacity, LIVE_SESSION_MAX_TEAM_PLAYERS),
       createdAt: input.now,
       expiresAt: input.expiresAt,
       enabled: true,
@@ -77,6 +94,11 @@ export class LiveSessionJoinAccess {
   static restore(state: LiveSessionJoinAccessState): LiveSessionJoinAccess {
     return new LiveSessionJoinAccess({
       ...state,
+      maximumParticipantCount: capped(
+        state.maximumParticipantCount,
+        LIVE_SESSION_MAX_PLAYERS,
+      ),
+      teamCapacity: capped(state.teamCapacity, LIVE_SESSION_MAX_TEAM_PLAYERS),
       createdAt: new Date(state.createdAt),
       expiresAt: new Date(state.expiresAt),
       revokedAt: state.revokedAt ? new Date(state.revokedAt) : undefined,

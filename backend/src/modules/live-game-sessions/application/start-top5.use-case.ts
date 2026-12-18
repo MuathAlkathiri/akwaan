@@ -19,6 +19,7 @@ import {
   LiveGameSessionRepository,
 } from '../domain/live-game-session.repository';
 import { LiveSessionDomainError } from '../domain/live-session.errors';
+import { splitTop5Figure } from '../domain/top5-content';
 import {
   TOP5_DECISION_ACTION,
   TOP5_MODE_KEY,
@@ -268,13 +269,18 @@ export class StartTop5 {
         sourceLabel: payload.sourceLabel,
         asOfDate: payload.asOfDate ?? null,
         entriesJson: JSON.stringify(
-          entries.map((entry) => ({
-            id: entry.id,
-            label: entry.label,
-            ...(entry.shortLabel ? { shortLabel: entry.shortLabel } : {}),
-            ...(entry.media ? { media: entry.media } : {}),
-            rank: entry.rank ?? null,
-          })),
+          entries.map((entry) => {
+            // The figure belongs to the reveal, never to the card in play.
+            const { label, valueLabel } = splitTop5Figure(entry);
+            return {
+              id: entry.id,
+              label,
+              ...(entry.shortLabel ? { shortLabel: entry.shortLabel } : {}),
+              ...(entry.media ? { media: entry.media } : {}),
+              rank: entry.rank ?? null,
+              ...(valueLabel ? { valueLabel } : {}),
+            };
+          }),
         ),
         deckJson: JSON.stringify(deck),
         revealOrderJson: JSON.stringify(revealOrder),

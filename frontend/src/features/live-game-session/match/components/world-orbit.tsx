@@ -7,6 +7,11 @@ import { getMediaUrl } from "@/lib/api/media-url";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { challengeIcon } from "../challenge-identity";
 import { unavailableReasons } from "../presentation";
+import {
+  LAPTOP_SLOT_PLACES,
+  LaptopNodeBody,
+  LaptopOrbitFrame,
+} from "./laptop-orbit";
 import type { MatchTeamStanding, UnifiedBoardPosition } from "../types";
 
 /**
@@ -100,15 +105,17 @@ function OrbitNode({
   canSelect,
   blockedReason,
   pending,
+  laptop,
   standings,
   onSelect,
   onResume,
 }: {
   position: UnifiedBoardPosition;
-  place: (typeof SLOT_PLACES)[number];
+  place: { left: string; top: string; labelAbove: boolean };
   canSelect: boolean;
   blockedReason?: string;
   pending: boolean;
+  laptop: boolean;
   standings: MatchTeamStanding[];
   onSelect: (position: UnifiedBoardPosition) => void;
   onResume: () => void;
@@ -161,7 +168,10 @@ function OrbitNode({
       : spent
         ? "خلّصتوها · لعبتوا كل أسئلته"
         : unplayable
-        ? (reason?.detail ?? reason?.label ?? "غير متاح")
+        ? laptop
+          ? // The laptop board shows a lock and no word, so the word is here.
+            `غير متاح${reason?.detail ? ` · ${reason.detail}` : ""}`
+          : (reason?.detail ?? reason?.label ?? "غير متاح")
         : blockedReason
           ? "مقفل الحين"
           : "جاهز للاختيار";
@@ -172,7 +182,20 @@ function OrbitNode({
   // sentence is what made this screen unreadable.
   const hint = reason?.detail ?? blockedReason;
 
-  const body = (
+  const body = laptop ? (
+    <LaptopNodeBody
+      name={position.challengeName}
+      Icon={Icon}
+      labelAbove={place.labelAbove}
+      completed={completed}
+      {...(owner ? { ownerFill: owner.dot } : {})}
+      // A check reads as "played", so a spent position is locked here.
+      locked={unplayable || spent}
+      inProgress={inProgress}
+      pending={pending}
+      interactive={interactive}
+    />
+  ) : (
     <>
       <span
         className={cn(
@@ -228,7 +251,10 @@ function OrbitNode({
       </span>
       <span
         className={cn(
-          "text-small font-bold whitespace-nowrap sm:text-body xl:text-lead",
+          "text-small font-bold whitespace-nowrap sm:text-body",
+          // The television board (every board this wide that is not the
+          // laptop's): Lalezar with a soft white halo, to read on the rays.
+          "lg:font-display lg:text-[18px] lg:font-extrabold lg:leading-[28px] lg:[text-shadow:0_0_4px_#fff,0_0_4px_#fff,0_0_4px_#fff]",
           completed && "text-brand-slate",
           unplayable && "text-disabled-foreground",
         )}
@@ -243,6 +269,16 @@ function OrbitNode({
           خلّصتوها ✓
         </span>
       )}
+      {/* Said on the tile, not only in its title: the room reads this board
+          on a TV, where nobody can hover to learn why a circle is grey. */}
+      {unplayable && position.unavailableReason === "content_short" && (
+        <span
+          data-testid="position-content-short"
+          className="text-small font-bold whitespace-nowrap text-brand-slate"
+        >
+          {reason?.label}
+        </span>
+      )}
     </>
   );
 
@@ -255,10 +291,12 @@ function OrbitNode({
     ...(spent ? { "data-content-spent": "true" } : {}),
   } as const;
 
-  const shell = cn(
-    "group absolute z-20 flex w-[27%] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 border-0 bg-transparent p-0",
-    place.labelAbove && "flex-col-reverse",
-  );
+  const shell = laptop
+    ? "group absolute z-20 size-[54px] -translate-x-1/2 -translate-y-1/2 border-0 bg-transparent p-0"
+    : cn(
+        "group absolute z-20 flex w-[27%] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 border-0 bg-transparent p-0",
+        place.labelAbove && "flex-col-reverse",
+      );
 
   if (interactive) {
     return (
@@ -298,6 +336,7 @@ export function WorldOrbit({
   canSelect,
   blockedReason,
   pendingKey,
+  laptop = false,
   standings,
   onSelect,
   onResume,
@@ -309,6 +348,8 @@ export function WorldOrbit({
   canSelect: (position: UnifiedBoardPosition) => boolean;
   blockedReason: (position: UnifiedBoardPosition) => string | undefined;
   pendingKey?: string;
+  /** The laptop board's drawing; see `use-laptop-board.ts`. */
+  laptop?: boolean;
   standings: MatchTeamStanding[];
   onSelect: (position: UnifiedBoardPosition) => void;
   onResume: () => void;
@@ -317,6 +358,33 @@ export function WorldOrbit({
     () => (artworkUrl ? getMediaUrl(artworkUrl) : undefined),
     [artworkUrl],
   );
+  const places = laptop ? LAPTOP_SLOT_PLACES : SLOT_PLACES;
+  const nodes = positions.map((position, index) => (
+    <OrbitNode
+      key={position.positionKey}
+      position={position}
+      place={places[index % places.length]}
+      canSelect={canSelect(position)}
+      {...(blockedReason(position)
+        ? { blockedReason: blockedReason(position) }
+        : {})}
+      pending={pendingKey === position.positionKey}
+      laptop={laptop}
+      standings={standings}
+      onSelect={onSelect}
+      onResume={onResume}
+    />
+  ));
+  if (laptop) {
+    return (
+      <LaptopOrbitFrame
+        worldName={worldName}
+        {...(artwork ? { artwork } : {})}
+      >
+        {nodes}
+      </LaptopOrbitFrame>
+    );
+  }
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[25rem] md:w-[min(100cqw_-_2rem,100cqh,30rem)] md:max-w-none">
       {/* The path the four challenges stand on, drawn once and still, so the
@@ -354,7 +422,11 @@ export function WorldOrbit({
       {/* Two spans, not one: the centring translate and the drift are both
           transforms, and an animation on the same element would throw the
           planet off centre the moment it ran. */}
-      <span className="absolute top-[49%] left-1/2 z-10 aspect-square w-[37.5%] -translate-x-1/2 -translate-y-1/2">
+      <span
+        // The board's rays turn around this box's centre.
+        data-planet
+        className="absolute top-[49%] left-1/2 z-10 aspect-square w-[37.5%] -translate-x-1/2 -translate-y-1/2"
+      >
         <span
           className="akwaan-planet-drift relative block size-full overflow-hidden rounded-full bg-[#F1DCEC]"
           style={{ animationDelay: `${-seed * 2.3}s` }}
@@ -387,21 +459,7 @@ export function WorldOrbit({
         <OrbitRing />
       </div>
 
-      {positions.map((position, index) => (
-        <OrbitNode
-          key={position.positionKey}
-          position={position}
-          place={SLOT_PLACES[index % SLOT_PLACES.length]}
-          canSelect={canSelect(position)}
-          {...(blockedReason(position)
-            ? { blockedReason: blockedReason(position) }
-            : {})}
-          pending={pendingKey === position.positionKey}
-          standings={standings}
-          onSelect={onSelect}
-          onResume={onResume}
-        />
-      ))}
+      {nodes}
     </div>
   );
 }

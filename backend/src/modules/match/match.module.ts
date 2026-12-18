@@ -15,6 +15,8 @@ import { MatchChallengeReadinessService } from './application/match-challenge-re
 import { MatchContentPool } from './application/match-content-pool.service';
 import { MatchContentSelector } from './application/match-content-selection.service';
 import { MatchContentAvailability } from './application/match-content-availability.service';
+import { MatchSetupContentCheck } from './application/match-setup-content-check.service';
+import { MatchSetupController } from './presentation/match-setup.controller';
 import { MatchSnapshotComposer } from './application/match-snapshot.composer';
 import { MatchTransitionNotifier } from './application/match-transition.notifier';
 import { MatchWorldCatalog } from './application/match-world.catalog';
@@ -128,6 +130,7 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     UnifiedMatchController,
     MatchParticipantController,
     MyMatchesController,
+    MatchSetupController,
   ],
   providers: [
     MatchStatsReader,
@@ -149,6 +152,7 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     MatchContentPool,
     MatchContentSelector,
     MatchContentAvailability,
+    MatchSetupContentCheck,
     MatchChallengeReadinessService,
     MatchWorldCatalog,
     // The aggregate is not a provider, so it holds these same instances directly:

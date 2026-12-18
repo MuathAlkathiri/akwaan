@@ -156,15 +156,21 @@ describe("the waiting room", () => {
     expect(screen.getAllByTestId("waiting-room-player")).toHaveLength(1);
   });
 
-  it("starts even with one side empty, and says so", async () => {
+  // Batch 3 (owner, 2026-12-18): a match needs somebody on each side, so the
+  // button waits and says for whom, instead of «نبدأ واللي يتأخر يلحقنا».
+  it("waits for a player on each side, and says which", () => {
+    mount([]);
+    expect(screen.getByTestId("waiting-room-start")).toBeDisabled();
+    expect(screen.getByTestId("waiting-room-start").textContent).toBe(
+      "ننتظر أول لاعب",
+    );
+  });
+
+  it("names the side that still has nobody", () => {
     mount([{ id: "p1", displayName: "ريم", teamId: "team-blue" }]);
     const start = screen.getByTestId("waiting-room-start");
-    // Never blocked here: the QR stays up on the challenge screen, so the
-    // block that matters is the challenge's own start button.
-    expect(start).not.toBeDisabled();
-    expect(start.textContent).toContain("نبدأ واللي يتأخر يلحقنا");
-    await userEvent.click(start);
-    expect(command).toHaveBeenCalledWith("begin", {});
+    expect(start).toBeDisabled();
+    expect(start.textContent).toBe("ننتظر لاعب من الأحمر");
   });
 
   const BOTH_SIDES = [
@@ -176,9 +182,19 @@ describe("the waiting room", () => {
     mount(BOTH_SIDES);
     const start = screen.getByTestId("waiting-room-start");
     expect(start).not.toBeDisabled();
-    expect(start.textContent).toContain("نبدأ واللي يتأخر يلحقنا");
+    expect(start.textContent).toBe("ابدأ المباراة");
     await userEvent.click(start);
     expect(command).toHaveBeenCalledWith("begin", {});
+  });
+
+  it("keeps waiting for a side whose only player was kicked", () => {
+    mount([
+      BOTH_SIDES[0],
+      { ...BOTH_SIDES[1], presence: "removed" } as never,
+    ]);
+    expect(screen.getByTestId("waiting-room-start").textContent).toBe(
+      "ننتظر لاعب من الأحمر",
+    );
   });
 
   it("falls back to start for a session the older flow already made ready", async () => {
@@ -195,7 +211,9 @@ describe("the waiting room", () => {
   it("names an empty side instead of hiding it", () => {
     mount([{ id: "p1", displayName: "ريم", teamId: "team-blue" }]);
     expect(screen.getByText("الأحمر")).toBeInTheDocument();
-    expect(screen.getByText("ننتظر اللاعبين…")).toBeInTheDocument();
+    expect(screen.getByTestId("waiting-room-empty-side")).toHaveTextContent(
+      "ننتظر أول لاعب",
+    );
   });
 
   it("leaves the host out of the teams", () => {
@@ -207,8 +225,9 @@ describe("the waiting room", () => {
   it("moves a player across", async () => {
     api.assignParticipantTeam.mockResolvedValue({ revision: 8 });
     mount([{ id: "p1", displayName: "ريم", teamId: "team-blue" }]);
+    await userEvent.click(screen.getByRole("button", { name: "خيارات ريم" }));
     await userEvent.click(
-      screen.getByRole("button", { name: "انقل ريم للفريق الثاني" }),
+      screen.getByRole("button", { name: "انقله للفريق الثاني" }),
     );
     await waitFor(() =>
       expect(api.assignParticipantTeam).toHaveBeenCalledWith(
@@ -241,9 +260,9 @@ describe("the waiting room", () => {
     expect(api.assignParticipantTeam.mock.calls[1][3]).toBe(8);
   });
 
-  it("will not split a room that cannot be split", () => {
+  it("offers no split to a room of one", () => {
     mount([{ id: "p1", displayName: "ريم", teamId: "team-blue" }]);
-    expect(screen.getByTestId("waiting-room-split")).toBeDisabled();
+    expect(screen.queryByTestId("waiting-room-split")).not.toBeInTheDocument();
   });
 
   it("offers a side to whoever never picked one", async () => {
@@ -274,8 +293,9 @@ describe("the waiting room", () => {
       }),
     );
     mount([{ id: "p1", displayName: "ريم", teamId: "team-blue" }]);
+    await userEvent.click(screen.getByRole("button", { name: "خيارات ريم" }));
     await userEvent.click(
-      screen.getByRole("button", { name: "انقل ريم للفريق الثاني" }),
+      screen.getByRole("button", { name: "انقله للفريق الثاني" }),
     );
     await waitFor(() =>
       expect(screen.getByTestId("waiting-room-failure").textContent).toContain(
@@ -287,8 +307,10 @@ describe("the waiting room", () => {
   it("falls back to a plain sentence when the server gives no reason", async () => {
     api.removeLiveParticipant.mockRejectedValue(new Error("boom"));
     mount([{ id: "p1", displayName: "ريم", teamId: "team-blue" }]);
-    await userEvent.click(screen.getByRole("button", { name: "اطرد ريم" }));
-    await userEvent.click(screen.getByRole("button", { name: "اطرده" }));
+    await userEvent.click(screen.getByRole("button", { name: "خيارات ريم" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "طلّعه من الغرفة" }),
+    );
     await waitFor(() =>
       expect(screen.getByTestId("waiting-room-failure").textContent).toContain(
         "boom",

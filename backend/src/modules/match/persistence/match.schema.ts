@@ -34,6 +34,14 @@ export class MatchDocument {
   @Prop({ required: true })
   stageEnteredAt!: Date;
 
+  /**
+   * Every stage entered and when, for the stage-times report only. No default:
+   * a Match stored before this existed has none, and an empty list would claim
+   * it had never entered a stage.
+   */
+  @Prop({ type: SchemaTypes.Mixed })
+  stageHistory?: Array<{ stage: string; enteredAt: Date }>;
+
   @Prop({ required: true })
   revision!: number;
 
@@ -66,6 +74,10 @@ export class MatchDocument {
   /** Unified only: the team whose turn it is to choose a board position. */
   @Prop()
   selectingTeamId?: string;
+
+  /** Unified only: per team, the last stand-in picker (rotation cursor). */
+  @Prop({ type: SchemaTypes.Mixed })
+  pickerRotation?: Record<string, string>;
 
   /**
    * Unified only: the board position chosen and waiting on its phones. Persisted so

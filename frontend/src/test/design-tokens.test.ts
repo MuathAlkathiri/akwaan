@@ -82,6 +82,20 @@ describe("the semantic typography experiment", () => {
     // lands on a real 800 or is silently clamped to 700 — which looks like
     // nothing is broken, only lighter than the design on every screen at once.
     expect(layout).toContain('weight: "600 900"');
+    // Kufi carries the headings again, at its own size: no `size-adjust`.
+    expect(layout).not.toContain("size-adjust");
+    // Lalezar stays, raw and bundled, for the challenge setup screen only.
+    expect(layout).toContain("Lalezar/Lalezar-Regular.ttf");
+    expect(layout).toContain('variable: "--font-lalezar"');
+    expect(layout).not.toContain("next/font/google");
+    // Google Sans, the play face, bundled in its Latin and Arabic cuts.
+    expect(layout).toContain("GoogleSans/gs-arabic-700.woff2");
+    expect(layout).toContain("GoogleSans/gs-latin-700.woff2");
+    // Three Lalezar spots on the setup screen: the name, «كيف تنلعب», the cards.
+    const lobby = read(
+      "src/features/live-game-session/match/components/challenge-lobby.tsx",
+    );
+    expect(lobby.match(/font-lalezar/g)).toHaveLength(3);
     // The body face is bundled too, so the assertion is the file, same as the
     // display face above: a Google-font import name would pass while the build
     // fetches nothing.
@@ -105,7 +119,8 @@ describe("the canonical Akwaan brand asset", () => {
   it("uses the primary logo on active player-facing brand surfaces", () => {
     for (const path of [
       "src/components/layout/header.tsx",
-      "src/features/live-game-session/components/player-join-page.tsx",
+      // The phone's join steps draw the header (batch 3).
+      "src/features/live-game-session/components/join-screens.tsx",
     ]) {
       const source = read(path);
       // The 2026 identity's header mark. The guard's real job is that the

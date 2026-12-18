@@ -48,6 +48,87 @@ describe('RyoChallengeLauncher completion summary', () => {
     ]);
   });
 
+  it('gives every item each team’s point and whether each side acted', () => {
+    const summary = launcher().buildCompletionSummary(
+      runtime([
+        {
+          itemIndex: 0,
+          answeringTeamId: 'a',
+          opposingTeamId: 'b',
+          selectedAnswer: 'صح',
+          decision: 'trust',
+          correct: true,
+          answerSubmitted: true,
+          decisionSubmitted: false,
+          itemScoreEventsJson: JSON.stringify([
+            JSON.parse(event('b', -1)),
+            JSON.parse(event('a', 1)),
+          ]),
+        },
+        {
+          itemIndex: 1,
+          answeringTeamId: 'b',
+          opposingTeamId: 'a',
+          selectedAnswer: null,
+          decision: 'steal',
+          correct: false,
+          answerSubmitted: false,
+          decisionSubmitted: true,
+          itemScoreEventsJson: JSON.stringify([JSON.parse(event('a', 1))]),
+        },
+      ]),
+    );
+    const items = (
+      summary.details as {
+        items: Array<{
+          pointsByTeam: Record<string, number>;
+          answerSubmitted: boolean;
+          decisionSubmitted: boolean;
+        }>;
+      }
+    ).items;
+    expect(items[0]).toMatchObject({
+      pointsByTeam: { a: 1, b: -1 },
+      answerSubmitted: true,
+      decisionSubmitted: false,
+    });
+    // A team the item did not move is still listed, at zero.
+    expect(items[1]).toMatchObject({
+      pointsByTeam: { a: 1, b: 0 },
+      answerSubmitted: false,
+      decisionSubmitted: true,
+    });
+  });
+
+  it('reads a record from before the submission flags as it always did', () => {
+    const summary = launcher().buildCompletionSummary(
+      runtime([
+        {
+          itemIndex: 0,
+          answeringTeamId: 'a',
+          opposingTeamId: 'b',
+          selectedAnswer: null,
+          scoreEventJson: event('b', 1),
+        },
+      ]),
+    );
+    expect(
+      (
+        summary.details as {
+          items: Array<{
+            answerSubmitted: boolean;
+            decisionSubmitted: boolean;
+            pointsByTeam: Record<string, number>;
+          }>;
+        }
+      ).items[0],
+    ).toMatchObject({
+      answerSubmitted: false,
+      decisionSubmitted: true,
+      pointsByTeam: { a: 0, b: 1 },
+    });
+  });
+
   it('still reads a record that only carries the single read event', () => {
     const summary = launcher().buildCompletionSummary(
       runtime([{ itemIndex: 0, scoreEventJson: event('b', 1) }]),

@@ -141,6 +141,9 @@ export const CLOSEST_VALUE_DISPLAY_FORMATS = [
 export type ClosestValueDisplayFormat =
   (typeof CLOSEST_VALUE_DISPLAY_FORMATS)[number];
 
+/** Most characters of a between-anchors answer label. */
+export const CLOSEST_ANSWER_LABEL_MAX_LENGTH = 40;
+
 export type ClosestSliderConfig =
   | {
       mode: 'numeric-range';
@@ -160,6 +163,11 @@ export type ClosestSliderConfig =
       step?: number;
       leftAnchor: string;
       rightAnchor: string;
+      /**
+       * Optional: the answer in words («22 فبراير»), shown only on the reveal.
+       * Absent or empty shows nothing in its place.
+       */
+      answerLabel?: string;
     }
   | {
       /**
@@ -202,27 +210,33 @@ export const CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS = 4;
 export const CLOSEST_COLOUR_REVEAL_MAX_SECONDS = 10;
 
 export const CLOSEST_VOICE_MIMIC_MAX_SCORE = 100;
-export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS = 8;
+/**
+ * The longest clip the room hears and the longest take a player records (owner,
+ * 2026-12-16). Authored items may still say up to 10; play caps them here, so no
+ * stored item had to change. The frontend mirrors it in `closest-value.ts`.
+ */
+export const CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS = 4;
+export const CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS =
+  CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS;
 export const CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS = 3;
 export const CLOSEST_VOICE_MIMIC_MAX_RECORD_SECONDS = 10;
 export const CLOSEST_VOICE_MIMIC_TIMER_SECONDS = 20;
-/** Listening time assumed for a clip whose length was never measured. */
-export const CLOSEST_VOICE_MIMIC_DEFAULT_CLIP_SECONDS = 8;
 export const CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS = 30;
 /** Slack after the clip for the screen to load and start it. */
 export const CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS = 1;
 
 /**
- * Seconds the room listens before the recording window opens: the clip's own
- * length, rounded up, plus a second to load it.
+ * Seconds the room listens before the recording window opens: as much of the
+ * clip as is played, rounded up, plus a second to load it. A clip whose length
+ * was never measured gets the longest it could be.
  */
 export function closestVoiceMimicListenSeconds(clipSeconds?: number): number {
   const length =
     typeof clipSeconds === 'number' &&
     Number.isFinite(clipSeconds) &&
     clipSeconds > 0
-      ? Math.min(CLOSEST_VOICE_MIMIC_MAX_CLIP_SECONDS, clipSeconds)
-      : CLOSEST_VOICE_MIMIC_DEFAULT_CLIP_SECONDS;
+      ? Math.min(CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS, clipSeconds)
+      : CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS;
   return Math.ceil(length) + CLOSEST_VOICE_MIMIC_LISTEN_BUFFER_SECONDS;
 }
 export const CLOSEST_VOICE_MIMIC_MAX_ATTEMPTS = 2;
@@ -310,6 +324,11 @@ export interface Top5Entry {
   media?: ContentAssetRef;
   /** 1..5 for a real Top 5 entry; null for a trap. */
   rank: number | null;
+  /**
+   * The figure the ranking is based on, as players read it («71 هدف»).
+   * Shown only when the card is revealed. Optional: older items have none.
+   */
+  valueLabel?: string;
 }
 
 export interface Top5Payload {
@@ -510,6 +529,17 @@ export interface LaTahriqhaPayload {
   /** Optional producer note shown with the dish, e.g. the regional style. */
   dishNote?: LocalizedText;
   ingredients: LaTahriqhaIngredientAuthoring[];
+  /** Absent means `cards`, so every existing dish stays valid. */
+  inputMode?: 'cards' | 'typed';
+  /**
+   * Typed mode: every true core ingredient of the dish as pantry keys
+   * (answer-library canonical keys, `normalizeAnswer` form) — at least five,
+   * no upper limit (spec §10.2); any of them counts as correct. The
+   * `ingredients` card list is ignored.
+   */
+  ingredientKeys?: string[];
+  /** Typed mode: pantry keys (must exist in the pantry) already named in the dish title; picking one is refused. */
+  nameKeys?: string[];
   /**
    * This dish's own window. Absent means the product baseline
    * (`LA_TAHRIQHA_DEFAULT_DISH_SECONDS`), so a harder dish can be given more

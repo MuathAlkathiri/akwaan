@@ -686,27 +686,59 @@ describe('generalized mechanic tutorial policy', () => {
     prompt: 'أي لعبة ترتبط بشخصية كريتوس؟',
     correctAnswer: 'غود أوف وور',
     submittedAnswer: 'غود أوف وور',
-    teamAPosition: 5,
+    teamAPosition: 4,
     teamBPosition: 9,
     activeTeam: 'team-a',
     difficulty: 'hard',
     movement: 6,
-    baseLanding: 11,
+    baseLanding: 10,
     tile: 'boost',
-    finalLanding: 15,
+    finalLanding: 17,
   });
 
   it('accepts and derives the canonical Marhala movement and boost path', () => {
     expect(validateMarhalaTutorialScenario(marhala())).toEqual([]);
     expect(deriveMarhalaTutorialOutcome(marhala())).toMatchObject({
-      teamAPosition: 15,
+      teamAPosition: 17,
       teamBPosition: 9,
-      baseLanding: 11,
+      baseLanding: 10,
       tile: 'boost',
-      finalLanding: 15,
+      finalLanding: 17,
       matchPointDelta: 0,
       reason: 'marhala.tutorial-turn',
     });
+  });
+
+  it('derives a slide and an overshoot to the finish on the 21-station board', () => {
+    const slide: MarhalaTutorialScenarioInput = {
+      ...marhala(),
+      activeTeam: 'team-b',
+      difficulty: 'medium',
+      movement: 3,
+      baseLanding: 12,
+      tile: 'trap',
+      finalLanding: 5,
+    };
+    expect(validateMarhalaTutorialScenario(slide)).toEqual([]);
+    expect(deriveMarhalaTutorialOutcome(slide)).toMatchObject({
+      teamAPosition: 4,
+      teamBPosition: 5,
+      tile: 'trap',
+    });
+    const finish: MarhalaTutorialScenarioInput = {
+      ...marhala(),
+      teamAPosition: 19,
+      baseLanding: 21,
+      tile: 'finish',
+      finalLanding: 21,
+    };
+    expect(validateMarhalaTutorialScenario(finish)).toEqual([]);
+    const outOfBoard = { ...marhala(), teamBPosition: 22 };
+    expect(
+      validateMarhalaTutorialScenario(outOfBoard).find(
+        (issue) => issue.code === 'TUTORIAL_MARHALA_POSITION_INVALID',
+      )?.message,
+    ).toContain('21');
   });
 
   it('rejects a Marhala movement outside the selected difficulty band', () => {

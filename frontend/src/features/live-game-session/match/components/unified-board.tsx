@@ -3,7 +3,16 @@
 import { STATE_ACTION, StateCard } from "@/components/akwaan/state-card";
 import { createPortal } from "react-dom";
 import { useTurnSlot } from "./turn-slot";
-import { useCallback, useMemo, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { WorldRays } from "@/components/akwaan/world-rays";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   occurrenceLabel,
@@ -12,6 +21,9 @@ import {
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { WorldOrbit } from "./world-orbit";
+import { ScopeAccordion } from "./scope-accordion";
+import { useLaptopBoard } from "./use-laptop-board";
+import { worldRayColor } from "../lobby-world-rays";
 import { localizeMatchError } from "../errors/match-errors";
 import { teamName } from "../presentation";
 import { teamIdentityOf } from "@/lib/team-identity";
@@ -36,6 +48,13 @@ import type {
  * by the `worldId` the board projection carries. Nothing about the Match contract
  * changed to get a picture onto this screen.
  */
+/**
+ * Where the board draws its World panels: a layer the Match shell lays behind
+ * everything under its header, the full width and height of the screen. The
+ * board fills it, because only the board knows where its planets are.
+ */
+export const BoardBackdropSlotContext = createContext<HTMLElement | null>(null);
+
 export function UnifiedBoard({ actor }: { actor: MatchActor }) {
   const { snapshot, resync } = useLiveSession();
   const [pending, setPending] = useState<string>();
@@ -55,10 +74,21 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
     }
     return map;
   }, [worlds.data]);
+  // Each World's ray colour, from the same catalog: by slug, never by name.
+  const rayByWorldId = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const world of worlds.data ?? []) {
+      map.set(world.id, worldRayColor(world.slug));
+    }
+    return map;
+  }, [worlds.data]);
+  const backdropSlot = useContext(BoardBackdropSlotContext);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const match = snapshot?.match;
   const unified = match?.unified;
   const turnSlot = useTurnSlot();
+  const laptop = useLaptopBoard();
 
   /**
    * Choosing a tile *prepares* it; it does not start it.
@@ -126,7 +156,12 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
   const turnSticker = selectingTeamName ? (
     <h1
       data-testid="selecting-team-board"
-      className="font-display inline-flex min-h-12 -rotate-1 items-center gap-3 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-center text-h2 font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-16 sm:px-7"
+      className={cn(
+        "font-display inline-flex min-h-12 -rotate-1 items-center gap-3 text-balance rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-center text-h2 font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-16 sm:px-7",
+        // The board's big screens: the reference's Lalezar and its two
+        // purple shadows. Phones keep theirs.
+        "lg:text-[27px] lg:leading-[46px] lg:shadow-[5px_6px_0_hsl(var(--lobby-shadow-1)),10px_12px_0_hsl(var(--lobby-shadow-2))]",
+      )}
     >
       <span
         aria-hidden
@@ -143,8 +178,14 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
 
   return (
     <div
-      className="flex flex-1 flex-col gap-4 md:min-h-0 md:gap-3"
+      className={cn(
+        "flex flex-1 flex-col gap-4 md:min-h-0 md:gap-3",
+        // The laptop design is drawn at its own px: the page's host zoom is
+        // divided back out, and FitStage may shrink it but never enlarge it.
+        laptop && "[zoom:calc(1/var(--host-zoom,1))]",
+      )}
       data-testid="unified-board"
+      {...(laptop ? { "data-fit-max-zoom": "1" } : {})}
     >
       {turnSticker &&
         (turnSlot ? (
@@ -167,7 +208,14 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
       {board.positions.length === 0 ? (
         <EmptyBoard onResync={() => resync?.()} />
       ) : (
-        <div className="grid gap-10 md:min-h-0 md:flex-1 md:grid-cols-3 md:grid-rows-[minmax(0,1fr)] md:gap-6 xl:gap-10">
+        <div
+          ref={gridRef}
+          className={
+            laptop
+              ? "mx-auto my-auto grid w-full max-w-[1480px] grid-cols-3 gap-6 pb-2 pt-3"
+              : "grid gap-10 md:min-h-0 md:flex-1 md:grid-cols-3 md:grid-rows-[minmax(0,1fr)] md:gap-6 xl:gap-10"
+          }
+        >
           {unified.occurrences.map((occurrence) => {
             // Sorted by slot, not left in whatever order the array arrived in: the
             // three columns showed their four challenges in different orders with no
@@ -188,7 +236,14 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                 key={occurrence.occurrenceIndex}
                 aria-label={`${occurrenceLabel(occurrence.occurrenceIndex)} · ${occurrence.worldName ?? ""}`}
                 data-testid={`unified-occurrence-${occurrence.occurrenceIndex}`}
-                className="flex flex-col md:min-h-0"
+                data-board-world={occurrence.occurrenceIndex}
+                data-world-ray={
+                  rayByWorldId.get(occurrence.worldId) ?? worldRayColor(null)
+                }
+                className={cn(
+                  "flex flex-col",
+                  laptop ? "min-w-0 items-center" : "md:min-h-0",
+                )}
               >
                 {/* The artwork is the World's name on this screen: printing it
                     underneath as well put a caption under every orbit and made
@@ -204,7 +259,13 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                 {/* The orbit takes whatever height the screen has left and
                     stays square inside it, so three Worlds, their names and
                     the tally always fit one screen. */}
-                <div className="md:grid md:min-h-0 md:flex-1 md:place-items-center md:[container-type:size]">
+                <div
+                  className={
+                    laptop
+                      ? "flex w-full justify-center"
+                      : "md:grid md:min-h-0 md:flex-1 md:place-items-center md:[container-type:size]"
+                  }
+                >
                   <WorldOrbit
                     seed={occurrence.occurrenceIndex}
                     worldName={occurrence.worldName ?? "عالم"}
@@ -229,56 +290,232 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                         : undefined
                     }
                     {...(pending ? { pendingKey: pending } : {})}
+                    laptop={laptop}
                     standings={standings}
                     onSelect={(chosen) => void prepare(chosen)}
                     onResume={() => resync?.()}
                   />
                 </div>
 
-                {/* The World's name, then four dashes, one per challenge:
-                    gold once it has been played. Who won each one is the dot
-                    on its circle above.
-                    No `dir` of its own: the page is right-to-left and so is
-                    the slot order, so the first dash sits under the first
-                    slot's circle instead of mirroring it. */}
-                <h2
-                  aria-hidden
-                  className="font-display mt-1 text-center text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
-                >
-                  {occurrence.worldName ?? "عالم"}
-                </h2>
-                <ol
-                  aria-hidden
-                  data-testid={`world-tally-${occurrence.occurrenceIndex}`}
-                  className="mt-2.5 flex justify-center gap-1.5"
-                >
-                  {positions.map((position) => (
-                    <li
-                      key={position.positionKey}
-                      className={cn(
-                        "h-2.5 w-[34px] rounded-full border-2 border-[hsl(var(--brand-navy))]",
-                        position.status === "completed"
-                          ? "bg-[hsl(var(--brand-gold))]"
-                          : "bg-brand-mist",
-                      )}
+                {laptop ? (
+                  <ScopeAccordion
+                    key={match.id}
+                    matchId={match.id}
+                    occurrenceIndex={occurrence.occurrenceIndex}
+                    worldName={occurrence.worldName ?? "عالم"}
+                    scopes={occurrence.selectedScopes ?? []}
+                    firstTurn={board.completedPositionCount === 0}
+                  />
+                ) : (
+                  <>
+                    {/* The World's name, then four dashes, one per challenge:
+                        gold once it has been played. Who won each one is the dot
+                        on its circle above.
+                        No `dir` of its own: the page is right-to-left and so is
+                        the slot order, so the first dash sits under the first
+                        slot's circle instead of mirroring it. */}
+                    <h2
+                      aria-hidden
+                      className="font-display mt-1 text-center text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
+                    >
+                      {occurrence.worldName ?? "عالم"}
+                    </h2>
+                    <ol
+                      aria-hidden
+                      data-testid={`world-tally-${occurrence.occurrenceIndex}`}
+                      className="mt-2.5 flex justify-center gap-1.5"
+                    >
+                      {positions.map((position) => (
+                        <li
+                          key={position.positionKey}
+                          className={cn(
+                            "h-2.5 w-[34px] rounded-full border-2 border-[hsl(var(--brand-navy))]",
+                            position.status === "completed"
+                              ? "bg-[hsl(var(--brand-gold))]"
+                              : "bg-brand-mist",
+                          )}
+                        />
+                      ))}
+                    </ol>
+                    <ScopeStickers
+                      occurrenceIndex={occurrence.occurrenceIndex}
+                      scopes={occurrence.selectedScopes ?? []}
                     />
-                  ))}
-                </ol>
-                <ScopeStickers
-                  occurrenceIndex={occurrence.occurrenceIndex}
-                  scopes={occurrence.selectedScopes ?? []}
-                />
+                  </>
+                )}
               </section>
             );
           })}
         </div>
       )}
 
+      {backdropSlot &&
+        board.positions.length > 0 &&
+        createPortal(
+          <BoardPanels slot={backdropSlot} grid={gridRef} />,
+          backdropSlot,
+        )}
+
       {!isController && board.positions.length > 0 && (
         <p className="surface-card p-4 text-center text-small text-muted-foreground">
           بانتظار المتحكّم لاختيار التحدي التالي.
         </p>
       )}
+    </div>
+  );
+}
+
+interface PanelGeometry {
+  occurrenceIndex: number;
+  ray: string;
+  left: number;
+  width: number;
+  /** The planet's centre, in the panel's own px. */
+  centerX: number;
+  centerY: number;
+}
+
+const round = (value: number) => Math.round(value * 100) / 100;
+
+/**
+ * Where each World's panel and its planet are, in the slot's own px.
+ *
+ * Measured, never assumed: the board sits inside the host zoom, `FitStage` and
+ * the laptop's own zoom, so the only way to know where a planet is on the
+ * slot is to ask both for their boxes on screen and divide the zoom back out.
+ * The panels meet halfway between two Worlds and the outer two run to the
+ * screen's edges.
+ */
+function measurePanels(
+  slot: HTMLElement,
+  grid: HTMLElement | null,
+): PanelGeometry[] | undefined {
+  if (!grid || slot.offsetWidth === 0) return undefined;
+  const box = slot.getBoundingClientRect();
+  const scale = box.width / slot.offsetWidth || 1;
+  const worlds = Array.from(
+    grid.querySelectorAll<HTMLElement>("[data-board-world]"),
+  )
+    .map((section) => {
+      const rect = section.getBoundingClientRect();
+      const planet = section
+        .querySelector<HTMLElement>("[data-planet]")
+        ?.getBoundingClientRect();
+      return {
+        occurrenceIndex: Number(section.dataset.boardWorld),
+        ray: section.dataset.worldRay ?? worldRayColor(null),
+        left: (rect.left - box.left) / scale,
+        right: (rect.right - box.left) / scale,
+        centerX: planet
+          ? (planet.left + planet.width / 2 - box.left) / scale
+          : (rect.left + rect.width / 2 - box.left) / scale,
+        centerY: planet
+          ? (planet.top + planet.height / 2 - box.top) / scale
+          : (rect.top + rect.height / 2 - box.top) / scale,
+      };
+    })
+    .sort((a, b) => a.left - b.left);
+  if (worlds.length === 0) return undefined;
+  const slotWidth = slot.offsetWidth;
+  return worlds.map((world, index) => {
+    const left = index === 0 ? 0 : (worlds[index - 1]!.right + world.left) / 2;
+    const right =
+      index === worlds.length - 1
+        ? slotWidth
+        : (world.right + worlds[index + 1]!.left) / 2;
+    return {
+      occurrenceIndex: world.occurrenceIndex,
+      ray: world.ray,
+      left: round(left),
+      width: round(right - left),
+      centerX: round(world.centerX - left),
+      centerY: round(world.centerY),
+    };
+  });
+}
+
+/**
+ * The three World panels behind the board, from under the header to the
+ * bottom of the screen and edge to edge, with a navy line between them. Each
+ * one's rays turn around its own planet.
+ */
+function BoardPanels({
+  slot,
+  grid,
+}: {
+  slot: HTMLElement;
+  grid: React.RefObject<HTMLElement>;
+}) {
+  const [panels, setPanels] = useState<PanelGeometry[]>();
+  const measureRef = useRef<() => void>();
+  measureRef.current = () => {
+    const next = measurePanels(slot, grid.current);
+    setPanels((current) =>
+      JSON.stringify(current) === JSON.stringify(next) ? current : next,
+    );
+  };
+
+  // Every render of the board can move a planet (the turn sticker, a refit),
+  // so this runs each time; it only sets state when something moved.
+  useLayoutEffect(() => {
+    measureRef.current?.();
+  });
+
+  useLayoutEffect(() => {
+    if (typeof ResizeObserver === "undefined") return;
+    let frame = 0;
+    const remeasure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => measureRef.current?.());
+    };
+    const observer = new ResizeObserver(remeasure);
+    observer.observe(slot);
+    if (grid.current) {
+      observer.observe(grid.current);
+      grid.current
+        .querySelectorAll("[data-board-world]")
+        .forEach((section) => observer.observe(section));
+    }
+    window.addEventListener("resize", remeasure);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", remeasure);
+    };
+  }, [slot, grid]);
+
+  if (!panels) return null;
+  return (
+    <div data-testid="board-world-panels" className="absolute inset-0">
+      {panels.map((panel, index) => (
+        <div
+          key={panel.occurrenceIndex}
+          data-testid={`board-world-panel-${panel.occurrenceIndex}`}
+          data-ray-center={`${panel.left + panel.centerX},${panel.centerY}`}
+          className="absolute inset-y-0"
+          // The outer panels are pinned to the screen's edges, so a fraction
+          // of a pixel lost to rounding never shows as a white hairline.
+          style={
+            index === 0
+              ? { left: 0, width: panel.left + panel.width }
+              : index === panels.length - 1
+                ? { left: panel.left, right: 0 }
+                : { left: panel.left, width: panel.width }
+          }
+        >
+          <WorldRays
+            color={panel.ray}
+            centerX={panel.centerX}
+            centerY={panel.centerY}
+          />
+          {index > 0 && (
+            <span
+              aria-hidden
+              className="absolute inset-y-0 left-[-1.25px] w-[2.5px] bg-lobby-ink"
+            />
+          )}
+        </div>
+      ))}
     </div>
   );
 }

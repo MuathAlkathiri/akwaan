@@ -1,0 +1,27 @@
+/*
+ * «القطعة الدخيلة»'s own motion, from the approved reference: the reveal's
+ * ring and each team's tap drop onto the picture one after the other. Every
+ * animation stops under prefers-reduced-motion.
+ */
+
+.ping {
+  animation: ping 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes ping {
+  0% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ping {
+    animation: none;
+  }
+}

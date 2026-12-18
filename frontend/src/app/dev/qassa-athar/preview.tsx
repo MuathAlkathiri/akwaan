@@ -136,7 +136,11 @@ const ANIMALS = [
 
 const pointsFor = (guess: number) => (guess <= 3 ? 3 : guess <= 6 ? 2 : 1);
 
-function stateFor(surface: string, rowCount: number, phase: string) {
+export function stateFor(
+  surface: string,
+  rowCount: number,
+  phase: string,
+) {
   const ended = phase !== "live";
   const rows = ROWS.slice(0, rowCount).map((entry, index, all) =>
     entry.kind === "guess"

@@ -7,7 +7,7 @@ import {
 } from "./countdown-urgency";
 import {
   playCountdownCue,
-  useCountdownSoundPreference,
+  useCountdownSoundEnabled,
 } from "./countdown-sound";
 
 /**
@@ -63,7 +63,7 @@ export function useCountdownCues(
   allowed: boolean,
   resetKey?: string,
 ) {
-  const [enabled] = useCountdownSoundPreference();
+  const enabled = useCountdownSoundEnabled();
   const previous = useRef<number | undefined>(undefined);
   const lowestAnnounced = useRef<number | undefined>(undefined);
   const clock = useRef(resetKey);

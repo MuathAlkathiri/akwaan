@@ -5,7 +5,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MatchStageRouter } from "@/features/live-game-session/match/match-stage-router";
 import { MatchShell } from "@/features/live-game-session/match/components/match-shell";
-import { Top5ResultReveal } from "@/features/live-game-session/match/components/top5-result-reveal";
+import {
+  TOP5_REVEAL_STEP_MS,
+  Top5ResultReveal,
+} from "@/features/live-game-session/match/components/top5-result-reveal";
 import type {
   LiveSessionMatchSnapshot,
   MatchActor,
@@ -327,7 +330,8 @@ describe("challenge result is an authoritative Match stage", () => {
   it("moves on only through the host's explicit continue command", async () => {
     renderRouter(match({ challengeResult: top5Result() }));
     const button = screen.getByTestId("challenge-result-continue");
-    expect(button.textContent).toContain("العودة إلى الأكوان");
+    // أفضل 5 draws its own canvas, and names the way on for where it goes.
+    expect(button.textContent).toContain("التحدي الجاي");
     await userEvent.click(button);
     expect(mocks.continueFromChallengeResult).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -335,6 +339,33 @@ describe("challenge result is an authoritative Match stage", () => {
         expectedMatchRevision: 12,
       }),
     );
+  });
+
+  it("keeps the host's way on inside أفضل 5's own canvas, once, before and after the reveal", async () => {
+    vi.useFakeTimers();
+    try {
+      renderRouter(match({ challengeResult: top5Result() }));
+      // Mid-reveal: the host can still leave, as before.
+      expect(screen.queryByTestId("top5-winner")).toBeNull();
+      expect(screen.getAllByTestId("challenge-result-continue")).toHaveLength(1);
+      // Ten cards, then one more step to the result.
+      for (let step = 0; step < 11; step += 1) {
+        await act(async () => {
+          vi.advanceTimersByTime(TOP5_REVEAL_STEP_MS);
+        });
+      }
+      expect(screen.getByTestId("top5-winner")).toHaveTextContent(
+        "كفو يا أسود الشمال!",
+      );
+      expect(
+        within(screen.getByTestId("top5-result-reveal")).getByTestId(
+          "challenge-result-continue",
+        ),
+      ).toHaveTextContent("التحدي الجاي");
+      expect(screen.getAllByTestId("challenge-result-continue")).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("offers to end the Match instead when the last position is done", () => {
@@ -388,16 +419,15 @@ describe("Top 5 reveal", () => {
     ]);
   });
 
-  it("says how each card was acquired: kept, or slipped in by the other team", () => {
+  it("marks each card slipped in by the other team", () => {
     render(<Top5ResultReveal result={result} snapshot={snapshot} />);
     const kept = screen.getByTestId("top5-field-trap-3");
-    expect(within(kept).getByTestId("top5-card-kept")).toHaveTextContent(
-      "احتفظوا فيها",
-    );
+    expect(within(kept).queryByTestId("top5-slipped-tag")).toBeNull();
     // Team A decided, team B holds it: team A slipped it to them.
     const given = screen.getByTestId("top5-field-real-2");
-    expect(within(given).getByTestId("top5-card-given")).toHaveTextContent(
-      "دسّها عليهم أسود الشمال",
+    expect(given.dataset.given).toBe("true");
+    expect(within(given).getByTestId("top5-slipped-tag")).toHaveTextContent(
+      "مدسوسة",
     );
   });
 
@@ -414,8 +444,9 @@ describe("Top 5 reveal", () => {
       const first = screen.getByTestId("top5-field-trap-3");
       expect(first.dataset.revealed).toBe("true");
       expect(first.dataset.inTop5).toBe("false");
-      expect(first).toHaveTextContent("برا التوب 5");
-      expect(within(first).queryByTestId("top5-point-badge")).toBeNull();
+      expect(screen.getByTestId("top5-reveal-verdict")).toHaveTextContent(
+        "برا أفضل 5!",
+      );
       expect(count(TEAM_A)).toBe("0");
       // Nothing dealt later has been turned.
       expect(screen.getByTestId("top5-field-real-2").dataset.revealed).toBe(
@@ -428,8 +459,9 @@ describe("Top 5 reveal", () => {
       });
       const second = screen.getByTestId("top5-field-real-2");
       expect(second.dataset.inTop5).toBe("true");
-      expect(second).toHaveTextContent("من التوب 5");
-      expect(within(second).getByTestId("top5-point-badge")).toBeTruthy();
+      expect(screen.getByTestId("top5-reveal-verdict")).toHaveTextContent(
+        "من أفضل 5، المركز 2",
+      );
       expect(count(TEAM_B)).toBe("1");
       expect(screen.queryByTestId("top5-winner")).toBeNull();
 
@@ -440,13 +472,16 @@ describe("Top 5 reveal", () => {
       }
       expect(count(TEAM_A)).toBe("3");
       expect(count(TEAM_B)).toBe("2");
-      // «نقطتين», never «2 نقاط».
-      expect(screen.getByTestId(`top5-live-count-${TEAM_B}`)).toHaveTextContent(
-        "نقطتين",
-      );
+      expect(screen.queryByTestId("top5-winner")).toBeNull();
+      // One more step: the result.
+      await act(async () => {
+        vi.advanceTimersByTime(10);
+      });
       const winner = screen.getByTestId("top5-winner");
       expect(winner.textContent).toContain("أسود الشمال");
-      expect(winner.textContent).toContain("+1 نقطة للمباراة");
+      expect(winner.textContent).toContain("التحدي لكم، ومعه نقطة في المباراة");
+      expect(screen.getByTestId("top5-podium-count-1")).toHaveTextContent("3");
+      expect(screen.getByTestId("top5-podium-count-2")).toHaveTextContent("2");
     } finally {
       vi.useRealTimers();
     }
@@ -487,12 +522,13 @@ describe("the Match scoreboard counts challenge wins, not mechanic points", () =
 
   it("shows the RYO challenge totals and its single Match point separately", () => {
     renderRouter(match({ challengeResult: ryoResult() }));
-    // The mechanic's own signed totals: +1 / +2 across three items.
-    const totals = screen.getByTestId("ryo-mechanic-totals");
-    expect(totals.textContent).toContain("+2");
-    // And exactly one Match point, stated as its own line.
-    expect(screen.getByTestId("ryo-match-point").textContent).toContain(
-      "+1 نقطة للمباراة",
+    // The mechanic's own totals on each team's podium, plain like the
+    // reference: no plus sign.
+    expect(screen.getByTestId("ryo-mechanic-total-1").textContent).toBe("1");
+    expect(screen.getByTestId("ryo-mechanic-total-2").textContent).toBe("2");
+    // And the one Match point, stated as its own line.
+    expect(screen.getByTestId("ryo-match-point").textContent).toBe(
+      "التحدي لكم، ومعه نقطة في المباراة",
     );
   });
 
@@ -507,29 +543,105 @@ describe("the Match scoreboard counts challenge wins, not mechanic points", () =
       ],
     };
     renderRouter(match({ challengeResult: tied }));
-    expect(screen.getByTestId("ryo-result-winner").dataset.tie).toBe("true");
-    expect(screen.getByTestId("ryo-match-point").textContent).toContain(
-      "لا نقطة مباراة",
+    expect(screen.getByTestId("ryo-result-recap").dataset.outcome).toBe("tie");
+    expect(screen.getByTestId("ryo-result-winner").textContent).toContain(
+      "تعادل!",
+    );
+    expect(screen.getByTestId("ryo-match-point").textContent).toBe(
+      "محد قدر على الثاني، وما فيه نقطة هالمرة",
     );
   });
 });
 
 describe("RYO result recap", () => {
-  it("explains all three interactions and names both authoritative players", () => {
+  it("lists every question with its answer, both teams' parts and the points", () => {
     renderRouter(match({ challengeResult: ryoResult() }));
     const recap = screen.getByTestId("ryo-result-recap");
-    expect(within(recap).getAllByTestId(/^ryo-result-item-/)).toHaveLength(3);
+    expect(within(recap).getAllByTestId(/^ryo-result-item-\d$/)).toHaveLength(3);
     const first = screen.getByTestId("ryo-result-item-0");
-    expect(first.textContent).toContain("أحمد");
-    expect(first.textContent).toContain("خالد");
+    expect(first.textContent).toContain("جاوبوا صح");
     expect(first.textContent).toContain("شاكك فيهم");
+    expect(screen.getByTestId("ryo-result-points-0").textContent).toContain(
+      "+1",
+    );
     const second = screen.getByTestId("ryo-result-item-1");
     expect(second.textContent).toContain("متأكد منهم");
-    // The card stamps the answer rather than labelling it: same fact, the
-    // wording the approved recap uses.
-    expect(second.textContent).toContain("جاوب غلط");
+    expect(second.textContent).toContain("جاوبوا غلط");
     expect(screen.getByTestId("ryo-result-winner").textContent).toContain(
-      "صقور الرياض",
+      "كفو يا صقور الرياض!",
+    );
+  });
+
+  it("shows every point a question moved, «محد» only when none did, and «ما جاوبوا» / «ما قرروا»", () => {
+    const base = ryoResult();
+    const items = (base.details.items as Array<Record<string, unknown>>).map(
+      (item, index) =>
+        index === 0
+          ? {
+              ...item,
+              answerSubmitted: false,
+              decisionSubmitted: false,
+              selectedAnswer: null,
+              correct: false,
+              pointsByTeam: { [TEAM_A]: 0, [TEAM_B]: 0 },
+            }
+          : index === 1
+            ? { ...item, pointsByTeam: { [TEAM_A]: -1, [TEAM_B]: 1 } }
+            : item,
+    );
+    renderRouter(
+      match({
+        challengeResult: { ...base, details: { ...base.details, items } },
+      }),
+    );
+    expect(screen.getByTestId("ryo-result-answer-0").textContent).toContain(
+      "ما جاوبوا",
+    );
+    expect(screen.getByTestId("ryo-result-read-0").textContent).toContain(
+      "ما قرروا",
+    );
+    expect(screen.getByTestId("ryo-result-points-0").textContent).toBe("محد");
+    const both = screen.getByTestId("ryo-result-points-1");
+    expect(both.textContent).not.toContain("محد");
+    expect(
+      [...both.querySelectorAll("[data-delta]")].map((chip) =>
+        chip.getAttribute("data-delta"),
+      ),
+    ).toEqual(["-1", "1"]);
+  });
+
+  it("raises the winner's podium above the other's, and both alike on a tie", () => {
+    const height = (slot: "1" | "2") =>
+      (
+        screen.getByTestId(`ryo-podium-${slot}`).lastElementChild as HTMLElement
+      ).style.minHeight;
+    const { unmount } = renderRouter(match({ challengeResult: ryoResult() }));
+    expect(screen.getByTestId("ryo-podium-2").dataset.winner).toBe("true");
+    expect(height("2")).toBe("236px");
+    expect(height("1")).toBe("158px");
+    unmount();
+    renderRouter(
+      match({
+        challengeResult: { ...ryoResult(), winnerTeamId: null, tie: true },
+      }),
+    );
+    expect(height("1")).toBe("190px");
+    expect(height("2")).toBe("190px");
+  });
+
+  it("draws its own canvas with «التحدي الجاي», and «إنهاء المباراة» at the end", () => {
+    const { unmount } = renderRouter(match({ challengeResult: ryoResult() }));
+    expect(screen.queryByTestId("challenge-result-header")).toBeNull();
+    expect(screen.getByTestId("challenge-result-continue")).toHaveTextContent(
+      "التحدي الجاي",
+    );
+    expect(screen.queryByText("كابتن الفريق الثاني يختار")).toBeNull();
+    unmount();
+    renderRouter(
+      match({ challengeResult: ryoResult(), completedPositionCount: 12 }),
+    );
+    expect(screen.getByTestId("challenge-result-continue")).toHaveTextContent(
+      "إنهاء المباراة",
     );
   });
 });
@@ -554,6 +666,33 @@ describe("Moving XO result recap", () => {
     expect(screen.getByTestId("moving-xo-result-recap")).toHaveTextContent(
       "انتهت الألغاز المتاحة لهذا التحدي، وتنتهي الجولة بدون فائز.",
     );
+  });
+
+  it("names the winner and how many each team answered right", () => {
+    renderRouter(
+      match({
+        challengeResult: top5Result({
+          challengeKey: "moving-xo",
+          challengeName: "Moving XO",
+          winnerTeamId: TEAM_A,
+          tie: false,
+          matchPoints: [
+            { teamId: TEAM_A, points: 1 },
+            { teamId: TEAM_B, points: 0 },
+          ],
+          details: {
+            endedBy: "win",
+            correctByTeam: { [TEAM_A]: 5, [TEAM_B]: 4 },
+          },
+        }),
+      }),
+    );
+    const recap = screen.getByTestId("moving-xo-result-recap");
+    expect(recap).toHaveAttribute("data-outcome", "win");
+    expect(recap).toHaveTextContent("كفو يا");
+    expect(recap).toHaveTextContent("كمّلوا 3 على خط");
+    expect(recap).toHaveTextContent("جاوبوا 5 صح");
+    expect(recap).toHaveTextContent("جاوبوا 4 صح");
   });
 });
 
@@ -599,10 +738,10 @@ describe("خمّن المخفي result recap", () => {
       "الجمل",
     );
     expect(screen.getByTestId("qassa-athar-result-round-0")).toHaveTextContent(
-      "عرفوه بعد تخمينين",
+      "من التخمين 2",
     );
     expect(screen.getByTestId("qassa-athar-result-round-1")).toHaveTextContent(
-      "ما أحد عرفه",
+      "محد عرفه",
     );
   });
 });

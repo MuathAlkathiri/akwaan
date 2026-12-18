@@ -323,3 +323,185 @@ export function qassaAtharTableDensity(
   if (rowCount <= 6) return "snug";
   return "tight";
 }
+
+// ── The redesigned table and phone (batch 5) ──────────────────────────────
+
+/** How long one cell's flip takes, and the stagger between two cells. */
+export const QASSA_ATHAR_FLIP_MS = 420;
+export const QASSA_ATHAR_FLIP_STAGGER_MS = 280;
+/** A turn's clock and a finished round's hold, as the server runs them. */
+export const QASSA_ATHAR_TURN_MS = 60_000;
+export const QASSA_ATHAR_HOLD_MS = 20_000;
+export const QASSA_ATHAR_ADVANCE_COMMAND = "advance-qassa-athar";
+export const QASSA_ATHAR_GUESS_COMMAND = "submit-qassa-athar-guess";
+
+/** How long a new row takes to turn over, cell by cell. */
+export function qassaAtharFlipMs(cellCount: number): number {
+  return (
+    Math.max(0, cellCount - 1) * QASSA_ATHAR_FLIP_STAGGER_MS +
+    QASSA_ATHAR_FLIP_MS
+  );
+}
+
+/** A weight column reads «أثقل / أخف»; any other number «أكثر / أقل». */
+const isWeight = (column: string) => /weight/i.test(column);
+/** The legs column carries a count of legs. */
+const isLegs = (column: string) => /legs/i.test(column);
+
+/**
+ * «4 أرجل», «رجلين», «بدون أرجل» — a bare «4» on a chip or in a sentence says
+ * nothing about what was counted.
+ */
+export function qassaAtharLegsLabel(value: string | number): string {
+  const count = Number(value);
+  if (!Number.isFinite(count)) return String(value);
+  if (count === 0) return "بدون أرجل";
+  if (count === 1) return "رجل وحدة";
+  if (count === 2) return "رجلين";
+  if (count <= 10) return `${count} أرجل`;
+  return `${count} رجل`;
+}
+
+/** A diet label in a cell drops «ياكل»: the column header already says «الأكل». */
+const cellLabel = (cell: { column: string; labelAr: string }) =>
+  /diet/i.test(cell.column) ? cell.labelAr.replace(/^ياكل\s+/, "") : cell.labelAr;
+
+/** What a cell is, as the table colours it: green, red, or a gold hint. */
+export type QassaAtharCellTone = "match" | "miss" | "hint";
+
+export function qassaAtharCellTone(cell: QassaAtharCellView): QassaAtharCellTone {
+  if (cell.verdict === "match") return "match";
+  if (cell.verdict === "mismatch") return "miss";
+  return "hint";
+}
+
+/**
+ * The words in one cell. A number that missed says which way the hidden
+ * animal lies: «أثقل من 199 كجم», «أخف من 4 طن», «أكثر من 2», «أقل من 6».
+ */
+export function qassaAtharCellText(cell: QassaAtharCellView): string {
+  if (cell.verdict === "higher" || cell.verdict === "lower") {
+    const up = cell.verdict === "higher";
+    const word = isWeight(cell.column)
+      ? up
+        ? "أثقل"
+        : "أخف"
+      : up
+        ? "أكثر"
+        : "أقل";
+    return `${word} من ${cell.labelAr}`;
+  }
+  return cellLabel(cell);
+}
+
+/** The sound index of one cell turning over: kind × 8 + its column. */
+export function qassaAtharCellSound(
+  cell: QassaAtharCellView,
+  columnIndex: number,
+): number {
+  const tone = qassaAtharCellTone(cell);
+  const kind = tone === "match" ? 0 : tone === "miss" ? 1 : 2;
+  return kind * 8 + columnIndex;
+}
+
+/** One chip of «اللي عرفناه». */
+export interface QassaAtharChip {
+  key: string;
+  tone: QassaAtharCellTone;
+  text: string;
+}
+
+/**
+ * The clues as chips: what matched in green, what was ruled out in red, and a
+ * number's bounds in gold. Two bounds on one column merge into one chip:
+ * «بين 199 كجم و4 طن».
+ */
+export function qassaAtharChips(
+  clues: readonly QassaAtharClueView[],
+): QassaAtharChip[] {
+  const chips: QassaAtharChip[] = [];
+  const bounds = new Map<
+    string,
+    { above?: QassaAtharClueView; below?: QassaAtharClueView }
+  >();
+  for (const clue of clues) {
+    if (clue.kind === "confirmed") {
+      chips.push({
+        key: `c-${clue.column}`,
+        tone: "match",
+        text: isLegs(clue.column)
+          ? qassaAtharLegsLabel(clue.value)
+          : clue.labelAr,
+      });
+    } else if (clue.kind === "excluded") {
+      chips.push({
+        key: `x-${clue.column}-${clue.value}`,
+        tone: "miss",
+        text: cellLabel(clue),
+      });
+    } else {
+      const entry = bounds.get(clue.column) ?? {};
+      entry[clue.kind] = clue;
+      bounds.set(clue.column, entry);
+    }
+  }
+  for (const [column, { above, below }] of bounds) {
+    const weight = isWeight(column);
+    const legs = isLegs(column);
+    let text: string;
+    if (above && below) {
+      text = `بين ${above.labelAr} و${below.labelAr}`;
+    } else if (above) {
+      text = `${weight ? "أثقل" : "أكثر"} من ${above.labelAr}`;
+    } else {
+      text = `${weight ? "أخف" : "أقل"} من ${below!.labelAr}`;
+    }
+    chips.push({
+      key: `b-${column}`,
+      tone: "hint",
+      text: legs ? `الأرجل ${text}` : text,
+    });
+  }
+  return chips;
+}
+
+/**
+ * The hidden animal in one line, for a round nobody found:
+ * «ثدييات، ياكل نبات، سهول أفريقيا، 2.3 طن، 4 أرجل».
+ */
+export function qassaAtharAnswerLine(
+  cells: readonly QassaAtharCellView[],
+): string {
+  return cells
+    .map((cell) =>
+      isLegs(cell.column) ? qassaAtharLegsLabel(cell.value) : cell.labelAr,
+    )
+    .join("، ");
+}
+
+/**
+ * What a missed guess says under «خمّنوا الزرافة!»: «قريبين! باقي الوزن» when
+ * one or two columns are left, the columns left otherwise.
+ */
+export function qassaAtharNearLine(
+  cells: readonly QassaAtharCellView[],
+  columns: readonly QassaAtharColumnView[],
+): string {
+  const left = cells
+    .filter((cell) => cell.verdict !== "match")
+    .map((cell) => columnOf(columns, cell.column)?.labelAr ?? "")
+    .filter(Boolean);
+  if (!left.length) return "";
+  const joined =
+    left.length === 1
+      ? left[0]!
+      : `${left.slice(0, -1).join("، ")} و${left[left.length - 1]}`;
+  return left.length <= 2 ? `قريبين! باقي ${joined}` : `باقي ${joined}`;
+}
+
+/** The three point groups of the eight guesses: 1–3, 4–6, 7–8. */
+export const QASSA_ATHAR_POINT_GROUPS = [
+  { points: 3, from: 1, to: 3, label: "3 نقاط" },
+  { points: 2, from: 4, to: 6, label: "نقطتين" },
+  { points: 1, from: 7, to: 8, label: "نقطة" },
+] as const;

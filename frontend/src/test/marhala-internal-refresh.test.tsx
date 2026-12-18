@@ -139,7 +139,7 @@ describe("المرحلة refreshes the question inside a mounted stage", () => {
     expect(screen.getByTestId("marhala-token-team-alpha")).toBeInTheDocument();
     expect(stage).toHaveTextContent(`${PROMPT} (1)`);
     // Present now, so its absence during the gap below means something.
-    expect(screen.getByTestId("challenge-countdown")).toBeInTheDocument();
+    expect(screen.getByTestId("marhala-timer")).toBeInTheDocument();
 
     for (const [revision, generation] of [
       [8, 2],
@@ -152,11 +152,11 @@ describe("المرحلة refreshes the question inside a mounted stage", () => {
       expect(screen.getByTestId("marhala-board")).toBe(board);
       // The board still holds the positions the room was looking at.
       expect(screen.getByTestId("marhala-token-team-alpha")).toHaveAttribute(
-        "data-token-position",
+        "data-position",
         "5",
       );
       expect(screen.getByTestId("marhala-token-team-beta")).toHaveAttribute(
-        "data-token-position",
+        "data-position",
         "12",
       );
       // Only the question region changed, and it says nothing about the answer.
@@ -166,7 +166,7 @@ describe("المرحلة refreshes the question inside a mounted stage", () => {
       expect(screen.queryByTestId("akwaan-loader")).toBeNull();
       // Nothing answerable survives into the gap: the question that just
       // resolved is gone from the panel, and its clock with it.
-      expect(screen.queryByTestId("challenge-countdown")).toBeNull();
+      expect(screen.queryByTestId("marhala-timer")).toBeNull();
       expect(document.body.textContent).not.toContain(
         `${PROMPT} (${generation - 1})`,
       );

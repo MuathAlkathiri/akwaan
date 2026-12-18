@@ -19,6 +19,10 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import {
+  sumByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 /**
  * Read Your Opponent, as a Match board slot.
@@ -163,11 +167,18 @@ export class RyoChallengeLauncher
       const single = this.parseEvent(result.scoreEventJson);
       const events = listed.length ? listed : single ? [single] : [];
       const mechanicPoints: Array<{ teamId: string; points: number }> = [];
+      // Both teams of the item, at 0 unless an event moved them — the result
+      // rows show each team's point, and «محد» only when nobody scored.
+      const pointsByTeam: Record<string, number> = {};
+      for (const teamId of [result.answeringTeamId, result.opposingTeamId]) {
+        if (typeof teamId === 'string' && teamId) pointsByTeam[teamId] = 0;
+      }
       for (const event of events) {
         if (typeof event.teamId !== 'string') continue;
         const delta = typeof event.delta === 'number' ? event.delta : 0;
         totals.set(event.teamId, (totals.get(event.teamId) ?? 0) + delta);
         mechanicPoints.push({ teamId: event.teamId, points: delta });
+        pointsByTeam[event.teamId] = (pointsByTeam[event.teamId] ?? 0) + delta;
       }
       return {
         itemIndex: Number(result.itemIndex ?? index),
@@ -180,6 +191,19 @@ export class RyoChallengeLauncher
         opposingTeamId: result.opposingTeamId ?? null,
         deciderParticipantId: result.deciderParticipantId ?? null,
         decision: result.decision ?? null,
+        // Whether each side acted before the window closed. A record from
+        // before these existed did not say: its answer is read from whether
+        // one was recorded, and its read as made — what the recap always showed.
+        answerSubmitted:
+          typeof result.answerSubmitted === 'boolean'
+            ? result.answerSubmitted
+            : result.selectedAnswer !== null &&
+              result.selectedAnswer !== undefined,
+        decisionSubmitted:
+          typeof result.decisionSubmitted === 'boolean'
+            ? result.decisionSubmitted
+            : true,
+        pointsByTeam,
         // Renamed from `points`: these are payoff swings inside the mechanic,
         // not Match points, and one name must not mean both.
         mechanicPoints,
@@ -195,6 +219,11 @@ export class RyoChallengeLauncher
         ? ranked[0][0]
         : null;
     const mechanicTotals = Object.fromEntries(totals);
+    const resolvedAt = results.map(
+      (result) =>
+        (this.parseEvent(result.scoreEventJson)?.createdAt as
+          string | undefined) ?? null,
+    );
     return {
       challengeKey: this.key,
       winnerTeamId,
@@ -209,6 +238,28 @@ export class RyoChallengeLauncher
          */
         mechanicTotals,
         tie: winnerTeamId === null,
+        // The answerer's right answers count for the MVP; a read made in time
+        // that matched the outcome is «كاميرا مراقبة».
+        playerStats: tallyPlayerStats(
+          items.map((item, index) => ({
+            participantId: item.answerSubmitted
+              ? (item.answererParticipantId as string | null)
+              : null,
+            correct: item.correct === true,
+            at: resolvedAt[index],
+          })),
+        ),
+        titleStat: sumByParticipant(
+          results.map((result) => ({
+            participantId:
+              result.decisionSubmitted === true &&
+              result.readMatchedOutcome === true &&
+              typeof result.deciderParticipantId === 'string'
+                ? result.deciderParticipantId
+                : null,
+            value: 1,
+          })),
+        ),
       },
     };
   }

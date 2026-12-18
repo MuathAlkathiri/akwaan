@@ -30,7 +30,9 @@ export type LiveSessionUnifiedUnavailableReason =
   /** The configured mechanic has no launcher yet. */
   | 'launcher_not_implemented'
   /** The Match holds no configuration for this position. */
-  | 'invalid_configuration';
+  | 'invalid_configuration'
+  /** The catalogue has too few questions for this position, for anyone. */
+  | 'content_short';
 
 /** One of the twelve positions of a preconfigured Match board. */
 export interface LiveSessionUnifiedBoardPosition {
@@ -94,6 +96,22 @@ export interface LiveSessionUnifiedMatchProjection {
   selectingTeamId?: string;
   /** Present only while a position is prepared and waiting on its phones. */
   preflight?: LiveSessionUnifiedPreflight;
+  /**
+   * The team choosing the next challenge, on `challenge_result` (the team the
+   * continue hands selection to), `board` and `preflight`. Absent elsewhere.
+   */
+  pickingTeamId?: string;
+  /**
+   * The one player who may pick (and then start) it from their phone: the
+   * picking team's connected captain, else its players in turn. Present on the
+   * same stages as `pickingTeamId`; `null` when nobody on that team is
+   * connected, which leaves the big screen's board as the only way.
+   */
+  picker?: {
+    participantId: string;
+    teamId: string;
+    isCaptain: boolean;
+  } | null;
 }
 
 /** One team's phones, measured against what the mechanic needs. */
@@ -210,6 +228,37 @@ export interface LiveSessionMatchTeamStanding {
   displayTotal: number;
 }
 
+/** Who holds an end-of-Match title: one player, or a team that had a captain. */
+export type LiveSessionMatchTitleHolder =
+  | {
+      kind: 'player';
+      participantId: string;
+      name: string;
+      avatarKey: string | null;
+      teamId: string;
+    }
+  | { kind: 'team'; teamId: string; name: string };
+
+/** One end-of-Match title (batch 7). Computed server side, display only. */
+export interface LiveSessionMatchTitle {
+  key: string;
+  modeKey: string;
+  titleAr: string;
+  holder: LiveSessionMatchTitleHolder;
+  statAr: string;
+  value: number;
+}
+
+export interface LiveSessionMatchTitles {
+  /** Shown one by one in this order; the MVP is not in this list. */
+  awarded: LiveSessionMatchTitle[];
+  mvp: {
+    holder: LiveSessionMatchTitleHolder;
+    correct: number;
+    statAr: string;
+  } | null;
+}
+
 export interface LiveSessionMatchProjection {
   id: string;
   revision: number;
@@ -275,5 +324,10 @@ export interface LiveSessionMatchProjection {
       completedAt?: string;
     }>;
   };
+  /**
+   * The end-of-Match titles. `null` until the Match is complete, and for an
+   * old Match whose results carry no player data.
+   */
+  titles: LiveSessionMatchTitles | null;
   availableActions: string[];
 }

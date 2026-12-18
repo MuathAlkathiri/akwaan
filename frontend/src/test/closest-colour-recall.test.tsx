@@ -169,7 +169,11 @@ describe("مين أقرب — تذكّر اللون", () => {
           })}
         />,
       );
-      expect(picture().dataset.colour).toBe("shown");
+      // The reveal's answer chip holds the picture in its true colour.
+      const chip = screen.getByTestId("closest-correct-colour");
+      const img = chip.querySelector("img")!;
+      expect(img.getAttribute("src")).toBe("https://cdn/shirt.webp");
+      expect(img.className).not.toContain("grayscale");
     });
 
     it("leaves an ordinary picture question alone", () => {
@@ -192,18 +196,22 @@ describe("مين أقرب — تذكّر اللون", () => {
   describe("the slider", () => {
     it("is the colour wheel, and sends the hue the player stopped on", () => {
       mocks.phone = true;
+      // The holder's phone has the pointer once the picture has gone grey.
+      mocks.remaining[GREY_AT] = 0;
       render(<ClosestGameplayPanel runtime={runtime()} />);
-      expect(screen.getByTestId("closest-colour-hue-slider")).toBeTruthy();
+      expect(screen.getByTestId("closest-phone-pointer")).toHaveAttribute(
+        "data-form",
+        "hue",
+      );
       const slider = screen.getByTestId(
         "closest-estimate-slider",
       ) as HTMLInputElement;
-      expect(slider.className).toContain("closest-slider--colour");
-      expect(slider.style.getPropertyValue("--closest-track")).toBe(HUE_TRACK);
+      expect(slider.style.getPropertyValue("--pointer-track")).toBe(HUE_TRACK);
       expect(slider.min).toBe("0");
       expect(slider.max).toBe("360");
 
       fireEvent.change(slider, { target: { value: "210" } });
-      expect(slider.style.getPropertyValue("--closest-thumb")).toBe(
+      expect(slider.style.getPropertyValue("--pointer-knob")).toBe(
         hueColour(210),
       );
       const swatch = screen.getByTestId("closest-colour-swatch");
@@ -224,8 +232,13 @@ describe("مين أقرب — تذكّر اللون", () => {
 
     it("cannot be confirmed before the player has chosen a colour", () => {
       mocks.phone = true;
+      mocks.remaining[GREY_AT] = 0;
       render(<ClosestGameplayPanel runtime={runtime()} />);
-      expect(screen.queryByTestId("closest-colour-swatch")).toBeNull();
+      // The swatch is an empty «؟» until a colour is chosen.
+      expect(screen.getByTestId("closest-colour-swatch")).toHaveTextContent(
+        "؟",
+      );
+      expect(screen.getByTestId("closest-submit")).toBeDisabled();
       fireEvent.click(screen.getByTestId("closest-submit"));
       expect(mocks.gameplayCommand).not.toHaveBeenCalled();
     });
@@ -247,12 +260,16 @@ describe("مين أقرب — تذكّر اللون", () => {
           })}
         />,
       );
-      expect(screen.getByText("اللون الصحيح")).toBeTruthy();
+      expect(screen.getByText("هذا هو اللون!")).toBeTruthy();
       expect(screen.getByTestId("closest-correct-colour")).toBeTruthy();
-      expect(screen.getByTestId("closest-team-colour-team-1")).toBeTruthy();
-      expect(screen.queryByTestId("closest-team-colour-team-2")).toBeNull();
-      expect(screen.getByText("بفارق 10 درجة لون")).toBeTruthy();
+      // Only a team that sent a colour gets a marker, and it shows a colour.
+      const marker = screen.getByTestId("closest-marker-team-1");
+      expect(marker.querySelector('[aria-label="لونهم"]')).toBeTruthy();
+      expect(screen.queryByTestId("closest-marker-team-2")).toBeNull();
+      expect(screen.getByText("الأقرب للون")).toBeTruthy();
+      // Colours, not numbers.
       expect(screen.queryByText("210")).toBeNull();
+      expect(screen.queryByText("200")).toBeNull();
     });
   });
 });

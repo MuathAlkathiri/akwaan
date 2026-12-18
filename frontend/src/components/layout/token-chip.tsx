@@ -63,20 +63,17 @@ export function TokenChip() {
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={`عندك ${arabicCount(balance, ARABIC_NOUNS.match)} — زد مبارياتك`}
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2.5 text-body font-bold text-[hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5 sm:min-h-[2.875rem] sm:gap-2.5 sm:px-4"
+        className="box-border inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full border-[2.5px] border-[#1B173B] bg-white px-3 font-body text-[15px] font-bold text-[#1B173B] transition-transform duration-150 hover:-translate-y-0.5 min-[380px]:px-4"
       >
         <TokenCoins />
-        {/* Phones: the number alone, so the chip fits beside the burger. */}
-        <span className="text-body font-extrabold akwaan-numeral sm:hidden">
-          {balance}
-        </span>
-        <span className="hidden sm:inline">
+        {/* The narrowest phones: the number alone, so the chip fits beside
+            the logo and the menu. */}
+        <span className="akwaan-numeral min-[380px]:hidden">{balance}</span>
+        <span className="hidden min-[380px]:inline">
           عندك{" "}
           {countsWithNumeral ? (
             <>
-              <span className="text-lead font-extrabold akwaan-numeral">
-                {balance}
-              </span>{" "}
+              <span className="akwaan-numeral">{balance}</span>{" "}
               {arabicNoun(balance, ARABIC_NOUNS.match)}
             </>
           ) : (
@@ -93,19 +90,18 @@ export function TokenChip() {
   );
 }
 
-/** Two stacked gold coins, as the identity draws a Match. */
+/** The Match coin, as the header draws it. */
 function TokenCoins() {
   return (
-    <span aria-hidden="true" className="relative block size-[1.875rem] shrink-0">
-      <span className="absolute right-2 top-[3px] size-6 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))]" />
-      <span className="absolute right-0 top-[1px] inline-flex size-6 items-center justify-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))]">
-        <svg viewBox="-10 -10 20 20" className="size-3">
-          <path
-            d="M0 -10 Q1.8 -1.8 10 0 Q1.8 1.8 0 10 Q-1.8 1.8 -10 0 Q-1.8 -1.8 0 -10Z"
-            fill="hsl(var(--brand-navy))"
-          />
-        </svg>
-      </span>
-    </span>
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="block shrink-0"
+    >
+      <circle cx="12" cy="12" r="10.5" fill="#D9B168" stroke="#1B173B" strokeWidth="2" />
+      <path d="M12 6.5l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#1B173B" />
+    </svg>
   );
 }

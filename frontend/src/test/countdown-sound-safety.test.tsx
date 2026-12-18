@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ChallengeCountdown } from "@/features/live-game-session/match/components/challenge-countdown";
 import {
@@ -7,12 +7,13 @@ import {
 } from "@/features/live-game-session/match/components/countdown-presentation";
 import { DEFAULT_COUNTDOWN_THRESHOLDS } from "@/features/live-game-session/match/components/countdown-urgency";
 import { resetCountdownSoundForTests } from "@/features/live-game-session/match/components/countdown-sound";
+import { unlockHostSound } from "@/features/live-game-session/match/components/host-sound";
 
 /**
- * The room's countdown sound, functional safety only (2026-11-16):
- * the switch tells the truth after a reload, a storage-blocked browser still
- * honours the choice for the page, and no second is ever announced twice —
- * not across a Bomb handoff, not when latency bounces the display.
+ * The room's countdown sound, functional safety only (2026-11-16, no switch
+ * since 2026-12-18): silent until a gesture unlocks the page, an old stored
+ * "off" is ignored, and no second is ever announced twice — not across a Bomb
+ * handoff, not when latency bounces the display.
  */
 const started: number[] = [];
 class FakeAudioContext {
@@ -67,17 +68,18 @@ const stage = (seconds: number, props: Record<string, unknown> = {}) => (
     <ChallengeCountdown remainingMs={seconds * 1000} {...props} />
   </CountdownSurfaceProvider>
 );
-const toggle = () => screen.getByTestId("countdown-sound-toggle");
+const unlock = () =>
+  act(() => {
+    unlockHostSound();
+  });
 /** A second later on the wall clock, so the 400 ms same-cue guard is not what saves us. */
 const later = () => {
   now += 1_000;
 };
 
-describe("a truthful switch", () => {
-  it("shows off after a reload even though the device chose on — and stays silent", () => {
-    window.localStorage.setItem("akwaan.countdownSound", "on");
+describe("the room's sound has no switch", () => {
+  it("is silent until a gesture unlocks the page", () => {
     const { rerender } = render(stage(7));
-    expect(toggle()).toHaveAttribute("aria-pressed", "false");
     later();
     rerender(stage(6));
     later();
@@ -85,11 +87,9 @@ describe("a truthful switch", () => {
     expect(started).toHaveLength(0);
   });
 
-  it("turns on only on an explicit press, then sounds", () => {
-    window.localStorage.setItem("akwaan.countdownSound", "on");
+  it("sounds once unlocked", () => {
     const { rerender } = render(stage(7));
-    fireEvent.click(toggle());
-    expect(toggle()).toHaveAttribute("aria-pressed", "true");
+    unlock();
     later();
     rerender(stage(6));
     later();
@@ -97,51 +97,38 @@ describe("a truthful switch", () => {
     expect(started).toHaveLength(1);
   });
 
-  it("stays off, honestly, where Web Audio is missing", () => {
-    delete (window as unknown as { AudioContext?: unknown }).AudioContext;
+  it("ignores an old stored off", () => {
+    window.localStorage.setItem("akwaan.countdownSound", "off");
+    const { rerender } = render(stage(7));
+    unlock();
+    later();
+    rerender(stage(6));
+    later();
+    rerender(stage(5));
+    expect(started).toHaveLength(1);
+  });
+
+  it("shows no sound switch on the room's screen", () => {
     render(stage(7));
-    fireEvent.click(toggle());
-    expect(toggle()).toHaveAttribute("aria-pressed", "false");
+    expect(screen.queryByTestId("countdown-sound-toggle")).toBeNull();
   });
 
-  it("is silent when muted", () => {
+  it("stays silent, and throws nothing, where Web Audio is missing", () => {
+    delete (window as unknown as { AudioContext?: unknown }).AudioContext;
     const { rerender } = render(stage(7));
-    fireEvent.click(toggle());
-    fireEvent.click(toggle());
-    expect(toggle()).toHaveAttribute("aria-pressed", "false");
+    expect(() => unlock()).not.toThrow();
     later();
     rerender(stage(6));
     later();
     rerender(stage(5));
     expect(started).toHaveLength(0);
-  });
-});
-
-describe("a storage-blocked browser", () => {
-  it("keeps the choice for this page and plays", () => {
-    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
-      throw new Error("blocked");
-    });
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new Error("blocked");
-    });
-    const { rerender } = render(stage(7));
-    fireEvent.click(toggle());
-    expect(toggle()).toHaveAttribute("aria-pressed", "true");
-    later();
-    rerender(stage(6));
-    later();
-    rerender(stage(5));
-    expect(started).toHaveLength(1);
-    fireEvent.click(toggle());
-    expect(toggle()).toHaveAttribute("aria-pressed", "false");
   });
 });
 
 describe("audio questions", () => {
   it("stays silent while the question is audio, and sounds for an ordinary one", () => {
     const { rerender } = render(stage(7, { sound: false }));
-    fireEvent.click(toggle());
+    unlock();
     later();
     rerender(stage(6, { sound: false }));
     later();
@@ -156,7 +143,7 @@ describe("audio questions", () => {
 describe("no second announced twice", () => {
   it("does not repeat a second when latency bounces the display", () => {
     const { rerender } = render(stage(7));
-    fireEvent.click(toggle());
+    unlock();
     later();
     rerender(stage(6));
     later();
@@ -173,7 +160,7 @@ describe("no second announced twice", () => {
 
   it("treats a jump of more than a second upward as a new countdown", () => {
     const { rerender } = render(stage(6));
-    fireEvent.click(toggle());
+    unlock();
     later();
     rerender(stage(5));
     later();
@@ -187,7 +174,7 @@ describe("no second announced twice", () => {
 
   it("does not replay after the tab comes back", () => {
     const { rerender } = render(stage(8));
-    fireEvent.click(toggle());
+    unlock();
     Object.defineProperty(document, "hidden", {
       configurable: true,
       value: true,
@@ -223,7 +210,7 @@ describe("no second announced twice", () => {
 
   it("treats a Bomb handoff as a new clock, not a step", () => {
     const { rerender } = render(bomb(12, "team-a"));
-    fireEvent.click(toggle());
+    unlock();
     later();
     rerender(bomb(11, "team-a"));
     later();
@@ -237,9 +224,8 @@ describe("no second announced twice", () => {
   });
 
   it("does not replay on reconnect (a fresh mount is first sight)", () => {
-    window.localStorage.setItem("akwaan.countdownSound", "on");
     const first = render(stage(6));
-    fireEvent.click(toggle());
+    unlock();
     first.unmount();
     render(stage(5));
     expect(started).toHaveLength(0);

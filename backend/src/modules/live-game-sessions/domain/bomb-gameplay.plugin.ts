@@ -8,6 +8,10 @@ import {
   GameplayCommandResult,
 } from './gameplay-mode.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
+import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
 
 /**
  * How many of the speech engine's other guesses a submission may carry.
@@ -27,6 +31,53 @@ export const BOMB_MAX_VOICE_ALTERNATIVES = 5;
  * went deaf" can be read back per device. Never judged, never stored.
  */
 export const BOMB_MAX_CLIENT_JSON_LENGTH = 600;
+export const BOMB_MAX_MIC_EVIDENCE_LENGTH = 300;
+
+export function compactMicEvidence(value: unknown): string | undefined {
+  if (typeof value !== 'string' || !value.trim()) return undefined;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(value);
+  } catch {
+    return undefined;
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return undefined;
+  }
+  const raw = parsed as Record<string, unknown>;
+  const compact: Record<string, unknown> = {};
+  if (typeof raw.src === 'string' && raw.src.trim()) {
+    compact.src = raw.src.trim().slice(0, 32);
+  }
+  if (typeof raw.eng === 'string' && raw.eng.trim()) {
+    compact.eng = raw.eng.trim().slice(0, 32);
+  }
+  if (typeof raw.cont === 'boolean') {
+    compact.cont = raw.cont;
+  }
+  if (typeof raw.engines === 'number' && Number.isFinite(raw.engines)) {
+    compact.engines = Math.trunc(raw.engines);
+  }
+  if (Array.isArray(raw.errors)) {
+    const errors = raw.errors
+      .filter((entry): entry is string => typeof entry === 'string' && !!entry)
+      .map((entry) => entry.slice(0, 48))
+      .slice(-5);
+    if (errors.length) compact.errors = errors;
+  }
+  if (!Object.keys(compact).length) return undefined;
+  let json = JSON.stringify(compact);
+  while (
+    json.length > BOMB_MAX_MIC_EVIDENCE_LENGTH &&
+    Array.isArray(compact.errors) &&
+    compact.errors.length > 0
+  ) {
+    compact.errors = (compact.errors as string[]).slice(1);
+    if (!(compact.errors as string[]).length) delete compact.errors;
+    json = JSON.stringify(compact);
+  }
+  return json.length <= BOMB_MAX_MIC_EVIDENCE_LENGTH ? json : undefined;
+}
 
 function parseClientJson(value: unknown): string | undefined {
   if (value === undefined || value === null) return undefined;
@@ -115,6 +166,13 @@ export interface BombItemOutcome {
   submittedAnswer: string | null;
   correctAnswer: string;
   outcome: 'correct' | 'skipped' | 'timeout';
+  /**
+   * Who answered it: the player holding the bomb. Set on a correct answer
+   * only, and absent on a record from before batch 7.
+   */
+  participantId?: string;
+  /** When it was answered. Same rule as `participantId`. */
+  answeredAt?: string;
 }
 
 /** Private outcome log; no wrong attempts or future pool entries are recorded. */
@@ -124,6 +182,7 @@ function recordOutcome(
   teamId: string | undefined,
   outcome: BombItemOutcome['outcome'],
   submittedAnswer: string | null = null,
+  answeredBy?: { participantId?: string; now?: Date },
 ): GameplayModeState {
   const question = questions(runtime).find(
     (entry) => entry.id === round.questionId,
@@ -147,6 +206,14 @@ function recordOutcome(
         // Canonical Bomb authoring stores its display spelling first; aliases stay private.
         correctAnswer: item.acceptedAnswers[0],
         outcome,
+        ...(answeredBy?.participantId
+          ? {
+              participantId: answeredBy.participantId,
+              ...(answeredBy.now
+                ? { answeredAt: answeredBy.now.toISOString() }
+                : {}),
+            }
+          : {}),
       },
     ]),
   };
@@ -160,6 +227,10 @@ function recordOutcome(
  * it, because Bomb questions come back — `questionIndex` wraps around the list
  * (`advance`) — so an answer shown now could be read before it returns. A wrong
  * attempt never carries it either: the question is still live.
+ *
+ * The one timeout that does carry it is the final boom — the clock that ends
+ * the challenge. Nothing is asked again after it, so the room is told what the
+ * answer was.
  */
 export interface BombLastOutcome {
   itemIndex: number;
@@ -167,6 +238,11 @@ export interface BombLastOutcome {
   outcome: 'correct' | 'wrong' | 'skipped' | 'timeout';
   correctAnswer?: string;
   resolvedAt: string;
+  /**
+   * The clock ran out and ended the challenge. The room holds on this outcome
+   * (the boom) until `boomUntil`, then the result screen follows.
+   */
+  boom?: true;
 }
 
 function lastOutcomeJson(
@@ -174,16 +250,19 @@ function lastOutcomeJson(
   teamId: string | undefined,
   outcome: BombLastOutcome['outcome'],
   now: Date | undefined,
+  /** The boom that ends the challenge: nothing comes back after it. */
+  final = false,
 ): string {
   const accepted = JSON.parse(String(round.answersJson)) as string[];
   const value: BombLastOutcome = {
     itemIndex: Number(round.itemIndex),
     teamId: teamId ?? null,
     outcome,
-    ...(outcome === 'correct' && typeof accepted[0] === 'string'
+    ...((outcome === 'correct' || final) && typeof accepted[0] === 'string'
       ? { correctAnswer: accepted[0] }
       : {}),
     resolvedAt: (now ?? new Date()).toISOString(),
+    ...(final ? { boom: true as const } : {}),
   };
   return JSON.stringify(value);
 }
@@ -267,6 +346,22 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
       : {}),
     ...(typeof state.lastOutcomeJson === 'string'
       ? { lastOutcomeJson: state.lastOutcomeJson }
+      : {}),
+    // When the first picture appears, after the one-time count. Set once at
+    // activation; the first team's clock starts burning at this instant.
+    ...(typeof state.visibleFrom === 'string'
+      ? { visibleFrom: state.visibleFrom }
+      : {}),
+    // Until when the final boom stays on screen before the result.
+    ...(typeof state.boomUntil === 'string'
+      ? { boomUntil: state.boomUntil }
+      : {}),
+    // Who picked this challenge, so the picker's phone may press Start.
+    ...(typeof state.pickingTeamId === 'string'
+      ? { pickingTeamId: state.pickingTeamId }
+      : {}),
+    ...(typeof state.pickerParticipantId === 'string'
+      ? { pickerParticipantId: state.pickerParticipantId }
       : {}),
   };
 }
@@ -416,6 +511,23 @@ function otherTeam(
   )?.teamId;
 }
 
+function parseOptionalItemIndex(
+  value: unknown,
+  errorCode: string,
+): number | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (typeof value === 'number' && Number.isInteger(value) && value >= 0) {
+    return value;
+  }
+  if (typeof value === 'string' && /^\d+$/.test(value.trim())) {
+    return Number(value.trim());
+  }
+  throw new LiveSessionDomainError(
+    errorCode,
+    'Bomb itemIndex must be a non-negative integer',
+  );
+}
+
 function emptyPayload(payload: GameplayCommandPayload) {
   if (Object.keys(payload).length) {
     throw new LiveSessionDomainError(
@@ -426,8 +538,23 @@ function emptyPayload(payload: GameplayCommandPayload) {
   return {};
 }
 
+/**
+ * What a skip costs the team holding the bomb. The frontend mirrors it once, in
+ * `frontend/src/features/live-game-session/bomb-rules.ts`.
+ */
+export const BOMB_SKIP_PENALTY_SECONDS = 3;
 /** Stable runtime key. Persisted state and tests depend on it. */
 export const BOMB_MODE_KEY = 'bomb';
+/**
+ * How long the final boom holds the room before the result screen, in ms.
+ * Owner playtest 2026-12-18: the challenge went straight to the result and the
+ * boom was never seen or heard.
+ */
+export const BOMB_BOOM_HOLD_MS = Number(process.env.BOMB_BOOM_HOLD_MS ?? 3500);
+/** The round phase while the final boom is on screen. */
+export const BOMB_BOOM_PHASE = 'boom';
+/** The server's own command that ends the boom and completes the challenge. */
+export const BOMB_FINISH_BOOM_COMMAND = 'finish-bomb-boom';
 
 export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: BOMB_MODE_KEY,
@@ -457,6 +584,9 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     source: 'session-clock',
     commandType: 'expire-team',
     requiresPresentationActivation: true,
+    // While the final boom holds, the spent clock is not a deadline: the
+    // boom's own end is.
+    hold: { stateField: 'boomUntil', commandType: BOMB_FINISH_BOOM_COMMAND },
   },
   requiredPresentationSurfaces: () => [{ capability: 'shared' }],
   // Nothing plays, and neither clock runs, until both teams are READY and the
@@ -471,15 +601,24 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     typeof state.holderSetupJson === 'string'
       ? { holderSetupJson: state.holderSetupJson }
       : {},
-  activatePresentation: (state, _now, context) => {
+  // The first picture opens behind the shared one-time count. The first team
+  // gets the turn now, but its clock starts burning only when the picture
+  // appears — a future `startedAt`, so a reload mid-count derives the same
+  // instant from the session clock and from `visibleFrom`.
+  activatePresentation: (state, now, context) => {
     if (!context.activeTeamId) return state;
+    const counted = context.presentationKind !== 'recurring';
+    const visibleFrom = counted ? challengeCountVisibleFrom(now) : undefined;
     return {
-      runtimeState: state,
+      runtimeState: visibleFrom
+        ? { ...state, visibleFrom: visibleFrom.toISOString() }
+        : state,
       effects: [
         {
           type: 'start-team-turn',
           teamId: context.activeTeamId,
           reason: 'bomb-round-start',
+          ...(visibleFrom ? { clockStartsAt: visibleFrom } : {}),
         },
       ],
     };
@@ -493,8 +632,9 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     if (type === BOMB_START_COMMAND) {
       return {
         type,
-        // The host's Start Challenge.
-        authorization: 'controller',
+        // The host's Start Challenge — or, once both teams are READY, the
+        // phone that picked this challenge (see `bombStartNavigator`).
+        authorization: 'controller-or-navigator',
         allowedRoundStatuses: ['active'],
         validatePayload: emptyPayload,
       };
@@ -533,7 +673,8 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               (key) =>
                 key !== 'answer' &&
                 key !== 'alternativesJson' &&
-                key !== 'clientJson',
+                key !== 'clientJson' &&
+                key !== 'itemIndex',
             ) ||
             typeof payload.answer !== 'string' ||
             !payload.answer.trim()
@@ -545,12 +686,17 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           }
           const alternatives = parseVoiceAlternatives(payload.alternativesJson);
           const clientJson = parseClientJson(payload.clientJson);
+          const itemIndex = parseOptionalItemIndex(
+            payload.itemIndex,
+            'INVALID_BOMB_ANSWER',
+          );
           return {
             answer: payload.answer.trim(),
             ...(alternatives.length
               ? { alternativesJson: JSON.stringify(alternatives) }
               : {}),
             ...(clientJson ? { clientJson } : {}),
+            ...(itemIndex !== undefined ? { itemIndex } : {}),
           };
         },
       };
@@ -560,13 +706,60 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         type,
         authorization: 'active-participant',
         allowedRoundStatuses: ['active'],
-        validatePayload: emptyPayload,
+        validatePayload(payload): GameplayCommandPayload {
+          const keys = Object.keys(payload);
+          if (
+            keys.some(
+              (key) =>
+                key !== 'itemIndex' && key !== 'via' && key !== 'clientJson',
+            )
+          ) {
+            throw new LiveSessionDomainError(
+              'INVALID_GAMEPLAY_COMMAND',
+              'Bomb skip accepts only optional itemIndex, via, and clientJson',
+            );
+          }
+          const itemIndex = parseOptionalItemIndex(
+            payload.itemIndex,
+            'INVALID_GAMEPLAY_COMMAND',
+          );
+          if (
+            payload.via !== undefined &&
+            payload.via !== null &&
+            payload.via !== 'voice' &&
+            payload.via !== 'button'
+          ) {
+            throw new LiveSessionDomainError(
+              'INVALID_GAMEPLAY_COMMAND',
+              'Bomb skip via must be "voice" or "button"',
+            );
+          }
+          const via =
+            payload.via === 'voice' || payload.via === 'button'
+              ? payload.via
+              : undefined;
+          const clientJson = parseClientJson(payload.clientJson);
+          return {
+            ...(itemIndex !== undefined ? { itemIndex } : {}),
+            ...(via ? { via } : {}),
+            ...(clientJson ? { clientJson } : {}),
+          };
+        },
       };
     }
     if (type === 'expire-team') {
       return {
         type,
         authorization: 'controller-or-active-participant',
+        allowedRoundStatuses: ['active'],
+        validatePayload: emptyPayload,
+      };
+    }
+    if (type === BOMB_FINISH_BOOM_COMMAND) {
+      return {
+        type,
+        // The deadline scheduler's, when the boom's hold ends. Nobody sends it.
+        authorization: 'internal',
         allowedRoundStatuses: ['active'],
         validatePayload: emptyPayload,
       };
@@ -643,6 +836,25 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       );
     }
     const round = validateRound(command.roundState);
+    if (command.type === BOMB_FINISH_BOOM_COMMAND) {
+      if (round.phase !== BOMB_BOOM_PHASE) {
+        throw new LiveSessionDomainError(
+          'BOMB_NO_BOOM',
+          'There is no final boom on screen to end',
+        );
+      }
+      // The boom has been seen: complete the challenge exactly as an expired
+      // clock always did. The verdict is resolved at completion.
+      const runtimeState = { ...command.runtimeState };
+      delete runtimeState.boomUntil;
+      return {
+        runtimeState,
+        roundState: validateRound({ ...round, phase: 'completed' }),
+        eventType: 'bomb-boom-finished',
+        eventPayload: { itemIndex: round.itemIndex },
+        effects: [],
+      };
+    }
     if (round.phase !== 'presenting') {
       throw new LiveSessionDomainError(
         'BOMB_ROUND_COMPLETE',
@@ -668,11 +880,16 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             _context.activeTeamId,
             'timeout',
             _context.now,
+            true,
           ),
+          // The boom holds the room before the result screen.
+          boomUntil: new Date(
+            (_context.now ?? new Date()).getTime() + BOMB_BOOM_HOLD_MS,
+          ).toISOString(),
         },
         roundState: validateRound({
           ...round,
-          phase: 'completed',
+          phase: BOMB_BOOM_PHASE,
           endedBy: 'clock-expired',
         }),
         eventType: 'bomb-clock-expired',
@@ -682,6 +899,22 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         ],
       };
     }
+    // An answer or a skip during the count could only come from a client that
+    // skipped it: the picture is not on any screen yet.
+    assertChallengeItemVisible(
+      command.runtimeState.visibleFrom as string | undefined,
+      _context.now ?? new Date(),
+    );
+    if (
+      command.payload.itemIndex !== undefined &&
+      Number(command.payload.itemIndex) !== Number(round.itemIndex)
+    ) {
+      throw new LiveSessionDomainError(
+        'BOMB_ITEM_MOVED_ON',
+        'This Bomb item is no longer active',
+      );
+    }
+    const mic = compactMicEvidence(command.payload.clientJson);
     const next = advance(command.runtimeState, round);
     if (command.type === 'skip') {
       return {
@@ -702,9 +935,16 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           ),
         },
         eventType: 'bomb-item-skipped',
-        eventPayload: { itemIndex: next.roundState.itemIndex },
+        eventPayload: {
+          itemIndex: next.roundState.itemIndex,
+          ...(command.payload.via ? { via: String(command.payload.via) } : {}),
+          ...(mic ? { mic } : {}),
+        },
         effects: [
-          { type: 'adjust-active-team-time', deltaMs: -3_000 },
+          {
+            type: 'adjust-active-team-time',
+            deltaMs: -BOMB_SKIP_PENALTY_SECONDS * 1_000,
+          },
           { type: 'emit-runtime-event', eventType: 'bomb-item-skipped' },
         ],
       };
@@ -760,6 +1000,10 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               _context.activeTeamId,
               'correct',
               matched ?? String(command.payload.answer),
+              {
+                participantId: _context.submitterParticipantId,
+                now: _context.now,
+              },
             ).outcomeHistoryJson,
             lastOutcomeJson: lastOutcomeJson(
               round,
@@ -784,11 +1028,18 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       // What was heard travels with a miss, so a playtest that says "it said
       // wrong" can be read back: the player's own words, never the answer.
       eventPayload: correct
-        ? { correct, itemIndex: round.itemIndex }
+        ? {
+            correct,
+            itemIndex: round.itemIndex,
+            ...(mic ? { mic } : {}),
+          }
         : {
             correct,
             itemIndex: round.itemIndex,
-            heard: String(command.payload.answer).slice(0, 120),
+            heard: String(command.payload.answer)
+              .replace(/\p{Cf}/gu, '')
+              .slice(0, 120),
+            ...(mic ? { mic } : {}),
           },
       ...(arrival?.participantId
         ? {
@@ -842,6 +1093,12 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         typeof valid.lastOutcomeJson === 'string'
           ? valid.lastOutcomeJson
           : null,
+      // The count before the first picture derives from this and the server
+      // clock, so a reload mid-count rejoins it.
+      visibleFrom:
+        typeof valid.visibleFrom === 'string' ? valid.visibleFrom : null,
+      // Set only while the final boom is on screen (round phase `boom`).
+      boomUntil: typeof valid.boomUntil === 'string' ? valid.boomUntil : null,
     };
   },
   projectRoundState(state) {

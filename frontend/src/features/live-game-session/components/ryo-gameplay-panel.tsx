@@ -1,38 +1,52 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { HelpCircle, Lock, Swords } from "lucide-react";
-import { TeamStatusCard } from "../match/components/team-status-card";
 import { ChallengeFrame } from "../match/components/challenge-frame";
 import { runtimeScopeName } from "../match/components/scope-tab";
-import { ChallengeCountdown } from "../match/components/challenge-countdown";
-import type { CountdownThresholds } from "../match/components/countdown-urgency";
-import { AnswerOption } from "../match/components/answer-option";
-import { MobileActionArea } from "../match/components/mobile-action-area";
-import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
-import { teamIdentityOf, type TeamIdentity } from "@/lib/team-identity";
+import {
+  useMobileParticipantId,
+  useMobileSurface,
+} from "../match/components/mobile-gameplay-shell";
+import { teamIdentityOf } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import { PlayerCharacterIcon } from "./player-characters";
-import { BidiText } from "@/components/akwaan/bidi-text";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
-import { authoredText, type AuthoredText } from "../authored-text";
-import {
-  RYO_DECISION_PRESENTATION,
-  ryoDecisionRevealLabel,
-} from "../match/ryo-decision.presentation";
+import { useLiveSessionClock } from "../hooks/live-session-clock-context";
+import { ryoDecisionRevealLabel } from "../match/ryo-decision.presentation";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { MarhalaQuestionAudio } from "./marhala-screen";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { useRyoAudioReplay } from "../hooks/use-ryo-audio-replay";
-import { WatchOnly } from "./watch-only";
+import { QuestionVerdict } from "./question-verdict";
 import {
-  RyoStagedReveal,
-  type RyoStagedRevealProps,
-} from "./ryo-staged-reveal";
+  parseRyoItem,
+  ryoAfterPhoneCopy,
+  ryoAnswered,
+  ryoCountWindow,
+  ryoDecisionText,
+  ryoNavigatorName,
+  ryoNavigatorOf,
+  ryoPointsOf,
+} from "./ryo-view-model";
+import {
+  RyoTvAfter,
+  RyoTvCount,
+  RyoTvQuestion,
+  ryoTvTeams,
+  useRyoRayColor,
+  type RyoTvAfterTeam,
+} from "./ryo-tv-screen";
+import {
+  RyoPhoneAfter,
+  RyoPhoneChoose,
+  RyoPhoneCount,
+  RyoPhoneLocked,
+  RyoPhoneRead,
+  RyoPhoneWaiting,
+} from "./ryo-phone-screen";
+import { useRyoTvSounds } from "./use-ryo-tv-sounds";
 
 /**
  * Every score event the latest resolved item minted, the deciding team's
@@ -40,8 +54,8 @@ import {
  */
 function latestRyoScoreEvents(
   resultsJson: unknown,
-): RyoStagedRevealProps["scoreEvents"] {
-  type Event = RyoStagedRevealProps["scoreEvents"][number];
+): Array<{ teamId: string; delta: number; createdAt: string }> {
+  type Event = { teamId: string; delta: number; createdAt: string };
   const valid = (value: unknown): value is Event => {
     const event = value as Record<string, unknown> | null;
     return (
@@ -172,28 +186,6 @@ function RyoReplayButton({
  * before it ever reaches this client.
  */
 /**
- * RYO's blind window is about ten seconds, so the shared defaults would make it
- * amber from its first frame. It keeps the thresholds tuned against it in the
- * browser: warning from six, critical from three.
- */
-const RYO_BLIND_WINDOW_THRESHOLDS: CountdownThresholds = {
-  warningSeconds: 6,
-  criticalSeconds: 3,
-};
-
-interface RyoItem {
-  id: string;
-  prompt: AuthoredText;
-  media?: {
-    type: "image" | "audio";
-    url: string;
-    altText?: AuthoredText;
-  } | null;
-  answerMode: "multiple_choice" | "closest";
-  options?: Array<{ id: string; label: AuthoredText }> | null;
-}
-
-/**
  * How long the shared screen waits for a clip before reporting ready anyway.
  *
  * Shorter than the server's own `PRESENTATION_ACTIVATION_TIMEOUT_SECONDS`, so
@@ -207,15 +199,6 @@ export const RYO_AUDIO_READY_TIMEOUT_MS = Number(
   process.env.NEXT_PUBLIC_RYO_AUDIO_READY_TIMEOUT_MS ?? 8000,
 );
 
-function parseItem(value: unknown): RyoItem | undefined {
-  if (typeof value !== "string") return undefined;
-  try {
-    return JSON.parse(value) as RyoItem;
-  } catch {
-    return undefined;
-  }
-}
-
 export function RyoGameplayPanel({
   runtime,
 }: {
@@ -227,6 +210,7 @@ export function RyoGameplayPanel({
     connection,
     presentationReadySocket,
     connectionEpoch,
+    snapshotReceivedAtMs,
   } = useLiveSession();
   const [number, setNumber] = useState("");
   // This phone's own decision, echoed back after it locks in. It is the local
@@ -236,7 +220,7 @@ export function RyoGameplayPanel({
   const round = runtime.activeRound;
   const interaction = round?.interaction;
   const prompt = interaction?.prompt;
-  const item = parseItem(prompt?.payload.itemJson);
+  const item = parseRyoItem(prompt?.payload.itemJson);
   const role = String(prompt?.payload.actorRole ?? "spectator");
   const terminal = Boolean(
     interaction &&
@@ -504,12 +488,6 @@ export function RyoGameplayPanel({
       ? prompt?.payload.answererParticipantId
       : prompt?.payload.deciderParticipantId,
   );
-  // Who the deciding team is actually reading. The server already names the
-  // answerer in the prompt, so the phone can show the person instead of asking
-  // its player to picture them.
-  const answerer = snapshot?.participants.find(
-    (person) => person.id === prompt?.payload.answererParticipantId,
-  );
   const itemIndex = Number(runtime.modeState.currentItemIndex ?? 0);
   // The clip exists for this item. The URL does not travel to a phone — only
   // the shared screen plays it — so presence, not address, is what gates the
@@ -565,19 +543,71 @@ export function RyoGameplayPanel({
     gameplayCommand("interaction-submit", { roundId: round?.id, payload });
   };
 
-  const answeringIdentity = teamIdentityOf(
-    answeringTeamId,
-    snapshot?.teams ?? [],
-  );
-  const opposingIdentity = teamIdentityOf(
-    opposingTeamId,
-    snapshot?.teams ?? [],
-  );
 
-  // The server holds a resolved item on its reveal (`between_items`) until the
-  // host moves on or the hold runs out, and the outcome stays on the resolved
-  // interaction for exactly that long. Whoever may cut it short is the server's
-  // call (`mode:advance-ryo-item`), not this screen's.
+  // ── Where the question stands, on the server's clock ──────────────────────
+  //
+  // The first question opens behind a one-time count. The server says when the
+  // question becomes visible (`visibleFrom`); the count is the RYO_COUNTDOWN_MS
+  // before it. Every screen derives both from the server's time, so a screen
+  // that reloads mid-count joins it where it is.
+  const nowMs = useLiveSessionClock();
+  const serverAnchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
+  const serverNowMs = Number.isFinite(serverAnchorMs)
+    ? serverAnchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
+    : nowMs;
+  const visibleFromMs = prompt?.visibleFrom
+    ? Date.parse(prompt.visibleFrom)
+    : undefined;
+  const liveCount =
+    interaction && !terminal && !awaiting
+      ? ryoCountWindow({
+          itemIndex,
+          visibleFrom: prompt?.visibleFrom,
+          serverNowMs,
+        })
+      : undefined;
+  // Once a question has opened, its count never comes back: a later snapshot
+  // whose clock offset lands a few milliseconds earlier must not flash «يلا!»
+  // over the question again.
+  const countOverFor = useRef<string | undefined>(undefined);
+  if (
+    interaction?.id &&
+    !liveCount &&
+    visibleFromMs !== undefined &&
+    Number.isFinite(visibleFromMs) &&
+    serverNowMs >= visibleFromMs
+  ) {
+    countOverFor.current = interaction.id;
+  }
+  const count =
+    liveCount && countOverFor.current !== interaction?.id ? liveCount : undefined;
+  // Answer controls stay hidden until the question is visible: the server
+  // refuses an early answer (`RYO_ITEM_NOT_STARTED`), and the count is not a
+  // head start.
+  const questionStarted =
+    visibleFromMs === undefined ||
+    !Number.isFinite(visibleFromMs) ||
+    serverNowMs >= visibleFromMs;
+  const canAct = canSubmit && questionStarted && !count;
+  const seconds =
+    remainingMs !== undefined && Number.isFinite(remainingMs)
+      ? Math.ceil(remainingMs / 1000)
+      : undefined;
+  const windowMs =
+    prompt?.deadlineAt && visibleFromMs !== undefined
+      ? Date.parse(prompt.deadlineAt) - visibleFromMs
+      : undefined;
+  const fraction =
+    remainingMs !== undefined && windowMs && windowMs > 0
+      ? Math.min(1, remainingMs / windowMs)
+      : 1;
+
+  const teams = snapshot?.teams ?? [];
+  const answeringIdentity = teamIdentityOf(answeringTeamId, teams);
+
+  // The server holds a resolved item on its reveal (`between_items`) until
+  // whoever it names moves the room on, or the hold runs out. Who may cut it
+  // short is the server's call (`mode:advance-ryo-item`), not this screen's.
   const [advancing, setAdvancing] = useState(false);
   // A ref for the same reason replay uses one: two taps inside one tick do not
   // re-render between themselves. The server refuses a second advance anyway.
@@ -586,61 +616,89 @@ export function RyoGameplayPanel({
     advancingRef.current = false;
     setAdvancing(false);
   }, [runtime.revision]);
-  const outcomePayload = interaction?.outcome?.payload;
-  const revealOutcomeTeams = outcomePayload
-    ? {
-        answeringId: String(outcomePayload.answeringTeamId ?? answeringTeamId),
-        opposingId: String(outcomePayload.opposingTeamId ?? opposingTeamId),
-      }
-    : undefined;
-  const reveal: RyoStagedRevealProps | undefined =
-    outcomePayload && revealOutcomeTeams
-      ? {
-          outcome: outcomePayload,
-          answering: {
-            id: revealOutcomeTeams.answeringId,
-            name: team(revealOutcomeTeams.answeringId),
-            identity: teamIdentityOf(
-              revealOutcomeTeams.answeringId,
-              snapshot?.teams ?? [],
-            ),
-          },
-          opposing: {
-            id: revealOutcomeTeams.opposingId,
-            name: team(revealOutcomeTeams.opposingId),
-            identity: teamIdentityOf(
-              revealOutcomeTeams.opposingId,
-              snapshot?.teams ?? [],
-            ),
-          },
-          scoreEvents: latestRyoScoreEvents(runtime.modeState.resultsJson),
-          ...(typeof runtime.modeState.revealEndsAt === "string"
-            ? { revealEndsAt: runtime.modeState.revealEndsAt }
-            : {}),
-          ...(runtime.availableActions.includes("mode:advance-ryo-item") &&
-          runtime.modeState.phase === "between_items"
-            ? {
-                onAdvance: () => {
-                  if (advancingRef.current) return;
-                  advancingRef.current = true;
-                  setAdvancing(true);
-                  gameplayCommand("gameplay-command", {
-                    roundId: round?.id,
-                    commandType: "advance-ryo-item",
-                    payload: {},
-                  });
-                },
-                advancing,
-              }
-            : {}),
-          lastItem: Number(outcomePayload.itemIndex ?? 0) >= 2,
-          size: phone ? "compact" : "stage",
-        }
-      : undefined;
-  const revealItemNumber = Math.min(
-    3,
-    Number(outcomePayload?.itemIndex ?? itemIndex) + 1,
+  const canAdvance =
+    runtime.availableActions.includes("mode:advance-ryo-item") &&
+    runtime.modeState.phase === "between_items";
+  const advance = () => {
+    if (advancingRef.current) return;
+    advancingRef.current = true;
+    setAdvancing(true);
+    gameplayCommand("gameplay-command", {
+      roundId: round?.id,
+      commandType: "advance-ryo-item",
+      payload: {},
+    });
+  };
+
+  const outcomePayload = interaction?.outcome?.payload as
+    | Record<string, unknown>
+    | undefined;
+  const outcomeAnsweringId = String(
+    outcomePayload?.answeringTeamId ?? answeringTeamId,
   );
+  const outcomeOpposingId = String(
+    outcomePayload?.opposingTeamId ?? opposingTeamId,
+  );
+  const points = ryoPointsOf(
+    outcomePayload,
+    { answeringTeamId: outcomeAnsweringId, opposingTeamId: outcomeOpposingId },
+    latestRyoScoreEvents(runtime.modeState.resultsJson),
+  );
+  const outcomeItemIndex = Number(outcomePayload?.itemIndex ?? itemIndex);
+  const lastItem = outcomeItemIndex >= 2;
+  const navigator = ryoNavigatorOf(runtime);
+  const personName = (id: string) =>
+    snapshot?.participants.find((person) => person.id === id)?.displayName ??
+    "";
+  const navigatorName = navigator
+    ? ryoNavigatorName(navigator, { team, person: personName })
+    : undefined;
+  const navigatorAvatarKey = navigator
+    ? snapshot?.participants.find((person) => person.id === navigator.participantId)
+        ?.avatarKey
+    : undefined;
+
+  const audioItem = item?.media?.type === "audio";
+  const rayColor = useRyoRayColor();
+  const { onCountStep } = useRyoTvSounds({
+    enabled: !phone,
+    interactionId: interaction?.id,
+    questionVisible: Boolean(item) && !count && !outcomePayload && !awaiting,
+    visibleFromMs,
+    serverNowMs,
+    answerLocked,
+    decisionLocked,
+    seconds,
+    collecting:
+      !terminal &&
+      !outcomePayload &&
+      String(round?.modeState.phase ?? "collecting") === "collecting",
+    audioItem,
+    outcome:
+      outcomePayload && interaction
+        ? {
+            interactionId: interaction.id,
+            correct: outcomePayload.correct === true,
+          }
+        : undefined,
+  });
+
+  // This phone's own team: from the participant it is, or from its role.
+  const myParticipantId = useMobileParticipantId();
+  const me = snapshot?.participants.find(
+    (person) => person.id === myParticipantId,
+  );
+  const myTeamId =
+    me?.teamId ??
+    (role === "answering"
+      ? answeringTeamId
+      : role === "opposing"
+        ? opposingTeamId
+        : undefined);
+  const [myPick, setMyPick] = useState<string>();
+  useEffect(() => {
+    setMyPick(undefined);
+  }, [interaction?.id, itemIndex]);
 
   if (awaiting) {
     return (
@@ -696,675 +754,307 @@ export function RyoGameplayPanel({
     );
   }
 
+  const scope = item ? runtimeScopeName(runtime) : undefined;
+  // On this device's own clock, which the count redraws against between the
+  // session's ticks.
+  // Fixed per snapshot (server start minus this snapshot's clock offset), not
+  // re-read from the quarter-second session tick, which would let the start
+  // drift between ticks and the face step back.
+  const countStartAt = count
+    ? Number.isFinite(serverAnchorMs) && snapshotReceivedAtMs !== undefined
+      ? count.startServerMs - (serverAnchorMs - snapshotReceivedAtMs)
+      : Date.now() - count.elapsedMs
+    : undefined;
+
+  // ── The phone ─────────────────────────────────────────────────────────────
   if (phone) {
-    return (
-      <PhoneRyoController
-        runtime={runtime}
-        item={item}
-        role={role}
-        itemIndex={itemIndex}
-        number={number}
-        setNumber={setNumber}
-        remainingMs={remainingMs}
-        canSubmit={canSubmit}
-        sending={sending}
-        alreadySubmitted={alreadySubmitted}
-        isAssignedActor={isAssignedActor}
-        assignedName={assignedName}
-        answererName={answerer?.displayName}
-        answererAvatarKey={answerer?.avatarKey}
-        myDecision={myDecision}
-        setMyDecision={setMyDecision}
-        submit={submit}
-        outcome={interaction?.outcome?.payload}
-        reveal={reveal}
-        replayCooldownMs={replay.cooldownMs}
-        canReplay={replay.canRequest && !replaySending}
-        showReplay={Boolean(hasAudio)}
-        onReplay={requestReplay}
-      />
-    );
-  }
-
-  // Only a held reveal takes the whole stage. An outcome outside the hold — the
-  // tutorial's worked example — keeps the question and both lock indicators,
-  // with the reveal beneath them.
-  if (reveal && runtime.modeState.phase === "between_items") {
-    return (
-      <ChallengeFrame
-        progressLabel={`السؤال ${revealItemNumber} من 3`}
-        {...(item ? { scope: runtimeScopeName(runtime) } : {})}
-      >
-        <RyoStagedReveal {...reveal} />
-      </ChallengeFrame>
-    );
-  }
-
-  return (
-    <ChallengeFrame
-      // The navy strip above names the challenge and the question opens the
-      // body, so the card adds no heading of its own.
-      progressLabel={`السؤال ${Math.min(3, itemIndex + 1)} من 3`}
-      // «اقرأ خصمك» is the challenge every World shares, and its questions are
-      // the ones most often ambiguous without their Scope.
-      {...(item ? { scope: runtimeScopeName(runtime) } : {})}
-      aside={
-        // In a ~10-second blind window the clock is the only tension driver in
-        // the mechanic: it takes the side of the card, the same round face as
-        // every other challenge.
-        item && remainingMs !== undefined ? (
-          <ChallengeCountdown
-            remainingMs={remainingMs}
-            // A ten-second blind window: warn in its second half.
-            thresholds={RYO_BLIND_WINDOW_THRESHOLDS}
-            sound={item.media?.type !== "audio"}
-          />
-        ) : null
-      }
-    >
-      <div className="space-y-5">
-        {/* Both sides' lock state, one indicator each, both visible to both teams.
-            That a team has committed is public; what it chose is not — the drama of
-            this mechanic is watching your opponent lock in before you do. */}
-        <div
-          className="flex flex-col gap-5 sm:flex-row"
-          data-testid="ryo-lock-indicators"
-        >
-          <TeamLockIndicator
-            teamName={team(answeringTeamId)}
-            role="يجيب"
-            identity={answeringIdentity}
-            locked={answerLocked}
-            testId="ryo-lock-answering"
-          />
-          <TeamLockIndicator
-            teamName={team(opposingTeamId)}
-            role="يقرأ الخصم"
-            identity={opposingIdentity}
-            locked={decisionLocked}
-            testId="ryo-lock-opposing"
+    const completed = runtime.modeState.phase === "completed";
+    const replayControl =
+      audioItem && questionStarted && !count ? (
+        <div className="shrink-0" data-testid="ryo-phone-replay">
+          <RyoReplayButton
+            compact
+            onRequest={requestReplay}
+            disabled={!replay.canRequest || replaySending}
+            cooldownMs={replay.cooldownMs}
           />
         </div>
-        {!decisionLocked && runtime.modeState.phase !== "between_items" ? (
-          <p
-            className="text-h3 font-extrabold text-brand-navy"
-            data-testid="ryo-tv-rule"
-          >
-            تتوقعون إنهم يعرفون الجواب؟ قراءة صح{" "}
-            <bdi dir="ltr" className="akwaan-numeral">
-              +1
-            </bdi>
-            ، غلط{" "}
-            <bdi dir="ltr" className="akwaan-numeral">
-              −1
-            </bdi>
-            .
-          </p>
-        ) : null}
-        {item ? (
-          <section className="flex flex-col items-start gap-5">
-            {item.media?.type === "image" && item.media.url && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={getMediaUrl(item.media.url)}
-                alt={authoredText(item.media.altText, "صورة السؤال")}
-                className="mx-auto max-h-52 rounded-[var(--radius)] object-contain"
+      ) : undefined;
+
+    let body: React.ReactNode;
+    if (outcomePayload) {
+      const side: "answering" | "opposing" | "none" =
+        myTeamId === outcomeAnsweringId
+          ? "answering"
+          : myTeamId === outcomeOpposingId
+            ? "opposing"
+            : "none";
+      const copy = ryoAfterPhoneCopy({
+        side,
+        delta: myTeamId ? (points[myTeamId] ?? 0) : 0,
+        correct: outcomePayload.correct === true,
+        answered: ryoAnswered(outcomePayload),
+        decision: String(outcomePayload.decision ?? ""),
+        decisionSubmitted: outcomePayload.decisionSubmitted !== false,
+        correctAnswer: String(outcomePayload.correctAnswer ?? ""),
+        answeringName: team(outcomeAnsweringId),
+        opposingName: team(outcomeOpposingId),
+      });
+      const mySlot = teamIdentityOf(myTeamId ?? outcomeAnsweringId, teams).slot;
+      const navSlot = teamIdentityOf(
+        navigator?.teamId ?? outcomeAnsweringId,
+        teams,
+      ).slot;
+      const whereTo = lastItem ? "للنتيجة" : "للسؤال اللي بعده";
+      body = (
+        <RyoPhoneAfter
+          slot={mySlot}
+          delta={copy.delta}
+          title={copy.title}
+          line={copy.line}
+          verdict={
+            runtime.currentContentItemId ? (
+              <QuestionVerdict
+                contentItemId={runtime.currentContentItemId}
+                variant="ryo"
               />
-            )}
-            {item.media?.type === "audio" && item.media.url && (
-              <>
-                <MarhalaQuestionAudio
-                  url={item.media.url}
-                  replaySignal={replay.signal}
-                  // The window is the authority on playback too: a clip still
-                  // running after the deadline is talking over the reveal.
-                  stopped={terminal || remainingMs === 0}
-                />
-                {runtime.availableActions.includes(
-                  "mode:request-ryo-replay",
-                ) && (
-                  <RyoReplayButton
-                    onRequest={requestReplay}
-                    disabled={!replay.canRequest || replaySending}
-                    cooldownMs={replay.cooldownMs}
-                  />
-                )}
-              </>
-            )}
-            {/* The question is the largest thing on screen, at a size that reads
-                from three metres on a television. */}
-            <h2 className="font-display text-display font-extrabold leading-heading text-[hsl(var(--brand-navy))]">
-              <BidiText>{authoredText(item.prompt)}</BidiText>
-            </h2>
-
-            {role === "answering" &&
-              canSubmit &&
-              item.answerMode === "multiple_choice" && (
-                <div
-                  className="grid w-full gap-2 sm:grid-cols-2"
-                  data-testid="ryo-answer-controls"
-                >
-                  {item.options?.map((option) => (
-                    <AnswerOption
-                      key={option.id}
-                      onClick={() =>
-                        submit({
-                          kind: "answer",
-                          mode: "multiple_choice",
-                          optionId: option.id,
-                        })
-                      }
-                    >
-                      <BidiText>{authoredText(option.label)}</BidiText>
-                    </AnswerOption>
-                  ))}
-                </div>
-              )}
-            {role === "answering" &&
-              canSubmit &&
-              item.answerMode === "closest" && (
-                <div
-                  className="mx-auto flex max-w-sm gap-2"
-                  data-testid="ryo-answer-controls"
-                >
-                  <Input
-                    dir="ltr"
-                    inputMode="decimal"
-                    value={number}
-                    onChange={(event) => setNumber(event.target.value)}
-                    placeholder="اكتب تقديرك الرقمي"
-                  />
-                  <Button
-                    disabled={
-                      !number.trim() || !Number.isFinite(Number(number))
-                    }
-                    onClick={() =>
-                      submit({
-                        kind: "answer",
-                        mode: "closest",
-                        value: Number(number),
-                      })
-                    }
-                  >
-                    إرسال
-                  </Button>
-                </div>
-              )}
-            {role === "opposing" && canSubmit && (
-              /**
-               * Steal and Trust, weighted identically.
-               *
-               * The payoff matrix is symmetric, so the two options must look
-               * symmetric. They were a bright red button and a filled navy one —
-               * "danger, don't" beside "safe default" — which pushed players toward
-               * Trust and removed the bluffing layer the mechanic is built on.
-               *
-               * Same border, same fill, same size, same padding, same weight. They
-               * differ by icon and label and by nothing else, and neither takes a
-               * semantic colour: at this moment nothing on screen is correct or
-               * wrong yet.
-               */
-              <div
-                className="grid w-full grid-cols-2 gap-3"
-                data-testid="ryo-decision-controls"
-              >
-                {DECISIONS.map(({ decision, label, description, Icon }) => (
-                  <Button
-                    key={decision}
-                    size="lg"
-                    variant="outline"
-                    data-decision={decision}
-                    className="h-auto min-h-[4rem] flex-col items-center gap-1 whitespace-normal border-2 bg-card px-3 py-3 text-center hover:bg-accent active:scale-[0.99]"
-                    onClick={() => {
-                      setMyDecision(decision);
-                      submit({ kind: "decision", decision });
-                    }}
-                  >
-                    <Icon className="size-6" aria-hidden />
-                    <span className="text-body font-black leading-heading">
-                      {label}
-                    </span>
-                    {/* Static instructional copy: what this choice means, before
-                        the tap. Secondary in weight, still readable on a phone, and
-                        it says nothing about the other side's private choice. */}
-                    <span className="text-small font-medium leading-heading text-muted-foreground">
-                      {description}
-                    </span>
-                  </Button>
-                ))}
-              </div>
-            )}
-            {(role === "spectator" || alreadySubmitted || !canSubmit) &&
-              !terminal && (
-                <p
-                  className="rounded-[var(--radius)] bg-muted p-4 font-bold text-muted-foreground"
-                  data-testid="ryo-waiting"
-                >
-                  {alreadySubmitted
-                    ? myDecision
-                      ? `اخترت «${ryoDecisionRevealLabel(myDecision)}». ننتظر الطرف الثاني…`
-                      : "وصل اختيارك. ننتظر الطرف الثاني…"
-                    : !isAssignedActor && role !== "spectator" && assignedName
-                      ? `${assignedName} هو صاحب القرار في هذه الفقرة. ناقشوها معه.`
-                      : "ننتظر اختيارات الفريقين…"}
-                </p>
-              )}
-          </section>
+            ) : undefined
+          }
+          nav={
+            canAdvance
+              ? {
+                  kind: "button",
+                  label: lastItem ? "شوفوا النتيجة" : "السؤال اللي بعده",
+                  onClick: advance,
+                  busy: advancing,
+                }
+              : navigatorName && runtime.modeState.phase === "between_items"
+                ? {
+                    kind: "line",
+                    text: `${navigatorName} ينقلنا ${whereTo}`,
+                    slot: navSlot,
+                    ...(navigatorAvatarKey ? { avatarKey: navigatorAvatarKey } : {}),
+                  }
+                : { kind: "none" }
+          }
+        />
+      );
+    } else if (completed) {
+      body = (
+        <RyoPhoneWaiting testId="ryo-phone-complete">
+          انتهى التحدي — تابعوا النتيجة على الشاشة
+        </RyoPhoneWaiting>
+      );
+    } else if (count && countStartAt !== undefined) {
+      body = <RyoPhoneCount startAt={countStartAt} />;
+    } else if (!item || !questionStarted) {
+      body = (
+        <RyoPhoneWaiting testId="ryo-phone-between-items">
+          جارٍ تجهيز السؤال التالي…
+        </RyoPhoneWaiting>
+      );
+    } else if (alreadySubmitted) {
+      const otherLocked = role === "answering" ? decisionLocked : answerLocked;
+      const otherId = role === "answering" ? opposingTeamId : answeringTeamId;
+      body = (
+        <RyoPhoneLocked
+          pick={sending ? "جارٍ تثبيت اختيارك…" : (myPick ?? "وصل اختياركم")}
+          {...(!otherLocked
+            ? {
+                otherTeam: {
+                  name: team(otherId),
+                  slot: teamIdentityOf(otherId, teams).slot,
+                  verb: role === "answering" ? "للحين يقرونكم" : "للحين يختارون",
+                },
+              }
+            : {})}
+        />
+      );
+    } else if (role === "answering" || role === "opposing") {
+      const common = {
+        item,
+        ...(seconds !== undefined ? { seconds } : {}),
+        fraction,
+        canAct,
+        ...(!isAssignedActor && assignedName
+          ? { holderName: assignedName }
+          : {}),
+        sending,
+        ...(replayControl ? { replay: replayControl } : {}),
+      };
+      body =
+        role === "answering" ? (
+          <RyoPhoneChoose
+            {...common}
+            onPick={(optionId, label) => {
+              setMyPick(label);
+              submit({ kind: "answer", mode: "multiple_choice", optionId });
+            }}
+            number={number}
+            setNumber={setNumber}
+            onSendNumber={() => {
+              if (!number.trim() || !Number.isFinite(Number(number))) return;
+              setMyPick(number.trim());
+              submit({ kind: "answer", mode: "closest", value: Number(number) });
+            }}
+          />
         ) : (
-          <p className="rounded-[var(--radius)] bg-muted p-6 text-center font-bold text-muted-foreground">
-            جارٍ تجهيز السؤال التالي…
-          </p>
-        )}
-        {reveal && <RyoStagedReveal {...reveal} />}
-      </div>
-    </ChallengeFrame>
-  );
-}
-
-function PhoneRyoController({
-  runtime,
-  item,
-  role,
-  itemIndex,
-  number,
-  setNumber,
-  remainingMs,
-  canSubmit,
-  sending,
-  alreadySubmitted,
-  isAssignedActor,
-  assignedName,
-  answererName,
-  answererAvatarKey,
-  myDecision,
-  setMyDecision,
-  submit,
-  outcome,
-  reveal,
-  replayCooldownMs,
-  canReplay,
-  showReplay,
-  onReplay,
-}: {
-  runtime: GameplayRuntimeSnapshot;
-  item?: RyoItem;
-  role: string;
-  itemIndex: number;
-  number: string;
-  setNumber: (value: string) => void;
-  remainingMs?: number;
-  canSubmit: boolean;
-  sending: boolean;
-  alreadySubmitted: boolean;
-  isAssignedActor: boolean;
-  assignedName: string;
-  answererName?: string;
-  answererAvatarKey?: string;
-  myDecision?: string;
-  setMyDecision: (decision: string) => void;
-  submit: (payload: Record<string, string | number>) => void;
-  outcome?: Record<string, unknown>;
-  reveal?: RyoStagedRevealProps;
-  replayCooldownMs: number;
-  canReplay: boolean;
-  showReplay: boolean;
-  onReplay: () => void;
-}) {
-  // The holder's teammates see the holder's own controls, locked, until the
-  // team's choice is in (product decision 2026-12-04).
-  const watching =
-    !isAssignedActor &&
-    role !== "spectator" &&
-    !alreadySubmitted &&
-    runtime.availableActions.includes("submission:create");
-  const controls = canSubmit || watching;
-  const completed = runtime.modeState.phase === "completed";
-  const numericAnswerValid =
-    number.trim().length > 0 && Number.isFinite(Number(number));
-
-  return (
-    <ChallengeFrame
-      compact
-      {...(completed
-        ? { title: "انتهى التحدي" }
-        : {
-            progressLabel: `السؤال ${Math.min(
-              3,
-              Number(outcome?.itemIndex ?? itemIndex) + 1,
-            )} من 3`,
-          })}
-      {...(!completed && item ? { scope: runtimeScopeName(runtime) } : {})}
-      aside={
-        remainingMs !== undefined && !outcome ? (
-          <ChallengeCountdown remainingMs={remainingMs} />
-        ) : null
-      }
-      className="flex min-h-0 flex-1 flex-col"
-    >
+          <RyoPhoneRead
+            {...common}
+            answeringName={team(answeringTeamId)}
+            answeringSlot={answeringIdentity.slot}
+            onDecide={(decision) => {
+              setMyDecision(decision);
+              setMyPick(ryoDecisionRevealLabel(decision));
+              submit({ kind: "decision", decision });
+            }}
+          />
+        );
+    } else {
+      body = (
+        <RyoPhoneWaiting testId="ryo-phone-waiting">
+          ننتظر اختيارات الفريقين…
+        </RyoPhoneWaiting>
+      );
+    }
+    return (
       <div
-        className="flex min-h-0 flex-1 flex-col gap-3 text-center"
+        className="flex min-h-0 flex-1 flex-col"
         data-testid="ryo-phone-controller"
+        data-my-decision={myDecision}
       >
-        {outcome && reveal ? (
-          // The same three beats as the shared screen, sized for the hand:
-          // the answer, the read, then the point.
-          <section
-            className="flex flex-1 flex-col gap-3 overflow-y-auto text-start"
-            data-testid="ryo-phone-reveal"
-          >
-            <RyoStagedReveal {...reveal} />
-          </section>
-        ) : completed ? (
-          <PhoneRyoWaiting testId="ryo-phone-complete">
-            انتهى التحدي — تابعوا النتيجة على الشاشة
-          </PhoneRyoWaiting>
-        ) : item ? (
-          <>
-            <h2 className="flex shrink-0 items-center justify-center text-body font-black leading-prose text-foreground">
-              <BidiText>{authoredText(item.prompt)}</BidiText>
-            </h2>
-
-            {/* The clip plays on the shared screen, so a phone offers no
-                playback of its own — only the request to hear it again. Both
-                teams get it: they are listening to the same thing, and a side
-                that missed it is not a side that should have to answer blind.
-                Hidden entirely for a text question. */}
-            {showReplay && (
-              <div className="shrink-0" data-testid="ryo-phone-replay">
-                <RyoReplayButton
-                  compact
-                  onRequest={onReplay}
-                  disabled={!canReplay}
-                  cooldownMs={replayCooldownMs}
-                />
-              </div>
-            )}
-
-            <WatchOnly
-              when={watching}
-              holderName={assignedName}
-              testId="ryo-phone-watching"
-            >
-              {role === "answering" &&
-                controls &&
-                item.answerMode === "multiple_choice" && (
-                  <div
-                    className="flex min-h-0 flex-1 flex-col"
-                    data-testid="ryo-phone-answer-controls"
-                  >
-                    {sending && (
-                      <p className="flex flex-1 items-center justify-center font-black text-muted-foreground">
-                        جارٍ تثبيت اختيارك…
-                      </p>
-                    )}
-                    <MobileActionArea className="grid grid-cols-1 sm:grid-cols-2">
-                      {item.options?.map((option) => (
-                        <AnswerOption
-                          key={option.id}
-                          disabled={sending}
-                          onClick={() =>
-                            submit({
-                              kind: "answer",
-                              mode: "multiple_choice",
-                              optionId: option.id,
-                            })
-                          }
-                        >
-                          <BidiText>{authoredText(option.label)}</BidiText>
-                        </AnswerOption>
-                      ))}
-                    </MobileActionArea>
-                  </div>
-                )}
-
-              {role === "answering" &&
-                controls &&
-                item.answerMode === "closest" && (
-                  <div
-                    className="flex min-h-0 flex-1 flex-col"
-                    data-testid="ryo-phone-answer-controls"
-                  >
-                    <div className="flex flex-1 items-center">
-                      <Input
-                        dir="ltr"
-                        inputMode="decimal"
-                        enterKeyHint="send"
-                        value={number}
-                        onChange={(event) => setNumber(event.target.value)}
-                        onKeyDown={(event) => {
-                          if (event.key === "Enter" && numericAnswerValid) {
-                            submit({
-                              kind: "answer",
-                              mode: "closest",
-                              value: Number(number),
-                            });
-                          }
-                        }}
-                        placeholder="اكتب تقديرك الرقمي"
-                        className="h-20 text-center text-h2 font-black"
-                        data-testid="ryo-phone-number"
-                      />
-                    </div>
-                    <MobileActionArea>
-                      <Button
-                        size="lg"
-                        disabled={!numericAnswerValid || sending}
-                        onClick={() =>
-                          submit({
-                            kind: "answer",
-                            mode: "closest",
-                            value: Number(number),
-                          })
-                        }
-                        className="h-14 w-full font-black"
-                        data-testid="ryo-phone-number-submit"
-                      >
-                        {sending ? "جارٍ الإرسال…" : "إرسال الإجابة"}
-                      </Button>
-                    </MobileActionArea>
-                  </div>
-                )}
-
-              {role === "opposing" && controls && (
-                <section
-                  className="flex min-h-0 flex-1 flex-col"
-                  data-testid="ryo-phone-decision-controls"
-                >
-                  {sending ? (
-                    <p className="flex flex-1 items-center justify-center text-small font-bold text-muted-foreground">
-                      جارٍ تثبيت اختيارك…
-                    </p>
-                  ) : (
-                    // The space between the question and the buttons used to hold
-                    // one grey line. The decision is a read of a person, so the
-                    // person goes here.
-                    <section
-                      data-testid="ryo-phone-read-panel"
-                      className="flex flex-1 flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender p-3 text-center"
-                    >
-                      <p className="text-small font-semibold text-brand-slate">
-                        اللي يجاوب عنهم
-                      </p>
-                      {answererName ? (
-                        <div className="flex items-center justify-center gap-3">
-                          {answererAvatarKey && (
-                            <PlayerCharacterIcon
-                              characterKey={answererAvatarKey}
-                              size={44}
-                            />
-                          )}
-                          <span className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-                            {answererName}
-                          </span>
-                        </div>
-                      ) : (
-                        <p className="text-lead font-black text-foreground">
-                          الفريق الثاني
-                        </p>
-                      )}
-                      <p className="text-small leading-prose text-brand-slate">
-                        تظنونه يعرف الجواب؟ قراءتكم صح تكسبكم نقطة، وغلط تكلفكم
-                        وحدة.
-                      </p>
-                    </section>
-                  )}
-                  <MobileActionArea className="grid grid-cols-2 gap-2.5">
-                    {DECISIONS.map(({ decision, label, description }) => (
-                      <button
-                        key={decision}
-                        type="button"
-                        data-decision={decision}
-                        disabled={sending}
-                        className="flex min-h-[120px] flex-col items-center justify-center gap-1.5 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-2 py-3 text-center text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:bg-[hsl(var(--brand-gold))] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55"
-                        onClick={() => {
-                          setMyDecision(decision);
-                          submit({ kind: "decision", decision });
-                        }}
-                      >
-                        <span className="font-display text-h3 font-extrabold">
-                          {label}
-                        </span>
-                        <span className="text-small leading-prose">
-                          {description}
-                        </span>
-                      </button>
-                    ))}
-                  </MobileActionArea>
-                </section>
-              )}
-            </WatchOnly>
-
-            {alreadySubmitted && !sending && myDecision ? (
-              // Waiting is a live moment, not an empty screen: the choice is
-              // shown locked so its player knows it landed, and the line under
-              // it says the one thing that protects the mechanic — that nobody
-              // can see it yet.
-              <section
-                data-testid="ryo-phone-waiting"
-                className="flex flex-1 flex-col justify-center gap-3"
-              >
-                <div className="flex flex-col gap-2 rounded-[var(--radius)] border-2 border-border bg-card p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-small font-black text-muted-foreground">
-                      اختيارك
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-navy bg-[hsl(var(--brand-gold))] px-2.5 py-1 text-small font-black text-foreground">
-                      <Lock className="size-3.5" aria-hidden />
-                      مقفول
-                    </span>
-                  </div>
-                  <p className="text-h3 font-black text-foreground">
-                    {ryoDecisionRevealLabel(myDecision)}
-                  </p>
-                  <p className="text-small font-bold text-muted-foreground">
-                    ما عاد ينغيّر — ولا أحد يشوفه قبل الكشف.
-                  </p>
-                </div>
-                <p className="text-small font-bold text-muted-foreground">
-                  ننتظر الطرف الثاني…
-                </p>
-              </section>
-            ) : (
-              (alreadySubmitted || !controls) && (
-                <PhoneRyoWaiting testId="ryo-phone-waiting">
-                  {alreadySubmitted
-                    ? sending
-                      ? "جارٍ تثبيت اختيارك…"
-                      : "وصل اختيارك. ننتظر الطرف الثاني…"
-                    : !isAssignedActor && role !== "spectator" && assignedName
-                      ? `${assignedName} هو صاحب القرار. ناقشوها معه.`
-                      : "ننتظر صاحب القرار…"}
-                </PhoneRyoWaiting>
-              )
-            )}
-          </>
-        ) : (
-          <PhoneRyoWaiting testId="ryo-phone-between-items">
-            جارٍ تجهيز السؤال التالي…
-          </PhoneRyoWaiting>
-        )}
+        {body}
       </div>
-    </ChallengeFrame>
+    );
+  }
+
+  // ── The shared screen ─────────────────────────────────────────────────────
+  const stageTeams = ryoTvTeams(
+    teams,
+    { answeringTeamId, opposingTeamId },
+    { answer: answerLocked, decision: decisionLocked },
   );
-}
 
-function PhoneRyoWaiting({
-  children,
-  testId,
-}: {
-  children: React.ReactNode;
-  testId: string;
-}) {
+  if (count && countStartAt !== undefined) {
+    return (
+      <div className="flex min-h-0 flex-1 flex-col" data-testid="ryo-tv">
+        <RyoTvCount
+          teams={stageTeams}
+          startAt={countStartAt}
+          rayColor={rayColor}
+          onStep={onCountStep}
+        />
+      </div>
+    );
+  }
+
+  if (outcomePayload) {
+    const correct = outcomePayload.correct === true;
+    const answered = ryoAnswered(outcomePayload);
+    const decisionSubmitted = outcomePayload.decisionSubmitted !== false;
+    const selected =
+      typeof outcomePayload.selectedAnswer === "string" ||
+      typeof outcomePayload.selectedAnswer === "number"
+        ? String(outcomePayload.selectedAnswer)
+        : "";
+    const afterTeams = ryoTvTeams(
+      teams,
+      {
+        answeringTeamId: outcomeAnsweringId,
+        opposingTeamId: outcomeOpposingId,
+      },
+      { answer: true, decision: true },
+    ).map((entry) => {
+      const delta = points[entry.id] ?? 0;
+      const answering = entry.id === outcomeAnsweringId;
+      return {
+        ...entry,
+        delta,
+        result: answering
+          ? {
+              tone: correct ? "right" : "wrong",
+              label: "اختاروا",
+              value: answered && selected ? selected : "ما جاوبوا",
+            }
+          : {
+              tone: delta > 0 ? "right" : "wrong",
+              label: "قالوا",
+              value: ryoDecisionText(
+                outcomePayload.decision,
+                decisionSubmitted,
+              ),
+            },
+      } as RyoTvAfterTeam;
+    }) as unknown as readonly [RyoTvAfterTeam, RyoTvAfterTeam];
+    return (
+      <div className="flex min-h-0 flex-1 flex-col" data-testid="ryo-tv">
+        <RyoTvAfter
+          {...(item ? { item } : {})}
+          itemIndex={outcomeItemIndex}
+          {...(scope ? { scope } : {})}
+          correctAnswer={String(outcomePayload.correctAnswer ?? "")}
+          teams={afterTeams}
+          rayColor={rayColor}
+          lastItem={lastItem}
+          {...(navigatorName
+            ? {
+                navigatorLine: `${navigatorName} ينقلنا`,
+                navigatorSlot: teamIdentityOf(navigator?.teamId, teams).slot,
+                ...(navigatorAvatarKey ? { navigatorAvatarKey } : {}),
+              }
+            : {})}
+          {...(canAdvance ? { onAdvance: advance, advancing } : {})}
+        />
+      </div>
+    );
+  }
+
+  if (!item || !questionStarted) {
+    return (
+      <div
+        className="flex min-h-[420px] flex-1 items-center justify-center"
+        data-testid="ryo-tv"
+      >
+        <AkwaanLoader label="جارٍ تجهيز السؤال التالي…" />
+      </div>
+    );
+  }
+
   return (
-    <p
-      className="flex flex-1 items-center justify-center px-4 font-black text-muted-foreground"
-      data-testid={testId}
-    >
-      {children}
-    </p>
-  );
-}
-
-/**
- * The two choices, defined once.
- *
- * Kept as data rather than two hand-written buttons so the pair cannot drift apart:
- * one of them gaining a variant, a size or a colour is the defect this whole screen
- * was rebuilt to remove. The wording is the psychological read of the opponent, not
- * the mechanic's `trust`/`steal` — it comes from the single presentation source so
- * every RYO surface says the same thing. The icons stay neutral and symmetric: at
- * this moment nothing on screen is correct or wrong yet.
- */
-const DECISIONS = [
-  {
-    decision: "trust",
-    label: RYO_DECISION_PRESENTATION.trust.title,
-    description: RYO_DECISION_PRESENTATION.trust.description,
-    Icon: HelpCircle,
-  },
-  {
-    decision: "steal",
-    label: RYO_DECISION_PRESENTATION.steal.title,
-    description: RYO_DECISION_PRESENTATION.steal.description,
-    Icon: Swords,
-  },
-] as const;
-
-/**
- * One team's lock state.
- *
- * Flips the instant that team submits, independently of the other. In the team's own
- * colour, and never in a semantic colour: locking in is not a correct or a wrong
- * thing to have done. The lock icon carries the state as well, so the change is
- * readable without comparing two hues.
- */
-function TeamLockIndicator({
-  teamName,
-  role,
-  identity,
-  locked,
-  testId,
-}: {
-  teamName: string;
-  role: string;
-  identity: TeamIdentity;
-  locked: boolean;
-  testId: string;
-}) {
-  return (
-    <TeamStatusCard
-      data-testid={testId}
-      // Kept beside the shared `data-team-state`: this mechanic's tests and its
-      // explainer read the lock by this name.
-      data-locked={locked ? "true" : "false"}
-      role={role}
-      name={teamName}
-      dotClass={identity.dot}
-      done={locked}
-      // One verb for both sides: the answering team picks an answer and the
-      // opposing team picks Steal or Trust.
-      doneLabel="ثبّتوا اختيارهم"
-      pendingLabel="يختارون…"
-    />
+    <div className="flex min-h-0 flex-1 flex-col" data-testid="ryo-tv">
+      <RyoTvQuestion
+        item={item}
+        itemIndex={itemIndex}
+        {...(scope ? { scope } : {})}
+        teams={stageTeams}
+        seconds={seconds}
+        fraction={fraction}
+        rayColor={rayColor}
+        {...(audioItem && item.media?.url
+          ? {
+              audio: (
+                <>
+                  <MarhalaQuestionAudio
+                    url={item.media.url}
+                    replaySignal={replay.signal}
+                    // The window is the authority on playback too: a clip still
+                    // running after the deadline is talking over the reveal.
+                    stopped={terminal || remainingMs === 0}
+                  />
+                  {runtime.availableActions.includes(
+                    "mode:request-ryo-replay",
+                  ) && (
+                    <RyoReplayButton
+                      onRequest={requestReplay}
+                      disabled={!replay.canRequest || replaySending}
+                      cooldownMs={replay.cooldownMs}
+                    />
+                  )}
+                </>
+              ),
+            }
+          : {})}
+      />
+    </div>
   );
 }

@@ -15,7 +15,8 @@ import {
 } from '../../live-game-sessions/presentation/participant-auth';
 import { LiveSessionHttpExceptionFilter } from '../../live-game-sessions/presentation/live-session-http-exception.filter';
 import { MatchUseCases } from '../application/match.use-cases';
-import { SetMatchDoubleDto } from './match.dto';
+import { MatchCommandDto, SetMatchDoubleDto } from './match.dto';
+import { PickUnifiedChallengeDto } from './unified-match.dto';
 
 @ApiTags('match-participant')
 @ApiBearerAuth()
@@ -39,6 +40,46 @@ export class MatchParticipantController {
       sessionId,
       actor: participant.actor,
       ...body,
+    });
+    return this.getSession.execute(sessionId, participant.actor);
+  }
+
+  /**
+   * The picker chooses the next challenge from their phone: from the result
+   * screen (which it leaves in the same step) or from the board, into the
+   * position's preflight. Only the picker the snapshot names may.
+   */
+  @Post('unified/challenges/pick')
+  @ApiOperation({ summary: 'Pick the next board position from the phone' })
+  async pickChallenge(
+    @Param('sessionId') sessionId: string,
+    @Body() body: PickUnifiedChallengeDto,
+    @CurrentLiveParticipant() participant: { actor: LiveSessionActor },
+  ) {
+    await this.matches.pickFromPhone({
+      sessionId,
+      actor: participant.actor,
+      commandId: body.commandId,
+      expectedMatchRevision: body.expectedMatchRevision,
+      occurrenceIndex: body.occurrenceIndex,
+      slotKey: body.slotKey,
+    });
+    return this.getSession.execute(sessionId, participant.actor);
+  }
+
+  /** The picker starts the prepared challenge, as the big screen's button does. */
+  @Post('unified/challenges/start')
+  @ApiOperation({ summary: 'Start the prepared challenge from the phone' })
+  async startChallenge(
+    @Param('sessionId') sessionId: string,
+    @Body() body: MatchCommandDto,
+    @CurrentLiveParticipant() participant: { actor: LiveSessionActor },
+  ) {
+    await this.matches.startFromPhone({
+      sessionId,
+      actor: participant.actor,
+      commandId: body.commandId,
+      expectedMatchRevision: body.expectedMatchRevision,
     });
     return this.getSession.execute(sessionId, participant.actor);
   }

@@ -3,7 +3,7 @@
  *
  * The server owns the race: the roll, the landing, the tile it resolves to, the
  * winner. This module owns the *presentation* of what the server already decided —
- * where each tile sits on a 4×4 serpentine, which tiles a band could reach, and in
+ * where each tile sits on a 3×7 serpentine, which tiles a band could reach, and in
  * what order a committed turn should be replayed for the room.
  *
  * Two rules keep that honest. Nothing here resolves gameplay: a boost's
@@ -18,19 +18,24 @@ import { authoredText, type AuthoredText } from "../authored-text";
 export const MARHALA_MODE_KEY = "marhala";
 export const MARHALA_CHALLENGE_NAME = "المرحلة";
 export const MARHALA_START_POSITION = 1;
-export const MARHALA_FINISH_POSITION = 16;
-/** Four rows of four, which is what makes the serpentine a serpentine. */
-export const MARHALA_ROW_LENGTH = 4;
+export const MARHALA_FINISH_POSITION = 21;
+/** Three rows of seven, which is what makes the serpentine a serpentine. */
+export const MARHALA_ROW_LENGTH = 7;
+export const MARHALA_ROW_COUNT = 3;
 
 export type MarhalaPhase =
-  "difficulty-choice" | "question-pending" | "question" | "completed";
+  | "difficulty-choice"
+  | "question-pending"
+  | "question"
+  | "rolling"
+  | "completed";
 
 export type MarhalaDifficulty = "easy" | "medium" | "hard";
 
 export type MarhalaTileKind = "normal" | "boost" | "trap" | "finish";
 
 /**
- * The approved V4 board, as a presentation contract.
+ * The batch-5 board (21 stations, no save points), as a presentation contract.
  *
  * The same table the runtime resolves with, mirrored here so the board can *show*
  * which tiles are rewards and which are hazards before anyone commits to a band.
@@ -39,35 +44,28 @@ export type MarhalaTileKind = "normal" | "boost" | "trap" | "finish";
  * mislabel a tile but can never change where a token actually goes.
  */
 export const MARHALA_BOOSTS: Readonly<Record<number, number>> = {
-  3: 7,
-  11: 15,
+  6: 11,
+  10: 17,
 };
 
 export const MARHALA_TRAPS: Readonly<Record<number, number>> = {
-  10: 6,
-  14: 12,
+  12: 5,
+  13: 3,
+  16: 11,
+  18: 9,
 };
 
-/** Tiles nothing sends a team away from — every boost and trap lands on one. */
-export const MARHALA_SAFE_POSITIONS: readonly number[] = [1, 6, 7, 12, 15, 16];
-
 /**
- * Where a slide drops a team: the checkpoints.
- *
- * Read off the trap table rather than declared a second time, so a board that
- * moves its slides moves its checkpoints with them.
+ * How the room's screen narrates a move. The server's twin
+ * (`marhala-board.ts`) starts the next team's clock after the same beat.
  */
-export const MARHALA_CHECKPOINTS: readonly number[] = [
-  ...new Set(Object.values(MARHALA_TRAPS)),
-].sort((left, right) => left - right);
-
-/** The last checkpoint a team has passed, or the start when it has passed none. */
-export function marhalaLastCheckpoint(position: number): number {
-  return MARHALA_CHECKPOINTS.reduce(
-    (last, checkpoint) => (checkpoint <= position ? checkpoint : last),
-    MARHALA_START_POSITION,
-  );
-}
+export const MARHALA_DICE_MS = 1100;
+export const MARHALA_STEP_MS = 320;
+export const MARHALA_LADDER_MS = 1200;
+export const MARHALA_SLIDE_MS = 1300;
+export const MARHALA_QUESTION_MS = 60_000;
+export const MARHALA_DIFFICULTY_MS = 20_000;
+export const MARHALA_ROLL_MS = 5_000;
 
 /** The three bands a team may elect, with the movement each can buy. */
 export const MARHALA_BANDS: ReadonlyArray<{
@@ -100,14 +98,13 @@ export function marhalaTileDestination(position: number): number {
 
 export interface MarhalaTile {
   position: number;
-  /** 1 at the bottom of the board, 4 at the top. */
+  /** 1 at the bottom of the board, 3 at the top. */
   row: number;
-  /** 1 on the left, 4 on the right, in the board's own fixed direction. */
+  /** 1 on the start side (the right, in Arabic reading order), 7 on the far side. */
   column: number;
   kind: MarhalaTileKind;
   /** The tile this one sends a team to, or the tile itself when it sends none. */
   destination: number;
-  safe: boolean;
 }
 
 /**
@@ -117,9 +114,9 @@ export interface MarhalaTile {
  * a tile cannot sit in one place on screen and another in the movement path.
  *
  * The path snakes — row 1 left to right, row 2 right to left, and so on — which is
- * what keeps 1 → 16 one continuous line. Because each row reverses, the step
- * across a row end (4 → 5, 8 → 9, 12 → 13) is a move straight up rather than a
- * jump across the board.
+ * what keeps 1 → 21 one continuous line. Because each row reverses, the step
+ * across a row end (7 → 8, 14 → 15) is a move straight up rather than a jump
+ * across the board.
  */
 export const MARHALA_BOARD: readonly MarhalaTile[] = Array.from(
   { length: MARHALA_FINISH_POSITION },
@@ -133,14 +130,13 @@ export const MARHALA_BOARD: readonly MarhalaTile[] = Array.from(
       column: rowIndex % 2 === 0 ? offset + 1 : MARHALA_ROW_LENGTH - offset,
       kind: marhalaTileKind(position),
       destination: marhalaTileDestination(position),
-      safe: MARHALA_SAFE_POSITIONS.includes(position),
     };
   },
 );
 
 /** The rows as they are drawn: the finish row first, the start row last. */
 export function marhalaBoardRows(): MarhalaTile[][] {
-  return [4, 3, 2, 1].map((row) =>
+  return [3, 2, 1].map((row) =>
     MARHALA_BOARD.filter((tile) => tile.row === row).sort(
       (left, right) => left.column - right.column,
     ),
@@ -190,7 +186,7 @@ export function marhalaTileAt(position: number): MarhalaTile | undefined {
  * three tiles ahead. Which value comes up is the server's, and is unknown until a
  * correct answer resolves.
  *
- * Anything at or beyond the finish is the finish — the board has no tile 17.
+ * Anything at or beyond the finish is the finish — the board has no tile 22.
  */
 export function marhalaPossibleLandings(
   from: number,
@@ -219,10 +215,19 @@ export interface MarhalaTurn {
   /** The right choice, present only because the turn already resolved. */
   correctOptionId?: string;
   movement?: number;
+  /** Where the move started (recorded since batch 5). */
+  fromPosition?: number;
   baseLanding?: number;
   tile?: MarhalaTileKind;
   finalLanding?: number;
   resolvedAt?: string;
+}
+
+/** The question a resolved turn answered, as its reveal shows it. */
+export interface MarhalaRevealQuestion {
+  prompt?: AuthoredText;
+  options?: MarhalaOption[];
+  media?: MarhalaMedia;
 }
 
 export interface MarhalaResult {
@@ -264,7 +269,7 @@ export type MarhalaFrame =
  * The replay of one committed turn, from a known starting tile.
  *
  * `from` is required rather than derived: a turn that reaches the finish records
- * its base landing clamped to 16, so subtracting the roll would invent a starting
+ * its base landing clamped to 21, so subtracting the roll would invent a starting
  * tile. The caller passes the position it was already displaying, and a caller
  * that has none — a fresh mount, a reconnect mid-turn — gets no frames and shows
  * the authoritative position instead.
@@ -285,7 +290,7 @@ export function marhalaTurnFrames(
     answerFrame,
     { kind: "reveal", movement: turn.movement, from },
   ];
-  // One frame per tile walked, capped at the finish: the board has no tile 17,
+  // One frame per tile walked, capped at the finish: the board has no tile 22,
   // so an overshoot walks to 16 and stops there.
   const walked: number[] = [];
   for (let position = from + 1; position <= base; position += 1) {
@@ -363,6 +368,12 @@ export interface MarhalaView {
   possibleLandings: number[];
   deadlineAt?: string;
   lastTurn?: MarhalaTurn;
+  /** A right answer waiting for «ارموا النرد»: the answer, never the roll. */
+  pendingTurn?: MarhalaTurn;
+  /** When the one-time «3، 2، 1، يلا!» before the first choice ends. */
+  visibleFrom?: string;
+  /** The question the last turn answered, for its reveal. */
+  revealQuestion?: MarhalaRevealQuestion;
   result?: MarhalaResult;
   prompt?: AuthoredText;
   /**
@@ -394,6 +405,7 @@ const PHASES: readonly MarhalaPhase[] = [
   "difficulty-choice",
   "question-pending",
   "question",
+  "rolling",
   "completed",
 ];
 
@@ -457,6 +469,18 @@ export function readMarhalaView(state: Record<string, unknown>): MarhalaView {
     ...(selectedDifficulty ? { selectedDifficulty } : {}),
     possibleLandings: parseJson<number[]>(state.possibleLandingsJson, []),
     ...(text(state.deadlineAt) ? { deadlineAt: text(state.deadlineAt) } : {}),
+    ...(text(state.visibleFrom) ? { visibleFrom: text(state.visibleFrom) } : {}),
+    ...(text(state.revealQuestionJson)
+      ? { revealQuestion: parseRevealQuestion(state.revealQuestionJson) }
+      : {}),
+    ...(text(state.pendingTurnJson)
+      ? {
+          pendingTurn: parseJson<MarhalaTurn>(
+            state.pendingTurnJson,
+            undefined as never,
+          ),
+        }
+      : {}),
     ...(text(state.lastTurnJson)
       ? {
           lastTurn: parseJson<MarhalaTurn>(
@@ -508,6 +532,21 @@ export function readMarhalaView(state: Record<string, unknown>): MarhalaView {
  * reads as no options at all, so the phone falls back to the text field rather
  * than drawing a half-broken grid.
  */
+function parseRevealQuestion(value: unknown): MarhalaRevealQuestion {
+  const raw = parseJson<Record<string, unknown>>(value, {});
+  const options = parseMarhalaOptions(
+    Array.isArray(raw.options) ? JSON.stringify(raw.options) : undefined,
+  );
+  const media = parseMarhalaMedia(
+    raw.media ? JSON.stringify(raw.media) : undefined,
+  );
+  return {
+    ...(raw.prompt ? { prompt: raw.prompt as AuthoredText } : {}),
+    ...(options ? { options } : {}),
+    ...(media ? { media } : {}),
+  };
+}
+
 function parseMarhalaOptions(value: unknown): MarhalaOption[] | undefined {
   const raw = parseJson<unknown>(value, undefined);
   if (!Array.isArray(raw) || raw.length === 0) return undefined;
@@ -652,3 +691,126 @@ export function marhalaBandPreviews(view: MarhalaView): Array<{
     };
   });
 }
+
+/**
+ * Where the room's screen is in narrating a resolved turn, from the time
+ * since it resolved — a pure function of the server's clock, so every screen
+ * that looks at the same turn is on the same beat, and a screen that loads
+ * mid-move picks it up where it is.
+ *
+ * A miss holds its reveal for `RESOLUTION_REVEAL_MS`. A move runs: the dice,
+ * one hop per station, the ladder or slide, a beat to read where the token
+ * stopped. `undefined` once it is over.
+ */
+export type MarhalaBeat =
+  | { kind: "miss"; turn: MarhalaTurn }
+  | { kind: "dice"; turn: MarhalaTurn; from: number; base: number }
+  | {
+      kind: "hop";
+      turn: MarhalaTurn;
+      from: number;
+      base: number;
+      /** 1-based: the station this hop reaches is `from + step`. */
+      step: number;
+    }
+  | {
+      kind: "effect";
+      turn: MarhalaTurn;
+      from: number;
+      base: number;
+      tile: "boost" | "trap";
+      to: number;
+    }
+  | {
+      kind: "settled";
+      turn: MarhalaTurn;
+      from: number;
+      base: number;
+      to: number;
+    };
+
+const MISS_REVEAL_MS = 3_000;
+const SETTLE_MS = 1_600;
+
+export function marhalaMoveFrom(turn: MarhalaTurn): number {
+  if (typeof turn.fromPosition === "number") return turn.fromPosition;
+  const base = turn.baseLanding ?? MARHALA_START_POSITION;
+  return Math.max(MARHALA_START_POSITION, base - (turn.movement ?? 0));
+}
+
+/** How long a resolved turn is narrated, in milliseconds. */
+export function marhalaTurnBeatMs(turn: MarhalaTurn): number {
+  if (!turn.correct || turn.movement === undefined) return MISS_REVEAL_MS;
+  const effect =
+    turn.tile === "boost"
+      ? MARHALA_LADDER_MS
+      : turn.tile === "trap"
+        ? MARHALA_SLIDE_MS
+        : 0;
+  return MARHALA_DICE_MS + turn.movement * MARHALA_STEP_MS + effect + SETTLE_MS;
+}
+
+export function marhalaBeatAt(
+  turn: MarhalaTurn | undefined,
+  elapsedMs: number | undefined,
+): MarhalaBeat | undefined {
+  if (!turn || elapsedMs === undefined || !Number.isFinite(elapsedMs))
+    return undefined;
+  if (elapsedMs < 0 || elapsedMs >= marhalaTurnBeatMs(turn)) return undefined;
+  if (!turn.correct || turn.movement === undefined) {
+    return { kind: "miss", turn };
+  }
+  const from = marhalaMoveFrom(turn);
+  const base = Math.min(
+    turn.baseLanding ?? from + turn.movement,
+    MARHALA_FINISH_POSITION,
+  );
+  const walked = Math.max(0, base - from);
+  const to = Math.min(turn.finalLanding ?? base, MARHALA_FINISH_POSITION);
+  if (elapsedMs < MARHALA_DICE_MS) return { kind: "dice", turn, from, base };
+  const hopping = elapsedMs - MARHALA_DICE_MS;
+  if (hopping < walked * MARHALA_STEP_MS) {
+    return {
+      kind: "hop",
+      turn,
+      from,
+      base,
+      step: Math.floor(hopping / MARHALA_STEP_MS) + 1,
+    };
+  }
+  const tile = turn.tile;
+  const effectMs =
+    tile === "boost" ? MARHALA_LADDER_MS : tile === "trap" ? MARHALA_SLIDE_MS : 0;
+  if (
+    (tile === "boost" || tile === "trap") &&
+    to !== base &&
+    hopping < walked * MARHALA_STEP_MS + effectMs
+  ) {
+    return { kind: "effect", turn, from, base, tile, to };
+  }
+  return { kind: "settled", turn, from, base, to };
+}
+
+/** Where a team's token stands at a beat. */
+export function marhalaBeatPosition(beat: MarhalaBeat): number | undefined {
+  switch (beat.kind) {
+    case "dice":
+      return beat.from;
+    case "hop":
+      return Math.min(beat.from + beat.step, beat.base);
+    case "effect":
+    case "settled":
+      return beat.to;
+    default:
+      return undefined;
+  }
+}
+
+/** «خطوة»، «خطوتين»، «3 خطوات»، «12 خطوة». */
+export function marhalaSteps(count: number): string {
+  if (count === 1) return "خطوة";
+  if (count === 2) return "خطوتين";
+  if (count >= 3 && count <= 10) return `${count} خطوات`;
+  return `${count} خطوة`;
+}
+

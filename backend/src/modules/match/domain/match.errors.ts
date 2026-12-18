@@ -34,3 +34,64 @@ export class MatchForbiddenError extends ForbiddenException {
     });
   }
 }
+
+/** The board position four Scopes cannot fill, and the Scope to swap. */
+export interface ScopeContentShortfall {
+  slotKey: string;
+  challengeTypeSlug: string;
+  challengeName: string;
+  /** The picked Scope with the fewest unseen questions for that challenge. */
+  scopeId: string;
+  scopeName: string;
+  unseen: number;
+  /** Arabic, for the host: «نطاق … ما فيه أسئلة كافية، اختر نطاق ثاني». */
+  message: string;
+}
+
+/**
+ * Four Scopes this account has seen too much of to fill one of the World's
+ * board positions. The body carries the Scope to swap, so the setup screen can say
+ * which one without parsing prose.
+ */
+export class MatchScopeContentShortError extends BadRequestException {
+  constructor(
+    readonly occurrenceIndex: number,
+    readonly shortfall: ScopeContentShortfall,
+  ) {
+    super({
+      code: 'MATCH_SCOPE_CONTENT_SHORT',
+      message: `World occurrence ${occurrenceIndex}: ${shortfall.challengeTypeSlug} is short of unseen questions; swap Scope ${shortfall.scopeId}`,
+      // Under `details`: the HTTP exception filter passes only allow-listed
+      // fields through, and `details` is one of them.
+      details: {
+        occurrenceIndex,
+        scopeId: shortfall.scopeId,
+        scopeName: shortfall.scopeName,
+        challengeTypeSlug: shortfall.challengeTypeSlug,
+        userMessage: shortfall.message,
+      },
+    });
+  }
+}
+
+/**
+ * A draw the catalogue could not fill for anyone: too few ready questions,
+ * whoever is asking. Never the account's own exhaustion, which is
+ * `MatchContentExhaustedError`.
+ */
+export function isCatalogueShortage(error: unknown): boolean {
+  if (!(error instanceof MatchDomainError)) return false;
+  const response = error.getResponse() as { code?: string };
+  return response.code === 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT';
+}
+
+/** A phone that is not the picker tried to choose or start the next challenge. */
+export class MatchPickForbiddenError extends ForbiddenException {
+  constructor() {
+    super({
+      code: 'MATCH_PICK_FORBIDDEN',
+      message:
+        'Only the player choosing for their team can pick or start this challenge',
+    });
+  }
+}

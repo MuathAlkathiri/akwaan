@@ -1,13 +1,23 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import { Bell, BellOff } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
+import { PhoneFrameHeader } from "./stage/phone-frame";
 import { QuestionVerdict } from "../../components/question-verdict";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchStageKey } from "../types";
+import { phoneCanAct } from "../phone-turn";
+import { canStartHere, readPicker } from "../next-pick";
+import {
+  usePrimeTurnSound,
+  useTurnAlertPreference,
+  useTurnCue,
+} from "./turn-alert";
 
 /**
  * The frame a player's phone plays the whole Match inside.
@@ -74,7 +84,11 @@ export type MobilePhase = "ready" | "action" | "waiting" | "complete";
  * know each mechanic's idea of "done", which is exactly the knowledge it must not
  * hold. Mechanics keep their own wording inside the interaction region.
  */
-export function mobilePhaseOf(snapshot?: LiveSessionSnapshot): MobilePhase {
+export function mobilePhaseOf(
+  snapshot?: LiveSessionSnapshot,
+  /** The server's time now; with it, a question still behind its count is not yet a turn. */
+  serverNowMs?: number,
+): MobilePhase {
   const stage = snapshot?.match?.stage.key as MatchStageKey | undefined;
   if (!stage) return "waiting";
   if (stage === "preflight") return "ready";
@@ -83,20 +97,71 @@ export function mobilePhaseOf(snapshot?: LiveSessionSnapshot): MobilePhase {
   if (stage === "challenge") {
     const gameplay = snapshot?.gameplay;
     if (!gameplay) return "waiting";
-    // The server lists what this phone may do right now. An empty list is its
-    // word that the phone has nothing to press — the other team's turn, or a
-    // teammate holding the decision — so the shell does not claim «دوركم».
-    // Which action, and why, stays the mechanic's business.
-    return Array.isArray(gameplay.availableActions) &&
-      gameplay.availableActions.length === 0
-      ? "waiting"
-      : "action";
+    // Whether there is something to press is read in `phone-turn`, from the
+    // fields each mechanic's own controls already go by.
+    // «اقرأ خصمك»'s first question opens behind a count: the phone may answer
+    // only once it is visible, so the turn (and its flash) starts then, not
+    // over the «3».
+    // «القنبلة» and «مين أقرب» open the same way; their `visibleFrom` is on
+    // the runtime's own state.
+    const visibleFrom = Date.parse(
+      String(
+        gameplay.activeRound?.interaction?.prompt?.visibleFrom ??
+          (gameplay.modeState as { visibleFrom?: unknown } | undefined)
+            ?.visibleFrom ??
+          "",
+      ),
+    );
+    if (
+      COUNTED_MODES.has(gameplay.mode?.key ?? "") &&
+      serverNowMs !== undefined &&
+      Number.isFinite(visibleFrom) &&
+      serverNowMs < visibleFrom
+    ) {
+      return "waiting";
+    }
+    return phoneCanAct(gameplay) ? "action" : "waiting";
   }
   if (stage === "challenge_result" || stage === "match_complete") {
     return "complete";
   }
   return "waiting";
 }
+
+/** The challenges whose first question opens behind a count. */
+const COUNTED_MODES: ReadonlySet<string> = new Set([
+  "odd-piece",
+  "read-your-opponent",
+  "combo",
+  "bomb",
+  "closest",
+  "laqatha",
+  "top-5",
+  "first-note",
+  "qassa-athar",
+  "moving-xo",
+  "marhala",
+  "la-tahriqha",
+]);
+
+/**
+ * The challenges played on the phone stage: a white controller under a thin
+ * bar in the team's colour, with «أنت مع …» and the score.
+ */
+export const PHONE_STAGE_MODES: ReadonlySet<string> = new Set([
+  "odd-piece",
+  "read-your-opponent",
+  "combo",
+  "laqatha",
+  "bomb",
+  "closest",
+  "top-5",
+  "first-note",
+  "qassa-athar",
+  "moving-xo",
+  "marhala",
+  "la-tahriqha",
+]);
 
 const PHASE_LABEL: Record<MobilePhase, string> = {
   ready: "جاهزين",
@@ -107,13 +172,25 @@ const PHASE_LABEL: Record<MobilePhase, string> = {
 
 export function MobileGameplayShell({
   participantId,
+  turnAlert = true,
   children,
 }: {
   participantId?: string;
+  /** Off for a phone that is only drawn, such as the challenge explainer's. */
+  turnAlert?: boolean;
   children: React.ReactNode;
 }) {
-  const { snapshot } = useLiveSession();
-  const phase = mobilePhaseOf(snapshot);
+  const { snapshot, snapshotReceivedAtMs } = useLiveSession();
+  const nowMs = useLiveSessionClock();
+  const serverAnchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
+  const phase = mobilePhaseOf(
+    snapshot,
+    Number.isFinite(serverAnchorMs)
+      ? serverAnchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
+      : undefined,
+  );
+  const turns = useTurnCue(turnAlert && snapshot ? phase : undefined);
+  usePrimeTurnSound(turnAlert);
   const contentItemId = snapshot?.gameplay?.currentContentItemId;
   const participant = participantId
     ? snapshot?.participants.find((person) => person.id === participantId)
@@ -129,6 +206,48 @@ export function MobileGameplayShell({
           position.slotKey === snapshot.match!.currentChallenge!.slotKey,
       )
     : undefined;
+  // «اقرأ خصمك» plays on a white controller under a thin bar in the team's
+  // colour: the frame shared by every challenge built on the phone stage.
+  // The frame stays through the challenge's own result, so the phone does not
+  // fall back to the old header the moment the last question resolves.
+  const ryoOnStage =
+    (snapshot?.match?.stage.key === "challenge" &&
+      PHONE_STAGE_MODES.has(snapshot.gameplay?.mode.key ?? "")) ||
+    (snapshot?.match?.stage.key === "challenge_result" &&
+      PHONE_STAGE_MODES.has(snapshot.match.challengeResult?.challengeKey ?? ""));
+  // Picking the next challenge, waiting on whoever picks, and the picker's
+  // «ابدأ التحدي» are drawn on the same frame.
+  const stageKey = snapshot?.match?.stage.key;
+  const picker = readPicker(snapshot?.match);
+  const pickOnStage =
+    picker !== undefined &&
+    picker !== null &&
+    ((stageKey === "board" || stageKey === "challenge_result") ||
+      (stageKey === "preflight" &&
+        (picker.participantId === participantId ||
+          canStartHere(snapshot?.match))));
+  // The room before the match (JoinWait) is drawn on the same frame.
+  const lobbyOnStage =
+    snapshot?.status === "waiting" || snapshot?.status === "ready";
+  // The end of the Match (batch 7) is drawn on the same frame.
+  const endOnStage = stageKey === "match_complete" && Boolean(snapshot?.match?.result);
+  const framed =
+    (ryoOnStage || pickOnStage || lobbyOnStage || endOnStage) &&
+    team !== undefined &&
+    identity !== undefined;
+  const totals = snapshot?.match?.scoring?.matchTotals ?? [];
+  const otherTeam = snapshot?.teams.find((item) => item.id !== team?.id);
+  const score =
+    framed && team && otherTeam && snapshot
+      ? {
+          own:
+            totals.find((entry) => entry.teamId === team.id)?.displayTotal ?? 0,
+          other:
+            totals.find((entry) => entry.teamId === otherTeam.id)
+              ?.displayTotal ?? 0,
+          otherSlot: teamIdentityOf(otherTeam.id, snapshot.teams).slot,
+        }
+      : undefined;
 
   return (
     <MobileSurfaceContext.Provider value={true}>
@@ -138,7 +257,12 @@ export function MobileGameplayShell({
           data-testid="mobile-gameplay-shell"
           data-mobile-phase={phase}
           className={cn(
-            "flex min-h-[100dvh] flex-col bg-background text-foreground",
+            "flex flex-col text-foreground",
+            // A play frame is the whole phone and never scrolls: its screens
+            // give way (the picture first) instead of growing the page.
+            framed
+              ? "h-[100dvh] overflow-hidden bg-white"
+              : "min-h-[100dvh] bg-background",
             // A notch, a home indicator and a browser's disappearing chrome are all
             // the same problem, solved once here rather than in every mechanic.
             "pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]",
@@ -150,16 +274,44 @@ export function MobileGameplayShell({
           {/* Header and team strip stay pinned while a tall mechanic scrolls:
           a player must never have to scroll up to find out which side they
           are on. */}
+          {framed && team && identity ? (
+            <div
+              data-testid="mobile-shell-team"
+              data-team-id={team.id}
+              className="sticky top-[env(safe-area-inset-top)] z-20 shrink-0 bg-white"
+            >
+              <PhoneFrameHeader
+                teamName={team.name}
+                slot={identity.slot}
+                {...(score ? { score } : {})}
+                {...(turnAlert && !endOnStage
+                  ? { end: <TurnAlertSwitch compact /> }
+                  : {})}
+              />
+            </div>
+          ) : (
           <div className="sticky top-[env(safe-area-inset-top)] z-20 shrink-0">
             <header
               data-testid="mobile-shell-header"
-              className="flex shrink-0 items-center justify-between gap-2 border-b-[3px] border-[hsl(var(--brand-navy))] bg-white px-3 py-2.5"
+              // The team's own colour while this phone has something to press,
+              // plain the rest of the time.
+              className={cn(
+                "flex shrink-0 items-center justify-between gap-2 px-3 py-2.5",
+                phase === "action" && identity
+                  ? cn(identity.solid, "border-x-0 border-t-0 shadow-none")
+                  : "border-b-[3px] border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))]",
+              )}
             >
               <div className="min-w-0">
-                <p className="truncate text-small font-bold text-brand-slate">
+                <p
+                  className={cn(
+                    "truncate text-small font-bold",
+                    !(phase === "action" && identity) && "text-brand-slate",
+                  )}
+                >
                   {challengeName?.worldName ?? "أكوان"}
                 </p>
-                <p className="truncate font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+                <p className="truncate font-display text-body font-extrabold">
                   {challengeName?.challengeName ?? "المباراة"}
                 </p>
               </div>
@@ -190,9 +342,24 @@ export function MobileGameplayShell({
                   )}
                 />
                 <span className="min-w-0 truncate">أنت مع {team.name}</span>
+                {turnAlert && <TurnAlertSwitch />}
               </div>
             )}
           </div>
+          )}
+
+          {/* Keyed by the turn, so each one is drawn and fades exactly once. */}
+          {turns > 0 && (
+            <span
+              key={turns}
+              aria-hidden
+              data-testid="mobile-turn-flash"
+              className={cn(
+                "akwaan-turn-flash pointer-events-none fixed inset-0 z-30",
+                identity?.dot ?? "bg-[hsl(var(--brand-gold))]",
+              )}
+            />
+          )}
 
           {/* One fixed position for the Match router. `min-h-0` lets a tall mechanic
           scroll inside this region instead of growing the page, and the region
@@ -201,7 +368,8 @@ export function MobileGameplayShell({
           <div
             data-testid="mobile-shell-main"
             className={cn(
-              "flex min-h-0 flex-1 flex-col px-3 py-3",
+              "flex min-h-0 flex-1 flex-col",
+              framed ? "p-0" : "px-3 py-3",
               // The Match router renders its own `<main>` in here, and it is a block.
               // Stretching it from this side keeps the flex chain intact all the way
               // down to a neutral state — without editing the router, and without a
@@ -220,7 +388,8 @@ export function MobileGameplayShell({
           Quiet on purpose: no prompt, no modal, no interruption. A player who
           wants to say something finds it; a player who does not never notices
           it. It appears only while an authored question is actually on screen. */}
-          {contentItemId && (
+          {/* «اقرأ خصمك» offers it on its own after-question screen. */}
+          {contentItemId && !framed && (
             <div className="shrink-0 px-3 pb-2">
               <QuestionVerdict contentItemId={contentItemId} />
             </div>
@@ -228,6 +397,46 @@ export function MobileGameplayShell({
         </div>
       </MobileParticipantContext.Provider>
     </MobileSurfaceContext.Provider>
+  );
+}
+
+/** «تنبيه دوري»: whether this phone sounds and vibrates when its turn comes. */
+function TurnAlertSwitch({ compact = false }: { compact?: boolean }) {
+  const [enabled, setEnabled] = useTurnAlertPreference();
+  const Icon = enabled ? Bell : BellOff;
+  if (compact) {
+    return (
+      <button
+        type="button"
+        role="switch"
+        aria-checked={enabled}
+        aria-label="تنبيه دوري"
+        data-testid="turn-alert-switch"
+        onClick={() => setEnabled(!enabled)}
+        className={cn(
+          "inline-flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-[hsl(var(--brand-navy))]",
+          enabled ? "bg-white" : "bg-transparent text-brand-slate",
+        )}
+      >
+        <Icon className="size-4" aria-hidden />
+      </button>
+    );
+  }
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={enabled}
+      data-testid="turn-alert-switch"
+      onClick={() => setEnabled(!enabled)}
+      className={cn(
+        "ms-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] px-3 font-sans text-small font-bold",
+        enabled ? "bg-white" : "bg-transparent text-brand-slate",
+      )}
+    >
+      <Icon className="size-4" aria-hidden />
+      تنبيه دوري
+    </button>
   );
 }
 

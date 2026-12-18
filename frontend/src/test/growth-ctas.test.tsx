@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -195,7 +195,7 @@ describe("staging growth CTAs", () => {
     );
   });
 
-  it("offers join-by-code and how-to-play in the Hero and random selection in the Worlds section", async () => {
+  it("offers join-by-code and how-to-play in the Hero, and no random pick in the Worlds section", async () => {
     render(
       <QueryClientProvider client={makeClient()}>
         <WorldsHome />
@@ -216,23 +216,22 @@ describe("staging growth CTAs", () => {
     await userEvent.click(screen.getByTestId("hero-join-code-submit"));
     expect(nav.push).toHaveBeenCalledWith("/join/live-session/YQ6WBTN");
 
-    const randomButton = await screen.findByTestId("worlds-home-random-pick");
-    await userEvent.click(randomButton);
-
-    await waitFor(() => {
-      expect(screen.getByTestId("worlds-home-start")).not.toBeDisabled();
-    });
+    await screen.findByRole("button", { name: "كرة القدم" });
+    expect(screen.queryByTestId("worlds-home-random-pick")).toBeNull();
   });
 
-  it("renders role-aware share, WhatsApp, and PNG card CTAs on match completion without cluttering the TV screen", () => {
+  it("ends the Match on the screen with one way on and no share clutter (batch 7)", () => {
     const client = makeClient();
-    const wrap = (actor: "participant" | "controller" | "shared-screen") =>
+    const wrap = (
+      actor: "participant" | "controller" | "shared-screen",
+      snapshot = completedMatchSnapshot(),
+    ) =>
       render(
         <QueryClientProvider client={client}>
           <LiveSessionContext.Provider
             value={
               {
-                snapshot: completedMatchSnapshot(),
+                snapshot,
                 connection: "connected",
                 command: vi.fn(),
               } as unknown as React.ContextType<typeof LiveSessionContext>
@@ -243,33 +242,62 @@ describe("staging growth CTAs", () => {
         </QueryClientProvider>,
       );
 
-    const participantView = wrap("participant");
-    expect(screen.getByTestId("match-complete-share")).toBeInTheDocument();
-    expect(screen.getByTestId("match-complete-whatsapp")).toHaveAttribute(
-      "href",
-      expect.stringContaining("https://wa.me/?text="),
-    );
-    expect(screen.getByTestId("match-complete-save-card")).toBeInTheDocument();
-    expect(screen.getByTestId("match-complete-host-own")).toHaveAttribute(
-      "href",
-      "/#worlds",
-    );
-    participantView.unmount();
-
+    // No titles (an old Match): the result carries «مباراة جديدة» itself.
     const controllerView = wrap("controller");
+    expect(screen.getByTestId("match-end-title")).toHaveTextContent(
+      "المباراة للأزرق!",
+    );
+    expect(document.body.textContent).not.toContain("أبطال الأكوان");
     expect(screen.getByTestId("match-complete-new-match")).toHaveAttribute(
       "href",
       "/#worlds",
     );
-    expect(screen.getByTestId("match-complete-whatsapp")).toBeInTheDocument();
-    expect(screen.getByTestId("match-complete-save-card")).toBeInTheDocument();
+    expect(screen.queryByTestId("match-complete-whatsapp")).toBeNull();
+    expect(screen.queryByTestId("match-complete-save-card")).toBeNull();
     controllerView.unmount();
 
-    wrap("shared-screen");
-    expect(screen.queryByTestId("match-complete-actions")).toBeNull();
+    // The shared screen shows the result and nothing to press.
+    const sharedView = wrap("shared-screen");
+    expect(screen.queryByTestId("match-complete-new-match")).toBeNull();
+    expect(screen.queryAllByRole("button")).toHaveLength(0);
+    sharedView.unmount();
+
+    // With titles, the room moves on to them, the MVP last.
+    const titled = completedMatchSnapshot();
+    (titled.match as unknown as { titles: unknown }).titles = {
+      awarded: [
+        {
+          key: "bomb-fridge",
+          modeKey: "bomb",
+          titleAr: "الثلاجة",
+          holder: { kind: "team", teamId: "team-b", name: "الأحمر" },
+          statAr: "9 أجوبة والقنبلة عندهم",
+          value: 9,
+        },
+      ],
+      mvp: {
+        holder: {
+          kind: "player",
+          participantId: "p-1",
+          name: "سارة",
+          avatarKey: "star",
+          teamId: "team-a",
+        },
+        correct: 14,
+        statAr: "14 جواب صح في المباراة",
+      },
+    };
+    wrap("controller", titled);
+    expect(screen.getByTestId("match-end-titles")).toBeInTheDocument();
+    expect(screen.getByTestId("match-title-bomb-fridge")).toHaveTextContent(
+      "الثلاجة",
+    );
+    expect(screen.getByTestId("match-title-mvp")).toHaveTextContent("سارة");
+    expect(screen.getByTestId("match-complete-new-match")).toBeInTheDocument();
+    expect(screen.getByTestId("match-complete-home")).toHaveAttribute("href", "/");
   });
 
-  it("renders the 16:9 how-to-play explainer stage and links TikTok in the footer", async () => {
+  it("renders the 16:9 how-to-play explainer stage and links every social channel in the footer", async () => {
     render(
       <>
         <HowToPlayHero />
@@ -288,12 +316,14 @@ describe("staging growth CTAs", () => {
     expect(video).toBeInTheDocument();
     expect(video).toHaveAttribute("src", "/video/how-to-play.mp4");
 
-    const tiktokLink = screen.getByRole("link", {
-      name: /تابع أكوان على تيك توك @akwaansa/,
-    });
-    expect(tiktokLink).toHaveAttribute(
-      "href",
-      "https://www.tiktok.com/@akwaansa",
-    );
+    for (const [name, href] of [
+      ["تابع أكوان على تيك توك @playakwaan", "https://www.tiktok.com/@playakwaan"],
+      ["تابع أكوان على إنستقرام @playakwaan", "https://www.instagram.com/playakwaan/"],
+      ["تابع أكوان على سناب شات playakwaan", "https://www.snapchat.com/add/playakwaan"],
+    ]) {
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      expect(link.querySelector("svg")).not.toBeNull();
+    }
   });
 });

@@ -121,6 +121,64 @@ describe('MongooseMatchRepository My Games list query', () => {
     expect(projection).not.toHaveProperty('challengeResults');
   });
 
+  it('reads only the MVP inputs of completed results, never whole details', async () => {
+    const completedRows = [
+      {
+        ...row({
+          matchId: 'completed-with-stats',
+          liveSessionId: 'session-a',
+          status: MatchStatus.COMPLETED,
+          completedAt: '2026-08-26T09:00:00.000Z',
+        }),
+        challengeResults: [
+          {
+            challengeKey: 'bomb',
+            completedAt: '2026-08-26T08:00:00.000Z',
+            details: { playerStats: { p1: { correct: 3 } } },
+          },
+          { details: {} },
+        ],
+      },
+    ];
+    const chain = (rows: unknown[]) => {
+      const exec = jest.fn().mockResolvedValue(rows);
+      const lean = jest.fn(() => ({ exec }));
+      const limit = jest.fn(() => ({ lean }));
+      const skip = jest.fn(() => ({ limit }));
+      return { sort: jest.fn(() => ({ lean, skip })) };
+    };
+    const find = jest
+      .fn()
+      .mockReturnValueOnce(chain([]))
+      .mockReturnValueOnce(chain(completedRows));
+    const repository = new MongooseMatchRepository(
+      { find, countDocuments: jest.fn().mockResolvedValue(1) } as never,
+      new ScoringService(new ScoringRuleRegistry()),
+    );
+
+    const result = await repository.findListPageBySessionIds({
+      sessionIds: OWNER_SESSION_IDS,
+      page: 1,
+      limit: 10,
+    });
+
+    const completedProjection = find.mock.calls[1][1] as Record<string, number>;
+    expect(completedProjection).toMatchObject({
+      'challengeResults.challengeKey': 1,
+      'challengeResults.completedAt': 1,
+      'challengeResults.details.playerStats': 1,
+    });
+    expect(completedProjection).not.toHaveProperty('challengeResults');
+    expect(completedProjection).not.toHaveProperty('challengeResults.details');
+    expect(result.completed[0].challengeResults).toEqual([
+      {
+        challengeKey: 'bomb',
+        completedAt: new Date('2026-08-26T08:00:00.000Z'),
+        details: { playerStats: { p1: { correct: 3 } } },
+      },
+    ]);
+  });
+
   it('does not query Match storage when the owner has no session ids', async () => {
     const find = jest.fn();
     const countDocuments = jest.fn();

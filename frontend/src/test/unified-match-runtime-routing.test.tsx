@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -49,9 +49,22 @@ vi.mock("@/features/match-setup", () => ({
 }));
 
 /** Each mechanic screen, stubbed to a marker, so only the routing is under test. */
-vi.mock("@/features/live-game-session/components/ryo-gameplay-panel", () => ({
-  RyoGameplayPanel: () => <div data-testid="renderer-ryo" />,
-}));
+vi.mock("@/features/live-game-session/components/ryo-gameplay-panel", async () => {
+  const { useContext } = await import("react");
+  const { ChallengeAbortSlotContext } = await import(
+    "@/features/live-game-session/components/ryo-tv-screen"
+  );
+  // RYO draws the host's way back in its own top row, lent by the stage.
+  function RyoGameplayPanel() {
+    const abort = useContext(ChallengeAbortSlotContext);
+    return (
+      <div data-testid="renderer-ryo">
+        <div data-testid="renderer-ryo-top-row">{abort}</div>
+      </div>
+    );
+  }
+  return { RyoGameplayPanel };
+});
 vi.mock("@/features/live-game-session/components/top5-panel", () => ({
   Top5Panel: () => <div data-testid="renderer-top5" />,
 }));
@@ -382,8 +395,9 @@ describe("a running challenge is routed by its runtime mode key", () => {
   });
 
   it("names the running position from the board, not from the runtime", () => {
+    // A mechanic that does not frame itself: the stage's strip names it.
     renderRouter(match({ stage: "challenge", currentChallenge: running }), {
-      runtimeModeKey: "read-your-opponent",
+      runtimeModeKey: "some-future-mechanic",
     });
 
     const header = screen.getByTestId("unified-challenge");
@@ -398,6 +412,15 @@ describe("a running challenge is routed by its runtime mode key", () => {
     renderRouter(match({ stage: "challenge", currentChallenge: running }), {
       runtimeModeKey: "read-your-opponent",
     });
+
+    // «اقرأ خصمك» holds the button in its own top row, not under its stage.
+    const topRow = screen.getByTestId("renderer-ryo-top-row");
+    expect(
+      within(topRow).getByRole("button", { name: "العودة إلى اللوحة" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("button", { name: "العودة إلى اللوحة" }),
+    ).toHaveLength(1);
 
     await user.click(screen.getByRole("button", { name: "العودة إلى اللوحة" }));
 
@@ -516,9 +539,8 @@ describe("the final position ends the Match", () => {
 
     const complete = screen.getByTestId("unified-match-complete");
     expect(screen.queryByTestId("unified-board")).toBeNull();
-    expect(complete.textContent).toContain("12/12");
     // The winner is read from the result, never recomputed here.
-    expect(complete.textContent).toContain("الفائز: أسود الشمال");
+    expect(complete.textContent).toContain("المباراة لأسود الشمال!");
     expect(complete.textContent).toContain("9");
     expect(complete.textContent).toContain("4");
     expect(screen.getAllByTestId(/^complete-position-/)).toHaveLength(12);

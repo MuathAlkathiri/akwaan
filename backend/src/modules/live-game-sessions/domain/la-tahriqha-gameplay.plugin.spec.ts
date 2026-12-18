@@ -2,8 +2,11 @@ import {
   LA_TAHRIQHA_GAMEPLAY_PLUGIN,
   LA_TAHRIQHA_MODE_KEY,
   LaTahriqhaDishResult,
+  LaTahriqhaPantryEntry,
   LaTahriqhaRuntimeDish,
+  LA_TAHRIQHA_REVEAL_HOLD_SECONDS,
   laTahriqhaDishAction,
+  laTahriqhaNavigator,
 } from './la-tahriqha-gameplay.plugin';
 import {
   GameplayCommandPayload,
@@ -16,9 +19,18 @@ import {
   createTeamActionAssignmentState,
   EligibleParticipant,
   parseTeamActionAssignments,
+  reassignUnavailableActions,
   serializeTeamActionAssignments,
 } from './team-action-assignment';
-import { LA_TAHRIQHA_DEFAULT_DISH_SECONDS } from '../../world-content/domain/world-content.constants';
+import {
+  LA_TAHRIQHA_DEFAULT_DISH_SECONDS,
+  LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
+  LA_TAHRIQHA_STAPLE_KEYS,
+  LA_TAHRIQHA_STAPLE_MESSAGE_AR,
+  LA_TAHRIQHA_TYPED_DISH_SECONDS,
+} from '../../world-content/domain/world-content.constants';
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { CHALLENGE_COUNT_LEAD_MS, CHALLENGE_COUNT_MS } from './challenge-count';
 
 const TEAM_A = 'team-a';
 const TEAM_B = 'team-b';
@@ -83,10 +95,19 @@ function launchState(participants: EligibleParticipant[]): GameplayModeState {
 
 const START = new Date('2026-09-17T18:00:00.000Z');
 
+/**
+ * Opens the prepared dish so that it is on screen at `now`. The challenge's
+ * first dish opens behind the one-time count, so it is activated that much
+ * earlier: its window still starts at `now`.
+ */
 function activate(state: GameplayModeState, now = START): GameplayModeState {
+  const counted =
+    state.phase === 'preparing' && Number(state.currentDishIndex) === 0;
   const result = LA_TAHRIQHA_GAMEPLAY_PLUGIN.activatePresentation!(
     state,
-    now,
+    counted
+      ? new Date(now.getTime() - CHALLENGE_COUNT_LEAD_MS - CHALLENGE_COUNT_MS)
+      : now,
     {} as GameplayPluginContext,
   );
   return (
@@ -389,7 +410,7 @@ describe('لا تحرقها captain authority', () => {
         'team-a-p1',
         { ingredientId: 'd1-x1' },
       ),
-    ).toThrow('Five ingredients');
+    ).toThrow('Five picks is the most a team may lock');
   });
 
   it('lets the captain take a card back before committing', () => {
@@ -889,5 +910,659 @@ describe('لا تحرقها content spend', () => {
     state = send(state, 'advance-la-tahriqha', participants, undefined);
     expect(spent(state)).toEqual(['item-1']);
     expect(spent(activate(state))).toEqual(['item-1', 'item-2']);
+  });
+});
+
+/**
+ * Typed mode: the phone sees only the dish name, the captain picks from the
+ * Food-wide pantry by key, and any pantry key outside the dish's five burns it.
+ */
+describe('لا تحرقها typed ingredients', () => {
+  const key = (label: string) => normalizeAnswer(label);
+  const PANTRY_LABELS = [
+    'رز',
+    'دجاج',
+    'طماطم',
+    'هيل',
+    'قرفة',
+    'لومي',
+    'باذنجان',
+    'طحينة',
+    'ليمون',
+    'لبن',
+    'بقدونس',
+    'برغل',
+    'نعناع',
+    'كمون',
+    'جزر',
+    'ملح',
+    'زيت',
+    'بصل',
+  ];
+  const PANTRY: LaTahriqhaPantryEntry[] = PANTRY_LABELS.map((label) => ({
+    key: key(label),
+    label,
+    forms: [label],
+  }));
+  const labelOf = (k: string) => PANTRY.find((entry) => entry.key === k)!.label;
+  const FIVES = [
+    ['رز', 'طماطم', 'هيل', 'قرفة', 'لومي'],
+    ['باذنجان', 'طحينة', 'ليمون', 'لبن', 'بقدونس'],
+    ['بقدونس', 'برغل', 'طماطم', 'ليمون', 'نعناع'],
+  ].map((labels) => labels.map(key));
+  const typedDish = (index: number): LaTahriqhaRuntimeDish => ({
+    id: `typed-${index + 1}`,
+    dishName: ['كبسة دجاج', 'متبل', 'تبولة'][index],
+    media: null,
+    inputMode: 'typed',
+    ...(index === 0 ? { nameKeys: [key('دجاج')] } : {}),
+    ingredients: FIVES[index].map((k) => ({
+      localId: k,
+      label: labelOf(k),
+      correct: true,
+    })),
+    timerSeconds: LA_TAHRIQHA_TYPED_DISH_SECONDS,
+  });
+
+  function typedLaunch(participants: EligibleParticipant[]): GameplayModeState {
+    return LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+      ...launchState(participants),
+      dishesJson: JSON.stringify([0, 1, 2].map(typedDish)),
+      pantryJson: JSON.stringify(PANTRY),
+    });
+  }
+
+  function pickKeys(
+    state: GameplayModeState,
+    participants: EligibleParticipant[],
+    teamId: string,
+    labels: string[],
+    now: Date = START,
+  ): GameplayModeState {
+    let working = state;
+    for (const ingredientKey of labels) {
+      working = send(
+        working,
+        'select-la-tahriqha-ingredient',
+        participants,
+        captainOf(working, teamId),
+        { ingredientKey },
+        now,
+      );
+    }
+    return working;
+  }
+
+  function refusal(run: () => unknown): { code: string; message: string } {
+    try {
+      run();
+    } catch (error) {
+      const failure = error as { code: string; message: string };
+      return { code: failure.code, message: failure.message };
+    }
+    throw new Error('expected a refusal');
+  }
+
+  const selectionsOf = (state: GameplayModeState) =>
+    JSON.parse(String(state.selectionsJson)) as Record<string, string[]>;
+
+  const project = (state: GameplayModeState, actor?: unknown) =>
+    actor
+      ? LA_TAHRIQHA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+          state,
+          actor as never,
+        )
+      : LA_TAHRIQHA_GAMEPLAY_PLUGIN.projectRuntimeState(state);
+
+  const advance = (
+    state: GameplayModeState,
+    participants: EligibleParticipant[],
+  ) => activate(send(state, 'advance-la-tahriqha', participants, undefined));
+
+  it('refuses a typed runtime whose dish names a key outside the pantry', () => {
+    const dishes = [0, 1, 2].map(typedDish);
+    dishes[1].ingredients[0] = {
+      localId: 'زعفران',
+      label: 'زعفران',
+      correct: true,
+    };
+    expect(() =>
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+        ...typedLaunch(players(1)),
+        dishesJson: JSON.stringify(dishes),
+      }),
+    ).toThrow('five pantry ingredients');
+  });
+
+  it('refuses a launch that mixes typed and card dishes', () => {
+    expect(() =>
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+        ...typedLaunch(players(1)),
+        dishesJson: JSON.stringify([typedDish(0), dish(2), dish(3)]),
+      }),
+    ).toThrow('five pantry ingredients');
+  });
+
+  it('projection before resolution has no ingredients and identical pantry choices for every dish', () => {
+    const participants = players(1);
+    let state = activate(typedLaunch(participants));
+    const choicesSeen: string[] = [];
+    for (let dishIndex = 0; dishIndex < 3; dishIndex += 1) {
+      for (const actor of [
+        undefined,
+        { controller: false, participantId: 'team-a-p1', teamId: TEAM_A },
+      ]) {
+        const projection = project(state, actor);
+        expect(projection.inputMode).toBe('typed');
+        const current = JSON.parse(
+          String(projection.currentDishJson),
+        ) as Record<string, unknown>;
+        expect(Object.keys(current).sort()).toEqual(['dishName', 'id']);
+        choicesSeen.push(String(projection.pantryChoicesJson));
+        expect(JSON.parse(String(projection.stapleKeysJson))).toEqual([
+          ...LA_TAHRIQHA_STAPLE_KEYS,
+        ]);
+        // Nothing outside the shared pantry list names this dish's five.
+        const beyondPantry = JSON.stringify(
+          Object.fromEntries(
+            Object.entries(projection).filter(
+              ([field]) =>
+                field !== 'pantryChoicesJson' && field !== 'resultsJson',
+            ),
+          ),
+        );
+        expect(beyondPantry).not.toContain('correct');
+        for (const k of FIVES[dishIndex]) {
+          expect(beyondPantry).not.toContain(k);
+        }
+      }
+      state = pickKeys(
+        state,
+        participants,
+        TEAM_A,
+        FIVES[dishIndex].slice(0, 3),
+      );
+      state = pickKeys(
+        state,
+        participants,
+        TEAM_B,
+        FIVES[dishIndex].slice(0, 3),
+      );
+      state = lock(state, participants, TEAM_A);
+      state = lock(state, participants, TEAM_B);
+      if (dishIndex < 2) state = advance(state, participants);
+    }
+    expect(new Set(choicesSeen).size).toBe(1);
+    expect(JSON.parse(choicesSeen[0])).toEqual(PANTRY);
+  });
+
+  it('releases nameKeys and the five only once the dish resolves', () => {
+    const participants = players(1);
+    let state = activate(typedLaunch(participants));
+    state = pickKeys(state, participants, TEAM_A, FIVES[0].slice(0, 3));
+    state = pickKeys(state, participants, TEAM_B, FIVES[0].slice(0, 3));
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    const projection = project(state);
+    const current = JSON.parse(String(projection.currentDishJson)) as {
+      nameKeys?: string[];
+      ingredients?: Array<{ key: string; label: string }>;
+    };
+    expect(current.nameKeys).toEqual([key('دجاج')]);
+    const fiveWithLabels = FIVES[0].map((k) => ({ key: k, label: labelOf(k) }));
+    // The five with their labels, released only now; never a `correct` flag.
+    expect(current.ingredients).toEqual(fiveWithLabels);
+    expect(String(projection.currentDishJson)).not.toContain('correct');
+    const reveal = JSON.parse(
+      String(projection.revealJson),
+    ) as LaTahriqhaDishResult;
+    expect([...reveal.correctIngredientIds].sort()).toEqual(
+      [...FIVES[0]].sort(),
+    );
+    const expectedLabels = Object.fromEntries(
+      FIVES[0].map((k) => [k, labelOf(k)]),
+    );
+    expect(reveal.correctLabels).toEqual(expectedLabels);
+    // The stored result carries the same labels, so history is self-describing.
+    expect(latest(state).correctLabels).toEqual(expectedLabels);
+  });
+
+  it('a dish with eight correct keys: any five correct score full; reveal lists all eight', () => {
+    const participants = players(1);
+    const EIGHT = [
+      'رز',
+      'طماطم',
+      'هيل',
+      'قرفة',
+      'لومي',
+      'جزر',
+      'كمون',
+      'نعناع',
+    ].map(key);
+    const big: LaTahriqhaRuntimeDish = {
+      ...typedDish(0),
+      ingredients: EIGHT.map((k) => ({
+        localId: k,
+        label: labelOf(k),
+        correct: true,
+      })),
+    };
+    let state = activate(
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+        ...launchState(participants),
+        dishesJson: JSON.stringify([big, typedDish(1), typedDish(2)]),
+        pantryJson: JSON.stringify(PANTRY),
+      }),
+    );
+    // Nothing about the eight leaks before resolution.
+    const before = String(project(state).currentDishJson);
+    for (const k of EIGHT) expect(before).not.toContain(k);
+    const pickA = EIGHT.slice(0, 5);
+    const pickB = EIGHT.slice(3, 8);
+    state = pickKeys(state, participants, TEAM_A, pickA);
+    state = pickKeys(state, participants, TEAM_B, pickB);
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    const result = latest(state);
+    for (const team of result.teams) {
+      expect(team.points).toBe(7);
+      expect(team.perfect).toBe(true);
+      expect(team.burned).toBe(false);
+    }
+    expect(result.teams.find((t) => t.teamId === TEAM_A)!.selected).toEqual(
+      pickA,
+    );
+    expect(result.teams.find((t) => t.teamId === TEAM_B)!.selected).toEqual(
+      pickB,
+    );
+    expect([...result.correctIngredientIds].sort()).toEqual([...EIGHT].sort());
+    expect(result.correctLabels).toEqual(
+      Object.fromEntries(EIGHT.map((k) => [k, labelOf(k)])),
+    );
+    const current = JSON.parse(String(project(state).currentDishJson)) as {
+      ingredients?: Array<{ key: string; label: string }>;
+    };
+    expect(current.ingredients).toEqual(
+      EIGHT.map((k) => ({ key: k, label: labelOf(k) })),
+    );
+  });
+
+  it('refuses a typed runtime dish with only four ingredients', () => {
+    const participants = players(1);
+    const four: LaTahriqhaRuntimeDish = {
+      ...typedDish(0),
+      ingredients: typedDish(0).ingredients.slice(0, 4),
+    };
+    expect(() =>
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+        ...launchState(participants),
+        dishesJson: JSON.stringify([four, typedDish(1), typedDish(2)]),
+        pantryJson: JSON.stringify(PANTRY),
+      }),
+    ).toThrow();
+  });
+
+  it('select by pantry key adds it; duplicate refused; sixth refused', () => {
+    const participants = players(1);
+    let state = activate(typedLaunch(participants));
+    // Any spelling of a pantry key lands as its canonical key.
+    state = pickKeys(state, participants, TEAM_A, ['الطماطم']);
+    expect(selectionsOf(state)[TEAM_A]).toEqual([key('طماطم')]);
+    expect(
+      refusal(() => pickKeys(state, participants, TEAM_A, ['طماطم'])).code,
+    ).toBe('LA_TAHRIQHA_INGREDIENT_ALREADY_CHOSEN');
+    state = pickKeys(state, participants, TEAM_A, ['رز', 'هيل', 'قرفة', 'جزر']);
+    expect(selectionsOf(state)[TEAM_A]).toHaveLength(5);
+    expect(
+      refusal(() => pickKeys(state, participants, TEAM_A, ['لومي'])).code,
+    ).toBe('LA_TAHRIQHA_MAX_SELECTION_REACHED');
+    // And a pick can be taken back by key.
+    state = send(
+      state,
+      'deselect-la-tahriqha-ingredient',
+      participants,
+      'team-a-p1',
+      { ingredientKey: 'جزر' },
+    );
+    expect(selectionsOf(state)[TEAM_A]).not.toContain(key('جزر'));
+  });
+
+  it('staple pick refused with LA_TAHRIQHA_INGREDIENT_STAPLE and state unchanged', () => {
+    const participants = players(1);
+    const state = pickKeys(
+      activate(typedLaunch(participants)),
+      participants,
+      TEAM_A,
+      ['رز'],
+    );
+    const before = JSON.stringify(state);
+    for (const staple of ['ملح', 'الزيت', 'بصل']) {
+      expect(
+        refusal(() => pickKeys(state, participants, TEAM_A, [staple])),
+      ).toEqual({
+        code: 'LA_TAHRIQHA_INGREDIENT_STAPLE',
+        message: LA_TAHRIQHA_STAPLE_MESSAGE_AR,
+      });
+    }
+    expect(JSON.stringify(state)).toBe(before);
+    expect(selectionsOf(state)[TEAM_A]).toEqual([key('رز')]);
+  });
+
+  it('name key pick refused with LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME', () => {
+    const participants = players(1);
+    let state = activate(typedLaunch(participants));
+    expect(
+      refusal(() => pickKeys(state, participants, TEAM_A, ['الدجاج'])),
+    ).toEqual({
+      code: 'LA_TAHRIQHA_INGREDIENT_IN_DISH_NAME',
+      message: LA_TAHRIQHA_NAME_KEY_MESSAGE_AR,
+    });
+    expect(selectionsOf(state)[TEAM_A]).toEqual([]);
+    // Only the dish that names it refuses it: on متبل, دجاج is an ordinary pick.
+    state = pickKeys(state, participants, TEAM_A, FIVES[0].slice(0, 3));
+    state = pickKeys(state, participants, TEAM_B, FIVES[0].slice(0, 3));
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    state = advance(state, participants);
+    state = pickKeys(state, participants, TEAM_A, ['دجاج']);
+    expect(selectionsOf(state)[TEAM_A]).toEqual([key('دجاج')]);
+  });
+
+  it('key outside pantry refused, and a card localId is refused in typed mode', () => {
+    const participants = players(1);
+    const state = activate(typedLaunch(participants));
+    expect(
+      refusal(() => pickKeys(state, participants, TEAM_A, ['زعفران'])).code,
+    ).toBe('LA_TAHRIQHA_INGREDIENT_NOT_IN_PANTRY');
+    expect(
+      refusal(() =>
+        send(
+          state,
+          'select-la-tahriqha-ingredient',
+          participants,
+          'team-a-p1',
+          {
+            ingredientId: key('رز'),
+          },
+        ),
+      ).code,
+    ).toBe('INVALID_LA_TAHRIQHA_SUBMISSION');
+    expect(selectionsOf(state)[TEAM_A]).toEqual([]);
+  });
+
+  it('refuses a pantry key sent to a card dish', () => {
+    const participants = players(1);
+    const state = activate(launchState(participants));
+    expect(
+      refusal(() =>
+        send(
+          state,
+          'select-la-tahriqha-ingredient',
+          participants,
+          'team-a-p1',
+          {
+            ingredientKey: 'd1-c1',
+          },
+        ),
+      ).code,
+    ).toBe('INVALID_LA_TAHRIQHA_SUBMISSION');
+  });
+
+  it('pantry key outside the five burns at resolution (points 0, burned true)', () => {
+    const participants = players(1);
+    let state = activate(typedLaunch(participants));
+    state = pickKeys(state, participants, TEAM_A, [
+      ...FIVES[0].slice(0, 3),
+      'جزر',
+    ]);
+    state = pickKeys(state, participants, TEAM_B, FIVES[0].slice(0, 3));
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    const burned = teamResult(state, TEAM_A);
+    expect(burned.burned).toBe(true);
+    expect(burned.points).toBe(0);
+    expect(burned.wrongIds).toEqual([key('جزر')]);
+    // The reveal can name a pick that is not among the five.
+    expect(burned.selectedLabels).toEqual({
+      [key('رز')]: 'رز',
+      [key('طماطم')]: 'طماطم',
+      [key('هيل')]: 'هيل',
+      [key('جزر')]: 'جزر',
+    });
+  });
+
+  it('3/4/5 correct score 3/4/7', () => {
+    const participants = players(1);
+    let state = activate(typedLaunch(participants));
+    state = pickKeys(state, participants, TEAM_A, FIVES[0].slice(0, 3));
+    state = pickKeys(state, participants, TEAM_B, FIVES[0].slice(0, 4));
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    expect(teamResult(state, TEAM_A).points).toBe(3);
+    expect(teamResult(state, TEAM_B).points).toBe(4);
+    state = advance(state, participants);
+    state = pickKeys(state, participants, TEAM_A, FIVES[1]);
+    state = pickKeys(state, participants, TEAM_B, FIVES[1].slice(0, 3));
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    expect(teamResult(state, TEAM_A).perfect).toBe(true);
+    expect(teamResult(state, TEAM_A).points).toBe(7);
+    expect(latest(state).totalsAfter).toEqual({ [TEAM_A]: 10, [TEAM_B]: 7 });
+  });
+
+  it('deadline auto-locks 3–5 typed picks; fewer than 3 scores 0', () => {
+    const participants = players(1);
+    let state = activate(typedLaunch(participants));
+    expect(state.deadlineAt).toBe(
+      new Date(
+        START.getTime() + LA_TAHRIQHA_TYPED_DISH_SECONDS * 1000,
+      ).toISOString(),
+    );
+    state = pickKeys(state, participants, TEAM_A, FIVES[0].slice(0, 4));
+    state = pickKeys(state, participants, TEAM_B, FIVES[0].slice(0, 2));
+    state = send(
+      state,
+      'expire-la-tahriqha-dish',
+      participants,
+      undefined,
+      {},
+      new Date(START.getTime() + LA_TAHRIQHA_TYPED_DISH_SECONDS * 1000 + 1),
+    );
+    expect(latest(state).resolutionReason).toBe('deadline');
+    const auto = teamResult(state, TEAM_A);
+    expect(auto.lockReason).toBe('deadline');
+    expect(auto.points).toBe(4);
+    expect(auto.selected).toEqual(FIVES[0].slice(0, 4));
+    const short = teamResult(state, TEAM_B);
+    expect(short.lockReason).toBe('none');
+    expect(short.understaffed).toBe(true);
+    expect(short.points).toBe(0);
+  });
+
+  it('captain reassignment keeps typed picks', () => {
+    const participants = players(2);
+    let state = activate(typedLaunch(participants));
+    state = pickKeys(state, participants, TEAM_A, FIVES[0].slice(0, 2));
+    expect(captainOf(state, TEAM_A)).toBe('team-a-p1');
+    const away = participants.map((participant) =>
+      participant.participantId === 'team-a-p1'
+        ? { ...participant, connected: false }
+        : participant,
+    );
+    const moved = reassignUnavailableActions(
+      parseTeamActionAssignments(state.teamActionJson),
+      away,
+      START,
+    );
+    state = LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+      ...state,
+      teamActionJson: serializeTeamActionAssignments(moved.state),
+    });
+    expect(captainOf(state, TEAM_A)).toBe('team-a-p2');
+    expect(selectionsOf(state)[TEAM_A]).toEqual(FIVES[0].slice(0, 2));
+    // The stand-in carries on from the same set, and a re-activation (reconnect,
+    // refresh) does not touch it.
+    state = pickKeys(state, away, TEAM_A, [FIVES[0][2]]);
+    state = activate(state, new Date(START.getTime() + 3_000));
+    expect(selectionsOf(state)[TEAM_A]).toEqual(FIVES[0].slice(0, 3));
+    const teammate = project(state, {
+      controller: false,
+      participantId: 'team-a-p1',
+      teamId: TEAM_A,
+    });
+    expect(JSON.parse(String(teammate.ownSelectedJson))).toEqual(
+      FIVES[0].slice(0, 3),
+    );
+  });
+});
+
+describe('لا تحرقها redesign (batch 6)', () => {
+  const participants = players(2);
+  const project = (state: GameplayModeState) =>
+    LA_TAHRIQHA_GAMEPLAY_PLUGIN.projectRuntimeState!(state);
+
+  it('opens the first dish behind the one-time count and refuses picks during it', () => {
+    const activatedAt = START;
+    const raw = LA_TAHRIQHA_GAMEPLAY_PLUGIN.activatePresentation!(
+      launchState(participants),
+      activatedAt,
+      {} as GameplayPluginContext,
+    );
+    const state = (
+      'runtimeState' in raw ? raw.runtimeState : raw
+    ) as GameplayModeState;
+    const visibleFrom =
+      activatedAt.getTime() + CHALLENGE_COUNT_LEAD_MS + CHALLENGE_COUNT_MS;
+    expect(state.visibleFrom).toBe(new Date(visibleFrom).toISOString());
+    expect(Date.parse(String(state.deadlineAt))).toBe(
+      visibleFrom + LA_TAHRIQHA_DEFAULT_DISH_SECONDS * 1000,
+    );
+    expect(project(state).visibleFrom).toBe(state.visibleFrom);
+    expect(() =>
+      send(
+        state,
+        'select-la-tahriqha-ingredient',
+        participants,
+        captainOf(state, TEAM_A),
+        { ingredientId: 'd1-c1' },
+        new Date(visibleFrom - 1),
+      ),
+    ).toThrow('has not started yet');
+    expect(() =>
+      send(
+        state,
+        'select-la-tahriqha-ingredient',
+        participants,
+        captainOf(state, TEAM_A),
+        { ingredientId: 'd1-c1' },
+        new Date(visibleFrom),
+      ),
+    ).not.toThrow();
+  });
+
+  it('does not count again for a later dish or a recurring activation', () => {
+    const raw = LA_TAHRIQHA_GAMEPLAY_PLUGIN.activatePresentation!(
+      launchState(participants),
+      START,
+      { presentationKind: 'recurring' } as GameplayPluginContext,
+    );
+    const state = (
+      'runtimeState' in raw ? raw.runtimeState : raw
+    ) as GameplayModeState;
+    expect(state.visibleFrom).toBeUndefined();
+    expect(Date.parse(String(state.deadlineAt))).toBe(
+      START.getTime() + LA_TAHRIQHA_DEFAULT_DISH_SECONDS * 1000,
+    );
+  });
+
+  it('holds a resolved dish for 20 seconds, then the scheduler advances it', () => {
+    let state = activate(launchState(participants));
+    state = pick(state, participants, TEAM_A, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = pick(state, participants, TEAM_B, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = lock(state, participants, TEAM_A);
+    state = lock(state, participants, TEAM_B);
+    expect(state.phase).toBe('revealed');
+    expect(Date.parse(String(state.deadlineAt))).toBe(
+      START.getTime() + LA_TAHRIQHA_REVEAL_HOLD_SECONDS * 1000,
+    );
+    expect(LA_TAHRIQHA_GAMEPLAY_PLUGIN.deadline).toMatchObject({
+      commandTypeByPhase: { revealed: 'advance-la-tahriqha' },
+    });
+    expect(
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.command('advance-la-tahriqha')?.authorization,
+    ).toBe('controller-or-navigator');
+    const next = send(state, 'advance-la-tahriqha', participants, undefined);
+    expect(next.phase).toBe('preparing');
+    expect(next.visibleFrom).toBeNull();
+  });
+
+  it('names the navigator by dish, the teams taking turns, and rotates a captainless team', () => {
+    let state = activate(launchState(participants));
+    state = pick(state, participants, TEAM_A, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = pick(state, participants, TEAM_B, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = lock(lock(state, participants, TEAM_A), participants, TEAM_B);
+    const first = laTahriqhaNavigator({ runtimeState: state, participants });
+    expect(first).toEqual({
+      teamId: TEAM_A,
+      participantId: `${TEAM_A}-p1`,
+      isCaptain: false,
+    });
+    expect(
+      laTahriqhaNavigator({
+        runtimeState: state,
+        participants,
+        captains: { [TEAM_A]: `${TEAM_A}-p2` },
+      }),
+    ).toEqual({
+      teamId: TEAM_A,
+      participantId: `${TEAM_A}-p2`,
+      isCaptain: true,
+    });
+    const next = send(state, 'advance-la-tahriqha', participants, undefined);
+    expect(next.navigatorLastId).toBe(`${TEAM_A}-p1`);
+    expect(
+      laTahriqhaNavigator({ runtimeState: next, participants })?.teamId,
+    ).toBe(TEAM_B);
+  });
+
+  it('never sends a card dish’s photo, at the reveal either', () => {
+    const withPhoto = (index: number): LaTahriqhaRuntimeDish => ({
+      ...dish(index),
+      media: {
+        type: 'image',
+        assets: [{ url: `/uploads/dish-${index}.webp`, altText: 'الطبق' }],
+      },
+    });
+    let state = activate(
+      LA_TAHRIQHA_GAMEPLAY_PLUGIN.validateRuntimeState({
+        ...launchState(participants),
+        dishesJson: JSON.stringify([withPhoto(1), withPhoto(2), withPhoto(3)]),
+      }),
+    );
+    const live = JSON.parse(String(project(state).currentDishJson));
+    expect(live.media).toBeNull();
+    expect(JSON.stringify(project(state))).not.toContain('dish-1.webp');
+    state = pick(state, participants, TEAM_A, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = pick(state, participants, TEAM_B, ['d1-c1', 'd1-c2', 'd1-c3']);
+    state = lock(lock(state, participants, TEAM_A), participants, TEAM_B);
+    const revealed = JSON.parse(String(project(state).currentDishJson));
+    expect(revealed.media).toBeNull();
+    expect(JSON.stringify(project(state))).not.toContain('.webp');
+  });
+
+  it('never sends a team’s picks to the room’s screen or the other team before the reveal', () => {
+    let state = activate(launchState(participants));
+    state = pick(state, participants, TEAM_A, ['d1-x1', 'd1-c2', 'd1-c3']);
+    state = lock(state, participants, TEAM_A);
+    const room = project(state);
+    const rival = LA_TAHRIQHA_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+      state,
+      { participantId: `${TEAM_B}-p1`, teamId: TEAM_B } as never,
+    );
+    for (const projection of [room, rival]) {
+      expect(beyondTheDish(projection)).not.toContain('d1-x1');
+      expect(beyondTheDish(projection)).not.toContain('d1-c2');
+      expect(projection.revealJson).toBeUndefined();
+    }
   });
 });

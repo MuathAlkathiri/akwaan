@@ -87,6 +87,7 @@ const match = (questionBackdropUrl?: string): LiveSessionMatchSnapshot =>
 const renderStage = (
   value: LiveSessionMatchSnapshot,
   actor: MatchActor = "controller",
+  modeKey = "one-clue",
 ) => {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -105,7 +106,7 @@ const renderStage = (
     gameplay: {
       runtimeId: "runtime-1",
       revision: 1,
-      mode: { key: "read-your-opponent", version: 1 },
+      mode: { key: modeKey, version: 1 },
       status: "active",
       modeState: {},
       transitions: [],
@@ -167,6 +168,18 @@ describe("question backdrop", () => {
     );
     expect(screen.queryByTestId("question-backdrop")).not.toBeInTheDocument();
   });
+
+  it.each(["read-your-opponent", "bomb", "closest"])(
+    "leaves %s to its own rays, with no wallpaper behind them",
+    (modeKey) => {
+      renderStage(match(BACKDROP), "controller", modeKey);
+
+      expect(screen.getByTestId("renderer")).toBeInTheDocument();
+      expect(
+        screen.queryByTestId("question-backdrop"),
+      ).not.toBeInTheDocument();
+    },
+  );
 
   it("keeps the gameplay renderer in the stage, not inside the backdrop", () => {
     renderStage(match(BACKDROP));

@@ -1,0 +1,329 @@
+"use client";
+
+import type { CSSProperties, ReactNode } from "react";
+import { BidiText } from "@/components/akwaan/bidi-text";
+import type { TeamSlot } from "@/lib/team-identity";
+import { cn } from "@/lib/utils";
+import { HUE_TRACK, hueColour } from "../closest-colour";
+import { TickIcon } from "../match/components/stage/drawn-phone";
+import { PhoneFrameBody } from "../match/components/stage/phone-frame";
+import { TeamDot } from "../match/components/stage/play-field";
+import { RingTimer } from "../match/components/stage/ring-timer";
+import styles from "../match/components/stage/stage.module.css";
+import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
+import { CLOSEST_COPY, type ClosestForm } from "./closest-view-model";
+
+const STEP =
+  "box-border flex size-[clamp(48px,6.9dvh,54px)] flex-none items-center justify-center rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white font-play text-[30px] font-bold leading-none text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))] active:translate-x-px active:translate-y-px active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:opacity-50";
+
+/** Keys that adjust a range input; any of them counts as choosing. */
+const SLIDER_KEYS = new Set([
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowUp",
+  "ArrowDown",
+  "PageUp",
+  "PageDown",
+  "Home",
+  "End",
+]);
+
+/**
+ * The phone that places its team's pointer: the timer, the question, what
+ * the pointer says (a number and its unit, a colour, nothing for a place but
+ * a line on where it goes), then «المؤشر» between − and +, the range's ends,
+ * and the gold button that locks it in.
+ */
+export function ClosestPhonePointer({
+  form,
+  timer,
+  prompt,
+  chosen,
+  display,
+  unit,
+  hint,
+  slider,
+  ends,
+  lockDisabled,
+  sending,
+  onLock,
+  readOnly = false,
+  readOnlyLine,
+}: {
+  form: Exclude<ClosestForm, "voice">;
+  timer?: { seconds: number; fraction: number };
+  prompt: string;
+  /** The team has moved the pointer: until then it says nothing. */
+  chosen: boolean;
+  /** The number as written, or the hue for a colour. */
+  display: string;
+  unit?: string;
+  /** «حرّك المؤشر ولوّنها», «حطوا المؤشر في مكانه بين … و…». */
+  hint?: string;
+  slider: {
+    min: number;
+    max: number;
+    step: number | undefined;
+    value: string;
+    valueText: string;
+    onChange: (value: string) => void;
+    onNudge: (direction: 1 | -1) => void;
+  };
+  ends?: { left: string; right: string };
+  lockDisabled: boolean;
+  sending: boolean;
+  onLock: () => void;
+  /** A teammate watching the holder: the same pointer, still. */
+  readOnly?: boolean;
+  readOnlyLine?: string;
+}) {
+  const value = Number(slider.value);
+  const lockLabel =
+    form === "hue"
+      ? CLOSEST_COPY.lockColour
+      : form === "line"
+        ? CLOSEST_COPY.lockPlace
+        : CLOSEST_COPY.lockNumber;
+  return (
+    <PhoneFrameBody>
+      <main
+        data-testid="closest-phone-pointer"
+        data-form={form}
+        data-watch-only={readOnly ? "true" : "false"}
+        className="box-border flex min-h-0 flex-1 flex-col items-center overflow-hidden px-[18px] pb-[clamp(12px,2.8dvh,22px)] text-center"
+      >
+        {timer && (
+          <RingTimer
+            seconds={timer.seconds}
+            fraction={timer.fraction}
+            size="phone"
+            className="mt-1 flex-none scale-[0.92]"
+          />
+        )}
+        <h1 className="m-0 mt-[clamp(6px,1.6dvh,12px)] flex-none font-play text-[24px] font-bold leading-[36px] [overflow-wrap:anywhere] [text-wrap:balance]">
+          <BidiText>{prompt}</BidiText>
+        </h1>
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2">
+          {form === "number" && (
+            <p
+              className="m-0 flex items-baseline justify-center gap-2"
+              aria-live="polite"
+            >
+              <strong
+                data-testid="closest-value"
+                className="akwaan-numeral font-play text-[clamp(64px,14dvh,116px)] font-bold leading-none"
+              >
+                {chosen ? display : "؟"}
+              </strong>
+              {chosen && unit && (
+                <span className="font-play text-[22px] font-medium text-brand-slate">
+                  {unit}
+                </span>
+              )}
+            </p>
+          )}
+          {form === "hue" && (
+            <span
+              data-testid="closest-colour-swatch"
+              className={cn(
+                "box-border flex size-[clamp(88px,17dvh,140px)] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] font-play text-[48px] font-bold",
+                !chosen && "border-dashed bg-white",
+              )}
+              style={chosen ? { background: hueColour(value) } : undefined}
+            >
+              {chosen ? null : "؟"}
+            </span>
+          )}
+          {hint && (
+            <p
+              data-testid="closest-hint"
+              className="m-0 font-play text-[19px] font-medium leading-[30px] text-brand-slate [text-wrap:balance]"
+            >
+              <BidiText>{hint}</BidiText>
+            </p>
+          )}
+        </div>
+        <div className="w-full flex-none">
+          <PointerSlider
+            slider={slider}
+            readOnly={readOnly}
+            ariaLabel={CLOSEST_COPY.pointer}
+            testIds={{
+              down: "closest-step-down",
+              range: "closest-estimate-slider",
+              up: "closest-step-up",
+            }}
+            style={
+              {
+                ...(form === "hue" ? { "--pointer-track": HUE_TRACK } : {}),
+                ...(form === "hue" && chosen
+                  ? { "--pointer-knob": hueColour(value) }
+                  : {}),
+                ...(!chosen ? { "--pointer-knob": "white" } : {}),
+              } as CSSProperties
+            }
+            {...(ends ? { ends } : {})}
+          />
+          {readOnly ? (
+            <p className="m-0 mt-[clamp(10px,2.3dvh,18px)] flex min-h-[clamp(48px,9.2dvh,72px)] items-center justify-center font-play text-[19px] font-medium text-brand-slate">
+              <bdi>{readOnlyLine}</bdi>
+            </p>
+          ) : (
+            <button
+              type="button"
+              disabled={lockDisabled}
+              aria-busy={sending}
+              onClick={onLock}
+              data-testid="closest-submit"
+              className={cn(PHONE_GOLD_BUTTON, "mt-[clamp(10px,2.3dvh,18px)]")}
+            >
+              {lockLabel}
+            </button>
+          )}
+        </div>
+      </main>
+    </PhoneFrameBody>
+  );
+}
+
+/**
+ * The pointer itself, as «مين أقرب» draws it: a step button each side of the
+ * round track, and the range's two ends under it. Shared with «من أول نغمة»,
+ * whose bid is the same pointer over seconds.
+ */
+export function PointerSlider({
+  slider,
+  readOnly = false,
+  ariaLabel,
+  testIds,
+  style,
+  ends,
+  gap = 12,
+  endsClassName = "mt-1 text-[17px]",
+}: {
+  slider: {
+    min: number;
+    max: number;
+    step: number | undefined;
+    value: string;
+    valueText: string;
+    onChange: (value: string) => void;
+    onNudge: (direction: 1 | -1) => void;
+  };
+  readOnly?: boolean;
+  ariaLabel: string;
+  testIds: { down: string; range: string; up: string };
+  /** `--pointer-track` / `--pointer-knob` for the track's fill and knob. */
+  style?: CSSProperties;
+  ends?: { left: string; right: string };
+  /** Between the buttons and the track, in px. */
+  gap?: number;
+  /** The ends' spacing and size. */
+  endsClassName?: string;
+}) {
+  return (
+    <>
+      <div dir="ltr" className="flex w-full items-center" style={{ gap }}>
+        <button
+          type="button"
+          aria-label="نقّص"
+          data-testid={testIds.down}
+          disabled={readOnly}
+          onClick={() => slider.onNudge(-1)}
+          className={STEP}
+        >
+          −
+        </button>
+        <input
+          type="range"
+          dir="ltr"
+          aria-label={ariaLabel}
+          aria-valuetext={slider.valueText}
+          min={slider.min}
+          max={slider.max}
+          step={slider.step ?? "any"}
+          value={slider.value}
+          disabled={readOnly}
+          onChange={(event) => slider.onChange(event.target.value)}
+          onKeyDown={(event) => {
+            // A key pressed at an end of the range changes nothing and
+            // fires no change; it is still the player's choice.
+            if (!readOnly && SLIDER_KEYS.has(event.key))
+              slider.onChange(event.currentTarget.value);
+          }}
+          data-testid={testIds.range}
+          className={cn(styles.pointer, "min-w-0 flex-1")}
+          style={style}
+        />
+        <button
+          type="button"
+          aria-label="زوّد"
+          data-testid={testIds.up}
+          disabled={readOnly}
+          onClick={() => slider.onNudge(1)}
+          className={STEP}
+        >
+          +
+        </button>
+      </div>
+      {ends && (
+        <div
+          dir="ltr"
+          className={cn(
+            "flex justify-between px-[clamp(48px,6.9dvh,54px)] font-play font-bold text-brand-slate",
+            endsClassName,
+          )}
+        >
+          <bdi className="max-w-[45%] text-start">{ends.left}</bdi>
+          <bdi className="max-w-[45%] text-end">{ends.right}</bdi>
+        </div>
+      )}
+    </>
+  );
+}
+
+/**
+ * The team's pointer is in: what they locked, eyes on the screen, and what
+ * the other team is still doing.
+ */
+export function ClosestPhoneLocked({
+  pick,
+  otherTeam,
+}: {
+  pick: ReactNode;
+  otherTeam?: { name: string; slot: TeamSlot; verb: string };
+}) {
+  return (
+    <PhoneFrameBody tone="lavender">
+      <main
+        data-testid="closest-phone-locked"
+        className="box-border flex flex-1 flex-col items-center justify-between px-[18px] pb-[clamp(16px,3.6dvh,30px)] pt-5 text-center"
+      >
+        <div className="box-border flex w-full items-center justify-center gap-3 rounded-[20px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-[18px] py-3.5">
+          <span className="flex size-[38px] flex-none items-center justify-center rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-brand-mint">
+            <TickIcon size={24} />
+          </span>
+          <strong
+            data-testid="closest-phone-locked-pick"
+            className="min-w-0 break-words text-[24px] font-bold leading-9"
+          >
+            {pick}
+          </strong>
+        </div>
+        <h1 className="m-0 font-play text-[clamp(26px,5dvh,34px)] font-bold leading-[1.4]">
+          عيونكم على الشاشة
+        </h1>
+        {otherTeam ? (
+          <span className="flex items-center gap-[9px] font-play text-[18px] font-medium leading-7 text-brand-slate">
+            <TeamDot slot={otherTeam.slot} size={14} />
+            <span>
+              <bdi>{otherTeam.name}</bdi> {otherTeam.verb}
+            </span>
+          </span>
+        ) : (
+          <span />
+        )}
+      </main>
+    </PhoneFrameBody>
+  );
+}

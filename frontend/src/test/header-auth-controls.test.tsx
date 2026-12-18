@@ -27,6 +27,12 @@ vi.mock("@/components/auth/auth-provider", () => ({
   }),
 }));
 
+const shop = vi.hoisted(() => ({ catalogue: undefined as unknown }));
+vi.mock("@/features/payments/api/shop", async (load) => ({
+  ...(await load<typeof import("@/features/payments/api/shop")>()),
+  useShopCatalogue: () => ({ data: shop.catalogue }),
+}));
+
 import { Header } from "@/components/layout/header";
 
 function renderHeader(props: React.ComponentProps<typeof Header> = {}) {
@@ -62,10 +68,14 @@ describe("authenticated header controls", () => {
     );
   });
 
-  it("does not expose My Games to signed-out navigation", () => {
+  it("keeps My Games in signed-out navigation, which asks to sign in", () => {
     auth.isAuthenticated = false;
     renderHeader();
-    expect(screen.queryByRole("link", { name: "مبارياتي" })).toBeNull();
+    expect(screen.getByRole("link", { name: "مبارياتي" })).toHaveAttribute(
+      "href",
+      "/matches",
+    );
+    expect(screen.queryByRole("button", { name: "خروج" })).toBeNull();
   });
 
   it("keeps My Games out of the Match header HUD", () => {
@@ -102,5 +112,18 @@ describe("authenticated header controls", () => {
     expect(
       screen.getByRole("link", { name: "أكوان - الرئيسية" }),
     ).toBeInTheDocument();
+  });
+
+  it("wears «إطلاق تجريبي» only while the launch runs", () => {
+    shop.catalogue = { packs: [], selling: false, freeUntil: "2027-01-01" };
+    const view = renderHeader();
+    expect(screen.getByTestId("launch-badge")).toHaveTextContent(
+      "إطلاق تجريبي",
+    );
+    view.unmount();
+
+    shop.catalogue = { packs: [], selling: false };
+    renderHeader();
+    expect(screen.queryByTestId("launch-badge")).toBeNull();
   });
 });

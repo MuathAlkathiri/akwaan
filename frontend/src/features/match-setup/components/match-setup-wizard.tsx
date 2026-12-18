@@ -1,5 +1,6 @@
 "use client";
 
+import { MonitorPlay } from "lucide-react";
 import { RequireAuth } from "@/components/auth/require-auth";
 import { AkwaanLoader } from "@/components/akwaan/akwaan-loader";
 import { useDelayedVisible } from "@/lib/use-delayed-visible";
@@ -75,9 +76,23 @@ export function MatchSetupWizard({ initialWorldId }: { initialWorldId?: string }
               جهّز المباراة كاملة
             </h1>
             <p className="mt-2 max-w-2xl text-small leading-ui text-muted-foreground">
-              اختر {OCCURRENCE_COUNT} عوالم و4 نطاقات لكل عالم. تُنشأ المباراة مرة
-              واحدة في النهاية، وتفتح غرفة الانتظار ولوحتها كاملة بـ12 تحديًا.
+              اختر {OCCURRENCE_COUNT} عوالم و4 نطاقات لكل عالم. تُنشأ المباراة
+              مرة واحدة في النهاية، وتفتح غرفة الانتظار ولوحتها كاملة بـ12
+              تحديًا.
             </p>
+            {/* Only while the first World is being set up, whether the host
+                opened on it here or arrived with it chosen from the home page.
+                A phone-sized screen is the one that needs telling, so the line
+                is a shade stronger there. */}
+            {draft.activeOccurrenceIndex === 0 && (
+              <p
+                data-testid="big-screen-note"
+                className="mt-2 flex items-center gap-2 text-small font-bold leading-ui text-foreground sm:font-normal sm:text-muted-foreground"
+              >
+                <MonitorPlay className="size-5 shrink-0" aria-hidden />
+                أكوان أحلى على شاشة كبيرة مشتركة أو لابتوب
+              </p>
+            )}
           </header>
 
           <SetupProgress

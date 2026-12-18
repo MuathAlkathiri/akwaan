@@ -31,6 +31,23 @@ import {
   ParticipantCredentialGuard,
 } from './participant-auth';
 
+/**
+ * Reads of one room, per public IP. A living room is one IP, and each phone
+ * still on the join form re-reads the room every 2s (`ROOM_POLL_MS` in
+ * player-join-page.tsx): 12 phones, one per character, make 360 a minute. The
+ * rest is for reloads. The key carries the code, so this was never what stops
+ * someone guessing codes.
+ */
+export const RESOLVE_LIMIT_PER_MINUTE = 480;
+
+/**
+ * Joins into one room, per public IP. A full room is 12 phones on one Wi-Fi,
+ * often in the same minute, and a refused join (a character or a side taken a
+ * moment earlier) is tried again. At 10 the eleventh player of a living room
+ * was turned away. The key carries the code, as above.
+ */
+export const JOIN_LIMIT_PER_MINUTE = 30;
+
 @ApiTags('live-game-session-join')
 @UseFilters(LiveSessionHttpExceptionFilter)
 @Controller('live-game-session-join')
@@ -43,7 +60,10 @@ export class LiveGameSessionJoinController {
 
   @Get(':joinCode')
   resolve(@Param('joinCode') joinCode: string, @Req() request: Request) {
-    this.limiter.consume(`resolve:${request.ip}:${joinCode}`, 30);
+    this.limiter.consume(
+      `resolve:${request.ip}:${joinCode}`,
+      RESOLVE_LIMIT_PER_MINUTE,
+    );
     return this.resolveJoinCode.execute(joinCode);
   }
 
@@ -53,7 +73,10 @@ export class LiveGameSessionJoinController {
     @Body() body: JoinLiveSessionDto,
     @Req() request: Request,
   ) {
-    this.limiter.consume(`join:${request.ip}:${joinCode}`, 10);
+    this.limiter.consume(
+      `join:${request.ip}:${joinCode}`,
+      JOIN_LIMIT_PER_MINUTE,
+    );
     return this.joinSession.execute({ joinCode, ...body });
   }
 }

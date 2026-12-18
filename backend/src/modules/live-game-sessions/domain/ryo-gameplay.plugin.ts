@@ -1,4 +1,9 @@
 import {
+  assertChallengeItemVisible,
+  CHALLENGE_COUNT_LEAD_MS,
+  CHALLENGE_COUNT_MS,
+} from './challenge-count';
+import {
   GameplayCommandPayload,
   GameplayCommandResult,
   GameplayModePlugin,
@@ -46,8 +51,37 @@ export const RYO_REPLAY_COOLDOWN_SECONDS = Number(
  * same command when this window ends.
  */
 export const RYO_REVEAL_HOLD_SECONDS = Number(
-  process.env.RYO_REVEAL_HOLD_SECONDS ?? 9,
+  process.env.RYO_REVEAL_HOLD_SECONDS ?? 20,
 );
+
+/**
+ * The one-time count («3، 2، 1، يلا!») before the challenge's first question.
+ *
+ * Only the first item has it, and only once: at activation the item opens with
+ * `visibleFrom = now + RYO_COUNT_LEAD_MS + RYO_COUNTDOWN_MS`, and its sixty
+ * seconds start from there. The lead is an empty beat before «3», so a screen
+ * that receives the state a little late still sees the whole count. Every
+ * surface derives the count from `visibleFrom − RYO_COUNTDOWN_MS` and the
+ * server clock, so a screen that reloads mid-count rejoins it rather than
+ * restarting it. Shared with every challenge that counts (`challenge-count.ts`).
+ */
+export const RYO_COUNTDOWN_MS = CHALLENGE_COUNT_MS;
+export const RYO_COUNT_LEAD_MS = CHALLENGE_COUNT_LEAD_MS;
+
+/**
+ * Refuses an answer or a read sent before the item is on screen.
+ *
+ * During the count the interaction is already open — activation opens it — but
+ * the question has not been shown yet, so a submission in that window could
+ * only come from a client that skipped the count. Every item checks it; only
+ * the first ever has a `visibleFrom` in the future.
+ */
+export function assertRyoItemVisible(
+  prompt: { visibleFrom?: Date },
+  now: Date,
+): void {
+  assertChallengeItemVisible(prompt.visibleFrom, now, 'RYO_ITEM_NOT_STARTED');
+}
 
 /** Opens the next item, or ends the challenge, after a reveal. */
 export const RYO_ADVANCE_COMMAND = 'advance-ryo-item';
@@ -225,6 +259,64 @@ export function ryoAnsweringTeam(
 }
 
 /**
+ * Who moves the room past a held reveal from their phone.
+ *
+ * The team that just answered navigates: its captain while the captain is
+ * connected, otherwise whoever holds that team's `ryo.answer` turn, if they are
+ * connected. Nobody else on either team. The host keeps «السؤال N» on the
+ * shared screen regardless, and the deadline scheduler still moves on by
+ * itself when the hold ends — so `undefined` (nobody here to navigate) costs
+ * the room only the wait.
+ *
+ * Read by the authorization check and by the snapshot, so the button a phone
+ * is shown and the press the server accepts can never disagree.
+ */
+export interface RyoNavigator {
+  teamId: string;
+  participantId: string;
+  isCaptain: boolean;
+}
+
+export function ryoNavigator(input: {
+  runtimeState: GameplayModeState;
+  roundState: GameplayModeState;
+  participants: readonly EligibleParticipant[];
+  /** The session's lobby captains, for a rotation built without one. */
+  captains?: Readonly<Record<string, string | undefined>>;
+}): RyoNavigator | undefined {
+  if (input.runtimeState.phase !== RYO_REVEAL_PHASE) return undefined;
+  const teamId = input.roundState.answeringTeamId;
+  if (typeof teamId !== 'string' || !teamId) return undefined;
+  const here = (participantId: string | undefined): participantId is string =>
+    Boolean(participantId) &&
+    input.participants.some(
+      (participant) =>
+        participant.participantId === participantId &&
+        participant.teamId === teamId &&
+        participant.connected,
+    );
+  let assignments: TeamActionAssignmentState | undefined;
+  try {
+    assignments = ryoAssignments(input.runtimeState);
+  } catch {
+    assignments = undefined;
+  }
+  const captainId =
+    assignments?.rotations.find((rotation) => rotation.teamId === teamId)
+      ?.captainId ?? input.captains?.[teamId];
+  if (here(captainId)) {
+    return { teamId, participantId: captainId, isCaptain: true };
+  }
+  const holder = assignments
+    ? assignmentFor(assignments, RYO_ANSWER_ACTION)
+    : undefined;
+  if (holder && holder.teamId === teamId && here(holder.participantId)) {
+    return { teamId, participantId: holder.participantId, isCaptain: false };
+  }
+  return undefined;
+}
+
+/**
  * The authored text of a chosen option, not its id.
  *
  * Falls back to the id only when the option can no longer be found — a recap
@@ -287,6 +379,39 @@ function ryoLastResolvedAt(state: GameplayModeState): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+/**
+ * What one item's score events moved, per team, for the reveal and the recap.
+ *
+ * Display only: summed from the events the payoff rule already minted, never
+ * re-derived. Both teams are always present, at 0 when the item moved nothing
+ * for them, so a surface can tell "no point" from "not reported". Flat fields,
+ * because an outcome payload carries only primitives.
+ */
+export function ryoItemPoints(
+  events: readonly Record<string, unknown>[],
+  answeringTeamId: string,
+  opposingTeamId: string,
+): {
+  answeringTeamPoints: number;
+  opposingTeamPoints: number;
+  pointsByTeamJson: string;
+} {
+  const byTeam: Record<string, number> = {
+    [answeringTeamId]: 0,
+    [opposingTeamId]: 0,
+  };
+  for (const event of events) {
+    if (typeof event.teamId !== 'string') continue;
+    const delta = typeof event.delta === 'number' ? event.delta : 0;
+    byTeam[event.teamId] = (byTeam[event.teamId] ?? 0) + delta;
+  }
+  return {
+    answeringTeamPoints: byTeam[answeringTeamId] ?? 0,
+    opposingTeamPoints: byTeam[opposingTeamId] ?? 0,
+    pointsByTeamJson: JSON.stringify(byTeam),
+  };
 }
 
 export function advanceRyoChallengeState(
@@ -589,13 +714,16 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * they are collected blind and resolved together. Replay is neither: it
    * changes nothing that is scored, so putting it on the mode-command path
    * keeps the submission set exactly as it was. Advancing past a reveal is the
-   * host's (or, when the hold ends, the scheduler's under the host's identity).
+   * host's, the answering team's navigator's (see `ryoNavigator`), or — when
+   * the hold ends — the scheduler's under the host's identity.
    */
   command: (type) =>
     type === 'advance-ryo-item'
       ? {
           type,
-          authorization: 'controller',
+          // The host's «السؤال N», the scheduler when the hold ends (as the
+          // host), or the answering team's navigator from their phone.
+          authorization: 'controller-or-ryo-navigator',
           allowedRoundStatuses: ['active'],
           validatePayload: () => ({}),
         }
@@ -847,7 +975,29 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * acknowledge while the previous item's reveal card is still up. Its window
    * then starts when that card comes down, so the beat is never charged to it.
    */
-  activatePresentation(_state, now) {
+  activatePresentation(_state, now, context) {
+    // The first question of the challenge opens behind the one-time count, and
+    // its window starts when the count ends. The initial activation is always
+    // item 0; a recurring one (a later audio item) never counts.
+    const counted =
+      context?.presentationKind !== 'recurring' &&
+      Number(_state.currentItemIndex ?? 0) === 0 &&
+      ryoLastResolvedAt(_state) === undefined;
+    if (counted) {
+      const visibleFrom = new Date(
+        now.getTime() + RYO_COUNT_LEAD_MS + RYO_COUNTDOWN_MS,
+      );
+      return {
+        runtimeState: _state,
+        interaction: {
+          status: 'open',
+          visibleFrom,
+          deadlineAt: new Date(
+            visibleFrom.getTime() + RYO_TIMER_SECONDS * 1000,
+          ),
+        },
+      };
+    }
     const start = clockStartAfterReveal(now, ryoLastResolvedAt(_state));
     return {
       runtimeState: _state,
@@ -1076,6 +1226,12 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             correctAnswer: correctAnswerText,
             correct,
             decision: opponentDecision,
+            // Whether each side actually acted before the window closed. A
+            // missing read is still *scored* as «شاكك فيهم» (`decision` above
+            // says so); these let a recap say «ما جاوبوا» / «ما قرروا» instead
+            // of presenting the default as a choice somebody made.
+            answerSubmitted: Boolean(answer),
+            decisionSubmitted: Boolean(decision),
             itemIndex: Number(item.itemIndex ?? 0),
             // The prompt is already public on the shared screen; carrying it into
             // the record is what lets a recap be read without the runtime.

@@ -1,10 +1,11 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { ClientSession, Model } from 'mongoose';
+import { ClientSession, Model, Types } from 'mongoose';
 import {
   ContentExposureDocument,
   ContentExposureState,
 } from './content-exposure.schema';
+import { ContentItemStatus } from '../../world-content/domain/world-content.constants';
 
 export interface ContentExposureKey {
   ownerAccountId: string;
@@ -266,5 +267,83 @@ export class ContentExposureRepository {
       )
       .lean<Array<{ contentItemId: string; state: ContentExposureState }>>()
       .exec();
+  }
+
+  /**
+   * What this account has been shown in these Worlds, one row per exposure,
+   * with the item's Scope and the mechanics it can still be played through.
+   *
+   * One aggregate, bounded by the account's own history (the
+   * `ownerAccountId, contentItemId, state` index), joined to the items it
+   * names. Only items still ready count: an exposure of an archived item says
+   * nothing about what the account still has to play.
+   */
+  async exposedInWorlds(
+    ownerAccountId: string,
+    worldIds: string[],
+    contentItemsCollection: string,
+  ): Promise<
+    Array<{
+      challengeTypeKey: string;
+      worldId: string;
+      scopeId: string;
+      compatibleChallengeTypeIds: string[];
+    }>
+  > {
+    if (!worldIds.length) return [];
+    const rows = await this.model.aggregate<{
+      challengeTypeKey: string;
+      worldId: Types.ObjectId;
+      scopeId: Types.ObjectId;
+      compatibleChallengeTypeIds?: Types.ObjectId[];
+    }>([
+      { $match: { ownerAccountId, state: 'exposed' } },
+      {
+        $addFields: {
+          itemId: {
+            $convert: {
+              input: '$contentItemId',
+              to: 'objectId',
+              onError: null,
+              onNull: null,
+            },
+          },
+        },
+      },
+      {
+        $lookup: {
+          from: contentItemsCollection,
+          localField: 'itemId',
+          foreignField: '_id',
+          as: 'item',
+        },
+      },
+      { $unwind: '$item' },
+      {
+        $match: {
+          'item.worldId': {
+            $in: worldIds.map((id) => new Types.ObjectId(id)),
+          },
+          'item.status': ContentItemStatus.READY,
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          challengeTypeKey: 1,
+          worldId: '$item.worldId',
+          scopeId: '$item.scopeId',
+          compatibleChallengeTypeIds: '$item.compatibleChallengeTypeIds',
+        },
+      },
+    ]);
+    return rows.map((row) => ({
+      challengeTypeKey: row.challengeTypeKey,
+      worldId: String(row.worldId),
+      scopeId: String(row.scopeId),
+      compatibleChallengeTypeIds: (row.compatibleChallengeTypeIds ?? []).map(
+        String,
+      ),
+    }));
   }
 }

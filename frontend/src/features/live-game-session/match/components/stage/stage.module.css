@@ -1,0 +1,645 @@
+/*
+ * Motion for the shared play pieces (TeamsStage, DrawnPhone, RingTimer,
+ * ChallengeCount, PhoneFrame), from the approved reference. Easing and spring
+ * are the reference's own; every animation stops under prefers-reduced-motion.
+ */
+
+.lit {
+  animation: ring 1.5s ease-in-out infinite;
+}
+@keyframes ring {
+  50% {
+    box-shadow: 0 0 0 10px var(--lit-ring);
+  }
+}
+
+/* A number of the count: pops in large, settles, then leaves small. */
+.countNumber {
+  animation: pop 650ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.countGo {
+  animation: popIn 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+/* «يلا!» stays up until the question takes the screen. */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(0.94);
+  }
+  37%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(0.94);
+  }
+  37% {
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* The count's two phones, rising into the bottom of the screen. */
+.countRise {
+  animation: countRise 760ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes countRise {
+  0% {
+    translate: 0 115%;
+  }
+  75% {
+    translate: 0 -4%;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* A question's phones rising onto the stage. */
+.phoneRise {
+  animation: phoneRise 520ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes phoneRise {
+  from {
+    translate: 0 320px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* The result phones: the same rise, a little quicker. */
+.resultRise {
+  animation: phoneRise 420ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.fadeUp {
+  animation: fadeUp 360ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* The TV timer arriving with its question. */
+.timerIn {
+  animation: timerIn 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 260ms both;
+}
+@keyframes timerIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The TV timer's beat in its last ten seconds: one per second. */
+.timerBeat {
+  animation: timerBeat 300ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes timerBeat {
+  from {
+    transform: scale(1.16);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The phone timer's last ten seconds: it swells and a wave leaves it. */
+.tick {
+  animation: tick 1s ease-out infinite;
+}
+@keyframes tick {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      4px 5px 0 hsl(var(--brand-navy)),
+      0 0 0 0 rgb(255 123 107 / 0.95);
+  }
+  12% {
+    transform: scale(1.14);
+  }
+  30% {
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      4px 5px 0 hsl(var(--brand-navy)),
+      0 0 0 22px rgb(255 123 107 / 0);
+  }
+}
+
+/* A team locking in: its phone drops into the stage. */
+.lockDrop {
+  animation: lockDrop 380ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes lockDrop {
+  0% {
+    translate: 0 -46px;
+  }
+  55% {
+    translate: 0 14px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+.checkIn {
+  animation: checkIn 340ms cubic-bezier(0.3, 1.6, 0.5, 1) 90ms both;
+}
+@keyframes checkIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The answer landing on the after screen. */
+.answerIn {
+  animation: answerIn 360ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes answerIn {
+  0% {
+    transform: rotate(-1deg) scale(1.9);
+  }
+  60% {
+    transform: rotate(-1deg) scale(0.95);
+  }
+  100% {
+    transform: rotate(-1deg) scale(1);
+  }
+}
+
+/* The side that lost the point shakes its phone. */
+.shake {
+  animation: shake 520ms ease-in-out 420ms both;
+}
+@keyframes shake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  16% {
+    translate: -12px 0;
+  }
+  33% {
+    translate: 12px 0;
+  }
+  50% {
+    translate: -9px 0;
+  }
+  66% {
+    translate: 9px 0;
+  }
+  83% {
+    translate: -4px 0;
+  }
+}
+
+/* The result: podium rising, crown dropping, confetti falling. */
+.podiumRise {
+  transform-origin: bottom;
+  animation: podiumRise 560ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes podiumRise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.crownDrop {
+  animation: crownDrop 520ms cubic-bezier(0.3, 1.6, 0.5, 1) 560ms both;
+}
+@keyframes crownDrop {
+  from {
+    translate: 0 -120px;
+    opacity: 0;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+.confetti {
+  animation: confetti 1.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes confetti {
+  from {
+    translate: 0 -160px;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit,
+  .countRise,
+  .phoneRise,
+  .resultRise,
+  .fadeUp,
+  .timerIn,
+  .timerBeat,
+  .lockDrop,
+  .checkIn,
+  .answerIn,
+  .shake,
+  .podiumRise,
+  .crownDrop,
+  .confetti {
+    animation: none;
+  }
+  .countNumber,
+  .countGo {
+    animation: none;
+    opacity: 1;
+  }
+  .tick {
+    animation: none;
+    box-shadow:
+      4px 5px 0 hsl(var(--brand-navy)),
+      0 0 0 6px rgb(255 123 107 / 0.45);
+  }
+}
+
+/* A drawn answer box's caret. */
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A drawn pointer, sliding along its track while the team decides. */
+.knob {
+  animation: knob 4.5s ease-in-out infinite;
+}
+@keyframes knob {
+  0%,
+  100% {
+    left: 18%;
+  }
+  35% {
+    left: 62%;
+  }
+  70% {
+    left: 40%;
+  }
+}
+
+/* Sound bars: a clip playing, a voice recording. */
+.bars {
+  transform-origin: 50% 50%;
+  animation: bars 0.7s ease-in-out infinite;
+}
+@keyframes bars {
+  50% {
+    transform: scaleY(0.35);
+  }
+}
+
+/* The closer team's character on a reveal. */
+.hop {
+  animation: hop 1.6s ease-in-out infinite;
+}
+@keyframes hop {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(-24px);
+  }
+  84% {
+    transform: translateY(0);
+  }
+  92% {
+    transform: translateY(-9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .knob,
+  .bars,
+  .hop {
+    animation: none;
+  }
+}
+
+/* ── القنبلة ───────────────────────────────────────────────────────────── */
+/* The bomb sways while it is calm… */
+.sway {
+  transform-origin: 50% 90%;
+  animation: sway 1s ease-in-out infinite;
+}
+@keyframes sway {
+  50% {
+    transform: rotate(4deg);
+  }
+}
+/* …and shakes in its last ten seconds. */
+.bombShake {
+  animation: bombShake 0.5s linear infinite;
+}
+@keyframes bombShake {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  20% {
+    transform: rotate(-7deg) scale(1.04);
+  }
+  40% {
+    transform: rotate(6deg) scale(1.07);
+  }
+  60% {
+    transform: rotate(-5deg) scale(1.05);
+  }
+  80% {
+    transform: rotate(5deg) scale(1.03);
+  }
+}
+/* The fuse's spark. */
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spark 0.4s ease-in-out infinite;
+}
+@keyframes spark {
+  50% {
+    transform: scale(1.5) rotate(25deg);
+  }
+}
+/* The wave a hurried bomb sends out. */
+.wave {
+  box-sizing: border-box;
+  border: 7px solid #ff7b6b;
+  border-radius: 50%;
+  animation: wave 1s ease-out infinite;
+}
+@keyframes wave {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+/* «بوووم!». */
+.boom {
+  animation: boom 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes boom {
+  0% {
+    transform: scale(0) rotate(-30deg);
+  }
+  70% {
+    transform: scale(1.14) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+/* The whole field, once, as the bomb goes off. */
+.fieldShake {
+  animation: fieldShake 0.42s ease-in-out both;
+}
+@keyframes fieldShake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-6px, 3px);
+  }
+  40% {
+    transform: translate(5px, -4px);
+  }
+  60% {
+    transform: translate(-4px, 2px);
+  }
+  80% {
+    transform: translate(3px, -1px);
+  }
+}
+/* The bomb crossing to the other team after a right answer. */
+.fly {
+  animation: fly 1.1s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+@keyframes fly {
+  0% {
+    transform: translateX(var(--fly-from)) translateY(70px) rotate(-18deg);
+  }
+  50% {
+    transform: translateX(0) translateY(0) rotate(-18deg);
+  }
+  100% {
+    transform: translateX(var(--fly-to)) translateY(70px) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sway,
+  .bombShake,
+  .spark,
+  .boom,
+  .fieldShake,
+  .fly {
+    animation: none;
+  }
+  .wave {
+    animation: none;
+    transform: scale(1.3);
+  }
+}
+
+/* ── «المؤشر»: the phone's pointer for «مين أقرب» ───────────────────────── */
+.pointer {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 50px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.pointer::-webkit-slider-runnable-track {
+  box-sizing: border-box;
+  height: 24px;
+  border: 3px solid hsl(var(--brand-navy));
+  border-radius: 99px;
+  background: var(--pointer-track, white);
+}
+.pointer::-moz-range-track {
+  box-sizing: border-box;
+  height: 24px;
+  border: 3px solid hsl(var(--brand-navy));
+  border-radius: 99px;
+  background: var(--pointer-track, white);
+}
+.pointer::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 50px;
+  height: 50px;
+  margin-top: -16px;
+  border: 3px solid hsl(var(--brand-navy));
+  border-radius: 50%;
+  background: var(--pointer-knob, hsl(var(--brand-gold)));
+  box-shadow: 3px 4px 0 hsl(var(--brand-navy));
+}
+.pointer::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 50px;
+  height: 50px;
+  border: 3px solid hsl(var(--brand-navy));
+  border-radius: 50%;
+  background: var(--pointer-knob, hsl(var(--brand-gold)));
+  box-shadow: 3px 4px 0 hsl(var(--brand-navy));
+}
+.pointer:focus-visible {
+  outline: none;
+}
+.pointer:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 5px hsl(var(--brand-gold) / 0.4),
+    3px 4px 0 hsl(var(--brand-navy));
+}
+
+/* A player arriving in the room: rises into their place (RoomFill's «inn»). */
+.inn {
+  animation: inn 0.45s ease-out both;
+}
+@keyframes inn {
+  0% {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inn {
+    animation: none;
+  }
+}
+
+/* The room's lavender rays behind the teams and the QR (batch 3, RoomFill). */
+.roomRays {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 44%,
+    #f5f2fd 0deg 15deg,
+    #eae4fa 15deg 30deg
+  );
+}
+
+/* «القطها»: the grab button breathing, and a name stamped on the screen. */
+.buz {
+  animation: buz 0.9s ease-in-out infinite;
+}
+@keyframes buz {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+.stamp {
+  animation: stamp 0.35s 0.25s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes stamp {
+  0% {
+    transform: scale(2.2) rotate(-14deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(-4deg);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buz {
+    animation: none;
+  }
+  .stamp {
+    animation: none;
+    transform: rotate(-4deg);
+  }
+}
+
+/* «لا تحرقها»: smoke rising from a burnt pot. */
+.smoke {
+  animation: smoke 1.5s ease-out infinite;
+}
+@keyframes smoke {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smoke {
+    animation: none;
+  }
+}

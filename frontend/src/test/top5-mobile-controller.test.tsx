@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
+import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
 import { Top5Panel } from "@/features/live-game-session/components/top5-panel";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
@@ -31,6 +32,7 @@ const FORBIDDEN = ["260 هدف", "#1", "المركز الأول", "الهداف 
 const runtimeWith = (
   round: Record<string, unknown> = {},
   actions: string[] = ["mode:decide-card"],
+  deadlineAt?: string,
 ) =>
   ({
     runtimeId: "runtime-1",
@@ -41,6 +43,7 @@ const runtimeWith = (
     availableActions: actions,
     modeState: {
       title: "أكثر 5 لاعبين تسجيلًا للأهداف في تاريخ البريميرليغ",
+      ...(deadlineAt ? { deadlineAt } : {}),
       ownershipJson: JSON.stringify([
         {
           turn: 1,
@@ -73,6 +76,9 @@ const runtimeWith = (
     },
   }) as unknown as GameplayRuntimeSnapshot;
 
+/** The snapshot's own instant; the clock stands still there. */
+const RECEIVED_AT = Date.parse("2026-01-01T00:00:10.000Z");
+
 const context = (gameplayCommand = vi.fn()) =>
   ({
     snapshot: {
@@ -83,10 +89,12 @@ const context = (gameplayCommand = vi.fn()) =>
       participants: [
         { id: "p-1", displayName: "مُعاذ", teamId: "team-alpha", role: "player" },
         { id: "p-2", displayName: "سالم", teamId: "team-beta", role: "player" },
+        { id: "p-3", displayName: "ريم", teamId: "team-alpha", role: "player" },
       ],
       availableActions: [],
     },
     connection: "connected",
+    snapshotReceivedAtMs: RECEIVED_AT,
     gameplayCommand,
     resync: vi.fn(),
   }) as never;
@@ -94,9 +102,11 @@ const context = (gameplayCommand = vi.fn()) =>
 const renderPhone = (runtime = runtimeWith(), gameplayCommand = vi.fn()) => {
   render(
     <LiveSessionContext.Provider value={context(gameplayCommand)}>
+      <LiveSessionClockContext.Provider value={RECEIVED_AT}>
       <MobileGameplayShell participantId="p-1">
         <Top5Panel runtime={runtime} />
       </MobileGameplayShell>
+    </LiveSessionClockContext.Provider>
     </LiveSessionContext.Provider>,
   );
   return { gameplayCommand };
@@ -105,7 +115,9 @@ const renderPhone = (runtime = runtimeWith(), gameplayCommand = vi.fn()) => {
 const renderHost = (runtime = runtimeWith(), gameplayCommand = vi.fn()) => {
   render(
     <LiveSessionContext.Provider value={context(gameplayCommand)}>
+      <LiveSessionClockContext.Provider value={RECEIVED_AT}>
       <Top5Panel runtime={runtime} />
+    </LiveSessionClockContext.Provider>
     </LiveSessionContext.Provider>,
   );
   return { gameplayCommand };
@@ -126,7 +138,7 @@ describe("the phone is a decision controller", () => {
     renderPhone();
     const card = screen.getByTestId("top5-current-card");
     expect(card).toHaveTextContent("ألان شيرر");
-    expect(card.className).toContain("text-h2");
+    expect(card.className).toContain("text-[36px]");
   });
 
   it("offers exactly two peer decisions in the thumb area", () => {
@@ -145,7 +157,7 @@ describe("the phone is a decision controller", () => {
     // Keep wears the gold because it is the move a team makes for itself.
     for (const button of [keep, give]) {
       expect(button.className).not.toMatch(/destructive|coral|sem-error/);
-      expect(button.className).toContain("min-h-[104px]");
+      expect(button.className).toContain("min-h-[clamp(48px,13.3dvh,104px)]");
     }
   });
 
@@ -192,21 +204,55 @@ describe("the phone is a decision controller", () => {
       .toHaveTextContent("نرسل قراركم…");
   });
 
-  it("offers no decision at all when the server did not authorize this actor", () => {
-    renderPhone(runtimeWith({}, []));
+  it("shows a teammate the card and who decides, without the buttons", () => {
+    // p-3 is on the deciding team, but the server named p-1.
+    render(
+      <LiveSessionContext.Provider value={context()}>
+      <LiveSessionClockContext.Provider value={RECEIVED_AT}>
+        <MobileGameplayShell participantId="p-3">
+          <Top5Panel runtime={runtimeWith({}, [])} />
+        </MobileGameplayShell>
+      </LiveSessionClockContext.Provider>
+    </LiveSessionContext.Provider>,
+    );
     expect(screen.queryByTestId("top5-keep")).toBeNull();
     expect(screen.queryByTestId("top5-give")).toBeNull();
-    expect(screen.getByTestId("top5-waiting")).toHaveTextContent(
-      "مُعاذ هو صاحب القرار",
+    expect(screen.getByTestId("top5-current-card")).toHaveTextContent(
+      "ألان شيرر",
+    );
+    expect(screen.getByTestId("top5-decider-name")).toHaveTextContent(
+      "القرار عند مُعاذ",
     );
   });
 
-  it("uses the compact frame and drops the room's card history", () => {
-    renderPhone();
-    const frame = screen.getByTestId("challenge-frame");
-    expect(frame).toHaveAttribute("data-frame-surface", "phone");
-    expect(frame).not.toHaveTextContent("البطاقات الموزّعة");
-    expect(frame).not.toHaveTextContent("أفضل 5");
+  it("shows the other team who decides and the cards it holds, slipped ones marked", () => {
+    render(
+      <LiveSessionContext.Provider value={context()}>
+      <LiveSessionClockContext.Provider value={RECEIVED_AT}>
+        <MobileGameplayShell participantId="p-2">
+          <Top5Panel runtime={runtimeWith({}, [])} />
+        </MobileGameplayShell>
+      </LiveSessionClockContext.Provider>
+    </LiveSessionContext.Provider>,
+    );
+    const waiting = screen.getByTestId("top5-waiting");
+    expect(waiting).toHaveTextContent("أسود الشمال يقررون");
+    expect(waiting).toHaveTextContent("ممكن يدسّونها عليكم!");
+    // The card in play is not theirs to see on the phone.
+    expect(screen.queryByTestId("top5-current-card")).toBeNull();
+    const own = screen.getByTestId("top5-own-cards");
+    expect(own).toHaveTextContent("واين روني");
+    expect(within(own).getByTestId("top5-slipped-tag")).toHaveTextContent(
+      "مدسوسة",
+    );
+  });
+
+  it("runs the card's clock from the server's deadline", () => {
+    renderPhone(runtimeWith({}, ["mode:decide-card"], "2026-01-01T00:00:32.000Z"));
+    expect(screen.getByTestId("ring-timer")).toHaveAttribute(
+      "aria-label",
+      "باقي 22 ثانية",
+    );
   });
 });
 
@@ -251,27 +297,54 @@ describe("the keep-or-give contract holds: entity name only", () => {
   });
 });
 
-describe("the host is untouched", () => {
-  it("puts the topic in the strip, the card in the middle and each team's cards at its side", () => {
+describe("the room's screen is display only", () => {
+  it("puts the topic in the top row, the card in the middle and each team's cards at its side", () => {
     renderHost();
-    expect(screen.getByTestId("top5-panel")).toHaveTextContent("توب 5");
+    expect(screen.getByTestId("top5-panel")).toHaveTextContent("أفضل 5");
     expect(screen.getByTestId("top5-current-card").className).toContain(
-      "text-display",
+      "text-[50px]",
     );
-    expect(screen.getAllByTestId(/^top5-team-cards-/)).toHaveLength(2);
+    expect(screen.getAllByTestId("top5-team-cards")).toHaveLength(2);
+    // Who holds a slipped card is public, and the card says so.
+    expect(screen.getByLabelText("بطاقات صقور الرياض")).toHaveTextContent(
+      "واين روني",
+    );
   });
 
-  it("keeps the room's own layout and never the phone's", () => {
+  it("names the decider and asks the room the question", () => {
     renderHost();
-    expect(screen.queryByTestId("challenge-frame")).toBeNull();
+    expect(screen.getByTestId("top5-panel")).toHaveTextContent(
+      "الدور على مُعاذ",
+    );
+    expect(screen.getByTestId("top5-panel")).toHaveTextContent(
+      "يحتفظون فيها، ولا يدسّونها؟",
+    );
+  });
+
+  it("offers no decision, even to a host who could send one", () => {
+    renderHost();
+    expect(screen.queryByTestId("top5-keep")).toBeNull();
+    expect(screen.queryByTestId("top5-give")).toBeNull();
     expect(screen.queryByTestId("mobile-action-area")).toBeNull();
   });
 
-  it("still guards the host against a double decision", () => {
-    const { gameplayCommand } = renderHost();
-    fireEvent.click(screen.getByTestId("top5-keep"));
-    fireEvent.click(screen.getByTestId("top5-give"));
-    expect(gameplayCommand).toHaveBeenCalledTimes(1);
+  it("shows «دسّوها عليهم!» right after a give", () => {
+    // The previous card (turn 1) was given; this card's clock started a
+    // second ago.
+    renderHost(
+      runtimeWith(
+        { cardNumber: 3 },
+        [],
+        "2026-01-01T00:00:39.000Z",
+      ),
+    );
+    expect(screen.getByTestId("top5-slip")).toHaveTextContent(
+      "دسّوها عليهم!",
+    );
+    expect(screen.getByTestId("top5-slip-card")).toHaveTextContent(
+      "واين روني",
+    );
+    expect(screen.getByTestId("top5-panel")).toHaveTextContent("جتهم بطاقة");
   });
 
   it("keeps the host's completed hand-off to the shared result", () => {
@@ -288,5 +361,52 @@ describe("the phone hands the reveal back to the shared screen", () => {
     // the universal Challenge Complete state.
     expect(screen.queryByTestId("top5-current-card")).toBeNull();
     expect(screen.queryByTestId("top5-keep")).toBeNull();
+  });
+});
+
+describe("the 3-2-1 count before the first card", () => {
+  /** The first card, opening two seconds after the snapshot. */
+  const counting = (actions: string[] = ["mode:decide-card"]) => {
+    const runtime = runtimeWith(
+      { cardNumber: 1, turnIndex: 0 },
+      actions,
+      "2026-01-01T00:00:42.000Z",
+    );
+    return {
+      ...runtime,
+      modeState: {
+        ...runtime.modeState,
+        ownershipJson: "[]",
+        visibleFrom: "2026-01-01T00:00:12.000Z",
+      },
+    } as typeof runtime;
+  };
+
+  it("counts on the room's screen instead of showing the card", () => {
+    renderHost(counting([]));
+    expect(screen.getByTestId("top5-tv-count")).toHaveTextContent("أفضل 5");
+    expect(screen.queryByTestId("top5-current-card")).toBeNull();
+  });
+
+  it("counts on the decider's phone, with no decision to make yet", () => {
+    renderPhone(counting());
+    expect(screen.getByTestId("top5-phone-count")).toHaveTextContent(
+      "جهزوا نفسكم",
+    );
+    expect(screen.queryByTestId("top5-keep")).toBeNull();
+    expect(screen.queryByTestId("top5-give")).toBeNull();
+  });
+
+  it("shows the card once it opens", () => {
+    const runtime = counting();
+    renderPhone({
+      ...runtime,
+      modeState: {
+        ...runtime.modeState,
+        visibleFrom: "2026-01-01T00:00:09.000Z",
+      },
+    } as typeof runtime);
+    expect(screen.queryByTestId("top5-phone-count")).toBeNull();
+    expect(screen.getByTestId("top5-keep")).toBeTruthy();
   });
 });

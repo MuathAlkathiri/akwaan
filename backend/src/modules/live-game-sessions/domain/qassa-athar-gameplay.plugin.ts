@@ -6,6 +6,10 @@ import {
   GameplayPluginContext,
 } from './gameplay-mode.plugin';
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
+import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
 import { LiveSessionDomainError } from './live-session.errors';
 import {
   QASSA_ATHAR_MAX_GUESSES,
@@ -19,6 +23,7 @@ import {
 } from './qassa-athar-clues';
 import { parseQassaAtharDataset } from './qassa-athar-content';
 import {
+  EligibleParticipant,
   assertTeamActionAuthorized,
   assignmentFor,
   assignNextTeamActionOrHold,
@@ -28,6 +33,11 @@ import {
   teamActionClock,
   teamActionStandInWindow,
 } from './team-action-assignment';
+import {
+  captainOrRotatingPlayer,
+  nextLastHolderId,
+  TeamNavigator,
+} from './team-navigator';
 
 /**
  * «خمّن المخفي» — the round state machine.
@@ -65,6 +75,18 @@ export const QASSA_ATHAR_TURN_ACTION = 'qassa-athar.guess';
 
 export const QASSA_ATHAR_TURN_SECONDS = 60;
 
+/**
+ * How long a finished round's table holds before the room moves on by itself
+ * (`advance-qassa-athar`), unless the navigator's phone or the host does first.
+ */
+export const QASSA_ATHAR_REVEAL_HOLD_SECONDS = 20;
+
+/** The phases that hold a finished round on screen. */
+export const QASSA_ATHAR_REVEAL_PHASES: readonly string[] = [
+  'won',
+  'exhausted',
+];
+
 export const QASSA_ATHAR_COMMANDS = {
   guess: 'submit-qassa-athar-guess',
   /** Server-owned: the turn clock ran out. */
@@ -99,6 +121,12 @@ export interface QassaAtharRoundResult {
   guessesUsed: number;
   /** Who opened this round; the next round's tie rule reads it. */
   starterTeamId: string;
+  /**
+   * The player whose guess found it, and when. Absent on a round nobody won
+   * and on a round from before batch 7.
+   */
+  winnerParticipantId?: string;
+  wonAt?: string;
   /**
    * The hidden animal's own row, present only when nobody found it. A won
    * round already has that row on the table — the winning guess — so this is
@@ -141,6 +169,13 @@ interface QassaAtharRuntime {
   secretContentItemIdsJson?: string;
   teamActionJson?: string;
   resultJson?: string | null;
+  /**
+   * The first round's table opens behind the one-time count («3، 2، 1، يلا!»):
+   * no guess is accepted before this instant, and the first clock starts here.
+   */
+  visibleFrom?: string | null;
+  /** The last player who moved the room past a finished round. */
+  navigatorLastId?: string;
 }
 
 const fail = (code: string, message: string): never => {
@@ -190,6 +225,43 @@ function deadlineFrom(now: Date): string {
   return new Date(
     now.getTime() + QASSA_ATHAR_TURN_SECONDS * 1000,
   ).toISOString();
+}
+
+function holdFrom(now: Date): string {
+  return new Date(
+    now.getTime() + QASSA_ATHAR_REVEAL_HOLD_SECONDS * 1000,
+  ).toISOString();
+}
+
+/**
+ * Who moves the room past a finished round from their phone.
+ *
+ * The team that found the animal navigates; when nobody did, the teams take it
+ * in turn by round. Within the team: its captain while connected, otherwise its
+ * players take turns, one round each (`captainOrRotatingPlayer`).
+ */
+export function qassaAtharNavigator(input: {
+  runtimeState: GameplayModeState;
+  participants: readonly EligibleParticipant[];
+  captains?: Readonly<Record<string, string | undefined>>;
+}): TeamNavigator | undefined {
+  const runtime = runtimeOf(input.runtimeState);
+  const teams = teamIdsOf(runtime);
+  if (teams.length !== 2) return undefined;
+  const latest = roundResultsOf(runtime).at(-1);
+  const teamId =
+    latest?.winnerTeamId && teams.includes(latest.winnerTeamId)
+      ? latest.winnerTeamId
+      : teams[(Number(runtime.roundIndex) || 0) % teams.length];
+  return captainOrRotatingPlayer({
+    teamId,
+    participants: input.participants,
+    captainId: input.captains?.[teamId],
+    lastHolderId:
+      typeof runtime.navigatorLastId === 'string'
+        ? runtime.navigatorLastId
+        : undefined,
+  });
 }
 
 /**
@@ -293,9 +365,14 @@ export function createQassaAtharPlugin(
     ) {
       invalid('The guess number is outside the round');
     }
-    // A clock on a round nobody can play would expire into nothing.
-    if (runtime.phase !== 'awaiting_guess' && runtime.deadlineAt) {
-      invalid('Only an open turn may carry a deadline');
+    // A clock on a round nobody can play would expire into nothing. A
+    // finished round carries its reveal hold instead.
+    if (
+      runtime.phase !== 'awaiting_guess' &&
+      !QASSA_ATHAR_REVEAL_PHASES.includes(runtime.phase) &&
+      runtime.deadlineAt
+    ) {
+      invalid('Only an open turn or a held reveal may carry a deadline');
     }
     if (runtime.phase === 'completed' && !runtime.resultJson) {
       invalid('A completed challenge must carry its result');
@@ -373,6 +450,8 @@ export function createQassaAtharPlugin(
     runtime: QassaAtharRuntime,
     rows: QassaAtharRow[],
     winnerTeamId: string | null,
+    now: Date,
+    winnerParticipantId?: string,
   ): QassaAtharRuntime {
     const dataset = datasetOf(runtime);
     const hidden = findQassaAtharAnimal(
@@ -395,6 +474,9 @@ export function createQassaAtharPlugin(
       points,
       guessesUsed: runtime.guessNumber,
       starterTeamId: runtime.starterTeamId,
+      ...(winnerTeamId && winnerParticipantId
+        ? { winnerParticipantId, wonAt: now.toISOString() }
+        : {}),
       ...(winnerTeamId
         ? {}
         : {
@@ -411,7 +493,8 @@ export function createQassaAtharPlugin(
       rowsJson: JSON.stringify(rows),
       totalsJson: JSON.stringify(totals),
       roundResultsJson: JSON.stringify([...roundResultsOf(runtime), result]),
-      deadlineAt: null,
+      // The finished table holds, then the scheduler moves on by itself.
+      deadlineAt: holdFrom(now),
     };
   }
 
@@ -430,7 +513,7 @@ export function createQassaAtharPlugin(
     effects: GameplayCommandResult['effects'];
   } {
     if (runtime.guessNumber >= QASSA_ATHAR_MAX_GUESSES) {
-      return { runtime: endRound(runtime, rows, null), effects: [] };
+      return { runtime: endRound(runtime, rows, null, now), effects: [] };
     }
     const nextTeamId = otherTeam(teamIdsOf(runtime), runtime.activeTeamId);
     return {
@@ -490,6 +573,8 @@ export function createQassaAtharPlugin(
           'The round is not playable until presentation activation',
         );
       }
+      // The first table is still behind the count on every screen.
+      assertChallengeItemVisible(runtime.visibleFrom, now);
       const dataset = datasetOf(runtime);
       const animalId = command.payload.animalId;
       const animal =
@@ -536,7 +621,15 @@ export function createQassaAtharPlugin(
         return {
           ...base,
           runtimeState: validateRuntime(
-            asState(endRound(runtime, nextRows, runtime.activeTeamId)),
+            asState(
+              endRound(
+                runtime,
+                nextRows,
+                runtime.activeTeamId,
+                now,
+                context.submitterParticipantId,
+              ),
+            ),
           ),
           effects: [],
           eventType: 'qassa_athar_round_won',
@@ -614,6 +707,18 @@ export function createQassaAtharPlugin(
       }
       const teamIds = teamIdsOf(runtime);
       const totals = totalsOf(runtime);
+      // Whoever moved the room on, the navigator's turn was used: the next
+      // round goes to the next player of that team (unless its captain is here).
+      const lastNavigator = nextLastHolderId(
+        qassaAtharNavigator({
+          runtimeState: command.runtimeState,
+          participants: context.eligibleParticipants ?? [],
+        }),
+        runtime.navigatorLastId,
+      );
+      const moved: QassaAtharRuntime = lastNavigator
+        ? { ...runtime, navigatorLastId: lastNavigator }
+        : runtime;
       if (runtime.roundIndex + 1 >= QASSA_ATHAR_ROUND_COUNT) {
         const [first, second] = teamIds;
         const a = totals[first] ?? 0;
@@ -629,7 +734,7 @@ export function createQassaAtharPlugin(
           ...base,
           runtimeState: validateRuntime(
             asState({
-              ...runtime,
+              ...moved,
               phase: 'completed',
               deadlineAt: null,
               resultJson: JSON.stringify(result),
@@ -653,7 +758,7 @@ export function createQassaAtharPlugin(
           asState(
             openTurn(
               {
-                ...runtime,
+                ...moved,
                 phase: 'awaiting_guess',
                 roundIndex: runtime.roundIndex + 1,
                 guessNumber: 1,
@@ -663,6 +768,7 @@ export function createQassaAtharPlugin(
                 // Left empty: the new round's clock is anchored when its
                 // presentation activates, not at this commit.
                 deadlineAt: null,
+                visibleFrom: null,
               },
               context,
             ),
@@ -714,6 +820,10 @@ export function createQassaAtharPlugin(
       maxPoints: qassaAtharPointsForGuess(1),
       activeTeamId: runtime.activeTeamId,
       deadlineAt: runtime.deadlineAt ?? null,
+      // The first table opens behind the count; screens hold it until then.
+      ...(typeof runtime.visibleFrom === 'string' && runtime.visibleFrom
+        ? { visibleFrom: runtime.visibleFrom }
+        : {}),
       teamIdsJson: runtime.teamIdsJson,
       rowsJson: JSON.stringify(rows),
       cluesJson: JSON.stringify(
@@ -767,6 +877,11 @@ export function createQassaAtharPlugin(
       source: 'runtime-state',
       commandType: QASSA_ATHAR_COMMANDS.expireTurn,
       activePhases: ['awaiting_guess'],
+      // A finished round's table moves on by itself when its hold ends.
+      commandTypeByPhase: {
+        won: QASSA_ATHAR_COMMANDS.advance,
+        exhausted: QASSA_ATHAR_COMMANDS.advance,
+      },
       // The first turn's clock waits for the shared screen to show the table.
       requiresPresentationActivation: true,
     },
@@ -774,15 +889,27 @@ export function createQassaAtharPlugin(
       runtimeState.phase === 'awaiting_guess'
         ? [{ capability: 'shared' }]
         : undefined,
-    activatePresentation: (state, now) => {
+    activatePresentation: (state, now, context) => {
       const runtime = runtimeOf(state);
       // Only a round's first turn waits here. Later turns start their clock
       // in the reducer, on a surface that is by then demonstrably live.
       if (runtime.phase !== 'awaiting_guess' || runtime.deadlineAt) {
         return state;
       }
+      // The challenge's first table opens behind the shared one-time count:
+      // its first clock starts when the count ends.
+      const counted =
+        context?.presentationKind !== 'recurring' &&
+        runtime.roundIndex === 0 &&
+        runtime.guessNumber === 1 &&
+        rowsOf(runtime).length === 0;
+      const opensAt = counted ? challengeCountVisibleFrom(now) : now;
       return validateRuntime(
-        asState({ ...runtime, deadlineAt: deadlineFrom(now) }),
+        asState({
+          ...runtime,
+          deadlineAt: deadlineFrom(opensAt),
+          visibleFrom: counted ? opensAt.toISOString() : null,
+        }),
       );
     },
     createInitialRuntimeState(context) {
@@ -840,10 +967,17 @@ export function createQassaAtharPlugin(
           validatePayload: (payload) => payload,
         };
       }
-      if (
-        type === QASSA_ATHAR_COMMANDS.expireTurn ||
-        type === QASSA_ATHAR_COMMANDS.advance
-      ) {
+      if (type === QASSA_ATHAR_COMMANDS.advance) {
+        return {
+          type,
+          // The host, the scheduler when the hold ends (as the host), or the
+          // navigator from their phone (`qassaAtharNavigator`).
+          authorization: 'controller-or-navigator',
+          allowedRoundStatuses: ['active'],
+          validatePayload: (payload) => payload,
+        };
+      }
+      if (type === QASSA_ATHAR_COMMANDS.expireTurn) {
         return {
           type,
           authorization: 'controller',

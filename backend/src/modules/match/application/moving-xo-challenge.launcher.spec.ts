@@ -200,7 +200,50 @@ describe('MovingXoChallengeLauncher', () => {
         successfulMoveCount: 7,
         questionsPresented: 2,
         decisivePhase: false,
+        correctByTeam: {},
+        // A runtime from before batch 7 kept no players: nothing to title.
+        decidingParticipantId: null,
+        playerStats: {},
+        titleStat: {},
       },
+    });
+  });
+
+  it('carries who answered and who placed the deciding mark (batch 7)', () => {
+    const runtime = runtimeWith({
+      ...running,
+      phase: 'completed',
+      outcome: 'win',
+      winningTeamId: 'team-a',
+      successfulMoveCount: 7,
+      decidingParticipantId: 'p-a1',
+      answerLog: [
+        {
+          participantId: 'p-a1',
+          teamId: 'team-a',
+          correct: true,
+          at: '2026-01-01T00:00:05.000Z',
+        },
+        {
+          participantId: 'p-b1',
+          teamId: 'team-b',
+          correct: false,
+          at: '2026-01-01T00:00:09.000Z',
+        },
+        {
+          participantId: 'p-a1',
+          teamId: 'team-a',
+          correct: true,
+          at: '2026-01-01T00:00:20.000Z',
+        },
+      ],
+    });
+    const { details } = launcher().buildCompletionSummary(runtime);
+    expect(details.decidingParticipantId).toBe('p-a1');
+    expect(details.titleStat).toEqual({ 'p-a1': 1 });
+    expect(details.playerStats).toEqual({
+      'p-a1': { correct: 2, lastCorrectAt: '2026-01-01T00:00:20.000Z' },
+      'p-b1': { correct: 0 },
     });
   });
 

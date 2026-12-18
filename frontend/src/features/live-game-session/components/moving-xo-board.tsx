@@ -1,232 +1,371 @@
 "use client";
 
+import type { CSSProperties } from "react";
+import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import {
   movingXoSymbol,
   type MovingXoBoardView,
 } from "../match/moving-xo.presentation";
+import styles from "./moving-xo.module.css";
+
+/** The board's drawing space (Xo* reference screens). */
+const VIEW_W = 496;
+const VIEW_H = 500;
+const CELL = 142;
+const STEP = 164;
+const ORIGIN = 9;
+
+const NAVY = "hsl(var(--brand-navy))";
+const GOLD = "hsl(var(--brand-gold))";
+const COLOUR: Record<TeamSlot, string> = {
+  "1": "hsl(var(--team-1-base))",
+  "2": "hsl(var(--team-2-base))",
+};
+
+const cellX = (cell: number) => ORIGIN + STEP * (cell % 3);
+const cellY = (cell: number) => ORIGIN + STEP * Math.floor(cell / 3);
+const centreX = (cell: number) => cellX(cell) + CELL / 2;
+const centreY = (cell: number) => cellY(cell) + CELL / 2;
+
+const X_PATH = "M-28 -28L28 28M28 -28L-28 28";
+const O_PATH = "M0 -31A31 31 0 1 1 -.1 -31Z";
 
 /**
- * The two marks. Told apart by shape first — a navy cross, a purple ring — so
- * neither depends on its colour, and neither borrows a team's colour: a team is
- * a dot beside its name and nothing else.
+ * One mark, drawn as the reference draws it: a thick navy stroke under the
+ * team's colour. X is the first team's (blue), O the second's (pink).
  */
-export function MovingXoMark({
+function MarkStrokes({
   symbol,
+  slot,
   className,
-  faded = false,
+  style,
 }: {
   symbol: "X" | "O";
+  slot: TeamSlot;
   className?: string;
-  faded?: boolean;
+  style?: CSSProperties;
+}) {
+  const d = symbol === "X" ? X_PATH : O_PATH;
+  return (
+    <g
+      className={className}
+      style={style}
+      fill="none"
+      strokeLinecap="round"
+      data-mark={symbol}
+    >
+      <path d={d} stroke={NAVY} strokeWidth={31} />
+      <path d={d} stroke={COLOUR[slot]} strokeWidth={20} />
+    </g>
+  );
+}
+
+/** A team's mark on its own, beside its name or in a result row. */
+export function MovingXoMark({
+  symbol,
+  slot,
+  size = 30,
+  className,
+}: {
+  symbol: "X" | "O";
+  slot: TeamSlot;
+  size?: number;
+  className?: string;
 }) {
   return (
     <svg
       aria-hidden
-      viewBox="0 0 40 40"
+      width={size}
+      height={size}
+      viewBox="-46 -46 92 92"
+      className={cn("flex-none", className)}
+      data-testid="moving-xo-mark"
       data-mark={symbol}
-      className={cn("size-[56%]", faded && "opacity-35", className)}
     >
-      {symbol === "X" ? (
-        <path
-          d="M9 9 L31 31 M31 9 L9 31"
-          stroke="hsl(var(--brand-navy))"
-          strokeWidth="7"
-          strokeLinecap="round"
-        />
-      ) : (
-        <circle
-          cx="20"
-          cy="20"
-          r="12"
-          fill="none"
-          stroke="hsl(var(--brand-purple))"
-          strokeWidth="7"
-        />
-      )}
+      <MarkStrokes symbol={symbol} slot={slot} />
     </svg>
   );
 }
 
+/** The mark a team plays and its colour, from the Match's team order. */
+export function markOf(
+  teamId: string | null | undefined,
+  teams: ReadonlyArray<{ id: string }>,
+): { symbol: "X" | "O"; slot: TeamSlot } | undefined {
+  const symbol = movingXoSymbol(teamId, teams);
+  if (!symbol || !teamId) return undefined;
+  return { symbol, slot: teamIdentityOf(teamId, teams).slot };
+}
+
 /**
- * The 3×3 board, the same on the shared screen and in a hand.
+ * The 3×3 board, drawn the same on the room's screen and in a hand.
  *
- * Gold marks game state and only game state: a cell that can be played, the
- * cell a thumb has chosen, the winning line. The mark that will move on the
- * team's next move sits faded in a dashed lavender cell labelled «بتنتقل», so
- * both teams can plan around it.
+ * A cell is white with a navy shadow; the mark that moves on the active
+ * team's next move sits faded in a dashed lavender cell over «بتنتقل»; a cell
+ * that may be played is gold and dashed, breathing; the winning line is gold.
+ * A move draws its dotted flight and the mark flying along it.
+ *
+ * With `onPlace` the free cells are buttons laid over the drawing; without
+ * it nothing on the board can be pressed.
  */
 export function MovingXoBoard({
   board,
   teams,
-  legalCells = [],
-  availableCells = [],
-  expiringCell,
+  ghostCell,
+  goldCells = [],
   winningLine = [],
-  selectedCell,
-  selectedSymbol,
+  move,
   onPlace,
   disabled = false,
-  compact = false,
+  label = "لوحة إكس أو",
+  className,
 }: {
   board: MovingXoBoardView;
   teams: ReadonlyArray<{ id: string; name: string }>;
-  legalCells?: readonly number[];
-  /** Cells to outline as playable on a surface that cannot play them. */
-  availableCells?: readonly number[];
-  expiringCell?: number;
+  /** The active team's oldest mark, which moves on its next move. */
+  ghostCell?: number;
+  /** Cells drawn gold and dashed: where the mark may go. */
+  goldCells?: readonly number[];
   winningLine?: readonly number[];
-  /** The cell a player has chosen and not yet confirmed. */
-  selectedCell?: number;
-  /** The mark the choosing team would place there. */
-  selectedSymbol?: "X" | "O";
+  /** The move just played: the mark flies from `from` (if any) to `to`. */
+  move?: { to: number; from: number | null };
   onPlace?: (cell: number) => void;
   disabled?: boolean;
-  compact?: boolean;
+  label?: string;
+  className?: string;
 }) {
   const interactive = Boolean(onPlace);
+  const cells = board.cells.map((owner, cell) => ({
+    owner,
+    cell,
+    mark: markOf(owner, teams),
+    ghost: cell === ghostCell && Boolean(owner),
+    gold: !owner && goldCells.includes(cell),
+    winning: winningLine.includes(cell),
+  }));
+  const flying = move ? cells[move.to] : undefined;
+  const path =
+    move && move.from !== null
+      ? (() => {
+          const fx = centreX(move.from);
+          const fy = centreY(move.from);
+          const tx = centreX(move.to);
+          const ty = centreY(move.to);
+          // A curve bowed off the straight line, as the reference draws it.
+          const mx = (fx + tx) / 2 + (ty - fy) * 0.45;
+          const my = (fy + ty) / 2 - (tx - fx) * 0.45;
+          return `M${fx} ${fy}Q${mx} ${my} ${tx} ${ty}`;
+        })()
+      : undefined;
+
   return (
     <div
-      role="grid"
-      dir="ltr"
-      aria-label="لوحة إكس أو"
-      data-testid="moving-xo-board"
-      className={cn(
-        "mx-auto grid w-full grid-cols-3",
-        compact
-          ? "max-w-[314px] gap-2.5"
-          : "max-w-[min(478px,52dvh)] gap-3.5",
-      )}
+      className={cn("relative h-full w-full", className)}
+      style={{ containerType: "size" }}
     >
-      {board.cells.map((owner, cell) => {
-        const team = teams.find((candidate) => candidate.id === owner);
-        const symbol = movingXoSymbol(owner, teams);
-        const legal = interactive && legalCells.includes(cell) && !disabled;
-        const expiring = cell === expiringCell;
-        const winning = winningLine.includes(cell);
-        const selected = cell === selectedCell;
-        const open =
-          !owner && !selected && (legal || availableCells.includes(cell));
-        const label = selected
-          ? `الخانة ${cell + 1}: اختياركم`
-          : owner
-            ? `الخانة ${cell + 1}: ${team?.name ?? "فريق"}، ${symbol === "X" ? "إكس" : "أو"}${
-                expiring ? "، بتنتقل في الحركة الجاية" : ""
-              }`
-            : legal
-              ? `الخانة ${cell + 1}: فاضية ومتاحة`
-              : `الخانة ${cell + 1}: فاضية`;
-        const cellClass = cn(
-          "relative flex aspect-square items-center justify-center border-[3px] p-0 transition-colors duration-fast ease-akwaan",
-          compact ? "rounded-2xl" : "rounded-[25px]",
-          winning || selected
-            ? "border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
-            : expiring
-              ? "border-dashed border-brand-plum bg-brand-lavender"
-              : open
-                ? "border-dashed border-[hsl(var(--brand-gold))] bg-[#FFFBF0]"
-                : "border-[hsl(var(--brand-navy))] bg-white",
-          legal && "cursor-pointer",
-          !legal && interactive && "cursor-default",
-        );
-        const contents = (
-          <>
-            {selected && selectedSymbol ? (
-              <MovingXoMark symbol={selectedSymbol} />
-            ) : (
-              symbol && (
-                <MovingXoMark
-                  symbol={symbol}
-                  faded={expiring && !winning}
-                  className={cn(
-                    "transition-opacity duration-base",
-                    // The mark is leaving for the chosen cell: let it go.
-                    expiring && selectedCell !== undefined && "opacity-10",
-                  )}
+      <div
+        role="grid"
+        dir="ltr"
+        aria-label={label}
+        data-testid="moving-xo-board"
+        className="absolute inset-0 m-auto"
+        style={{
+          width: `min(100cqw, calc(100cqh * ${VIEW_W / VIEW_H}))`,
+          aspectRatio: `${VIEW_W} / ${VIEW_H}`,
+        }}
+      >
+        <svg
+          aria-hidden
+          viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+          className="block size-full overflow-visible"
+        >
+          {cells.map(({ cell, ghost, gold, winning }) => {
+            const x = cellX(cell);
+            const y = cellY(cell);
+            if (ghost) {
+              return (
+                <rect
+                  key={cell}
+                  x={x}
+                  y={y}
+                  width={CELL}
+                  height={CELL}
+                  rx={30}
+                  fill="#F5F2FD"
+                  stroke={NAVY}
+                  strokeWidth={4.5}
+                  strokeDasharray="13 12"
                 />
-              )
-            )}
-            {expiring && !winning && (
-              <span
-                className={cn(
-                  "absolute inset-x-0 bottom-1.5 text-center font-bold text-brand-plum",
-                  "text-small",
-                )}
+              );
+            }
+            if (gold) {
+              return (
+                <g key={cell} className={styles.pk}>
+                  <rect
+                    x={x}
+                    y={y}
+                    width={CELL}
+                    height={CELL}
+                    rx={30}
+                    fill="#FBF3E0"
+                    stroke={GOLD}
+                    strokeWidth={9}
+                  />
+                  <rect
+                    x={x}
+                    y={y}
+                    width={CELL}
+                    height={CELL}
+                    rx={30}
+                    fill="none"
+                    stroke={NAVY}
+                    strokeWidth={4.5}
+                    strokeDasharray="13 12"
+                  />
+                </g>
+              );
+            }
+            return (
+              <g key={cell}>
+                <rect
+                  x={x + 7}
+                  y={y + 9}
+                  width={CELL}
+                  height={CELL}
+                  rx={30}
+                  fill={NAVY}
+                />
+                <rect
+                  x={x}
+                  y={y}
+                  width={CELL}
+                  height={CELL}
+                  rx={30}
+                  fill={winning ? GOLD : "#FFFFFF"}
+                  stroke={NAVY}
+                  strokeWidth={5}
+                />
+              </g>
+            );
+          })}
+          {cells.map(({ cell, mark, ghost, winning }) => {
+            if (!mark || cell === move?.to) return null;
+            if (ghost) {
+              return (
+                <g key={cell} className={styles.gho}>
+                  <g
+                    transform={`translate(${centreX(cell)} ${centreY(cell) - 14}) scale(0.82)`}
+                    opacity={0.6}
+                  >
+                    <MarkStrokes symbol={mark.symbol} slot={mark.slot} />
+                  </g>
+                </g>
+              );
+            }
+            return (
+              <g
+                key={cell}
+                transform={`translate(${centreX(cell)} ${centreY(cell)}) scale(1.08)`}
+              >
+                <MarkStrokes
+                  symbol={mark.symbol}
+                  slot={mark.slot}
+                  {...(winning ? { className: styles.pk } : {})}
+                />
+              </g>
+            );
+          })}
+          {cells.map(({ cell, ghost }) =>
+            ghost ? (
+              <text
+                key={cell}
+                x={centreX(cell)}
+                y={cellY(cell) + 127}
+                direction="rtl"
+                textAnchor="middle"
+                fontSize={25}
+                fontWeight={700}
+                fill={NAVY}
+                className="font-play"
               >
                 بتنتقل
-              </span>
-            )}
-          </>
-        );
-        const shared = {
-          role: "gridcell",
-          "aria-label": label,
-          "data-testid": `moving-xo-cell-${cell}`,
-          "data-owner": owner ?? "empty",
-          "data-expiring": expiring ? "true" : "false",
-          "data-winning": winning ? "true" : "false",
-          "data-selected": selected ? "true" : "false",
-          className: cellClass,
-        } as const;
-        if (interactive) {
-          return (
+              </text>
+            ) : null,
+          )}
+          {path && (
+            <path
+              d={path}
+              fill="none"
+              stroke={NAVY}
+              strokeWidth={6}
+              strokeLinecap="round"
+              strokeDasharray="2 16"
+              className={styles.trail}
+            />
+          )}
+          {move && flying?.mark && (
+            <g
+              transform={`translate(${centreX(move.to)} ${centreY(move.to)}) scale(1.08)`}
+            >
+              <MarkStrokes
+                symbol={flying.mark.symbol}
+                slot={flying.mark.slot}
+                className={move.from !== null ? styles.flyx : styles.boom}
+                style={
+                  move.from !== null
+                    ? ({
+                        "--a": `${(centreX(move.from) - centreX(move.to)) / 1.08}px`,
+                        "--b": `${(centreY(move.from) - centreY(move.to)) / 1.08}px`,
+                      } as CSSProperties)
+                    : undefined
+                }
+              />
+            </g>
+          )}
+        </svg>
+        {cells.map(({ cell, owner, mark, ghost, gold, winning }) => {
+          const legal = interactive && gold && !disabled;
+          const name = mark
+            ? `${teams.find((team) => team.id === owner)?.name ?? "فريق"}، ${
+                mark.symbol === "X" ? "إكس" : "أو"
+              }${ghost ? "، بتنتقل في الحركة الجاية" : ""}`
+            : gold
+              ? "فاضية ومتاحة"
+              : "فاضية";
+          const shared = {
+            role: "gridcell",
+            "aria-label": `الخانة ${cell + 1}: ${name}`,
+            "data-testid": `moving-xo-cell-${cell}`,
+            "data-owner": owner ?? "empty",
+            "data-expiring": ghost ? "true" : "false",
+            "data-winning": winning ? "true" : "false",
+            "data-legal": gold ? "true" : "false",
+            style: {
+              left: `${(cellX(cell) / VIEW_W) * 100}%`,
+              top: `${(cellY(cell) / VIEW_H) * 100}%`,
+              width: `${(CELL / VIEW_W) * 100}%`,
+              height: `${(CELL / VIEW_H) * 100}%`,
+            },
+            className: cn(
+              "absolute rounded-[21%] p-0",
+              legal &&
+                "cursor-pointer focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--brand-navy))]",
+            ),
+          } as const;
+          return interactive ? (
             <button
               key={cell}
               type="button"
               {...shared}
               disabled={!legal}
-              aria-pressed={selected}
               onClick={() => legal && onPlace?.(cell)}
-              data-legal={legal ? "true" : "false"}
-            >
-              {contents}
-            </button>
-          );
-        }
-        return (
-          <div key={cell} {...shared}>
-            {contents}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-/** Which team is which mark, each with its team dot. */
-export function MovingXoLegend({
-  teams,
-  dotOf,
-  className,
-}: {
-  teams: ReadonlyArray<{ id: string; name: string }>;
-  dotOf: (teamId: string) => string;
-  className?: string;
-}) {
-  return (
-    <ul
-      data-testid="moving-xo-legend"
-      className={cn(
-        "flex list-none flex-wrap items-center justify-center gap-x-[22px] gap-y-1 text-body font-bold text-[hsl(var(--brand-navy))]",
-        className,
-      )}
-    >
-      {teams.slice(0, 2).map((team) => {
-        const symbol = movingXoSymbol(team.id, teams);
-        return (
-          <li key={team.id} className="inline-flex items-center gap-2">
-            {symbol && <MovingXoMark symbol={symbol} className="size-[26px]" />}
-            <span
-              aria-hidden
-              className={cn(
-                "size-3.5 flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
-                dotOf(team.id),
-              )}
             />
-            {team.name}
-          </li>
-        );
-      })}
-    </ul>
+          ) : (
+            <div key={cell} {...shared} />
+          );
+        })}
+      </div>
+    </div>
   );
 }

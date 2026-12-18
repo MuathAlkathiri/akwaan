@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MarhalaPhonePanel } from "@/features/live-game-session/components/marhala-phone-panel";
 import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
@@ -11,20 +12,15 @@ import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model
 /**
  * المرحلة on a player's phone — the last mechanic to join the controller system.
  *
- * The board, the routes, the pawns and the Movement Roll all live on the shared
- * screen, and the phone's whole job is a band and a typed answer. So the sharp
- * assertions here are the ones about what the phone must never compute or show:
- * a landing tile, a movement value, or a question the server has not activated.
+ * The board, the routes and the pawns live on the shared screen. The phone's
+ * job is a level, an answer and «ارموا النرد». It shows the stations a level
+ * could reach (the range, never the roll), and must never compute a movement or
+ * show a question the server has not activated.
  */
 
-// The deadline is the server's, so the tests must sit at the server's "now"
-// rather than the wall clock — otherwise every fixture deadline is in the past.
-vi.mock(
-  "@/features/live-game-session/hooks/live-session-clock-context",
-  () => ({
-    useLiveSessionClock: () => Date.parse("2026-01-01T00:00:10.000Z"),
-  }),
-);
+// The deadline is the server's, so the tests sit at the server's "now" rather
+// than the wall clock — otherwise every fixture deadline is in the past.
+const NOW_MS = Date.parse("2026-01-01T00:00:10.000Z");
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
@@ -89,18 +85,20 @@ const context = (gameplayCommand = vi.fn()) =>
       ],
       availableActions: [],
     },
-    snapshotReceivedAtMs: Date.parse("2026-01-01T00:00:10.000Z"),
+    snapshotReceivedAtMs: NOW_MS,
     connection: "connected",
     gameplayCommand,
     resync: vi.fn(),
   }) as never;
 
 const tree = (runtime: GameplayRuntimeSnapshot, cmd: ReturnType<typeof vi.fn>) => (
-  <LiveSessionContext.Provider value={context(cmd)}>
-    <MobileGameplayShell participantId="p-1">
-      <MarhalaPhonePanel runtime={runtime} />
-    </MobileGameplayShell>
-  </LiveSessionContext.Provider>
+  <LiveSessionClockContext.Provider value={NOW_MS}>
+    <LiveSessionContext.Provider value={context(cmd)}>
+      <MobileGameplayShell participantId="p-1">
+        <MarhalaPhonePanel runtime={runtime} />
+      </MobileGameplayShell>
+    </LiveSessionContext.Provider>
+  </LiveSessionClockContext.Provider>
 );
 
 const renderPhone = (
@@ -113,23 +111,34 @@ const renderPhone = (
 };
 
 describe("the difficulty controller", () => {
-  it("offers the three bands with their movement ranges, a tap and a confirm", () => {
+  it("offers the three levels with their dice and the stations each could reach", () => {
     renderPhone();
-    for (const [band, range] of [
-      ["easy", "1 – 2"],
-      ["medium", "2 – 4"],
-      ["hard", "4 – 6"],
-    ]) {
-      expect(screen.getByTestId(`marhala-choose-${band}`)).toHaveTextContent(
-        range,
-      );
+    // From station 5: easy 1–2 reaches 6 (a ladder) and 7; medium 2–4 reaches
+    // 7, 8, 9; hard 4–6 reaches 9, 10 (a ladder) and 11.
+    for (const [band, dice, stations] of [
+      ["easy", "النرد 1 أو 2", ["6", "7"]],
+      ["medium", "النرد 2 إلى 4", ["7", "8", "9"]],
+      ["hard", "النرد 4 إلى 6", ["9", "10", "11"]],
+    ] as const) {
+      const button = screen.getByTestId(`marhala-difficulty-${band}`);
+      expect(button).toHaveTextContent(dice);
+      expect(
+        [...button.querySelectorAll("[data-kind]")].map(
+          (chip) => chip.textContent,
+        ),
+      ).toEqual(stations);
+      expect(button).toBeEnabled();
     }
+    expect(
+      screen
+        .getByTestId("marhala-difficulty-easy")
+        .querySelector("[data-kind=up]"),
+    ).toHaveTextContent("6");
   });
 
-  it("chooses with the mechanic's exact command, with a tap and a confirm", () => {
+  it("chooses with the mechanic's exact command, with one tap", () => {
     const { cmd } = renderPhone();
-    fireEvent.click(screen.getByTestId("marhala-choose-hard"));
-    fireEvent.click(screen.getByTestId("marhala-confirm-difficulty"));
+    fireEvent.click(screen.getByTestId("marhala-difficulty-hard"));
     expect(cmd).toHaveBeenCalledTimes(1);
     expect(cmd).toHaveBeenCalledWith("gameplay-command", {
       roundId: "round-1",
@@ -140,49 +149,62 @@ describe("the difficulty controller", () => {
 
   it("cannot choose twice for one turn", () => {
     const { cmd } = renderPhone();
-    fireEvent.click(screen.getByTestId("marhala-choose-hard"));
-    fireEvent.click(screen.getByTestId("marhala-confirm-difficulty"));
-    fireEvent.click(screen.getByTestId("marhala-choose-easy"));
-    fireEvent.click(screen.getByTestId("marhala-confirm-difficulty"));
+    fireEvent.click(screen.getByTestId("marhala-difficulty-hard"));
+    fireEvent.click(screen.getByTestId("marhala-difficulty-easy"));
     expect(cmd).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("marhala-difficulty-easy")).toBeDisabled();
+  });
+
+  it("offers no choice without the server's action", () => {
+    const { cmd } = renderPhone(shared(), ["mode:submit-marhala-answer"]);
+    expect(screen.getByTestId("marhala-difficulty-hard")).toBeDisabled();
+    fireEvent.click(screen.getByTestId("marhala-difficulty-hard"));
+    expect(cmd).not.toHaveBeenCalled();
   });
 
   it("gives the opposing team no choice controls at all", () => {
     renderPhone(shared({ actorTeamId: "team-beta", isActiveTeam: false }), []);
-    expect(screen.queryByTestId("marhala-band-choices")).toBeNull();
-    expect(screen.queryByTestId("marhala-choose-hard")).toBeNull();
-    expect(screen.getByTestId("marhala-phone")).toHaveTextContent(
-      "دور الفريق الآخر",
+    expect(screen.queryByTestId("marhala-phone-level")).toBeNull();
+    expect(screen.queryByTestId("marhala-difficulty-hard")).toBeNull();
+    expect(screen.getByTestId("marhala-phone-waiting")).toHaveTextContent(
+      "الدور على أسود الشمال",
     );
   });
 
   it("names only this team's own station, and how far it has left", () => {
     renderPhone();
+    expect(document.body).toHaveTextContent("أنتم على 5");
+    expect(document.body).toHaveTextContent("باقي 16 للنهاية");
+    expect(document.body).not.toHaveTextContent("أنتم على 1");
+
+    // The other team's phone names its own station, not the active team's.
+    renderPhone(shared({ actorTeamId: "team-beta", isActiveTeam: false }), []);
     const own = screen.getByTestId("marhala-phone-position");
-    expect(own).toHaveTextContent("أنتم في المحطة 5");
-    expect(own).toHaveTextContent("باقي 11 للنهاية");
+    expect(own).toHaveTextContent("أنتم على 1");
+    expect(own).toHaveTextContent("باقي 20 للنهاية");
+  });
+
+  it("holds the level choice behind the count before the race's first choice", () => {
+    renderPhone(
+      shared({
+        turnNumber: 1,
+        visibleFrom: new Date(NOW_MS + 1_000).toISOString(),
+      }),
+    );
+    expect(screen.getByTestId("marhala-phone-count")).toBeInTheDocument();
+    expect(screen.queryByTestId("marhala-difficulty-easy")).toBeNull();
   });
 });
 
-describe("nothing about the movement is decided or shown here", () => {
-  it("never names a landing tile the band could reach", () => {
-    // From tile 5, medium (2–4) could land on 7, 8 or 9. None may appear.
-    renderPhone();
-    const dom = screen.getByTestId("marhala-phone").textContent ?? "";
-    for (const tile of ["7", "8", "9"]) {
-      expect(dom.includes(`المحطة ${tile}`)).toBe(false);
-    }
-    expect(document.querySelector("[data-tile-highlighted]")).toBeNull();
-  });
-
+describe("nothing about the movement is decided here", () => {
   it("never renders the board, its routes or its pawns", () => {
     renderPhone();
     expect(screen.queryByTestId("marhala-board")).toBeNull();
-    expect(document.querySelector("[data-route-kind]")).toBeNull();
-    expect(document.querySelector("[data-token-position]")).toBeNull();
+    expect(document.querySelector("[data-route]")).toBeNull();
+    expect(document.querySelector("[data-station]")).toBeNull();
   });
 
-  it("never reproduces the Movement Roll spectacle", () => {
+  it("never replays a finished turn that carries no resolution time", () => {
     renderPhone(
       shared({
         phase: "difficulty-choice",
@@ -192,15 +214,16 @@ describe("nothing about the movement is decided or shown here", () => {
           difficulty: "medium",
           correct: true,
           resolvedBy: "answer",
-          movement: 3,
-          baseLanding: 8,
+          movement: 1,
+          baseLanding: 6,
           tile: "boost",
-          finalLanding: 13,
+          finalLanding: 11,
         }),
       }),
     );
-    expect(screen.queryByTestId("marhala-movement-roll")).toBeNull();
-    expect(screen.queryByTestId("marhala-board-centre")).toBeNull();
+    expect(screen.getByTestId("marhala-phone-level")).toBeInTheDocument();
+    expect(screen.queryByTestId("marhala-phone-throw")).toBeNull();
+    expect(screen.queryByTestId("marhala-board")).toBeNull();
   });
 
   it("cannot compute a movement or a landing at all", () => {
@@ -216,7 +239,6 @@ describe("nothing about the movement is decided or shown here", () => {
     );
     expect(source).not.toContain("Math.random");
     expect(source).not.toContain("marhalaTurnFrames");
-    expect(source).not.toContain("marhalaPossibleLandings");
     expect(source).not.toContain("marhalaBandValues");
     expect(source).not.toContain("marhalaTileDestination");
   });
@@ -231,10 +253,8 @@ describe("nothing about the movement is decided or shown here", () => {
     );
     const dom = document.body.innerHTML;
     expect(dom).not.toContain("runtime-1:3:team-alpha:hard");
-    // 12 and not 11: from station 5 the phone rightly says «باقي 11 للنهاية».
-    expect(screen.queryByTestId("marhala-phone")?.textContent).not.toContain(
-      "12",
-    );
+    // From station 5 no level reaches 12, so 12 can only come from the seed.
+    expect(document.body.textContent).not.toContain("12");
   });
 });
 
@@ -262,7 +282,7 @@ describe("the prepared question stays inert until the server activates it", () =
         deadlineAt: "2026-01-01T00:00:40.000Z",
       }),
     );
-    expect(screen.queryByTestId("challenge-countdown")).toBeNull();
+    expect(screen.queryByTestId("ring-timer")).toBeNull();
   });
 });
 
@@ -270,18 +290,21 @@ describe("the answer controller", () => {
   it("appears only once the server has activated the question", () => {
     renderPhone(questionState());
     expect(screen.getByTestId("marhala-answer-form")).toBeInTheDocument();
-    expect(screen.getByTestId("marhala-phone")).toHaveTextContent(PROMPT);
+    expect(screen.getByTestId("marhala-phone-prompt")).toHaveTextContent(
+      PROMPT,
+    );
+    expect(document.body).toHaveTextContent("سؤال متوسط");
   });
 
   it("takes its countdown from the server's deadline", () => {
-    // Deliberately not the mechanic's nominal 30 seconds: a phone that started
-    // its own clock on activation would say 30 here. The runtime published 17
+    // Deliberately not the mechanic's nominal 60 seconds: a phone that started
+    // its own clock on activation would say 60 here. The runtime published 17
     // seconds left, so 17 is what the player must see.
     renderPhone(questionState());
-    const clock = screen.getByTestId("challenge-countdown");
+    const clock = screen.getByTestId("ring-timer");
     expect(clock).toHaveTextContent("17");
-    expect(clock).not.toHaveTextContent("30");
-    expect(screen.getAllByTestId("challenge-countdown")).toHaveLength(1);
+    expect(clock).not.toHaveTextContent("60");
+    expect(screen.getAllByTestId("ring-timer")).toHaveLength(1);
   });
 
   it("submits with the mechanic's exact command", () => {
@@ -311,6 +334,7 @@ describe("the answer controller", () => {
     const done = screen.getByTestId("marhala-phone-submitted");
     expect(done).toHaveTextContent("وصلت إجابتكم");
     expect(done).toHaveTextContent("عيونكم على الشاشة");
+    expect(done).toHaveTextContent("أنتم على 5");
     expect(screen.queryByTestId("marhala-answer-form")).toBeNull();
   });
 
@@ -334,8 +358,10 @@ describe("the answer controller", () => {
       [],
     );
     expect(screen.queryByTestId("marhala-answer-form")).toBeNull();
-    expect(screen.getByTestId("marhala-phone")).toHaveTextContent(
-      "الفريق الآخر يجيب",
+    expect(screen.queryByLabelText("الإجابة")).toBeNull();
+    expect(document.body.textContent).not.toContain(PROMPT);
+    expect(screen.getByTestId("marhala-phone-waiting")).toHaveTextContent(
+      "الدور على أسود الشمال",
     );
   });
 });
@@ -345,14 +371,11 @@ describe("three recurring questions on one mounted phone", () => {
     const cmd = vi.fn();
     const { rerender } = renderPhone(shared(), undefined, cmd);
     const shellNode = screen.getByTestId("mobile-shell-main");
-    // The controller's own element, not just the shell above it: a per-turn key
-    // would replace this node and re-run every effect beneath it.
-    const panelNode = screen.getByTestId("marhala-phone");
 
     for (const turn of [3, 4, 5]) {
       // Choose → prepared → activated → answered, then the next turn opens.
       rerender(tree(runtimeOf(shared({ turnNumber: turn })), cmd));
-      expect(screen.getByTestId("marhala-band-choices")).toBeInTheDocument();
+      expect(screen.getByTestId("marhala-phone-level")).toBeInTheDocument();
 
       rerender(
         tree(
@@ -369,10 +392,12 @@ describe("three recurring questions on one mounted phone", () => {
       expect(screen.getByTestId("marhala-answer-form")).toBeInTheDocument();
       // No answer text survives from the previous question.
       expect(screen.getByLabelText("الإجابة")).toHaveValue("");
+      fireEvent.change(screen.getByLabelText("الإجابة"), {
+        target: { value: `جواب ${turn}` },
+      });
       // The same DOM node throughout: nothing under the shell unmounted, so no
       // presentation readiness could have been re-run by a turn change.
       expect(screen.getByTestId("mobile-shell-main")).toBe(shellNode);
-      expect(screen.getByTestId("marhala-phone")).toBe(panelNode);
     }
   });
 
@@ -385,7 +410,8 @@ describe("three recurring questions on one mounted phone", () => {
     fireEvent.click(screen.getByTestId("marhala-answer-submit"));
     expect(screen.getByTestId("marhala-phone-submitted")).toBeInTheDocument();
     rerender(tree(runtimeOf(shared({ turnNumber: 4 })), cmd));
-    expect(screen.getByTestId("marhala-band-choices")).toBeInTheDocument();
+    expect(screen.getByTestId("marhala-phone-level")).toBeInTheDocument();
+    expect(screen.getByTestId("marhala-difficulty-easy")).toBeEnabled();
     expect(screen.queryByTestId("marhala-phone-submitted")).toBeNull();
   });
 });
@@ -399,11 +425,11 @@ describe("reconnect adopts server truth", () => {
         selectedDifficulty: "hard",
       }),
     );
-    expect(screen.getByTestId("marhala-phone-position")).toHaveTextContent(
-      "أنتم في المحطة 11",
+    expect(document.body).toHaveTextContent("سؤال صعب");
+    expect(screen.getByTestId("marhala-phone-prompt")).toHaveTextContent(
+      PROMPT,
     );
-    expect(screen.getByTestId("marhala-phone")).toHaveTextContent(PROMPT);
-    expect(screen.getByTestId("challenge-countdown")).toHaveTextContent("17");
+    expect(screen.getByTestId("ring-timer")).toHaveTextContent("17");
     expect(screen.getByLabelText("الإجابة")).toHaveValue("");
   });
 

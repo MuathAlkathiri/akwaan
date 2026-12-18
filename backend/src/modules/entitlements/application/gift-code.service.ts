@@ -37,6 +37,11 @@ export class GiftCodeService {
     return this.campaign.listCodes();
   }
 
+  /** The codes this account has already used, so nobody is offered one twice. */
+  redeemedBy(accountId: string): Promise<string[]> {
+    return this.campaign.codesRedeemedBy(accountId);
+  }
+
   async create(input: {
     code: string;
     tokens: number;

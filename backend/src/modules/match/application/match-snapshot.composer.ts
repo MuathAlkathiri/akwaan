@@ -42,16 +42,25 @@ import {
 } from '../domain/match.constants';
 import { unifiedMatchBoardPolicy } from '../domain/unified-match-board.policy';
 import {
+  MatchTitles,
+  MatchTitlesRoster,
+  readMatchTitles,
+} from '../domain/match-titles';
+import {
   MATCH_REPOSITORY,
   MatchRepository,
 } from '../persistence/match.repository';
-import { MatchChallengeReadinessRequirement } from '../domain/match-challenge-readiness';
+import { EVERY_TEAM_NEEDS_A_PLAYER } from '../domain/match-challenge-readiness';
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import { MatchChallengeReadinessService } from './match-challenge-readiness.service';
 import { MatchReconciliationService } from './match-reconciliation.service';
 import { MatchContentPool } from './match-content-pool.service';
-import { MatchContentAvailability } from './match-content-availability.service';
+import {
+  MatchContentAvailability,
+  PositionContentState,
+} from './match-content-availability.service';
 import { MatchWorldCatalog } from './match-world.catalog';
+import { matchPicker } from './match-picker';
 
 /**
  * Adds `snapshot.match` to the authoritative live-session snapshot.
@@ -62,24 +71,7 @@ import { MatchWorldCatalog } from './match-world.catalog';
  * included — no unresolved random World, no mechanic-private payload, and no
  * ScoreEvent internals beyond the totals a scoreboard needs.
  */
-/**
- * The floor under every challenge: one player on each side.
- *
- * Starting the session is deliberately not blocked — the waiting room lets a
- * host begin with a side empty, because the QR stays up on the challenge screen
- * for whoever is late. So the block lives here instead, where a challenge would
- * otherwise be played by a team that cannot answer it.
- *
- * It asks for a team-assigned player and not a connected one. A mechanic that
- * needs no phones has no reason to care whether a screen is awake, and a
- * mechanic that does care states its own requirement, which wins over this.
- */
-export const EVERY_TEAM_NEEDS_A_PLAYER: MatchChallengeReadinessRequirement = {
-  minParticipantsPerTeam: 1,
-  requiresBothTeams: true,
-  requiresTeamAssignment: true,
-  requiresConnectedPresence: false,
-};
+export { EVERY_TEAM_NEEDS_A_PLAYER };
 
 @Injectable()
 export class MatchSnapshotComposer
@@ -124,6 +116,10 @@ export class MatchSnapshotComposer
       // the live name every screen should show.
       new Map((snapshot.teams ?? []).map((team) => [team.id, team.name])),
       snapshot.sessionId,
+      {
+        participants: snapshot.participants ?? [],
+        teams: snapshot.teams ?? [],
+      },
     );
   }
 
@@ -190,9 +186,11 @@ export class MatchSnapshotComposer
     actor: LiveSessionActor,
     liveTeamNames: ReadonlyMap<string, string> = new Map(),
     sessionId?: string,
+    roster?: MatchTitlesRoster,
   ): Promise<LiveSessionMatchProjection> {
     const presentation = MATCH_STAGE_PRESENTATION[match.stage];
     const isController = actor.kind === 'user';
+    const unified = await this.unified(match, actor, sessionId);
 
     return {
       id: match.id,
@@ -213,7 +211,7 @@ export class MatchSnapshotComposer
             firstChooserTeamId: match.coinToss.winnerTeamId,
           }
         : { status: 'pending' },
-      unified: await this.unified(match, actor, sessionId),
+      unified,
       ...(match.currentChallenge
         ? {
             currentChallenge: {
@@ -259,7 +257,10 @@ export class MatchSnapshotComposer
       match.status === MatchStatus.COMPLETED
         ? { result: this.result(match) }
         : {}),
-      availableActions: isController ? this.controllerActions(match) : [],
+      titles: this.titles(match, roster),
+      availableActions: isController
+        ? this.controllerActions(match)
+        : this.pickerActions(match, actor, unified),
     };
   }
 
@@ -302,12 +303,18 @@ export class MatchSnapshotComposer
     sessionId?: string,
   ): Promise<LiveSessionUnifiedMatchProjection> {
     const positions = match.unifiedBoard();
-    // «خلّصتوها ✓»: only asked while the board is the screen, which is the only
-    // place it is shown, so a challenge in progress never pays for it.
-    const spent =
-      this.availability && sessionId && match.stage === MatchStage.BOARD
-        ? await this.availability.spentPositionKeys(match, sessionId)
-        : new Set<string>();
+    // «خلّصتوها ✓» and «غير متاح»: only asked while the board is the screen,
+    // which is the only place they are shown, so a challenge in progress never
+    // pays for it.
+    // The result screen too: the picker's phone chooses the next challenge
+    // from there, and must see the same played and unavailable positions.
+    const contentState =
+      this.availability &&
+      sessionId &&
+      (match.stage === MatchStage.BOARD ||
+        match.stage === MatchStage.CHALLENGE_RESULT)
+        ? await this.availability.positionContentState(match, sessionId)
+        : undefined;
     const preflight = await this.unifiedPreflight(match, actor);
     const occurrences: LiveSessionConfiguredOccurrence[] = [];
     // A repeated World is described once; its two occurrences still keep their own
@@ -348,7 +355,7 @@ export class MatchSnapshotComposer
       occurrences,
       board: {
         positions: positions.map((position) =>
-          this.unifiedPosition(match, position, spent),
+          this.unifiedPosition(match, position, contentState),
         ),
         totalPositionCount: MATCH_UNIFIED_BOARD_POSITION_COUNT,
         completedPositionCount:
@@ -358,7 +365,57 @@ export class MatchSnapshotComposer
         ? { selectingTeamId: match.selectingTeamId }
         : {}),
       ...(preflight ? { preflight } : {}),
+      ...(await this.picking(match)),
     };
+  }
+
+  /** Who picks the next challenge from their phone (see `matchPicker`). */
+  private async picking(
+    match: Match,
+  ): Promise<
+    Pick<LiveSessionUnifiedMatchProjection, 'pickingTeamId' | 'picker'>
+  > {
+    if (!match.pickingTeamId()) return {};
+    const session = await this.sessions.findById(match.liveSessionId);
+    if (!session) return {};
+    const { pickingTeamId, picker } = matchPicker(match, session.serialize());
+    return {
+      ...(pickingTeamId ? { pickingTeamId } : {}),
+      picker: picker ?? null,
+    };
+  }
+
+  /**
+   * What the picker's phone may do: choose a position on the result screen or
+   * the board, and start the prepared one once every team has its players.
+   * Every other phone gets nothing — the server refuses them the same way.
+   */
+  private pickerActions(
+    match: Match,
+    actor: LiveSessionActor,
+    unified: LiveSessionUnifiedMatchProjection,
+  ): string[] {
+    if (
+      actor.kind !== 'participant' ||
+      match.status !== MatchStatus.ACTIVE ||
+      !unified.picker ||
+      unified.picker.participantId !== actor.participantId
+    ) {
+      return [];
+    }
+    if (
+      match.stage === MatchStage.CHALLENGE_RESULT ||
+      match.stage === MatchStage.BOARD
+    ) {
+      return ['match:pick-challenge'];
+    }
+    if (
+      match.stage === MatchStage.PREFLIGHT &&
+      unified.preflight?.readyToLaunch
+    ) {
+      return ['match:start-challenge'];
+    }
+    return [];
   }
 
   /**
@@ -500,7 +557,7 @@ export class MatchSnapshotComposer
   private unifiedPosition(
     match: Match,
     position: ReturnType<Match['unifiedBoard']>[number],
-    spent: ReadonlySet<string> = new Set(),
+    contentState?: PositionContentState,
   ): LiveSessionUnifiedBoardPosition {
     const occurrence = match.occurrences.find(
       (candidate) => candidate.index === position.occurrenceIndex,
@@ -512,6 +569,9 @@ export class MatchSnapshotComposer
       challengeTypeSlug: position.challengeTypeSlug,
     });
     const launchability = this.worlds.launchabilityFor(position);
+    // Projected, never stored: the Match keeps the position open, and a later
+    // board shows it playable again once the catalogue can fill it.
+    const contentShort = contentState?.short.has(position.positionKey) ?? false;
     return {
       positionKey: position.positionKey,
       occurrenceIndex: position.occurrenceIndex,
@@ -525,17 +585,21 @@ export class MatchSnapshotComposer
       // The mechanic's own launcher declares this; nothing infers it from a slug.
       requiresPhones: launcher?.launchRequirements.requiresPhones ?? false,
       launchability,
-      status: position.status,
-      ...(position.status === MatchSlotStatus.UNAVAILABLE ||
+      status: contentShort ? MatchSlotStatus.UNAVAILABLE : position.status,
+      ...(contentShort ||
+      position.status === MatchSlotStatus.UNAVAILABLE ||
       launchability !== MatchSlotLaunchability.LAUNCHABLE
         ? {
-            unavailableReason:
-              position.status === MatchSlotStatus.UNAVAILABLE
+            unavailableReason: contentShort
+              ? ('content_short' as const)
+              : position.status === MatchSlotStatus.UNAVAILABLE
                 ? ('invalid_configuration' as const)
                 : ('launcher_not_implemented' as const),
           }
         : {}),
-      ...(spent.has(position.positionKey) ? { contentSpent: true } : {}),
+      ...(contentState?.spent.has(position.positionKey)
+        ? { contentSpent: true }
+        : {}),
       ...(position.runtimeId ? { runtimeId: position.runtimeId } : {}),
       ...(position.completedAt
         ? { completedAt: position.completedAt.toISOString() }
@@ -592,6 +656,26 @@ export class MatchSnapshotComposer
       signedTotal: score.signedTotal,
       displayTotal: score.displayTotal,
     };
+  }
+
+  /**
+   * The end-of-Match titles, computed from the stored results on every read.
+   * Only once the Match is complete; an old Match without player data, or a
+   * roster that cannot be read, has none — never an error.
+   */
+  private titles(match: Match, roster?: MatchTitlesRoster): MatchTitles | null {
+    if (
+      !roster ||
+      (match.stage !== MatchStage.MATCH_COMPLETE &&
+        match.status !== MatchStatus.COMPLETED)
+    ) {
+      return null;
+    }
+    return readMatchTitles({
+      results: match.challengeResults,
+      roster,
+      matchWinnerTeamId: match.result().winnerTeamId,
+    });
   }
 
   private result(match: Match): LiveSessionMatchProjection['result'] {

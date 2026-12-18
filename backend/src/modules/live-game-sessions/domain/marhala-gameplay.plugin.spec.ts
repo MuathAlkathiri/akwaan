@@ -77,7 +77,40 @@ describe('المرحلة gameplay', () => {
    * holding, because that is who sends a player command in the running product —
    * a spec that omitted it was exercising a caller the runtime never produces.
    */
+  /**
+   * A command, and — for a right answer — the holder's «ارموا النرد» straight
+   * after, so a spec about movement reads the turn once it has moved. The
+   * answer's own event is kept. `sendRaw` stops at the roll.
+   */
   const send = (
+    type: string,
+    runtimeState: GameplayModeState,
+    payload: GameplayModeState = {},
+    submittedBy?: string,
+  ) => {
+    const result = sendRaw(type, runtimeState, payload, submittedBy);
+    if (
+      type !== MARHALA_COMMANDS.submitAnswer ||
+      result.runtimeState.phase !== 'rolling'
+    ) {
+      return result;
+    }
+    const rolled = sendRaw(
+      MARHALA_COMMANDS.rollDice,
+      result.runtimeState,
+      payload.assignmentSequence !== undefined
+        ? { assignmentSequence: payload.assignmentSequence }
+        : {},
+      submittedBy,
+    );
+    return {
+      ...rolled,
+      eventType: result.eventType,
+      eventPayload: result.eventPayload,
+    };
+  };
+
+  const sendRaw = (
     type: string,
     runtimeState: GameplayModeState,
     payload: GameplayModeState = {},
@@ -108,7 +141,10 @@ describe('المرحلة gameplay', () => {
         // An expiry is only ever sent once the clock has run out: give the
         // question a deadline already behind NOW unless the test set one.
         runtimeState:
-          type === MARHALA_COMMANDS.expireQuestion && !runtimeState.deadlineAt
+          (type === MARHALA_COMMANDS.expireQuestion ||
+            type === MARHALA_COMMANDS.expireDifficulty ||
+            type === MARHALA_COMMANDS.expireRoll) &&
+          !runtimeState.deadlineAt
             ? { ...runtimeState, deadlineAt: '2026-08-20T11:59:00.000Z' }
             : runtimeState,
         roundState: { phase: runtimeState.phase },
@@ -431,8 +467,8 @@ describe('المرحلة gameplay', () => {
     });
 
     it('stays put on a normal tile', () => {
-      // From 1, easy can only reach 2 or 3; aim from 6 where easy reaches 7 or 8.
-      const open = opened('easy', at(6));
+      // From 7, easy reaches 8 or 9: both plain stations.
+      const open = opened('easy', at(7));
       const next = send(MARHALA_COMMANDS.submitAnswer, open, {
         answer: 'روكستار',
       }).runtimeState;
@@ -440,34 +476,35 @@ describe('المرحلة gameplay', () => {
       if (turn.tile === 'normal') {
         expect(turn.finalLanding).toBe(turn.baseLanding);
       }
-      expect(['normal', 'boost']).toContain(turn.tile);
+      expect(turn.tile).toBe('normal');
     });
 
     it('takes a boost to its destination', () => {
-      // From 2, easy lands on 3 or 4: 3 is a ladder to 7, 4 is a plain station.
-      const open = opened('easy', at(2));
+      // From 5, easy lands on 6 or 7: 6 is a ladder to 11, 7 is plain.
+      const open = opened('easy', at(5));
       const turn = turnsOf(
         send(MARHALA_COMMANDS.submitAnswer, open, { answer: 'روكستار' })
           .runtimeState,
       ).at(-1)!;
       if (turn.tile === 'boost') {
-        expect(turn.baseLanding).toBe(3);
-        expect(turn.finalLanding).toBe(7);
+        expect(turn.baseLanding).toBe(6);
+        expect(turn.finalLanding).toBe(11);
       } else {
         expect(turn.tile).toBe('normal');
-        expect(turn.finalLanding).toBe(4);
+        expect(turn.finalLanding).toBe(7);
       }
     });
 
     it('never resolves a second tile after an effect', () => {
       // Every destination is a safe tile by configuration, so one resolution is
       // always enough — no boost → trap → boost recursion exists.
-      const open = opened('easy', at(2));
+      // From 10, easy lands on 11 (plain) or 12 (a slide to 5).
+      const open = opened('easy', at(10));
       const turn = turnsOf(
         send(MARHALA_COMMANDS.submitAnswer, open, { answer: 'روكستار' })
           .runtimeState,
       ).at(-1)!;
-      expect([1, 2, 7, 13, 16, turn.baseLanding]).toContain(turn.finalLanding);
+      expect([5, 11]).toContain(turn.finalLanding);
     });
 
     it('passes the turn when the race continues', () => {
@@ -486,8 +523,8 @@ describe('المرحلة gameplay', () => {
   });
 
   describe('reaching the finish', () => {
-    it('wins by landing exactly on 16', () => {
-      const open = opened('easy', at(15));
+    it('wins by landing exactly on 21', () => {
+      const open = opened('easy', at(20));
       const next = send(MARHALA_COMMANDS.submitAnswer, open, {
         answer: 'روكستار',
       }).runtimeState;
@@ -498,8 +535,8 @@ describe('المرحلة gameplay', () => {
       });
     });
 
-    it('wins by passing 16 rather than overshooting off the board', () => {
-      const open = opened('hard', at(13));
+    it('wins by passing 21 rather than overshooting off the board', () => {
+      const open = opened('hard', at(19));
       const next = send(MARHALA_COMMANDS.submitAnswer, open, {
         answer: 'روكستار',
       }).runtimeState;
@@ -507,11 +544,11 @@ describe('المرحلة gameplay', () => {
       expect(positionsOf(next)[TEAM_A]).toBe(MARHALA_FINISH_POSITION);
     });
 
-    it('records an overshoot as landing on 16, never off the board', () => {
-      // From 13 hard rolls 4–6, so the base landing is 17, 18 or 19. The turn the
-      // board narrates must say 16: a recorded position that does not exist on the
+    it('records an overshoot as landing on 21, never off the board', () => {
+      // From 19 hard rolls 4–6, so the base landing is 23, 24 or 25. The turn the
+      // board narrates must say 21: a recorded position that does not exist on the
       // board would be nonsense for any screen reading it back.
-      const open = opened('hard', at(13));
+      const open = opened('hard', at(19));
       const turn = turnsOf(
         send(MARHALA_COMMANDS.submitAnswer, open, { answer: 'روكستار' })
           .runtimeState,
@@ -522,21 +559,23 @@ describe('المرحلة gameplay', () => {
       expect(turn.tile).toBe('finish');
     });
 
-    it('wins when a boost carries the team to the finish', () => {
-      // From 11, easy lands on 12 or 13; 12 is a boost straight to 16.
-      const open = opened('easy', at(11));
+    it('takes a slide down to its foot', () => {
+      // From 16, easy lands on 17 (plain) or 18 (a slide to 9).
+      const open = opened('easy', at(16));
       const next = send(MARHALA_COMMANDS.submitAnswer, open, {
         answer: 'روكستار',
       }).runtimeState;
       const turn = turnsOf(next).at(-1)!;
-      if (turn.baseLanding === 12) {
-        expect(turn.finalLanding).toBe(16);
-        expect(next.phase).toBe('completed');
+      if (turn.baseLanding === 18) {
+        expect(turn.tile).toBe('trap');
+        expect(turn.finalLanding).toBe(9);
+      } else {
+        expect(turn.finalLanding).toBe(17);
       }
     });
 
     it('accepts no further command once the race is won', () => {
-      const won = send(MARHALA_COMMANDS.submitAnswer, opened('easy', at(15)), {
+      const won = send(MARHALA_COMMANDS.submitAnswer, opened('easy', at(20)), {
         answer: 'روكستار',
       }).runtimeState;
       for (const type of Object.values(MARHALA_COMMANDS)) {
@@ -667,12 +706,154 @@ describe('المرحلة gameplay', () => {
     });
   });
 
+  describe('batch 5: the choice clock, the roll and the count', () => {
+    it('waits for the dice after a right answer, moving nobody yet', () => {
+      const open = opened('medium', at(8));
+      const right = sendRaw(MARHALA_COMMANDS.submitAnswer, open, {
+        answer: 'روكستار',
+      }).runtimeState;
+      expect(right.phase).toBe('rolling');
+      expect(positionsOf(right)[TEAM_A]).toBe(8);
+      expect(turnsOf(right)).toHaveLength(0);
+      expect(right.deadlineAt).toBe(
+        new Date(NOW.getTime() + 5_000).toISOString(),
+      );
+      // The answer is public now; the roll is not.
+      const shown = MARHALA_GAMEPLAY_PLUGIN.projectRuntimeState!(right);
+      const pending = JSON.parse(String(shown.pendingTurnJson));
+      expect(pending).toMatchObject({
+        correct: true,
+        correctAnswer: 'روكستار',
+      });
+      expect(pending.movement).toBeUndefined();
+    });
+
+    it('credits the answerer on the turn, even when the clock rolls (batch 7)', () => {
+      const right = sendRaw(
+        MARHALA_COMMANDS.submitAnswer,
+        opened('easy', at(2)),
+        {
+          answer: 'روكستار',
+        },
+      ).runtimeState;
+      const rolled = turnsOf(
+        sendRaw(MARHALA_COMMANDS.expireRoll, {
+          ...right,
+          deadlineAt: '2026-08-20T11:59:00.000Z',
+        }).runtimeState,
+      ).at(-1)!;
+      expect(rolled).toMatchObject({
+        correct: true,
+        participantId: 'player-a',
+      });
+      const wrong = turnsOf(
+        send(MARHALA_COMMANDS.submitAnswer, opened('easy', at(2)), {
+          answer: 'خطأ',
+        }).runtimeState,
+      ).at(-1)!;
+      expect(wrong).toMatchObject({
+        correct: false,
+        participantId: 'player-a',
+      });
+    });
+
+    it('rolls the same seeded value by hand or by the clock', () => {
+      const open = opened('hard', at(2));
+      const right = sendRaw(MARHALA_COMMANDS.submitAnswer, open, {
+        answer: 'روكستار',
+      }).runtimeState;
+      const byHand = turnsOf(
+        sendRaw(MARHALA_COMMANDS.rollDice, right).runtimeState,
+      ).at(-1)!;
+      const byClock = turnsOf(
+        sendRaw(MARHALA_COMMANDS.expireRoll, {
+          ...right,
+          deadlineAt: '2026-08-20T11:59:00.000Z',
+        }).runtimeState,
+      ).at(-1)!;
+      expect(byClock.movement).toBe(byHand.movement);
+      expect(byHand.correctAnswer).toBe('روكستار');
+    });
+
+    it('refuses to roll by itself before five seconds', () => {
+      const right = sendRaw(
+        MARHALA_COMMANDS.submitAnswer,
+        opened('easy', at(1)),
+        { answer: 'روكستار' },
+      ).runtimeState;
+      expect(() => sendRaw(MARHALA_COMMANDS.expireRoll, right)).toThrow(
+        expect.objectContaining({ code: 'MARHALA_DEADLINE_NOT_REACHED' }),
+      );
+    });
+
+    it('starts the next choice clock after the move has been shown', () => {
+      const moved = send(MARHALA_COMMANDS.submitAnswer, opened('easy', at(7)), {
+        answer: 'روكستار',
+      }).runtimeState;
+      const turn = turnsOf(moved).at(-1)!;
+      const beat = 1100 + turn.movement! * 320 + 1600;
+      expect(moved.phase).toBe('difficulty-choice');
+      expect(moved.deadlineAt).toBe(
+        new Date(NOW.getTime() + beat + 20_000).toISOString(),
+      );
+    });
+
+    it('picks «متوسط» when the choice clock runs out', () => {
+      const next = send(MARHALA_COMMANDS.expireDifficulty, runtime());
+      expect(next.runtimeState.phase).toBe('question-pending');
+      expect(next.runtimeState.selectedDifficulty).toBe('medium');
+    });
+
+    it('falls back to a band the catalog can serve', () => {
+      const next = send(
+        MARHALA_COMMANDS.expireDifficulty,
+        runtime({ availableDifficultiesJson: JSON.stringify(['hard']) }),
+      );
+      expect(next.runtimeState.selectedDifficulty).toBe('hard');
+    });
+
+    it('refuses to pick for the team before twenty seconds', () => {
+      expect(() =>
+        send(
+          MARHALA_COMMANDS.expireDifficulty,
+          runtime({ deadlineAt: '2026-08-20T12:00:10.000Z' }),
+        ),
+      ).toThrow(
+        expect.objectContaining({ code: 'MARHALA_DEADLINE_NOT_REACHED' }),
+      );
+    });
+
+    it('opens the challenge behind the 3-2-1 count, then the choice clock', () => {
+      const activated = MARHALA_GAMEPLAY_PLUGIN.activatePresentation!(
+        runtime(),
+        NOW,
+        { sessionId: 's1', runtimeId: 'runtime-1', runtimeState: runtime() },
+      ) as GameplayModeState;
+      const opensAt = NOW.getTime() + 1200 + 2650;
+      expect(activated.visibleFrom).toBe(new Date(opensAt).toISOString());
+      expect(activated.deadlineAt).toBe(
+        new Date(opensAt + 20_000).toISOString(),
+      );
+      expect(() =>
+        send(MARHALA_COMMANDS.chooseDifficulty, activated, {
+          difficulty: 'easy',
+        }),
+      ).toThrow(
+        expect.objectContaining({ code: 'CHALLENGE_ITEM_NOT_STARTED' }),
+      );
+    });
+  });
+
   describe('the deadline contract', () => {
     it('expires the question, and only while one is open', () => {
       expect(MARHALA_GAMEPLAY_PLUGIN.deadline).toEqual({
         source: 'runtime-state',
         commandType: MARHALA_COMMANDS.expireQuestion,
         activePhases: ['question'],
+        commandTypeByPhase: {
+          'difficulty-choice': MARHALA_COMMANDS.expireDifficulty,
+          rolling: MARHALA_COMMANDS.expireRoll,
+        },
       });
     });
 
@@ -1390,10 +1571,18 @@ describe('المرحلة gameplay', () => {
       ).toThrow(
         expect.objectContaining({ code: 'TEAM_ACTION_WRONG_PARTICIPANT' }),
       );
-      // The holder's answer moves the token exactly as before.
-      const moved = as(MARHALA_COMMANDS.submitAnswer, open, 'a1', {
+      // The holder's answer, then the holder's roll, moves the token.
+      const right = as(MARHALA_COMMANDS.submitAnswer, open, 'a1', {
         answer: 'روكستار',
       });
+      expect(right.phase).toBe('rolling');
+      expect(() => as(MARHALA_COMMANDS.rollDice, right, 'a2')).toThrow(
+        expect.objectContaining({ code: 'TEAM_ACTION_WRONG_PARTICIPANT' }),
+      );
+      expect(() => as(MARHALA_COMMANDS.rollDice, right, 'b1')).toThrow(
+        expect.objectContaining({ code: 'MARHALA_NOT_YOUR_TURN' }),
+      );
+      const moved = as(MARHALA_COMMANDS.rollDice, right, 'a1');
       expect(turnsOf(moved)).toHaveLength(1);
       expect(turnsOf(moved)[0]).toMatchObject({
         correct: true,
@@ -1550,9 +1739,11 @@ describe('المرحلة gameplay', () => {
       const open = as(MARHALA_COMMANDS.openQuestion, chosen, '', {
         questionJson: JSON.stringify(question('easy')),
       });
-      const won = as(MARHALA_COMMANDS.submitAnswer, open, 'a1', {
-        answer: 'روكستار',
-      });
+      const won = as(
+        MARHALA_COMMANDS.rollDice,
+        as(MARHALA_COMMANDS.submitAnswer, open, 'a1', { answer: 'روكستار' }),
+        'a1',
+      );
       expect(won.phase).toBe('completed');
       expect(holderOf(won)).toBeUndefined();
     });

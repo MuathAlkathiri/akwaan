@@ -6,6 +6,8 @@
  * board composition, readiness, and match selection never restate a literal.
  */
 
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+
 export enum WorldContentStatus {
   DRAFT = 'draft',
   ACTIVE = 'active',
@@ -131,7 +133,8 @@ export const TOP5_RANKS: readonly number[] = [1, 2, 3, 4, 5];
 /** The remaining five score nothing. */
 export const TOP5_TRAP_COUNT = TOP5_ENTRY_COUNT - TOP5_RANKED_COUNT;
 /** Seconds one team has to decide keep-or-give on the card in front of it. */
-export const TOP5_TURN_SECONDS = 15;
+/** Each card waits this long; on expiry it stays with the team deciding it. */
+export const TOP5_TURN_SECONDS = Number(process.env.TOP5_TURN_SECONDS ?? 30);
 
 /**
  * "ركّبها" — asymmetric visual assembly. Each puzzle has one private reference
@@ -255,8 +258,10 @@ export const LAQATHA_ITEM_COUNT = 3;
 export const LAQATHA_VALUES = [5, 4, 3, 2, 1] as const;
 /** A new clue becomes available every ten seconds. */
 export const LAQATHA_REVEAL_SECONDS = 10;
-/** A team that claims gets ten seconds to submit the movie title. */
-export const LAQATHA_CLAIM_SECONDS = 10;
+/** The player who claims gets twenty-five seconds to submit the movie title. */
+export const LAQATHA_CLAIM_SECONDS = 25;
+/** A resolved movie's reveal holds this long before play moves on by itself. */
+export const LAQATHA_REVEAL_HOLD_SECONDS = 20;
 
 /**
  * Celebrities Signature: اكشفني.
@@ -323,7 +328,7 @@ export const LA_TAHRIQHA_CORRECT_COUNT = 5;
 export const LA_TAHRIQHA_DISTRACTOR_COUNT = 3;
 /** A team must commit to at least three ingredients for the dish to count. */
 export const LA_TAHRIQHA_MIN_SELECTION = 3;
-/** And may never name more than five, because five is the whole recipe. */
+/** And may never lock more than five: five correct picks is the full dish (a typed dish may hold more true ingredients, §10.2). */
 export const LA_TAHRIQHA_MAX_SELECTION = 5;
 /**
  * The extra paid for naming the exact recipe.
@@ -342,6 +347,35 @@ export const LA_TAHRIQHA_PERFECT_BONUS = 2;
  */
 export const LA_TAHRIQHA_DEFAULT_DISH_SECONDS = 30;
 
+/** The window for one typed dish: the captain types, so it gets longer than the card baseline. */
+export const LA_TAHRIQHA_TYPED_DISH_SECONDS = 60;
+
+/**
+ * Kitchen staples every dish quietly assumes. Naming one proves nothing about
+ * the dish and can never be one of its five, so a typed pick of one is refused
+ * rather than burned. Stored as `normalizeAnswer` forms because pantry keys
+ * (the Food answer library's canonicalKeys) are compared in that form.
+ */
+export const LA_TAHRIQHA_STAPLE_KEYS: readonly string[] = [
+  'ملح',
+  'ماء',
+  'زيت',
+  'سمن',
+  'زبدة',
+  'سكر',
+  'فلفل أسود',
+  'بهارات مشكلة',
+  'بصل',
+  'ثوم',
+].map((staple) => normalizeAnswer(staple));
+
+/** Refusal copy for a staple pick. */
+export const LA_TAHRIQHA_STAPLE_MESSAGE_AR =
+  'هذا من المكونات الأساسية، اختر غيره';
+
+/** Refusal copy for an ingredient already named in the dish title. */
+export const LA_TAHRIQHA_NAME_KEY_MESSAGE_AR = 'مذكور في اسم الطبق، اختر غيره';
+
 /** Music Signature: من أول نغمة. */
 export const FIRST_NOTE_SLUG = 'first-note';
 export const FIRST_NOTE_ITEM_COUNT = 3;
@@ -359,6 +393,16 @@ export const FIRST_NOTE_MIN_BID_SECONDS = 1;
  */
 export const FIRST_NOTE_OPENING_MIN_BID_SECONDS = 8;
 export const FIRST_NOTE_MAX_BID_SECONDS = 15;
+/**
+ * How long a resolved song's reveal holds before play moves on by itself.
+ *
+ * A reveal hold, not an answer timer: the answer and the steal stay untimed
+ * (owner decision 2026-12-15). The navigator's phone or the host can move on
+ * sooner.
+ */
+export const FIRST_NOTE_REVEAL_HOLD_SECONDS = Number(
+  process.env.FIRST_NOTE_REVEAL_HOLD_SECONDS ?? 20,
+);
 
 export type ContentPattern =
   | 'generic'

@@ -45,3 +45,30 @@ export function top5PayloadProblems(raw: unknown): string[] {
   if (ranks.join(',') !== TOP5_RANKS.join(',')) problems.push('ranks');
   return problems;
 }
+
+const FIGURE_IN_LABEL = /^(.*?\S)\s*[(（]\s*([0-9٠-٩][^)）]*?)\s*[)）]\s*$/;
+
+/**
+ * A card's name and its figure, kept apart.
+ *
+ * The figure («474 هدفًا») is part of the answer: it may be shown only when the
+ * card is revealed. Older items carry it inside the label —
+ * «ليونيل ميسي (474 هدفًا)» — so a label ending in a parenthesised figure is
+ * split here, at the door, and the game never shows it during play. An item
+ * that already has `valueLabel` keeps it, and its label is left as written.
+ */
+export function splitTop5Figure(entry: {
+  label: string;
+  valueLabel?: string;
+}): { label: string; valueLabel?: string } {
+  const own = entry.valueLabel?.trim();
+  if (own) return { label: entry.label, valueLabel: own };
+  const match = FIGURE_IN_LABEL.exec(entry.label);
+  if (!match) return { label: entry.label };
+  return {
+    label: match[1],
+    valueLabel: match[2].replace(/[٠-٩]/g, (d) =>
+      String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)),
+    ),
+  };
+}

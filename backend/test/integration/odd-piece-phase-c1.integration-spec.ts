@@ -2,6 +2,21 @@ import crypto from 'crypto';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { Connection } from 'mongoose';
+import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
+import {
+  CHALLENGE_COUNT_LEAD_MS,
+  CHALLENGE_COUNT_MS,
+} from '../../src/modules/live-game-sessions/domain/challenge-count';
+import {
+  ODD_PIECE_CLAIM_SECONDS,
+  ODD_PIECE_SEARCH_SECONDS,
+  ODD_PIECE_STEAL_SECONDS,
+  oddPieceAction,
+} from '../../src/modules/live-game-sessions/domain/odd-piece-hotspot-gameplay.plugin';
+import {
+  assignmentFor,
+  parseTeamActionAssignments,
+} from '../../src/modules/live-game-sessions/domain/team-action-assignment';
 import { createIntegrationTestApp } from '../helpers/test-app';
 import {
   connectTestDatabase,
@@ -324,10 +339,23 @@ describe('Odd Piece Phase C.1 local multiplayer verification', () => {
     await acknowledge(session.sessionId, team2a, `c1-${team2a.participantId}`);
     const open = await state(session.sessionId);
     expect(open.phase).toBe('open');
-    const discussionSeconds =
-      (Date.parse(String(open.deadlineAt)) - Date.now()) / 1000;
-    expect(discussionSeconds).toBeGreaterThan(28);
-    expect(discussionSeconds).toBeLessThanOrEqual(30.5);
+    // The first picture opens behind «3، 2، 1، يلا!»: the search clock (code,
+    // not World data) runs from `visibleFrom`, and no claim lands before it.
+    const opensAt = Date.parse(String(open.visibleFrom));
+    const countSeconds = (opensAt - Date.now()) / 1000;
+    expect(countSeconds).toBeGreaterThan(
+      (CHALLENGE_COUNT_LEAD_MS + CHALLENGE_COUNT_MS) / 1000 - 1.5,
+    );
+    expect(countSeconds).toBeLessThanOrEqual(
+      (CHALLENGE_COUNT_LEAD_MS + CHALLENGE_COUNT_MS) / 1000,
+    );
+    expect(Date.parse(String(open.deadlineAt)) - opensAt).toBe(
+      ODD_PIECE_SEARCH_SECONDS * 1000,
+    );
+    await expect(
+      command(session.sessionId, team1a, 'claim-odd-piece-hotspot'),
+    ).rejects.toMatchObject({ code: 'CHALLENGE_ITEM_NOT_STARTED' });
+    await waitForChallengeItemVisible(String(open.visibleFrom));
 
     const privateOpen = await app
       .get(GetGameplayRuntime)
@@ -345,8 +373,8 @@ describe('Odd Piece Phase C.1 local multiplayer verification', () => {
     expect(claimed.answerOwnerTeamId).toBe(team1.id);
     const answerSeconds =
       (Date.parse(String(claimed.deadlineAt)) - Date.now()) / 1000;
-    expect(answerSeconds).toBeGreaterThan(4.2);
-    expect(answerSeconds).toBeLessThanOrEqual(5.5);
+    expect(answerSeconds).toBeGreaterThan(ODD_PIECE_CLAIM_SECONDS - 0.8);
+    expect(answerSeconds).toBeLessThanOrEqual(ODD_PIECE_CLAIM_SECONDS + 0.5);
     await command(session.sessionId, team1a, 'submit-odd-piece-hotspot', {
       x: 0.1,
       y: 0.1,
@@ -356,7 +384,16 @@ describe('Odd Piece Phase C.1 local multiplayer verification', () => {
     expect(wrong.answerOwnerTeamId).toBe(team2.id);
     const handoffSeconds =
       (Date.parse(String(wrong.deadlineAt)) - Date.now()) / 1000;
-    expect(handoffSeconds).toBeGreaterThan(4.2);
+    expect(handoffSeconds).toBeGreaterThan(ODD_PIECE_STEAL_SECONDS - 0.8);
+    expect(handoffSeconds).toBeLessThanOrEqual(ODD_PIECE_STEAL_SECONDS + 0.5);
+    // Before the reveal a surface learns which team spent its tap, never where.
+    const midProjection = (
+      await app.get(GetGameplayRuntime).execute(session.sessionId, team2a)
+    ).gameplay?.modeState;
+    expect(midProjection?.attemptsJson).toBe('[]');
+    expect(JSON.parse(String(midProjection?.spentAttemptsJson))).toEqual([
+      { teamId: team1.id, outcome: 'wrong' },
+    ]);
     await command(session.sessionId, team2a, 'submit-odd-piece-hotspot', {
       x: 0.5,
       y: 0.5,
@@ -370,6 +407,13 @@ describe('Odd Piece Phase C.1 local multiplayer verification', () => {
     expect(String(revealedProjection.gameplay?.modeState.revealJson)).toContain(
       'targetVehicleIdentity',
     );
+    // At the reveal, the taps come out with where they landed.
+    expect(
+      JSON.parse(String(revealedProjection.gameplay?.modeState.attemptsJson)),
+    ).toEqual([
+      expect.objectContaining({ teamId: team1.id, x: 0.1, y: 0.1 }),
+      expect.objectContaining({ teamId: team2.id, x: 0.5, y: 0.5 }),
+    ]);
 
     await app
       .get(UpdateParticipantPresence)
@@ -393,7 +437,25 @@ describe('Odd Piece Phase C.1 local multiplayer verification', () => {
       command(session.sessionId, team1a, 'advance-odd-piece-hotspot'),
     ).rejects.toThrow();
 
-    const playNext = async (actor: LiveSessionActor, teamId: string) => {
+    /**
+     * The phone holding a team's action for the current picture. Each picture
+     * moves it to the next player of the team (one phone per team decision,
+     * 2026-11-27), so a picture is claimed by its holder, not a fixed phone.
+     */
+    const holderOf = async (teamId: string) => {
+      const assignment = assignmentFor(
+        parseTeamActionAssignments(
+          (await state(session.sessionId)).teamActionJson,
+        ),
+        oddPieceAction(teamId),
+      );
+      return session.participants.find(
+        (participant) =>
+          participant.participantId === assignment?.participantId,
+      )!;
+    };
+
+    const playNext = async (teamId: string) => {
       await command(
         session.sessionId,
         controller(),
@@ -404,16 +466,18 @@ describe('Odd Piece Phase C.1 local multiplayer verification', () => {
         controller(),
         `c1-shared-${Math.random()}`,
       );
+      // Each team's surface is acknowledged by this picture's holder.
       await acknowledge(
         session.sessionId,
-        team1a,
-        `c1-reconnected-${Math.random()}`,
+        await holderOf(team1.id),
+        `c1-team1-${Math.random()}`,
       );
       await acknowledge(
         session.sessionId,
-        team2a,
-        `c1-opponent-${Math.random()}`,
+        await holderOf(team2.id),
+        `c1-team2-${Math.random()}`,
       );
+      const actor = await holderOf(teamId);
       expect((await state(session.sessionId)).phase).toBe('open');
       await command(session.sessionId, actor, 'claim-odd-piece-hotspot');
       expect((await state(session.sessionId)).answerOwnerTeamId).toBe(teamId);
@@ -422,8 +486,8 @@ describe('Odd Piece Phase C.1 local multiplayer verification', () => {
         y: 0.5,
       });
     };
-    await playNext(team1a, team1.id);
-    await playNext(team1a, team1.id);
+    await playNext(team1.id);
+    await playNext(team1.id);
     await command(session.sessionId, controller(), 'advance-odd-piece-hotspot');
     const completed = await state(session.sessionId);
     expect(completed.phase).toBe('completed');

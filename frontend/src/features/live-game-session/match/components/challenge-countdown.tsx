@@ -1,6 +1,6 @@
 "use client";
 
-import { AlarmClock, Timer, TimerOff, Volume2, VolumeX } from "lucide-react";
+import { AlarmClock, Timer, TimerOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   countdownSeconds,
@@ -13,7 +13,6 @@ import {
   useCountdownCues,
   useCountdownSurface,
 } from "./countdown-presentation";
-import { useCountdownSoundPreference } from "./countdown-sound";
 
 /**
  * The seconds left, drawn once for every mechanic that has a deadline.
@@ -129,7 +128,6 @@ export function ChallengeCountdown({
             </>
           )}
         </div>
-        <CountdownSoundToggle />
       </div>
     );
   }
@@ -282,30 +280,4 @@ function UrgencyIcon({
   const Icon =
     urgency === "expired" ? TimerOff : urgency === "calm" ? Timer : AlarmClock;
   return <Icon className={className} aria-hidden {...rest} />;
-}
-
-/**
- * The room's sound switch, beside the timer it belongs to. On by default; the first
- * tap anywhere unlocks it, and someone can switch it off here. Exported
- * so a mechanic with its own room clock (Bomb) offers the same switch.
- */
-export function CountdownSoundToggle() {
-  const [enabled, setEnabled] = useCountdownSoundPreference();
-  return (
-    <button
-      type="button"
-      data-testid="countdown-sound-toggle"
-      aria-pressed={enabled}
-      aria-label={enabled ? "إيقاف الأصوات" : "تشغيل الأصوات"}
-      title={enabled ? "إيقاف الأصوات" : "تشغيل الأصوات"}
-      onClick={() => setEnabled(!enabled)}
-      className="grid size-10 shrink-0 place-items-center self-end rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))] transition-colors hover:bg-brand-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      {enabled ? (
-        <Volume2 className="size-5" aria-hidden />
-      ) : (
-        <VolumeX className="size-5" aria-hidden />
-      )}
-    </button>
-  );
 }

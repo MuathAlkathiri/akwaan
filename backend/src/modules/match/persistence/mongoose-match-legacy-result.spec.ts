@@ -3,6 +3,7 @@ import { ScoringRuleRegistry } from '../../scoring/application/scoring-rule.regi
 import { ScoringService } from '../../scoring/application/scoring.service';
 import { MongooseMatchRepository } from './mongoose-match.repository';
 import { MatchDocument } from './match.schema';
+import { computeMatchTitles } from '../domain/match-titles';
 
 /**
  * Matches stored before Match scoring was normalised still open.
@@ -138,6 +139,30 @@ describe('restoring a Match stored before scoring was normalised', () => {
       null;
     const tied = await repositoryReturning(drawn).findById('match-legacy');
     expect(tied!.serialize().challengeResults[0].tie).toBe(true);
+  });
+
+  it('has no end-of-Match titles, and reading them does not throw (batch 7)', async () => {
+    const finished = legacyDocument();
+    finished.status = 'completed';
+    finished.stage = 'match_complete';
+    const match = await repositoryReturning(finished).findById('match-legacy');
+
+    expect(
+      computeMatchTitles({
+        results: match!.challengeResults,
+        roster: {
+          participants: [
+            { id: 'p1', displayName: 'سارة', teamId: 'team-a' },
+            { id: 'p2', displayName: 'خالد', teamId: 'team-b' },
+          ],
+          teams: [
+            { id: 'team-a', name: 'الأخضر' },
+            { id: 'team-b', name: 'الوردي' },
+          ],
+        },
+        matchWinnerTeamId: match!.result().winnerTeamId,
+      }),
+    ).toBeNull();
   });
 
   it('leaves the board a legacy Match was actually played to', async () => {

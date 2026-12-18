@@ -6,9 +6,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/auth/auth-provider";
 import { TokenChip } from "@/components/layout/token-chip";
+import { LaunchBadge } from "@/features/entitlements/components/launch-badge";
+import { cssZoomOf } from "./host-scale";
 
 /** Worlds are the primary destination; everything else hangs off them. The
  *  public nav mirrors the approved Pencil homepage design. */
@@ -83,7 +84,11 @@ function holdAtTarget(target: HTMLElement) {
       frame = requestAnimationFrame(tick);
       return;
     }
-    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    // The margin is in the page's own px; the rectangle is in screen px, which
+    // differ by the host zoom on a host screen.
+    const margin =
+      (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) *
+      cssZoomOf(target);
     const drift = target.getBoundingClientRect().top - margin;
     // A drift wider than the viewport means we are no longer looking at the same
     // page we aimed at; leave it alone rather than yanking the reader back.
@@ -122,16 +127,36 @@ export function Header({
   variant = "default",
   hud,
   end,
+  onNavy = false,
+  boardRule = false,
 }: {
   merged?: boolean;
+  /**
+   * Match bar only: the Match board, whose World panels start under the bar,
+   * gets a 2.5px navy rule from 1024px. Phones keep the hairline.
+   */
+  boardRule?: boolean;
   variant?: "default" | "match";
+  /**
+   * Match bar only: the bar lies clear over the challenge lobby's page (white
+   * with rays) instead of on its own white strip. Only its background changes.
+   */
+  onNavy?: boolean;
   /** Match bar only: a control at the far end, opposite the logo. */
   end?: React.ReactNode;
   /** The Match HUD (scoreboard) placed opposite the logo in Match mode. */
   hud?: React.ReactNode;
 }) {
   if (variant === "match") {
-    return <MatchHeaderBar merged={merged} hud={hud} end={end} />;
+    return (
+      <MatchHeaderBar
+        merged={merged}
+        hud={hud}
+        end={end}
+        onNavy={onNavy}
+        boardRule={boardRule}
+      />
+    );
   }
   return <SiteHeader merged={merged} />;
 }
@@ -145,18 +170,27 @@ function MatchHeaderBar({
   merged,
   hud,
   end,
+  onNavy,
+  boardRule,
 }: {
   merged: boolean;
   hud?: React.ReactNode;
   end?: React.ReactNode;
+  onNavy: boolean;
+  boardRule: boolean;
 }) {
   return (
     <header
+      data-testid="match-header"
+      data-on-navy={onNavy || undefined}
       className={cn(
-        "sticky top-0 z-20 w-full shrink-0 bg-white",
-        merged
-          ? "border-b border-[hsl(var(--brand-navy)/.08)]"
-          : "border-b border-border/60",
+        "sticky top-0 z-20 w-full shrink-0",
+        onNavy
+          ? "bg-transparent"
+          : merged
+            ? "border-b border-[hsl(var(--brand-navy)/.08)] bg-white"
+            : "border-b border-border/60 bg-white",
+        boardRule && !onNavy && "lg:border-b-[2.5px] lg:border-lobby-ink",
       )}
     >
       {/* Below 820px the scoreboard cannot share a row with the logo and the
@@ -206,12 +240,11 @@ function SiteHeader({ merged }: { merged: boolean }) {
   const isLoginPage = pathname === "/login";
   // The site header is the website's nav for everyone, admins included. The
   // admin's own links live in the admin sidebar; here an admin gets only the way
-  // back into it.
+  // back into it. «مبارياتي» shows signed out too, as the design draws it: it
+  // asks for a sign-in and then opens.
   const visibleItems = [
     ...userNavItems,
-    ...(isAuthenticated && !isAdmin
-      ? [{ label: "مبارياتي", href: "/matches" }]
-      : []),
+    ...(!isAdmin ? [{ label: "مبارياتي", href: "/matches" }] : []),
     ...(isAdmin ? [{ label: "لوحة التحكم", href: "/admin" }] : []),
   ];
   const navItems = (closeOnNavigate = false) =>
@@ -230,9 +263,8 @@ function SiteHeader({ merged }: { merged: boolean }) {
           }}
           aria-current={isActive ? "page" : undefined}
           className={cn(
-            "relative whitespace-nowrap px-1 py-2.5 text-body text-[hsl(var(--brand-navy)/.72)] transition-colors duration-200 hover:text-[hsl(var(--brand-navy))] max-lg:flex max-lg:min-h-11 max-lg:items-center after:origin-center after:transition-transform after:duration-200 before:transition-[opacity,transform] before:duration-200",
-            isActive &&
-              "font-bold text-[hsl(var(--brand-navy))] after:absolute after:-bottom-0.5 after:left-1/2 after:h-px after:w-12 after:-translate-x-1/2 after:scale-x-100 after:bg-[hsl(var(--brand-navy)/.7)] before:absolute before:bottom-[-3px] before:left-1/2 before:z-10 before:size-1.5 before:-translate-x-1/2 before:scale-100 before:rounded-full before:bg-[hsl(var(--brand-gold))] before:opacity-100",
+            "relative whitespace-nowrap border-b-2 border-transparent px-1 py-2.5 text-base text-[#565270] no-underline transition-colors duration-200 hover:text-[#1B173B] max-[899px]:flex max-[899px]:min-h-11 max-[899px]:items-center",
+            isActive && "border-[#D9B168] font-bold text-[#1B173B]",
           )}
         >
           {item.label}
@@ -242,20 +274,21 @@ function SiteHeader({ merged }: { merged: boolean }) {
 
   // One header, one surface. It shares the page canvas instead of floating in a
   // second card, so the brand, navigation and Home content read as one system.
+  // Under 900px the nav folds into the menu.
   return (
     <header
+      data-testid="site-header"
+      data-merged={merged || undefined}
       className={cn(
         "sticky top-0 z-20 w-full shrink-0 bg-white",
-        merged
-          ? "border-b border-[hsl(var(--brand-navy)/.08)]"
-          : "border-b border-border/60",
+        "border-b border-[#ECEAF3]",
       )}
     >
-      <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:h-[84px] lg:px-20">
-        <div className="flex shrink-0 items-center">
+      <div className="relative mx-auto box-border flex h-[76px] max-w-[1440px] items-center justify-between gap-4 px-[clamp(16px,5vw,72px)] font-body">
+        <div className="relative flex shrink-0 items-center">
           <Link
             href="/"
-            className="relative block h-14 w-28 overflow-hidden sm:h-16 sm:w-36"
+            className="relative block h-[54px] w-[82px]"
             aria-label="أكوان - الرئيسية"
           >
             <Image
@@ -263,20 +296,42 @@ function SiteHeader({ merged }: { merged: boolean }) {
               alt="أكوان"
               fill
               priority
-              sizes="(min-width: 640px) 144px, 128px"
+              sizes="82px"
               className="object-contain"
             />
           </Link>
+          {/* Out of the row's flow, so it never moves the nav: it hangs from
+              the logo's foot. */}
+          <LaunchBadge className="absolute start-1 top-[calc(100%-0.5rem)]" />
         </div>
 
-        <nav className="hidden items-center gap-6 lg:flex lg:gap-8 xl:gap-10">
+        <nav
+          aria-label="التنقل"
+          className="hidden items-center gap-[clamp(20px,2.5vw,36px)] min-[900px]:flex"
+        >
           {navItems()}
         </nav>
 
-        <div className="flex min-w-28 shrink-0 items-center justify-end gap-1.5 sm:min-w-36 sm:gap-3">
+        <div className="flex shrink-0 items-center justify-end gap-3">
           {/* Matches left, and the door to more: the code field lives in the
-              panel it opens, so it shows on phones too, as a compact chip. */}
+              panel it opens, so it shows on phones too. */}
           <TokenChip />
+          {isAuthenticated ? (
+            <button
+              type="button"
+              onClick={logout}
+              className="hidden min-h-11 px-1 text-base text-[#565270] transition-colors hover:text-[#1B173B] min-[900px]:inline-flex min-[900px]:items-center"
+            >
+              خروج
+            </button>
+          ) : isLoginPage ? null : (
+            <Link
+              href="/login"
+              className="inline-flex h-11 items-center whitespace-nowrap rounded-full border-[2.5px] border-[#1B173B] bg-[#1B173B] px-4 text-[15px] font-bold text-white no-underline transition-colors hover:bg-[#1B173B]/90"
+            >
+              تسجيل الدخول
+            </Link>
+          )}
           <button
             type="button"
             aria-label={
@@ -285,50 +340,44 @@ function SiteHeader({ merged }: { merged: boolean }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileOpen((open) => !open)}
-            className="grid size-11 place-items-center rounded-full text-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.06)] lg:hidden"
+            className="grid size-11 shrink-0 place-items-center rounded-full text-[#1B173B] transition-colors hover:bg-[#1B173B]/5 min-[900px]:hidden"
           >
             {mobileOpen ? (
-              <X className="size-5" aria-hidden />
+              <X className="size-6" aria-hidden />
             ) : (
-              <Menu className="size-5" aria-hidden />
+              <Menu className="size-6" strokeWidth={2.5} aria-hidden />
             )}
           </button>
-          {isAuthenticated ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={logout}
-              className="min-h-11 text-muted-foreground hover:text-primary"
-            >
-              خروج
-            </Button>
-          ) : isLoginPage ? null : (
-            <Link
-              href="/login"
-              className="inline-flex min-h-11 items-center rounded-2xl bg-[hsl(var(--brand-navy))] px-3 py-2.5 text-small font-bold text-white shadow-[0px_5px_12px_0px_#1A183D1A] outline outline-1 -outline-offset-1 outline-[hsl(var(--brand-navy))] transition-colors hover:bg-[hsl(var(--brand-navy)/.92)] sm:px-5"
-            >
-              تسجيل الدخول
-            </Link>
-          )}
         </div>
 
         {mobileOpen && (
           <nav
             id="mobile-navigation"
-            className="absolute inset-x-3 top-[calc(100%_-_2px)] grid gap-1 rounded-2xl border border-[hsl(var(--brand-navy)/.08)] bg-white p-3 text-right shadow-[0_18px_42px_-24px_rgba(24,16,54,.32)] lg:hidden"
+            className="absolute inset-x-3 top-[calc(100%_-_2px)] grid gap-1 rounded-2xl border-[2.5px] border-[#1B173B] bg-white p-3 text-right shadow-[4px_5px_0_#1B173B] min-[900px]:hidden"
           >
             {navItems(true)}
             {isAuthenticated && !isAdmin ? (
-              // The chip is hidden on this width, so the menu carries the way
-              // to buy. It goes to the shop page rather than opening the panel:
-              // a panel inside a dropdown on a phone is a box inside a box.
+              // The chip opens a panel; inside a dropdown on a phone that is a
+              // box inside a box, so the menu goes to the shop page instead.
               <Link
                 href="/shop"
                 onClick={() => setMobileOpen(false)}
-                className="relative flex min-h-11 items-center whitespace-nowrap px-1 py-2 text-body font-bold text-[hsl(var(--brand-navy))]"
+                className="relative flex min-h-11 items-center whitespace-nowrap px-1 py-2 text-base font-bold text-[#1B173B]"
               >
                 زد مبارياتك
               </Link>
+            ) : null}
+            {isAuthenticated ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  logout();
+                }}
+                className="flex min-h-11 items-center px-1 text-start text-base text-[#565270]"
+              >
+                خروج
+              </button>
             ) : null}
           </nav>
         )}

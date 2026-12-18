@@ -61,25 +61,20 @@ describe("the cosmic background covers the player-facing Akwaan surfaces", () =>
 
   it("gives login its focused auth shell instead of the site background", () => {
     expect(hasCosmicBackground("/login")).toBe(false);
-    // Behaviour, not source text: the shell mounts the site header on an
-    // ordinary page and leaves it off login.
+    // Login is a public page: it keeps the site header (so a visitor can
+    // leave), but trades the cosmic background for its own rays.
     const home = renderShellAt("/");
     expect(screen.getByTestId("site-header")).toBeTruthy();
     home.unmount();
     renderShellAt("/login");
-    expect(screen.queryByTestId("site-header")).toBeNull();
+    expect(screen.getByTestId("site-header")).toBeTruthy();
 
     const authShell = readFileSync(
       resolve(SRC, "features/auth/components/auth-shell.tsx"),
       "utf8",
     );
-    expect(authShell).toContain("min-h-screen");
-    expect(authShell).toContain("bg-white");
-    expect(authShell).toContain("pointer-events-none");
-    // The new login is a card beside a panel, side by side from `lg` up and
-    // stacked on a phone with the form first.
-    expect(authShell).toContain("lg:flex-row");
-    expect(authShell).toContain("/how-to-play");
+    expect(authShell).toContain("PAGE_RAYS");
+    expect(authShell).toContain("100dvh");
   });
 
   it("stays off admin, paired phones, and live gameplay screens", () => {

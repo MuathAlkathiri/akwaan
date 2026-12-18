@@ -1,10 +1,14 @@
 import {
   FIRST_NOTE_GAMEPLAY_PLUGIN,
+  FIRST_NOTE_REVEAL_HOLD_SECONDS,
   FirstNoteRuntimeSong,
+  FIRST_NOTE_TURN_ACTION,
+  firstNoteNavigator,
   firstNoteReward,
   validateFirstNoteSong,
 } from './first-note-gameplay.plugin';
 import { GameplayModeState } from './gameplay-mode.plugin';
+import { challengeCountVisibleFrom } from './challenge-count';
 import { ContentMediaType } from '../../world-content/domain/world-content.constants';
 
 const song = (id: string): FirstNoteRuntimeSong => ({
@@ -58,10 +62,12 @@ const run = (
     runtimeState: state,
     roundState: { phase: state.phase },
   });
+// Activated a minute before the commands below, so the first song's 3-2-1
+// count is long over by the time anyone bids.
 const auction = () =>
   FIRST_NOTE_GAMEPLAY_PLUGIN.activatePresentation!(
     initial(),
-    new Date(),
+    new Date('2025-12-31T23:59:00Z'),
     context('p1'),
   ) as GameplayModeState;
 
@@ -192,8 +198,13 @@ describe('First Note answer, privacy, and progression', () => {
       t1: 14,
       t2: 0,
     });
+    // Who named it, on how many seconds (batch 7).
+    expect(JSON.parse(String(state.resultsJson))[0]).toMatchObject({
+      winnerParticipantId: 'p1b',
+      winnerSeconds: 2,
+    });
   });
-  it('wrong answer opens one steal paid by the stealer\'s own bid', () => {
+  it("wrong answer opens one steal paid by the stealer's own bid", () => {
     const steal = run(answering(), 'submit-first-note-answer', 'p1', {
       answer: 'خطأ',
     }).runtimeState;
@@ -217,6 +228,9 @@ describe('First Note answer, privacy, and progression', () => {
       answers: { t1: 'خطأ', t2: 'الأماكن' },
       stolen: true,
       points: { t1: 0, t2: 6 },
+      // A steal is credited on the stealer's own last bid.
+      winnerParticipantId: 'p2',
+      winnerSeconds: 10,
     });
     expect(() =>
       run(result, 'submit-first-note-answer', 'p2', { answer: 'الأماكن' }),
@@ -272,8 +286,14 @@ describe('First Note open-ended answer', () => {
       'p1',
     ).runtimeState;
 
-  it('declares no deadline and keeps the fair-start barrier', () => {
-    expect(FIRST_NOTE_GAMEPLAY_PLUGIN.deadline).toBeUndefined();
+  it('arms only the reveal hold and keeps the fair-start barrier', () => {
+    // The one declared clock is the hold between songs; neither the answer nor
+    // the steal is an armed phase.
+    expect(FIRST_NOTE_GAMEPLAY_PLUGIN.deadline).toEqual({
+      source: 'runtime-state',
+      commandType: 'advance-first-note',
+      activePhases: ['resolved'],
+    });
     expect(
       FIRST_NOTE_GAMEPLAY_PLUGIN.requiredPresentationSurfaces?.({
         runtimeState: initial(),
@@ -366,5 +386,234 @@ describe('First Note open-ended answer', () => {
       answer: 'الأماكن',
     }).runtimeState;
     expect(done.phase).toBe('resolved');
+  });
+});
+
+// Batch 4: «شغّلوا المقطع» from the answering phone, any number of times, and
+// the way on after a reveal from a phone or by itself after the hold.
+describe('First Note clip play and the way on', () => {
+  const answering = () =>
+    run(
+      run(
+        run(auction(), 'submit-first-note-bid', 'p1', { seconds: 9 })
+          .runtimeState,
+        'submit-first-note-bid',
+        'p2',
+        { seconds: 5 },
+      ).runtimeState,
+      'pass-first-note-bid',
+      'p1',
+    ).runtimeState;
+
+  it('lets the answering team play the clip as often as it likes', () => {
+    const state = answering();
+    const once = run(state, 'play-first-note-clip', 'p2');
+    expect(once.runtimeState.clipPlaySequence).toBe(1);
+    expect(once.eventType).toBe('first-note-clip-played');
+    const twice = run(once.runtimeState, 'play-first-note-clip', 'p2');
+    expect(twice.runtimeState.clipPlaySequence).toBe(2);
+    // Presentation only: nothing that is scored or phased moved.
+    for (const key of [
+      'phase',
+      'answerOwnerTeamId',
+      'finalBidSeconds',
+      'resultsJson',
+      'currentSongIndex',
+    ])
+      expect(twice.runtimeState[key]).toEqual(state[key]);
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(twice.runtimeState)
+        .clipPlaySequence,
+    ).toBe(2);
+  });
+
+  it('refuses the clip from the other team and outside answering', () => {
+    expect(() => run(answering(), 'play-first-note-clip', 'p1')).toThrow(
+      /answering may play/,
+    );
+    expect(() => run(auction(), 'play-first-note-clip', 'p1')).toThrow();
+  });
+
+  it('lets the stealing team play its own clip', () => {
+    const steal = run(answering(), 'submit-first-note-answer', 'p2', {
+      answer: 'خطأ',
+    }).runtimeState;
+    expect(run(steal, 'play-first-note-clip', 'p1').runtimeState).toMatchObject(
+      { phase: 'steal', clipPlaySequence: 1 },
+    );
+    expect(() => run(steal, 'play-first-note-clip', 'p2')).toThrow();
+  });
+
+  it('tells only the holder it may play, and shows the wrong answer in the steal', () => {
+    const state = answering();
+    const holder = FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+      state,
+      { controller: false, participantId: 'p2', teamId: 't2' },
+    );
+    const other = FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+      state,
+      { controller: false, participantId: 'p1', teamId: 't1' },
+    );
+    expect(holder.canPlayClip).toBe(true);
+    expect(other.canPlayClip).toBe(false);
+    const steal = run(state, 'submit-first-note-answer', 'p2', {
+      answer: 'خطأ',
+    }).runtimeState;
+    expect(
+      JSON.parse(
+        String(
+          FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(steal).wrongAnswerJson,
+        ),
+      ),
+    ).toEqual({ teamId: 't2', answer: 'خطأ' });
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(state),
+    ).not.toHaveProperty('wrongAnswerJson');
+  });
+
+  it('names who holds the acting team turn on every screen', () => {
+    const state = answering();
+    const owner = String(state.answerOwnerTeamId);
+    const turn = (teamId: string, participantId: string) =>
+      JSON.stringify({
+        rotations: [],
+        assignments: [
+          {
+            teamId,
+            participantId,
+            action: FIRST_NOTE_TURN_ACTION,
+            openedAt: '2026-01-01T00:00:00.000Z',
+            sequence: 1,
+          },
+        ],
+        nextSequence: 2,
+      });
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState({
+        ...state,
+        teamActionJson: turn(owner, 'p-holder'),
+      }).turnParticipantId,
+    ).toBe('p-holder');
+    // A holder from a team that is not acting names nobody.
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState({
+        ...state,
+        teamActionJson: turn(owner === 't1' ? 't2' : 't1', 'p-other'),
+      }).turnParticipantId,
+    ).toBeNull();
+  });
+
+  it('holds the reveal for the hold seconds, then the scheduler may advance', () => {
+    const now = new Date('2026-01-01T00:00:00Z');
+    const resolved = run(
+      answering(),
+      'submit-first-note-answer',
+      'p2',
+      { answer: 'الأماكن' },
+      now,
+    ).runtimeState;
+    expect(resolved.phase).toBe('resolved');
+    expect(resolved.deadlineAt).toBe(
+      new Date(
+        now.getTime() + FIRST_NOTE_REVEAL_HOLD_SECONDS * 1000,
+      ).toISOString(),
+    );
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(resolved).advanceAt,
+    ).toBe(resolved.deadlineAt);
+    const next = run(resolved, 'advance-first-note').runtimeState;
+    expect(next).toMatchObject({ phase: 'preparing', deadlineAt: null });
+  });
+
+  it('opens advancing to the navigator as well as the host', () => {
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.command('advance-first-note')?.authorization,
+    ).toBe('controller-or-navigator');
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.command('play-first-note-clip')?.authorization,
+    ).toBe('connected-player');
+  });
+
+  it('names the picking team as navigator and rotates past each reveal', () => {
+    const participants = [
+      { participantId: 'p1', teamId: 't1', connected: true },
+      { participantId: 'p1b', teamId: 't1', connected: true },
+      { participantId: 'p2', teamId: 't2', connected: true },
+      { participantId: 'p2b', teamId: 't2', connected: true },
+    ];
+    const state = { ...answering(), pickingTeamId: 't2' };
+    delete (state as GameplayModeState).teamActionJson;
+    expect(
+      firstNoteNavigator({ runtimeState: state, participants }),
+    ).toMatchObject({ teamId: 't2', participantId: 'p2', isCaptain: false });
+    expect(
+      firstNoteNavigator({
+        runtimeState: { ...state, navigatorLastId: 'p2' },
+        participants,
+      }),
+    ).toMatchObject({ participantId: 'p2b' });
+    expect(
+      firstNoteNavigator({
+        runtimeState: state,
+        participants,
+        captains: { t2: 'p2b' },
+      }),
+    ).toMatchObject({ participantId: 'p2b', isCaptain: true });
+    // No picking team recorded: the first team navigates.
+    const { pickingTeamId: _unused, ...unpicked } = state;
+    void _unused;
+    expect(
+      firstNoteNavigator({ runtimeState: unpicked, participants })?.teamId,
+    ).toBe('t1');
+  });
+});
+
+describe('First Note opens behind the 3-2-1 count', () => {
+  const at = new Date('2026-01-01T00:00:00Z');
+  const opened = () =>
+    FIRST_NOTE_GAMEPLAY_PLUGIN.activatePresentation!(
+      initial(),
+      at,
+      context('p1'),
+    ) as GameplayModeState;
+
+  it('stamps the first song with the shared count, and arms no timer', () => {
+    const state = opened();
+    expect(state.phase).toBe('auction');
+    expect(state.visibleFrom).toBe(challengeCountVisibleFrom(at).toISOString());
+    expect(state.deadlineAt ?? null).toBeNull();
+    expect(
+      FIRST_NOTE_GAMEPLAY_PLUGIN.projectRuntimeState(state).visibleFrom,
+    ).toBe(state.visibleFrom);
+  });
+
+  it('refuses a bid or a pass sent during the count, and takes it after', () => {
+    const state = opened();
+    const during = new Date(at.getTime() + 1000);
+    expect(() =>
+      run(state, 'submit-first-note-bid', 'p1', { seconds: 12 }, during),
+    ).toThrow(expect.objectContaining({ code: 'CHALLENGE_ITEM_NOT_STARTED' }));
+    const after = challengeCountVisibleFrom(at);
+    const bid = run(
+      state,
+      'submit-first-note-bid',
+      'p1',
+      { seconds: 12 },
+      after,
+    ).runtimeState;
+    expect(bid.currentBidSeconds).toBe(12);
+    expect(() => run(bid, 'pass-first-note-bid', 'p2', {}, during)).toThrow(
+      expect.objectContaining({ code: 'CHALLENGE_ITEM_NOT_STARTED' }),
+    );
+  });
+
+  it('counts only before the first song, never a recurring one', () => {
+    const later = FIRST_NOTE_GAMEPLAY_PLUGIN.activatePresentation!(
+      initial(),
+      at,
+      { ...context('p1'), presentationKind: 'recurring' },
+    ) as GameplayModeState;
+    expect(later.phase).toBe('auction');
+    expect(later.visibleFrom ?? null).toBeNull();
   });
 });

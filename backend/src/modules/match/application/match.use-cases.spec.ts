@@ -4,11 +4,15 @@ import { ScoringRuleRegistry } from '../../scoring/application/scoring-rule.regi
 import { SCORING_RULE_IDS } from '../../scoring/domain/scoring-rule';
 import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
 import { Match, MatchState } from '../domain/match';
-import { MatchDomainError } from '../domain/match.errors';
+import {
+  MatchDomainError,
+  MatchScopeContentShortError,
+} from '../domain/match.errors';
 import {
   MATCH_SLOT_ORDER,
   MatchSlotLaunchability,
   MatchStage,
+  MatchStatus,
 } from '../domain/match.constants';
 import { MatchRepository } from '../persistence/match.repository';
 import { MatchConcurrencyError } from '../persistence/mongoose-match.repository';
@@ -25,6 +29,10 @@ import {
   GetSessionJoinAccess,
 } from '../../live-game-sessions/application/live-session-join-access.use-cases';
 import { MatchChallengeReadinessService } from './match-challenge-readiness.service';
+import {
+  MatchContentAvailability,
+  PositionContentState,
+} from './match-content-availability.service';
 import { MatchContentPool } from './match-content-pool.service';
 import { MatchContentSelector } from './match-content-selection.service';
 import { ContentExposureService } from './content-exposure.service';
@@ -60,6 +68,10 @@ describe('MatchUseCases transitions', () => {
       sessionStatus?: string;
       /** False makes the ledger refuse, as an empty balance would. */
       tokenCharged?: boolean;
+      /** What the setup content check says about the picked Scopes. */
+      setupCheck?: (ownerAccountId: string) => Promise<void>;
+      /** Open positions with no questions to play, as the board reads them. */
+      contentState?: PositionContentState;
     } = {},
   ) => {
     let stored: MatchState | null = null;
@@ -195,8 +207,18 @@ describe('MatchUseCases transitions', () => {
       {
         claimFreeMatch: () => Promise.resolve(false),
       } as unknown as import('../../entitlements/application/launch-campaign.service').LaunchCampaignService,
+      undefined,
+      options.contentState
+        ? ({
+            positionContentState: () => Promise.resolve(options.contentState),
+          } as unknown as MatchContentAvailability)
+        : undefined,
+      {
+        assertOccurrences: (ownerAccountId: string) =>
+          options.setupCheck?.(ownerAccountId) ?? Promise.resolve(),
+      } as unknown as import('./match-setup-content-check.service').MatchSetupContentCheck,
     );
-    return { useCases, published, current: load };
+    return { useCases, published, current: load, matches };
   };
 
   const command = (commandId: string, expectedMatchRevision: number) => ({
@@ -255,6 +277,39 @@ describe('MatchUseCases transitions', () => {
     expect(context.published).toHaveLength(0);
   });
 
+  it('refuses four Scopes that cannot fill the board for this account, and leaves nothing behind', async () => {
+    // The same check the setup screen runs before Continue; a client that
+    // skipped it (or «قيم جديد بنفس اللاعبين» from a stale draft) is refused here.
+    const checkedFor: string[] = [];
+    const context = setup({
+      setupCheck: (ownerAccountId) => {
+        checkedFor.push(ownerAccountId);
+        return Promise.reject(
+          new MatchScopeContentShortError(0, {
+            slotKey: 'slot_2',
+            challengeTypeSlug: 'moving-xo',
+            challengeName: 'إكس أو',
+            scopeId: 'scope-illusions',
+            scopeName: 'الخدع البصرية',
+            unseen: 1,
+            message: 'نطاق الخدع البصرية ما فيه أسئلة كافية، اختر نطاق ثاني',
+          }),
+        );
+      },
+    });
+
+    const refused = await createUnified(context).catch((error) => error);
+    expect(
+      (refused as MatchScopeContentShortError).getResponse(),
+    ).toMatchObject({
+      code: 'MATCH_SCOPE_CONTENT_SHORT',
+      details: { scopeId: 'scope-illusions' },
+    });
+    expect(checkedFor).toEqual([CONTROLLER]);
+    expect(context.current()).toBeNull();
+    expect(context.published).toHaveLength(0);
+  });
+
   it('announces every authoritative Match change on one channel', async () => {
     const context = setup();
 
@@ -298,6 +353,66 @@ describe('MatchUseCases transitions', () => {
       matchRevision: launched.revision,
       stage: MatchStage.CHALLENGE,
       reason: 'challenge-launched',
+    });
+  });
+
+  describe('a board left with positions nobody can play (owner, 2026-12-16)', () => {
+    /** Every position but the one that is played, plus any left open. */
+    const restExcept = (...open: string[]) =>
+      [0, 1, 2]
+        .flatMap((occurrenceIndex) =>
+          MATCH_SLOT_ORDER.map((slotKey) => `${occurrenceIndex}#${slotKey}`),
+        )
+        .filter((key) => ![`0#slot_2`, ...open].includes(key));
+
+    const playOne = async (contentState: PositionContentState) => {
+      const context = setup({ contentState });
+      const created = await createUnified(context);
+      const first = created.selectingTeamId;
+      const launched = await launch(context, 'launch', created.revision);
+      // Reconciliation records a finished challenge; here it is done by hand.
+      const match = context.current()!;
+      match.completeChallenge({
+        commandId: 'complete',
+        now,
+        runtimeId: 'runtime-1',
+        events: [],
+      });
+      await context.matches.save(match, launched.revision);
+      const after = await context.useCases.continueFromChallengeResult(
+        command('continue', match.revision),
+      );
+      return { after, first };
+    };
+
+    it('ends the Match when only «غير متاح» positions remain', async () => {
+      const { after } = await playOne({
+        spent: new Set(),
+        short: new Set(restExcept()),
+      });
+      expect(after.stage).toBe(MatchStage.MATCH_COMPLETE);
+      expect(after.status).toBe(MatchStatus.COMPLETED);
+      // Nothing is invented for the ones that could not be played.
+      expect(after.challengeResults).toHaveLength(1);
+    });
+
+    it('ends it when the rest is a mix of «غير متاح» and «خلّصتوها»', async () => {
+      const [spent, ...short] = restExcept();
+      const { after } = await playOne({
+        spent: new Set([spent]),
+        short: new Set(short),
+      });
+      expect(after.stage).toBe(MatchStage.MATCH_COMPLETE);
+    });
+
+    it('returns to the board, with the turn passed, while one is still playable', async () => {
+      const { after, first } = await playOne({
+        spent: new Set(),
+        short: new Set(restExcept('2#slot_4')),
+      });
+      expect(after.stage).toBe(MatchStage.BOARD);
+      expect(after.status).toBe(MatchStatus.ACTIVE);
+      expect(after.selectingTeamId).not.toBe(first);
     });
   });
 

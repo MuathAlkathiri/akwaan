@@ -5,6 +5,8 @@ import { TurnSlotContext } from "./turn-slot";
 import { ArrowLeftRight } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import stageStyles from "./stage/stage.module.css";
+import endStyles from "./match-end.module.css";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { Header } from "@/components/layout/header";
 import { CaptainControl, CaptainControlContext } from "./captain-control";
@@ -17,7 +19,15 @@ import { useLiveSession } from "../../hooks/live-session-context";
 import type { MatchActor } from "../types";
 import { MatchScoreHud, type HudTeam } from "./match-score-hud";
 import { FitStage } from "./fit-stage";
+import { useLaptopBoard } from "./use-laptop-board";
 import { SELF_FRAMED_MODES } from "./unified-challenge-stage";
+import { useChallengeLobby } from "../lobby-challenges";
+import { ChallengeLobbyBackdrop } from "./challenge-lobby-backdrop";
+import { BoardBackdropSlotContext } from "./unified-board";
+import {
+  OpenOnSecondScreen,
+  RoomWorlds,
+} from "../../components/room-header";
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */
 export function MatchShell({
@@ -31,6 +41,8 @@ export function MatchShell({
   const [pendingControl, setPendingControl] = useState<string>();
   // A place in the turn row the board fills with its own sticker.
   const [turnSlot, setTurnSlot] = useState<HTMLElement | null>(null);
+  // A layer behind the board, where it draws its World panels.
+  const [boardBackdrop, setBoardBackdrop] = useState<HTMLElement | null>(null);
   const match = snapshot?.match;
   const teams: HudTeam[] = (
     match?.standings ??
@@ -69,6 +81,17 @@ export function MatchShell({
     SELF_FRAMED_MODES.has(snapshot?.gameplay?.mode.key ?? "");
   const showTurnBand =
     started && match?.stage.key !== "preflight" && !challengeSaysTurn;
+  const onBoard = started && match?.stage.key === "board";
+  // The room before the first challenge, on the big screen: its header carries
+  // the Match's Worlds and «افتحها على شاشة ثانية», and the lavender rays sit
+  // under everything below it (RoomEmpty).
+  const inRoom =
+    Boolean(snapshot) && !started && actor !== "participant";
+  // The end of the Match: dark purple rays under everything below the header
+  // (batch 7), on this screen only.
+  const atEnd =
+    started && actor !== "participant" && match?.stage.key === "match_complete";
+  const laptopBoard = useLaptopBoard() && onBoard;
   const boardControlsAvailable =
     actor === "controller" && match?.stage.key === "board";
   const canScore =
@@ -103,6 +126,9 @@ export function MatchShell({
   // a screen half the room cannot see, so a stage that does not fit is zoomed
   // to fit (`FitStage`) rather than pushed below the fold.
   const fixedScreen = true;
+  // The challenge lobby paints the whole page navy, header included: the same
+  // hook the preflight stage uses to pick it, so the two always agree.
+  const showsLobby = useChallengeLobby(actor);
 
   // The visible score/turn change is the confirmation of a control; only a
   // failure needs a message. So this reports errors and stays silent on success.
@@ -119,8 +145,9 @@ export function MatchShell({
     }
   };
 
-  const hud =
-    teams.length === 2 ? (
+  const hud = inRoom ? (
+    <RoomWorlds />
+  ) : teams.length === 2 ? (
       <MatchScoreHud
         teams={teams}
         activeTeamId={activeTeamId}
@@ -138,6 +165,7 @@ export function MatchShell({
             }),
           )
         }
+        onNavy={showsLobby}
         onArmDouble={(teamId) =>
           void runControl("double", () =>
             armUnifiedMatchDouble({
@@ -154,17 +182,59 @@ export function MatchShell({
     <div
       dir="rtl"
       className={cn(
-        "relative flex min-h-[100dvh] flex-col",
-        fixedScreen && "md:h-[100dvh] md:overflow-hidden",
+        "relative flex min-h-dvh flex-col",
+        fixedScreen && "md:h-dvh md:overflow-hidden",
+        // Plain paper over the site's stars and discs: the laptop board is
+        // dense enough without them. From 1024px the board's World panels
+        // cover it, edge to edge, under the header.
+        laptopBoard && "bg-white",
+        onBoard && "lg:isolate",
+        showsLobby && "isolate",
+        inRoom && "isolate bg-white",
+        atEnd && "isolate bg-white",
       )}
       data-testid="match-shell"
+      data-challenge-lobby={showsLobby || undefined}
     >
+      {showsLobby && <ChallengeLobbyBackdrop />}
+      {inRoom && (
+        <div
+          aria-hidden
+          data-testid="room-backdrop"
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 top-16 -z-10 min-[820px]:top-[4.5rem]",
+            stageStyles.roomRays,
+          )}
+        />
+      )}
+      {atEnd && (
+        <div
+          aria-hidden
+          data-testid="match-end-backdrop"
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 top-16 -z-10 min-[820px]:top-[4.5rem]",
+            endStyles.rays,
+          )}
+        />
+      )}
+      {onBoard && (
+        <div
+          ref={setBoardBackdrop}
+          aria-hidden
+          data-testid="board-backdrop"
+          className="pointer-events-none absolute inset-0 -z-10 hidden overflow-hidden bg-white lg:block"
+        />
+      )}
       <CaptainControlContext.Provider value={canChangeCaptain}>
         <Header
           variant="match"
           merged
+          onNavy={showsLobby}
+          boardRule={onBoard}
           hud={hud}
-          {...(showCaptain || boardProgress
+          {...(inRoom
+            ? { end: <OpenOnSecondScreen /> }
+            : showCaptain || boardProgress
             ? {
                 end: (
                   <div className="flex items-center gap-2 sm:gap-3">
@@ -172,7 +242,11 @@ export function MatchShell({
                       <p
                         aria-hidden
                         data-testid="board-progress-pill"
-                        className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 text-small font-bold text-[hsl(var(--brand-navy))] sm:min-h-10 sm:px-4 sm:text-body"
+                        className={
+                          laptopBoard
+                            ? "shrink-0 whitespace-nowrap text-body text-brand-slate"
+                            : "inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 text-small font-bold text-[hsl(var(--brand-navy))] sm:min-h-10 sm:px-4 sm:text-body"
+                        }
                       >
                         {/* A phone's bar has no room for the sentence: there it is a
                             fraction, read left to right like any number. */}
@@ -183,7 +257,12 @@ export function MatchShell({
                           {boardProgress.completed}/{boardProgress.total}
                         </span>
                         <span className="max-sm:hidden">
-                          <span className="me-1 text-h3 font-extrabold">
+                          <span
+                            className={cn(
+                              "me-1",
+                              !laptopBoard && "text-h3 font-extrabold",
+                            )}
+                          >
                             {boardProgress.completed}
                           </span>
                           من {boardProgress.total} مكتملة
@@ -248,14 +327,25 @@ export function MatchShell({
           className={cn(
             "mx-auto flex w-full max-w-[92rem] flex-1 flex-col px-3 pb-10 pt-3 sm:px-5",
             fixedScreen && "md:min-h-0 md:pb-4",
+            // The end's podiums stand on the foot of the screen.
+            atEnd && "md:pb-0",
+            // The three Worlds use the laptop's whole width.
+            laptopBoard && "max-w-none",
           )}
         >
           <TurnSlotContext.Provider value={turnSlot}>
-            {/* A little room inside the fitted region, so the stickers'
+            <BoardBackdropSlotContext.Provider value={boardBackdrop}>
+              {/* A little room inside the fitted region, so the stickers'
               offset shadows on its edges are not clipped by it. */}
-            <FitStage className="flex min-h-0 flex-1 flex-col md:-mx-2.5 md:px-2.5 md:pb-2.5">
-              {children}
-            </FitStage>
+              <FitStage
+                className={cn(
+                  "flex min-h-0 flex-1 flex-col md:-mx-2.5 md:px-2.5 md:pb-2.5",
+                  atEnd && "md:pb-0",
+                )}
+              >
+                {children}
+              </FitStage>
+            </BoardBackdropSlotContext.Provider>
           </TurnSlotContext.Provider>
         </div>
       </CaptainControlContext.Provider>

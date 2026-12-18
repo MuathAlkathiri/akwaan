@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { BOMB_SKIP_PENALTY_SECONDS } from "../../bomb-rules";
 import type { ChallengeMotion } from "./challenge-card-motion";
 import {
   a,
@@ -27,8 +28,9 @@ import {
 
 /**
  * The «كيف تنلعب» pictures of every challenge but «اقرأ خصمك» (which lives
- * beside the hook) and the three still told in sentences: «القطها»,
- * «ركّبها» and «بدليل واحد».
+ * beside the hook) and the two still told in sentences, «ركّبها» and
+ * «بدليل واحد»: both are paused by the owner (`PAUSED_CHALLENGE_KEYS` in
+ * `../lobby-challenges.ts`), so neither gets pictures until the owner decides.
  *
  * Each picture is drawn at its resting frame, the one a still card shows; the
  * timeline starts by setting the first frame and ends back on the resting one.
@@ -126,7 +128,7 @@ const BOMB: ChallengeMotion = {
           className="stroke-brand-coral"
         />
         <Num x={142} y={68} size={22} tone="coral" a="bomb-minus">
-          −5
+          {`−${BOMB_SKIP_PENALTY_SECONDS}`}
         </Num>
         <Btn x={20} y={46} w={72} h={30} label="تخطّي" a="bomb-skip" onA="bomb-skip-on" />
         <Finger a="bomb-finger" />
@@ -1399,6 +1401,161 @@ const QASSA_ATHAR: ChallengeMotion = {
   },
 };
 
+/* ── القطها ───────────────────────────────────────────────────────────── */
+
+/** A film clapperboard, for «this is about a movie». */
+function Clapper({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <rect x={x} y={y + 7} width={26} height={17} rx={3} strokeWidth={2} className={cn(FILL.navy, NAVY)} />
+      <g transform={`rotate(-14 ${x} ${y + 7})`}>
+        <rect x={x} y={y} width={26} height={7} rx={1.5} strokeWidth={2} className={cn(FILL.white, NAVY)} />
+        {[5, 13, 21].map((dx) => (
+          <line key={dx} x1={x + dx} y1={y} x2={x + dx - 3} y2={y + 7} strokeWidth={2.5} className={NAVY} />
+        ))}
+      </g>
+    </g>
+  );
+}
+
+/** A padlock: the other team is locked out while one team answers. */
+function Lock({ x, y, a: name }: { x: number; y: number; a?: string }) {
+  return (
+    <g data-a={name}>
+      <path
+        d={`M${x - 6} ${y} v-5 a6 6 0 0 1 12 0 v5`}
+        fill="none"
+        strokeWidth={3}
+        strokeLinecap="round"
+        className={NAVY}
+      />
+      <rect x={x - 10} y={y - 1} width={20} height={16} rx={4} strokeWidth={2.5} className={cn(FILL.gold, NAVY)} />
+      <circle cx={x} cy={y + 7} r={2.5} className={FILL.navy} />
+    </g>
+  );
+}
+
+/** Three clues, right to left as the room reads, each one wider than the last. */
+const LQ_CLUES: { y: number; w: number; tone: Tone }[] = [
+  { y: 46, w: 58, tone: "lavender" },
+  { y: 66, w: 74, tone: "cyan" },
+  { y: 86, w: 90, tone: "mint" },
+];
+/** The points the movie is worth as each clue lands: 5, then 4, then 3. */
+const LQ_REWARD = [5, 4, 3];
+
+const LAQATHA: ChallengeMotion = {
+  stages: {
+    play: (
+      <Stage>
+        {/* The shared screen, where the clues come up one by one. */}
+        <rect x={86} y={108} width={28} height={8} rx={3} strokeWidth={2} className={cn(FILL.navy, NAVY)} />
+        <rect x={22} y={6} width={156} height={104} rx={12} strokeWidth={2.5} className={cn(FILL.white, NAVY)} />
+        <Clapper x={140} y={14} />
+        {/* What the movie is worth right now. */}
+        <circle cx={48} cy={28} r={15} strokeWidth={2.5} className={cn(FILL.gold, NAVY)} />
+        {LQ_REWARD.map((points, i) => (
+          <g key={points} data-a={`lq-pts-${points}`} opacity={i === LQ_REWARD.length - 1 ? undefined : 0}>
+            <Word x={48} y={35} size={20}>
+              {points}
+            </Word>
+          </g>
+        ))}
+        {LQ_CLUES.map(({ y, w, tone }, i) => (
+          <g key={y} data-a={`lq-clue-${i}`}>
+            <circle cx={158} cy={y} r={8} strokeWidth={2} className={cn(FILL.navy, NAVY)} />
+            <Word x={158} y={y + 4.5} size={11} tone="white">
+              {i + 1}
+            </Word>
+            <Bar x={144 - w} y={y - 6} w={w} h={12} tone={tone} />
+          </g>
+        ))}
+      </Stage>
+    ),
+    answer: (
+      <Stage>
+        <Face x={34} y={70} r={24} team={2} a="lq-them" />
+        <Lock x={34} y={26} a="lq-lock" />
+        <Buzzer x={104} y={62} r={26} a="lq-buzz" ring="lq-ring" />
+        <Face x={168} y={70} r={24} team={1} a="lq-us" />
+        <Finger a="lq-finger" />
+      </Stage>
+    ),
+    win: (
+      <Stage>
+        <Face x={40} y={74} r={24} team={2} a="lq-other" />
+        <Face x={160} y={74} r={24} team={1} a="lq-first" />
+        <Tick x={100} y={48} r={18} a="lq-right" />
+        <Num x={160} y={30} size={30} a="lq-plus">
+          +3
+        </Num>
+        <Cross x={100} y={48} r={18} a="lq-wrong" hidden />
+        <g data-a="lq-pass" opacity={0}>
+          <path
+            d="M128 98 Q100 114 72 98"
+            fill="none"
+            strokeWidth={3.5}
+            strokeLinecap="round"
+            className="stroke-brand-purple"
+          />
+          <path
+            d="M80 92 L70 97 L78 106"
+            fill="none"
+            strokeWidth={3.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="stroke-brand-purple"
+          />
+        </g>
+      </Stage>
+    ),
+  },
+  timeline: (tl, show) => {
+    const clues = LQ_CLUES.map((_, i) => a(`lq-clue-${i}`));
+    const pts = LQ_REWARD.map((points) => a(`lq-pts-${points}`));
+    // 1 · clues come up one by one, and the movie is worth less each time
+    tl.call(show(0))
+      .set(clues, { opacity: 0 })
+      .set(pts, { opacity: 0 })
+      .set(pts[0]!, { opacity: 1 });
+    pop(tl, clues[0]!, "+=.2");
+    [1, 2].forEach((i) => {
+      pop(tl, clues[i]!, "+=.7");
+      tl.set(pts[i - 1]!, { opacity: 0 }, "<").set(pts[i]!, { opacity: 1 }, "<");
+    });
+    hold(tl, 0.9);
+
+    // 2 · the first team to press «جاوب» answers; the other waits
+    tl.call(show(1))
+      .set(a("lq-lock"), { opacity: 0 })
+      .set(a("lq-finger"), { x: 190, y: 116, opacity: 0 })
+      .to(a("lq-finger"), { opacity: 1, x: 112, y: 66, duration: 0.45 }, "+=.2")
+      .to(a("lq-buzz"), { scale: 0.9, ...ORIGIN, duration: 0.1 })
+      .to(a("lq-buzz"), { scale: 1, duration: 0.2 });
+    ring(tl, a("lq-ring"), "<");
+    pop(tl, a("lq-lock"), "+=.1");
+    worry(tl, "lq-them", "<");
+    tl.to(a("lq-finger"), { opacity: 0, duration: 0.3 }, "+=.4");
+    hold(tl, 0.4);
+
+    // 3 · right takes the points; wrong hands the chance to the others
+    tl.call(show(2)).set([a("lq-wrong"), a("lq-pass")], { opacity: 0 });
+    pop(tl, a("lq-right"), "+=.2");
+    pop(tl, a("lq-plus"), "+=.1");
+    cheer(tl, "lq-first", "<");
+    tl.to([a("lq-right"), a("lq-plus")], { opacity: 0, duration: 0.25 }, "+=.6");
+    pop(tl, a("lq-wrong"));
+    pop(tl, a("lq-pass"), "+=.15");
+    cheer(tl, "lq-other", "+=.1");
+    hold(tl, 0.6);
+    // Back to the frame a still card shows.
+    tl.set([a("lq-wrong"), a("lq-pass")], { opacity: 0 }).set([a("lq-right"), a("lq-plus")], {
+      opacity: 1,
+      scale: 1,
+    });
+  },
+};
+
 export const SCENES: Record<string, ChallengeMotion> = {
   bomb: BOMB,
   closest: CLOSEST,
@@ -1411,4 +1568,5 @@ export const SCENES: Record<string, ChallengeMotion> = {
   marhala: MARHALA,
   "odd-piece": ODD_PIECE,
   "qassa-athar": QASSA_ATHAR,
+  laqatha: LAQATHA,
 };

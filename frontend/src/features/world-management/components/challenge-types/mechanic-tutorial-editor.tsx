@@ -1462,14 +1462,14 @@ function MarhalaTutorialEditor({
     prompt: "",
     correctAnswer: "",
     submittedAnswer: "",
-    teamAPosition: 5,
+    teamAPosition: 4,
     teamBPosition: 9,
     activeTeam: "team-a",
     difficulty: "hard",
     movement: 6,
-    baseLanding: 11,
+    baseLanding: 10,
     tile: "boost",
-    finalLanding: 15,
+    finalLanding: 17,
     caption: "",
   };
   const [state, setState] = useState<AdminTutorialState | null>(null);
@@ -1527,7 +1527,7 @@ function MarhalaTutorialEditor({
         <span>
           <h3 className="text-small font-black">شرح المرحلة</h3>
           <p className="text-caption leading-ui text-muted-foreground">
-            لوحة حقيقية 4×4: اختيار الصعوبة، سؤال، حركة وتأثير مربع.
+            لوحة حقيقية من 21 محطة: اختيار الصعوبة، سؤال، حركة وتأثير مربع.
           </p>
         </span>
         <PublishState state={state} />

@@ -14,12 +14,19 @@ import {
   bombTerminalSummary,
 } from '../../live-game-sessions/domain/bomb-gameplay.plugin';
 import {
+  BOMB_ITEM_COUNT,
   BOMB_MAX_ITEMS,
   BOMB_MIN_ITEMS,
+  BombAuthoredItem,
+  readBombItem,
 } from '../../world-content/domain/bomb-content.policy';
 import { ChallengeAnswerMode } from '../../world-content/domain/world-content.constants';
 import { answerSubjectKeys } from '../../world-content/domain/subject-presentation';
 import { MatchDomainError } from '../domain/match.errors';
+import {
+  sumByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 import {
   ChallengeLauncherRegistry,
   MatchChallengeCompletionSummary,
@@ -44,9 +51,10 @@ export class BombChallengeLauncher
   readonly key = BOMB_MODE_KEY;
   readonly launchRequirements = {
     // Bomb is the one mechanic with a range rather than a fixed count: a run is
-    // 10–15 pictures. The registry takes the minimum as the selection floor and
-    // `validateLaunch` enforces the ceiling.
+    // 10–15 pictures. It draws 15 when the account has that many unseen, plays
+    // what is left down to 10, and only a pool under 10 counts as spent.
     contentItemCount: BOMB_MIN_ITEMS,
+    preferredContentItemCount: BOMB_ITEM_COUNT,
     requiresPhones: true,
     readiness: {
       minParticipantsPerTeam: 1,
@@ -54,8 +62,13 @@ export class BombChallengeLauncher
       requiresTeamAssignment: true,
       requiresConnectedPresence: true,
     },
+    // The same per-item check the Bomb start runs, so the draw never hands it
+    // an item it will refuse (owner playtest 2026-12-18: a Puzzles Bomb was
+    // picked and then failed at Start with BOMB_ITEM_ANSWER_DUPLICATE). Too
+    // few playable items now reads as «غير متاح» on the board instead.
     isPlayableItem: (item: MatchSelectableContentItem) =>
-      item.answerMode === ChallengeAnswerMode.MATCH,
+      item.answerMode === ChallengeAnswerMode.MATCH &&
+      readBombItem(item as unknown as BombAuthoredItem, 1).value !== null,
     // A close-up and a full photo of one animal are two questions, but never
     // both in one bomb (owner, animals/wild, 2026-12-11). Only items whose
     // Scope declared a presentation are guarded; every other bomb draws as
@@ -113,6 +126,13 @@ export class BombChallengeLauncher
       worldId: context.worldId,
       slotKey: context.slotKey,
       contentItemIds: context.contentItemIds,
+      ...(context.pickingTeamId
+        ? { pickingTeamId: context.pickingTeamId }
+        : {}),
+      ...(context.pickerParticipantId
+        ? { pickerParticipantId: context.pickerParticipantId }
+        : {}),
+      holderTurn: context.playedBefore ?? 0,
     });
     const runtime = await this.runtimes.findBySessionId(context.sessionId);
     if (!runtime) {
@@ -153,6 +173,10 @@ export class BombChallengeLauncher
   ): MatchChallengeCompletionSummary {
     const verdict = this.parseVerdict(runtime.runtimeState?.resultJson);
     const winnerTeamId = verdict?.winnerTeamId ?? null;
+    const items = bombTerminalSummary(runtime.runtimeState);
+    const answered = items.filter(
+      (item) => item.outcome === 'correct' && item.participantId,
+    );
     return {
       challengeKey: this.key,
       // `null` is a genuine tie — equal clocks after every item — and the Match
@@ -161,8 +185,23 @@ export class BombChallengeLauncher
       mechanicSummary: winnerTeamId ? { [winnerTeamId]: 1 } : {},
       details: {
         endedBy: verdict?.endedBy ?? 'unknown',
-        items: bombTerminalSummary(runtime.runtimeState),
+        items,
         tie: winnerTeamId === null,
+        // Only the holder answers, so every correct answer is one answered
+        // while holding the bomb: «الثلاجة».
+        playerStats: tallyPlayerStats(
+          answered.map((item) => ({
+            participantId: item.participantId,
+            correct: true,
+            at: item.answeredAt,
+          })),
+        ),
+        titleStat: sumByParticipant(
+          answered.map((item) => ({
+            participantId: item.participantId,
+            value: 1,
+          })),
+        ),
       },
     };
   }

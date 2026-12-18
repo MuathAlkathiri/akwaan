@@ -19,7 +19,10 @@ import {
   MatchDomainError,
   MatchForbiddenError,
   MatchNotFoundError,
+  MatchPickForbiddenError,
 } from '../domain/match.errors';
+import { EVERY_TEAM_NEEDS_A_PLAYER } from '../domain/match-challenge-readiness';
+import { matchPicker, PickerSessionView } from './match-picker';
 import {
   MATCH_REPOSITORY,
   MatchRepository,
@@ -49,6 +52,7 @@ import { LaunchCampaignService } from '../../entitlements/application/launch-cam
 import { allocateSessionClocksForLaunch } from './session-clock-allocation';
 import { releaseSessionTurnForBoardReturn } from './session-turn-release';
 import { UnifiedMatchSetupValidator } from './unified-match-setup.validator';
+import { MatchSetupContentCheck } from './match-setup-content-check.service';
 import {
   assertTeamActionAuthorized,
   assignNextTeamAction,
@@ -112,6 +116,7 @@ export class MatchUseCases {
     // Always provided by DI; absent only in unit tests that build this by hand.
     @Optional() private readonly creationFence?: MatchCreationFence,
     @Optional() private readonly contentAvailability?: MatchContentAvailability,
+    @Optional() private readonly setupContentCheck?: MatchSetupContentCheck,
   ) {}
 
   /**
@@ -149,6 +154,16 @@ export class MatchUseCases {
     // Validated once up front for clean errors, then again inside the fenced
     // transaction so a concurrent Admin deletion cannot slip in between.
     let setup = await this.unifiedSetup.validate(input.occurrences);
+    // Four Scopes this account has seen too much of are refused here, before
+    // anything is paid for or written — the same draw the setup screen asks
+    // before Continue, so a skipped or stale screen cannot get past it (owner,
+    // 2026-12-15). A position the catalogue cannot fill for anyone is let
+    // through, and the board shows it as «غير متاح» (owner, 2026-12-16).
+    await this.setupContentCheck?.assertOccurrences(
+      session.controllerActorId,
+      setup.occurrences,
+      this.clock.now(),
+    );
     let match!: Match;
     const persist = async (transaction?: ClientSession) => {
       if (transaction) {
@@ -237,6 +252,58 @@ export class MatchUseCases {
     const match = await this.load(command);
     match.assertRevision(command.expectedMatchRevision);
     if (match.isDuplicate(command.commandId)) return match;
+    const revision = match.revision;
+    const prepared = await this.prepareOnBoard(match, command);
+    await this.matches.save(match, revision);
+    this.transitions.publish(match, 'challenge-prepared');
+    this.logPrepared(match, command, prepared);
+    return match;
+  }
+
+  private logPrepared(
+    match: Match,
+    command: { sessionId: string; slotKey: WorldChallengeSlotKey },
+    prepared: {
+      occurrenceIndex: number;
+      challengeKey: string;
+      requiresPhones: boolean;
+      by?: 'phone';
+    },
+  ): void {
+    this.logger.log({
+      event: 'match_challenge_prepared',
+      matchId: match.id,
+      sessionId: command.sessionId,
+      occurrenceIndex: prepared.occurrenceIndex,
+      slotKey: command.slotKey,
+      challengeKey: prepared.challengeKey,
+      requiresPhones: prepared.requiresPhones,
+      ...(prepared.by ? { by: prepared.by } : {}),
+    });
+  }
+
+  /**
+   * Prepares one position on a Match that is on its board, without saving.
+   *
+   * Shared by the host's prepare and the picker's phone, so a position chosen
+   * from either is prepared exactly the same way. `actorId` is the session
+   * controller's: the join code belongs to the host's session either way.
+   */
+  private async prepareOnBoard(
+    match: Match,
+    command: {
+      sessionId: string;
+      actorId: string;
+      commandId: string;
+      occurrenceIndex: number;
+      slotKey: WorldChallengeSlotKey;
+      selectingTeamId?: string;
+    },
+  ): Promise<{
+    occurrenceIndex: number;
+    challengeKey: string;
+    requiresPhones: boolean;
+  }> {
     const occurrence = this.requireLaunchOccurrence(
       match,
       command.occurrenceIndex,
@@ -290,7 +357,6 @@ export class MatchUseCases {
         now: this.clock.now(),
       }).state;
     }
-    const revision = match.revision;
     match.prepareChallenge({
       commandId: command.commandId,
       now: this.clock.now(),
@@ -306,18 +372,217 @@ export class MatchUseCases {
         : {}),
       doubleAssignments,
     });
-    await this.matches.save(match, revision);
-    this.transitions.publish(match, 'challenge-prepared');
-    this.logger.log({
-      event: 'match_challenge_prepared',
-      matchId: match.id,
-      sessionId: command.sessionId,
+    return {
       occurrenceIndex: occurrence.index,
-      slotKey: command.slotKey,
       challengeKey: launcher.key,
       requiresPhones: requirements.requiresPhones,
+    };
+  }
+
+  /**
+   * The picker chooses the next challenge from their phone.
+   *
+   * Allowed to exactly one player — `matchPicker` — and nobody else, the host
+   * included (the host keeps the big screen's own board). From the result
+   * screen it does what «التالي» does (back to the board, selection passes to
+   * the other team, the session turn is released) and then prepares the
+   * position, all in one compare-and-set save: two phones pressing at once
+   * produce one preflight and one stale-revision refusal.
+   */
+  async pickFromPhone(input: {
+    sessionId: string;
+    actor: LiveSessionActor;
+    commandId: string;
+    expectedMatchRevision: number;
+    occurrenceIndex: number;
+    slotKey: WorldChallengeSlotKey;
+  }): Promise<Match> {
+    const { match, session } = await this.loadForPicker(input);
+    if (match.isDuplicate(input.commandId)) return match;
+    if (
+      match.stage !== MatchStage.CHALLENGE_RESULT &&
+      match.stage !== MatchStage.BOARD
+    ) {
+      throw new MatchDomainError(
+        'MATCH_STAGE_INVALID',
+        `The next challenge is picked from the result or the board, not from ${match.stage}`,
+      );
+    }
+    this.assertPicker(match, session.serialize(), input.actor);
+    // Everything that can be checked before the Match moves is checked first,
+    // so a bad position never leaves the result screen.
+    const occurrence = this.requireLaunchOccurrence(
+      match,
+      input.occurrenceIndex,
+    );
+    await this.launchableSlot(match, occurrence, input.slotKey);
+    match.assertPositionOpen({
+      occurrenceIndex: occurrence.index,
+      slotKey: input.slotKey,
     });
+    const revision = match.revision;
+    const now = this.clock.now();
+    const continued = match.stage === MatchStage.CHALLENGE_RESULT;
+    if (continued) {
+      const contentState = this.contentAvailability
+        ? await this.contentAvailability.positionContentState(
+            match,
+            input.sessionId,
+            now,
+          )
+        : undefined;
+      match.continueFromChallengeResult({
+        commandId: `${input.commandId}:continue`,
+        now,
+        ...(contentState
+          ? {
+              unplayablePositionKeys: new Set([
+                ...contentState.spent,
+                ...contentState.short,
+              ]),
+            }
+          : {}),
+      });
+    }
+    if (match.stage !== MatchStage.BOARD) {
+      // Nothing left to play: the continue ended the Match.
+      await this.matches.save(match, revision);
+      this.transitions.publish(match, this.transitions.continueReason(match));
+      if (continued) {
+        await this.releaseSessionTurn(input.sessionId, 'challenge-ended');
+      }
+      return match;
+    }
+    const prepared = await this.prepareOnBoard(match, {
+      sessionId: input.sessionId,
+      actorId: session.controllerActorId,
+      commandId: input.commandId,
+      occurrenceIndex: input.occurrenceIndex,
+      slotKey: input.slotKey,
+      ...(match.selectingTeamId
+        ? { selectingTeamId: match.selectingTeamId }
+        : {}),
+    });
+    await this.matches.save(match, revision);
+    this.transitions.publish(match, 'challenge-prepared');
+    if (continued) {
+      await this.releaseSessionTurn(input.sessionId, 'challenge-ended');
+    }
+    this.logPrepared(match, input, { ...prepared, by: 'phone' });
     return match;
+  }
+
+  /**
+   * The picker starts the prepared challenge from their phone — the same
+   * launch as the host's button, refused on the same rule: every team needs a
+   * player. Two taps at once start it once: launches of one session queue
+   * behind each other here, and the Match save is a compare-and-set, so the
+   * second finds the revision moved (or the same command already applied).
+   */
+  async startFromPhone(input: {
+    sessionId: string;
+    actor: LiveSessionActor;
+    commandId: string;
+    expectedMatchRevision: number;
+  }): Promise<Match> {
+    return this.serialised(input.sessionId, async () => {
+      const { match, session } = await this.loadForPicker(input);
+      if (match.isDuplicate(input.commandId)) return match;
+      if (match.stage !== MatchStage.PREFLIGHT || !match.pendingChallenge) {
+        throw new MatchDomainError(
+          'MATCH_STAGE_INVALID',
+          `A prepared challenge is started from its preflight, not from ${match.stage}`,
+        );
+      }
+      this.assertPicker(match, session.serialize(), input.actor);
+      const pending = match.pendingChallenge;
+      await this.assertChallengeReadiness({
+        sessionId: input.sessionId,
+        requirement:
+          this.launchers.find({ challengeTypeSlug: pending.challengeTypeSlug })
+            ?.launchRequirements.readiness ??
+          pending.readiness ??
+          EVERY_TEAM_NEEDS_A_PLAYER,
+      });
+      const selectingTeamId = pending.selectingTeamId ?? match.selectingTeamId;
+      return this.launchUnifiedChallenge({
+        sessionId: input.sessionId,
+        // The launch runs as the host's session, as the big screen's does: the
+        // mechanics start under the controller. The phone only earned the right
+        // to press.
+        actorId: session.controllerActorId,
+        commandId: input.commandId,
+        expectedMatchRevision: input.expectedMatchRevision,
+        occurrenceIndex: pending.occurrenceIndex,
+        slotKey: pending.slotKey,
+        ...(selectingTeamId ? { selectingTeamId } : {}),
+      });
+    });
+  }
+
+  private readonly inFlight = new Map<string, Promise<unknown>>();
+
+  /** Runs one phone launch per session at a time, in this process. */
+  private async serialised<T>(
+    sessionId: string,
+    work: () => Promise<T>,
+  ): Promise<T> {
+    const previous = this.inFlight.get(sessionId) ?? Promise.resolve();
+    const run = previous.catch(() => undefined).then(work);
+    this.inFlight.set(sessionId, run);
+    try {
+      return await run;
+    } finally {
+      if (this.inFlight.get(sessionId) === run) this.inFlight.delete(sessionId);
+    }
+  }
+
+  /** The participant's session and active Match, at the revision they saw. */
+  private async loadForPicker(input: {
+    sessionId: string;
+    actor: LiveSessionActor;
+    expectedMatchRevision: number;
+  }) {
+    if (
+      input.actor.kind !== 'participant' ||
+      input.actor.sessionId !== input.sessionId ||
+      input.actor.role !== 'team-player'
+    ) {
+      throw new MatchPickForbiddenError();
+    }
+    const session = await this.sessions.findById(input.sessionId);
+    if (!session) throw new MatchNotFoundError();
+    const match = await this.matches.findActiveBySessionId(input.sessionId);
+    if (!match) {
+      throw new MatchNotFoundError(
+        'This live session has no match in progress',
+      );
+    }
+    if (match.status === MatchStatus.CANCELLED) {
+      throw new MatchDomainError('MATCH_CANCELLED', 'This match was cancelled');
+    }
+    match.assertRevision(input.expectedMatchRevision);
+    return { match, session };
+  }
+
+  private assertPicker(
+    match: Match,
+    session: PickerSessionView,
+    actor: LiveSessionActor,
+  ): void {
+    const participant =
+      actor.kind === 'participant'
+        ? session.participants.find(
+            (candidate) =>
+              candidate.id === actor.participantId &&
+              !candidate.removedAt &&
+              candidate.credentialVersion === actor.credentialVersion,
+          )
+        : undefined;
+    const { picker } = matchPicker(match, session);
+    if (!participant || picker?.participantId !== participant.id) {
+      throw new MatchPickForbiddenError();
+    }
   }
 
   /** Participant-only command for the private preflight Double control. */
@@ -457,10 +722,11 @@ export class MatchUseCases {
       command,
       (match) => this.transitions.continueReason(match),
       async (match, now) => {
-        // «خلّصتوها ✓» positions cannot be played without a repeat, so a board
-        // left with only those ends the Match instead of waiting on them.
-        const spentPositionKeys = this.contentAvailability
-          ? await this.contentAvailability.spentPositionKeys(
+        // «خلّصتوها ✓» positions cannot be played without a repeat, and «غير
+        // متاح» ones have too few questions for anyone, so a board left with
+        // only those ends the Match instead of waiting on them.
+        const contentState = this.contentAvailability
+          ? await this.contentAvailability.positionContentState(
               match,
               command.sessionId,
               now,
@@ -469,7 +735,14 @@ export class MatchUseCases {
         match.continueFromChallengeResult({
           commandId: command.commandId,
           now,
-          ...(spentPositionKeys ? { spentPositionKeys } : {}),
+          ...(contentState
+            ? {
+                unplayablePositionKeys: new Set([
+                  ...contentState.spent,
+                  ...contentState.short,
+                ]),
+              }
+            : {}),
         });
       },
     );
@@ -762,6 +1035,13 @@ export class MatchUseCases {
             startingTeamId: command.startingTeamId ?? command.selectingTeamId,
           }
         : {}),
+      // Who picked it, from the Match itself, so a launch from the big screen
+      // that names no team still knows (closest's navigator is that team).
+      ...((command.selectingTeamId ?? match.pickingTeamId())
+        ? {
+            pickingTeamId: command.selectingTeamId ?? match.pickingTeamId(),
+          }
+        : {}),
     };
     await launcher.validateLaunch(context);
     // The World's decorative backdrop for this challenge (roadmap §30.22 Track
@@ -775,7 +1055,19 @@ export class MatchUseCases {
     // them. القنبلة reallocates its own 30 seconds inside `launch`, which lands
     // after this and still wins.
     await this.allocateSessionClocks(command.sessionId);
-    const { runtimeId } = await launcher.launch(context);
+    // Whoever was picking for the selecting team, read before the launch moves
+    // the Match off its board: a stand-in's pick moves that team's rotation on.
+    const pickingSession = await this.sessions.findById(command.sessionId);
+    const { picker } = pickingSession
+      ? matchPicker(match, pickingSession.serialize())
+      : {};
+    const { runtimeId } = await launcher.launch({
+      ...context,
+      ...(picker ? { pickerParticipantId: picker.participantId } : {}),
+      playedBefore: match.challengeResults.filter(
+        (result) => result.challengeTypeSlug === slot.challengeTypeSlug,
+      ).length,
+    });
     const revision = match.revision;
     match.launchChallenge({
       commandId: command.commandId,
@@ -792,6 +1084,7 @@ export class MatchUseCases {
       ...(backdrop.asset?.url
         ? { questionBackdropUrl: backdrop.asset.url }
         : {}),
+      ...(picker ? { pickedBy: picker } : {}),
     });
     try {
       await this.matches.save(match, revision);

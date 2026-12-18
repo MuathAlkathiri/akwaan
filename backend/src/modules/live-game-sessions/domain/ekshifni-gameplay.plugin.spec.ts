@@ -266,8 +266,8 @@ describe('اكشفني resolution and convergence', () => {
     state = answer(state, 'فيروز', 'pb');
     const result = JSON.parse(String(state.resultsJson))[0];
     expect(result.attempts).toEqual([
-      { teamId: A, answer: 'أم كلثوم', correct: false },
-      { teamId: B, answer: 'فيروز', correct: true },
+      { teamId: A, answer: 'أم كلثوم', correct: false, participantId: 'pa' },
+      { teamId: B, answer: 'فيروز', correct: true, participantId: 'pb' },
     ]);
   });
 

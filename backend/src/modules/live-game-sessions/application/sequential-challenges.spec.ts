@@ -47,6 +47,9 @@ class MemorySessionRepository implements LiveGameSessionRepository {
   async findOwnedSessionRefs() {
     return [];
   }
+  async findTitleRosters() {
+    return [];
+  }
   async save(session: LiveGameSession, expectedRevision: number) {
     if (!this.session || this.persistedRevision !== expectedRevision) {
       throw new LiveSessionConcurrencyError();

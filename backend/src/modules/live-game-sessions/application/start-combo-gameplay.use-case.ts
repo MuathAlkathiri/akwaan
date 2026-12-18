@@ -48,6 +48,8 @@ import {
   serializeTeamActionAssignments,
 } from '../domain/team-action-assignment';
 import { eligibleParticipantsOf, teamCaptainsOf } from './start-top5.use-case';
+import { toSafeQuestionMedia } from '../domain/safe-question-media';
+import { ContentItemMedia } from '../../world-content/domain/world-content.types';
 
 /**
  * Launch "الكومبو" for one board slot.
@@ -158,10 +160,18 @@ export class StartComboGameplay {
     });
     // Stage coverage, answer contract and Scope spread are all decided by the
     // one policy that owns Combo's content shape.
-    const plan = withAnswerAutocomplete(
-      buildComboQuestionPlan(candidates, { worldId: input.worldId }),
-      candidates,
-      input.answerLibrary,
+    const plan = withQuestionMedia(
+      withAnswerAutocomplete(
+        buildComboQuestionPlan(candidates, { worldId: input.worldId }),
+        candidates,
+        input.answerLibrary,
+      ),
+      new Map(
+        documents.map((item) => [
+          String(item!._id),
+          item!.media as ContentItemMedia | null | undefined,
+        ]),
+      ),
     );
     const teams = sessionState.teams
       .filter((team) => team.active)
@@ -280,6 +290,23 @@ export function withAnswerAutocomplete(
         library,
       });
       return autocomplete ? { ...question, autocomplete } : question;
+    }),
+  );
+}
+
+/**
+ * Carry each question's picture into the plan, narrowed to the player-safe
+ * shape. Only an image travels: الكومبو has no player for a sound, so an audio
+ * question stays text-only rather than asking about something nobody hears.
+ */
+export function withQuestionMedia(
+  plan: ComboPlannedQuestion[][],
+  mediaById: ReadonlyMap<string, ContentItemMedia | null | undefined>,
+): ComboPlannedQuestion[][] {
+  return plan.map((run) =>
+    run.map((question) => {
+      const media = toSafeQuestionMedia(mediaById.get(question.contentItemId));
+      return media?.type === 'image' ? { ...question, media } : question;
     }),
   );
 }

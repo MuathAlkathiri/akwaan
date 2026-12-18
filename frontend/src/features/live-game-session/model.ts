@@ -256,6 +256,27 @@ export interface GameplayRuntimeSnapshot {
   }>;
   availableActions: string[];
   serverTimestamp: string;
+  /**
+   * «اقرأ خصمك»: who moves the room on from a resolved question — the
+   * answering team's captain, or its answerer when the captain is away. `null`
+   * when nobody on that team is present; absent outside the reveal hold and in
+   * every other mechanic.
+   */
+  ryoNavigator?: {
+    teamId: string;
+    participantId: string;
+    isCaptain: boolean;
+  } | null;
+  /**
+   * Who moves the room on while an advance is pending (RYO between items,
+   * «مين أقرب» revealed): that team's captain, or the next connected player
+   * in turn. `null` when nobody on that team is connected; absent otherwise.
+   */
+  navigator?: {
+    teamId: string;
+    participantId: string;
+    isCaptain: boolean;
+  } | null;
 }
 
 export type LiveSessionJoinPolicy = "explicit" | "balanced" | "host-assigned";
@@ -283,9 +304,17 @@ export interface LiveSessionJoinMetadata {
     colorId?: string;
     /** How many players are on it already, so the phone can nudge the smaller side. */
     playerCount?: number;
+    /** The characters already on this side. */
+    avatarKeys?: string[];
   }>;
   /** Characters already worn in this room; choosing one of these is refused. */
   takenAvatarKeys?: string[];
+  /** Most players a side takes (6). */
+  teamCapacity?: number;
+  /** Most players the room takes (12). */
+  maximumParticipantCount?: number;
+  /** Players in the room now. */
+  playerCount?: number;
   expiresAt: string;
 }
 
@@ -295,6 +324,11 @@ export interface ParticipantCredential {
   participantId: string;
   sessionId: string;
   snapshot: LiveSessionSnapshot;
+  /**
+   * Set on this phone only, never by the server: it moved here by following the
+   * host from an earlier game, so the code in its URL opens that earlier game.
+   */
+  followed?: true;
 }
 
 export type LiveSessionConnectionState =

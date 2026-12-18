@@ -4,7 +4,7 @@ import { login, loginAs } from "./helpers";
 test("protects the admin area from anonymous users", async ({ page }) => {
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/login/);
-  await expect(page.getByText("تسجيل الدخول")).toBeVisible();
+  await expect(page.getByTestId("login-card")).toBeVisible();
 });
 
 test("keeps a rejected sign-in on the sign-in screen", async ({ page }) => {
@@ -45,7 +45,7 @@ test("asks for an address, then for the code it mailed", async ({ page }) => {
   await expect(page.getByTestId("otp-email-input")).toBeVisible();
   await page.getByTestId("otp-email-input").fill("admin@integration.invalid");
   await page.getByTestId("otp-request-button").click();
-  await expect(page.getByTestId("otp-verify-button")).toBeVisible();
+  await expect(page.getByTestId("otp-change-identifier")).toBeVisible();
 });
 
 test("a session survives a refresh, and logging out ends it", async ({

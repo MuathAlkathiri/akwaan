@@ -27,6 +27,16 @@ import {
   serializeTeamActionAssignments,
   teamActionStandInWindow,
 } from './team-action-assignment';
+import {
+  captainOrRotatingPlayer,
+  nextLastHolderId,
+  TeamNavigator,
+} from './team-navigator';
+import { SafeQuestionMedia } from './safe-question-media';
+import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
 
 /**
  * Who answers the open Combo question — and then owns the تثبيت / كمل decision
@@ -80,6 +90,12 @@ export function assignComboQuestion(
 }
 
 /** A Run is over: nobody holds the playing team's question any more. */
+/** Only a picture reaches the screens with a Combo question. */
+const PICTURE_MEDIA = 'image';
+function isPictureMedia(media: { type?: unknown } | null | undefined): boolean {
+  return media?.type === PICTURE_MEDIA;
+}
+
 function closeComboQuestion(state: GameplayModeState): GameplayModeState {
   if (typeof state.teamActionJson !== 'string') return state;
   return {
@@ -151,8 +167,31 @@ function comboQuestionHolder(state: GameplayModeState) {
  */
 
 export const COMBO_MODE_KEY = 'combo';
-/** Every question, every stage. The clock is not the difficulty lever. */
-export const COMBO_QUESTION_SECONDS = 30;
+/**
+ * Every question, every stage — the forced one included. The clock is not the
+ * difficulty lever (owner, redesign batch 4: 60 s, was 30).
+ */
+export const COMBO_QUESTION_SECONDS = Number(
+  process.env.COMBO_QUESTION_SECONDS ?? 60,
+);
+/**
+ * «نوقف ولا نكمّل» — how long the holder has to bank or continue. A team that
+ * does not decide banks, exactly as if it had pressed «ثبّتوا».
+ */
+export const COMBO_DECISION_SECONDS = Number(
+  process.env.COMBO_DECISION_SECONDS ?? 20,
+);
+/**
+ * «تورّطتوا!» — how long the reveal stands before the forced question opens by
+ * itself. The holder's phone may open it sooner.
+ */
+export const COMBO_BREAK_REVEAL_SECONDS = Number(
+  process.env.COMBO_BREAK_REVEAL_SECONDS ?? 10,
+);
+/** Expires an undecided «نوقف ولا نكمّل»: the team banks. */
+export const COMBO_EXPIRE_DECISION_COMMAND = 'expire-combo-decision';
+/** Expires «تورّطتوا!»: the forced question opens. */
+export const COMBO_EXPIRE_BREAK_REVEAL_COMMAND = 'expire-combo-break-reveal';
 export const COMBO_QUESTIONS_PER_RUN = 4;
 export const COMBO_RUNS_PER_CHALLENGE = 2;
 /**
@@ -170,7 +209,7 @@ export const COMBO_RUNS_PER_CHALLENGE = 2;
  * and changing it must never change how long a team gets to answer.
  */
 export const COMBO_RUN_HANDOVER_SECONDS = Number(
-  process.env.COMBO_RUN_HANDOVER_SECONDS ?? 30,
+  process.env.COMBO_RUN_HANDOVER_SECONDS ?? 20,
 );
 /** Surviving a forced question is worth this on top of the ordinary point. */
 export const COMBO_BREAK_SURVIVAL_BONUS = 1;
@@ -194,6 +233,11 @@ export interface ComboPlannedQuestion {
    * the question is free text exactly as before. Never projected as is.
    */
   autocomplete?: AnswerAutocompleteSpec;
+  /**
+   * The question's picture, already narrowed to the player-safe shape (see
+   * `toSafeQuestionMedia`). Absent or `null` for a text-only question.
+   */
+  media?: SafeQuestionMedia | null;
 }
 
 export interface ComboRunResult {
@@ -438,6 +482,10 @@ function questionDeadline(now: Date): string {
   return new Date(now.getTime() + COMBO_QUESTION_SECONDS * 1000).toISOString();
 }
 
+function secondsFrom(now: Date, seconds: number): string {
+  return new Date(now.getTime() + seconds * 1000).toISOString();
+}
+
 /**
  * End the active Run and hand over, or finish the challenge.
  *
@@ -530,9 +578,14 @@ function openQuestion(
     participants: readonly EligibleParticipant[];
   },
 ): GameplayModeState {
+  const assigned = {
+    ...assignComboQuestion(state, input.participants, input.now),
+  };
+  // Only the challenge's first question opens behind the count.
+  delete assigned.visibleFrom;
   return validateRuntime({
     // The rotation advances here, and only here: one holder per question.
-    ...assignComboQuestion(state, input.participants, input.now),
+    ...assigned,
     questionIndex: input.questionIndex,
     phase: 'question',
     forcedQuestion: input.forced,
@@ -591,6 +644,49 @@ function recordQuestionReveal(
     resolvedAt: input.now.toISOString(),
   };
   return { ...state, lastQuestionRevealJson: JSON.stringify(reveal) };
+}
+
+/**
+ * One answer a player gave, kept for the end-of-Match titles (batch 7): who
+ * answered which question of which Run, and whether it was right. A Run
+ * started before this existed simply has no entries.
+ */
+export interface ComboAnswerLogEntry {
+  runIndex: number;
+  teamId: string;
+  participantId: string;
+  correct: boolean;
+  at: string;
+}
+
+export function comboAnswerLog(
+  state: GameplayModeState,
+): ComboAnswerLogEntry[] {
+  if (typeof state.answerLogJson !== 'string' || !state.answerLogJson) {
+    return [];
+  }
+  try {
+    const parsed: unknown = JSON.parse(state.answerLogJson);
+    return Array.isArray(parsed) ? (parsed as ComboAnswerLogEntry[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function logComboAnswer(
+  state: GameplayModeState,
+  entry: Omit<ComboAnswerLogEntry, 'participantId'> & {
+    participantId?: string;
+  },
+): GameplayModeState {
+  if (!entry.participantId) return state;
+  return {
+    ...state,
+    answerLogJson: JSON.stringify([
+      ...comboAnswerLog(state),
+      { ...entry, participantId: entry.participantId },
+    ]),
+  };
 }
 
 /**
@@ -653,13 +749,112 @@ function comboCorrect(state: GameplayModeState, now: Date): GameplayModeState {
       ...banked,
       phase: 'break-reveal',
       armedBreakByTeamId: armedBy,
+      // The forced question opens by itself if nobody presses.
+      deadlineAt: secondsFrom(now, COMBO_BREAK_REVEAL_SECONDS),
     });
   }
   return validateRuntime({
     ...banked,
     phase: 'decision',
     armedBreakByTeamId: null,
+    // An undecided team banks when this runs out.
+    deadlineAt: secondsFrom(now, COMBO_DECISION_SECONDS),
   });
+}
+
+/** The scheduler drives expiry as the controller: prove the clock elapsed. */
+function assertComboDeadlineElapsed(state: GameplayModeState, now: Date) {
+  const deadlineAt = state.deadlineAt;
+  if (
+    typeof deadlineAt !== 'string' ||
+    Date.parse(deadlineAt) > now.getTime()
+  ) {
+    reject('COMBO_DEADLINE_NOT_REACHED', 'The Combo clock has not expired');
+  }
+}
+
+/**
+ * «كمّلوا», or the forced question after «تورّطتوا!» — by a press or by the
+ * clock, the same transition.
+ */
+function continueRun(
+  state: GameplayModeState,
+  input: {
+    forced: boolean;
+    now: Date;
+    participants: readonly EligibleParticipant[];
+  },
+): GameplayModeState {
+  // The arming team is deliberately *not* cleared when the forced question
+  // opens: if that question is lost, the recap has to be able to say who
+  // forced it. It is already public by this point — the reveal happened.
+  return openQuestion(
+    input.forced ? state : { ...state, armedBreakByTeamId: null },
+    {
+      questionIndex: Number(state.questionIndex) + 1,
+      forced: input.forced,
+      now: input.now,
+      participants: input.participants,
+    },
+  );
+}
+
+/**
+ * Who opens the next Run from their phone during the hand-over: the team that
+ * plays next — its captain while connected, otherwise its players take turns
+ * (`captainOrRotatingPlayer`). Only while the hand-over is held.
+ *
+ * `participants` must be the session's team players in roster order; the
+ * permission check and the snapshot pass the same list.
+ */
+export function comboNavigator(input: {
+  runtimeState: GameplayModeState;
+  participants: readonly EligibleParticipant[];
+  captains?: Readonly<Record<string, string | undefined>>;
+}): TeamNavigator | undefined {
+  const runtime = input.runtimeState;
+  if (runtime.phase !== 'run-complete') return undefined;
+  let teamId: string | null;
+  try {
+    teamId = comboActiveTeamId(runtime);
+  } catch {
+    return undefined;
+  }
+  if (!teamId) return undefined;
+  let captainId: string | undefined;
+  try {
+    captainId =
+      typeof runtime.teamActionJson === 'string'
+        ? parseTeamActionAssignments(runtime.teamActionJson).rotations.find(
+            (rotation) => rotation.teamId === teamId,
+          )?.captainId
+        : undefined;
+  } catch {
+    captainId = undefined;
+  }
+  return captainOrRotatingPlayer({
+    teamId,
+    participants: input.participants,
+    captainId: captainId ?? input.captains?.[teamId],
+    lastHolderId:
+      typeof runtime.navigatorLastId === 'string'
+        ? runtime.navigatorLastId
+        : undefined,
+  });
+}
+
+/** Record that the hand-over's navigator turn was used. */
+function withNavigatorUsed(
+  state: GameplayModeState,
+  participants: readonly EligibleParticipant[],
+): GameplayModeState {
+  const last = nextLastHolderId(
+    comboNavigator({ runtimeState: state, participants }),
+    typeof state.navigatorLastId === 'string'
+      ? state.navigatorLastId
+      : undefined,
+  );
+  return last ? { ...state, navigatorLastId: last } : state;
 }
 
 function handle(
@@ -699,6 +894,11 @@ function handle(
     if (phase !== 'question') {
       reject('COMBO_NO_ACTIVE_QUESTION', 'No Combo question is open');
     }
+    // Nothing is answered while «3، 2، 1، يلا!» is still on screen.
+    assertChallengeItemVisible(
+      typeof state.visibleFrom === 'string' ? state.visibleFrom : null,
+      now,
+    );
     const question = currentQuestion(state);
     if (!question) {
       reject('COMBO_NO_ACTIVE_QUESTION', 'No Combo question is open');
@@ -720,15 +920,24 @@ function handle(
     );
     // Recorded before the run advances, so the reveal describes the question
     // that just ended rather than whatever the Run moved on to.
-    const resolved = recordQuestionReveal(state, {
-      submittedAnswer: submitted,
-      correct,
-      resolvedBy: 'answer',
-      earned: correct
-        ? 1 + (state.forcedQuestion === true ? COMBO_BREAK_SURVIVAL_BONUS : 0)
-        : 0,
-      now,
-    });
+    const resolved = logComboAnswer(
+      recordQuestionReveal(state, {
+        submittedAnswer: submitted,
+        correct,
+        resolvedBy: 'answer',
+        earned: correct
+          ? 1 + (state.forcedQuestion === true ? COMBO_BREAK_SURVIVAL_BONUS : 0)
+          : 0,
+        now,
+      }),
+      {
+        runIndex: Number(state.runIndex),
+        teamId: String(activeTeamId ?? ''),
+        participantId: context.submitterParticipantId,
+        correct,
+        at: now.toISOString(),
+      },
+    );
     const next = correct
       ? comboCorrect(resolved, now)
       : comboBreak(resolved, { endedBy: 'combo-break', now });
@@ -744,6 +953,40 @@ function handle(
     );
   }
 
+  if (
+    command.type === COMBO_EXPIRE_DECISION_COMMAND ||
+    command.type === COMBO_EXPIRE_BREAK_REVEAL_COMMAND
+  ) {
+    const expected =
+      command.type === COMBO_EXPIRE_DECISION_COMMAND
+        ? 'decision'
+        : 'break-reveal';
+    if (phase !== expected) {
+      reject('COMBO_NO_ACTIVE_QUESTION', 'No Combo clock is running');
+    }
+    assertComboDeadlineElapsed(state, now);
+    if (phase === 'decision') {
+      // Nobody decided: the balance is kept, the same as «ثبّتوا».
+      const next = endRun(state, {
+        bankedPoints: Number(state.unbankedPoints),
+        endedBy: 'cash-out',
+        brokenByTeamId: null,
+        now,
+      });
+      return settle(next, 'combo-decision-expired', {
+        teamId: activeTeamId,
+        bankedPoints: state.unbankedPoints,
+      });
+    }
+    const next = continueRun(state, { forced: true, now, participants });
+    return settle(next, 'combo-forced-question', {
+      teamId: activeTeamId,
+      questionIndex: next.questionIndex,
+      forced: true,
+      advancedBy: 'deadline',
+    });
+  }
+
   if (command.type === 'expire-combo-question') {
     // One deadline owner, two things it can be counting: a live question, or the
     // hand-over recap. Both are resolved here so the mechanic keeps a single
@@ -751,17 +994,9 @@ function handle(
     if (phase !== 'question' && phase !== 'run-complete') {
       reject('COMBO_NO_ACTIVE_QUESTION', 'No Combo clock is running');
     }
-    // The scheduler drives this under the controller identity, so the reducer
-    // proves the persisted clock actually elapsed rather than trusting a caller.
-    const deadlineAt = state.deadlineAt;
-    if (
-      typeof deadlineAt !== 'string' ||
-      Date.parse(deadlineAt) > now.getTime()
-    ) {
-      reject('COMBO_DEADLINE_NOT_REACHED', 'The Combo clock has not expired');
-    }
+    assertComboDeadlineElapsed(state, now);
     if (phase === 'run-complete') {
-      const opened = openQuestion(state, {
+      const opened = openQuestion(withNavigatorUsed(state, participants), {
         questionIndex: 0,
         forced: false,
         now,
@@ -826,18 +1061,7 @@ function handle(
       );
     }
     const forced = phase === 'break-reveal';
-    // The arming team is deliberately *not* cleared when the forced question
-    // opens: if that question is lost, the recap has to be able to say who
-    // forced it. It is already public by this point — the reveal happened.
-    const next = openQuestion(
-      forced ? state : { ...state, armedBreakByTeamId: null },
-      {
-        questionIndex: Number(state.questionIndex) + 1,
-        forced,
-        now,
-        participants,
-      },
-    );
+    const next = continueRun(state, { forced, now, participants });
     return settle(next, forced ? 'combo-forced-question' : 'combo-continued', {
       teamId: activeTeamId,
       questionIndex: next.questionIndex,
@@ -852,7 +1076,9 @@ function handle(
     if (phase !== 'run-complete') {
       reject('COMBO_NO_RUN_TO_ADVANCE', 'No finished Combo run is waiting');
     }
-    const next = openQuestion(state, {
+    // Whoever opened it — the next team's phone or the host — that phone's
+    // turn to move the room on is used.
+    const next = openQuestion(withNavigatorUsed(state, participants), {
       questionIndex: 0,
       forced: false,
       now,
@@ -877,6 +1103,10 @@ function handle(
     if (phase !== 'question') {
       reject('COMBO_BREAK_NOT_AVAILABLE', 'كسر الكومبو needs a live question');
     }
+    assertChallengeItemVisible(
+      typeof state.visibleFrom === 'string' ? state.visibleFrom : null,
+      now,
+    );
     // Structural rule, enforced here and not merely hidden by the client: the
     // ability works by forcing the *next* question, so the final one is immune.
     if (!comboHasNextQuestion(state)) {
@@ -911,9 +1141,10 @@ function handle(
       chargesJson: JSON.stringify({ ...charges, [armingTeamId]: 'spent' }),
       armedBreakByTeamId: armingTeamId,
     });
-    // The event names the arming team only. `publicState` is what keeps the
-    // target from learning it, and the event payload must not undo that.
-    return settle(next, 'combo-break-armed', { armedByTeamId: armingTeamId });
+    // The event type is part of every viewer's snapshot (the runtime's recent
+    // transitions), so it is deliberately neutral: it must not tell the
+    // playing team that a charge was just armed against them.
+    return settle(next, 'combo-state-updated', { armedByTeamId: armingTeamId });
   }
 
   return reject(
@@ -949,6 +1180,18 @@ function publicState(
   const armedBy = valid.armedBreakByTeamId;
   const revealed = phase === 'break-reveal';
   const charges = chargesOf(valid);
+  // Between arming and «تورّطوا!» the arming team's charge is a secret: to
+  // everyone but that team it still reads `available`, so neither the playing
+  // team nor the shared screen can tell it was just spent. Once revealed (or
+  // once the Run it was armed against is over) it reads as it is.
+  const secretlyArmed =
+    armedBy !== null && !revealed && valid.forcedQuestion !== true;
+  const chargesSeenBy = (viewerTeamId: string | null | undefined) =>
+    JSON.stringify(
+      secretlyArmed && viewerTeamId !== String(armedBy)
+        ? { ...charges, [String(armedBy)]: 'available' }
+        : charges,
+    );
 
   const shared: GameplayModeState = {
     phase,
@@ -961,11 +1204,15 @@ function publicState(
     forcedQuestion: valid.forcedQuestion,
     teamIdsJson: JSON.stringify(teams),
     runResultsJson: valid.runResultsJson,
-    // Charge availability is public — both teams may know whether the ability
-    // has been used at all. *When* it is armed is the secret, not *whether* it
-    // was ever spent, and the reveal makes it public anyway.
-    chargesJson: JSON.stringify(charges),
+    // Whether a charge was used is public once it is no longer a secret (see
+    // `chargesSeenBy`); while armed and unrevealed it reads `available`.
+    chargesJson: chargesSeenBy(undefined),
     ...(valid.deadlineAt ? { deadlineAt: valid.deadlineAt } : {}),
+    // The first question opens behind the shared count; every screen derives
+    // «3، 2، 1، يلا!» from this instant.
+    ...(typeof valid.visibleFrom === 'string'
+      ? { visibleFrom: valid.visibleFrom }
+      : {}),
     ...(valid.resultJson ? { resultJson: valid.resultJson } : {}),
     // Present only because a question already resolved: `openQuestion` clears
     // it, so it can never be readable while its question is still open.
@@ -979,6 +1226,10 @@ function publicState(
           questionStage: question.stage,
           questionScopeId: question.scopeId,
           questionContentItemId: question.contentItemId,
+          // The picture the question asks about, in the player-safe shape.
+          ...(isPictureMedia(question.media) && question.media?.url
+            ? { questionMediaJson: JSON.stringify(question.media) }
+            : {}),
           // The suggestion list, never the answer key. Absent = free text.
           ...(isAnswerAutocompleteSpec(question.autocomplete)
             ? answerChoicesProjection(question.autocomplete)
@@ -1004,8 +1255,24 @@ function publicState(
     actor.teamId != null &&
     actor.teamId === String(armedBy);
   const isActiveTeam = actor.teamId != null && actor.teamId === activeTeamId;
+  // Which phone of the *other* team holds «ورّطوهم» — its captain, or its turn
+  // in the rotation. Told only to that team: it is their own business.
+  const breakHolder =
+    !isActiveTeam &&
+    actor.teamId != null &&
+    typeof valid.teamActionJson === 'string'
+      ? assignmentFor(
+          parseTeamActionAssignments(valid.teamActionJson),
+          COMBO_BREAK_ACTION,
+        )
+      : undefined;
+  const ownBreakHolder =
+    breakHolder && breakHolder.teamId === actor.teamId
+      ? breakHolder
+      : undefined;
   return {
     ...shared,
+    chargesJson: chargesSeenBy(actor.teamId),
     actorTeamId: actor.teamId ?? null,
     isActiveTeam,
     // Answering, banking and continuing belong to the question's holder; a
@@ -1023,6 +1290,12 @@ function publicState(
       charges[actor.teamId] === 'available' &&
       armedBy === null &&
       comboHasNextQuestion(valid),
+    ...(ownBreakHolder
+      ? {
+          breakHolderParticipantId: ownBreakHolder.participantId,
+          isBreakHolder: ownBreakHolder.participantId === actor.participantId,
+        }
+      : {}),
     // Private acknowledgement, for the arming side only. Before the reveal no
     // other projection carries any form of this key.
     ...(isArmingTeam && !revealed ? { ownComboBreakArmed: true } : {}),
@@ -1035,7 +1308,7 @@ export const COMBO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   stateSchemaVersion: 1,
   contentItemIds: (runtimeState) =>
     nestedArrayContentIdsIn(runtimeState.questionPlanJson, 'contentItemId'),
-  currentContentItemId: (runtimeState, roundState) => {
+  currentContentItemId: (runtimeState) => {
     try {
       const plan = JSON.parse(String(runtimeState.questionPlanJson));
       if (runtimeState.runIndex == null || runtimeState.questionIndex == null)
@@ -1056,13 +1329,18 @@ export const COMBO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       return undefined;
     }
   },
-  // Each question carries its own clock, so the deadline lives on the runtime
-  // and is live only while a question is open. `decision`, `break-reveal` and
-  // the terminal phases must never be armed.
+  // Each question carries its own clock, so the deadline lives on the runtime.
+  // The question and the hand-over expire through `expire-combo-question`;
+  // «نوقف ولا نكمّل» (banks) and «تورّطتوا!» (opens the forced question) each
+  // through their own command. `completed` is never armed.
   deadline: {
     source: 'runtime-state',
     commandType: 'expire-combo-question',
     activePhases: ['question', 'run-complete'],
+    commandTypeByPhase: {
+      decision: COMBO_EXPIRE_DECISION_COMMAND,
+      'break-reveal': COMBO_EXPIRE_BREAK_REVEAL_COMMAND,
+    },
     // Fair-start: the first question's clock is armed only once a presentation
     // surface is ready (see `activatePresentation`), so a slow client cold-start
     // never eats into the 30-second question.
@@ -1070,12 +1348,26 @@ export const COMBO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   },
   // Re-anchor the first question's deadline to activation time. Combo launches in
   // the `question` phase (its invariant that a question always carries a clock is
-  // preserved), so activation re-stamps that clock from `now`; the configured
-  // 30 seconds is unchanged — only its origin moves from launch to activation.
-  activatePresentation: (state, now) =>
-    String((state as { phase?: unknown }).phase) === 'question'
-      ? { ...state, deadlineAt: questionDeadline(now) }
-      : state,
+  // preserved), so activation re-stamps that clock; the configured window is
+  // unchanged — only its origin moves from launch to activation.
+  //
+  // The challenge's first question opens behind the shared one-time count: it
+  // becomes visible at `visibleFrom` and its clock starts there.
+  activatePresentation: (state, now, context) => {
+    if (String((state as { phase?: unknown }).phase) !== 'question') {
+      return state;
+    }
+    const counted =
+      context?.presentationKind !== 'recurring' &&
+      Number(state.runIndex ?? 0) === 0 &&
+      Number(state.questionIndex ?? 0) === 0;
+    const opensAt = counted ? challengeCountVisibleFrom(now) : now;
+    return {
+      ...state,
+      ...(counted ? { visibleFrom: opensAt.toISOString() } : {}),
+      deadlineAt: questionDeadline(opensAt),
+    };
+  },
   createInitialRuntimeState: (context) =>
     validateRuntime(context.initialState ?? {}),
   createInitialRoundState(context) {
@@ -1114,14 +1406,20 @@ export const COMBO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       };
     }
     if (type === 'advance-combo-run') {
+      // The next team's phone opens its Run (`comboNavigator`); the host's
+      // button stays as the fallback, and the clock opens it after 20 s.
       return {
         type,
-        authorization: 'controller',
+        authorization: 'controller-or-navigator',
         allowedRoundStatuses: ['active'],
         validatePayload: noPayload,
       };
     }
-    if (type === 'expire-combo-question') {
+    if (
+      type === 'expire-combo-question' ||
+      type === COMBO_EXPIRE_DECISION_COMMAND ||
+      type === COMBO_EXPIRE_BREAK_REVEAL_COMMAND
+    ) {
       return {
         type,
         authorization: 'controller',

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { Fragment, useCallback, useRef, useState } from "react";
 import { ArrowLeft, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { abortActiveChallenge } from "@/features/match-setup";
@@ -12,6 +12,10 @@ import { ChallengeStripSlotContext } from "./challenge-frame";
 import { QuestionBackdrop } from "./question-backdrop";
 import { localizeMatchError } from "../errors/match-errors";
 import type { MatchActor } from "../types";
+import {
+  ChallengeAbortSlotContext,
+  CurrentChallengeRayColor,
+} from "../../components/ryo-tv-screen";
 
 /**
  * Challenges that draw the approved context strip themselves, each with its own
@@ -29,6 +33,27 @@ export const SELF_FRAMED_MODES: ReadonlySet<string> = new Set([
   "ekshifni",
   "la-tahriqha",
   "first-note",
+  "read-your-opponent",
+  "closest",
+  "laqatha",
+]);
+
+/**
+ * Challenges whose own top row holds the host's way back to the board, so it
+ * does not take a row of its own under a full-height stage.
+ */
+const ABORT_IN_TOP_ROW_MODES: ReadonlySet<string> = new Set([
+  "marhala",
+  "odd-piece",
+  "read-your-opponent",
+  "combo",
+  "laqatha",
+  "bomb",
+  "closest",
+  "top-5",
+  "qassa-athar",
+  "moving-xo",
+  "la-tahriqha",
 ]);
 
 /**
@@ -87,10 +112,41 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
   // The artwork is composed for a living-room screen, and a phone already holds
   // its own private controls in a shell of its own; wallpapering a handset would
   // spend bandwidth and attention on something nobody is looking at.
-  const backdropUrl = phone ? undefined : current?.questionBackdropUrl;
+  const modeKey = snapshot.gameplay?.mode.key ?? "";
+  const abortInTopRow = ABORT_IN_TOP_ROW_MODES.has(modeKey);
+  // A challenge that draws the World's rays across its own stage carries no
+  // wallpaper behind it as well.
+  const backdropUrl =
+    phone || abortInTopRow ? undefined : current?.questionBackdropUrl;
   // These challenges draw the approved context strip themselves, with their
   // own turn chip in it; the score already sits in the Match header above.
-  const selfFramed = SELF_FRAMED_MODES.has(snapshot.gameplay?.mode.key ?? "");
+  const selfFramed = SELF_FRAMED_MODES.has(modeKey);
+  // Rays are drawn on the host's screens only.
+  const RayColor =
+    actor !== "participant" && abortInTopRow
+      ? CurrentChallengeRayColor
+      : Fragment;
+  const abortButton = (compact: boolean) => (
+    <Button
+      type="button"
+      variant="outline"
+      disabled={aborting || !snapshot.gameplay}
+      onClick={abort}
+      data-testid="challenge-abort"
+      className={
+        compact
+          ? "h-10 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-4 text-small font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
+          : "min-h-[46px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-body font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
+      }
+    >
+      {aborting ? (
+        <RefreshCw className="size-4 animate-spin" aria-hidden />
+      ) : (
+        <ArrowLeft className="size-4" aria-hidden />
+      )}
+      {aborting ? "نلغي التحدي…" : "العودة إلى اللوحة"}
+    </Button>
+  );
 
   return (
     <div
@@ -124,7 +180,27 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
 
       {snapshot.gameplay ? (
         <ChallengeStripSlotContext.Provider value={phone ? null : stripSlot}>
-          <MatchGameplayRenderer actor={actor} />
+          <RayColor>
+            <ChallengeAbortSlotContext.Provider
+              value={
+                actor === "controller" && abortInTopRow ? (
+                  <>
+                    {abortButton(true)}
+                    {abortError && (
+                      <p
+                        role="alert"
+                        className="max-w-[220px] text-small font-bold text-foreground"
+                      >
+                        {abortError}
+                      </p>
+                    )}
+                  </>
+                ) : null
+              }
+            >
+              <MatchGameplayRenderer actor={actor} />
+            </ChallengeAbortSlotContext.Provider>
+          </RayColor>
         </ChallengeStripSlotContext.Provider>
       ) : (
         <section
@@ -146,22 +222,9 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
         </section>
       )}
 
-      {actor === "controller" && (
+      {actor === "controller" && !abortInTopRow && (
         <div className="flex flex-col items-end gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={aborting || !snapshot.gameplay}
-            onClick={abort}
-            className="min-h-[46px] rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-body font-bold text-[hsl(var(--brand-navy))] hover:bg-brand-lavender"
-          >
-            {aborting ? (
-              <RefreshCw className="size-4 animate-spin" aria-hidden />
-            ) : (
-              <ArrowLeft className="size-4" aria-hidden />
-            )}
-            {aborting ? "نلغي التحدي…" : "العودة إلى اللوحة"}
-          </Button>
+          {abortButton(false)}
           {abortError && (
             <p role="alert" className="text-small font-bold text-foreground">
               {abortError}

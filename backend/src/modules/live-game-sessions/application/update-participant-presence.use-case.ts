@@ -116,6 +116,10 @@ export class UpdateParticipantPresence {
         message: error instanceof Error ? error.message : String(error),
       });
     }
+    this.reconciler.announcePresenceChanged(sessionId, {
+      participantId,
+      presence: 'disconnected',
+    });
     this.logger.log({
       event: 'participant_disconnected',
       sessionId,

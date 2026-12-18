@@ -57,20 +57,22 @@ const DEADLINE_CONTRACT: Record<
   // The reveal hold between items. The answering window itself is still the
   // interaction's (`prompt.deadlineAt`), armed whenever the hold is not.
   'read-your-opponent': { kind: 'runtime-state' },
-  'top-5': { kind: 'none' },
+  'top-5': { kind: 'runtime-state' },
   rakkibha: { kind: 'runtime-state' },
   closest: { kind: 'runtime-state' },
   'one-clue': { kind: 'runtime-state' },
   combo: { kind: 'runtime-state' },
+  // The question (60 s), the difficulty choice (20 s) and the roll (5 s).
   marhala: { kind: 'runtime-state' },
   'odd-piece': { kind: 'runtime-state' },
   laqatha: { kind: 'runtime-state' },
-  // The answer and the steal are open-ended (owner decision 2026-12-15).
-  // Fair-start comes from its multi-surface barrier, not a declaration.
-  'first-note': { kind: 'none' },
+  // The reveal hold between songs only. The answer and the steal stay
+  // open-ended (owner decision 2026-12-15).
+  'first-note': { kind: 'runtime-state' },
   // The technical safety window that ends a stalled image, not an answer timer.
   ekshifni: { kind: 'runtime-state' },
   // The dish window itself: thirty seconds of choosing, armed at Fair-Start.
+  // The dish (typed 60 s, cards 30 s) and the 20 s reveal hold.
   'la-tahriqha': { kind: 'runtime-state' },
   'moving-xo': { kind: 'runtime-state' },
   // The sixty-second turn; a round's first turn is armed at Fair-Start.
@@ -507,8 +509,56 @@ describe('a mechanic may own more than one deadline window', () => {
       const declaration = plugin.deadline;
       if (declaration?.source !== 'runtime-state') continue;
       if (plugin.key === 'odd-piece' && plugin.version === 2) {
+        // The revealed picture moves on by itself when its hold ends.
         expect(declaration.commandTypeByPhase).toEqual({
           answering: 'expire-odd-piece-hotspot-answer',
+          revealed: 'advance-odd-piece-hotspot',
+        });
+        continue;
+      }
+      if (plugin.key === 'closest') {
+        // The held reveal moves on by itself when its hold ends.
+        expect(declaration.commandTypeByPhase).toEqual({
+          revealed: 'advance-closest-item',
+        });
+        continue;
+      }
+      if (plugin.key === 'marhala') {
+        // «وش تختارون؟» picks «متوسط» and «ارموا النرد» rolls by itself.
+        expect(declaration.commandTypeByPhase).toEqual({
+          'difficulty-choice': 'expire-marhala-difficulty',
+          rolling: 'expire-marhala-roll',
+        });
+        continue;
+      }
+      if (plugin.key === 'laqatha') {
+        // The resolved movie's reveal moves on by itself when its hold ends.
+        expect(declaration.commandTypeByPhase).toEqual({
+          resolved: 'advance-laqatha',
+        });
+        continue;
+      }
+      if (plugin.key === 'la-tahriqha') {
+        // A resolved dish moves on by itself when its hold ends.
+        expect(declaration.commandTypeByPhase).toEqual({
+          revealed: 'advance-la-tahriqha',
+        });
+        continue;
+      }
+      if (plugin.key === 'qassa-athar') {
+        // A finished round's table moves on by itself when its hold ends.
+        expect(declaration.commandTypeByPhase).toEqual({
+          won: 'advance-qassa-athar',
+          exhausted: 'advance-qassa-athar',
+        });
+        continue;
+      }
+      if (plugin.key === 'combo') {
+        // «نوقف ولا نكمّل» banks and «تورّطتوا!» opens the forced question,
+        // each by its own command when its clock ends.
+        expect(declaration.commandTypeByPhase).toEqual({
+          decision: 'expire-combo-decision',
+          'break-reveal': 'expire-combo-break-reveal',
         });
         continue;
       }

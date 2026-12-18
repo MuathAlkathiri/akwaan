@@ -3,8 +3,11 @@ import { QassaAtharDataset } from './qassa-athar-clues';
 import { serializeQassaAtharDataset } from './qassa-athar-content';
 import {
   QASSA_ATHAR_COMMANDS,
+  QASSA_ATHAR_REVEAL_HOLD_SECONDS,
   QASSA_ATHAR_TURN_SECONDS,
+  qassaAtharNavigator,
   QASSA_ATHAR_GAMEPLAY_PLUGIN,
+  QassaAtharRoundResult,
   QassaAtharRow,
   createQassaAtharPlugin,
   qassaAtharPresentedContentItemIds,
@@ -139,9 +142,15 @@ function start(
   } as never);
 }
 
-/** The first turn's clock only starts once the shared screen is showing. */
+/**
+ * The first turn's clock only starts once the shared screen is showing. These
+ * specs activate as a later presentation so the table opens at once; the
+ * challenge's own first activation, behind the 3-2-1 count, has its own tests.
+ */
 const activate = (state: GameplayModeState, now = NOW) =>
-  PLUGIN.activatePresentation!(state, now, {} as never) as GameplayModeState;
+  PLUGIN.activatePresentation!(state, now, {
+    presentationKind: 'recurring',
+  } as never) as GameplayModeState;
 
 function run(
   type: string,
@@ -328,7 +337,12 @@ describe('خمّن المخفي — points by guess number', () => {
     const finder = field<string>(before, 'activeTeamId');
     const state = guess(before, 'camel');
     expect(field(state, 'phase')).toBe('won');
-    expect(field(state, 'deadlineAt')).toBeNull();
+    // The finished table holds for its reveal, then moves on by itself.
+    expect(field(state, 'deadlineAt')).toBe(
+      new Date(
+        NOW.getTime() + QASSA_ATHAR_REVEAL_HOLD_SECONDS * 1000,
+      ).toISOString(),
+    );
     expect(json<Record<string, number>>(state, 'totalsJson')[finder]).toBe(
       points,
     );
@@ -581,6 +595,23 @@ describe('خمّن المخفي — the captain rule', () => {
     expect(field(view(state), 'assignedParticipantId')).toBe('a2');
   });
 
+  it('records the player whose guess found it (batch 7)', () => {
+    const state = guess(
+      start({ assigned: { [A]: 'a2' } }),
+      'camel',
+      asPlayer('a2'),
+    );
+    expect(json<QassaAtharRoundResult[]>(state, 'roundResultsJson')).toEqual([
+      expect.objectContaining({
+        outcome: 'won',
+        winnerTeamId: A,
+        winnerParticipantId: 'a2',
+        wonAt: NOW.toISOString(),
+        guessesUsed: 1,
+      }),
+    ]);
+  });
+
   it('rotates the turn through the roster when there is no captain', () => {
     let state = start({ assigned: true });
     const holders: string[] = [];
@@ -777,6 +808,64 @@ describe('خمّن المخفي — the hidden animal never leaks', () => {
   });
 });
 
+describe('خمّن المخفي — the count and the reveal hold', () => {
+  it('opens the first table behind the 3-2-1 count and refuses guesses during it', () => {
+    const opened = PLUGIN.activatePresentation!(start(), NOW, {
+      presentationKind: 'initial',
+    } as never) as GameplayModeState;
+    const visibleFrom = Date.parse(field<string>(opened, 'visibleFrom'));
+    expect(visibleFrom).toBeGreaterThan(NOW.getTime());
+    expect(Date.parse(field<string>(opened, 'deadlineAt'))).toBe(
+      visibleFrom + QASSA_ATHAR_TURN_SECONDS * 1000,
+    );
+    expect(view(opened)).toMatchObject({
+      visibleFrom: field<string>(opened, 'visibleFrom'),
+    });
+    expect(code(() => guess(opened, 'lion'))).toBe(
+      'CHALLENGE_ITEM_NOT_STARTED',
+    );
+    const after = guess(opened, 'lion', { now: new Date(visibleFrom) });
+    expect(field(after, 'guessNumber')).toBe(2);
+  });
+
+  it('does not count again before a later round', () => {
+    const won = guess(start(), 'camel');
+    const next = advance(won).runtimeState;
+    expect(field(next, 'visibleFrom')).toBeNull();
+    const opened = PLUGIN.activatePresentation!(next, NOW, {
+      presentationKind: 'recurring',
+    } as never) as GameplayModeState;
+    expect(field(opened, 'visibleFrom')).toBeNull();
+  });
+
+  it('arms the advance at the end of the hold, for a won and an exhausted round', () => {
+    expect(PLUGIN.deadline).toMatchObject({
+      commandTypeByPhase: {
+        won: QASSA_ATHAR_COMMANDS.advance,
+        exhausted: QASSA_ATHAR_COMMANDS.advance,
+      },
+    });
+    const exhausted = guess(miss(start(), 7), 'eagle');
+    expect(field(exhausted, 'phase')).toBe('exhausted');
+    expect(typeof field(exhausted, 'deadlineAt')).toBe('string');
+  });
+
+  it('names the finder as navigator, and the teams in turn when nobody found it', () => {
+    const won = guess(guess(start(), 'lion'), 'camel');
+    expect(
+      qassaAtharNavigator({ runtimeState: won, participants: ROSTER }),
+    ).toMatchObject({ teamId: B });
+    const exhausted = guess(miss(start(), 7), 'eagle');
+    expect(
+      qassaAtharNavigator({
+        runtimeState: exhausted,
+        participants: ROSTER,
+        captains: { [A]: 'a2' },
+      }),
+    ).toMatchObject({ teamId: A, participantId: 'a2', isCaptain: true });
+  });
+});
+
 describe('خمّن المخفي — commands', () => {
   it('answers to exactly its three commands', () => {
     expect(PLUGIN.command(QASSA_ATHAR_COMMANDS.guess)).toMatchObject({
@@ -786,7 +875,7 @@ describe('خمّن المخفي — commands', () => {
       authorization: 'controller',
     });
     expect(PLUGIN.command(QASSA_ATHAR_COMMANDS.advance)).toMatchObject({
-      authorization: 'controller',
+      authorization: 'controller-or-navigator',
     });
     expect(PLUGIN.command('submit-answer')).toBeUndefined();
   });

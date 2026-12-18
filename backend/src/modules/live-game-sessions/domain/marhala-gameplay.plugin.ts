@@ -16,16 +16,27 @@ import {
 } from './gameplay-mode.plugin';
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
-import { clockStartAfterReveal } from './resolution-pacing';
 import {
+  clockStartAfterReveal,
+  RESOLUTION_REVEAL_MS,
+} from './resolution-pacing';
+import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
+import {
+  MARHALA_DEFAULT_DIFFICULTY,
   MARHALA_DIFFICULTIES,
+  MARHALA_DIFFICULTY_SECONDS,
   MARHALA_FINISH_POSITION,
   MARHALA_MODE_KEY,
   MARHALA_MOVEMENT_RANGES,
   MARHALA_QUESTION_SECONDS,
+  MARHALA_ROLL_SECONDS,
   MarhalaDifficulty,
   MarhalaRuntimeMedia,
   MarhalaTileKind,
+  marhalaMoveRevealMs,
   marhalaMovementRoll,
   marhalaPossibleLandings,
   marhalaRollSeed,
@@ -55,7 +66,7 @@ export const MARHALA_TURN_ACTION = 'marhala.turn';
 /**
  * "المرحلة" — the Video Games Signature.
  *
- * Two teams race a 16-tile level. Knowledge decides whether a team moves;
+ * Two teams race a 21-station level. Knowledge decides whether a team moves;
  * the **difficulty the team elects before seeing the question** decides how far it
  * could move, and the board decides whether that width is worth the risk. The
  * strategic decision is positional, which is why the phase order matters: a team
@@ -70,6 +81,7 @@ export type MarhalaPhase =
   | 'difficulty-choice'
   | 'question-pending'
   | 'question'
+  | 'rolling'
   | 'movement-reveal'
   | 'turn-transition'
   | 'completed';
@@ -79,6 +91,12 @@ export const MARHALA_COMMANDS = {
   openQuestion: 'open-marhala-question',
   submitAnswer: 'submit-marhala-answer',
   expireQuestion: 'expire-marhala-question',
+  /** «ارموا النرد» from the turn holder's phone, after a right answer. */
+  rollDice: 'roll-marhala-dice',
+  /** The roll the server makes itself when nobody pressed in time. */
+  expireRoll: 'expire-marhala-roll',
+  /** «وش تختارون؟» ran out: the server picks «متوسط» for the team. */
+  expireDifficulty: 'expire-marhala-difficulty',
   advanceTurn: 'advance-marhala-turn',
   refreshAvailability: 'refresh-marhala-availability',
   exhausted: 'exhaust-marhala-content',
@@ -131,6 +149,11 @@ export interface MarhalaTurnResult {
   contentItemId: string;
   correct: boolean;
   resolvedBy: 'answer' | 'timeout';
+  /**
+   * Who answered: the teammate holding the turn. Absent on a timeout and on a
+   * turn recorded before batch 7.
+   */
+  participantId?: string;
   /** What the team sent. `null` when the clock ran out with nothing submitted. */
   submittedAnswer?: string | null;
   /** The canonical answer, written only onto a turn that has already resolved. */
@@ -144,6 +167,8 @@ export interface MarhalaTurnResult {
   correctOptionId?: string;
   /** Absent when the answer was wrong: no movement happened at all. */
   movement?: number;
+  /** Where the move started, so a screen can walk it even past the finish. */
+  fromPosition?: number;
   baseLanding?: number;
   tile?: MarhalaTileKind;
   finalLanding?: number;
@@ -190,6 +215,15 @@ function turnsOf(state: GameplayModeState): MarhalaTurnResult[] {
   return typeof state.turnsJson === 'string'
     ? parse<MarhalaTurnResult[]>(state.turnsJson, 'Marhala turns')
     : [];
+}
+
+/** Every resolved turn, or none when the record is missing or unreadable. */
+export function marhalaTurns(state: GameplayModeState): MarhalaTurnResult[] {
+  try {
+    return turnsOf(state);
+  } catch {
+    return [];
+  }
 }
 
 function questionOf(
@@ -279,6 +313,7 @@ const MARHALA_PHASES: MarhalaPhase[] = [
   'difficulty-choice',
   'question-pending',
   'question',
+  'rolling',
   'movement-reveal',
   'turn-transition',
   'completed',
@@ -299,6 +334,29 @@ function turnNumberOf(state: GameplayModeState): number {
 function deadlineFor(now: Date): string {
   return new Date(
     now.getTime() + MARHALA_QUESTION_SECONDS * 1000,
+  ).toISOString();
+}
+
+/**
+ * When the next team's «وش تختارون؟» clock ends.
+ *
+ * It starts once the room's screen has finished narrating the turn that just
+ * resolved — the dice, the hops and the ladder or slide for a move, the usual
+ * reveal beat for a miss — so the next team never loses seconds under the
+ * animation.
+ */
+function difficultyDeadlineAfter(
+  now: Date,
+  turn: MarhalaTurnResult | undefined,
+): string {
+  const beat =
+    turn && turn.correct && typeof turn.movement === 'number'
+      ? marhalaMoveRevealMs({ movement: turn.movement, tile: turn.tile })
+      : turn
+        ? RESOLUTION_REVEAL_MS
+        : 0;
+  return new Date(
+    now.getTime() + beat + MARHALA_DIFFICULTY_SECONDS * 1000,
   ).toISOString();
 }
 
@@ -326,21 +384,102 @@ function complete(
     questionJson: null,
     deadlineAt: null,
     selectedDifficulty: null,
+    pendingTurnJson: null,
+    revealQuestionJson:
+      revealQuestionOf(state) ?? state.revealQuestionJson ?? null,
     resultJson: JSON.stringify(result),
   });
 }
 
-/** Move to the other team and reopen the difficulty decision. */
-function passTurn(state: GameplayModeState): GameplayModeState {
+/**
+ * Move to the other team and reopen the difficulty decision, with its clock
+ * starting once the turn just resolved has been shown.
+ */
+function passTurn(state: GameplayModeState, now: Date): GameplayModeState {
   const teams = teamsOf(state);
   return validateRuntime({
     ...state,
+    revealQuestionJson: revealQuestionOf(state),
     phase: 'difficulty-choice',
     activeTeamIndex: (Number(state.activeTeamIndex) + 1) % teams.length,
     questionJson: null,
     selectedDifficulty: null,
-    deadlineAt: null,
+    pendingTurnJson: null,
+    deadlineAt: difficultyDeadlineAfter(now, turnsOf(state).at(-1)),
     lastTurnJson: state.lastTurnJson ?? null,
+  });
+}
+
+/**
+ * The question a turn just resolved, as the room's screen shows it under the
+ * reveal: the prompt, the options and the picture. Public — the turn is over —
+ * and never the accepted answers or the guard.
+ */
+function revealQuestionOf(state: GameplayModeState): string | null {
+  const question = questionOf(state);
+  if (!question) return null;
+  return JSON.stringify({
+    contentItemId: question.contentItemId,
+    prompt: question.prompt,
+    ...(isMultipleChoice(question)
+      ? {
+          options: question.options.map(({ id, label }) => ({ id, label })),
+        }
+      : {}),
+    ...(question.media && question.media.type !== 'none'
+      ? {
+          media: {
+            type: question.media.type,
+            url: question.media.url,
+            ...(question.media.altText
+              ? { altText: question.media.altText }
+              : {}),
+          },
+        }
+      : {}),
+  });
+}
+
+/**
+ * A right answer: the question is won, and the team now rolls.
+ *
+ * Nothing moves yet. The turn's answer side is kept as `pendingTurnJson` —
+ * public, since the answer is already out — and the turn holder presses
+ * «ارموا النرد», or the server rolls after `MARHALA_ROLL_SECONDS`. The value is
+ * the same seeded roll either way: the phone only decides *when*.
+ */
+function awaitRoll(
+  state: GameplayModeState,
+  input: {
+    now: Date;
+    submittedAnswer: string;
+    submittedOptionId?: string;
+    participantId?: string;
+  },
+): GameplayModeState {
+  const question = questionOf(state);
+  if (!question) fail('Marhala has no question to resolve');
+  const pending = describeTurn(state, {
+    ...(input.participantId ? { participantId: input.participantId } : {}),
+    turnNumber: turnNumberOf(state),
+    teamId: marhalaActiveTeamId(state),
+    difficulty: question.difficulty,
+    contentItemId: question.contentItemId,
+    correct: true,
+    resolvedBy: 'answer',
+    submittedAnswer: input.submittedAnswer,
+    ...(input.submittedOptionId !== undefined
+      ? { submittedOptionId: input.submittedOptionId }
+      : {}),
+    resolvedAt: input.now.toISOString(),
+  });
+  return validateRuntime({
+    ...state,
+    phase: 'rolling',
+    pendingTurnJson: JSON.stringify(pending),
+    deadlineAt: new Date(
+      input.now.getTime() + MARHALA_ROLL_SECONDS * 1000,
+    ).toISOString(),
   });
 }
 
@@ -459,12 +598,14 @@ function resolveCorrect(
   input: {
     runtimeId: string;
     now: Date;
-    submittedAnswer: string;
-    submittedOptionId?: string;
   },
 ): GameplayModeState {
   const question = questionOf(state);
   if (!question) fail('Marhala has no question to resolve');
+  const pending =
+    typeof state.pendingTurnJson === 'string' && state.pendingTurnJson
+      ? parse<MarhalaTurnResult>(state.pendingTurnJson, 'Marhala pending turn')
+      : fail('Marhala has no right answer waiting for its roll');
   const teamId = marhalaActiveTeamId(state);
   const positions = positionsOf(state);
   const from = positions[teamId];
@@ -491,11 +632,15 @@ function resolveCorrect(
       contentItemId: question.contentItemId,
       correct: true,
       resolvedBy: 'answer',
-      submittedAnswer: input.submittedAnswer,
-      ...(input.submittedOptionId !== undefined
-        ? { submittedOptionId: input.submittedOptionId }
+      ...(pending.participantId
+        ? { participantId: pending.participantId }
+        : {}),
+      submittedAnswer: pending.submittedAnswer ?? null,
+      ...(pending.submittedOptionId !== undefined
+        ? { submittedOptionId: pending.submittedOptionId }
         : {}),
       movement,
+      fromPosition: from,
       baseLanding: MARHALA_FINISH_POSITION,
       tile: 'finish',
       finalLanding: MARHALA_FINISH_POSITION,
@@ -522,11 +667,13 @@ function resolveCorrect(
     contentItemId: question.contentItemId,
     correct: true,
     resolvedBy: 'answer',
-    submittedAnswer: input.submittedAnswer,
-    ...(input.submittedOptionId !== undefined
-      ? { submittedOptionId: input.submittedOptionId }
+    ...(pending.participantId ? { participantId: pending.participantId } : {}),
+    submittedAnswer: pending.submittedAnswer ?? null,
+    ...(pending.submittedOptionId !== undefined
+      ? { submittedOptionId: pending.submittedOptionId }
       : {}),
     movement,
+    fromPosition: from,
     baseLanding,
     tile,
     finalLanding,
@@ -541,7 +688,7 @@ function resolveCorrect(
   if (finalLanding >= MARHALA_FINISH_POSITION) {
     return complete(advanced, { endedBy: 'finish', winnerTeamId: teamId });
   }
-  return passTurn(advanced);
+  return passTurn(advanced, input.now);
 }
 
 /** A wrong answer or an expired clock: the question is spent, nothing moves. */
@@ -552,11 +699,13 @@ function resolveFailure(
     now: Date;
     submittedAnswer?: string | null;
     submittedOptionId?: string;
+    participantId?: string;
   },
 ): GameplayModeState {
   const question = questionOf(state);
   if (!question) fail('Marhala has no question to resolve');
   const recorded = recordTurn(state, {
+    ...(input.participantId ? { participantId: input.participantId } : {}),
     turnNumber: turnNumberOf(state),
     teamId: marhalaActiveTeamId(state),
     difficulty: question.difficulty,
@@ -569,7 +718,7 @@ function resolveFailure(
       : {}),
     resolvedAt: input.now.toISOString(),
   });
-  return passTurn(recorded);
+  return passTurn(recorded, input.now);
 }
 
 /**
@@ -584,6 +733,19 @@ function recordTurn(
   state: GameplayModeState,
   turn: MarhalaTurnResult,
 ): GameplayModeState {
+  const resolved = describeTurn(state, turn);
+  return {
+    ...state,
+    turnsJson: JSON.stringify([...turnsOf(state), resolved]),
+    lastTurnJson: JSON.stringify(resolved),
+  };
+}
+
+/** A turn with the open question's answer attached, as the reveal needs it. */
+function describeTurn(
+  state: GameplayModeState,
+  turn: MarhalaTurnResult,
+): MarhalaTurnResult {
   const question = questionOf(state);
   // A multiple-choice turn names the correct option by label and by id, and the
   // tapped one too — `null` when the clock ran out — so the reveal can mark
@@ -605,11 +767,7 @@ function recordTurn(
         }
       : {}),
   };
-  return {
-    ...state,
-    turnsJson: JSON.stringify([...turnsOf(state), resolved]),
-    lastTurnJson: JSON.stringify(resolved),
-  };
+  return resolved;
 }
 
 function handle(
@@ -652,6 +810,10 @@ function handle(
         'A difficulty can only be chosen before the question is drawn',
       );
     }
+    assertChallengeItemVisible(
+      typeof state.visibleFrom === 'string' ? state.visibleFrom : null,
+      now,
+    );
     const difficulty = String(command.payload.difficulty ?? '');
     if (!(MARHALA_DIFFICULTIES as readonly string[]).includes(difficulty)) {
       reject('MARHALA_DIFFICULTY_INVALID', 'Unknown المرحلة difficulty');
@@ -674,6 +836,70 @@ function handle(
       }),
       'marhala-difficulty-chosen',
       { teamId: marhalaActiveTeamId(state), difficulty },
+    );
+  }
+
+  if (command.type === MARHALA_COMMANDS.expireDifficulty) {
+    if (phase !== 'difficulty-choice') {
+      reject(
+        'MARHALA_DIFFICULTY_NOT_OPEN',
+        'A difficulty can only be chosen before the question is drawn',
+      );
+    }
+    if (
+      typeof state.deadlineAt !== 'string' ||
+      now.getTime() < Date.parse(state.deadlineAt)
+    ) {
+      reject(
+        'MARHALA_DEADLINE_NOT_REACHED',
+        'The difficulty choice cannot expire before its deadline',
+      );
+    }
+    // «متوسط» when the catalog can serve it; otherwise the nearest band it can.
+    const available = availabilityOf(state);
+    const difficulty =
+      [MARHALA_DEFAULT_DIFFICULTY, 'easy', 'hard'].find((band) =>
+        available.includes(band as MarhalaDifficulty),
+      ) ?? MARHALA_DEFAULT_DIFFICULTY;
+    return settle(
+      validateRuntime({
+        ...state,
+        phase: 'question-pending',
+        selectedDifficulty: difficulty,
+        deadlineAt: null,
+      }),
+      'marhala-difficulty-chosen',
+      { teamId: marhalaActiveTeamId(state), difficulty, byTimeout: true },
+    );
+  }
+
+  if (
+    command.type === MARHALA_COMMANDS.rollDice ||
+    command.type === MARHALA_COMMANDS.expireRoll
+  ) {
+    const byHand = command.type === MARHALA_COMMANDS.rollDice;
+    if (byHand) {
+      assertSubmitterIsActiveTeam(state, context, 'roll the dice');
+      assertSubmitterHoldsTurn(state, context, command.payload);
+    }
+    if (phase !== 'rolling') {
+      reject('MARHALA_NOT_ROLLING', 'There is no roll waiting');
+    }
+    if (
+      !byHand &&
+      (typeof state.deadlineAt !== 'string' ||
+        now.getTime() < Date.parse(state.deadlineAt))
+    ) {
+      reject(
+        'MARHALA_DEADLINE_NOT_REACHED',
+        'The dice cannot roll by themselves before their deadline',
+      );
+    }
+    const teamId = marhalaActiveTeamId(state);
+    return settle(
+      resolveCorrect(state, { runtimeId: context.runtimeId, now }),
+      'marhala-dice-rolled',
+      { teamId, byTimeout: !byHand },
     );
   }
 
@@ -756,17 +982,18 @@ function handle(
       }
       const correct = optionId === question.correctOptionId;
       const next = correct
-        ? resolveCorrect(state, {
-            runtimeId: context.runtimeId,
+        ? awaitRoll(state, {
             now,
             submittedAnswer: label,
             submittedOptionId: optionId,
+            participantId: context.submitterParticipantId,
           })
         : resolveFailure(state, {
             resolvedBy: 'answer',
             now,
             submittedAnswer: label,
             submittedOptionId: optionId,
+            participantId: context.submitterParticipantId,
           });
       return settle(
         next,
@@ -791,15 +1018,16 @@ function handle(
       answerMatchPolicy(question),
     ).matched;
     const next = correct
-      ? resolveCorrect(state, {
-          runtimeId: context.runtimeId,
+      ? awaitRoll(state, {
           now,
           submittedAnswer: answer,
+          participantId: context.submitterParticipantId,
         })
       : resolveFailure(state, {
           resolvedBy: 'answer',
           now,
           submittedAnswer: answer,
+          participantId: context.submitterParticipantId,
         });
     return settle(
       next,
@@ -883,7 +1111,7 @@ function handle(
           ? {
               phase: 'difficulty-choice',
               selectedDifficulty: null,
-              deadlineAt: null,
+              deadlineAt: difficultyDeadlineAfter(now, undefined),
             }
           : {}),
       }),
@@ -950,7 +1178,20 @@ function publicState(
         }
       : {}),
     ...(valid.deadlineAt ? { deadlineAt: valid.deadlineAt } : {}),
+    // The one-time «3، 2، 1، يلا!» before the first choice.
+    ...(typeof valid.visibleFrom === 'string'
+      ? { visibleFrom: valid.visibleFrom }
+      : {}),
+    // A right answer waiting for its roll: the answer is already out, the
+    // movement is not decided until the dice are thrown.
+    ...(valid.phase === 'rolling' && typeof valid.pendingTurnJson === 'string'
+      ? { pendingTurnJson: valid.pendingTurnJson }
+      : {}),
     ...(valid.lastTurnJson ? { lastTurnJson: valid.lastTurnJson } : {}),
+    // The question the last turn answered, for its reveal on the room's screen.
+    ...(typeof valid.revealQuestionJson === 'string' && valid.revealQuestionJson
+      ? { revealQuestionJson: valid.revealQuestionJson }
+      : {}),
     ...(valid.resultJson ? { resultJson: valid.resultJson } : {}),
     // The prompt and media, never the accepted answers or private authoring metadata.
     ...(question
@@ -1068,6 +1309,11 @@ export const MARHALA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     source: 'runtime-state',
     commandType: MARHALA_COMMANDS.expireQuestion,
     activePhases: ['question'],
+    // «وش تختارون؟» picks «متوسط», and «ارموا النرد» rolls by itself.
+    commandTypeByPhase: {
+      'difficulty-choice': MARHALA_COMMANDS.expireDifficulty,
+      rolling: MARHALA_COMMANDS.expireRoll,
+    },
   },
   createInitialRuntimeState: (context) =>
     validateRuntime(context.initialState ?? {}),
@@ -1082,11 +1328,23 @@ export const MARHALA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   command(type) {
     if (
       type === MARHALA_COMMANDS.chooseDifficulty ||
-      type === MARHALA_COMMANDS.submitAnswer
+      type === MARHALA_COMMANDS.submitAnswer ||
+      type === MARHALA_COMMANDS.rollDice
     ) {
       return {
         type,
         authorization: 'connected-player',
+        allowedRoundStatuses: ['active'],
+        validatePayload: (payload) => payload,
+      };
+    }
+    if (
+      type === MARHALA_COMMANDS.expireDifficulty ||
+      type === MARHALA_COMMANDS.expireRoll
+    ) {
+      return {
+        type,
+        authorization: 'internal',
         allowedRoundStatuses: ['active'],
         validatePayload: (payload) => payload,
       };
@@ -1111,7 +1369,24 @@ export const MARHALA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   handleCommand: handle,
   requiredPresentationSurfaces: ({ runtimeState }) =>
     runtimeState.phase === 'question' ? [{ capability: 'shared' }] : undefined,
-  activatePresentation: (state, now) => {
+  activatePresentation: (state, now, context) => {
+    // The challenge opens on «3، 2، 1، يلا!» before the first choice; the
+    // 20-second «وش تختارون؟» clock starts when the count ends.
+    if (
+      state.phase === 'difficulty-choice' &&
+      context?.presentationKind !== 'recurring' &&
+      turnsOf(state).length === 0 &&
+      typeof state.visibleFrom !== 'string'
+    ) {
+      const opensAt = challengeCountVisibleFrom(now);
+      return validateRuntime({
+        ...state,
+        visibleFrom: opensAt.toISOString(),
+        deadlineAt: new Date(
+          opensAt.getTime() + MARHALA_DIFFICULTY_SECONDS * 1000,
+        ).toISOString(),
+      });
+    }
     if (state.phase !== 'question' || state.deadlineAt) return state;
     // The previous turn's reveal is still up on the room's screen for a beat,
     // so the next clock starts when it comes down, never under it.

@@ -20,6 +20,7 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import { tallyPlayerStats } from '../domain/challenge-player-stats';
 
 @Injectable()
 export class EkshifniChallengeLauncher
@@ -153,6 +154,16 @@ export class EkshifniChallengeLauncher
         items: results,
         mechanicTotals,
         tie: winnerTeamId === null,
+        // MVP counting only: this mechanic has no title of its own.
+        playerStats: tallyPlayerStats(
+          results.flatMap((result) =>
+            (result.attempts ?? []).map((attempt) => ({
+              participantId: attempt.participantId,
+              correct: attempt.correct,
+              at: result.resolvedAt,
+            })),
+          ),
+        ),
       },
     };
   }

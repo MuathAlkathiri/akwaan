@@ -4,6 +4,7 @@ import {
   ContentMediaType,
   LAQATHA_CLAIM_SECONDS,
   LAQATHA_ITEM_COUNT,
+  LAQATHA_REVEAL_HOLD_SECONDS,
   LAQATHA_REVEAL_SECONDS,
   LAQATHA_SLUG,
   LAQATHA_VALUES,
@@ -20,17 +21,32 @@ import {
   GameplayPluginContext,
 } from './gameplay-mode.plugin';
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
+import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
 import { LiveSessionDomainError } from './live-session.errors';
+import { EligibleParticipant } from './team-action-assignment';
+import {
+  captainOrRotatingPlayer,
+  nextLastHolderId,
+  TeamNavigator,
+} from './team-navigator';
 
 export const LAQATHA_MODE_KEY = LAQATHA_SLUG;
 export { LAQATHA_ITEM_COUNT, LAQATHA_VALUES };
+/** Moves past a resolved movie: the host, the navigator's phone, or the timer. */
+export const LAQATHA_ADVANCE_COMMAND = 'advance-laqatha';
+/** The runtime phase that holds a resolved movie's reveal on screen. */
+export const LAQATHA_REVEAL_PHASE = 'resolved';
 
 /**
  * The five distinct phases of one movie question. `preparing` carries no clock
  * and hides content — it is the state a fresh generation sits in until Fair-Start
- * activation re-anchors the reveal clock. `revealing` runs the 3-second clue
- * clock; `claiming` runs the 5-second answer window; `resolved` shows the reveal
- * before the host advances; `completed` is terminal.
+ * activation re-anchors the reveal clock. `revealing` runs the clue clock
+ * (LAQATHA_REVEAL_SECONDS per clue); `claiming` runs the claimant's answer
+ * window (LAQATHA_CLAIM_SECONDS); `resolved` holds the reveal until the
+ * navigator, the host or the hold timer moves on; `completed` is terminal.
  */
 export type LaqathaPhase =
   'preparing' | 'revealing' | 'claiming' | 'resolved' | 'completed';
@@ -68,6 +84,11 @@ export interface LaqathaQuestionResult {
   winnerTeamId: string | null;
   /** The clue number (1..5) the winning team claimed on, or null when no winner. */
   solvedAtClue: number | null;
+  /**
+   * The player who grabbed it and answered right. Absent when nobody won and
+   * on a result from before batch 7.
+   */
+  winnerParticipantId?: string;
   points: Record<string, number>;
   failedTeamIds: string[];
   resolvedAt: string;
@@ -167,7 +188,7 @@ function validate(state: GameplayModeState): GameplayModeState {
   return state;
 }
 
-const submitterTeam = (context: GameplayPluginContext, teams: string[]) => {
+const submitter = (context: GameplayPluginContext, teams: string[]) => {
   const participant = context.eligibleParticipants?.find(
     (p) => p.participantId === context.submitterParticipantId,
   );
@@ -178,7 +199,7 @@ const submitterTeam = (context: GameplayPluginContext, teams: string[]) => {
       'Only an eligible competing player may act',
     );
   }
-  return teamId;
+  return { teamId, participantId: participant.participantId };
 };
 
 const answerPayload = (payload: GameplayCommandPayload) => {
@@ -272,6 +293,9 @@ function resolveQuestion(
     title: question.title,
     winnerTeamId,
     solvedAtClue,
+    ...(winnerTeamId && typeof state.claimOwnerParticipantId === 'string'
+      ? { winnerParticipantId: state.claimOwnerParticipantId }
+      : {}),
     points,
     failedTeamIds: failed,
     resolvedAt: now.toISOString(),
@@ -281,10 +305,15 @@ function resolveQuestion(
       ...state,
       phase: 'resolved',
       claimOwnerTeamId: null,
+      claimOwnerParticipantId: null,
       frozenReward: null,
       revealRemainingMs: null,
       resultsJson: JSON.stringify([...resultsOf(state), questionResult]),
-      deadlineAt: null,
+      // The reveal holds, then the scheduler moves on by itself
+      // (`advance-laqatha`) unless the navigator or the host does first.
+      deadlineAt: new Date(
+        now.getTime() + LAQATHA_REVEAL_HOLD_SECONDS * 1000,
+      ).toISOString(),
     },
     eventType,
     { questionIndex: state.currentQuestionIndex },
@@ -292,7 +321,7 @@ function resolveQuestion(
 }
 
 /**
- * The claim owner just used its attempt (a wrong answer or a lapsed 5-second
+ * The claim owner just used its attempt (a wrong answer or a lapsed answer
  * window). Lock that team out. If the opponent can still play, resume the clue
  * clock with the *exact* remaining interval that was frozen at claim time — the
  * opponent must never lose clue/reward time because a rival spent five seconds
@@ -314,6 +343,7 @@ function failClaim(
         ...state,
         phase: 'revealing',
         claimOwnerTeamId: null,
+        claimOwnerParticipantId: null,
         frozenReward: null,
         revealRemainingMs: null,
         failedTeamIdsJson: JSON.stringify(failed),
@@ -389,6 +419,18 @@ function publicState(
   const resolved = phase === 'resolved' || phase === 'completed';
   const failed = failedOf(valid);
   const latest = resultsOf(valid).at(-1);
+  const claiming = phase === 'claiming';
+  // A failed team's answer is already judged wrong, so the room may see it
+  // («كتبوا Inception») while the other team plays on.
+  const answers = parse<Record<string, string>>(
+    valid.revealAnswersJson ?? '{}',
+    'answers',
+  );
+  const failedAnswers = Object.fromEntries(
+    failed
+      .filter((teamId) => typeof answers[teamId] === 'string')
+      .map((teamId) => [teamId, answers[teamId]]),
+  );
   const projected: GameplayModeState = {
     phase: valid.phase,
     currentQuestionIndex: valid.currentQuestionIndex,
@@ -398,13 +440,26 @@ function publicState(
       phase === 'claiming'
         ? Number(valid.frozenReward)
         : rewardForCount(revealedClueCount),
-    cluesJson: JSON.stringify(
-      question.clues.slice(0, revealedClueCount).map(safeClue),
-    ),
+    // While a team types, the clues leave every screen and every payload: the
+    // other team must not get extra reading time out of the rival's window.
+    // They come back if the claim fails and the clue clock resumes.
+    cluesJson: claiming
+      ? '[]'
+      : JSON.stringify(
+          question.clues.slice(0, revealedClueCount).map(safeClue),
+        ),
     claimOwnerTeamId: valid.claimOwnerTeamId ?? null,
+    // Who is typing, by name on the TV and on the teammates' phones.
+    claimOwnerParticipantId: valid.claimOwnerParticipantId ?? null,
     failedTeamIdsJson: JSON.stringify(failed),
+    failedAnswersJson: JSON.stringify(failedAnswers),
     teamIdsJson: JSON.stringify(teams),
     deadlineAt: valid.deadlineAt ?? null,
+    // The first movie's clue 1 opens behind the count; screens hold it until
+    // this instant.
+    ...(typeof valid.visibleFrom === 'string'
+      ? { visibleFrom: valid.visibleFrom }
+      : {}),
     ...(resolved && latest
       ? {
           revealJson: JSON.stringify({
@@ -441,9 +496,55 @@ function publicState(
     cluesJson: '[]',
     actorTeamId: teamId,
     canClaim: phase === 'revealing' && !failed.includes(teamId),
-    canSubmit: phase === 'claiming' && valid.claimOwnerTeamId === teamId,
+    // Only the player who grabbed types the answer; teammates watch.
+    canSubmit:
+      claiming &&
+      valid.claimOwnerTeamId === teamId &&
+      Boolean(actor?.participantId) &&
+      valid.claimOwnerParticipantId === actor?.participantId,
     attemptUsed: failed.includes(teamId),
   };
+}
+
+/**
+ * Who moves the room past a resolved movie from their phone.
+ *
+ * The team that caught the movie navigates; when nobody did, the teams take
+ * it in turn by movie. Within the team: its captain while connected, otherwise
+ * its players take turns, one reveal each (`captainOrRotatingPlayer`). Only
+ * while a reveal is held — at any other moment there is nothing to press.
+ *
+ * `participants` must be the session's team players in roster order; the
+ * permission check and the snapshot pass the same list.
+ */
+export function laqathaNavigator(input: {
+  runtimeState: GameplayModeState;
+  participants: readonly EligibleParticipant[];
+  captains?: Readonly<Record<string, string | undefined>>;
+}): TeamNavigator | undefined {
+  const runtime = input.runtimeState;
+  let teams: string[];
+  let latest: LaqathaQuestionResult | undefined;
+  try {
+    teams = teamsOf(runtime);
+    latest = resultsOf(runtime).at(-1);
+  } catch {
+    return undefined;
+  }
+  const index = Number(runtime.currentQuestionIndex) || 0;
+  const teamId =
+    latest?.winnerTeamId && teams.includes(latest.winnerTeamId)
+      ? latest.winnerTeamId
+      : teams[index % teams.length];
+  return captainOrRotatingPlayer({
+    teamId,
+    participants: input.participants,
+    captainId: teamId ? input.captains?.[teamId] : undefined,
+    lastHolderId:
+      typeof runtime.navigatorLastId === 'string'
+        ? runtime.navigatorLastId
+        : undefined,
+  });
 }
 
 export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
@@ -451,7 +552,7 @@ export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   version: 1,
   stateSchemaVersion: 1,
   contentItemIds: idsFrom('questionsJson', 'contentItemId'),
-  currentContentItemId: (runtimeState, roundState) => {
+  currentContentItemId: (runtimeState) => {
     try {
       if (typeof runtimeState.questionsJson !== 'string') return undefined;
       const items = JSON.parse(runtimeState.questionsJson);
@@ -468,10 +569,12 @@ export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   deadline: {
     source: 'runtime-state',
     commandType: 'expire-laqatha-phase',
-    // One timer at a time: the repeating 3s clue reveal and the one-shot 5s
-    // claim window are sequential phases, never concurrent, so they share one
+    // One timer at a time: the repeating clue reveal and the one-shot claim
+    // window are sequential phases, never concurrent, so they share one
     // declaration and the scheduler holds whichever `deadlineAt` is live.
     activePhases: ['revealing', 'claiming'],
+    // A held reveal moves on by itself when its hold ends.
+    commandTypeByPhase: { [LAQATHA_REVEAL_PHASE]: LAQATHA_ADVANCE_COMMAND },
     requiresPresentationActivation: true,
   },
   // Only the shared board renders clue media and the authoritative clock. Phones
@@ -499,10 +602,12 @@ export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         allowedRoundStatuses: ['active'],
         validatePayload: answerPayload,
       };
-    if (type === 'advance-laqatha')
+    if (type === LAQATHA_ADVANCE_COMMAND)
       return {
         type,
-        authorization: 'controller',
+        // The host, the scheduler when the hold ends (as the host), or the
+        // navigator from their phone (`laqathaNavigator`).
+        authorization: 'controller-or-navigator',
         allowedRoundStatuses: ['active'],
         validatePayload: noPayload,
       };
@@ -518,18 +623,31 @@ export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   // Re-anchor the reveal clock to activation time, for the initial launch and for
   // every recurring generation alike. A question sits in `preparing` (no clock,
   // hidden content) until every required surface is ready; activation reveals
-  // clue 1 and starts the 3-second cadence from `now`.
-  activatePresentation: (state, now) =>
-    String((state as { phase?: unknown }).phase) === 'preparing'
-      ? validate({
-          ...state,
-          phase: 'revealing',
-          revealedClueCount: 1,
-          deadlineAt: new Date(
-            now.getTime() + LAQATHA_REVEAL_SECONDS * 1000,
-          ).toISOString(),
-        })
-      : state,
+  // clue 1 and starts the clue clock from `now`.
+  //
+  // The first movie opens behind the shared one-time count («3، 2، 1، يلا!»):
+  // clue 1 becomes visible at `visibleFrom`, its clock starts there, and no
+  // grab is accepted before it.
+  activatePresentation: (state, now, context) => {
+    if (String((state as { phase?: unknown }).phase) !== 'preparing') {
+      return state;
+    }
+    const counted =
+      context?.presentationKind !== 'recurring' &&
+      Number(state.currentQuestionIndex ?? 0) === 0;
+    const opensAt = counted ? challengeCountVisibleFrom(now) : now;
+    const opened: GameplayModeState = {
+      ...state,
+      phase: 'revealing',
+      revealedClueCount: 1,
+      deadlineAt: new Date(
+        opensAt.getTime() + LAQATHA_REVEAL_SECONDS * 1000,
+      ).toISOString(),
+    };
+    if (counted) opened.visibleFrom = opensAt.toISOString();
+    else delete opened.visibleFrom;
+    return validate(opened);
+  },
   handleCommand: (context, command) => {
     const state = validate(command.runtimeState);
     const teams = teamsOf(state);
@@ -537,13 +655,17 @@ export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     const now = context.now ?? fail('Server command time is missing');
 
     if (command.type === 'claim-laqatha') {
-      const teamId = submitterTeam(context, teams);
+      const { teamId, participantId } = submitter(context, teams);
       if (phase !== 'revealing') {
         throw new LiveSessionDomainError(
           'LAQATHA_CLAIM_CLOSED',
           'The claim race is closed',
         );
       }
+      assertChallengeItemVisible(
+        typeof state.visibleFrom === 'string' ? state.visibleFrom : null,
+        now,
+      );
       if (failedOf(state).includes(teamId)) {
         throw new LiveSessionDomainError(
           'LAQATHA_ATTEMPT_USED',
@@ -560,6 +682,8 @@ export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           ...state,
           phase: 'claiming',
           claimOwnerTeamId: teamId,
+          // The one player who grabbed: only they may type the answer.
+          claimOwnerParticipantId: participantId,
           // Freeze the exact remaining clue interval and the current reward.
           revealRemainingMs: remaining,
           frozenReward: rewardForCount(revealedClueCount),
@@ -568,16 +692,22 @@ export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           ).toISOString(),
         },
         'laqatha-claimed',
-        { teamId },
+        { teamId, participantId },
       );
     }
 
     if (command.type === 'submit-laqatha') {
-      const teamId = submitterTeam(context, teams);
+      const { teamId, participantId } = submitter(context, teams);
       if (phase !== 'claiming' || state.claimOwnerTeamId !== teamId) {
         throw new LiveSessionDomainError(
           'LAQATHA_SUBMIT_FORBIDDEN',
           'Only the claiming team may submit within its window',
+        );
+      }
+      if (state.claimOwnerParticipantId !== participantId) {
+        throw new LiveSessionDomainError(
+          'LAQATHA_NOT_CLAIMANT',
+          'Only the player who grabbed the movie may submit the answer',
         );
       }
       const question = currentQuestion(state);
@@ -646,13 +776,25 @@ export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       );
     }
 
-    if (command.type === 'advance-laqatha') {
+    if (command.type === LAQATHA_ADVANCE_COMMAND) {
       if (phase !== 'resolved') {
         throw new LiveSessionDomainError(
           'LAQATHA_NOT_RESOLVED',
           'Resolve this movie question first',
         );
       }
+      // Whoever moved the room on, the navigator's turn was used: the next
+      // reveal goes to the next player of that team (unless its captain is here).
+      const lastNavigator = nextLastHolderId(
+        laqathaNavigator({
+          runtimeState: state,
+          participants: context.eligibleParticipants ?? [],
+        }),
+        typeof state.navigatorLastId === 'string'
+          ? state.navigatorLastId
+          : undefined,
+      );
+      if (lastNavigator) state.navigatorLastId = lastNavigator;
       const next = Number(state.currentQuestionIndex) + 1;
       if (next >= LAQATHA_ITEM_COUNT) {
         return result(
@@ -676,10 +818,12 @@ export const LAQATHA_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           revealAnswersJson: '{}',
           revealedClueCount: 1,
           claimOwnerTeamId: null,
+          claimOwnerParticipantId: null,
           frozenReward: null,
           revealRemainingMs: null,
           failedTeamIdsJson: '[]',
           deadlineAt: null,
+          visibleFrom: null,
         },
         'laqatha-question-prepared',
         { questionIndex: next },

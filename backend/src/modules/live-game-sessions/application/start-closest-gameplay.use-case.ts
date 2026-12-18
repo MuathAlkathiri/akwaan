@@ -11,6 +11,7 @@ import {
 import {
   CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
+  CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
   ClosestSliderConfig,
 } from '../../world-content/domain/world-content.types';
 import {
@@ -45,7 +46,7 @@ import {
   StartGameplayRuntime,
 } from './gameplay-runtime.lifecycle';
 
-function normalizeRuntimeSlider(
+export function normalizeRuntimeSlider(
   slider: ClosestSliderConfig | undefined,
 ): ClosestSliderConfig | undefined {
   if (!slider) return undefined;
@@ -60,14 +61,28 @@ function normalizeRuntimeSlider(
       max: CLOSEST_VOICE_MIMIC_MAX_SCORE,
       step: slider.step ?? 1,
       clipKind: slider.clipKind,
-      maxRecordSeconds:
+      maxRecordSeconds: Math.min(
         slider.maxRecordSeconds ??
-        CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+          CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS,
+        CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
+      ),
       ...(trimmedTranscript ? { targetTranscript: trimmedTranscript } : {}),
       ...(typeof slider.clipSeconds === 'number'
         ? { clipSeconds: slider.clipSeconds }
         : {}),
     };
+  }
+  if (slider.mode === 'between-anchors' || 'answerLabel' in slider) {
+    // The answer in words, for the reveal only. Between anchors alone, and
+    // never empty: a blank label shows nothing, so it is not carried.
+    const { answerLabel, ...rest } = slider as ClosestSliderConfig & {
+      answerLabel?: unknown;
+    };
+    const label =
+      slider.mode === 'between-anchors' && typeof answerLabel === 'string'
+        ? answerLabel.trim()
+        : '';
+    return { ...rest, ...(label ? { answerLabel: label } : {}) };
   }
   return slider;
 }
@@ -95,6 +110,11 @@ export class StartClosestGameplay {
     worldId: string;
     slotKey: WorldChallengeSlotKey;
     contentItemIds: string[];
+    /**
+     * The team that picked this challenge on the board. Its captain (or its
+     * players, in turn) moves the room past each reveal.
+     */
+    pickingTeamId?: string;
   }) {
     if (
       input.contentItemIds.length !== CLOSEST_ITEM_COUNT ||
@@ -221,6 +241,9 @@ export class StartClosestGameplay {
         answersJson: '{}',
         resultsJson: '[]',
         teamActionJson: serializeTeamActionAssignments(assignments),
+        ...(input.pickingTeamId && teams.includes(input.pickingTeamId)
+          ? { pickingTeamId: input.pickingTeamId }
+          : {}),
         deadlineAt: new Date(
           now.getTime() + firstItemTimerSeconds * 1000,
         ).toISOString(),

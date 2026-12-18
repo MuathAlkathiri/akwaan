@@ -5,8 +5,8 @@ import type { ReviewCandidate } from "@/features/content-engine-review/types";
 
 /**
  * لا تحرقها from the engine (2026-12-10): the reviewer judges a dish at a
- * glance — its picture (reveal only), its name and the eight cards with the
- * five that belong marked apart from the three traps.
+ * glance — its name and the eight cards with the five that belong marked apart
+ * from the three traps. No dish picture (2026-12-19), old or new.
  */
 const cards = [
   ["رز", true],
@@ -55,18 +55,62 @@ describe("a لا تحرقها candidate on the batch screen", () => {
     expect(within(card).getByTestId("batch-card-answer")).toHaveTextContent("5 صحيحة · 3 فخ");
   });
 
-  it("shows the reveal picture when the engine found one, and says so when it did not", () => {
-    const { unmount } = render(
+  it("shows no dish picture, even for a candidate that still has one", () => {
+    render(
       <BatchQuickReview
         candidates={[dishCard("/uploads/world-content/content-items/koshary.jpg")]}
         onChanged={vi.fn()}
         onOpenDetail={vi.fn()}
       />,
     );
-    expect(screen.getByTestId("batch-card-dish-picture").getAttribute("src")).toContain("koshary.jpg");
-    unmount();
-    render(<BatchQuickReview candidates={[dishCard()]} onChanged={vi.fn()} onOpenDetail={vi.fn()} />);
-    expect(screen.queryByTestId("batch-card-dish-picture")).toBeNull();
-    expect(screen.getByTestId("batch-card-dish")).toHaveTextContent("بدون صورة للطبق");
+    expect(screen.getByTestId("batch-card-d1").innerHTML).not.toContain("koshary.jpg");
+    expect(screen.getByTestId("batch-card-dish")).not.toHaveTextContent("صورة");
+  });
+});
+
+const typedDish = (): ReviewCandidate =>
+  ({
+    candidateId: "t1",
+    reviewStatus: "pending",
+    reviewRevision: 0,
+    mediaReviewRevision: 0,
+    draft: {
+      prompt: { ar: "وش مكوّنات هذا الطبق؟" },
+      answerPayload: { mode: "la_tahriqha" },
+      mechanicPayload: {
+        variant: "la-tahriqha",
+        inputMode: "typed",
+        dishName: { ar: "كبسة دجاج" },
+        ingredients: [],
+        ingredientKeys: ["رز", "هيل", "قرفة", "لومي", "طماطم", "قرنفل"],
+        nameKeys: ["دجاج"],
+      },
+    },
+  }) as unknown as ReviewCandidate;
+
+describe("a typed لا تحرقها candidate on the batch screen", () => {
+  it("shows every ingredient key, the name keys, and «N مكوّن صحيح» — no cards", () => {
+    render(<BatchQuickReview candidates={[typedDish()]} onChanged={vi.fn()} onOpenDetail={vi.fn()} />);
+    const card = screen.getByTestId("batch-card-t1");
+    expect(within(card).getByTestId("batch-card-dish-name")).toHaveTextContent("كبسة دجاج");
+    expect(within(card).getAllByTestId("batch-card-dish-key").map((node) => node.textContent)).toEqual([
+      "رز",
+      "هيل",
+      "قرفة",
+      "لومي",
+      "طماطم",
+      "قرنفل",
+    ]);
+    expect(within(card).getByTestId("batch-card-dish-name-keys")).toHaveTextContent("دجاج");
+    expect(within(card).getByTestId("batch-card-answer")).toHaveTextContent("6 مكوّن صحيح");
+    expect(within(card).queryByTestId("batch-card-dish-cards")).toBeNull();
+    expect(within(card).queryByTestId("batch-card-dish-card-trap")).toBeNull();
+  });
+
+  it("leaves a cards dish unchanged beside it", () => {
+    render(<BatchQuickReview candidates={[typedDish(), dishCard()]} onChanged={vi.fn()} onOpenDetail={vi.fn()} />);
+    const cardsDish = screen.getByTestId("batch-card-d1");
+    expect(within(cardsDish).getByTestId("batch-card-answer")).toHaveTextContent("5 صحيحة · 3 فخ");
+    expect(within(cardsDish).queryByTestId("batch-card-dish-typed")).toBeNull();
   });
 });

@@ -197,6 +197,35 @@ describe("FitStage", () => {
     }
   });
 
+  it("steps down when the stage settles taller a frame after it was fitted", async () => {
+    wideScreen();
+    const layout = layOut(600, 500);
+    try {
+      render(
+        <FitStage>
+          <p>المرحلة</p>
+        </FitStage>,
+      );
+      const stage = screen.getByTestId("fit-stage");
+      const first = Number(stage.dataset.fitZoom);
+      // Something inside sizes itself on the next frame (a ring sized by its
+      // own ResizeObserver) and the stage comes out taller than measured,
+      // without any change FitStage observes.
+      layout.setNatural(800);
+      await act(async () => {
+        for (let i = 0; i < 4; i += 1)
+          await new Promise((resolve) => requestAnimationFrame(resolve));
+      });
+      const settled = Number(stage.dataset.fitZoom);
+      expect(settled).toBeLessThan(first);
+      // 800 units in 600 pixels fit at three quarters.
+      expect(settled).toBeLessThanOrEqual(0.75);
+      expect(settled).toBeGreaterThan(0.7);
+    } finally {
+      layout.restore();
+    }
+  });
+
   it("refits when its content grows with no change to the tree", async () => {
     wideScreen();
     const observers: ResizeObserverCallback[] = [];

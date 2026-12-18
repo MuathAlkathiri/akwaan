@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SUPPORT_EMAIL } from "@/lib/support";
 import { ARABIC_NOUNS, arabicCount } from "@/lib/arabic-plural";
+import { spokenMatches } from "@/features/entitlements/spoken-matches";
 import type { ShopState } from "./shop-state";
 
 /**
@@ -16,12 +17,15 @@ export function ShopBanner({
   tokensAdded,
   freeUntil,
   inviteOnly,
+  weeklyFreeMatches = 0,
 }: {
   state: ShopState;
   tokensAdded?: number;
   freeUntil?: string;
   /** The closed beta: nothing is free, playing needs an invitation code. */
   inviteOnly?: boolean;
+  /** Free Matches a week, as the server has it. Zero: only the first is free. */
+  weeklyFreeMatches?: number;
 }) {
   if (state === "normal") return null;
 
@@ -45,6 +49,25 @@ export function ShopBanner({
     );
   }
 
+  // No weekly allowance to speak of: the one free Match is all there is to say,
+  // and it has no end date.
+  if (state === "free" && weeklyFreeMatches === 0) {
+    return (
+      <div
+        role="status"
+        className={`${sticker} flex flex-wrap items-center gap-4 bg-[hsl(var(--brand-gold))]`}
+      >
+        <span className="font-display text-h3 font-extrabold">
+          أول مباراة علينا
+        </span>
+        <span className="flex-1 basis-[26rem] text-body">
+          كل حساب له مباراة مجانية. الشراء ما انفتح للحين، والأسعار تحت عشان
+          تعرفها من الحين.
+        </span>
+      </div>
+    );
+  }
+
   if (state === "free") {
     return (
       <div
@@ -55,7 +78,7 @@ export function ShopBanner({
           الشهر الأول علينا
         </span>
         <span className="flex-1 basis-[26rem] text-body">
-          كل حساب له <b>3 مباريات ببلاش كل أسبوع</b>
+          كل حساب له <b>{spokenMatches(weeklyFreeMatches)} ببلاش كل أسبوع</b>
           {freeUntil ? <> لين <b>{freeUntil}</b></> : null}، تتجدد يوم الخميس.
           الشراء ما انفتح للحين، والأسعار تحت عشان تعرفها من الحين.
         </span>

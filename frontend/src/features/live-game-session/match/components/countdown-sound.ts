@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import type { CountdownCue } from "./countdown-urgency";
 
 /**
@@ -8,16 +8,15 @@ import type { CountdownCue } from "./countdown-urgency";
  *
  * The same technique the classic game's answer feedback uses (an oscillator
  * through a gain envelope), so no asset, CDN or media pipeline is involved. It
- * is the room's instrument only — phones never sound it — and it is *on by
- * default* and remembered per device: a device that never chose counts as on,
- * the first gesture on the page unlocks audio for it (browsers require one),
- * and an explicit "off" is honoured and never overridden.
+ * is the room's instrument: the one cue a phone sounds is its own «your-turn»,
+ * behind its own switch (`turn-alert.ts`). The room's screen has no switch: its
+ * sound is always on (owner decision 2026-12-18), and `host-sound.ts` unlocks
+ * it from the first gesture anywhere on the host screen, the waiting room
+ * included. An old stored "off" (`akwaan.countdownSound`) is ignored.
  *
  * Nothing here can affect gameplay. A cue that cannot play (no Web Audio, a
  * suspended context, a hidden tab) is simply skipped.
  */
-
-const STORAGE_KEY = "akwaan.countdownSound";
 
 type Tone = {
   wave: OscillatorType;
@@ -72,19 +71,18 @@ const TONES: Record<CountdownCue, Tone> = {
     seconds: 0.12,
   },
   expired: { wave: "sine", from: 440, to: 220, peak: 0.07, seconds: 0.5 },
+  // Louder than the room's cues: a phone speaker, face up on a sofa.
+  "your-turn": { wave: "sine", from: 660, to: 880, peak: 0.16, seconds: 0.24 },
 };
 
 let context: AudioContext | undefined;
 let voice: OscillatorNode | undefined;
 let lastCue: { cue: CountdownCue; at: number } | undefined;
 /**
- * Whether an explicit gesture on this page has unlocked audio. A stored "on"
- * from an earlier visit is not enough: browsers lock playback again on every
- * load, and showing the switch as on while nothing can sound would be untrue.
+ * Whether a gesture on this page (or one before it, per the browser's sticky
+ * activation) has unlocked audio. Browsers lock playback again on every load.
  */
 let unlocked = false;
-/** This page's choice, used when storage is unavailable (private modes, policies). */
-let memoryChoice: boolean | undefined;
 
 function audioContextClass(): typeof AudioContext | undefined {
   if (typeof window === "undefined") return undefined;
@@ -101,9 +99,10 @@ export function primeCountdownSound(): boolean {
   if (!Context) return false;
   try {
     context ??= new Context();
-    if (context.state === "suspended") {
+    // Not only "suspended": iOS reports "interrupted" after a call.
+    if (context.state !== "running") {
       context.resume().catch(() => {
-        // Still locked; the switch stays truthful because nothing will sound.
+        // Still locked; the next gesture on the page tries again.
       });
     }
     unlocked = true;
@@ -152,93 +151,31 @@ export function playCountdownCue(cue: CountdownCue, nowMs = Date.now()) {
   }
 }
 
-// ── The per-device preference, shared by every countdown on the page ──────
+// ── Whether the room's audio is unlocked, shared by every cue on the page ──
 
 const listeners = new Set<() => void>();
-
-/** The device's remembered choice — this page's own choice first. */
-function readStoredChoice(): boolean {
-  if (memoryChoice !== undefined) return memoryChoice;
-  try {
-    // Missing means the device never chose, which reads as on.
-    return window.localStorage.getItem(STORAGE_KEY) !== "off";
-  } catch {
-    return true;
-  }
-}
-
-/** On only when chosen *and* unlocked by a gesture on this page. */
-function readEnabled(): boolean {
-  return unlocked && readStoredChoice();
-}
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => listeners.delete(listener);
 }
 
-function notify() {
+/** Tell every hook on the page that audio was unlocked. */
+export function notifyCountdownSoundUnlocked() {
   for (const listener of listeners) listener();
 }
 
 /**
- * Unlock audio on the first gesture anywhere on the page, unless this device
- * chose off. Sound is on by default, but browsers only allow it after a
- * gesture; waiting for the switch to be pressed would leave a room that never
- * touched it silent. Returns a cleanup for the listeners.
- */
-export function primeCountdownSoundOnFirstGesture(): () => void {
-  if (typeof window === "undefined") return () => {};
-  const remove = () => {
-    window.removeEventListener("pointerdown", onGesture);
-    window.removeEventListener("keydown", onGesture);
-  };
-  function onGesture() {
-    remove();
-    if (!readStoredChoice()) return;
-    if (primeCountdownSound()) notify();
-  }
-  window.addEventListener("pointerdown", onGesture);
-  window.addEventListener("keydown", onGesture);
-  return remove;
-}
-
-/**
- * True while the device wants sound but audio is not yet unlocked, so the room
- * can show a hint that a tap is needed. False once unlocked or chosen off.
+ * True until audio is unlocked, so the room can show that a tap is needed
+ * (after a refresh mid-Match: a reload locks audio again).
  */
 export function useAudioLocked(): boolean {
-  return useSyncExternalStore(
-    subscribe,
-    () => !unlocked && readStoredChoice(),
-    () => false,
-  );
+  return useSyncExternalStore(subscribe, () => !unlocked, () => false);
 }
 
-/** Whether this device wants countdown sound, and a way to change it. */
-export function useCountdownSoundPreference(): [
-  boolean,
-  (on: boolean) => void,
-] {
-  const enabled = useSyncExternalStore(subscribe, readEnabled, () => false);
-  const setEnabled = useCallback((on: boolean) => {
-    // Switching on is the gesture that unlocks audio in the browser. Where
-    // Web Audio is missing it cannot unlock, and the switch stays off.
-    if (on && !primeCountdownSound()) {
-      for (const listener of listeners) listener();
-      return;
-    }
-    // Kept in memory first, so a storage-denied browser still honours the
-    // choice for this page.
-    memoryChoice = on;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, on ? "on" : "off");
-    } catch {
-      // This page's choice above still holds.
-    }
-    for (const listener of listeners) listener();
-  }, []);
-  return [enabled, setEnabled];
+/** Whether the room's cues can sound: always wanted, once unlocked. */
+export function useCountdownSoundEnabled(): boolean {
+  return useSyncExternalStore(subscribe, () => unlocked, () => false);
 }
 
 /** Test seam: forget the audio context between tests. */
@@ -247,5 +184,4 @@ export function resetCountdownSoundForTests() {
   voice = undefined;
   lastCue = undefined;
   unlocked = false;
-  memoryChoice = undefined;
 }

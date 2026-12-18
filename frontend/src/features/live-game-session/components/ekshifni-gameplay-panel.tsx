@@ -32,6 +32,7 @@ import {
   type EkshifniRegionView,
 } from "../match/ekshifni.presentation";
 import { WatchOnly } from "./watch-only";
+import { WatchTheTv } from "../match/components/watch-the-tv";
 
 const GOLD_ACTION =
   "inline-flex min-h-[62px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:shadow-none";
@@ -293,6 +294,15 @@ export function EkshifniGameplayPanel({
     </section>
   );
 
+  if (phone && playing && !view.canReveal && !view.canAnswer) {
+    return (
+      <WatchTheTv
+        testId="ekshifni-answer-locked"
+        note="جوابكم ما كان صح. ترجع لكم الإجابة بعد ما يتحرك الخصم."
+      />
+    );
+  }
+
   if (phone) {
     return (
       <ChallengeFrame
@@ -493,7 +503,7 @@ export function EkshifniGameplayPanel({
                 }
                 regions={view.regions}
                 unmasked={view.phase === "resolved"}
-                imageClassName="max-h-[58vh]"
+                imageClassName="max-h-[calc(58vh/var(--host-zoom,1))]"
                 {...(view.revealedRegionIds.length
                   ? { newestRegionId: view.revealedRegionIds.at(-1) }
                   : {})}

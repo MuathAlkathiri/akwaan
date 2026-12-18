@@ -17,31 +17,54 @@ export type { MarhalaRuntimeMedia };
 
 export const MARHALA_MODE_KEY = 'marhala';
 
-/** 16 positions in a 4×4 serpentine; 16 is the Finish. */
-export const MARHALA_BOARD_SIZE = 16;
+/**
+ * 21 stations in three rows of seven, serpentine: 1..7 along the bottom, 8..14
+ * back along the middle, 15..21 along the top. 21 is the finish («النهاية»).
+ * Approved redesign, batch 5 (2026-12-18).
+ */
+export const MARHALA_ROW_LENGTH = 7;
+export const MARHALA_BOARD_SIZE = 21;
 export const MARHALA_FINISH_POSITION = MARHALA_BOARD_SIZE;
 
-/**
- * Where both teams begin.
- *
- * Position 1 rather than an off-board 0: it is one of the safe destinations, and
- * the traps that send a team to 1 or 2 then read as "back to the start" instead of
- * to a tile nobody has occupied. §17 does not state this, so it is a documented
- * default, configurable like the rest of this file.
- */
+/** Where both teams begin: station 1, «البداية». */
 export const MARHALA_START_POSITION = 1;
 
+function secondsFromEnv(name: string, fallback: number): number {
+  const raw = Number(process.env[name]);
+  return Number.isFinite(raw) && raw > 0 ? raw : fallback;
+}
+
 /**
- * One question clock, the same for every difficulty.
- *
- * §17 defines no timer, and the external prototype it referenced no longer
- * exists, so this is a **playtest default**. Deliberately uniform: the timer must
- * not become a second difficulty lever, because the risk the player is choosing
- * is the movement range, not the clock.
+ * One question clock, the same for every difficulty: the risk a team elects is
+ * the movement range, never the time. Owner decision 2026-12-18: 60 seconds.
  */
-export const MARHALA_QUESTION_SECONDS = Number(
-  process.env.MARHALA_QUESTION_SECONDS ?? 30,
+export const MARHALA_QUESTION_SECONDS = secondsFromEnv(
+  'MARHALA_QUESTION_SECONDS',
+  60,
 );
+
+/** «وش تختارون؟» — after this the server picks «متوسط» for the team. */
+export const MARHALA_DIFFICULTY_SECONDS = secondsFromEnv(
+  'MARHALA_DIFFICULTY_SECONDS',
+  20,
+);
+
+/** «ارموا النرد» — after this the dice roll by themselves. */
+export const MARHALA_ROLL_SECONDS = secondsFromEnv('MARHALA_ROLL_SECONDS', 5);
+
+/** The difficulty an unanswered choice falls back to. */
+export const MARHALA_DEFAULT_DIFFICULTY = 'medium' as const;
+
+/**
+ * How long the room's screen narrates a move, so the next team's clock starts
+ * when the token has stopped rather than under it. The frontend replay uses the
+ * same numbers (`marhala.presentation.ts`).
+ */
+export const MARHALA_DICE_MS = 1100;
+export const MARHALA_STEP_MS = 320;
+export const MARHALA_LADDER_MS = 1200;
+export const MARHALA_SLIDE_MS = 1300;
+export const MARHALA_MOVE_SETTLE_MS = 1600;
 
 // Difficulty is content metadata and is owned by World Content; the board only
 // says what each one is worth in movement.
@@ -52,7 +75,7 @@ export type { MarhalaDifficulty } from '../../world-content/domain/marhala-conte
  * What each difficulty can move, inclusive (§17.3).
  *
  * The ranges overlap on purpose. Hard is not simply better: a wide range near a
- * trap cluster is a liability, which is the whole strategic decision.
+ * slide cluster is a liability, which is the whole strategic decision.
  */
 export const MARHALA_MOVEMENT_RANGES: Readonly<
   Record<MarhalaDifficulty, { min: number; max: number }>
@@ -65,32 +88,25 @@ export const MARHALA_MOVEMENT_RANGES: Readonly<
 export type MarhalaTileKind = 'normal' | 'boost' | 'trap' | 'finish';
 
 /**
- * The board drawn in the approved redesign (2026-11-25). **Not locked balance.**
+ * The board drawn in the batch-5 reference. Two ladders and four slides, every
+ * one joining stations in neighbouring rows on a diagonal. There are no save
+ * points: a slide ends where it is drawn, nothing more.
  *
- * The big ladder starts at 11, not 9: a simulated 9 → 15 decided 89% of games
- * on its own, and beside the slide on 10 it makes 7 and 8 a real gamble.
- *
- * Two ladders and two slides, each joining two stations in neighbouring rows,
- * so no connection passes over a third station or crosses another. A slide ends
- * on a checkpoint (6, 12): the highest one at or below the station it starts
- * from, which is what «ترجع لآخر نقطة حفظ» means on a fixed table.
- *
- * A boost or trap is a *source* whose destination is always a safe tile, so an
- * effect can never chain into another effect. `validateMarhalaBoard` proves that
+ * A ladder or slide is a *source* whose destination is never itself a source,
+ * so an effect can never chain into another. `validateMarhalaBoard` proves that
  * rather than trusting it.
  */
 export const MARHALA_BOOSTS: Readonly<Record<number, number>> = {
-  3: 7,
-  11: 15,
+  6: 11,
+  10: 17,
 };
 
 export const MARHALA_TRAPS: Readonly<Record<number, number>> = {
-  10: 6,
-  14: 12,
+  12: 5,
+  13: 3,
+  16: 11,
+  18: 9,
 };
-
-/** Tiles nothing sends a team away from: safe landings and the finish. */
-export const MARHALA_SAFE_POSITIONS: readonly number[] = [1, 6, 7, 12, 15, 16];
 
 /** Every tile has exactly one identity. */
 export function marhalaTileKind(position: number): MarhalaTileKind {
@@ -104,6 +120,23 @@ export function marhalaTileKind(position: number): MarhalaTileKind {
 export function marhalaTileDestination(position: number): number {
   if (position >= MARHALA_FINISH_POSITION) return MARHALA_FINISH_POSITION;
   return MARHALA_BOOSTS[position] ?? MARHALA_TRAPS[position] ?? position;
+}
+
+/**
+ * Row (0 = bottom) and column (0 = the start side) of a station on the
+ * serpentine. The middle row runs the other way, so its column is mirrored.
+ */
+export function marhalaStationCell(position: number): {
+  row: number;
+  column: number;
+} {
+  const index = position - 1;
+  const row = Math.floor(index / MARHALA_ROW_LENGTH);
+  const offset = index % MARHALA_ROW_LENGTH;
+  return {
+    row,
+    column: row % 2 === 0 ? offset : MARHALA_ROW_LENGTH - 1 - offset,
+  };
 }
 
 /** The base landings a difficulty could produce from here, before tile effects. */
@@ -134,55 +167,70 @@ export function validateMarhalaBoard(): MarhalaBoardProblem[] {
   const problems: MarhalaBoardProblem[] = [];
   const boosts = Object.keys(MARHALA_BOOSTS).map(Number);
   const traps = Object.keys(MARHALA_TRAPS).map(Number);
+  const sources = [...boosts, ...traps];
 
-  for (const source of [...boosts, ...traps]) {
-    if (source < 1 || source >= MARHALA_FINISH_POSITION) {
+  if (MARHALA_BOARD_SIZE % MARHALA_ROW_LENGTH !== 0) {
+    problems.push({
+      code: 'MARHALA_ROWS_UNEVEN',
+      message: `${MARHALA_BOARD_SIZE} stations do not fill rows of ${MARHALA_ROW_LENGTH}`,
+    });
+  }
+
+  for (const source of sources) {
+    if (source <= MARHALA_START_POSITION || source >= MARHALA_FINISH_POSITION) {
       problems.push({
         code: 'MARHALA_TILE_OUT_OF_RANGE',
-        message: `Tile ${source} is outside 1..${MARHALA_FINISH_POSITION - 1}`,
+        message: `Tile ${source} must lie strictly between the start and the finish`,
       });
     }
   }
 
-  // One identity per tile: nothing may be both a boost and a trap.
+  // One identity per tile: nothing may be both a ladder and a slide.
   for (const shared of boosts.filter((source) => traps.includes(source))) {
     problems.push({
       code: 'MARHALA_TILE_AMBIGUOUS',
-      message: `Tile ${shared} is both a boost and a trap`,
+      message: `Tile ${shared} is both a ladder and a slide`,
     });
   }
 
-  // A destination must be safe, or an effect could chain into another effect.
-  for (const [source, destination] of [
-    ...Object.entries(MARHALA_BOOSTS),
-    ...Object.entries(MARHALA_TRAPS),
-  ]) {
-    const target = Number(destination);
-    if (boosts.includes(target) || traps.includes(target)) {
+  const links: Array<[number, number, 'boost' | 'trap']> = [
+    ...Object.entries(MARHALA_BOOSTS).map(
+      ([from, to]) =>
+        [Number(from), Number(to), 'boost'] as [number, number, 'boost'],
+    ),
+    ...Object.entries(MARHALA_TRAPS).map(
+      ([from, to]) =>
+        [Number(from), Number(to), 'trap'] as [number, number, 'trap'],
+    ),
+  ];
+  for (const [source, target, kind] of links) {
+    // A destination that is itself a source would chain one effect into another.
+    if (sources.includes(target)) {
       problems.push({
         code: 'MARHALA_TILE_CHAINS',
         message: `Tile ${source} sends a team to ${target}, which is itself a special tile`,
       });
     }
-    if (!MARHALA_SAFE_POSITIONS.includes(target)) {
-      problems.push({
-        code: 'MARHALA_DESTINATION_NOT_SAFE',
-        message: `Tile ${source} sends a team to ${target}, which is not declared safe`,
-      });
-    }
-    if (target < 1 || target > MARHALA_FINISH_POSITION) {
+    if (target <= 0 || target >= MARHALA_FINISH_POSITION) {
       problems.push({
         code: 'MARHALA_DESTINATION_OUT_OF_RANGE',
-        message: `Tile ${source} sends a team outside the board`,
+        message: `Tile ${source} must send a team to a station on the board, not the finish`,
       });
     }
-  }
-
-  for (const safe of MARHALA_SAFE_POSITIONS) {
-    if (boosts.includes(safe) || traps.includes(safe)) {
+    if (kind === 'boost' ? target <= source : target >= source) {
       problems.push({
-        code: 'MARHALA_SAFE_TILE_IS_SPECIAL',
-        message: `Position ${safe} is declared safe but is also a special source`,
+        code: 'MARHALA_LINK_WRONG_WAY',
+        message: `Tile ${source} is a ${kind === 'boost' ? 'ladder' : 'slide'} but goes ${kind === 'boost' ? 'down' : 'up'}`,
+      });
+    }
+    // Every link is drawn on a diagonal between neighbouring rows, so none
+    // passes over a third station.
+    const a = marhalaStationCell(source);
+    const b = marhalaStationCell(target);
+    if (Math.abs(a.row - b.row) !== 1 || a.column === b.column) {
+      problems.push({
+        code: 'MARHALA_LINK_NOT_DIAGONAL',
+        message: `Tile ${source} → ${target} is not a diagonal between neighbouring rows`,
       });
     }
   }
@@ -193,8 +241,36 @@ export function validateMarhalaBoard(): MarhalaBoardProblem[] {
       message: `Position ${MARHALA_FINISH_POSITION} must be the finish`,
     });
   }
+  if (marhalaTileKind(MARHALA_START_POSITION) !== 'normal') {
+    problems.push({
+      code: 'MARHALA_START_IS_SPECIAL',
+      message: 'The start station must be a plain station',
+    });
+  }
 
   return problems;
+}
+
+/**
+ * How long the room's screen spends on a move: the dice, one hop per station,
+ * the ladder or slide, then a beat to read where the token stopped.
+ */
+export function marhalaMoveRevealMs(input: {
+  movement: number;
+  tile?: MarhalaTileKind;
+}): number {
+  const effect =
+    input.tile === 'boost'
+      ? MARHALA_LADDER_MS
+      : input.tile === 'trap'
+        ? MARHALA_SLIDE_MS
+        : 0;
+  return (
+    MARHALA_DICE_MS +
+    Math.max(0, input.movement) * MARHALA_STEP_MS +
+    effect +
+    MARHALA_MOVE_SETTLE_MS
+  );
 }
 
 /**

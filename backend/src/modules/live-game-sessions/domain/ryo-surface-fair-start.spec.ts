@@ -5,6 +5,8 @@ import {
 } from './team-action-assignment';
 import {
   openRyoItemAssignments,
+  RYO_COUNT_LEAD_MS,
+  RYO_COUNTDOWN_MS,
   RYO_GAMEPLAY_PLUGIN,
   RYO_TIMER_SECONDS,
 } from './ryo-gameplay.plugin';
@@ -248,15 +250,21 @@ describe('ryo multi-surface fair-start', () => {
     const opened = interactionState(runtime);
     expect(opened.status).toBe('open');
     expect(new Date(opened.openedAt!).getTime()).toBe(activateAt.getTime());
+    // The first question shows after the one-time count, and its full window
+    // starts from there.
     expect(new Date(opened.prompt.visibleFrom!).getTime()).toBe(
-      activateAt.getTime(),
+      activateAt.getTime() + RYO_COUNT_LEAD_MS + RYO_COUNTDOWN_MS,
     );
     expect(new Date(opened.prompt.deadlineAt!).getTime()).toBe(
-      activateAt.getTime() + RYO_TIMER_SECONDS * 1000,
+      activateAt.getTime() +
+        RYO_COUNT_LEAD_MS +
+        RYO_COUNTDOWN_MS +
+        RYO_TIMER_SECONDS * 1000,
     );
     // The launch-to-activation gap is never charged to the playable window.
     expect(
-      new Date(opened.prompt.deadlineAt!).getTime() - activateAt.getTime(),
+      new Date(opened.prompt.deadlineAt!).getTime() -
+        new Date(opened.prompt.visibleFrom!).getTime(),
     ).toBe(RYO_TIMER_SECONDS * 1000);
   });
 
@@ -442,7 +450,12 @@ describe('ryo multi-surface fair-start', () => {
       new Date(
         restoredAgain.serialize().activeRound!.interaction!.prompt.deadlineAt!,
       ).getTime(),
-    ).toBe(activateAt.getTime() + RYO_TIMER_SECONDS * 1000);
+    ).toBe(
+      activateAt.getTime() +
+        RYO_COUNT_LEAD_MS +
+        RYO_COUNTDOWN_MS +
+        RYO_TIMER_SECONDS * 1000,
+    );
   });
 
   it('writes provenance events for readiness, withdrawal, and activation', () => {
