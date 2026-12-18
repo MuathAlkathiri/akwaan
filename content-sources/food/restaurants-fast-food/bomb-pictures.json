@@ -1,0 +1,449 @@
+{
+  "scope": "food/restaurants-fast-food",
+  "scopeNameAr": "مطاعمنا",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-18",
+  "families": [
+    "food-photo"
+  ],
+  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. من أي مطعم؟: the chain's signature item without box or logo; the answer is the chain (nameAr/nameEn), the item is in `item`.",
+  "sources": [
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/"
+    },
+    {
+      "name": "Open Food Facts (product photos, CC BY-SA 3.0)",
+      "url": "https://world.openfoodfacts.org/"
+    }
+  ],
+  "subjects": [
+    {
+      "key": "albaik-broast",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "البيك",
+      "nameEn": "Albaik",
+      "aliases": [
+        "ألبيك",
+        "Al Baik"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "بروستد البيك",
+        "nameEn": "Albaik broasted chicken"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Al_Baik_broast_chicken_meal.jpg/1280px-Al_Baik_broast_chicken_meal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Al_Baik_broast_chicken_meal.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Efren Rodriguez",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Al_Baik_broast_chicken_meal.jpg/500px-Al_Baik_broast_chicken_meal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Al Baik broast chicken meal.jpg"
+        }
+      ]
+    },
+    {
+      "key": "albaik-garlic",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "البيك",
+      "nameEn": "Albaik",
+      "aliases": [
+        "ألبيك",
+        "Al Baik"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "ثومية البيك",
+        "nameEn": "Albaik garlic sauce"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "albaik-shrimp",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "البيك",
+      "nameEn": "Albaik",
+      "aliases": [
+        "ألبيك",
+        "Al Baik"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "جمبري البيك",
+        "nameEn": "Albaik shrimp"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "big-mac",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "ماكدونالدز",
+      "nameEn": "McDonald's",
+      "aliases": [
+        "ماك",
+        "ماكدونالد",
+        "McDonalds"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "بيق ماك",
+        "nameEn": "Big Mac"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Big_Mac.png/1280px-Big_Mac.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Big_Mac.png",
+          "licence": "CC BY-SA 4.0",
+          "author": "Anemonemma, 3df",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Big_Mac.png/500px-Big_Mac.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Big Mac.png"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Big_Mac_hamburger_edit.jpg/1280px-Big_Mac_hamburger_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Big_Mac_hamburger_edit.jpg",
+          "licence": "CC0",
+          "author": "Evan-Amos",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Big_Mac_hamburger_edit.jpg/500px-Big_Mac_hamburger_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Big Mac hamburger edit.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Big_Mac_hamburger_-_Australia.jpg/1280px-Big_Mac_hamburger_-_Australia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Big_Mac_hamburger_-_Australia.jpg",
+          "licence": "CC BY-SA 2.5",
+          "author": "No machine-readable author provided. Matilda assumed (based on copyright claims).",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Big_Mac_hamburger_-_Australia.jpg/500px-Big_Mac_hamburger_-_Australia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Big Mac hamburger - Australia.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/2021-07-22_18_53_56_McDonald%E2%80%99s_Big_Mac_at_the_McDonald%27s_on_U.S._Route_9_in_Woodbridge_Township%2C_Middlesex_County%2C_New_Jersey.jpg/1280px-2021-07-22_18_53_56_McDonald%E2%80%99s_Big_Mac_at_the_McDonald%27s_on_U.S._Route_9_in_Woodbridge_Township%2C_Middlesex_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:2021-07-22_18_53_56_McDonald%E2%80%99s_Big_Mac_at_the_McDonald%27s_on_U.S._Route_9_in_Woodbridge_Township,_Middlesex_County,_New_Jersey.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Famartin",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/2021-07-22_18_53_56_McDonald%E2%80%99s_Big_Mac_at_the_McDonald%27s_on_U.S._Route_9_in_Woodbridge_Township%2C_Middlesex_County%2C_New_Jersey.jpg/500px-2021-07-22_18_53_56_McDonald%E2%80%99s_Big_Mac_at_the_McDonald%27s_on_U.S._Route_9_in_Woodbridge_Township%2C_Middlesex_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "2021-07-22 18 53 56 McDonald’s Big Mac at the McDonald's on U.S. Route 9 in Woodbridge Township, Middlesex County, New Jersey.jpg"
+        }
+      ]
+    },
+    {
+      "key": "mcflurry",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "ماكدونالدز",
+      "nameEn": "McDonald's",
+      "aliases": [
+        "ماك",
+        "ماكدونالد",
+        "McDonalds"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "ماك فلوري",
+        "nameEn": "McFlurry"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Tiramisu_McFlurry_02.jpg/1280px-Tiramisu_McFlurry_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tiramisu_McFlurry_02.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Stolbovsky",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Tiramisu_McFlurry_02.jpg/500px-Tiramisu_McFlurry_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tiramisu McFlurry 02.jpg"
+        }
+      ]
+    },
+    {
+      "key": "happy-meal",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "ماكدونالدز",
+      "nameEn": "McDonald's",
+      "aliases": [
+        "ماك",
+        "ماكدونالد",
+        "McDonalds"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "هابي ميل",
+        "nameEn": "Happy Meal"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "whopper",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "برجر كنج",
+      "nameEn": "Burger King",
+      "aliases": [
+        "برقر كنق",
+        "برجر كينج",
+        "برقر كينق",
+        "BK"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "وبر",
+        "nameEn": "Whopper"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/%E3%83%AF%E3%83%83%E3%83%91%E3%83%BC_%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97%E5%BA%97_2024%E5%B9%B412%E6%9C%881%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202412011618_IMG_2105.jpg/1280px-%E3%83%AF%E3%83%83%E3%83%91%E3%83%BC_%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97%E5%BA%97_2024%E5%B9%B412%E6%9C%881%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202412011618_IMG_2105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%E3%83%AF%E3%83%83%E3%83%91%E3%83%BC_%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97%E5%BA%97_2024%E5%B9%B412%E6%9C%881%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202412011618_IMG_2105.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "ウィ貴公子",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/%E3%83%AF%E3%83%83%E3%83%91%E3%83%BC_%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97%E5%BA%97_2024%E5%B9%B412%E6%9C%881%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202412011618_IMG_2105.jpg/500px-%E3%83%AF%E3%83%83%E3%83%91%E3%83%BC_%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC%E3%82%AD%E3%83%B3%E3%82%B0%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97%E5%BA%97_2024%E5%B9%B412%E6%9C%881%E6%97%A5%E3%81%AE%E6%B8%8B%E8%B0%B7_202412011618_IMG_2105.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "ワッパー バーガーキング渋谷センター街店 2024年12月1日の渋谷 202412011618 IMG 2105.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/WHOPPER_with_Cheese%2C_at_Burger_King_%282014.05.04%29.jpg/1280px-WHOPPER_with_Cheese%2C_at_Burger_King_%282014.05.04%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:WHOPPER_with_Cheese,_at_Burger_King_(2014.05.04).jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Lombroso",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/WHOPPER_with_Cheese%2C_at_Burger_King_%282014.05.04%29.jpg/500px-WHOPPER_with_Cheese%2C_at_Burger_King_%282014.05.04%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "WHOPPER with Cheese, at Burger King (2014.05.04).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Windows_7_Whopper_-_Burger_King.jpg/1280px-Windows_7_Whopper_-_Burger_King.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Windows_7_Whopper_-_Burger_King.jpg",
+          "licence": "CC BY 2.0",
+          "author": "philippe.charles9 on Flickr",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Windows_7_Whopper_-_Burger_King.jpg/500px-Windows_7_Whopper_-_Burger_King.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Windows 7 Whopper - Burger King.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Impossible_Whopper_1.jpg/1280px-Impossible_Whopper_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Impossible_Whopper_1.jpg",
+          "licence": "CC0",
+          "author": "Mx. Granger",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Impossible_Whopper_1.jpg/500px-Impossible_Whopper_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Impossible Whopper 1.jpg"
+        }
+      ]
+    },
+    {
+      "key": "zinger",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "كنتاكي",
+      "nameEn": "KFC",
+      "aliases": [
+        "كي اف سي"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "زنجر",
+        "nameEn": "Zinger"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "twister",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "كنتاكي",
+      "nameEn": "KFC",
+      "aliases": [
+        "كي اف سي"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "تويستر",
+        "nameEn": "Twister"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "krispy-original",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "كرسبي كريم",
+      "nameEn": "Krispy Kreme",
+      "aliases": [
+        "كريسبي كريم",
+        "كرسبي"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "دونات كرسبي كريم الأصلية",
+        "nameEn": "Krispy Kreme Original Glazed"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "shawarmer-saroukh",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "شاورمر",
+      "nameEn": "Shawarmer",
+      "aliases": [
+        "شاورمير"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "شاورما صاروخ",
+        "nameEn": "Shawarmer rocket shawarma"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "tazaj-chicken",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "الطازج",
+      "nameEn": "Al Tazaj",
+      "aliases": [
+        "طازج",
+        "Tazaj"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "دجاج الطازج المشوي",
+        "nameEn": "Al Tazaj grilled chicken"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "timbits",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "تيم هورتنز",
+      "nameEn": "Tim Hortons",
+      "aliases": [
+        "تيم هورتن",
+        "تيمز"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "تيمبتس",
+        "nameEn": "Timbits"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Timbits2.jpg/1280px-Timbits2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Timbits2.jpg",
+          "licence": "CC0",
+          "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Timbits2.jpg/500px-Timbits2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Timbits2.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Little_Chocolate_Balls_of_Goodness.jpg/1280px-Little_Chocolate_Balls_of_Goodness.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Little_Chocolate_Balls_of_Goodness.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Darren Tse",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Little_Chocolate_Balls_of_Goodness.jpg/500px-Little_Chocolate_Balls_of_Goodness.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Little Chocolate Balls of Goodness.jpg"
+        }
+      ]
+    },
+    {
+      "key": "crazy-bread",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "ليتل سيزرز",
+      "nameEn": "Little Caesars",
+      "aliases": [
+        "ليتل سيزر"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "كريزي بريد",
+        "nameEn": "Little Caesars Crazy Bread"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Crazy_puffs_en_Little_Caesars.jpg/1280px-Crazy_puffs_en_Little_Caesars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Crazy_puffs_en_Little_Caesars.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Koffermejia",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Crazy_puffs_en_Little_Caesars.jpg/500px-Crazy_puffs_en_Little_Caesars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Crazy puffs en Little Caesars.jpg"
+        }
+      ]
+    },
+    {
+      "key": "cinnabon-classic",
+      "family": "food-photo",
+      "group": "item",
+      "nameAr": "سينابون",
+      "nameEn": "Cinnabon",
+      "aliases": [
+        "سينابن"
+      ],
+      "prompt": "هالوجبة من أي مطعم؟",
+      "item": {
+        "nameAr": "سينابون كلاسيك",
+        "nameEn": "Cinnabon Classic Roll"
+      },
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Cinnabon_%282911840038%29.jpg/1280px-Cinnabon_%282911840038%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cinnabon_(2911840038).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Satoru Fujiwara from Yokohama, Japan",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Cinnabon_%282911840038%29.jpg/500px-Cinnabon_%282911840038%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cinnabon (2911840038).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Cinnabon_%286051156594%29.jpg/1280px-Cinnabon_%286051156594%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cinnabon_(6051156594).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Ramoza5",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Cinnabon_%286051156594%29.jpg/500px-Cinnabon_%286051156594%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cinnabon (6051156594).jpg"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1529 @@
+{
+  "scope": "food/sweets-coffee",
+  "scopeNameAr": "حلا وقهوة",
+  "dataset": "bomb-pictures",
+  "generated": "2026-12-18",
+  "families": [
+    "food-photo"
+  ],
+  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟ (sweets and café drinks): no name, menu, cup print or pack. Drinks that look alike in a cup (لاتيه/فلات وايت/كابتشينو) need a picture that shows what tells them apart, or «ولا وحدة».",
+  "sources": [
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/"
+    },
+    {
+      "name": "Open Food Facts (product photos, CC BY-SA 3.0)",
+      "url": "https://world.openfoodfacts.org/"
+    }
+  ],
+  "subjects": [
+    {
+      "key": "kunafa",
+      "family": "food-photo",
+      "group": "arab",
+      "nameAr": "كنافة",
+      "nameEn": "Kunafa",
+      "aliases": [
+        "كنافه",
+        "كنافة نابلسية",
+        "knafeh"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/K%C3%BCnefe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:K%C3%BCnefe.jpg",
+          "licence": "CC BY 2.0",
+          "author": "elif ayse",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c8/K%C3%BCnefe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Künefe.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Knafe_on_a_plate.jpeg/1280px-Knafe_on_a_plate.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Knafe_on_a_plate.jpeg",
+          "licence": "CC BY-SA 3.0",
+          "author": "ToastieIL",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Knafe_on_a_plate.jpeg/500px-Knafe_on_a_plate.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Knafe on a plate.jpeg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Jerusalem_Kanafeh_%283783936961%29.jpg/1280px-Jerusalem_Kanafeh_%283783936961%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Jerusalem_Kanafeh_(3783936961).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Tracy Hunter from Spokane, USA",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Jerusalem_Kanafeh_%283783936961%29.jpg/500px-Jerusalem_Kanafeh_%283783936961%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Jerusalem Kanafeh (3783936961).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Knafeh.jpg/1280px-Knafeh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Knafeh.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "בר",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Knafeh.jpg/500px-Knafeh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Knafeh.jpg"
+        }
+      ]
+    },
+    {
+      "key": "luqaimat",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "لقيمات",
+      "nameEn": "Luqaimat",
+      "aliases": [
+        "لقمة القاضي",
+        "عوامة"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Sam%27dan_lokma_tatlisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Sam%27dan_lokma_tatlisi.jpg",
+          "licence": "CC BY 2.0",
+          "author": "elif ayse",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/15/Sam%27dan_lokma_tatlisi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Sam'dan lokma tatlisi.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Lugaimat_Riyadh_2024.jpg/1280px-Lugaimat_Riyadh_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Lugaimat_Riyadh_2024.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Hamza A. Durrani",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Lugaimat_Riyadh_2024.jpg/500px-Lugaimat_Riyadh_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Lugaimat Riyadh 2024.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Lokma_Galata_Bridge.JPG/1280px-Lokma_Galata_Bridge.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Lokma_Galata_Bridge.JPG",
+          "licence": "CC BY 3.0",
+          "author": "Benreis",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Lokma_Galata_Bridge.JPG/500px-Lokma_Galata_Bridge.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Lokma Galata Bridge.JPG"
+        }
+      ]
+    },
+    {
+      "key": "saffron-cake",
+      "family": "food-photo",
+      "group": "saudi",
+      "nameAr": "كيكة زعفران",
+      "nameEn": "Saffron cake",
+      "aliases": [
+        "كيك زعفران",
+        "كيكة الزعفران"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "basbousa",
+      "family": "food-photo",
+      "group": "arab",
+      "nameAr": "بسبوسة",
+      "nameEn": "Basbousa",
+      "aliases": [
+        "هريسة",
+        "بسبوسه"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Basboosa.jpg/1280px-Basboosa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Basboosa.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "stu_spivack",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Basboosa.jpg/500px-Basboosa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Basboosa.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/%D8%A8%D8%B3%D8%A8%D9%88%D8%B3%D8%A9_%D9%85%D8%AD%D8%B4%D9%8A%D8%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%B3%D8%A8%D9%88%D8%B3%D8%A9_%D9%85%D8%AD%D8%B4%D9%8A%D8%A9.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "KHALIFA Gaddafi",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f6/%D8%A8%D8%B3%D8%A8%D9%88%D8%B3%D8%A9_%D9%85%D8%AD%D8%B4%D9%8A%D8%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "بسبوسة محشية.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Basbousa2.JPG/1280px-Basbousa2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Basbousa2.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Aldousari",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Basbousa2.JPG/500px-Basbousa2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Basbousa2.JPG"
+        }
+      ]
+    },
+    {
+      "key": "umm-ali",
+      "family": "food-photo",
+      "group": "arab",
+      "nameAr": "أم علي",
+      "nameEn": "Umm Ali",
+      "aliases": [
+        "ام علي",
+        "om ali"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D8%A3%D9%85_%D8%B9%D9%84%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%D8%A3%D9%85_%D8%B9%D9%84%D9%8A.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "تالا",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D8%A3%D9%85_%D8%B9%D9%84%D9%8A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "أم علي.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Om_ali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Om_ali.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Mkevy",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Om_ali.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Om ali.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Rizbihaleeb.JPG/1280px-Rizbihaleeb.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Rizbihaleeb.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Deed89 at English Wikipedia",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Rizbihaleeb.JPG/500px-Rizbihaleeb.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Rizbihaleeb.JPG"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Traditional_Om_Ali_Dessert_Served_Warm_with_Nuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Traditional_Om_Ali_Dessert_Served_Warm_with_Nuts.jpg",
+          "licence": "CC BY 4.0",
+          "author": "روتانا",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Traditional_Om_Ali_Dessert_Served_Warm_with_Nuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Traditional Om Ali Dessert Served Warm with Nuts.jpg"
+        }
+      ]
+    },
+    {
+      "key": "baklava",
+      "family": "food-photo",
+      "group": "arab",
+      "nameAr": "بقلاوة",
+      "nameEn": "Baklava",
+      "aliases": [
+        "بقلاوه"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Baklava%281%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Baklava(1).png",
+          "licence": "CC BY-SA 4.0",
+          "author": "Sakaman",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Baklava%281%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Baklava(1).png"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/2025-03-16_Regio-Messe_L%C3%96_010.jpg/1280px-2025-03-16_Regio-Messe_L%C3%96_010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:2025-03-16_Regio-Messe_L%C3%96_010.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Ahmet Düz, Dreiländer- & Oberrheinfotograf",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/2025-03-16_Regio-Messe_L%C3%96_010.jpg/500px-2025-03-16_Regio-Messe_L%C3%96_010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "2025-03-16 Regio-Messe LÖ 010.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Armenian_baklava.jpg/1280px-Armenian_baklava.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Armenian_baklava.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Pannet",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Armenian_baklava.jpg/500px-Armenian_baklava.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Armenian baklava.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Armenian_baklava%2C_Togh%2C_Artsakh_-_%D5%80%D5%A1%D5%B5%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6_%D6%83%D5%A1%D5%AD%D5%AC%D5%A1%D5%BE%D5%A1%2C_%D5%8F%D5%B8%D5%B2%2C_%D4%B1%D6%80%D6%81%D5%A1%D5%AD.jpg/1280px-Armenian_baklava%2C_Togh%2C_Artsakh_-_%D5%80%D5%A1%D5%B5%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6_%D6%83%D5%A1%D5%AD%D5%AC%D5%A1%D5%BE%D5%A1%2C_%D5%8F%D5%B8%D5%B2%2C_%D4%B1%D6%80%D6%81%D5%A1%D5%AD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Armenian_baklava,_Togh,_Artsakh_-_%D5%80%D5%A1%D5%B5%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6_%D6%83%D5%A1%D5%AD%D5%AC%D5%A1%D5%BE%D5%A1,_%D5%8F%D5%B8%D5%B2,_%D4%B1%D6%80%D6%81%D5%A1%D5%AD.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "GeoO",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Armenian_baklava%2C_Togh%2C_Artsakh_-_%D5%80%D5%A1%D5%B5%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6_%D6%83%D5%A1%D5%AD%D5%AC%D5%A1%D5%BE%D5%A1%2C_%D5%8F%D5%B8%D5%B2%2C_%D4%B1%D6%80%D6%81%D5%A1%D5%AD.jpg/500px-Armenian_baklava%2C_Togh%2C_Artsakh_-_%D5%80%D5%A1%D5%B5%D5%AF%D5%A1%D5%AF%D5%A1%D5%B6_%D6%83%D5%A1%D5%AD%D5%AC%D5%A1%D5%BE%D5%A1%2C_%D5%8F%D5%B8%D5%B2%2C_%D4%B1%D6%80%D6%81%D5%A1%D5%AD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Armenian baklava, Togh, Artsakh - Հայկական փախլավա, Տող, Արցախ.jpg"
+        }
+      ]
+    },
+    {
+      "key": "qatayef",
+      "family": "food-photo",
+      "group": "arab",
+      "nameAr": "قطايف",
+      "nameEn": "Qatayef",
+      "aliases": [
+        "قطائف"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Kataef_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kataef_12.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Aseel zm",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/73/Kataef_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Kataef 12.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D8%B9%D8%B5%D8%A7%D9%81%D9%8A%D8%B1%D9%8A2.jpg/1280px-%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D8%B9%D8%B5%D8%A7%D9%81%D9%8A%D8%B1%D9%8A2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D8%B9%D8%B5%D8%A7%D9%81%D9%8A%D8%B1%D9%8A2.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "عباد ديرانية",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D8%B9%D8%B5%D8%A7%D9%81%D9%8A%D8%B1%D9%8A2.jpg/500px-%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D8%B9%D8%B5%D8%A7%D9%81%D9%8A%D8%B1%D9%8A2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "قطايف عصافيري2.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Qatayef3.jpg/1280px-Qatayef3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Qatayef3.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "براء",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Qatayef3.jpg/500px-Qatayef3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Qatayef3.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg/1280px-%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Fjmustak",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg/500px-%D9%82%D8%B7%D8%A7%D9%8A%D9%81_%D9%85%D8%AD%D8%B4%D9%88%D8%A9_%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "قطايف محشوة بالجبن.jpg"
+        }
+      ]
+    },
+    {
+      "key": "maamoul",
+      "family": "food-photo",
+      "group": "arab",
+      "nameAr": "معمول",
+      "nameEn": "Maamoul",
+      "aliases": [
+        "معمول تمر"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ma%27amoul_Filled_with_Dates_and_Nuts.jpg/1280px-Ma%27amoul_Filled_with_Dates_and_Nuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Ma%27amoul_Filled_with_Dates_and_Nuts.jpg",
+          "licence": "CC BY 4.0",
+          "author": "روتانا",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ma%27amoul_Filled_with_Dates_and_Nuts.jpg/500px-Ma%27amoul_Filled_with_Dates_and_Nuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Ma'amoul Filled with Dates and Nuts.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Mamoul_biscotti_libanesi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mamoul_biscotti_libanesi.jpg",
+          "licence": "CC BY 2.0",
+          "author": "fugzu",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Mamoul_biscotti_libanesi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Mamoul biscotti libanesi.jpg"
+        }
+      ]
+    },
+    {
+      "key": "muhallebi",
+      "family": "food-photo",
+      "group": "arab",
+      "nameAr": "مهلبية",
+      "nameEn": "Muhallebi",
+      "aliases": [
+        "مهلبيه",
+        "محلبية"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Mhallabiyyeh_%28Arabic_milk_pudding%29.jpg/1280px-Mhallabiyyeh_%28Arabic_milk_pudding%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mhallabiyyeh_(Arabic_milk_pudding).jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Jktab",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Mhallabiyyeh_%28Arabic_milk_pudding%29.jpg/500px-Mhallabiyyeh_%28Arabic_milk_pudding%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mhallabiyyeh (Arabic milk pudding).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mahalabia.JPG/1280px-Mahalabia.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mahalabia.JPG",
+          "licence": "CC0",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mahalabia.JPG/500px-Mahalabia.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mahalabia.JPG"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Turkish_muhallebi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Turkish_muhallebi.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "E4024",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/99/Turkish_muhallebi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Turkish muhallebi.jpg"
+        }
+      ]
+    },
+    {
+      "key": "rice-pudding",
+      "family": "food-photo",
+      "group": "arab",
+      "nameAr": "رز بحليب",
+      "nameEn": "Rice pudding",
+      "aliases": [
+        "رز باللبن",
+        "رز بالحليب"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kheer_with_condensed_milk..JPG/1280px-Kheer_with_condensed_milk..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kheer_with_condensed_milk..JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "Shivangisj",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kheer_with_condensed_milk..JPG/500px-Kheer_with_condensed_milk..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Kheer with condensed milk..JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Arros_amb_llet.jpg/1280px-Arros_amb_llet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Arros_amb_llet.jpg",
+          "licence": "Public domain",
+          "author": "Slastic",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Arros_amb_llet.jpg/500px-Arros_amb_llet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Arros amb llet.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Firinda_s%C3%BCtla%C3%A7.jpg/1280px-Firinda_s%C3%BCtla%C3%A7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Firinda_s%C3%BCtla%C3%A7.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Sandstein",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Firinda_s%C3%BCtla%C3%A7.jpg/500px-Firinda_s%C3%BCtla%C3%A7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Firinda sütlaç.jpg"
+        }
+      ]
+    },
+    {
+      "key": "san-sebastian",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "سان سباستيان",
+      "nameEn": "Basque burnt cheesecake",
+      "aliases": [
+        "سان سبستيان",
+        "سان سيباستيان",
+        "تشيز كيك سان سباستيان"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/San_Sebastian_Cheesecake.jpg/1280px-San_Sebastian_Cheesecake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:San_Sebastian_Cheesecake.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Stolbovsky",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/San_Sebastian_Cheesecake.jpg/500px-San_Sebastian_Cheesecake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "San Sebastian Cheesecake.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Basque-style_cheesecake_in_Pepito%2C_Tokyo.jpg/1280px-Basque-style_cheesecake_in_Pepito%2C_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Basque-style_cheesecake_in_Pepito,_Tokyo.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "さえぼー",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Basque-style_cheesecake_in_Pepito%2C_Tokyo.jpg/500px-Basque-style_cheesecake_in_Pepito%2C_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Basque-style cheesecake in Pepito, Tokyo.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Blueberry_Basque_cake.jpg/1280px-Blueberry_Basque_cake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Blueberry_Basque_cake.jpg",
+          "licence": "CC0",
+          "author": "Fumikas Sagisavas",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Blueberry_Basque_cake.jpg/500px-Blueberry_Basque_cake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Blueberry Basque cake.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Baked_Cheesecake_-_Jazz_Kissa_Lazy_Bird_2025-04-19.jpg/1280px-Baked_Cheesecake_-_Jazz_Kissa_Lazy_Bird_2025-04-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Baked_Cheesecake_-_Jazz_Kissa_Lazy_Bird_2025-04-19.jpg",
+          "licence": "CC0",
+          "author": "Andy Li",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Baked_Cheesecake_-_Jazz_Kissa_Lazy_Bird_2025-04-19.jpg/500px-Baked_Cheesecake_-_Jazz_Kissa_Lazy_Bird_2025-04-19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Baked Cheesecake - Jazz Kissa Lazy Bird 2025-04-19.jpg"
+        }
+      ]
+    },
+    {
+      "key": "cheesecake",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "تشيز كيك",
+      "nameEn": "Cheesecake",
+      "aliases": [
+        "تشيزكيك"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Baked_cheesecake_with_raspberries_and_blueberries.jpg/1280px-Baked_cheesecake_with_raspberries_and_blueberries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Baked_cheesecake_with_raspberries_and_blueberries.jpg",
+          "licence": "CC BY 2.0",
+          "author": "zingyyellow",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Baked_cheesecake_with_raspberries_and_blueberries.jpg/500px-Baked_cheesecake_with_raspberries_and_blueberries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Baked cheesecake with raspberries and blueberries.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Oberkr%C3%A4mer_23.05.2015_13-21-03.JPG/1280px-Oberkr%C3%A4mer_23.05.2015_13-21-03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Oberkr%C3%A4mer_23.05.2015_13-21-03.JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "Dirk Ingo Franke",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Oberkr%C3%A4mer_23.05.2015_13-21-03.JPG/500px-Oberkr%C3%A4mer_23.05.2015_13-21-03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Oberkrämer 23.05.2015 13-21-03.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Italian_style_cheesecake.jpg/1280px-Italian_style_cheesecake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Italian_style_cheesecake.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "stu_spivack",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Italian_style_cheesecake.jpg/500px-Italian_style_cheesecake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Italian style cheesecake.jpg"
+        }
+      ]
+    },
+    {
+      "key": "tiramisu",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "تيراميسو",
+      "nameEn": "Tiramisu",
+      "aliases": [],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Classic_Italian_Tiramisu-3_%2829989504485%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Classic_Italian_Tiramisu-3_(29989504485).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Sharon Chen from Austin, United States",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Classic_Italian_Tiramisu-3_%2829989504485%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Classic Italian Tiramisu-3 (29989504485).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tiramisu_-_Raffaele_Diomede.jpg/1280px-Tiramisu_-_Raffaele_Diomede.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tiramisu_-_Raffaele_Diomede.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Raffaele Diomede from Pordenone, ITALIA",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Tiramisu_-_Raffaele_Diomede.jpg/500px-Tiramisu_-_Raffaele_Diomede.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tiramisu - Raffaele Diomede.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/A_bowl_of_Tiramisu_with_mints.jpg/1280px-A_bowl_of_Tiramisu_with_mints.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:A_bowl_of_Tiramisu_with_mints.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Js11323",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/A_bowl_of_Tiramisu_with_mints.jpg/500px-A_bowl_of_Tiramisu_with_mints.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "A bowl of Tiramisu with mints.jpg"
+        }
+      ]
+    },
+    {
+      "key": "tres-leches",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "كيكة الحليب",
+      "nameEn": "Tres leches",
+      "aliases": [
+        "كيكة حليب",
+        "تريس ليتشس",
+        "ثري ملك"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Pastel_de_Tres_Leches.jpg/1280px-Pastel_de_Tres_Leches.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Pastel_de_Tres_Leches.jpg",
+          "licence": "CC BY 2.0",
+          "author": "@joefoodie",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Pastel_de_Tres_Leches.jpg/500px-Pastel_de_Tres_Leches.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Pastel de Tres Leches.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/El_conspicuo_pastel_tres_leches..._%40_Hotel_Crowne_Plaza%2C_SV.jpg/1280px-El_conspicuo_pastel_tres_leches..._%40_Hotel_Crowne_Plaza%2C_SV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:El_conspicuo_pastel_tres_leches..._@_Hotel_Crowne_Plaza,_SV.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "robertorodriguex",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/El_conspicuo_pastel_tres_leches..._%40_Hotel_Crowne_Plaza%2C_SV.jpg/500px-El_conspicuo_pastel_tres_leches..._%40_Hotel_Crowne_Plaza%2C_SV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "El conspicuo pastel tres leches... @ Hotel Crowne Plaza, SV.jpg"
+        }
+      ]
+    },
+    {
+      "key": "honey-cake",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "كيكة العسل",
+      "nameEn": "Honey cake (medovik)",
+      "aliases": [
+        "كيك العسل",
+        "ميدوفيك"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Medovik.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Medovik.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Edinburgh blog",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Medovik.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Medovik.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/G%C3%A2teau_feuillet%C3%A9_russe_au_miel.jpg/1280px-G%C3%A2teau_feuillet%C3%A9_russe_au_miel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:G%C3%A2teau_feuillet%C3%A9_russe_au_miel.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Ji-Elle",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/G%C3%A2teau_feuillet%C3%A9_russe_au_miel.jpg/500px-G%C3%A2teau_feuillet%C3%A9_russe_au_miel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Gâteau feuilleté russe au miel.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Pastel_ruso_de_miel.JPG/1280px-Pastel_ruso_de_miel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Pastel_ruso_de_miel.JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "Wotancito",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Pastel_ruso_de_miel.JPG/500px-Pastel_ruso_de_miel.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Pastel ruso de miel.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/IC_510_Ko%C5%A1ice_-_Wien_%2843381543765%29.jpg/1280px-IC_510_Ko%C5%A1ice_-_Wien_%2843381543765%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:IC_510_Ko%C5%A1ice_-_Wien_(43381543765).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Dining Car from Wien",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/IC_510_Ko%C5%A1ice_-_Wien_%2843381543765%29.jpg/500px-IC_510_Ko%C5%A1ice_-_Wien_%2843381543765%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "IC 510 Košice - Wien (43381543765).jpg"
+        }
+      ]
+    },
+    {
+      "key": "red-velvet",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "ريد فيلفت",
+      "nameEn": "Red velvet cake",
+      "aliases": [
+        "ريد فلفت",
+        "ريد فيلفيت"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Cake_red_velvet.jpg/1280px-Cake_red_velvet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cake_red_velvet.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Kimberly Mace",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Cake_red_velvet.jpg/500px-Cake_red_velvet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cake red velvet.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/B%C3%BBche_de_No%C3%ABl_fa%C3%A7on_Red_Velvet_Cupcake%2C_d%C3%A9cembre_2023.JPG/1280px-B%C3%BBche_de_No%C3%ABl_fa%C3%A7on_Red_Velvet_Cupcake%2C_d%C3%A9cembre_2023.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:B%C3%BBche_de_No%C3%ABl_fa%C3%A7on_Red_Velvet_Cupcake,_d%C3%A9cembre_2023.JPG",
+          "licence": "CC0",
+          "author": "Benoît Prieur",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/B%C3%BBche_de_No%C3%ABl_fa%C3%A7on_Red_Velvet_Cupcake%2C_d%C3%A9cembre_2023.JPG/500px-B%C3%BBche_de_No%C3%ABl_fa%C3%A7on_Red_Velvet_Cupcake%2C_d%C3%A9cembre_2023.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Bûche de Noël façon Red Velvet Cupcake, décembre 2023.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Cake_%286192585722%29.jpg/1280px-Cake_%286192585722%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cake_(6192585722).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Marcus Quigmire from Florida, USA",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Cake_%286192585722%29.jpg/500px-Cake_%286192585722%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cake (6192585722).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Celebrating_Love.jpg/1280px-Celebrating_Love.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Celebrating_Love.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Joydip dutt",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Celebrating_Love.jpg/500px-Celebrating_Love.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Celebrating Love.jpg"
+        }
+      ]
+    },
+    {
+      "key": "creme-caramel",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "كريم كراميل",
+      "nameEn": "Crème caramel",
+      "aliases": [
+        "كريم كرامل",
+        "كريم كرميل",
+        "flan",
+        "creme caramel"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Abade_de_Priscos.JPG/1280px-Abade_de_Priscos.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Abade_de_Priscos.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Joseolgon",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Abade_de_Priscos.JPG/500px-Abade_de_Priscos.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Abade de Priscos.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flan_-_Vic.jpg/1280px-Flan_-_Vic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Flan_-_Vic.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Javier Leiva from Manlleu, Barcelona",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Flan_-_Vic.jpg/500px-Flan_-_Vic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Flan - Vic.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Cremecaramel.jpg/1280px-Cremecaramel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cremecaramel.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Popo le Chien",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Cremecaramel.jpg/500px-Cremecaramel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cremecaramel.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/CremeCaramelPrd.jpg/1280px-CremeCaramelPrd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:CremeCaramelPrd.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Pradeep717",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/CremeCaramelPrd.jpg/500px-CremeCaramelPrd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "CremeCaramelPrd.jpg"
+        }
+      ]
+    },
+    {
+      "key": "brownies",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "براونيز",
+      "nameEn": "Brownies",
+      "aliases": [
+        "براوني",
+        "brownie"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Chocolatebrownie.JPG/1280px-Chocolatebrownie.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Ɱ",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Chocolatebrownie.JPG/500px-Chocolatebrownie.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chocolatebrownie.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Chocolate_brownies_without_table.jpg/1280px-Chocolate_brownies_without_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chocolate_brownies_without_table.jpg",
+          "licence": "CC BY-SA 3.0",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Chocolate_brownies_without_table.jpg/500px-Chocolate_brownies_without_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chocolate brownies without table.jpg"
+        }
+      ]
+    },
+    {
+      "key": "cookies",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "كوكيز",
+      "nameEn": "Chocolate chip cookies",
+      "aliases": [
+        "كوكي"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Choco_chip_cookie.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Choco_chip_cookie.png",
+          "licence": "CC BY 2.5",
+          "author": "brainloc on sxc.hu (Bob Smith)",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Choco_chip_cookie.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Choco chip cookie.png"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/109_365_-_Double_Choc_Chip_Cookies_%286343791094%29.jpg/1280px-109_365_-_Double_Choc_Chip_Cookies_%286343791094%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:109_365_-_Double_Choc_Chip_Cookies_(6343791094).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Kelly Hunter from Gold Coast, Australia",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/109_365_-_Double_Choc_Chip_Cookies_%286343791094%29.jpg/500px-109_365_-_Double_Choc_Chip_Cookies_%286343791094%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "109 365 - Double Choc Chip Cookies (6343791094).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Toll_House_cookies.jpg/1280px-Toll_House_cookies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Toll_House_cookies.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Kevin Lawver",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Toll_House_cookies.jpg/500px-Toll_House_cookies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Toll House cookies.jpg"
+        }
+      ]
+    },
+    {
+      "key": "donut",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "دونات",
+      "nameEn": "Doughnut",
+      "aliases": [
+        "دونتس",
+        "دونت"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/4_donuts.jpg/1280px-4_donuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:4_donuts.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Dave Crosby",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/4_donuts.jpg/500px-4_donuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "4 donuts.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Doughnut.jpg/1280px-Doughnut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Doughnut.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Angeldm",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Doughnut.jpg/500px-Doughnut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Doughnut.jpg"
+        }
+      ]
+    },
+    {
+      "key": "croissant",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "كرواسون",
+      "nameEn": "Croissant",
+      "aliases": [
+        "كرواسان"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Croissant-Petr_Kratochvil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg",
+          "licence": "CC0",
+          "author": "Petr Kratochvil",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Croissant-Petr_Kratochvil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Croissant-Petr Kratochvil.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/APileOfCroissants.jpg/1280px-APileOfCroissants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:APileOfCroissants.jpg",
+          "licence": "CC0",
+          "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/APileOfCroissants.jpg/500px-APileOfCroissants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "APileOfCroissants.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Croissant%2C_cross_section.jpg/1280px-Croissant%2C_cross_section.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Croissant,_cross_section.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "SKopp",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Croissant%2C_cross_section.jpg/500px-Croissant%2C_cross_section.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Croissant, cross section.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Croissants_au_beurre_%2818953292873%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg",
+          "licence": "CC0",
+          "author": "Herry Wibisono (herryway)",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Croissants_au_beurre_%2818953292873%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Croissants au beurre (18953292873).jpg"
+        }
+      ]
+    },
+    {
+      "key": "pancakes",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "بان كيك",
+      "nameEn": "Pancakes",
+      "aliases": [
+        "بانكيك"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Banana_on_pancake.jpg/1280px-Banana_on_pancake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Banana_on_pancake.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Brandon Martin-Anderson",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Banana_on_pancake.jpg/500px-Banana_on_pancake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Banana on pancake.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg/1280px-Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
+          "licence": "CC0",
+          "author": "Mae Mu",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg/500px-Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Foodiesfeed.com pouring-honey-on-pancakes-with-walnuts.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Pancakes_on_table_3.jpg/1280px-Pancakes_on_table_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Pancakes_on_table_3.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Shisma",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Pancakes_on_table_3.jpg/500px-Pancakes_on_table_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Pancakes on table 3.jpg"
+        }
+      ]
+    },
+    {
+      "key": "waffle",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "وافل",
+      "nameEn": "Waffle",
+      "aliases": [
+        "وافلز"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Gaufre_molle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Gaufre_molle.jpg",
+          "licence": "Public domain",
+          "author": "No machine-readable author provided. Jrenier assumed (based on copyright claims).",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/de/Gaufre_molle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Gaufre molle.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Waffles_with_Strawberries.jpg/1280px-Waffles_with_Strawberries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Waffles_with_Strawberries.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Parkerman & Christie from San Diego, USA",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Waffles_with_Strawberries.jpg/500px-Waffles_with_Strawberries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Waffles with Strawberries.jpg"
+        }
+      ]
+    },
+    {
+      "key": "cinnamon-roll",
+      "family": "food-photo",
+      "group": "western",
+      "nameAr": "سينامون رول",
+      "nameEn": "Cinnamon roll",
+      "aliases": [
+        "سينابون",
+        "سينامون رولز"
+      ],
+      "prompt": "وش اسم هالحلا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Cinnamon-Roll-US-Bakery.jpg/1280px-Cinnamon-Roll-US-Bakery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cinnamon-Roll-US-Bakery.jpg",
+          "licence": "Public domain",
+          "author": "Evan-Amos",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Cinnamon-Roll-US-Bakery.jpg/500px-Cinnamon-Roll-US-Bakery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cinnamon-Roll-US-Bakery.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Kanelbulle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Kanelbulle.jpg",
+          "licence": "Public domain",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Kanelbulle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Kanelbulle.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Cinnamon_rolls_from_Knaus_Berry_Farm_in_Miami%2C_FL.jpg/1280px-Cinnamon_rolls_from_Knaus_Berry_Farm_in_Miami%2C_FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cinnamon_rolls_from_Knaus_Berry_Farm_in_Miami,_FL.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Gatorfan252525",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Cinnamon_rolls_from_Knaus_Berry_Farm_in_Miami%2C_FL.jpg/500px-Cinnamon_rolls_from_Knaus_Berry_Farm_in_Miami%2C_FL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cinnamon rolls from Knaus Berry Farm in Miami, FL.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Cinnamon_rolls_ready_to_bake.jpg/1280px-Cinnamon_rolls_ready_to_bake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cinnamon_rolls_ready_to_bake.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "WhatamIdoing",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Cinnamon_rolls_ready_to_bake.jpg/500px-Cinnamon_rolls_ready_to_bake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cinnamon rolls ready to bake.jpg"
+        }
+      ]
+    },
+    {
+      "key": "saudi-coffee",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "قهوة سعودية",
+      "nameEn": "Saudi coffee",
+      "aliases": [
+        "قهوة عربية",
+        "قهوة"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Arabic_coffee_6.jpg/1280px-Arabic_coffee_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Arabic_coffee_6.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Abdulla Al Muhairi",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Arabic_coffee_6.jpg/500px-Arabic_coffee_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Arabic coffee 6.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Canbel",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/4/49/A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "A dallah a traditional Arabic coffee pot with cups and coffee beans.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Arabic_coffee_with_logaimat.jpg/1280px-Arabic_coffee_with_logaimat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Arabic_coffee_with_logaimat.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Mojackjutaily",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Arabic_coffee_with_logaimat.jpg/500px-Arabic_coffee_with_logaimat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Arabic coffee with logaimat.jpg"
+        }
+      ]
+    },
+    {
+      "key": "spanish-latte",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "سبانش لاتيه",
+      "nameEn": "Spanish latte",
+      "aliases": [
+        "سبانش",
+        "سبانيش لاتيه"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": []
+    },
+    {
+      "key": "v60",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "V60",
+      "nameEn": "Hario V60",
+      "aliases": [
+        "في ستين",
+        "فيستين",
+        "هاريو",
+        "في 60",
+        "ڤي 60"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Coffee_brewing_at_Juan_Valdez%2C_Cartagena%2C_Colombia_%2823933619573%29.jpg/1280px-Coffee_brewing_at_Juan_Valdez%2C_Cartagena%2C_Colombia_%2823933619573%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Coffee_brewing_at_Juan_Valdez,_Cartagena,_Colombia_(23933619573).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Joe Ross from Lansing, Michigan",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Coffee_brewing_at_Juan_Valdez%2C_Cartagena%2C_Colombia_%2823933619573%29.jpg/500px-Coffee_brewing_at_Juan_Valdez%2C_Cartagena%2C_Colombia_%2823933619573%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Coffee brewing at Juan Valdez, Cartagena, Colombia (23933619573).jpg"
+        }
+      ]
+    },
+    {
+      "key": "karak",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "شاي كرك",
+      "nameEn": "Karak tea",
+      "aliases": [
+        "كرك",
+        "شاي حليب"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Masala_Chai.JPG/1280px-Masala_Chai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Masala_Chai.JPG",
+          "licence": "Public domain",
+          "author": "Miansari66",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Masala_Chai.JPG/500px-Masala_Chai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Masala Chai.JPG"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Chai_In_Sakora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Dadhichbittu007",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/89/Chai_In_Sakora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "Chai In Sakora.jpg"
+        }
+      ]
+    },
+    {
+      "key": "cappuccino",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "كابتشينو",
+      "nameEn": "Cappuccino",
+      "aliases": [
+        "كابوتشينو"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Cappuccino_in_original.jpg/1280px-Cappuccino_in_original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Cappuccino_in_original.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Vee Satayamas",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Cappuccino_in_original.jpg/500px-Cappuccino_in_original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Cappuccino in original.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Roma_-_Cappuccini_al_caff%C3%A8_Tazza_d%27Oro.jpg/1280px-Roma_-_Cappuccini_al_caff%C3%A8_Tazza_d%27Oro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Roma_-_Cappuccini_al_caff%C3%A8_Tazza_d%27Oro.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Original:  Blackcat / Derivative work:  Danyele",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Roma_-_Cappuccini_al_caff%C3%A8_Tazza_d%27Oro.jpg/500px-Roma_-_Cappuccini_al_caff%C3%A8_Tazza_d%27Oro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Roma - Cappuccini al caffè Tazza d'Oro.jpg"
+        }
+      ]
+    },
+    {
+      "key": "latte",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "لاتيه",
+      "nameEn": "Caffè latte",
+      "aliases": [
+        "لاتي"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Caffe_Latte_at_Pulse_Cafe.jpg/1280px-Caffe_Latte_at_Pulse_Cafe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Caffe_Latte_at_Pulse_Cafe.jpg",
+          "licence": "CC0",
+          "author": "B adger1",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Caffe_Latte_at_Pulse_Cafe.jpg/500px-Caffe_Latte_at_Pulse_Cafe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Caffe Latte at Pulse Cafe.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/%28A_Donde_Vamos%2C_Quito%29_One_Latte.JPG/1280px-%28A_Donde_Vamos%2C_Quito%29_One_Latte.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:(A_Donde_Vamos,_Quito)_One_Latte.JPG",
+          "licence": "CC BY-SA 4.0",
+          "author": "David Adam Kess",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/%28A_Donde_Vamos%2C_Quito%29_One_Latte.JPG/500px-%28A_Donde_Vamos%2C_Quito%29_One_Latte.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "(A Donde Vamos, Quito) One Latte.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Caff%C3%A8_Latte_at_The_Royal_Albion_Hotel%2C_Broadstairs%2C_Kent%2C_England.jpg/1280px-Caff%C3%A8_Latte_at_The_Royal_Albion_Hotel%2C_Broadstairs%2C_Kent%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Caff%C3%A8_Latte_at_The_Royal_Albion_Hotel,_Broadstairs,_Kent,_England.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Acabashi",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Caff%C3%A8_Latte_at_The_Royal_Albion_Hotel%2C_Broadstairs%2C_Kent%2C_England.jpg/500px-Caff%C3%A8_Latte_at_The_Royal_Albion_Hotel%2C_Broadstairs%2C_Kent%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Caffè Latte at The Royal Albion Hotel, Broadstairs, Kent, England.jpg"
+        }
+      ]
+    },
+    {
+      "key": "flat-white",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "فلات وايت",
+      "nameEn": "Flat white",
+      "aliases": [],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Flat_white_coffee_with_pretty_feather_pattern.jpg/1280px-Flat_white_coffee_with_pretty_feather_pattern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Flat_white_coffee_with_pretty_feather_pattern.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "GeorgeMichaelFarewell",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Flat_white_coffee_with_pretty_feather_pattern.jpg/500px-Flat_white_coffee_with_pretty_feather_pattern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Flat white coffee with pretty feather pattern.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_1.jpg/1280px-Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Flat_white_coffee_at_Sainsbury%27s,_Chingford,_London,_England_1.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Acabashi",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_1.jpg/500px-Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Flat white coffee at Sainsbury's, Chingford, London, England 1.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Flat_white_coffee_at_Highdown_Gardens%2C_Worthing%2C_West_Sussex%2C_England.jpg/1280px-Flat_white_coffee_at_Highdown_Gardens%2C_Worthing%2C_West_Sussex%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Flat_white_coffee_at_Highdown_Gardens,_Worthing,_West_Sussex,_England.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Acabashi",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Flat_white_coffee_at_Highdown_Gardens%2C_Worthing%2C_West_Sussex%2C_England.jpg/500px-Flat_white_coffee_at_Highdown_Gardens%2C_Worthing%2C_West_Sussex%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Flat white coffee at Highdown Gardens, Worthing, West Sussex, England.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_4.jpg/1280px-Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Flat_white_coffee_at_Sainsbury%27s,_Chingford,_London,_England_4.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Acabashi",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_4.jpg/500px-Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Flat white coffee at Sainsbury's, Chingford, London, England 4.jpg"
+        }
+      ]
+    },
+    {
+      "key": "espresso",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "إسبريسو",
+      "nameEn": "Espresso",
+      "aliases": [
+        "اسبريسو",
+        "إكسبريسو"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Espresso_BW_1.jpg/1280px-Espresso_BW_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Espresso_BW_1.jpg",
+          "licence": "Public domain",
+          "author": "Berthold Werner",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Espresso_BW_1.jpg/500px-Espresso_BW_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Espresso BW 1.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg/1280px-Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Lemone",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg/500px-Tazzina_di_caff%C3%A8_a_Ventimiglia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Tazzina di caffè a Ventimiglia.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Carajillo_en_Duralex_Cigogne.jpg/1280px-Carajillo_en_Duralex_Cigogne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Carajillo_en_Duralex_Cigogne.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Francesc Fort",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Carajillo_en_Duralex_Cigogne.jpg/500px-Carajillo_en_Duralex_Cigogne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Carajillo en Duralex Cigogne.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Doppio.jpg/1280px-Doppio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Doppio.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Osman Bas",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Doppio.jpg/500px-Doppio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Doppio.jpg"
+        }
+      ]
+    },
+    {
+      "key": "mocha",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "موكا",
+      "nameEn": "Caffè mocha",
+      "aliases": [
+        "موكا لاتيه"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Mocaccino-Coffee.jpg/1280px-Mocaccino-Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mocaccino-Coffee.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "André Richard Chalmers",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Mocaccino-Coffee.jpg/500px-Mocaccino-Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mocaccino-Coffee.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Mocha_coffee.jpg/1280px-Mocha_coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Mocha_coffee.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Ernst Vikne",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Mocha_coffee.jpg/500px-Mocha_coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Mocha coffee.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chocolatey_Mocha_-_MOGUMOGU_2026-12-09.jpg/1280px-Chocolatey_Mocha_-_MOGUMOGU_2026-12-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chocolatey_Mocha_-_MOGUMOGU_2026-12-09.jpg",
+          "licence": "CC0",
+          "author": "Andy Li",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chocolatey_Mocha_-_MOGUMOGU_2026-12-09.jpg/500px-Chocolatey_Mocha_-_MOGUMOGU_2026-12-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chocolatey Mocha - MOGUMOGU 2026-12-09.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Black_Mocha_-_Black_Mocha_2024-01-08.jpg/1280px-Black_Mocha_-_Black_Mocha_2024-01-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Black_Mocha_-_Black_Mocha_2024-01-08.jpg",
+          "licence": "CC0",
+          "author": "Andy Li",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Black_Mocha_-_Black_Mocha_2024-01-08.jpg/500px-Black_Mocha_-_Black_Mocha_2024-01-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Black Mocha - Black Mocha 2024-01-08.jpg"
+        }
+      ]
+    },
+    {
+      "key": "matcha-latte",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "ماتشا لاتيه",
+      "nameEn": "Matcha latte",
+      "aliases": [
+        "ماتشا"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2019_Nitro_Matcha_Cold_Brew.jpg/1280px-2019_Nitro_Matcha_Cold_Brew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:2019_Nitro_Matcha_Cold_Brew.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Mark Yasuda",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2019_Nitro_Matcha_Cold_Brew.jpg/500px-2019_Nitro_Matcha_Cold_Brew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "2019 Nitro Matcha Cold Brew.jpg"
+        }
+      ]
+    },
+    {
+      "key": "hot-chocolate",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "هوت شوكلت",
+      "nameEn": "Hot chocolate",
+      "aliases": [
+        "هوت تشوكلت",
+        "شوكولاتة ساخنة"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG/1280px-Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "4028mdk09",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG/500px-Becher_Kakao_mit_Sahneh%C3%A4ubchen.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Becher Kakao mit Sahnehäubchen.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Chocolademelk.jpg/1280px-Chocolademelk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chocolademelk.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Pipo at Dutch Wikipedia",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Chocolademelk.jpg/500px-Chocolademelk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Chocolademelk.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Hot_chocolate_in_Montsalvat_%2C_Melbourne.jpg/1280px-Hot_chocolate_in_Montsalvat_%2C_Melbourne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Hot_chocolate_in_Montsalvat_,_Melbourne.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Nonie from Australia",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Hot_chocolate_in_Montsalvat_%2C_Melbourne.jpg/500px-Hot_chocolate_in_Montsalvat_%2C_Melbourne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Hot chocolate in Montsalvat , Melbourne.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Hot_chocolate_%281%29.jpg/1280px-Hot_chocolate_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Hot_chocolate_(1).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Jo Anslow from Cambridge",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Hot_chocolate_%281%29.jpg/500px-Hot_chocolate_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Hot chocolate (1).jpg"
+        }
+      ]
+    },
+    {
+      "key": "dallah",
+      "family": "food-photo",
+      "group": "coffee",
+      "nameAr": "دلة",
+      "nameEn": "Dallah",
+      "aliases": [
+        "دلّة",
+        "دله"
+      ],
+      "prompt": "وش هذا؟",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Dalleh.JPG/1280px-Dalleh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Dalleh.JPG",
+          "licence": "Public domain",
+          "author": "Elph",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Dalleh.JPG/500px-Dalleh.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Dalleh.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Dallah.jpg/1280px-Dallah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Dallah.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Slmcom",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Dallah.jpg/500px-Dallah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Dallah.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Al_Dallah%2C_Bait_al_Zubair_Museum%2C_Oman.jpg/1280px-Al_Dallah%2C_Bait_al_Zubair_Museum%2C_Oman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Al_Dallah,_Bait_al_Zubair_Museum,_Oman.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Reda Kerbush",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Al_Dallah%2C_Bait_al_Zubair_Museum%2C_Oman.jpg/500px-Al_Dallah%2C_Bait_al_Zubair_Museum%2C_Oman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Al Dallah, Bait al Zubair Museum, Oman.jpg"
+        }
+      ]
+    }
+  ]
+}
