@@ -96,6 +96,22 @@ export interface LiveSessionUnifiedMatchProjection {
   selectingTeamId?: string;
   /** Present only while a position is prepared and waiting on its phones. */
   preflight?: LiveSessionUnifiedPreflight;
+  /**
+   * The team choosing the next challenge, on `challenge_result` (the team the
+   * continue hands selection to), `board` and `preflight`. Absent elsewhere.
+   */
+  pickingTeamId?: string;
+  /**
+   * The one player who may pick (and then start) it from their phone: the
+   * picking team's connected captain, else its players in turn. Present on the
+   * same stages as `pickingTeamId`; `null` when nobody on that team is
+   * connected, which leaves the big screen's board as the only way.
+   */
+  picker?: {
+    participantId: string;
+    teamId: string;
+    isCaptain: boolean;
+  } | null;
 }
 
 /** One team's phones, measured against what the mechanic needs. */

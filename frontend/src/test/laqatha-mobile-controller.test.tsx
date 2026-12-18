@@ -10,7 +10,7 @@ import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model
  *
  * The mechanic is a race the phone cannot see: clues ladder on the shared screen
  * and the server projects `cluesJson: '[]'` to every phone. So a phone's whole
- * job is two taps — claim, then type inside five seconds — and these tests are
+ * job is two taps — grab, then type inside 25 seconds — and these tests are
  * mostly about who may act, who may not, and that no timing is ever decided here.
  */
 
@@ -119,10 +119,14 @@ const renderHost = (modeState = screenState(), cmd = vi.fn()) => {
 describe("the clue race on a phone", () => {
   it("has one dominant action and points the player at the screen", () => {
     renderPhone();
-    expect(screen.getByTestId("laqatha-claim")).toHaveTextContent("جاوب");
-    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(screen.getByTestId("laqatha-claim")).toHaveTextContent("القطها!");
+    expect(
+      screen
+        .getByTestId("laqatha-claim-cta")
+        .querySelectorAll("button"),
+    ).toHaveLength(1);
     expect(screen.getByTestId("laqatha-claim-cta")).toHaveTextContent(
-      "تابعوا الأدلة على الشاشة",
+      "عرفتوا الفيلم؟ القطوها قبلهم",
     );
   });
 
@@ -132,12 +136,12 @@ describe("the clue race on a phone", () => {
     expect(document.body.textContent).not.toContain(CLUE);
   });
 
-  it("uses the compact frame", () => {
+  it("shows what a grab is worth right now", () => {
     renderPhone();
-    const frame = screen.getByTestId("challenge-frame");
-    expect(frame).toHaveAttribute("data-frame-surface", "phone");
-    expect(frame).toHaveTextContent("الفيلم 1 من 3");
-    expect(frame).not.toHaveTextContent("القطها");
+    expect(screen.getByTestId("laqatha-phone-reward")).toHaveTextContent("4");
+    expect(screen.getByTestId("laqatha-claim-cta")).toHaveTextContent(
+      "تنقص مع كل دليل",
+    );
   });
 
   it("claims with the mechanic's exact command", () => {
@@ -157,9 +161,7 @@ describe("the clue race on a phone", () => {
     fireEvent.click(button);
     fireEvent.click(button);
     expect(cmd).toHaveBeenCalledTimes(1);
-    expect(screen.getByTestId("laqatha-claim")).toHaveTextContent(
-      "جارٍ حجز الإجابة…",
-    );
+    expect(screen.getByTestId("laqatha-claim")).toHaveTextContent("لحظة…");
   });
 
   it("gives an eliminated team no claim control at all", () => {
@@ -171,14 +173,14 @@ describe("the clue race on a phone", () => {
       }),
     );
     expect(screen.queryByTestId("laqatha-claim")).toBeNull();
-    expect(screen.getByTestId("laqatha-claim-blocked")).toHaveTextContent(
-      "راحت محاولتكم لهذا الفيلم.",
+    expect(screen.getByTestId("laqatha-phone-out")).toHaveTextContent(
+      "طلعتوا من هالفيلم",
     );
   });
 
-  it("shows the server's own deadline and no clock of its own", () => {
+  it("keeps no clock of its own while clues drop", () => {
     renderPhone();
-    expect(screen.getAllByTestId("challenge-countdown")).toHaveLength(1);
+    expect(screen.queryByTestId("ring-timer")).toBeNull();
   });
 });
 
@@ -187,9 +189,7 @@ describe("losing the race is decided by the server, not the phone", () => {
     const cmd = vi.fn();
     const { rerender } = renderPhone(phoneState(), undefined, cmd);
     fireEvent.click(screen.getByTestId("laqatha-claim"));
-    expect(screen.getByTestId("laqatha-claim")).toHaveTextContent(
-      "جارٍ حجز الإجابة…",
-    );
+    expect(screen.getByTestId("laqatha-claim")).toHaveTextContent("لحظة…");
     // The opponent got there first.
     rerender(
       phoneTree(
@@ -207,20 +207,21 @@ describe("losing the race is decided by the server, not the phone", () => {
     // No stale pending, no answer form, and nothing about their typing.
     expect(screen.queryByTestId("laqatha-claim")).toBeNull();
     expect(screen.queryByTestId("laqatha-answer-input")).toBeNull();
-    expect(screen.getByTestId("laqatha-answer-locked")).toHaveTextContent(
-      "لو غلطوا، الفرصة ترجع لكم.",
+    expect(screen.getByTestId("laqatha-phone-wait")).toHaveTextContent(
+      "لو غلطوا يرجع الدور لكم",
     );
   });
 });
 
-describe("the five-second answer controller", () => {
+describe("the grabber's answer controller", () => {
   const claiming = (over: Record<string, unknown> = {}) =>
     phoneState({
       phase: "claiming",
       canClaim: false,
       canSubmit: true,
       claimOwnerTeamId: "team-alpha",
-      deadlineAt: "2026-01-01T00:00:15.000Z",
+      claimOwnerParticipantId: "p-1",
+      deadlineAt: "2026-01-01T00:00:35.000Z",
       ...over,
     });
 
@@ -228,8 +229,8 @@ describe("the five-second answer controller", () => {
     renderPhone(claiming());
     const input = screen.getByTestId("laqatha-answer-input");
     expect(input).toHaveFocus();
-    expect(input.className).toContain("h-16");
-    expect(screen.getByTestId("laqatha-answer")).toHaveTextContent("الإجابة لكم");
+    expect(screen.getByTestId("laqatha-answer")).toHaveTextContent("لقطتها!");
+    expect(screen.getByTestId("laqatha-answer")).toHaveTextContent("+4");
   });
 
   it("submits with the mechanic's exact command", () => {
@@ -255,25 +256,27 @@ describe("the five-second answer controller", () => {
   });
 
   it("takes the countdown from the server's deadline, never from the tap", () => {
-    // Deliberately a window that is NOT the contract's nominal five seconds: a
-    // phone that started its own 5s clock on the claim would say 5 here. The
-    // runtime published three seconds left, so three is what the room's player
+    // Deliberately a window that is NOT the contract's nominal 25 seconds: a
+    // phone that started its own clock on the grab would say 25 here. The
+    // runtime published three seconds left, so three is what the grabber
     // must see — the display follows the server's deadline, always.
     const cmd = vi.fn();
     const partway = claiming({ deadlineAt: "2026-01-01T00:00:13.000Z" });
     const { rerender } = renderPhone(partway, undefined, cmd);
-    const first = screen.getByTestId("challenge-countdown").textContent;
-    expect(first).toContain("3");
-    expect(first).not.toContain("5");
+    const first = screen.getByTestId("ring-timer").textContent;
+    expect(first).toBe("3");
     // And a rerender does not restart it.
     rerender(phoneTree(runtimeOf(partway), cmd));
-    expect(screen.getByTestId("challenge-countdown").textContent).toBe(first);
+    expect(screen.getByTestId("ring-timer").textContent).toBe(first);
   });
 
-  it("keeps every player on the claiming team eligible", () => {
-    // `canSubmit` is team-level in the projection; there is no answer captain.
-    renderPhone(claiming());
-    expect(screen.getByTestId("laqatha-answer-input")).toBeInTheDocument();
+  it("gives the grabber's teammates who is typing, and no field", () => {
+    // `canSubmit` is the grabber's alone; the server refuses anyone else.
+    renderPhone(claiming({ canSubmit: false, claimOwnerParticipantId: "p-2" }));
+    expect(screen.queryByTestId("laqatha-answer-input")).toBeNull();
+    expect(screen.getByTestId("laqatha-answer-locked")).toHaveTextContent(
+      "تكتب",
+    );
   });
 
   it("converges when a teammate's submission resolves the question first", () => {
@@ -319,8 +322,8 @@ describe("failure hands the movie back without costing the other team", () => {
       undefined,
       cmd,
     );
-    expect(screen.getByTestId("laqatha-claim-blocked")).toHaveTextContent(
-      "راحت محاولتكم",
+    expect(screen.getByTestId("laqatha-phone-out")).toHaveTextContent(
+      "طلعتوا من هالفيلم",
     );
     expect(screen.queryByTestId("laqatha-claim")).toBeNull();
 
@@ -345,7 +348,7 @@ describe("failure hands the movie back without costing the other team", () => {
     expect(screen.getByTestId("laqatha-claim")).toBeInTheDocument();
     // The opponent's five seconds cost no clue and no reward: both are exactly
     // where the freeze left them, and the phone never recomputes either.
-    expect(screen.getByTestId("laqatha-reward")).toHaveTextContent("4");
+    expect(screen.getByTestId("laqatha-phone-reward")).toHaveTextContent("4");
   });
 
   it("shows a resolved wait when both teams have failed", () => {
@@ -368,9 +371,10 @@ describe("failure hands the movie back without costing the other team", () => {
     );
     expect(screen.queryByTestId("laqatha-claim")).toBeNull();
     expect(screen.queryByTestId("laqatha-answer-input")).toBeNull();
-    expect(screen.getByTestId("laqatha-reveal")).toHaveTextContent(
-      "لم يجب أي فريق",
+    expect(screen.getByTestId("ryo-phone-after")).toHaveTextContent(
+      "محد عرفه!",
     );
+    expect(screen.getByTestId("ryo-phone-after")).toHaveTextContent(MOVIE);
   });
 });
 
@@ -378,7 +382,7 @@ describe("three movies on one mounted phone", () => {
   it("re-arms the claim control for each question without remounting", () => {
     const cmd = vi.fn();
     const { rerender } = renderPhone(phoneState(), undefined, cmd);
-    const panelNode = screen.getByTestId("laqatha-panel");
+    const shellNode = screen.getByTestId("mobile-gameplay-shell");
 
     for (const index of [1, 2]) {
       // Question resolves…
@@ -418,12 +422,10 @@ describe("three movies on one mounted phone", () => {
         ),
       );
       expect(screen.getByTestId("laqatha-claim")).toBeInTheDocument();
-      expect(screen.getByTestId("challenge-frame")).toHaveTextContent(
-        `الفيلم ${index + 1} من 3`,
-      );
-      // The same DOM node throughout: nothing under the shell unmounted, so no
-      // presentation readiness could have been re-run by a question change.
-      expect(screen.getByTestId("laqatha-panel")).toBe(panelNode);
+      expect(screen.getByTestId("laqatha-claim")).not.toBeDisabled();
+      expect(screen.getByTestId("laqatha-phone-reward")).toHaveTextContent("5");
+      // The same shell throughout: nothing remounted on a question change.
+      expect(screen.getByTestId("mobile-gameplay-shell")).toBe(shellNode);
     }
   });
 });
@@ -471,29 +473,28 @@ describe("privacy: the phone learns nothing the room has not shown", () => {
 });
 
 describe("the host is untouched", () => {
-  it("keeps the clue ladder, the eyebrow and the reward badge", () => {
+  it("keeps the clue ladder and the movie count", () => {
     renderHost();
     expect(screen.getByTestId("laqatha-clues")).toHaveTextContent(CLUE);
-    expect(screen.getByTestId("challenge-frame")).toHaveTextContent("القطها");
-    expect(screen.getByTestId("laqatha-reward").innerHTML).toContain("size-12");
+    expect(screen.getByTestId("laqatha-tv-clues")).toHaveTextContent(
+      "الفيلم 1 من 3",
+    );
   });
 
-  it("keeps its non-compact frame and offers no phone controls", () => {
+  it("offers no phone controls", () => {
     renderHost();
-    expect(screen.getByTestId("challenge-frame")).toHaveAttribute(
-      "data-frame-surface",
-      "screen",
-    );
     expect(screen.queryByTestId("mobile-action-area")).toBeNull();
     expect(screen.queryByTestId("laqatha-claim")).toBeNull();
   });
 
-  it("still names the claiming team during the answer lock", () => {
-    renderHost(
-      screenState({ phase: "claiming", claimOwnerTeamId: "team-beta" }),
-    );
-    expect(screen.getByTestId("laqatha-claimed")).toHaveTextContent(
-      "صقور الرياض حجز الإجابة",
+  it("names the grabbing team during the answer lock, and hides the clues", () => {
+    renderHost({
+      ...screenState({ phase: "claiming", claimOwnerTeamId: "team-beta" }),
+      cluesJson: "[]",
+    });
+    expect(screen.queryByTestId("laqatha-clues")).toBeNull();
+    expect(screen.getByTestId("play-title")).toHaveTextContent(
+      "صقور الرياض يجاوبون",
     );
   });
 });

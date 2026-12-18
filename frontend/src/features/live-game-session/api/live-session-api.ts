@@ -115,6 +115,27 @@ export async function takeOverPreviousPlayers(sessionId: string) {
   return response.data;
 }
 
+/**
+ * A player moving themselves to the other team, before the Match starts
+ * («بدّل فريقك»). Signed with the player's own credential; the server refuses
+ * a full side.
+ */
+export async function chooseOwnLiveTeam(
+  credential: string,
+  participantId: string,
+  input: { teamId: string; expectedRevision: number; commandId: string },
+) {
+  const response = await apiClient.post<LiveSessionSnapshot>(
+    `/live-game-participants/${participantId}/team`,
+    input,
+    {
+      headers: { Authorization: `Bearer ${credential}` },
+      skipAuthRedirect: true,
+    },
+  );
+  return response.data;
+}
+
 export async function reconnectLiveParticipant(credential: string) {
   const response = await apiClient.post<ParticipantCredential>(
     "/live-game-participants/reconnect",

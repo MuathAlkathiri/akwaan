@@ -1,4 +1,4 @@
-import type { MechanicBenchFixture } from "./types";
+import type { BenchExtras, BenchRuntime, MechanicBenchFixture } from "./types";
 
 /** Served by the dev server itself, so `getMediaUrl` leaves it alone. */
 const MEDIA = "http://localhost:3477/tutorial-media/bomb";
@@ -11,6 +11,12 @@ const holders = (startedAt?: string) =>
     ],
     ...(startedAt ? { startedAt } : {}),
   });
+
+/** The bench's instant, as `bench.tsx` sets it. */
+const NOW_MS = Date.parse("2026-12-15T18:00:00.000Z");
+const at = (offsetMs: number) => new Date(NOW_MS + offsetMs).toISOString();
+
+const STADIUM = "وش اسم هذا الملعب اللي يلعب عليه ليفربول مبارياته على أرضه؟";
 
 /** A round with the bomb on `team-a`'s holder. */
 function presenting(
@@ -60,18 +66,92 @@ function presenting(
   };
 }
 
+const image = () =>
+  presenting(STADIUM, 4, `${MEDIA}/football/anfield.jpg`, "ملعب كرة قدم");
+
+/** The image round, with runtime and round state laid over it. */
+function withState(
+  extra: {
+    runtime?: Record<string, unknown>;
+    round?: Record<string, unknown>;
+    activeTeamId?: string;
+    activeParticipantId?: string;
+    availableActions?: string[];
+    bench?: BenchExtras;
+  },
+): BenchRuntime {
+  const base = image();
+  const activeTeamId = extra.activeTeamId ?? base.activeTeamId;
+  return {
+    ...base,
+    activeTeamId,
+    ...(extra.availableActions ? { availableActions: extra.availableActions } : {}),
+    modeState: { ...base.modeState, ...extra.runtime },
+    activeRound: {
+      ...base.activeRound,
+      activeTeamId,
+      activeParticipantId: extra.activeParticipantId ?? base.activeRound.activeParticipantId,
+      modeState: { ...base.activeRound.modeState, ...extra.round },
+    },
+    ...(extra.bench ? { bench: extra.bench } : {}),
+  } as BenchRuntime;
+}
+
+/** The count: `step` 0..3 is «3».. «يلا», `before` the empty disc. */
+const counting = (step: number | "before") =>
+  withState({
+    runtime: {
+      visibleFrom: at(step === "before" ? 2_650 + 600 : 2_650 - (step * 650 + 300)),
+    },
+    bench: { clocks: { a: 45, b: 45, running: null } },
+  });
+
+/** A right answer from `team-b` a moment ago: the bomb is flying to `team-a`. */
+const passing = withState({
+  runtime: {
+    lastOutcomeJson: JSON.stringify({
+      itemIndex: 3,
+      teamId: "team-b",
+      outcome: "correct",
+      correctAnswer: "أنفيلد",
+      resolvedAt: at(-600),
+    }),
+  },
+  bench: { clocks: { a: 32, b: 21, running: "team-a" } },
+});
+
+/** `team-a`'s clock ran out on the stadium. */
+const booming = withState({
+  runtime: {
+    lastOutcomeJson: JSON.stringify({
+      itemIndex: 4,
+      teamId: "team-a",
+      outcome: "timeout",
+      correctAnswer: "أنفيلد",
+      resolvedAt: at(-400),
+      boom: true,
+    }),
+  },
+  // Contract v5: the server holds the boom on screen before the result.
+  round: { phase: "boom", endedBy: "clock-expired", boomUntil: at(3_100) },
+  bench: { clocks: { a: 0, b: 38, running: null } },
+});
+
+const HOLDER_ACTIONS = ["mode:submit-answer", "mode:skip"];
+
 export const bomb: MechanicBenchFixture = {
   modeKey: "bomb",
   challengeKey: "bomb",
   challengeName: "القنبلة",
   requiresPhones: true,
   challenge: {
-    image: presenting(
-      "وش اسم هذا الملعب اللي يلعب عليه ليفربول مبارياته على أرضه؟",
-      4,
-      `${MEDIA}/football/anfield.jpg`,
-      "ملعب كرة قدم",
-    ),
+    image: image(),
+    // The last ten seconds: the bomb grows, shakes and sends out a wave.
+    hurry: withState({ bench: { clocks: { a: 6, b: 38, running: "team-a" } } }),
+    pass: passing,
+    boom: booming,
+    "count-before": counting("before"),
+    count: counting(1),
     // The longest prompt the card is likely to carry, with no picture.
     "text-long": presenting(
       "مين اللاعب اللي سجّل هدف الفوز في نهائي كأس العالم 2010 بين إسبانيا وهولندا في الوقت الإضافي؟",
@@ -84,6 +164,54 @@ export const bomb: MechanicBenchFixture = {
         awaitingPresentation: true,
         phase: "holder-setup",
         holderSetupJson: holders(),
+      },
+    },
+  },
+  phone: {
+    // Sarah holds the bomb for «أسود الشمال».
+    holder: {
+      participantId: "p-a2",
+      runtime: withState({ availableActions: HOLDER_ACTIONS }),
+    },
+    "holder-hurry": {
+      participantId: "p-a2",
+      runtime: withState({
+        availableActions: HOLDER_ACTIONS,
+        bench: { clocks: { a: 6, b: 38, running: "team-a" } },
+      }),
+    },
+    // The other team: their clock stands still until the bomb comes.
+    wait: { participantId: "p-b1", runtime: image() },
+    // Sarah's teammate, watching her answer.
+    teammate: { participantId: "p-a1", runtime: image() },
+    count: { participantId: "p-a2", runtime: counting(1) },
+    "count-before": { participantId: "p-b1", runtime: counting("before") },
+    boom: { participantId: "p-b1", runtime: booming },
+    // Both holders chosen: the picker's phone has the Start (contract v5).
+    "holder-start": {
+      participantId: "p-a1",
+      runtime: {
+        status: "round-active",
+        availableActions: ["mode:start-bomb-challenge"],
+        navigator: { teamId: "team-a", participantId: "p-a1", isCaptain: true },
+        modeState: {
+          awaitingPresentation: true,
+          phase: "holder-setup",
+          holderSetupJson: holders(),
+        },
+      },
+    },
+    // Everyone else: who starts it, by name.
+    "holder-wait": {
+      participantId: "p-b1",
+      runtime: {
+        status: "round-active",
+        navigator: { teamId: "team-a", participantId: "p-a1", isCaptain: true },
+        modeState: {
+          awaitingPresentation: true,
+          phase: "holder-setup",
+          holderSetupJson: holders(),
+        },
       },
     },
   },

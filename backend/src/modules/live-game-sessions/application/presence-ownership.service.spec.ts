@@ -124,6 +124,7 @@ function setup(
   const reconciler = {
     forSession: jest.fn<Promise<ReconcileOutcome>, [string]>(async () => OK),
     cancelUnreadyBombCountdown: jest.fn(),
+    announcePresenceChanged: jest.fn(),
   };
   const targets = new FakeTargets(['live-1']);
   const sessions = {
@@ -210,6 +211,10 @@ describe('PresenceOwnershipService', () => {
       expect(t.presence.has('s1', 'p1', 'live:b')).toBe(true);
       expect(t.presence.has('s2', 'p2', 'legacybare')).toBe(true);
       expect(t.reconciler.forSession).toHaveBeenCalledWith('s1');
+      // Every screen re-reads: a swept phone is a disconnect nobody announced.
+      expect(t.reconciler.announcePresenceChanged).toHaveBeenCalledWith('s1', {
+        presence: 'removed',
+      });
     });
 
     it('treats a missing lease as dead, and a recovering lease resets suspicion', async () => {

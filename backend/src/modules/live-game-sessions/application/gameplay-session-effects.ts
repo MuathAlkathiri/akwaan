@@ -28,7 +28,12 @@ export function applyGameplaySessionEffects(
         now,
       );
     } else if (effect.type === 'start-team-turn') {
-      session.startTurn(effect.teamId, effect.reason, now);
+      session.startTurn(
+        effect.teamId,
+        effect.reason,
+        now,
+        effect.clockStartsAt,
+      );
     } else if (effect.type === 'pause-active-turn') {
       session.pauseTurn(now);
     } else if (effect.type === 'resume-active-turn') {

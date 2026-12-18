@@ -40,6 +40,14 @@ import {
  */
 export const RESOLVE_LIMIT_PER_MINUTE = 480;
 
+/**
+ * Joins into one room, per public IP. A full room is 12 phones on one Wi-Fi,
+ * often in the same minute, and a refused join (a character or a side taken a
+ * moment earlier) is tried again. At 10 the eleventh player of a living room
+ * was turned away. The key carries the code, as above.
+ */
+export const JOIN_LIMIT_PER_MINUTE = 30;
+
 @ApiTags('live-game-session-join')
 @UseFilters(LiveSessionHttpExceptionFilter)
 @Controller('live-game-session-join')
@@ -65,7 +73,10 @@ export class LiveGameSessionJoinController {
     @Body() body: JoinLiveSessionDto,
     @Req() request: Request,
   ) {
-    this.limiter.consume(`join:${request.ip}:${joinCode}`, 10);
+    this.limiter.consume(
+      `join:${request.ip}:${joinCode}`,
+      JOIN_LIMIT_PER_MINUTE,
+    );
     return this.joinSession.execute({ joinCode, ...body });
   }
 }

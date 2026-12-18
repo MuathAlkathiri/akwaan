@@ -2,6 +2,7 @@ import {
   GameplayModeState,
   GameplayPluginContext,
 } from './gameplay-mode.plugin';
+import { challengeCountVisibleFrom } from './challenge-count';
 import {
   TOP5_DECISION_ACTION,
   TOP5_KEEP_OR_GIVE_PLUGIN,
@@ -491,6 +492,118 @@ describe('Top 5 keep-or-give plugin', () => {
         decidedByParticipantId: null,
         resolutionReason: 'host-skipped',
       });
+    });
+  });
+
+  describe('card clock', () => {
+    const SECONDS_LATER = (seconds: number) =>
+      new Date(NOW.getTime() + seconds * 1000);
+
+    it('opens the first card after the 3-2-1 count and starts its clock there', () => {
+      const activated = TOP5_KEEP_OR_GIVE_PLUGIN.activatePresentation!(
+        initialState(),
+        NOW,
+        context(initialState()),
+      ) as GameplayModeState;
+      // Activation + the quiet lead (1.2 s) + the count (2.65 s).
+      const opensAt = challengeCountVisibleFrom(NOW);
+      expect(activated.visibleFrom).toBe(opensAt.toISOString());
+      expect(activated.visibleFrom).toBe('2026-08-07T10:00:03.850Z');
+      expect(activated.deadlineAt).toBe(
+        new Date(opensAt.getTime() + 30_000).toISOString(),
+      );
+      expect(
+        TOP5_KEEP_OR_GIVE_PLUGIN.projectRuntimeState(activated).visibleFrom,
+      ).toBe(opensAt.toISOString());
+      expect(TOP5_KEEP_OR_GIVE_PLUGIN.deadline).toMatchObject({
+        source: 'runtime-state',
+        commandType: 'expire-top5-card',
+        activePhases: ['deciding'],
+      });
+    });
+
+    it('refuses a decision sent during the count, and takes it once the card is up', () => {
+      const runtimeState = TOP5_KEEP_OR_GIVE_PLUGIN.activatePresentation!(
+        initialState(),
+        NOW,
+        context(initialState()),
+      ) as GameplayModeState;
+      const roundState = TOP5_KEEP_OR_GIVE_PLUGIN.createInitialRoundState(
+        context(runtimeState),
+      );
+      const decider = String(roundState.activeParticipantId);
+      const send = (at: Date) =>
+        TOP5_KEEP_OR_GIVE_PLUGIN.handleCommand(
+          { ...context(runtimeState, decider), now: at },
+          {
+            type: 'decide-card',
+            payload: { action: 'give' },
+            runtimeState,
+            roundState,
+          },
+        );
+      expect(() => send(SECONDS_LATER(2))).toThrow(
+        expect.objectContaining({ code: 'CHALLENGE_ITEM_NOT_STARTED' }),
+      );
+      expect(send(SECONDS_LATER(4)).roundState.turnIndex).toBe(1);
+    });
+
+    it('keeps a card nobody decided with the team it was handed to', () => {
+      const runtimeState = {
+        ...initialState(),
+        deadlineAt: NOW.toISOString(),
+      };
+      const roundState = TOP5_KEEP_OR_GIVE_PLUGIN.createInitialRoundState(
+        context(runtimeState),
+      );
+      expect(
+        TOP5_KEEP_OR_GIVE_PLUGIN.command('expire-top5-card')?.authorization,
+      ).toBe('internal');
+      const handled = TOP5_KEEP_OR_GIVE_PLUGIN.handleCommand(
+        context(runtimeState),
+        { type: 'expire-top5-card', payload: {}, runtimeState, roundState },
+      );
+      const ownership = JSON.parse(
+        String(handled.runtimeState.ownershipJson),
+      ) as Top5Ownership[];
+      expect(ownership[0]).toMatchObject({
+        ownerTeamId: 'team-a',
+        action: 'keep',
+        decidedByParticipantId: null,
+        resolutionReason: 'timed-out',
+      });
+      // The next card gets its own full window.
+      expect(handled.runtimeState.deadlineAt).toBe(
+        SECONDS_LATER(30).toISOString(),
+      );
+    });
+
+    it('refuses to expire a card whose window is still open', () => {
+      const runtimeState = {
+        ...initialState(),
+        deadlineAt: SECONDS_LATER(5).toISOString(),
+      };
+      const roundState = TOP5_KEEP_OR_GIVE_PLUGIN.createInitialRoundState(
+        context(runtimeState),
+      );
+      expect(() =>
+        TOP5_KEEP_OR_GIVE_PLUGIN.handleCommand(context(runtimeState), {
+          type: 'expire-top5-card',
+          payload: {},
+          runtimeState,
+          roundState,
+        }),
+      ).toThrow('has not elapsed');
+    });
+
+    it('publishes the live deadline and clears it once every card is decided', () => {
+      const live = TOP5_KEEP_OR_GIVE_PLUGIN.projectRuntimeState({
+        ...initialState(),
+        deadlineAt: SECONDS_LATER(30).toISOString(),
+      });
+      expect(live.deadlineAt).toBe(SECONDS_LATER(30).toISOString());
+      const { runtimeState } = playDeck(Array(10).fill('keep'));
+      expect(runtimeState.deadlineAt).toBeNull();
     });
   });
 

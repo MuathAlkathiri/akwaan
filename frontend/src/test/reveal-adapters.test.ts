@@ -7,6 +7,8 @@ import {
 } from "@/features/live-game-session/match/reveal/read-reveal-moment";
 import { revealKey } from "@/features/live-game-session/match/reveal/reveal-moment";
 import { hueColour } from "@/features/live-game-session/closest-colour";
+import { bombRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/bomb";
+import { closestRevealAdapter } from "@/features/live-game-session/match/reveal/adapters/closest";
 
 /**
  * One resolved question per mechanic, read into the reveal card's shape.
@@ -20,8 +22,19 @@ const A = "team-alpha";
 const B = "team-beta";
 const AT = "2026-01-01T00:00:10.000Z";
 
+/**
+ * القنبلة and مين أقرب draw their own reveal since the redesign (batch 2), so
+ * the shared card no longer reads them; their adapters still hold the reading
+ * the result recaps share, and are checked here directly.
+ */
+const STANDALONE: Record<string, typeof bombRevealAdapter> = {
+  bomb: bombRevealAdapter,
+  closest: closestRevealAdapter,
+};
 const read = (modeKey: string, state: Record<string, unknown>) =>
-  readRevealMoment(modeKey, state, {});
+  STANDALONE[modeKey]
+    ? STANDALONE[modeKey]!(state, {})
+    : readRevealMoment(modeKey, state, {});
 
 describe("combo", () => {
   const reveal = (over: Record<string, unknown> = {}) => ({
@@ -424,67 +437,6 @@ describe("first-note", () => {
   });
 });
 
-describe("laqatha", () => {
-  const reveal = (over: Record<string, unknown> = {}) => ({
-    phase: "resolved",
-    currentQuestionIndex: 0,
-    revealJson: JSON.stringify({
-      title: "محمد عبده",
-      answers: { [A]: null, [B]: "محمد عبده" },
-      resolvedAt: AT,
-      winnerTeamId: B,
-      solvedAtClue: 2,
-      points: { [A]: 0, [B]: 4 },
-      failedTeamIds: [],
-      clues: [],
-      ...over,
-    }),
-  });
-
-  it("laqatha: the winner, its points and the clue it solved at", () => {
-    expect(read("laqatha", reveal())).toEqual({
-      key: `laqatha:0:${AT}`,
-      resolvedAt: AT,
-      verdict: "correct",
-      correctAnswer: "محمد عبده",
-      teamId: B,
-      points: 4,
-      detail: "من الدليل 2",
-    });
-  });
-
-  it("laqatha: a claim that missed is wrong", () => {
-    const moment = read(
-      "laqatha",
-      reveal({
-        answers: { [A]: "طلال مداح", [B]: null },
-        winnerTeamId: null,
-        solvedAtClue: null,
-        points: { [A]: 0, [B]: 0 },
-        failedTeamIds: [A],
-      }),
-    );
-    expect(moment?.verdict).toBe("wrong");
-    expect(moment?.teamId).toBe(A);
-    expect(moment?.detail).toBeUndefined();
-  });
-
-  it("laqatha: no winner and no claim is nobody", () => {
-    const moment = read(
-      "laqatha",
-      reveal({
-        answers: { [A]: null, [B]: null },
-        winnerTeamId: null,
-        solvedAtClue: null,
-        points: { [A]: 0, [B]: 0 },
-      }),
-    );
-    expect(moment?.verdict).toBe("nobody");
-    expect(moment?.detail).toBeUndefined();
-    expect(moment?.correctAnswer).toBe("محمد عبده");
-  });
-});
-
 describe("ekshifni", () => {
   const reveal = (over: Record<string, unknown> = {}) => ({
     phase: "resolved",
@@ -876,18 +828,27 @@ describe("registry", () => {
       "combo",
       "marhala",
       "one-clue",
-      "closest",
       "first-note",
-      "laqatha",
       "ekshifni",
       "odd-piece",
       "la-tahriqha",
       "moving-xo",
-      "bomb",
     ]) {
       expect(REVEAL_ADAPTERS[key], key).toBeTypeOf("function");
     }
     expect([...REVEAL_PENDING]).toEqual([]);
+  });
+
+  it("القنبلة and مين أقرب draw their own reveal instead of the shared card", () => {
+    for (const key of ["bomb", "closest"]) {
+      expect(REVEAL_ADAPTERS[key], key).toBeUndefined();
+      expect(REVEAL_EXCEPTIONS[key], key).toBeTruthy();
+    }
+  });
+
+  it("القطها draws its own reveal instead of the shared card", () => {
+    expect(REVEAL_ADAPTERS.laqatha).toBeUndefined();
+    expect(REVEAL_EXCEPTIONS.laqatha).toBeTruthy();
   });
 
   it("اقرأ خصمك draws its own staged reveal instead of the shared card", () => {

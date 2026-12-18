@@ -69,6 +69,9 @@ export class FirstNoteChallengeLauncher
       worldId: context.worldId,
       slotKey: context.slotKey,
       contentItemIds: context.contentItemIds,
+      ...((context.pickingTeamId ?? context.startingTeamId)
+        ? { pickingTeamId: context.pickingTeamId ?? context.startingTeamId }
+        : {}),
     });
     const runtime = await this.runtimes.findBySessionId(context.sessionId);
     if (!runtime)

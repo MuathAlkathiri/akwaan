@@ -189,6 +189,7 @@ export class MongooseMatchRepository implements MatchRepository {
       occurrences: state.occurrences,
       configuredBoardPositions: state.configuredBoardPositions,
       selectingTeamId: state.selectingTeamId,
+      pickerRotation: state.pickerRotation,
       pendingChallenge: state.pendingChallenge,
       currentChallenge: state.currentChallenge,
       // Stored plainly; the brand is re-applied on restore by the scoring module.
@@ -260,6 +261,9 @@ export class MongooseMatchRepository implements MatchRepository {
       configuredBoardPositions: (document.configuredBoardPositions ??
         []) as unknown[],
       selectingTeamId: document.selectingTeamId,
+      ...(document.pickerRotation
+        ? { pickerRotation: { ...document.pickerRotation } }
+        : {}),
       pendingChallenge: document.pendingChallenge
         ? {
             ...(document.pendingChallenge as Record<string, unknown>),

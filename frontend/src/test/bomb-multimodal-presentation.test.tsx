@@ -5,6 +5,7 @@ import type {
   LiveSessionSnapshot,
 } from "@/features/live-game-session/model";
 import { BombGameplayPanel } from "@/features/live-game-session/components/bomb-gameplay-panel";
+import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 
 const mocks = vi.hoisted(() => ({ gameplayCommand: vi.fn() }));
 
@@ -33,6 +34,19 @@ const baseSnapshot: LiveSessionSnapshot = {
         remainingMs: 50_000,
         startedAt: "2026-08-23T00:00:00.000Z",
         running: true,
+        expired: false,
+      },
+    },
+    // The room's Bomb is drawn between two teams.
+    {
+      id: "team-2",
+      name: "الأحمر",
+      active: true,
+      clock: {
+        allocatedMs: 60_000,
+        consumedMs: 0,
+        remainingMs: 60_000,
+        running: false,
         expired: false,
       },
     },
@@ -124,6 +138,17 @@ function buildRuntime(overrides: Partial<GameplayRuntimeSnapshot> = {}): Gamepla
   };
 }
 
+/**
+ * The holder's phone (redesign batch 2): the answer box and the skip live on
+ * the phone of the team holding the bomb; the room's screen has neither.
+ */
+const renderPhone = (runtime: GameplayRuntimeSnapshot) =>
+  render(
+    <MobileGameplayShell participantId="player-1" turnAlert={false}>
+      <BombGameplayPanel runtime={runtime} />
+    </MobileGameplayShell>,
+  );
+
 describe("Bomb Multimodal Presentation", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -140,12 +165,15 @@ describe("Bomb Multimodal Presentation", () => {
       },
     });
 
-    render(<BombGameplayPanel runtime={runtime} />);
-
+    const room = render(<BombGameplayPanel runtime={runtime} />);
     expect(screen.getByText("بيلينغهام... وش اسمه الأول؟")).toBeDefined();
     expect(screen.queryByText(/The image for this Bomb item is unavailable/i)).toBeNull();
-    expect(screen.getByPlaceholderText(/اكتب إجابتك/i)).toBeDefined();
-    expect(screen.getByRole("button", { name: /تخطّي/ })).toBeDefined();
+    expect(screen.queryByRole("textbox")).toBeNull();
+    room.unmount();
+
+    renderPhone(runtime);
+    expect(screen.getByPlaceholderText("اكتب الجواب")).toBeDefined();
+    expect(screen.getByTestId("bomb-phone-skip")).toBeDefined();
   });
 
   it("renders an image item with image preview and altText", () => {
@@ -208,9 +236,9 @@ describe("Bomb Multimodal Presentation", () => {
       },
     });
 
-    render(<BombGameplayPanel runtime={runtime} />);
+    renderPhone(runtime);
 
-    const input = screen.getByPlaceholderText(/اكتب إجابتك/i);
+    const input = screen.getByPlaceholderText("اكتب الجواب");
     fireEvent.change(input, { target: { value: "إجابة صحيحة" } });
     fireEvent.submit(input.closest("form")!);
 
@@ -236,9 +264,9 @@ describe("Bomb Multimodal Presentation", () => {
       },
     });
 
-    render(<BombGameplayPanel runtime={runtime} />);
+    renderPhone(runtime);
 
-    const skipButton = screen.getByRole("button", { name: /تخطّي/ });
+    const skipButton = screen.getByTestId("bomb-phone-skip");
     fireEvent.click(skipButton);
 
     expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {

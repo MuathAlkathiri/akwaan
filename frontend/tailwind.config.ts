@@ -105,6 +105,10 @@ const config = {
           wash: "#EFECF8",
           mist: "#E3DFF0",
           dash: "#B9B2D9",
+          // A choice already used up (played or unavailable): a dashed
+          // lavender outline and muted ink, transparent inside.
+          spent: "#A99FE0",
+          "spent-ink": "#5B5870",
           plum: "#4B4380",
           slate: "#4A5468",
           bronze: "#7A5C14",

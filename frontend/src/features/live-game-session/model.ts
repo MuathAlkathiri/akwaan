@@ -267,6 +267,16 @@ export interface GameplayRuntimeSnapshot {
     participantId: string;
     isCaptain: boolean;
   } | null;
+  /**
+   * Who moves the room on while an advance is pending (RYO between items,
+   * «مين أقرب» revealed): that team's captain, or the next connected player
+   * in turn. `null` when nobody on that team is connected; absent otherwise.
+   */
+  navigator?: {
+    teamId: string;
+    participantId: string;
+    isCaptain: boolean;
+  } | null;
 }
 
 export type LiveSessionJoinPolicy = "explicit" | "balanced" | "host-assigned";
@@ -294,9 +304,17 @@ export interface LiveSessionJoinMetadata {
     colorId?: string;
     /** How many players are on it already, so the phone can nudge the smaller side. */
     playerCount?: number;
+    /** The characters already on this side. */
+    avatarKeys?: string[];
   }>;
   /** Characters already worn in this room; choosing one of these is refused. */
   takenAvatarKeys?: string[];
+  /** Most players a side takes (6). */
+  teamCapacity?: number;
+  /** Most players the room takes (12). */
+  maximumParticipantCount?: number;
+  /** Players in the room now. */
+  playerCount?: number;
   expiresAt: string;
 }
 

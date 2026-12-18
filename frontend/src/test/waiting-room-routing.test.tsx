@@ -107,7 +107,7 @@ describe("what the screens show before the session starts", () => {
 
   it("leaves the phone on its own waiting screen", () => {
     mount("waiting", "participant");
-    expect(screen.getByTestId("participant-waiting")).toBeInTheDocument();
+    expect(screen.getByTestId("join-wait")).toHaveTextContent("حيّاك يا ريم!");
     expect(screen.queryByTestId("waiting-room")).not.toBeInTheDocument();
   });
 

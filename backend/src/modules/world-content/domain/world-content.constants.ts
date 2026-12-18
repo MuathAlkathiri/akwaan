@@ -133,7 +133,8 @@ export const TOP5_RANKS: readonly number[] = [1, 2, 3, 4, 5];
 /** The remaining five score nothing. */
 export const TOP5_TRAP_COUNT = TOP5_ENTRY_COUNT - TOP5_RANKED_COUNT;
 /** Seconds one team has to decide keep-or-give on the card in front of it. */
-export const TOP5_TURN_SECONDS = 15;
+/** Each card waits this long; on expiry it stays with the team deciding it. */
+export const TOP5_TURN_SECONDS = Number(process.env.TOP5_TURN_SECONDS ?? 30);
 
 /**
  * "ركّبها" — asymmetric visual assembly. Each puzzle has one private reference
@@ -257,8 +258,10 @@ export const LAQATHA_ITEM_COUNT = 3;
 export const LAQATHA_VALUES = [5, 4, 3, 2, 1] as const;
 /** A new clue becomes available every ten seconds. */
 export const LAQATHA_REVEAL_SECONDS = 10;
-/** A team that claims gets ten seconds to submit the movie title. */
-export const LAQATHA_CLAIM_SECONDS = 10;
+/** The player who claims gets twenty-five seconds to submit the movie title. */
+export const LAQATHA_CLAIM_SECONDS = 25;
+/** A resolved movie's reveal holds this long before play moves on by itself. */
+export const LAQATHA_REVEAL_HOLD_SECONDS = 20;
 
 /**
  * Celebrities Signature: اكشفني.
@@ -390,6 +393,16 @@ export const FIRST_NOTE_MIN_BID_SECONDS = 1;
  */
 export const FIRST_NOTE_OPENING_MIN_BID_SECONDS = 8;
 export const FIRST_NOTE_MAX_BID_SECONDS = 15;
+/**
+ * How long a resolved song's reveal holds before play moves on by itself.
+ *
+ * A reveal hold, not an answer timer: the answer and the steal stay untimed
+ * (owner decision 2026-12-15). The navigator's phone or the host can move on
+ * sooner.
+ */
+export const FIRST_NOTE_REVEAL_HOLD_SECONDS = Number(
+  process.env.FIRST_NOTE_REVEAL_HOLD_SECONDS ?? 20,
+);
 
 export type ContentPattern =
   | 'generic'

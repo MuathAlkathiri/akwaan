@@ -65,6 +65,8 @@ export class StartFirstNoteGameplay {
     worldId: string;
     slotKey: WorldChallengeSlotKey;
     contentItemIds: string[];
+    /** The team that picked the challenge: it moves the room past each reveal. */
+    pickingTeamId?: string;
   }) {
     if (
       input.contentItemIds.length !== FIRST_NOTE_ITEM_COUNT ||
@@ -155,6 +157,9 @@ export class StartFirstNoteGameplay {
         finalBidSeconds: null,
         bidHistoryJson: '[]',
         resultsJson: '[]',
+        ...(input.pickingTeamId && teams.includes(input.pickingTeamId)
+          ? { pickingTeamId: input.pickingTeamId }
+          : {}),
         // No answer window: the answer and the steal are open-ended (owner
         // decision 2026-12-15), so the runtime carries no clock at all.
         // One phone per team moment, from the opening bid onward. Without this

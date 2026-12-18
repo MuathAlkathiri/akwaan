@@ -56,6 +56,14 @@ import { eligibleParticipantsOf, teamCaptainsOf } from './start-top5.use-case';
 export function initialBombHolderSetup(
   state: Parameters<typeof eligibleParticipantsOf>[0],
   teams: readonly string[],
+  /**
+   * How many Bomb challenges this Match has played before this one. A team
+   * with no captain gets its holder by rotation *per challenge*: the first
+   * Bomb goes to its first connected player, the next Bomb to the next one,
+   * and so on, wrapping round (owner playtest 2026-12-18: «اختيار تلقائي
+   * بالتناوب» gave the same player every time).
+   */
+  holderTurn = 0,
 ): BombHolderSetup {
   const participants = eligibleParticipantsOf(state);
   const captains = teamCaptainsOf(state);
@@ -73,12 +81,18 @@ export function initialBombHolderSetup(
           autoAssigned: false,
         };
       }
-      const picked = assignNextTeamActionOrHold(rotations, {
-        teamId,
-        action: 'bomb.initial-holder',
-        participants,
-        now: new Date(),
-      }).assignment.participantId;
+      const connected = participants.filter(
+        (participant) => participant.teamId === teamId && participant.connected,
+      );
+      const picked =
+        holderTurn > 0 && connected.length
+          ? connected[holderTurn % connected.length].participantId
+          : assignNextTeamActionOrHold(rotations, {
+              teamId,
+              action: 'bomb.initial-holder',
+              participants,
+              now: new Date(),
+            }).assignment.participantId;
       return {
         teamId,
         captainParticipantId: null,
@@ -136,6 +150,11 @@ export class StartBombGameplayFromContent {
     worldId: string;
     slotKey: WorldChallengeSlotKey;
     contentItemIds: string[];
+    /** The team that picked this challenge, and the phone that did. */
+    pickingTeamId?: string;
+    pickerParticipantId?: string;
+    /** Bomb challenges this Match has already played; rotates the holder. */
+    holderTurn?: number;
   }) {
     const session = await this.sessions.findById(input.sessionId);
     if (!session || session.controllerActorId !== input.actorId) {
@@ -208,7 +227,11 @@ export class StartBombGameplayFromContent {
       );
     }
 
-    const holderSetup = initialBombHolderSetup(sessionState, teams);
+    const holderSetup = initialBombHolderSetup(
+      sessionState,
+      teams,
+      input.holderTurn ?? 0,
+    );
 
     const actor = { kind: 'user' as const, actorId: input.actorId };
     const clockCommandId = randomUUID();
@@ -240,6 +263,12 @@ export class StartBombGameplayFromContent {
         ]),
         // Held until every team has a holder; see bomb-holder-setup.ts.
         holderSetupJson: JSON.stringify(holderSetup),
+        ...(input.pickingTeamId && teams.includes(input.pickingTeamId)
+          ? { pickingTeamId: input.pickingTeamId }
+          : {}),
+        ...(input.pickingTeamId && input.pickerParticipantId
+          ? { pickerParticipantId: input.pickerParticipantId }
+          : {}),
       },
     });
 

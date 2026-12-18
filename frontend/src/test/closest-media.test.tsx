@@ -16,7 +16,11 @@ vi.mock("@/features/live-game-session/hooks/live-session-context", () => ({
     connection: "connected",
     gameplayCommand: mocks.gameplayCommand,
     snapshot: {
-      teams: [{ id: "team-1", name: "صقور الرياض" }],
+      // The room's مين أقرب is drawn between two teams.
+      teams: [
+        { id: "team-1", name: "صقور الرياض", active: true },
+        { id: "team-2", name: "نسور جدة", active: true },
+      ],
       participants: [{ id: "player-1", displayName: "معاذ" }],
     },
   }),
@@ -27,6 +31,7 @@ vi.mock("@/features/live-game-session/hooks/use-interaction-deadline", () => ({
 }));
 
 import { ClosestGameplayPanel } from "@/features/live-game-session/components/closest-gameplay-panel";
+import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 
 const runtimeWithItem = (item: Record<string, unknown>) =>
   ({
@@ -37,8 +42,8 @@ const runtimeWithItem = (item: Record<string, unknown>) =>
     mode: { key: "closest", version: 1, stateSchemaVersion: 1 },
     modeState: {
       currentItemJson: JSON.stringify({ id: "item-1", prompt: "السؤال", ...item }),
-      teamIdsJson: JSON.stringify(["team-1"]),
-      submissionStatusJson: JSON.stringify({ "team-1": false }),
+      teamIdsJson: JSON.stringify(["team-1", "team-2"]),
+      submissionStatusJson: JSON.stringify({ "team-1": false, "team-2": false }),
       assignedParticipantIdsJson: JSON.stringify({ "team-1": "player-1" }),
       currentItemIndex: 0,
       phase: "answering",
@@ -66,7 +71,7 @@ describe("مين أقرب — question media", () => {
     render(<ClosestGameplayPanel runtime={runtimeWithItem({ media: null })} />);
     expect(document.querySelector("img")).toBeNull();
     expect(document.querySelector("audio")).toBeNull();
-    expect(screen.getByPlaceholderText("اكتب تقدير فريقك")).toBeTruthy();
+    expect(screen.getByText("السؤال")).toBeTruthy();
   });
 
   it("renders the image for an image question at the expected src", () => {
@@ -98,16 +103,21 @@ describe("مين أقرب — question media", () => {
     expect(document.querySelector("img")).toBeNull();
   });
 
-  it("leaves the numeric answer UI unaffected by media presence", () => {
+  it("leaves the holder's pointer unaffected by media presence", () => {
+    // Redesign batch 2: the answer is the pointer on the holder's phone
+    // («المؤشر» with −/+ and «ثبّت»), never a free-text box.
     render(
-      <ClosestGameplayPanel
-        runtime={runtimeWithItem({
-          media: { type: "image", url: "https://cdn/closest.webp" },
-        })}
-      />,
+      <MobileGameplayShell participantId="player-1" turnAlert={false}>
+        <ClosestGameplayPanel
+          runtime={runtimeWithItem({
+            media: { type: "image", url: "https://cdn/closest.webp" },
+            slider: { mode: "numeric-range", min: 0, max: 100, step: 1 },
+          })}
+        />
+      </MobileGameplayShell>,
     );
-    const input = screen.getByPlaceholderText("اكتب تقدير فريقك");
-    expect(input).toBeTruthy();
-    expect(screen.getByRole("button", { name: "إرسال" })).toBeTruthy();
+    expect(screen.getByTestId("closest-estimate-slider")).toBeTruthy();
+    expect(screen.getByTestId("closest-submit")).toBeTruthy();
+    expect(screen.queryByRole("textbox")).toBeNull();
   });
 });

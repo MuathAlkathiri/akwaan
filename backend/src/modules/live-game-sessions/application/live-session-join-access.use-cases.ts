@@ -290,6 +290,13 @@ export class ResolveJoinCode {
                 playerCount: players.filter(
                   (participant) => participant.teamId === team.id,
                 ).length,
+                // The characters already on this side, drawn on the phone's team
+                // card (JoinTeam). Characters only, no names: the same keys
+                // `takenAvatarKeys` already publishes, grouped by side.
+                avatarKeys: players
+                  .filter((participant) => participant.teamId === team.id)
+                  .map((participant) => participant.avatarKey)
+                  .filter((key): key is PlayerAvatarKey => key !== undefined),
               }))
           : [],
       // Which characters are gone. A player picking a taken one is refused, so
@@ -297,6 +304,11 @@ export class ResolveJoinCode {
       takenAvatarKeys: players
         .map((participant) => participant.avatarKey)
         .filter((key): key is PlayerAvatarKey => key !== undefined),
+      // The room's limits, so a phone can say a side or the room is full
+      // before the player taps (the join itself is still checked).
+      teamCapacity: policy.teamCapacity,
+      maximumParticipantCount: policy.maximumParticipantCount,
+      playerCount: players.length,
       expiresAt: policy.expiresAt.toISOString(),
       displayName: { required: true, maximumLength: 40 },
     };

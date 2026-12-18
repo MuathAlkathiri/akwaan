@@ -135,6 +135,32 @@ export class PresenceEffectsReconciler {
   }
 
   /** Readiness held by a connection no longer present in presence. */
+  /**
+   * Tells every screen that someone's presence changed, so each re-reads its
+   * own snapshot. Presence bumps no revision, and readiness — the preflight's
+   * Start button, who picks, who holds a team action — is computed from it at
+   * read time: without this a disconnect left every Start button enabled until
+   * pressed. A connect is announced by the gateway itself.
+   */
+  announcePresenceChanged(
+    sessionId: string,
+    payload: { participantId?: string; presence: 'disconnected' | 'removed' },
+  ): void {
+    try {
+      this.publisher.publishEvent(
+        sessionId,
+        'live-session:participant-presence-changed',
+        { ...payload },
+      );
+    } catch (error) {
+      this.logger.warn({
+        event: 'presence_change_announce_failed',
+        sessionId,
+        message: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
   async withdrawAbsentReadiness(sessionId: string): Promise<number> {
     const runtime = await this.runtimes.findBySessionId(sessionId);
     if (!runtime) return 0;

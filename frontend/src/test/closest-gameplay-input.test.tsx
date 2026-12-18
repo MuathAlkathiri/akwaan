@@ -20,6 +20,14 @@ vi.mock("@/features/live-game-session/hooks/use-interaction-deadline", () => ({
 }));
 
 import { ClosestGameplayPanel } from "@/features/live-game-session/components/closest-gameplay-panel";
+import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
+
+/** The holder's phone: the pointer lives there (redesign batch 2). */
+const onPhone = (rt: GameplayRuntimeSnapshot) => (
+  <MobileGameplayShell participantId="player-1" turnAlert={false}>
+    <ClosestGameplayPanel runtime={rt} />
+  </MobileGameplayShell>
+);
 
 const runtime = {
   runtimeId: "runtime-1",
@@ -28,7 +36,11 @@ const runtime = {
   revision: 1,
   mode: { key: "closest", version: 1, stateSchemaVersion: 1 },
   modeState: {
-    currentItemJson: JSON.stringify({ id: "item-1", prompt: "السؤال" }),
+    currentItemJson: JSON.stringify({
+      id: "item-1",
+      prompt: "السؤال",
+      slider: { mode: "numeric-range", min: 1990, max: 2020, step: 1 },
+    }),
     teamIdsJson: JSON.stringify(["team-1"]),
     submissionStatusJson: JSON.stringify({ "team-1": false }),
     assignedParticipantIdsJson: JSON.stringify({ "team-1": "player-1" }),
@@ -54,44 +66,45 @@ const runtime = {
 describe("Closest estimate input", () => {
   beforeEach(() => mocks.gameplayCommand.mockReset());
 
-  it("clears the field immediately after submitting an estimate", () => {
-    render(<ClosestGameplayPanel runtime={runtime} />);
+  it("sends the pointer's value with the mechanic's exact command", () => {
+    render(onPhone(runtime));
 
-    const input = screen.getByPlaceholderText("اكتب تقدير فريقك");
-    fireEvent.change(input, { target: { value: "2007" } });
-    fireEvent.click(screen.getByRole("button", { name: "إرسال" }));
+    fireEvent.change(screen.getByTestId("closest-estimate-slider"), {
+      target: { value: "2007" },
+    });
+    fireEvent.click(screen.getByTestId("closest-submit"));
 
     expect(mocks.gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
       roundId: "round-1",
       commandType: "submit-estimate",
       payload: { value: 2007 },
     });
-    expect(input).toHaveValue("");
   });
 
-  it("does not carry an estimate into another item with the same question number", () => {
-    const view = render(<ClosestGameplayPanel runtime={runtime} />);
-    fireEvent.change(screen.getByPlaceholderText("اكتب تقدير فريقك"), {
-      target: { value: "8" },
+  it("does not carry a choice into another item with the same question number", () => {
+    const view = render(onPhone(runtime));
+    fireEvent.change(screen.getByTestId("closest-estimate-slider"), {
+      target: { value: "2008" },
     });
+    expect(screen.getByTestId("closest-value")).not.toHaveTextContent("؟");
 
     view.rerender(
-      <ClosestGameplayPanel
-        runtime={{
-          ...runtime,
-          runtimeId: "runtime-2",
-          activeRound: { ...runtime.activeRound, id: "round-2" },
-          modeState: {
-            ...runtime.modeState,
-            currentItemJson: JSON.stringify({
-              id: "item-2",
-              prompt: "سؤال جديد",
-            }),
-          },
-        }}
-      />,
+      onPhone({
+        ...runtime,
+        runtimeId: "runtime-2",
+        activeRound: { ...runtime.activeRound, id: "round-2" },
+        modeState: {
+          ...runtime.modeState,
+          currentItemJson: JSON.stringify({
+            id: "item-2",
+            prompt: "سؤال جديد",
+            slider: { mode: "numeric-range", min: 1990, max: 2020, step: 1 },
+          }),
+        },
+      }),
     );
 
-    expect(screen.getByPlaceholderText("اكتب تقدير فريقك")).toHaveValue("");
+    expect(screen.getByTestId("closest-value")).toHaveTextContent("؟");
+    expect(screen.getByTestId("closest-submit")).toBeDisabled();
   });
 });

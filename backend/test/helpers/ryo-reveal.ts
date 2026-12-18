@@ -52,3 +52,10 @@ export async function waitForRyoItemVisible(
   const wait = new Date(visibleFrom).getTime() - Date.now();
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait + 25));
 }
+
+/**
+ * The same one-time count, now shared by القنبلة and «مين أقرب» (batch 2):
+ * their first item opens at the runtime's `visibleFrom` and refuses answers
+ * and skips until then with `CHALLENGE_ITEM_NOT_STARTED`.
+ */
+export const waitForChallengeItemVisible = waitForRyoItemVisible;

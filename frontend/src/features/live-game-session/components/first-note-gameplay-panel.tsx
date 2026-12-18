@@ -1,88 +1,70 @@
 "use client";
-import { ResolutionSubmissions } from "../match/components/resolution-submissions";
-import { useEffect, useMemo, useState } from "react";
-import { teamIdentityOf } from "@/lib/team-identity";
-import { AnswerEntry } from "../match/components/answer-entry";
-import {
-  ChallengeContextStrip,
-  TeamDot,
-  useChallengeContext,
-} from "../match/components/challenge-context-strip";
-import { ChallengeFrame } from "../match/components/challenge-frame";
-import {
-  ScopeTab,
-  runtimeScopeName,
-  scopeHostClass,
-} from "../match/components/scope-tab";
-import { MobileActionArea } from "../match/components/mobile-action-area";
-import { cn } from "@/lib/utils";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { getMediaUrl } from "@/lib/api/media-url";
-import {
-  FIRST_NOTE_MAX_PLAYBACK_SECONDS,
-  FIRST_NOTE_OPENING_MIN_BID,
-} from "../match/first-note.presentation";
+import { runtimeScopeName } from "../match/components/scope-tab";
 import { useLiveSession } from "../hooks/live-session-context";
+import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import { useBoundedAudio } from "../hooks/use-bounded-audio";
-import { FirstNotePlayer } from "./first-note-player";
-import { WatchOnly } from "./watch-only";
 import { useTeamActionHold } from "../hooks/use-team-action-hold";
 import type { GameplayRuntimeSnapshot } from "../model";
 import type { MatchActor } from "../match/types";
 import {
+  FIRST_NOTE_COPY,
+  FIRST_NOTE_MAX_PLAYBACK_SECONDS,
   FIRST_NOTE_NAME,
-  FIRST_NOTE_OPEN_ANSWER_LABEL,
+  FIRST_NOTE_OPENING_MIN_BID,
+  firstNoteSecondsLabel,
+  firstNoteStealSecondsFor,
   readFirstNoteView,
 } from "../match/first-note.presentation";
-import { WatchTheTv } from "../match/components/watch-the-tv";
+import { DrawnPhone } from "../match/components/stage/drawn-phone";
+import {
+  challengeCountWindow,
+  countStartOnDevice,
+} from "../match/components/stage/challenge-count";
+import {
+  ChallengePhoneCount,
+  ChallengeTvCount,
+} from "../match/components/stage/challenge-count-screens";
+import type { FieldTeam } from "../match/components/stage/play-field";
+import { TeamDot } from "../match/components/stage/play-field";
+import { PlayerLine } from "../match/components/stage/player-badge";
+import { usePlaySound } from "../match/components/stage/play-sound";
+import { useStageRayColor } from "../match/components/stage/stage-context";
+import { FirstNotePlayer } from "./first-note-player";
+import {
+  FirstNoteBidCenter,
+  FirstNoteClueChip,
+  FirstNotePlayCenter,
+  FirstNoteRevealCenter,
+  FirstNoteStamp,
+  FirstNoteTvStage,
+  FirstNoteWho,
+  NavigatorCta,
+} from "./first-note-tv-screen";
+import {
+  FirstNotePhoneAnswer,
+  FirstNotePhoneBid,
+  FirstNotePhoneWait,
+} from "./first-note-phone-screen";
+import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
+import { readNavigator } from "./closest-view-model";
 
-const NAVY = "border-[3px] border-[hsl(var(--brand-navy))]";
-const GOLD_ACTION =
-  "inline-flex min-h-[62px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:shadow-none";
-const WHITE_ACTION =
-  "inline-flex min-h-[54px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-6 text-body font-bold text-[hsl(var(--brand-navy))]";
-const STEP_BUTTON =
-  "grid size-12 flex-none place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-h3 font-bold text-[hsl(var(--brand-navy))] active:bg-brand-lavender disabled:opacity-50";
-const CHIP =
-  "inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]";
+const PLAY_CLIP = "play-first-note-clip";
+const ADVANCE = "advance-first-note";
 
-/** A correct answer pays 16 minus the seconds asked for. */
-const rewardFor = (seconds: number) => 16 - seconds;
-
-/** «ثانية», «ثانيتين», «5 ثواني». */
-function secondsLabel(count: number) {
-  if (count === 1) return "ثانية";
-  if (count === 2) return "ثانيتين";
-  if (count >= 3 && count <= 10) return `${count} ثواني`;
-  return `${count} ثانية`;
-}
-
-/** «نقطة», «نقطتين», «3 نقاط» — never «2 نقاط». */
-function pointsLabel(count: number) {
-  if (count === 1) return "نقطة";
-  if (count === 2) return "نقطتين";
-  if (count >= 3 && count <= 10) return `${count} نقاط`;
-  return `${count} نقطة`;
-}
-
-/** Decoration for a clip that is playing: the room hears it, this only says so. */
-function Waveform() {
-  const bars = [
-    30, 55, 80, 45, 95, 60, 35, 75, 100, 50, 70, 40, 85, 55, 30, 65, 90, 45, 60,
-    35,
-  ];
-  return (
-    <div aria-hidden className="flex h-24 items-center justify-center gap-1.5">
-      {bars.map((height, index) => (
-        <span
-          key={index}
-          style={{ height: `${height}%` }}
-          className="w-2.5 rounded-full bg-[hsl(var(--brand-navy))]"
-        />
-      ))}
-    </div>
-  );
-}
-
+/**
+ * «من أول نغمة», on every surface.
+ *
+ * The room's screen only shows: the auction with both teams' bids, who
+ * answers, the steal, and the reveal. It plays the clip when the answering
+ * phone presses «شغّلوا المقطع» — never by itself — for exactly the seconds
+ * that team bought. Every decision is on a phone: the bid and the withdrawal,
+ * the clip and the answer by the team's captain (or the rotation's holder),
+ * and the way on after a reveal by the navigator. The answer and the steal
+ * have no clock (owner decision 2026-12-15); only the reveal holds, 20 s.
+ */
 export function FirstNoteGameplayPanel({
   runtime,
   actor,
@@ -90,84 +72,157 @@ export function FirstNoteGameplayPanel({
   runtime: GameplayRuntimeSnapshot;
   actor: MatchActor;
 }) {
-  const scopeName = runtimeScopeName(runtime);
-  const { snapshot, gameplayCommand, connection } = useLiveSession();
-  const context = useChallengeContext();
+  const { snapshot, gameplayCommand, connection, snapshotReceivedAtMs } =
+    useLiveSession();
+  const nowMs = useLiveSessionClock();
+  const rayColor = useStageRayColor();
   const view = useMemo(
     () => readFirstNoteView(runtime.modeState),
     [runtime.modeState],
   );
-  const [bid, setBid] = useState("");
-  const [answer, setAnswer] = useState("");
-  // Presentational only, exactly as in the other controllers: `gameplayCommand`
-  // is fire-and-forget, so this closes the double-tap window and is released by
-  // the authoritative phase moving on. It never claims the bid was accepted —
-  // an auction is a race, and only the next snapshot says who leads.
-  const [sending, setSending] = useState<string | undefined>();
-  const can = (a: string) => runtime.availableActions.includes(`mode:${a}`);
-  const send = (
-    commandType: string,
-    payload: Record<string, string | number> = {},
-  ) =>
-    gameplayCommand("gameplay-command", {
-      roundId: runtime.activeRound?.id,
-      commandType,
-      payload,
-    });
-  const team = (id?: string | null) =>
-    snapshot?.teams.find((t) => t.id === id)?.name ?? "الفريق";
   const phone = actor === "participant";
-  // A ContentItem stores its media as a relative key, so handing that straight
-  // to <audio> makes the browser resolve it against the page's own origin — the
-  // frontend — and the request 404s. Every other runtime mechanic that plays
-  // media resolves it through the canonical helper first; Bomb does exactly this
-  // for its audio and image items. Resolved once here so the element and the
-  // playback boundary key agree on one URL.
+  const live = connection === "connected";
+  const allTeams = useMemo(() => snapshot?.teams ?? [], [snapshot?.teams]);
+  const people = snapshot?.participants ?? [];
+  const teamName = (id?: string | null) =>
+    allTeams.find((team) => team.id === id)?.name ?? "الفريق";
+  const slotOf = (id?: string | null): TeamSlot =>
+    teamIdentityOf(id ?? undefined, allTeams).slot;
+  const person = (id?: string) =>
+    id ? people.find((candidate) => candidate.id === id) : undefined;
+  const can = (action: string) =>
+    runtime.availableActions.includes(`mode:${action}`);
+  const send = useCallback(
+    (commandType: string, payload: Record<string, string | number> = {}) =>
+      gameplayCommand("gameplay-command", {
+        roundId: runtime.activeRound?.id,
+        commandType,
+        payload,
+      }),
+    [gameplayCommand, runtime.activeRound?.id],
+  );
+
+  // ── The clip, on the room's screen ───────────────────────────────────────
+  // A ContentItem stores its media as a relative key; resolve it once so the
+  // element and the playback boundary agree on one URL.
   const masterUrl = getMediaUrl(view.audio?.assets[0]?.url);
-  // The authorised prefix comes from the server's frozen winning bid, never from
-  // this component's own bid input.
-  // During a steal the clip is the stealing team's own bid, not the winner's:
-  // each side hears the duration it asked for, which is what stops an
-  // ignorant undercut from denying an opponent the song.
+  // During a steal the clip is the stealing team's own bid: each side hears
+  // the duration it asked for.
   const clipSeconds =
     view.phase === "steal"
       ? (view.stealSeconds ?? view.finalBidSeconds)
       : view.finalBidSeconds;
-  // What may actually play. Without a bid in the state the element used to have
-  // no boundary at all and a full track ran to its end.
   const playableSeconds = Math.min(
     clipSeconds || FIRST_NOTE_MAX_PLAYBACK_SECONDS,
     FIRST_NOTE_MAX_PLAYBACK_SECONDS,
   );
+  const answeringPhase = view.phase === "answering" || view.phase === "steal";
+  // It never starts by itself: the answering phone's «شغّلوا المقطع» does.
   const audioRef = useBoundedAudio({
     src: masterUrl || undefined,
     seconds: playableSeconds,
-    enabled: !phone && (view.phase === "answering" || view.phase === "steal"),
+    enabled: !phone && answeringPhase,
+    autoStart: false,
   });
-  const live = connection === "connected";
-  const max = (view.currentBidSeconds ?? 16) - 1;
-  // An opening bid may not end the auction before the other team has bid, so
-  // the first bid has a floor as well as a ceiling. The server refuses a lower
-  // one regardless; offering it here would only invite a rejected tap.
-  const min = view.currentBidSeconds == null ? FIRST_NOTE_OPENING_MIN_BID : 1;
-  // The answer and the steal have no clock (owner decision 2026-12-15): the
-  // room is told the time is open instead of being shown a countdown.
-  const openAnswer = view.phase === "answering" || view.phase === "steal";
-
-  // Any authoritative move — a new phase, a new song, a competing bid that
-  // changed the floor, or the right to act being withdrawn — releases the guard
-  // and drops a stale selection. This is what makes a losing race converge.
+  const [clipPlaying, setClipPlaying] = useState(false);
+  // Every new press plays once. The number seen when this screen arrived is
+  // already spent: a reload must not replay a press from before it.
+  const seenPress = useRef<number | null>(null);
   useEffect(() => {
-    setSending(undefined);
-    setBid("");
+    if (phone) return;
+    if (seenPress.current === null) {
+      seenPress.current = view.clipPlaySequence;
+      return;
+    }
+    if (view.clipPlaySequence <= seenPress.current) return;
+    seenPress.current = view.clipPlaySequence;
+    const element = audioRef.current;
+    if (!element || !answeringPhase) return;
+    element.currentTime = 0;
+    try {
+      void element.play()?.catch(() => {});
+    } catch {
+      /* playback unavailable in this environment */
+    }
+  }, [answeringPhase, audioRef, phone, view.clipPlaySequence]);
+  useEffect(() => {
+    const element = audioRef.current;
+    if (!element) {
+      setClipPlaying(false);
+      return;
+    }
+    const on = () => setClipPlaying(true);
+    const off = () => setClipPlaying(false);
+    element.addEventListener("play", on);
+    element.addEventListener("pause", off);
+    element.addEventListener("ended", off);
+    return () => {
+      element.removeEventListener("play", on);
+      element.removeEventListener("pause", off);
+      element.removeEventListener("ended", off);
+    };
+  }, [audioRef, answeringPhase, masterUrl]);
+
+  // ── The room's cues ──────────────────────────────────────────────────────
+  const play = usePlaySound();
+  const cueRef = useRef<{
+    phase: string;
+    song: number;
+    bids: number;
+  } | null>(null);
+  useEffect(() => {
+    if (phone) return;
+    const now = {
+      phase: view.phase,
+      song: view.songIndex,
+      bids: view.bids.length,
+    };
+    const before = cueRef.current;
+    cueRef.current = now;
+    // Nothing on arrival: a reload is not a moment.
+    if (!before || before.song !== now.song) return;
+    // The clip is the room's to hear; no cue talks over it.
+    const quiet = () => {
+      const element = audioRef.current;
+      return !element || element.paused;
+    };
+    if (now.phase === "auction" && now.bids > before.bids && quiet()) {
+      // Each bid a step higher than the last.
+      play("bid", Math.min(2, now.bids - 1));
+    }
+    if (before.phase === "answering" && now.phase === "steal" && quiet()) {
+      play("wrong");
+      const timer = setTimeout(() => {
+        if (quiet()) play("steal");
+      }, 650);
+      return () => clearTimeout(timer);
+    }
+    if (now.phase === "resolved" && before.phase !== "resolved") {
+      play(view.reveal?.winnerTeamId ? "right" : "wrong");
+    }
+    return undefined;
   }, [
+    audioRef,
+    phone,
+    play,
+    view.bids.length,
     view.phase,
+    view.reveal?.winnerTeamId,
     view.songIndex,
-    view.currentBidSeconds,
-    view.canBid,
-    view.canAnswer,
   ]);
 
+  // ── Commands ─────────────────────────────────────────────────────────────
+  const [bid, setBid] = useState<number | undefined>();
+  const [answer, setAnswer] = useState("");
+  const [sending, setSending] = useState<string | undefined>();
+  // Any authoritative move releases the guard and drops a stale pick.
+  useEffect(() => {
+    setSending(undefined);
+    setBid(undefined);
+  }, [view.phase, view.songIndex, view.currentBidSeconds, view.canBid]);
+  useEffect(() => {
+    setAnswer("");
+  }, [view.phase, view.songIndex]);
   const dispatch = (
     key: string,
     commandType: string,
@@ -177,545 +232,546 @@ export function FirstNoteGameplayPanel({
     setSending(key);
     send(commandType, payload);
   };
-  // The turn — a bid, a pass or the answer — is one phone's: the captain if
-  // the team chose one, otherwise the rotation. Teammates watch it read-only.
-  const mayAct = useTeamActionHold(view.isAssignedActor, view.standInAt);
-  const holderName =
-    snapshot?.participants?.find(
-      (person) => person.id === view.assignedParticipantId,
-    )?.displayName ?? "زميلكم";
-  // The slider always rests on a legal value: the highest one, which is the
-  // safest bid, until the holder moves it.
-  const chosen = bid ? Number(bid) : max;
-  const dotOf = (id: string) => teamIdentityOf(id, snapshot?.teams ?? []).dot;
-  const step = `الأغنية ${view.songIndex + 1} من ${view.songCount}`;
+  // «شغّلوا المقطع» may be pressed again and again; this only stops a double
+  // tap from sending twice.
+  const [playBusy, setPlayBusy] = useState(false);
+  useEffect(() => {
+    if (!playBusy) return;
+    const timer = setTimeout(() => setPlayBusy(false), 900);
+    return () => clearTimeout(timer);
+  }, [playBusy]);
+  const playClip = () => {
+    if (playBusy) return;
+    setPlayBusy(true);
+    send(PLAY_CLIP);
+  };
+  const [advancing, setAdvancing] = useState(false);
+  useEffect(() => {
+    setAdvancing(false);
+  }, [runtime.revision]);
+  const canAdvance = view.phase === "resolved" && can(ADVANCE);
+  const advance = () => {
+    if (advancing) return;
+    setAdvancing(true);
+    send(ADVANCE);
+  };
 
-  const clue = view.phase !== "preparing" && view.phase !== "completed" && (
-    <section
-      className={cn(
-        "flex flex-col gap-1 bg-brand-lavender text-start",
-        phone
-          ? "shrink-0 rounded-2xl border-2 border-[hsl(var(--brand-navy))] px-3.5 py-2.5"
-          : cn("rounded-[22px] px-5 py-4", NAVY),
-      )}
-      data-testid="first-note-clue"
-    >
-      <p className="text-small font-bold text-brand-slate">
-        {view.clueLabel?.ar ?? "التلميح"}
-      </p>
-      <p
-        className={cn(
-          "font-display font-extrabold",
-          phone ? "text-lead" : "text-h3",
-        )}
-      >
-        {view.clue.ar}
-      </p>
-    </section>
-  );
+  // Whether this phone holds its team's decision (or may stand in for it).
+  const holds = useTeamActionHold(view.isAssignedActor, view.standInAt);
 
-  const reveal = view.phase === "resolved" && view.reveal && (
-    <section
-      className="akwaan-rise flex flex-col items-center gap-3 text-center"
-      data-testid="first-note-reveal"
-    >
-      <p className="text-small font-bold text-brand-slate">الأغنية</p>
-      <h2
-        className={cn(
-          "font-display font-black",
-          phone ? "text-h3" : "text-display",
-        )}
-      >
-        {view.reveal.title}
-      </h2>
-      <ResolutionSubmissions answers={view.reveal.answers} teamName={team} />
-      <p className="text-body text-brand-slate">
-        آخر مزايدة: {secondsLabel(view.reveal.finalBidSeconds)}
-      </p>
-      <p
-        className={cn(
-          "inline-flex items-center gap-2.5 rounded-2xl px-5 py-2.5 font-display text-h3 font-extrabold",
-          NAVY,
-          view.reveal.winnerTeamId
-            ? "bg-[hsl(var(--brand-gold))] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
-            : "bg-white",
-        )}
-      >
-        {view.reveal.winnerTeamId ? (
-          <>
-            <TeamDot className={dotOf(view.reveal.winnerTeamId)} />
-            {team(view.reveal.winnerTeamId)}
-            {view.reveal.stolen ? " سرقوها" : ""} ·{" "}
-            <bdi dir="ltr" className="akwaan-numeral">
-              +{view.reveal.points[view.reveal.winnerTeamId]}
-            </bdi>
-          </>
-        ) : (
-          "ما أحد عرفها"
-        )}
-      </p>
-      {actor === "controller" && can("advance-first-note") && (
-        <button
-          type="button"
-          className={GOLD_ACTION}
-          onClick={() => send("advance-first-note")}
-        >
-          {view.songIndex + 1 === view.songCount
-            ? "نشوف النتيجة"
-            : "الأغنية الجاية"}
-        </button>
-      )}
-    </section>
+  // ── Who is who ───────────────────────────────────────────────────────────
+  const teams = useMemo(() => {
+    const fromState = (() => {
+      try {
+        const parsed = JSON.parse(
+          String(runtime.modeState.teamIdsJson ?? "[]"),
+        ) as unknown;
+        return Array.isArray(parsed)
+          ? parsed.filter((id): id is string => typeof id === "string")
+          : [];
+      } catch {
+        return [];
+      }
+    })();
+    const ids = fromState.length
+      ? fromState
+      : allTeams.filter((team) => team.active !== false).map((team) => team.id);
+    return ids.slice(0, 2);
+  }, [allTeams, runtime.modeState.teamIdsJson]);
+  const other = (id?: string | null) => teams.find((team) => team !== id);
+  const turnPerson = person(view.turnParticipantId);
+  const turnName = turnPerson?.displayName ?? "";
+  // «3، 2، 1، يلا!» before the first song's auction only: a gate the server
+  // keeps too (no bid lands before `visibleFrom`), never a timer.
+  const serverAnchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
+  const serverNowMs = Number.isFinite(serverAnchorMs)
+    ? serverAnchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
+    : undefined;
+  const countWindow =
+    view.songIndex === 0 &&
+    view.phase === "auction" &&
+    serverNowMs !== undefined
+      ? challengeCountWindow({
+          visibleFrom:
+            typeof runtime.modeState.visibleFrom === "string"
+              ? runtime.modeState.visibleFrom
+              : undefined,
+          serverNowMs,
+        })
+      : undefined;
+  const navigator = readNavigator(
+    (runtime as { navigator?: unknown }).navigator,
   );
+  const navPerson = navigator ? person(navigator.participantId) : undefined;
+  const navLine = navigator
+    ? FIRST_NOTE_COPY.navigates(
+        navigator.isCaptain
+          ? `كابتن ${teamName(navigator.teamId)}`
+          : (navPerson?.displayName ?? teamName(navigator.teamId)),
+      )
+    : undefined;
+  const lastSong = view.songIndex + 1 >= view.songCount;
+  const nextLabel = lastSong
+    ? FIRST_NOTE_COPY.toResult
+    : FIRST_NOTE_COPY.nextSong(view.songIndex + 2);
+  const songLine = FIRST_NOTE_COPY.songOf(view.songIndex + 1, view.songCount);
+  const clueChip = view.clue.ar ? (
+    <FirstNoteClueChip
+      {...(view.clueLabel?.ar ? { label: view.clueLabel.ar } : {})}
+      clue={view.clue.ar}
+    />
+  ) : null;
+  // The answering side, whoever holds the answer now.
+  const owner = view.answerOwnerTeamId;
+  const stealer = view.phase === "steal" ? owner : undefined;
+  const missedTeam =
+    view.phase === "steal" ? (view.wrongAnswer?.teamId ?? other(owner)) : undefined;
 
-  const recap = view.phase === "completed" && view.result && (
-    <section
-      className="flex min-h-0 flex-1 flex-col items-center justify-center gap-5"
-      data-testid="first-note-recap"
-    >
-      {/* Who took it, said in words: two bare numbers leave the room to work
-          the winner out for itself. */}
-      {view.result.winnerTeamId ? (
-        <p
-          className="inline-flex items-center gap-2.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 py-2 font-display text-h3 font-black shadow-[4px_5px_0_hsl(var(--brand-navy))]"
-          data-testid="first-note-recap-winner"
-        >
-          <TeamDot className={dotOf(view.result.winnerTeamId)} />
-          فاز {team(view.result.winnerTeamId)} بالتحدي
-        </p>
-      ) : (
-        <p
-          className="font-display text-h3 font-black"
-          data-testid="first-note-tie"
-        >
-          تعادل! الفريقين خلصوا بنفس المجموع.
-        </p>
-      )}
-      <div className="grid w-full max-w-3xl grid-cols-2 gap-4">
-        {Object.entries(view.result.points).map(([id, points]) => (
-          <div
-            key={id}
-            className={cn(
-              "flex min-h-[150px] flex-col items-center justify-center gap-1.5 rounded-3xl p-5 text-center",
-              NAVY,
-              view.result?.winnerTeamId === id
-                ? "bg-[hsl(var(--brand-gold))] shadow-[5px_6px_0_hsl(var(--brand-navy))]"
-                : "bg-white",
-            )}
-          >
-            <p className="inline-flex items-center gap-2.5 font-display text-h3 font-extrabold">
-              <TeamDot className={dotOf(id)} />
-              {team(id)}
-            </p>
-            <p className="akwaan-numeral text-numeral font-bold">
-              {points}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
+  if (countWindow) {
+    const startAt = countStartOnDevice(
+      countWindow,
+      serverAnchorMs,
+      snapshotReceivedAtMs,
+    );
+    return phone ? (
+      <ChallengePhoneCount
+        title={FIRST_NOTE_NAME}
+        startAt={startAt}
+        testId="first-note-phone-count"
+      />
+    ) : teams.length === 2 ? (
+      <ChallengeTvCount
+        title={FIRST_NOTE_NAME}
+        testId="first-note-tv-count"
+        teams={teams.map((id) => ({ id, slot: slotOf(id) }))}
+        startAt={startAt}
+        rayColor={rayColor}
+        onStep={(step) => play("count", step)}
+      />
+    ) : null;
+  }
 
   if (!phone) {
-    const playing = view.phase === "answering" || view.phase === "steal";
-    const answering =
-      view.phase === "steal"
-        ? (snapshot?.teams ?? []).find(
-            (candidate) =>
-              candidate.id !== view.answerOwnerTeamId &&
-              candidate.active !== false,
-          )?.id
-        : view.answerOwnerTeamId;
-    return (
-      <section
-        dir="rtl"
-        data-testid="first-note-panel"
-        className="flex min-h-0 flex-1 flex-col gap-[18px] text-[hsl(var(--brand-navy))]"
-      >
-        <ChallengeContextStrip
-          {...(context.eyebrow ? { eyebrow: context.eyebrow } : {})}
-          title={context.title ?? FIRST_NOTE_NAME}
-          aside={
-            view.phase === "auction" && view.biddingTeamId ? (
-              <span className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold text-[hsl(var(--brand-navy))]">
-                <TeamDot className={dotOf(view.biddingTeamId)} />
-                الدور على {team(view.biddingTeamId)}
-              </span>
-            ) : (
-              <span className={CHIP}>
-                {view.phase === "completed" ? "نتيجة التحدي" : step}
-              </span>
-            )
-          }
+    if (teams.length !== 2) return null;
+    const [first, second] = teams as [string, string];
+    const scope = runtimeScopeName(runtime);
+    const who = (teamId: string, text: string) => (
+      <FirstNoteWho
+        text={text}
+        avatarKey={turnPerson?.avatarKey}
+        slot={slotOf(teamId)}
+      />
+    );
+    const lastBidOf = (teamId: string) =>
+      [...view.bids].reverse().find((entry) => entry.teamId === teamId);
+    const tilt = (teamId: string) => (teamId === first ? 4 : -4);
+    const field = (
+      teamId: string,
+      status: FieldTeam["status"],
+      phoneState: Parameters<typeof DrawnPhone>[0]["state"],
+      raised = false,
+    ): FieldTeam => ({
+      id: teamId,
+      name: teamName(teamId),
+      slot: slotOf(teamId),
+      status,
+      phone: (
+        <DrawnPhone
+          slot={slotOf(teamId)}
+          state={phoneState}
+          tilt={tilt(teamId)}
         />
+      ),
+      raised,
+    });
 
-        {view.phase === "preparing" && (
-          <p className="py-8 text-center text-lead font-bold text-brand-slate">
-            نجهّز المقطع…
-          </p>
-        )}
-        {recap}
+    let title: string = FIRST_NOTE_COPY.bidTitle;
+    let subtitle: string | undefined = songLine;
+    let center: React.ReactNode = null;
+    let end: React.ReactNode = undefined;
+    let stage: [FieldTeam, FieldTeam];
 
-        {view.phase !== "preparing" && view.phase !== "completed" && (
-          <div className="grid min-h-0 flex-1 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
-            <main
-              className={cn(
-                "flex min-h-[420px] flex-col items-center justify-center gap-4 rounded-[28px] bg-brand-paper px-[34px] py-7 text-center shadow-[7px_8px_0_hsl(var(--brand-navy))]",
-                NAVY,
-                scopeHostClass(scopeName),
-              )}
-            >
-              <ScopeTab name={scopeName} />
-              {view.phase === "auction" && (
-                <section
-                  className="flex flex-col items-center gap-3"
-                  data-testid="first-note-auction"
-                >
-                  {masterUrl && (
-                    <audio
-                      className="hidden"
-                      preload="auto"
-                      src={masterUrl}
-                      data-testid="first-note-audio-preload"
-                    />
-                  )}
-                  <p className="text-lead font-bold text-brand-slate">
-                    أقل مزايدة
-                  </p>
-                  {view.currentBidSeconds ? (
-                    <>
-                      <p className="font-display text-numeral-xl font-black">
-                        {secondsLabel(view.currentBidSeconds)}
-                      </p>
-                      <p className="inline-flex items-center gap-2.5 font-display text-h3 font-extrabold">
-                        <TeamDot
-                          className={dotOf(view.currentBidTeamId ?? "")}
-                        />
-                        {team(view.currentBidTeamId)}
-                      </p>
-                      <p className="inline-flex min-h-11 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-lead font-extrabold">
-                        لو جاوبوا صح:{" "}
-                        {pointsLabel(rewardFor(view.currentBidSeconds))}
-                      </p>
-                    </>
-                  ) : (
-                    <p className="font-display text-display font-black">
-                      ما بدت المزايدة
-                    </p>
-                  )}
-                  <p className="text-body text-brand-slate">
-                    {team(view.biddingTeamId)} يزايدون من {min} إلى{" "}
-                    {secondsLabel(max)}، أو ينسحبون.
-                  </p>
-                  {view.canPass && can("pass-first-note-bid") && (
-                    <button
-                      type="button"
-                      disabled={!live}
-                      onClick={() => send("pass-first-note-bid")}
-                      className={WHITE_ACTION}
-                      data-testid="first-note-pass"
-                    >
-                      ننسحب، خلهم يجاوبون
-                    </button>
-                  )}
-                </section>
-              )}
+    if (view.phase === "auction" || view.phase === "preparing") {
+      const bidder = view.biddingTeamId ?? first;
+      const statusOf = (teamId: string) => {
+        if (teamId === bidder && view.phase === "auction")
+          return turnName
+            ? who(teamId, FIRST_NOTE_COPY.decisionWith(turnName))
+            : FIRST_NOTE_COPY.decisionWith(teamName(teamId));
+        const said = lastBidOf(teamId);
+        return said
+          ? FIRST_NOTE_COPY.saidSeconds(said.seconds)
+          : FIRST_NOTE_COPY.waiting;
+      };
+      stage = [first, second].map((teamId) =>
+        field(
+          teamId,
+          statusOf(teamId),
+          teamId === bidder && view.phase === "auction" ? "pointer" : "watching",
+          teamId === bidder,
+        ),
+      ) as [FieldTeam, FieldTeam];
+      center = (
+        <FirstNoteBidCenter
+          clue={clueChip}
+          {...(view.currentBidSeconds && view.currentBidTeamId
+            ? {
+                standing: {
+                  seconds: view.currentBidSeconds,
+                  teamName: teamName(view.currentBidTeamId),
+                  slot: slotOf(view.currentBidTeamId),
+                },
+              }
+            : {})}
+          bids={view.bids.map((entry, index) => ({
+            slot: slotOf(entry.teamId),
+            seconds: entry.seconds,
+            standing: index === view.bids.length - 1,
+          }))}
+        />
+      );
+      if (view.phase === "auction" && masterUrl) {
+        center = (
+          <>
+            {/* Loaded early so the first press plays at once. */}
+            <audio
+              className="hidden"
+              preload="auto"
+              src={masterUrl}
+              data-testid="first-note-audio-preload"
+            />
+            {center}
+          </>
+        );
+      }
+    } else if (view.phase === "answering" && owner) {
+      const passed = other(owner)!;
+      title = FIRST_NOTE_COPY.knowsIn(
+        teamName(owner),
+        view.finalBidSeconds ?? 0,
+      );
+      subtitle = FIRST_NOTE_COPY.passed(teamName(passed));
+      stage = [first, second].map((teamId) =>
+        teamId === owner
+          ? field(
+              teamId,
+              turnName
+                ? who(teamId, FIRST_NOTE_COPY.answering(turnName))
+                : FIRST_NOTE_COPY.answering(teamName(teamId)),
+              "typing",
+              true,
+            )
+          : field(teamId, FIRST_NOTE_COPY.waitingMiss, "watching"),
+      ) as [FieldTeam, FieldTeam];
+      center = (
+        <FirstNotePlayCenter
+          top={clueChip}
+          filled={view.finalBidSeconds ?? 0}
+          size="play"
+          live={clipPlaying}
+          line={FIRST_NOTE_COPY.ifRight(view.finalBidSeconds ?? 0)}
+        />
+      );
+    } else if (view.phase === "steal" && stealer && missedTeam) {
+      title = FIRST_NOTE_COPY.stealTitle;
+      subtitle = view.wrongAnswer
+        ? FIRST_NOTE_COPY.saidQuoted(
+            teamName(missedTeam),
+            view.wrongAnswer.answer,
+          )
+        : undefined;
+      const seconds = clipSeconds ?? FIRST_NOTE_MAX_PLAYBACK_SECONDS;
+      stage = [first, second].map((teamId) =>
+        teamId === stealer
+          ? field(
+              teamId,
+              turnName
+                ? who(teamId, FIRST_NOTE_COPY.answering(turnName))
+                : FIRST_NOTE_COPY.answering(teamName(teamId)),
+              "typing",
+              true,
+            )
+          : field(teamId, FIRST_NOTE_COPY.missed, "wrong"),
+      ) as [FieldTeam, FieldTeam];
+      center = (
+        <FirstNotePlayCenter
+          top={
+            <FirstNoteStamp>
+              {FIRST_NOTE_COPY.stealStamp(teamName(stealer))}
+            </FirstNoteStamp>
+          }
+          filled={seconds}
+          size="steal"
+          live={clipPlaying}
+          line={FIRST_NOTE_COPY.stealLine(seconds)}
+        />
+      );
+    } else if (
+      (view.phase === "resolved" || view.phase === "completed") &&
+      view.reveal
+    ) {
+      const reveal = view.reveal;
+      const winner = reveal.winnerTeamId;
+      const answers = reveal.answers ?? {};
+      title = winner
+        ? reveal.stolen
+          ? FIRST_NOTE_COPY.stolen
+          : FIRST_NOTE_COPY.known
+        : FIRST_NOTE_COPY.nobody;
+      subtitle = songLine;
+      const statusOf = (teamId: string) => {
+        if (teamId === winner)
+          return reveal.stolen
+            ? FIRST_NOTE_COPY.stoleFrom(teamName(other(teamId)))
+            : FIRST_NOTE_COPY.knewIn(reveal.finalBidSeconds);
+        const said = answers[teamId];
+        return said ? FIRST_NOTE_COPY.said(said) : FIRST_NOTE_COPY.withdrew;
+      };
+      stage = [first, second].map((teamId) =>
+        field(
+          teamId,
+          statusOf(teamId),
+          teamId === winner ? "right" : answers[teamId] ? "wrong" : "watching",
+        ),
+      ) as [FieldTeam, FieldTeam];
+      center = (
+        <FirstNoteRevealCenter
+          title={reveal.title}
+          {...(view.clue.ar ? { clue: view.clue.ar } : {})}
+          {...(winner
+            ? {
+                winner: {
+                  name: teamName(winner),
+                  slot: slotOf(winner),
+                  points: reveal.points[winner] ?? 0,
+                },
+              }
+            : {})}
+        />
+      );
+      if (view.phase === "resolved") {
+        end = (
+          <NavigatorCta
+            label={nextLabel}
+            {...(navLine
+              ? {
+                  line: navLine,
+                  lineAvatar: {
+                    avatarKey: navPerson?.avatarKey,
+                    slot: slotOf(navigator?.teamId),
+                  },
+                }
+              : {})}
+            {...(canAdvance ? { onAdvance: advance, advancing } : {})}
+          />
+        );
+      }
+    } else {
+      stage = [first, second].map((teamId) =>
+        field(teamId, FIRST_NOTE_COPY.waiting, "watching"),
+      ) as [FieldTeam, FieldTeam];
+    }
 
-              {playing && (
-                <section
-                  className="flex w-full flex-col items-center gap-4"
-                  data-testid="first-note-answer-phase"
-                >
-                  <span className="inline-flex min-h-[52px] -rotate-2 items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-h3 font-black">
-                    المقطع شغّال · مدة المقطع: {secondsLabel(clipSeconds ?? 0)}
-                  </span>
-                  <Waveform />
-                  <p className="font-display text-h2 font-extrabold">
-                    {view.phase === "steal"
-                      ? `فرصة سرقة وحدة بمزايدتهم: ${secondsLabel(clipSeconds ?? 0)}`
-                      : `${team(view.answerOwnerTeamId)} قالوا يعرفونها من ${secondsLabel(view.finalBidSeconds ?? 0)}`}
-                  </p>
-                  <span className={CHIP} data-testid="first-note-open-answer">
-                    {FIRST_NOTE_OPEN_ANSWER_LABEL}
-                  </span>
-                  {masterUrl && (
-                    <FirstNotePlayer
-                      audioRef={audioRef}
-                      src={masterUrl}
-                      seconds={playableSeconds}
-                    />
-                  )}
-                </section>
-              )}
+    if (answeringPhase && masterUrl) {
+      // The clip normally plays from the answering phone; the host can still
+      // start it here, as a fallback, and the room sees how long it runs.
+      end = (
+        <div className="w-full" data-testid="first-note-host-player">
+          <FirstNotePlayer
+            audioRef={audioRef}
+            src={masterUrl}
+            seconds={playableSeconds}
+          />
+        </div>
+      );
+    }
 
-              {reveal}
-            </main>
-
-            <aside className="flex flex-col gap-3.5">
-              {clue}
-              {playing && answering && (
-                <div
-                  className={cn(
-                    "flex items-center justify-between gap-2.5 rounded-[18px] bg-white px-4 py-3",
-                    NAVY,
-                  )}
-                >
-                  <span className="inline-flex items-center gap-2 font-display text-lead font-extrabold">
-                    <TeamDot className={dotOf(answering)} />
-                    {team(answering)}
-                  </span>
-                  <span className="text-small font-bold">
-                    {view.phase === "steal"
-                      ? "يحاولون يسرقونها"
-                      : "يجاوبون أول"}
-                    {clipSeconds
-                      ? ` · ${pointsLabel(rewardFor(clipSeconds))}`
-                      : ""}
-                  </span>
-                </div>
-              )}
-              <p className="text-center text-small leading-ui text-brand-slate">
-                {view.phase === "auction"
-                  ? "كل ما قلّت الثواني زادت النقاط. صاحب أقل مزايدة يسمع المقطع ويجاوب أول."
-                  : view.phase === "answering"
-                    ? "لو غلطوا، الخصم له محاولة سرقة وحدة بمزايدته هو."
-                    : view.phase === "steal"
-                      ? "محاولة وحدة بس، والإجابة من الجوال."
-                      : ""}
-              </p>
-            </aside>
-          </div>
-        )}
-      </section>
+    return (
+      <>
+        <FirstNoteTvStage
+          {...(scope ? { scope } : {})}
+          title={title}
+          {...(subtitle ? { subtitle } : {})}
+          titleSize={title.length > 26 ? "lg" : "xl"}
+          {...(end ? { end } : {})}
+          teams={stage}
+          center={center}
+          rayColor={rayColor}
+          phase={view.phase}
+        />
+      </>
     );
   }
 
-  // The bid or the answer is with the other team, and every word of it is on
-  // the television. Both teams come back to their own controls in turn.
-  const answering = view.phase === "answering" || view.phase === "steal";
-  if (
-    (view.phase === "auction" &&
-      !(view.canBid && can("submit-first-note-bid"))) ||
-    (answering && !(view.canAnswer && can("submit-first-note-answer")))
-  ) {
+  // ── The phones ───────────────────────────────────────────────────────────
+  const ownTeam =
+    typeof runtime.modeState.actorTeamId === "string"
+      ? runtime.modeState.actorTeamId
+      : undefined;
+  const ownSlot = slotOf(ownTeam);
+  const holderPerson = person(view.assignedParticipantId);
+  const holderLine = (text: (name: string) => string) => (
+    <PlayerLine
+      avatarKey={holderPerson?.avatarKey}
+      slot={ownSlot}
+      size={34}
+      className="gap-2"
+    >
+      <bdi>{text(holderPerson?.displayName ?? "زميلكم")}</bdi>
+    </PlayerLine>
+  );
+
+  if (view.phase === "auction") {
+    if (view.canBid && can("submit-first-note-bid")) {
+      const opening = view.currentBidSeconds == null;
+      const max = opening
+        ? FIRST_NOTE_MAX_PLAYBACK_SECONDS
+        : (view.currentBidSeconds ?? 16) - 1;
+      const min = opening ? FIRST_NOTE_OPENING_MIN_BID : 1;
+      // The pointer rests on the safest legal bid until the holder moves it.
+      const chosen = Math.min(max, Math.max(min, bid ?? max));
+      return (
+        <FirstNotePhoneBid
+          strip={
+            opening
+              ? {
+                  start: FIRST_NOTE_COPY.youOpen,
+                  end: FIRST_NOTE_COPY.openRange(min, max),
+                }
+              : {
+                  start: (
+                    <>
+                      <TeamDot slot={slotOf(view.currentBidTeamId)} size={14} />
+                      <bdi className="min-w-0 truncate">
+                        {teamName(view.currentBidTeamId)}
+                      </bdi>
+                      <span className="flex-none">قالوا</span>
+                    </>
+                  ),
+                  end: firstNoteSecondsLabel(view.currentBidSeconds ?? 0),
+                }
+          }
+          seconds={chosen}
+          slider={{ min, max, onChange: (value) => setBid(value) }}
+          onBid={() =>
+            dispatch("bid", "submit-first-note-bid", { seconds: chosen })
+          }
+          bidDisabled={!live || Boolean(sending) || chosen < min || chosen > max}
+          sending={sending === "bid"}
+          {...(view.canPass && can("pass-first-note-bid")
+            ? {
+                pass: {
+                  onClick: () => dispatch("pass", "pass-first-note-bid"),
+                  disabled: !live || Boolean(sending),
+                },
+              }
+            : {})}
+          readOnly={!holds}
+          readOnlyLine={holderLine(FIRST_NOTE_COPY.decisionWith)}
+        />
+      );
+    }
+    const mine = ownTeam
+      ? [...view.bids].reverse().find((entry) => entry.teamId === ownTeam)
+      : undefined;
     return (
-      <WatchTheTv
-        testId={
-          answering ? "first-note-answer-waiting" : "first-note-auction-waiting"
+      <FirstNotePhoneWait
+        slot={slotOf(view.biddingTeamId)}
+        testId="first-note-auction-waiting"
+        title={FIRST_NOTE_COPY.deciding(teamName(view.biddingTeamId))}
+        {...(mine ? { line: FIRST_NOTE_COPY.youSaid(mine.seconds) } : {})}
+      />
+    );
+  }
+
+  if (answeringPhase) {
+    if (view.canAnswer && can("submit-first-note-answer")) {
+      const seconds = clipSeconds ?? FIRST_NOTE_MAX_PLAYBACK_SECONDS;
+      return (
+        <FirstNotePhoneAnswer
+          seconds={seconds}
+          prize={FIRST_NOTE_COPY.ifRightYou(seconds)}
+          onPlay={playClip}
+          playBusy={!live || playBusy || !can(PLAY_CLIP)}
+          answer={answer}
+          onAnswer={setAnswer}
+          onSend={() =>
+            dispatch("answer", "submit-first-note-answer", {
+              answer: answer.trim(),
+            })
+          }
+          sendDisabled={!live || Boolean(sending) || !answer.trim()}
+          sending={sending === "answer"}
+          readOnly={!holds}
+          readOnlyLine={holderLine(FIRST_NOTE_COPY.answering)}
+        />
+      );
+    }
+    if (view.phase === "answering") {
+      // The other team waits for a slip; its steal would be its own last bid.
+      return (
+        <FirstNotePhoneWait
+          slot={slotOf(owner)}
+          testId="first-note-answer-waiting"
+          title={FIRST_NOTE_COPY.listening(teamName(owner))}
+          line={FIRST_NOTE_COPY.stealChance(
+            firstNoteStealSecondsFor(view.bids, ownTeam),
+          )}
+        />
+      );
+    }
+    return (
+      <FirstNotePhoneWait
+        slot={slotOf(owner)}
+        testId="first-note-answer-waiting"
+        title={FIRST_NOTE_COPY.stealing(teamName(owner))}
+        line={FIRST_NOTE_COPY.stealNoPoints}
+      />
+    );
+  }
+
+  if (view.phase === "resolved" && view.reveal) {
+    const reveal = view.reveal;
+    const winner = reveal.winnerTeamId;
+    const delta = ownTeam ? (reveal.points[ownTeam] ?? 0) : 0;
+    return (
+      <RyoPhoneAfter
+        slot={ownSlot}
+        delta={delta}
+        title={
+          winner
+            ? reveal.stolen
+              ? FIRST_NOTE_COPY.stolen
+              : FIRST_NOTE_COPY.known
+            : FIRST_NOTE_COPY.nobody
+        }
+        line={reveal.title}
+        nav={
+          canAdvance
+            ? {
+                kind: "button",
+                label: nextLabel,
+                onClick: advance,
+                busy: advancing,
+              }
+            : navLine
+              ? {
+                  kind: "line",
+                  text: `${navLine}…`,
+                  slot: slotOf(navigator?.teamId),
+                  ...(navPerson?.avatarKey
+                    ? { avatarKey: navPerson.avatarKey }
+                    : {}),
+                }
+              : { kind: "none" }
         }
       />
     );
   }
 
   return (
-    <ChallengeFrame
-      compact
-      scope={view.phase === "completed" ? undefined : runtimeScopeName(runtime)}
-      aside={
-        openAnswer ? (
-          <span className={CHIP} data-testid="first-note-open-answer">
-            {FIRST_NOTE_OPEN_ANSWER_LABEL}
-          </span>
-        ) : null
-      }
-      title={view.phase === "completed" ? "نتيجة التحدي" : step}
-      progressValue={
-        view.phase === "completed"
-          ? 100
-          : ((view.songIndex + 1) / view.songCount) * 100
-      }
-      className="flex min-h-0 flex-1 flex-col"
-    >
-      <div
-        dir="rtl"
-        className="flex min-h-0 flex-1 flex-col gap-3 text-[hsl(var(--brand-navy))]"
-        data-testid="first-note-panel"
-      >
-        {view.phase === "preparing" && (
-          <p className="text-center font-bold text-brand-slate">
-            نجهّز المقطع…
-          </p>
-        )}
-        {clue}
-        {view.phase === "auction" && (
-          <section
-            className="flex min-h-0 flex-1 flex-col gap-2.5 text-center"
-            data-testid="first-note-auction"
-          >
-            <p className="text-small font-bold text-brand-slate">
-              {view.currentBidSeconds ? (
-                <>
-                  أقل مزايدة: {secondsLabel(view.currentBidSeconds)} ·{" "}
-                  {team(view.currentBidTeamId)}
-                </>
-              ) : (
-                "ما بدت المزايدة"
-              )}
-            </p>
-            <WatchOnly
-              when={!mayAct}
-              holderName={holderName}
-              testId="first-note-auction-teammate"
-            >
-              <>
-                <div className="flex flex-1 flex-col items-center justify-center gap-1">
-                  <p className="text-small font-bold text-brand-slate">
-                    مزايدتكم
-                  </p>
-                  <p
-                    className="font-display text-numeral font-black leading-[1.4]"
-                    data-testid="first-note-bid-value"
-                  >
-                    {secondsLabel(chosen)}
-                  </p>
-                  <p className="inline-flex min-h-9 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 text-small font-extrabold">
-                    لو جاوبتوا صح: {pointsLabel(rewardFor(chosen))}
-                  </p>
-                </div>
-                <MobileActionArea>
-                  {/* Only the seconds the current floor allows. Sliding picks,
-                        the button sends: an auction is latency-sensitive and a
-                        mis-touch on the slider must not be a bid. */}
-                  {/* The same control as «مين أقرب»: a step button each side
-                      of the gold track. */}
-                  <div dir="ltr" className="flex w-full items-center gap-2.5">
-                    <button
-                      type="button"
-                      aria-label="نقّص ثانية"
-                      data-testid="first-note-bid-down"
-                      disabled={!live || Boolean(sending) || chosen <= min}
-                      onClick={() => setBid(String(Math.max(min, chosen - 1)))}
-                      className={STEP_BUTTON}
-                    >
-                      −
-                    </button>
-                    <div className="flex min-w-0 flex-1 flex-col gap-1">
-                      <input
-                        type="range"
-                        dir="ltr"
-                        min={min}
-                        max={max}
-                        step={1}
-                        value={chosen}
-                        disabled={!live || Boolean(sending) || max <= min}
-                        onChange={(event) => setBid(event.target.value)}
-                        aria-label="عدد الثواني"
-                        aria-valuetext={secondsLabel(chosen)}
-                        data-testid="first-note-bid-slider"
-                        style={
-                          {
-                            "--closest-progress": `${max > min ? ((chosen - min) / (max - min)) * 100 : 100}%`,
-                          } as React.CSSProperties
-                        }
-                        className="closest-slider h-11 w-full cursor-pointer"
-                      />
-                      <div className="akwaan-numeral flex justify-between px-1 text-small font-bold text-brand-slate">
-                        <span>{min}</span>
-                        <span>{max}</span>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      aria-label="زوّد ثانية"
-                      data-testid="first-note-bid-up"
-                      disabled={!live || Boolean(sending) || chosen >= max}
-                      onClick={() => setBid(String(Math.min(max, chosen + 1)))}
-                      className={STEP_BUTTON}
-                    >
-                      +
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    disabled={
-                      !live ||
-                      Boolean(sending) ||
-                      !Number.isInteger(chosen) ||
-                      chosen < min ||
-                      chosen > max
-                    }
-                    onClick={() =>
-                      dispatch("bid", "submit-first-note-bid", {
-                        seconds: chosen,
-                      })
-                    }
-                    data-testid="first-note-submit-bid"
-                    className={cn(GOLD_ACTION, "w-full")}
-                  >
-                    {sending === "bid"
-                      ? "نرسلها…"
-                      : `زايد بـ ${secondsLabel(chosen)}`}
-                  </button>
-                  {view.canPass && can("pass-first-note-bid") && (
-                    <button
-                      type="button"
-                      disabled={!live || Boolean(sending)}
-                      onClick={() => dispatch("pass", "pass-first-note-bid")}
-                      data-testid="first-note-pass"
-                      className={cn(WHITE_ACTION, "w-full")}
-                    >
-                      {sending === "pass" ? "ننسحب…" : "ننسحب، خلهم يجاوبون"}
-                    </button>
-                  )}
-                </MobileActionArea>
-              </>
-            </WatchOnly>
-          </section>
-        )}
-        {(view.phase === "answering" || view.phase === "steal") && (
-          <section
-            className="flex min-h-0 flex-1 flex-col gap-2.5 text-center"
-            data-testid="first-note-answer-phase"
-          >
-            <p className="font-display text-lead font-extrabold">
-              {view.phase === "steal"
-                ? `فرصة سرقة وحدة بمزايدتكم: ${secondsLabel(clipSeconds ?? 0)}`
-                : `${team(view.answerOwnerTeamId)} قالوا يعرفونها من ${secondsLabel(view.finalBidSeconds ?? 0)}`}
-            </p>
-            <WatchOnly
-              when={!mayAct}
-              holderName={holderName}
-              testId="first-note-answer-teammate"
-            >
-              <form
-                className="flex min-h-0 flex-1 flex-col"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  if (answer.trim())
-                    dispatch("answer", "submit-first-note-answer", {
-                      answer: answer.trim(),
-                    });
-                }}
-              >
-                <div className="flex flex-1 flex-col justify-center">
-                  <AnswerEntry
-                    value={answer}
-                    onChange={setAnswer}
-                    placeholder="اسم الأغنية"
-                    inputTestId="first-note-answer-input"
-                  />
-                </div>
-                <MobileActionArea>
-                  <button
-                    type="submit"
-                    disabled={!live || Boolean(sending) || !answer.trim()}
-                    data-testid="first-note-submit-answer"
-                    className={cn(
-                      GOLD_ACTION,
-                      "w-full",
-                      !answer.trim() && !sending && "bg-brand-lavender",
-                    )}
-                  >
-                    {sending === "answer" ? "نرسلها…" : "إرسال الإجابة"}
-                  </button>
-                </MobileActionArea>
-              </form>
-            </WatchOnly>
-          </section>
-        )}
-        {reveal}
-        {recap}
-      </div>
-    </ChallengeFrame>
+    <RyoPhoneWaiting testId="first-note-phone-status">
+      عيونكم على الشاشة
+    </RyoPhoneWaiting>
   );
 }

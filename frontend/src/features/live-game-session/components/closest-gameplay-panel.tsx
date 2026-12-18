@@ -6,25 +6,18 @@ import {
   useMemo,
   useRef,
   useState,
-  type CSSProperties,
 } from "react";
-import { Check, Mic, Pause, Play, RotateCcw, Volume2 } from "lucide-react";
-import { ChallengeCountdown } from "../match/components/challenge-countdown";
-import { BidiText } from "@/components/akwaan/bidi-text";
+import { Pause, Play, RotateCcw, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
-import {
-  TeamStatusCard,
-  TeamStatusRow,
-} from "../match/components/team-status-card";
-import { ChallengeFrame } from "../match/components/challenge-frame";
 import { runtimeScopeName } from "../match/components/scope-tab";
-import { MobileActionArea } from "../match/components/mobile-action-area";
-import { useMobileSurface } from "../match/components/mobile-gameplay-shell";
+import {
+  useMobileParticipantId,
+  useMobileSurface,
+} from "../match/components/mobile-gameplay-shell";
 import { authoredText, type AuthoredText } from "../authored-text";
-import { CLOSEST_COLOUR_MODE, HUE_TRACK, hueColour } from "../closest-colour";
+import { CLOSEST_COLOUR_MODE, hueColour } from "../closest-colour";
 import {
   CLOSEST_VOICE_MIMIC_MODE,
   CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
@@ -39,6 +32,7 @@ import {
 import { useBoundedAudio } from "../hooks/use-bounded-audio";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
+import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { MarhalaQuestionAudio } from "./marhala-screen";
 import {
@@ -46,7 +40,47 @@ import {
   type VoiceMimicSubmissionPayload,
 } from "./voice-mimic-recorder";
 import { getMediaUrl } from "@/lib/api/media-url";
-import { WatchOnly } from "./watch-only";
+import {
+  challengeCountWindow,
+  countStartOnDevice,
+} from "../match/components/stage/challenge-count";
+import {
+  ChallengePhoneCount,
+  ChallengeTvCount,
+} from "../match/components/stage/challenge-count-screens";
+import { PhoneFrameBody } from "../match/components/stage/phone-frame";
+import { useStageRayColor } from "../match/components/stage/stage-context";
+import {
+  CLOSEST_COPY,
+  closestAnchorHint,
+  closestAnswerLabel,
+  closestFormOf,
+  closestMarkers,
+  closestNearerTitle,
+  closestNextLabelPhone,
+  closestNextLabelTv,
+  closestTieOf,
+  closestVoiceTurnTitle,
+  closestVoiceWinnerTitle,
+  navigatorLine,
+  navigatorName,
+  readNavigator,
+} from "./closest-view-model";
+import {
+  ClosestAnswerChip,
+  ClosestColourChip,
+  ClosestTvQuestion,
+  ClosestTvReveal,
+  ClosestTvVoiceReveal,
+  type ClosestTeamDoing,
+  type ClosestTvTeam,
+} from "./closest-tv-screen";
+import { ClosestPhoneLocked, ClosestPhonePointer } from "./closest-phone-screen";
+import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
+import { useRyoTvSounds } from "./use-ryo-tv-sounds";
+
+/** «مين أقرب»'s answer window. */
+const CLOSEST_TIMER_MS = 45_000;
 
 /**
  * `media` is already the server-narrowed safe shape (an explicit `type`, never
@@ -117,9 +151,6 @@ function parsed<T>(value: unknown, fallback: T): T {
     return fallback;
   }
 }
-
-const STEP_BUTTON =
-  "grid size-12 flex-none place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white text-h3 font-bold text-[hsl(var(--brand-navy))] active:bg-brand-lavender";
 
 /**
  * Shared-screen reference audio player for «تقليد الصوت»: attempts auto-play
@@ -409,7 +440,11 @@ export function ClosestGameplayPanel({
 }: {
   runtime: GameplayRuntimeSnapshot;
 }) {
-  const { snapshot, gameplayCommand, connection, resync } = useLiveSession();
+  const { snapshot, gameplayCommand, connection, resync, snapshotReceivedAtMs } =
+    useLiveSession();
+  const participantId = useMobileParticipantId();
+  const rayColor = useStageRayColor();
+  const nowMs = useLiveSessionClock();
   // Which surface is rendering this, from the shell that mounted it — never from
   // a viewport width. The host and the shared screen read `false` and keep the
   // presentation they already had.
@@ -538,11 +573,7 @@ export function ClosestGameplayPanel({
         : undefined,
     [phone, result, runtime.sessionId, voiceMimicQuestion],
   );
-  const {
-    urls: revealClipUrls,
-    failed: revealClipFailed,
-    loading: revealClipsLoading,
-  } = useVoiceMimicRevealClips({
+  const { urls: revealClipUrls } = useVoiceMimicRevealClips({
     sessionId: runtime.sessionId,
     voiceClips: result?.voiceClips,
     authToken: revealAuthToken,
@@ -593,25 +624,6 @@ export function ClosestGameplayPanel({
     [revealClipUrls],
   );
 
-  const playBothRevealClips = useCallback(() => {
-    const playableTeams = teams.filter((teamId) =>
-      Boolean(revealClipUrls[teamId]),
-    );
-    if (playableTeams.length === 0) return;
-    if (playingRevealTeamId !== null) {
-      stopRevealAudio();
-      return;
-    }
-    const [first, ...rest] = playableTeams;
-    playRevealClipForTeam(first, rest);
-  }, [
-    playRevealClipForTeam,
-    playingRevealTeamId,
-    revealClipUrls,
-    stopRevealAudio,
-    teams,
-  ]);
-
   const handleRevealAudioEnded = useCallback(() => {
     const [nextTeamId, ...rest] = revealQueueRef.current;
     if (nextTeamId && revealClipUrls[nextTeamId]) {
@@ -655,7 +667,8 @@ export function ClosestGameplayPanel({
       commandType: "submit-estimate",
       payload: { value },
     });
-    setEstimate("");
+    // The value stays on screen until the server's locked state replaces the
+    // pointer; clearing it here flashed «0» for a frame. A new item reseeds it.
   };
 
   const submitVoiceMimic = useCallback(
@@ -721,12 +734,6 @@ export function ClosestGameplayPanel({
         ),
       )
     : 0;
-  const bubbleText =
-    item?.slider?.mode === "numeric-range"
-      ? formatValue(Number(estimate))
-      : colourQuestion
-        ? "لونكم"
-        : "موضع تقديركم";
   /** A slider item is answerable only once the player has moved it. */
   const hasEstimate = item?.slider
     ? chosen && estimate.trim() !== "" && Number.isFinite(Number(estimate))
@@ -755,593 +762,184 @@ export function ClosestGameplayPanel({
     setEstimate(String(Number(next.toFixed(6))));
   };
 
-  return (
-    <ChallengeFrame
-      scope={runtimeScopeName(runtime)}
-      // The phone's shell header already names the world and the challenge, so
-      // repeating it here is the duplication that made a controller feel like a
-      // small television. The progress ("السؤال 2 من 3") is not duplicated and stays.
-      // The question itself opens the card's body, so the shell adds no heading
-      // of its own; the navy strip above already names the challenge.
-      progressLabel={`السؤال ${itemIndex + 1} من 3`}
-      compact={phone}
-      aside={
-        remainingMs !== undefined &&
-        !revealed &&
-        !voiceListening &&
-        !voiceJudging ? (
-          <ChallengeCountdown
-            remainingMs={remainingMs}
-            // Countdown cues never talk over an audio question.
-            sound={item?.media?.type !== "audio"}
-          />
-        ) : null
-      }
-      className={phone ? "flex min-h-0 flex-1 flex-col" : "mx-auto w-full max-w-6xl"}
-    >
-      <div
-        className={phone ? "flex min-h-0 flex-1 flex-col gap-3" : "space-y-5"}
-        dir="rtl"
-      >
-        {!phone && voiceMimicQuestion && (
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span
-              data-testid="closest-voice-mimic-badge"
-              className="inline-flex items-center gap-1.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-4 py-1 font-display text-small font-extrabold text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]"
-            >
-              <Mic className="size-4" aria-hidden />
-              تقليد الصوت
-            </span>
-            <span className="inline-flex items-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-1 text-small font-bold text-[hsl(var(--brand-navy))]">
-              {item?.slider?.clipKind === "sound-effect"
-                ? "النبرة والصوت"
-                : "النبرة + الكلمات"}
-            </span>
-          </div>
-        )}
-        {!phone && item?.media?.type === "image" && item.media.url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={getMediaUrl(item.media.url)}
-            alt={authoredText(item.media.altText, "صورة السؤال")}
-            data-testid="closest-question-image"
-            data-colour={
-              colourQuestion ? (pictureGrey ? "grey" : "shown") : undefined
+  // ── The clock, the count, the navigator ──────────────────────────────────
+  const serverAnchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
+  const serverNowMs = Number.isFinite(serverAnchorMs)
+    ? serverAnchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
+    : undefined;
+  const visibleFrom =
+    typeof state.visibleFrom === "string" ? state.visibleFrom : undefined;
+  // «3، 2، 1، يلا!» before the first question only.
+  const countWindow =
+    itemIndex === 0 && serverNowMs !== undefined && !revealed
+      ? challengeCountWindow({ visibleFrom, serverNowMs })
+      : undefined;
+  const ownTeamOfPhone =
+    snapshot?.participants.find((person) => person.id === participantId)?.teamId ?? "";
+  // The ring's share: the window is 45 s; a longer one (voice) fills from
+  // the most this item has shown.
+  const longestRef = useRef<{ key: string; ms: number }>({ key: "", ms: CLOSEST_TIMER_MS });
+  const timerKey = `${item?.id ?? ""}:${itemIndex}:${voiceTurnTeamId ?? ""}`;
+  if (longestRef.current.key !== timerKey) {
+    longestRef.current = { key: timerKey, ms: CLOSEST_TIMER_MS };
+  }
+  if (remainingMs !== undefined && remainingMs > longestRef.current.ms) {
+    longestRef.current.ms = remainingMs;
+  }
+  const timerWindowMs = longestRef.current.ms;
+  const sounds = useRyoTvSounds({
+    enabled: !phone,
+    interactionId: item?.id,
+    questionVisible: Boolean(item) && !countWindow && !revealed,
+    visibleFromMs: visibleFrom ? Date.parse(visibleFrom) : undefined,
+    serverNowMs: serverNowMs ?? nowMs,
+    answerLocked: Boolean(teams[0] && submitted[teams[0]]),
+    decisionLocked: Boolean(teams[1] && submitted[teams[1]]),
+    seconds:
+      remainingMs !== undefined ? Math.max(0, Math.ceil(remainingMs / 1000)) : undefined,
+    collecting: !revealed && !voiceListening && !voiceJudging,
+    audioItem: item?.media?.type === "audio",
+    outcome: result && item ? { interactionId: item.id, correct: true } : undefined,
+  });
+  // The way on after a reveal: the navigator's phone (or the host) may press;
+  // a second tap waits for the room to move.
+  const canAdvance =
+    runtime.availableActions.includes("mode:advance-closest-item") &&
+    state.phase === "revealed";
+  const [advancing, setAdvancing] = useState(false);
+  const advancingRef = useRef(false);
+  useEffect(() => {
+    advancingRef.current = false;
+    setAdvancing(false);
+  }, [runtime.revision]);
+  const advance = useCallback(() => {
+    if (advancingRef.current) return;
+    advancingRef.current = true;
+    setAdvancing(true);
+    try {
+      gameplayCommand("gameplay-command", {
+        roundId: round?.id,
+        commandType: "advance-closest-item",
+        payload: {},
+      });
+    } catch {
+      advancingRef.current = false;
+      setAdvancing(false);
+    }
+  }, [gameplayCommand, round?.id]);
+
+  // ── Shared reads ─────────────────────────────────────────────────────────
+  const allTeams = snapshot?.teams ?? [];
+  const form = closestFormOf(item?.slider, result?.sliderMode);
+  const scope = runtimeScopeName(runtime);
+  const progress = { current: Math.min(3, itemIndex + 1), total: 3 };
+  const prompt = item ? authoredText(item.prompt) : "";
+  const stageTeams: ClosestTvTeam[] = teams.slice(0, 2).map((teamId) => ({
+    id: teamId,
+    name: teamName(teamId),
+    slot: teamIdentityOf(teamId, allTeams).slot,
+  }));
+  const timer =
+    remainingMs !== undefined && !revealed
+      ? {
+          seconds: Math.max(0, Math.ceil(remainingMs / 1000)),
+          fraction: Math.min(1, remainingMs / timerWindowMs),
+        }
+      : undefined;
+  const navigator = readNavigator(
+    (runtime as { navigator?: unknown }).navigator,
+  );
+  const navigatorPerson = navigator
+    ? snapshot?.participants.find((person) => person.id === navigator.participantId)
+    : undefined;
+  const navName = navigator
+    ? navigatorName(navigator, {
+        teamName: teamName(navigator.teamId),
+        displayName: navigatorPerson?.displayName,
+      })
+    : undefined;
+  const navSlot = navigator ? teamIdentityOf(navigator.teamId, allTeams).slot : "1";
+  const pictureUrl =
+    item?.media?.type === "image" && item.media.url ? getMediaUrl(item.media.url) : undefined;
+  const pictureAlt = authoredText(item?.media?.altText, "صورة السؤال");
+  const ends = item?.slider
+    ? form === "line"
+      ? item.slider.leftAnchor && item.slider.rightAnchor
+        ? { left: item.slider.leftAnchor, right: item.slider.rightAnchor }
+        : undefined
+      : form === "number"
+        ? item.slider.leftAnchor && item.slider.rightAnchor
+          ? // Two named references at the ends of the range are part of the
+            // question: «السلاح الأول: 20 ضرر».
+            {
+              left: `${item.slider.leftAnchor}: ${formatValue(item.slider.min)}`,
+              right: `${item.slider.rightAnchor}: ${formatValue(item.slider.max)}`,
             }
-            className={cn(
-              "mx-auto max-h-64 rounded-[var(--radius)] object-contain",
-              colourQuestion &&
-                "transition-[filter] duration-500 motion-reduce:transition-none",
-              pictureGrey && "grayscale",
-            )}
-          />
-        ) : null}
-        {!phone && item?.media?.type === "audio" && item.media.url ? (
-          voiceMimicQuestion ? (
-            <VoiceMimicReferenceAudio
-              // A new turn plays the clip again for the team about to record.
-              key={voiceTurnTeamId ?? "first"}
-              url={item.media.url}
-              stopped={revealed}
-              listeningMs={voiceListening ? (recordOpensInMs ?? null) : 0}
-              turnTeamName={voiceTurnTeamId ? teamName(voiceTurnTeamId) : null}
-              judgingTeamName={
-                voiceJudgingTeamId ? teamName(voiceJudgingTeamId) : null
-              }
-            />
-          ) : (
-            <MarhalaQuestionAudio url={item.media.url} />
-          )
-        ) : null}
-        {/* The room reads the question off the shared screen. The phone keeps one
-            quiet line of it so a player typing a number still knows what they are
-            estimating — context, not spectacle. */}
-        <h2
-          className={
-            phone
-              ? "text-center font-display text-h3 font-extrabold leading-prose text-[hsl(var(--brand-navy))]"
-              : "font-display text-display font-extrabold leading-heading text-[hsl(var(--brand-navy))]"
-          }
-        >
-          <BidiText>
-            {item ? authoredText(item.prompt) : "جارٍ تجهيز السؤال…"}
-          </BidiText>
-        </h2>
+          : { left: formatValue(item.slider.min), right: formatValue(item.slider.max) }
+        : undefined
+    : undefined;
+  const numberReferences =
+    form === "number" && item?.slider?.leftAnchor && item.slider.rightAnchor ? ends : undefined;
 
-        {!phone &&
-          voiceMimicQuestion &&
-          !revealed &&
-          item?.slider?.targetTranscript && (
-            <div
-              data-testid="closest-voice-mimic-transcript"
-              className="mx-auto flex max-w-2xl flex-wrap items-baseline justify-center gap-x-3 rounded-[18px] border-2 border-dashed border-brand-dash bg-white px-5 py-2 text-center"
-            >
-              <p className="text-small font-bold text-brand-slate">
-                الجملة المطلوبة
-              </p>
-              <p className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]">
-                «<bdi>{item.slider.targetTranscript}</bdi>»
-              </p>
-            </div>
-          )}
+  // ── The count before the first question ──────────────────────────────────
+  if (countWindow) {
+    const startAt = countStartOnDevice(countWindow, serverAnchorMs, snapshotReceivedAtMs);
+    return phone ? (
+      <ChallengePhoneCount title={CLOSEST_COPY.challenge} startAt={startAt} testId="closest-phone-count" />
+    ) : stageTeams.length === 2 ? (
+      <ChallengeTvCount
+        title={CLOSEST_COPY.challenge}
+        testId="closest-tv-count"
+        teams={stageTeams}
+        startAt={startAt}
+        rayColor={rayColor}
+        onStep={sounds.onCountStep}
+      />
+    ) : null;
+  }
 
-        {!revealed && !phone && (
-          <TeamStatusRow data-testid="closest-submission-status">
-            {teams.map((teamId) => (
-              <TeamStatusCard
-                key={teamId}
-                role={voiceMimicQuestion ? "يقلّد الصوت" : "يقدّر"}
-                name={teamName(teamId)}
-                dotClass={teamIdentityOf(teamId, snapshot?.teams ?? []).dot}
-                done={Boolean(submitted[teamId])}
-                doneLabel={
-                  voiceMimicQuestion ? "أرسل التقليد" : "ثبّتوا تقديرهم"
-                }
-                pendingLabel={
-                  !voiceMimicQuestion
-                    ? `ننتظر ${nameOf(assigned[teamId])}…`
-                    : voiceJudgingTeamId === teamId
-                      ? "جاري التحكيم…"
-                      : voiceTurnTeamId === null || voiceTurnTeamId === teamId
-                        ? `يسجّل ${nameOf(assigned[teamId])}…`
-                        : "ينتظر دوره"
-                }
-              />
-            ))}
-          </TeamStatusRow>
-        )}
-
-        {voiceMimicQuestion &&
-          !revealed &&
-          !myVoiceTurn &&
-          actorTeamId &&
-          !effectiveOwnSubmitted && (
-            <div
-              role="status"
-              data-testid="closest-voice-wait-turn"
-              className={cn(
-                "flex w-full flex-col items-center justify-center gap-2 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-5 text-center",
-                phone ? "flex-1" : "mx-auto max-w-md",
-              )}
-            >
-              <Mic
-                className="size-8 text-[hsl(var(--brand-navy))]"
-                aria-hidden
-              />
-              <p className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
-                {voiceJudgingTeamId
-                  ? `جاري تحكيم تقليد ${teamName(voiceJudgingTeamId)}…`
-                  : `دور ${teamName(voiceTurnTeamId ?? "")} يسجّل الحين`}
-              </p>
-              <p className="text-small font-bold text-brand-slate">
-                خلّكم هاديين عشان ما يتداخل الصوت مع تسجيلهم.
-              </p>
-            </div>
-          )}
-
-        {(canAnswer || watching) && (
-          <WatchOnly
-            when={watching}
-            holderName={nameOf(assigned[actorTeamId] ?? "")}
-            testId="closest-phone-watching"
-          >
-          {voiceMimicQuestion ? (
-            <div
-              className={
-                phone
-                  ? "flex min-h-0 flex-1 flex-col"
-                  : "mx-auto flex w-full max-w-md flex-col"
-              }
-              data-testid="closest-answer-controls"
-            >
-              <VoiceMimicRecorder
-                key={`${runtime.runtimeId}:${round?.id ?? "round"}:${item?.id ?? itemIndex}`}
-                clipKind={item?.slider?.clipKind ?? "speech"}
-                maxRecordSeconds={item?.slider?.maxRecordSeconds}
-                targetTranscript={item?.slider?.targetTranscript}
-                referenceAudioUrl={
-                  item?.media?.type === "audio" && item.media.url
-                    ? getMediaUrl(item.media.url)
-                    : null
-                }
-                remainingMs={remainingMs}
-                listeningMs={voiceListening ? (recordOpensInMs ?? null) : 0}
-                disabled={!canAnswer}
-                submitting={sending}
-                errorMessage={voiceError}
-                onSubmit={submitVoiceMimic}
-                briefShown={!phone}
-              />
-            </div>
-          ) : phone ? (
-            // The controller: the number is the whole screen, and the send button
-            // sits under a thumb. Nothing competes with either.
-            <div
-              className="flex min-h-0 flex-1 flex-col"
-              data-testid="closest-answer-controls"
-            >
-              <div className="flex flex-1 flex-col items-center justify-center gap-3.5">
-                <label
-                  htmlFor="closest-estimate"
-                  className="text-small font-semibold text-brand-slate"
-                >
-                  تقدير فريقكم
-                </label>
-                {item?.slider ? (
-                  <div
-                    className="flex w-full flex-col items-center gap-3.5"
-                    data-testid={`closest-${item.slider.mode}-slider`}
-                  >
-                    {/* The value appears only once the team has moved the
-                        thumb: the seeded position is nobody's answer. */}
-                    {chosen ? (
-                      <output
-                        htmlFor="closest-estimate"
-                        aria-live="polite"
-                        data-testid="closest-value-bubble"
-                        className={cn(
-                          "min-w-[150px] max-w-full rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 py-1.5 text-center font-bold leading-heading text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                          item.slider.mode === "numeric-range" &&
-                            bubbleText.length <= 8
-                            ? "akwaan-numeral text-display"
-                            : "text-h3",
-                        )}
-                      >
-                        {colourQuestion && (
-                          <span
-                            aria-hidden
-                            data-testid="closest-colour-swatch"
-                            className="me-2 inline-block size-5 rounded-full border-2 border-[hsl(var(--brand-navy))] align-middle"
-                            style={{
-                              background: hueColour(Number(estimate)),
-                            }}
-                          />
-                        )}
-                        {bubbleText}
-                      </output>
-                    ) : (
-                      <p className="min-w-[150px] rounded-[20px] border-[3px] border-dashed border-brand-dash bg-white px-6 py-4 text-center text-body font-bold text-brand-plum">
-                        {colourQuestion
-                          ? "اسحبوا للّون اللي تتذكرونه"
-                          : "حرّكوا المؤشر"}
-                      </p>
-                    )}
-                    <div dir="ltr" className="flex w-full items-center gap-2.5">
-                      <button
-                        type="button"
-                        aria-label="نقّص"
-                        data-testid="closest-step-down"
-                        onClick={() => nudge(-1)}
-                        className={STEP_BUTTON}
-                      >
-                        −
-                      </button>
-                      <div className="flex min-w-0 flex-1 flex-col gap-1">
-                        <input
-                          id="closest-estimate"
-                          type="range"
-                          dir="ltr"
-                          min={item.slider.min}
-                          max={item.slider.max}
-                          step={item.slider.step ?? "any"}
-                          value={estimate}
-                          // `onChange` on a range input fires for pointer,
-                          // touch and keyboard alike, so every real way of
-                          // moving the thumb counts as choosing.
-                          onChange={(event) => {
-                            setChosen(true);
-                            setEstimate(event.target.value);
-                          }}
-                          // …except an adjustment key pressed while already at
-                          // an endpoint, which changes nothing and so fires no
-                          // change. That is still a deliberate act, and a
-                          // keyboard player must not be the one who cannot
-                          // answer.
-                          onKeyDown={(event) => {
-                            if (
-                              [
-                                "ArrowLeft",
-                                "ArrowRight",
-                                "ArrowUp",
-                                "ArrowDown",
-                                "Home",
-                                "End",
-                                "PageUp",
-                                "PageDown",
-                              ].includes(event.key)
-                            )
-                              setChosen(true);
-                          }}
-                          aria-valuetext={
-                            !chosen
-                              ? "لم تختاروا تقديركم بعد"
-                              : item.slider.mode === "numeric-range"
-                                ? formatValue(Number(estimate))
-                                : colourQuestion
-                                  ? `درجة اللون ${Math.round(Number(estimate))} من 360`
-                                  : `موضع ${Math.round(sliderProgress)} بالمئة`
-                          }
-                          style={
-                            {
-                              "--closest-progress": `${sliderProgress}%`,
-                              ...(colourQuestion
-                                ? {
-                                    "--closest-track": HUE_TRACK,
-                                    "--closest-thumb": chosen
-                                      ? hueColour(Number(estimate))
-                                      : "#ffffff",
-                                  }
-                                : {}),
-                            } as CSSProperties
-                          }
-                          data-testid="closest-estimate-slider"
-                          className={cn(
-                            "closest-slider h-11 w-full cursor-pointer accent-[hsl(var(--brand-navy))]",
-                            colourQuestion && "closest-slider--colour",
-                          )}
-                        />
-                        <div
-                          dir="ltr"
-                          className={cn(
-                            "flex items-start justify-between gap-3 text-small font-semibold text-brand-slate",
-                            // A wheel has no ends to label: the track is the legend.
-                            colourQuestion && "hidden",
-                          )}
-                        >
-                          <span className="max-w-[45%] text-start">
-                            {item.slider.mode === "numeric-range" ? (
-                              <>
-                                {item.slider.leftAnchor && (
-                                  <span className="block">
-                                    {item.slider.leftAnchor}
-                                  </span>
-                                )}
-                                {formatValue(item.slider.min)}
-                              </>
-                            ) : (
-                              item.slider.leftAnchor
-                            )}
-                          </span>
-                          <span className="max-w-[45%] text-end">
-                            {item.slider.mode === "numeric-range" ? (
-                              <>
-                                {item.slider.rightAnchor && (
-                                  <span className="block">
-                                    {item.slider.rightAnchor}
-                                  </span>
-                                )}
-                                {formatValue(item.slider.max)}
-                              </>
-                            ) : (
-                              item.slider.rightAnchor
-                            )}
-                          </span>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        aria-label="زوّد"
-                        data-testid="closest-step-up"
-                        onClick={() => nudge(1)}
-                        className={STEP_BUTTON}
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <Input
-                    id="closest-estimate"
-                    key={`${runtime.runtimeId}:${round?.id ?? "round"}:${item?.id ?? itemIndex}`}
-                    dir="ltr"
-                    inputMode="decimal"
-                    autoComplete="off"
-                    value={estimate}
-                    onChange={(event) => setEstimate(event.target.value)}
-                    placeholder="0"
-                    data-testid="closest-estimate-input"
-                    className="akwaan-numeral h-20 rounded-[var(--radius)] border-2 text-center text-h2 font-black tracking-wide focus-visible:border-brand-gold"
-                  />
-                )}
-              </div>
-              <MobileActionArea>
-                <button
-                  type="button"
-                  disabled={sending || !hasEstimate}
-                  onClick={submitEstimate}
-                  data-testid="closest-submit"
-                  className="min-h-[62px] w-full rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-fast active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none"
-                >
-                  {sending ? "نرسلها…" : "إرسال الإجابة"}
-                </button>
-              </MobileActionArea>
-            </div>
-          ) : (
-            <div
-              className="mx-auto flex max-w-sm gap-2"
-              data-testid="closest-answer-controls"
-            >
-              <Input
-                key={`${runtime.runtimeId}:${round?.id ?? "round"}:${item?.id ?? itemIndex}`}
-                dir="ltr"
-                inputMode="decimal"
-                autoComplete="off"
-                value={estimate}
-                onChange={(event) => setEstimate(event.target.value)}
-                placeholder="اكتب تقدير فريقك"
-              />
-              <Button
-                disabled={
-                  sending ||
-                  !estimate.trim() ||
-                  !Number.isFinite(Number(estimate))
-                }
-                onClick={submitEstimate}
-                data-testid="closest-submit"
-              >
-                إرسال
-              </Button>
-            </div>
-          )}
-          </WatchOnly>
-        )}
-        {!revealed && !canAnswer && !watching && actorTeamId && (
-          <div
-            className={
-              phone
-                ? "flex flex-1 flex-col items-center justify-center gap-2 text-center"
-                : ""
+  // ── The reveal ───────────────────────────────────────────────────────────
+  const tieLine = closestTieOf(result, teamName);
+  const answerLabel = closestAnswerLabel(result);
+  const winnerId = result && !result.tie ? result.winnerTeamId : null;
+  if (result && state.phase === "revealed") {
+    const advanceButton = canAdvance ? advance : undefined;
+    if (!phone) {
+      const nav = {
+        label: closestNextLabelTv(itemIndex),
+        ...(navName
+          ? {
+              line: navigatorLine(navName, "tv"),
+              lineAvatar: { avatarKey: navigatorPerson?.avatarKey, slot: navSlot },
             }
-            data-testid="closest-phone-status"
-          >
-            {phone && effectiveOwnSubmitted && (
-              <span
-                aria-hidden
-                className="grid size-14 place-items-center rounded-full border border-brand-gold/40 bg-brand-gold/10"
-              >
-                <Check className="size-7 text-brand-gold" />
-              </span>
-            )}
-            {phone &&
-              ownSubmittedValue !== undefined &&
-              item?.slider &&
-              (voiceMimicQuestion ? (
-                <div className="w-full max-w-sm space-y-2 rounded-[var(--radius)] border-2 border-[hsl(var(--brand-navy))] bg-[#fff6df] p-4 text-[#10253f]">
-                  <p className="akwaan-numeral text-center text-h2 font-black">
-                    {formatValue(ownSubmittedValue)}
-                  </p>
-                  {localVoiceSubmitted?.commentAr && (
-                    <p className="text-center text-small font-bold text-brand-plum">
-                      {localVoiceSubmitted.commentAr}
-                    </p>
-                  )}
-                </div>
-              ) : (
-                <div className="w-full max-w-sm space-y-2 rounded-[var(--radius)] bg-[#fff6df] p-4 text-[#10253f]">
-                  {item.slider.mode === "numeric-range" && (
-                    <p className="akwaan-numeral text-center text-h3 font-black">
-                      {formatValue(ownSubmittedValue)}
-                    </p>
-                  )}
-                  <div
-                    className="relative h-3 rounded-full bg-[#10253f]/20"
-                    style={
-                      colourQuestion ? { background: HUE_TRACK } : undefined
-                    }
-                  >
-                    <span
-                      className="absolute top-1/2 size-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-brand-gold/60 bg-[#10253f] shadow-sm"
-                      style={{
-                        left: `${((ownSubmittedValue - item.slider.min) / (item.slider.max - item.slider.min)) * 100}%`,
-                        ...(colourQuestion
-                          ? {
-                              background: hueColour(ownSubmittedValue),
-                              borderColor: "#ffffff",
-                            }
-                          : {}),
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
-            <p
-              className={
-                phone
-                  ? "text-body font-black text-foreground"
-                  : "rounded-[var(--radius)] bg-muted p-4 text-center font-bold text-muted-foreground"
+          : {}),
+        ...(advanceButton ? { onAdvance: advanceButton, advancing } : {}),
+      };
+      if (form === "voice" && stageTeams.length === 2) {
+        const take = (team: ClosestTvTeam) => ({
+          team,
+          score: typeof result.answers[team.id] === "number" ? result.answers[team.id]! : null,
+          ...(result.voiceComments?.[team.id] ? { comment: result.voiceComments[team.id]! } : {}),
+          winner: winnerId === team.id,
+          ...(revealClipUrls[team.id]
+            ? {
+                onPlay: () =>
+                  playingRevealTeamId === team.id
+                    ? stopRevealAudio()
+                    : playRevealClipForTeam(team.id),
+                playing: playingRevealTeamId === team.id,
               }
-            >
-              {effectiveOwnSubmitted
-                ? phone
-                  ? voiceMimicQuestion
-                    ? "تم إرسال تقليدكم"
-                    : item?.slider
-                      ? "تم تأكيد إجابتكم"
-                      : "تم إرسال إجابتكم"
-                  : "انرسلت إجابتكم. ننتظر الفريق الثاني…"
-                : voiceMimicQuestion
-                  ? `${nameOf(assigned[actorTeamId])} يسجّل تقليد الفريق`
-                  : `${nameOf(assigned[actorTeamId])} يرسل إجابة الفريق`}
-            </p>
-            {phone && effectiveOwnSubmitted && (
-              <p className="text-small font-bold text-muted-foreground">
-                بانتظار الفريق الثاني…
-              </p>
-            )}
-          </div>
-        )}
-
-        {result && phone && (
-          // The recap is the shared screen's spectacle. The phone gets the one
-          // fact a player leans over to check, then goes quiet — it does not
-          // restate the round on a second screen.
-          <section
-            className="akwaan-rise flex flex-1 flex-col items-center justify-center gap-2 text-center"
-            data-testid="closest-phone-reveal"
-          >
-            <p className="text-small font-black text-muted-foreground">
-              {colourQuestion
-                ? "اللون الصحيح"
-                : voiceMimicQuestion
-                  ? "نتيجة تقليد الصوت"
-                  : item?.slider?.mode === "between-anchors"
-                    ? "الموضع المرجعي"
-                    : "الإجابة الصحيحة"}
-            </p>
-            {colourQuestion ? (
-              <span
-                role="img"
-                aria-label="اللون الصحيح"
-                data-testid="closest-correct-colour"
-                className="size-24 rounded-full border-4 border-white shadow-md"
-                style={{ background: hueColour(result.correctValue) }}
-              />
-            ) : (
-              <p className="akwaan-numeral text-display font-black text-foreground">
-                {voiceMimicQuestion
-                  ? actorTeamId && typeof result.answers[actorTeamId] === "number"
-                    ? formatValue(result.answers[actorTeamId]!)
-                    : formatValue(result.correctValue)
-                  : item?.slider?.mode === "between-anchors"
-                    ? "على المقياس"
-                    : item?.slider
-                      ? formatValue(result.correctValue)
-                      : result.correctValue}
-              </p>
-            )}
-            {voiceMimicQuestion &&
-              actorTeamId &&
-              result.voiceComments?.[actorTeamId] && (
-                <p
-                  data-testid={`closest-phone-voice-comment-${actorTeamId}`}
-                  className="max-w-xs rounded-[14px] border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-small font-bold text-brand-plum"
-                >
-                  {result.voiceComments[actorTeamId]}
-                </p>
-              )}
-            <p className="text-body font-black text-foreground">
-              {result.tie
-                ? "تعادل"
-                : result.decidedBy === "first-answer"
-                  ? voiceMimicQuestion
-                    ? `نفس النسبة، و${teamName(result.winnerTeamId!)} أرسل أسرع`
-                    : `نفس المسافة، و${teamName(result.winnerTeamId!)} جاوب أسرع`
-                  : voiceMimicQuestion
-                    ? `${teamName(result.winnerTeamId!)} كان الأقرب في التقليد`
-                    : `${teamName(result.winnerTeamId!)} كان الأقرب`}
-            </p>
-            <p className="text-small font-bold text-muted-foreground">
-              التفاصيل على الشاشة.
-            </p>
-          </section>
-        )}
-
-        {result && !phone && (
-          <section
-            className="akwaan-rise space-y-4 text-center"
-            data-testid="closest-item-reveal"
-          >
-            {voiceMimicQuestion && (
+            : {}),
+        });
+        return (
+          <ClosestTvVoiceReveal
+            {...(scope ? { scope } : {})}
+            progress={progress}
+            title={winnerId ? closestVoiceWinnerTitle(teamName(winnerId)) : prompt}
+            takes={[take(stageTeams[0]!), take(stageTeams[1]!)]}
+            nav={nav}
+            rayColor={rayColor}
+            audio={
               <audio
                 ref={revealAudioRef}
                 onEnded={handleRevealAudioEnded}
@@ -1350,300 +948,335 @@ export function ClosestGameplayPanel({
                   setPlayingRevealTeamId(null);
                 }}
               />
-            )}
-            <div className="rounded-[var(--radius)] bg-primary px-5 py-4 text-primary-foreground">
-              <p className="text-small font-bold opacity-80">
-                {colourQuestion
-                  ? "اللون الصحيح"
-                  : voiceMimicQuestion
-                    ? "التطابق الكامل"
-                    : item?.slider?.mode === "between-anchors"
-                      ? "الموضع المرجعي"
-                      : "الإجابة الصحيحة"}
-              </p>
-              {colourQuestion ? (
-                <span
-                  role="img"
-                  aria-label="اللون الصحيح"
-                  data-testid="closest-correct-colour"
-                  className="mx-auto mt-2 block size-16 rounded-full border-4 border-white shadow-md"
-                  style={{ background: hueColour(result.correctValue) }}
-                />
-              ) : (
-                <p className="akwaan-numeral text-h2 font-black">
-                  {item?.slider?.mode === "between-anchors"
-                    ? "على المقياس"
-                    : item?.slider || voiceMimicQuestion
-                      ? formatValue(result.correctValue)
-                      : result.correctValue}
-                </p>
-              )}
-            </div>
-            <p
-              className="text-h3 font-black"
-              data-testid="closest-round-outcome"
-            >
-              {result.tie
-                ? "الجولة تعادل"
-                : result.decidedBy === "first-answer"
-                  ? voiceMimicQuestion
-                    ? `نفس النسبة! بس ${teamName(result.winnerTeamId!)} أرسل أسرع`
-                    : `نفس المسافة! بس ${teamName(result.winnerTeamId!)} جاوب أسرع`
-                  : voiceMimicQuestion
-                    ? `${teamName(result.winnerTeamId!)} كان الأقرب في التقليد!`
-                    : `${teamName(result.winnerTeamId!)} كان الأقرب!`}
-            </p>
-            {voiceMimicQuestion &&
-              teams.some((teamId) => Boolean(result.voiceClips?.[teamId])) && (
-                <div className="flex flex-wrap items-center justify-center gap-2">
-                  <Button
-                    type="button"
-                    size="sm"
-                    disabled={
-                      revealClipsLoading ||
-                      teams.every((teamId) => !revealClipUrls[teamId])
-                    }
-                    onClick={playBothRevealClips}
-                    data-testid="closest-voice-play-both"
-                    className="inline-flex items-center gap-2 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 font-display text-body font-extrabold text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))] hover:bg-[hsl(var(--brand-gold))]/90"
-                  >
-                    {playingRevealTeamId !== null ? (
-                      <>
-                        <Pause className="size-4" aria-hidden />
-                        إيقاف التشغيل
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="size-4" aria-hidden />
-                        اسمع تقليد الفريقين
-                      </>
-                    )}
-                  </Button>
-                </div>
-              )}
-            {item?.slider && (
-              <div
-                className="rounded-[var(--radius)] border bg-[#fff6df] px-6 py-8 text-[#10253f]"
-                data-testid="closest-continuum-reveal"
-              >
-                <div className="relative h-16">
-                  <div
-                    className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 rounded-full bg-[#10253f]/20"
-                    style={
-                      colourQuestion ? { background: HUE_TRACK } : undefined
-                    }
-                  />
-                  {[
-                    ...teams.map((teamId, lane) => ({
-                      id: teamId,
-                      value: result.answers[teamId],
-                      target: false,
-                      lane,
-                    })),
-                    {
-                      id: "target",
-                      value: result.correctValue,
-                      target: true,
-                      lane: 1,
-                    },
-                  ].map((marker) =>
-                    marker.value === null ? null : (
-                      <div
-                        key={marker.id}
-                        className={cn(
-                          "absolute size-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white shadow",
-                          marker.target
-                            ? "bg-brand-gold"
-                            : teamIdentityOf(marker.id, snapshot?.teams ?? [])
-                                .dot,
-                        )}
-                        style={{
-                          left: `${Math.max(0, Math.min(100, ((Number(marker.value) - item.slider!.min) / (item.slider!.max - item.slider!.min)) * 100))}%`,
-                          top: marker.target
-                            ? "50%"
-                            : marker.lane === 0
-                              ? "12%"
-                              : "88%",
-                        }}
-                        title={
-                          marker.target
-                            ? "الإجابة الصحيحة"
-                            : teamName(marker.id)
-                        }
-                      />
+            }
+          />
+        );
+      }
+      if (form !== "voice") {
+        const min = item?.slider?.min ?? 0;
+        const max = item?.slider?.max ?? 1;
+        const answerAt =
+          max > min ? Math.max(0, Math.min(1, (result.correctValue - min) / (max - min))) : 0.5;
+        const answer =
+          form === "hue" ? (
+            <ClosestColourChip
+              colour={result.correctValue}
+              {...(pictureUrl
+                ? {
+                    picture: (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={pictureUrl} alt={pictureAlt} className="block h-[68px] w-auto max-w-[200px] rounded-[12px] object-cover" />
                     ),
-                  )}
-                </div>
-                <div
-                  dir="ltr"
-                  className={cn(
-                    "mt-5 flex justify-between gap-3 text-small font-black",
-                    colourQuestion && "hidden",
-                  )}
-                >
-                  <span>
-                    {item.slider.mode === "numeric-range" ||
-                    item.slider.mode === CLOSEST_VOICE_MIMIC_MODE
-                      ? formatValue(item.slider.min)
-                      : item.slider.leftAnchor}
-                  </span>
-                  <span>
-                    {item.slider.mode === "numeric-range" ||
-                    item.slider.mode === CLOSEST_VOICE_MIMIC_MODE
-                      ? formatValue(item.slider.max)
-                      : item.slider.rightAnchor}
-                  </span>
-                </div>
-              </div>
-            )}
-            <div className="grid gap-3 sm:grid-cols-2">
-              {teams.map((teamId) => {
-                const identity = teamIdentityOf(teamId, snapshot?.teams ?? []);
-                const voiceComment = result.voiceComments?.[teamId];
-                const hasClip = Boolean(result.voiceClips?.[teamId]);
-                const clipUrl = revealClipUrls[teamId];
-                const clipFailed = Boolean(revealClipFailed[teamId]);
-                const isThisTeamPlaying = playingRevealTeamId === teamId;
-                return (
-                  <div
-                    key={teamId}
-                    data-testid={`closest-team-result-${teamId}`}
-                    data-closest={
-                      !result.tie && result.winnerTeamId === teamId
-                        ? "true"
-                        : "false"
-                    }
-                    // A team's colour is its dot, never the card: a red card
-                    // beside the answer reads as "wrong". Gold marks the side
-                    // that was closest, because that is game state.
-                    className={cn(
-                      "rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 text-[hsl(var(--brand-navy))]",
-                      !result.tie &&
-                        result.winnerTeamId === teamId &&
-                        "bg-[hsl(var(--brand-gold))] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                    )}
-                  >
-                    <p className="inline-flex items-center gap-2 font-display font-extrabold">
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "size-3.5 shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))]",
-                          identity.dot,
-                        )}
-                      />
-                      {teamName(teamId)}
-                    </p>
-                    <p className="akwaan-numeral mt-1 text-h2 font-black">
-                      {result.answers[teamId] === null ? (
-                        "—"
-                      ) : colourQuestion ? (
-                        <span
-                          role="img"
-                          aria-label={`لون ${teamName(teamId)}`}
-                          data-testid={`closest-team-colour-${teamId}`}
-                          className="inline-block size-10 rounded-full border-4 border-white align-middle shadow"
-                          style={{
-                            background: hueColour(result.answers[teamId]!),
-                          }}
-                        />
-                      ) : item?.slider?.mode === "between-anchors" ? (
-                        "موضع الفريق"
-                      ) : item?.slider || voiceMimicQuestion ? (
-                        formatValue(result.answers[teamId])
-                      ) : (
-                        result.answers[teamId]
-                      )}
-                    </p>
-                    {voiceMimicQuestion ? (
-                      <div className="mt-2 flex flex-col items-center gap-2">
-                        {voiceComment ? (
-                          <p
-                            data-testid={`closest-voice-comment-${teamId}`}
-                            className="rounded-[12px] border-2 border-dashed border-brand-dash bg-white/85 px-3 py-1.5 text-small font-bold text-brand-plum"
-                          >
-                            {voiceComment}
-                          </p>
-                        ) : (
-                          <p className="text-small font-bold text-brand-plum">
-                            {result.answers[teamId] === null
-                              ? "لم يُرسل تقليد"
-                              : `نسبة التطابق ${formatValue(result.answers[teamId]!)}`}
-                          </p>
-                        )}
-                        {hasClip && (
-                          <button
-                            type="button"
-                            disabled={!clipUrl || revealClipsLoading}
-                            onClick={() =>
-                              isThisTeamPlaying
-                                ? stopRevealAudio()
-                                : playRevealClipForTeam(teamId)
-                            }
-                            data-testid={`closest-voice-play-${teamId}`}
-                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white px-3.5 text-small font-extrabold text-[hsl(var(--brand-navy))] transition-colors active:bg-brand-lavender disabled:opacity-50"
-                          >
-                            {isThisTeamPlaying ? (
-                              <>
-                                <Pause className="size-3.5" aria-hidden />
-                                إيقاف
-                              </>
-                            ) : (
-                              <>
-                                <Play className="size-3.5" aria-hidden />
-                                اسمع تقليد {teamName(teamId)}
-                              </>
-                            )}
-                          </button>
-                        )}
-                        {hasClip && clipFailed && (
-                          <p className="text-xs font-semibold text-brand-slate">
-                            التسجيل غير متاح
-                          </p>
-                        )}
-                      </div>
-                    ) : (
-                      <p className="text-small font-bold text-brand-plum">
-                        {item?.slider?.mode === "between-anchors"
-                          ? "على المقياس المشترك"
-                          : result.distances[teamId] === null
-                            ? "لم تُرسل إجابة"
-                            : colourQuestion
-                              ? `بفارق ${Math.round(result.distances[teamId]!)} درجة لون`
-                              : `بفارق ${item?.slider ? formatValue(result.distances[teamId]!) : result.distances[teamId]}`}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-            {snapshot?.match?.availableActions.includes("challenge:continue")
-              ? null
-              : null}
-            {snapshot?.participants.some(
-              (person) => person.role === "controller",
-            ) &&
-            runtime.availableActions.includes("mode:advance-closest-item") ? (
-              <Button
-                size="lg"
-                onClick={() =>
-                  gameplayCommand("gameplay-command", {
-                    roundId: round?.id,
-                    commandType: "advance-closest-item",
-                    payload: {},
-                  })
+                  }
+                : {})}
+            />
+          ) : form === "line" ? (
+            answerLabel ? <ClosestAnswerChip>{answerLabel}</ClosestAnswerChip> : null
+          ) : (
+            <ClosestAnswerChip>{formatValue(result.correctValue)}</ClosestAnswerChip>
+          );
+        return (
+          <ClosestTvReveal
+            {...(scope ? { scope } : {})}
+            progress={progress}
+            form={form}
+            title={form === "hue" ? CLOSEST_COPY.hueReveal : prompt}
+            teams={stageTeams}
+            markers={closestMarkers({ result, teamIds: teams, min, max })}
+            {...(ends ? { ends } : {})}
+            answer={answer}
+            answerAt={answerAt}
+            formatValue={formatValue}
+            {...(tieLine ? { tieLine } : {})}
+            nav={nav}
+            rayColor={rayColor}
+          />
+        );
+      }
+    }
+    // The phone: how it went for this team, and the way on.
+    const ownTeamId = actorTeamId || ownTeamOfPhone;
+    const ownSlot = teamIdentityOf(ownTeamId, allTeams).slot;
+    return (
+      <RyoPhoneAfter
+        slot={ownSlot}
+        delta={winnerId && winnerId === ownTeamId ? 1 : 0}
+        title={
+          tieLine ??
+          (winnerId
+            ? form === "voice"
+              ? closestVoiceWinnerTitle(teamName(winnerId))
+              : closestNearerTitle(teamName(winnerId))
+            : CLOSEST_COPY.even)
+        }
+        line={
+          form === "number"
+            ? formatValue(result.correctValue)
+            : form === "line"
+              ? (answerLabel ?? "")
+              : form === "voice" && ownTeamId && result.voiceComments?.[ownTeamId]
+                ? result.voiceComments[ownTeamId]!
+                : ""
+        }
+        nav={
+          advanceButton
+            ? {
+                kind: "button",
+                label: closestNextLabelPhone(itemIndex),
+                onClick: advanceButton,
+                busy: advancing,
+              }
+            : navName
+              ? {
+                  kind: "line",
+                  text: navigatorLine(navName, "phone"),
+                  slot: navSlot,
+                  ...(navigatorPerson?.avatarKey ? { avatarKey: navigatorPerson.avatarKey } : {}),
                 }
-                data-testid="closest-next-item"
-              >
-                {itemIndex === 2 ? "عرض نتيجة التحدي" : "السؤال التالي"}
-              </Button>
-            ) : (
-              <p className="text-small font-bold text-muted-foreground">
-                بانتظار المضيف للمتابعة…
-              </p>
-            )}
-          </section>
+              : { kind: "none" }
+        }
+      />
+    );
+  }
+  if (revealed) {
+    return phone ? (
+      <RyoPhoneWaiting testId="closest-phone-complete">عيونكم على الشاشة</RyoPhoneWaiting>
+    ) : null;
+  }
+
+  // ── The question, on the room's screen ───────────────────────────────────
+  const colourShowing = form === "hue" && !pictureGrey;
+  if (!phone) {
+    if (stageTeams.length !== 2) return null;
+    const doingOf = (teamId: string): ClosestTeamDoing => {
+      if (submitted[teamId]) return "locked";
+      if (colourShowing) return "watching";
+      if (form === "voice") {
+        if (voiceListening) return voiceTurnTeamId === teamId || voiceTurnTeamId === null ? "first" : "after";
+        return voiceTurnTeamId === teamId || voiceTurnTeamId === null ? "recording" : "listening";
+      }
+      return "moving";
+    };
+    const turnTeam = stageTeams.find((team) => team.id === voiceTurnTeamId) ?? stageTeams[0]!;
+    const nextTeam = stageTeams.find((team) => team.id !== turnTeam.id && !submitted[team.id]);
+    const title =
+      form === "hue" && colourShowing
+        ? CLOSEST_COPY.showColour
+        : form === "voice"
+          ? voiceListening
+            ? CLOSEST_COPY.hear
+            : closestVoiceTurnTitle(turnTeam.name)
+          : prompt;
+    return (
+      <>
+        {form === "voice" && item?.media?.type === "audio" && item.media.url && (
+          <div className="sr-only">
+            <VoiceMimicReferenceAudio
+              key={voiceTurnTeamId ?? "first"}
+              url={item.media.url}
+              stopped={revealed}
+              listeningMs={voiceListening ? (recordOpensInMs ?? null) : 0}
+              turnTeamName={voiceTurnTeamId ? teamName(voiceTurnTeamId) : null}
+              judgingTeamName={voiceJudgingTeamId ? teamName(voiceJudgingTeamId) : null}
+            />
+          </div>
         )}
-      </div>
-    </ChallengeFrame>
-  );
+        {form !== "voice" && item?.media?.type === "audio" && item.media.url && (
+          <div className="sr-only">
+            <MarhalaQuestionAudio url={item.media.url} />
+          </div>
+        )}
+        <ClosestTvQuestion
+          {...(scope ? { scope } : {})}
+          progress={progress}
+          form={form}
+          title={title}
+          teams={[stageTeams[0]!, stageTeams[1]!]}
+          doing={[doingOf(stageTeams[0]!.id), doingOf(stageTeams[1]!.id)]}
+          {...(timer && !(form === "voice" && (voiceListening || voiceJudging)) ? { timer } : {})}
+          {...((form === "hue" || form === "number") && pictureUrl
+            ? {
+                picture: (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={pictureUrl}
+                    alt={pictureAlt}
+                    data-testid="closest-question-image"
+                    {...(form === "hue"
+                      ? { "data-colour": pictureGrey ? "grey" : "shown" }
+                      : {})}
+                    className={cn(
+                      "box-border block w-full rounded-[26px]",
+                      form === "hue" ? "max-h-[400px]" : "max-h-[330px]",
+                      "border-[3px] border-[hsl(var(--brand-navy))] bg-white object-contain shadow-[6px_7px_0_hsl(var(--brand-navy))] transition-[filter] duration-500 motion-reduce:transition-none",
+                      form === "hue" && pictureGrey && "grayscale",
+                    )}
+                  />
+                ),
+              }
+            : {})}
+          {...(form === "line" && ends ? { anchors: ends } : {})}
+          {...(numberReferences ? { anchors: numberReferences } : {})}
+          {...(item?.slider?.targetTranscript ? { transcript: item.slider.targetTranscript } : {})}
+          {...(form === "voice"
+            ? {
+                voiceTurn: {
+                  now: turnTeam,
+                  ...(nextTeam ? { next: nextTeam } : {}),
+                  hearing: voiceListening,
+                },
+              }
+            : {})}
+          rayColor={rayColor}
+        />
+      </>
+    );
+  }
+
+  // ── The question, on a phone ─────────────────────────────────────────────
+  const otherTeamId = teams.find((teamId) => teamId !== actorTeamId);
+  const otherTeam = otherTeamId
+    ? {
+        name: teamName(otherTeamId),
+        slot: teamIdentityOf(otherTeamId, allTeams).slot,
+        verb: submitted[otherTeamId]
+          ? form === "hue"
+            ? CLOSEST_COPY.lockedColour
+            : form === "line"
+              ? CLOSEST_COPY.lockedPlace
+              : CLOSEST_COPY.lockedNumber
+          : form === "hue"
+            ? CLOSEST_COPY.choosingColour
+            : CLOSEST_COPY.moving,
+      }
+    : undefined;
+  if (effectiveOwnSubmitted && actorTeamId) {
+    const pick =
+      ownSubmittedValue === undefined ? (
+        "✓"
+      ) : form === "hue" ? (
+        <span
+          role="img"
+          aria-label="لونكم"
+          className="block size-9 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))]"
+          style={{ background: hueColour(ownSubmittedValue) }}
+        />
+      ) : form === "line" && item?.slider ? (
+        <span dir="ltr" className="relative block h-[18px] w-40 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white">
+          <i
+            className="absolute -top-2 block size-[30px] -translate-x-1/2 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))]"
+            style={{
+              left: `${Math.max(0, Math.min(100, ((ownSubmittedValue - item.slider.min) / (item.slider.max - item.slider.min)) * 100))}%`,
+            }}
+          />
+        </span>
+      ) : (
+        <bdi>{formatValue(ownSubmittedValue)}</bdi>
+      );
+    return (
+      <>
+        <ClosestPhoneLocked
+          pick={pick}
+          {...(otherTeam ? { otherTeam } : {})}
+        />
+        {localVoiceSubmitted?.commentAr && (
+          <p className="sr-only">{localVoiceSubmitted.commentAr}</p>
+        )}
+      </>
+    );
+  }
+  if (form === "voice") {
+    if (canAnswer || watching) {
+      return (
+        <PhoneFrameBody>
+          <main
+            data-testid="closest-phone-voice"
+            className="box-border flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[clamp(12px,2.8dvh,22px)]"
+          >
+            <h1 className="m-0 mt-2 flex-none text-center font-play text-[28px] font-bold leading-10">
+              {CLOSEST_COPY.yourTurn}
+            </h1>
+            <div className="flex min-h-0 flex-1 flex-col" data-testid="closest-answer-controls">
+              <VoiceMimicRecorder
+                key={`${runtime.runtimeId}:${round?.id ?? "round"}:${item?.id ?? itemIndex}`}
+                clipKind={item?.slider?.clipKind ?? "speech"}
+                maxRecordSeconds={item?.slider?.maxRecordSeconds}
+                targetTranscript={item?.slider?.targetTranscript}
+                referenceAudioUrl={
+                  item?.media?.type === "audio" && item.media.url ? getMediaUrl(item.media.url) : null
+                }
+                remainingMs={remainingMs}
+                listeningMs={voiceListening ? (recordOpensInMs ?? null) : 0}
+                disabled={!canAnswer}
+                submitting={sending}
+                errorMessage={voiceError}
+                onSubmit={submitVoiceMimic}
+                briefShown={false}
+              />
+            </div>
+          </main>
+        </PhoneFrameBody>
+      );
+    }
+    return (
+      <RyoPhoneWaiting testId="closest-voice-wait-turn">
+        {voiceJudgingTeamId
+          ? `جاري تحكيم تقليد ${teamName(voiceJudgingTeamId)}…`
+          : `دور ${teamName(voiceTurnTeamId ?? "")} يسجّل الحين`}
+      </RyoPhoneWaiting>
+    );
+  }
+  if (colourShowing) {
+    return (
+      <RyoPhoneWaiting testId="closest-phone-watch-colour">عيونكم على الشاشة</RyoPhoneWaiting>
+    );
+  }
+  if ((canAnswer || watching) && item?.slider) {
+    const slider = item.slider;
+    const holder = assigned[actorTeamId];
+    return (
+      <ClosestPhonePointer
+        form={form}
+        {...(timer ? { timer } : {})}
+        prompt={prompt}
+        chosen={chosen}
+        display={
+          form === "number"
+            ? formatClosestValue(Number(estimate), { ...slider, unit: undefined })
+            : ""
+        }
+        {...(form === "number" && slider.unit ? { unit: slider.unit } : {})}
+        {...(form === "hue"
+          ? { hint: CLOSEST_COPY.colourHint }
+          : form === "line" && slider.leftAnchor && slider.rightAnchor
+            ? { hint: closestAnchorHint(slider.leftAnchor, slider.rightAnchor) }
+            : {})}
+        slider={{
+          min: slider.min,
+          max: slider.max,
+          step: slider.step,
+          value: estimate,
+          valueText: !chosen
+            ? "لم تختاروا تقديركم بعد"
+            : form === "number"
+              ? formatValue(Number(estimate))
+              : form === "hue"
+                ? `درجة اللون ${Math.round(Number(estimate))} من 360`
+                : `${Math.round(sliderProgress)}٪`,
+          onChange: (value) => {
+            setChosen(true);
+            setEstimate(value);
+          },
+          onNudge: nudge,
+        }}
+        {...(ends ? { ends } : {})}
+        lockDisabled={sending || !hasEstimate || !canAnswer}
+        sending={sending}
+        onLock={submitEstimate}
+        readOnly={watching}
+        {...(watching ? { readOnlyLine: `${nameOf(holder ?? "")} يحرّك المؤشر…` } : {})}
+      />
+    );
+  }
+  return <RyoPhoneWaiting testId="closest-phone-status">عيونكم على الشاشة</RyoPhoneWaiting>;
 }

@@ -9,6 +9,7 @@ import {
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
 import {
+  EligibleParticipant,
   assertTeamActionAuthorized,
   assignNextTeamActionOrHold,
   assignmentFor,
@@ -21,6 +22,15 @@ import {
 } from './team-action-assignment';
 import { toSafeQuestionMedia } from './safe-question-media';
 import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
+import {
+  captainOrRotatingPlayer,
+  nextLastHolderId,
+  TeamNavigator,
+} from './team-navigator';
+import {
   CLOSEST_COLOUR_REVEAL_DEFAULT_SECONDS,
   CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
   closestVoiceMimicListenSeconds,
@@ -31,6 +41,21 @@ export const CLOSEST_MODE_KEY = 'closest';
 export const CLOSEST_TIMER_SECONDS = 45;
 export { CLOSEST_VOICE_MIMIC_TIMER_SECONDS };
 export const CLOSEST_ITEM_COUNT = 3;
+
+/**
+ * How long a resolved item's reveal holds before play moves on by itself.
+ *
+ * Same contract as اقرأ خصمك's: the host, or the navigator from their phone,
+ * can cut it short with `advance-closest-item`; otherwise the deadline
+ * scheduler issues that same command when the hold ends.
+ */
+export const CLOSEST_REVEAL_HOLD_SECONDS = Number(
+  process.env.CLOSEST_REVEAL_HOLD_SECONDS ?? 20,
+);
+export const CLOSEST_ADVANCE_COMMAND = 'advance-closest-item';
+/** The runtime phase that holds a resolved item's reveal on screen. */
+export const CLOSEST_REVEAL_PHASE = 'revealed';
+
 export const closestAnswerAction = (teamId: string) =>
   `closest.answer.${teamId}`;
 
@@ -59,6 +84,11 @@ export interface ClosestRuntimeItem {
     displayFormat?: 'number' | 'calendar-year';
     leftAnchor?: string;
     rightAnchor?: string;
+    /**
+     * `between-anchors` only: the answer in words («22 فبراير»), shown on the
+     * reveal. Never projected while the item is being answered.
+     */
+    answerLabel?: string;
     /** `voice-mimic` only: whether the reference clip is speech or a sound effect. */
     clipKind?: 'speech' | 'sound-effect';
     /** `voice-mimic` only: maximum recording duration in seconds. */
@@ -177,6 +207,14 @@ export interface ClosestItemResult {
    * and not the item still knows how to render it.
    */
   sliderMode?: 'colour-hue' | 'voice-mimic';
+  /** `between-anchors` only, when authored: the answer in words. */
+  answerLabel?: string;
+  /**
+   * How the item's numbers read — unit, range, anchors — so a recap that has
+   * the result and not the item shows them as play did. Set only once the
+   * item is resolved (results are post-reveal); never carries answer data.
+   */
+  slider?: ClosestResultSlider;
   answers: Record<string, number | null>;
   distances: Record<string, number | null>;
   assignedParticipantIds: Record<string, string>;
@@ -373,6 +411,34 @@ function noPayload(payload: GameplayCommandPayload): GameplayCommandPayload {
   return {};
 }
 
+/** The public reading of an item's slider, as a result carries it. */
+export interface ClosestResultSlider {
+  mode: NonNullable<ClosestRuntimeItem['slider']>['mode'];
+  min: number;
+  max: number;
+  step?: number;
+  unit?: string;
+  displayFormat?: 'number' | 'calendar-year';
+  leftAnchor?: string;
+  rightAnchor?: string;
+}
+
+function resultSlider(
+  slider: ClosestRuntimeItem['slider'],
+): ClosestResultSlider | undefined {
+  if (!slider) return undefined;
+  return {
+    mode: slider.mode,
+    min: slider.min,
+    max: slider.max,
+    ...(slider.step !== undefined ? { step: slider.step } : {}),
+    ...(slider.unit ? { unit: slider.unit } : {}),
+    ...(slider.displayFormat ? { displayFormat: slider.displayFormat } : {}),
+    ...(slider.leftAnchor ? { leftAnchor: slider.leftAnchor } : {}),
+    ...(slider.rightAnchor ? { rightAnchor: slider.rightAnchor } : {}),
+  };
+}
+
 export function gradeClosestItem(input: {
   item: ClosestRuntimeItem;
   teamIds: string[];
@@ -415,6 +481,12 @@ export function gradeClosestItem(input: {
     contentItemId: input.item.id,
     prompt: input.item.prompt,
     correctValue: input.item.correctValue,
+    ...(input.item.slider ? { slider: resultSlider(input.item.slider) } : {}),
+    ...(input.item.slider?.mode === 'between-anchors' &&
+    typeof input.item.slider.answerLabel === 'string' &&
+    input.item.slider.answerLabel.trim()
+      ? { answerLabel: input.item.slider.answerLabel.trim() }
+      : {}),
     ...(input.item.slider?.mode === 'colour-hue'
       ? { sliderMode: 'colour-hue' as const }
       : isVoiceMimic
@@ -531,7 +603,11 @@ function resolve(
     answersJson: '{}',
     ...(runtime.voiceMetaJson !== undefined ? { voiceMetaJson: '{}' } : {}),
     teamActionJson: serializeTeamActionAssignments(cleared),
-    deadlineAt: null,
+    // The reveal holds, then the scheduler moves the room on by itself.
+    deadlineAt: new Date(
+      (context.now ?? fail('Server command time is missing')).getTime() +
+        CLOSEST_REVEAL_HOLD_SECONDS * 1000,
+    ).toISOString(),
   });
   return {
     runtimeState: next,
@@ -645,6 +721,10 @@ function handle(
         'This Closest item is not accepting answers',
       );
     }
+    assertChallengeItemVisible(
+      runtime.visibleFrom as string | undefined,
+      context.now ?? fail('Server command time is missing'),
+    );
     const participantId = context.submitterParticipantId;
     if (!participantId) {
       throw new LiveSessionDomainError(
@@ -766,6 +846,10 @@ function handle(
         'No voice take is being collected',
       );
     }
+    assertChallengeItemVisible(
+      runtime.visibleFrom as string | undefined,
+      context.now ?? fail('Server command time is missing'),
+    );
     const teamId = submitterTeam(context, runtime, command.payload);
     assertVoiceTurn(runtime, teamId);
     const now = context.now ?? fail('Server command time is missing');
@@ -861,8 +945,25 @@ function handle(
     );
   }
   const current = Number(runtime.currentItemIndex);
+  // Whoever moved the room on, the navigator's turn was used: the next reveal
+  // goes to the next player of the picking team (unless its captain is here).
+  const lastNavigator = nextLastHolderId(
+    closestNavigator({
+      runtimeState: runtime,
+      participants: context.eligibleParticipants ?? [],
+    }),
+    typeof runtime.navigatorLastId === 'string'
+      ? runtime.navigatorLastId
+      : undefined,
+  );
+  const moved: GameplayModeState = {
+    ...runtime,
+    deadlineAt: null,
+    ...(lastNavigator ? { navigatorLastId: lastNavigator } : {}),
+  };
+  delete moved.visibleFrom;
   if (current === CLOSEST_ITEM_COUNT - 1) {
-    const completed = validateRuntime({ ...runtime, phase: 'completed' });
+    const completed = validateRuntime({ ...moved, phase: 'completed' });
     return {
       runtimeState: completed,
       roundState: validateRound({ phase: 'completed', itemIndex: current }),
@@ -879,7 +980,7 @@ function handle(
   const nextIndex = current + 1;
   const nextItem = itemsOf(runtime)[nextIndex];
   const next = validateRuntime({
-    ...withoutVoiceTurn(runtime),
+    ...withoutVoiceTurn(moved),
     currentItemIndex: nextIndex,
     phase: 'collecting',
     answersJson: '{}',
@@ -898,6 +999,63 @@ function handle(
     eventPayload: { itemIndex: nextIndex },
     effects: [],
   };
+}
+
+/**
+ * Who moves the room past a held reveal from their phone.
+ *
+ * The team that picked this challenge navigates: its captain while connected,
+ * otherwise its players take turns, one reveal each (`captainOrRotatingPlayer`).
+ * Only while a reveal is held — at any other moment there is nothing to press.
+ *
+ * `participants` must be the session's team players in roster order; the
+ * permission check and the snapshot pass the same list.
+ */
+export function closestNavigator(input: {
+  runtimeState: GameplayModeState;
+  participants: readonly EligibleParticipant[];
+  /** The session's lobby captains, for a rotation built without one. */
+  captains?: Readonly<Record<string, string | undefined>>;
+}): TeamNavigator | undefined {
+  const runtime = input.runtimeState;
+  let teams: string[];
+  try {
+    teams = teamsOf(runtime);
+  } catch {
+    return undefined;
+  }
+  const teamId =
+    typeof runtime.pickingTeamId === 'string' &&
+    teams.includes(runtime.pickingTeamId)
+      ? runtime.pickingTeamId
+      : teams[0];
+  let captainId: string | undefined;
+  try {
+    captainId = parseTeamActionAssignments(
+      runtime.teamActionJson,
+    ).rotations.find((rotation) => rotation.teamId === teamId)?.captainId;
+  } catch {
+    captainId = undefined;
+  }
+  return captainOrRotatingPlayer({
+    teamId,
+    participants: input.participants,
+    captainId: captainId ?? input.captains?.[teamId],
+    lastHolderId:
+      typeof runtime.navigatorLastId === 'string'
+        ? runtime.navigatorLastId
+        : undefined,
+  });
+}
+
+/** The slider as a player may see it: never the answer's own words. */
+function publicSlider(
+  slider: ClosestRuntimeItem['slider'],
+): ClosestRuntimeItem['slider'] {
+  if (!slider) return slider;
+  const visible = { ...slider };
+  delete visible.answerLabel;
+  return visible;
 }
 
 function publicState(
@@ -926,9 +1084,25 @@ function publicState(
       media: toSafeQuestionMedia(
         item.media as ContentItemMedia | null | undefined,
       ),
-      ...(item.slider ? { slider: item.slider } : {}),
+      ...(item.slider ? { slider: publicSlider(item.slider) } : {}),
     }),
-    deadlineAt: valid.deadlineAt ?? null,
+    // The answer window only. While a reveal holds, `deadlineAt` is when the
+    // room moves on, which is `advanceAt` — never a timer to draw.
+    deadlineAt: revealed ? null : (valid.deadlineAt ?? null),
+    ...(valid.phase === CLOSEST_REVEAL_PHASE
+      ? {
+          advanceAt:
+            typeof valid.deadlineAt === 'string' ? valid.deadlineAt : null,
+        }
+      : {}),
+    // The count before the first question: the question opens here. Every
+    // screen derives the count from it and the server clock, so a reload
+    // mid-count rejoins it.
+    visibleFrom:
+      typeof valid.visibleFrom === 'string' ? valid.visibleFrom : null,
+    ...(typeof valid.pickingTeamId === 'string'
+      ? { pickingTeamId: valid.pickingTeamId }
+      : {}),
     // «تذكّر اللون»: the moment the picture loses its colour, derived from the
     // same server deadline as the timer so a screen that reloads mid-question
     // cannot buy a second look. Null until the deadline is armed — the screen
@@ -936,7 +1110,7 @@ function publicState(
     ...(item.slider?.mode === 'colour-hue'
       ? {
           mediaGreyAt:
-            typeof valid.deadlineAt === 'string'
+            !revealed && typeof valid.deadlineAt === 'string'
               ? new Date(
                   new Date(valid.deadlineAt).getTime() -
                     (CLOSEST_TIMER_SECONDS -
@@ -955,6 +1129,7 @@ function publicState(
           voiceTurnTeamId: revealed ? null : closestVoiceTurnTeam(valid),
           voiceJudgingTeamId: revealed ? null : voiceJudgingTeam(valid),
           recordOpensAt:
+            !revealed &&
             typeof valid.deadlineAt === 'string' &&
             voiceJudgingTeam(valid) === null
               ? new Date(
@@ -1022,6 +1197,8 @@ export const CLOSEST_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     source: 'runtime-state',
     commandType: 'expire-closest-item',
     activePhases: ['collecting'],
+    // A held reveal moves on by itself when its hold ends.
+    commandTypeByPhase: { [CLOSEST_REVEAL_PHASE]: CLOSEST_ADVANCE_COMMAND },
     // Fair-start: the first item's clock is armed only once a presentation
     // surface is ready (see `activatePresentation`), so a slow client cold-start
     // never eats into the configured window.
@@ -1031,15 +1208,27 @@ export const CLOSEST_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   // the `collecting` phase, so activation re-stamps that clock from `now`; the
   // configured window is unchanged — only its origin moves from launch to
   // activation. Later items already re-anchor when they open.
-  activatePresentation: (state, now) =>
-    String((state as { phase?: unknown }).phase) === 'collecting'
-      ? {
-          ...state,
-          deadlineAt: new Date(
-            now.getTime() + activeItemTimerSeconds(state) * 1000,
-          ).toISOString(),
-        }
-      : state,
+  //
+  // The first question opens behind the shared one-time count: it becomes
+  // visible at `visibleFrom` and its window starts there. The colour picture
+  // and the voice clip are timed from the same deadline, so they start there
+  // too.
+  activatePresentation: (state, now, context) => {
+    if (String((state as { phase?: unknown }).phase) !== 'collecting') {
+      return state;
+    }
+    const counted =
+      context?.presentationKind !== 'recurring' &&
+      Number(state.currentItemIndex ?? 0) === 0;
+    const opensAt = counted ? challengeCountVisibleFrom(now) : now;
+    return {
+      ...state,
+      ...(counted ? { visibleFrom: opensAt.toISOString() } : {}),
+      deadlineAt: new Date(
+        opensAt.getTime() + activeItemTimerSeconds(state) * 1000,
+      ).toISOString(),
+    };
+  },
   createInitialRuntimeState: (context) =>
     validateRuntime(context.initialState ?? {}),
   createInitialRoundState(context) {
@@ -1068,10 +1257,12 @@ export const CLOSEST_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         validatePayload: takePayload,
       };
     }
-    if (type === 'advance-closest-item') {
+    if (type === CLOSEST_ADVANCE_COMMAND) {
       return {
         type,
-        authorization: 'controller',
+        // The host, the scheduler when the hold ends (as the host), or the
+        // picking team's navigator from their phone (`closestNavigator`).
+        authorization: 'controller-or-navigator',
         allowedRoundStatuses: ['active'],
         validatePayload: noPayload,
       };

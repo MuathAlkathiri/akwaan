@@ -554,6 +554,21 @@ export function AnswerPayloadFields({
                         set({ closestRightAnchor: e.target.value })
                       }
                     />
+                    {value.closestInteraction === "between-anchors" && (
+                      // Shown on the reveal in place of the number, and only
+                      // there; the question never carries it.
+                      <Input
+                        aria-label="اسم الجواب"
+                        data-testid="closest-answer-label"
+                        maxLength={40}
+                        placeholder="اسم الجواب (اختياري)"
+                        value={value.closestAnswerLabel}
+                        onChange={(e) =>
+                          set({ closestAnswerLabel: e.target.value })
+                        }
+                        className="sm:col-span-2"
+                      />
+                    )}
                   </div>
                 )}
                 {value.closestInteraction === "numeric-references" && (

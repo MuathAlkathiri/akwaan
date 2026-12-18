@@ -45,7 +45,7 @@ import {
   MATCH_REPOSITORY,
   MatchRepository,
 } from '../persistence/match.repository';
-import { MatchChallengeReadinessRequirement } from '../domain/match-challenge-readiness';
+import { EVERY_TEAM_NEEDS_A_PLAYER } from '../domain/match-challenge-readiness';
 import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
 import { MatchChallengeReadinessService } from './match-challenge-readiness.service';
 import { MatchReconciliationService } from './match-reconciliation.service';
@@ -55,6 +55,7 @@ import {
   PositionContentState,
 } from './match-content-availability.service';
 import { MatchWorldCatalog } from './match-world.catalog';
+import { matchPicker } from './match-picker';
 
 /**
  * Adds `snapshot.match` to the authoritative live-session snapshot.
@@ -65,24 +66,7 @@ import { MatchWorldCatalog } from './match-world.catalog';
  * included — no unresolved random World, no mechanic-private payload, and no
  * ScoreEvent internals beyond the totals a scoreboard needs.
  */
-/**
- * The floor under every challenge: one player on each side.
- *
- * Starting the session is deliberately not blocked — the waiting room lets a
- * host begin with a side empty, because the QR stays up on the challenge screen
- * for whoever is late. So the block lives here instead, where a challenge would
- * otherwise be played by a team that cannot answer it.
- *
- * It asks for a team-assigned player and not a connected one. A mechanic that
- * needs no phones has no reason to care whether a screen is awake, and a
- * mechanic that does care states its own requirement, which wins over this.
- */
-export const EVERY_TEAM_NEEDS_A_PLAYER: MatchChallengeReadinessRequirement = {
-  minParticipantsPerTeam: 1,
-  requiresBothTeams: true,
-  requiresTeamAssignment: true,
-  requiresConnectedPresence: false,
-};
+export { EVERY_TEAM_NEEDS_A_PLAYER };
 
 @Injectable()
 export class MatchSnapshotComposer
@@ -196,6 +180,7 @@ export class MatchSnapshotComposer
   ): Promise<LiveSessionMatchProjection> {
     const presentation = MATCH_STAGE_PRESENTATION[match.stage];
     const isController = actor.kind === 'user';
+    const unified = await this.unified(match, actor, sessionId);
 
     return {
       id: match.id,
@@ -216,7 +201,7 @@ export class MatchSnapshotComposer
             firstChooserTeamId: match.coinToss.winnerTeamId,
           }
         : { status: 'pending' },
-      unified: await this.unified(match, actor, sessionId),
+      unified,
       ...(match.currentChallenge
         ? {
             currentChallenge: {
@@ -262,7 +247,9 @@ export class MatchSnapshotComposer
       match.status === MatchStatus.COMPLETED
         ? { result: this.result(match) }
         : {}),
-      availableActions: isController ? this.controllerActions(match) : [],
+      availableActions: isController
+        ? this.controllerActions(match)
+        : this.pickerActions(match, actor, unified),
     };
   }
 
@@ -308,8 +295,13 @@ export class MatchSnapshotComposer
     // «خلّصتوها ✓» and «غير متاح»: only asked while the board is the screen,
     // which is the only place they are shown, so a challenge in progress never
     // pays for it.
+    // The result screen too: the picker's phone chooses the next challenge
+    // from there, and must see the same played and unavailable positions.
     const contentState =
-      this.availability && sessionId && match.stage === MatchStage.BOARD
+      this.availability &&
+      sessionId &&
+      (match.stage === MatchStage.BOARD ||
+        match.stage === MatchStage.CHALLENGE_RESULT)
         ? await this.availability.positionContentState(match, sessionId)
         : undefined;
     const preflight = await this.unifiedPreflight(match, actor);
@@ -362,7 +354,57 @@ export class MatchSnapshotComposer
         ? { selectingTeamId: match.selectingTeamId }
         : {}),
       ...(preflight ? { preflight } : {}),
+      ...(await this.picking(match)),
     };
+  }
+
+  /** Who picks the next challenge from their phone (see `matchPicker`). */
+  private async picking(
+    match: Match,
+  ): Promise<
+    Pick<LiveSessionUnifiedMatchProjection, 'pickingTeamId' | 'picker'>
+  > {
+    if (!match.pickingTeamId()) return {};
+    const session = await this.sessions.findById(match.liveSessionId);
+    if (!session) return {};
+    const { pickingTeamId, picker } = matchPicker(match, session.serialize());
+    return {
+      ...(pickingTeamId ? { pickingTeamId } : {}),
+      picker: picker ?? null,
+    };
+  }
+
+  /**
+   * What the picker's phone may do: choose a position on the result screen or
+   * the board, and start the prepared one once every team has its players.
+   * Every other phone gets nothing — the server refuses them the same way.
+   */
+  private pickerActions(
+    match: Match,
+    actor: LiveSessionActor,
+    unified: LiveSessionUnifiedMatchProjection,
+  ): string[] {
+    if (
+      actor.kind !== 'participant' ||
+      match.status !== MatchStatus.ACTIVE ||
+      !unified.picker ||
+      unified.picker.participantId !== actor.participantId
+    ) {
+      return [];
+    }
+    if (
+      match.stage === MatchStage.CHALLENGE_RESULT ||
+      match.stage === MatchStage.BOARD
+    ) {
+      return ['match:pick-challenge'];
+    }
+    if (
+      match.stage === MatchStage.PREFLIGHT &&
+      unified.preflight?.readyToLaunch
+    ) {
+      return ['match:start-challenge'];
+    }
+    return [];
   }
 
   /**

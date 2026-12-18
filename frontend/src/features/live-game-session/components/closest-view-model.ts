@@ -1,0 +1,232 @@
+/**
+ * «مين أقرب»'s screens as plain data: which form the question takes, what
+ * the room and the phones say at each moment, and where each team's pointer
+ * lands on the reveal. Pure, so the copy and the leak rules are tested
+ * without a session.
+ */
+
+import type { ClosestSlider } from "../closest-value";
+import { CLOSEST_COLOUR_MODE } from "../closest-colour";
+import { CLOSEST_VOICE_MIMIC_MODE } from "../closest-value";
+
+/** The four forms of «مين أقرب». */
+export type ClosestForm = "number" | "hue" | "line" | "voice";
+
+export function closestFormOf(
+  slider: Pick<ClosestSlider, "mode"> | undefined,
+  resultMode?: string,
+): ClosestForm {
+  const mode = slider?.mode ?? resultMode;
+  if (mode === CLOSEST_COLOUR_MODE) return "hue";
+  if (mode === CLOSEST_VOICE_MIMIC_MODE) return "voice";
+  if (mode === "between-anchors") return "line";
+  return "number";
+}
+
+/** The item result the server projects once an item is revealed. */
+export interface ClosestRevealResult {
+  correctValue: number;
+  sliderMode?: string;
+  answers: Record<string, number | null>;
+  distances: Record<string, number | null>;
+  winnerTeamId: string | null;
+  tie: boolean;
+  decidedBy?: "first-answer";
+  /** Between-anchors only: the answer's name, when the author gave one. */
+  answerLabel?: string;
+  voiceClips?: Record<string, string | null>;
+  voiceComments?: Record<string, string | null>;
+}
+
+/** Fixed lines, verbatim. */
+export const CLOSEST_COPY = {
+  challenge: "مين أقرب",
+  pointer: "المؤشر",
+  lockNumber: "ثبّتوا الرقم",
+  lockColour: "ثبّتوا اللون",
+  lockPlace: "ثبّتوا المكان",
+  colourHint: "حرّك المؤشر ولوّنها",
+  moving: "يحرّكون المؤشر...",
+  choosingColour: "يختارون اللون...",
+  lockedNumber: "ثبّتوا رقمهم",
+  lockedColour: "ثبّتوا لونهم",
+  lockedPlace: "ثبّتوا مكانهم",
+  watching: "عيونهم على الشاشة",
+  showColour: "احفظوا اللون!",
+  hueReveal: "هذا هو اللون!",
+  nearest: "الأقرب",
+  nearestColour: "الأقرب للون",
+  further: "أبعد شوي",
+  hear: "اسمعوا المقطع زين!",
+  firstToMimic: "أول من يقلّد",
+  after: "بعدهم",
+  recording: "يسجّلون...",
+  laughing: "يسمعون ويضحكون",
+  bothCount: "النبرة والكلمات، الثنتين تنحسب",
+  yourTurn: "دوركم، قلّدوه!",
+  nextPhone: "السؤال اللي بعده",
+  results: "شوفوا النتيجة",
+  even: "تعادل",
+} as const;
+
+/** «معذه أقرب!»: on a phone after the reveal. */
+export function closestNearerTitle(teamName: string): string {
+  return `${teamName} أقرب!`;
+}
+
+/** «نفس المسافة، بس معذه أسرع!»: equal distance, the faster team took it. */
+export function closestTieLine(teamName: string): string {
+  return `نفس المسافة، بس ${teamName} أسرع!`;
+}
+
+/** «حطوا المؤشر في مكانه بين 1 يناير و31 ديسمبر». */
+export function closestAnchorHint(left: string, right: string): string {
+  return `حطوا المؤشر في مكانه بين ${left} و${right}`;
+}
+
+/** «دور معذه يقلّدون!». */
+export function closestVoiceTurnTitle(teamName: string): string {
+  return `دور ${teamName} يقلّدون!`;
+}
+
+/** «بعد المقطع يبدأ معذه». */
+export function closestVoiceStartsLine(teamName: string): string {
+  return `بعد المقطع يبدأ ${teamName}`;
+}
+
+/** «معذه أقرب للمقطع!». */
+export function closestVoiceWinnerTitle(teamName: string): string {
+  return `${teamName} أقرب للمقطع!`;
+}
+
+/** «بينهم وبينه 2». */
+export function closestGapLine(gap: string): string {
+  return `بينهم وبينه ${gap}`;
+}
+
+/** «الحين معذه» / «بعدهم الفريق الثاني». */
+export function closestVoiceNowChip(teamName: string): string {
+  return `الحين ${teamName}`;
+}
+export function closestVoiceNextChip(teamName: string): string {
+  return `بعدهم ${teamName}`;
+}
+
+/**
+ * The way on after a reveal, on the room's screen: the next question's
+ * number, or «شوفوا النتيجة» after the last.
+ */
+export function closestNextLabelTv(itemIndex: number, total = 3): string {
+  return itemIndex + 1 >= total
+    ? CLOSEST_COPY.results
+    : `السؤال ${itemIndex + 2}`;
+}
+
+/** The same, on the navigator's phone. */
+export function closestNextLabelPhone(itemIndex: number, total = 3): string {
+  return itemIndex + 1 >= total ? CLOSEST_COPY.results : CLOSEST_COPY.nextPhone;
+}
+
+/** Who moves the room on, as the server names them. */
+export interface StageNavigator {
+  teamId: string;
+  participantId: string;
+  isCaptain: boolean;
+}
+
+export function readNavigator(raw: unknown): StageNavigator | null | undefined {
+  if (raw === null) return null;
+  if (!raw || typeof raw !== "object") return undefined;
+  const value = raw as Partial<StageNavigator>;
+  if (
+    typeof value.teamId !== "string" ||
+    typeof value.participantId !== "string"
+  ) {
+    return undefined;
+  }
+  return {
+    teamId: value.teamId,
+    participantId: value.participantId,
+    isCaptain: value.isCaptain === true,
+  };
+}
+
+/**
+ * How a line names the person: «كابتن معذه» for a captain, the player's own
+ * name otherwise.
+ */
+export function navigatorName(
+  navigator: StageNavigator,
+  names: { teamName: string; displayName: string | undefined },
+): string {
+  return navigator.isCaptain
+    ? `كابتن ${names.teamName}`
+    : (names.displayName ?? names.teamName);
+}
+
+/** «كابتن معذه ينقلنا» on the room's screen, «… ينقلنا…» on a phone. */
+export function navigatorLine(name: string, surface: "tv" | "phone"): string {
+  return surface === "tv" ? `${name} ينقلنا` : `${name} ينقلنا…`;
+}
+
+/** One team's pointer on the reveal track. */
+export interface ClosestMarker {
+  teamId: string;
+  /** 0..1 along the track, left to right. */
+  at: number;
+  value: number;
+  distance: number | null;
+  winner: boolean;
+}
+
+/**
+ * Where each team's pointer lands, read only from the revealed result. No
+ * result means no markers: before the reveal nothing on any screen knows
+ * another team's value, and a team's own value stays on its own phone.
+ */
+export function closestMarkers(input: {
+  result: ClosestRevealResult | null | undefined;
+  teamIds: readonly string[];
+  min: number;
+  max: number;
+}): ClosestMarker[] {
+  const result = input.result;
+  if (!result) return [];
+  const span = input.max - input.min;
+  return input.teamIds.flatMap((teamId) => {
+    const value = result.answers[teamId];
+    if (typeof value !== "number") return [];
+    return [
+      {
+        teamId,
+        at:
+          span > 0 ? Math.max(0, Math.min(1, (value - input.min) / span)) : 0.5,
+        value,
+        distance: result.distances[teamId] ?? null,
+        winner: !result.tie && result.winnerTeamId === teamId,
+      },
+    ];
+  });
+}
+
+/**
+ * The tie line, only when the server decided an equal distance by who
+ * answered first. A real tie (voice-mimic equal) has none.
+ */
+export function closestTieOf(
+  result: ClosestRevealResult | null | undefined,
+  teamName: (id: string) => string,
+): string | undefined {
+  if (!result || result.tie) return undefined;
+  if (result.decidedBy !== "first-answer" || !result.winnerTeamId)
+    return undefined;
+  return closestTieLine(teamName(result.winnerTeamId));
+}
+
+/** The between-anchors answer's name: shown only when the server sends one. */
+export function closestAnswerLabel(
+  result: ClosestRevealResult | null | undefined,
+): string | undefined {
+  const label = result?.answerLabel?.trim();
+  return label ? label : undefined;
+}

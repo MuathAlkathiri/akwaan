@@ -92,12 +92,29 @@ export type GameplayAuthorizationRequirement =
    * `ryo.answer` holder (see `ryoNavigator`). Nobody else on either team.
    */
   | 'controller-or-ryo-navigator'
+  /**
+   * The host, or the one player the mechanic names to move the room on past a
+   * held reveal right now (see `currentNavigator`): «اقرأ خصمك» answers with
+   * `ryoNavigator`, «مين أقرب» with `closestNavigator`. Nobody else.
+   */
+  | 'controller-or-navigator'
   | 'active-participant'
   | 'observer-safe'
   | 'internal';
 
 export type GameplaySessionEffect =
-  | { type: 'start-team-turn'; teamId: string; reason: string }
+  | {
+      type: 'start-team-turn';
+      teamId: string;
+      reason: string;
+      /**
+       * When the team's clock begins to burn, if not at once. The turn is the
+       * team's from now, but the clock does not consume before this instant —
+       * القنبلة starts its first team's clock when the question appears after
+       * the one-time count, not when the count begins.
+       */
+      clockStartsAt?: Date;
+    }
   | { type: 'pause-active-turn' }
   | { type: 'resume-active-turn' }
   | { type: 'switch-active-team'; teamId: string; reason: string }
@@ -196,9 +213,12 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'submit-answer',
   'skip',
   'expire-team',
+  // Bomb's Start, offered to the host and to the phone that picked it.
+  'start-bomb-challenge',
   // Top 5.
   'decide-card',
   'skip-card',
+  'expire-top5-card',
   // ركّبها.
   'submit-candidate',
   'expire-race',
@@ -221,6 +241,8 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'arm-combo-break',
   'advance-combo-run',
   'expire-combo-question',
+  'expire-combo-decision',
+  'expire-combo-break-reveal',
   // المرحلة: a difficulty choice, the server-supplied question, the answer, the
   // clock, the turn, and the honest end when no content remains.
   'choose-marhala-difficulty',
@@ -246,6 +268,8 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'pass-first-note-bid',
   'submit-first-note-answer',
   'advance-first-note',
+  // The answering team plays the clip on the shared screen. Presentation only.
+  'play-first-note-clip',
   // اكشفني: the region a team spends its initiative on, the open answer race,
   // the host's advance, and the technical safety expiry.
   'reveal-ekshifni-region',
@@ -323,6 +347,15 @@ export type GameplayDeadlineDeclaration =
       readonly source: 'session-clock';
       readonly commandType: string;
       readonly requiresPresentationActivation?: boolean;
+      /**
+       * A hold that replaces the clock deadline while it lasts: when
+       * `runtimeState[stateField]` holds an ISO instant, that instant is the
+       * deadline and `commandType` ends it. Bomb's final boom.
+       */
+      readonly hold?: {
+        readonly stateField: string;
+        readonly commandType: string;
+      };
     };
 
 export interface GameplayCommandResult {

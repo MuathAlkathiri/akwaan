@@ -5,6 +5,7 @@ import {
   FIRST_NOTE_MAX_BID_SECONDS,
   FIRST_NOTE_MIN_BID_SECONDS,
   FIRST_NOTE_OPENING_MIN_BID_SECONDS,
+  FIRST_NOTE_REVEAL_HOLD_SECONDS,
   FIRST_NOTE_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import {
@@ -21,6 +22,10 @@ import {
 import { InteractionActorProjection } from './gameplay-interaction.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
 import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
+import {
   assertTeamActionAuthorized,
   assignNextTeamActionOrHold,
   assignmentFor,
@@ -30,10 +35,26 @@ import {
   serializeTeamActionAssignments,
   teamActionClock,
   teamActionStandInWindow,
+  EligibleParticipant,
 } from './team-action-assignment';
+import {
+  captainOrRotatingPlayer,
+  nextLastHolderId,
+  TeamNavigator,
+} from './team-navigator';
 
 export const FIRST_NOTE_MODE_KEY = FIRST_NOTE_SLUG;
-export { FIRST_NOTE_ITEM_COUNT };
+export { FIRST_NOTE_ITEM_COUNT, FIRST_NOTE_REVEAL_HOLD_SECONDS };
+/** Moves the room past a song's held reveal: the navigator, the host, or the hold ending. */
+export const FIRST_NOTE_ADVANCE_COMMAND = 'advance-first-note';
+/**
+ * «شغّلوا المقطع»: the team that is answering plays its clip on the shared
+ * screen. As many times as it likes (owner, 2026-12-18). Presentation only — it
+ * moves no phase, no score and no clock.
+ */
+export const FIRST_NOTE_PLAY_CLIP_COMMAND = 'play-first-note-clip';
+/** The runtime phase that holds a resolved song's reveal on screen. */
+export const FIRST_NOTE_REVEAL_PHASE = 'resolved';
 export type FirstNotePhase =
   'preparing' | 'auction' | 'answering' | 'steal' | 'resolved' | 'completed';
 
@@ -375,9 +396,43 @@ function resolve(
       ...state,
       phase: 'resolved',
       resultsJson: JSON.stringify([...resultsOf(state), result]),
+      // The reveal holds, then the scheduler moves the room on by itself. A
+      // reveal hold, not an answer clock: nothing before this was timed.
+      deadlineAt: new Date(
+        now.getTime() + FIRST_NOTE_REVEAL_HOLD_SECONDS * 1000,
+      ).toISOString(),
     },
     'first-note-song-resolved',
   );
+}
+
+/** The participant holding the acting team's turn, if one is assigned. */
+function turnHolderOf(state: GameplayModeState): string | undefined {
+  const teamId = firstNoteActingTeamId(state);
+  if (!teamId || typeof state.teamActionJson !== 'string') return undefined;
+  try {
+    const assignment = assignmentFor(
+      parseTeamActionAssignments(state.teamActionJson),
+      FIRST_NOTE_TURN_ACTION,
+    );
+    return assignment?.teamId === teamId ? assignment.participantId : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The answer the owning team gave before the steal opened, if any. */
+function wrongAnswerOf(
+  state: GameplayModeState,
+  stealingTeamId: string,
+): { teamId: string; answer: string } | null {
+  const other = teamsOf(state).find((team) => team !== stealingTeamId);
+  if (!other) return null;
+  const answer = parse<Record<string, string>>(
+    state.revealAnswersJson ?? '{}',
+    'answers',
+  )[other];
+  return typeof answer === 'string' ? { teamId: other, answer } : null;
 }
 
 const safeAudio = (media: ContentItemMedia) => ({
@@ -417,8 +472,33 @@ function publicState(
         ? firstNoteStealSeconds(valid, String(valid.answerOwnerTeamId))
         : null,
     bidHistoryJson: valid.bidHistoryJson ?? '[]',
+    // Who holds the team's turn right now, for «القرار عند …» / «… تجاوب» on
+    // every screen. Who acts, never what they chose.
+    turnParticipantId: turnHolderOf(valid) ?? null,
+    // Every «شغّلوا المقطع» press: the shared screen plays the clip once per
+    // new number. Cumulative across the challenge, so a number never repeats.
+    clipPlaySequence: Number(valid.clipPlaySequence ?? 0),
+    // When the first song's auction opens, behind the 3-2-1 count.
+    visibleFrom:
+      typeof valid.visibleFrom === 'string' ? valid.visibleFrom : null,
     ...(phase === 'auction' || phase === 'answering' || phase === 'steal'
       ? { audioJson: JSON.stringify(safeAudio(song.audio)) }
+      : {}),
+    // The steal opens because the owner's answer was wrong; that answer is
+    // already judged, so the room is told what it was.
+    ...(phase === 'steal' && valid.answerOwnerTeamId
+      ? {
+          wrongAnswerJson: JSON.stringify(
+            wrongAnswerOf(valid, String(valid.answerOwnerTeamId)),
+          ),
+        }
+      : {}),
+    // While a reveal holds, when the room moves on by itself.
+    ...(phase === FIRST_NOTE_REVEAL_PHASE
+      ? {
+          advanceAt:
+            typeof valid.deadlineAt === 'string' ? valid.deadlineAt : null,
+        }
       : {}),
     ...(resolved && latest ? { revealJson: JSON.stringify(latest) } : {}),
     ...(phase === 'completed' && valid.resultJson
@@ -459,6 +539,11 @@ function publicState(
     canAnswer:
       (phase === 'answering' || phase === 'steal') &&
       valid.answerOwnerTeamId === teamId,
+    // «شغّلوا المقطع» belongs to whoever holds the answer.
+    canPlayClip:
+      (phase === 'answering' || phase === 'steal') &&
+      valid.answerOwnerTeamId === teamId &&
+      holder.held,
     otherTeamId: teams.find((t) => t !== teamId) ?? null,
   };
 }
@@ -482,6 +567,16 @@ function reduceFirstNote(
   const now =
     context.now ?? fail('INVALID_FIRST_NOTE_STATE', 'Server time missing');
   const phase = String(state.phase);
+  // The first song opens behind the shared 3-2-1 count: nothing is decided
+  // before every screen has shown it.
+  if (
+    command.type === 'submit-first-note-bid' ||
+    command.type === 'pass-first-note-bid'
+  )
+    assertChallengeItemVisible(
+      state.visibleFrom as string | null | undefined,
+      now,
+    );
   if (command.type === 'submit-first-note-bid') {
     const team = actorTeam(context, teams);
     const seconds = Number(command.payload.seconds);
@@ -592,23 +687,67 @@ function reduceFirstNote(
     }
     return resolve(state, now, null, true, 0);
   }
-  if (command.type === 'advance-first-note') {
+  if (command.type === FIRST_NOTE_PLAY_CLIP_COMMAND) {
+    const team = actorTeam(context, teams);
+    if (
+      (phase !== 'answering' && phase !== 'steal') ||
+      state.answerOwnerTeamId !== team
+    )
+      return fail(
+        'FIRST_NOTE_PLAY_FORBIDDEN',
+        'Only the team answering may play the clip',
+      );
+    // The captain (or the rotation's holder) holds the answer, and the clip
+    // is part of answering.
+    assertHoldsFirstNoteTurn(context, state);
+    const sequence = Number(state.clipPlaySequence ?? 0) + 1;
+    return {
+      runtimeState: validate({
+        ...state,
+        clipPlaySequence: sequence,
+        clipPlayAt: now.toISOString(),
+      }),
+      roundState: command.roundState,
+      eventType: 'first-note-clip-played',
+      // Which press, and nothing else: no answer, no media.
+      eventPayload: { clipPlaySequence: sequence },
+      effects: [],
+    };
+  }
+  if (command.type === FIRST_NOTE_ADVANCE_COMMAND) {
     if (phase !== 'resolved')
       return fail('FIRST_NOTE_NOT_RESOLVED', 'Resolve this song first');
-    const next = Number(state.currentSongIndex) + 1;
+    // Whoever moved the room on, the navigator's turn was used: the next
+    // reveal goes to the next player of that team (unless its captain is here).
+    const lastNavigator = nextLastHolderId(
+      firstNoteNavigator({
+        runtimeState: state,
+        participants: context.eligibleParticipants ?? [],
+      }),
+      typeof state.navigatorLastId === 'string'
+        ? state.navigatorLastId
+        : undefined,
+    );
+    const moved: GameplayModeState = {
+      ...state,
+      deadlineAt: null,
+      visibleFrom: null,
+      ...(lastNavigator ? { navigatorLastId: lastNavigator } : {}),
+    };
+    const next = Number(moved.currentSongIndex) + 1;
     if (next >= FIRST_NOTE_ITEM_COUNT)
       return commandResult(
         {
-          ...state,
+          ...moved,
           phase: 'completed',
-          resultJson: JSON.stringify(totals(state)),
+          resultJson: JSON.stringify(totals(moved)),
         },
         'first-note-completed',
       );
     const opener = teams[next % teams.length];
     return commandResult(
       {
-        ...state,
+        ...moved,
         phase: 'preparing',
         currentSongIndex: next,
         revealAnswersJson: '{}',
@@ -631,7 +770,7 @@ export const FIRST_NOTE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   version: 1,
   stateSchemaVersion: 1,
   contentItemIds: idsFrom('songsJson', 'contentItemId'),
-  currentContentItemId: (runtimeState, roundState) => {
+  currentContentItemId: (runtimeState) => {
     try {
       if (typeof runtimeState.songsJson !== 'string') return undefined;
       const items = JSON.parse(runtimeState.songsJson);
@@ -645,10 +784,16 @@ export const FIRST_NOTE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       return undefined;
     }
   },
-  // No `deadline`: the answer and the steal are open-ended, so nothing is
-  // ever armed — not even for a legacy runtime that still holds an answer
-  // instant. Fair-start comes from `requiredPresentationSurfaces` alone, the
-  // same multi-surface barrier اقرأ خصمك uses.
+  // The only clock is the reveal hold between songs. The answer and the steal
+  // stay open-ended: a legacy runtime that still holds an answer instant is in
+  // `answering` or `steal`, neither of which is armed. Fair-start comes from
+  // `requiredPresentationSurfaces`, the same multi-surface barrier اقرأ خصمك
+  // uses.
+  deadline: {
+    source: 'runtime-state',
+    commandType: FIRST_NOTE_ADVANCE_COMMAND,
+    activePhases: [FIRST_NOTE_REVEAL_PHASE],
+  },
   requiredPresentationSurfaces: () => [{ capability: 'shared' }],
   createInitialRuntimeState: (c) => validate(c.initialState ?? {}),
   createInitialRoundState: (c) => ({
@@ -679,19 +824,41 @@ export const FIRST_NOTE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         allowedRoundStatuses: ['active'],
         validatePayload: answerPayload,
       };
-    if (type === 'advance-first-note')
+    if (type === FIRST_NOTE_ADVANCE_COMMAND)
       return {
         type,
-        authorization: 'controller',
+        // The host's fallback, the scheduler when the hold ends (as the
+        // host), or the navigator from their phone (`firstNoteNavigator`).
+        authorization: 'controller-or-navigator',
+        allowedRoundStatuses: ['active'],
+        validatePayload: noPayload,
+      };
+    if (type === FIRST_NOTE_PLAY_CLIP_COMMAND)
+      return {
+        type,
+        // The reducer narrows it to the answering team's turn holder.
+        authorization: 'connected-player',
         allowedRoundStatuses: ['active'],
         validatePayload: noPayload,
       };
     return undefined;
   },
-  activatePresentation: (state) =>
-    String(state.phase) === 'preparing'
-      ? validate({ ...state, phase: 'auction' })
-      : state,
+  // The first song opens behind the shared one-time count: its auction is
+  // live at once, but no bid lands before `visibleFrom`. A gate, not a timer —
+  // the answer and the steal stay open-ended (owner decision 2026-12-15).
+  activatePresentation: (state, now, context) => {
+    if (String(state.phase) !== 'preparing') return state;
+    const counted =
+      context?.presentationKind !== 'recurring' &&
+      Number(state.currentSongIndex ?? 0) === 0;
+    return validate({
+      ...state,
+      phase: 'auction',
+      ...(counted
+        ? { visibleFrom: challengeCountVisibleFrom(now).toISOString() }
+        : {}),
+    });
+  },
   handleCommand: (context, command) => {
     const result = reduceFirstNote(context, command);
     return {
@@ -711,3 +878,48 @@ export const FIRST_NOTE_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       .slice(0, Number(runtimeState.currentSongIndex) + 1)
       .map((s) => s.contentItemId),
 };
+
+/**
+ * Who moves the room past a held song reveal from their phone.
+ *
+ * The team that picked the challenge navigates (the first team when the
+ * launch named none): its captain while connected, otherwise its players take
+ * turns, one reveal each (`captainOrRotatingPlayer`). Only while a reveal is
+ * held — at any other moment there is nothing to press.
+ */
+export function firstNoteNavigator(input: {
+  runtimeState: GameplayModeState;
+  participants: readonly EligibleParticipant[];
+  /** The session's lobby captains, for a rotation built without one. */
+  captains?: Readonly<Record<string, string | undefined>>;
+}): TeamNavigator | undefined {
+  const runtime = input.runtimeState;
+  let teams: string[];
+  try {
+    teams = teamsOf(runtime);
+  } catch {
+    return undefined;
+  }
+  const teamId =
+    typeof runtime.pickingTeamId === 'string' &&
+    teams.includes(runtime.pickingTeamId)
+      ? runtime.pickingTeamId
+      : teams[0];
+  let captainId: string | undefined;
+  try {
+    captainId = parseTeamActionAssignments(
+      runtime.teamActionJson,
+    ).rotations.find((rotation) => rotation.teamId === teamId)?.captainId;
+  } catch {
+    captainId = undefined;
+  }
+  return captainOrRotatingPlayer({
+    teamId,
+    participants: input.participants,
+    captainId: captainId ?? input.captains?.[teamId],
+    lastHolderId:
+      typeof runtime.navigatorLastId === 'string'
+        ? runtime.navigatorLastId
+        : undefined,
+  });
+}

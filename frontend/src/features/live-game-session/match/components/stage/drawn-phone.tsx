@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { HUE_TRACK } from "../../../closest-colour";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import styles from "./stage.module.css";
@@ -24,7 +25,39 @@ export type DrawnPhoneState =
   | "answering"
   | "reading"
   | "locked"
-  | "result";
+  | "result"
+  /** Lit, an answer box with a caret over a keyboard: this team is typing. */
+  | "typing"
+  /** Dark, a number over a pause mark: this team's clock is stopped. */
+  | "paused"
+  /** Dark and cracked: the bomb went off here. */
+  | "cracked"
+  /** White with a large green tick: this team answered right. */
+  | "right"
+  /** Lit, «؟» over a moving pointer: this team is placing its pointer. */
+  | "pointer"
+  /** Dark, an eye: this team is watching the screen. */
+  | "watching"
+  /** Dark, still sound bars: this team is listening. */
+  | "listening"
+  /** Lit, a gold hand button: this team may grab the answer («القطها»). */
+  | "grab"
+  /** White with a large red cross: this team answered wrong. */
+  | "wrong"
+  /** Lit, a red microphone over moving bars: this team is recording. */
+  | "recording"
+  /** Lit, a gold and a white button: this team is deciding («أفضل 5»). */
+  | "deciding"
+  /** Dark, three cards fanned: this team holds its cards and waits. */
+  | "holding"
+  /** Lit, three cards fanned: a card has just landed on this team. */
+  | "dealt"
+  /** Lit, a green bar over a gold one: keep the points or go on («الكومبو»). */
+  | "decide"
+  /** Lit, a gold bolt in a white circle: this team holds a trick («الكومبو»). */
+  | "bolt"
+  /** Dark, the same bolt: the trick has been played. */
+  | "bolt-dark";
 
 export interface DrawnPhoneResult {
   /** The verdict circle: a tick or a cross. */
@@ -54,6 +87,9 @@ export function DrawnPhone({
   tilt = 0,
   letters = OPTION_LETTERS.slice(0, 4),
   result,
+  figure,
+  track = "plain",
+  mark = "plain",
   className,
   style,
 }: {
@@ -64,10 +100,35 @@ export function DrawnPhone({
   /** The tiles drawn while answering: one per option, at most four. */
   letters?: readonly string[];
   result?: DrawnPhoneResult;
+  /** `paused`: the number the stopped clock shows. */
+  figure?: ReactNode;
+  /** `pointer`: the track the pointer runs on, plain or the colour wheel. */
+  track?: "plain" | "hue";
+  /** `pointer`: the mark above the track, a plain «؟» or a dashed swatch. */
+  mark?: "plain" | "swatch";
   className?: string;
   style?: CSSProperties;
 }) {
-  const lit = state === "answering" || state === "reading" || state === "waiting";
+  const lit =
+    state === "answering" ||
+    state === "reading" ||
+    state === "waiting" ||
+    state === "typing" ||
+    state === "pointer" ||
+    state === "grab" ||
+    state === "recording" ||
+    state === "deciding" ||
+    state === "dealt" ||
+    state === "decide" ||
+    state === "bolt";
+  const dark =
+    state === "locked" ||
+    state === "paused" ||
+    state === "cracked" ||
+    state === "watching" ||
+    state === "listening" ||
+    state === "holding" ||
+    state === "bolt-dark";
   return (
     <div
       aria-hidden
@@ -90,9 +151,9 @@ export function DrawnPhone({
         <div
           className={cn(
             "relative box-border h-full w-full overflow-hidden rounded-[21px] px-[14px] pb-[14px] pt-[30px]",
-            state === "locked"
+            dark
               ? "bg-lobby-waiting"
-              : state === "result"
+              : state === "result" || state === "right" || state === "wrong"
                 ? "bg-white"
                 : TINT[slot],
           )}
@@ -139,6 +200,196 @@ export function DrawnPhone({
               >
                 <TickIcon size={56} />
               </span>
+            </span>
+          )}
+          {state === "typing" && (
+            <span className="flex h-full flex-col gap-3">
+              <span className="box-border flex h-[52px] items-center gap-1.5 rounded-xl border-2 border-[hsl(var(--brand-navy))] bg-white px-3">
+                {[26, 38, 18].map((width) => (
+                  <span
+                    key={width}
+                    className="block h-[9px] rounded-[9px] bg-[hsl(var(--brand-navy))]"
+                    style={{ width }}
+                  />
+                ))}
+                <span
+                  className={cn(
+                    "block h-6 w-[3px]",
+                    slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
+                    styles.caret,
+                  )}
+                />
+              </span>
+              <span className="mt-auto grid grid-cols-6 gap-[5px]">
+                {Array.from({ length: 24 }, (_unused, index) => (
+                  <i key={index} className="block h-[19px] rounded-[5px] bg-white" />
+                ))}
+              </span>
+            </span>
+          )}
+          {state === "paused" && (
+            <span className="flex flex-col items-center gap-1.5 pt-[26px] text-brand-dash">
+              <strong className="akwaan-numeral font-play text-[62px] font-bold leading-[66px]">
+                {figure}
+              </strong>
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <rect x="6" y="4" width="4.5" height="16" rx="1.5" />
+                <rect x="13.5" y="4" width="4.5" height="16" rx="1.5" />
+              </svg>
+            </span>
+          )}
+          {state === "cracked" && (
+            <svg
+              viewBox="0 0 160 260"
+              aria-hidden
+              className="absolute inset-0 size-full"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M80 60L62 104L84 132L58 190L66 260M62 104L20 118L0 108M84 132L126 146L160 134M80 60L104 88L98 120M58 190L22 206L0 232"
+                fill="none"
+                stroke="hsl(var(--brand-purple) / 0.75)"
+                strokeWidth="3.5"
+                strokeLinejoin="round"
+              />
+            </svg>
+          )}
+          {state === "right" && (
+            <span className="flex justify-center pt-[22px]">
+              <span
+                className={cn(
+                  "box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-brand-mint",
+                  styles.checkIn,
+                )}
+              >
+                <TickIcon size={56} />
+              </span>
+            </span>
+          )}
+          {state === "grab" && (
+            <span className="flex flex-col items-center pt-3.5">
+              <span
+                className={cn(
+                  "box-border flex size-[122px] items-center justify-center rounded-full border-4 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] shadow-[0_7px_0_hsl(var(--brand-navy))]",
+                  styles.buz,
+                )}
+              >
+                <HandIcon size={66} />
+              </span>
+            </span>
+          )}
+          {state === "wrong" && (
+            <span className="flex justify-center pt-[22px]">
+              <span className="box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral">
+                <CrossIcon size={52} />
+              </span>
+            </span>
+          )}
+          {state === "pointer" && (
+            <span className="flex flex-col items-center gap-[30px] pt-5">
+              {mark === "swatch" ? (
+                <span className="box-border block size-[74px] rounded-full border-[2.5px] border-dashed border-[hsl(var(--brand-navy))] bg-white text-center font-play text-[42px] font-bold leading-[68px] text-[hsl(var(--brand-navy))]">
+                  ؟
+                </span>
+              ) : (
+                <strong className="font-play text-[62px] font-bold leading-[70px] text-[hsl(var(--brand-navy))]">
+                  ؟
+                </strong>
+              )}
+              <span
+                dir="ltr"
+                className="relative box-border block h-[18px] w-32 rounded-full border-2 border-[hsl(var(--brand-navy))]"
+                style={{ background: track === "hue" ? HUE_TRACK : "white" }}
+              >
+                <i
+                  className={cn(
+                    "absolute -top-2.5 left-[40%] -ml-[17px] box-border block size-[34px] rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] shadow-[2px_3px_0_hsl(var(--brand-navy))]",
+                    styles.knob,
+                  )}
+                />
+              </span>
+            </span>
+          )}
+          {state === "watching" && (
+            <span className="flex justify-center pt-9">
+              <svg width="104" height="72" viewBox="0 0 104 72" aria-hidden>
+                <path
+                  d="M4 36Q52 -20 100 36Q52 92 4 36Z"
+                  fill="hsl(var(--lobby-line))"
+                  stroke="hsl(var(--brand-navy))"
+                  strokeWidth="4"
+                />
+                <circle cx="52" cy="36" r="17" fill="hsl(var(--brand-navy))" />
+                <circle cx="58" cy="30" r="5" fill="white" />
+              </svg>
+            </span>
+          )}
+          {state === "listening" && (
+            <span className="flex justify-center pt-11">
+              <SoundBars heights={[20, 20, 30, 40, 50, 61, 17]} tone="dim" />
+            </span>
+          )}
+          {state === "recording" && (
+            <span className="flex flex-col items-center gap-[18px] pt-3.5">
+              <span className="box-border flex size-[92px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral">
+                <MicIcon size={50} />
+              </span>
+              <SoundBars heights={[16, 24, 34, 22, 30, 14, 26]} tone="live" height={44} />
+            </span>
+          )}
+          {state === "deciding" && (
+            <span className="flex flex-col gap-3.5 pt-2">
+              {[
+                { width: 70, fill: "bg-[hsl(var(--brand-gold))]" },
+                { width: 56, fill: "bg-white" },
+              ].map((button) => (
+                <span
+                  key={button.width}
+                  className={cn(
+                    "box-border flex h-[62px] items-center justify-center rounded-[14px] border-[2.5px] border-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]",
+                    button.fill,
+                  )}
+                >
+                  <span
+                    className="block h-2.5 rounded-[9px] bg-[hsl(var(--brand-navy))]"
+                    style={{ width: button.width }}
+                  />
+                </span>
+              ))}
+            </span>
+          )}
+          {state === "decide" && (
+            <span className="flex flex-col gap-3.5 pt-3">
+              {["bg-brand-mint", "bg-[hsl(var(--brand-gold))]"].map((fill, index) => (
+                <span
+                  key={fill}
+                  className={cn(
+                    "box-border flex h-[62px] items-center justify-center rounded-xl border-2 border-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]",
+                    fill,
+                  )}
+                  style={{ transform: `rotate(${index === 0 ? 3 : 4}deg)` }}
+                >
+                  <span className="block h-2.5 w-14 rounded-[9px] bg-[hsl(var(--brand-navy))]" />
+                </span>
+              ))}
+            </span>
+          )}
+          {(state === "bolt" || state === "bolt-dark") && (
+            <span className="flex justify-center pt-[22px]">
+              <span className="box-border flex size-[104px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white">
+                <BoltIcon size={58} />
+              </span>
+            </span>
+          )}
+          {(state === "holding" || state === "dealt") && (
+            <span className="flex justify-center pt-[34px]">
+              {[-14, 0, 14].map((turn) => (
+                <i
+                  key={turn}
+                  className="-mx-2 box-border block h-[62px] w-11 rounded-[9px] border-[3px] border-[hsl(var(--brand-navy))] bg-lobby-line"
+                  style={{ transform: `rotate(${turn}deg)` }}
+                />
+              ))}
             </span>
           )}
           {state === "result" && result && (
@@ -204,6 +455,44 @@ export function CrossIcon({ size }: { size: number }) {
   );
 }
 
+/** An open hand, raised: «القطها». */
+export function HandIcon({ size }: { size: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="white"
+      stroke="hsl(var(--brand-navy))"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M8 12.5V5a1.6 1.6 0 0 1 3.2 0v5.5V3.6a1.6 1.6 0 0 1 3.2 0v6.9V5a1.6 1.6 0 0 1 3.2 0v9c0 4.4-2.6 7.5-6.6 7.5-3 0-4.6-1.3-6-3.8L2.7 13.6c-.9-1.7 1.3-3 2.5-1.5z" />
+    </svg>
+  );
+}
+
+/** «ورّطوهم»'s bolt, gold, in the reference's line weight. */
+export function BoltIcon({ size }: { size: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="hsl(var(--brand-navy))"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M13 2L5 14h6l-1 8 9-13h-6z" fill="hsl(var(--brand-gold))" />
+    </svg>
+  );
+}
+
 /** The next-arrow of the reference's gold buttons (points left, in RTL). */
 export function NextArrow({ size }: { size: number }) {
   return (
@@ -239,5 +528,70 @@ export function PhoneGlyph({ slot }: { slot: TeamSlot }) {
         strokeWidth="3"
       />
     </svg>
+  );
+}
+
+/** A microphone, in the reference's line weight. */
+export function MicIcon({ size }: { size: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="hsl(var(--brand-navy))"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
+    </svg>
+  );
+}
+
+/**
+ * Sound as bars: `live` ones move (a clip playing, a voice recording), `dim`
+ * ones stand still (a phone waiting to hear).
+ */
+export function SoundBars({
+  heights,
+  tone,
+  height = 70,
+  width = 10,
+  className,
+}: {
+  heights: readonly number[];
+  tone: "live" | "dim" | "purple";
+  height?: number;
+  width?: number;
+  className?: string;
+}) {
+  const colour =
+    tone === "dim"
+      ? "hsl(var(--lobby-line))"
+      : tone === "purple"
+        ? "hsl(var(--brand-purple))"
+        : "hsl(var(--brand-navy))";
+  return (
+    <span
+      aria-hidden
+      className={cn("flex items-center gap-[7px]", className)}
+      style={{ height }}
+    >
+      {heights.map((bar, index) => (
+        <i
+          key={index}
+          className={cn("block rounded-[9px]", tone !== "dim" && styles.bars)}
+          style={{
+            width,
+            height: bar,
+            background: colour,
+            animationDelay: `${-((index % 7) / 10)}s`,
+          }}
+        />
+      ))}
+    </span>
   );
 }

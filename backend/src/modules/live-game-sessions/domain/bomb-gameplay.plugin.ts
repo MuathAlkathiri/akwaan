@@ -8,6 +8,10 @@ import {
   GameplayCommandResult,
 } from './gameplay-mode.plugin';
 import { LiveSessionDomainError } from './live-session.errors';
+import {
+  assertChallengeItemVisible,
+  challengeCountVisibleFrom,
+} from './challenge-count';
 
 /**
  * How many of the speech engine's other guesses a submission may carry.
@@ -207,6 +211,10 @@ function recordOutcome(
  * it, because Bomb questions come back — `questionIndex` wraps around the list
  * (`advance`) — so an answer shown now could be read before it returns. A wrong
  * attempt never carries it either: the question is still live.
+ *
+ * The one timeout that does carry it is the final boom — the clock that ends
+ * the challenge. Nothing is asked again after it, so the room is told what the
+ * answer was.
  */
 export interface BombLastOutcome {
   itemIndex: number;
@@ -214,6 +222,11 @@ export interface BombLastOutcome {
   outcome: 'correct' | 'wrong' | 'skipped' | 'timeout';
   correctAnswer?: string;
   resolvedAt: string;
+  /**
+   * The clock ran out and ended the challenge. The room holds on this outcome
+   * (the boom) until `boomUntil`, then the result screen follows.
+   */
+  boom?: true;
 }
 
 function lastOutcomeJson(
@@ -221,16 +234,19 @@ function lastOutcomeJson(
   teamId: string | undefined,
   outcome: BombLastOutcome['outcome'],
   now: Date | undefined,
+  /** The boom that ends the challenge: nothing comes back after it. */
+  final = false,
 ): string {
   const accepted = JSON.parse(String(round.answersJson)) as string[];
   const value: BombLastOutcome = {
     itemIndex: Number(round.itemIndex),
     teamId: teamId ?? null,
     outcome,
-    ...(outcome === 'correct' && typeof accepted[0] === 'string'
+    ...((outcome === 'correct' || final) && typeof accepted[0] === 'string'
       ? { correctAnswer: accepted[0] }
       : {}),
     resolvedAt: (now ?? new Date()).toISOString(),
+    ...(final ? { boom: true as const } : {}),
   };
   return JSON.stringify(value);
 }
@@ -314,6 +330,22 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
       : {}),
     ...(typeof state.lastOutcomeJson === 'string'
       ? { lastOutcomeJson: state.lastOutcomeJson }
+      : {}),
+    // When the first picture appears, after the one-time count. Set once at
+    // activation; the first team's clock starts burning at this instant.
+    ...(typeof state.visibleFrom === 'string'
+      ? { visibleFrom: state.visibleFrom }
+      : {}),
+    // Until when the final boom stays on screen before the result.
+    ...(typeof state.boomUntil === 'string'
+      ? { boomUntil: state.boomUntil }
+      : {}),
+    // Who picked this challenge, so the picker's phone may press Start.
+    ...(typeof state.pickingTeamId === 'string'
+      ? { pickingTeamId: state.pickingTeamId }
+      : {}),
+    ...(typeof state.pickerParticipantId === 'string'
+      ? { pickerParticipantId: state.pickerParticipantId }
       : {}),
   };
 }
@@ -497,6 +529,16 @@ function emptyPayload(payload: GameplayCommandPayload) {
 export const BOMB_SKIP_PENALTY_SECONDS = 3;
 /** Stable runtime key. Persisted state and tests depend on it. */
 export const BOMB_MODE_KEY = 'bomb';
+/**
+ * How long the final boom holds the room before the result screen, in ms.
+ * Owner playtest 2026-12-18: the challenge went straight to the result and the
+ * boom was never seen or heard.
+ */
+export const BOMB_BOOM_HOLD_MS = Number(process.env.BOMB_BOOM_HOLD_MS ?? 3500);
+/** The round phase while the final boom is on screen. */
+export const BOMB_BOOM_PHASE = 'boom';
+/** The server's own command that ends the boom and completes the challenge. */
+export const BOMB_FINISH_BOOM_COMMAND = 'finish-bomb-boom';
 
 export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   key: BOMB_MODE_KEY,
@@ -526,6 +568,9 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     source: 'session-clock',
     commandType: 'expire-team',
     requiresPresentationActivation: true,
+    // While the final boom holds, the spent clock is not a deadline: the
+    // boom's own end is.
+    hold: { stateField: 'boomUntil', commandType: BOMB_FINISH_BOOM_COMMAND },
   },
   requiredPresentationSurfaces: () => [{ capability: 'shared' }],
   // Nothing plays, and neither clock runs, until both teams are READY and the
@@ -540,15 +585,24 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     typeof state.holderSetupJson === 'string'
       ? { holderSetupJson: state.holderSetupJson }
       : {},
-  activatePresentation: (state, _now, context) => {
+  // The first picture opens behind the shared one-time count. The first team
+  // gets the turn now, but its clock starts burning only when the picture
+  // appears — a future `startedAt`, so a reload mid-count derives the same
+  // instant from the session clock and from `visibleFrom`.
+  activatePresentation: (state, now, context) => {
     if (!context.activeTeamId) return state;
+    const counted = context.presentationKind !== 'recurring';
+    const visibleFrom = counted ? challengeCountVisibleFrom(now) : undefined;
     return {
-      runtimeState: state,
+      runtimeState: visibleFrom
+        ? { ...state, visibleFrom: visibleFrom.toISOString() }
+        : state,
       effects: [
         {
           type: 'start-team-turn',
           teamId: context.activeTeamId,
           reason: 'bomb-round-start',
+          ...(visibleFrom ? { clockStartsAt: visibleFrom } : {}),
         },
       ],
     };
@@ -562,8 +616,9 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     if (type === BOMB_START_COMMAND) {
       return {
         type,
-        // The host's Start Challenge.
-        authorization: 'controller',
+        // The host's Start Challenge — or, once both teams are READY, the
+        // phone that picked this challenge (see `bombStartNavigator`).
+        authorization: 'controller-or-navigator',
         allowedRoundStatuses: ['active'],
         validatePayload: emptyPayload,
       };
@@ -684,6 +739,15 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         validatePayload: emptyPayload,
       };
     }
+    if (type === BOMB_FINISH_BOOM_COMMAND) {
+      return {
+        type,
+        // The deadline scheduler's, when the boom's hold ends. Nobody sends it.
+        authorization: 'internal',
+        allowedRoundStatuses: ['active'],
+        validatePayload: emptyPayload,
+      };
+    }
     return undefined;
   },
   handleCommand(_context, command): GameplayCommandResult {
@@ -756,6 +820,25 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       );
     }
     const round = validateRound(command.roundState);
+    if (command.type === BOMB_FINISH_BOOM_COMMAND) {
+      if (round.phase !== BOMB_BOOM_PHASE) {
+        throw new LiveSessionDomainError(
+          'BOMB_NO_BOOM',
+          'There is no final boom on screen to end',
+        );
+      }
+      // The boom has been seen: complete the challenge exactly as an expired
+      // clock always did. The verdict is resolved at completion.
+      const runtimeState = { ...command.runtimeState };
+      delete runtimeState.boomUntil;
+      return {
+        runtimeState,
+        roundState: validateRound({ ...round, phase: 'completed' }),
+        eventType: 'bomb-boom-finished',
+        eventPayload: { itemIndex: round.itemIndex },
+        effects: [],
+      };
+    }
     if (round.phase !== 'presenting') {
       throw new LiveSessionDomainError(
         'BOMB_ROUND_COMPLETE',
@@ -781,11 +864,16 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             _context.activeTeamId,
             'timeout',
             _context.now,
+            true,
           ),
+          // The boom holds the room before the result screen.
+          boomUntil: new Date(
+            (_context.now ?? new Date()).getTime() + BOMB_BOOM_HOLD_MS,
+          ).toISOString(),
         },
         roundState: validateRound({
           ...round,
-          phase: 'completed',
+          phase: BOMB_BOOM_PHASE,
           endedBy: 'clock-expired',
         }),
         eventType: 'bomb-clock-expired',
@@ -795,6 +883,12 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         ],
       };
     }
+    // An answer or a skip during the count could only come from a client that
+    // skipped it: the picture is not on any screen yet.
+    assertChallengeItemVisible(
+      command.runtimeState.visibleFrom as string | undefined,
+      _context.now ?? new Date(),
+    );
     if (
       command.payload.itemIndex !== undefined &&
       Number(command.payload.itemIndex) !== Number(round.itemIndex)
@@ -979,6 +1073,12 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         typeof valid.lastOutcomeJson === 'string'
           ? valid.lastOutcomeJson
           : null,
+      // The count before the first picture derives from this and the server
+      // clock, so a reload mid-count rejoins it.
+      visibleFrom:
+        typeof valid.visibleFrom === 'string' ? valid.visibleFrom : null,
+      // Set only while the final boom is on screen (round phase `boom`).
+      boomUntil: typeof valid.boomUntil === 'string' ? valid.boomUntil : null,
     };
   },
   projectRoundState(state) {

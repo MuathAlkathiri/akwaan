@@ -13,6 +13,7 @@ import {
   seedIntegrationFixtures,
 } from '../fixtures/integration.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
 import {
   ChallengeAnswerMode,
   ChallengeFamily,
@@ -676,6 +677,18 @@ describe('Bomb board lifecycle integration', () => {
       'start-bomb-challenge',
     );
 
+  /**
+   * Waits out the shared count before the first picture: answers and skips
+   * sent before the runtime's `visibleFrom` are refused, as on a real phone.
+   */
+  const firstPictureUp = async (sessionId: string) => {
+    const runtime = (await runtimes().findBySessionId(sessionId))!.serialize();
+    const visibleFrom = runtime.runtimeState.visibleFrom;
+    await waitForChallengeItemVisible(
+      typeof visibleFrom === 'string' ? visibleFrom : undefined,
+    );
+  };
+
   const bombRunning = async (sessionId: string) => {
     await createUnified(sessionId);
     await launch(sessionId, WorldChallengeSlotKey.SLOT_1, bombItemIds);
@@ -683,6 +696,7 @@ describe('Bomb board lifecycle integration', () => {
     // No captains here, so both holders were assigned at launch — but play
     // still waits for the host to press Start (approved 2026-11-15).
     await startBomb(sessionId);
+    await firstPictureUp(sessionId);
   };
 
   // ---------------------------------------------------------------- scenarios
@@ -1911,6 +1925,7 @@ describe('Bomb board lifecycle integration', () => {
       await choose(sessionId, participants[A2], participants[A3]);
       await presentationReady(sessionId);
       await startBomb(sessionId);
+      await firstPictureUp(sessionId);
       const holder = async () =>
         (await rawRuntime(sessionId))!.state.activeRound.activeParticipantId;
       expect(await holder()).toBe(participants[A3].participantId);

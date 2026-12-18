@@ -196,6 +196,10 @@ describe("player World API boundary", () => {
       "/live-game-sessions/${input.sessionId}/match/unified/challenges/launch",
       "/live-game-sessions/${sessionId}/ready",
       "/live-game-sessions/${sessionId}/start",
+      // The picker's phone picks and starts the next challenge, signed with
+      // the player's credential; both name a position or nothing, never content.
+      "/live-game-sessions/${sessionId}/match/unified/challenges/pick",
+      "/live-game-sessions/${sessionId}/match/unified/challenges/start",
     ]);
     // Never the development alias.
     expect(api).not.toContain("/development");

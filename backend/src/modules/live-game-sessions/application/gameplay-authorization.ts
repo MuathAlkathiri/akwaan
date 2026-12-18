@@ -10,9 +10,36 @@ import { LiveSessionForbiddenError } from '../domain/live-session.errors';
 import { LiveSessionActor } from './live-session-actor';
 import {
   RYO_MODE_KEY,
+  RYO_REVEAL_PHASE,
   RyoNavigator,
   ryoNavigator,
 } from '../domain/ryo-gameplay.plugin';
+import {
+  CLOSEST_MODE_KEY,
+  CLOSEST_REVEAL_PHASE,
+  closestNavigator,
+} from '../domain/closest-gameplay.plugin';
+import { EligibleParticipant } from '../domain/team-action-assignment';
+import { TeamNavigator } from '../domain/team-navigator';
+import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
+import {
+  COMBO_MODE_KEY,
+  comboNavigator,
+} from '../domain/combo-gameplay.plugin';
+import {
+  FIRST_NOTE_MODE_KEY,
+  FIRST_NOTE_REVEAL_PHASE,
+  firstNoteNavigator,
+} from '../domain/first-note-gameplay.plugin';
+import {
+  LAQATHA_MODE_KEY,
+  LAQATHA_REVEAL_PHASE,
+  laqathaNavigator,
+} from '../domain/laqatha-gameplay.plugin';
+import {
+  bombStartNavigator,
+  bombStartPending,
+} from '../domain/bomb-holder-setup';
 
 /**
  * The player who may move اقرأ خصمك past its held reveal right now, from the
@@ -43,6 +70,105 @@ export function currentRyoNavigator(
       captains: Object.fromEntries(
         session.teams.map((team) => [team.id, team.captainParticipantId]),
       ),
+    });
+  } catch {
+    return undefined;
+  }
+}
+
+/** Session team players in roster order, as every navigator rule reads them. */
+function rosterOf(session: LiveGameSessionState): EligibleParticipant[] {
+  return session.participants
+    .filter(
+      (candidate) => candidate.role === 'team-player' && !candidate.removedAt,
+    )
+    .map((candidate) => ({
+      participantId: candidate.id,
+      teamId: candidate.teamId,
+      connected: candidate.connected,
+    }));
+}
+
+function captainsOf(
+  session: LiveGameSessionState,
+): Record<string, string | undefined> {
+  return Object.fromEntries(
+    session.teams.map((team) => [team.id, team.captainParticipantId]),
+  );
+}
+
+/**
+ * Whether the mechanic in play is holding a reveal that somebody may move the
+ * room past — the only moment a navigator exists.
+ */
+export function navigatorPending(runtime: GameplayRuntimeState): boolean {
+  if (!runtime.activeRound) return false;
+  if (runtime.modeKey === RYO_MODE_KEY) {
+    return runtime.runtimeState.phase === RYO_REVEAL_PHASE;
+  }
+  if (runtime.modeKey === CLOSEST_MODE_KEY) {
+    return runtime.runtimeState.phase === CLOSEST_REVEAL_PHASE;
+  }
+  if (runtime.modeKey === COMBO_MODE_KEY) {
+    return runtime.runtimeState.phase === 'run-complete';
+  }
+  if (runtime.modeKey === BOMB_MODE_KEY) {
+    return bombStartPending(runtime.runtimeState);
+  }
+  if (runtime.modeKey === LAQATHA_MODE_KEY) {
+    return runtime.runtimeState.phase === LAQATHA_REVEAL_PHASE;
+  }
+  if (runtime.modeKey === FIRST_NOTE_MODE_KEY) {
+    return runtime.runtimeState.phase === FIRST_NOTE_REVEAL_PHASE;
+  }
+  return false;
+}
+
+/**
+ * The player who may move the room past the held reveal right now, for every
+ * mechanic that has one. One function for the permission and for the snapshot.
+ */
+export function currentNavigator(
+  session: LiveGameSessionState,
+  runtime: GameplayRuntimeState,
+): TeamNavigator | undefined {
+  if (!navigatorPending(runtime)) return undefined;
+  if (runtime.modeKey === RYO_MODE_KEY) {
+    return currentRyoNavigator(session, runtime);
+  }
+  if (runtime.modeKey === BOMB_MODE_KEY) {
+    return bombStartNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
+    });
+  }
+  if (runtime.modeKey === LAQATHA_MODE_KEY) {
+    return laqathaNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
+    });
+  }
+  if (runtime.modeKey === FIRST_NOTE_MODE_KEY) {
+    return firstNoteNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
+    });
+  }
+  if (runtime.modeKey === COMBO_MODE_KEY) {
+    return comboNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
+    });
+  }
+  try {
+    return closestNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
     });
   } catch {
     return undefined;
@@ -91,6 +217,13 @@ export class GameplayAuthorization {
       if (!connectedPlayer || runtime.modeKey !== RYO_MODE_KEY) return false;
       return (
         currentRyoNavigator(session, runtime)?.participantId === participant.id
+      );
+    }
+    if (requirement === 'controller-or-navigator') {
+      if (controller) return true;
+      if (!connectedPlayer) return false;
+      return (
+        currentNavigator(session, runtime)?.participantId === participant.id
       );
     }
     const activeTeamPlayer =

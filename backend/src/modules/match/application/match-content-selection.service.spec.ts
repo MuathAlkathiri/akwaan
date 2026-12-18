@@ -31,6 +31,7 @@ interface FakeItem {
   worldId: string;
   scopeId: string;
   answerPayload: { mode: string; acceptedAnswers?: string[] };
+  prompt?: { ar?: string };
   mechanicPayload?: Record<string, unknown>;
   isFallback?: boolean;
 }
@@ -43,6 +44,8 @@ const item = (
   _id: id,
   worldId: ANIME,
   scopeId,
+  // Every real item carries a prompt; القنبلة refuses to draw one without.
+  prompt: { ar: `سؤال ${id}` },
   answerPayload: { mode: ChallengeAnswerMode.MULTIPLE_CHOICE },
   ...overrides,
 });

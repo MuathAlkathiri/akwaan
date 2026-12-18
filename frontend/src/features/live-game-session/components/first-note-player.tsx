@@ -96,7 +96,9 @@ export function FirstNotePlayer({
         data-testid="first-note-clock"
         className="akwaan-numeral flex-none text-body font-bold"
       >
-        {clockLabel(shown)} / {clockLabel(seconds)}
+        <bdi dir="ltr">
+          {clockLabel(shown)} / {clockLabel(seconds)}
+        </bdi>
       </span>
     </div>
   );

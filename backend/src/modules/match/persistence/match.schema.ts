@@ -75,6 +75,10 @@ export class MatchDocument {
   @Prop()
   selectingTeamId?: string;
 
+  /** Unified only: per team, the last stand-in picker (rotation cursor). */
+  @Prop({ type: SchemaTypes.Mixed })
+  pickerRotation?: Record<string, string>;
+
   /**
    * Unified only: the board position chosen and waiting on its phones. Persisted so
    * a refresh — or a backend restart — restores the same preflight rather than

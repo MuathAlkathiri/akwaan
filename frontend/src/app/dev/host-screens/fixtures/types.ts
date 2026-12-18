@@ -21,11 +21,7 @@ export interface MechanicBenchFixture {
    * states worth looking at (e.g. `question`, `reveal`); the first is the
    * default.
    */
-  challenge: Record<
-    string,
-    Pick<GameplayRuntimeSnapshot, "status" | "modeState"> &
-      Partial<GameplayRuntimeSnapshot>
-  >;
+  challenge: Record<string, BenchRuntime>;
   /** The `challengeResult.details` the recap reads, with the winner. */
   result: {
     winnerTeamId: string | null;
@@ -42,8 +38,20 @@ export interface MechanicBenchFixture {
   phone?: Record<string, PhoneBenchState>;
 }
 
+/**
+ * What a variant changes around its runtime, on the bench only: the teams'
+ * clocks (the bomb runs on them), a Bomb result, the session's picker.
+ */
+export interface BenchExtras {
+  /** Seconds left on each team's clock, and whose runs. */
+  clocks?: { a: number; b: number; running?: "team-a" | "team-b" | null };
+  bombResult?: Record<string, unknown>;
+}
+
+export type BenchRuntime = Pick<GameplayRuntimeSnapshot, "status" | "modeState"> &
+  Partial<GameplayRuntimeSnapshot> & { bench?: BenchExtras };
+
 export interface PhoneBenchState {
   participantId: string;
-  runtime: Pick<GameplayRuntimeSnapshot, "status" | "modeState"> &
-    Partial<GameplayRuntimeSnapshot>;
+  runtime: BenchRuntime;
 }

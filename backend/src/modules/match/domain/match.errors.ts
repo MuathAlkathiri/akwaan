@@ -84,3 +84,14 @@ export function isCatalogueShortage(error: unknown): boolean {
   const response = error.getResponse() as { code?: string };
   return response.code === 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT';
 }
+
+/** A phone that is not the picker tried to choose or start the next challenge. */
+export class MatchPickForbiddenError extends ForbiddenException {
+  constructor() {
+    super({
+      code: 'MATCH_PICK_FORBIDDEN',
+      message:
+        'Only the player choosing for their team can pick or start this challenge',
+    });
+  }
+}

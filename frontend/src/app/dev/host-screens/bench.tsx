@@ -16,6 +16,14 @@ import type {
   GameplayRuntimeSnapshot,
   LiveSessionSnapshot,
 } from "@/features/live-game-session/model";
+import { InviteFriendsProvider } from "@/features/live-game-session/components/invite-friends";
+import {
+  JoinCodeScreen,
+  JoinNameStep,
+  JoinTeamStep,
+} from "@/features/live-game-session/components/join-screens";
+import { PhoneOffline } from "@/features/live-game-session/match/components/lobby-phone";
+import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import { ScopeOrbit } from "@/features/worlds/components/scope-orbit";
 import { playerCatalogKeys } from "@/features/worlds/hooks/use-player-catalog";
 import type { PlayableScope, PlayableWorld } from "@/features/worlds/types";
@@ -40,8 +48,17 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  * `?screen=challenge&mechanic=<key>&surface=phone&variant=<name>` — one
  *   player's phone in that state (mechanics with `phone` fixtures)
  * `&long=20` — both teams with twenty-character names
+ * `?screen=result|board|preflight&picker=p-b1|p-a2|none[&surface=phone&as=<id>]`
+ *   — the next challenge picked from a phone: the server names `picker`
+ *   (`none` = nobody connected); `as` is whose phone is drawn. The picker's
+ *   own phone gets the pick (or, at a preflight, the start) action.
  * A `count` variant stops this page's clock at the bench's instant, so the
  *   count stays on one face for a screenshot.
+ * `?screen=waiting[&room=empty|one|four|full][&long=20]` — the room on the TV
+ *   (batch 3): nobody, one player, two a side (default), six a side
+ * `?screen=waiting&surface=phone&as=p-a2[&room=…]` — that player's phone in
+ *   the room (JoinWait); `&offline=1` — the same phone with its connection gone
+ * `?screen=join&step=name|taken|team|full|code` — the phone's way in
  * `?screen=preflight&mechanic=<key>[&lobby=wait|wait-both][&world=0…6][&long=1]`
  *   — a preflight with one team (or both) still short of players, on another
  *   World, with a long team name. Each World's planet is requested from
@@ -101,6 +118,12 @@ interface PreflightOptions {
   phoneRuntime?: MechanicBenchFixture["challenge"][string];
   /** Whose turn it is on the board. */
   turn?: "team-a" | "team-b";
+  /** Who picks from their phone; `null` = nobody connected. */
+  picker?: string | null;
+  /** Whose phone is drawn, for the participant's own actions. */
+  as?: string;
+  /** Players in the room, for the waiting screen. */
+  roomSize?: number;
 }
 
 const SCOPES = [
@@ -156,20 +179,25 @@ function boardVariant(
   });
 }
 
-const clock = {
-  allocatedMs: 0,
-  consumedMs: 0,
-  remainingMs: 0,
-  running: false,
-  expired: false,
-};
-
-const PARTICIPANTS = [
-  ["p-a1", "محمد", "team-a", "lion"],
+const PEOPLE = [
+  ["p-a1", "محمد", "team-a", "astronaut"],
   ["p-a2", "سارة", "team-a", "star"],
   ["p-b1", "خالد", "team-b", "rocket"],
   ["p-b2", "نورة", "team-b", "moon"],
-].map(([id, displayName, teamId, avatarKey]) => ({
+  ["p-a3", "عبدالرحمن", "team-a", "alien"],
+  ["p-b3", "ريم", "team-b", "robot"],
+  ["p-a4", "فهد", "team-a", "planet"],
+  ["p-b4", "لمى", "team-b", "ufo"],
+  ["p-a5", "يوسف", "team-a", "comet"],
+  ["p-b5", "جود", "team-b", "sun"],
+  ["p-a6", "تركي", "team-a", "satellite"],
+  ["p-b6", "هيا", "team-b", "nebula"],
+] as const;
+
+/** How many are in the room, by `?room=`. */
+const ROOM_SIZE: Record<string, number> = { empty: 0, one: 1, four: 4, full: 12 };
+
+const PARTICIPANTS = PEOPLE.map(([id, displayName, teamId, avatarKey]) => ({
   id: id!,
   displayName: displayName!,
   role: "team-player" as const,
@@ -234,6 +262,9 @@ function buildSnapshot(
   variant: string | null,
   options: PreflightOptions = { lobby: "ready", world: 0, longName: false },
 ): LiveSessionSnapshot {
+  const pickerTeam = options.picker
+    ? PARTICIPANTS.find((person) => person.id === options.picker)?.teamId
+    : undefined;
   const teamAName = options.twenty
     ? TWENTY_A
     : options.longName
@@ -307,7 +338,19 @@ function buildSnapshot(
           (position) => position.status === "completed",
         ).length,
       },
-      selectingTeamId: options.turn ?? "team-a",
+      selectingTeamId: pickerTeam ?? options.turn ?? "team-a",
+      ...(options.picker !== undefined && screen !== "challenge"
+        ? {
+            pickingTeamId: pickerTeam ?? options.turn ?? "team-a",
+            picker: options.picker
+              ? {
+                  participantId: options.picker,
+                  teamId: pickerTeam,
+                  isCaptain: options.picker === "p-a1" || options.picker === "p-b1",
+                }
+              : null,
+          }
+        : {}),
       ...(screen === "preflight"
         ? {
             preflight: {
@@ -355,7 +398,18 @@ function buildSnapshot(
               })),
               allTeamsReady: options.lobby === "ready",
               readyToLaunch: options.lobby === "ready",
-              blockingReasons: [],
+              blockingReasons: [
+                ["team-a", teamAName],
+                ["team-b", teamBName],
+              ]
+                .filter(([teamId]) => short(teamId!))
+                .map(([teamId, teamName]) => ({
+                  code: "TEAM_NEEDS_MORE_PLAYERS",
+                  teamId,
+                  teamName,
+                  connectedCount: 0,
+                  required: 1,
+                })),
               selectingTeamId: "team-a",
               preparedAt: NOW,
             },
@@ -431,20 +485,29 @@ function buildSnapshot(
           },
         }
       : {}),
-    availableActions: [
+    availableActions: options.as
+      ? options.as === options.picker
+        ? screen === "preflight"
+          ? options.lobby === "ready"
+            ? ["match:start-challenge"]
+            : []
+          : ["match:pick-challenge"]
+        : []
+      : [
       "match:launch-challenge",
       "match:cancel",
       "match:continue",
       "match:adjust-score",
       "match:switch-turn",
-    ],
+      ],
   } as unknown as LiveSessionMatchSnapshot;
 
   const variants = mechanic.challenge;
   const chosen =
     options.phoneRuntime ??
-    (variant && variants[variant]) ??
+    (variant ? variants[variant] : undefined) ??
     Object.values(variants)[0]!;
+  const { bench: extras, ...chosenRuntime } = chosen;
   const gameplay =
     screen === "challenge"
       ? ({
@@ -453,9 +516,21 @@ function buildSnapshot(
           revision: 7,
           mode: { key: mechanic.modeKey, version: 1, stateSchemaVersion: 1 },
           availableActions: [],
-          ...chosen,
+          ...chosenRuntime,
         } as unknown as GameplayRuntimeSnapshot)
       : undefined;
+  const clocks = extras?.clocks ?? { a: 32, b: 38, running: "team-a" as const };
+  const teamClock = (id: "team-a" | "team-b", seconds: number) => {
+    const running = (clocks.running ?? null) === id;
+    return {
+      allocatedMs: 45000,
+      consumedMs: 45000 - seconds * 1000,
+      remainingMs: seconds * 1000,
+      ...(running ? { startedAt: NOW } : {}),
+      running,
+      expired: seconds <= 0,
+    };
+  };
 
   return {
     sessionId: "session-bench",
@@ -467,10 +542,14 @@ function buildSnapshot(
     round: { number: 1 },
     teams: [
       // The bomb draws from the team clocks: one running, one waiting.
-      { id: "team-a", name: teamAName, active: true, colorId: "gold", captainParticipantId: "p-a1", clock: { allocatedMs: 45000, consumedMs: 13000, remainingMs: 32000, startedAt: NOW, running: true, expired: false } },
-      { id: "team-b", name: teamBName, active: true, colorId: "mint", captainParticipantId: "p-b1", clock: { ...clock, allocatedMs: 45000, remainingMs: 38000, consumedMs: 7000 } },
+      { id: "team-a", name: teamAName, active: true, colorId: "gold", captainParticipantId: "p-a1", clock: teamClock("team-a", clocks.a) },
+      { id: "team-b", name: teamBName, active: true, colorId: "mint", captainParticipantId: "p-b1", clock: teamClock("team-b", clocks.b) },
     ],
-    participants: PARTICIPANTS,
+    ...(extras?.bombResult ? { bombResult: extras.bombResult } : {}),
+    participants:
+      screen === "waiting"
+        ? PARTICIPANTS.slice(0, options.roomSize ?? 4)
+        : PARTICIPANTS.slice(0, 4),
     readiness: {
       canMarkSessionReady: true,
       readyPlayers: 4,
@@ -523,7 +602,61 @@ export function HostScreensBench() {
   const params = useSearchParams();
   const screen = params.get("screen") ?? "board";
   if (screen === "orbit") return <OrbitBench />;
+  if (screen === "join") return <JoinBench step={params.get("step")} />;
   return <MatchBench screen={screen} />;
+}
+
+/** The phone's way into a room, one step at a time (batch 3). */
+function JoinBench({ step }: { step: string | null }) {
+  const [name, setName] = useState("سارة");
+  const [character, setCharacter] = useState<string | undefined>(
+    step === "taken" ? "alien" : "robot",
+  );
+  if (step === "code") return <JoinCodeScreen onCode={noop} />;
+  if (step === "team" || step === "full") {
+    return (
+      <JoinTeamStep
+        name={name}
+        character={character}
+        busy={false}
+        teams={[
+          {
+            id: "team-a",
+            name: TWENTY_A,
+            slot: "1",
+            avatarKeys:
+              step === "full"
+                ? ["astronaut", "star", "alien", "planet", "comet", "satellite"]
+                : ["astronaut", "star"],
+            short: false,
+            full: step === "full",
+          },
+          {
+            id: "team-b",
+            name: "صقور الرياض",
+            slot: "2",
+            avatarKeys: ["rocket"],
+            short: true,
+            full: false,
+          },
+        ]}
+        onTeam={noop}
+        onBack={noop}
+      />
+    );
+  }
+  return (
+    <JoinNameStep
+      name={name}
+      onName={setName}
+      character={character}
+      taken={["astronaut", "star", "rocket", "moon", "planet"]}
+      onCharacter={setCharacter}
+      characterLost={step === "taken"}
+      busy={false}
+      onNext={noop}
+    />
+  );
 }
 
 function MatchBench({ screen }: { screen: string }) {
@@ -537,6 +670,13 @@ function MatchBench({ screen }: { screen: string }) {
   const longName = params.get("long") === "1";
   const twenty = params.get("long") === "20";
   const turn = params.get("turn") === "b" ? "team-b" : "team-a";
+  const pickerParam = params.get("picker");
+  const picker =
+    pickerParam === null ? undefined : pickerParam === "none" ? null : pickerParam;
+  const asParam =
+    params.get("surface") === "phone" ? (params.get("as") ?? undefined) : undefined;
+  const roomSize = ROOM_SIZE[params.get("room") ?? "four"] ?? 4;
+  const offline = params.get("offline") === "1";
   const phoneState =
     params.get("surface") === "phone" && mechanic.phone
       ? ((variant && mechanic.phone[variant]) ??
@@ -559,6 +699,16 @@ function MatchBench({ screen }: { screen: string }) {
       staleTime: Number.POSITIVE_INFINITY,
     });
     queryClient.setQueryData(playerCatalogKeys.worlds, BENCH_CATALOG);
+    // The room's door, so the waiting room draws its QR and code.
+    queryClient.setQueryData(["live-game-session", "session-bench", "join-access"], {
+      joinCode: "AKW4N7Q",
+      assignmentPolicy: "explicit",
+      maximumParticipantCount: 12,
+      teamCapacity: 6,
+      createdAt: NOW,
+      expiresAt: "2026-12-16T18:00:00.000Z",
+      enabled: true,
+    });
     return null;
   });
   const snapshot = useMemo(
@@ -569,9 +719,12 @@ function MatchBench({ screen }: { screen: string }) {
         longName,
         twenty,
         turn,
+        ...(picker !== undefined ? { picker } : {}),
+        ...(asParam ? { as: asParam } : {}),
         ...(phoneState ? { phoneRuntime: phoneState.runtime } : {}),
+        roomSize,
       }),
-    [screen, mechanic, variant, lobby, world, longName, twenty, turn, phoneState],
+    [screen, mechanic, variant, lobby, world, longName, twenty, turn, phoneState, picker, asParam, roomSize],
   );
   // The bench's clock stands still at the snapshot's own instant, so a
   // countdown reads the same in every screenshot.
@@ -585,12 +738,24 @@ function MatchBench({ screen }: { screen: string }) {
     resync: noop,
     // So a phone offers «عجبني السؤال» / «فيه غلط؟» as it would in play.
     recordContentSignal: async () => undefined,
+    // A phone's pick and start, answered by nobody: the bench has no server.
+    pickNextChallenge: async () => undefined,
+    startPickedChallenge: async () => undefined,
+    chooseOwnTeam: async () => undefined,
   } as never;
   return (
     <LiveSessionContext.Provider value={value}>
       <LiveSessionClockContext.Provider value={receivedAt}>
-        {phoneState ? (
-          <ParticipantMatchView participantId={phoneState.participantId} />
+        {offline && asParam ? (
+          <MobileGameplayShell participantId={asParam}>
+            <PhoneOffline />
+          </MobileGameplayShell>
+        ) : phoneState || asParam ? (
+          <InviteFriendsProvider joinCode="AKW4N7Q">
+            <ParticipantMatchView
+              participantId={asParam ?? (phoneState ? phoneState.participantId : undefined)}
+            />
+          </InviteFriendsProvider>
         ) : (
           <MatchHostScreen />
         )}

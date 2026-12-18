@@ -99,8 +99,8 @@ describe("a Closest slider before anybody touches it", () => {
   it("offers no estimate, and will not let one be confirmed", () => {
     const { gameplayCommand } = renderPhone();
     expect(screen.getByTestId("closest-estimate-slider")).toBeInTheDocument();
-    // The affordance that would say "you chose X" is simply not there.
-    expect(screen.queryByTestId("closest-value-bubble")).toBeNull();
+    // The value reads «؟» until the player chooses: no "you chose X".
+    expect(screen.getByTestId("closest-value")).toHaveTextContent("؟");
     expect(confirm()).toBeDisabled();
     fireEvent.click(confirm());
     expect(gameplayCommand).not.toHaveBeenCalled();
@@ -139,7 +139,7 @@ describe("a Closest slider once the player moves it", () => {
     fireEvent.change(screen.getByTestId("closest-estimate-slider"), {
       target: { value: "200" },
     });
-    expect(screen.getByTestId("closest-value-bubble")).toBeInTheDocument();
+    expect(screen.getByTestId("closest-value")).not.toHaveTextContent("؟");
     expect(confirm()).toBeEnabled();
     // Moving is still local: the choice exists, the command does not.
     expect(gameplayCommand).not.toHaveBeenCalled();
@@ -193,7 +193,7 @@ describe("a Closest slider across a reconnect", () => {
     // The server still reports this team as not having answered, so the phone
     // must come back unanswered rather than holding the old local number.
     renderPhone(runtimeWith(), gameplayCommand);
-    expect(screen.queryByTestId("closest-value-bubble")).toBeNull();
+    expect(screen.getByTestId("closest-value")).toHaveTextContent("؟");
     expect(confirm()).toBeDisabled();
     expect(gameplayCommand).not.toHaveBeenCalled();
   });
@@ -210,7 +210,7 @@ describe("a Closest slider across a reconnect", () => {
     );
     // Committed: the controls are gone and the authoritative value is shown.
     expect(screen.queryByTestId("closest-answer-controls")).toBeNull();
-    expect(screen.getByTestId("closest-phone-status")).toBeInTheDocument();
+    expect(screen.getByTestId("closest-phone-locked")).toBeInTheDocument();
   });
 });
 
@@ -223,20 +223,15 @@ describe("a legacy Closest item", () => {
       }),
     });
 
-  it("keeps the plain number field, still gated on the player typing", () => {
+  // Redesign batch 2: no free-text box. Range-less items were archived out of
+  // play (backend retire-sliderless-closest), so one that still turns up gets
+  // no input at all rather than a typed number.
+  it("gets no free-text box and sends nothing", () => {
     const { gameplayCommand } = renderPhone(legacy());
     expect(screen.queryByTestId("closest-estimate-slider")).toBeNull();
-    expect(confirm()).toBeDisabled();
-    const input = screen
-      .getByTestId("closest-answer-controls")
-      .querySelector("input")!;
-    fireEvent.change(input, { target: { value: "42" } });
-    expect(confirm()).toBeEnabled();
-    fireEvent.click(confirm());
-    expect(gameplayCommand).toHaveBeenCalledWith(
-      "gameplay-command",
-      expect.objectContaining({ payload: { value: 42 } }),
-    );
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.queryByRole("spinbutton")).toBeNull();
+    expect(gameplayCommand).not.toHaveBeenCalled();
   });
 });
 
@@ -327,13 +322,13 @@ describe("a Closest teammate of the holder", () => {
     const { gameplayCommand } = renderPhone(
       runtimeWith({ isAssignedActor: false }),
     );
-    expect(screen.getByTestId("closest-phone-watching")).toHaveAttribute(
+    expect(screen.getByTestId("closest-phone-pointer")).toHaveAttribute(
       "data-watch-only",
       "true",
     );
-    expect(screen.getByTestId("closest-estimate-slider")).toBeInTheDocument();
-    expect(confirm()).toBeDisabled();
-    fireEvent.click(confirm());
+    expect(screen.getByTestId("closest-estimate-slider")).toBeDisabled();
+    // The holder's teammate has no lock button at all.
+    expect(screen.queryByTestId("closest-submit")).toBeNull();
     expect(gameplayCommand).not.toHaveBeenCalled();
   });
 });

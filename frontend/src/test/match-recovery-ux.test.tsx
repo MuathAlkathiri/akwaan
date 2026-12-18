@@ -77,8 +77,9 @@ describe("Match recovery UX", () => {
         "المباراة محفوظة",
       );
       rerender(tree("reconnecting", true));
+      // A phone gives the whole screen to it (JoinOffline, batch 3).
       expect(screen.getByTestId("match-disconnect-strip")).toHaveTextContent(
-        "مكانك في الفريق محفوظ",
+        "نحاول نرجّعك، ومكانك محفوظ",
       );
       rerender(tree("connected", true));
       expect(screen.queryByTestId("match-disconnect-strip")).toBeNull();

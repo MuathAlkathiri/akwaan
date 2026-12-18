@@ -665,7 +665,10 @@ describe('Closest gameplay', () => {
         activateAt,
         {} as never,
       ) as Record<string, unknown>;
-      expect(activated.deadlineAt).toBe('2026-01-01T00:01:25.000Z');
+      // The first question opens after the one-time count (1.2 s + 2.65 s),
+      // and the clip's listening window plus 20 s start there.
+      expect(activated.visibleFrom).toBe('2026-01-01T00:01:03.850Z');
+      expect(activated.deadlineAt).toBe('2026-01-01T00:01:28.850Z');
 
       // Advancing from a numeric item (index 0) into a voice-mimic item (index 1) arms 5 + 20 s.
       const revealedNumeric = {

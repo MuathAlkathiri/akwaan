@@ -14,10 +14,15 @@ import { authStorage } from "@/features/auth/storage/auth-storage";
 import { teamColorVariables } from "@/lib/team-palette";
 import {
   acknowledgePresentationReady,
+  chooseOwnLiveTeam,
   getLiveSession,
   recordContentSignal,
   setMatchDouble,
 } from "../api/live-session-api";
+import {
+  pickNextChallenge,
+  startPickedChallenge,
+} from "@/features/match-setup/api/unified-match.api";
 import {
   LiveSessionContext,
   type GameplayCommandDelivery,
@@ -193,6 +198,45 @@ export function LiveSessionProvider({
     [adoptSnapshot, participantCredential, sessionId],
   );
 
+  // Phone only: both sign with the player's credential, and both send the
+  // Match revision they were decided on.
+  const pickChallenge = useMemo(
+    () =>
+      participantCredential
+        ? async (input: {
+            commandId: string;
+            occurrenceIndex: number;
+            slotKey: string;
+          }) => {
+            const match = snapshotRef.current?.match;
+            if (!match) return;
+            adoptSnapshot(
+              await pickNextChallenge(sessionId, participantCredential, {
+                ...input,
+                expectedMatchRevision: match.revision,
+              }),
+            );
+          }
+        : undefined,
+    [adoptSnapshot, participantCredential, sessionId],
+  );
+  const startChallenge = useMemo(
+    () =>
+      participantCredential
+        ? async (input: { commandId: string }) => {
+            const match = snapshotRef.current?.match;
+            if (!match) return;
+            adoptSnapshot(
+              await startPickedChallenge(sessionId, participantCredential, {
+                ...input,
+                expectedMatchRevision: match.revision,
+              }),
+            );
+          }
+        : undefined,
+    [adoptSnapshot, participantCredential, sessionId],
+  );
+
   /**
    * Undefined without a credential, deliberately.
    *
@@ -202,6 +246,24 @@ export function LiveSessionProvider({
    * Leaving it undefined lets the control's own guard hide it, which is the
    * honest answer: no way to sign the signal, no control.
    */
+  const switchOwnTeam = useMemo(
+    () =>
+      participantCredential
+        ? async (participantId: string, teamId: string) => {
+            const current = snapshotRef.current;
+            if (!current) return;
+            adoptSnapshot(
+              await chooseOwnLiveTeam(participantCredential, participantId, {
+                teamId,
+                expectedRevision: current.revision,
+                commandId: crypto.randomUUID(),
+              }),
+            );
+          }
+        : undefined,
+    [adoptSnapshot, participantCredential],
+  );
+
   const sendContentSignal = useMemo(
     () =>
       participantCredential
@@ -399,6 +461,9 @@ export function LiveSessionProvider({
       adoptSnapshot,
       resync,
       setMatchDouble: updateMatchDouble,
+      pickNextChallenge: pickChallenge,
+      startPickedChallenge: startChallenge,
+      chooseOwnTeam: switchOwnTeam,
     }),
     [
       command,
@@ -417,6 +482,9 @@ export function LiveSessionProvider({
       resync,
       updateMatchDouble,
       sendContentSignal,
+      pickChallenge,
+      startChallenge,
+      switchOwnTeam,
     ],
   );
 

@@ -7,12 +7,13 @@ import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { authoredText } from "../authored-text";
 import { RYO_DECISION_PRESENTATION } from "../match/ryo-decision.presentation";
-import { ChallengeCount } from "../match/components/stage/challenge-count";
+import { ChallengePhoneCount } from "../match/components/stage/challenge-count-screens";
 import { NextArrow, TickIcon } from "../match/components/stage/drawn-phone";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import { signedPoint } from "../match/components/stage/teams-stage";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
+import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { OPTION_LETTERS } from "../match/components/stage/drawn-phone";
 import type { RyoItem } from "./ryo-view-model";
 
@@ -38,18 +39,7 @@ export const RYO_PHONE_DECISIONS = [
 /** count-phone: the same count as the screen, under «اقرأ خصمك». */
 export function RyoPhoneCount({ startAt }: { startAt: number }) {
   return (
-    <PhoneFrameBody>
-      <main
-        data-testid="ryo-phone-count"
-        className="flex flex-1 flex-col items-center justify-center gap-[clamp(20px,5dvh,44px)] overflow-hidden bg-[repeating-conic-gradient(from_0deg_at_50%_46%,hsl(var(--brand-lavender))_0deg_15deg,hsl(var(--lobby-panel))_15deg_30deg)]"
-      >
-        <h1 className="m-0 font-play text-[28px] font-bold leading-10">اقرأ خصمك</h1>
-        <ChallengeCount startAt={startAt} size="phone" />
-        <span className="font-play text-[20px] font-medium leading-[30px] text-brand-slate">
-          جهزوا نفسكم
-        </span>
-      </main>
-    </PhoneFrameBody>
+    <ChallengePhoneCount title="اقرأ خصمك" startAt={startAt} testId="ryo-phone-count" />
   );
 }
 
@@ -403,7 +393,7 @@ export function RyoPhoneAfter({
   verdict?: ReactNode;
   nav:
     | { kind: "button"; label: string; onClick: () => void; busy: boolean }
-    | { kind: "line"; text: string; slot: TeamSlot }
+    | { kind: "line"; text: string; slot: TeamSlot; avatarKey?: string }
     | { kind: "none" };
 }) {
   return (
@@ -452,13 +442,17 @@ export function RyoPhoneAfter({
             data-testid="ryo-phone-navigator"
             className="flex min-h-[clamp(58px,9.5dvh,72px)] items-center justify-center gap-2.5 text-[18px] font-medium text-brand-slate"
           >
-            <span
-              aria-hidden
-              className={cn(
-                "box-border size-3.5 flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
-                nav.slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
-              )}
-            />
+            {nav.avatarKey ? (
+              <PlayerAvatar avatarKey={nav.avatarKey} slot={nav.slot} size={36} />
+            ) : (
+              <span
+                aria-hidden
+                className={cn(
+                  "box-border size-3.5 flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
+                  nav.slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
+                )}
+              />
+            )}
             <bdi>{nav.text}</bdi>
           </span>
         ) : null}

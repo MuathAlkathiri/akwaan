@@ -34,6 +34,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 |---|---|---|---|---|---|---|---|
 | `dish-ingredients` | لا تحرقها: مكوّنات الطبق | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | la_tahriqha | paused |
 | `food-photo` | وش هالأكلة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
+| `date-photo` | وش هالتمر؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `name-story` | الاسم وش قصته؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `coffee-build` | وش في الكوب؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `order-position` | بين مرجعين | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
@@ -101,6 +102,34 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
         }
       ],
       "capacity": 50
+    },
+    {
+      "familyKey": "date-photo",
+      "name": "وش هالتمر؟",
+      "description": "أصناف التمر المعروفة في السعودية (سكري، خلاص، عجوة، مجدول، صقعي، برحي، صفاوي، مبروم، نبتة علي، خضري). القنبلة تبي نظرة وحدة واسم واحد قصير مثل منتجات البقالة: لكل عنصر اسم مقبول واحد، ومعه كم كتابة شائعة بس (D-124)، وما يدخل عنصر أسماؤه تختلف من منطقة لمنطقة. صورة واحدة حقيقية بدون اسم مكتوب (لا علبة ولا ملصق ولا لافتة، D-013)، تحمل مصدرها وادعاء مكتوب بما تعرضه (D-116). اختبار الوضوح: لو شافها 10 سعوديين من 18 إلى 35 سنة ثلاث ثواني، يعرفها 7 على الأقل؛ وإلا ما تدخل. الجواب اسم الصنف (سكري، مو «سكري القصيم»). يدخل بس الصنف اللي يبين من شكله ولونه: الأصناف المتشابهة في الصورة (خلاص/خضري، عجوة/صفاوي) ما تدخل إلا إذا الصورة يبين فيها اللي يفرّقها، وإلا يدخل واحد منها بس. العنصر الجديد يحتاج صورة مثبّتة قبل ما يدخل.",
+      "playerSolve": "تعرّف على صنف التمر في ثانيتين وقل اسمه.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "date",
+          "name": "وش هالتمر؟",
+          "brief": "صورة قريبة لصنف تمر واحد: سكري، عجوة، مجدول، صقعي، برحي، مبروم",
+          "prompt": "وش نوع هالتمر؟"
+        }
+      ],
+      "capacity": 14
     },
     {
       "familyKey": "name-story",

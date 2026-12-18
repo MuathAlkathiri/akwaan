@@ -197,6 +197,24 @@ export interface UnifiedMatchProjection {
   selectingTeamId?: string;
   /** Present only while a position is prepared and waiting on its phones. */
   preflight?: UnifiedPreflight;
+  /**
+   * The team that picks next: on the board, while a position is prepared, and
+   * on a challenge result. Absent during a challenge and at the end.
+   */
+  pickingTeamId?: string;
+  /**
+   * The phone that picks (and starts) the next challenge, on the same stages.
+   * `null` when nobody on the picking team is connected; the host's board and
+   * Start stay the way on.
+   */
+  picker?: MatchPicker | null;
+}
+
+/** Who picks the next challenge from their phone. */
+export interface MatchPicker {
+  participantId: string;
+  teamId: string;
+  isCaptain: boolean;
 }
 
 /**

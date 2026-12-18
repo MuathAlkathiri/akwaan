@@ -141,6 +141,9 @@ export const CLOSEST_VALUE_DISPLAY_FORMATS = [
 export type ClosestValueDisplayFormat =
   (typeof CLOSEST_VALUE_DISPLAY_FORMATS)[number];
 
+/** Most characters of a between-anchors answer label. */
+export const CLOSEST_ANSWER_LABEL_MAX_LENGTH = 40;
+
 export type ClosestSliderConfig =
   | {
       mode: 'numeric-range';
@@ -160,6 +163,11 @@ export type ClosestSliderConfig =
       step?: number;
       leftAnchor: string;
       rightAnchor: string;
+      /**
+       * Optional: the answer in words («22 فبراير»), shown only on the reveal.
+       * Absent or empty shows nothing in its place.
+       */
+      answerLabel?: string;
     }
   | {
       /**
@@ -316,6 +324,11 @@ export interface Top5Entry {
   media?: ContentAssetRef;
   /** 1..5 for a real Top 5 entry; null for a trap. */
   rank: number | null;
+  /**
+   * The figure the ranking is based on, as players read it («71 هدف»).
+   * Shown only when the card is revealed. Optional: older items have none.
+   */
+  valueLabel?: string;
 }
 
 export interface Top5Payload {
