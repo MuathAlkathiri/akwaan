@@ -5,6 +5,7 @@ import { TurnSlotContext } from "./turn-slot";
 import { ArrowLeftRight } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import stageStyles from "./stage/stage.module.css";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { Header } from "@/components/layout/header";
 import { CaptainControl, CaptainControlContext } from "./captain-control";
@@ -22,6 +23,10 @@ import { SELF_FRAMED_MODES } from "./unified-challenge-stage";
 import { useChallengeLobby } from "../lobby-challenges";
 import { ChallengeLobbyBackdrop } from "./challenge-lobby-backdrop";
 import { BoardBackdropSlotContext } from "./unified-board";
+import {
+  OpenOnSecondScreen,
+  RoomWorlds,
+} from "../../components/room-header";
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */
 export function MatchShell({
@@ -76,6 +81,11 @@ export function MatchShell({
   const showTurnBand =
     started && match?.stage.key !== "preflight" && !challengeSaysTurn;
   const onBoard = started && match?.stage.key === "board";
+  // The room before the first challenge, on the big screen: its header carries
+  // the Match's Worlds and «افتحها على شاشة ثانية», and the lavender rays sit
+  // under everything below it (RoomEmpty).
+  const inRoom =
+    Boolean(snapshot) && !started && actor !== "participant";
   const laptopBoard = useLaptopBoard() && onBoard;
   const boardControlsAvailable =
     actor === "controller" && match?.stage.key === "board";
@@ -130,8 +140,9 @@ export function MatchShell({
     }
   };
 
-  const hud =
-    teams.length === 2 ? (
+  const hud = inRoom ? (
+    <RoomWorlds />
+  ) : teams.length === 2 ? (
       <MatchScoreHud
         teams={teams}
         activeTeamId={activeTeamId}
@@ -174,11 +185,22 @@ export function MatchShell({
         laptopBoard && "bg-white",
         onBoard && "lg:isolate",
         showsLobby && "isolate",
+        inRoom && "isolate bg-white",
       )}
       data-testid="match-shell"
       data-challenge-lobby={showsLobby || undefined}
     >
       {showsLobby && <ChallengeLobbyBackdrop />}
+      {inRoom && (
+        <div
+          aria-hidden
+          data-testid="room-backdrop"
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 top-16 -z-10 min-[820px]:top-[4.5rem]",
+            stageStyles.roomRays,
+          )}
+        />
+      )}
       {onBoard && (
         <div
           ref={setBoardBackdrop}
@@ -194,7 +216,9 @@ export function MatchShell({
           onNavy={showsLobby}
           boardRule={onBoard}
           hud={hud}
-          {...(showCaptain || boardProgress
+          {...(inRoom
+            ? { end: <OpenOnSecondScreen /> }
+            : showCaptain || boardProgress
             ? {
                 end: (
                   <div className="flex items-center gap-2 sm:gap-3">

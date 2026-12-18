@@ -14,7 +14,8 @@ import { useCountdownSoundEnabled } from "../countdown-sound";
  * screen unlocks these together with the countdown's cues (`host-sound.ts`).
  *
  * `count`: i 0–2 for the numbers and 3 for «يلا!». `tick`: i alternates
- * between the two tick pitches.
+ * between the two tick pitches. `pop`: i is the joining player's place in the
+ * room from 0, so each one sounds a step higher than the last.
  */
 export type PlaySoundName =
   | "count"
@@ -25,7 +26,8 @@ export type PlaySoundName =
   | "right"
   | "wrong"
   | "win"
-  | "boom";
+  | "boom"
+  | "pop";
 
 type Out = AudioNode;
 
@@ -123,6 +125,8 @@ function note(
   osc(c, o, t, f * 9.2, 0.04, v * 0.12);
 }
 
+const POP_STEPS = [392, 440, 523.25, 587.33, 659.25, 783.99, 880] as const;
+
 const RECIPES: Record<
   PlaySoundName,
   (c: BaseAudioContext, o: Out, t: number, i?: number) => void
@@ -196,6 +200,12 @@ const RECIPES: Record<
     [0.34, 0.47, 0.58, 0.74].forEach((d, i) =>
       osc(c, o, t + d, [392, 311, 262, 196][i]!, 0.13, 0.2, "triangle"),
     );
+  },
+  pop(c, o, t, i = 0) {
+    const f = POP_STEPS[i % 7]!;
+    osc(c, o, t, f * 0.5, 0.09, 0.6, "sine", f * 1.1);
+    note(c, o, t + 0.07, f, 0.28, 0.42);
+    osc(c, o, t + 0.15, f * 1.5, 0.12, 0.16, "triangle");
   },
 };
 

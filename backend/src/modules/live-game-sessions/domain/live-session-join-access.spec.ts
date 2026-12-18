@@ -47,4 +47,36 @@ describe('LiveSessionJoinAccess', () => {
     for (let index = 0; index < 30; index += 1) access.recordFailure();
     expect(access.serialize().failedAttempts).toBe(20);
   });
+
+  it('holds every room to 12 players and 6 a side', () => {
+    const wide = LiveSessionJoinAccess.create({
+      sessionId: 'session-1',
+      publicCode: 'a2bc3',
+      assignmentPolicy: 'explicit',
+      maximumParticipantCount: 24,
+      teamCapacity: 12,
+      createdByActorId: 'host-1',
+      now,
+      expiresAt: new Date(now.getTime() + 60_000),
+    });
+    expect(wide.serialize()).toMatchObject({
+      maximumParticipantCount: 12,
+      teamCapacity: 6,
+    });
+    // A room stored before the rule, at 24 / 12, reads back capped.
+    const restored = LiveSessionJoinAccess.restore({
+      ...wide.serialize(),
+      maximumParticipantCount: 24,
+      teamCapacity: 12,
+    });
+    expect(restored.serialize()).toMatchObject({
+      maximumParticipantCount: 12,
+      teamCapacity: 6,
+    });
+    // A smaller room stays smaller; the default is the limit itself.
+    expect(create().serialize()).toMatchObject({
+      maximumParticipantCount: 8,
+      teamCapacity: 6,
+    });
+  });
 });

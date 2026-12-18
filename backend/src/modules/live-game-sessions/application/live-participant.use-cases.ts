@@ -11,6 +11,7 @@ import {
   LiveGameSessionRepository,
 } from '../domain/live-game-session.repository';
 import {
+  LiveSessionConcurrencyError,
   LiveSessionDomainError,
   LiveSessionForbiddenError,
   LiveSessionNotFoundError,
@@ -27,7 +28,10 @@ import {
   LiveSessionTransitionPublisher,
 } from './live-session-transition.publisher';
 import { ParticipantCredentialService } from './participant-credential.service';
-import { normalizeJoinCode } from '../domain/live-session-join-access';
+import {
+  LIVE_SESSION_MAX_TEAM_PLAYERS,
+  normalizeJoinCode,
+} from '../domain/live-session-join-access';
 import { LiveSessionSnapshotComposer } from './live-session-snapshot.composer';
 
 export interface JoinedLiveParticipant {
@@ -36,6 +40,16 @@ export interface JoinedLiveParticipant {
   credential: string;
   credentialExpiresAt: string;
   snapshot: LiveGameSessionSnapshot;
+}
+
+interface JoinInput {
+  joinCode: string;
+  displayName: string;
+  requestedTeamId?: string;
+  joinRequestId: string;
+  device?: { label?: string; platform?: string };
+  /** The character the player chose, or none to be given the first free one. */
+  avatarKey?: string;
 }
 
 @Injectable()
@@ -52,15 +66,26 @@ export class JoinLiveSession {
     private readonly publisher: LiveSessionTransitionPublisher,
   ) {}
 
-  async execute(input: {
-    joinCode: string;
-    displayName: string;
-    requestedTeamId?: string;
-    joinRequestId: string;
-    device?: { label?: string; platform?: string };
-    /** The character the player chose, or none to be given the first free one. */
-    avatarKey?: string;
-  }): Promise<JoinedLiveParticipant> {
+  /**
+   * Two phones joining in the same second both read the room at one revision,
+   * and the second save loses the race. Without a retry that player saw a bare
+   * failure; re-reading the room instead gives the honest answer — usually
+   * AVATAR_TAKEN when both tapped the same character, which the phone turns
+   * into «سبقك أحد عليها، اخترنا لك غيرها», or simply a clean join.
+   */
+  async execute(input: JoinInput): Promise<JoinedLiveParticipant> {
+    for (let attempt = 1; ; attempt += 1) {
+      try {
+        return await this.attempt(input);
+      } catch (error) {
+        if (!(error instanceof LiveSessionConcurrencyError) || attempt >= 3) {
+          throw error;
+        }
+      }
+    }
+  }
+
+  private async attempt(input: JoinInput): Promise<JoinedLiveParticipant> {
     const access = await this.accesses.findByCode(
       normalizeJoinCode(input.joinCode),
     );
@@ -372,9 +397,9 @@ export class ChooseOwnTeam {
       );
     }
     const access = await this.accesses.findCurrentBySessionId(actor.sessionId);
-    const teamCapacity = access?.serialize().teamCapacity;
+    const teamCapacity =
+      access?.serialize().teamCapacity ?? LIVE_SESSION_MAX_TEAM_PLAYERS;
     if (
-      teamCapacity !== undefined &&
       session
         .serialize()
         .participants.filter(
@@ -476,9 +501,9 @@ export class AssignParticipantTeam extends HostParticipantMutation {
     const session = await this.sessions.findById(input.sessionId);
     if (!session) throw new LiveSessionNotFoundError(input.sessionId);
     const access = await this.accesses.findCurrentBySessionId(input.sessionId);
-    const teamCapacity = access?.serialize().teamCapacity;
+    const teamCapacity =
+      access?.serialize().teamCapacity ?? LIVE_SESSION_MAX_TEAM_PLAYERS;
     if (
-      teamCapacity !== undefined &&
       session
         .serialize()
         .participants.filter(

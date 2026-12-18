@@ -17,11 +17,14 @@ export function TeamNameEditor({
   name,
   disabled,
   onRename,
+  wrap = false,
 }: {
   teamId: string;
   name: string;
   disabled?: boolean;
   onRename: (name: string) => void;
+  /** Break a long name onto a second line instead of cutting it. */
+  wrap?: boolean;
 }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(name);
@@ -47,7 +50,10 @@ export function TeamNameEditor({
   if (!editing) {
     return (
       <span className="inline-flex min-w-0 items-center gap-2">
-        <span className="truncate" data-testid={`team-name-${teamId}`}>
+        <span
+          className={wrap ? "min-w-0 text-balance break-words" : "truncate"}
+          data-testid={`team-name-${teamId}`}
+        >
           {name}
         </span>
         <button

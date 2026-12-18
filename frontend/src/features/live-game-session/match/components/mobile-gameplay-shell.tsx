@@ -208,8 +208,13 @@ export function MobileGameplayShell({
       (stageKey === "preflight" &&
         (picker.participantId === participantId ||
           canStartHere(snapshot?.match))));
+  // The room before the match (JoinWait) is drawn on the same frame.
+  const lobbyOnStage =
+    snapshot?.status === "waiting" || snapshot?.status === "ready";
   const framed =
-    (ryoOnStage || pickOnStage) && team !== undefined && identity !== undefined;
+    (ryoOnStage || pickOnStage || lobbyOnStage) &&
+    team !== undefined &&
+    identity !== undefined;
   const totals = snapshot?.match?.scoring?.matchTotals ?? [];
   const otherTeam = snapshot?.teams.find((item) => item.id !== team?.id);
   const score =

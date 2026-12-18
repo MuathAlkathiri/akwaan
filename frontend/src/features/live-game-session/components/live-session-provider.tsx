@@ -14,6 +14,7 @@ import { authStorage } from "@/features/auth/storage/auth-storage";
 import { teamColorVariables } from "@/lib/team-palette";
 import {
   acknowledgePresentationReady,
+  chooseOwnLiveTeam,
   getLiveSession,
   recordContentSignal,
   setMatchDouble,
@@ -245,6 +246,24 @@ export function LiveSessionProvider({
    * Leaving it undefined lets the control's own guard hide it, which is the
    * honest answer: no way to sign the signal, no control.
    */
+  const switchOwnTeam = useMemo(
+    () =>
+      participantCredential
+        ? async (participantId: string, teamId: string) => {
+            const current = snapshotRef.current;
+            if (!current) return;
+            adoptSnapshot(
+              await chooseOwnLiveTeam(participantCredential, participantId, {
+                teamId,
+                expectedRevision: current.revision,
+                commandId: crypto.randomUUID(),
+              }),
+            );
+          }
+        : undefined,
+    [adoptSnapshot, participantCredential],
+  );
+
   const sendContentSignal = useMemo(
     () =>
       participantCredential
@@ -444,6 +463,7 @@ export function LiveSessionProvider({
       setMatchDouble: updateMatchDouble,
       pickNextChallenge: pickChallenge,
       startPickedChallenge: startChallenge,
+      chooseOwnTeam: switchOwnTeam,
     }),
     [
       command,
@@ -464,6 +484,7 @@ export function LiveSessionProvider({
       sendContentSignal,
       pickChallenge,
       startChallenge,
+      switchOwnTeam,
     ],
   );
 
