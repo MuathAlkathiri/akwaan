@@ -106,16 +106,26 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   // Spacetoon — Arabic cartoon themes, Gate 1 (owner, 2026-12-11). No runtime
   // Scope exists yet; it is expected to be created with the canonical slug.
   spacetoon: ['spacetoon', 'سبيستون', 'سبيس تون'],
-  // Food — six Scopes for the beta (owner, 2026-12-10). PROVISIONAL keys and
-  // names until the Families role lands docs/content/scopes/food/ANGLES.md;
-  // food-world-registration.spec.ts fails if this block and the authoring
-  // manifest drift apart. No runtime Scope exists yet.
-  'saudi-gulf-dishes': ['saudi-gulf-dishes', 'أكلات سعودية وخليجية'],
-  'restaurants-fast-food': ['restaurants-fast-food', 'مطاعم ووجبات سريعة'],
-  'world-dishes': ['world-dishes', 'أكلات عالمية'],
-  'sweets-coffee': ['sweets-coffee', 'حلويات وقهوة'],
+  // Food — Scope keys from the beta (owner, 2026-12-10); names from the
+  // redesign (owner, 2026-12-18, docs/content/scopes/food/REDESIGN-2026-12-18.md).
+  // The new name comes first after the key; the old name still resolves.
+  // `arab-cuisine` is retired (every family paused) but stays until the owner
+  // removes the runtime Scope. food-world-registration.spec.ts fails if this
+  // block and the authoring manifest drift apart.
+  'saudi-gulf-dishes': [
+    'saudi-gulf-dishes',
+    'سفرة البيت',
+    'أكلات سعودية وخليجية',
+  ],
+  'restaurants-fast-food': [
+    'restaurants-fast-food',
+    'مطاعمنا',
+    'مطاعم ووجبات سريعة',
+  ],
+  'world-dishes': ['world-dishes', 'أطباق عالمية', 'أكلات عالمية'],
+  'sweets-coffee': ['sweets-coffee', 'حلا وقهوة', 'حلويات وقهوة'],
   'arab-cuisine': ['arab-cuisine', 'مطبخ عربي'],
-  'snacks-baqala': ['snacks-baqala', 'سناكات البقالة'],
+  'snacks-baqala': ['snacks-baqala', 'البقالة', 'سناكات البقالة'],
   'wordplay-letters': [
     'wordplay-letters',
     'تلاعب بالكلمات',

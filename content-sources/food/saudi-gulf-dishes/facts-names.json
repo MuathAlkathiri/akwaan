@@ -1,0 +1,475 @@
+{
+  "scope": "food/saudi-gulf-dishes",
+  "dataset": "dish-regional-names",
+  "generated": "2026-12-18",
+  "note": "What the same dish is called in another country/place, for «وش يسمونها هناك؟». Sources rarely say WHERE a name is used: only كبسة→مكبوس (GCC), فلافل→طعمية (Egypt), ورق عنب→يبرق (Syria) / محشي (Egypt) are verified with a place. Eight of the 16 family items have no usable alias (unverified, value null). Value shape: {name, where}.",
+  "records": [
+    {
+      "id": "kabsa-name",
+      "subjectKey": "kabsa",
+      "subject_ar": "كبسة",
+      "kind": "regional-name",
+      "claim_ar": "الكبسة تُسمّى «مكبوس» في بقية دول الخليج",
+      "value": {
+        "name": "مكبوس",
+        "where": "دول الخليج الأخرى (مجلس التعاون)"
+      },
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Saudipedia (Arabic): الكبسة السعودية",
+          "url": "https://saudipedia.com/الكبسة-السعودية",
+          "quote": "الكبسة السعودية ، وتُعرف في باقي دول مجلس التعاون لدول الخليج العربية بـ\"المكبوس\""
+        },
+        {
+          "name": "Saudipedia: Saudi Kabsa",
+          "url": "https://saudipedia.com/en/saudi-kabsa",
+          "quote": "Saudi Kabsa , known in the remaining Gulf Cooperation Council (GCC) countries as Makbous, is one of the most prominent foods in the Kingdom of Saudi Arabia ."
+        },
+        {
+          "name": "Wikipedia: Kabsa",
+          "url": "https://en.wikipedia.org/wiki/Kabsa",
+          "quote": "also known as Makboos (Gulf Arabic: مكبوس) or Machboos (Gulf Arabic: مچبوس)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Two independent publishers (Saudipedia, Wikipedia). Spelling varies: مكبوس / مجبوس / مچبوس. The «where» is the GCC as a group; for one country see kabsa-name-kuwait. Caveat: Wikipedia says the dish's origin is contested, so word the question as 'what do they call it' not 'who invented it'."
+    },
+    {
+      "id": "kabsa-name-kuwait",
+      "subjectKey": "kabsa",
+      "subject_ar": "كبسة",
+      "kind": "regional-name",
+      "claim_ar": "في الكويت يسمّون الكبسة «مجبوس»",
+      "value": {
+        "name": "مجبوس",
+        "where": "الكويت"
+      },
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia: Kuwaiti cuisine",
+          "url": "https://en.wikipedia.org/wiki/Kuwaiti_cuisine",
+          "quote": "Machboos ... a rice-based dish usually prepared with basmati rice seasoned with spices (Arabic: مجبوس)"
+        },
+        {
+          "name": "Saudipedia (Arabic): الكبسة السعودية",
+          "url": "https://saudipedia.com/الكبسة-السعودية",
+          "quote": "الكبسة السعودية ، وتُعرف في باقي دول مجلس التعاون لدول الخليج العربية بـ\"المكبوس\""
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia lists machboos (Arabic spelling مجبوس) as a Kuwaiti dish and only links the photo to the Kabsa article; it does not say 'same as kabsa'. Saudipedia's GCC statement covers Kuwait. Bahrain: Wikipedia 'Bahraini cuisine' lists 'machboos' (Latin spelling only, no Arabic spelling given), same caveat."
+    },
+    {
+      "id": "mataziz-name",
+      "subjectKey": "mataziz",
+      "subject_ar": "مطازيز",
+      "kind": "regional-name",
+      "claim_ar": "المطازيز تُحضَّر في معظم مناطق المملكة باسم «الدغابيس»",
+      "value": {
+        "name": "دغابيس",
+        "where": "معظم مناطق المملكة (والباحة ضمنها)"
+      },
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Saudipedia: Matazeez",
+          "url": "https://saudipedia.com/en/matazeez",
+          "quote": "With some variations in the types of spices and flour used, Matazeez is generally prepared in most parts of the Kingdom under the name \" Al-Daghabis \"."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "One government source (Saudipedia), the 'where' is vague ('most parts of the Kingdom') so not usable for 'which place calls it that'. The same page says Matazeez is 'well-known in other Saudi regions like the Al-Bahah Province'.",
+      "clarityFlag": "vague 'where'; the name is Saudi-wide, not another country"
+    },
+    {
+      "id": "falafel-name",
+      "subjectKey": "falafel",
+      "subject_ar": "فلافل",
+      "kind": "regional-name",
+      "claim_ar": "الفلافل تُسمّى «طعمية» في مصر",
+      "value": {
+        "name": "طعمية",
+        "where": "مصر"
+      },
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia: Falafel",
+          "url": "https://en.wikipedia.org/wiki/Falafel",
+          "quote": "Falafel is known as ṭaʿmiyya ... in Egypt and Sudan."
+        },
+        {
+          "name": "Egyptian Streets (2019-06-12)",
+          "url": "https://egyptianstreets.com/2019/06/12/falafel-or-taameya-celebrating-the-popular-dishs-many-disguises-on-international-falafel-day/",
+          "quote": "Yet in Egypt, falafel are colloquially known as taameya, except in the Mediterranean city of Alexandria – closer perhaps to the Levantine food tradition – where people also use the term falafel."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Sudan: Wikipedia lists it together with Egypt (single, not re-checked). Caveat: Egyptian taameya is made from fava beans, the Levantine/Saudi falafel from chickpeas, so some will call them two dishes; and in Alexandria the word falafel is also used.",
+      "clarityFlag": "different bean in Egypt; question must say 'في مصر' (القاهرة), not Alexandria"
+    },
+    {
+      "id": "warak-enab-name-syria",
+      "subjectKey": "warak-enab",
+      "subject_ar": "ورق عنب",
+      "kind": "regional-name",
+      "claim_ar": "في سوريا يسمّون ورق العنب المحشي «يبرق»",
+      "value": {
+        "name": "يبرق",
+        "where": "سوريا"
+      },
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia: Dolma",
+          "url": "https://en.wikipedia.org/wiki/Dolma",
+          "quote": "...maḥshī yabraq or maḥshī brag in Syrian and Kuwaiti Arabic."
+        },
+        {
+          "name": "Marefa (Arabic encyclopedia): ورق عنب",
+          "url": "https://www.marefa.org/%D9%88%D8%B1%D9%82_%D8%B9%D9%86%D8%A8",
+          "quote": "أما سوريا فتشتهر بتقديم نوعين من ورق العنب: الأول هو اليبرق، وهي كلمة تركية تعني ورق الأشجار ويكون محشوا بالأرز واللحم"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Marefa is a community encyclopedia (weaker); Wikipedia is the other publisher. Wikipedia also names Kuwait for yabraq (recorded separately)."
+    },
+    {
+      "id": "warak-enab-name-kuwait",
+      "subjectKey": "warak-enab",
+      "subject_ar": "ورق عنب",
+      "kind": "regional-name",
+      "claim_ar": "في الكويت يسمّون ورق العنب المحشي «يبرق»",
+      "value": {
+        "name": "يبرق",
+        "where": "الكويت"
+      },
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia: Dolma",
+          "url": "https://en.wikipedia.org/wiki/Dolma",
+          "quote": "...maḥshī yabraq or maḥshī brag in Syrian and Kuwaiti Arabic."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Only Wikipedia names Kuwait."
+    },
+    {
+      "id": "warak-enab-name-egypt",
+      "subjectKey": "warak-enab",
+      "subject_ar": "ورق عنب",
+      "kind": "regional-name",
+      "claim_ar": "في مصر يسمّون ورق العنب المحشي «محشي»",
+      "value": {
+        "name": "محشي ورق عنب",
+        "where": "مصر"
+      },
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia: Dolma",
+          "url": "https://en.wikipedia.org/wiki/Dolma",
+          "quote": "Egyptians call the dish \"mahshi waraq enab\" (محشي ورق عنب)"
+        },
+        {
+          "name": "Marefa: ورق عنب",
+          "url": "https://www.marefa.org/%D9%88%D8%B1%D9%82_%D8%B9%D9%86%D8%A8",
+          "quote": "وفي مصر يسمى بالمحشي"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Egyptian 'mahshi' is also a general word for any stuffed vegetable, so keep the full phrase «محشي ورق عنب» as the answer."
+    },
+    {
+      "id": "warak-enab-name-iraq",
+      "subjectKey": "warak-enab",
+      "subject_ar": "ورق عنب",
+      "kind": "regional-name",
+      "claim_ar": "في العراق يسمّون ورق العنب «دولمة»",
+      "value": {
+        "name": "دولمة",
+        "where": "العراق"
+      },
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Marefa: ورق عنب",
+          "url": "https://www.marefa.org/%D9%88%D8%B1%D9%82_%D8%B9%D9%86%D8%A8",
+          "quote": "وفي العراق فيسمى بالدولما"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Marefa only. Spelling in source: الدولما."
+    },
+    {
+      "id": "warak-enab-name-jordan",
+      "subjectKey": "warak-enab",
+      "subject_ar": "ورق عنب",
+      "kind": "regional-name",
+      "claim_ar": "في الأردن وفلسطين يسمّونه «ورق الدوالي»",
+      "value": {
+        "name": "ورق دوالي",
+        "where": "الأردن وفلسطين"
+      },
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Marefa: ورق عنب",
+          "url": "https://www.marefa.org/%D9%88%D8%B1%D9%82_%D8%B9%D9%86%D8%A8",
+          "quote": "ففي الأردن وفلسطين يسمى بورق العنب أو ورق الدوالي"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Marefa only; source says 'ورق العنب أو ورق الدوالي' so the same name as Saudi is also used there — poor distinguishing answer.",
+      "clarityFlag": "not different enough from ورق عنب"
+    },
+    {
+      "id": "mutabbaq-name",
+      "subjectKey": "mutabbaq",
+      "subject_ar": "مطبق",
+      "kind": "regional-name",
+      "claim_ar": "في ماليزيا وسنغافورة يسمّون المطبق «مورتاباك»",
+      "value": {
+        "name": "مورتاباك",
+        "where": "ماليزيا وسنغافورة"
+      },
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia: Murtabak",
+          "url": "https://en.wikipedia.org/wiki/Murtabak",
+          "quote": "In Singapore and Malaysia (where it is called murtabak)."
+        },
+        {
+          "name": "Wikipedia: Murtabak",
+          "url": "https://en.wikipedia.org/wiki/Murtabak",
+          "quote": "The name mutabbaq means \"folded\" in Arabic."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "One publisher. Indonesia says martabak (two dishes, one sweet). No Gulf/Arab-country alias found. Wikipedia's infobox gives place of origin 'Saudi Arabia and Yemen'. Far from what a Saudi 18–35 audience would expect from «وش يسمونها هناك».",
+      "clarityFlag": "no Arab/Gulf alias found; only Southeast Asia"
+    },
+    {
+      "id": "samboosa-name",
+      "subjectKey": "samboosa",
+      "subject_ar": "سمبوسة",
+      "kind": "regional-name",
+      "claim_ar": "السمبوسة تُسمّى أيضًا «سمبوسك» بالعربية",
+      "value": {
+        "name": "سمبوسك",
+        "where": "غير محدد في المصدر (بالعربية عمومًا)"
+      },
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia: Samosa",
+          "url": "https://en.wikipedia.org/wiki/Samosa",
+          "quote": "Similar turnovers are called sambusak in Arabic"
+        },
+        {
+          "name": "Saudipedia (French): Sambousa",
+          "url": "https://saudipedia.com/fr/sambousa",
+          "quote": "La sambousa, également appelée sambousak, est l’un des plats populaires en Arabie saoudite."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Name confirmed by two publishers but NEITHER names a country, so it cannot answer «وش يسمونها هناك؟». Saudipedia also says sambusa comes from the shape of the sanbuk boat (Saudipedia EN 'Samosa').",
+      "clarityFlag": "no 'where'; usable only if the question drops the country"
+    },
+    {
+      "id": "thareed-name",
+      "subjectKey": "thareed",
+      "subject_ar": "ثريد",
+      "kind": "regional-name",
+      "claim_ar": "في مصر يسمّون الثريد «فتّة»",
+      "value": {
+        "name": "فتة",
+        "where": "مصر"
+      },
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia: Tharid",
+          "url": "https://en.wikipedia.org/wiki/Tharid",
+          "quote": "in Egypt it is pronounced fatta"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia describes Egyptian fatta as roasted bread with meat AND rice, i.e. arguably a different dish; also lists tashrib (Iraq) via an image caption 'Iraqi tashrib guṣ' (weak). Not usable.",
+      "clarityFlag": "Egyptian fatta is not the same dish"
+    },
+    {
+      "id": "thareed-name-iraq",
+      "subjectKey": "thareed",
+      "subject_ar": "ثريد",
+      "kind": "regional-name",
+      "claim_ar": "في العراق يسمّون الثريد «تشريب»",
+      "value": {
+        "name": "تشريب",
+        "where": "العراق"
+      },
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia: Tharid",
+          "url": "https://en.wikipedia.org/wiki/Tharid",
+          "quote": "also known as thareed, trid, fareed, tashrib, tashreeb or taghrib"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "The lead lists the names without countries; Iraq comes only from an image caption ('Iraqi tashrib guṣ'). Treat as unverified for 'where'."
+    },
+    {
+      "id": "foul-name",
+      "subjectKey": "foul",
+      "subject_ar": "فول",
+      "kind": "regional-name",
+      "claim_ar": "في مصر يسمّون الفول «فول مدمّس»",
+      "value": {
+        "name": "فول مدمس",
+        "where": "مصر"
+      },
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia: Ful medames",
+          "url": "https://en.wikipedia.org/wiki/Ful_medames",
+          "quote": "known in Egypt as fūl medames (\"brown beans\")"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Same name as in Saudi (فول); the 'مدمس' tag is not a different dish. Not a usable alias question.",
+      "clarityFlag": "same dish, same word"
+    },
+    {
+      "id": "jareesh-name",
+      "subjectKey": "jareesh",
+      "subject_ar": "جريش",
+      "kind": "regional-name",
+      "claim_ar": "لم نجد اسمًا بديلًا موثّقًا لـجريش في بلد آخر",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia 'Harees' lists jarish/jareesh as other names of harees, but Wikipedia 'Kuwaiti cuisine' lists Harees and Jireesh as two separate dishes and Saudipedia treats Jareesh (national dish) and Harees separately. No source says where one is called the other.",
+      "clarityFlag": "no alias to ask about"
+    },
+    {
+      "id": "harees-name",
+      "subjectKey": "harees",
+      "subject_ar": "هريس",
+      "kind": "regional-name",
+      "claim_ar": "لم نجد اسمًا بديلًا موثّقًا لـهريس في بلد آخر",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Same conflict as jareesh: harees = jareesh in one Wikipedia page, two different dishes in Kuwaiti cuisine and Saudipedia. No place-specific alias stated.",
+      "clarityFlag": "no alias to ask about"
+    },
+    {
+      "id": "qursan-name",
+      "subjectKey": "qursan",
+      "subject_ar": "قرصان",
+      "kind": "regional-name",
+      "claim_ar": "لم نجد اسمًا بديلًا موثّقًا لـقرصان في بلد آخر",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source found that gives another name for qursan in another place. (Saudipedia 'Qassim' notes qursan is also the bread in Hanaini; no alias.)",
+      "clarityFlag": "no alias to ask about"
+    },
+    {
+      "id": "marqooq-name",
+      "subjectKey": "marqooq",
+      "subject_ar": "مرقوق",
+      "kind": "regional-name",
+      "claim_ar": "لم نجد اسمًا بديلًا موثّقًا لـمرقوق في بلد آخر",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia 'Kuwaiti cuisine' lists 'Margoog' (مرقوق) with the same name; no other name found.",
+      "clarityFlag": "no alias to ask about"
+    },
+    {
+      "id": "saloona-name",
+      "subjectKey": "saloona",
+      "subject_ar": "صالونة",
+      "kind": "regional-name",
+      "claim_ar": "لم نجد اسمًا بديلًا موثّقًا لـصالونة في بلد آخر",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Webteb/justfood recipe pages (search results, not opened as a name source) call it صالونة in Gulf/Emirati context; no alternate name found.",
+      "clarityFlag": "no alias to ask about"
+    },
+    {
+      "id": "shorbat-hab-name",
+      "subjectKey": "shorbat-hab",
+      "subject_ar": "شوربة حب",
+      "kind": "regional-name",
+      "claim_ar": "لم نجد اسمًا بديلًا موثّقًا لـشوربة حب في بلد آخر",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Saudipedia 'شوربة الحب' describes it as a Saudi Ramadan soup shared by most regions; no alternate name in another place found.",
+      "clarityFlag": "no alias to ask about"
+    },
+    {
+      "id": "balaleet-name",
+      "subjectKey": "balaleet",
+      "subject_ar": "بلاليط",
+      "kind": "regional-name",
+      "claim_ar": "لم نجد اسمًا بديلًا موثّقًا لـبلاليط في بلد آخر",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia 'Balaleet' and 'Kuwaiti cuisine' use the same name (بلاليط); no different name found.",
+      "clarityFlag": "no alias to ask about"
+    },
+    {
+      "id": "manakish-name",
+      "subjectKey": "manakish",
+      "subject_ar": "مناقيش زعتر",
+      "kind": "regional-name",
+      "claim_ar": "لم نجد اسمًا بديلًا موثّقًا لـمناقيش زعتر في بلد آخر",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia 'Manakish' gives only spelling variants (man'ousheh منقوشة singular) and 'ikras beid' (egg version, Jerusalem); no country-name pairing for the za'atar version.",
+      "clarityFlag": "no alias to ask about"
+    }
+  ]
+}

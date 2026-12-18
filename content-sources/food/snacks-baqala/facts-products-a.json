@@ -1,0 +1,3503 @@
+{
+  "scope": "food/snacks-baqala",
+  "dataset": "facts-products-a",
+  "generated": "2026-12-18",
+  "note": "Facts for items.json groups chips, chocolate, biscuits. Kinds: origin (country where the product/brand originated), maker (owner/producer today, as of 2026-12-18), launch-year (product launch, with what launched in claim_ar), pack-colour (value {main, secondary, pack}). Only 'verified' is usable; 'single' and 'disputed' need an owner/editor decision; 'unverified' has no value. Pack colours without an official source are single reads of Open Food Facts crowd photos. Wikipedia = en edition only. products[] lists clarity flags and corrections.",
+  "products": [
+    {
+      "key": "lays",
+      "nameAr": "ليز",
+      "clarityFlag": null,
+      "note": "Lay's is sold in many pack colours by flavour; pack below is the Chili bag with a Saudi barcode (628)."
+    },
+    {
+      "key": "oman-chips",
+      "nameAr": "شيبس عمان",
+      "clarityFlag": "availability-check",
+      "note": "Brand is Omani and popular across the Gulf (The National); Saudi shelf availability not confirmed by a source I opened."
+    },
+    {
+      "key": "doritos",
+      "nameAr": "دوريتوس",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "cheetos",
+      "nameAr": "شيتوس",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "pringles",
+      "nameAr": "برينقلز",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "bugles",
+      "nameAr": "بوقلز",
+      "clarityFlag": "availability-check",
+      "note": "Imported snack; low familiarity expected vs Lay's/Doritos; no recognition data."
+    },
+    {
+      "key": "takis",
+      "nameAr": "تاكيس",
+      "clarityFlag": "availability-check",
+      "note": "Mexican brand; Saudi availability not confirmed by a source I opened."
+    },
+    {
+      "key": "galaxy",
+      "nameAr": "جالكسي",
+      "clarityFlag": null,
+      "note": "Surprise origin: Galaxy is British (Mars)."
+    },
+    {
+      "key": "snickers",
+      "nameAr": "سنيكرز",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "kitkat",
+      "nameAr": "كيت كات",
+      "clarityFlag": null,
+      "note": "Surprise origin: KitKat is British (Rowntree's, York)."
+    },
+    {
+      "key": "twix",
+      "nameAr": "تويكس",
+      "clarityFlag": null,
+      "note": "Surprise origin: Twix is British (Slough)."
+    },
+    {
+      "key": "bounty",
+      "nameAr": "باونتي",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "mars",
+      "nameAr": "مارس",
+      "clarityFlag": "availability-check",
+      "note": "Mars bar is less common in KSA than Snickers/Twix; recognition unverified."
+    },
+    {
+      "key": "kinder-bueno",
+      "nameAr": "كيندر بوينو",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "kinder-joy",
+      "nameAr": "كيندر جوي",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "kinder-chocolate",
+      "nameAr": "كيندر شوكولاتة",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "ferrero-rocher",
+      "nameAr": "فيريرو روشيه",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "toblerone",
+      "nameAr": "توبليرون",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "mnms",
+      "nameAr": "إم آند إمز",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "maltesers",
+      "nameAr": "مالتيزرز",
+      "clarityFlag": null,
+      "note": "Surprise origin: Maltesers are British (Slough)."
+    },
+    {
+      "key": "picnic",
+      "nameAr": "بيكنك",
+      "clarityFlag": "availability-check",
+      "note": "Surprise origin: Australia (MacRobertson's). Saudi recognition of Picnic not verified; low-familiarity risk."
+    },
+    {
+      "key": "loacker",
+      "nameAr": "لواكر",
+      "clarityFlag": null,
+      "note": "Wikipedia: Saudi Arabia is among Loacker's three highest-consuming countries (2025) - good clarity evidence."
+    },
+    {
+      "key": "dairy-milk",
+      "nameAr": "ديري ميلك",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "nutella",
+      "nameAr": "نوتيلا",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "kitkat-chunky",
+      "nameAr": "كيت كات تشانكي",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "lindt",
+      "nameAr": "ليندت",
+      "clarityFlag": null,
+      "note": "Lindt is a company/brand; no single standard pack (Excellence bars are coloured per cocoa %). Colour question not usable."
+    },
+    {
+      "key": "milka",
+      "nameAr": "ميلكا",
+      "clarityFlag": null,
+      "note": "Surprise origin question is disputed: Switzerland (Suchard) vs Germany."
+    },
+    {
+      "key": "oreo",
+      "nameAr": "أوريو",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "abu-walad",
+      "nameAr": "بسكويت أبو ولد",
+      "clarityFlag": null,
+      "note": "Real product: Abu Walad Sandwich Biscuits (أبو ولد ساندوتش بسكويت), a HSA Group brand. Biggest surprise in the list: Yemeni brand, also made in Jeddah by NBCC, that many Saudis assume is local."
+    },
+    {
+      "key": "biscrem",
+      "nameAr": "بسكريم",
+      "clarityFlag": "availability-check",
+      "note": "Could not find any maker/launch source (web search returned nothing for Biscrem). OFF hit has an Egyptian barcode (622...). Do not use until a source is found."
+    },
+    {
+      "key": "lotus",
+      "nameAr": "لوتس",
+      "clarityFlag": null,
+      "note": "Lotus Biscoff (company founded 1932, Belgium). Single-biscuit speculoos pack."
+    },
+    {
+      "key": "digestive",
+      "nameAr": "دايجستف",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "marie",
+      "nameAr": "بسكويت ماري",
+      "clarityFlag": "generic-name",
+      "note": "'Marie' is a generic biscuit type (Peek Freans, London, 1874). The Saudi pack is a brand: Teashop Marie (NBCC/HSA, Jeddah). Rename item to «تي شوب ماري» or drop."
+    },
+    {
+      "key": "tiger",
+      "nameAr": "تايقر",
+      "clarityFlag": "ambiguous-brand",
+      "note": "Several unrelated Tiger biscuits exist (Britannia India, Mondelez/Lu variants). Could not identify the Saudi 'تايقر' maker. Drop unless the owner has a specific pack."
+    },
+    {
+      "key": "7days",
+      "nameAr": "سفن دايز",
+      "clarityFlag": null,
+      "note": "Surprise origin: Greece (Chipita), now Mondelez."
+    },
+    {
+      "key": "tuc",
+      "nameAr": "تك",
+      "clarityFlag": null,
+      "note": ""
+    },
+    {
+      "key": "pop-tarts",
+      "nameAr": "بوب تارتس",
+      "clarityFlag": "availability-check",
+      "note": "Mostly an American import; low Saudi familiarity expected; no source for Saudi shelf presence."
+    },
+    {
+      "key": "shabura",
+      "nameAr": "شابورة",
+      "clarityFlag": "generic-name",
+      "note": "'الشابورة' is a traditional rusk type, not a single brand. Saudi shelf brands include Al Hatab (Lulu listing: country of origin Saudi Arabia). No brand-level facts gathered. Drop or replace with a named brand."
+    },
+    {
+      "key": "lusine",
+      "nameAr": "لوزين",
+      "clarityFlag": "wrong-group",
+      "note": "L'usine (لوزين) is an Almarai bakery brand (croissants, cup cakes, brownies, buns), not a biscuit. Move group to bakery."
+    },
+    {
+      "key": "tamria",
+      "nameAr": "تمرية",
+      "clarityFlag": "wrong-group",
+      "note": "Tamria (تمرية) is a Gandour date-filled cake/roll baked in Jeddah, not a biscuit/bar (Carrefour KSA lists 'Gandour Tamria Date Rolls 76.5g'). Move to bakery/cakes. Origin question is weak (Saudi-made)."
+    },
+    {
+      "key": "fofo",
+      "nameAr": "فوفو",
+      "clarityFlag": "unknown-product",
+      "note": "Searched English+Arabic; no source for a snack called Fofo/فوفو sold in Saudi Arabia (only an unrelated Riyadh snack maker Fesh Fash surfaced). Likely wrong name; drop."
+    },
+    {
+      "key": "alhusseini-chips",
+      "nameAr": "بطاطس الحسيني",
+      "clarityFlag": "unknown-product",
+      "note": "No chips brand 'Al Husseini' found. Real Saudi chips brands seen in searches: Al Batal (البطل, NBCC/HSA), Tasali (تسالي, PepsiCo-owned since 2001), Flowchy. Suggest replacing with Al Batal or Tasali."
+    }
+  ],
+  "records": [
+    {
+      "id": "lays-origin",
+      "subjectKey": "lays",
+      "subject_ar": "ليز",
+      "kind": "origin",
+      "claim_ar": "ليز علامة أمريكية",
+      "value": "الولايات المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lay%27s",
+          "quote": "is an American snack foods brand of potato chips and condiments"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "lays-maker",
+      "subjectKey": "lays",
+      "subject_ar": "ليز",
+      "kind": "maker",
+      "claim_ar": "تصنّعها اليوم فريتو-لاي التابعة لبيبسيكو",
+      "value": "فريتو-لاي (بيبسيكو)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lay%27s",
+          "quote": "The company has been a wholly owned subsidiary of PepsiCo since the merger with Pepsi in 1965."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "lays-launch-year",
+      "subjectKey": "lays",
+      "subject_ar": "ليز",
+      "kind": "launch-year",
+      "claim_ar": "سنة إطلاق رقائق ليز كمنتج",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia gives company dates only (1932 Nashville snack operation; 1938 H.W. Lay & Company); no product-launch date found. Not usable as a launch year."
+    },
+    {
+      "id": "lays-pack-colour",
+      "subjectKey": "lays",
+      "subject_ar": "ليز",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيس ليز بنكهة الفلفل الحار (Chili)",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أصفر"
+        ],
+        "pack": "كيس ليز بنكهة الفلفل الحار (Chili)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6281036003430",
+          "quote": "photo: red bag, yellow Lay's oval logo, red chili pepper graphic"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/6281036003430"
+    },
+    {
+      "id": "oman-chips-origin",
+      "subjectKey": "oman-chips",
+      "subject_ar": "شيبس عمان",
+      "kind": "origin",
+      "claim_ar": "شيبس عمان من سلطنة عُمان",
+      "value": "سلطنة عُمان",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "The National",
+          "url": "https://thenationalnews.com/lifestyle/food/a-tribute-to-chips-oman-the-chilli-flavoured-crisps-that-take-me-back-to-my-childhood-1.1155251",
+          "quote": "Chips Oman, which hails from Oman, has a cult following in the UAE."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "The National caption; same article says the maker describes it as the most popular product of its kind in Oman and the Gulf."
+    },
+    {
+      "id": "oman-chips-maker",
+      "subjectKey": "oman-chips",
+      "subject_ar": "شيبس عمان",
+      "kind": "maker",
+      "claim_ar": "تصنّعها الجفير للصناعات الغذائية (مجموعة علي الشيحاني)",
+      "value": "الجفير للصناعات الغذائية (Al Jufair Food Industries), تابعة لعلي الشيحاني",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "The National",
+          "url": "https://thenationalnews.com/lifestyle/food/a-tribute-to-chips-oman-the-chilli-flavoured-crisps-that-take-me-back-to-my-childhood-1.1155251",
+          "quote": "Created by Al Jufair Food Industries, a subsidiary of Ali Shaihani Food Industries"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "oman-chips-launch-year",
+      "subjectKey": "oman-chips",
+      "subject_ar": "شيبس عمان",
+      "kind": "launch-year",
+      "claim_ar": "سنة إطلاق شيبس عمان",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "A search summary mentioned 1983 from one page I did not open; nothing opened confirms a year."
+    },
+    {
+      "id": "oman-chips-pack-colour",
+      "subjectKey": "oman-chips",
+      "subject_ar": "شيبس عمان",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيس شيبس عمان بالفلفل (Chips Oman chilli)",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أصفر"
+        ],
+        "pack": "كيس شيبس عمان بالفلفل (Chips Oman chilli)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/9501100014122",
+          "quote": "photo: red bag with yellow Arabic lettering 'بطاطس عمان' and yellow potato-chip graphic"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/9501100014122"
+    },
+    {
+      "id": "doritos-origin",
+      "subjectKey": "doritos",
+      "subject_ar": "دوريتوس",
+      "kind": "origin",
+      "claim_ar": "دوريتوس علامة أمريكية",
+      "value": "الولايات المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Doritos",
+          "quote": "is an American brand of flavored tortilla chips produced by Frito-Lay, a wholly owned subsidiary of PepsiCo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "doritos-maker",
+      "subjectKey": "doritos",
+      "subject_ar": "دوريتوس",
+      "kind": "maker",
+      "claim_ar": "تصنّعها فريتو-لاي التابعة لبيبسيكو",
+      "value": "فريتو-لاي (بيبسيكو)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Doritos",
+          "quote": "is an American brand of flavored tortilla chips produced by Frito-Lay, a wholly owned subsidiary of PepsiCo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "doritos-launch-year",
+      "subjectKey": "doritos",
+      "subject_ar": "دوريتوس",
+      "kind": "launch-year",
+      "claim_ar": "دوريتوس: طُرحت على مستوى أمريكا (أول نكهة، الذرة المحمّصة)",
+      "value": {
+        "national": 1966,
+        "regional-first-production": 1964
+      },
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Doritos",
+          "quote": "Doritos were released nationwide in 1966, the first tortilla chip to be launched nationally in the United States."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Doritos",
+          "quote": "He made a deal in 1964 with Alex Foods, the provider of many items for Casa de Fritos at Disneyland, and produced the chips for a short time regionally"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Not a source conflict but a definition choice: 1964 regional first production vs 1966 national launch. Needs owner/editor to pick which one the question asks."
+    },
+    {
+      "id": "doritos-pack-colour",
+      "subjectKey": "doritos",
+      "subject_ar": "دوريتوس",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيس دوريتوس نتشو تشيز (Nacho Cheese)",
+      "value": {
+        "main": "برتقالي",
+        "secondary": [
+          "أبيض",
+          "أزرق"
+        ],
+        "pack": "كيس دوريتوس نتشو تشيز (Nacho Cheese)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6281036560100",
+          "quote": "photo: orange bag, white Doritos logo outlined in blue, orange triangle chips"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/6281036560100"
+    },
+    {
+      "id": "cheetos-origin",
+      "subjectKey": "cheetos",
+      "subject_ar": "شيتوس",
+      "kind": "origin",
+      "claim_ar": "شيتوس علامة أمريكية",
+      "value": "الولايات المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cheetos",
+          "quote": "Cheetos were invented in 1948 by Fritos creator Charles Elmer Doolin, who cooked early test batches in the Frito Company's research and development kitchen in Dallas, Texas."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "cheetos-maker",
+      "subjectKey": "cheetos",
+      "subject_ar": "شيتوس",
+      "kind": "maker",
+      "claim_ar": "تصنّعها فريتو-لاي التابعة لبيبسيكو",
+      "value": "فريتو-لاي (بيبسيكو)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cheetos",
+          "quote": "is a crunchy corn-cheese puff snack brand made by Frito-Lay, a subsidiary of PepsiCo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "cheetos-launch-year",
+      "subjectKey": "cheetos",
+      "subject_ar": "شيتوس",
+      "kind": "launch-year",
+      "claim_ar": "اختُرع شيتوس (كرانشي) في تكساس",
+      "value": 1948,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cheetos",
+          "quote": "Fritos creator Charles Elmer Doolin invented Cheetos in 1948"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Original Crunchy Cheetos. One Wikipedia source; uncontested."
+    },
+    {
+      "id": "cheetos-pack-colour",
+      "subjectKey": "cheetos",
+      "subject_ar": "شيتوس",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيس شيتوس كرانشي فلامين هوت (Flamin' Hot) بباركود سعودي",
+      "value": {
+        "main": "برتقالي",
+        "secondary": [
+          "أصفر",
+          "أحمر"
+        ],
+        "pack": "كيس شيتوس كرانشي فلامين هوت (Flamin' Hot) بباركود سعودي"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6281036014344",
+          "quote": "photo: orange-yellow bag, red flame lettering 'Flamin' Hot', Cheetos logo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Saudi standard (non-hot) bag not photographed; Flamin' Hot pack shown. read from product photo at https://world.openfoodfacts.org/product/6281036014344"
+    },
+    {
+      "id": "pringles-origin",
+      "subjectKey": "pringles",
+      "subject_ar": "برينقلز",
+      "kind": "origin",
+      "claim_ar": "برينقلز علامة أمريكية",
+      "value": "الولايات المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pringles",
+          "quote": "Pringles is an American brand of stackable potato-based chips invented by Procter & Gamble (P&G) in 1968"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "pringles-maker",
+      "subjectKey": "pringles",
+      "subject_ar": "برينقلز",
+      "kind": "maker",
+      "claim_ar": "تملكها اليوم كيلانوفا (التابعة لمارس)",
+      "value": "كيلانوفا (Kellanova)، التي اشترتها مارس",
+      "unit": "name",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pringles",
+          "quote": "which in 2024 was purchased by Mars Inc."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "As of Wikipedia text: sold to Kellogg's 2012; Kellanova (Kellogg's spin-off) bought by Mars Inc. (deal announced 2024). Ownership changes over time - re-check before use."
+    },
+    {
+      "id": "pringles-launch-year",
+      "subjectKey": "pringles",
+      "subject_ar": "برينقلز",
+      "kind": "launch-year",
+      "claim_ar": "بدأ تسويق برينقلز (في إنديانا)",
+      "value": 1968,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pringles",
+          "quote": "In 1968, P&G first marketed Pringles in Indiana."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "pringles-pack-colour",
+      "subjectKey": "pringles",
+      "subject_ar": "برينقلز",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف علبة برينقلز الأصلية (Original)",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أبيض"
+        ],
+        "pack": "علبة برينقلز الأصلية (Original)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5053990111503",
+          "quote": "photo: red tube with moustached mascot (promo karaoke edition photographed; standard Original can is also the red can)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Photo is a promotional can, so treat as single. read from product photo at https://world.openfoodfacts.org/product/5053990111503"
+    },
+    {
+      "id": "bugles-origin",
+      "subjectKey": "bugles",
+      "subject_ar": "بوقلز",
+      "kind": "origin",
+      "claim_ar": "بوقلز علامة أمريكية",
+      "value": "الولايات المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bugles_(snack)",
+          "quote": "Bugles were developed by a food engineer, Verne E. Weiss of Plymouth, Minnesota."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "bugles-maker",
+      "subjectKey": "bugles",
+      "subject_ar": "بوقلز",
+      "kind": "maker",
+      "claim_ar": "جنرال ميلز",
+      "value": "جنرال ميلز (General Mills)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bugles_(snack)",
+          "quote": "Bugles are a corn snack produced by General Mills and Tom's Snacks (under license from General Mills)."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "In the US also produced by Tom's Snacks under licence."
+    },
+    {
+      "id": "bugles-launch-year",
+      "subjectKey": "bugles",
+      "subject_ar": "بوقلز",
+      "kind": "launch-year",
+      "claim_ar": "بوقلز طُرحت وطنياً في أمريكا (اختُبرت تجارياً 1965)",
+      "value": 1966,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bugles_(snack)",
+          "quote": "Horn-shaped Bugles were test-marketed in 1965 and introduced nationally in early 1966"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "1965 test market, 1966 national."
+    },
+    {
+      "id": "bugles-pack-colour",
+      "subjectKey": "bugles",
+      "subject_ar": "بوقلز",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيس بوقلز ناتشو تشيز (Nacho Cheese) بباركود الإمارات",
+      "value": {
+        "main": "برتقالي",
+        "secondary": [
+          "أصفر",
+          "أخضر"
+        ],
+        "pack": "كيس بوقلز ناتشو تشيز (Nacho Cheese) بباركود الإمارات"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6291105694186",
+          "quote": "photo: orange bag with yellow Bugles logo and green Arabic stripe, shelf photo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/6291105694186"
+    },
+    {
+      "id": "takis-origin",
+      "subjectKey": "takis",
+      "subject_ar": "تاكيس",
+      "kind": "origin",
+      "claim_ar": "تاكيس علامة مكسيكية",
+      "value": "المكسيك",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Takis",
+          "quote": "Takis is a Mexican brand of flavored rolled tortilla chips produced by Barcel, a subsidiary of Grupo Bimbo."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Good surprise-origin material."
+    },
+    {
+      "id": "takis-maker",
+      "subjectKey": "takis",
+      "subject_ar": "تاكيس",
+      "kind": "maker",
+      "claim_ar": "تصنّعها بارسل التابعة لمجموعة بيمبو",
+      "value": "بارسل (Barcel) / مجموعة بيمبو",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Takis",
+          "quote": "Takis is a Mexican brand of flavored rolled tortilla chips produced by Barcel, a subsidiary of Grupo Bimbo."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "takis-launch-year",
+      "subjectKey": "takis",
+      "subject_ar": "تاكيس",
+      "kind": "launch-year",
+      "claim_ar": "بيعت أول مرة في المكسيك باسم Taquis ثم صارت تاكيس 2004",
+      "value": 1999,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Takis",
+          "quote": "First sold in Mexico in 1999 as Taquis, the brand was renamed to Takis in 2004."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Launched as Taquis; renamed Takis in 2004."
+    },
+    {
+      "id": "takis-pack-colour",
+      "subjectKey": "takis",
+      "subject_ar": "تاكيس",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيس تاكيس فويغو (Fuego)",
+      "value": {
+        "main": "بنفسجي",
+        "secondary": [
+          "أصفر"
+        ],
+        "pack": "كيس تاكيس فويغو (Fuego)"
+      },
+      "unit": "colour",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/0757528008796",
+          "quote": "photo: purple bag, yellow Takis lettering, lime and chili graphics (US pack photographed)"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Takis",
+          "quote": "Introduced in 2006, it is the spiciest of all varieties, as well as the most popular flavor (purple packaging)."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Saudi-barcode pack not found; Wikipedia states purple for Fuego and the US pack photo agrees. read from product photo at https://world.openfoodfacts.org/product/0757528008796"
+    },
+    {
+      "id": "galaxy-origin",
+      "subjectKey": "galaxy",
+      "subject_ar": "جالكسي",
+      "kind": "origin",
+      "claim_ar": "جالكسي علامة بريطانية",
+      "value": "المملكة المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Galaxy_(chocolate_bar)",
+          "quote": "Galaxy is a brand of chocolate products made and marketed by Mars Inc., and first manufactured in the United Kingdom in 1960."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "galaxy-maker",
+      "subjectKey": "galaxy",
+      "subject_ar": "جالكسي",
+      "kind": "maker",
+      "claim_ar": "مارس",
+      "value": "مارس (Mars Inc.)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Galaxy_(chocolate_bar)",
+          "quote": "Galaxy is a brand of chocolate products made and marketed by Mars Inc., and first manufactured in the United Kingdom in 1960."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "galaxy-launch-year",
+      "subjectKey": "galaxy",
+      "subject_ar": "جالكسي",
+      "kind": "launch-year",
+      "claim_ar": "أول تصنيع لجالكسي في بريطانيا",
+      "value": 1960,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Galaxy_(chocolate_bar)",
+          "quote": "Galaxy is a brand of chocolate products made and marketed by Mars Inc., and first manufactured in the United Kingdom in 1960."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "galaxy-pack-colour",
+      "subjectKey": "galaxy",
+      "subject_ar": "جالكسي",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف لوح جالكسي سموذ ميلك (Smooth Milk)",
+      "value": {
+        "main": "بني",
+        "secondary": [
+          "كريمي"
+        ],
+        "pack": "لوح جالكسي سموذ ميلك (Smooth Milk)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5000159470292",
+          "quote": "photo: cream/white wrapper with brown Galaxy script and brown chocolate swirl; background colour ambiguous in the photo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Ambiguous main colour; get a clearer pack shot before use. read from product photo at https://world.openfoodfacts.org/product/5000159470292"
+    },
+    {
+      "id": "snickers-origin",
+      "subjectKey": "snickers",
+      "subject_ar": "سنيكرز",
+      "kind": "origin",
+      "claim_ar": "سنيكرز علامة أمريكية (شيكاغو)",
+      "value": "الولايات المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Snickers",
+          "quote": "In 1930, the Mars Candy Factory in Chicago introduced Snickers, named after the favorite horse of the Mars family."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "snickers-maker",
+      "subjectKey": "snickers",
+      "subject_ar": "سنيكرز",
+      "kind": "maker",
+      "claim_ar": "مارس",
+      "value": "مارس (Mars Inc.)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Snickers",
+          "quote": "The bars are made by the American company Mars Inc."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "snickers-launch-year",
+      "subjectKey": "snickers",
+      "subject_ar": "سنيكرز",
+      "kind": "launch-year",
+      "claim_ar": "سنيكرز طُرح",
+      "value": 1930,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Snickers",
+          "quote": "Snickers was introduced by Mars in 1930 and named after the Mars family's favorite horse."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Also verified in the earlier dates-and-facts.json (en+ar Wikipedia)."
+    },
+    {
+      "id": "snickers-pack-colour",
+      "subjectKey": "snickers",
+      "subject_ar": "سنيكرز",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف لوح سنيكرز الأساسي",
+      "value": {
+        "main": "أزرق",
+        "secondary": [
+          "أحمر",
+          "أبيض"
+        ],
+        "pack": "لوح سنيكرز الأساسي"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5000159550345",
+          "quote": "photo: blue wrapper with white Snickers lettering outlined red, yellow/gold accents (multipack photo)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/5000159550345"
+    },
+    {
+      "id": "kitkat-origin",
+      "subjectKey": "kitkat",
+      "subject_ar": "كيت كات",
+      "kind": "origin",
+      "claim_ar": "كيت كات علامة بريطانية (يورك، إنجلترا)",
+      "value": "المملكة المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/KitKat",
+          "quote": "KitKat is a British chocolate bar created by Rowntree's of York, England."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kitkat-maker",
+      "subjectKey": "kitkat",
+      "subject_ar": "كيت كات",
+      "kind": "maker",
+      "claim_ar": "تنتجها نستله عالمياً (ما عدا أمريكا: هيرشي)",
+      "value": "نستله (Nestlé)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/KitKat",
+          "quote": "It is produced globally by Nestlé (which acquired Rowntree's in 1988), except in the United States"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kitkat-launch-year",
+      "subjectKey": "kitkat",
+      "subject_ar": "كيت كات",
+      "kind": "launch-year",
+      "claim_ar": "طُرح كباسم Rowntree's Chocolate Crisp",
+      "value": 1935,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/KitKat",
+          "quote": "It was launched in September 1935 in the UK as Rowntree's Chocolate Crisp and the later two-finger version was launched in 1936."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Name Kit Kat Chocolate Crisp from 1937; Kit Kat after WWII. Two-finger version 1936. dates-and-facts.json had this as single; Wikipedia en text confirms 1935."
+    },
+    {
+      "id": "kitkat-pack-colour",
+      "subjectKey": "kitkat",
+      "subject_ar": "كيت كات",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف لوح كيت كات 4 أصابع",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أبيض"
+        ],
+        "pack": "لوح كيت كات 4 أصابع"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6294003532987",
+          "quote": "photo: red wrapper with white Nestle KitKat logo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/6294003532987"
+    },
+    {
+      "id": "twix-origin",
+      "subjectKey": "twix",
+      "subject_ar": "تويكس",
+      "kind": "origin",
+      "claim_ar": "تويكس علامة بريطانية",
+      "value": "المملكة المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Twix",
+          "quote": "Twix was first produced in the United Kingdom in 1967 at Mars's Slough factory."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "twix-maker",
+      "subjectKey": "twix",
+      "subject_ar": "تويكس",
+      "kind": "maker",
+      "claim_ar": "مارس",
+      "value": "مارس (Mars Inc.)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Twix",
+          "quote": "Twix is a chocolate bar made by Mars Inc."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "twix-launch-year",
+      "subjectKey": "twix",
+      "subject_ar": "تويكس",
+      "kind": "launch-year",
+      "claim_ar": "أول إنتاج لتويكس (بريطانيا)",
+      "value": 1967,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Twix",
+          "quote": "Twix was first produced in the United Kingdom in 1967 at Mars's Slough factory."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Introduced in the US in 1976; was 'Raider' in mainland Europe until 1991."
+    },
+    {
+      "id": "twix-pack-colour",
+      "subjectKey": "twix",
+      "subject_ar": "تويكس",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف عبوة تويكس متعددة (5 ألواح)",
+      "value": {
+        "main": "ذهبي",
+        "secondary": [
+          "أحمر"
+        ],
+        "pack": "عبوة تويكس متعددة (5 ألواح)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5000159451666",
+          "quote": "photo: gold wrapper with red Twix lettering outlined white (multipack photo)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/5000159451666"
+    },
+    {
+      "id": "bounty-origin",
+      "subjectKey": "bounty",
+      "subject_ar": "باونتي",
+      "kind": "origin",
+      "claim_ar": "باونتي علامة بريطانية (سلاو)",
+      "value": "المملكة المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bounty_(chocolate_bar)",
+          "quote": "Bounty is a British coconut-filled, chocolate-enrobed chocolate bar manufactured by Mars Inc. since 1951."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bounty_(chocolate_bar)",
+          "quote": "The Bounty was designed in Slough by Forrest Mars Sr."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "bounty-maker",
+      "subjectKey": "bounty",
+      "subject_ar": "باونتي",
+      "kind": "maker",
+      "claim_ar": "مارس",
+      "value": "مارس (Mars Inc.)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bounty_(chocolate_bar)",
+          "quote": "Bounty is a British coconut-filled, chocolate-enrobed chocolate bar manufactured by Mars Inc. since 1951."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "bounty-launch-year",
+      "subjectKey": "bounty",
+      "subject_ar": "باونتي",
+      "kind": "launch-year",
+      "claim_ar": "باونتي طُرح",
+      "value": 1951,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bounty_(chocolate_bar)",
+          "quote": "Bounty is a British coconut-filled, chocolate-enrobed chocolate bar manufactured by Mars Inc. since 1951."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "dates-and-facts.json had it as single."
+    },
+    {
+      "id": "bounty-pack-colour",
+      "subjectKey": "bounty",
+      "subject_ar": "باونتي",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف لوح باونتي بالحليب (Milk)",
+      "value": {
+        "main": "أزرق",
+        "secondary": [
+          "أبيض"
+        ],
+        "pack": "لوح باونتي بالحليب (Milk)"
+      },
+      "unit": "colour",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5000159523073",
+          "quote": "photo: blue wrapper with white Bounty lettering (milk chocolate version)"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Bounty_(chocolate_bar)",
+          "quote": "Bounty has a coconut filling, enrobed typically with milk chocolate (in a blue wrapper) but also with dark chocolate (in a red wrapper)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia states blue for milk, red for dark; photo agrees. read from product photo at https://world.openfoodfacts.org/product/5000159523073"
+    },
+    {
+      "id": "mars-origin",
+      "subjectKey": "mars",
+      "subject_ar": "مارس",
+      "kind": "origin",
+      "claim_ar": "لوح مارس بريطاني الأصل (إنجلترا)",
+      "value": "المملكة المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mars_(chocolate_bar)",
+          "quote": "It was first manufactured in 1932 in England by Forrest Mars Sr."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Surprise: owner is American but the bar was born in England. Not to be confused with the US Mars Bar (discontinued 2002)."
+    },
+    {
+      "id": "mars-maker",
+      "subjectKey": "mars",
+      "subject_ar": "مارس",
+      "kind": "maker",
+      "claim_ar": "مارس",
+      "value": "مارس (Mars Inc.)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mars_(chocolate_bar)",
+          "quote": "is a chocolate bar produced by Mars Inc."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mars-launch-year",
+      "subjectKey": "mars",
+      "subject_ar": "مارس",
+      "kind": "launch-year",
+      "claim_ar": "أول تصنيع للوح مارس (سلاو، إنجلترا)",
+      "value": 1932,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Mars_(chocolate_bar)",
+          "quote": "It was first manufactured in 1932 in England by Forrest Mars Sr."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mars-pack-colour",
+      "subjectKey": "mars",
+      "subject_ar": "مارس",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف لوح مارس",
+      "value": {
+        "main": "أسود",
+        "secondary": [
+          "أحمر",
+          "ذهبي"
+        ],
+        "pack": "لوح مارس"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5000159521406",
+          "quote": "photo: black wrapper with red/gold Mars script (shelf photo)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/5000159521406"
+    },
+    {
+      "id": "kinder-bueno-origin",
+      "subjectKey": "kinder-bueno",
+      "subject_ar": "كيندر بوينو",
+      "kind": "origin",
+      "claim_ar": "كيندر بوينو من إيطاليا",
+      "value": "إيطاليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kinder_Bueno",
+          "quote": "is a chocolate biscuit and wafer confection made by Italian confectionery maker Ferrero"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kinder-bueno-maker",
+      "subjectKey": "kinder-bueno",
+      "subject_ar": "كيندر بوينو",
+      "kind": "maker",
+      "claim_ar": "فيريرو",
+      "value": "فيريرو (Ferrero)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kinder_Bueno",
+          "quote": "is a chocolate biscuit and wafer confection made by Italian confectionery maker Ferrero"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kinder-bueno-launch-year",
+      "subjectKey": "kinder-bueno",
+      "subject_ar": "كيندر بوينو",
+      "kind": "launch-year",
+      "claim_ar": "كيندر بوينو طُرح",
+      "value": 1990,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kinder_Bueno",
+          "quote": "Kinder Bueno was launched in 1990 and is available in 60 countries."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "dates-and-facts.json had this unverified; Wikipedia en text states 1990."
+    },
+    {
+      "id": "kinder-bueno-pack-colour",
+      "subjectKey": "kinder-bueno",
+      "subject_ar": "كيندر بوينو",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف لوح كيندر بوينو",
+      "value": {
+        "main": "أبيض",
+        "secondary": [
+          "أحمر"
+        ],
+        "pack": "لوح كيندر بوينو"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5413548193229",
+          "quote": "photo: white wrapper with red 'kinder bueno' lettering, blurry"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/5413548193229"
+    },
+    {
+      "id": "kinder-joy-origin",
+      "subjectKey": "kinder-joy",
+      "subject_ar": "كيندر جوي",
+      "kind": "origin",
+      "claim_ar": "كيندر جوي من إيطاليا",
+      "value": "إيطاليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kinder_Joy",
+          "quote": "Ferrero launched Kinder Joy in Italy in 2001."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kinder-joy-maker",
+      "subjectKey": "kinder-joy",
+      "subject_ar": "كيندر جوي",
+      "kind": "maker",
+      "claim_ar": "فيريرو",
+      "value": "فيريرو (Ferrero)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kinder_Joy",
+          "quote": "is a candy made by Italian confectionery company Ferrero"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kinder-joy-launch-year",
+      "subjectKey": "kinder-joy",
+      "subject_ar": "كيندر جوي",
+      "kind": "launch-year",
+      "claim_ar": "كيندر جوي أُطلقت في إيطاليا",
+      "value": 2001,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kinder_Joy",
+          "quote": "Kinder Joy was first launched in Italy in 2001"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kinder-joy-pack-colour",
+      "subjectKey": "kinder-joy",
+      "subject_ar": "كيندر جوي",
+      "kind": "pack-colour",
+      "claim_ar": "لون بيضة كيندر جوي",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Two egg variants (blue/white for boys, red/pink for girls) on shelf; no single standard pack. Not usable for a colour question."
+    },
+    {
+      "id": "kinder-chocolate-origin",
+      "subjectKey": "kinder-chocolate",
+      "subject_ar": "كيندر شوكولاتة",
+      "kind": "origin",
+      "claim_ar": "كيندر شوكولاتة من إيطاليا (فيريرو، ألبا)",
+      "value": "إيطاليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kinder_Chocolate",
+          "quote": "is a brand of chocolate bar produced by Italian multinational confectionery company Ferrero SpA"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Introduced in the German and Italian markets in the same year (1968); brand name is German ('children'). Wikipedia lists it under both Italian and German confectionery. Italy (Ferrero, Alba) kept as origin."
+    },
+    {
+      "id": "kinder-chocolate-maker",
+      "subjectKey": "kinder-chocolate",
+      "subject_ar": "كيندر شوكولاتة",
+      "kind": "maker",
+      "claim_ar": "فيريرو",
+      "value": "فيريرو (Ferrero)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kinder_Chocolate",
+          "quote": "is a brand of chocolate bar produced by Italian multinational confectionery company Ferrero SpA"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kinder-chocolate-launch-year",
+      "subjectKey": "kinder-chocolate",
+      "subject_ar": "كيندر شوكولاتة",
+      "kind": "launch-year",
+      "claim_ar": "اقترح ميكيلي فيريرو المنتج وأُطلق في ألمانيا وإيطاليا",
+      "value": 1968,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kinder_Chocolate",
+          "quote": "In Alba, Italy, in 1968, Michele Ferrero, proposed to market a product that was palatable to children (with chocolate)"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Kinder_Chocolate",
+          "quote": "Kinder Chocolate, a milk chocolate with a milky filling, was introduced to the German and Italian markets in the same year."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kinder-chocolate-pack-colour",
+      "subjectKey": "kinder-chocolate",
+      "subject_ar": "كيندر شوكولاتة",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف علبة كيندر شوكولاتة (4 ألواح)",
+      "value": {
+        "main": "أبيض",
+        "secondary": [
+          "أزرق",
+          "أحمر"
+        ],
+        "pack": "علبة كيندر شوكولاتة (4 ألواح)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/80032809",
+          "quote": "photo: white box with blue 'kinder CHOCOLATE' lettering, red stripes and child's face"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/80032809"
+    },
+    {
+      "id": "ferrero-rocher-origin",
+      "subjectKey": "ferrero-rocher",
+      "subject_ar": "فيريرو روشيه",
+      "kind": "origin",
+      "claim_ar": "فيريرو روشيه إيطالية",
+      "value": "إيطاليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Ferrero_Rocher",
+          "quote": "is an Italian brand of chocolate and hazelnut confection manufactured by the Italian company Ferrero"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "ferrero-rocher-maker",
+      "subjectKey": "ferrero-rocher",
+      "subject_ar": "فيريرو روشيه",
+      "kind": "maker",
+      "claim_ar": "فيريرو",
+      "value": "فيريرو (Ferrero)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Ferrero_Rocher",
+          "quote": "is an Italian brand of chocolate and hazelnut confection manufactured by the Italian company Ferrero"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "ferrero-rocher-launch-year",
+      "subjectKey": "ferrero-rocher",
+      "subject_ar": "فيريرو روشيه",
+      "kind": "launch-year",
+      "claim_ar": "طُرحت في إيطاليا",
+      "value": 1979,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Ferrero_Rocher",
+          "quote": "Ferrero Rocher was introduced in 1979 in Italy and in other parts of Europe in 1982."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "ferrero-rocher-pack-colour",
+      "subjectKey": "ferrero-rocher",
+      "subject_ar": "فيريرو روشيه",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف علبة فيريرو روشيه (16 حبة)",
+      "value": {
+        "main": "ذهبي",
+        "secondary": [
+          "بني"
+        ],
+        "pack": "علبة فيريرو روشيه (16 حبة)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/8000500032237",
+          "quote": "photo: gold box with gold-foil balls and Ferrero Rocher label, hand-held photo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/8000500032237"
+    },
+    {
+      "id": "toblerone-origin",
+      "subjectKey": "toblerone",
+      "subject_ar": "توبليرون",
+      "kind": "origin",
+      "claim_ar": "توبليرون سويسري (برن)",
+      "value": "سويسرا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/Toblerone/",
+          "quote": "produced in Switzerland since 1908"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Toblerone",
+          "quote": "It was produced in Bern, Switzerland, except for some produced before 1970 in England and Scotland, until 2022"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Since 2022 part of production moved to Bratislava; labels now say 'created in Switzerland'."
+    },
+    {
+      "id": "toblerone-maker",
+      "subjectKey": "toblerone",
+      "subject_ar": "توبليرون",
+      "kind": "maker",
+      "claim_ar": "مونديليز",
+      "value": "مونديليز إنترناشيونال (Mondelez)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Toblerone",
+          "quote": "is a chocolate brand owned by Mondelez International (originally Kraft Foods)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "toblerone-launch-year",
+      "subjectKey": "toblerone",
+      "subject_ar": "توبليرون",
+      "kind": "launch-year",
+      "claim_ar": "ابتكار توبليرون على يد تيودور توبلر وإميل بومان",
+      "value": 1908,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/Toblerone/",
+          "quote": "In 1908, Theodor Tobler and Emil Baumann invented a unique chocolate: Toblerone."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Toblerone",
+          "quote": "In 1908, Emil Baumann, the cousin of Theodor Tobler, created the unique recipe"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Two sources agree on 1908 (official Mondelez brand page + Wikipedia). dates-and-facts.json had it unverified."
+    },
+    {
+      "id": "toblerone-pack-colour",
+      "subjectKey": "toblerone",
+      "subject_ar": "توبليرون",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف علبة توبليرون الحليب (Milk) الطويلة",
+      "value": {
+        "main": "ذهبي",
+        "secondary": [
+          "أحمر"
+        ],
+        "pack": "علبة توبليرون الحليب (Milk) الطويلة"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/7622202305511",
+          "quote": "photo: gold/yellow long triangular box with red-brown lettering"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Colour from a sideways photo; confirm with a clearer shot. read from product photo at https://world.openfoodfacts.org/product/7622202305511"
+    },
+    {
+      "id": "mnms-origin",
+      "subjectKey": "mnms",
+      "subject_ar": "إم آند إمز",
+      "kind": "origin",
+      "claim_ar": "إم آند إمز أمريكية (نيوارك، نيوجيرسي)",
+      "value": "الولايات المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/M%26M%27s",
+          "quote": "Production of the confection began in 1941 in a factory located at 285 Badger Avenue in Clinton Hill, Newark, New Jersey."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mnms-maker",
+      "subjectKey": "mnms",
+      "subject_ar": "إم آند إمز",
+      "kind": "maker",
+      "claim_ar": "مارس",
+      "value": "مارس (Mars Inc.)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/M%26M%27s",
+          "quote": "M&M's is a brand of sugar-coated dragée chocolate confectionery made by the Mars Wrigley Confectionery division of Mars Inc. since 1941."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "mnms-launch-year",
+      "subjectKey": "mnms",
+      "subject_ar": "إم آند إمز",
+      "kind": "launch-year",
+      "claim_ar": "إم آند إمز (إنتاج وبراءة اختراع)",
+      "value": 1941,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/M%26M%27s",
+          "quote": "M&M's is a brand of sugar-coated dragée chocolate confectionery made by the Mars Wrigley Confectionery division of Mars Inc. since 1941."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Patent granted 3 March 1941 in the US."
+    },
+    {
+      "id": "mnms-pack-colour",
+      "subjectKey": "mnms",
+      "subject_ar": "إم آند إمز",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيس إم آند إمز بالفول السوداني (Peanut)",
+      "value": {
+        "main": "أصفر",
+        "secondary": [
+          "بني",
+          "أزرق"
+        ],
+        "pack": "كيس إم آند إمز بالفول السوداني (Peanut)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5000159472531",
+          "quote": "photo: yellow pouch with brown 'm&m's' lettering and blue label (Polish-market pack photographed)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Peanut = yellow; milk chocolate plain = brown. Pick the variant in the question. read from product photo at https://world.openfoodfacts.org/product/5000159472531"
+    },
+    {
+      "id": "maltesers-origin",
+      "subjectKey": "maltesers",
+      "subject_ar": "مالتيزرز",
+      "kind": "origin",
+      "claim_ar": "مالتيزرز بريطانية",
+      "value": "المملكة المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Maltesers",
+          "quote": "Maltesers is a British confectionery product manufactured by Mars Inc. first launched in 1937."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "maltesers-maker",
+      "subjectKey": "maltesers",
+      "subject_ar": "مالتيزرز",
+      "kind": "maker",
+      "claim_ar": "مارس",
+      "value": "مارس (Mars Inc.)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Maltesers",
+          "quote": "Maltesers is a British confectionery product manufactured by Mars Inc. first launched in 1937."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "maltesers-launch-year",
+      "subjectKey": "maltesers",
+      "subject_ar": "مالتيزرز",
+      "kind": "launch-year",
+      "claim_ar": "مالتيزرز بيعت لأول مرة (صُنعت 1936)",
+      "value": 1937,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Maltesers",
+          "quote": "Maltesers is a British confectionery product manufactured by Mars Inc. first launched in 1937."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Maltesers",
+          "quote": "Maltesers were created by the American Forrest Mars Sr. at the Mars factory in Slough in 1936, and first sold in 1937."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Created 1936, first sold 1937."
+    },
+    {
+      "id": "maltesers-pack-colour",
+      "subjectKey": "maltesers",
+      "subject_ar": "مالتيزرز",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيس مالتيزرز",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أبيض"
+        ],
+        "pack": "كيس مالتيزرز"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/0058496840709",
+          "quote": "photo: red bag with white Maltesers lettering (shelf photo, Canadian barcode)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/0058496840709"
+    },
+    {
+      "id": "picnic-origin",
+      "subjectKey": "picnic",
+      "subject_ar": "بيكنك",
+      "kind": "origin",
+      "claim_ar": "بيكنك أُطلقت أصلاً في أستراليا (ماكروبرتسون)",
+      "value": "أستراليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Picnic_(chocolate_bar)",
+          "quote": "Originally launched by MacRobertson's Confectionery  in Australia in 1950, today it is manufactured by Cadbury."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia: Fry's (Cadbury) launched a separate Picnic bar in the UK in 1958 - UK/Middle East versions contain raisins and differ from the Australian recipe."
+    },
+    {
+      "id": "picnic-maker",
+      "subjectKey": "picnic",
+      "subject_ar": "بيكنك",
+      "kind": "maker",
+      "claim_ar": "كادبوري (مونديليز)",
+      "value": "كادبوري / مونديليز",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Picnic_(chocolate_bar)",
+          "quote": "Originally launched by MacRobertson's Confectionery  in Australia in 1950, today it is manufactured by Cadbury."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Picnic_(chocolate_bar)",
+          "quote": "In 1967, Cadbury acquired MacRobertson Chocolates."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Cadbury is owned by Mondelez (Wikipedia infobox)."
+    },
+    {
+      "id": "picnic-launch-year",
+      "subjectKey": "picnic",
+      "subject_ar": "بيكنك",
+      "kind": "launch-year",
+      "claim_ar": "بيكنك أُطلق في أستراليا",
+      "value": 1950,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Picnic_(chocolate_bar)",
+          "quote": "Originally launched by MacRobertson's Confectionery  in Australia in 1950, today it is manufactured by Cadbury."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "picnic-pack-colour",
+      "subjectKey": "picnic",
+      "subject_ar": "بيكنك",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف عبوة كادبوري بيكنك (4 ألواح)",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أصفر",
+          "أسود"
+        ],
+        "pack": "عبوة كادبوري بيكنك (4 ألواح)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/2911201498894",
+          "quote": "photo: red/magenta multipack with yellow-black PICNIC lettering"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/2911201498894"
+    },
+    {
+      "id": "loacker-origin",
+      "subjectKey": "loacker",
+      "subject_ar": "لواكر",
+      "kind": "origin",
+      "claim_ar": "لواكر شركة إيطالية (جنوب تيرول)",
+      "value": "إيطاليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Loacker",
+          "quote": "is an Italian confectionery company based in South Tyrol, specialized in the production of wafers, chocolate and derivative products"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "loacker-maker",
+      "subjectKey": "loacker",
+      "subject_ar": "لواكر",
+      "kind": "maker",
+      "claim_ar": "لواكر",
+      "value": "لواكر (Loacker)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Loacker",
+          "quote": "is an Italian confectionery company based in South Tyrol, specialized in the production of wafers, chocolate and derivative products"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "loacker-launch-year",
+      "subjectKey": "loacker",
+      "subject_ar": "لواكر",
+      "kind": "launch-year",
+      "claim_ar": "سنة إطلاق ويفر لواكر كواتراديني",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Only the company founding (1925, category line) is on the page; no product launch date. Not usable."
+    },
+    {
+      "id": "loacker-pack-colour",
+      "subjectKey": "loacker",
+      "subject_ar": "لواكر",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيس لواكر كواتراديني شوكولاتة",
+      "value": {
+        "main": "أزرق",
+        "secondary": [
+          "أبيض",
+          "أصفر"
+        ],
+        "pack": "كيس لواكر كواتراديني شوكولاتة"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/8000880005265",
+          "quote": "photo: dark blue pack with white Loacker logo and wafer picture, shelf photo (pack colour varies by flavour)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/8000880005265"
+    },
+    {
+      "id": "dairy-milk-origin",
+      "subjectKey": "dairy-milk",
+      "subject_ar": "ديري ميلك",
+      "kind": "origin",
+      "claim_ar": "ديري ميلك بريطانية (برمنغهام)",
+      "value": "المملكة المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cadbury_Dairy_Milk",
+          "quote": "Cadbury Dairy Milk is a British brand of milk chocolate manufactured by Cadbury since 1905."
+        },
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/Cadbury-Dairy-Milk/",
+          "quote": "It quickly became the market leader in the UK after its launch 1905"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "dairy-milk-maker",
+      "subjectKey": "dairy-milk",
+      "subject_ar": "ديري ميلك",
+      "kind": "maker",
+      "claim_ar": "كادبوري (مونديليز)",
+      "value": "كادبوري / مونديليز",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/Cadbury-Dairy-Milk/",
+          "quote": "It quickly became the market leader in the UK after its launch 1905"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Page is Mondelez's own brand listing."
+    },
+    {
+      "id": "dairy-milk-launch-year",
+      "subjectKey": "dairy-milk",
+      "subject_ar": "ديري ميلك",
+      "kind": "launch-year",
+      "claim_ar": "ديري ميلك طُرح",
+      "value": 1905,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Cadbury_Dairy_Milk",
+          "quote": "Cadbury Dairy Milk is a British brand of milk chocolate manufactured by Cadbury since 1905."
+        },
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/Cadbury-Dairy-Milk/",
+          "quote": "It quickly became the market leader in the UK after its launch 1905"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "dairy-milk-pack-colour",
+      "subjectKey": "dairy-milk",
+      "subject_ar": "ديري ميلك",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف لوح/علبة كادبوري ديري ميلك",
+      "value": {
+        "main": "بنفسجي",
+        "secondary": [
+          "أبيض",
+          "ذهبي"
+        ],
+        "pack": "لوح/علبة كادبوري ديري ميلك"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/7622201102197",
+          "quote": "photo: purple box with white Cadbury Dairy Milk script (Easter gift box photographed; the purple is the standard brand colour)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Photo is a seasonal box; purple is the main colour. read from product photo at https://world.openfoodfacts.org/product/7622201102197"
+    },
+    {
+      "id": "nutella-origin",
+      "subjectKey": "nutella",
+      "subject_ar": "نوتيلا",
+      "kind": "origin",
+      "claim_ar": "نوتيلا إيطالية (ألبا)",
+      "value": "إيطاليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nutella",
+          "quote": "Nutella is manufactured by the Italian company Ferrero and was introduced in 1964, although the first iteration dates to 1963."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nutella",
+          "quote": "The first jar of Nutella left the factory in Alba on 20 April 1964."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "nutella-maker",
+      "subjectKey": "nutella",
+      "subject_ar": "نوتيلا",
+      "kind": "maker",
+      "claim_ar": "فيريرو",
+      "value": "فيريرو (Ferrero)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nutella",
+          "quote": "Nutella is manufactured by the Italian company Ferrero and was introduced in 1964, although the first iteration dates to 1963."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "nutella-launch-year",
+      "subjectKey": "nutella",
+      "subject_ar": "نوتيلا",
+      "kind": "launch-year",
+      "claim_ar": "نوتيلا طُرحت (أول نسخة 1963)",
+      "value": 1964,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nutella",
+          "quote": "Nutella is manufactured by the Italian company Ferrero and was introduced in 1964, although the first iteration dates to 1963."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Nutella",
+          "quote": "The first jar of Nutella left the factory in Alba on 20 April 1964."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia: first iteration 1963; first jar sold 20 April 1964. dates-and-facts.json had this unverified."
+    },
+    {
+      "id": "nutella-pack-colour",
+      "subjectKey": "nutella",
+      "subject_ar": "نوتيلا",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف برطمان نوتيلا",
+      "value": {
+        "main": "أبيض",
+        "secondary": [
+          "أحمر",
+          "بني"
+        ],
+        "pack": "برطمان نوتيلا"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/13763349",
+          "quote": "photo: glass jar with white label, red 'nutella' wordmark, brown spread; lid colour not reliable in the photo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Label colour only; owner may prefer to drop this item from colour (lid/label balance ambiguous). read from product photo at https://world.openfoodfacts.org/product/13763349"
+    },
+    {
+      "id": "kitkat-chunky-origin",
+      "subjectKey": "kitkat-chunky",
+      "subject_ar": "كيت كات تشانكي",
+      "kind": "origin",
+      "claim_ar": "كيت كات تشانكي من بريطانيا (كيت كات بريطانية)",
+      "value": "المملكة المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/KitKat",
+          "quote": "KitKat is a British chocolate bar created by Rowntree's of York, England."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kitkat-chunky-maker",
+      "subjectKey": "kitkat-chunky",
+      "subject_ar": "كيت كات تشانكي",
+      "kind": "maker",
+      "claim_ar": "نستله",
+      "value": "نستله (Nestlé)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/KitKat",
+          "quote": "It is produced globally by Nestlé (which acquired Rowntree's in 1988), except in the United States"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "kitkat-chunky-launch-year",
+      "subjectKey": "kitkat-chunky",
+      "subject_ar": "كيت كات تشانكي",
+      "kind": "launch-year",
+      "claim_ar": "طُرح كيت كات تشانكي",
+      "value": 1999,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/KitKat",
+          "quote": "and in 1999 Kit Kat Chunky was launched and received favourably by international consumers."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia places it among variants after Kit Kat Orange (1996); does not say UK explicitly."
+    },
+    {
+      "id": "kitkat-chunky-pack-colour",
+      "subjectKey": "kitkat-chunky",
+      "subject_ar": "كيت كات تشانكي",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيت كات تشانكي",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أبيض"
+        ],
+        "pack": "كيت كات تشانكي"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6294003582678",
+          "quote": "photo: red pack with white KitKat logo, shelf display (UAE barcode)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/6294003582678"
+    },
+    {
+      "id": "lindt-origin",
+      "subjectKey": "lindt",
+      "subject_ar": "ليندت",
+      "kind": "origin",
+      "claim_ar": "ليندت سويسرية (زيورخ)",
+      "value": "سويسرا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lindt_%26_Spr%C3%BCngli",
+          "quote": "is a Swiss chocolatier and confectionery company founded in 1845"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "lindt-maker",
+      "subjectKey": "lindt",
+      "subject_ar": "ليندت",
+      "kind": "maker",
+      "claim_ar": "ليندت وشبرونغلي",
+      "value": "ليندت وشبرونغلي (Lindt & Sprüngli)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lindt_%26_Spr%C3%BCngli",
+          "quote": "is a Swiss chocolatier and confectionery company founded in 1845"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "lindt-launch-year",
+      "subjectKey": "lindt",
+      "subject_ar": "ليندت",
+      "kind": "launch-year",
+      "claim_ar": "سنة إطلاق منتج ليندت",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "1845 (also 1836 shop origin) is the company, not a product; brief wants product launch. Not usable."
+    },
+    {
+      "id": "lindt-pack-colour",
+      "subjectKey": "lindt",
+      "subject_ar": "ليندت",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف ليندت",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Lindt Excellence bars vary by cocoa % (dark, red, gold); no standard Saudi pack."
+    },
+    {
+      "id": "milka-origin",
+      "subjectKey": "milka",
+      "subject_ar": "ميلكا",
+      "kind": "origin",
+      "claim_ar": "ميلكا: صُنعت أول مرة في سويسرا (سوشار) وتُنتج في ألمانيا",
+      "value": {
+        "main": "سويسرا",
+        "alt": "ألمانيا"
+      },
+      "unit": "country",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Milka",
+          "quote": "Originally made in Switzerland in 1901 by Suchard, it has been produced in Lörrach, Germany, since 1901."
+        },
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/Milka/",
+          "quote": "has been delighting consumers in Germany and beyond since 1901"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia infobox: country of origin Switzerland, production Germany/Slovakia/Argentina; Mondelez brand page frames it as German. Editor/owner to choose."
+    },
+    {
+      "id": "milka-maker",
+      "subjectKey": "milka",
+      "subject_ar": "ميلكا",
+      "kind": "maker",
+      "claim_ar": "مونديليز",
+      "value": "مونديليز إنترناشيونال",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Milka",
+          "quote": "Since 2012 it has been owned by US-based company Mondelez International"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "milka-launch-year",
+      "subjectKey": "milka",
+      "subject_ar": "ميلكا",
+      "kind": "launch-year",
+      "claim_ar": "ميلكا (1901)",
+      "value": 1901,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Milka",
+          "quote": "Originally made in Switzerland in 1901 by Suchard"
+        },
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/Milka/",
+          "quote": "since 1901"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Mondelez page lists 'Introduced: 1901'."
+    },
+    {
+      "id": "milka-pack-colour",
+      "subjectKey": "milka",
+      "subject_ar": "ميلكا",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف لوح ميلكا ألبين ميلك (Alpine Milk)",
+      "value": {
+        "main": "بنفسجي",
+        "secondary": [
+          "أبيض"
+        ],
+        "pack": "لوح ميلكا ألبين ميلك (Alpine Milk)"
+      },
+      "unit": "colour",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/7622202273452",
+          "quote": "photo: lilac/purple wrapper with white Milka script and cow"
+        },
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/Milka/",
+          "quote": "The brand, with its unique lilac-colored packaging and Lila, the"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Mondelez official page confirms the lilac packaging. read from product photo at https://world.openfoodfacts.org/product/7622202273452"
+    },
+    {
+      "id": "oreo-origin",
+      "subjectKey": "oreo",
+      "subject_ar": "أوريو",
+      "kind": "origin",
+      "claim_ar": "أوريو أمريكية (نابيسكو، نيويورك)",
+      "value": "الولايات المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Oreo",
+          "quote": "is an American brand of sandwich cookie consisting of two cocoa biscuits with a sweet fondant filling"
+        },
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/Oreo/",
+          "quote": "First introduced in the U.S. in 1912"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "oreo-maker",
+      "subjectKey": "oreo",
+      "subject_ar": "أوريو",
+      "kind": "maker",
+      "claim_ar": "مونديليز (بعد استحواذها على نابيسكو)",
+      "value": "مونديليز إنترناشيونال",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Oreo",
+          "quote": "the brand has been owned by Mondelez International since its acquisition of Nabisco in 2012"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "oreo-launch-year",
+      "subjectKey": "oreo",
+      "subject_ar": "أوريو",
+      "kind": "launch-year",
+      "claim_ar": "أوريو طُرحت (نابيسكو)",
+      "value": 1912,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Oreo",
+          "quote": "Oreos were introduced in 1912 by Nabisco"
+        },
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/Oreo/",
+          "quote": "First introduced in the U.S. in 1912"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Two sources: Wikipedia + Mondelez official. dates-and-facts.json had it unverified."
+    },
+    {
+      "id": "oreo-pack-colour",
+      "subjectKey": "oreo",
+      "subject_ar": "أوريو",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف عبوة أوريو الأصلية (The Original)",
+      "value": {
+        "main": "أزرق",
+        "secondary": [
+          "أبيض"
+        ],
+        "pack": "عبوة أوريو الأصلية (The Original)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/0066721005694",
+          "quote": "photo: blue pack with white Oreo lettering and cookie picture (US pack photographed)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Saudi Oreo pack is also blue per shelf impression but no 628 photo found; treat as single. read from product photo at https://world.openfoodfacts.org/product/0066721005694"
+    },
+    {
+      "id": "abu-walad-origin",
+      "subjectKey": "abu-walad",
+      "subject_ar": "بسكويت أبو ولد",
+      "kind": "origin",
+      "claim_ar": "أبو ولد علامة يمنية (الشركة اليمنية للصناعة والتجارة، مجموعة هائل سعيد أنعم) وتُصنّع أيضاً في جدة",
+      "value": "اليمن",
+      "unit": "country",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wealthz (Substack)",
+          "url": "https://wealthz.substack.com/p/why-everyone-still-loves-abu-walad",
+          "quote": "From its origins in Yemen to its presence on global shelves today, Abu Walad stands as a symbol"
+        },
+        {
+          "name": "HSA Group corporate brochure",
+          "url": "https://simplebooklet.com/hsagroupcorporatebrochure?textonly=1",
+          "quote": "privately owned industrial company, YCIC, which started with the production of biscuits and confectionery."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Substack blog says Yemen; HSA's own brochure ties its biscuit line to YCIC (Yemen) and says Abu Walad is also baked in Jeddah but never states 'originated in Yemen' in a sentence. One official brochure that is only implicit + one blog = single. Strong enough to ask owner; confirm with an official HSA brand page."
+    },
+    {
+      "id": "abu-walad-maker",
+      "subjectKey": "abu-walad",
+      "subject_ar": "بسكويت أبو ولد",
+      "kind": "maker",
+      "claim_ar": "الشركة اليمنية للصناعة والتجارة (YCIC) والشركة الوطنية للبسكويت والحلويات (NBCC) في جدة، ضمن مجموعة هائل سعيد أنعم",
+      "value": "مجموعة هائل سعيد أنعم (YCIC في اليمن، NBCC في جدة)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "HSA Group corporate brochure",
+          "url": "https://simplebooklet.com/hsagroupcorporatebrochure?textonly=1",
+          "quote": "Every day our teams bake and produce some of the most loved brands such as Abu Walad Sandwich Biscuits, Teashop, Memories and Al-Batal"
+        },
+        {
+          "name": "HSA Group corporate brochure",
+          "url": "https://simplebooklet.com/hsagroupcorporatebrochure?textonly=1",
+          "quote": "Founded in 1987, the National Biscuits and Confectionery Company was established in Jeddah, Saudi Arabia as a joint venture between HSA Group and local partners."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "abu-walad-launch-year",
+      "subjectKey": "abu-walad",
+      "subject_ar": "بسكويت أبو ولد",
+      "kind": "launch-year",
+      "claim_ar": "بسكويت أبو ولد ساندوتش",
+      "value": {
+        "HSA brochure": 1973,
+        "Substack (45 years in 2025)": 1980
+      },
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "HSA Group corporate brochure",
+          "url": "https://simplebooklet.com/hsagroupcorporatebrochure?textonly=1",
+          "quote": "Abu Walad Sandwich Biscuits have been bringing families together since 1973."
+        },
+        {
+          "name": "Wealthz (Substack)",
+          "url": "https://wealthz.substack.com/p/why-everyone-still-loves-abu-walad",
+          "quote": "Why Everyone Still Loves Abu Walad Biscuits After 45 Years"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Company brochure says since 1973 (official, would normally settle it); a blog headline implies ~1980. Needs a human to accept the official 1973 or find a second official source."
+    },
+    {
+      "id": "abu-walad-pack-colour",
+      "subjectKey": "abu-walad",
+      "subject_ar": "بسكويت أبو ولد",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف علبة أبو ولد ساندوتش بسكويت عائلية (18 × 45 غ)",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أزرق",
+          "أصفر"
+        ],
+        "pack": "علبة أبو ولد ساندوتش بسكويت عائلية (18 × 45 غ)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6281016014555",
+          "quote": "photo: red/blue box with the boy's face and yellow Arabic/English lettering, hand-held shelf photo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/6281016014555"
+    },
+    {
+      "id": "biscrem-origin",
+      "subjectKey": "biscrem",
+      "subject_ar": "بسكريم",
+      "kind": "origin",
+      "claim_ar": "بلد منشأ بسكريم",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source found."
+    },
+    {
+      "id": "biscrem-maker",
+      "subjectKey": "biscrem",
+      "subject_ar": "بسكريم",
+      "kind": "maker",
+      "claim_ar": "الشركة المصنعة لبسكريم",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source found."
+    },
+    {
+      "id": "biscrem-launch-year",
+      "subjectKey": "biscrem",
+      "subject_ar": "بسكريم",
+      "kind": "launch-year",
+      "claim_ar": "سنة إطلاق بسكريم",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No source found."
+    },
+    {
+      "id": "biscrem-pack-colour",
+      "subjectKey": "biscrem",
+      "subject_ar": "بسكريم",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف عبوة بسكريم بنكهة التوت (Blueberry) - باركود مصري",
+      "value": {
+        "main": "أزرق",
+        "secondary": [
+          "أبيض"
+        ],
+        "pack": "عبوة بسكريم بنكهة التوت (Blueberry) - باركود مصري"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6222024104746",
+          "quote": "photo: blue wrapper with white Biskrem lettering and cream-filled biscuit picture"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Egyptian barcode (622), so not proven to be the Saudi pack. read from product photo at https://world.openfoodfacts.org/product/6222024104746"
+    },
+    {
+      "id": "lotus-origin",
+      "subjectKey": "lotus",
+      "subject_ar": "لوتس",
+      "kind": "origin",
+      "claim_ar": "لوتس بيسكوف بلجيكية",
+      "value": "بلجيكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lotus_Bakeries",
+          "quote": "Lotus Bakeries NV is a Belgian multinational snack food company founded in 1932"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Surprise for many: Belgian, not Dutch/American."
+    },
+    {
+      "id": "lotus-maker",
+      "subjectKey": "lotus",
+      "subject_ar": "لوتس",
+      "kind": "maker",
+      "claim_ar": "لوتس بيكريز",
+      "value": "لوتس بيكريز (Lotus Bakeries)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Lotus_Bakeries",
+          "quote": "Lotus Bakeries NV is a Belgian multinational snack food company founded in 1932"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "lotus-launch-year",
+      "subjectKey": "lotus",
+      "subject_ar": "لوتس",
+      "kind": "launch-year",
+      "claim_ar": "سنة إطلاق بسكويت لوتس بيسكوف",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Only company founding (1932) and 1956 catering packaging found; no launch year of the biscuit itself."
+    },
+    {
+      "id": "lotus-pack-colour",
+      "subjectKey": "lotus",
+      "subject_ar": "لوتس",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف غلاف لوتس بيسكوف الفردي/العلبة",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أبيض"
+        ],
+        "pack": "غلاف لوتس بيسكوف الفردي/العلبة"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5410126656909",
+          "quote": "photo: red tub/wrapper with white Lotus logo (spread tub photographed; the biscuit wrapper is the same red)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Photo is the spread tub, not the biscuit pack; confirm with a biscuit-pack photo. read from product photo at https://world.openfoodfacts.org/product/5410126656909"
+    },
+    {
+      "id": "digestive-origin",
+      "subjectKey": "digestive",
+      "subject_ar": "دايجستف",
+      "kind": "origin",
+      "claim_ar": "البسكويت الدايجستف اسكتلندي الأصل وماكفيتيز اسكتلندية (إدنبرة)",
+      "value": "المملكة المتحدة (اسكتلندا)",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Digestive_biscuit",
+          "quote": "A digestive biscuit, sometimes described as a sweet-meal biscuit, is a semi-sweet biscuit that originated in Scotland."
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/McVitie%27s",
+          "quote": "The name is derived from the original Scottish biscuit maker, McVitie & Price, established in 1839 on Rose Street in Edinburgh, Scotland."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "digestive-maker",
+      "subjectKey": "digestive",
+      "subject_ar": "دايجستف",
+      "kind": "maker",
+      "claim_ar": "ماكفيتيز تابعة لبلادس (مجموعة يلدز التركية)",
+      "value": "بلادس (pladis) / يلدز هولدينغ",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/McVitie%27s",
+          "quote": "McVitie's () is a British snack food brand owned by pladis, a subsidiary of Yıldız Holding."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Quote text may differ by parentheses; Wikipedia states ownership by pladis (Yıldız Holding)."
+    },
+    {
+      "id": "digestive-launch-year",
+      "subjectKey": "digestive",
+      "subject_ar": "دايجستف",
+      "kind": "launch-year",
+      "claim_ar": "دايجستف ماكفيتيز أُنتجت أول مرة",
+      "value": 1892,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Digestive_biscuit",
+          "quote": "First manufactured by McVitie's in 1892 to a secret recipe developed by Sir Alexander Grant"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "McVitie's version only. The generic digestive biscuit dates from 1839 (two Scottish doctors)."
+    },
+    {
+      "id": "digestive-pack-colour",
+      "subjectKey": "digestive",
+      "subject_ar": "دايجستف",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف عبوة ماكفيتيز دايجستف الأصلية",
+      "value": {
+        "main": "أزرق",
+        "secondary": [
+          "برتقالي"
+        ],
+        "pack": "عبوة ماكفيتيز دايجستف الأصلية"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5000168036793",
+          "quote": "photo: dark blue wrapper with orange label 'Digestives' (shelf photo)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/5000168036793"
+    },
+    {
+      "id": "marie-origin",
+      "subjectKey": "marie",
+      "subject_ar": "بسكويت ماري",
+      "kind": "origin",
+      "claim_ar": "بسكويت ماري صنف عام ابتكرته بيك فرينز في لندن",
+      "value": "المملكة المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Marie_biscuit",
+          "quote": "The Marie biscuit was created by the London bakery Peek Freans in 1874 to commemorate the marriage of the Grand Duchess Maria Alexandrovna of Russia to the Duke of Edinburgh."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Generic type, not a brand."
+    },
+    {
+      "id": "marie-launch-year",
+      "subjectKey": "marie",
+      "subject_ar": "بسكويت ماري",
+      "kind": "launch-year",
+      "claim_ar": "ابتكار بسكويت ماري (النوع)",
+      "value": 1874,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Marie_biscuit",
+          "quote": "The Marie biscuit was created by the London bakery Peek Freans in 1874 to commemorate the marriage of the Grand Duchess Maria Alexandrovna of Russia to the Duke of Edinburgh."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Biscuit type, not a Saudi product launch - do not use as a product launch-year."
+    },
+    {
+      "id": "marie-maker",
+      "subjectKey": "marie",
+      "subject_ar": "بسكويت ماري",
+      "kind": "maker",
+      "claim_ar": "الشركة المصنعة لبسكويت ماري في السعودية",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Teashop Marie is an NBCC (HSA) brand per the HSA brochure ('Teashop' listed among NBCC brands) but the brochure does not name a Marie product; not stated as a fact."
+    },
+    {
+      "id": "marie-pack-colour",
+      "subjectKey": "marie",
+      "subject_ar": "بسكويت ماري",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف عبوة تي شوب ماري (Teashop Marie)",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "أبيض",
+          "أصفر"
+        ],
+        "pack": "عبوة تي شوب ماري (Teashop Marie)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6281016100111",
+          "quote": "photo: red/white wrapper with yellow Teashop logo and 'Marie' in red, Saudi barcode"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/6281016100111"
+    },
+    {
+      "id": "tiger-origin",
+      "subjectKey": "tiger",
+      "subject_ar": "تايقر",
+      "kind": "origin",
+      "claim_ar": "بلد منشأ تايقر",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Ambiguous: Britannia Tiger is Indian (brand page says since 1997) but nothing ties it to the Saudi shelf pack."
+    },
+    {
+      "id": "tiger-maker",
+      "subjectKey": "tiger",
+      "subject_ar": "تايقر",
+      "kind": "maker",
+      "claim_ar": "الشركة المصنعة لتايقر",
+      "value": null,
+      "unit": "name",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not identified."
+    },
+    {
+      "id": "tiger-launch-year",
+      "subjectKey": "tiger",
+      "subject_ar": "تايقر",
+      "kind": "launch-year",
+      "claim_ar": "سنة إطلاق تايقر",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not identified."
+    },
+    {
+      "id": "tiger-pack-colour",
+      "subjectKey": "tiger",
+      "subject_ar": "تايقر",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف تايقر",
+      "value": null,
+      "unit": "colour",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Brand ambiguous; photos show different packs (Indian blue 'Yummy', Mondelez red)."
+    },
+    {
+      "id": "7days-origin",
+      "subjectKey": "7days",
+      "subject_ar": "سفن دايز",
+      "kind": "origin",
+      "claim_ar": "سفن دايز يونانية (شيبيتا)",
+      "value": "اليونان",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/7Days/",
+          "quote": "It began as a local hit in Greece that grew to become an international success."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "7days-maker",
+      "subjectKey": "7days",
+      "subject_ar": "سفن دايز",
+      "kind": "maker",
+      "claim_ar": "مونديليز (اشترت شيبيتا)",
+      "value": "مونديليز (كانت شيبيتا)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/7Days/",
+          "quote": "founded in 1991 by Chipita S.A."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Page is Mondelez's own brand listing, so the brand is Mondelez-owned; Chipita was the founding company."
+    },
+    {
+      "id": "7days-launch-year",
+      "subjectKey": "7days",
+      "subject_ar": "سفن دايز",
+      "kind": "launch-year",
+      "claim_ar": "سفن دايز كرواسون أُسّست العلامة",
+      "value": 1991,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/7Days/",
+          "quote": "Introduced: 1991"
+        },
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/7Days/",
+          "quote": "founded in 1991 by Chipita S.A."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "One official page (Mondelez). A web search summary also showed Wikipedia 'Chipita' with 1991 but I did not open it."
+    },
+    {
+      "id": "7days-pack-colour",
+      "subjectKey": "7days",
+      "subject_ar": "سفن دايز",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف كيس سفن دايز كرواسون (كاكاو)",
+      "value": {
+        "main": "أبيض",
+        "secondary": [
+          "أحمر"
+        ],
+        "pack": "كيس سفن دايز كرواسون (كاكاو)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6281183000023",
+          "quote": "photo: white/cream bag with large red '7' and croissant picture, Saudi barcode"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Pack colour changes by flavour. read from product photo at https://world.openfoodfacts.org/product/6281183000023"
+    },
+    {
+      "id": "tuc-origin",
+      "subjectKey": "tuc",
+      "subject_ar": "تك",
+      "kind": "origin",
+      "claim_ar": "تك بلجيكية",
+      "value": "بلجيكا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/TUC/",
+          "quote": "crackers' history begins in 1958 in Belgium when Mr. Parein"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/TUC_(cracker)",
+          "quote": "The TUC brand originated in Belgium"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "tuc-maker",
+      "subjectKey": "tuc",
+      "subject_ar": "تك",
+      "kind": "maker",
+      "claim_ar": "مونديليز",
+      "value": "مونديليز إنترناشيونال",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/TUC_(cracker)",
+          "quote": "Nowadays, TUC crackers are owned by Mondelēz International"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "tuc-launch-year",
+      "subjectKey": "tuc",
+      "subject_ar": "تك",
+      "kind": "launch-year",
+      "claim_ar": "تك كراكرز",
+      "value": 1958,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Mondelez International (official brand page)",
+          "url": "https://www.mondelezinternational.com/Our-Brands/TUC/",
+          "quote": "Introduced: 1958"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "tuc-pack-colour",
+      "subjectKey": "tuc",
+      "subject_ar": "تك",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف عبوة تك الأصلية (Original)",
+      "value": {
+        "main": "أصفر",
+        "secondary": [
+          "أزرق",
+          "أبيض"
+        ],
+        "pack": "عبوة تك الأصلية (Original)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5410041001204",
+          "quote": "photo: gold-yellow pack with blue TUC logo and 'Original' label"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/5410041001204"
+    },
+    {
+      "id": "pop-tarts-origin",
+      "subjectKey": "pop-tarts",
+      "subject_ar": "بوب تارتس",
+      "kind": "origin",
+      "claim_ar": "بوب تارتس أمريكية",
+      "value": "الولايات المتحدة",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pop-Tarts",
+          "quote": "is an American brand of toaster pastries produced and distributed by Kellanova (formerly Kellogg's) since 1964"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "pop-tarts-maker",
+      "subjectKey": "pop-tarts",
+      "subject_ar": "بوب تارتس",
+      "kind": "maker",
+      "claim_ar": "كيلانوفا (كيلوغز سابقاً)",
+      "value": "كيلانوفا (Kellanova)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pop-Tarts",
+          "quote": "is an American brand of toaster pastries produced and distributed by Kellanova (formerly Kellogg's) since 1964"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia also files it under 'Mars brands' (Mars acquired Kellanova). Ownership changes over time."
+    },
+    {
+      "id": "pop-tarts-launch-year",
+      "subjectKey": "pop-tarts",
+      "subject_ar": "بوب تارتس",
+      "kind": "launch-year",
+      "claim_ar": "بوب تارتس طُرحت (دون تزجيج)",
+      "value": 1964,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Pop-Tarts",
+          "quote": "Originally unfrosted when first introduced in 1964"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "pop-tarts-pack-colour",
+      "subjectKey": "pop-tarts",
+      "subject_ar": "بوب تارتس",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف علبة بوب تارتس فراولة مزجّجة",
+      "value": {
+        "main": "أزرق",
+        "secondary": [
+          "أحمر",
+          "أبيض"
+        ],
+        "pack": "علبة بوب تارتس فراولة مزجّجة"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/5059320000011",
+          "quote": "photo: blue box with white 'pop-tarts' lettering and red Frosted Strawberry panel"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/5059320000011"
+    },
+    {
+      "id": "shabura-origin",
+      "subjectKey": "shabura",
+      "subject_ar": "شابورة",
+      "kind": "origin",
+      "claim_ar": "بلد منشأ الشابورة",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Generic product type; no brand chosen."
+    },
+    {
+      "id": "lusine-origin",
+      "subjectKey": "lusine",
+      "subject_ar": "لوزين",
+      "kind": "origin",
+      "claim_ar": "لوزين علامة مخبوزات سعودية تابعة للمراعي",
+      "value": "السعودية",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Almarai (official site)",
+          "url": "https://almarai.com/en/brands/lusine/bakery/croissant/biscuit-cream-butter-croissant",
+          "quote": "L'usine"
+        },
+        {
+          "name": "Wikipedia (en)",
+          "url": "https://en.wikipedia.org/wiki/Almarai",
+          "quote": "is a Saudi multinational dairy company listed on the Tadawul stock exchange"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Brand page lives on almarai.com under /brands/lusine; Almarai is Saudi (Wikipedia)."
+    },
+    {
+      "id": "lusine-maker",
+      "subjectKey": "lusine",
+      "subject_ar": "لوزين",
+      "kind": "maker",
+      "claim_ar": "المراعي",
+      "value": "المراعي (Almarai)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Almarai (official site)",
+          "url": "https://almarai.com/en/brands/lusine/bakery/croissant/biscuit-cream-butter-croissant",
+          "quote": "Biscuit Cream Butter Croissant - L'usine | Almarai"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "lusine-launch-year",
+      "subjectKey": "lusine",
+      "subject_ar": "لوزين",
+      "kind": "launch-year",
+      "claim_ar": "سنة إطلاق لوزين",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "No launch year found on the pages opened."
+    },
+    {
+      "id": "tamria-origin",
+      "subjectKey": "tamria",
+      "subject_ar": "تمرية",
+      "kind": "origin",
+      "claim_ar": "تمرية كيك بالتمر من غندور، مصنوعة في جدة",
+      "value": "السعودية",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Gandour (official site)",
+          "url": "https://gandour.com/post/a-sweet-celebration-of-saudi-heritage",
+          "quote": "Baked to perfection in Gandour’s Jeddah factories, Tamria cakes bring the unmistakable flavor of Saudi dates to a global audience"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Gandour itself is a Lebanese-founded company (not verified here)."
+    },
+    {
+      "id": "tamria-maker",
+      "subjectKey": "tamria",
+      "subject_ar": "تمرية",
+      "kind": "maker",
+      "claim_ar": "غندور",
+      "value": "غندور (Gandour)",
+      "unit": "name",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Gandour (official site)",
+          "url": "https://gandour.com/post/a-sweet-celebration-of-saudi-heritage",
+          "quote": "Gandour’s Tamria cakes are a testament to the timeless appeal of Saudi Arabia’s most cherished fruit—the date."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": ""
+    },
+    {
+      "id": "tamria-launch-year",
+      "subjectKey": "tamria",
+      "subject_ar": "تمرية",
+      "kind": "launch-year",
+      "claim_ar": "سنة إطلاق تمرية",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Not found."
+    },
+    {
+      "id": "tamria-pack-colour",
+      "subjectKey": "tamria",
+      "subject_ar": "تمرية",
+      "kind": "pack-colour",
+      "claim_ar": "لون غلاف تمرية غندور (التمر كيك)",
+      "value": {
+        "main": "أحمر",
+        "secondary": [
+          "ذهبي"
+        ],
+        "pack": "تمرية غندور (التمر كيك)"
+      },
+      "unit": "colour",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Open Food Facts (front photo of the pack, read by the data agent)",
+          "url": "https://world.openfoodfacts.org/product/6281004233531",
+          "quote": "photo: red wrapper with gold/white 'TAMRIA' lettering, hand-held photo"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "read from product photo at https://world.openfoodfacts.org/product/6281004233531"
+    },
+    {
+      "id": "fofo-origin",
+      "subjectKey": "fofo",
+      "subject_ar": "فوفو",
+      "kind": "origin",
+      "claim_ar": "بلد منشأ فوفو",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Product not identified."
+    },
+    {
+      "id": "alhusseini-chips-origin",
+      "subjectKey": "alhusseini-chips",
+      "subject_ar": "بطاطس الحسيني",
+      "kind": "origin",
+      "claim_ar": "بلد منشأ بطاطس الحسيني",
+      "value": null,
+      "unit": "country",
+      "confidence": "unverified",
+      "sources": [],
+      "retrieved": "2026-12-18",
+      "note": "Brand not found."
+    }
+  ]
+}

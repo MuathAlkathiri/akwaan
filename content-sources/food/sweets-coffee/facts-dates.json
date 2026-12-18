@@ -1,0 +1,569 @@
+{
+  "scope": "food/sweets-coffee",
+  "dataset": "facts-dates",
+  "generated": "2026-12-18",
+  "note": "launch-year and origin facts for family «كم عمره؟». Only confidence 'verified' is usable in questions. 'disputed' records give the competing years in value_alternatives. Wikipedia en and ar count as one publisher. Nothing recorded from memory; every quote was read on the page listed (retrieved 2026-12-18) except where a note says 'not opened'.",
+  "usableSummary": {
+    "verifiedLaunchYears": [
+      "nescafe-launch 1938",
+      "saudi-coffee-unesco 2015",
+      "cookies-first-recipe 1938",
+      "v60-release 2005",
+      "cinnabon-founded 1985 (brand)"
+    ],
+    "disputed": [
+      "san-sebastian-created",
+      "tiramisu-created",
+      "flat-white-origin",
+      "brownie-palmer-house",
+      "croissant-dates",
+      "red-velvet-origin"
+    ],
+    "notUsable": [
+      "espresso-machine-patent (single)",
+      "cappuccino-name (unverified)",
+      "spanish-latte-origin (unverified)"
+    ],
+    "skippedOrigins": "kunafa, baklava, basbousa, qatayef, muhallebi, luqaimat, tres-leches, red-velvet, croissant, karak, spanish-latte, mocha (name only), honey-cake, saffron-cake: contested or not found in a source I read"
+  },
+  "records": [
+    {
+      "id": "nescafe-launch",
+      "subjectKey": "nescafe",
+      "subject_ar": "نسكافيه",
+      "kind": "launch-year",
+      "claim_ar": "طرحت نستله نسكافيه في السوق السويسري لأول مرة سنة 1938",
+      "value": 1938,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "swissinfo (SRG)",
+          "url": "https://www.swissinfo.ch/eng/nescaf%C3%A9-continues-to-roast-coffee-rivals/3729784",
+          "quote": "Nescafé was launched on the Swiss market on April 1, 1938."
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nescaf%C3%A9",
+          "quote": "Nestlé first introduced their flagship coffee brand in Switzerland on April 1, 1938."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Two independent publishers agree (swissinfo + Wikipedia; also in dates-and-facts.json)."
+    },
+    {
+      "id": "saudi-coffee-unesco",
+      "subjectKey": "saudi-coffee",
+      "subject_ar": "قهوة سعودية",
+      "kind": "launch-year",
+      "claim_ar": "أُدرجت القهوة العربية (رمز الكرم) في قائمة اليونسكو للتراث الثقافي غير المادي سنة 2015 بترشيح مشترك من السعودية والإمارات وعُمان وقطر",
+      "value": 2015,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Khaleej Times",
+          "url": "https://khaleejtimes.com/uae/arabic-coffee-making-tradition-recognised-by-unesco",
+          "quote": "Announcing the nominations, Unesco said Arabic coffee is a symbol of generosity. ... The tradition of making Arabic coffee is among 20 practices newly recognised by Unesco (published 3 Dec 2015)."
+        },
+        {
+          "name": "Abu Dhabi Department of Culture and Tourism",
+          "url": "https://abudhabiculture.ae/en/Heritage-Carousel/Gahwa-Arabic-coffee",
+          "quote": "Arabic coffee was inscribed in 2015 on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Arabic_coffee",
+          "quote": "In 2015, \"Arabic coffee, a symbol of generosity\" was inscribed on UNESCO's Representative List ... as a joint nomination by the United Arab Emirates, Saudi Arabia, Oman and Qatar; in 2024 the inscription was extended to include Jordan."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "The year is of the UNESCO listing, not an invention year. The UNESCO page itself (ich.unesco.org) is behind a bot check and could not be read; the year is confirmed by two news/government sources. The entry was extended with Jordan in 2024 (UNESCO file 02111 per search listing, not opened). The element is «القهوة العربية», not the Saudi-style preparation specifically."
+    },
+    {
+      "id": "cookies-first-recipe",
+      "subjectKey": "cookies",
+      "subject_ar": "كوكيز",
+      "kind": "launch-year",
+      "claim_ar": "نُشرت أول وصفة لكوكيز الشوكولاتة (Toll House) في كتاب روث ويكفيلد عام 1938",
+      "value": 1938,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "The Henry Ford (museum)",
+          "url": "https://www.thehenryford.org/collections/explore/articles/detail/articles/2020/05/29/inventing-america-s-favorite-cookie",
+          "quote": "And she included it in the 1938 edition of her \"Tried and True Recipes\" cookbook."
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Chocolate_chip_cookie",
+          "quote": "The Toll House cookies were first published in Wakefield's 1938 edition of Toll House Tried and True Recipes under the name Toll House Chocolate Crunch Cookies."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Year = first publication of the recipe (Wakefield, Toll House Inn, Whitman, Massachusetts). The invention itself is dated only loosely: Henry Ford says 'About 1938', Wikipedia says 'in the 1930s' and notes earlier versions with chocolate existed. Word the question as 'first published recipe', not 'invented'."
+    },
+    {
+      "id": "v60-release",
+      "subjectKey": "v60",
+      "subject_ar": "V60",
+      "kind": "launch-year",
+      "claim_ar": "طرحت Hario محضّرة V60 للجمهور سنة 2005 (بدأ تصميمها الحديث 2004)",
+      "value": 2005,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Hario Global (official)",
+          "url": "https://global.hario.com/sp_v60series.html",
+          "quote": "Finally, in 2005, the V60 dripper was born!"
+        },
+        {
+          "name": "Hario Europe (official)",
+          "url": "https://hario-europe.com/pages/about",
+          "quote": "2005 Releasing the V60 After a long process of trial and error, the V60 dripper was finally released to the public"
+        },
+        {
+          "name": "Hario UK (official)",
+          "url": "https://www.hario.co.uk/blog/birth-of-the-hario-v60-/",
+          "quote": "And so, in 2004, Hario's designers revisited the method to invent the V60."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Release year 2005 per two Hario pages. Hario UK says design work restarted in 2004, so the owner's '2004' is the design year, not the release. Use 2005 only if the question says 'released'; do not say 'invented 2004'. Hario also claims a 1980 paper-dripper predecessor.",
+      "clarityFlag": "Specialty-coffee gear; may be below 7 in 10 for Saudis 18-35 (planner already kept it, owner to confirm)."
+    },
+    {
+      "id": "cinnabon-founded",
+      "subjectKey": "cinnamon-roll",
+      "subject_ar": "سينامون رول (براند سينابون)",
+      "kind": "launch-year",
+      "claim_ar": "تأسست سينابون عام 1985 (أول فرع في واشنطن بأمريكا)",
+      "value": 1985,
+      "unit": "year",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cinnabon",
+          "quote": "Founded 1985 in Federal Way, Washington ... The idea for Cinnabon emerged in 1985 after Rich Komen, majority owner of Restaurants Unlimited, observed the commercial success of T.J. Cinnamons"
+        },
+        {
+          "name": "FundingUniverse company history",
+          "url": "https://www.fundinguniverse.com/company-histories/cinnabon-inc-history",
+          "quote": "Incorporated: 1985 ... In 1985 Richard Komen and a handful of Restaurants Unlimited executives gathered around a table to discuss the possibilities of entering a sideline business."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "This is the BRAND Cinnabon, not the cinnamon roll (cinnamon-roll is the item key). The official cinnabon.com page could not be opened (404/blocked). Use only as 'متى تأسست سينابون'."
+    },
+    {
+      "id": "san-sebastian-created",
+      "subjectKey": "san-sebastian",
+      "subject_ar": "سان سباستيان",
+      "kind": "launch-year",
+      "claim_ar": "ابتكر سانتياغو ريفيرا تشيز كيك سان سباستيان في مطعم لا فينيا في دونوستيا",
+      "value": 1988,
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Basque_cheesecake",
+          "quote": "It was created in 1988 by Santiago Rivera, chef and owner of the restaurant La Viña in San Sebastián in the Basque Country, Spain."
+        },
+        {
+          "name": "Basque Fact of the Week (buber.net)",
+          "url": "https://buber.net/Basque/2023/11/26/basque-fact-of-the-week-la-vina-and-burnt-basque-cheesecake/",
+          "quote": "Santi created what would become known as burnt Basque cheesecake not long after he started in the family business, in the 1988."
+        },
+        {
+          "name": "America's Test Kitchen",
+          "url": "https://www.americastestkitchen.com/articles/6618-the-story-behind-the-famed-basque-country-cheesecake",
+          "quote": "By the 1990s he was running the kitchen, and one of his objectives in making the restaurant his own was to perfect his family's cheesecake recipe."
+        },
+        {
+          "name": "National Geographic Traveller (UK)",
+          "url": "https://www.nationalgeographic.com/travel/article/what-is-basque-burnt-cheesecake-where-to-eat-san-sebastian",
+          "quote": "the restaurant where this dessert was created has been serving it up since the 1980s."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Readings: 1988 (Wikipedia, buber.net); 'late 1980s / since the 1980s' (NatGeo); 'by the 1990s' (ATK). A search summary also cited 1990 from Taste magazine, but I could not open that page, so it is not recorded. No source gives one agreed year. If used, only as a decade ('الثمانينات') or with a wide window; not as an exact year.",
+      "value_alternatives": [
+        1988,
+        1990
+      ]
+    },
+    {
+      "id": "tiramisu-created",
+      "subjectKey": "tiramisu",
+      "subject_ar": "تيراميسو",
+      "kind": "launch-year",
+      "claim_ar": "اخترعت ألبا دي بيلو والحلواني روبرتو لينغواتو التيراميسو في مطعم Le Beccherie في تريفيزو يوم 24 ديسمبر",
+      "value": 1969,
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tiramisu",
+          "quote": "Obituaries for the restaurateur Ado Campeol (1928-2021) reported that the dessert currently known as tiramisu was invented at his restaurant Le Beccherie in Treviso on 24 December 1969 by his wife Alba di Pillo (1929-2021) and the pastry chef Roberto Linguanotto (1943-2024). Tiramisu was added to its menu in 1972."
+        },
+        {
+          "name": "Wikipedia (same page)",
+          "url": "https://en.wikipedia.org/wiki/Tiramisu",
+          "quote": "The modern tiramisu recipe is not found in cookbooks before the 1960s. It is mentioned in a Sydney Morning Herald restaurant column published in 1978."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Le Beccherie claims 1969 (menu 1972); the page also describes Friulian 'tirame su' precursors and an unverified brothel legend. The 1969 date is a restaurant/obituary claim, not an agreed fact. Do not use as an exact year.",
+      "value_alternatives": [
+        1969,
+        1972
+      ]
+    },
+    {
+      "id": "flat-white-origin",
+      "subjectKey": "flat-white",
+      "subject_ar": "فلات وايت",
+      "kind": "launch-year",
+      "claim_ar": "ظهر مشروب الفلات وايت في أستراليا ونيوزيلندا في الثمانينات",
+      "value": 1985,
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Flat_white",
+          "quote": "At Moors Espresso Bar in Sydney, Alan Preston added the beverage to his permanent menu in 1985. ... Some commentators trace the flat white to Australia and New Zealand during the 1980s."
+        },
+        {
+          "name": "Tasting Table",
+          "url": "https://www.tastingtable.com/2141755/flat-white-coffee-drink-history",
+          "quote": "New Zealanders, meanwhile, continue to claim that the drink was being served in Wellington around the same time."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Australia (Sydney, Alan Preston, 1985 menu; 1983 newspaper mention) vs New Zealand claims; Wikipedia also notes the term appears in England in 1971 and a 1963 film. Disputed; unusable as an exact year.",
+      "value_alternatives": [
+        1983,
+        1985
+      ]
+    },
+    {
+      "id": "brownie-palmer-house",
+      "subjectKey": "brownies",
+      "subject_ar": "براونيز",
+      "kind": "launch-year",
+      "claim_ar": "تقول الرواية إن براوني اختُرع عام 1893 في فندق بالمر هاوس بشيكاغو",
+      "value": 1893,
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Chocolate_brownie",
+          "quote": "Another legend about the creation of brownies is that of Bertha Palmer ... In 1893, Palmer asked a pastry chef for a dessert suitable for ladies attending the Chicago World's Columbian Exposition. ... The name was given to the dessert some time after 1893, but was not used by cookbooks or journals at the time. [citation needed]"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Presented as a legend with 'citation needed'; the page also gives a competing Bangor, Maine claim (Oxford Encyclopedia cites 1904 cookbooks with a 'Bangor Brownies' recipe). Disputed; not usable.",
+      "value_alternatives": [
+        1893,
+        1904
+      ]
+    },
+    {
+      "id": "espresso-machine-patent",
+      "subjectKey": "espresso",
+      "subject_ar": "إسبريسو",
+      "kind": "launch-year",
+      "claim_ar": "سجّل أنجيلو موريوندو من تورينو براءة اختراع آلة قهوة بالبخار سنة 1884",
+      "value": 1884,
+      "unit": "year",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Espresso",
+          "quote": "In 1884, Moriondo patented a coffee machine that used steam to propel water through coffee grounds ... \"certainly one of the earliest discoverers of the expresso machine, if not the earliest\"."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Event is a machine patent, not the drink, and the page itself hedges ('one of the earliest'). One source only. Not usable."
+    },
+    {
+      "id": "croissant-dates",
+      "subjectKey": "croissant",
+      "subject_ar": "كرواسون",
+      "kind": "launch-year",
+      "claim_ar": "تواريخ الكرواسون متعددة: مخبز فيينا في باريس 1838/1839، أول وصفة حديثة 1906، وصفة غوي 1915",
+      "value": null,
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Croissant",
+          "quote": "In either 1838 or 1839, an Austrian artillery officer, August Zang, founded a Viennese bakery (Boulangerie Viennoise) ... The first recipe corresponding to the modern croissant ... was published in 1906, in Paris, in Colombié's Nouvelle Encyclopédie culinaire. ... His 1915 book La Cuisine Anglo-Americaine contains a croissant recipe"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "No single 'invention year'. Candidate years: 1838/1839, 1906, 1915. Do not use.",
+      "value_alternatives": [
+        1838,
+        1906,
+        1915
+      ]
+    },
+    {
+      "id": "red-velvet-origin",
+      "subjectKey": "red-velvet",
+      "subject_ar": "ريد فيلفت",
+      "kind": "launch-year",
+      "claim_ar": "أصل ريد فيلفت غير معروف؛ يُقدَّم في فندق والدورف أستوريا منذ العشرينات",
+      "value": null,
+      "unit": "year",
+      "confidence": "disputed",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Red_velvet_cake",
+          "quote": "The origin of the cake is unknown, although it is popular in the Southern United States and has been served as a dessert at New York City's Waldorf-Astoria hotel since the 1920s. Both the hotel and Eaton's in Canada claim to have developed the recipe."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Origin unknown; Waldorf-Astoria (1920s) vs Eaton's (Canada) claims. Do not use."
+    },
+    {
+      "id": "cappuccino-name",
+      "subjectKey": "cappuccino",
+      "subject_ar": "كابتشينو",
+      "kind": "launch-year",
+      "claim_ar": "اسم الكابتشينو من الرهبان الكبوشيين؛ سمّاه الفيينيون «Kapuziner» ربما في القرن الثامن عشر",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cappuccino",
+          "quote": "The Viennese bestowed the name Kapuziner, possibly in the 18th century, on an early version that included whipped cream and spices."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "No dated event (only 'possibly 18th century'); the modern drink 'is a result of a long evolution'. Not usable as a year."
+    },
+    {
+      "id": "spanish-latte-origin",
+      "subjectKey": "spanish-latte",
+      "subject_ar": "سبانش لاتيه",
+      "kind": "launch-year",
+      "claim_ar": "سبانش لاتيه مرتبط بالكافيه بومبون (قهوة بالحليب المكثف) من منطقة فالنسيا",
+      "value": null,
+      "unit": "year",
+      "confidence": "unverified",
+      "sources": [
+        {
+          "name": "web search summary of Food Republic / Tasting Table / Ineffable Coffee (pages not opened)",
+          "url": "https://www.foodrepublic.com/1736275/spain-coffee-bombon-sweetened-condensed-milk",
+          "quote": "(not read) café bombón said to come from Valencia area; date estimates range from early 20th century to the 1950s"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "I did not open these pages. No inventor and no agreed date; and 'Spanish latte' as sold in Saudi cafés is not clearly the same as café bombón. Not usable."
+    },
+    {
+      "id": "umm-ali-origin",
+      "subjectKey": "umm-ali",
+      "subject_ar": "أم علي",
+      "kind": "origin",
+      "claim_ar": "أصل أم علي: مصر",
+      "value": "مصر",
+      "unit": "country",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Umm_Ali",
+          "quote": "Om Ali ... is a traditional Egyptian dessert, and is a national dessert of Egypt."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Legend of the sultan's wife is unproven; the first known recipe is 19th century. Country only."
+    },
+    {
+      "id": "maamoul-origin",
+      "subjectKey": "maamoul",
+      "subject_ar": "معمول",
+      "kind": "origin",
+      "claim_ar": "أصل معمول: بلاد الشام",
+      "value": "بلاد الشام",
+      "unit": "region",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Maamoul",
+          "quote": "Place of origin Levant; Region or state Middle East"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Infobox only; region level."
+    },
+    {
+      "id": "latte-origin",
+      "subjectKey": "latte",
+      "subject_ar": "لاتيه",
+      "kind": "origin",
+      "claim_ar": "أصل لاتيه: إيطاليا",
+      "value": "إيطاليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Caff%C3%A8_latte",
+          "quote": "Latte ... is a coffee drink of Italian origin made with espresso coffee and steamed milk"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Wikipedia only, uncontested."
+    },
+    {
+      "id": "tiramisu-origin",
+      "subjectKey": "tiramisu",
+      "subject_ar": "تيراميسو",
+      "kind": "origin",
+      "claim_ar": "أصل تيراميسو: إيطاليا",
+      "value": "إيطاليا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tiramisu",
+          "quote": "It originated in northeastern Italy, and modern versions were popularized in restaurants from the 1970s."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Region Veneto/Friuli is itself disputed; country only."
+    },
+    {
+      "id": "cheesecake-origin",
+      "subjectKey": "cheesecake",
+      "subject_ar": "تشيز كيك",
+      "kind": "origin",
+      "claim_ar": "أصل تشيز كيك: اليونان القديمة",
+      "value": "اليونان القديمة",
+      "unit": "region",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cheesecake",
+          "quote": "Cheesecake dates back to ancient Greece, and evolved into the modern form around the 18th century."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Plain cheesecake; Wikipedia only."
+    },
+    {
+      "id": "san-sebastian-origin",
+      "subjectKey": "san-sebastian",
+      "subject_ar": "سان سباستيان",
+      "kind": "origin",
+      "claim_ar": "أصل سان سباستيان: إسبانيا (إقليم الباسك، سان سباستيان)",
+      "value": "إسبانيا (إقليم الباسك، سان سباستيان)",
+      "unit": "region",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Basque_cheesecake",
+          "quote": "It was created ... by Santiago Rivera, chef and owner of the restaurant La Viña in San Sebastián in the Basque Country, Spain."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Place agreed by all sources read (Wikipedia, ATK, NatGeo, buber.net); only the year is disputed."
+    },
+    {
+      "id": "brownies-origin",
+      "subjectKey": "brownies",
+      "subject_ar": "براونيز",
+      "kind": "origin",
+      "claim_ar": "أصل براونيز: الولايات المتحدة",
+      "value": "الولايات المتحدة",
+      "unit": "country",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Chocolate_brownie",
+          "quote": "Place of origin United States"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Infobox only; the exact town/hotel is legend."
+    },
+    {
+      "id": "cookies-origin",
+      "subjectKey": "cookies",
+      "subject_ar": "كوكيز",
+      "kind": "origin",
+      "claim_ar": "أصل كوكيز: الولايات المتحدة (ماساتشوستس)",
+      "value": "الولايات المتحدة (ماساتشوستس)",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "The Henry Ford (museum)",
+          "url": "https://www.thehenryford.org/collections/explore/articles/detail/articles/2020/05/29/inventing-america-s-favorite-cookie",
+          "quote": "In 1930, 27-year-old Ruth and her husband Kenneth opened a restaurant in Whitman, Massachusetts called the Toll House Inn."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Chocolate chip cookie; Wikipedia agrees (Massachusetts chef Ruth Graves Wakefield)."
+    },
+    {
+      "id": "nescafe-origin",
+      "subjectKey": "nescafe",
+      "subject_ar": "نسكافيه",
+      "kind": "origin",
+      "claim_ar": "أصل نسكافيه: سويسرا",
+      "value": "سويسرا",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "swissinfo (SRG)",
+          "url": "https://www.swissinfo.ch/eng/nescaf%C3%A9-continues-to-roast-coffee-rivals/3729784",
+          "quote": "Nescafé was launched on the Swiss market on April 1, 1938."
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Brand launched in Switzerland by Nestlé."
+    },
+    {
+      "id": "v60-origin",
+      "subjectKey": "v60",
+      "subject_ar": "V60",
+      "kind": "origin",
+      "claim_ar": "أصل V60: اليابان",
+      "value": "اليابان",
+      "unit": "country",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "Hario Europe (official)",
+          "url": "https://hario-europe.com/pages/about",
+          "quote": "HARIO ... Hiromu Sibata Works in Kanda Sudacho, Tokyo ... the V60 dripper was finally released"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Japanese company (see global.hario.com history page); country only."
+    }
+  ]
+}

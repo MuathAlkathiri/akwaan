@@ -1,26 +1,31 @@
-# Scope: Restaurants & Fast Food (مطاعم ووجبات سريعة)
+# Scope: مطاعمنا (restaurants-fast-food)
 
-Approved at Gate 1 (owner, 2026-12-10). Text from the Families role,
-`docs/content/scopes/food/ANGLES.md` §2; angles and worked examples in
-`docs/content/scopes/food/restaurants-fast-food/ANGLES.md`; family catalog in `KNOWLEDGE.md`.
-Dish questions (name, ingredients, picture) belong to the Food World only
-(owner, Gate 1); other Worlds keep a dish only as part of a region's or an
-occasion's culture. Calories are excluded entirely.
+Food redesign (owner, 2026-12-18): `docs/content/scopes/food/REDESIGN-2026-12-18.md`
+supersedes the Gate 1 lists (2026-12-10) where they differ. The Scope key is
+kept; only the player-facing name changed. Items are the clarity-tested list in
+`content-sources/food/restaurants-fast-food/items.json`; family catalog in `KNOWLEDGE.md`.
+Clarity test: shown its picture for three seconds, at least 7 of 10 Saudis aged
+18–35 recognise it, or it is out. Dish questions (name, ingredients, picture)
+belong to the Food World only; calories are excluded entirely.
 
 - `scopeId`: `food.restaurants-fast-food`
 - `worldId`: `food`
-- Player-facing name: «مطاعم ووجبات سريعة».
-- Boundary: burger, chicken, pizza and shawarma chains operating in Saudi
-  Arabia, local and international; their long-standing signature meals,
-  mascots, history in the Kingdom.
-- Included: البيك، هرفي، كودو، شاورمر، ماكدونالدز، برجر كنج، KFC، هارديز،
-  بيتزا هت، دومينوز، ماما نورة… (only items on the menu for years). Brands
-  under regional boycott campaigns are included (owner, Gate 1).
-- Excluded: the dish as a cuisine (shawarma itself → arab-cuisine; pizza
-  margherita → world-dishes); coffee chains (→ sweets-coffee); packaged
-  products (→ snacks-baqala).
+- Player-facing name: «مطاعمنا» (was «مطاعم ووجبات سريعة»).
+- Boundary: chains operating in Saudi Arabia, local and international, and
+  their long-standing signature items.
+- Included: البيك، هرفي، كودو، الطازج، شاورمر، ماما نورة، الرومانسية،
+  مايسترو بيتزا، برقرايززر، بارنز، هاف مليون، د. كيف؛ ماكدونالدز، كنتاكي،
+  برجر كنج، هارديز، بيتزا هت، دومينوز، بابا جونز، ليتل سيزرز، صب واي، بوبايز،
+  تكساس تشيكن، شيك شاك، فايف قايز، دانكن، كرسبي كريم، ستاربكس، تيم هورتنز،
+  باسكن روبنز، سينابون، أبلبيز، تشيليز. Brands under regional boycott
+  campaigns are included (owner, Gate 1).
+- Excluded: generic dishes that point to no single chain (a plain burger,
+  fries); mascots; the dish as a cuisine (→ saudi-gulf-dishes or
+  world-dishes); packaged products (→ snacks-baqala).
+- Challenges: اقرأ خصمك، مين أقرب، القنبلة. لا تحرقها is not played here
+  (owner, 2026-12-18): the board shows «غير متاح».
 - `excludedChallengeTypeIds`: []
 - Pattern exclusions: none.
 - Safety: neutral; no taste ranking; no boycott, politics or food-safety
-  incidents; no current prices (pinned index only); no branch counts; no
-  limited-time offers.
+  incidents; no current menu prices (the Big Mac index is pinned to its
+  release); no branch counts; no limited-time offers.
