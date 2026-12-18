@@ -96,12 +96,6 @@ export interface LaTahriqhaDishView {
   id: string;
   dishName: string;
   dishNote?: string;
-  /** Released only with the reveal, in both modes. */
-  media?: {
-    type: "image" | "audio";
-    url: string;
-    altText?: string;
-  } | null;
   /**
    * Cards: the eight cards from the first second. Typed: every true core
    * ingredient as `{ key, label }`, released only with the reveal.

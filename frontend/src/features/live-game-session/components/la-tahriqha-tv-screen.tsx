@@ -4,7 +4,6 @@ import type { CSSProperties, ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import { getMediaUrl } from "@/lib/api/media-url";
 import {
   PlayField,
   PlayTopRow,
@@ -16,10 +15,10 @@ import {
   LA_TAHRIQHA_FLIP_STAGGER_MS,
   LA_TAHRIQHA_OUTSIDE_GAP_MS,
   type LaTahriqhaCardView,
-  type LaTahriqhaDishView,
   type LaTahriqhaOutsideView,
   type LaTahriqhaSlotView,
 } from "../match/la-tahriqha.presentation";
+import { FitLabel, type LabelSizes } from "./fit-label";
 import styles from "./la-tahriqha.module.css";
 
 const NAVY = "hsl(var(--brand-navy))";
@@ -256,86 +255,92 @@ export function CardBoard({ cards }: { cards: readonly LaTahriqhaCardView[] }) {
   );
 }
 
-/** A plate with a mound of food: the picture when the dish has none of its own. */
-function PlateDrawing() {
-  return (
-    <svg viewBox="0 0 380 190" aria-hidden className="size-full">
-      <g
-        stroke={NAVY}
-        strokeWidth="5"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      >
-        <ellipse cx="190" cy="142" rx="160" ry="34" fill="#FFF" />
-        <path
-          d="M62 138c8-44 62-74 128-74s120 30 128 74c-30 20-226 20-256 0z"
-          fill="#F0A93C"
-        />
-      </g>
-      {[
-        [92, 122, 20, "#FFF6DC"],
-        [120, 104, -30, "#FFF6DC"],
-        [140, 128, 10, "#C9542B"],
-        [176, 134, -15, "#FFF6DC"],
-        [206, 128, 30, "#FFF6DC"],
-        [238, 132, -20, "#C9542B"],
-        [266, 108, 25, "#FFF6DC"],
-        [286, 126, -10, "#FFF6DC"],
-        [112, 136, 0, "#C9542B"],
-        [258, 140, 10, "#FFF6DC"],
-        [190, 98, 12, "#C9542B"],
-        [160, 112, -8, "#FFF6DC"],
-      ].map(([x, y, turn, fill]) => (
-        <ellipse
-          key={`${x}-${y}`}
-          cx={x}
-          cy={y}
-          rx="7"
-          ry="3.5"
-          transform={`rotate(${turn} ${x} ${y})`}
-          fill={String(fill)}
-        />
-      ))}
-    </svg>
-  );
-}
-
-/** The dish uncovered: its own photo when it has one, a plate when not. */
+/**
+ * The dish uncovered: the lid lifted off a steaming plate on the same gold
+ * base. One drawing for every dish (owner, 2026-12-19), so no food shows on it
+ * and the name under it says which dish this was.
+ */
 export function DishPicture({
-  dish,
+  dishName,
   compact = false,
 }: {
-  dish: LaTahriqhaDishView;
+  dishName: string;
   compact?: boolean;
 }) {
-  const media = dish.media;
-  const src =
-    media?.type === "image" && media.url ? getMediaUrl(media.url) : undefined;
   return (
     <div
       role="img"
-      aria-label={`صورة ${dish.dishName}`}
+      aria-label={`طبق ${dishName}`}
       data-testid="la-tahriqha-dish-picture"
       className={cn(
-        "box-border max-w-full flex-none overflow-hidden rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#FFD98A] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+        "box-border flex max-w-full flex-none flex-col items-center overflow-hidden rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#FFD98A] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
         styles.flip,
       )}
       style={{ height: compact ? 170 : 216, width: compact ? 340 : 432 }}
     >
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt=""
-          data-testid="la-tahriqha-dish-image"
-          className="block size-full object-cover"
-        />
-      ) : (
-        <PlateDrawing />
-      )}
+      <svg viewBox="30 2 320 182" aria-hidden className="min-h-0 w-full flex-1">
+        <g
+          stroke={NAVY}
+          strokeWidth="6"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        >
+          <g transform="translate(272 62) rotate(20) scale(.6)" strokeWidth="10">
+            <circle cx="0" cy="-68" r="13" fill="hsl(var(--brand-gold))" />
+            <path
+              d="M-118 54c0-64 50-108 118-108s118 44 118 108z"
+              fill="#EAE4FA"
+            />
+            <path
+              d="M-88 30c6-30 26-50 52-58"
+              fill="none"
+              stroke="#FFF"
+              strokeWidth="11"
+            />
+          </g>
+          <g fill="none">
+            <path d="M92 106c-13-13 13-25 0-42" />
+            <path d="M130 102c-15-16 15-32 0-56" />
+            <path d="M168 106c-13-13 13-25 0-42" />
+          </g>
+          <path d="M44 124h292c-10 22-36 32-66 32H110c-30 0-56-10-66-32z" fill="#FFF" />
+          <path d="M92 140h120" fill="none" stroke="#CFC5F0" />
+          <rect
+            x="40"
+            y="156"
+            width="300"
+            height="20"
+            rx="10"
+            fill="hsl(var(--brand-gold))"
+          />
+        </g>
+      </svg>
+      <strong
+        data-testid="la-tahriqha-dish-picture-name"
+        className={cn(
+          "line-clamp-2 max-w-full flex-none break-words px-3 pb-1.5 text-center font-bold",
+          dishName.length > 24
+            ? "text-[20px] leading-[25px]"
+            : dishName.length > 15 || compact
+              ? "text-[26px] leading-[36px]"
+              : "text-[32px] leading-[42px]",
+        )}
+      >
+        <BidiText>{dishName}</BidiText>
+      </strong>
     </div>
   );
 }
+
+/** Names on the revealed cards: one row of up to six, or two rows past it. */
+export const REVEAL_LABEL: LabelSizes = {
+  oneLine: { max: 27, min: 17 },
+  twoLineMax: 21,
+};
+export const REVEAL_LABEL_TWO_ROWS: LabelSizes = {
+  oneLine: { max: 23, min: 17 },
+  twoLineMax: 18,
+};
 
 /**
  * The reveal: every true ingredient turning over one by one, each with the
@@ -375,8 +380,8 @@ export function RevealSlots({
               data-testid={`la-tahriqha-slot-${index}`}
               data-written={written ? "true" : "false"}
               className={cn(
-                "box-border flex flex-col items-center justify-center gap-[5px] rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] px-3",
-                two ? "h-[74px]" : "h-[92px]",
+                "box-border flex flex-col items-center justify-center rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] px-2",
+                two ? "h-[74px]" : "h-[92px] gap-[5px]",
                 animate && styles.flip,
               )}
               style={{
@@ -384,27 +389,18 @@ export function RevealSlots({
                 ...delay(index * LA_TAHRIQHA_FLIP_STAGGER_MS),
               }}
             >
-              <strong
-                className={cn(
-                  "line-clamp-2 max-w-full break-words text-center",
-                  slot.label.length > 8
-                    ? two
-                      ? "text-[18px] leading-[21px]"
-                      : "text-[21px] leading-[25px]"
-                    : two
-                      ? "text-[23px] leading-[30px]"
-                      : "text-[27px] leading-9",
-                )}
-              >
-                <BidiText>{slot.label}</BidiText>
-              </strong>
+              <FitLabel
+                text={slot.label}
+                sizes={two ? REVEAL_LABEL_TWO_ROWS : REVEAL_LABEL}
+                height={two ? 44 : 57}
+              />
               <span className="flex h-6 items-center gap-1.5">
                 {written ? (
                   slot.teamIds.map((teamId) => (
                     <TeamDot key={teamId} slot={slotOf(teamId)} size={18} />
                   ))
                 ) : (
-                  <span className="text-[17px] font-medium text-brand-slate">
+                  <span className="whitespace-nowrap text-[17px] font-medium text-brand-slate">
                     محد كتبه
                   </span>
                 )}

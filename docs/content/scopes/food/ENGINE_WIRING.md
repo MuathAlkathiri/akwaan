@@ -116,11 +116,10 @@ approval needs no deploy of engine code).
   plus its sources when it has any.
 - **Screen:** `validateLaTahriqhaPayload` plus the card checks below, on every
   la_tahriqha candidate.
-- **Picture:** optional, reveal only. Slot `dish-image`, decorative, not
-  required, target `revealMedia` (never `media`). Found by the existing media
-  discovery from `dishName.en`. Note: the live لا تحرقها screen does not render
-  `revealMedia` yet (it renders `media` during play); showing it at the reveal
-  is a runtime/frontend change outside the Engine role.
+- **Picture:** none (owner, 2026-12-19). No media slot, no search, no pinned
+  picture; the game state never carries one, and the reveal shows one drawn
+  plate for every dish. `image` and `imageSubject` stay in `dishes.json` as
+  data (the Bomb's links use them).
 
 ### 4.1 Dish record schema (for Data) — final field names, 2026-12-10
 

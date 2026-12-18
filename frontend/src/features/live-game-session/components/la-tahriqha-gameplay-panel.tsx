@@ -745,7 +745,7 @@ export function LaTahriqhaGameplayPanel({
         rayColor={rayColor}
         center={
           <>
-            <DishPicture dish={dish} compact={slots.length > 5} />
+            <DishPicture dishName={dish.dishName} compact={slots.length > 5} />
             <RevealSlots
               slots={slots}
               outside={outside}

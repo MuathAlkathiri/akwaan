@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { LaTahriqhaGameplayPanel } from "@/features/live-game-session/components/la-tahriqha-gameplay-panel";
@@ -273,7 +273,7 @@ describe("cards: the shared screen", () => {
         }),
       }),
     );
-    expect(screen.queryByTestId("la-tahriqha-dish-image")).toBeNull();
+    expect(screen.queryByTestId("la-tahriqha-dish-picture")).toBeNull();
     expect(document.body.innerHTML).not.toContain("leak.webp");
   });
 
@@ -401,7 +401,16 @@ describe("typed: the shared screen", () => {
     expect(screen.getByTestId("la-tahriqha-tv-burn")).toHaveTextContent(
       "«زيتون» مو من الخمسة",
     );
-    expect(screen.getByTestId("la-tahriqha-dish-image")).toBeInTheDocument();
+    // The drawn plate, even when an old server still sends the dish's photo.
+    const picture = screen.getByTestId("la-tahriqha-dish-picture");
+    expect(picture.querySelector("svg")).not.toBeNull();
+    expect(picture.querySelector("img")).toBeNull();
+    expect(document.body.innerHTML).not.toContain("kabsa.webp");
+    // One drawing for every dish, so the name is written in the frame.
+    expect(picture).toHaveAccessibleName("طبق كبسة دجاج");
+    expect(
+      within(picture).getByTestId("la-tahriqha-dish-picture-name"),
+    ).toHaveTextContent("كبسة دجاج");
     expect(screen.getByTestId("la-tahriqha-slot-4")).toHaveAttribute(
       "data-written",
       "false",
@@ -421,6 +430,9 @@ describe("typed: the shared screen", () => {
     );
     expect(screen.getByTestId("la-tahriqha-tv-full")).toHaveTextContent(
       "5 من 5، و7 نقاط",
+    );
+    expect(screen.getByTestId("la-tahriqha-dish-picture")).toHaveTextContent(
+      "كبسة دجاج",
     );
     expect(screen.getByText("كتبوا 2 بس")).toBeInTheDocument();
   });

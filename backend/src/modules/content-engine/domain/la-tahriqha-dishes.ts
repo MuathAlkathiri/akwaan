@@ -59,9 +59,6 @@ export const dishRecordsPath = (scopeKey: string): string =>
 /** The fixed question every dish is asked under (the Admin form's wording). */
 export const LA_TAHRIQHA_PROMPT_AR = 'وش مكوّنات هذا الطبق؟';
 
-/** The optional dish picture, shown at the reveal only (see media-requirements). */
-export const LA_TAHRIQHA_DISH_IMAGE_SLOT = 'dish-image';
-
 /** A reference a dish record was checked against. Optional since 2026-12-10. */
 export interface DishSource {
   /** Short stable id the cards may refer to, e.g. `wiki-en`. */
@@ -118,14 +115,13 @@ export interface DishRecord {
   /** "Sometimes added": never a card, correct or not. */
   neverCard?: string[];
   /**
-   * What to search a picture for when the dish's English name finds the wrong
-   * thing ("Jareesh" finds raw cracked wheat). Optional.
+   * What a picture search for the dish should say ("Jareesh" finds raw cracked
+   * wheat). Data only since 2026-12-19: «لا تحرقها» shows no dish picture.
    */
   imageSubject?: string;
   /**
-   * The picture the owner chose for the dish. When set the engine attaches
-   * this file and searches for nothing (owner, 2026-12-10: the search by name
-   * brought the wrong dish too often).
+   * The picture the owner chose for the dish. Data only since 2026-12-19: the
+   * Bomb's links use it, and a «لا تحرقها» item never carries it.
    */
   image?: PinnedMedia;
   /** The owner's review of the dish list. `pending` is kept and never drawn. */
@@ -628,15 +624,6 @@ export interface ComposedDishItem {
   payload: LaTahriqhaPayload;
   factualClaim: string;
   stamp: LaTahriqhaDishStamp;
-  mediaIntent: {
-    slotKey: string;
-    subject: string;
-    subjectAr: string;
-    kind: 'object';
-    mustNotShow: string[];
-    altText: string;
-    pinned?: PinnedMedia;
-  };
 }
 
 /**
@@ -708,19 +695,6 @@ export function composeDishItem(
       distractors: traps.map((card) => card.ar),
       basis: dishBasis(record),
       sources: Array.isArray(record.sources) ? record.sources : [],
-    },
-    mediaIntent: {
-      slotKey: LA_TAHRIQHA_DISH_IMAGE_SLOT,
-      subject: (record.imageSubject?.trim() || record.dishName.en).trim(),
-      subjectAr: record.dishName.ar.trim(),
-      kind: 'object',
-      // Shown at the reveal, after every card is out: the name written on
-      // the picture gives nothing away there.
-      mustNotShow: [],
-      altText: `صورة ${record.dishName.ar.trim()}`,
-      ...(pinnedMediaOf(record.image)
-        ? { pinned: pinnedMediaOf(record.image) }
-        : {}),
     },
   };
 }
@@ -929,17 +903,6 @@ export function composeTypedDishItem(
       basis: dishBasis(record),
       sources: Array.isArray(record.sources) ? record.sources : [],
       inputMode: 'typed',
-    },
-    mediaIntent: {
-      slotKey: LA_TAHRIQHA_DISH_IMAGE_SLOT,
-      subject: (record.imageSubject?.trim() || record.dishName.en).trim(),
-      subjectAr: record.dishName.ar.trim(),
-      kind: 'object',
-      mustNotShow: [],
-      altText: `صورة ${record.dishName.ar.trim()}`,
-      ...(pinnedMediaOf(record.image)
-        ? { pinned: pinnedMediaOf(record.image) }
-        : {}),
     },
   };
 }
