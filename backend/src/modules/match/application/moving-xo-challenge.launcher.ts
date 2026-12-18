@@ -23,6 +23,7 @@ import {
   isMovingXoPlayableItem,
   movingXoMinimumUsableItems,
 } from './moving-xo-content.policy';
+import { tallyPlayerStats } from '../domain/challenge-player-stats';
 
 /**
  * "Moving XO" on a Match board.
@@ -167,6 +168,12 @@ export class MovingXoChallengeLauncher
         decisivePhase: result?.decisivePhase ?? false,
         ...(result?.board ? { board: result.board } : {}),
         correctByTeam: result?.correctByTeam ?? {},
+        decidingParticipantId: result?.decidingParticipantId ?? null,
+        playerStats: tallyPlayerStats(result?.answerLog ?? []),
+        // The mark that won it, and only on a win: «مخ ومخيخ».
+        titleStat: result?.decidingParticipantId
+          ? { [result.decidingParticipantId]: 1 }
+          : {},
       },
     };
   }

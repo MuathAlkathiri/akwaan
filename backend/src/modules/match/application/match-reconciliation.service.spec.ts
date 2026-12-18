@@ -117,7 +117,7 @@ describe('MatchReconciliationService', () => {
    */
   const setup = (
     initial: Match | null,
-    options: { conflicts?: number } = {},
+    options: { conflicts?: number; session?: unknown } = {},
   ) => {
     let stored: MatchState | null = initial ? initial.serialize() : null;
     let remainingConflicts = options.conflicts ?? 0;
@@ -176,7 +176,7 @@ describe('MatchReconciliationService', () => {
       } as unknown as ContentExposureService,
       // No session lookup needed: the launcher used here reports no presentation,
       // so recording returns before it would be consulted.
-      { findById: () => Promise.resolve(null) } as never,
+      { findById: () => Promise.resolve(options.session ?? null) } as never,
     );
     return { service, saves, published, current: load };
   };
@@ -262,6 +262,38 @@ describe('MatchReconciliationService', () => {
     // Nothing about the content or the scoring travels on the notification.
     expect(JSON.stringify(published)).not.toContain('TRUST_CORRECT');
     expect(JSON.stringify(published)).not.toContain('itemsPlayed');
+  });
+
+  it('copies each team captain onto the result as the challenge ends (batch 7)', async () => {
+    const captains: Record<string, string> = { 'team-beta': 'p3' };
+    const { service, current } = setup(inChallenge(), {
+      session: {
+        captainOf: (teamId: string) => captains[teamId],
+        releaseChallengeTurn: () => false,
+      },
+    });
+
+    await notify(service, runtimeState('completed', [scoreEvent('e1', 3)]));
+
+    expect(current()!.pendingResult!.details).toMatchObject({
+      itemsPlayed: 3,
+      teamCaptains: { 'team-beta': 'p3' },
+    });
+  });
+
+  it('records no captains when no team has one', async () => {
+    const { service, current } = setup(inChallenge(), {
+      session: {
+        captainOf: () => undefined,
+        releaseChallengeTurn: () => false,
+      },
+    });
+
+    await notify(service, runtimeState('completed', [scoreEvent('e1', 3)]));
+
+    expect(current()!.pendingResult!.details).not.toHaveProperty(
+      'teamCaptains',
+    );
   });
 
   it('releases a cancelled runtime to the board without score or result', async () => {

@@ -166,6 +166,13 @@ export interface BombItemOutcome {
   submittedAnswer: string | null;
   correctAnswer: string;
   outcome: 'correct' | 'skipped' | 'timeout';
+  /**
+   * Who answered it: the player holding the bomb. Set on a correct answer
+   * only, and absent on a record from before batch 7.
+   */
+  participantId?: string;
+  /** When it was answered. Same rule as `participantId`. */
+  answeredAt?: string;
 }
 
 /** Private outcome log; no wrong attempts or future pool entries are recorded. */
@@ -175,6 +182,7 @@ function recordOutcome(
   teamId: string | undefined,
   outcome: BombItemOutcome['outcome'],
   submittedAnswer: string | null = null,
+  answeredBy?: { participantId?: string; now?: Date },
 ): GameplayModeState {
   const question = questions(runtime).find(
     (entry) => entry.id === round.questionId,
@@ -198,6 +206,14 @@ function recordOutcome(
         // Canonical Bomb authoring stores its display spelling first; aliases stay private.
         correctAnswer: item.acceptedAnswers[0],
         outcome,
+        ...(answeredBy?.participantId
+          ? {
+              participantId: answeredBy.participantId,
+              ...(answeredBy.now
+                ? { answeredAt: answeredBy.now.toISOString() }
+                : {}),
+            }
+          : {}),
       },
     ]),
   };
@@ -984,6 +1000,10 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               _context.activeTeamId,
               'correct',
               matched ?? String(command.payload.answer),
+              {
+                participantId: _context.submitterParticipantId,
+                now: _context.now,
+              },
             ).outcomeHistoryJson,
             lastOutcomeJson: lastOutcomeJson(
               round,

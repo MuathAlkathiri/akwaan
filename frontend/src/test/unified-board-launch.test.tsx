@@ -679,9 +679,8 @@ describe("unified board", () => {
 
     expect(screen.queryByTestId("unified-board")).toBeNull();
     const complete = screen.getByTestId("unified-match-complete");
-    expect(complete.textContent).toContain("انتهت المباراة");
-    expect(complete.textContent).toContain("12/12 تحديًا مكتمل");
-    expect(complete.textContent).toContain("الفائز: أسود الشمال");
+    expect(complete.textContent).toContain("المباراة لأسود الشمال!");
+    expect(complete.textContent).not.toContain("أبطال الأكوان");
     // All twelve are still listed, grouped by occurrence.
     expect(screen.getAllByTestId(/^complete-occurrence-/)).toHaveLength(3);
     expect(screen.getAllByTestId(/^complete-position-/)).toHaveLength(12);

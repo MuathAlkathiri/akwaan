@@ -7,6 +7,7 @@ import {
   QASSA_ATHAR_TURN_SECONDS,
   qassaAtharNavigator,
   QASSA_ATHAR_GAMEPLAY_PLUGIN,
+  QassaAtharRoundResult,
   QassaAtharRow,
   createQassaAtharPlugin,
   qassaAtharPresentedContentItemIds,
@@ -592,6 +593,23 @@ describe('خمّن المخفي — the captain rule', () => {
       asPlayer(field<string>(view(state), 'assignedParticipantId')),
     );
     expect(field(view(state), 'assignedParticipantId')).toBe('a2');
+  });
+
+  it('records the player whose guess found it (batch 7)', () => {
+    const state = guess(
+      start({ assigned: { [A]: 'a2' } }),
+      'camel',
+      asPlayer('a2'),
+    );
+    expect(json<QassaAtharRoundResult[]>(state, 'roundResultsJson')).toEqual([
+      expect.objectContaining({
+        outcome: 'won',
+        winnerTeamId: A,
+        winnerParticipantId: 'a2',
+        wonAt: NOW.toISOString(),
+        guessesUsed: 1,
+      }),
+    ]);
   });
 
   it('rotates the turn through the roster when there is no captain', () => {

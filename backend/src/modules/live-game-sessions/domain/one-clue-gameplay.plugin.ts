@@ -63,6 +63,11 @@ export interface OneClueItemResult {
   points: Record<string, number>;
   winnerTeamIds: string[];
   resolvedAt: string;
+  /**
+   * The player who locked each team's answer (batch 7). Absent on a result
+   * from before it, and for a team that never answered.
+   */
+  answeredBy?: Record<string, string>;
 }
 
 function fail(message: string): never {
@@ -298,6 +303,14 @@ function resolveStage(
     ),
     winnerTeamIds: correctTeams,
     resolvedAt: now.toISOString(),
+    answeredBy: Object.fromEntries(
+      teams.flatMap((teamId) => {
+        const participantId = lockedAnswers[teamId]?.participantId;
+        return typeof participantId === 'string' && participantId
+          ? [[teamId, participantId]]
+          : [];
+      }),
+    ),
   };
   return {
     runtimeState: validateRuntime({

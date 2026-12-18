@@ -307,7 +307,14 @@ describe('Odd Piece V2 hotspot gameplay', () => {
     expect(resolved.deadlineAt).toBe('2026-01-01T00:00:20.000Z');
     // Where they tapped is kept for the reveal's pins.
     expect(JSON.parse(String(resolved.attemptsJson))).toEqual([
-      { teamId: 't1', correct: true, outcome: 'correct', x: 0.5, y: 0.5 },
+      {
+        teamId: 't1',
+        correct: true,
+        outcome: 'correct',
+        participantId: 'pa',
+        x: 0.5,
+        y: 0.5,
+      },
     ]);
   });
 
@@ -340,8 +347,22 @@ describe('Odd Piece V2 hotspot gameplay', () => {
       '2026-01-01T00:00:00.000Z',
     );
     expect(JSON.parse(String(resolved.attemptsJson))).toEqual([
-      { teamId: 't1', correct: false, outcome: 'wrong', x: 0.1, y: 0.1 },
-      { teamId: 't2', correct: false, outcome: 'wrong', x: 0.1, y: 0.1 },
+      {
+        teamId: 't1',
+        correct: false,
+        outcome: 'wrong',
+        participantId: 'pa',
+        x: 0.1,
+        y: 0.1,
+      },
+      {
+        teamId: 't2',
+        correct: false,
+        outcome: 'wrong',
+        participantId: 'pb',
+        x: 0.1,
+        y: 0.1,
+      },
     ]);
   });
 
@@ -446,7 +467,14 @@ describe('Odd Piece V2 hotspot gameplay', () => {
       { ...wrong, phase: 'revealed' },
     );
     expect(JSON.parse(String(revealedState.attemptsJson))).toEqual([
-      { teamId: 't1', correct: false, outcome: 'wrong', x: 0.1, y: 0.1 },
+      {
+        teamId: 't1',
+        correct: false,
+        outcome: 'wrong',
+        participantId: 'pa',
+        x: 0.1,
+        y: 0.1,
+      },
     ]);
     const reveal = JSON.parse(
       String(

@@ -19,6 +19,10 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import {
+  sumByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 /**
  * Read Your Opponent, as a Match board slot.
@@ -215,6 +219,11 @@ export class RyoChallengeLauncher
         ? ranked[0][0]
         : null;
     const mechanicTotals = Object.fromEntries(totals);
+    const resolvedAt = results.map(
+      (result) =>
+        (this.parseEvent(result.scoreEventJson)?.createdAt as
+          string | undefined) ?? null,
+    );
     return {
       challengeKey: this.key,
       winnerTeamId,
@@ -229,6 +238,28 @@ export class RyoChallengeLauncher
          */
         mechanicTotals,
         tie: winnerTeamId === null,
+        // The answerer's right answers count for the MVP; a read made in time
+        // that matched the outcome is «كاميرا مراقبة».
+        playerStats: tallyPlayerStats(
+          items.map((item, index) => ({
+            participantId: item.answerSubmitted
+              ? (item.answererParticipantId as string | null)
+              : null,
+            correct: item.correct === true,
+            at: resolvedAt[index],
+          })),
+        ),
+        titleStat: sumByParticipant(
+          results.map((result) => ({
+            participantId:
+              result.decisionSubmitted === true &&
+              result.readMatchedOutcome === true &&
+              typeof result.deciderParticipantId === 'string'
+                ? result.deciderParticipantId
+                : null,
+            value: 1,
+          })),
+        ),
       },
     };
   }

@@ -84,6 +84,11 @@ export interface LaqathaQuestionResult {
   winnerTeamId: string | null;
   /** The clue number (1..5) the winning team claimed on, or null when no winner. */
   solvedAtClue: number | null;
+  /**
+   * The player who grabbed it and answered right. Absent when nobody won and
+   * on a result from before batch 7.
+   */
+  winnerParticipantId?: string;
   points: Record<string, number>;
   failedTeamIds: string[];
   resolvedAt: string;
@@ -288,6 +293,9 @@ function resolveQuestion(
     title: question.title,
     winnerTeamId,
     solvedAtClue,
+    ...(winnerTeamId && typeof state.claimOwnerParticipantId === 'string'
+      ? { winnerParticipantId: state.claimOwnerParticipantId }
+      : {}),
     points,
     failedTeamIds: failed,
     resolvedAt: now.toISOString(),

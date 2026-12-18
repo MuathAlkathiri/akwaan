@@ -101,6 +101,11 @@ export interface OddPieceHotspotAttempt {
   correct: boolean;
   outcome: 'correct' | 'wrong' | 'timeout';
   /**
+   * The player who tapped. Absent on a lapsed window and on an attempt from
+   * before batch 7.
+   */
+  participantId?: string;
+  /**
    * Where the team tapped, 0..1 across and down the picture. Absent on a
    * lapsed window and on attempts from runtimes older than the reveal pins.
    * Projected only once the picture is revealed — never before, to anyone.
@@ -760,6 +765,9 @@ function reduceOddPieceHotspot(
           teamId,
           correct,
           outcome: correct ? 'correct' : 'wrong',
+          ...(context.submitterParticipantId
+            ? { participantId: context.submitterParticipantId }
+            : {}),
           x: point.x,
           y: point.y,
         } as OddPieceHotspotAttempt,

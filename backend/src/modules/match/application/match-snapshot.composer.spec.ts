@@ -12,6 +12,7 @@ import {
   MatchSlotLaunchability,
   MatchSlotStatus,
   MatchStage,
+  MatchStatus,
 } from '../domain/match.constants';
 import { MatchBoardPositionConfiguration } from '../domain/unified-match-board.policy';
 import { LiveGameSessionRepository } from '../../live-game-sessions/domain/live-game-session.repository';
@@ -642,6 +643,162 @@ describe('MatchSnapshotComposer', () => {
       expect(serialized).not.toContain('contentItemIds');
     });
   });
+  /** Batch 7: the end-of-Match titles ride on the Match projection. */
+  describe('titles', () => {
+    /** A Match restored as finished, holding the results given. */
+    const finished = (
+      details: Array<Record<string, unknown>>,
+      stage: MatchStage = MatchStage.MATCH_COMPLETE,
+    ): Match => {
+      const state = unifiedMatch().serialize();
+      return Match.restore(
+        {
+          ...state,
+          stage,
+          status:
+            stage === MatchStage.MATCH_COMPLETE
+              ? MatchStatus.COMPLETED
+              : state.status,
+          challengeResults: details.map((entry, index) => ({
+            id: `result-${index}`,
+            positionKey: `0#slot_${index + 1}`,
+            occurrenceIndex: 0,
+            slotKey: WorldChallengeSlotKey.SLOT_2,
+            worldId: 'world-1',
+            selectedScopeIds: [],
+            challengeTypeId: 'type',
+            challengeTypeSlug: String(entry.challengeKey),
+            challengeKey: String(entry.challengeKey),
+            runtimeId: `runtime-${index}`,
+            contentItemIds: [],
+            winnerTeamId: 'team-alpha',
+            tie: false,
+            double: { consumedTeamIds: [], appliedTeamId: null },
+            matchPoints: [],
+            matchPointEventId: null,
+            mechanicScoreEvents: [],
+            scoreEventIds: [],
+            details: (entry.details ?? {}) as Record<string, unknown>,
+            startedAt: now,
+            completedAt: now,
+          })),
+        },
+        [],
+      );
+    };
+
+    const withRoster = (): LiveGameSessionSnapshot =>
+      ({
+        sessionId: 'live-session-1',
+        teams: [
+          { id: 'team-alpha', name: 'ألفا' },
+          { id: 'team-beta', name: 'بيتا', captainParticipantId: 'p3' },
+        ],
+        participants: [
+          {
+            id: 'p1',
+            displayName: 'سارة',
+            avatarKey: 'cat',
+            teamId: 'team-alpha',
+          },
+          { id: 'p2', displayName: 'فهد', teamId: 'team-alpha' },
+          { id: 'p3', displayName: 'خالد', teamId: 'team-beta' },
+        ],
+      }) as unknown as LiveGameSessionSnapshot;
+
+    it('are computed once the Match is complete', async () => {
+      const value = withRoster();
+      await composerFor(
+        finished([
+          {
+            challengeKey: 'bomb',
+            details: {
+              playerStats: { p1: { correct: 6 }, p2: { correct: 2 } },
+              titleStat: { p1: 6, p2: 2 },
+            },
+          },
+          {
+            challengeKey: 'closest',
+            details: {
+              playerStats: { p3: { correct: 3 } },
+              teamCaptains: { 'team-beta': 'p3' },
+              titleStat: { p3: 3 },
+            },
+          },
+        ]),
+      ).enrich(value, player);
+
+      expect(value.match!.titles).toEqual({
+        awarded: [
+          {
+            key: 'bomb-fridge',
+            modeKey: 'bomb',
+            titleAr: 'الثلاجة',
+            holder: {
+              kind: 'player',
+              participantId: 'p2',
+              name: 'فهد',
+              avatarKey: null,
+              teamId: 'team-alpha',
+            },
+            statAr: 'جوابين والقنبلة عنده',
+            value: 2,
+          },
+          {
+            key: 'closest-mm',
+            modeKey: 'closest',
+            titleAr: 'بالمليمتر',
+            holder: { kind: 'team', teamId: 'team-beta', name: 'بيتا' },
+            statAr: 'كانوا الأقرب 3 مرات',
+            value: 3,
+          },
+        ],
+        mvp: {
+          holder: {
+            kind: 'player',
+            participantId: 'p1',
+            name: 'سارة',
+            avatarKey: 'cat',
+            teamId: 'team-alpha',
+          },
+          correct: 6,
+          statAr: '6 أجوبة صح في المباراة',
+        },
+      });
+    });
+
+    it('are null while the Match is still being played', async () => {
+      const value = withRoster();
+      await composerFor(
+        finished(
+          [
+            {
+              challengeKey: 'bomb',
+              details: { playerStats: { p1: { correct: 1 } } },
+            },
+          ],
+          MatchStage.CHALLENGE_RESULT,
+        ),
+      ).enrich(value, controller);
+      expect(value.match!.titles).toBeNull();
+    });
+
+    it('are null for an old finished Match without player data, which still composes', async () => {
+      const value = withRoster();
+      await composerFor(
+        finished([
+          {
+            challengeKey: 'bomb',
+            details: { endedBy: 'clock-expired', items: [] },
+          },
+          { challengeKey: RYO, details: {} },
+        ]),
+      ).enrich(value, controller);
+      expect(value.match!.result).toBeDefined();
+      expect(value.match!.titles).toBeNull();
+    });
+  });
+
   /**
    * Batch C: what a snapshot spends on reconciliation.
    *

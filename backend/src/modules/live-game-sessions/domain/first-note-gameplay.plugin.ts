@@ -84,6 +84,13 @@ export interface FirstNoteSongResult {
   stolen: boolean;
   points: Record<string, number>;
   resolvedAt: string;
+  /**
+   * Who gave the right answer, and on how many seconds of the song (the
+   * team's own last bid on a steal). Absent with no winner and on a result
+   * from before batch 7.
+   */
+  winnerParticipantId?: string;
+  winnerSeconds?: number;
 }
 
 const fail = (code: string, message: string): never => {
@@ -365,6 +372,7 @@ function resolve(
   winnerTeamId: string | null,
   stolen: boolean,
   reward: number,
+  winner?: { participantId?: string; seconds: number },
 ) {
   const teams = teamsOf(state);
   const song = songOf(state);
@@ -390,6 +398,12 @@ function resolve(
     stolen,
     points,
     resolvedAt: now.toISOString(),
+    ...(winnerTeamId && winner?.participantId
+      ? {
+          winnerParticipantId: winner.participantId,
+          winnerSeconds: winner.seconds,
+        }
+      : {}),
   };
   return commandResult(
     {
@@ -664,16 +678,23 @@ function reduceFirstNote(
       ),
       [team]: String(command.payload.answer),
     });
-    if (correct)
+    if (correct) {
+      const seconds =
+        phase === 'steal'
+          ? firstNoteStealSeconds(state, team)
+          : Number(state.finalBidSeconds);
       return resolve(
         state,
         now,
         team,
         phase === 'steal',
-        phase === 'steal'
-          ? firstNoteReward(firstNoteStealSeconds(state, team))
-          : firstNoteReward(Number(state.finalBidSeconds)),
+        firstNoteReward(seconds),
+        {
+          participantId: context.submitterParticipantId,
+          seconds,
+        },
       );
+    }
     if (phase === 'answering') {
       const opponent = teams.find((t) => t !== team)!;
       return commandResult(

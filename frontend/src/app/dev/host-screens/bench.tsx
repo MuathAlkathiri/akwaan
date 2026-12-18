@@ -28,6 +28,8 @@ import { ScopeOrbit } from "@/features/worlds/components/scope-orbit";
 import { playerCatalogKeys } from "@/features/worlds/hooks/use-player-catalog";
 import type { PlayableScope, PlayableWorld } from "@/features/worlds/types";
 import { BENCH_MECHANICS } from "./fixtures";
+import { finishedBoard, matchEndBench } from "./fixtures/match-end";
+import { MatchTitlesCatalogue } from "@/features/live-game-session/match/components/match-titles-catalogue";
 import type { MechanicBenchFixture } from "./fixtures/types";
 
 /**
@@ -275,9 +277,11 @@ function buildSnapshot(
   const short = (teamId: string) =>
     (options.lobby === "wait" && teamId === "team-b") ||
     options.lobby === "wait-both";
+  // The end of the Match (batch 7): its own board, totals and titles.
+  const end = screen === "complete" ? matchEndBench(variant, teamBName) : undefined;
   const totals = [
-    { teamId: "team-a", signedTotal: 4, displayTotal: 4 },
-    { teamId: "team-b", signedTotal: 3, displayTotal: 3 },
+    { teamId: "team-a", signedTotal: end?.totals.a ?? 4, displayTotal: end?.totals.a ?? 4 },
+    { teamId: "team-b", signedTotal: end?.totals.b ?? 3, displayTotal: end?.totals.b ?? 3 },
   ];
   const stageKey =
     screen === "challenge"
@@ -295,7 +299,9 @@ function buildSnapshot(
     screen === "challenge" || screen === "result" || screen === "preflight"
       ? mechanic
       : undefined;
-  const board = boardVariant(positions(active), active ? null : variant);
+  const board = end
+    ? finishedBoard(positions(), end.winners, NOW)
+    : boardVariant(positions(active), active ? null : variant);
   const longScopes = screen === "board" && variant === "played";
   const first = board[0]!;
   const scopes = SCOPES[0]!.map((name, index) => ({
@@ -309,7 +315,9 @@ function buildSnapshot(
     status: screen === "complete" ? "completed" : "active",
     stage: {
       key: stageKey,
-      enteredAt: NOW,
+      enteredAt: end
+        ? new Date(Date.parse(NOW) - end.endedAgoMs).toISOString()
+        : NOW,
       minimumDisplayDurationMs: 0,
       audioCue: null,
       animationCue: null,
@@ -469,10 +477,16 @@ function buildSnapshot(
       : {}),
     ...(screen === "complete"
       ? {
+          titles: end?.titles ?? null,
           result: {
             teams: totals,
-            winnerTeamId: "team-a",
-            tie: false,
+            winnerTeamId:
+              totals[0]!.displayTotal === totals[1]!.displayTotal
+                ? null
+                : totals[0]!.displayTotal > totals[1]!.displayTotal
+                  ? "team-a"
+                  : "team-b",
+            tie: totals[0]!.displayTotal === totals[1]!.displayTotal,
             worlds: WORLDS.map((world, occurrenceIndex) => ({
               occurrenceIndex,
               worldId: world.id,
@@ -603,6 +617,9 @@ export function HostScreensBench() {
   const screen = params.get("screen") ?? "board";
   if (screen === "orbit") return <OrbitBench />;
   if (screen === "join") return <JoinBench step={params.get("step")} />;
+  if (screen === "complete" && params.get("variant") === "titles-all") {
+    return <MatchTitlesCatalogue />;
+  }
   return <MatchBench screen={screen} />;
 }
 

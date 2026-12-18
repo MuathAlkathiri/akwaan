@@ -203,7 +203,16 @@ export class MatchReconciliationService
       runtimeId: input.runtimeId,
       events: matchPointEvents,
       mechanicEvents: mechanicEvents.map((event) => ({ ...event })),
-      summary: summary.details,
+      summary: {
+        ...summary.details,
+        // Who captained each team as this challenge ended, copied now: a
+        // captain named later must not turn this challenge's titles into
+        // team titles (batch 7). Absent when no team had one.
+        ...(await this.teamCaptains(
+          input.sessionId,
+          match.teams.map((team) => team.id),
+        )),
+      },
       winnerTeamId: summary.winnerTeamId ?? null,
       challengeKey: summary.challengeKey,
     });
@@ -340,6 +349,29 @@ export class MatchReconciliationService
    * Logged rather than raised, because a Match that is durably completed must
    * never be reported as unreconciled over bookkeeping.
    */
+  /**
+   * `{ teamCaptains: { [teamId]: participantId } }` for the teams that have a
+   * captain right now, or nothing. Never fails a reconciliation: titles are a
+   * nicety, the result is not.
+   */
+  private async teamCaptains(
+    sessionId: string,
+    teamIds: readonly string[],
+  ): Promise<{ teamCaptains?: Record<string, string> }> {
+    try {
+      const session = await this.sessions.findById(sessionId);
+      if (!session || typeof session.captainOf !== 'function') return {};
+      const captains: Record<string, string> = {};
+      for (const teamId of teamIds) {
+        const captain = session.captainOf(teamId);
+        if (captain) captains[teamId] = captain;
+      }
+      return Object.keys(captains).length ? { teamCaptains: captains } : {};
+    } catch {
+      return {};
+    }
+  }
+
   private async releaseSessionTurn(
     sessionId: string,
     reason: string,

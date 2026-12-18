@@ -149,6 +149,11 @@ export interface MarhalaTurnResult {
   contentItemId: string;
   correct: boolean;
   resolvedBy: 'answer' | 'timeout';
+  /**
+   * Who answered: the teammate holding the turn. Absent on a timeout and on a
+   * turn recorded before batch 7.
+   */
+  participantId?: string;
   /** What the team sent. `null` when the clock ran out with nothing submitted. */
   submittedAnswer?: string | null;
   /** The canonical answer, written only onto a turn that has already resolved. */
@@ -210,6 +215,15 @@ function turnsOf(state: GameplayModeState): MarhalaTurnResult[] {
   return typeof state.turnsJson === 'string'
     ? parse<MarhalaTurnResult[]>(state.turnsJson, 'Marhala turns')
     : [];
+}
+
+/** Every resolved turn, or none when the record is missing or unreadable. */
+export function marhalaTurns(state: GameplayModeState): MarhalaTurnResult[] {
+  try {
+    return turnsOf(state);
+  } catch {
+    return [];
+  }
 }
 
 function questionOf(
@@ -440,11 +454,13 @@ function awaitRoll(
     now: Date;
     submittedAnswer: string;
     submittedOptionId?: string;
+    participantId?: string;
   },
 ): GameplayModeState {
   const question = questionOf(state);
   if (!question) fail('Marhala has no question to resolve');
   const pending = describeTurn(state, {
+    ...(input.participantId ? { participantId: input.participantId } : {}),
     turnNumber: turnNumberOf(state),
     teamId: marhalaActiveTeamId(state),
     difficulty: question.difficulty,
@@ -616,6 +632,9 @@ function resolveCorrect(
       contentItemId: question.contentItemId,
       correct: true,
       resolvedBy: 'answer',
+      ...(pending.participantId
+        ? { participantId: pending.participantId }
+        : {}),
       submittedAnswer: pending.submittedAnswer ?? null,
       ...(pending.submittedOptionId !== undefined
         ? { submittedOptionId: pending.submittedOptionId }
@@ -648,6 +667,7 @@ function resolveCorrect(
     contentItemId: question.contentItemId,
     correct: true,
     resolvedBy: 'answer',
+    ...(pending.participantId ? { participantId: pending.participantId } : {}),
     submittedAnswer: pending.submittedAnswer ?? null,
     ...(pending.submittedOptionId !== undefined
       ? { submittedOptionId: pending.submittedOptionId }
@@ -679,11 +699,13 @@ function resolveFailure(
     now: Date;
     submittedAnswer?: string | null;
     submittedOptionId?: string;
+    participantId?: string;
   },
 ): GameplayModeState {
   const question = questionOf(state);
   if (!question) fail('Marhala has no question to resolve');
   const recorded = recordTurn(state, {
+    ...(input.participantId ? { participantId: input.participantId } : {}),
     turnNumber: turnNumberOf(state),
     teamId: marhalaActiveTeamId(state),
     difficulty: question.difficulty,
@@ -964,12 +986,14 @@ function handle(
             now,
             submittedAnswer: label,
             submittedOptionId: optionId,
+            participantId: context.submitterParticipantId,
           })
         : resolveFailure(state, {
             resolvedBy: 'answer',
             now,
             submittedAnswer: label,
             submittedOptionId: optionId,
+            participantId: context.submitterParticipantId,
           });
       return settle(
         next,
@@ -997,11 +1021,13 @@ function handle(
       ? awaitRoll(state, {
           now,
           submittedAnswer: answer,
+          participantId: context.submitterParticipantId,
         })
       : resolveFailure(state, {
           resolvedBy: 'answer',
           now,
           submittedAnswer: answer,
+          participantId: context.submitterParticipantId,
         });
     return settle(
       next,

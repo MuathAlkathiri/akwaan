@@ -32,6 +32,10 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import {
+  sumByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 /**
  * Typed play switch. Off (absent or anything but a true-ish value): only cards
@@ -298,6 +302,25 @@ export class LaTahriqhaChallengeLauncher
           0,
         ),
         tie: outcome?.tie ?? false,
+        // The dish captain committed the cards: a dish that scored is their
+        // right answer, and its points are «شيف العزايم».
+        playerStats: tallyPlayerStats(
+          dishes.flatMap((dish) =>
+            dish.teams.map((team) => ({
+              participantId: team.captainParticipantId,
+              correct: !team.burned && team.points > 0,
+              at: dish.resolvedAt,
+            })),
+          ),
+        ),
+        titleStat: sumByParticipant(
+          dishes.flatMap((dish) =>
+            dish.teams.map((team) => ({
+              participantId: team.captainParticipantId,
+              value: team.points,
+            })),
+          ),
+        ),
       },
     };
   }

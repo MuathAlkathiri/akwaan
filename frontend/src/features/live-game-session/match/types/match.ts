@@ -304,7 +304,48 @@ export interface LiveSessionMatchSnapshot {
       completedAt?: string;
     }>;
   };
+  /**
+   * The Match's titles, computed by the server once the Match is complete.
+   * `null` (or absent) before then, and for an old Match whose results carry
+   * no player data: the end screens simply skip the titles.
+   */
+  titles?: MatchTitles | null;
   availableActions: string[];
+}
+
+/** Who holds a title: a player, or a whole team that played under a captain. */
+export type MatchTitleHolder =
+  | {
+      kind: "player";
+      participantId: string;
+      name: string;
+      avatarKey: string | null;
+      teamId: string;
+    }
+  | { kind: "team"; teamId: string; name: string };
+
+/** One challenge's title («كاميرا مراقبة»), as the server awarded it. */
+export interface MatchTitle {
+  /** Stable id: "ryo-camera", "bomb-fridge", … (see `match-end-titles.ts`). */
+  key: string;
+  /** The challenge mode it came from ("read-your-opponent", "bomb", …). */
+  modeKey: string;
+  titleAr: string;
+  holder: MatchTitleHolder;
+  /** The line under the name: «قرأ خصمه صح 5 مرات». */
+  statAr: string;
+  value: number;
+}
+
+export interface MatchTitles {
+  /** Shown one by one, in this order; the MVP is not in it. */
+  awarded: MatchTitle[];
+  mvp: {
+    holder: MatchTitleHolder;
+    correct: number;
+    /** «14 جواب صح في المباراة». */
+    statAr: string;
+  } | null;
 }
 
 export interface MatchChangedEvent {

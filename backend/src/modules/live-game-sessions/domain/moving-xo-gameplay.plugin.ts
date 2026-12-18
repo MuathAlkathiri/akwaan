@@ -138,6 +138,17 @@ export interface MovingXoResult {
   board: MovingXoBoard;
   /** Right answers per team, for «جاوبوا 5 صح». */
   correctByTeam: Record<string, number>;
+  /** Every answer a player gave; empty on a challenge from before batch 7. */
+  answerLog: MovingXoAnswerLogEntry[];
+  /** Who placed the winning mark; null on a draw or an older challenge. */
+  decidingParticipantId: string | null;
+}
+
+export interface MovingXoAnswerLogEntry {
+  participantId: string;
+  teamId: string;
+  correct: boolean;
+  at: string;
 }
 
 interface MovingXoRuntime {
@@ -174,6 +185,13 @@ interface MovingXoRuntime {
   visibleFrom?: string | null;
   /** Right answers per team over the whole challenge, for the result. */
   correctByTeam?: Record<string, number>;
+  /**
+   * Every answer a player gave, oldest first, for the end-of-Match titles
+   * (batch 7). Absent on a challenge started before it existed.
+   */
+  answerLog?: MovingXoAnswerLogEntry[];
+  /** Who placed the mark that won it: «مخ ومخيخ». Set only on a win. */
+  decidingParticipantId?: string | null;
   /**
    * The placement that last committed, JSON, public: who placed where, the
    * cell its oldest mark left (null for a fresh mark), whether it opened
@@ -654,6 +672,17 @@ function handle(
       return fail('MOVING_XO_NO_QUESTION', 'No puzzle is currently presented');
     }
     const correct = isCorrect(question, command.payload);
+    const answerLog = context.submitterParticipantId
+      ? [
+          ...(runtime.answerLog ?? []),
+          {
+            participantId: context.submitterParticipantId,
+            teamId: runtime.activeTeamId,
+            correct,
+            at: now.toISOString(),
+          },
+        ]
+      : runtime.answerLog;
     const lastAnswerRevealJson = revealOf(
       question,
       command.payload,
@@ -673,6 +702,7 @@ function handle(
             phase: 'placement',
             pendingMove: true,
             question: null,
+            ...(answerLog ? { answerLog } : {}),
             correctByTeam: {
               ...(runtime.correctByTeam ?? {}),
               [runtime.activeTeamId]:
@@ -697,7 +727,11 @@ function handle(
     return {
       ...base,
       runtimeState: validateRuntime(
-        asState({ ...passed.runtime, lastAnswerRevealJson }),
+        asState({
+          ...passed.runtime,
+          ...(answerLog ? { answerLog } : {}),
+          lastAnswerRevealJson,
+        }),
       ),
       effects: passed.effects,
       eventType: 'moving_xo_answer_wrong',
@@ -818,6 +852,10 @@ function handle(
             outcome: resolution.kind,
             winningTeamId:
               resolution.kind === 'win' ? resolution.winningTeamId : null,
+            decidingParticipantId:
+              resolution.kind === 'win'
+                ? (context.submitterParticipantId ?? null)
+                : null,
           }),
         ),
         eventType:
@@ -929,6 +967,8 @@ export function movingXoResult(
     decisivePhase: Boolean(runtime.decisivePhase),
     board: runtime.board,
     correctByTeam: { ...(runtime.correctByTeam ?? {}) },
+    answerLog: [...(runtime.answerLog ?? [])],
+    decidingParticipantId: runtime.decidingParticipantId ?? null,
   };
 }
 

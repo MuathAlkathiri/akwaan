@@ -42,6 +42,11 @@ import {
 } from '../domain/match.constants';
 import { unifiedMatchBoardPolicy } from '../domain/unified-match-board.policy';
 import {
+  computeMatchTitles,
+  MatchTitles,
+  MatchTitlesRoster,
+} from '../domain/match-titles';
+import {
   MATCH_REPOSITORY,
   MatchRepository,
 } from '../persistence/match.repository';
@@ -111,6 +116,10 @@ export class MatchSnapshotComposer
       // the live name every screen should show.
       new Map((snapshot.teams ?? []).map((team) => [team.id, team.name])),
       snapshot.sessionId,
+      {
+        participants: snapshot.participants ?? [],
+        teams: snapshot.teams ?? [],
+      },
     );
   }
 
@@ -177,6 +186,7 @@ export class MatchSnapshotComposer
     actor: LiveSessionActor,
     liveTeamNames: ReadonlyMap<string, string> = new Map(),
     sessionId?: string,
+    roster?: MatchTitlesRoster,
   ): Promise<LiveSessionMatchProjection> {
     const presentation = MATCH_STAGE_PRESENTATION[match.stage];
     const isController = actor.kind === 'user';
@@ -247,6 +257,7 @@ export class MatchSnapshotComposer
       match.status === MatchStatus.COMPLETED
         ? { result: this.result(match) }
         : {}),
+      titles: this.titles(match, roster),
       availableActions: isController
         ? this.controllerActions(match)
         : this.pickerActions(match, actor, unified),
@@ -645,6 +656,30 @@ export class MatchSnapshotComposer
       signedTotal: score.signedTotal,
       displayTotal: score.displayTotal,
     };
+  }
+
+  /**
+   * The end-of-Match titles, computed from the stored results on every read.
+   * Only once the Match is complete; an old Match without player data, or a
+   * roster that cannot be read, has none — never an error.
+   */
+  private titles(match: Match, roster?: MatchTitlesRoster): MatchTitles | null {
+    if (
+      !roster ||
+      (match.stage !== MatchStage.MATCH_COMPLETE &&
+        match.status !== MatchStatus.COMPLETED)
+    ) {
+      return null;
+    }
+    try {
+      return computeMatchTitles({
+        results: match.challengeResults,
+        roster,
+        matchWinnerTeamId: match.result().winnerTeamId,
+      });
+    } catch {
+      return null;
+    }
   }
 
   private result(match: Match): LiveSessionMatchProjection['result'] {

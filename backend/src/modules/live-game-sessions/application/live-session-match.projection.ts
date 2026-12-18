@@ -228,6 +228,37 @@ export interface LiveSessionMatchTeamStanding {
   displayTotal: number;
 }
 
+/** Who holds an end-of-Match title: one player, or a team that had a captain. */
+export type LiveSessionMatchTitleHolder =
+  | {
+      kind: 'player';
+      participantId: string;
+      name: string;
+      avatarKey: string | null;
+      teamId: string;
+    }
+  | { kind: 'team'; teamId: string; name: string };
+
+/** One end-of-Match title (batch 7). Computed server side, display only. */
+export interface LiveSessionMatchTitle {
+  key: string;
+  modeKey: string;
+  titleAr: string;
+  holder: LiveSessionMatchTitleHolder;
+  statAr: string;
+  value: number;
+}
+
+export interface LiveSessionMatchTitles {
+  /** Shown one by one in this order; the MVP is not in this list. */
+  awarded: LiveSessionMatchTitle[];
+  mvp: {
+    holder: LiveSessionMatchTitleHolder;
+    correct: number;
+    statAr: string;
+  } | null;
+}
+
 export interface LiveSessionMatchProjection {
   id: string;
   revision: number;
@@ -293,5 +324,10 @@ export interface LiveSessionMatchProjection {
       completedAt?: string;
     }>;
   };
+  /**
+   * The end-of-Match titles. `null` until the Match is complete, and for an
+   * old Match whose results carry no player data.
+   */
+  titles: LiveSessionMatchTitles | null;
   availableActions: string[];
 }

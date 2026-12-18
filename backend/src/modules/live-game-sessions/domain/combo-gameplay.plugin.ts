@@ -647,6 +647,49 @@ function recordQuestionReveal(
 }
 
 /**
+ * One answer a player gave, kept for the end-of-Match titles (batch 7): who
+ * answered which question of which Run, and whether it was right. A Run
+ * started before this existed simply has no entries.
+ */
+export interface ComboAnswerLogEntry {
+  runIndex: number;
+  teamId: string;
+  participantId: string;
+  correct: boolean;
+  at: string;
+}
+
+export function comboAnswerLog(
+  state: GameplayModeState,
+): ComboAnswerLogEntry[] {
+  if (typeof state.answerLogJson !== 'string' || !state.answerLogJson) {
+    return [];
+  }
+  try {
+    const parsed: unknown = JSON.parse(state.answerLogJson);
+    return Array.isArray(parsed) ? (parsed as ComboAnswerLogEntry[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function logComboAnswer(
+  state: GameplayModeState,
+  entry: Omit<ComboAnswerLogEntry, 'participantId'> & {
+    participantId?: string;
+  },
+): GameplayModeState {
+  if (!entry.participantId) return state;
+  return {
+    ...state,
+    answerLogJson: JSON.stringify([
+      ...comboAnswerLog(state),
+      { ...entry, participantId: entry.participantId },
+    ]),
+  };
+}
+
+/**
  * Resolve a lost question — wrong answer or expired clock, they are the same
  * event as far as the Run is concerned.
  */
@@ -877,15 +920,24 @@ function handle(
     );
     // Recorded before the run advances, so the reveal describes the question
     // that just ended rather than whatever the Run moved on to.
-    const resolved = recordQuestionReveal(state, {
-      submittedAnswer: submitted,
-      correct,
-      resolvedBy: 'answer',
-      earned: correct
-        ? 1 + (state.forcedQuestion === true ? COMBO_BREAK_SURVIVAL_BONUS : 0)
-        : 0,
-      now,
-    });
+    const resolved = logComboAnswer(
+      recordQuestionReveal(state, {
+        submittedAnswer: submitted,
+        correct,
+        resolvedBy: 'answer',
+        earned: correct
+          ? 1 + (state.forcedQuestion === true ? COMBO_BREAK_SURVIVAL_BONUS : 0)
+          : 0,
+        now,
+      }),
+      {
+        runIndex: Number(state.runIndex),
+        teamId: String(activeTeamId ?? ''),
+        participantId: context.submitterParticipantId,
+        correct,
+        at: now.toISOString(),
+      },
+    );
     const next = correct
       ? comboCorrect(resolved, now)
       : comboBreak(resolved, { endedBy: 'combo-break', now });

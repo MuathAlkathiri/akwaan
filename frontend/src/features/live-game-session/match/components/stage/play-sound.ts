@@ -41,7 +41,10 @@ export type PlaySoundName =
   | "climb"
   | "slide"
   | "burn"
-  | "bell";
+  | "bell"
+  | "title"
+  | "roll"
+  | "fanfare";
 
 type Out = AudioNode;
 
@@ -367,6 +370,51 @@ const RECIPES: Record<
       note(c, o, t + 0.42 + i * 0.08, f, i === 3 ? 1 : 0.3, 0.3),
     );
     noise(c, o, t + 0.68, 0.5, 0.05, "highpass", 6500);
+  },
+  /** One Match title shown; `i` is its place from 0, each a step higher. */
+  title(c, o, t, i = 0) {
+    const f =
+      [392, 440, 493.88, 523.25, 587.33, 659.25][Math.min(5, Math.max(0, i))] ??
+      392;
+    osc(c, o, t, 170, 0.08, 0.6, "sine", 80);
+    note(c, o, t + 0.03, f, 0.18, 0.4);
+    note(c, o, t + 0.12, f * 1.26, 0.18, 0.32);
+    osc(c, o, t + 0.21, f * 1.5, 0.22, 0.28, "triangle", f * 1.58);
+  },
+  /** A drum roll before the winner (about 1.1 s). */
+  roll(c, o, t) {
+    for (let i = 0; i < 26; i += 1) {
+      const d = i * 0.042;
+      noise(c, o, t + d, 0.05, 0.1 + i * 0.014, "bandpass", 900 + (i % 2) * 260);
+      osc(c, o, t + d, 150, 0.04, 0.1 + i * 0.01, "triangle", 110);
+    }
+  },
+  /** The winner's fanfare. */
+  fanfare(c, o, t) {
+    osc(c, o, t, 110, 0.5, 0.6, "sine", 48);
+    noise(c, o, t, 1.3, 0.2, "highpass", 4200);
+    (
+      [
+        [0, 523.25, 0.13],
+        [0.14, 523.25, 0.13],
+        [0.28, 523.25, 0.13],
+        [0.42, 698.46, 0.34],
+        [0.78, 783.99, 0.2],
+        [1, 1046.5, 1.5],
+      ] as const
+    ).forEach(([a, f, d]) => {
+      osc(c, o, t + a, f, d + 0.1, 0.17, "triangle", 0, 0.012);
+      osc(c, o, t + a, f * 0.75, d + 0.1, 0.1, "triangle", 0, 0.012);
+      note(c, o, t + a, f, d + 0.2, 0.13);
+    });
+    [523.25, 659.25, 783.99].forEach((f) => note(c, o, t + 1, f, 1.7, 0.1));
+    [1.15, 1.5, 1.8].forEach((d, i) => {
+      osc(c, o, t + d - 0.14, 700, 0.13, 0.1, "sine", 1900);
+      noise(c, o, t + d, 0.45, 0.16, "bandpass", 2600 + i * 700, 900);
+    });
+    [2093, 2637, 3136, 3520, 4186].forEach((f, i) =>
+      osc(c, o, t + 1.35 + i * 0.1, f, 0.3, 0.07),
+    );
   },
 };
 

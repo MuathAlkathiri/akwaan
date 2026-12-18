@@ -20,6 +20,10 @@ import {
   MatchChallengeLauncher,
   MatchSelectableContentItem,
 } from './challenge-launcher.registry';
+import {
+  minByParticipant,
+  tallyPlayerStats,
+} from '../domain/challenge-player-stats';
 
 @Injectable()
 export class LaqathaChallengeLauncher
@@ -149,6 +153,23 @@ export class LaqathaChallengeLauncher
         items: results,
         mechanicTotals,
         tie: winnerTeamId === null,
+        // Whoever grabbed and answered right; the fewest clues it took them
+        // is «يد خفيفة».
+        playerStats: tallyPlayerStats(
+          results.map((result) => ({
+            participantId: result.winnerParticipantId,
+            correct: true,
+            at: result.resolvedAt,
+          })),
+        ),
+        titleStat: minByParticipant(
+          results
+            .filter((result) => typeof result.solvedAtClue === 'number')
+            .map((result) => ({
+              participantId: result.winnerParticipantId,
+              value: result.solvedAtClue as number,
+            })),
+        ),
       },
     };
   }

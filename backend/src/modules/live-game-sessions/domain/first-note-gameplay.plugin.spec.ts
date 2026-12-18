@@ -198,6 +198,11 @@ describe('First Note answer, privacy, and progression', () => {
       t1: 14,
       t2: 0,
     });
+    // Who named it, on how many seconds (batch 7).
+    expect(JSON.parse(String(state.resultsJson))[0]).toMatchObject({
+      winnerParticipantId: 'p1b',
+      winnerSeconds: 2,
+    });
   });
   it("wrong answer opens one steal paid by the stealer's own bid", () => {
     const steal = run(answering(), 'submit-first-note-answer', 'p1', {
@@ -223,6 +228,9 @@ describe('First Note answer, privacy, and progression', () => {
       answers: { t1: 'خطأ', t2: 'الأماكن' },
       stolen: true,
       points: { t1: 0, t2: 6 },
+      // A steal is credited on the stealer's own last bid.
+      winnerParticipantId: 'p2',
+      winnerSeconds: 10,
     });
     expect(() =>
       run(result, 'submit-first-note-answer', 'p2', { answer: 'الأماكن' }),

@@ -229,8 +229,10 @@ export function MobileGameplayShell({
   // The room before the match (JoinWait) is drawn on the same frame.
   const lobbyOnStage =
     snapshot?.status === "waiting" || snapshot?.status === "ready";
+  // The end of the Match (batch 7) is drawn on the same frame.
+  const endOnStage = stageKey === "match_complete" && Boolean(snapshot?.match?.result);
   const framed =
-    (ryoOnStage || pickOnStage || lobbyOnStage) &&
+    (ryoOnStage || pickOnStage || lobbyOnStage || endOnStage) &&
     team !== undefined &&
     identity !== undefined;
   const totals = snapshot?.match?.scoring?.matchTotals ?? [];
@@ -282,7 +284,9 @@ export function MobileGameplayShell({
                 teamName={team.name}
                 slot={identity.slot}
                 {...(score ? { score } : {})}
-                {...(turnAlert ? { end: <TurnAlertSwitch compact /> } : {})}
+                {...(turnAlert && !endOnStage
+                  ? { end: <TurnAlertSwitch compact /> }
+                  : {})}
               />
             </div>
           ) : (
