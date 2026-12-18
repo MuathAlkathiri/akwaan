@@ -38,7 +38,8 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "dishKeys": [
-        "kabsa-chicken"
+        "kabsa-chicken",
+        "chicken-kabsa"
       ],
       "kind": "object",
       "image": {
@@ -199,7 +200,8 @@
       ],
       "prompt": "وش اسم هالأكلة؟",
       "dishKeys": [
-        "ruz-bukhari"
+        "ruz-bukhari",
+        "bukhari-rice"
       ],
       "kind": "object",
       "image": {
@@ -399,7 +401,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "harees"
+      ]
     },
     {
       "key": "saleeg",
@@ -435,7 +440,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "saleeg"
+      ]
     },
     {
       "key": "masoub",
@@ -510,7 +518,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "mutabbaq"
+      ]
     },
     {
       "key": "samboosa",
@@ -568,7 +579,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "samboosa"
+      ]
     },
     {
       "key": "shorbat-hab",
@@ -652,7 +666,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "thareed"
+      ]
     },
     {
       "key": "foul",
@@ -907,7 +924,10 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "dishKeys": [
+        "kleija"
+      ]
     },
     {
       "key": "balaleet",
