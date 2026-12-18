@@ -221,7 +221,7 @@ const FORBIDDEN_TOKENS = new Set(
     'كونياك',
     'ليكيور',
     'شمبانيا',
-    'ماسالا',
+    // Marsala wine. Not «ماسالا»: «جرام ماسالا» is a spice mix (owner, 2026-12-19).
     'مارسالا',
   ].map(ingredientKey),
 );
