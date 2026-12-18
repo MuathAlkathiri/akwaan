@@ -1,0 +1,475 @@
+{
+  "scope": "food/sweets-coffee",
+  "scopeNameAr": "حلا وقهوة",
+  "dataset": "items",
+  "generated": "2026-12-18",
+  "about": "Sweets and café drinks common in Saudi Arabia.",
+  "clarityTest": "Shown the picture for 3 seconds, at least 7 of 10 Saudis aged 18-35 recognise it (planner's judgement, owner reviews).",
+  "counts": {
+    "items": 37,
+    "new": 16,
+    "kept": 21,
+    "removed": 7
+  },
+  "items": [
+    {
+      "key": "kunafa",
+      "nameAr": "كنافة",
+      "nameEn": "Kunafa",
+      "group": "arab",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "luqaimat",
+      "nameAr": "لقيمات",
+      "nameEn": "Luqaimat",
+      "group": "saudi",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "saffron-cake",
+      "nameAr": "كيكة زعفران",
+      "nameEn": "Saffron cake",
+      "group": "saudi",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "basbousa",
+      "nameAr": "بسبوسة",
+      "nameEn": "Basbousa",
+      "group": "arab",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "umm-ali",
+      "nameAr": "أم علي",
+      "nameEn": "Umm Ali",
+      "group": "arab",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "baklava",
+      "nameAr": "بقلاوة",
+      "nameEn": "Baklava",
+      "group": "arab",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "qatayef",
+      "nameAr": "قطايف",
+      "nameEn": "Qatayef",
+      "group": "arab",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "maamoul",
+      "nameAr": "معمول",
+      "nameEn": "Maamoul",
+      "group": "arab",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "muhallebi",
+      "nameAr": "مهلبية",
+      "nameEn": "Muhallebi",
+      "group": "arab",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "rice-pudding",
+      "nameAr": "رز بحليب",
+      "nameEn": "Rice pudding",
+      "group": "arab",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "san-sebastian",
+      "nameAr": "سان سباستيان",
+      "nameEn": "Basque burnt cheesecake",
+      "group": "western",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "cheesecake",
+      "nameAr": "تشيز كيك",
+      "nameEn": "Cheesecake",
+      "group": "western",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tiramisu",
+      "nameAr": "تيراميسو",
+      "nameEn": "Tiramisu",
+      "group": "western",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tres-leches",
+      "nameAr": "كيكة الحليب",
+      "nameEn": "Tres leches",
+      "group": "western",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "honey-cake",
+      "nameAr": "كيكة العسل",
+      "nameEn": "Honey cake (medovik)",
+      "group": "western",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "red-velvet",
+      "nameAr": "ريد فيلفت",
+      "nameEn": "Red velvet cake",
+      "group": "western",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "creme-caramel",
+      "nameAr": "كريم كراميل",
+      "nameEn": "Crème caramel",
+      "group": "western",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "brownies",
+      "nameAr": "براونيز",
+      "nameEn": "Brownies",
+      "group": "western",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "cookies",
+      "nameAr": "كوكيز",
+      "nameEn": "Chocolate chip cookies",
+      "group": "western",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "donut",
+      "nameAr": "دونات",
+      "nameEn": "Doughnut",
+      "group": "western",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "croissant",
+      "nameAr": "كرواسون",
+      "nameEn": "Croissant",
+      "group": "western",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "pancakes",
+      "nameAr": "بان كيك",
+      "nameEn": "Pancakes",
+      "group": "western",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "waffle",
+      "nameAr": "وافل",
+      "nameEn": "Waffle",
+      "group": "western",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "cinnamon-roll",
+      "nameAr": "سينامون رول",
+      "nameEn": "Cinnamon roll",
+      "group": "western",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "saudi-coffee",
+      "nameAr": "قهوة سعودية",
+      "nameEn": "Saudi coffee",
+      "group": "coffee",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "spanish-latte",
+      "nameAr": "سبانش لاتيه",
+      "nameEn": "Spanish latte",
+      "group": "coffee",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "v60",
+      "nameAr": "V60",
+      "nameEn": "Hario V60",
+      "group": "coffee",
+      "status": "kept",
+      "families": [
+        "bomb-picture",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "karak",
+      "nameAr": "شاي كرك",
+      "nameEn": "Karak tea",
+      "group": "coffee",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "cappuccino",
+      "nameAr": "كابتشينو",
+      "nameEn": "Cappuccino",
+      "group": "coffee",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "latte",
+      "nameAr": "لاتيه",
+      "nameEn": "Caffè latte",
+      "group": "coffee",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "flat-white",
+      "nameAr": "فلات وايت",
+      "nameEn": "Flat white",
+      "group": "coffee",
+      "status": "new",
+      "families": [
+        "bomb-picture",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "espresso",
+      "nameAr": "إسبريسو",
+      "nameEn": "Espresso",
+      "group": "coffee",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mocha",
+      "nameAr": "موكا",
+      "nameEn": "Caffè mocha",
+      "group": "coffee",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "matcha-latte",
+      "nameAr": "ماتشا لاتيه",
+      "nameEn": "Matcha latte",
+      "group": "coffee",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "hot-chocolate",
+      "nameAr": "هوت شوكلت",
+      "nameEn": "Hot chocolate",
+      "group": "coffee",
+      "status": "new",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "dallah",
+      "nameAr": "دلة",
+      "nameEn": "Dallah",
+      "group": "coffee",
+      "status": "kept",
+      "families": [
+        "bomb-picture"
+      ],
+      "picture": null
+    },
+    {
+      "key": "nescafe",
+      "nameAr": "نسكافيه",
+      "nameEn": "Nescafé",
+      "group": "coffee",
+      "status": "kept",
+      "families": [
+        "launch-year"
+      ],
+      "picture": null
+    }
+  ],
+  "removed": [
+    {
+      "key": "panna-cotta",
+      "nameAr": "بانا كوتا",
+      "from": "sweets-coffee",
+      "reason": "below 7 in 10"
+    },
+    {
+      "key": "chemex",
+      "nameAr": "كيمكس",
+      "from": "sweets-coffee",
+      "reason": "specialty gear; below 7 in 10"
+    },
+    {
+      "key": "aeropress",
+      "nameAr": "إيروبريس",
+      "from": "sweets-coffee",
+      "reason": "specialty gear; below 7 in 10"
+    },
+    {
+      "key": "french-press",
+      "nameAr": "فرنش برس",
+      "from": "sweets-coffee",
+      "reason": "gear, not a drink"
+    },
+    {
+      "key": "moka-pot",
+      "nameAr": "موكا بوت",
+      "from": "sweets-coffee",
+      "reason": "gear; confused with موكا"
+    },
+    {
+      "key": "mijmar-najr",
+      "nameAr": "نجر",
+      "from": "sweets-coffee",
+      "reason": "old tool; below 7 in 10 for 18-35"
+    },
+    {
+      "key": "finjan",
+      "nameAr": "فنجان",
+      "from": "sweets-coffee",
+      "reason": "too easy, says nothing"
+    }
+  ]
+}

@@ -557,8 +557,37 @@ export interface LaTahriqhaIngredientFormState {
   correct: boolean;
 }
 
+/**
+ * Typed: a dish lists every true core ingredient — at least five, no upper
+ * limit. Any of them counts as correct; five correct picks is the full dish.
+ */
+export const LA_TAHRIQHA_TYPED_MIN_KEYS = 5;
+
+/** The typed key rows to show: the saved keys, padded with "" up to five. */
+export function laTahriqhaTypedKeyRows(keys: readonly string[] | undefined): string[] {
+  const rows = [...(keys ?? [])];
+  while (rows.length < LA_TAHRIQHA_TYPED_MIN_KEYS) rows.push("");
+  return rows;
+}
+
+export type LaTahriqhaInputMode = "cards" | "typed";
+
+/** Name keys are typed as one line, split on a comma or «،». */
+export function parseLaTahriqhaNameKeys(raw: string | undefined): string[] {
+  return (raw ?? "")
+    .split(/[,،]/)
+    .map((key) => key.trim())
+    .filter(Boolean);
+}
+
 export interface LaTahriqhaFormState {
   enabled: boolean;
+  /** Absent means cards, so existing forms and saved items are unchanged. */
+  inputMode?: LaTahriqhaInputMode;
+  /** Typed: every core ingredient as a pantry key, ≥ 5 ("" while unpicked). */
+  ingredientKeys?: string[];
+  /** Typed: comma or «،» separated pantry keys named in the dish. */
+  nameKeys?: string;
   dishName: string;
   dishNote: string;
   /** Empty means the product baseline; an author only fills this to override. */
@@ -607,6 +636,13 @@ export function toLaTahriqhaFormState(
   const empty = emptyLaTahriqhaState();
   return {
     enabled: true,
+    ...(payload.inputMode === "typed"
+      ? {
+          inputMode: "typed" as const,
+          ingredientKeys: laTahriqhaTypedKeyRows(payload.ingredientKeys),
+          nameKeys: (payload.nameKeys ?? []).join("، "),
+        }
+      : {}),
     dishName: payload.dishName?.ar ?? "",
     dishNote: payload.dishNote?.ar ?? "",
     timerSeconds:
@@ -1417,18 +1453,36 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
         })),
       }
     : undefined;
+  const laTahriqhaTyped = values.laTahriqha.inputMode === "typed";
+  const laTahriqhaNameKeys = parseLaTahriqhaNameKeys(
+    values.laTahriqha.nameKeys,
+  );
   const laTahriqhaMechanicPayload = values.laTahriqha.enabled
     ? {
         variant: "la-tahriqha" as const,
+        ...(laTahriqhaTyped ? { inputMode: "typed" as const } : {}),
         dishName: { ar: values.laTahriqha.dishName.trim() },
         ...(values.laTahriqha.dishNote.trim()
           ? { dishNote: { ar: values.laTahriqha.dishNote.trim() } }
           : {}),
-        ingredients: values.laTahriqha.ingredients.map((ingredient) => ({
-          localId: ingredient.localId.trim(),
-          label: { ar: ingredient.label.trim() },
-          correct: ingredient.correct,
-        })),
+        ...(laTahriqhaTyped
+          ? {
+              ingredientKeys: (values.laTahriqha.ingredientKeys ?? []).map(
+                (key) => key.trim(),
+              ),
+              ...(laTahriqhaNameKeys.length
+                ? { nameKeys: laTahriqhaNameKeys }
+                : {}),
+            }
+          : {}),
+        // The backend type still requires the field; a typed dish sends none.
+        ingredients: laTahriqhaTyped
+          ? []
+          : values.laTahriqha.ingredients.map((ingredient) => ({
+              localId: ingredient.localId.trim(),
+              label: { ar: ingredient.label.trim() },
+              correct: ingredient.correct,
+            })),
         // Absent means the product baseline, so an untouched field must not
         // become a hard-coded thirty seconds in the payload.
         ...(values.laTahriqha.timerSeconds.trim()
@@ -2064,29 +2118,42 @@ export function findLocalFormProblems(
     // the fast, local half of one contract rather than a second one. A dish the
     // Admin accepts here must not be refused by the room on game night.
     if (!laTahriqha.dishName.trim()) problems.push("اسم الطبق مطلوب.");
-    if (laTahriqha.ingredients.length !== LA_TAHRIQHA_INGREDIENT_COUNT)
-      problems.push("لا تحرقها يحتاج ثمانية مكوّنات بالضبط.");
-    const ids = laTahriqha.ingredients.map((ingredient) =>
-      ingredient.localId.trim(),
-    );
-    if (ids.some((id) => !id) || new Set(ids).size !== ids.length)
-      problems.push("معرفات المكوّنات يجب أن تكون موجودة وفريدة.");
-    if (laTahriqha.ingredients.some((ingredient) => !ingredient.label.trim()))
-      problems.push("كل مكوّن يحتاج اسمًا بالعربية.");
-    const correct = laTahriqha.ingredients.filter(
-      (ingredient) => ingredient.correct,
-    ).length;
-    if (correct !== LA_TAHRIQHA_CORRECT_COUNT)
-      problems.push(
-        `يجب اختيار ${LA_TAHRIQHA_CORRECT_COUNT} مكوّنات صحيحة بالضبط.`,
+    if (laTahriqha.inputMode === "typed") {
+      const keys = (laTahriqha.ingredientKeys ?? []).map((key) => key.trim());
+      if (
+        keys.length < LA_TAHRIQHA_TYPED_MIN_KEYS ||
+        keys.some((key) => !key)
+      )
+        problems.push(
+          `اختر ${LA_TAHRIQHA_TYPED_MIN_KEYS} مكوّنات على الأقل من المكتبة، واحذف أي صف فارغ.`,
+        );
+      else if (new Set(keys).size !== keys.length)
+        problems.push("مكوّنات الطبق يجب أن تكون مختلفة.");
+    } else {
+      if (laTahriqha.ingredients.length !== LA_TAHRIQHA_INGREDIENT_COUNT)
+        problems.push("لا تحرقها يحتاج ثمانية مكوّنات بالضبط.");
+      const ids = laTahriqha.ingredients.map((ingredient) =>
+        ingredient.localId.trim(),
       );
-    if (
-      laTahriqha.ingredients.length - correct !==
-      LA_TAHRIQHA_DISTRACTOR_COUNT
-    )
-      problems.push(
-        `يجب ترك ${LA_TAHRIQHA_DISTRACTOR_COUNT} مكوّنات خاطئة محتملة.`,
-      );
+      if (ids.some((id) => !id) || new Set(ids).size !== ids.length)
+        problems.push("معرفات المكوّنات يجب أن تكون موجودة وفريدة.");
+      if (laTahriqha.ingredients.some((ingredient) => !ingredient.label.trim()))
+        problems.push("كل مكوّن يحتاج اسمًا بالعربية.");
+      const correct = laTahriqha.ingredients.filter(
+        (ingredient) => ingredient.correct,
+      ).length;
+      if (correct !== LA_TAHRIQHA_CORRECT_COUNT)
+        problems.push(
+          `يجب اختيار ${LA_TAHRIQHA_CORRECT_COUNT} مكوّنات صحيحة بالضبط.`,
+        );
+      if (
+        laTahriqha.ingredients.length - correct !==
+        LA_TAHRIQHA_DISTRACTOR_COUNT
+      )
+        problems.push(
+          `يجب ترك ${LA_TAHRIQHA_DISTRACTOR_COUNT} مكوّنات خاطئة محتملة.`,
+        );
+    }
     if (laTahriqha.timerSeconds.trim()) {
       const seconds = Number(laTahriqha.timerSeconds);
       if (!Number.isInteger(seconds) || seconds < 5)

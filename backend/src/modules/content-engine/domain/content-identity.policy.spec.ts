@@ -4,6 +4,7 @@ import {
   extractContentIdentity,
 } from './content-identity.policy';
 import { RawContentItemInput } from './content-identity.types';
+import { applyDuplicateRule } from './duplicate-rule';
 
 describe('مين أقرب items whose number says nothing (staging batch 6b15b760)', () => {
   const voice = (who: string, line: string): RawContentItemInput => ({
@@ -1550,5 +1551,51 @@ describe('declared subject presentations (animals/wild)', () => {
       }),
     );
     expect(result.result).toBe('DUPLICATE');
+  });
+});
+
+describe('owner-picked Bomb pictures (bomb-pictures.json)', () => {
+  // Prod job 6b2471897481bd04a989fe28 (2026-12-18): two different RE6 HUD
+  // shots, both answered «Resident Evil 6», were dropped as DUPLICATE_IN_BATCH.
+  const shot = (key: string, metadata: Record<string, unknown> = {}) =>
+    extractContentIdentity({
+      scopeKey: 'resident-evil',
+      worldKey: 'video-games',
+      prompt: 'هذي الواجهة من أي جزء؟',
+      answerPayload: {
+        mode: ChallengeAnswerMode.MATCH,
+        acceptedAnswers: ['Resident Evil 6', 'ريزدنت إيفل 6', 'RE6', '6'],
+      },
+      media: {
+        type: 'image',
+        assets: [{ url: `https://cdn.example/${key}.jpg` }],
+      },
+      metadata: {
+        entityId: `bomb-picture:video-games:resident-evil:${key}`,
+        ...metadata,
+      },
+    } as RawContentItemInput);
+
+  it('holds two different owner pictures with one answer to be two questions', () => {
+    const a = shot('hud-re6-1');
+    const b = shot('hud-re6-2');
+    const compared = compareContentIdentities(a, b);
+    expect(compared.result).toBe('DISTINCT');
+    expect(compared.reasonCode).toBe('DISTINCT_OWNER_PICTURE');
+    expect(applyDuplicateRule('bomb', a, b, compared).result).toBe('DISTINCT');
+  });
+
+  it('still calls the same owner picture twice a repeat', () => {
+    const a = shot('hud-re6-1');
+    const compared = compareContentIdentities(a, shot('hud-re6-1'));
+    expect(applyDuplicateRule('bomb', a, a, compared).result).toBe('DUPLICATE');
+  });
+
+  it('frees nothing when only one item is an owner picture', () => {
+    const a = shot('hud-re6-1');
+    const b = shot('x', { entityId: undefined });
+    const compared = compareContentIdentities(a, b);
+    expect(compared.reasonCode).not.toBe('DISTINCT_OWNER_PICTURE');
+    expect(applyDuplicateRule('bomb', a, b, compared).result).toBe('DUPLICATE');
   });
 });

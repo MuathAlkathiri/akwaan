@@ -1,0 +1,675 @@
+{
+  "scope": "food/restaurants-fast-food",
+  "scopeNameAr": "مطاعمنا",
+  "dataset": "items",
+  "generated": "2026-12-18",
+  "about": "Chains operating in Saudi Arabia and signature items that point to exactly one chain.",
+  "clarityTest": "Shown the picture for 3 seconds, at least 7 of 10 Saudis aged 18-35 recognise it (planner's judgement, owner reviews).",
+  "counts": {
+    "items": 48,
+    "new": 24,
+    "kept": 24,
+    "removed": 8
+  },
+  "items": [
+    {
+      "key": "albaik",
+      "nameAr": "البيك",
+      "nameEn": "Albaik",
+      "group": "chain-saudi",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "herfy",
+      "nameAr": "هرفي",
+      "nameEn": "Herfy",
+      "group": "chain-saudi",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kudu",
+      "nameAr": "كودو",
+      "nameEn": "Kudu",
+      "group": "chain-saudi",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "altazaj",
+      "nameAr": "الطازج",
+      "nameEn": "Al Tazaj",
+      "group": "chain-saudi",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "shawarmer",
+      "nameAr": "شاورمر",
+      "nameEn": "Shawarmer",
+      "group": "chain-saudi",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mama-noura",
+      "nameAr": "ماما نورة",
+      "nameEn": "Mama Noura",
+      "group": "chain-saudi",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "al-romansiah",
+      "nameAr": "الرومانسية",
+      "nameEn": "Al Romansiah",
+      "group": "chain-saudi",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "maestro-pizza",
+      "nameAr": "مايسترو بيتزا",
+      "nameEn": "Maestro Pizza",
+      "group": "chain-saudi",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "burgerizzr",
+      "nameAr": "برقرايززر",
+      "nameEn": "Burgerizzr",
+      "group": "chain-saudi",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "barns",
+      "nameAr": "بارنز",
+      "nameEn": "Barn's Coffee",
+      "group": "chain-saudi",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "half-million",
+      "nameAr": "هاف مليون",
+      "nameEn": "Half Million",
+      "group": "chain-saudi",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "dr-cafe",
+      "nameAr": "د. كيف",
+      "nameEn": "Dr. Cafe",
+      "group": "chain-saudi",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mcdonalds",
+      "nameAr": "ماكدونالدز",
+      "nameEn": "McDonald's",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour",
+        "big-mac-index"
+      ],
+      "picture": null
+    },
+    {
+      "key": "kfc",
+      "nameAr": "كنتاكي",
+      "nameEn": "KFC",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "burger-king",
+      "nameAr": "برجر كنج",
+      "nameEn": "Burger King",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "hardees",
+      "nameAr": "هارديز",
+      "nameEn": "Hardee's",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "pizza-hut",
+      "nameAr": "بيتزا هت",
+      "nameEn": "Pizza Hut",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "dominos",
+      "nameAr": "دومينوز",
+      "nameEn": "Domino's",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "papa-johns",
+      "nameAr": "بابا جونز",
+      "nameEn": "Papa John's",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "little-caesars",
+      "nameAr": "ليتل سيزرز",
+      "nameEn": "Little Caesars",
+      "group": "chain-intl",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "subway",
+      "nameAr": "صب واي",
+      "nameEn": "Subway",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "popeyes",
+      "nameAr": "بوبايز",
+      "nameEn": "Popeyes",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "texas-chicken",
+      "nameAr": "تكساس تشيكن",
+      "nameEn": "Texas Chicken",
+      "group": "chain-intl",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "shake-shack",
+      "nameAr": "شيك شاك",
+      "nameEn": "Shake Shack",
+      "group": "chain-intl",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "five-guys",
+      "nameAr": "فايف قايز",
+      "nameEn": "Five Guys",
+      "group": "chain-intl",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "dunkin",
+      "nameAr": "دانكن",
+      "nameEn": "Dunkin'",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "krispy-kreme",
+      "nameAr": "كرسبي كريم",
+      "nameEn": "Krispy Kreme",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "starbucks",
+      "nameAr": "ستاربكس",
+      "nameEn": "Starbucks",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tim-hortons",
+      "nameAr": "تيم هورتنز",
+      "nameEn": "Tim Hortons",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "first-saudi",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "baskin-robbins",
+      "nameAr": "باسكن روبنز",
+      "nameEn": "Baskin-Robbins",
+      "group": "chain-intl",
+      "status": "kept",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "cinnabon",
+      "nameAr": "سينابون",
+      "nameEn": "Cinnabon",
+      "group": "chain-intl",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year",
+        "colour"
+      ],
+      "picture": null
+    },
+    {
+      "key": "applebees",
+      "nameAr": "أبلبيز",
+      "nameEn": "Applebee's",
+      "group": "chain-intl",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "chilis",
+      "nameAr": "تشيليز",
+      "nameEn": "Chili's",
+      "group": "chain-intl",
+      "status": "new",
+      "families": [
+        "first-branch",
+        "opening-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "albaik-broast",
+      "nameAr": "بروستد البيك",
+      "nameEn": "Albaik broasted chicken",
+      "group": "item",
+      "status": "kept",
+      "families": [
+        "which-chain"
+      ],
+      "picture": null
+    },
+    {
+      "key": "albaik-garlic",
+      "nameAr": "ثومية البيك",
+      "nameEn": "Albaik garlic sauce",
+      "group": "item",
+      "status": "new",
+      "families": [
+        "which-chain"
+      ],
+      "picture": null
+    },
+    {
+      "key": "albaik-shrimp",
+      "nameAr": "جمبري البيك",
+      "nameEn": "Albaik shrimp",
+      "group": "item",
+      "status": "new",
+      "families": [
+        "which-chain"
+      ],
+      "picture": null
+    },
+    {
+      "key": "big-mac",
+      "nameAr": "بيق ماك",
+      "nameEn": "Big Mac",
+      "group": "item",
+      "status": "kept",
+      "families": [
+        "which-chain",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "mcflurry",
+      "nameAr": "ماك فلوري",
+      "nameEn": "McFlurry",
+      "group": "item",
+      "status": "kept",
+      "families": [
+        "which-chain",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "happy-meal",
+      "nameAr": "هابي ميل",
+      "nameEn": "Happy Meal",
+      "group": "item",
+      "status": "kept",
+      "families": [
+        "which-chain",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "whopper",
+      "nameAr": "وبر",
+      "nameEn": "Whopper",
+      "group": "item",
+      "status": "kept",
+      "families": [
+        "which-chain",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "zinger",
+      "nameAr": "زنجر",
+      "nameEn": "Zinger",
+      "group": "item",
+      "status": "kept",
+      "families": [
+        "which-chain",
+        "launch-year"
+      ],
+      "picture": null
+    },
+    {
+      "key": "twister",
+      "nameAr": "تويستر",
+      "nameEn": "Twister",
+      "group": "item",
+      "status": "new",
+      "families": [
+        "which-chain"
+      ],
+      "picture": null
+    },
+    {
+      "key": "krispy-original",
+      "nameAr": "دونات كرسبي كريم الأصلية",
+      "nameEn": "Krispy Kreme Original Glazed",
+      "group": "item",
+      "status": "new",
+      "families": [
+        "which-chain"
+      ],
+      "picture": null
+    },
+    {
+      "key": "shawarmer-saroukh",
+      "nameAr": "شاورما صاروخ",
+      "nameEn": "Shawarmer rocket shawarma",
+      "group": "item",
+      "status": "new",
+      "families": [
+        "which-chain"
+      ],
+      "picture": null
+    },
+    {
+      "key": "tazaj-chicken",
+      "nameAr": "دجاج الطازج المشوي",
+      "nameEn": "Al Tazaj grilled chicken",
+      "group": "item",
+      "status": "new",
+      "families": [
+        "which-chain"
+      ],
+      "picture": null
+    },
+    {
+      "key": "timbits",
+      "nameAr": "تيمبتس",
+      "nameEn": "Timbits",
+      "group": "item",
+      "status": "new",
+      "families": [
+        "which-chain"
+      ],
+      "picture": null
+    },
+    {
+      "key": "crazy-bread",
+      "nameAr": "كريزي بريد",
+      "nameEn": "Little Caesars Crazy Bread",
+      "group": "item",
+      "status": "new",
+      "families": [
+        "which-chain"
+      ],
+      "picture": null
+    },
+    {
+      "key": "cinnabon-classic",
+      "nameAr": "سينابون كلاسيك",
+      "nameEn": "Cinnabon Classic Roll",
+      "group": "item",
+      "status": "new",
+      "families": [
+        "which-chain"
+      ],
+      "picture": null
+    }
+  ],
+  "removed": [
+    {
+      "key": "burger",
+      "nameAr": "برقر لحم",
+      "from": "restaurants-fast-food",
+      "reason": "generic; points to no chain"
+    },
+    {
+      "key": "shawarma-chicken",
+      "nameAr": "شاورما دجاج",
+      "from": "restaurants-fast-food",
+      "reason": "generic; replaced by شاورما صاروخ (شاورمر)"
+    },
+    {
+      "key": "club-sandwich",
+      "nameAr": "كلوب ساندويتش",
+      "from": "restaurants-fast-food",
+      "reason": "generic"
+    },
+    {
+      "key": "pepperoni-pizza",
+      "nameAr": "بيتزا بيبروني",
+      "from": "restaurants-fast-food",
+      "reason": "generic"
+    },
+    {
+      "key": "alfredo",
+      "nameAr": "باستا ألفريدو",
+      "from": "restaurants-fast-food",
+      "reason": "generic; moved to أطباق عالمية"
+    },
+    {
+      "key": "nuggets",
+      "nameAr": "ناجتس",
+      "from": "restaurants-fast-food",
+      "reason": "every chain sells them"
+    },
+    {
+      "key": "frosty",
+      "nameAr": "فروستي",
+      "from": "restaurants-fast-food",
+      "reason": "data check 2026-12-18: Wendy's does not operate in Saudi Arabia (2016-17 plan only)"
+    },
+    {
+      "key": "mascots",
+      "nameAr": "رونالد ماكدونالد، الكولونيل ساندرز، ملك برجر كنج، ويندي",
+      "from": "restaurants-fast-food",
+      "reason": "mascot family removed by the owner"
+    }
+  ]
+}

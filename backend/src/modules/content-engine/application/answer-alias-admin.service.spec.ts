@@ -245,6 +245,26 @@ describe('character import', () => {
     expect(insertMany).toHaveBeenCalledTimes(1);
   });
 
+  it('imports ingredient names with kind ingredient and keeps characters as character', async () => {
+    expect(
+      await service.importNames(
+        worldId,
+        [{ forms: ['طماطم', 'بندورة'] }],
+        'admin',
+        'ingredient',
+      ),
+    ).toEqual({ imported: 1, skipped: 0 });
+    expect(insertMany).toHaveBeenLastCalledWith(
+      [expect.objectContaining({ kind: 'ingredient' })],
+      { session },
+    );
+    await service.importCharacters(worldId, [{ forms: ['إيتاتشي'] }], 'admin');
+    expect(insertMany).toHaveBeenLastCalledWith(
+      [expect.objectContaining({ kind: 'character' })],
+      { session },
+    );
+  });
+
   it('imports the same name into two Scopes as two characters', async () => {
     const other = new Types.ObjectId().toHexString();
     const counting = new AnswerAliasAdminService(

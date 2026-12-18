@@ -116,6 +116,39 @@ export function interpretVocalStart(
   return { status: 'located', startSeconds: start, ...notes };
 }
 
+export interface VoiceClipInput {
+  jobId?: string;
+  reservationKey: string;
+  audioBytes: Buffer;
+  clipTitle: string;
+  characterOrSource: string;
+}
+
+export interface VoiceClipResult {
+  status: 'checked' | 'unchecked';
+  voiceOk?: boolean;
+  note?: string;
+}
+
+const VOICE_CLIP_NOTE_MAX = 160;
+
+/** Reads the listener's verdict on a prepared clip. Unreadable is "unchecked". */
+export function interpretVoiceClip(raw: string): VoiceClipResult {
+  const parsed = parseJsonObject(raw);
+  if (!parsed || typeof parsed.voiceOk !== 'boolean') {
+    return { status: 'unchecked' };
+  }
+  const note =
+    typeof parsed.note === 'string'
+      ? parsed.note.trim().slice(0, VOICE_CLIP_NOTE_MAX)
+      : '';
+  return {
+    status: 'checked',
+    voiceOk: parsed.voiceOk,
+    ...(note ? { note } : {}),
+  };
+}
+
 export interface TitleFreeWindowInput extends VocalStartInput {
   /** Every name of the song; none may be sung inside the window. */
   titles: readonly string[];
@@ -354,6 +387,44 @@ export class MediaAudioCheckService {
       .toLowerCase();
     if (toggle && ['false', '0', 'no', 'off'].includes(toggle)) return false;
     return Boolean(this.openRouterKey() || this.geminiKey());
+  }
+
+  /**
+   * The paid voice check on prepared clips has its own switch, off unless
+   * set to true|1|yes|on, on top of the audio check being available.
+   */
+  isVoiceClipCheckEnabled(): boolean {
+    const toggle = this.config
+      .get<string>('ENGINE_VOICE_CLIP_CHECK_ENABLED')
+      ?.trim()
+      .toLowerCase();
+    if (!toggle || !['true', '1', 'yes', 'on'].includes(toggle)) return false;
+    return this.isAvailable();
+  }
+
+  /**
+   * One question per prepared clip: is this a single character speaking a
+   * line? Off, or any failure, is "unchecked" and never blocks the upload.
+   */
+  async checkVoiceClip(input: VoiceClipInput): Promise<VoiceClipResult> {
+    if (!this.isVoiceClipCheckEnabled()) return { status: 'unchecked' };
+    const text = await this.listen(
+      { ...input, mimetype: 'audio/mpeg' },
+      this.buildVoiceClipPrompt(input),
+    );
+    if (!text) return { status: 'unchecked' };
+    return interpretVoiceClip(text);
+  }
+
+  private buildVoiceClipPrompt(input: VoiceClipInput): string {
+    return [
+      'You are checking a short audio clip for a voice-guessing game.',
+      `Expected: ${input.characterOrSource} (clip title: ${input.clipTitle}).`,
+      'Question: is this one character speaking a voice line, not music, combat noise, or a narrator over gameplay?',
+      'Reply with JSON only, no other text:',
+      '{"voiceOk":false,"heard":"what you hear","note":"سطر عربي قصير"}',
+      'voiceOk is true only if a single character is clearly speaking. note is one short Arabic line saying why.',
+    ].join('\n');
   }
 
   private openRouterKey(): string | undefined {

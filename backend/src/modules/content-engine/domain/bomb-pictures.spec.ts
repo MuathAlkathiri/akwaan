@@ -381,10 +381,15 @@ describe('bomb pictures', () => {
       const names = [row.nameEn, row.nameAr, ...(row.aliases as string[])];
       expect(names.length).toBeLessThanOrEqual(10);
     }
-    // A picked subject is asked with its English name first (D-124).
-    for (const record of readBombPictureFile(raw)) {
+    // A picked subject is asked with its English name first (D-124), and its
+    // picture is served from Akwaan's own media storage: a Fandom file is
+    // refused to the server with HTTP 403 (prod job 6b247189, 2026-12-18).
+    const records = readBombPictureFile(raw);
+    expect(records).toHaveLength(raw.subjects.length);
+    for (const record of records) {
       expect(record.answerFirst).toBe('en');
       expect(bombPictureAnswers(record)[0]).toBe(record.nameEn);
+      expect(record.image.url).toMatch(/^https:\/\/media\.playakwaan\.com\//);
     }
   });
 });

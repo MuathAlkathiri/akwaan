@@ -184,4 +184,99 @@ describe("لا تحرقها authoring", () => {
     } as unknown as ContentItem);
     expect(reopened.laTahriqha.timerSeconds).toBe("45");
   });
+
+  describe("typed mode", () => {
+    const KEYS = ["رز", "دجاج", "طماطم", "بهار الكبسة", "ليمون"];
+    const typed = () => {
+      const values = complete();
+      values.laTahriqha = {
+        ...values.laTahriqha,
+        inputMode: "typed",
+        ingredientKeys: [...KEYS],
+        nameKeys: "دجاج،  رز",
+      };
+      return values;
+    };
+
+    it("serialises typed mode with its keys, name keys and no cards", () => {
+      const values = typed();
+      expect(findLocalFormProblems(values)).toEqual([]);
+      expect(buildContentItemPayload(values).mechanicPayload).toEqual({
+        variant: "la-tahriqha",
+        inputMode: "typed",
+        dishName: { ar: "كبسة دجاج" },
+        dishNote: { ar: "الطريقة النجدية" },
+        ingredientKeys: KEYS,
+        nameKeys: ["دجاج", "رز"],
+        ingredients: [],
+      });
+    });
+
+    it("omits nameKeys when empty and keeps cards payload unchanged without a mode", () => {
+      const values = typed();
+      values.laTahriqha.nameKeys = "";
+      expect(
+        buildContentItemPayload(values).mechanicPayload,
+      ).not.toHaveProperty("nameKeys");
+      expect(buildContentItemPayload(complete()).mechanicPayload).not.toHaveProperty(
+        "inputMode",
+      );
+    });
+
+    it("ignores the card list while typed", () => {
+      const values = typed();
+      values.laTahriqha.ingredients[0].label = "";
+      expect(findLocalFormProblems(values)).toEqual([]);
+    });
+
+    it("refuses missing or repeated keys", () => {
+      const values = typed();
+      values.laTahriqha.ingredientKeys = ["رز", "", "طماطم", "ليمون", "جبن"];
+      expect(findLocalFormProblems(values).length).toBeGreaterThan(0);
+      values.laTahriqha.ingredientKeys = ["رز", "رز", "طماطم", "ليمون", "جبن"];
+      expect(findLocalFormProblems(values).length).toBeGreaterThan(0);
+    });
+
+    it("accepts every true core ingredient: eight distinct keys serialise and reopen", () => {
+      const EIGHT = [...KEYS, "جزر", "قرنفل", "لومي"];
+      const values = typed();
+      values.laTahriqha.ingredientKeys = [...EIGHT];
+      expect(findLocalFormProblems(values)).toEqual([]);
+      const saved = buildContentItemPayload(values);
+      expect(saved.mechanicPayload).toMatchObject({ ingredientKeys: EIGHT });
+      const reopened = toContentItemForm({
+        ...saved,
+        id: "item-1",
+        status: "ready",
+        isReusableAcrossSessions: false,
+      } as unknown as ContentItem);
+      expect(reopened.laTahriqha.ingredientKeys).toEqual(EIGHT);
+      expect(buildContentItemPayload(reopened).mechanicPayload).toEqual(
+        saved.mechanicPayload,
+      );
+    });
+
+    it("refuses fewer than five keys, and a duplicate among more than five", () => {
+      const values = typed();
+      values.laTahriqha.ingredientKeys = KEYS.slice(0, 4);
+      expect(findLocalFormProblems(values).length).toBeGreaterThan(0);
+      values.laTahriqha.ingredientKeys = [...KEYS, "جزر", "رز"];
+      expect(findLocalFormProblems(values).length).toBeGreaterThan(0);
+    });
+
+    it("reopens a typed dish and saves it back identically", () => {
+      const saved = buildContentItemPayload(typed());
+      const reopened = toContentItemForm({
+        ...saved,
+        id: "item-1",
+        status: "ready",
+        isReusableAcrossSessions: false,
+      } as unknown as ContentItem);
+      expect(reopened.laTahriqha.inputMode).toBe("typed");
+      expect(reopened.laTahriqha.ingredientKeys).toEqual(KEYS);
+      expect(buildContentItemPayload(reopened).mechanicPayload).toEqual(
+        saved.mechanicPayload,
+      );
+    });
+  });
 });

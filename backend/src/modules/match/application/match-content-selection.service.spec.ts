@@ -5,7 +5,12 @@ import {
   WorldChallengeSlotKey,
 } from '../../world-content/domain/world-content.constants';
 import { MatchChallengeLaunchRequirements } from './challenge-launcher.registry';
-import { MatchContentSelector } from './match-content-selection.service';
+import {
+  MatchContentSelector,
+  toMatchSelectable,
+} from './match-content-selection.service';
+import { ConfigService } from '@nestjs/config';
+import { LaTahriqhaChallengeLauncher } from './la-tahriqha-challenge.launcher';
 import { MatchDomainError } from '../domain/match.errors';
 import {
   ContentExposureService,
@@ -1342,5 +1347,87 @@ describe('MatchContentSelector.unseenByScope', () => {
     });
 
     expect(Object.fromEntries(unseen)).toEqual({ s0: 1, s1: 1, s2: 0, s3: 0 });
+  });
+});
+
+describe('MatchContentSelector — لا تحرقها input mode', () => {
+  const typedDish = (id: string, scopeId: string): FakeItem =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.LA_TAHRIQHA },
+      mechanicPayload: { variant: 'la-tahriqha', inputMode: 'typed' },
+    });
+  const cardsDish = (id: string, scopeId: string): FakeItem =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.LA_TAHRIQHA },
+      mechanicPayload: { variant: 'la-tahriqha' },
+    });
+  const requirements = (enabled?: string) =>
+    new LaTahriqhaChallengeLauncher(
+      { register: () => undefined } as never,
+      {} as never,
+      {} as never,
+      new ConfigService(
+        enabled === undefined
+          ? {}
+          : { LA_TAHRIQHA_TYPED_PLAY_ENABLED: enabled },
+      ),
+      {} as never,
+      {} as never,
+    ).launchRequirements;
+
+  it('projects the dish input mode onto the selectable item', () => {
+    expect(
+      toMatchSelectable(typedDish('t', 's0') as never).laTahriqhaInputMode,
+    ).toBe('typed');
+    expect(
+      toMatchSelectable(cardsDish('c', 's0') as never).laTahriqhaInputMode,
+    ).toBe('cards');
+    expect(
+      toMatchSelectable(item('x', 's0') as never).laTahriqhaInputMode,
+    ).toBeUndefined();
+  });
+
+  it('switch on: only 2 typed items reports not enough items, never mixes in cards', async () => {
+    const items = [
+      typedDish('t0', 's0'),
+      typedDish('t1', 's1'),
+      cardsDish('c0', 's2'),
+      cardsDish('c1', 's3'),
+      cardsDish('c2', 's0'),
+    ];
+    await expect(
+      select(items, { requirements: requirements('true') }).result,
+    ).rejects.toMatchObject({
+      response: { code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT' },
+    });
+  });
+
+  it('switch off: a typed item is never drawn, even when it is all there is', async () => {
+    const items = [
+      typedDish('t0', 's0'),
+      typedDish('t1', 's1'),
+      typedDish('t2', 's2'),
+    ];
+    await expect(
+      select(items, { requirements: requirements() }).result,
+    ).rejects.toMatchObject({
+      response: { code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT' },
+    });
+  });
+
+  it('draws three typed dishes when the switch is on, three cards dishes when off', async () => {
+    const items = [
+      typedDish('t0', 's0'),
+      typedDish('t1', 's1'),
+      typedDish('t2', 's2'),
+      cardsDish('c0', 's0'),
+      cardsDish('c1', 's1'),
+      cardsDish('c2', 's3'),
+    ];
+    const on = await select(items, { requirements: requirements('true') })
+      .result;
+    expect([...on].sort()).toEqual(['t0', 't1', 't2']);
+    const off = await select(items, { requirements: requirements() }).result;
+    expect([...off].sort()).toEqual(['c0', 'c1', 'c2']);
   });
 });

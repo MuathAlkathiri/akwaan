@@ -15,6 +15,7 @@ export const ANSWER_ALIAS_KINDS = [
   'item',
   'player',
   'team',
+  'ingredient',
   'other',
 ] as const;
 export type AnswerAliasKind = (typeof ANSWER_ALIAS_KINDS)[number];

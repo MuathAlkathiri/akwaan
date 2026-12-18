@@ -1,0 +1,351 @@
+{
+  "scope": "food/saudi-gulf-dishes",
+  "dataset": "per-capita",
+  "generated": "2026-12-18",
+  "note": "Saudi Arabia per-capita supply of rice, poultry meat (دجاج) and dates, kg per person per year. TWO datasets, never combined: FAOSTAT food balance (flag E, estimate) and GASTAT Food Security Statistics (Saudi official). They measure the same thing (supply available for consumption, waste not removed) but DISAGREE by 2–16% for the same year, except poultry 2023 (1.6%). RECOMMENDATION: use GASTAT 2025 (rice 48.1, poultry 45.0, dates 42.9), say 'المتاح للاستهلاك' and the year in the question; if a question needs a trend, use only one dataset. Avoid asking GASTAT vs FAOSTAT ordering questions across datasets. 'Poultry' is all poultry meat, not only chicken.",
+  "recommended": {
+    "dataset": "GASTAT",
+    "year": 2025,
+    "rice": 48.1,
+    "chicken": 45.0,
+    "dates": 42.9
+  },
+  "records": [
+    {
+      "id": "rice-per-capita-fao-2023",
+      "subjectKey": "rice",
+      "subject_ar": "رز",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من رز عام 2023: 53.2 كجم في السنة (مصدر: الفاو، المتاح للاستهلاك)",
+      "value": 53.2,
+      "unit": "kg-per-person-year",
+      "year": 2023,
+      "dataset": "fao",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "FAOSTAT Food Balance Sheets, element 645 (food supply quantity, kg/capita/yr); bulk file last-modified 2026-11-23",
+          "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+          "quote": "Saudi Arabia, 'Rice and products' (item 2807), Year 2023, Value 53.20, Unit kg/cap, Flag E"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "FAO estimate (flag E). 16% above GASTAT's 45.77 for the same year; the FAO 2024 figure is 8.8% above GASTAT's 52.1. Item 2807 is milled-equivalent rice."
+    },
+    {
+      "id": "rice-per-capita-fao-2024",
+      "subjectKey": "rice",
+      "subject_ar": "رز",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من رز عام 2024: 56.68 كجم في السنة (مصدر: الفاو، المتاح للاستهلاك)",
+      "value": 56.68,
+      "unit": "kg-per-person-year",
+      "year": 2024,
+      "dataset": "fao",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "FAOSTAT Food Balance Sheets, element 645 (food supply quantity, kg/capita/yr); bulk file last-modified 2026-11-23",
+          "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+          "quote": "Saudi Arabia, 'Rice and products' (item 2807), Year 2024, Value 56.680000, Unit kg/cap, Flag E"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "FAO estimate (flag E). 8.8% above GASTAT 2024 (52.1). FAO series: 2019 62.69, 2020 64.57, 2021 56.45, 2022 55.16, 2023 53.20, 2024 56.68."
+    },
+    {
+      "id": "rice-per-capita-gastat-2023",
+      "subjectKey": "rice",
+      "subject_ar": "رز",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من رز عام 2023: 45.77 كجم في السنة (مصدر: الهيئة العامة للإحصاء، المتاح للاستهلاك)",
+      "value": 45.77,
+      "unit": "kg-per-person-year",
+      "year": 2023,
+      "dataset": "gastat",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "GASTAT, Food Security Statistics 2023 (English PDF)",
+          "url": "https://www.stats.gov.sa/documents/20117/2435281/Food+Security+Statistics+2023+EN+(1).pdf/019199e4-1bb6-1278-a9ba-71fa5da8c957?t=1735455605141",
+          "quote": "The per capita share of rice was the highest among plant products in the Kingdom in 2023, reaching 45.77 kg/year"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "GASTAT 2023 edition. The 2024 edition's key-indicator table shows 45.8 for 2023 (same number rounded)."
+    },
+    {
+      "id": "rice-per-capita-gastat-2024",
+      "subjectKey": "rice",
+      "subject_ar": "رز",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من رز عام 2024: 52.1 كجم في السنة (مصدر: الهيئة العامة للإحصاء، المتاح للاستهلاك)",
+      "value": 52.1,
+      "unit": "kg-per-person-year",
+      "year": 2024,
+      "dataset": "gastat",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "GASTAT, Food Security Statistics 2024 (English PDF)",
+          "url": "https://www.stats.gov.sa/documents/20117/2435281/Food+Security+Statistics+2024+EN.pdf/77e7f7ec-e9e1-b025-e5ef-252d45a41ead?t=1765430075174",
+          "quote": "In 2024, per capita share of the total available for consumption of rice was the highest among plant products in the Kingdom, reaching 52 kg per capita per year ... Annual capita share of rice Kg/year 45.8 52.1"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Table gives 52.1; text rounds to 52. Saudi daily Al-Eqtisadiah (2026-04-12, citing GASTAT) also: 'ارتفع استهلاك الأرز بنسبة 14% ليصل إلى 52.1 كيلوجرام للفرد سنويا'.",
+      "recommended": true
+    },
+    {
+      "id": "rice-per-capita-gastat-2025",
+      "subjectKey": "rice",
+      "subject_ar": "رز",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من رز عام 2025: 48.1 كجم في السنة (مصدر: الهيئة العامة للإحصاء، المتاح للاستهلاك)",
+      "value": 48.1,
+      "unit": "kg-per-person-year",
+      "year": 2025,
+      "dataset": "gastat",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "GASTAT, Food Security Statistics 2025 (Arabic PDF; edition dated 2026-12-14)",
+          "url": "https://www.stats.gov.sa/documents/20117/2435281/Food+Security+Statistics+2025+AR.pdf/079d2764-2abf-4f5c-0fdf-4c5db384403c?t=1797226703512",
+          "quote": "(من الملخص) سجّل الأرز أعلى نصيب للفرد من إجمالي المتاح للاستهلاك بين منتجات الحبوب ... خلال عام 2025 ... بلغ نحو 48.1 كيلوجرامًا سنويًا. (جدول المؤشرات: نصيب الفرد السنوي من الأرز، كيلوجرام: 52.1 للعام 2024، 48.1 للعام 2025)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Latest edition (2025 data). Text extracted from the PDF is right-to-left scrambled; the 48.1 and 52.1 pairing is read from the key-indicators table line and the summary sentence. The jump 45.8 → 52.1 → 48.1 shows GASTAT's own series moves ±10% a year. | Planner 2026-12-18: downgraded to single — the quote was reconstructed from right-to-left scrambled PDF text; re-read the table before using.",
+      "recommended": false
+    },
+    {
+      "id": "chicken-per-capita-fao-2023",
+      "subjectKey": "chicken",
+      "subject_ar": "دجاج",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من دجاج عام 2023: 42.73 كجم في السنة (مصدر: الفاو، المتاح للاستهلاك)",
+      "value": 42.73,
+      "unit": "kg-per-person-year",
+      "year": 2023,
+      "dataset": "fao",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "FAOSTAT Food Balance Sheets, element 645 (food supply quantity, kg/capita/yr); bulk file last-modified 2026-11-23",
+          "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+          "quote": "Saudi Arabia, 'Poultry Meat' (item 2734), Year 2023, Value 42.730000, Unit kg/cap, Flag E"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Agrees within 1.6% with GASTAT 2023 (43.40), so two independent sources support ~43 kg. WARNING: FAO's own series dips here (2022 51.03, 2023 42.73, 2024 51.92)."
+    },
+    {
+      "id": "chicken-per-capita-fao-2024",
+      "subjectKey": "chicken",
+      "subject_ar": "دجاج",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من دجاج عام 2024: 51.92 كجم في السنة (مصدر: الفاو، المتاح للاستهلاك)",
+      "value": 51.92,
+      "unit": "kg-per-person-year",
+      "year": 2024,
+      "dataset": "fao",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "FAOSTAT Food Balance Sheets, element 645 (food supply quantity, kg/capita/yr); bulk file last-modified 2026-11-23",
+          "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+          "quote": "Saudi Arabia, 'Poultry Meat' (item 2734), Year 2024, Value 51.920000, Unit kg/cap, Flag E"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "FAO estimate (flag E). 10.7% above GASTAT 2024 (46.9). FAO series: 2019 46.37, 2020 48.28, 2021 48.22, 2022 51.03, 2023 42.73, 2024 51.92."
+    },
+    {
+      "id": "chicken-per-capita-gastat-2023",
+      "subjectKey": "chicken",
+      "subject_ar": "دجاج",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من دجاج عام 2023: 43.4 كجم في السنة (مصدر: الهيئة العامة للإحصاء، المتاح للاستهلاك)",
+      "value": 43.4,
+      "unit": "kg-per-person-year",
+      "year": 2023,
+      "dataset": "gastat",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "GASTAT, Food Security Statistics 2023 (English PDF)",
+          "url": "https://www.stats.gov.sa/documents/20117/2435281/Food+Security+Statistics+2023+EN+(1).pdf/019199e4-1bb6-1278-a9ba-71fa5da8c957?t=1735455605141",
+          "quote": "followed by poultry meats at 43.40 kg/year"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "GASTAT 2023 edition ('Per capita share of total supply (available for consumption)'). 'Poultry meats' = poultry meat generally, not only chicken (poultry also includes turkey, duck)."
+    },
+    {
+      "id": "chicken-per-capita-gastat-2024",
+      "subjectKey": "chicken",
+      "subject_ar": "دجاج",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من دجاج عام 2024: 46.9 كجم في السنة (مصدر: الهيئة العامة للإحصاء، المتاح للاستهلاك)",
+      "value": 46.9,
+      "unit": "kg-per-person-year",
+      "year": 2024,
+      "dataset": "gastat",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "GASTAT, Food Security Statistics 2024 (English PDF)",
+          "url": "https://www.stats.gov.sa/documents/20117/2435281/Food+Security+Statistics+2024+EN.pdf/77e7f7ec-e9e1-b025-e5ef-252d45a41ead?t=1765430075174",
+          "quote": "For poultry meat, per capita share reached 46.9 kg annually"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "GASTAT 2024 edition. Figure 5 and the 2025 edition repeat 46.9 for 2024.",
+      "recommended": true
+    },
+    {
+      "id": "chicken-per-capita-gastat-2025",
+      "subjectKey": "chicken",
+      "subject_ar": "دجاج",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من دجاج عام 2025: 45.0 كجم في السنة (مصدر: الهيئة العامة للإحصاء، المتاح للاستهلاك)",
+      "value": 45.0,
+      "unit": "kg-per-person-year",
+      "year": 2025,
+      "dataset": "gastat",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "GASTAT, Food Security Statistics 2025 (Arabic PDF; edition dated 2026-12-14)",
+          "url": "https://www.stats.gov.sa/documents/20117/2435281/Food+Security+Statistics+2025+AR.pdf/079d2764-2abf-4f5c-0fdf-4c5db384403c?t=1797226703512",
+          "quote": "(من الملخص) نصيب الفرد السنوي من لحوم الدواجن ... 2024: 46.9 ... 2025: 45.0 كيلوجرامًا (المتاح للاستهلاك)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Latest edition (2025 data). PDF text is right-to-left scrambled; 45.0 and 46.9 sit together under 'لحوم الدواجن' with years 2025/2024 in the figure and the summary sentence. Saudi press (Al-Eqtisadiah 2026-04-12, 2024 data) quoted '47 كيلوجرام ... بزيادة 8%' for the previous edition = 46.9 rounded. | Planner 2026-12-18: downgraded to single — the quote was reconstructed from right-to-left scrambled PDF text; re-read the table before using.",
+      "recommended": false
+    },
+    {
+      "id": "dates-per-capita-fao-2023",
+      "subjectKey": "dates",
+      "subject_ar": "تمر",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من تمر عام 2023: 41.57 كجم في السنة (مصدر: الفاو، المتاح للاستهلاك)",
+      "value": 41.57,
+      "unit": "kg-per-person-year",
+      "year": 2023,
+      "dataset": "fao",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "FAOSTAT Food Balance Sheets, element 645 (food supply quantity, kg/capita/yr); bulk file last-modified 2026-11-23",
+          "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+          "quote": "Saudi Arabia, 'Dates' (item 2619), Year 2023, Value 41.570000, Unit kg/cap, Flag E"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "FAO estimate (flag E). 7.7% above GASTAT 2023 (38.58)."
+    },
+    {
+      "id": "dates-per-capita-fao-2024",
+      "subjectKey": "dates",
+      "subject_ar": "تمر",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من تمر عام 2024: 37.19 كجم في السنة (مصدر: الفاو، المتاح للاستهلاك)",
+      "value": 37.19,
+      "unit": "kg-per-person-year",
+      "year": 2024,
+      "dataset": "fao",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "FAOSTAT Food Balance Sheets, element 645 (food supply quantity, kg/capita/yr); bulk file last-modified 2026-11-23",
+          "url": "https://bulks-faostat.fao.org/production/FoodBalanceSheets_E_All_Data_(Normalized).zip",
+          "quote": "Saudi Arabia, 'Dates' (item 2619), Year 2024, Value 37.190000, Unit kg/cap, Flag E"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "FAO estimate (flag E). 3.9% above GASTAT 2024 (35.8). FAO series: 2019 36.49, 2020 34.97, 2021 31.98, 2022 36.09, 2023 41.57, 2024 37.19."
+    },
+    {
+      "id": "dates-per-capita-gastat-2023",
+      "subjectKey": "dates",
+      "subject_ar": "تمر",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من تمر عام 2023: 38.58 كجم في السنة (مصدر: الهيئة العامة للإحصاء، المتاح للاستهلاك)",
+      "value": 38.58,
+      "unit": "kg-per-person-year",
+      "year": 2023,
+      "dataset": "gastat",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "GASTAT, Food Security Statistics 2023 (English PDF)",
+          "url": "https://www.stats.gov.sa/documents/20117/2435281/Food+Security+Statistics+2023+EN+(1).pdf/019199e4-1bb6-1278-a9ba-71fa5da8c957?t=1735455605141",
+          "quote": "followed by dates at 38.58 kg/year"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "GASTAT 2023 edition."
+    },
+    {
+      "id": "dates-per-capita-gastat-2024",
+      "subjectKey": "dates",
+      "subject_ar": "تمر",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من تمر عام 2024: 35.8 كجم في السنة (مصدر: الهيئة العامة للإحصاء، المتاح للاستهلاك)",
+      "value": 35.8,
+      "unit": "kg-per-person-year",
+      "year": 2024,
+      "dataset": "gastat",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "verified",
+      "sources": [
+        {
+          "name": "GASTAT, Food Security Statistics 2024 (English PDF)",
+          "url": "https://www.stats.gov.sa/documents/20117/2435281/Food+Security+Statistics+2024+EN.pdf/77e7f7ec-e9e1-b025-e5ef-252d45a41ead?t=1765430075174",
+          "quote": "followed by dates at 36 kg per year (figure 4 labels: dates 38.6 for 2023, 35.8 for 2024)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Text says 36, the chart label says 35.8; value recorded is the chart label, rounds to 36. Saudipedia 'Dates in Saudi Arabia' says about 35.1 kg (undated, not recorded).",
+      "recommended": true
+    },
+    {
+      "id": "dates-per-capita-gastat-2025",
+      "subjectKey": "dates",
+      "subject_ar": "تمر",
+      "kind": "per-capita",
+      "claim_ar": "نصيب الفرد في السعودية من تمر عام 2025: 42.9 كجم في السنة (مصدر: الهيئة العامة للإحصاء، المتاح للاستهلاك)",
+      "value": 42.9,
+      "unit": "kg-per-person-year",
+      "year": 2025,
+      "dataset": "gastat",
+      "definition": "food supply available for consumption per person (supply side, waste not removed) — NOT measured eating",
+      "confidence": "single",
+      "sources": [
+        {
+          "name": "GASTAT, Food Security Statistics 2025 (Arabic PDF; edition dated 2026-12-14)",
+          "url": "https://www.stats.gov.sa/documents/20117/2435281/Food+Security+Statistics+2025+AR.pdf/079d2764-2abf-4f5c-0fdf-4c5db384403c?t=1797226703512",
+          "quote": "... وفيما يتعلق بالفواكه، بلغ نصيب الفرد من التمور 42.9 كيلوجرامًا سنويًا (المتاح للاستهلاك)"
+        }
+      ],
+      "retrieved": "2026-12-18",
+      "note": "Latest edition (2025 data). GASTAT dates jumped 35.8 → 42.9 in one year (+20%) while 2025 self-sufficiency rose to 126.3%; real eating does not move that much, so this is a supply-side number. | Planner 2026-12-18: downgraded to single — the quote was reconstructed from right-to-left scrambled PDF text; re-read the table before using.",
+      "recommended": false
+    }
+  ]
+}

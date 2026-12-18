@@ -123,6 +123,38 @@ export interface CandidateMediaSlot {
   visualCheck?: MediaVisualCheck | null;
   /** Other images discovery found for this slot; one can be chosen instead. */
   suggestions?: CandidateMediaSuggestion[] | null;
+  /**
+   * Voice clips the owner's fetch tool cut from the slot's YouTube results,
+   * stored but not attached. Best (lowest rank) first, at most 3.
+   */
+  preparedClips?: CandidatePreparedClip[] | null;
+  /**
+   * The server's read-time mark: this slot asks for a spoken line, so the
+   * fetch tool prepares clips for it. Never stored.
+   */
+  voiceClip?: boolean;
+  /** Set when the fetch tool finished preparing this slot, clips or none. */
+  preparation?: {
+    finishedAt: string;
+    /** Per result the tool could not use, why (e.g. «ما لقيت كلام»). */
+    notes: { videoId: string; note: string }[];
+  } | null;
+}
+
+/** A clip cut where a character speaks, waiting to be chosen. */
+export interface CandidatePreparedClip {
+  videoId: string;
+  /** The slot suggestion it was cut from. */
+  downloadUrl: string;
+  /** The result's place in the slot's ranked list (0 = best). */
+  rank: number;
+  startSeconds: number;
+  seconds: number;
+  transcript?: string;
+  /** What the voice check heard; absent when nobody listened. */
+  voiceOk?: boolean;
+  checkNote?: string;
+  audioUrl: string;
 }
 
 export interface CandidateMediaSuggestion {
