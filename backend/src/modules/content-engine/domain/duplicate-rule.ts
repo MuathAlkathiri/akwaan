@@ -78,6 +78,7 @@ export function isOtherChallenge(
 const SETTLED_DISTINCTIONS: ReadonlySet<ComparisonReasonCode> = new Set([
   'DISTINCT_SUBJECT_PRESENTATION',
   'DISTINCT_COMPOSED_DRAWING',
+  'DISTINCT_OWNER_PICTURE',
   'DISTINCT_SOURCED_RECORD',
   'DISTINCT_DISH_CARD_SET',
 ]);
