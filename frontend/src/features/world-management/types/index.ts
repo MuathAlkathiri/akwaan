@@ -431,8 +431,15 @@ export interface EkshifniPayload {
  */
 export interface LaTahriqhaPayload {
   variant: "la-tahriqha";
+  /** Absent means cards. Typed dishes carry pantry keys instead of cards. */
+  inputMode?: "cards" | "typed";
   dishName: LocalizedText;
   dishNote?: LocalizedText;
+  /** Typed: five distinct pantry canonical keys. */
+  ingredientKeys?: string[];
+  /** Typed: pantry keys the dish name already mentions (refused as picks). */
+  nameKeys?: string[];
+  /** Always sent; empty for a typed dish. */
   ingredients: Array<{
     localId: string;
     label: LocalizedText;

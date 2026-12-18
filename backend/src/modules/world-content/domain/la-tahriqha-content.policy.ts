@@ -1,3 +1,4 @@
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   LA_TAHRIQHA_CORRECT_COUNT,
   LA_TAHRIQHA_DISTRACTOR_COUNT,
@@ -5,6 +6,7 @@ import {
   LA_TAHRIQHA_MAX_SELECTION,
   LA_TAHRIQHA_MIN_SELECTION,
   LA_TAHRIQHA_PERFECT_BONUS,
+  LA_TAHRIQHA_STAPLE_KEYS,
 } from './world-content.constants';
 import {
   LaTahriqhaIngredientAuthoring,
@@ -36,6 +38,104 @@ const text = (value: unknown): string =>
     ? String((value as { ar: string }).ar).trim()
     : '';
 
+export function laTahriqhaInputMode(
+  payload: Partial<LaTahriqhaPayload> | undefined,
+): 'cards' | 'typed' {
+  return payload?.inputMode === 'typed' ? 'typed' : 'cards';
+}
+
+const STAPLES: ReadonlySet<string> = new Set(LA_TAHRIQHA_STAPLE_KEYS);
+
+/** True when the key (any spelling) normalizes to an approved kitchen staple. */
+export function isLaTahriqhaStapleKey(key: string): boolean {
+  return STAPLES.has(normalizeAnswer(key));
+}
+
+/**
+ * The typed dish: pantry keys instead of eight cards — every true core
+ * ingredient of the dish, at least five and no upper limit (spec §10.2). Any of
+ * them counts as a correct pick; five correct picks is the full dish. Keys
+ * compare after `normalizeAnswer`, because pantry keys are answer-library
+ * canonical keys.
+ */
+function validateTypedKeys(
+  raw: Partial<LaTahriqhaPayload>,
+  pantryKeys: ReadonlySet<string> | undefined,
+): WorldContentIssue[] {
+  const problems: WorldContentIssue[] = [];
+  const rawKeys: unknown[] = Array.isArray(raw.ingredientKeys)
+    ? raw.ingredientKeys
+    : [];
+  const keys = rawKeys.map((key) =>
+    typeof key === 'string' ? normalizeAnswer(key) : '',
+  );
+  if (keys.length < LA_TAHRIQHA_CORRECT_COUNT || keys.some((key) => !key)) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID',
+        `لا تحرقها typed requires at least ${LA_TAHRIQHA_CORRECT_COUNT} non-empty ingredient keys`,
+      ),
+    );
+  }
+  if (new Set(keys).size !== keys.length) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_KEYS_DUPLICATE',
+        'The typed ingredient keys must be distinct',
+      ),
+    );
+  }
+  if (keys.some((key) => STAPLES.has(key))) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_STAPLE_KEY',
+        'A kitchen staple cannot be one of the dish ingredients',
+      ),
+    );
+  }
+  const rawNameKeys: unknown[] = Array.isArray(raw.nameKeys)
+    ? raw.nameKeys
+    : [];
+  const nameKeys = rawNameKeys.map((key) =>
+    typeof key === 'string' ? normalizeAnswer(key) : '',
+  );
+  if (nameKeys.some((key) => !key)) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_NAME_KEY_INVALID',
+        'Every name key must be a non-empty string',
+      ),
+    );
+  }
+  if (keys.some((key) => key && nameKeys.includes(key))) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_NAME_KEY_OVERLAP',
+        'An ingredient named in the dish title cannot be one of the dish ingredients',
+      ),
+    );
+  }
+  if (pantryKeys && keys.some((key) => key && !pantryKeys.has(key))) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_KEY_UNKNOWN',
+        'Every typed ingredient key must exist in the pantry',
+      ),
+    );
+  }
+  // A misspelled name key («دجاجة» for the pantry's «دجاج») would never match
+  // a pick, so the title ingredient would burn instead of being refused.
+  if (pantryKeys && nameKeys.some((key) => key && !pantryKeys.has(key))) {
+    problems.push(
+      issue(
+        'LA_TAHRIQHA_TYPED_NAME_KEY_UNKNOWN',
+        'Every name key must exist in the pantry',
+      ),
+    );
+  }
+  return problems;
+}
+
 /**
  * The eight cards.
  *
@@ -47,6 +147,7 @@ const text = (value: unknown): string =>
  */
 export function validateLaTahriqhaPayload(
   raw: Partial<LaTahriqhaPayload> | undefined,
+  pantryKeys?: ReadonlySet<string>,
 ): WorldContentIssue[] {
   const problems: WorldContentIssue[] = [];
   if (raw?.variant !== 'la-tahriqha') {
@@ -61,6 +162,11 @@ export function validateLaTahriqhaPayload(
     problems.push(
       issue('LA_TAHRIQHA_DISH_NAME_REQUIRED', 'لا تحرقها requires a dish name'),
     );
+  }
+  if (laTahriqhaInputMode(raw) === 'typed') {
+    problems.push(...validateTypedKeys(raw ?? {}, pantryKeys));
+    pushTimerProblem(problems, raw);
+    return problems;
   }
   const ingredients: Array<Partial<LaTahriqhaIngredientAuthoring>> =
     Array.isArray(raw?.ingredients) ? raw.ingredients : [];
@@ -128,6 +234,14 @@ export function validateLaTahriqhaPayload(
       ),
     );
   }
+  pushTimerProblem(problems, raw);
+  return problems;
+}
+
+function pushTimerProblem(
+  problems: WorldContentIssue[],
+  raw: Partial<LaTahriqhaPayload> | undefined,
+): void {
   if (
     raw?.timerSeconds !== undefined &&
     (!Number.isInteger(raw.timerSeconds) || Number(raw.timerSeconds) < 5)
@@ -139,7 +253,6 @@ export function validateLaTahriqhaPayload(
       ),
     );
   }
-  return problems;
 }
 
 export interface LaTahriqhaDishGrade {

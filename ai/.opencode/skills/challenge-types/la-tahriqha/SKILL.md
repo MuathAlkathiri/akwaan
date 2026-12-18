@@ -101,3 +101,130 @@ identity policy on the set of correct and distractor ingredients.
 - Distractors no one would ever pick (the choice stops being a choice).
 - Correct ingredients that are disputed between regions or households.
 - Garnish-level ingredients standing in for the recipe.
+
+## Typed variant (2026-12-18, behind switches, both off)
+
+Everything above describes the cards mode, which stays the default: a payload
+without `inputMode` is `cards`. The typed mode is a second way to play the same
+dish. Spec: `docs/superpowers/specs/2026-12-18-la-tahriqha-typed-ingredients-design.md`
+(§3, §5, §10.1, §10.2).
+
+- **Shown before the reveal:** the dish name only. No cards, no hint list.
+- **Input:** the قائد الطبق types and picks from the Food pantry suggestions
+  (`content-sources/food/pantry.json`, ~300 ingredients, loaded into the Food
+  answer library as kind `ingredient`). Each pick is a removable chip; three to
+  five picks, window `LA_TAHRIQHA_TYPED_DISH_SECONDS = 45`.
+- **What counts:** a dish's `ingredientKeys` are **every** true core ingredient
+  (at least five, no upper limit; protein variants included unless the dish
+  name states the protein). Any of them counts as correct. Scoring is unchanged:
+  3 correct = 3, 4 = 4, 5 = 7 (full dish). **Any pick that is not one of the
+  dish's ingredients burns the dish** (0). Feedback only at resolution.
+- **Parent/sibling rule (Data):** the captain types the natural word. If the
+  dish has جبن موزاريلا and he types «جبن», جبن is not one of its keys and the
+  dish burns. So when a pantry parent, child or near sibling of a core key is
+  something players would call correct for that dish, list it in `typedKeys`
+  too (pizza with mozzarella → `جبن موزاريلا` and `جبن`). Staple parents (سكر،
+  زيت، بصل…) need nothing: their pick is refused, not burned. The pantry's
+  groups (general ← specific and siblings):
+  - لحم ← لحم غنم، لحم بقر، لحم حاشي، لحم مفروم
+  - سمك ← هامور، كنعد، سلمون، تونة، سردين، أنشوفة، زبيدي
+  - جبن ← جبن موزاريلا، جبن شيدر، جبن بارميزان، جبن فيتا، جبن أبيض، جبن حلوم، جبن كريمي، جبن قشقوان، ماسكربوني، ريكوتا، صلصة جبن
+  - خبز ← خبز محمص، توست، صامولي، رقاق، تميس، خبز فرنسي، تورتيلا، بقسماط
+  - عجين ← جلاش، عجينة بف، عجينة كنافة
+  - طماطم ← صلصة طماطم، كاتشب
+  - كزبرة ← كزبرة ناشفة
+  - فلفل رومي ← فلفل حار، فلفل مشوي، شطة، بابريكا
+  - ليمون ← ليمون أسود، ليمون مخلل، ملح ليمون
+  - حليب ← حليب مكثف، حليب مبخر، حليب بودرة، حليب جوز الهند
+  - زبادي ← لبن، لبنة
+  - كريمة ← كريمة مخفوقة، كريمة حامضة، قشطة
+  - مكسرات ← لوز، فستق، جوز، بندق، كاجو، صنوبر، فول سوداني، بيكان
+  - فاصوليا خضراء ← فاصوليا بيضاء، فاصوليا حمراء، فاصوليا سوداء، لوبيا
+  - دقيق ← دقيق بر، دقيق ذرة، سميد
+  - قمح ← جريش، برغل، فريكة
+  - معكرونة ← شعيرية، لسان عصفور، نودلز
+  - خل ← خل بلسمي
+  - شاي ← شاي أخضر
+  - شوكولاتة ← شوكولاتة بيضاء، كاكاو
+  - تمر ← دبس
+  - توت ← توت أزرق، توت بري
+  - يانسون ← يانسون نجمي
+  - بسكويت ← بسكويت ليدي فنقرز
+  - مخلل ← ليمون مخلل، عنبة
+  - فواكه مشكلة ← تفاح، موز، فراولة، أناناس، عنب، كيوي، مانجو
+- **Staple rule:** the staples are offered like any ingredient, but a pick is
+  refused — no score, no burn, not added — with
+  «هذا من المكونات الأساسية، اختر غيره». The exact list
+  (`LA_TAHRIQHA_STAPLE_KEYS`): ملح، ماء، زيت، سمن، زبدة، سكر، فلفل أسود،
+  بهارات مشكلة، بصل، ثوم. طماطم، هيل and قرفة are ordinary ingredients. A
+  staple is never one of a dish's `ingredientKeys`.
+- **Name-key rule:** an ingredient named in the dish title (دجاج in «كبسة
+  دجاج») is the dish's `nameKeys`; a pick of one is refused the same way with
+  «مذكور في اسم الطبق، اختر غيره». `nameKeys` never overlap `ingredientKeys`.
+- **Single-recipe rule (§10.2):** a typed dish needs one agreed recipe. Recipes
+  that differ only in the protein still count as one (مضغوط، جريش); a dish whose
+  recipes differ beyond the protein (فلافل حمص/فول، مطبق حلو/مالح), or with fewer
+  than five core ingredients, is not used typed.
+- **Dish record fields** (`content-sources/food/<scope>/dishes.json`, Data role,
+  owner approves with `status: "approved"`): `singleRecipe: true`; `typedKeys` —
+  every true core ingredient as pantry `canonicalKey`s, found in at least two
+  sources, none a staple, none in `nameKeys`; `nameKeys`; `coreCheck:
+  { keys, sourceIds }` with `keys` equal to `typedKeys` as a set and at least two
+  `sourceIds` from the record's `sources`. Every key must exist in the pantry.
+- **Payload:** `mechanicPayload.inputMode: 'typed'`, `ingredientKeys` (≥5,
+  distinct, pantry keys, no staple), `nameKeys`. Policy codes include
+  `LA_TAHRIQHA_TYPED_KEY_COUNT_INVALID`, `LA_TAHRIQHA_TYPED_KEYS_DUPLICATE`,
+  `LA_TAHRIQHA_TYPED_STAPLE_KEY`, `LA_TAHRIQHA_TYPED_NAME_KEY_INVALID`,
+  `LA_TAHRIQHA_TYPED_NAME_KEY_OVERLAP`, `LA_TAHRIQHA_TYPED_KEY_UNKNOWN`,
+  `LA_TAHRIQHA_TYPED_NAME_KEY_UNKNOWN` (a name key outside the pantry — a
+  misspelling would let the title ingredient burn instead of being refused).
+- **Switches, both default off:** `ENGINE_LA_TAHRIQHA_TYPED_ENABLED` (the engine
+  composes typed items from approved records) and
+  `LA_TAHRIQHA_TYPED_PLAY_ENABLED` (the launcher draws typed dishes instead of
+  cards). With play off, a typed item is never drawn.
+- **Pantry status:** the pantry file exists in the repo but is not imported into
+  any World until the owner approves it.
+
+### Before switching on
+
+Nothing below has been run. Each step needs the owner's go-ahead; the pantry
+is imported only after the owner approves it.
+
+1. **Import the pantry into the Food World (once, per environment).**
+   - The file shape and the import shape differ. `content-sources/food/pantry.json`
+     is `{ version, entries: [{ canonicalKey, forms }] }`; the import route takes a
+     **top-level array** of rows `{ forms, scopeId? }` and uses `forms[0]`
+     (normalized) as the canonical key. So send `.entries` mapped to `{ forms }`
+     with **no `scopeId`** (World-wide), e.g.
+     `jq '[.entries[] | {forms}]' content-sources/food/pantry.json > pantry-rows.json`.
+     Every entry's `forms[0]` normalizes to its `canonicalKey`, so the keys survive.
+   - Route: `POST /admin/content-engine/answer-aliases/<foodWorldId>/import?kind=ingredient`
+     (admin JWT, `multipart/form-data`, the JSON file in the field **`entries`**,
+     at most 10 MB). Without `?kind=ingredient` the rows are stored as
+     `character` and the launcher will not see a pantry. The Admin aliases screen
+     cannot send `kind`, so this is an API call, not a screen action.
+   - Check first: (a) the Food World's current alias count plus ~300 pantry rows
+     stays ≤ `ANSWER_ALIAS_CATALOG_CEILING` (2000) — over it the import is refused
+     (`ANSWER_ALIAS_IMPORT_CAPACITY`) and the play-time catalogue reader returns
+     nothing; (b) no existing Food alias of **any kind** shares a canonical key or
+     form with a pantry entry — the collision check is cross-kind, and one clash
+     refuses the whole file (`ANSWER_ALIAS_IMPORT_COLLISION`, with the row number).
+     The import is all-or-nothing; rows identical to existing ones are skipped.
+   - After: `GET /admin/content-engine/answer-aliases/<foodWorldId>?kind=ingredient`
+     should list ~300 entries.
+2. **Engine switch `ENGINE_LA_TAHRIQHA_TYPED_ENABLED`** — only when:
+   - approved records carry `singleRecipe`, `typedKeys`, `nameKeys` (all pantry
+     keys) and `coreCheck`;
+   - the batch review card shows typed dishes (it lists `ingredientKeys`, the
+     name keys and «N مكوّن صحيح»);
+   - the Scope still has approved **card** records: `assertCanFill`,
+     `readiness()` and `dishCanReturn` count card dishes only, and typed dishes
+     take only the odd ordinal slots of a batch (the even slots stay cards).
+3. **Play switch `LA_TAHRIQHA_TYPED_PLAY_ENABLED`** — only when:
+   - step 1 is done on that environment (the launcher refuses every typed launch
+     without a pantry, and refuses a dish whose `ingredientKeys` or `nameKeys`
+     are missing from it);
+   - enough typed dishes are approved and published in the Food World (with the
+     switch on the launcher draws **only** typed dishes);
+   - the owner's new phone/TV typed UI has shipped. The current player panel is
+     the cards UI; do not turn this on before the typed UI is live.

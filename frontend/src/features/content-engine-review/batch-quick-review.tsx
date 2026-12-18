@@ -170,13 +170,24 @@ function top5CardOf(candidate: ReviewCandidate): Top5View | null {
   };
 }
 
-/** لا تحرقها: the dish as the reviewer judges it — name, picture, eight cards. */
+/**
+ * لا تحرقها: the dish as the reviewer judges it — name, picture, and either
+ * the eight cards or, for a typed dish, every true core ingredient as pantry
+ * keys (all of them correct) plus the keys named in the dish title.
+ */
 type DishView = {
   dishName: string;
   dishNote?: string;
   revealPicture: string | null;
   cards: Array<{ localId: string; label: string; correct: boolean }>;
+  /** Present only for a typed dish (`inputMode: "typed"`). */
+  typed?: { ingredientKeys: string[]; nameKeys: string[] };
 };
+
+const stringList = (raw: unknown): string[] =>
+  Array.isArray(raw)
+    ? raw.filter((key): key is string => typeof key === "string" && key.trim() !== "").map((key) => key.trim())
+    : [];
 
 function laTahriqhaDishOf(candidate: ReviewCandidate): DishView | null {
   const payload = candidate.draft?.mechanicPayload as
@@ -184,20 +195,34 @@ function laTahriqhaDishOf(candidate: ReviewCandidate): DishView | null {
         variant?: string;
         dishName?: { ar?: string };
         dishNote?: { ar?: string };
+        inputMode?: string;
+        ingredientKeys?: unknown;
+        nameKeys?: unknown;
         ingredients?: Array<{ localId?: string; label?: { ar?: string }; correct?: boolean }>;
       }
     | undefined;
   if (payload?.variant !== "la-tahriqha") return null;
+  const typed = payload.inputMode === "typed";
   return {
     dishName: payload.dishName?.ar?.trim() || "—",
     dishNote: payload.dishNote?.ar?.trim() || undefined,
     // Shown at the reveal only, so it lives in revealMedia, never in media.
     revealPicture: candidate.draft?.revealMedia?.assets?.[0]?.url || null,
-    cards: (payload.ingredients ?? []).map((card, index) => ({
-      localId: card.localId ?? `card-${index}`,
-      label: card.label?.ar?.trim() || "—",
-      correct: card.correct === true,
-    })),
+    cards: typed
+      ? []
+      : (payload.ingredients ?? []).map((card, index) => ({
+          localId: card.localId ?? `card-${index}`,
+          label: card.label?.ar?.trim() || "—",
+          correct: card.correct === true,
+        })),
+    ...(typed
+      ? {
+          typed: {
+            ingredientKeys: stringList(payload.ingredientKeys),
+            nameKeys: stringList(payload.nameKeys),
+          },
+        }
+      : {}),
   };
 }
 
@@ -282,6 +307,7 @@ export function answerOf(candidate: ReviewCandidate): string {
   const payload = candidate.draft?.answerPayload;
   if (!payload) return "—";
   const dish = laTahriqhaDishOf(candidate);
+  if (dish?.typed) return `${dish.typed.ingredientKeys.length} مكوّن صحيح`;
   if (dish) {
     const correct = dish.cards.filter((card) => card.correct).length;
     return `${correct} صحيحة · ${dish.cards.length - correct} فخ`;
@@ -1049,6 +1075,29 @@ export function BatchQuickReview({
                         <span className="ms-2 text-small font-normal text-muted-foreground">{dish.dishNote}</span>
                       )}
                     </p>
+                    {dish.typed ? (
+                      // A typed dish: every key counts as correct; the room
+                      // types them, so there are no traps to show.
+                      <div className="space-y-1" data-testid="batch-card-dish-typed">
+                        <ul className="grid grid-cols-2 gap-1">
+                          {dish.typed.ingredientKeys.map((key) => (
+                            <li
+                              key={key}
+                              data-testid="batch-card-dish-key"
+                              className="flex items-center gap-1 rounded border border-brand-navy bg-muted px-2 py-1 text-small font-semibold"
+                            >
+                              <Check className="size-3.5 shrink-0" aria-label="صحيح" />
+                              <span>{key}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        {dish.typed.nameKeys.length > 0 && (
+                          <p className="text-caption text-muted-foreground" data-testid="batch-card-dish-name-keys">
+                            مذكور في الاسم: {dish.typed.nameKeys.join("، ")}
+                          </p>
+                        )}
+                      </div>
+                    ) : (
                     <ul className="grid grid-cols-2 gap-1" data-testid="batch-card-dish-cards">
                       {dish.cards.map((card) => (
                         <li
@@ -1067,6 +1116,7 @@ export function BatchQuickReview({
                         </li>
                       ))}
                     </ul>
+                    )}
                   </div>
                 );
               })()}

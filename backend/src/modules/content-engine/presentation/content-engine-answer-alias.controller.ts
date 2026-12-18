@@ -21,6 +21,7 @@ import {
 import { Roles } from '../../../common/decorators/roles.decorator';
 import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
 import { RolesGuard } from '../../../common/guards/roles.guard';
+import { isAnswerAliasKind } from '../../world-content/domain/answer-alias.policy';
 import { UserRole } from '../../users/schemas/user.schema';
 import {
   AnswerAliasAdminService,
@@ -71,7 +72,10 @@ export class ContentEngineAnswerAliasController {
     @Param('worldId') worldId: string,
     @UploadedFile() file: { buffer: Buffer } | undefined,
     @CurrentUser() user: AuthenticatedUser,
+    @Query('kind') kind?: string,
   ) {
+    if (kind !== undefined && !isAnswerAliasKind(kind))
+      throw new BadRequestException('Invalid kind');
     let entries: unknown;
     try {
       entries = JSON.parse(file?.buffer.toString('utf8') ?? '');
@@ -79,7 +83,12 @@ export class ContentEngineAnswerAliasController {
       throw new BadRequestException('Invalid import entries');
     }
     return envelope(
-      await this.aliases.importCharacters(worldId, entries, user.id),
+      await this.aliases.importNames(
+        worldId,
+        entries,
+        user.id,
+        kind ?? 'character',
+      ),
     );
   }
 

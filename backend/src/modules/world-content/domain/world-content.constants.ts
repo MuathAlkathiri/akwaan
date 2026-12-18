@@ -6,6 +6,8 @@
  * board composition, readiness, and match selection never restate a literal.
  */
 
+import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+
 export enum WorldContentStatus {
   DRAFT = 'draft',
   ACTIVE = 'active',
@@ -323,7 +325,7 @@ export const LA_TAHRIQHA_CORRECT_COUNT = 5;
 export const LA_TAHRIQHA_DISTRACTOR_COUNT = 3;
 /** A team must commit to at least three ingredients for the dish to count. */
 export const LA_TAHRIQHA_MIN_SELECTION = 3;
-/** And may never name more than five, because five is the whole recipe. */
+/** And may never lock more than five: five correct picks is the full dish (a typed dish may hold more true ingredients, §10.2). */
 export const LA_TAHRIQHA_MAX_SELECTION = 5;
 /**
  * The extra paid for naming the exact recipe.
@@ -341,6 +343,35 @@ export const LA_TAHRIQHA_PERFECT_BONUS = 2;
  * `timerSeconds`, and this is only what a dish that says nothing gets.
  */
 export const LA_TAHRIQHA_DEFAULT_DISH_SECONDS = 30;
+
+/** The window for one typed dish: the captain types, so it gets longer than the card baseline. */
+export const LA_TAHRIQHA_TYPED_DISH_SECONDS = 45;
+
+/**
+ * Kitchen staples every dish quietly assumes. Naming one proves nothing about
+ * the dish and can never be one of its five, so a typed pick of one is refused
+ * rather than burned. Stored as `normalizeAnswer` forms because pantry keys
+ * (the Food answer library's canonicalKeys) are compared in that form.
+ */
+export const LA_TAHRIQHA_STAPLE_KEYS: readonly string[] = [
+  'ملح',
+  'ماء',
+  'زيت',
+  'سمن',
+  'زبدة',
+  'سكر',
+  'فلفل أسود',
+  'بهارات مشكلة',
+  'بصل',
+  'ثوم',
+].map((staple) => normalizeAnswer(staple));
+
+/** Refusal copy for a staple pick. */
+export const LA_TAHRIQHA_STAPLE_MESSAGE_AR =
+  'هذا من المكونات الأساسية، اختر غيره';
+
+/** Refusal copy for an ingredient already named in the dish title. */
+export const LA_TAHRIQHA_NAME_KEY_MESSAGE_AR = 'مذكور في اسم الطبق، اختر غيره';
 
 /** Music Signature: من أول نغمة. */
 export const FIRST_NOTE_SLUG = 'first-note';

@@ -27,6 +27,11 @@ export interface MatchSelectableContentItem {
   media?: unknown;
   /** `mechanicPayload.variant`, when the mechanic authored one. */
   mechanicVariant?: string;
+  /**
+   * «لا تحرقها» only: `mechanicPayload.inputMode`, with absent read as
+   * `cards`. Set on every la-tahriqha item, absent on every other.
+   */
+  laTahriqhaInputMode?: 'cards' | 'typed';
   /** `mechanicPayload.authorSafetyConfirmation`, when the mechanic requires it. */
   authorSafetyConfirmation?: boolean;
   /** `mechanicPayload.comboStage`, when the mechanic authored a Combo stage. */
