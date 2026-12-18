@@ -59,9 +59,6 @@ export const dishRecordsPath = (scopeKey: string): string =>
 /** The fixed question every dish is asked under (the Admin form's wording). */
 export const LA_TAHRIQHA_PROMPT_AR = 'وش مكوّنات هذا الطبق؟';
 
-/** The slot dish pictures had until 2026-12-19; no registry entry reads it now. */
-export const LA_TAHRIQHA_DISH_IMAGE_SLOT = 'dish-image';
-
 /** A reference a dish record was checked against. Optional since 2026-12-10. */
 export interface DishSource {
   /** Short stable id the cards may refer to, e.g. `wiki-en`. */
@@ -627,16 +624,6 @@ export interface ComposedDishItem {
   payload: LaTahriqhaPayload;
   factualClaim: string;
   stamp: LaTahriqhaDishStamp;
-  /** Never read: a dish asks for no picture (owner, 2026-12-19). */
-  mediaIntent?: {
-    slotKey: string;
-    subject: string;
-    subjectAr: string;
-    kind: 'object';
-    mustNotShow: string[];
-    altText: string;
-    pinned?: PinnedMedia;
-  };
 }
 
 /**
@@ -916,17 +903,6 @@ export function composeTypedDishItem(
       basis: dishBasis(record),
       sources: Array.isArray(record.sources) ? record.sources : [],
       inputMode: 'typed',
-    },
-    mediaIntent: {
-      slotKey: LA_TAHRIQHA_DISH_IMAGE_SLOT,
-      subject: (record.imageSubject?.trim() || record.dishName.en).trim(),
-      subjectAr: record.dishName.ar.trim(),
-      kind: 'object',
-      mustNotShow: [],
-      altText: `صورة ${record.dishName.ar.trim()}`,
-      ...(pinnedMediaOf(record.image)
-        ? { pinned: pinnedMediaOf(record.image) }
-        : {}),
     },
   };
 }

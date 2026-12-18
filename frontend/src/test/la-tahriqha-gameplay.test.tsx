@@ -273,7 +273,7 @@ describe("cards: the shared screen", () => {
         }),
       }),
     );
-    expect(screen.queryByTestId("la-tahriqha-dish-image")).toBeNull();
+    expect(screen.queryByTestId("la-tahriqha-dish-picture")).toBeNull();
     expect(document.body.innerHTML).not.toContain("leak.webp");
   });
 
@@ -401,7 +401,11 @@ describe("typed: the shared screen", () => {
     expect(screen.getByTestId("la-tahriqha-tv-burn")).toHaveTextContent(
       "«زيتون» مو من الخمسة",
     );
-    expect(screen.getByTestId("la-tahriqha-dish-image")).toBeInTheDocument();
+    // The drawn plate, even when an old server still sends the dish's photo.
+    const picture = screen.getByTestId("la-tahriqha-dish-picture");
+    expect(picture.querySelector("svg")).not.toBeNull();
+    expect(picture.querySelector("img")).toBeNull();
+    expect(document.body.innerHTML).not.toContain("kabsa.webp");
     expect(screen.getByTestId("la-tahriqha-slot-4")).toHaveAttribute(
       "data-written",
       "false",

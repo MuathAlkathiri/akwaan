@@ -40,7 +40,6 @@ const KABSA = { id: "dish-kabsa", dishName: "كبسة دجاج" };
 const KABSA_REVEALED = {
   ...KABSA,
   dishNote: "طبق الجزيرة الأول",
-  media: null,
   nameKeys: ["chicken"],
   ingredients: CORE.map((key) => ({ key, label: label(key) })),
 };
@@ -198,7 +197,6 @@ const MANSAF = {
   id: "dish-mansaf",
   dishName: "المنسف الأردني بالجميد واللحم البلدي",
   dishNote: "الطبق الوطني الأردني، يقدّم في المناسبات والأعراس",
-  media: null,
   ingredients: CARDS,
 };
 
