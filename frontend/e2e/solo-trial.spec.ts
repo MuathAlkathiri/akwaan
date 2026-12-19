@@ -45,7 +45,9 @@ async function look(page: Page, name: string) {
       else if (leaf) {
         for (const y of [box.top + 3, box.bottom - 3]) {
           const top = document.elementFromPoint(box.left + box.width / 2, y);
-          if (top && !top.contains(node) && !node.contains(top))
+          // Lines of one paragraph may share a pixel or two.
+          const block = node.closest("h1, h2, p, button, li") ?? node;
+          if (top && !top.contains(node) && !block.contains(top))
             problems.push(`covered: ${node.textContent?.slice(0, 40)}`);
         }
       }
