@@ -1,0 +1,1118 @@
+{
+  "dataset": "cup-arab",
+  "scope": "football/world-cup",
+  "generated": "2026-12-19",
+  "note": "Bank for «العرب في المونديال» (cup-arab), اقرأ خصمك. Arab moments of 2026 sit in cup-2026. Every row rests on two independent sites, each quoted in its own words. difficulty is a judgement. A wrong option with basis \"evidence\" also carries a page that places it elsewhere.",
+  "rows": [
+    {
+      "key": "ar-first-saudi-goal",
+      "template": "arab-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Fuad Anwar scored Saudi Arabia's first World Cup goal, against the Netherlands in 1994.",
+      "subject": [
+        "Fuad Anwar",
+        "Saudi Arabia 1994"
+      ],
+      "prompt": "مين سجل أول هدف للسعودية في تاريخ كأس العالم؟",
+      "options": [
+        "فؤاد أنور",
+        "ماجد عبدالله",
+        "سامي الجابر",
+        "سعيد العويران"
+      ],
+      "reasons": [
+        "قائد المنتخب في نفس المباراة وما سجل",
+        "سجل ثاني هدف للسعودية، على المغرب",
+        "سجل هدف بلجيكا في نفس البطولة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ماجد عبدالله",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "سامي الجابر",
+          "basis": "evidence",
+          "source": {
+            "source": "Gulf News",
+            "url": "https://gulfnews.com/sport/football/the-history-of-arab-nations-at-the-world-cup-1.2105382",
+            "quote": "Sami Al Jaber got the other against Morocco, while Saeed Al Owairan scored the famous goal against Belgium."
+          }
+        },
+        {
+          "option": "سعيد العويران",
+          "basis": "evidence",
+          "source": {
+            "source": "FOX Sports",
+            "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+            "quote": "Al-Owairan's goal gave Saudi Arabia the 1-0 win over Belgium."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en-om/lists/legacy-saudi-arabia-world-cup-journey-maradona-goal-stunning-lionel-messi-argentina/blt1a485c2ca4d9f703",
+          "quote": "Drawn into a group containing the Netherlands, Belgium, and Morocco, Fuad Anwar ensured the perfect start when he opened the scoring against the Dutch."
+        },
+        {
+          "source": "Saudipedia",
+          "url": "https://saudipedia.com/en/article/1077/society/sports/saudi-arabia-in-the-fifa-world-cup",
+          "quote": "June 20, 1994 | Washington DC | Saudi Arabia X Netherlands | 1 - 2 | Fuad Anwar |"
+        }
+      ]
+    },
+    {
+      "key": "ar-shehri",
+      "template": "arab-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Saleh Al-Shehri scored Saudi Arabia's equaliser against Argentina in 2022.",
+      "subject": [
+        "Saleh Al-Shehri",
+        "Saudi Arabia 2022"
+      ],
+      "prompt": "قبل صاروخ سالم على الأرجنتين في 2022، مين سجل هدف التعادل؟",
+      "options": [
+        "صالح الشهري",
+        "فراس البريكان",
+        "سلمان الفرج",
+        "ياسر الشهراني"
+      ],
+      "reasons": [
+        "مهاجم لعب نفس المباراة وما سجل",
+        "القائد، طلع مصاب قبل الهدف",
+        "طلع مصاب آخر نفس المباراة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "فراس البريكان",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "سلمان الفرج",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ياسر الشهراني",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+          "quote": "Lionel Messi scored from the penalty spot in the 10th minute, but Saleh Al-Shehri equalised just after half-time."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+          "quote": "Argentina took an early lead against Saudi Arabia after Lionel Messi scored a penalty kick after ten minutes; however, second-half goals by Saleh Al-Shehri and Salem Al-Dawsari won the match 2–1 for Saudi Arabia, a result the media considered one of the biggest upsets in the history of the event."
+        }
+      ]
+    },
+    {
+      "key": "ar-hadary-oldest",
+      "template": "arab-who",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Essam El-Hadary, 45, became the oldest player in World Cup history in 2018.",
+      "subject": [
+        "Essam El-Hadary",
+        "2018"
+      ],
+      "prompt": "مين صار في 2018 أكبر لاعب يشارك في تاريخ المونديال، وعمره 45؟",
+      "options": [
+        "عصام الحضري",
+        "فريد موندراغون",
+        "روجيه ميلا",
+        "دينو زوف"
+      ],
+      "reasons": [
+        "صاحب الرقم قبله، 43 سنة في 2014",
+        "لعب وعمره 42 في 1994",
+        "رفع الكأس وعمره 40 في 1982"
+      ],
+      "wrongOptions": [
+        {
+          "option": "فريد موندراغون",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "روجيه ميلا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "دينو زوف",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/oldest-soccer-players-past-present",
+          "quote": "The record for the oldest player in World Cup history belongs to Egyptian goalkeeper Essam El-Hadary."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en-om/lists/legacy-saudi-arabia-world-cup-journey-maradona-goal-stunning-lionel-messi-argentina/blt1a485c2ca4d9f703",
+          "quote": "Against Egypt in their final match, legendary goalkeeper Essam El-Hadary stood tall, saving a penalty to make World Cup history as the oldest man to do so."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/footballers-who-played-into-their-40s",
+          "quote": "Egypt goalkeeper Essam El-Hadary became the oldest player in World Cup history when he featured for the Pharaohs against Saudi Arabia at Russia 2018."
+        }
+      ]
+    },
+    {
+      "key": "ar-salem-egypt",
+      "template": "arab-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Salem Al-Dawsari scored the stoppage-time winner against Egypt in 2018.",
+      "subject": [
+        "Salem Al-Dawsari",
+        "2018"
+      ],
+      "prompt": "مين سجل هدف فوز السعودية على مصر في آخر ثواني مباراتهم بمونديال 2018؟",
+      "options": [
+        "سالم الدوسري",
+        "سلمان الفرج",
+        "فهد المولد",
+        "هتان باهبري"
+      ],
+      "reasons": [
+        "سجل هدف التعادل من ضربة جزاء في نفس المباراة",
+        "ضيّع ضربة جزاء في نفس المباراة",
+        "من نفس المنتخب وما سجل في البطولة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سلمان الفرج",
+          "basis": "evidence",
+          "source": {
+            "source": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_Group_A",
+            "quote": "Al-Faraj's penalty goal for Saudi Arabia, scored after 50 minutes and 36 seconds, was the latest goal scored in the first half of a World Cup game since 1966."
+          }
+        },
+        {
+          "option": "فهد المولد",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "هتان باهبري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Saudipedia",
+          "url": "https://saudipedia.com/en/article/1077/society/sports/saudi-arabia-in-the-fifa-world-cup",
+          "quote": "June 25, 2018 | Volgograd | Saudi Arabia X Egypt | 2 - 1 | Salem Al-Dawsari"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Salem_Al-Dawsari",
+          "quote": "On 25 June, Al-Dawsari scored a late winning goal as his side won 2–1 over Egypt in their last group stage match of the World Cup."
+        }
+      ]
+    },
+    {
+      "key": "ar-belloumi",
+      "template": "arab-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lakhdar Belloumi scored the winner when Algeria beat West Germany in 1982.",
+      "subject": [
+        "Lakhdar Belloumi",
+        "Algeria 1982"
+      ],
+      "prompt": "مين سجل هدف فوز الجزائر على ألمانيا الغربية في 1982؟",
+      "options": [
+        "بلومي",
+        "رابح ماجر",
+        "صالح عصاد",
+        "جمال زيدان"
+      ],
+      "reasons": [
+        "سجل الهدف الأول في نفس المباراة",
+        "سجل في نفس البطولة، بس على تشيلي",
+        "لعب نفس المباراة وما سجل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "رابح ماجر",
+          "basis": "evidence",
+          "source": {
+            "source": "Gulf News",
+            "url": "https://gulfnews.com/sport/football/the-history-of-arab-nations-at-the-world-cup-1.2105382",
+            "quote": "Rabah Madjer and Lakhdar Belloumi scored against West Germany, while Salah Assad got two and Tedj Bensaoula scored the third against Chile."
+          }
+        },
+        {
+          "option": "صالح عصاد",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "جمال زيدان",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "The National",
+          "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+          "quote": "Algeria's Lakhdar Belloumi celebrates after victory over West Germany at Estadio El Molinon on June 16, 1982."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+          "quote": "Karl-Heinz Rummenigge equalised, but Algeria were back ahead just 60 seconds later, putting together a flowing passing move that ended in Lakhdar Belloumi scoring a winner that the West Germans could scarcely believe."
+        }
+      ]
+    },
+    {
+      "key": "ar-radhi",
+      "template": "arab-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ahmed Radhi scored Iraq's first World Cup goal, against Belgium in 1986.",
+      "subject": [
+        "Ahmed Radhi",
+        "Iraq 1986"
+      ],
+      "prompt": "مين سجل أول هدف للعراق في تاريخ كأس العالم، سنة 1986؟",
+      "options": [
+        "أحمد راضي",
+        "حسين سعيد",
+        "عدنان درجال",
+        "ليث حسين"
+      ],
+      "reasons": [
+        "هداف العراق التاريخي، ولعب نفس البطولة",
+        "مدافع العراق المشهور، وغاب عن البطولة",
+        "من نجوم جيله، وكان صغير وقتها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حسين سعيد",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "عدنان درجال",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ليث حسين",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "The National",
+          "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+          "quote": "At the tournament, Iraq lost all three group games, including to the hosts and a majestic Belgium side, but could still celebrate Ahmed Radhi’s historic goal against the former."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/amp/sport/football/covid-19-iraqi-football-legend-radhi-dies-from-coronavirus-1.72169060",
+          "quote": "Radhi, 56, is an Iraqi football legend and scored what remains Iraq’s only World Cup goal in 1986 against Belgium, and he passed away on Sunday just hours before he was to be flown for treatment in Jordan."
+        }
+      ]
+    },
+    {
+      "key": "ar-khalid-ismail",
+      "template": "arab-who",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Khalid Ismail scored the UAE's first World Cup goal, against West Germany in 1990.",
+      "subject": [
+        "Khalid Ismail",
+        "UAE 1990"
+      ],
+      "prompt": "مين سجل أول هدف للإمارات في كأس العالم، على ألمانيا في 1990؟",
+      "options": [
+        "خالد إسماعيل",
+        "علي ثاني",
+        "عدنان الطلياني",
+        "زهير بخيت"
+      ],
+      "reasons": [
+        "سجل هدف الإمارات الثاني، على يوغوسلافيا",
+        "نجم المنتخب الأول وما سجل في البطولة",
+        "من نجوم نفس الجيل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "علي ثاني",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "عدنان الطلياني",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "زهير بخيت",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2006/6/26/a-roller-for-a-goal",
+          "quote": "Khalid will forever be remembered as the man who scored the UAE’s first ever goal in a World Cup finals – thus winning himself one of Sheikh Zayed’s Rolls Royces."
+        },
+        {
+          "source": "The National",
+          "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+          "quote": "Placed in a fiendishly difficult Group D, the national team performed admirably in the opening 2-0 defeat to a star-studded Colombia, before Khalid Ismail’s historic goal at San Siro in the 5-1 loss to West Germany – the eventual champions – and Ali Thani’s strike in the 4-1 reverse to a gifted Yugoslavia showcased the unheralded team’s ability."
+        }
+      ]
+    },
+    {
+      "key": "ar-abdelghani",
+      "template": "arab-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Magdi Abdelghani scored Egypt's penalty against the Netherlands in 1990.",
+      "subject": [
+        "Magdi Abdelghani",
+        "Egypt 1990"
+      ],
+      "prompt": "مين سجل ضربة جزاء مصر المشهورة على هولندا في 1990؟",
+      "options": [
+        "مجدي عبدالغني",
+        "حسام حسن",
+        "جمال عبدالحميد",
+        "إبراهيم حسن"
+      ],
+      "reasons": [
+        "هو اللي جاب ضربة الجزاء",
+        "قائد مصر في نفس البطولة",
+        "لعب نفس المباراة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حسام حسن",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "جمال عبدالحميد",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "إبراهيم حسن",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/the-history-of-arab-nations-at-the-world-cup-1.2105382",
+          "quote": "Magdi Abdel Ghani got the goal against the Dutch."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1990_FIFA_World_Cup",
+          "quote": "The Netherlands drew with Egypt: they had taken a 1–0 lead, but Egypt equalised with a penalty by Abdelghani."
+        }
+      ]
+    },
+    {
+      "key": "ar-nesyri",
+      "template": "arab-who",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Youssef En-Nesyri's header beat Portugal in 2022.",
+      "subject": [
+        "Youssef En-Nesyri",
+        "Morocco 2022"
+      ],
+      "prompt": "مين المغربي اللي طار فوق الحارس وسجل الرأسية على البرتغال في 2022؟",
+      "options": [
+        "النصيري",
+        "حكيم زياش",
+        "سفيان بوفال",
+        "عطية الله"
+      ],
+      "reasons": [
+        "لعب نفس المباراة وما سجل",
+        "لعب نفس المباراة وما سجل",
+        "هو اللي رفع الكرة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حكيم زياش",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "سفيان بوفال",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "عطية الله",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+          "quote": "Youssef En-Nesyri headed home in the 42nd minute, and despite a siege-like second half in which Portugal were dominant, Morocco stood firm thanks to heroics in goal from Yassine Bounou and a late miss from Pepe."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+          "quote": "Morocco defeated Portugal 1–0, with Youssef En-Nesyri scoring at the end of the first half."
+        }
+      ]
+    },
+    {
+      "key": "ar-hakimi",
+      "template": "arab-who",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Achraf Hakimi scored the deciding penalty against Spain with a Panenka in 2022.",
+      "subject": [
+        "Achraf Hakimi",
+        "Morocco 2022"
+      ],
+      "prompt": "مين اللي حسم التأهل على إسبانيا في 2022 بضربة بانينكا؟",
+      "options": [
+        "أشرف حكيمي",
+        "حكيم زياش",
+        "عبدالحميد صابيري",
+        "بدر بانون"
+      ],
+      "reasons": [
+        "سجل الركلة الثانية في نفس الترجيح",
+        "سجل الركلة الأولى في نفس الترجيح",
+        "سدد في نفس الترجيح وضاعت"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حكيم زياش",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "عبدالحميد صابيري",
+          "basis": "evidence",
+          "source": {
+            "source": "ESPN",
+            "url": "https://global.espn.com/football/story/_/id/37634619/morocco-make-history-shock-spain-reach-world-cup-quarterfinals",
+            "quote": "Subs: Abde Ezzalzouli 6, Walid Cheddira 5, Abdelhamid Sabiri 7, Yahya Attiat-Allah 6, Jawad El Yamiq 6, Badr Benoun 6"
+          }
+        },
+        {
+          "option": "بدر بانون",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/37634619/morocco-make-history-shock-spain-reach-world-cup-quarterfinals",
+          "quote": "Paris Saint-Germain defender Hakimi scored with a Panenka penalty after Spain missed three spot-kicks and exited with a 3-0 shootout defeat."
+        },
+        {
+          "source": "KSL, Associated Press",
+          "url": "https://www.ksl.com/article/50533554/hakimis-panenka-penalty-advances-morocco-at-world-cup",
+          "quote": "The penalty kick technique that Hakimi employed is named for Czech player Antonín Panenka, who introduced it to an international audience during the 1976 European Championship final."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/spain-out-winners-losers-ratings-hakimi-morocco-through-world-cup-panenka/blt585b1211ef7a22c9",
+          "quote": "Achraf Hakimi, Madrid born and Morocco's star player, was the man to seal it, the Paris Saint-Germain star staying cool amid the maelstrom to score with an outrageous 'Panenka' and clinch a famous victory."
+        }
+      ]
+    },
+    {
+      "key": "ar-slimani",
+      "template": "arab-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Islam Slimani's header against Russia took Algeria to the last 16 in 2014.",
+      "subject": [
+        "Islam Slimani",
+        "Algeria 2014"
+      ],
+      "prompt": "مين سجل الهدف على روسيا اللي أهّل الجزائر لدور الـ16 في 2014؟",
+      "options": [
+        "إسلام سليماني",
+        "ياسين براهيمي",
+        "عبدالمؤمن جابو",
+        "سفيان فغولي"
+      ],
+      "reasons": [
+        "سجل على كوريا في نفس البطولة",
+        "سجل على ألمانيا في الدور اللي بعده",
+        "سجل على بلجيكا في أول مباراة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ياسين براهيمي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "عبدالمؤمن جابو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "سفيان فغولي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/sports/2014/6/26/unfancied-algeria-through-to-last-16",
+          "quote": "Slimani seized his chance in the 60th minute with a powerful header at the near post from a Yacine Brahimi free kick that Akinfeev failed to reach."
+        },
+        {
+          "source": "The National",
+          "url": "https://www.thenationalnews.com/sport/football/1-1-2-3-viva-lalgerie-islam-slimani-heads-algeria-on-with-russia-draw-1.278135",
+          "quote": "Algeria progressed to the last-16 for the first time on Thursday, as an Islam Slimani second-half equaliser secured them a 1-1 draw and second place in Group H."
+        }
+      ]
+    },
+    {
+      "key": "ar-khazri",
+      "template": "arab-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Wahbi Khazri scored when Tunisia beat France in 2022.",
+      "subject": [
+        "Wahbi Khazri",
+        "Tunisia 2022"
+      ],
+      "prompt": "مين سجل هدف فوز تونس على فرنسا في مونديال 2022؟",
+      "options": [
+        "وهبي الخزري",
+        "يوسف المساكني",
+        "عيسى العيدوني",
+        "نعيم السليتي"
+      ],
+      "reasons": [
+        "من نجوم نفس المنتخب",
+        "لعب نفس المباراة وما سجل",
+        "من نجوم نفس المنتخب"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يوسف المساكني",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "عيسى العيدوني",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "نعيم السليتي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/sports/2022/11/30/recap-tunisia-vs-france-world-cup-2022",
+          "quote": "Second-half goal by captain Khazri helps Tunisia beat France but Australia’s win over Denmark seals their exit."
+        },
+        {
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/11095/12757071/world-cup-2022-tunisia-1-0-france-wahbi-khazri-stuns-france-as-antoine-griezmann-late-goal-is-chalked-off-by-var",
+          "quote": "There was no whistle and Khazri showed remarkable composure to saunter through on goal and slide a finish into the far corner."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+          "quote": "Wahbi Khazri scored for Tunisia against France in the 58th minute."
+        }
+      ]
+    },
+    {
+      "key": "ar-owairan-against",
+      "template": "arab-what",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Saeed Al-Owairan's solo goal in 1994 was against Belgium.",
+      "subject": [
+        "Saeed Al-Owairan",
+        "Belgium 1994"
+      ],
+      "prompt": "العويران قطع الملعب كله وسجل في 1994. على أي منتخب؟",
+      "options": [
+        "بلجيكا",
+        "هولندا",
+        "المغرب",
+        "السويد"
+      ],
+      "reasons": [
+        "السعودية خسرت منها في أول مباراة",
+        "السعودية فازت عليها، والعويران ما سجل",
+        "طلّعت السعودية في دور الـ16"
+      ],
+      "wrongOptions": [
+        {
+          "option": "هولندا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "المغرب",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "السويد",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+          "quote": "Al-Owairan's goal gave Saudi Arabia the 1-0 win over Belgium."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/the-history-of-arab-nations-at-the-world-cup-1.2105382",
+          "quote": "Sami Al Jaber got the other against Morocco, while Saeed Al Owairan scored the famous goal against Belgium."
+        },
+        {
+          "source": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/football/40-greatest-goals-fifa-world-cup-history-said-al-owairan-saudi-arabia-vs-belgium-1994",
+          "quote": "But most of his teammates were behind him and, with acres of space in front of him, Al-Owairan accelerated away into Belgium's half."
+        }
+      ]
+    },
+    {
+      "key": "ar-kuwait-whistle",
+      "template": "arab-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Kuwait's players stopped against France in 1982 because they heard a whistle from the crowd.",
+      "subject": [
+        "Kuwait",
+        "France 1982"
+      ],
+      "prompt": "ليش وقف لاعبين الكويت وخلّوا فرنسا تسجل في 1982؟",
+      "options": [
+        "سمعوا صافرة من المدرجات",
+        "نزلت كرة ثانية للملعب",
+        "واحد من الجمهور نزل",
+        "شافوا راية الحكم المساعد"
+      ],
+      "reasons": [
+        "سبب معروف لإيقاف اللعب، بس مو هنا",
+        "اللي نزل مسؤول، وبعد الهدف مو قبله",
+        "احتجوا على الصافرة، مو الراية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نزلت كرة ثانية للملعب",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "واحد من الجمهور نزل",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "شافوا راية الحكم المساعد",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+          "quote": "The Prince of Kuwait came onto the field to protest an errant whistle heard during France's fourth goal."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/gallery/ranked-21-most-shocking-world-cup-moments-ever",
+          "quote": "The Kuwait defenders had heard a whistle and, adhering to the first rule of Sunday league football, played to it."
+        },
+        {
+          "source": "The National",
+          "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+          "quote": "However, a furious Kuwait claimed they had heard a whistle – it transpired that it may have come from the stands – and chaos ensued."
+        }
+      ]
+    },
+    {
+      "key": "ar-kuwait-sheikh",
+      "template": "arab-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sheikh Fahad Al-Ahmad came down to the pitch and the goal against Kuwait was disallowed in 1982.",
+      "subject": [
+        "Sheikh Fahad Al-Ahmad",
+        "Kuwait 1982"
+      ],
+      "prompt": "الشيخ فهد الأحمد نزل الملعب يعترض على هدف فرنسا في 1982. وش صار للهدف؟",
+      "options": [
+        "الحكم لغاه",
+        "انحسب والكويت انسحبت",
+        "انعاد من ضربة حرة",
+        "انحسب والحكم طرد الشيخ"
+      ],
+      "reasons": [
+        "هدّدوا يطلعون، بس كمّلوا المباراة",
+        "اللعب رجع بإسقاط، مو ضربة حرة",
+        "اللي انلغى هو الهدف"
+      ],
+      "wrongOptions": [
+        {
+          "option": "انحسب والكويت انسحبت",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "انعاد من ضربة حرة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "انحسب والحكم طرد الشيخ",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Bleacher Report",
+          "url": "https://bleacherreport.com/articles/1586878-10-most-baffling-and-bizarre-moments-in-soccer-history",
+          "quote": "1982: Kuwaiti Sheikh Gets a Goal Disallowed After Protests!"
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/gallery/ranked-21-most-shocking-world-cup-moments-ever",
+          "quote": "Not half as miffed as Sheikh Fahad Al-Ahmad Al-Sabah, president of the Kuwait Football Association. He marched onto the pitch and told his players to leave unless the goal was chalked off."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1982_FIFA_World_Cup",
+          "quote": "Play had not yet resumed when Sheikh Fahad Al-Ahmed Al-Jaber Al-Sabah, brother of the then-Kuwaiti Emir and president of the Kuwait Football Association, rushed onto the pitch to remonstrate with the referee. Stupar reversed his initial decision and disallowed the goal to the fury of the French."
+        }
+      ]
+    },
+    {
+      "key": "ar-gijon",
+      "template": "arab-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "West Germany beat Austria 1-0 and both went through at Algeria's expense in 1982.",
+      "subject": [
+        "Algeria",
+        "West Germany",
+        "Austria",
+        "1982"
+      ],
+      "prompt": "«فضيحة خيخون» في 1982 طلّعت الجزائر من البطولة. ألمانيا الغربية كانت تلعب مع مين؟",
+      "options": [
+        "النمسا",
+        "تشيلي",
+        "إيطاليا",
+        "إسبانيا"
+      ],
+      "reasons": [
+        "رابع نفس المجموعة، والجزائر فازت عليها",
+        "بطلة نفس البطولة، قابلت ألمانيا في النهائي",
+        "البلد المستضيف"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تشيلي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "إيطاليا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "إسبانيا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Scroll.in",
+          "url": "https://scroll.in/field/1038726/pause-rewind-play-infamous-luis-suarez-handball-ghana-s-heartbreaking-miss-at-the-2010-world-cup",
+          "quote": "The ‘Disgrace of Gijon’ in Spain 1982 saw the Austrian and West German team being criticized by many in their own countries."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+          "quote": "While Algeria had beaten West Germany in their opening group game of the 1982 World Cup, they then lost to Austria 2-0 before earning a 3-2 win over Chile."
+        },
+        {
+          "source": "Khaleej Times",
+          "url": "https://www.khaleejtimes.com/sports/fifa-world-cup/fifa-world-cup-arab-nations-eye-breakthrough-in-qatar",
+          "quote": "But the North Africans didn't advance after the German team eased to a 1-0 win over Austria four days later in a controversial game known as the “ Disgrace of Gijon.\""
+        }
+      ]
+    },
+    {
+      "key": "ar-first-win",
+      "template": "arab-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Tunisia were the first Arab and African team to win a World Cup match, in 1978.",
+      "subject": [
+        "Tunisia",
+        "Mexico 1978"
+      ],
+      "prompt": "أي منتخب عربي حقق أول فوز للعرب في كأس العالم؟",
+      "options": [
+        "تونس",
+        "الجزائر",
+        "مصر",
+        "المغرب"
+      ],
+      "reasons": [
+        "فوزها المشهور على ألمانيا جا بعدها بأربع سنين",
+        "أول منتخب عربي يشارك، بس خسر",
+        "شارك في 1970 وما فاز"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الجزائر",
+          "basis": "evidence",
+          "source": {
+            "source": "Khaleej Times",
+            "url": "https://www.khaleejtimes.com/sports/fifa-world-cup/fifa-world-cup-arab-nations-eye-breakthrough-in-qatar",
+            "quote": "Algeria's debut at the World Cup was a shocker - a 2-1 win over West Germany in 1982."
+          }
+        },
+        {
+          "option": "مصر",
+          "basis": "evidence",
+          "source": {
+            "source": "The National",
+            "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+            "quote": "The Egyptian national team at the second World Cup in Italy in 1934."
+          }
+        },
+        {
+          "option": "المغرب",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/484189-first-victory-by-an-african-football-soccer-nation-at-a-fifa-world-cup",
+          "quote": "Tunisia became the first African nation to win a game at the FIFA World Cup when they defeated Mexico 3–1 in a Group 2 game on 2 June 1978 at the Estadio Gigante de Arroyito in Rosario, Argentina."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tunisia_at_the_FIFA_World_Cup",
+          "quote": "Tunisia became the first African and Arab team to win a World Cup match, after defeating Mexico 3−1 in Tunisia's first match in the competition."
+        }
+      ]
+    },
+    {
+      "key": "ar-first-arab",
+      "template": "arab-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Egypt were the first Arab and African team at a World Cup, in 1934.",
+      "subject": [
+        "Egypt",
+        "1934"
+      ],
+      "prompt": "أي منتخب عربي شارك في كأس العالم قبل الكل؟",
+      "options": [
+        "مصر",
+        "المغرب",
+        "تونس",
+        "الجزائر"
+      ],
+      "reasons": [
+        "أول مشاركة له في 1970",
+        "أول مشاركة لها في 1978",
+        "أول مشاركة لها في 1982"
+      ],
+      "wrongOptions": [
+        {
+          "option": "المغرب",
+          "basis": "evidence",
+          "source": {
+            "source": "Gulf News",
+            "url": "https://gulfnews.com/sport/football/the-history-of-arab-nations-at-the-world-cup-1.2105382",
+            "quote": "At Mexico 1970 the Atlas Lions then finished bottom of their group with defeats to West Germany 2-1 and Peru 3-0 before a 1-1 draw with Bulgaria. Houmane Jarir and Maouhoub Ghazouani got Morocco’s goals."
+          }
+        },
+        {
+          "option": "تونس",
+          "basis": "evidence",
+          "source": {
+            "source": "The National",
+            "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+            "quote": "Tunisia's Nehjib Ghommidh scores a second goal for his team during the World Cup match against Mexico in Rosario, Argentina on June 2, 1978."
+          }
+        },
+        {
+          "option": "الجزائر",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "The National",
+          "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+          "quote": "The Egyptian national team at the second World Cup in Italy in 1934."
+        },
+        {
+          "source": "Khaleej Times",
+          "url": "https://www.khaleejtimes.com/sports/fifa-world-cup/fifa-world-cup-arab-nations-eye-breakthrough-in-qatar",
+          "quote": "Eight Arab teams have played in the World Cup, beginning with Egypt at the second tournament in 1934."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_Group_G",
+          "quote": "This was the first World Cup match won by Egypt in its history since their debut in 1934."
+        }
+      ]
+    },
+    {
+      "key": "ar-first-knockout",
+      "template": "arab-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Morocco in 1986 were the first Arab team to get out of the group.",
+      "subject": [
+        "Morocco",
+        "1986"
+      ],
+      "prompt": "أي منتخب عربي كان أول واحد يتأهل من دور المجموعات؟",
+      "options": [
+        "المغرب",
+        "السعودية",
+        "الجزائر",
+        "تونس"
+      ],
+      "reasons": [
+        "تأهلت من المجموعات في 1994",
+        "فازت مرتين في 1982 وما تأهلت",
+        "فازت في 1978 وما تأهلت"
+      ],
+      "wrongOptions": [
+        {
+          "option": "السعودية",
+          "basis": "evidence",
+          "source": {
+            "source": "Khaleej Times",
+            "url": "https://www.khaleejtimes.com/sports/fifa-world-cup/fifa-world-cup-arab-nations-eye-breakthrough-in-qatar",
+            "quote": "There hasn't been an Arab nation making their debut since Saudi Arabia in 1994."
+          }
+        },
+        {
+          "option": "الجزائر",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "تونس",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Khaleej Times",
+          "url": "https://www.khaleejtimes.com/sports/fifa-world-cup/fifa-world-cup-arab-nations-eye-breakthrough-in-qatar",
+          "quote": "Morocco did it in 1986 - in a first for Africa, as well - followed by Saudi Arabia in 1994 and Algeria eight years ago."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/the-history-of-arab-nations-at-the-world-cup-1.2105382",
+          "quote": "Jose Faria – Not only was he the first man to get an Arab nation past the group stages of a World Cup but he was also the first to get an African side into the knockouts when reaching the last 16 with Morocco in 1986."
+        }
+      ]
+    },
+    {
+      "key": "ar-parreira",
+      "template": "arab-what",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Saudi Arabia sacked Carlos Alberto Parreira during the 1998 World Cup.",
+      "subject": [
+        "Carlos Alberto Parreira",
+        "Saudi Arabia 1998"
+      ],
+      "prompt": "أي مدرب أقالته السعودية وسط مونديال 1998، قبل آخر مباراة؟",
+      "options": [
+        "كارلوس ألبرتو باريرا",
+        "خورخي سولاري",
+        "ناصر الجوهر",
+        "ماركوس باكيتا"
+      ],
+      "reasons": [
+        "درّب السعودية في مونديال 1994",
+        "درّب السعودية في مونديال 2002",
+        "درّب السعودية في مونديال 2006"
+      ],
+      "wrongOptions": [
+        {
+          "option": "خورخي سولاري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ناصر الجوهر",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ماركوس باكيتا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Deseret News",
+          "url": "https://www.deseret.com/1998/6/21/19386936/first-to-go-saudi-arabia-fires-coach/",
+          "quote": "Parreira, who left the MetroStars of MLS in the middle of a two-year deal to work for Saudi Arabia, was the eighth coach sacked by the Saudis in less than four years."
+        },
+        {
+          "source": "Saudipedia",
+          "url": "https://saudipedia.com/en/article/1077/society/sports/saudi-arabia-in-the-fifa-world-cup",
+          "quote": "The team was coached by the Brazilian Carlos Alberto Parreira who was dismissed before the third match and the Saudi coach, Mohammed Al-Kharashi guided the team in his place."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "The Rolls-Royce given to Saeed Al-Owairan",
+      "reason": "Sources differ on who gave it."
+    },
+    {
+      "what": "The Rolls-Royce promised to Khalid Ismail (UAE 1990)",
+      "reason": "Reports say he got one; The National says it never arrived."
+    },
+    {
+      "what": "Fahad Al-Muwallad's missed penalty against Egypt (2018)",
+      "reason": "Same match and same save as the Essam El-Hadary question."
+    },
+    {
+      "what": "Mohamed Al-Deayea's total caps",
+      "reason": "The totals differ by source."
+    }
+  ]
+}
