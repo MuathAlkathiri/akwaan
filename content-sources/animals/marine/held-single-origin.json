@@ -592,6 +592,43 @@
           "quote": "the pharyngeal jaws reach forward, grab the prey and transport it down the throat"
         }
       ]
+    },
+    {
+      "key": "sperm-whale-sleeps-vertical",
+      "template": "odd-life",
+      "origin": "One tagging study (2008); both pages describe it",
+      "difficulty": "easy",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Sperm whales nap in a vertical position.",
+      "subject": [
+        "حوت العنبر",
+        "sperm whale"
+      ],
+      "prompt": "حوت العنبر وهو نايم، كيف وضعية جسمه؟",
+      "options": [
+        "واقف بالطول مثل العمود",
+        "منبطح على القاع",
+        "مقلوب وبطنه فوق",
+        "ملفوف مثل الحلقة"
+      ],
+      "reasons": [
+        "القاع يبان مكان راحة",
+        "ثعلب البحر ينام على ظهره",
+        "القطط تنام كذا"
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/photography/article/sperm-whales-nap-sleeping-photography-spd",
+          "quote": "the whale's vertical sleeping position"
+        },
+        {
+          "source": "news.st-andrews.ac.uk",
+          "url": "https://news.st-andrews.ac.uk/?p=17109",
+          "quote": "sperm whales eerily floating vertically in a motionless manner"
+        }
+      ]
     }
   ]
 }

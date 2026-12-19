@@ -252,34 +252,6 @@
       ]
     },
     {
-      "key": "sheep-record-wool-41kg",
-      "template": "body-count",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "The sheep Chris gave 41.1 kg of wool in one shearing in 2015.",
-      "subject": [
-        "خروف",
-        "الخروف",
-        "Sheep"
-      ],
-      "prompt": "خروف ضاع سنين في أستراليا وما أحد جزّه. لما لقوه سنة 2015، كم كيلو صوف طلع منه تقريبًا؟",
-      "value": 41,
-      "unit": "كيلو",
-      "sources": [
-        {
-          "source": "Guinness World Records",
-          "url": "https://www.guinnessworldrecords.com/world-records/most-wool-sheared-from-a-sheep-single-shearing",
-          "quote": "The most wool sheared from a sheep in a single shearing is 41.10 kg"
-        },
-        {
-          "source": "Live Science",
-          "url": "https://www.livescience.com/52387-overgrown-sheep-breaks-wool-record.html",
-          "quote": "more than 90 lbs. (41 kilograms) of fleece"
-        }
-      ]
-    },
-    {
       "key": "camel-steady-speed-40",
       "template": "top-speed",
       "difficulty": "medium",
@@ -390,33 +362,6 @@
       ]
     },
     {
-      "key": "bee-wingbeats-230",
-      "template": "big-count",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "A honey bee beats its wings about 230 times a second.",
-      "subject": [
-        "النحلة",
-        "Honey bee"
-      ],
-      "prompt": "طنين النحلة من سرعة جناحها. كم مرة يضرب في الثانية تقريبًا؟",
-      "value": 230,
-      "unit": "ضربة",
-      "sources": [
-        {
-          "source": "Ask A Biologist (Arizona State University)",
-          "url": "https://askabiologist.asu.edu/honey-bee-anatomy",
-          "quote": "help the bee to beat its wings up to 230 times per second"
-        },
-        {
-          "source": "University of California ANR",
-          "url": "https://ucanr.edu/blog/bug-squad/article/and-bee-beat-goes",
-          "quote": "high wingbeat frequency (≈230 Hz)"
-        }
-      ]
-    },
-    {
       "key": "fennec-panting-690",
       "template": "big-count",
       "difficulty": "hard",
@@ -455,9 +400,9 @@
         "العقرب",
         "Scorpion"
       ],
-      "prompt": "أنثى العقرب في المرة الوحدة، لين كم يوصل عدد صغارها؟",
+      "prompt": "كم صغير ممكن يطلع للعقربة دفعة وحدة، كحد أقصى تقريبًا؟",
       "value": 100,
-      "unit": "مولود",
+      "unit": "صغير",
       "sources": [
         {
           "source": "Ask A Biologist (Arizona State University)",
@@ -688,6 +633,10 @@
     {
       "what": "ذكر النحل بدون إبرة",
       "reason": "الجواب واضح من السؤال (المراجعة)"
+    },
+    {
+      "what": "كم مرة يضرب جناح النحلة بالثانية",
+      "reason": "200 و230 و240 حسب المصدر"
     }
   ]
 }

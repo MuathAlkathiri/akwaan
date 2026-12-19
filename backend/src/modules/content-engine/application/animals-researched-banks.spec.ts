@@ -26,13 +26,13 @@ const MECHANICS = [
 /** scope -> family -> [challenge, number of questions]. */
 const BANKS: Record<string, Record<string, [string, number]>> = {
   marine: {
-    'sea-body-numbers': ['closest', 25],
+    'sea-body-numbers': ['closest', 24],
     'sea-limits': ['closest', 10],
-    'sea-tricks': ['read-your-opponent', 25],
+    'sea-tricks': ['read-your-opponent', 24],
     'sea-surprises': ['read-your-opponent', 20],
   },
   desert: {
-    'desert-numbers': ['closest', 17],
+    'desert-numbers': ['closest', 15],
     'desert-limits': ['closest', 7],
     'desert-tricks': ['read-your-opponent', 22],
     'desert-truth': ['read-your-opponent', 13],

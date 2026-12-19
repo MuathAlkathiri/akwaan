@@ -238,33 +238,6 @@
       ]
     },
     {
-      "key": "whale-shark-mouth",
-      "template": "how-long",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "A whale shark’s mouth can be about 1.5 m wide.",
-      "subject": [
-        "قرش الحوت",
-        "whale shark"
-      ],
-      "prompt": "قرش الحوت يفتح فمه ويصفّي الماي. أعرض فم له كم متر تقريبًا؟",
-      "value": 1.5,
-      "unit": "متر",
-      "sources": [
-        {
-          "source": "Aquarium of the Pacific",
-          "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/whale_shark",
-          "quote": "Its large mouth, which can be up to 1.5 m (4.9 ft) wide"
-        },
-        {
-          "source": "Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Whale_shark",
-          "quote": "was reported to have a mouth measuring 1.55 m (5 ft 1.0 in) across"
-        }
-      ]
-    },
-    {
       "key": "great-hammerhead-length",
       "template": "how-long",
       "difficulty": "medium",
@@ -855,6 +828,10 @@
     {
       "what": "أكبر سمكة في العالم",
       "reason": "سؤال مدرسي (المراجعة)"
+    },
+    {
+      "what": "عرض فم قرش الحوت",
+      "reason": "1.5 مقابل حوالي 1.2 متر (Georgia Aquarium)"
     }
   ]
 }

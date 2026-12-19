@@ -1,16 +1,16 @@
 # «البادية» (`animals/desert`): researched text banks
 
-Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER_CONTENT_DECISIONS.md`). **59 questions: 24 مين أقرب, 35 اقرأ خصمك.** Every row is in its family's `bank` in `ai/.opencode/skills/worlds/animals/scopes/desert/KNOWLEDGE.md`, word for word, and the engine adds nothing to it. The earlier banks (`myth-or-fact`, `animal-stat-estimate`) are unchanged; their notes stay in `docs/content/scopes/animals/desert/DATA.md`.
+Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER_CONTENT_DECISIONS.md`). **57 questions: 22 مين أقرب, 35 اقرأ خصمك.** Every row is in its family's `bank` in `ai/.opencode/skills/worlds/animals/scopes/desert/KNOWLEDGE.md`, word for word, and the engine adds nothing to it. The earlier banks (`myth-or-fact`, `animal-stat-estimate`) are unchanged; their notes stay in `docs/content/scopes/animals/desert/DATA.md`.
 
 ## What is here
 
 | File (= family) | Challenge | Template | Rows | Slider | Batch cap |
 |---|---|---|---|---|---|
-| `desert-numbers.json` «أرقام أهل البادية» | مين أقرب | `body-count` «كم عنده؟» | 9 | 0 to 50, step 1 | 25% |
+| `desert-numbers.json` «أرقام أهل البادية» | مين أقرب | `body-count` «كم عنده؟» | 8 | 0 to 50, step 1 | 25% |
 | `desert-numbers.json` «أرقام أهل البادية» | مين أقرب | `top-speed` «كم سرعته؟» | 3 | 0 to 100, step 1 | 20% |
 | `desert-limits.json` «حدود وأرقام قياسية» | مين أقرب | `how-long` «كم ياخذ وقت؟» | 4 | 0 to 70, step 1 | 25% |
 | `desert-limits.json` «حدود وأرقام قياسية» | مين أقرب | `how-far` «كم سنتي؟» | 3 | 0 to 350, step 5 | 25% |
-| `desert-numbers.json` «أرقام أهل البادية» | مين أقرب | `big-count` «عدد يفاجئ» | 5 | 0 to 1000, step 1 | 12% |
+| `desert-numbers.json` «أرقام أهل البادية» | مين أقرب | `big-count` «عدد يفاجئ» | 4 | 0 to 1000, step 1 | 12% |
 | `desert-tricks.json` «حركات أهل البادية» | اقرأ خصمك | `cornered` «وش يسوي لو…؟» | 11 |  | 34% |
 | `desert-tricks.json` «حركات أهل البادية» | اقرأ خصمك | `what-for` «وش السر؟» | 11 |  | 30% |
 | `desert-truth.json` «تظن إنك تعرفه؟» | اقرأ خصمك | `really` «وش الصدق؟» | 5 |  | 34% |
@@ -26,7 +26,7 @@ Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER
 - `difficulty` and `reasons` are judgements, not sourced facts.
 - **Pausing:** a dull template stops alone with `"status": "paused"` on that variant in `KNOWLEDGE.md`; a family stops the same way.
 
-## Held: 18 questions with one origin
+## Held: 19 questions with one origin
 
 `held-single-origin.json` keeps questions whose two pages both report the same study, record-keeper or count. Under the rule above that is one source, so **none of them is in a bank**. They passed the same quote check; `origin` names what they rest on (the reviewer's note, partly from memory). The owner can accept them as «in this study / in this record» questions, or a later pass can look for a second origin.
 
@@ -35,6 +35,8 @@ Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER
 - Removed because sources conflict or the figure could not be traced: camel spider speed (the Burke Museum says the measured speeds are under 1 mph), Nubian ibex horn length, scorpion fasting. Removed as too obvious or weak: dabb tail, drone sting, camel nostrils in a sandstorm, bee wings, camel teats, Chewbacca.
 - Wrong option replaced because it was true: light does change a chameleon’s colour.
 - The scorpion litter question no longer says she carries the young on her back, which answered a live question.
+- Dropped at the recheck: honey-bee wingbeats (200, 230 and 240 in different sources).
+- Kept although each is one public event or sale, reported separately and named in the question: the sheep called Shrek, and the 2020 sheep sale.
 
 ## Withheld
 
@@ -87,3 +89,4 @@ Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER
 | سلاح الضب ذيله | معروف لكل الناس، ومصدر من الاثنين ضعيف (المراجعة) |
 | صوت الجمل في تشوباكا | التغطيات تقول أغلبه دببة والجمل احتمال (المراجعة) |
 | ذكر النحل بدون إبرة | الجواب واضح من السؤال (المراجعة) |
+| كم مرة يضرب جناح النحلة بالثانية | 200 و230 و240 حسب المصدر |

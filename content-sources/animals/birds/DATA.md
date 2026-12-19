@@ -34,6 +34,7 @@ Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER
 - Removed because sources conflict or the figure could not be traced: crane altitude, woodpecker pecks per second. Removed because the answer sat at the end of the shared slider: ostrich stride.
 - Wrong options replaced because they could be defended: hoopoe chicks do peck, and Lorenz did call to goslings.
 - Two familiar zoo birds replaced the owl and the eagle beside the penguin general.
+- Kept although it is one public ceremony, reported separately: the penguin with a Norwegian rank.
 
 ## Withheld
 

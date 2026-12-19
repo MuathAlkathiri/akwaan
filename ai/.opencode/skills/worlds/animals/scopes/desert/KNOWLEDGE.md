@@ -98,7 +98,6 @@
 | لو عدّينا أصابع الجمل في رجوله الأربع كلها، كم المجموع؟ | 8 إصبع | 0 إلى 50 |
 | معزة بالغة قاعدة تمضغ قدامك. كم سن عندها بالمجموع؟ | 32 سن | 0 إلى 50 |
 | السلوقي البالغ أسنانه أكثر من أسنان الإنسان. كم سن عنده؟ | 42 سن | 0 إلى 50 |
-| خروف ضاع سنين في أستراليا وما أحد جزّه. لما لقوه سنة 2015، كم كيلو صوف طلع منه تقريبًا؟ | 41 كيلو | 0 إلى 50 |
 
 ### أرقام أهل البادية › كم سرعته؟ (`desert-numbers` › `top-speed`)
 
@@ -113,9 +112,8 @@
 | السؤال | الجواب | المؤشر |
 |---|---|---|
 | هيكل الحصان كامل، كم عظمة فيه تقريبًا؟ | 205 عظمة | 0 إلى 1000 |
-| طنين النحلة من سرعة جناحها. كم مرة يضرب في الثانية تقريبًا؟ | 230 ضربة | 0 إلى 1000 |
 | الفنك في عز الحر يلهث عشان يبرد. كم نفس ياخذ في الدقيقة لين أقصى حد؟ | 690 نفس | 0 إلى 1000 |
-| أنثى العقرب في المرة الوحدة، لين كم يوصل عدد صغارها؟ | 100 مولود | 0 إلى 1000 |
+| كم صغير ممكن يطلع للعقربة دفعة وحدة، كحد أقصى تقريبًا؟ | 100 صغير | 0 إلى 1000 |
 | سنة 2020 انباع خروف في اسكتلندا بسعر قياسي عالمي. كم ألف جنيه إسترليني تقريبًا؟ | 368 ألف جنيه | 0 إلى 1000 |
 
 ### حدود وأرقام قياسية › كم ياخذ وقت؟ (`desert-limits` › `how-long`)
@@ -1128,7 +1126,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
           "closestSliderMode": "numeric-range",
           "batchShare": 0.25,
           "evidenceType": "none",
-          "capacity": 9
+          "capacity": 8
         },
         {
           "key": "top-speed",
@@ -1146,7 +1144,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
           "closestSliderMode": "numeric-range",
           "batchShare": 0.12,
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 4
         }
       ],
       "bank": [
@@ -1405,37 +1403,6 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
           }
         },
         {
-          "key": "sheep-record-wool-41kg",
-          "variant": "body-count",
-          "difficulty": "medium",
-          "brief": "The sheep Chris gave 41.1 kg of wool in one shearing in 2015. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
-          "subject": [
-            "خروف",
-            "الخروف",
-            "Sheep"
-          ],
-          "readings": [
-            {
-              "source": "Guinness World Records",
-              "url": "https://www.guinnessworldrecords.com/world-records/most-wool-sheared-from-a-sheep-single-shearing",
-              "quote": "The most wool sheared from a sheep in a single shearing is 41.10 kg"
-            },
-            {
-              "source": "Live Science",
-              "url": "https://www.livescience.com/52387-overgrown-sheep-breaks-wool-record.html",
-              "quote": "more than 90 lbs. (41 kilograms) of fleece"
-            }
-          ],
-          "prompt": "خروف ضاع سنين في أستراليا وما أحد جزّه. لما لقوه سنة 2015، كم كيلو صوف طلع منه تقريبًا؟",
-          "correctValue": 41,
-          "slider": {
-            "min": 0,
-            "max": 50,
-            "step": 1,
-            "unit": "كيلو"
-          }
-        },
-        {
           "key": "camel-steady-speed-40",
           "variant": "top-speed",
           "difficulty": "medium",
@@ -1558,36 +1525,6 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
           }
         },
         {
-          "key": "bee-wingbeats-230",
-          "variant": "big-count",
-          "difficulty": "medium",
-          "brief": "A honey bee beats its wings about 230 times a second. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
-          "subject": [
-            "النحلة",
-            "Honey bee"
-          ],
-          "readings": [
-            {
-              "source": "Ask A Biologist (Arizona State University)",
-              "url": "https://askabiologist.asu.edu/honey-bee-anatomy",
-              "quote": "help the bee to beat its wings up to 230 times per second"
-            },
-            {
-              "source": "University of California ANR",
-              "url": "https://ucanr.edu/blog/bug-squad/article/and-bee-beat-goes",
-              "quote": "high wingbeat frequency (≈230 Hz)"
-            }
-          ],
-          "prompt": "طنين النحلة من سرعة جناحها. كم مرة يضرب في الثانية تقريبًا؟",
-          "correctValue": 230,
-          "slider": {
-            "min": 0,
-            "max": 1000,
-            "step": 1,
-            "unit": "ضربة"
-          }
-        },
-        {
           "key": "fennec-panting-690",
           "variant": "big-count",
           "difficulty": "hard",
@@ -1639,13 +1576,13 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
               "quote": "females can give birth to up to 100 offspring"
             }
           ],
-          "prompt": "أنثى العقرب في المرة الوحدة، لين كم يوصل عدد صغارها؟",
+          "prompt": "كم صغير ممكن يطلع للعقربة دفعة وحدة، كحد أقصى تقريبًا؟",
           "correctValue": 100,
           "slider": {
             "min": 0,
             "max": 1000,
             "step": 1,
-            "unit": "مولود"
+            "unit": "صغير"
           }
         },
         {

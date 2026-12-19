@@ -1,12 +1,12 @@
 # «البحر» (`animals/marine`): researched text banks
 
-Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER_CONTENT_DECISIONS.md`). **80 questions: 35 مين أقرب, 45 اقرأ خصمك.** Every row is in its family's `bank` in `ai/.opencode/skills/worlds/animals/scopes/marine/KNOWLEDGE.md`, word for word, and the engine adds nothing to it. The earlier banks (`myth-or-fact`, `animal-stat-estimate`) are unchanged; their notes stay in `docs/content/scopes/animals/marine/DATA.md`.
+Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER_CONTENT_DECISIONS.md`). **78 questions: 34 مين أقرب, 44 اقرأ خصمك.** Every row is in its family's `bank` in `ai/.opencode/skills/worlds/animals/scopes/marine/KNOWLEDGE.md`, word for word, and the engine adds nothing to it. The earlier banks (`myth-or-fact`, `animal-stat-estimate`) are unchanged; their notes stay in `docs/content/scopes/animals/marine/DATA.md`.
 
 ## What is here
 
 | File (= family) | Challenge | Template | Rows | Slider | Batch cap |
 |---|---|---|---|---|---|
-| `sea-body-numbers.json` «أرقام من حياته» | مين أقرب | `how-long` «كم طوله؟» | 13 | 0 to 10, step 0.1 | 34% |
+| `sea-body-numbers.json` «أرقام من حياته» | مين أقرب | `how-long` «كم طوله؟» | 12 | 0 to 10, step 0.1 | 34% |
 | `sea-body-numbers.json` «أرقام من حياته» | مين أقرب | `how-many` «كم عددها؟» | 7 | 0 to 60, step 1 | 20% |
 | `sea-body-numbers.json` «أرقام من حياته» | مين أقرب | `how-percent` «كم بالمية؟» | 5 | 0 to 100, step 1 | 25% |
 | `sea-limits.json` «لين وين يوصل؟» | مين أقرب | `top-speed` «كم سرعته؟» | 2 | 0 to 100, step 1 | 20% |
@@ -14,7 +14,7 @@ Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER
 | `sea-limits.json` «لين وين يوصل؟» | مين أقرب | `how-deep` «كم متر ينزل؟» | 3 | 0 to 3500, step 10 | 20% |
 | `sea-tricks.json` «حيل البحر» | اقرأ خصمك | `scared-move` «وش يسوي لو خاف؟» | 5 |  | 20% |
 | `sea-tricks.json` «حيل البحر» | اقرأ خصمك | `body-use` «وش فايدته؟» | 11 |  | 30% |
-| `sea-tricks.json` «حيل البحر» | اقرأ خصمك | `odd-life` «كيف عايش؟» | 9 |  | 34% |
+| `sea-tricks.json` «حيل البحر» | اقرأ خصمك | `odd-life` «كيف عايش؟» | 8 |  | 34% |
 | `sea-surprises.json` «ما توقعتها» | اقرأ خصمك | `inside-out` «وين مكانه؟ وش حقيقته؟» | 12 |  | 34% |
 | `sea-surprises.json` «ما توقعتها» | اقرأ خصمك | `who-of-four` «مين فيهم؟» | 8 |  | 25% |
 
@@ -28,7 +28,7 @@ Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER
 - `difficulty` and `reasons` are judgements, not sourced facts.
 - **Pausing:** a dull template stops alone with `"status": "paused"` on that variant in `KNOWLEDGE.md`; a family stops the same way.
 
-## Held: 17 questions with one origin
+## Held: 18 questions with one origin
 
 `held-single-origin.json` keeps questions whose two pages both report the same study, record-keeper or count. Under the rule above that is one source, so **none of them is in a bank**. They passed the same quote check; `origin` names what they rest on (the reviewer's note, partly from memory). The owner can accept them as «in this study / in this record» questions, or a later pass can look for a second origin.
 
@@ -39,6 +39,7 @@ Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER
 - Wrong options replaced because they could be defended: the octopus «skull» (it has a cartilage capsule) and the starfish that swallows prey whole (true of some species, as the 2026-12-12 data note already said).
 - The box-jellyfish question no longer says it has no brain, which answered a live question.
 - The clownfish that turns female is left for the owner: true and well sourced, but maybe not for a family table.
+- Dropped at the recheck: whale shark mouth width (sources conflict).
 
 ## Withheld
 
@@ -83,3 +84,4 @@ Read 2026-12-19 for the owner's text-only widening (D-142 in `docs/content/OWNER
 | مكان قلب الروبيان | المصدرين ضعاف، وخيار «الظهر» ينجدل عليه (المراجعة) |
 | الأوركا من عائلة الدلافين | سؤال مدرسي وجوابه واضح (المراجعة) |
 | أكبر سمكة في العالم | سؤال مدرسي (المراجعة) |
+| عرض فم قرش الحوت | 1.5 مقابل حوالي 1.2 متر (Georgia Aquarium) |

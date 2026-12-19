@@ -98,7 +98,6 @@
 | لو قست أطول ناب عند النروال، كم متر يطلع معك تقريبًا؟ | 3.0 متر | 0 إلى 10 |
 | ذكر الفظ أنيابه طويلة بشكل مبالغ فيه. أقصى طول للناب الواحد كم تقريبًا؟ | 1.0 متر | 0 إلى 10 |
 | أكبر سلطعون في العالم لو فرد أرجله، كم متر من طرف لطرف تقريبًا؟ | 3.7 متر | 0 إلى 10 |
-| قرش الحوت يفتح فمه ويصفّي الماي. أعرض فم له كم متر تقريبًا؟ | 1.5 متر | 0 إلى 10 |
 | قرش المطرقة الكبير، أطول واحد فيهم كم متر تقريبًا؟ | 6.0 متر | 0 إلى 10 |
 | لو مدّدت أكبر سمكة أبو سيف مع سيفها، كم طولها تقريبًا؟ | 4.5 متر | 0 إلى 10 |
 | السلحفاة الجلدية أكبر سلحفاة عايشة. الكبيرة منها في العادة يوصل طولها لين كم تقريبًا؟ | 2.1 متر | 0 إلى 10 |
@@ -183,7 +182,6 @@
 |---|---|---|
 | ثعلب البحر ينام وهو طافي على ظهره. كيف يضمن إن الموج ما ياخذه؟ | يلفّ على نفسه أعشاب البحر | يحط حجر ثقيل على بطنه · يمسك الصخر بأسنانه · ينفخ فروه لين يثبت |
 | فيه أنواع من سمكة الببغاء قبل النوم تجهّز لها فراش كل ليلة. وش هو؟ | كيس مخاط تلفّه على نفسها | حفرة رمل على قدّها · كومة صدف فاضي · ورقة نبات كبيرة تغطّيها |
-| حوت العنبر وهو نايم، كيف وضعية جسمه؟ | واقف بالطول مثل العمود | منبطح على القاع · مقلوب وبطنه فوق · ملفوف مثل الحلقة |
 | السلمون يرجع من البحر لنفس النهر اللي انولد فيه. وش أكثر شي يدلّه إذا قرّب؟ | ريحة ماي النهر | صوت الشلالات · لون القاع · صغار السلمون اللي تستقبله |
 | السلطعون الناسك يسكن صدف غيره. إذا لقت شلّة منهم صدفة كبيرة فاضية، وش ممكن يسوون؟ | يصفّون بالحجم ويتبادلون | يكسرونها ويتقاسمون القطع · يسكنون فيها كلهم مع بعض · يدفنونها لين يكبر واحد منهم |
 | الدلفين كيف يعرّف بنفسه لباقي الدلافين؟ | بصفّارة خاصة فيه مثل الاسم | بقفزة لها عدد معيّن · بخطوط يرسمها بالفقاعات · بضربة ذيل على الماي |
@@ -216,7 +214,7 @@
 | مين عنده أكبر مخ من بين كل الحيوانات؟ | حوت العنبر | الحوت الأزرق · الفيل الأفريقي · الدلفين |
 | مين من هالأربعة عيونه أكبر؟ | الحبار العملاق | الحوت الأزرق · الفيل · قرش الحوت |
 | مين فروه أكثف؟ | ثعلب البحر | الدب القطبي · الثعلب القطبي · الأرنب |
-| مين من هالأربعة أقوى صوت مسجّل له بالديسيبل؟ | حوت العنبر | الأسد · الفيل · الحوت الأزرق |
+| مين من هالأربعة سجّلوا له أعلى صوت بالديسيبل؟ | حوت العنبر | الأسد · الفيل · الحوت الأزرق |
 | أغلب السمك حرارته من حرارة الماي. مين من هالسمك جسمه يدفّي نفسه؟ | التونة زرقاء الزعنفة | الهامور · سمكة المهرج · السمكة المنفوخة |
 | مين من هالأربعة ما يقدر يدخل كله داخل صدفته؟ | السلحفاة البحرية | سلحفاة البر · الحلزون · السلطعون الناسك |
 | سلطعون حدوة الحصان شكله خوذة تمشي. مين أقرب له من هالأربعة؟ | العنكبوت | السلطعون العادي · الاستاكوزا · السلحفاة البحرية |
@@ -1337,7 +1335,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
           "closestSliderMode": "numeric-range",
           "batchShare": 0.34,
           "evidenceType": "none",
-          "capacity": 13
+          "capacity": 12
         },
         {
           "key": "how-many",
@@ -1592,36 +1590,6 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
           ],
           "prompt": "أكبر سلطعون في العالم لو فرد أرجله، كم متر من طرف لطرف تقريبًا؟",
           "correctValue": 3.7,
-          "slider": {
-            "min": 0,
-            "max": 10,
-            "step": 0.1,
-            "unit": "متر"
-          }
-        },
-        {
-          "key": "whale-shark-mouth",
-          "variant": "how-long",
-          "difficulty": "medium",
-          "brief": "A whale shark’s mouth can be about 1.5 m wide. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
-          "subject": [
-            "قرش الحوت",
-            "whale shark"
-          ],
-          "readings": [
-            {
-              "source": "Aquarium of the Pacific",
-              "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/whale_shark",
-              "quote": "Its large mouth, which can be up to 1.5 m (4.9 ft) wide"
-            },
-            {
-              "source": "Wikipedia",
-              "url": "https://en.wikipedia.org/wiki/Whale_shark",
-              "quote": "was reported to have a mouth measuring 1.55 m (5 ft 1.0 in) across"
-            }
-          ],
-          "prompt": "قرش الحوت يفتح فمه ويصفّي الماي. أعرض فم له كم متر تقريبًا؟",
-          "correctValue": 1.5,
           "slider": {
             "min": 0,
             "max": 10,
@@ -2505,7 +2473,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
           "brief": "نومه ورجعته وكلامه وحياته اليومية؛ السؤال من bank بالحرف.",
           "batchShare": 0.34,
           "evidenceType": "none",
-          "capacity": 9
+          "capacity": 8
         }
       ],
       "bank": [
@@ -3122,40 +3090,6 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
             "الدفن في الرمل عادة عند سمك كثير",
             "البيت من الصدف منطقي",
             "التغطية بالنبات تبان ذكية"
-          ]
-        },
-        {
-          "key": "sperm-whale-sleeps-vertical",
-          "variant": "odd-life",
-          "difficulty": "easy",
-          "brief": "Sperm whales nap in a vertical position. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
-          "subject": [
-            "حوت العنبر",
-            "sperm whale"
-          ],
-          "readings": [
-            {
-              "source": "National Geographic",
-              "url": "https://www.nationalgeographic.com/photography/article/sperm-whales-nap-sleeping-photography-spd",
-              "quote": "the whale's vertical sleeping position"
-            },
-            {
-              "source": "news.st-andrews.ac.uk",
-              "url": "https://news.st-andrews.ac.uk/?p=17109",
-              "quote": "sperm whales eerily floating vertically in a motionless manner"
-            }
-          ],
-          "prompt": "حوت العنبر وهو نايم، كيف وضعية جسمه؟",
-          "options": [
-            "واقف بالطول مثل العمود",
-            "منبطح على القاع",
-            "مقلوب وبطنه فوق",
-            "ملفوف مثل الحلقة"
-          ],
-          "reasons": [
-            "القاع يبان مكان راحة",
-            "ثعلب البحر ينام على ظهره",
-            "القطط تنام كذا"
           ]
         },
         {
@@ -3970,7 +3904,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
               "quote": "The loudest sounds made by an animal are unidirectional clicks produced by sperm whales"
             }
           ],
-          "prompt": "مين من هالأربعة أقوى صوت مسجّل له بالديسيبل؟",
+          "prompt": "مين من هالأربعة سجّلوا له أعلى صوت بالديسيبل؟",
           "options": [
             "حوت العنبر",
             "الأسد",

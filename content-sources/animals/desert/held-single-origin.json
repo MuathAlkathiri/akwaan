@@ -629,6 +629,39 @@
           "quote": "Eight female Welsh Mountain sheep were trained to distinguish the four celebrity faces from pictures of unfamiliar people"
         }
       ]
+    },
+    {
+      "key": "sheep-record-wool-41kg",
+      "template": "body-count",
+      "origin": "Guinness World Records / one shearing in 2015",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The sheep Chris gave 41.1 kg of wool in one shearing in 2015.",
+      "subject": [
+        "الخروف",
+        "Sheep"
+      ],
+      "prompt": "خروف ضاع سنين في أستراليا وما أحد جزّه. لما لقوه سنة 2015، كم كيلو صوف طلع منه تقريبًا؟",
+      "value": 41,
+      "unit": "كيلو",
+      "slider": {
+        "min": 0,
+        "max": 50,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/most-wool-sheared-from-a-sheep-single-shearing",
+          "quote": "The most wool sheared from a sheep in a single shearing is 41.10 kg"
+        },
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/52387-overgrown-sheep-breaks-wool-record.html",
+          "quote": "more than 90 lbs. (41 kilograms) of fleece"
+        }
+      ]
     }
   ]
 }

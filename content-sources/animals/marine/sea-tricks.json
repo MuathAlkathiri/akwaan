@@ -933,56 +933,6 @@
       ]
     },
     {
-      "key": "sperm-whale-sleeps-vertical",
-      "template": "odd-life",
-      "difficulty": "easy",
-      "verdict": "verified",
-      "bank": true,
-      "fact": "Sperm whales nap in a vertical position.",
-      "subject": [
-        "حوت العنبر",
-        "sperm whale"
-      ],
-      "prompt": "حوت العنبر وهو نايم، كيف وضعية جسمه؟",
-      "options": [
-        "واقف بالطول مثل العمود",
-        "منبطح على القاع",
-        "مقلوب وبطنه فوق",
-        "ملفوف مثل الحلقة"
-      ],
-      "reasons": [
-        "القاع يبان مكان راحة",
-        "ثعلب البحر ينام على ظهره",
-        "القطط تنام كذا"
-      ],
-      "wrongOptions": [
-        {
-          "option": "منبطح على القاع",
-          "basis": "It must surface to breathe and naps near the surface."
-        },
-        {
-          "option": "مقلوب وبطنه فوق",
-          "basis": "The documented posture is vertical."
-        },
-        {
-          "option": "ملفوف مثل الحلقة",
-          "basis": "The documented posture is vertical."
-        }
-      ],
-      "sources": [
-        {
-          "source": "National Geographic",
-          "url": "https://www.nationalgeographic.com/photography/article/sperm-whales-nap-sleeping-photography-spd",
-          "quote": "the whale's vertical sleeping position"
-        },
-        {
-          "source": "news.st-andrews.ac.uk",
-          "url": "https://news.st-andrews.ac.uk/?p=17109",
-          "quote": "sperm whales eerily floating vertically in a motionless manner"
-        }
-      ]
-    },
-    {
       "key": "salmon-smell-home",
       "template": "odd-life",
       "difficulty": "medium",
