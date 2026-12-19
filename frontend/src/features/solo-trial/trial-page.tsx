@@ -154,6 +154,10 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
             pack={pack}
             result={final.result}
             shared={final.shared}
+            rounds={state.results.map(({ winner }, at) => ({
+              name: CHALLENGES[pack.challenges[at]!.kind].name,
+              winner,
+            }))}
             onReplay={replay}
             onEvent={count}
           />
