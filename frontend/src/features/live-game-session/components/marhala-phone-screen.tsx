@@ -349,7 +349,7 @@ export function MarhalaTypedAnswer({
   );
 }
 
-function Stamp({
+export function Stamp({
   children,
   tone,
   size,
