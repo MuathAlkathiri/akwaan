@@ -1,0 +1,1388 @@
+{
+  "dataset": "weapon-unlocks",
+  "scope": "video-games/call-of-duty",
+  "generated": "2026-12-19",
+  "note": "Bank for the template weapon-unlock-level of «اللفل والبرستيج» (rank-and-unlocks), مين أقرب. Multiplayer levels, never Survival or Zombies. One question per weapon across all games, one slider for all. In Black Ops and Black Ops 2 the level is when the weapon becomes available to buy. MW2 M4A1: the wiki and Dummies say 4, when Create-a-Class opens; the game table stores no level for it because it is open by then. difficulty is a judgement.",
+  "sliders": {
+    "weapon-unlock-level": {
+      "min": 1,
+      "max": 80,
+      "step": 1,
+      "unit": "لفل"
+    }
+  },
+  "rows": [
+    {
+      "key": "mw2-unlock-m4a1",
+      "template": "weapon-unlock-level",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "M4A1",
+      "value": 4,
+      "prompt": "في المالتي بلاير حق Modern Warfare 2 (2009)، على أي لفل ينفتح لك الـM4A1؟",
+      "fact": "M4A1 unlocks at level 4 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/M4A1",
+          "quote": "The M4A1 is available at level 4 as a default weapon when Create-A-Class is unlocked."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "M4A1 Carbine 4"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-scar-h",
+      "template": "weapon-unlock-level",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "SCAR-H",
+      "value": 8,
+      "prompt": "الـSCAR-H في مالتي بلاير Modern Warfare 2 (2009)، على أي لفل ينفتح؟",
+      "fact": "SCAR-H unlocks at level 8 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/SCAR-H",
+          "quote": "The SCAR-H is unlocked at level 8."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "SCAR-H 8"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 7 is level 8",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "scar,weapon,7"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-vector",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "Vector",
+      "value": 12,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـVector في مالتي بلاير Modern Warfare 2 (2009)؟",
+      "fact": "Vector unlocks at level 12 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Vector",
+          "quote": "The Vector is unlocked at level 12."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "Vector 12"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 11 is level 12",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "kriss,weapon,11"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-tar-21",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "TAR-21",
+      "value": 20,
+      "prompt": "في المالتي بلاير حق Modern Warfare 2 (2009)، على أي لفل ينفتح لك الـTAR-21؟",
+      "fact": "TAR-21 unlocks at level 20 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/TAR-21",
+          "quote": "The TAR-21 is unlocked at level 20 in multiplayer."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "TAR-21 20"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 19 is level 20",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "tavor,weapon,19"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-p90",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "P90",
+      "value": 24,
+      "prompt": "الـP90 في مالتي بلاير Modern Warfare 2 (2009)، على أي لفل ينفتح؟",
+      "fact": "P90 unlocks at level 24 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/P90",
+          "quote": "The P90 is again available in Call of Duty: Modern Warfare 2, but is unlocked in multiplayer much earlier, at level 24."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "P90 24"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 23 is level 24",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "p90,weapon,23"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-fal",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "FAL",
+      "value": 28,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـFAL في مالتي بلاير Modern Warfare 2 (2009)؟",
+      "fact": "FAL unlocks at level 28 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/FAL",
+          "quote": "In multiplayer, the FAL is unlocked at Level 28."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "FAL 28"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 27 is level 28",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "fal,weapon,27"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-wa2000",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "WA2000",
+      "value": 36,
+      "prompt": "في المالتي بلاير حق Modern Warfare 2 (2009)، على أي لفل ينفتح لك الـWA2000؟",
+      "fact": "WA2000 unlocks at level 36 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/WA2000",
+          "quote": "The WA2000 is unlocked at level 36 in multiplayer."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "WA2000 36"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 35 is level 36",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "wa2000,weapon,35"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-m93-raffica",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "M93 Raffica",
+      "value": 38,
+      "prompt": "الـM93 Raffica في مالتي بلاير Modern Warfare 2 (2009)، على أي لفل ينفتح؟",
+      "fact": "M93 Raffica unlocks at level 38 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/M93_Raffica",
+          "quote": "In multiplayer the M93 Raffica is the penultimate machine pistol, being unlocked at level 38."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "M93 Raffica 38"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 37 is level 38",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "beretta393,weapon,37"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-m16a4",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "M16A4",
+      "value": 40,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـM16A4 في مالتي بلاير Modern Warfare 2 (2009)؟",
+      "fact": "M16A4 unlocks at level 40 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/M16A4",
+          "quote": "It is unlocked at level 40."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "M16A4 40"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 39 is level 40",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "m16,weapon,39"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-mini-uzi",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "Mini-Uzi",
+      "value": 44,
+      "prompt": "في المالتي بلاير حق Modern Warfare 2 (2009)، على أي لفل ينفتح لك الـMini-Uzi؟",
+      "fact": "Mini-Uzi unlocks at level 44 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Mini-Uzi",
+          "quote": "It is now unlocked at Level 44 in multiplayer."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "Mini Uzi 44"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 43 is level 44",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "uzi,weapon,43"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-acr",
+      "template": "weapon-unlock-level",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "ACR",
+      "value": 48,
+      "prompt": "الـACR في مالتي بلاير Modern Warfare 2 (2009)، على أي لفل ينفتح؟",
+      "fact": "ACR unlocks at level 48 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/ACR",
+          "quote": "In Multiplayer, the ACR is unlocked at Level 48."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "ACR 48"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 47 is level 48",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "masada,weapon,47"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-f2000",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "F2000",
+      "value": 60,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـF2000 في مالتي بلاير Modern Warfare 2 (2009)؟",
+      "fact": "F2000 unlocks at level 60 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/F2000",
+          "quote": "The F2000 is unlocked at level 60."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "F2000 60"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 59 is level 60",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "fn2000,weapon,59"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-desert-eagle",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "Desert Eagle",
+      "value": 62,
+      "prompt": "في المالتي بلاير حق Modern Warfare 2 (2009)، على أي لفل ينفتح لك الـDesert Eagle؟",
+      "fact": "Desert Eagle unlocks at level 62 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Desert_Eagle",
+          "quote": "The Desert Eagle is unlocked at level 62."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "Desert Eagle 62"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 61 is level 62",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "deserteagle,weapon,61"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-rpg-7",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "RPG-7",
+      "value": 65,
+      "prompt": "الـRPG-7 في مالتي بلاير Modern Warfare 2 (2009)، على أي لفل ينفتح؟",
+      "fact": "RPG-7 unlocks at level 65 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/RPG-7",
+          "quote": "It is unlocked at level 65."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "RPG-7 x2 65"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 64 is level 65",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "rpg,weapon,64"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-model-1887",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "Model 1887",
+      "value": 67,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـModel 1887 في مالتي بلاير Modern Warfare 2 (2009)؟",
+      "fact": "Model 1887 unlocks at level 67 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Model_1887",
+          "quote": "The Model 1887 is unlocked at level 67, making it the last unlocked shotgun."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "Winchester 1887 67"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 66 is level 67",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "model1887,weapon,66"
+        }
+      ]
+    },
+    {
+      "key": "mw2-unlock-ak-47",
+      "template": "weapon-unlock-level",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "weapon": "AK-47",
+      "value": 70,
+      "prompt": "في المالتي بلاير حق Modern Warfare 2 (2009)، على أي لفل ينفتح لك الـAK-47؟",
+      "fact": "AK-47 unlocks at level 70 in Modern Warfare 2 (2009) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/AK-47",
+          "quote": "In contrast to Call of Duty 4: Modern Warfare, the AK-47 is the last assault rifle and the last overall weapon to be unlocked at level 70."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks (weapon, level to attain)",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "AK-47 70"
+        },
+        {
+          "source": "The game's own table MW2/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 69 is level 70",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/unlocktable.csv",
+          "quote": "ak47,weapon,69"
+        }
+      ]
+    },
+    {
+      "key": "cod4-unlock-dragunov",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Call of Duty 4 (2007)",
+      "weapon": "Dragunov",
+      "value": 22,
+      "prompt": "الـDragunov في مالتي بلاير Call of Duty 4 (2007)، على أي لفل ينفتح؟",
+      "fact": "Dragunov unlocks at level 22 in Call of Duty 4 (2007) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Dragunov",
+          "quote": "The Dragunov is unlocked at level 22."
+        },
+        {
+          "source": "GamesRadar+, Call of Duty 4 unlocks",
+          "url": "https://www.gamesradar.com/call-of-duty-4-modern-warfare-cheats",
+          "quote": "Sniper Rifle - Dragunov - Reach Rank 22"
+        }
+      ]
+    },
+    {
+      "key": "cod4-unlock-g3",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Call of Duty 4 (2007)",
+      "weapon": "G3",
+      "value": 25,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـG3 في مالتي بلاير Call of Duty 4 (2007)؟",
+      "fact": "G3 unlocks at level 25 in Call of Duty 4 (2007) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/G3",
+          "quote": "In multiplayer, the G3 is unlocked at Level 25 (2nd Lieutenant)."
+        },
+        {
+          "source": "GamesRadar+, Call of Duty 4 unlocks",
+          "url": "https://www.gamesradar.com/call-of-duty-4-modern-warfare-cheats",
+          "quote": "Assault Rifle - G3 - Reach Rank 25"
+        }
+      ]
+    },
+    {
+      "key": "cod4-unlock-g36c",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Call of Duty 4 (2007)",
+      "weapon": "G36C",
+      "value": 37,
+      "prompt": "في المالتي بلاير حق Call of Duty 4 (2007)، على أي لفل ينفتح لك الـG36C؟",
+      "fact": "G36C unlocks at level 37 in Call of Duty 4 (2007) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/G36C",
+          "quote": "|level = Level 37"
+        },
+        {
+          "source": "GamesRadar+, Call of Duty 4 unlocks",
+          "url": "https://www.gamesradar.com/call-of-duty-4-modern-warfare-cheats",
+          "quote": "Assault Rifle - G36C - Reach Rank 37"
+        }
+      ]
+    },
+    {
+      "key": "cod4-unlock-m14",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Call of Duty 4 (2007)",
+      "weapon": "M14",
+      "value": 46,
+      "prompt": "الـM14 في مالتي بلاير Call of Duty 4 (2007)، على أي لفل ينفتح؟",
+      "fact": "M14 unlocks at level 46 in Call of Duty 4 (2007) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/M14",
+          "quote": "|level = Level 46"
+        },
+        {
+          "source": "GamesRadar+, Call of Duty 4 unlocks",
+          "url": "https://www.gamesradar.com/call-of-duty-4-modern-warfare-cheats",
+          "quote": "Assault Rifle - M14 - Reach Rank 46"
+        }
+      ]
+    },
+    {
+      "key": "cod4-unlock-barrett-50cal",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Call of Duty 4 (2007)",
+      "weapon": "Barrett .50cal",
+      "value": 49,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـBarrett .50cal في مالتي بلاير Call of Duty 4 (2007)؟",
+      "fact": "Barrett .50cal unlocks at level 49 in Call of Duty 4 (2007) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Barrett_.50cal",
+          "quote": "In multiplayer, the Barrett .50cal is unlocked at level 49 and is the last sniper rifle unlocked by normal means."
+        },
+        {
+          "source": "GamesRadar+, Call of Duty 4 unlocks",
+          "url": "https://www.gamesradar.com/call-of-duty-4-modern-warfare-cheats",
+          "quote": "Sniper Rifle - Barret - Reach Rank 49"
+        }
+      ]
+    },
+    {
+      "key": "waw-unlock-mp40",
+      "template": "weapon-unlock-level",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "World at War",
+      "weapon": "MP40",
+      "value": 10,
+      "prompt": "في المالتي بلاير حق World at War، على أي لفل ينفتح لك الـMP40؟",
+      "fact": "MP40 unlocks at level 10 in World at War multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/MP40",
+          "quote": "The MP40 is the second Submachine Gun available in World at War, unlocked at level 10."
+        },
+        {
+          "source": "PSU, World at War guide",
+          "url": "https://www.psu.com/news/call-of-duty-world-at-war-guide-cheats/",
+          "quote": "MP40 – Reach Level 10"
+        },
+        {
+          "source": "The game's own table WAW/statstable (dump on GitHub, akaTrxgic/CoD-Tables); the level is written in the row",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/WAW/statstable.csv",
+          "quote": "11,3011,weapon_smg,WEAPON_MP40,mp40,,weapon_mp40,PERKS_MP40_DESC,silenced aperture bigammo,,PERKS_UNLOCKED_AT_LV10"
+        }
+      ]
+    },
+    {
+      "key": "waw-unlock-m1-garand",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "World at War",
+      "weapon": "M1 Garand",
+      "value": 17,
+      "prompt": "الـM1 Garand في مالتي بلاير World at War، على أي لفل ينفتح؟",
+      "fact": "M1 Garand unlocks at level 17 in World at War multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/M1_Garand",
+          "quote": "The M1 Garand is unlocked at level 17."
+        },
+        {
+          "source": "PSU, World at War guide",
+          "url": "https://www.psu.com/news/call-of-duty-world-at-war-guide-cheats/",
+          "quote": "M1 Garand – Reach Level 17"
+        },
+        {
+          "source": "The game's own table WAW/statstable (dump on GitHub, akaTrxgic/CoD-Tables); the level is written in the row",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/WAW/statstable.csv",
+          "quote": "22,3022,weapon_assault,WEAPON_M1GARAND,m1garand,,weapon_m1garand,PERKS_M1GARAND_DESC,flash bayonet gl scoped,,PERKS_UNLOCKED_AT_LV17"
+        }
+      ]
+    },
+    {
+      "key": "waw-unlock-mg42",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "World at War",
+      "weapon": "MG42",
+      "value": 33,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـMG42 في مالتي بلاير World at War؟",
+      "fact": "MG42 unlocks at level 33 in World at War multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/MG42",
+          "quote": "The MG42 is unlocked at level 33."
+        },
+        {
+          "source": "The game's own table WAW/statstable (dump on GitHub, akaTrxgic/CoD-Tables); the level is written in the row",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/WAW/statstable.csv",
+          "quote": "41,3041,weapon_hmg,WEAPON_MG42,mg42,,weapon_mg42,PERKS_MG42_DESC,bipod,,PERKS_UNLOCKED_AT_LV33"
+        }
+      ]
+    },
+    {
+      "key": "waw-unlock-stg-44",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "World at War",
+      "weapon": "STG-44",
+      "value": 37,
+      "prompt": "في المالتي بلاير حق World at War، على أي لفل ينفتح لك الـSTG-44؟",
+      "fact": "STG-44 unlocks at level 37 in World at War multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/STG-44",
+          "quote": "The StG-44 is unlocked at Level 37."
+        },
+        {
+          "source": "PSU, World at War guide",
+          "url": "https://www.psu.com/news/call-of-duty-world-at-war-guide-cheats/",
+          "quote": "STG-44 – Reach Level 37"
+        },
+        {
+          "source": "The game's own table WAW/statstable (dump on GitHub, akaTrxgic/CoD-Tables); the level is written in the row",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/WAW/statstable.csv",
+          "quote": "24,3024,weapon_assault,WEAPON_STG-44,stg44,,weapon_stg44,PERKS_STG44_DESC,flash aperture telescopic,,PERKS_UNLOCKED_AT_LV37"
+        }
+      ]
+    },
+    {
+      "key": "waw-unlock-kar98k",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "World at War",
+      "weapon": "Kar98k",
+      "value": 41,
+      "prompt": "الـKar98k في مالتي بلاير World at War، على أي لفل ينفتح؟",
+      "fact": "Kar98k unlocks at level 41 in World at War multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Kar98k",
+          "quote": "The Kar98k is unlocked at level 41."
+        },
+        {
+          "source": "PSU, World at War guide",
+          "url": "https://www.psu.com/news/call-of-duty-world-at-war-guide-cheats/",
+          "quote": "Kar98k – Reach Level 41"
+        },
+        {
+          "source": "The game's own table WAW/statstable (dump on GitHub, akaTrxgic/CoD-Tables); the level is written in the row",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/WAW/statstable.csv",
+          "quote": "63,3063,weapon_sniper,WEAPON_KAR98K,kar98k,,weapon_kar98k,PERKS_KAR98K_DESC,scoped bayonet gl,,PERKS_UNLOCKED_AT_LV41"
+        }
+      ]
+    },
+    {
+      "key": "waw-unlock-357-magnum",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "World at War",
+      "weapon": ".357 Magnum",
+      "value": 49,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـ.357 Magnum في مالتي بلاير World at War؟",
+      "fact": ".357 Magnum unlocks at level 49 in World at War multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/.357_Magnum",
+          "quote": "In multiplayer, it is unlocked at Level 49."
+        },
+        {
+          "source": "PSU, World at War guide",
+          "url": "https://www.psu.com/news/call-of-duty-world-at-war-guide-cheats/",
+          "quote": ".357 Magnum – Reach Level 49"
+        },
+        {
+          "source": "The game's own table WAW/statstable (dump on GitHub, akaTrxgic/CoD-Tables); the level is written in the row",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/WAW/statstable.csv",
+          "quote": "4,3004,weapon_pistol,WEAPON_357MAGNUM,357magnum,,weapon_357magnum,PERKS_357MAGNUM_DESC,,,PERKS_UNLOCKED_AT_LV49"
+        }
+      ]
+    },
+    {
+      "key": "waw-unlock-ptrs-41",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "World at War",
+      "weapon": "PTRS-41",
+      "value": 57,
+      "prompt": "في المالتي بلاير حق World at War، على أي لفل ينفتح لك الـPTRS-41؟",
+      "fact": "PTRS-41 unlocks at level 57 in World at War multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/PTRS-41",
+          "quote": "The PTRS-41 is unlocked at level 57."
+        },
+        {
+          "source": "PSU, World at War guide",
+          "url": "https://www.psu.com/news/call-of-duty-world-at-war-guide-cheats/",
+          "quote": "PTRS-41 – Reach Level 57"
+        },
+        {
+          "source": "The game's own table WAW/statstable (dump on GitHub, akaTrxgic/CoD-Tables); the level is written in the row",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/WAW/statstable.csv",
+          "quote": "64,3064,weapon_sniper,WEAPON_PTRS41,ptrs41,,weapon_ptrs41,PERKS_PTRS41_DESC,,,PERKS_UNLOCKED_AT_LV57"
+        }
+      ]
+    },
+    {
+      "key": "waw-unlock-m1a1-carbine",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "World at War",
+      "weapon": "M1A1 Carbine",
+      "value": 65,
+      "prompt": "الـM1A1 Carbine في مالتي بلاير World at War، على أي لفل ينفتح؟",
+      "fact": "M1A1 Carbine unlocks at level 65 in World at War multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/M1A1_Carbine",
+          "quote": "This weapon is not very popular, because it is only unlocked at Level 65, and since most players Prestige at this level, they will lose the weapon."
+        },
+        {
+          "source": "PSU, World at War guide",
+          "url": "https://www.psu.com/news/call-of-duty-world-at-war-guide-cheats/",
+          "quote": "M1A1 Carbine – Reach Level 65"
+        },
+        {
+          "source": "The game's own table WAW/statstable (dump on GitHub, akaTrxgic/CoD-Tables); the level is written in the row",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/WAW/statstable.csv",
+          "quote": "23,3023,weapon_assault,WEAPON_M1A1CARBINE,m1carbine,,weapon_m1carbine,PERKS_M1CARBINE_DESC,flash aperture bayonet bigammo,,PERKS_UNLOCKED_AT_LV65"
+        }
+      ]
+    },
+    {
+      "key": "bo-unlock-famas",
+      "template": "weapon-unlock-level",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "weapon": "FAMAS",
+      "value": 14,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـFAMAS في مالتي بلاير Black Ops (2010)؟",
+      "fact": "FAMAS unlocks at level 14 in Black Ops (2010) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/FAMAS",
+          "quote": "The Famas is the fourth assault rifle unlocked in Create-A-Class, and is available for purchase at level 14."
+        },
+        {
+          "source": "Altered Gamer, Black Ops weapons guide",
+          "url": "https://www.alteredgamer.com/cod-black-ops/105816-guide-all-the-weapons-and-equipment",
+          "quote": "The Famas Is unlocked at level 14."
+        }
+      ]
+    },
+    {
+      "key": "bo-unlock-ak-74u",
+      "template": "weapon-unlock-level",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "weapon": "AK-74u",
+      "value": 17,
+      "prompt": "في المالتي بلاير حق Black Ops (2010)، على أي لفل ينفتح لك الـAK-74u؟",
+      "fact": "AK-74u unlocks at level 17 in Black Ops (2010) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/AK-74u",
+          "quote": "|level = Level 17"
+        },
+        {
+          "source": "Altered Gamer, Black Ops weapons guide",
+          "url": "https://www.alteredgamer.com/cod-black-ops/105816-guide-all-the-weapons-and-equipment",
+          "quote": "The AK74u comes at level 17."
+        }
+      ]
+    },
+    {
+      "key": "bo-unlock-python",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "weapon": "Python",
+      "value": 18,
+      "prompt": "الـPython في مالتي بلاير Black Ops (2010)، على أي لفل ينفتح؟",
+      "fact": "Python unlocks at level 18 in Black Ops (2010) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Python",
+          "quote": "The Python is unlocked at level 18."
+        },
+        {
+          "source": "Altered Gamer, Black Ops weapons guide",
+          "url": "https://www.alteredgamer.com/cod-black-ops/105816-guide-all-the-weapons-and-equipment",
+          "quote": "The Python is unlocked at level 18"
+        }
+      ]
+    },
+    {
+      "key": "bo-unlock-galil",
+      "template": "weapon-unlock-level",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "weapon": "Galil",
+      "value": 20,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـGalil في مالتي بلاير Black Ops (2010)؟",
+      "fact": "Galil unlocks at level 20 in Black Ops (2010) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Galil",
+          "quote": "The Galil is the fourth Assault Rifle unlocked, at level 20."
+        },
+        {
+          "source": "Altered Gamer, Black Ops weapons guide",
+          "url": "https://www.alteredgamer.com/cod-black-ops/105816-guide-all-the-weapons-and-equipment",
+          "quote": "The Galil Is unlocked at level 20."
+        }
+      ]
+    },
+    {
+      "key": "bo-unlock-spas-12",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "weapon": "SPAS-12",
+      "value": 24,
+      "prompt": "في المالتي بلاير حق Black Ops (2010)، على أي لفل ينفتح لك الـSPAS-12؟",
+      "fact": "SPAS-12 unlocks at level 24 in Black Ops (2010) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/SPAS-12",
+          "quote": "|level = Level 24"
+        },
+        {
+          "source": "Altered Gamer, Black Ops weapons guide",
+          "url": "https://www.alteredgamer.com/cod-black-ops/105816-guide-all-the-weapons-and-equipment",
+          "quote": "The SPAS-12 is unlocked at level 24."
+        }
+      ]
+    },
+    {
+      "key": "bo-unlock-l96a1",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "weapon": "L96A1",
+      "value": 27,
+      "prompt": "الـL96A1 في مالتي بلاير Black Ops (2010)، على أي لفل ينفتح؟",
+      "fact": "L96A1 unlocks at level 27 in Black Ops (2010) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/L96A1",
+          "quote": "The L96A1 is unlocked at level 27."
+        },
+        {
+          "source": "Altered Gamer, Black Ops weapons guide",
+          "url": "https://www.alteredgamer.com/cod-black-ops/105816-guide-all-the-weapons-and-equipment",
+          "quote": "The L96A1 is unlocked at level 27."
+        }
+      ]
+    },
+    {
+      "key": "bo-unlock-crossbow",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "weapon": "Crossbow",
+      "value": 33,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـCrossbow في مالتي بلاير Black Ops (2010)؟",
+      "fact": "Crossbow unlocks at level 33 in Black Ops (2010) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Crossbow",
+          "quote": "|level = 33"
+        },
+        {
+          "source": "Altered Gamer, Black Ops weapons guide",
+          "url": "https://www.alteredgamer.com/cod-black-ops/105816-guide-all-the-weapons-and-equipment",
+          "quote": "The Crossbow - Unlocked at level 33."
+        }
+      ]
+    },
+    {
+      "key": "bo-unlock-commando",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "weapon": "Commando",
+      "value": 44,
+      "prompt": "في المالتي بلاير حق Black Ops (2010)، على أي لفل ينفتح لك الـCommando؟",
+      "fact": "Commando unlocks at level 44 in Black Ops (2010) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Commando_(weapon)",
+          "quote": "The Commando is unlocked at level 44"
+        },
+        {
+          "source": "Altered Gamer, Black Ops weapons guide",
+          "url": "https://www.alteredgamer.com/cod-black-ops/105816-guide-all-the-weapons-and-equipment",
+          "quote": "The Commando Is unlocked at level 44."
+        }
+      ]
+    },
+    {
+      "key": "bo-unlock-china-lake",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "weapon": "China Lake",
+      "value": 48,
+      "prompt": "الـChina Lake في مالتي بلاير Black Ops (2010)، على أي لفل ينفتح؟",
+      "fact": "China Lake unlocks at level 48 in Black Ops (2010) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/China_Lake",
+          "quote": "The China Lake is a secondary weapon, and the last weapon unlocked for Create-a-Class, unlocked at Level 48."
+        },
+        {
+          "source": "Altered Gamer, Black Ops weapons guide",
+          "url": "https://www.alteredgamer.com/cod-black-ops/105816-guide-all-the-weapons-and-equipment",
+          "quote": "The China Lake is unlocked at level 48."
+        }
+      ]
+    },
+    {
+      "key": "bo2-unlock-msmc",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops 2",
+      "weapon": "MSMC",
+      "value": 28,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـMSMC في مالتي بلاير Black Ops 2؟",
+      "fact": "MSMC unlocks at level 28 in Black Ops 2 multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/MSMC",
+          "quote": "The MSMC is unlocked at level 28."
+        },
+        {
+          "source": "The game's own table BO2/statstable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 27 is level 28",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/BO2/statstable.csv",
+          "quote": "17,,weapon_smg,WEAPON_INSAS,insas,,menu_mp_weapons_insas,WEAPON_INSAS_DESC,reflex steadyaim_smg silencer_smg dualclip_fastadd holo grip_smg fastads_smg fmj extbarrel rangefinder stalker_smg extclip sf  rf_fast mms ,4,27,,1,primary,,,,1"
+        }
+      ]
+    },
+    {
+      "key": "bo2-unlock-m27",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops 2",
+      "weapon": "M27",
+      "value": 31,
+      "prompt": "في المالتي بلاير حق Black Ops 2، على أي لفل ينفتح لك الـM27؟",
+      "fact": "M27 unlocks at level 31 in Black Ops 2 multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/M27",
+          "quote": "The M27 is the fifth weapon in the assault rifle category, and is unlocked at Level 31, alongside the Executioner."
+        },
+        {
+          "source": "The game's own table BO2/statstable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 30 is level 31",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/BO2/statstable.csv",
+          "quote": "31,,weapon_assault,WEAPON_HK416,hk416,,menu_mp_weapons_hk416,WEAPON_HK416_DESC,reflex fastads dualclip acog grip stalker rangefinder steadyaim sf holo silencer fmj dualoptic extclip gl mms,5,30,class_assault reflex dualclip,1,primary,,,,1"
+        }
+      ]
+    },
+    {
+      "key": "bo2-unlock-ksg",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops 2",
+      "weapon": "KSG",
+      "value": 34,
+      "prompt": "الـKSG في مالتي بلاير Black Ops 2، على أي لفل ينفتح؟",
+      "fact": "KSG unlocks at level 34 in Black Ops 2 multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/KSG",
+          "quote": "The KSG is unlocked at Level 34."
+        },
+        {
+          "source": "The game's own table BO2/statstable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 33 is level 34",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/BO2/statstable.csv",
+          "quote": "50,,weapon_cqb,WEAPON_KSG,ksg,,menu_mp_weapons_ksg,WEAPON_KSG_DESC,reflex extbarrel dualclip_segmented steadyaim stalker silencer_shotgun extclip_sniper fastads  mms,3,33,,1,primary,,,,1"
+        }
+      ]
+    },
+    {
+      "key": "bo2-unlock-ballista",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops 2",
+      "weapon": "Ballista",
+      "value": 43,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـBallista في مالتي بلاير Black Ops 2؟",
+      "fact": "Ballista unlocks at level 43 in Black Ops 2 multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Ballista",
+          "quote": "The Ballista is the third sniper rifle unlocked, at level 43."
+        },
+        {
+          "source": "The game's own table BO2/statstable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 42 is level 43",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/BO2/statstable.csv",
+          "quote": "42,,weapon_sniper,WEAPON_BALLISTA,ballista,,menu_mp_weapons_ballista,WEAPON_BALLISTA_DESC,silencer swayreduc vzoom dualclip fmj acog_sniper extclip_sniper steadyaim_smg ir is,3,42,,1,primary,,,,1"
+        }
+      ]
+    },
+    {
+      "key": "bo2-unlock-m8a1",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops 2",
+      "weapon": "M8A1",
+      "value": 49,
+      "prompt": "في المالتي بلاير حق Black Ops 2، على أي لفل ينفتح لك الـM8A1؟",
+      "fact": "M8A1 unlocks at level 49 in Black Ops 2 multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/M8A1",
+          "quote": "The M8A1 is unlocked at level 49."
+        },
+        {
+          "source": "The game's own table BO2/statstable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 48 is level 49",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/BO2/statstable.csv",
+          "quote": "24,,weapon_assault,WEAPON_XM8,xm8,,menu_mp_weapons_xm8,WEAPON_XM8_DESC,reflex fastads dualclip acog grip stalker rangefinder steadyaim sf holo silencer fmj dualoptic extclip_sig gl mms,8,48,,1,primary,,,,1"
+        }
+      ]
+    },
+    {
+      "key": "bo2-unlock-an-94",
+      "template": "weapon-unlock-level",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops 2",
+      "weapon": "AN-94",
+      "value": 55,
+      "prompt": "الـAN-94 في مالتي بلاير Black Ops 2، على أي لفل ينفتح؟",
+      "fact": "AN-94 unlocks at level 55 in Black Ops 2 multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/AN-94",
+          "quote": "The AN-94 is the last weapon to be unlocked, and is unlocked at level 55, along with Ghost."
+        },
+        {
+          "source": "The game's own table BO2/statstable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 54 is level 55",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/BO2/statstable.csv",
+          "quote": "26,,weapon_assault,WEAPON_AN94,an94,,menu_mp_weapons_an94,WEAPON_AN94_DESC,reflex fastads dualclip acog grip stalker rangefinder steadyaim sf holo silencer fmj dualoptic extclip gl mms,9,54,,1,primary,,,,1"
+        }
+      ]
+    },
+    {
+      "key": "mw3-unlock-aa-12",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 3 (2011)",
+      "weapon": "AA-12",
+      "value": 26,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـAA-12 في مالتي بلاير Modern Warfare 3 (2011)؟",
+      "fact": "AA-12 unlocks at level 26 in Modern Warfare 3 (2011) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/AA-12",
+          "quote": "The AA-12 is the fourth shotgun available to the player and is unlocked at level 26."
+        },
+        {
+          "source": "The game's own table MW3/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 25 is level 26",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW3/unlocktable.csv",
+          "quote": "iw5_aa12,weapon,25"
+        }
+      ]
+    },
+    {
+      "key": "mw3-unlock-pp90m1",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 3 (2011)",
+      "weapon": "PP90M1",
+      "value": 28,
+      "prompt": "في المالتي بلاير حق Modern Warfare 3 (2011)، على أي لفل ينفتح لك الـPP90M1؟",
+      "fact": "PP90M1 unlocks at level 28 in Modern Warfare 3 (2011) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/PP90M1",
+          "quote": "level=Level 28 (Multiplayer)"
+        },
+        {
+          "source": "The game's own table MW3/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 27 is level 28",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW3/unlocktable.csv",
+          "quote": "iw5_pp90m1,weapon,27"
+        }
+      ]
+    },
+    {
+      "key": "mw3-unlock-type-95",
+      "template": "weapon-unlock-level",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 3 (2011)",
+      "weapon": "Type 95",
+      "value": 32,
+      "prompt": "الـType 95 في مالتي بلاير Modern Warfare 3 (2011)، على أي لفل ينفتح؟",
+      "fact": "Type 95 unlocks at level 32 in Modern Warfare 3 (2011) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Type_95",
+          "quote": "The Type 95 is unlocked at Level 32."
+        },
+        {
+          "source": "The game's own table MW3/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 31 is level 32",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW3/unlocktable.csv",
+          "quote": "iw5_type95,weapon,31"
+        }
+      ]
+    },
+    {
+      "key": "mw3-unlock-mk14",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 3 (2011)",
+      "weapon": "MK14",
+      "value": 60,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـMK14 في مالتي بلاير Modern Warfare 3 (2011)؟",
+      "fact": "MK14 unlocks at level 60 in Modern Warfare 3 (2011) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/MK14",
+          "quote": "The MK14 is unlocked at Level 60."
+        },
+        {
+          "source": "The game's own table MW3/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 59 is level 60",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW3/unlocktable.csv",
+          "quote": "iw5_mk14,weapon,59"
+        }
+      ]
+    },
+    {
+      "key": "mw3-unlock-msr",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 3 (2011)",
+      "weapon": "MSR",
+      "value": 66,
+      "prompt": "في المالتي بلاير حق Modern Warfare 3 (2011)، على أي لفل ينفتح لك الـMSR؟",
+      "fact": "MSR unlocks at level 66 in Modern Warfare 3 (2011) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/MSR",
+          "quote": "The MSR is the last sniper rifle unlocked, at level 66."
+        },
+        {
+          "source": "The game's own table MW3/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 65 is level 66",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW3/unlocktable.csv",
+          "quote": "iw5_msr,weapon,65"
+        }
+      ]
+    },
+    {
+      "key": "mw3-unlock-mp7",
+      "template": "weapon-unlock-level",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 3 (2011)",
+      "weapon": "MP7",
+      "value": 74,
+      "prompt": "الـMP7 في مالتي بلاير Modern Warfare 3 (2011)، على أي لفل ينفتح؟",
+      "fact": "MP7 unlocks at level 74 in Modern Warfare 3 (2011) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/MP7",
+          "quote": "The MP7 is unlocked at level 74 in multiplayer, and is the last submachine gun unlocked."
+        },
+        {
+          "source": "The game's own table MW3/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 73 is level 74",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW3/unlocktable.csv",
+          "quote": "iw5_mp7,weapon,73"
+        }
+      ]
+    },
+    {
+      "key": "mw3-unlock-fad",
+      "template": "weapon-unlock-level",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 3 (2011)",
+      "weapon": "FAD",
+      "value": 78,
+      "prompt": "كم لازم يكون لفلك عشان ينفتح لك الـFAD في مالتي بلاير Modern Warfare 3 (2011)؟",
+      "fact": "FAD unlocks at level 78 in Modern Warfare 3 (2011) multiplayer.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/FAD",
+          "quote": "The FAD is unlocked at Level 78, being the last assault rifle unlocked."
+        },
+        {
+          "source": "The game's own table MW3/unlocktable (dump on GitHub, akaTrxgic/CoD-Tables); levels count from 0, so 77 is level 78",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW3/unlocktable.csv",
+          "quote": "iw5_fad,weapon,77"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "MW2 (2009) FAMAS, Intervention",
+      "reason": "The sources disagree: 4 in the wiki, 1 in Dummies."
+    },
+    {
+      "what": "MW2 (2009) AA-12",
+      "reason": "The sources disagree: 18 in the wiki and the game table, 12 in Dummies. AA-12 is asked in MW3."
+    },
+    {
+      "what": "MW2 (2009) Barrett .50cal",
+      "reason": "The sources disagree: 3 and 4."
+    },
+    {
+      "what": "MW2 (2009) UMP45, MP5K, RPD and the other starting weapons",
+      "reason": "Open from the start or with Create-a-Class: the sources write 1 or 4 for the same thing."
+    },
+    {
+      "what": "Call of Duty 4 M4 Carbine, Mini-Uzi, M60E4, M1911, M40A3",
+      "reason": "GamesRadar's own two lists disagree with each other by a level."
+    },
+    {
+      "what": "World at War PPSh-41, TT-33, Walther P38",
+      "reason": "The wiki and PSU disagree (PPSh-41: 53 and 41)."
+    },
+    {
+      "what": "Black Ops AUG, Enfield, Kiparis, G11",
+      "reason": "One source only, or the sources disagree (Enfield: 5 and 6)."
+    },
+    {
+      "what": "The same weapon in a second game: P90, Desert Eagle and MP44 (Call of Duty 4), FAL, AK-47 and WA2000 (Black Ops), SCAR-H and FAL OSW (Black Ops 2), P90, G36C, ACR, AK-47, Model 1887, Striker, Desert Eagle (MW3)",
+      "reason": "Confirmed, but one question per weapon: two levels for one gun would sit next to each other."
+    },
+    {
+      "what": "CM901 and SCAR-L (MW3), LSAT and XPR-50 (Black Ops 2), FG42 (World at War), Glock 18, TMP, MG4, M240, AUG HBAR, Striker, Ranger, M9, .44 Magnum, M1014, M21 EBR, Thumper, Stinger (MW2), Type 100, Mosin-Nagant, Double-Barreled Shotgun, Browning M1919 (World at War) and the rest",
+      "reason": "Confirmed but cut in review: few players remember where they open, or too close to a kept question."
+    }
+  ]
+}

@@ -12,11 +12,11 @@ const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
 const COUNTS: Record<string, number> = {
   'marvel-rivals': 12,
   valorant: 11,
-  'call-of-duty': 9,
+  'call-of-duty': 11,
   minecraft: 14,
   gta: 20,
   overwatch: 11,
-  fifa: 8,
+  fifa: 11,
   'god-of-war': 10,
   'resident-evil': 10,
 };
@@ -178,6 +178,9 @@ const CLOSEST_MODES_OPENED = new Set(
   ),
 );
 
+/** FIFA's three text families over sourced banks (owner, 2026-12-19). */
+const FIFA_TEXT_BANKS = new Set(['before-the-fame', 'not-in-toty', 'cover-star']);
+
 describe('approved Video Games family catalogs', () => {
   const manifest = JSON.parse(
     readFileSync(resolve(ROOT, 'ai/.opencode/authoring-manifest.json'), 'utf8'),
@@ -186,7 +189,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 105 scoped families', () => {
+  it('registers exactly the nine approved scopes and 110 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -322,7 +325,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(105);
+    expect(total).toBe(110);
     expect(sharedUses).toBe(28);
   });
 
@@ -750,7 +753,8 @@ describe('approved Video Games family catalogs', () => {
 
   it('allocates only the approved numeric angles with an explicit numeric slider', () => {
     const expected: Record<string, string[]> = {
-      'call-of-duty': ['gameplay-numbers'],
+      // rank-and-unlocks: the owner's bank family (2026-12-19).
+      'call-of-duty': ['gameplay-numbers', 'rank-and-unlocks'],
       // collectible-counts: the owner's bank family (2026-12-12), one shared
       // slider, no templates.
       gta: ['gameplay-numbers', 'collectible-counts'],
@@ -1458,11 +1462,17 @@ describe('approved Video Games family catalogs', () => {
           catalog,
           seed: `${scope}-ryo`,
         });
-        expect(slots.map((slot) => slot.familyKey)).toEqual(
-          Array(count).fill(familyKey),
-        );
+        // Call of Duty's specialist-kit and zombies-lab (owner, 2026-12-19)
+        // share the challenge; both are text from a bank too.
+        const ours = slots.filter((slot) => slot.familyKey === familyKey);
+        expect(ours.length).toBeGreaterThan(0);
         for (const slot of slots) {
-          expect(slot.variantKey).toBe(textVariant);
+          if (slot.familyKey !== familyKey)
+            expect([
+              'call-of-duty/specialist-kit',
+              'call-of-duty/zombies-lab',
+            ]).toContain(`${scope}/${slot.familyKey}`);
+          else expect(slot.variantKey).toBe(textVariant);
           expect(slot.evidenceType).toBe('none');
           expect(slot.imageAcquisition).toBeUndefined();
         }
@@ -1474,9 +1484,12 @@ describe('approved Video Games family catalogs', () => {
         expect(unplanned).toEqual([]);
         expect(plans.size).toBe(count);
         // One question per game or entry while another is left.
-        const firsts = [...plans.values()].map((plan) => plan.entry.subject![0]);
+        const firsts = [...plans.values()]
+          .filter((plan) => bank.includes(plan.entry))
+          .map((plan) => plan.entry.subject![0]);
+        expect(firsts).toHaveLength(ours.length);
         const kinds = new Set(bank.map((entry) => entry.subject![0])).size;
-        expect(new Set(firsts).size).toBe(Math.min(count, kinds));
+        expect(new Set(firsts).size).toBe(Math.min(ours.length, kinds));
       },
     );
 
@@ -1633,9 +1646,12 @@ describe('approved Video Games family catalogs', () => {
         catalog,
         seed: `fc-gate-1-${mechanicKey}`,
       });
-      // مين أقرب also draws the D-134 types; the FC home stays one family.
+      // مين أقرب also draws the D-134 types, and each challenge the owner's
+      // text bank of 2026-12-19; the FC home stays one family.
       const homeSlots = result.slots.filter(
-        (slot) => !CLOSEST_MODES_OPENED.has(`fifa/${slot.familyKey}`),
+        (slot) =>
+          !CLOSEST_MODES_OPENED.has(`fifa/${slot.familyKey}`) &&
+          !FIFA_TEXT_BANKS.has(slot.familyKey),
       );
       expect(new Set(homeSlots.map((slot) => slot.familyKey))).toEqual(
         new Set([home.family]),
@@ -2501,6 +2517,454 @@ describe('approved Video Games family catalogs', () => {
       for (const count of perValue.values())
         expect(count).toBeLessThanOrEqual(Math.ceil(bank.length / 4));
       expect(perValue.size).toBeGreaterThanOrEqual(6);
+    });
+  });
+
+  describe('the four families the owner approved on 2026-12-19', () => {
+    type Source = { source: string; url: string; quote: string };
+    const load = (scope: string) => {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      return {
+        version: 1 as const,
+        worldKey: 'video-games',
+        scopeKey: scope,
+        families,
+        digest: computeFamilyCatalogDigest(families),
+        structuredSources: [source],
+      };
+    };
+    const data = <T>(file: string): T =>
+      JSON.parse(
+        readFileSync(
+          resolve(ROOT, `content-sources/video-games/${file}`),
+          'utf8',
+        ),
+      ) as T;
+    const family = (scope: string, key: string) =>
+      load(scope).families.find((f) => f.familyKey === key)!;
+
+    const HOMES: [string, string, string][] = [
+      ['fifa', 'before-the-fame', 'closest'],
+      ['fifa', 'not-in-toty', 'read-your-opponent'],
+      ['fifa', 'cover-star', 'marhala'],
+      ['call-of-duty', 'specialist-kit', 'read-your-opponent'],
+    ];
+
+    it.each(HOMES)(
+      '%s/%s is open for %s only, and every entry is asked once with two sources',
+      (scope, key, mechanicKey) => {
+        const f = family(scope, key);
+        const bank = f.bank!;
+        expect(f.status).toBe('active');
+        expect(f.evidenceType).toBe('none');
+        expect(f.capacity).toBe(bank.length);
+        for (const mechanic of MECHANICS)
+          expect(f.mechanicFit?.[mechanic]).toBe(
+            mechanic === mechanicKey ? 'EXCELLENT' : 'DO_NOT_FORCE',
+          );
+        // The same question text never appears twice (D-007).
+        expect(new Set(bank.map((e) => e.prompt)).size).toBe(bank.length);
+        for (const entry of bank) {
+          expect(entry.readings).toHaveLength(2);
+          expect(new Set(entry.readings!.map((r) => r.source)).size).toBe(2);
+          for (const reading of entry.readings!)
+            expect(reading.url).toMatch(/^https:/);
+          // Western digits only (D-002).
+          expect(entry.prompt).not.toMatch(/[٠-٩]/);
+          if (mechanicKey === 'closest') continue;
+          expect(entry.options).toHaveLength(4);
+          expect(new Set(entry.options).size).toBe(4);
+          expect(entry.reasons).toHaveLength(3);
+          // The question never spells its own answer.
+          expect(entry.prompt).not.toContain(entry.options![0]);
+        }
+        const slots = allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: scope,
+          mechanicKey,
+          count: 10,
+          difficultyQuotas: { easy: 3, medium: 4, hard: 3 },
+          catalog: load(scope),
+          seed: `four-families-${key}`,
+        }).slots;
+        expect(slots.map((slot) => slot.familyKey)).toContain(key);
+      },
+    );
+
+    it('builds «قبل لا يصير نجم» on one slider from launch ratings, one question a player', () => {
+      const set = data<{
+        slider: { min: number; max: number; step: number };
+        rows: {
+          key: string;
+          player: string;
+          edition: string;
+          launchBase: number;
+          verdict: string;
+          bank: boolean;
+          prompt: string;
+          sources: Source[];
+        }[];
+        withheld: { player: string; edition: string }[];
+      }>('fifa/launch-ratings.json');
+      const f = family('fifa', 'before-the-fame');
+      expect(f.closestSliderMode).toBe('numeric-range');
+      const banked = set.rows.filter((r) => r.verdict === 'verified' && r.bank);
+      expect(f.bank!.map((e) => e.key)).toEqual(banked.map((r) => r.key));
+      expect(new Set(banked.map((r) => r.player)).size).toBe(banked.length);
+      expect([set.slider.min, set.slider.max, set.slider.step]).toEqual([
+        50, 95, 1,
+      ]);
+      for (const entry of f.bank!) {
+        const row = banked.find((r) => r.key === entry.key)!;
+        const { min, max, step } = set.slider;
+        expect(entry.slider).toEqual(
+          expect.objectContaining({ min, max, step }),
+        );
+        expect(entry.correctValue).toBe(row.launchBase);
+        expect(entry.correctValue).toBeGreaterThan(min);
+        expect(entry.correctValue).toBeLessThan(max);
+        expect(entry.prompt).toBe(row.prompt);
+        expect(entry.prompt).toContain(row.edition);
+        // Launch rating, not a winter upgrade.
+        expect(entry.prompt).toContain('أول ما نزلت');
+        for (const source of row.sources)
+          expect(source.quote).toContain(String(row.launchBase));
+      }
+      // A withheld reading never enters the bank.
+      for (const held of set.withheld)
+        expect(
+          banked.some(
+            (r) => r.player === held.player && r.edition === held.edition,
+          ),
+        ).toBe(false);
+      expect(set.withheld).toContainEqual(
+        expect.objectContaining({
+          player: 'Erling Haaland',
+          edition: 'FIFA 20',
+        }),
+      );
+    });
+
+    it('builds «مين مو من TOTY؟» from whole lineups, and the 12th man is never in his edition', () => {
+      const set = data<{
+        editions: {
+          edition: string;
+          goalkeeper: string;
+          defenders: string[];
+          midfielders: string[];
+          forwards: string[];
+          twelfthMan: string | null;
+          sources: Source[];
+        }[];
+        questions: {
+          key: string;
+          edition: string;
+          line: string;
+          absent: string;
+          present: string[];
+          bank: boolean;
+          prompt: string;
+          options: string[];
+        }[];
+      }>('fifa/toty-lineups.json');
+      const bank = family('fifa', 'not-in-toty').bank!;
+      const banked = set.questions.filter((q) => q.bank);
+      expect(bank.map((e) => e.key)).toEqual(banked.map((q) => q.key));
+      // One Arabic name per player, so an option is who the row says he is.
+      const arabic = new Map<string, string>();
+      for (const q of set.questions)
+        [q.absent, ...q.present].forEach((player, i) => {
+          expect(arabic.get(player) ?? q.options[i]).toBe(q.options[i]);
+          arabic.set(player, q.options[i]);
+        });
+      expect(new Set(arabic.values()).size).toBe(arabic.size);
+      for (const entry of bank) {
+        const q = banked.find((row) => row.key === entry.key)!;
+        const edition = set.editions.find((e) => e.edition === q.edition)!;
+        const line = {
+          attackers: edition.forwards,
+          midfielders: edition.midfielders,
+          defenders: edition.defenders,
+        }[q.line]!;
+        const eleven = [
+          edition.goalkeeper,
+          ...edition.defenders,
+          ...edition.midfielders,
+          ...edition.forwards,
+        ];
+        expect(new Set(eleven).size).toBe(11);
+        expect(edition.sources).toHaveLength(2);
+        for (const player of q.present) expect(line).toContain(player);
+        expect(eleven).not.toContain(q.absent);
+        expect(entry.options).toEqual(q.options);
+        expect(entry.prompt).toContain(q.edition);
+        expect(entry.prompt).toContain('الأساسية');
+        if (edition.twelfthMan) {
+          expect([q.absent, ...q.present]).not.toContain(edition.twelfthMan);
+          const name = arabic.get(edition.twelfthMan);
+          if (name) expect(entry.options).not.toContain(name);
+        }
+      }
+      // The vote began in FIFA 19, and every edition since names its winner.
+      for (const edition of set.editions) {
+        const year = Number(edition.edition.slice(-2));
+        expect(Boolean(edition.twelfthMan)).toBe(year >= 19);
+      }
+    });
+
+    it('builds «نجم الغلاف» from its rows and leaves FIFA 10, 11 and 12 out', () => {
+      const set = data<{
+        rows: {
+          key: string;
+          verdict: string;
+          bank: boolean;
+          prompt: string;
+          options: string[];
+        }[];
+      }>('fifa/cover-stars.json');
+      const bank = family('fifa', 'cover-star').bank!;
+      const banked = set.rows.filter((r) => r.verdict === 'verified' && r.bank);
+      expect(bank.map((e) => [e.key, e.prompt, e.options])).toEqual(
+        banked.map((r) => [r.key, r.prompt, r.options]),
+      );
+      for (const entry of bank)
+        for (const text of [entry.prompt!, entry.options![0]])
+          expect(text).not.toMatch(/FIFA 1[012]\b/);
+    });
+
+    it('builds «سلاح وقدرة الـSpecialist» with the game named and no pair that names its owner', () => {
+      const set = data<{
+        rows: {
+          key: string;
+          verdict: string;
+          bank: boolean;
+          game: string;
+          kind: string;
+          item: string | null;
+          specialist: string;
+          prompt: string;
+          options: string[];
+        }[];
+      }>('call-of-duty/specialists.json');
+      const bank = family('call-of-duty', 'specialist-kit').bank!;
+      const banked = set.rows.filter((r) => r.verdict === 'verified' && r.bank);
+      expect(bank.map((e) => [e.key, e.prompt, e.options])).toEqual(
+        banked.map((r) => [r.key, r.prompt, r.options]),
+      );
+      const owner = new Map<string, string>();
+      for (const row of banked) {
+        expect(row.prompt).toContain(row.game);
+        expect(row.options[0]).toBe(row.specialist);
+        if (!row.item) continue;
+        // One item, one owner, across both games.
+        expect(owner.has(row.item)).toBe(false);
+        owner.set(row.item, row.specialist);
+      }
+      for (const giveaway of ['Scythe', 'Heat Wave', 'Active Camo'])
+        expect(owner.has(giveaway)).toBe(false);
+    });
+
+    describe('Call of Duty ranks, unlocks and wonder weapons (owner, 2026-12-19)', () => {
+      type NumberRow = {
+        key: string;
+        template: string;
+        verdict: string;
+        bank: boolean;
+        game: string;
+        weapon?: string;
+        value: number;
+        prompt: string;
+        sources: Source[];
+      };
+      type NumberSet = {
+        sliders: Record<string, { min: number; max: number; step: number }>;
+        rows: NumberRow[];
+      };
+      const slotsFor = (
+        mechanicKey: string,
+        count: number,
+        seed: string,
+        families = load('call-of-duty').families,
+      ) =>
+        allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: 'call-of-duty',
+          mechanicKey,
+          count,
+          difficultyQuotas: { medium: count },
+          catalog: {
+            ...load('call-of-duty'),
+            families,
+            digest: computeFamilyCatalogDigest(families),
+          },
+          seed,
+        }).slots;
+
+      it('builds «اللفل والبرستيج» from its two datasets, one slider per template', () => {
+        const prestige = data<NumberSet>('call-of-duty/prestige.json');
+        const unlocks = data<NumberSet>('call-of-duty/weapon-unlocks.json');
+        const sliders = { ...prestige.sliders, ...unlocks.sliders };
+        const rows = [...prestige.rows, ...unlocks.rows].filter(
+          (r) => r.verdict === 'verified' && r.bank,
+        );
+        const f = family('call-of-duty', 'rank-and-unlocks');
+        const bank = f.bank!;
+        expect(f.status).toBe('active');
+        for (const mechanic of MECHANICS)
+          expect(f.mechanicFit?.[mechanic]).toBe(
+            mechanic === 'closest' ? 'EXCELLENT' : 'DO_NOT_FORCE',
+          );
+        expect(
+          bank.map((e) => [e.key, e.variant, e.prompt, e.correctValue]),
+        ).toEqual(rows.map((r) => [r.key, r.template, r.prompt, r.value]));
+        expect(f.variants!.map((v) => [v.key, v.capacity])).toEqual(
+          Object.keys(sliders).map((key) => [
+            key,
+            rows.filter((r) => r.template === key).length,
+          ]),
+        );
+        expect(new Set(bank.map((e) => e.prompt)).size).toBe(bank.length);
+        for (const entry of bank) {
+          const row = rows.find((r) => r.key === entry.key)!;
+          const { min, max, step } = sliders[row.template];
+          expect(entry.slider).toEqual(
+            expect.objectContaining({ min, max, step }),
+          );
+          // An answer is never an end of the line.
+          expect(entry.correctValue).toBeGreaterThan(min);
+          expect(entry.correctValue).toBeLessThan(max);
+          expect(
+            new Set(entry.readings!.map((r) => r.source)).size,
+          ).toBeGreaterThanOrEqual(2);
+          for (const reading of entry.readings!)
+            expect(reading.url).toMatch(/^https:/);
+          expect(entry.prompt).not.toMatch(/[٠-٩]/);
+          expect(entry.prompt).toContain(row.game);
+          // Two games share each of these names, so the year is written.
+          if (/Modern Warfare [23]/.test(entry.prompt!))
+            expect(entry.prompt).toMatch(
+              /Modern Warfare (2 \(2009\)|3 \(2011\))/,
+            );
+          if (row.weapon) {
+            expect(entry.prompt).toContain(row.weapon);
+            // MW3 opens the same weapons at other levels in Survival.
+            expect(entry.prompt).toContain('مالتي بلاير');
+          }
+        }
+        // One question per weapon across all games.
+        const weapons = unlocks.rows.map((r) => r.weapon);
+        expect(new Set(weapons).size).toBe(weapons.length);
+        // The numbers the owner approved.
+        const value = (key: string) =>
+          bank.find((e) => e.key === key)?.correctValue;
+        expect(value('mw2-unlock-m4a1')).toBe(4);
+        expect(value('mw2-unlock-scar-h')).toBe(8);
+      });
+
+      it('leaves the generated templates of gameplay-numbers without a bank', () => {
+        expect(
+          family('call-of-duty', 'gameplay-numbers').bank ?? [],
+        ).toHaveLength(0);
+        const slots = slotsFor('closest', 12, 'cod-closest');
+        const keys = new Set(slots.map((slot) => slot.familyKey));
+        expect(keys).toContain('gameplay-numbers');
+        expect(keys).toContain('rank-and-unlocks');
+        const { plans, unplanned } = planFamilyBank({
+          families: load('call-of-duty').families,
+          slots,
+          seed: 'cod-closest',
+          mechanicKey: 'closest',
+        });
+        expect(unplanned).toEqual([]);
+        expect(plans.size).toBe(
+          slots.filter((slot) => slot.familyKey === 'rank-and-unlocks').length,
+        );
+      });
+
+      it('gives zombies-lab a text home and keeps its picture home for القنبلة', () => {
+        const set = data<{
+          rows: {
+            key: string;
+            verdict: string;
+            bank: boolean;
+            weapon: string;
+            map: string;
+            prompt: string;
+            options: string[];
+          }[];
+        }>('call-of-duty/wonder-weapons.json');
+        const rows = set.rows.filter((r) => r.verdict === 'verified' && r.bank);
+        const f = family('call-of-duty', 'zombies-lab');
+        const bank = f.bank!;
+        expect(f.evidenceType).toBe('image');
+        expect(f.mechanicFit?.bomb).toBe('EXCELLENT');
+        expect(f.pausedFor).toEqual(['marhala']);
+        expect(f.variants).toEqual([
+          expect.objectContaining({
+            key: 'lab-picture',
+            pausedFor: ['read-your-opponent'],
+            capacity: 60,
+          }),
+          expect.objectContaining({
+            key: 'wonder-weapon-map',
+            evidenceType: 'none',
+            pausedFor: ['bomb'],
+            capacity: bank.length,
+          }),
+        ]);
+        expect(bank.map((e) => [e.key, e.prompt, e.options])).toEqual(
+          rows.map((r) => [r.key, r.prompt, r.options]),
+        );
+        expect(new Set(bank.map((e) => e.prompt)).size).toBe(bank.length);
+        // Maps a weapon also appears in: never offered as a wrong option.
+        const alsoIn: Record<string, string[]> = {
+          'Apothicon Servant': ['Revelations'],
+          Blundergat: ['Blood of the Dead'],
+          'Elemental Staffs': ['Shadows of Evil', 'Revelations'],
+          'Jet Gun': ['Liberty Falls'],
+          Thundergun: ['Ascension', 'Nacht der Untoten', 'Revelations'],
+          "Winter's Howl": ['Verrückt', 'Classified'],
+          'Wunderwaffe DG-2': ['Der Riese', 'Call of the Dead', 'Verrückt'],
+        };
+        for (const entry of bank) {
+          const row = rows.find((r) => r.key === entry.key)!;
+          expect(entry.variant).toBe('wonder-weapon-map');
+          expect(entry.options![0]).toBe(row.map);
+          expect(new Set(entry.options).size).toBe(4);
+          expect(entry.reasons).toHaveLength(3);
+          expect(new Set(entry.readings!.map((r) => r.source)).size).toBe(2);
+          expect(entry.prompt).toContain(row.weapon);
+          expect(entry.prompt).not.toContain(row.map);
+          for (const map of alsoIn[row.weapon] ?? [])
+            expect(entry.options).not.toContain(map);
+        }
+        // Each home draws its own template.
+        const only = load('call-of-duty').families.filter(
+          (row) => row.familyKey === 'zombies-lab',
+        );
+        for (const [mechanicKey, variantKey, planned] of [
+          ['bomb', 'lab-picture', 0],
+          ['read-your-opponent', 'wonder-weapon-map', 4],
+        ] as const) {
+          const seed = `zombies-${mechanicKey}`;
+          const slots = slotsFor(mechanicKey, 4, seed, only);
+          expect(slots).toHaveLength(4);
+          for (const slot of slots) expect(slot.variantKey).toBe(variantKey);
+          const { plans, unplanned } = planFamilyBank({
+            families: only,
+            slots,
+            seed: 'zombies',
+            mechanicKey,
+          });
+          expect(unplanned).toEqual([]);
+          expect(plans.size).toBe(planned);
+        }
+      });
     });
   });
 });

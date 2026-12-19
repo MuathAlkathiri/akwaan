@@ -1,0 +1,2808 @@
+{
+  "dataset": "launch-ratings",
+  "scope": "video-games/fifa",
+  "generated": "2026-12-19",
+  "note": "Bank for «قبل لا يصير نجم» (before-the-fame), مين أقرب. launchBase = the base rating the player had when the edition was released; winter upgrades are never used. A row is verified only when the launch roster on SoFIFA and the lowest base card (Rare/Common) on FUT.GG give the same number; Salah FIFA 14 uses Sports Illustrated instead of SoFIFA. « | » in a quote separates the page's own fields and … marks text left out. sofifa.com refuses automated reading, so its rows were read through the public export of its launch rosters (github.com/eddwebster/football_analytics, commit 983556d974db43c96c4580a4e059ff577eb23987, data/fifa/raw/male_players_YY.csv), each with the sofifa.com page it came from. difficulty is a judgement of fame, not a sourced fact. Names in Arabic are the common fan spelling, not sourced.",
+  "slider": {
+    "min": 50,
+    "max": 95,
+    "step": 1,
+    "unit": "تقييم",
+    "justification": "One line for the whole family (owner), so the limits never hint at an answer."
+  },
+  "rows": [
+    {
+      "key": "erling-haaland-fifa-18",
+      "player": "Erling Haaland",
+      "nameAr": "هالاند",
+      "edition": "FIFA 18",
+      "launchBase": 58,
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "هالاند في FIFA 18، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/239085-erling-haaland/",
+          "quote": "Erling Haaland in FIFA 18 … 58 | ST | HÅLAND … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/239085/erling-haland/180002",
+          "quote": "long_name: Erling Braut Haaland | club_name: Molde FK | overall: 58"
+        }
+      ]
+    },
+    {
+      "key": "kylian-mbappe-fifa-17",
+      "player": "Kylian Mbappé",
+      "nameAr": "مبابي",
+      "edition": "FIFA 17",
+      "launchBase": 71,
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم مبابي أول ما نزلت FIFA 17؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+          "quote": "Kylian Mbappé in FIFA 17 … 71 | LW | LOTTIN … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/231747/kylian-mbappe-lottin/170002",
+          "quote": "long_name: Kylian Mbappé Lottin | club_name: AS Monaco | overall: 71"
+        }
+      ]
+    },
+    {
+      "key": "mohamed-salah-fifa-14",
+      "player": "Mohamed Salah",
+      "nameAr": "محمد صلاح",
+      "edition": "FIFA 14",
+      "launchBase": 74,
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 14، كم كان تقييم محمد صلاح؟",
+      "sources": [
+        {
+          "source": "Sports Illustrated (FIFA 20: Mohamed Salah's FUT Card Through the Years)",
+          "url": "https://www.si.com/soccer/2019/09/13/fifa-20-mohamed-salahs-fut-card-through-years",
+          "quote": "FIFA 14 | FC Basel/Chelsea | 74 | -"
+        },
+        {
+          "source": "FUT.GG, player page «FIFA History»",
+          "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+          "quote": "Mohamed Salah in FIFA 14 | 1 card | 74 | RM | SALAH … Rare"
+        }
+      ]
+    },
+    {
+      "key": "virgil-van-dijk-fifa-15",
+      "player": "Virgil van Dijk",
+      "nameAr": "فان دايك",
+      "edition": "FIFA 15",
+      "launchBase": 75,
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "فان دايك في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+          "quote": "Virgil van Dijk in FIFA 15 … 75 | CB | VAN DIJK … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/203376/virgil-van-dijk/150002",
+          "quote": "long_name: Virgil van Dijk | club_name: Celtic | overall: 75"
+        }
+      ]
+    },
+    {
+      "key": "harry-kane-fifa-16",
+      "player": "Harry Kane",
+      "nameAr": "هاري كين",
+      "edition": "FIFA 16",
+      "launchBase": 78,
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": false,
+      "prompt": "كم كان تقييم هاري كين أول ما نزلت FIFA 16؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/202126-harry-kane/",
+          "quote": "Harry Kane in FIFA 16 … 78 | ST | Kane … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/202126/harry-kane/160002",
+          "quote": "long_name: Harry Kane | club_name: Tottenham Hotspur | overall: 78"
+        }
+      ],
+      "review": "cut: Already a star by FIFA 16, so the «before the fame» surprise is gone (Kane FIFA 15 is withheld: the sources disagree)."
+    },
+    {
+      "key": "sadio-mane-fifa-15",
+      "player": "Sadio Mané",
+      "nameAr": "ساديو ماني",
+      "edition": "FIFA 15",
+      "launchBase": 74,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم ساديو ماني أول ما نزلت FIFA 15؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/208722-sadio-mane/",
+          "quote": "Sadio Mané in FIFA 15 … 74 | LM | MANÉ … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/208722/sadio-mane/150002",
+          "quote": "long_name: Sadio Mané | club_name: Southampton | overall: 74"
+        }
+      ]
+    },
+    {
+      "key": "ngolo-kante-fifa-16",
+      "player": "N'Golo Kanté",
+      "nameAr": "كانتي",
+      "edition": "FIFA 16",
+      "launchBase": 76,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 16، كم كان تقييم كانتي؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+          "quote": "N'Golo Kanté in FIFA 16 … 76 | CM | Kanté … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/215914/ngolo-kante/160002",
+          "quote": "long_name: N'Golo Kanté | club_name: Leicester City | overall: 76"
+        }
+      ]
+    },
+    {
+      "key": "ederson-fifa-17",
+      "player": "Ederson",
+      "nameAr": "إيدرسون",
+      "edition": "FIFA 17",
+      "launchBase": 78,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "إيدرسون في FIFA 17، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/210257-ederson/",
+          "quote": "Ederson in FIFA 17 … 78 | GK | Ederson … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/210257/ederson-santana-de-moraes/170002",
+          "quote": "long_name: Ederson Santana de Moraes | club_name: SL Benfica | overall: 78"
+        }
+      ]
+    },
+    {
+      "key": "trent-alexander-arnold-fifa-17",
+      "player": "Trent Alexander-Arnold",
+      "nameAr": "ترينت ألكسندر أرنولد",
+      "edition": "FIFA 17",
+      "launchBase": 68,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم ترينت ألكسندر أرنولد أول ما نزلت FIFA 17؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/231281-trent-alexander-arnold/",
+          "quote": "Trent Alexander-Arnold in FIFA 17 … 68 | RM | ALEXANDER-ARNOLD … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/231281/trent-alexander-arnold/170002",
+          "quote": "long_name: Trent Alexander-Arnold | club_name: Liverpool | overall: 68"
+        }
+      ]
+    },
+    {
+      "key": "andrew-robertson-fifa-15",
+      "player": "Andrew Robertson",
+      "nameAr": "روبرتسون",
+      "edition": "FIFA 15",
+      "launchBase": 69,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 15، كم كان تقييم روبرتسون؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/216267-andrew-robertson/",
+          "quote": "Andrew Robertson in FIFA 15 … 69 | LB | ROBERTSON … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/216267/andrew-robertson/150002",
+          "quote": "long_name: Andrew Robertson | club_name: Hull City | overall: 69"
+        }
+      ]
+    },
+    {
+      "key": "alphonso-davies-fifa-19",
+      "player": "Alphonso Davies",
+      "nameAr": "ألفونسو ديفيز",
+      "edition": "FIFA 19",
+      "launchBase": 72,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "ألفونسو ديفيز في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/234396-alphonso-davies/",
+          "quote": "Alphonso Davies in FIFA 19 … 72 | LM | DAVIES … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/234396/alphonso-davies/190002",
+          "quote": "long_name: Alphonso Boyle Davies | club_name: Vancouver Whitecaps FC | overall: 72"
+        }
+      ]
+    },
+    {
+      "key": "pedri-fifa-21",
+      "player": "Pedri",
+      "nameAr": "بيدري",
+      "edition": "FIFA 21",
+      "launchBase": 72,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم بيدري أول ما نزلت FIFA 21؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/251854-pedri/",
+          "quote": "Pedri in FIFA 21 … 72 | LM | PEDRI … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/251854/pedro-gonzalez-lopez/210002",
+          "quote": "long_name: Pedro González López | club_name: FC Barcelona | overall: 72"
+        }
+      ]
+    },
+    {
+      "key": "bukayo-saka-fifa-20",
+      "player": "Bukayo Saka",
+      "nameAr": "ساكا",
+      "edition": "FIFA 20",
+      "launchBase": 65,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 20، كم كان تقييم ساكا؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/246669-bukayo-saka/",
+          "quote": "Bukayo Saka in FIFA 20 … 65 | LM | SAKA … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/246669/bukayo-saka/200002",
+          "quote": "long_name: Bukayo Saka | club_name: Arsenal | overall: 65"
+        }
+      ]
+    },
+    {
+      "key": "phil-foden-fifa-18",
+      "player": "Phil Foden",
+      "nameAr": "فودين",
+      "edition": "FIFA 18",
+      "launchBase": 65,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "فودين في FIFA 18، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/237692-phil-foden/",
+          "quote": "Phil Foden in FIFA 18 … 65 | CAM | FODEN … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/237692/phil-foden/180002",
+          "quote": "long_name: Philip Foden | club_name: Manchester City | overall: 65"
+        }
+      ]
+    },
+    {
+      "key": "jadon-sancho-fifa-19",
+      "player": "Jadon Sancho",
+      "nameAr": "سانشو",
+      "edition": "FIFA 19",
+      "launchBase": 72,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم سانشو أول ما نزلت FIFA 19؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/233049-jadon-sancho/",
+          "quote": "Jadon Sancho in FIFA 19 … 72 | LM | SANCHO … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/233049/jadon-sancho/190002",
+          "quote": "long_name: Jadon Sancho | club_name: Borussia Dortmund | overall: 72"
+        }
+      ]
+    },
+    {
+      "key": "victor-osimhen-fifa-18",
+      "player": "Victor Osimhen",
+      "nameAr": "أوسيمين",
+      "edition": "FIFA 18",
+      "launchBase": 65,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 18، كم كان تقييم أوسيمين؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/232293-victor-osimhen/",
+          "quote": "Victor Osimhen in FIFA 18 … 65 | ST | OSIMHEN … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/232293/victor-osimhen/180002",
+          "quote": "long_name: Victor James Osimhen | club_name: VfL Wolfsburg | overall: 65"
+        }
+      ]
+    },
+    {
+      "key": "ronald-araujo-fifa-21",
+      "player": "Ronald Araújo",
+      "nameAr": "أراوخو",
+      "edition": "FIFA 21",
+      "launchBase": 67,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أراوخو في FIFA 21، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/253163-ronald-araujo/",
+          "quote": "Ronald Araujo in FIFA 21 … 67 | CB | ARAUJO … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/253163/ronald-araujo/210002",
+          "quote": "long_name: Ronald Federico Araújo da Silva | club_name: FC Barcelona | overall: 67"
+        }
+      ]
+    },
+    {
+      "key": "rodri-fifa-18",
+      "player": "Rodri",
+      "nameAr": "رودري",
+      "edition": "FIFA 18",
+      "launchBase": 70,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم رودري أول ما نزلت FIFA 18؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/231866-rodri/",
+          "quote": "Rodri in FIFA 18 … 70 | CM | RODRIGO … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/231866/rodrigo-hernandez-cascante/180002",
+          "quote": "long_name: Rodrigo Hernández Cascante | club_name: Villarreal CF | overall: 70"
+        }
+      ]
+    },
+    {
+      "key": "ruben-dias-fifa-19",
+      "player": "Rúben Dias",
+      "nameAr": "روبن دياز",
+      "edition": "FIFA 19",
+      "launchBase": 78,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 19، كم كان تقييم روبن دياز؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/239818-ruben-dias/",
+          "quote": "Rúben Dias in FIFA 19 … 78 | CB | RÚBEN DIAS … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/239818/ruben-alves-dias/190002",
+          "quote": "long_name: Rúben dos Santos Gato Alves Dias | club_name: SL Benfica | overall: 78"
+        }
+      ]
+    },
+    {
+      "key": "martin-odegaard-fifa-16",
+      "player": "Martin Ødegaard",
+      "nameAr": "أوديغارد",
+      "edition": "FIFA 16",
+      "launchBase": 69,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أوديغارد في FIFA 16، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/222665-martin-odegaard/",
+          "quote": "Martin Ødegaard in FIFA 16 … 69 | CAM | Ødegaard … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/222665/martin-odegaard/160002",
+          "quote": "long_name: Martin Ødegaard | club_name: Real Madrid CF | overall: 69"
+        }
+      ]
+    },
+    {
+      "key": "jamal-musiala-fifa-21",
+      "player": "Jamal Musiala",
+      "nameAr": "موسيالا",
+      "edition": "FIFA 21",
+      "launchBase": 61,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم موسيالا أول ما نزلت FIFA 21؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/256790-jamal-musiala/",
+          "quote": "Jamal Musiala in FIFA 21 … 61 | CAM | MUSIALA … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/256790/jamal-musiala/210002",
+          "quote": "long_name: Jamal Musiala | club_name: FC Bayern München II | overall: 61"
+        }
+      ]
+    },
+    {
+      "key": "florian-wirtz-fifa-21",
+      "player": "Florian Wirtz",
+      "nameAr": "فيرتز",
+      "edition": "FIFA 21",
+      "launchBase": 68,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 21، كم كان تقييم فيرتز؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/256630-florian-wirtz/",
+          "quote": "Florian Wirtz in FIFA 21 … 68 | CAM | WIRTZ … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/256630/florian-wirtz/210002",
+          "quote": "long_name: Florian Richard Wirtz | club_name: Bayer 04 Leverkusen | overall: 68"
+        }
+      ]
+    },
+    {
+      "key": "kai-havertz-fifa-17",
+      "player": "Kai Havertz",
+      "nameAr": "هافيرتز",
+      "edition": "FIFA 17",
+      "launchBase": 57,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "هافيرتز في FIFA 17، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/235790-kai-havertz/",
+          "quote": "Kai Havertz in FIFA 17 … 57 | CAM | HAVERTZ … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/235790/kai-havertz/170002",
+          "quote": "long_name: Kai Lukas Havertz | club_name: Bayer 04 Leverkusen | overall: 57"
+        }
+      ]
+    },
+    {
+      "key": "joshua-kimmich-fifa-15",
+      "player": "Joshua Kimmich",
+      "nameAr": "كيميش",
+      "edition": "FIFA 15",
+      "launchBase": 63,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم كيميش أول ما نزلت FIFA 15؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/212622-joshua-kimmich/",
+          "quote": "Joshua Kimmich in FIFA 15 … 63 | CM | KIMMICH … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/212622/joshua-kimmich/150002",
+          "quote": "long_name: Joshua Walter Kimmich | club_name: RB Leipzig | overall: 63"
+        }
+      ]
+    },
+    {
+      "key": "federico-valverde-fifa-18",
+      "player": "Federico Valverde",
+      "nameAr": "فالفيردي",
+      "edition": "FIFA 18",
+      "launchBase": 70,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 18، كم كان تقييم فالفيردي؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/239053-federico-valverde/",
+          "quote": "Federico Valverde in FIFA 18 … 70 | CM | VALVERDE … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/239053/federico-valverde/180002",
+          "quote": "long_name: Federico Santiago Valverde Dipetta | club_name: Deportivo de La Coruña | overall: 70"
+        }
+      ]
+    },
+    {
+      "key": "riyad-mahrez-fifa-15",
+      "player": "Riyad Mahrez",
+      "nameAr": "رياض محرز",
+      "edition": "FIFA 15",
+      "launchBase": 69,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "رياض محرز في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+          "quote": "Riyad Mahrez in FIFA 15 … 69 | RM | MAHREZ … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/204485/riyad-mahrez/150002",
+          "quote": "long_name: Riyad Mahrez | club_name: Leicester City | overall: 69"
+        }
+      ]
+    },
+    {
+      "key": "paulo-dybala-fifa-15",
+      "player": "Paulo Dybala",
+      "nameAr": "ديبالا",
+      "edition": "FIFA 15",
+      "launchBase": 70,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم ديبالا أول ما نزلت FIFA 15؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+          "quote": "Paulo Dybala in FIFA 15 … 70 | CF | DYBALA … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/211110/paulo-dybala/150002",
+          "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Palermo | overall: 70"
+        }
+      ]
+    },
+    {
+      "key": "lautaro-martinez-fifa-18",
+      "player": "Lautaro Martínez",
+      "nameAr": "لاوتارو مارتينيز",
+      "edition": "FIFA 18",
+      "launchBase": 72,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 18، كم كان تقييم لاوتارو مارتينيز؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/231478-lautaro-martinez/",
+          "quote": "Lautaro Martínez in FIFA 18 … 72 | ST | MARTÍNEZ … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/231478/lautaro-martinez/180002",
+          "quote": "long_name: Lautaro Javier Martínez | club_name: Racing Club | overall: 72"
+        }
+      ]
+    },
+    {
+      "key": "gianluigi-donnarumma-fifa-17",
+      "player": "Gianluigi Donnarumma",
+      "nameAr": "دوناروما",
+      "edition": "FIFA 17",
+      "launchBase": 76,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "دوناروما في FIFA 17، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/230621-gianluigi-donnarumma/",
+          "quote": "Gianluigi Donnarumma in FIFA 17 … 76 | GK | Donnarumma … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/230621/gianluigi-donnarumma/170002",
+          "quote": "long_name: Gianluigi Donnarumma | club_name: AC Milan | overall: 76"
+        }
+      ]
+    },
+    {
+      "key": "frenkie-de-jong-fifa-16",
+      "player": "Frenkie de Jong",
+      "nameAr": "فرينكي دي يونغ",
+      "edition": "FIFA 16",
+      "launchBase": 63,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم فرينكي دي يونغ أول ما نزلت FIFA 16؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/228702-frenkie-de-jong/",
+          "quote": "Frenkie de Jong in FIFA 16 … 63 | CM | de Jong … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/228702/frenkie-de-jong/160002",
+          "quote": "long_name: Frenkie de Jong | club_name: Willem II | overall: 63"
+        }
+      ]
+    },
+    {
+      "key": "theo-hernandez-fifa-17",
+      "player": "Theo Hernández",
+      "nameAr": "ثيو هيرنانديز",
+      "edition": "FIFA 17",
+      "launchBase": 66,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 17، كم كان تقييم ثيو هيرنانديز؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/232656-theo-hernandez/",
+          "quote": "Theo Hernández in FIFA 17 … 66 | LB | HERNÁNDEZ … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/232656/theo-hernandez/170002",
+          "quote": "long_name: Theo Bernard François Hernández | club_name: Deportivo Alavés | overall: 66"
+        }
+      ]
+    },
+    {
+      "key": "leroy-sane-fifa-15",
+      "player": "Leroy Sané",
+      "nameAr": "ساني",
+      "edition": "FIFA 15",
+      "launchBase": 60,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "ساني في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/222492-leroy-sane/",
+          "quote": "Leroy Sané in FIFA 15 … 60 | CAM | SANÉ … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/222492/leroy-sane/150002",
+          "quote": "long_name: Leroy Aziz Sané | club_name: FC Schalke 04 | overall: 60"
+        }
+      ]
+    },
+    {
+      "key": "serge-gnabry-fifa-15",
+      "player": "Serge Gnabry",
+      "nameAr": "غنابري",
+      "edition": "FIFA 15",
+      "launchBase": 70,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم غنابري أول ما نزلت FIFA 15؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/206113-serge-gnabry/",
+          "quote": "Serge Gnabry in FIFA 15 … 70 | RM | GNABRY … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/206113/serge-gnabry/150002",
+          "quote": "long_name: Serge David Gnabry | club_name: Arsenal | overall: 70"
+        }
+      ]
+    },
+    {
+      "key": "jamie-vardy-fifa-16",
+      "player": "Jamie Vardy",
+      "nameAr": "جيمي فاردي",
+      "edition": "FIFA 16",
+      "launchBase": 71,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 16، كم كان تقييم جيمي فاردي؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/208830-jamie-vardy/",
+          "quote": "Jamie Vardy in FIFA 16 … 71 | ST | Vardy … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/208830/jamie-vardy/160002",
+          "quote": "long_name: Jamie Vardy | club_name: Leicester City | overall: 71"
+        }
+      ]
+    },
+    {
+      "key": "christopher-nkunku-fifa-19",
+      "player": "Christopher Nkunku",
+      "nameAr": "نكونكو",
+      "edition": "FIFA 19",
+      "launchBase": 76,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": false,
+      "prompt": "نكونكو في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/232411-christopher-nkunku/",
+          "quote": "Christopher Nkunku in FIFA 19 … 76 | CM | NKUNKU … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/232411/christopher-nkunku/190002",
+          "quote": "long_name: Christopher Nkunku | club_name: Paris Saint-Germain | overall: 76"
+        }
+      ],
+      "review": "cut: Not a big enough star for the surprise to land (D-019)."
+    },
+    {
+      "key": "joao-felix-fifa-19",
+      "player": "João Félix",
+      "nameAr": "جواو فيليكس",
+      "edition": "FIFA 19",
+      "launchBase": 69,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "جواو فيليكس في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/242444-joao-felix/",
+          "quote": "João Félix in FIFA 19 … 69 | LW | JOÃO FÉLIX … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/242444/joao-felix-sequeira/190002",
+          "quote": "long_name: João Félix Sequeira | club_name: SL Benfica | overall: 69"
+        }
+      ]
+    },
+    {
+      "key": "julian-alvarez-fifa-20",
+      "player": "Julián Álvarez",
+      "nameAr": "جوليان ألفاريز",
+      "edition": "FIFA 20",
+      "launchBase": 67,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم جوليان ألفاريز أول ما نزلت FIFA 20؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/246191-julian-alvarez/",
+          "quote": "Julián Alvarez in FIFA 20 … 67 | ST | ÁLVAREZ … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/246191/julian-alvarez/200002",
+          "quote": "long_name: Julián Álvarez | club_name: River Plate | overall: 67"
+        }
+      ]
+    },
+    {
+      "key": "alexis-mac-allister-fifa-19",
+      "player": "Alexis Mac Allister",
+      "nameAr": "ماك أليستر",
+      "edition": "FIFA 19",
+      "launchBase": 68,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 19، كم كان تقييم ماك أليستر؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/239837-alexis-mac-allister/",
+          "quote": "Alexis Mac Allister in FIFA 19 … 68 | CM | ALLISTER … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/239837/alexis-mac-allister/190002",
+          "quote": "long_name: Alexis Mac Allister | club_name: Argentinos Juniors | overall: 68"
+        }
+      ]
+    },
+    {
+      "key": "declan-rice-fifa-17",
+      "player": "Declan Rice",
+      "nameAr": "ديكلان رايس",
+      "edition": "FIFA 17",
+      "launchBase": 56,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "ديكلان رايس في FIFA 17، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/234378-declan-rice/",
+          "quote": "Declan Rice in FIFA 17 … 56 | CB | RICE … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/234378/declan-rice/170002",
+          "quote": "long_name: Declan Rice | club_name: West Ham United | overall: 56"
+        }
+      ]
+    },
+    {
+      "key": "viktor-gyokeres-fifa-19",
+      "player": "Viktor Gyökeres",
+      "nameAr": "جيوكيريس",
+      "edition": "FIFA 19",
+      "launchBase": 60,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم جيوكيريس أول ما نزلت FIFA 19؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/241651-viktor-gyokeres/",
+          "quote": "Viktor Gyökeres in FIFA 19 … 60 | ST | GYÖKERES … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/241651/viktor-gyokeres/190002",
+          "quote": "long_name: Viktor Einar Gyökeres | club_name: Brighton & Hove Albion | overall: 60"
+        }
+      ]
+    },
+    {
+      "key": "emiliano-martinez-fifa-15",
+      "player": "Emiliano Martínez",
+      "nameAr": "ديبو مارتينيز",
+      "edition": "FIFA 15",
+      "launchBase": 63,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 15، كم كان تقييم ديبو مارتينيز؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/202811-emiliano-martinez/",
+          "quote": "Emiliano Martínez in FIFA 15 … 63 | GK | Martinez … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/202811/emiliano-martinez/150002",
+          "quote": "long_name: Damián Emiliano Martínez | club_name: Arsenal | overall: 63"
+        }
+      ]
+    },
+    {
+      "key": "nico-williams-fifa-21",
+      "player": "Nico Williams",
+      "nameAr": "نيكو ويليامز",
+      "edition": "FIFA 21",
+      "launchBase": 64,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "نيكو ويليامز في FIFA 21، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/256516-nico-williams/",
+          "quote": "Nico Williams in FIFA 21 … 64 | LW | WILLIAMS … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/256516/nicholas-williams-arthuer/210002",
+          "quote": "long_name: Nicholas Williams Arthuer | club_name: Athletic Club de Bilbao | overall: 64"
+        }
+      ]
+    },
+    {
+      "key": "yassine-bounou-fifa-15",
+      "player": "Yassine Bounou",
+      "nameAr": "ياسين بونو",
+      "edition": "FIFA 15",
+      "launchBase": 66,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم ياسين بونو أول ما نزلت FIFA 15؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/209981-yassine-bounou/",
+          "quote": "Yassine Bounou in FIFA 15 … 66 | GK | Bounou … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/209981/yassine-bounou/150002",
+          "quote": "long_name: Yassine Bounou | club_name: Real Zaragoza | overall: 66"
+        }
+      ]
+    },
+    {
+      "key": "mike-maignan-fifa-15",
+      "player": "Mike Maignan",
+      "nameAr": "مينيان",
+      "edition": "FIFA 15",
+      "launchBase": 56,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 15، كم كان تقييم مينيان؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/215698-mike-maignan/",
+          "quote": "Mike Maignan in FIFA 15 … 56 | GK | Maignan … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/215698/mike-maignan/150002",
+          "quote": "long_name: Mike Maignan | club_name: Paris Saint-Germain | overall: 56"
+        }
+      ]
+    },
+    {
+      "key": "joao-cancelo-fifa-15",
+      "player": "João Cancelo",
+      "nameAr": "كانسيلو",
+      "edition": "FIFA 15",
+      "launchBase": 70,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كانسيلو في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/210514-joao-cancelo/",
+          "quote": "João Cancelo in FIFA 15 … 70 | RB | CANCELO … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/210514/joao-pedro-cavaco-cancelo/150002",
+          "quote": "long_name: João Pedro Cavaco Cancelo | club_name: Valencia CF | overall: 70"
+        }
+      ]
+    },
+    {
+      "key": "william-saliba-fifa-19",
+      "player": "William Saliba",
+      "nameAr": "ساليبا",
+      "edition": "FIFA 19",
+      "launchBase": 56,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم ساليبا أول ما نزلت FIFA 19؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/243715-william-saliba/",
+          "quote": "William Saliba in FIFA 19 … 56 | CB | SALIBA … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/243715/william-saliba/190002",
+          "quote": "long_name: William Alain André Gabriel Saliba | club_name: AS Saint-Étienne | overall: 56"
+        }
+      ]
+    },
+    {
+      "key": "christian-pulisic-fifa-17",
+      "player": "Christian Pulisic",
+      "nameAr": "بوليسيتش",
+      "edition": "FIFA 17",
+      "launchBase": 69,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 17، كم كان تقييم بوليسيتش؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/227796-christian-pulisic/",
+          "quote": "Christian Pulisic in FIFA 17 … 69 | LM | PULISIC … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/227796/christian-pulisic/170002",
+          "quote": "long_name: Christian Mate Pulisic | club_name: Borussia Dortmund | overall: 69"
+        }
+      ]
+    },
+    {
+      "key": "harry-maguire-fifa-15",
+      "player": "Harry Maguire",
+      "nameAr": "ماغواير",
+      "edition": "FIFA 15",
+      "launchBase": 66,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "ماغواير في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/203263-harry-maguire/",
+          "quote": "Harry Maguire in FIFA 15 … 66 | CB | MAGUIRE … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/203263/harry-maguire/150002",
+          "quote": "long_name: Harry Maguire | club_name: Hull City | overall: 66"
+        }
+      ]
+    },
+    {
+      "key": "nicolo-barella-fifa-16",
+      "player": "Nicolò Barella",
+      "nameAr": "باريلا",
+      "edition": "FIFA 16",
+      "launchBase": 62,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم باريلا أول ما نزلت FIFA 16؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/224232-nicolo-barella/",
+          "quote": "Nicolò Barella in FIFA 16 … 62 | CM | Barella … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/224232/nicolo-barella/160002",
+          "quote": "long_name: Nicolò Barella | club_name: Cagliari | overall: 62"
+        }
+      ]
+    },
+    {
+      "key": "xavi-simons-fifa-21",
+      "player": "Xavi Simons",
+      "nameAr": "تشافي سيمونز",
+      "edition": "FIFA 21",
+      "launchBase": 65,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 21، كم كان تقييم تشافي سيمونز؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/245367-xavi-simons/",
+          "quote": "Xavi Simons in FIFA 21 … 65 | CM | SIMONS … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/245367/xavi-simons/210002",
+          "quote": "long_name: Xavi Simons | club_name: Paris Saint-Germain | overall: 65"
+        }
+      ]
+    },
+    {
+      "key": "cody-gakpo-fifa-19",
+      "player": "Cody Gakpo",
+      "nameAr": "خاكبو",
+      "edition": "FIFA 19",
+      "launchBase": 63,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "خاكبو في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/242516-cody-gakpo/",
+          "quote": "Cody Gakpo in FIFA 19 … 63 | LW | GAKPO … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/242516/cody-gakpo/190002",
+          "quote": "long_name: Cody Mathès Gakpo | club_name: PSV | overall: 63"
+        }
+      ]
+    },
+    {
+      "key": "alexander-isak-fifa-18",
+      "player": "Alexander Isak",
+      "nameAr": "إيزاك",
+      "edition": "FIFA 18",
+      "launchBase": 68,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم إيزاك أول ما نزلت FIFA 18؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/233731-alexander-isak/",
+          "quote": "Alexander Isak in FIFA 18 … 68 | ST | ISAK … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/233731/alexander-isak/180002",
+          "quote": "long_name: Alexander Isak | club_name: Borussia Dortmund | overall: 68"
+        }
+      ]
+    },
+    {
+      "key": "michael-olise-fifa-20",
+      "player": "Michael Olise",
+      "nameAr": "أوليسيه",
+      "edition": "FIFA 20",
+      "launchBase": 61,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 20، كم كان تقييم أوليسيه؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/247827-michael-olise/",
+          "quote": "Michael Olise in FIFA 20 … 61 | CAM | OLISE … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/247827/michael-olise/200002",
+          "quote": "long_name: Michael Olise | club_name: Reading | overall: 61"
+        }
+      ]
+    },
+    {
+      "key": "salem-al-dawsari-fifa-15",
+      "player": "Salem Al-Dawsari",
+      "nameAr": "سالم الدوسري",
+      "edition": "FIFA 15",
+      "launchBase": 71,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "سالم الدوسري في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/210602-salem-al-dawsari/",
+          "quote": "Salem Al Dawsari in FIFA 15 … 71 | RM | AL DOSSARI … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/210602/salem-al-dossari/150002",
+          "quote": "long_name: Salem Mohammed Al-Dawsari | club_name: Al Hilal | overall: 71"
+        }
+      ]
+    },
+    {
+      "key": "ivan-toney-fifa-15",
+      "player": "Ivan Toney",
+      "nameAr": "إيفان توني",
+      "edition": "FIFA 15",
+      "launchBase": 58,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم إيفان توني أول ما نزلت FIFA 15؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/212228-ivan-toney/",
+          "quote": "Ivan Toney in FIFA 15 … 58 | ST | TONEY … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/212228/ivan-toney/150002",
+          "quote": "long_name: Ivan Toney | club_name: Northampton Town | overall: 58"
+        }
+      ]
+    },
+    {
+      "key": "sergej-milinkovic-savic-fifa-15",
+      "player": "Sergej Milinković-Savić",
+      "nameAr": "سافيتش",
+      "edition": "FIFA 15",
+      "launchBase": 57,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 15، كم كان تقييم سافيتش؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/223848-sergej-milinkovic-savic/",
+          "quote": "Sergej Milinković-Savić in FIFA 15 … 57 | CDM | MILINKOVIĆ-SAVIĆ … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/223848/sergej-milinkovic-savic/150002",
+          "quote": "long_name: Sergej Milinković-Savić | club_name: KRC Genk | overall: 57"
+        }
+      ]
+    },
+    {
+      "key": "ruben-neves-fifa-15",
+      "player": "Rúben Neves",
+      "nameAr": "روبن نيفيز",
+      "edition": "FIFA 15",
+      "launchBase": 69,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "روبن نيفيز في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/224293-ruben-neves/",
+          "quote": "Rúben Neves in FIFA 15 … 69 | CM | NEVES … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/224293/ruben-diogo-da-silva-neves/150002",
+          "quote": "long_name: Rúben Diogo da Silva Neves | club_name: FC Porto | overall: 69"
+        }
+      ]
+    },
+    {
+      "key": "franck-kessie-fifa-17",
+      "player": "Franck Kessié",
+      "nameAr": "كيسيه",
+      "edition": "FIFA 17",
+      "launchBase": 70,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم كيسيه أول ما نزلت FIFA 17؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/230938-franck-yannick-kessie/",
+          "quote": "Franck Yannick Kessié in FIFA 17 … 70 | CM | KESSIÉ … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/230938/franck-yannick-kessie/170002",
+          "quote": "long_name: Franck Yannick Kessié | club_name: Atalanta | overall: 70"
+        }
+      ]
+    },
+    {
+      "key": "darwin-nunez-fifa-21",
+      "player": "Darwin Núñez",
+      "nameAr": "داروين نونيز",
+      "edition": "FIFA 21",
+      "launchBase": 72,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 21، كم كان تقييم داروين نونيز؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/253072-darwin-nunez/",
+          "quote": "Darwin Núñez in FIFA 21 … 72 | ST | NÚÑEZ … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/253072/darwin-nunez/210002",
+          "quote": "long_name: Darwin Gabriel Núñez Ribeiro | club_name: SL Benfica | overall: 72"
+        }
+      ]
+    },
+    {
+      "key": "luis-diaz-fifa-20",
+      "player": "Luis Díaz",
+      "nameAr": "لويس دياز",
+      "edition": "FIFA 20",
+      "launchBase": 75,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "لويس دياز في FIFA 20، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/241084-luis-diaz/",
+          "quote": "Luis Díaz in FIFA 20 … 75 | LM | DÍAZ … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/241084/luis-diaz/200002",
+          "quote": "long_name: Luis Fernando Díaz Marulanda | club_name: FC Porto | overall: 75"
+        }
+      ]
+    },
+    {
+      "key": "marcus-thuram-fifa-18",
+      "player": "Marcus Thuram",
+      "nameAr": "ماركوس تورام",
+      "edition": "FIFA 18",
+      "launchBase": 68,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم ماركوس تورام أول ما نزلت FIFA 18؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/228093-marcus-thuram/",
+          "quote": "Marcus Thuram in FIFA 18 … 68 | ST | THURAM … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/228093/marcus-thuram/180002",
+          "quote": "long_name: Marcus Lilian Thuram-Ulien | club_name: En Avant de Guingamp | overall: 68"
+        }
+      ]
+    },
+    {
+      "key": "jack-grealish-fifa-16",
+      "player": "Jack Grealish",
+      "nameAr": "غريليش",
+      "edition": "FIFA 16",
+      "launchBase": 72,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 16، كم كان تقييم غريليش؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/206517-jack-grealish/",
+          "quote": "Jack Grealish in FIFA 16 … 72 | LM | Grealish … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/206517/jack-grealish/160002",
+          "quote": "long_name: Jack Grealish | club_name: Aston Villa | overall: 72"
+        }
+      ]
+    },
+    {
+      "key": "alessandro-bastoni-fifa-19",
+      "player": "Alessandro Bastoni",
+      "nameAr": "باستوني",
+      "edition": "FIFA 19",
+      "launchBase": 67,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": false,
+      "prompt": "باستوني في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/237383-alessandro-bastoni/",
+          "quote": "Alessandro Bastoni in FIFA 19 … 67 | CB | BASTONI … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/237383/alessandro-bastoni/190002",
+          "quote": "long_name: Alessandro Bastoni | club_name: Parma | overall: 67"
+        }
+      ],
+      "review": "cut: Not a big enough star for the surprise to land (D-019)."
+    },
+    {
+      "key": "dusan-vlahovic-fifa-20",
+      "player": "Dušan Vlahović",
+      "nameAr": "فلاهوفيتش",
+      "edition": "FIFA 20",
+      "launchBase": 60,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "فلاهوفيتش في FIFA 20، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/246430-dusan-vlahovic/",
+          "quote": "Dušan Vlahović in FIFA 20 … 60 | ST | VLAHOVIC … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/246430/dusan-vlahovic/200002",
+          "quote": "long_name: Dušan Vlahović | club_name: Fiorentina | overall: 60"
+        }
+      ]
+    },
+    {
+      "key": "mohammed-kudus-fifa-20",
+      "player": "Mohammed Kudus",
+      "nameAr": "محمد قدوس",
+      "edition": "FIFA 20",
+      "launchBase": 67,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم محمد قدوس أول ما نزلت FIFA 20؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/245155-mohammed-kudus/",
+          "quote": "Mohammed Kudus in FIFA 20 … 67 | CM | KUDUS … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/245155/mohammed-kudus/200002",
+          "quote": "long_name: Mohammed Kudus | club_name: FC Nordsjælland | overall: 67"
+        }
+      ]
+    },
+    {
+      "key": "josko-gvardiol-fifa-22",
+      "player": "Joško Gvardiol",
+      "nameAr": "غفارديول",
+      "edition": "FIFA 22",
+      "launchBase": 75,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 22، كم كان تقييم غفارديول؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/251517-josko-gvardiol/",
+          "quote": "Joško Gvardiol in FIFA 22 … 75 | CB | Gvardiol … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/251517/josko-gvardiol/220002",
+          "quote": "long_name: Joško Gvardiol | club_name: RB Leipzig | overall: 75"
+        }
+      ]
+    },
+    {
+      "key": "youssef-en-nesyri-fifa-18",
+      "player": "Youssef En-Nesyri",
+      "nameAr": "النصيري",
+      "edition": "FIFA 18",
+      "launchBase": 69,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "النصيري في FIFA 18، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/235410-youssef-en-nesyri/",
+          "quote": "Youssef En-Nesyri in FIFA 18 … 69 | ST | EN-NESYRI … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/235410/youssef-en-nesyri/180002",
+          "quote": "long_name: Youssef En-Nesyri | club_name: Málaga CF | overall: 69"
+        }
+      ]
+    },
+    {
+      "key": "omar-marmoush-fifa-21",
+      "player": "Omar Marmoush",
+      "nameAr": "عمر مرموش",
+      "edition": "FIFA 21",
+      "launchBase": 61,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم عمر مرموش أول ما نزلت FIFA 21؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/256675-omar-marmoush/",
+          "quote": "Omar Marmoush in FIFA 21 … 61 | ST | MARMOUSH … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/256675/omar-marmoush/210002",
+          "quote": "long_name: Omar Khaled Mohamed Marmoush | club_name: VfL Wolfsburg | overall: 61"
+        }
+      ]
+    },
+    {
+      "key": "nuno-mendes-fifa-22",
+      "player": "Nuno Mendes",
+      "nameAr": "نونو مينديز",
+      "edition": "FIFA 22",
+      "launchBase": 78,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 22، كم كان تقييم نونو مينديز؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/252145-nuno-mendes/",
+          "quote": "Nuno Mendes in FIFA 22 … 78 | LWB | Nuno Mendes … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/252145/nuno-alexandre-tavares-mendes/220002",
+          "quote": "long_name: Nuno Alexandre Tavares Mendes | club_name: Paris Saint-Germain | overall: 78"
+        }
+      ]
+    },
+    {
+      "key": "bernardo-silva-fifa-16",
+      "player": "Bernardo Silva",
+      "nameAr": "برناردو سيلفا",
+      "edition": "FIFA 16",
+      "launchBase": 79,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "برناردو سيلفا في FIFA 16، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/218667-bernardo-silva/",
+          "quote": "Bernardo Silva in FIFA 16 … 79 | RM | Bernardo Silva … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/218667/bernardo-mota-carvalho-e-silva/160002",
+          "quote": "long_name: Bernardo Mota Veiga de Carvalho e Silva | club_name: AS Monaco | overall: 79"
+        }
+      ]
+    },
+    {
+      "key": "vinicius-junior-fifa-19",
+      "player": "Vinícius Júnior",
+      "nameAr": "فينيسيوس",
+      "edition": "FIFA 19",
+      "launchBase": 77,
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم فينيسيوس أول ما نزلت FIFA 19؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/238794-vinicius-jr/",
+          "quote": "Vini Jr. in FIFA 19 … 77 | LW | JÚNIOR … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/238794/vinicius-jose-de-oliveira-junior/190002",
+          "quote": "long_name: Vinícius José Paixão de Oliveira Júnior | club_name: Real Madrid CF | overall: 77"
+        }
+      ]
+    },
+    {
+      "key": "jude-bellingham-fifa-21",
+      "player": "Jude Bellingham",
+      "nameAr": "بيلينغهام",
+      "edition": "FIFA 21",
+      "launchBase": 69,
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 21، كم كان تقييم بيلينغهام؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/252371-jude-bellingham/",
+          "quote": "Jude Bellingham in FIFA 21 … 69 | CM | BELLINGHAM … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/252371/jude-bellingham/210002",
+          "quote": "long_name: Jude Victor William Bellingham | club_name: Borussia Dortmund | overall: 69"
+        }
+      ]
+    },
+    {
+      "key": "kalidou-koulibaly-fifa-15",
+      "player": "Kalidou Koulibaly",
+      "nameAr": "كوليبالي",
+      "edition": "FIFA 15",
+      "launchBase": 72,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كوليبالي في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/201024-kalidou-koulibaly/",
+          "quote": "Kalidou Koulibaly in FIFA 15 … 72 | CB | KOULIBALY … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/201024/kalidou-koulibaly/150002",
+          "quote": "long_name: Kalidou Koulibaly | club_name: Napoli | overall: 72"
+        }
+      ]
+    },
+    {
+      "key": "dominik-szoboszlai-fifa-19",
+      "player": "Dominik Szoboszlai",
+      "nameAr": "سوبوسلاي",
+      "edition": "FIFA 19",
+      "launchBase": 64,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم سوبوسلاي أول ما نزلت FIFA 19؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/236772-dominik-szoboszlai/",
+          "quote": "Dominik Szoboszlai in FIFA 19 … 64 | CAM | SZOBOSZLAI … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/236772/dominik-szoboszlai/190002",
+          "quote": "long_name: Dominik Szoboszlai | club_name: FC Red Bull Salzburg | overall: 64"
+        }
+      ]
+    },
+    {
+      "key": "ousmane-dembele-fifa-17",
+      "player": "Ousmane Dembélé",
+      "nameAr": "ديمبيلي",
+      "edition": "FIFA 17",
+      "launchBase": 77,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 17، كم كان تقييم ديمبيلي؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/231443-ousmane-dembele/",
+          "quote": "Ousmane Dembélé in FIFA 17 … 77 | RM | DEMBÉLÉ … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/231443/ousmane-dembele/170002",
+          "quote": "long_name: Ousmane Dembélé | club_name: Borussia Dortmund | overall: 77"
+        }
+      ]
+    },
+    {
+      "key": "rafael-leao-fifa-19",
+      "player": "Rafael Leão",
+      "nameAr": "رافاييل لياو",
+      "edition": "FIFA 19",
+      "launchBase": 72,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "رافاييل لياو في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/241721-rafael-leao/",
+          "quote": "Rafael Leão in FIFA 19 … 72 | ST | LEÃO … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/241721/rafael-da-conceicao-leao/190002",
+          "quote": "long_name: Rafael Alexandre Conceição Leão | club_name: LOSC Lille | overall: 72"
+        }
+      ]
+    },
+    {
+      "key": "marco-asensio-fifa-16",
+      "player": "Marco Asensio",
+      "nameAr": "أسينسيو",
+      "edition": "FIFA 16",
+      "launchBase": 75,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم أسينسيو أول ما نزلت FIFA 16؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/220834-marco-asensio/",
+          "quote": "Marco Asensio in FIFA 16 … 75 | CAM | Marco Asensio … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/220834/marco-asensio-willemsen/160002",
+          "quote": "long_name: Marco Asensio Willemsen | club_name: RCD Espanyol de Barcelona | overall: 75"
+        }
+      ]
+    },
+    {
+      "key": "federico-chiesa-fifa-18",
+      "player": "Federico Chiesa",
+      "nameAr": "كييزا",
+      "edition": "FIFA 18",
+      "launchBase": 75,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 18، كم كان تقييم كييزا؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/235805-federico-chiesa/",
+          "quote": "Federico Chiesa in FIFA 18 … 75 | RM | CHIESA … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/235805/federico-chiesa/180002",
+          "quote": "long_name: Federico Chiesa | club_name: Fiorentina | overall: 75"
+        }
+      ]
+    },
+    {
+      "key": "mohammed-al-owais-fifa-22",
+      "player": "Mohammed Al-Owais",
+      "nameAr": "محمد العويس",
+      "edition": "FIFA 22",
+      "launchBase": 70,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "محمد العويس في FIFA 22، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/210923-mohammed-al-owais/",
+          "quote": "Mohammed Al Owais in FIFA 22 … 70 | GK | Al Owais … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/210923/mohammed-al-owais/220002",
+          "quote": "long_name: Mohammed Al Owais | club_name: Al Ahli | overall: 70"
+        }
+      ]
+    },
+    {
+      "key": "kingsley-coman-fifa-15",
+      "player": "Kingsley Coman",
+      "nameAr": "كومان",
+      "edition": "FIFA 15",
+      "launchBase": 67,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم كومان أول ما نزلت FIFA 15؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/213345-kingsley-coman/",
+          "quote": "Kingsley Coman in FIFA 15 … 67 | ST | COMAN … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/213345/kingsley-coman/150002",
+          "quote": "long_name: Kingsley Junior Coman | club_name: Juventus | overall: 67"
+        }
+      ]
+    },
+    {
+      "key": "rodrygo-fifa-20",
+      "player": "Rodrygo",
+      "nameAr": "رودريغو",
+      "edition": "FIFA 20",
+      "launchBase": 76,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 20، كم كان تقييم رودريغو؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/243812-rodrygo/",
+          "quote": "Rodrygo in FIFA 20 … 76 | LW | RODRYGO … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/243812/rodrygo-silva-de-goes/200002",
+          "quote": "long_name: Rodrygo Silva de Goes | club_name: Real Madrid CF | overall: 76"
+        }
+      ]
+    },
+    {
+      "key": "bruno-fernandes-fifa-16",
+      "player": "Bruno Fernandes",
+      "nameAr": "برونو فيرنانديز",
+      "edition": "FIFA 16",
+      "launchBase": 75,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "برونو فيرنانديز في FIFA 16، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/212198-bruno-fernandes/",
+          "quote": "Bruno Fernandes in FIFA 16 … 75 | CM | Bruno Fernandes … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/212198/bruno-miguel-borges-fernandes/160002",
+          "quote": "long_name: Bruno Miguel Borges Fernandes | club_name: Udinese Calcio | overall: 75"
+        }
+      ]
+    },
+    {
+      "key": "fabinho-fifa-15",
+      "player": "Fabinho",
+      "nameAr": "فابينيو",
+      "edition": "FIFA 15",
+      "launchBase": 72,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم فابينيو أول ما نزلت FIFA 15؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/209499-fabinho/",
+          "quote": "Fabinho in FIFA 15 … 72 | RB | FABINHO … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/209499/fabio-henrique-tavares/150002",
+          "quote": "long_name: Fábio Henrique Tavares | club_name: AS Monaco | overall: 72"
+        }
+      ]
+    },
+    {
+      "key": "son-heung-min-fifa-15",
+      "player": "Son Heung-min",
+      "nameAr": "سون",
+      "edition": "FIFA 15",
+      "launchBase": 76,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 15، كم كان تقييم سون؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/200104-heung-min-son/",
+          "quote": "Son Heung Min in FIFA 15 … 76 | LM | SON … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/200104/heung-min-son/150002",
+          "quote": "long_name: 손흥민 孙兴慜 | club_name: Bayer 04 Leverkusen | overall: 76"
+        }
+      ]
+    },
+    {
+      "key": "alisson-fifa-17",
+      "player": "Alisson",
+      "nameAr": "أليسون",
+      "edition": "FIFA 17",
+      "launchBase": 80,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أليسون في FIFA 17، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/212831-alisson/",
+          "quote": "Alisson in FIFA 17 … 80 | GK | Alisson … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/212831/alisson-ramses-becker/170002",
+          "quote": "long_name: Alisson Ramsés Becker | club_name: Roma | overall: 80"
+        }
+      ]
+    },
+    {
+      "key": "matthijs-de-ligt-fifa-17",
+      "player": "Matthijs de Ligt",
+      "nameAr": "دي ليخت",
+      "edition": "FIFA 17",
+      "launchBase": 63,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم دي ليخت أول ما نزلت FIFA 17؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/235243-matthijs-de-ligt/",
+          "quote": "Matthijs de Ligt in FIFA 17 … 63 | CB | DE LIGT … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/235243/matthijs-de-ligt/170002",
+          "quote": "long_name: Matthijs de Ligt | club_name: Ajax | overall: 63"
+        }
+      ]
+    },
+    {
+      "key": "jules-kounde-fifa-19",
+      "player": "Jules Koundé",
+      "nameAr": "كونديه",
+      "edition": "FIFA 19",
+      "launchBase": 73,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 19، كم كان تقييم كونديه؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/241486-jules-kounde/",
+          "quote": "Jules Koundé in FIFA 19 … 73 | CB | KOUNDÉ … Rare"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/241486/jules-kounde/190002",
+          "quote": "long_name: Jules Koundé | club_name: FC Girondins de Bordeaux | overall: 73"
+        }
+      ]
+    },
+    {
+      "key": "mason-mount-fifa-18",
+      "player": "Mason Mount",
+      "nameAr": "ماسون ماونت",
+      "edition": "FIFA 18",
+      "launchBase": 65,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "ماسون ماونت في FIFA 18، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/233064-mason-mount/",
+          "quote": "Mason Mount in FIFA 18 … 65 | CAM | MOUNT … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/233064/mason-mount/180002",
+          "quote": "long_name: Mason Mount | club_name: Vitesse | overall: 65"
+        }
+      ]
+    },
+    {
+      "key": "reece-james-fifa-19",
+      "player": "Reece James",
+      "nameAr": "ريس جيمس",
+      "edition": "FIFA 19",
+      "launchBase": 63,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم ريس جيمس أول ما نزلت FIFA 19؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/238074-reece-james/",
+          "quote": "Reece James in FIFA 19 … 63 | RB | JAMES … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/238074/reece-james/190002",
+          "quote": "long_name: Reece James | club_name: Wigan Athletic | overall: 63"
+        }
+      ]
+    },
+    {
+      "key": "vitinha-fifa-22",
+      "player": "Vitinha",
+      "nameAr": "فيتينيا",
+      "edition": "FIFA 22",
+      "launchBase": 67,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 22، كم كان تقييم فيتينيا؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/255253-vitinha/",
+          "quote": "Vitinha in FIFA 22 … 67 | CAM | Vitinha … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/255253/vitor-machado-ferreira/220002",
+          "quote": "long_name: Vítor Machado Ferreira | club_name: FC Porto | overall: 67"
+        }
+      ]
+    },
+    {
+      "key": "sandro-tonali-fifa-19",
+      "player": "Sandro Tonali",
+      "nameAr": "تونالي",
+      "edition": "FIFA 19",
+      "launchBase": 66,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "تونالي في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/241096-sandro-tonali/",
+          "quote": "Sandro Tonali in FIFA 19 … 66 | CDM | TONALI … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/241096/sandro-tonali/190002",
+          "quote": "long_name: Sandro Tonali | club_name: Brescia | overall: 66"
+        }
+      ]
+    },
+    {
+      "key": "aurelien-tchouameni-fifa-20",
+      "player": "Aurélien Tchouaméni",
+      "nameAr": "تشواميني",
+      "edition": "FIFA 20",
+      "launchBase": 70,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كم كان تقييم تشواميني أول ما نزلت FIFA 20؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/241637-aurelien-tchouameni/",
+          "quote": "Aurélien Tchouaméni in FIFA 20 … 70 | CM | TCHOUAMÉNI … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/241637/aurelien-tchouameni/200002",
+          "quote": "long_name: Aurélien Tchouaméni | club_name: FC Girondins de Bordeaux | overall: 70"
+        }
+      ]
+    },
+    {
+      "key": "raphinha-fifa-18",
+      "player": "Raphinha",
+      "nameAr": "رافينيا",
+      "edition": "FIFA 18",
+      "launchBase": 76,
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "أول ما نزلت FIFA 18، كم كان تقييم رافينيا؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/233419-raphinha/",
+          "quote": "Raphinha in FIFA 18 … 76 | LM | RAPHINHA … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/233419/raphael-dias-belloli/180002",
+          "quote": "long_name: Raphael Dias Belloli | club_name: Vitória de Guimarães | overall: 76"
+        }
+      ]
+    },
+    {
+      "key": "marc-cucurella-fifa-19",
+      "player": "Marc Cucurella",
+      "nameAr": "كوكوريا",
+      "edition": "FIFA 19",
+      "launchBase": 69,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "prompt": "كوكوريا في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/239231-cucurella/",
+          "quote": "Cucurella in FIFA 19 … 69 | LB | CUCURELLA … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/239231/marc-cucurella-saseta/190002",
+          "quote": "long_name: Marc Cucurella Saseta | club_name: FC Barcelona | overall: 69"
+        }
+      ]
+    },
+    {
+      "key": "bryan-mbeumo-fifa-20",
+      "player": "Bryan Mbeumo",
+      "nameAr": "مبويمو",
+      "edition": "FIFA 20",
+      "launchBase": 71,
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": false,
+      "prompt": "كم كان تقييم مبويمو أول ما نزلت FIFA 20؟",
+      "sources": [
+        {
+          "source": "FUT.GG, player page «FIFA History», lowest base card",
+          "url": "https://www.fut.gg/players/243014-bryan-mbeumo/",
+          "quote": "Bryan Mbeumo in FIFA 20 … 71 | RW | MBEUMO … Common"
+        },
+        {
+          "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+          "url": "https://sofifa.com/player/243014/bryan-mbeumo/200002",
+          "quote": "long_name: Bryan Mbeumo | club_name: Brentford | overall: 71"
+        }
+      ],
+      "review": "cut: Not a big enough star for the surprise to land (D-019)."
+    }
+  ],
+  "confirmedNotBanked": [
+    {
+      "player": "Mohamed Salah",
+      "edition": "FIFA 15",
+      "values": {
+        "sofifaLaunch": 76,
+        "futggBase": [
+          76
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "N'Golo Kanté",
+      "edition": "FIFA 15",
+      "values": {
+        "sofifaLaunch": 72,
+        "futggBase": [
+          72
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Jamie Vardy",
+      "edition": "FIFA 15",
+      "values": {
+        "sofifaLaunch": 69,
+        "futggBase": [
+          69
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Jeremie Frimpong",
+      "edition": "FIFA 21",
+      "values": {
+        "sofifaLaunch": 70,
+        "futggBase": [
+          70
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "James Maddison",
+      "edition": "FIFA 15",
+      "values": {
+        "sofifaLaunch": 56,
+        "futggBase": [
+          56
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Mikel Merino",
+      "edition": "FIFA 16",
+      "values": {
+        "sofifaLaunch": 67,
+        "futggBase": [
+          67
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Ederson",
+      "edition": "FIFA 16",
+      "values": {
+        "sofifaLaunch": 72,
+        "futggBase": [
+          72
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Rodri",
+      "edition": "FIFA 19",
+      "values": {
+        "sofifaLaunch": 82,
+        "futggBase": [
+          82
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Christopher Nkunku",
+      "edition": "FIFA 18",
+      "values": {
+        "sofifaLaunch": 71,
+        "futggBase": [
+          71
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Luis Díaz",
+      "edition": "FIFA 19",
+      "values": {
+        "sofifaLaunch": 70,
+        "futggBase": [
+          70
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Marcus Thuram",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 60,
+        "futggBase": [
+          60
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Jack Grealish",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 72,
+        "futggBase": [
+          72
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Mohammed Kudus",
+      "edition": "FIFA 21",
+      "values": {
+        "sofifaLaunch": 75,
+        "futggBase": [
+          75
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Bernardo Silva",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 81,
+        "futggBase": [
+          81,
+          82
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Federico Chiesa",
+      "edition": "FIFA 19",
+      "values": {
+        "sofifaLaunch": 77,
+        "futggBase": [
+          77,
+          79
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Erling Haaland",
+      "edition": "FIFA 19",
+      "values": {
+        "sofifaLaunch": 67,
+        "futggBase": [
+          67
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Kylian Mbappé",
+      "edition": "FIFA 18",
+      "values": {
+        "sofifaLaunch": 83,
+        "futggBase": [
+          83,
+          84
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Mohamed Salah",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 81,
+        "futggBase": [
+          81,
+          82
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Jude Bellingham",
+      "edition": "FIFA 22",
+      "values": {
+        "sofifaLaunch": 79,
+        "futggBase": [
+          79
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Jamal Musiala",
+      "edition": "FIFA 22",
+      "values": {
+        "sofifaLaunch": 75,
+        "futggBase": [
+          75
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Pedri",
+      "edition": "FIFA 22",
+      "values": {
+        "sofifaLaunch": 81,
+        "futggBase": [
+          81
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Vinícius Júnior",
+      "edition": "FIFA 20",
+      "values": {
+        "sofifaLaunch": 79,
+        "futggBase": [
+          79
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Alphonso Davies",
+      "edition": "FIFA 20",
+      "values": {
+        "sofifaLaunch": 72,
+        "futggBase": [
+          72
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    },
+    {
+      "player": "Emiliano Martínez",
+      "edition": "FIFA 20",
+      "values": {
+        "sofifaLaunch": 75,
+        "futggBase": [
+          75
+        ]
+      },
+      "reason": "Both sources agree, but the player already has a question in another edition (one question per player)."
+    }
+  ],
+  "withheld": [
+    {
+      "player": "Erling Haaland",
+      "edition": "FIFA 20",
+      "reason": "Sources disagree in public reporting: 79 and 80 are both published, and both sources here put the launch card at 73 with a later 79. Withheld by the owner's rule.",
+      "values": {
+        "sofifaLaunch": 73,
+        "futggBase": [
+          73,
+          79
+        ]
+      }
+    },
+    {
+      "player": "Harry Kane",
+      "edition": "FIFA 15",
+      "values": {
+        "sofifaLaunch": 71,
+        "futggBase": [
+          68,
+          77
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 71, FUT.GG lowest base card 68."
+    },
+    {
+      "player": "Ederson",
+      "edition": "FIFA 15",
+      "values": {
+        "sofifaLaunch": 69,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Achraf Hakimi",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 64,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Gavi",
+      "edition": "FIFA 22",
+      "values": {
+        "sofifaLaunch": 66,
+        "futggBase": [
+          70
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 66, FUT.GG lowest base card 70."
+    },
+    {
+      "player": "Jadon Sancho",
+      "edition": "FIFA 18",
+      "values": {
+        "sofifaLaunch": 63,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Rodri",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 68,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Rúben Dias",
+      "edition": "FIFA 18",
+      "values": {
+        "sofifaLaunch": 68,
+        "futggBase": [
+          74
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 68, FUT.GG lowest base card 74."
+    },
+    {
+      "player": "Christopher Nkunku",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 67,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Cole Palmer",
+      "edition": "FIFA 22",
+      "values": {
+        "sofifaLaunch": 64,
+        "futggBase": [
+          63
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 64, FUT.GG lowest base card 63."
+    },
+    {
+      "player": "Enzo Fernández",
+      "edition": "FIFA 21",
+      "values": {
+        "sofifaLaunch": 62,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Jordan Pickford",
+      "edition": "FIFA 15",
+      "values": {
+        "sofifaLaunch": 62,
+        "futggBase": [
+          59
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 62, FUT.GG lowest base card 59."
+    },
+    {
+      "player": "Rasmus Højlund",
+      "edition": "FIFA 22",
+      "values": {
+        "sofifaLaunch": 56,
+        "futggBase": [
+          55
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 56, FUT.GG lowest base card 55."
+    },
+    {
+      "player": "Luis Díaz",
+      "edition": "FIFA 18",
+      "values": {
+        "sofifaLaunch": 61,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Marcus Thuram",
+      "edition": "FIFA 16",
+      "values": {
+        "sofifaLaunch": 59,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Jack Grealish",
+      "edition": "FIFA 15",
+      "values": {
+        "sofifaLaunch": 66,
+        "futggBase": [
+          65
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 66, FUT.GG lowest base card 65."
+    },
+    {
+      "player": "Alessandro Bastoni",
+      "edition": "FIFA 18",
+      "values": {
+        "sofifaLaunch": 64,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Mohammed Kudus",
+      "edition": "FIFA 19",
+      "values": {
+        "sofifaLaunch": 56,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Joško Gvardiol",
+      "edition": "FIFA 20",
+      "values": {
+        "sofifaLaunch": 63,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Benjamin Šeško",
+      "edition": "FIFA 22",
+      "values": {
+        "sofifaLaunch": 68,
+        "futggBase": [
+          67
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 68, FUT.GG lowest base card 67."
+    },
+    {
+      "player": "Youssef En-Nesyri",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 65,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Nuno Mendes",
+      "edition": "FIFA 21",
+      "values": {
+        "sofifaLaunch": 70,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Bernardo Silva",
+      "edition": "FIFA 15",
+      "values": {
+        "sofifaLaunch": 69,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Marco Asensio",
+      "edition": "FIFA 15",
+      "values": {
+        "sofifaLaunch": 64,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Federico Chiesa",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 58,
+        "futggBase": [
+          73
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 58, FUT.GG lowest base card 73."
+    },
+    {
+      "player": "Mohammed Al-Owais",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 73,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Achraf Hakimi",
+      "edition": "FIFA 18",
+      "values": {
+        "sofifaLaunch": 71,
+        "futggBase": [
+          70
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 71, FUT.GG lowest base card 70."
+    },
+    {
+      "player": "Cole Palmer",
+      "edition": "FIFA 21",
+      "values": {
+        "sofifaLaunch": null,
+        "futggBase": []
+      },
+      "reason": "No rating found for this edition in either source."
+    },
+    {
+      "player": "Enzo Fernández",
+      "edition": "FIFA 22",
+      "values": {
+        "sofifaLaunch": 73,
+        "futggBase": []
+      },
+      "reason": "One source only: FUT.GG lists no base card for this edition."
+    },
+    {
+      "player": "Joško Gvardiol",
+      "edition": "FIFA 21",
+      "values": {
+        "sofifaLaunch": 69,
+        "futggBase": [
+          67
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 69, FUT.GG lowest base card 67."
+    },
+    {
+      "player": "Jordan Pickford",
+      "edition": "FIFA 16",
+      "values": {
+        "sofifaLaunch": 65,
+        "futggBase": [
+          64,
+          69
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 65, FUT.GG lowest base card 64."
+    },
+    {
+      "player": "Riyad Mahrez",
+      "edition": "FIFA 16",
+      "values": {
+        "sofifaLaunch": 74,
+        "futggBase": [
+          73,
+          76
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 74, FUT.GG lowest base card 73."
+    },
+    {
+      "player": "Dayot Upamecano",
+      "edition": "FIFA 17",
+      "values": {
+        "sofifaLaunch": 58,
+        "futggBase": [
+          56,
+          63
+        ]
+      },
+      "reason": "The sources disagree: SoFIFA launch 58, FUT.GG lowest base card 56."
+    }
+  ]
+}
