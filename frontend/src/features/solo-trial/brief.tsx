@@ -25,7 +25,10 @@ export function ryoSteps(
     ? [
         { text: "جاوب على السؤال.", art: "answer" },
         { text: `${opponentName} يتوقع: بتعرفها أو لا؟`, art: "opponent-read" },
-        { text: "إذا شك فيك وجاوبت صح، النقطة لك.", art: "point" },
+        {
+          text: "جاوبت صح وهو شاك فيك؟ النقطة لك. متأكد منك؟ النقطة له.",
+          art: "either-point",
+        },
       ]
     : [
         { text: `${opponentName} يجاوب، وجوابه مخفي عنك.`, art: "hidden" },

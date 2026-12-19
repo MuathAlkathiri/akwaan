@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { TrialChallengeOf } from "../pack";
+import type { RyoTurn, TrialChallengeOf } from "../pack";
 import { games1 } from "../packs/games-1";
+import { scoreRyoTurn } from "../rules";
 import { RyoChallenge } from "./ryo-challenge";
 
 const challenge = games1.challenges[1] as TrialChallengeOf<"ryo">;
@@ -40,7 +41,7 @@ describe("اقرأ خصمك, alone", () => {
     expect(shown()).not.toContain("شاك فيك");
     press(/جيسون/);
     expect(shown()).toContain("صح عليك!");
-    expect(shown()).toContain("مقمق كان شاك فيك");
+    expect(shown()).toContain("مقمق شك فيك");
     expect(screen.getByTestId("trial-points-player")).toHaveTextContent("+1");
     expect(screen.getByTestId("trial-points-opponent")).toHaveTextContent("−1");
     expect(score()).toBe("1 : -1");
@@ -125,5 +126,164 @@ describe("اقرأ خصمك, alone", () => {
     next();
     press("يلا");
     expect(shown()).toContain("هالاند");
+  });
+});
+
+const [asked, read] = challenge.turns;
+/** One question alone, with the read or the answer that the case needs. */
+const mine = (opponentRead: "trust" | "steal") =>
+  ({ ...asked, opponentRead }) as RyoTurn;
+const theirs = (right: boolean) => {
+  const turn = read as Extract<RyoTurn, { by: "opponent" }>;
+  const { options, correctOptionId } = turn.question;
+  const wrong = options.find((option) => option.id !== correctOptionId)!.id;
+  return { ...turn, opponentOptionId: right ? correctOptionId : wrong };
+};
+const RIGHT = asked!.question.correctOptionId;
+const WRONG = asked!.question.options.find(({ id }) => id !== RIGHT)!.id;
+
+describe("the reveal says why", () => {
+  it.each<[string, RyoTurn, string | null, string, number, number]>([
+    [
+      "right, opponent sure",
+      mine("steal"),
+      RIGHT,
+      "جاوبت صح، بس مقمق كان متأكد منك، فالنقطة له.",
+      0,
+      1,
+    ],
+    [
+      "right, opponent doubted",
+      mine("trust"),
+      RIGHT,
+      "جاوبت صح ومقمق شك فيك، فالنقطة لك وتنقص منه نقطة.",
+      1,
+      -1,
+    ],
+    [
+      "wrong, opponent doubted",
+      mine("trust"),
+      WRONG,
+      "غلطت ومقمق شك فيك، فالنقطة له.",
+      0,
+      1,
+    ],
+    [
+      "wrong, opponent sure",
+      mine("steal"),
+      WRONG,
+      "غلطت، بس مقمق كان متأكد منك، فتنقص منه نقطة.",
+      0,
+      -1,
+    ],
+    [
+      "out of time, opponent doubted",
+      mine("trust"),
+      null,
+      "خلص وقتك ومقمق شك فيك، فالنقطة له.",
+      0,
+      1,
+    ],
+    [
+      "out of time, opponent sure",
+      mine("steal"),
+      null,
+      "خلص وقتك، بس مقمق كان متأكد منك، فتنقص منه نقطة.",
+      0,
+      -1,
+    ],
+    [
+      "he was right, player sure",
+      theirs(true),
+      "steal",
+      "مقمق عرفها وأنت متأكد منه، فالنقطة لك.",
+      1,
+      0,
+    ],
+    [
+      "he was right, player doubted",
+      theirs(true),
+      "trust",
+      "مقمق عرفها وأنت شكيت فيه، فالنقطة له وتنقص منك نقطة.",
+      -1,
+      1,
+    ],
+    [
+      "he was wrong, player doubted",
+      theirs(false),
+      "trust",
+      "مقمق غلط وأنت شكيت فيه، فالنقطة لك.",
+      1,
+      0,
+    ],
+    [
+      "he was wrong, player sure",
+      theirs(false),
+      "steal",
+      "مقمق غلط وأنت متأكد منه، فتنقص منك نقطة.",
+      -1,
+      0,
+    ],
+    [
+      "he was right, player did not choose",
+      theirs(true),
+      null,
+      "ما اخترت، فتنحسب عليك قراءة غلط.",
+      -1,
+      1,
+    ],
+    [
+      "he was wrong, player did not choose",
+      theirs(false),
+      null,
+      "ما اخترت، فتنحسب عليك قراءة غلط.",
+      -1,
+      0,
+    ],
+  ])("%s", (_name, turn, choice, why, player, opponent) => {
+    render(
+      <RyoChallenge
+        challenge={{ ...challenge, turns: [turn] }}
+        opponentName="مقمق"
+        onFinish={vi.fn()}
+      />,
+    );
+    if (choice === null) pass(20_100);
+    else if (turn.by === "player")
+      press(
+        new RegExp(
+          turn.question.options.find(({ id }) => id === choice)!.label,
+        ),
+      );
+    else press(choice === "steal" ? /متأكد منه/ : /شاك فيه/);
+
+    expect(screen.getByTestId("trial-why").textContent).toBe(why);
+    const sign = (value: number) =>
+      value > 0 ? `+${value}` : value < 0 ? `−${-value}` : "0";
+    expect(screen.getByTestId("trial-points-player").textContent).toBe(
+      sign(player),
+    );
+    expect(screen.getByTestId("trial-points-opponent").textContent).toBe(
+      sign(opponent),
+    );
+
+    // Each case beside the other, by the same rules that keep the score.
+    const happened = turn.by === "player" ? turn.opponentRead : choice;
+    for (const as of ["steal", "trust"] as const) {
+      const card = screen.getByTestId(`trial-case-${as}`);
+      const score =
+        turn.by === "player"
+          ? scoreRyoTurn({ ...turn, opponentRead: as }, choice)
+          : scoreRyoTurn(turn, as);
+      const title = (
+        turn.by === "player"
+          ? { steal: "كان متأكد منك", trust: "كان شاك فيك" }
+          : { steal: "كنت متأكد منه", trust: "كنت شاك فيه" }
+      )[as];
+      expect(card.textContent).toBe(
+        `${as === happened ? `اللي صار${title}` : `لو ${title}`}أنت${sign(score.player)}مقمق${sign(score.opponent)}`,
+      );
+    }
+    expect(screen.queryAllByText("اللي صار")).toHaveLength(happened ? 1 : 0);
   });
 });

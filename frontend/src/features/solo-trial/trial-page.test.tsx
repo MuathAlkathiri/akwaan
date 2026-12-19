@@ -154,7 +154,7 @@ describe("the solo trial page", () => {
     expect(steps()).toEqual([
       "جاوب على السؤال.",
       "مقمق يتوقع: بتعرفها أو لا؟",
-      "إذا شك فيك وجاوبت صح، النقطة لك.",
+      "جاوبت صح وهو شاك فيك؟ النقطة لك. متأكد منك؟ النقطة له.",
     ]);
     expect(screen.getByTestId("trial-standing")).toHaveTextContent(
       "أنت 1 - مقمق 0",

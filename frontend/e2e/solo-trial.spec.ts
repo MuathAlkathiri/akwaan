@@ -211,6 +211,64 @@ test.describe("the solo trial", () => {
     });
   }
 
+  // The pack's four questions meet every way a read and an answer can go.
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 360, height: 640 },
+    { width: 1440, height: 900 },
+  ]) {
+    for (const play of ["right", "wrong", "late"] as const) {
+      test(`every ${play} reading reveal fits ${viewport.width}x${viewport.height}`, async ({
+        page,
+      }) => {
+        test.setTimeout(180_000);
+        if (ryo.kind !== "ryo") return;
+        await page.setViewportSize(viewport);
+        await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
+        const done = { winner: "player", points: 25, max: 30 };
+        await page.goto("/try");
+        await page.evaluate(
+          ([key, value]) => window.localStorage.setItem(key!, value!),
+          [
+            `akwaan:trial:${games1.id}:v${games1.version}`,
+            JSON.stringify({ progress: [done], first: null }),
+          ],
+        );
+        await page.reload();
+        await tap(page, "كمّل");
+        await look(page, `70-${play}-brief`);
+        await tap(page, "يلا");
+        for (const [index, turn] of ryo.turns.entries()) {
+          if (index === 1) await tap(page, "يلا");
+          await expect(page.getByText(turn.question.prompt)).toBeVisible();
+          if (play !== "late") {
+            if (turn.by === "player") {
+              const wrong = turn.question.options.find(
+                ({ id }) => id !== turn.question.correctOptionId,
+              )!;
+              await tap(
+                page,
+                (play === "right" ? right(turn.question) : wrong).label,
+              );
+            } else {
+              const truth =
+                turn.opponentOptionId === turn.question.correctOptionId;
+              await tap(
+                page,
+                truth === (play === "right") ? /متأكد منه/ : /شاك فيه/,
+              );
+            }
+          }
+          await expect(page.getByTestId("trial-why")).toBeVisible({
+            timeout: 25_000,
+          });
+          await look(page, `7${index}-${play}`);
+          await tap(page, "التالي");
+        }
+      });
+    }
+  }
+
   test("a colour picture that will not load gives way to a drawing", async ({
     page,
   }) => {
