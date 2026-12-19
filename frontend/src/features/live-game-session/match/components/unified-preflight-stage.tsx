@@ -13,6 +13,7 @@ import { useLiveSession } from "../../hooks/live-session-context";
 import { ChallengePreflight } from "./challenge-preflight";
 import { ChallengeLobby } from "./challenge-lobby";
 import { useChallengeLobby } from "../lobby-challenges";
+import { NextPickerHighlight } from "./next-picker-highlight";
 import { MATCH_DOUBLE_VISIBLE } from "../double-visibility";
 import { localizeMatchError } from "../errors/match-errors";
 import { teamName } from "../presentation";
@@ -134,6 +135,11 @@ export function UnifiedPreflightStage({
   const Preflight = showsLobby ? ChallengeLobby : ChallengePreflight;
 
   return (
+    <>
+      {/* Everyone is in: what is left is one player's «ابدأ التحدي». */}
+      {preflight.readyToLaunch && (
+        <NextPickerHighlight snapshot={snapshot} kind="start" />
+      )}
     <Preflight
       preflight={preflight}
       sessionId={snapshot.sessionId}
@@ -147,6 +153,7 @@ export function UnifiedPreflightStage({
       onCancel={() => void cancel()}
       onLaunch={() => void launch()}
     />
+    </>
   );
 }
 
@@ -194,7 +201,7 @@ function PreflightWaiting({
       </ul>
       <p className="text-small text-muted-foreground">
         {preflight.readyToLaunch
-          ? "جاهزين. ننتظر المتحكّم يبدأ التحدي."
+          ? "جاهزين، والبداية من الشاشة."
           : "ننتظر اللاعبين ينضمون."}
       </p>
     </div>

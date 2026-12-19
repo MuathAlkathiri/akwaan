@@ -139,10 +139,10 @@ describe("القطها", () => {
     );
     expect(screen.queryByTestId("laqatha-clues")).toBeNull();
     expect(screen.getByTestId("laqatha-grabbed")).toHaveTextContent(
-      "سارة لقطتها!",
+      "اللقطة عند سارة",
     );
     expect(screen.getByTestId("laqatha-reward")).toHaveTextContent("3");
-    expect(screen.getByText("سارة تكتب")).toBeInTheDocument();
+    expect(screen.getByText("الكتابة عند سارة")).toBeInTheDocument();
     expect(screen.getByTestId("play-title")).toHaveTextContent("ألفا يجاوبون");
   });
 
@@ -310,7 +310,7 @@ describe("القطها", () => {
     );
     expect(screen.queryByTestId("laqatha-answer-input")).toBeNull();
     expect(screen.getByTestId("laqatha-answer-locked")).toHaveTextContent(
-      "سارة تكتب",
+      "الكتابة عند سارة",
     );
 
     // The other team: told who grabbed, and that the turn may come back.

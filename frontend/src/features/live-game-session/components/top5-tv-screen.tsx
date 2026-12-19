@@ -16,7 +16,6 @@ import styles from "./top5.module.css";
 import {
   TOP5_COPY,
   top5CardLine,
-  top5TurnLine,
 } from "./top5-view-model";
 
 /** One side of «أفضل 5» on the room's screen. */
@@ -104,7 +103,8 @@ export function Top5TvScreen({
       status: active ? (
         team.decider ? (
           <FieldTurnStatus
-            text={top5TurnLine(team.decider.name)}
+            kind="turn"
+            name={team.decider.name}
             avatarKey={team.decider.avatarKey}
             slot={team.slot}
           />

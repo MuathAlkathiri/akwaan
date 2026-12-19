@@ -511,7 +511,7 @@ describe("the question holder", () => {
       "من هو الهوكاجي السابع؟",
     );
     expect(screen.getByTestId("combo-phone-turn-line")).toHaveTextContent(
-      "زميلكم يجاوب",
+      "الدور على زميلكم",
     );
     expect(screen.queryByTestId("combo-answer-input")).toBeNull();
     expect(screen.queryByTestId("combo-answer-submit")).toBeNull();

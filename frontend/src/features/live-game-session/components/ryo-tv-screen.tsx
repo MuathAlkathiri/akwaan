@@ -15,12 +15,16 @@ import {
   useStageRayColor,
 } from "../match/components/stage/stage-context";
 import { ChallengeTvCount } from "../match/components/stage/challenge-count-screens";
-import { PlayerAvatar } from "../match/components/stage/player-badge";
+import {
+  DeciderHighlight,
+  useHasDeciderSlot,
+  type Decider,
+} from "../match/components/stage/decider-highlight";
+import { PlayerLine } from "../match/components/stage/player-badge";
 import {
   DrawnPhone,
   NextArrow,
   OPTION_LETTERS,
-  PhoneGlyph,
   type DrawnPhoneResult,
 } from "../match/components/stage/drawn-phone";
 import { RingTimer } from "../match/components/stage/ring-timer";
@@ -30,6 +34,7 @@ import {
   type StageTeam,
 } from "../match/components/stage/teams-stage";
 import styles from "../match/components/stage/stage.module.css";
+import { personPhrase } from "../match/person-phrases";
 import type { RyoItem, RyoPoints } from "./ryo-view-model";
 
 // Shared with every challenge on the phone stage; re-exported for the callers
@@ -386,9 +391,7 @@ export function RyoTvAfter({
   teams,
   rayColor,
   lastItem,
-  navigatorLine,
-  navigatorSlot,
-  navigatorAvatarKey,
+  navigator,
   onAdvance,
   advancing,
 }: {
@@ -399,15 +402,13 @@ export function RyoTvAfter({
   teams: readonly [RyoTvAfterTeam, RyoTvAfterTeam];
   rayColor: string;
   lastItem: boolean;
-  /** «كابتن … ينقلنا», from the server's navigator; absent when nobody is. */
-  navigatorLine?: string;
-  navigatorSlot?: TeamSlot;
-  /** The navigator's character, drawn beside the line. */
-  navigatorAvatarKey?: string;
+  /** Whose phone moves the room on, by the server; absent when nobody's. */
+  navigator?: Decider;
   /** Present only where the server lets this screen move the room on. */
   onAdvance?: () => void;
   advancing?: boolean;
 }) {
+  const said = useHasDeciderSlot();
   const label = lastItem ? "شوفوا النتيجة" : `السؤال ${itemIndex + 2}`;
   const stageTeams = teams.map((team, index) => ({
     id: team.id,
@@ -490,19 +491,17 @@ export function RyoTvAfter({
                 <NextArrow size={32} />
               </strong>
             )}
-            {navigatorLine && (
-              <span
-                data-testid="ryo-tv-navigator"
-                className="flex max-w-[300px] items-center gap-[9px] font-play text-[20px] font-bold leading-[30px] text-[hsl(var(--brand-navy))]"
+            {navigator && <DeciderHighlight {...navigator} />}
+            {navigator && !said && (
+              <PlayerLine
+                avatarKey={navigator.avatarKey}
+                slot={navigator.slot}
+                className="max-w-[300px] gap-[9px] font-play text-[20px] font-bold leading-[30px] text-[hsl(var(--brand-navy))]"
               >
-                {navigatorSlot &&
-                  (navigatorAvatarKey ? (
-                    <PlayerAvatar avatarKey={navigatorAvatarKey} slot={navigatorSlot} size={36} />
-                  ) : (
-                    <PhoneGlyph slot={navigatorSlot} />
-                  ))}
-                <bdi className="line-clamp-2">{navigatorLine}</bdi>
-              </span>
+                <bdi data-testid="ryo-tv-navigator" className="line-clamp-2">
+                  {personPhrase(navigator.kind, navigator.name)}
+                </bdi>
+              </PlayerLine>
             )}
           </div>
         }

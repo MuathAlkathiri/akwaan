@@ -21,7 +21,6 @@ import {
   bombBoomTitle,
   bombStoppedLine,
   bombSurvivedLine,
-  bombTurnLine,
   bombWentToLine,
   bombWinnerLine,
   type BombMoment,
@@ -229,7 +228,8 @@ function tiltOf(index: number): number {
 function turnStatus(team: BombTvTeam): ReactNode {
   return team.holder ? (
     <FieldTurnStatus
-      text={bombTurnLine(team.holder.name)}
+      kind="turn"
+      name={team.holder.name}
       avatarKey={team.holder.avatarKey}
       slot={team.slot}
     />

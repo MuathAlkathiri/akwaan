@@ -275,7 +275,7 @@ describe("the grabber's answer controller", () => {
     renderPhone(claiming({ canSubmit: false, claimOwnerParticipantId: "p-2" }));
     expect(screen.queryByTestId("laqatha-answer-input")).toBeNull();
     expect(screen.getByTestId("laqatha-answer-locked")).toHaveTextContent(
-      "تكتب",
+      "الكتابة عند",
     );
   });
 

@@ -61,6 +61,7 @@ import {
   OddPhoneScreen,
   type PictureZoom,
 } from "./odd-piece-phone-screen";
+import { personPhrase } from "../match/person-phrases";
 
 /** The last stretch of any window that ticks. */
 const TICK_FROM_SECONDS = 5;
@@ -406,7 +407,7 @@ export function OddPieceGameplayPanel({
               : navName && navigator
                 ? {
                     kind: "line",
-                    text: `${navName} تنقلنا`,
+                    text: personPhrase("moving", navName),
                     slot: slotOf(navigator.teamId),
                     ...(navigatorPerson?.avatarKey
                       ? { avatarKey: navigatorPerson.avatarKey }
@@ -492,7 +493,7 @@ export function OddPieceGameplayPanel({
             <OddHolderLine
               avatarKey={holder?.avatarKey}
               slot={ownSlot}
-              text={`لقيتها؟ قول ${forName(holderName)} تضغط`}
+              text={`لقيتوها؟ ${personPhrase("touch", holderName)}`}
             />
           }
         />
@@ -520,7 +521,7 @@ export function OddPieceGameplayPanel({
         <OddPhoneScreen
           testId="odd-piece-phone-teammate-tap"
           {...(timer ? { timer } : {})}
-          title={<bdi>{`${holderName} تلمسها`}</bdi>}
+          title={<bdi>{personPhrase("touch", holderName)}</bdi>}
           subtitle="أول لمسة هي جوابكم"
           picture={picture(false)}
           hint={ZOOM_HINT}
@@ -590,12 +591,15 @@ export function OddPieceGameplayPanel({
     ) : undefined;
   const holderStatus = (teamId: string) => {
     const holder = holderOf(teamId);
-    return (
+    return holder?.displayName ? (
       <OddPlayerStatus
-        avatarKey={holder?.avatarKey}
+        avatarKey={holder.avatarKey}
         slot={slotOf(teamId)}
-        text={holder?.displayName ? `${holder.displayName} تلمسها` : "يلمسونها"}
+        kind="touch"
+        name={holder.displayName}
       />
+    ) : (
+      "يلمسونها"
     );
   };
   const spentLine = (outcome?: string) =>
@@ -627,8 +631,9 @@ export function OddPieceGameplayPanel({
             label={nextLabel}
             {...(navName && navigator
               ? {
-                  line: `${navName} تنقلنا`,
-                  lineAvatar: {
+                  person: {
+                    kind: "moving" as const,
+                    name: navName,
                     avatarKey: navigatorPerson?.avatarKey,
                     slot: slotOf(navigator.teamId),
                   },
@@ -723,11 +728,6 @@ export function OddPieceGameplayPanel({
       center={<OddLookCenter {...(image ? { image } : {})} />}
     />
   );
-}
-
-/** «لسارة»: «ل» joined to a player's name. */
-function forName(name: string): string {
-  return name.startsWith("ال") ? `ل${name.slice(1)}` : `ل${name}`;
 }
 
 /**

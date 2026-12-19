@@ -458,7 +458,7 @@ describe("اقرأ خصمك phone: count, lock and the way on", () => {
     );
     expect(screen.queryByTestId("ryo-phone-next")).toBeNull();
     expect(screen.getByTestId("ryo-phone-navigator")).toHaveTextContent(
-      "كابتن ألفا ينقلنا للسؤال اللي بعده",
+      "الانتقال عند لاعب ألفا للسؤال اللي بعده",
     );
     // The reading team doubted a team that knew it: −1.
     const after = screen.getByTestId("ryo-phone-after");

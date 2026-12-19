@@ -24,6 +24,7 @@ import { useLiveSession } from "../hooks/live-session-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { WatchOnly } from "./watch-only";
 import { WatchTheTv } from "../match/components/watch-the-tv";
+import { personPhrase } from "../match/person-phrases";
 
 interface OneClueItem {
   id: string;
@@ -250,7 +251,7 @@ export function OneClueGameplayPanel({
                       ? "إجابة غير صحيحة — خرجتم من هذا السؤال"
                       : submitted[teamId]
                         ? "تم تثبيت الإجابة"
-                        : `${nameOf(assigned[teamId])} يفكر…`}
+                        : personPhrase("turn", nameOf(assigned[teamId]))}
                   </p>
                 </div>
               );
@@ -276,7 +277,7 @@ export function OneClueGameplayPanel({
                 autoComplete="off"
                 value={answer}
                 onChange={(event) => setAnswer(event.target.value)}
-                placeholder="اكتب إجابة فريقك"
+                placeholder="إجابة فريقك"
                 data-testid="one-clue-answer-input"
                 className="h-14 rounded-[var(--radius)] border-2 text-center text-lead font-black focus-visible:border-brand-gold"
                 onKeyDown={(event) => {
@@ -304,7 +305,7 @@ export function OneClueGameplayPanel({
                 autoComplete="off"
                 value={answer}
                 onChange={(event) => setAnswer(event.target.value)}
-                placeholder="اكتب إجابة فريقك"
+                placeholder="إجابة فريقك"
                 onKeyDown={(event) => {
                   if (event.key === "Enter") lockAnswer();
                 }}
@@ -341,7 +342,7 @@ export function OneClueGameplayPanel({
                 ? "إجابة غير صحيحة — خرجتم من هذا السؤال"
                 : state.ownAnswerLocked
                   ? "تم تثبيت إجابتك"
-                  : `${nameOf(assigned[actorTeamId])} يثبت إجابة الفريق`}
+                  : personPhrase("writing", nameOf(assigned[actorTeamId]))}
             </p>
           </div>
         )}
@@ -382,7 +383,7 @@ export function OneClueGameplayPanel({
                 >
                   <p className="font-black">{teamName(teamId)}</p>
                   <p className="mt-1 text-small text-muted-foreground">
-                    {result.answers[teamId] ?? "لم يثبت إجابة"}
+                    {result.answers[teamId] ?? "ما ثبّتوا إجابة"}
                   </p>
                   <p className="akwaan-numeral mt-2 text-h3 font-black">
                     +{result.points[teamId] ?? 0}

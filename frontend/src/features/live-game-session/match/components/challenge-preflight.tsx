@@ -14,6 +14,7 @@ import {
   PreflightTeamPanel,
   resolvePreflightTeamPlayers,
 } from "./preflight-team-panel";
+import { personPhrase } from "../person-phrases";
 
 export function ChallengePreflight({
   preflight,
@@ -157,7 +158,7 @@ export function ChallengePreflight({
                     ).dot,
                   )}
                 />
-                {preflight.teams[starting]!.teamName} يبدأ
+                {personPhrase("start", preflight.teams[starting]!.teamName)}
               </span>
             )}
           </div>

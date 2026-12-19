@@ -145,7 +145,7 @@ describe("the player's phone", () => {
     mount();
     const input = await screen.findByLabelText("اسمك");
     expect(input).toHaveValue("");
-    expect(input).toHaveAttribute("placeholder", "اكتب اسمك");
+    expect(input).toHaveAttribute("placeholder", "اسمك هنا");
     expect(screen.getByText("وش اسمك؟")).toBeInTheDocument();
   });
 
@@ -153,7 +153,7 @@ describe("the player's phone", () => {
     mount();
     await screen.findByLabelText("اسمك");
     await userEvent.click(screen.getByRole("button", { name: "التالي" }));
-    expect(screen.getByText("اكتب اسمك مثل ما تحب يشوفونه")).toBeInTheDocument();
+    expect(screen.getByText("اسمك أول، عشان يعرفونك")).toBeInTheDocument();
     expect(screen.queryByTestId("join-team")).toBeNull();
   });
 

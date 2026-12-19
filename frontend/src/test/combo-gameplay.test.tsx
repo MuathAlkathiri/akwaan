@@ -296,7 +296,7 @@ describe("الكومبو — the hand-over", () => {
       "الجولة الثانية",
     );
     expect(screen.getByTestId("navigator-cta")).toHaveTextContent(
-      "كابتن بيتا يبدأ",
+      "البداية عند خالد",
     );
     // Not this screen's to press: the pill is drawn still.
     expect(screen.queryByRole("button")).toBeNull();

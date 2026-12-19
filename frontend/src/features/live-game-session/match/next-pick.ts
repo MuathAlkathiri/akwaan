@@ -94,25 +94,6 @@ export function pickGroups(
     }));
 }
 
-/** Every other phone: «خالد يختار التحدي الجاي». */
-export function pickerWaitingLine(name: string): string {
-  return `${name} يختار التحدي الجاي`;
-}
-
-/**
- * The TV under a result: the captain by role, anyone else by name —
- * «كابتن صقور الرياض يختار», «نورة يختار».
- */
-export function pickerTvLine(input: {
-  isCaptain: boolean;
-  teamName: string;
-  personName?: string;
-}): string {
-  return input.isCaptain || !input.personName
-    ? `كابتن ${input.teamName} يختار`
-    : `${input.personName} يختار`;
-}
-
 /**
  * Why the picker's «ابدأ التحدي» is off, from the server's own reasons. A team
  * with nobody connected is named; anything else reads the shared refusal copy.

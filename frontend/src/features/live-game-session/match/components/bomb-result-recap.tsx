@@ -1,11 +1,11 @@
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { teamIdentityOf } from "@/lib/team-identity";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
 import { teamName } from "../presentation";
-import {
-  ChallengeWinnerBanner,
-  ResultRoundCard,
-} from "./challenge-result-banner";
+import { ChallengeResultCanvas, ResultQuiet } from "./challenge-result-canvas";
+import { TickIcon } from "./stage/drawn-phone";
+import { TeamDot } from "./stage/play-field";
 
 type Item = {
   teamId: string | null;
@@ -16,59 +16,66 @@ type Item = {
 };
 
 /**
- * The Bomb's recap: one card for every question the bomb stopped on, then who
- * took the challenge.
- *
- * Only a right answer is stamped. Skipping and running out of time are not
- * wrong answers, so they are said in a neutral pill and never in red.
+ * The finished القنبلة: every question the bomb stopped on, in order, with
+ * whose it was and how it ended. Skipping and running out of time are not
+ * wrong answers, so they are said quietly and never in red.
  */
 export function BombResultRecap({
   result,
   snapshot,
+  sound,
 }: {
   result: MatchChallengeResult;
   snapshot: LiveSessionSnapshot;
+  sound?: boolean;
 }) {
   const items = Array.isArray(result.details.items)
     ? (result.details.items as Item[])
     : [];
+  const right = Object.fromEntries(
+    snapshot.teams.map((team) => [
+      team.id,
+      items.filter(
+        (item) => item.teamId === team.id && item.outcome === "correct",
+      ).length,
+    ]),
+  );
   return (
-    <div className="space-y-5" data-testid="bomb-terminal-summary">
-      <ol className="grid list-none gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item, index) => (
-          <ResultRoundCard
-            key={index}
-            data-testid={`bomb-result-item-${index}`}
-            round={index + 1}
-            snapshot={snapshot}
-            question={<BidiText>{item.prompt}</BidiText>}
-            {...(item.outcome === "correct"
-              ? { stamp: { label: "إجابة صحيحة", tone: "correct" as const } }
-              : {})}
-            facts={[
-              {
-                label: `إجابة ${teamName(snapshot, item.teamId ?? undefined)}`,
-                value: item.submittedAnswer ? (
-                  <BidiText>{item.submittedAnswer}</BidiText>
-                ) : (
-                  "ما تم إرسال إجابة"
-                ),
-              },
-              {
-                label: "الإجابة الصحيحة",
-                value: <BidiText>{item.correctAnswer}</BidiText>,
-              },
-            ]}
-          >
-            {item.outcome !== "correct" && (
-              <p className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-body font-bold text-brand-plum">
-                {item.outcome === "skipped" ? "تم التخطي" : "انتهى الوقت"}
-              </p>
-            )}
-          </ResultRoundCard>
-        ))}
-      </ol>
-      <ChallengeWinnerBanner result={result} snapshot={snapshot} />
-    </div>
+    <ChallengeResultCanvas
+      result={result}
+      snapshot={snapshot}
+      testId="bomb-terminal-summary"
+      listTitle="وين راحت القنبلة؟"
+      totals={right}
+      unit="إجابات صحيحة"
+      {...(sound === undefined ? {} : { sound })}
+      rows={items.map((item, index) => {
+        const slot = item.teamId
+          ? teamIdentityOf(item.teamId, snapshot.teams).slot
+          : undefined;
+        return {
+          key: String(index),
+          testId: `bomb-result-item-${index}`,
+          main: <BidiText>{item.correctAnswer}</BidiText>,
+          sub: item.teamId ? (
+            <bdi className="block truncate">
+              {teamName(snapshot, item.teamId)}
+            </bdi>
+          ) : undefined,
+          end: (
+            <span className="flex flex-none items-center gap-2">
+              {item.outcome === "correct" ? (
+                <TickIcon size={30} />
+              ) : (
+                <ResultQuiet>
+                  {item.outcome === "skipped" ? "تخطي" : "خلص الوقت"}
+                </ResultQuiet>
+              )}
+              {slot && <TeamDot slot={slot} size={20} />}
+            </span>
+          ),
+        };
+      })}
+    />
   );
 }

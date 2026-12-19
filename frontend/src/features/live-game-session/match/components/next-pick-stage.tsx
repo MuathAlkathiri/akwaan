@@ -45,7 +45,7 @@ function pickStateKey(match: LiveSessionSnapshot["match"]): string {
 /**
  * Who chooses the next challenge, on a phone, on the board or a challenge
  * result: the picker gets the three World cards, everyone else whose turn it
- * is not gets «… يختار التحدي الجاي». `null` when the server named no picker
+ * is not gets «اختيار التحدي الجاي عند …». `null` when the server named no picker
  * (nobody connected, or an older server): the phone keeps its old wait.
  */
 export function usePhoneNextPick(participantId: string | undefined) {

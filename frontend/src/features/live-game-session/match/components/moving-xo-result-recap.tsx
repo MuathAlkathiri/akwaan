@@ -12,7 +12,7 @@ import {
 } from "../moving-xo.presentation";
 import { teamName } from "../presentation";
 import type { MatchChallengeResult } from "../types";
-import { ChallengeResultActionContext } from "./challenge-result-banner";
+import { ChallengeResultActionContext } from "./challenge-result-action";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
 import { Confetti, Crown, WinSound } from "./ryo-result-recap";
 import { NextArrow } from "./stage/drawn-phone";

@@ -391,7 +391,7 @@ describe("اكشفني on a player's phone", () => {
     );
     expect(screen.queryByTestId("ekshifni-pick-3")).toBeNull();
     expect(screen.getByTestId("ekshifni-no-initiative")).toHaveTextContent(
-      "الخصم يختار المنطقة الجاية",
+      "الخصم يختارون المنطقة الجاية",
     );
   });
 
@@ -417,7 +417,7 @@ describe("اكشفني on a player's phone", () => {
     expect(screen.queryByTestId("ekshifni-answer-input")).toBeNull();
     const locked = screen.getByTestId("ekshifni-answer-locked");
     // Temporary, and worded as temporary — never as elimination.
-    expect(locked).toHaveTextContent("ترجع لكم الإجابة بعد ما يتحرك الخصم");
+    expect(locked).toHaveTextContent("ترجع لكم الإجابة بعد حركة الخصم");
     expect(locked).not.toHaveTextContent("خسرتم");
   });
 
@@ -432,7 +432,7 @@ describe("اكشفني on a player's phone", () => {
     );
     const calm = screen.getByTestId("ekshifni-answer-locked");
     expect(calm).toHaveTextContent("عيونكم على التلفزيون");
-    expect(calm).toHaveTextContent("ترجع لكم الإجابة بعد ما يتحرك الخصم");
+    expect(calm).toHaveTextContent("ترجع لكم الإجابة بعد حركة الخصم");
     expect(screen.queryByTestId("ekshifni-controller")).toBeNull();
   });
 

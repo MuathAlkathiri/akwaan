@@ -60,6 +60,7 @@ import {
   QassaAtharPhoneGuess,
   QassaAtharPhoneWait,
 } from "./qassa-athar-phone-screen";
+import { personPhrase } from "../match/person-phrases";
 
 /**
  * How long «خمّنوا الزرافة!» stays as the headline after a guess lands: the
@@ -308,7 +309,7 @@ export function QassaAtharGameplayPanel({
               : navName && navigator
                 ? {
                     kind: "line",
-                    text: `${navName} تنقلنا`,
+                    text: personPhrase("moving", navName),
                     slot: slotOf(navigator.teamId),
                     ...(navigatorPerson?.avatarKey
                       ? { avatarKey: navigatorPerson.avatarKey }
@@ -380,7 +381,7 @@ export function QassaAtharGameplayPanel({
       return (
         <QassaAtharPhoneWait
           slot={slotOf(view.activeTeamId)}
-          title={<bdi>{`الدور على ${teamName(view.activeTeamId)}`}</bdi>}
+          title={<bdi>{personPhrase("turn", teamName(view.activeTeamId))}</bdi>}
           line="فكروا في تخمينكم الجاي"
           chips={chips}
         />
@@ -463,8 +464,9 @@ export function QassaAtharGameplayPanel({
             label={nextLabel}
             {...(navName && navigator
               ? {
-                  line: `${navName} تنقلنا`,
-                  lineAvatar: {
+                  person: {
+                    kind: "moving" as const,
+                    name: navName,
                     avatarKey: navigatorPerson?.avatarKey,
                     slot: slotOf(navigator.teamId),
                   },
@@ -493,7 +495,8 @@ export function QassaAtharGameplayPanel({
         index,
         view.assignedParticipantId ? (
           <FieldTurnStatus
-            text={`القرار عند ${holderName}`}
+            kind="decision"
+            name={holderName}
             avatarKey={holder?.avatarKey}
             slot={slotOf(teamId)}
           />

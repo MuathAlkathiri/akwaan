@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import { personPhrase } from "@/features/live-game-session/match/person-phrases";
 import { describe, expect, it, vi } from "vitest";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import {
@@ -9,7 +10,6 @@ import {
   closestAnswerLabel,
   closestMarkers,
   closestTieOf,
-  navigatorLine,
   navigatorName,
   type ClosestRevealResult,
 } from "@/features/live-game-session/components/closest-view-model";
@@ -17,8 +17,6 @@ import {
   canPickHere,
   canStartHere,
   isPickable,
-  pickerTvLine,
-  pickerWaitingLine,
   readPicker,
   startBlockedLine,
 } from "@/features/live-game-session/match/next-pick";
@@ -149,32 +147,21 @@ describe("مين أقرب reveal copy", () => {
     };
     expect(
       navigatorName(captain, { teamName: "أسود الشمال", displayName: "محمد" }),
+    ).toBe("محمد");
+    // «كابتن» only where this screen does not have the captain's name.
+    expect(
+      navigatorName(captain, { teamName: "أسود الشمال", displayName: undefined }),
     ).toBe("كابتن أسود الشمال");
     expect(
       navigatorName(player, { teamName: "أسود الشمال", displayName: "سارة" }),
     ).toBe("سارة");
-    expect(navigatorLine("سارة", "tv")).toBe("سارة ينقلنا");
-    expect(navigatorLine("سارة", "phone")).toBe("سارة ينقلنا…");
+    expect(personPhrase("moving", "سارة")).toBe("الانتقال عند سارة");
   });
 });
 
 describe("picking the next challenge from a phone", () => {
-  it("names the picker on the TV and on the other phones", () => {
-    expect(
-      pickerTvLine({
-        isCaptain: true,
-        teamName: "صقور الرياض",
-        personName: "خالد",
-      }),
-    ).toBe("كابتن صقور الرياض يختار");
-    expect(
-      pickerTvLine({
-        isCaptain: false,
-        teamName: "صقور الرياض",
-        personName: "نورة",
-      }),
-    ).toBe("نورة يختار");
-    expect(pickerWaitingLine("خالد")).toBe("خالد يختار التحدي الجاي");
+  it("names the picker the same way on the TV and on the other phones", () => {
+    expect(personPhrase("pick", "نورة")).toBe("اختيار التحدي الجاي عند نورة");
   });
 
   it("reads the server's picker and actions, never its own rule", () => {

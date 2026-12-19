@@ -238,7 +238,7 @@ describe("a teammate's phone", () => {
     expect(screen.getByTestId("marhala-phone-throw")).toBeInTheDocument();
     expect(screen.queryByTestId("marhala-roll")).toBeNull();
     expect(screen.getByTestId("marhala-roll-holder")).toHaveTextContent(
-      "سارة يرمي النرد",
+      "النرد عند سارة",
     );
     expect(cmd).not.toHaveBeenCalled();
   });

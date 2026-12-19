@@ -6,6 +6,12 @@ import { WorldRays } from "@/components/akwaan/world-rays";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { NextArrow } from "./drawn-phone";
+import {
+  DeciderHighlight,
+  useHasDeciderSlot,
+  type Decider,
+} from "./decider-highlight";
+import { personPhrase, type PersonPhraseKind } from "../../person-phrases";
 import { PlayerAvatar } from "./player-badge";
 import { ChallengeAbortSlotContext } from "./stage-context";
 import { TeamMascot } from "./team-mascot";
@@ -337,43 +343,54 @@ export function TeamDot({
   );
 }
 
-/** «الدور على سارة», with her character, in the plate's status line. */
+/**
+ * «الدور على سارة», with the player's character, in the plate's status line —
+ * and large, under the header, where the whole room looks.
+ */
 export function FieldTurnStatus({
-  text,
+  kind,
+  name,
   avatarKey,
   slot,
 }: {
-  text: string;
+  kind: PersonPhraseKind;
+  name: string;
   avatarKey: string | undefined;
   slot: TeamSlot;
 }) {
   return (
     <span className="flex min-w-0 items-center justify-center gap-1.5 text-[17px] text-[hsl(var(--brand-navy))]">
       <PlayerAvatar avatarKey={avatarKey} slot={slot} size={36} />
-      <bdi className="line-clamp-2 min-w-0">{text}</bdi>
+      <bdi className="line-clamp-2 min-w-0">{personPhrase(kind, name)}</bdi>
+      <DeciderHighlight
+        kind={kind}
+        name={name}
+        avatarKey={avatarKey}
+        slot={slot}
+      />
     </span>
   );
 }
 
 /**
  * The way on after a reveal, in the top row's end: the gold «السؤال 3» (or
- * «شوفوا النتيجة») and, under it, who moves the room on. A button where this
- * screen may press it, the same pill drawn still where it may not.
+ * «شوفوا النتيجة»). Who moves the room on is said large under the header, or
+ * under the pill on a screen without that strip. A button where this screen
+ * may press it, the same pill drawn still where it may not.
  */
 export function NavigatorCta({
   label,
-  line,
-  lineAvatar,
+  person,
   onAdvance,
   advancing,
 }: {
   label: string;
-  /** «كابتن معذه ينقلنا»; absent when nobody is named. */
-  line?: string;
-  lineAvatar?: { avatarKey: string | undefined; slot: TeamSlot };
+  /** Whose phone moves the room on; absent when nobody is named. */
+  person?: Decider;
   onAdvance?: () => void;
   advancing?: boolean;
 }) {
+  const said = useHasDeciderSlot();
   const pill =
     "box-border flex h-[62px] items-center gap-3 whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-play text-[26px] font-bold text-[hsl(var(--brand-navy))]";
   const ring = {
@@ -410,20 +427,21 @@ export function NavigatorCta({
           <NextArrow size={28} />
         </strong>
       )}
-      {line && (
+      {person && <DeciderHighlight {...person} />}
+      {person && !said && (
         <span
           data-testid="navigator-line"
           className="flex max-w-[260px] items-center gap-1.5 font-play text-[18px] font-medium leading-[26px] text-[hsl(var(--brand-navy))]"
         >
-          {lineAvatar && (
-            <PlayerAvatar
-              avatarKey={lineAvatar.avatarKey}
-              slot={lineAvatar.slot}
-              size={30}
-              ring={2.5}
-            />
-          )}
-          <bdi className="line-clamp-2">{line}</bdi>
+          <PlayerAvatar
+            avatarKey={person.avatarKey}
+            slot={person.slot}
+            size={30}
+            ring={2.5}
+          />
+          <bdi className="line-clamp-2">
+            {personPhrase(person.kind, person.name)}
+          </bdi>
         </span>
       )}
     </div>

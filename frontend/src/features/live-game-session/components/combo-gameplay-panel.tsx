@@ -61,6 +61,7 @@ import {
 } from "./combo-tv-screen";
 import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
 import { useComboTvSounds } from "./use-combo-tv-sounds";
+import { personPhrase } from "../match/person-phrases";
 
 type Sending = "answer" | "cash-out" | "continue" | "force" | undefined;
 
@@ -370,8 +371,9 @@ export function ComboGameplayPanel({
             label: "الجولة الثانية",
             ...(navName
               ? {
-                  line: `${navName} يبدأ`,
-                  lineAvatar: {
+                  person: {
+                    kind: "start" as const,
+                    name: navName,
                     avatarKey: navPerson?.avatarKey,
                     slot: slotOf(navigator?.teamId),
                   },
@@ -458,7 +460,7 @@ export function ComboGameplayPanel({
         holds && can("submit-combo-answer")
           ? undefined
           : watchLine(
-              holder ? `الدور على ${holder.name}` : "زميلكم يجاوب",
+              holder ? personPhrase("turn", holder.name) : "الدور على زميلكم",
               holder,
             );
       return shell(
@@ -537,7 +539,7 @@ export function ComboGameplayPanel({
             ? {}
             : {
                 watch: watchLine(
-                  holder ? `القرار عند ${holder.name}` : "القرار عند زميلكم",
+                  holder ? personPhrase("decision", holder.name) : "القرار عند زميلكم",
                   holder,
                 ),
               })}
@@ -569,7 +571,7 @@ export function ComboGameplayPanel({
             ? {}
             : {
                 watch: watchLine(
-                  holder ? `الدور على ${holder.name}` : "زميلكم يبدأ",
+                  holder ? personPhrase("turn", holder.name) : "الدور على زميلكم",
                   holder,
                 ),
               })}
@@ -591,7 +593,7 @@ export function ComboGameplayPanel({
     const title = kept(lastRun)
       ? `ثبّتوا ${comboPointsLabel(lastRun.bankedPoints)}!`
       : "طاح الكومبو!";
-    const navLine = navName ? `${navName} يبدأ…` : undefined;
+    const navLine = navName ? personPhrase("start", navName) : undefined;
     if (ownTeamId === lastRun.teamId) {
       return shell(
         <RyoPhoneAfter
