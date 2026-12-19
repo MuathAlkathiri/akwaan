@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import { BidiText } from "@/components/akwaan/bidi-text";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import {
@@ -43,8 +44,9 @@ export interface BombTvTeam {
  * «القنبلة» on the room's screen: the question in the top row, the picture
  * in the middle of the field, each team at its edge with its phone — the
  * holder's lit and typing with the bomb above it, the other's dark with its
- * stopped clock. A right answer shows the answer and sends the bomb across;
- * a spent clock blows it up over that team's phone, with the answer.
+ * stopped clock. A right answer is named beside the title, never over the
+ * picture — by then it is the next question's — and sends the bomb across; a
+ * spent clock blows it up over that team's phone, with the answer.
  */
 export function BombTvScreen({
   scope,
@@ -68,8 +70,8 @@ export function BombTvScreen({
 }) {
   const indexOf = (id: string | undefined) =>
     teams.findIndex((team) => team.id === id);
-  let title: string = prompt;
-  let side: string = BOMB_COPY.rule;
+  let title: ReactNode = prompt;
+  let side: ReactNode = BOMB_COPY.rule;
   let fieldTeams: [FieldTeam, FieldTeam];
   let overlay: ReactNode = null;
   let answer: string | undefined;
@@ -102,9 +104,18 @@ export function BombTvScreen({
   } else if (moment.kind === "pass") {
     const fromIndex = Math.max(0, indexOf(moment.fromTeamId));
     const receiver = teams[1 - fromIndex]!;
-    title = BOMB_COPY.passTitle;
-    side = bombWentToLine(receiver.name);
-    answer = moment.answer;
+    // Both take the room the next question's own lines will take, so nothing
+    // below moves when they change over.
+    title = (
+      <Holding space={prompt} question>
+        <PassTitle answer={moment.answer} />
+      </Holding>
+    );
+    side = (
+      <Holding space={BOMB_COPY.rule} align="end">
+        {bombWentToLine(receiver.name)}
+      </Holding>
+    );
     fieldTeams = teams.map((team, index) =>
       index === fromIndex
         ? field(team, {
@@ -182,7 +193,9 @@ export function BombTvScreen({
         {...(progress ? { progress } : {})}
         title={title}
         question={title === prompt}
-        titleSize={title.length > 48 ? "sm" : "lg"}
+        titleSize={
+          (typeof title === "string" ? title : prompt).length > 48 ? "sm" : "lg"
+        }
         sideWidth={250}
         end={
           <span
@@ -219,6 +232,70 @@ export function BombTvScreen({
         }
       />
     </section>
+  );
+}
+
+/**
+ * Draws `children` in exactly the space `space` would take: centred over it,
+ * or standing on its foot, where a longer line grows upwards.
+ */
+function Holding({
+  space,
+  question = false,
+  align = "center",
+  children,
+}: {
+  space: string;
+  /** `space` is the question, so it is measured in the question face. */
+  question?: boolean;
+  align?: "center" | "end";
+  children: ReactNode;
+}) {
+  return (
+    <span className="relative block">
+      <span
+        aria-hidden
+        className={cn("invisible block", question && "font-question")}
+      >
+        <BidiText>{space || "\u00a0"}</BidiText>
+      </span>
+      <span
+        className={cn(
+          "absolute inset-x-0",
+          align === "end"
+            ? "bottom-0"
+            : "inset-y-0 flex items-center justify-center",
+        )}
+      >
+        {children}
+      </span>
+    </span>
+  );
+}
+
+/** An answer the title's line can hold at the chip's full size. */
+const SHORT_ANSWER = 26;
+
+/** «جاوبوا صح!» and the answer they gave, on one line. */
+function PassTitle({ answer }: { answer: string | undefined }) {
+  return (
+    <span className="flex max-w-full items-center justify-center gap-5">
+      <span className="flex-none whitespace-nowrap text-[44px] leading-[60px]">
+        {BOMB_COPY.passTitle}
+      </span>
+      {answer && (
+        <AnswerChip
+          size="md"
+          className={cn(
+            "min-w-0",
+            answer.length > SHORT_ANSWER &&
+              "line-clamp-2 px-5 pb-0.5 text-[21px] leading-[29px]",
+          )}
+        >
+          <bdi>{answer}</bdi>
+        </AnswerChip>
+      )}
+    </span>
   );
 }
 
@@ -279,7 +356,8 @@ function field(
 
 /**
  * The bomb on its way to the other team: a dotted arc over the field and the
- * bomb crossing it, showing the clock it is carrying to the receiver.
+ * bomb crossing it, showing the clock it is carrying to the receiver. Both
+ * pass behind the picture: it is the next question, and its clock is running.
  */
 function BombFlight({
   fromSlot,
@@ -296,7 +374,7 @@ function BombFlight({
         viewBox="0 0 1440 480"
         preserveAspectRatio="none"
         aria-hidden
-        className="pointer-events-none absolute inset-0 size-full"
+        className="pointer-events-none absolute inset-0 -z-[1] size-full"
       >
         <path
           d="M1130 190C1010 40 430 40 310 200"
@@ -310,7 +388,7 @@ function BombFlight({
       <div
         data-testid="bomb-flight"
         className={cn(
-          "pointer-events-none absolute left-1/2 top-3.5 -ml-[75px]",
+          "pointer-events-none absolute left-1/2 top-3.5 -z-[1] -ml-[75px]",
           styles.fly,
         )}
         style={

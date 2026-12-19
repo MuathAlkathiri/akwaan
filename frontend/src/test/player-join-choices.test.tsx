@@ -199,7 +199,7 @@ describe("the player's phone", () => {
   it("goes back for the name or character, keeping what was typed", async () => {
     mount();
     const user = await toTeams("ريم");
-    await user.click(screen.getByRole("button", { name: "أغيّر اسمي أو شخصيتي" }));
+    await user.click(screen.getByRole("button", { name: "بغير اسمي أو شخصيتي" }));
     expect(await screen.findByLabelText("اسمك")).toHaveValue("ريم");
   });
 
