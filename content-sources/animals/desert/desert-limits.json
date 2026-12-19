@@ -1,0 +1,218 @@
+{
+  "dataset": "desert-limits",
+  "scope": "animals/desert",
+  "generated": "2026-12-19",
+  "note": "Bank for «حدود وأرقام قياسية» (desert-limits), مين أقرب. One slider per template. difficulty and reasons are judgements.",
+  "sliders": {
+    "how-long": {
+      "min": 0,
+      "max": 70,
+      "step": 1
+    },
+    "how-far": {
+      "min": 0,
+      "max": 350,
+      "step": 5
+    }
+  },
+  "rows": [
+    {
+      "key": "camel-drink-13-min",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A very thirsty camel can drink 30 gallons (about 113 litres) in 13 minutes.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "جمل عطشان حيل قدامه 113 لتر ماي. في كم دقيقة يقدر يخلصها؟",
+      "value": 13,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/27503-camels.html",
+          "quote": "They can drink 30 gallons (113 liters) of water in just 13 minutes."
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/mammals/facts/arabian-camel",
+          "quote": "A very thirsty animal can drink 30 gallons of water in only 13 minutes."
+        }
+      ]
+    },
+    {
+      "key": "scorpion-longest-pregnancy-18",
+      "template": "how-long",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "In some scorpions pregnancy lasts up to 18 months.",
+      "subject": [
+        "عقرب",
+        "العقرب",
+        "Scorpion"
+      ],
+      "prompt": "الحمل عند بعض العقارب أطول من حمل الناقة. يوصل لين كم شهر؟",
+      "value": 18,
+      "unit": "شهر",
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/scorpion",
+          "quote": "female scorpions give birth to live young 2 to 18 months after mating"
+        },
+        {
+          "source": "California Academy of Sciences",
+          "url": "https://research.calacademy.org/calwild/2004summer/stories/wildlives.html",
+          "quote": "gestation period of about 18 months"
+        }
+      ]
+    },
+    {
+      "key": "queen-bee-16-days",
+      "template": "how-long",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A queen honey bee becomes an adult 16 days after the egg.",
+      "subject": [
+        "النحلة",
+        "Honey bee"
+      ],
+      "prompt": "ملكة النحل تكبر أسرع من باقي الخلية. من بيضة لين ملكة كاملة، كم يوم؟",
+      "value": 16,
+      "unit": "يوم",
+      "sources": [
+        {
+          "source": "Animal Diversity Web (University of Michigan)",
+          "url": "https://animaldiversity.org/accounts/Apis_mellifera/",
+          "quote": "Queens normally take 16 days to reach maturity"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Honey_bee",
+          "quote": "Typically, it takes a queen 16 days to reach adulthood"
+        }
+      ]
+    },
+    {
+      "key": "shrek-sheep-hid-6-years",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The merino Shrek avoided shearing for six years, hiding in caves.",
+      "subject": [
+        "خروف",
+        "الخروف",
+        "Sheep"
+      ],
+      "prompt": "خروف في نيوزيلندا هرب من الجزّ وعاش في الكهوف لين صار كورة صوف، وسموه «شريك». كم سنة قعد هارب؟",
+      "value": 6,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Shrek_(sheep)",
+          "quote": "he avoided being caught and shorn for six years"
+        },
+        {
+          "source": "NBC News",
+          "url": "https://www.nbcnews.com/id/wbna4852220",
+          "quote": "After dodging the shearer’s blades for six years"
+        }
+      ]
+    },
+    {
+      "key": "porcupine-quill-50cm",
+      "template": "how-far",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The longest quills of crested porcupines reach about 51 cm.",
+      "subject": [
+        "النيص",
+        "Crested porcupine"
+      ],
+      "prompt": "أطول شوكة في ظهر النيص توصل لين كم سنتي تقريبًا؟",
+      "value": 50,
+      "unit": "سم",
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/porcupine",
+          "quote": "Some quills can be up to 20 inches (51 centimeters) long."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Indian_crested_porcupine",
+          "quote": "These quills can grow up to 51 cm (20 in) long"
+        }
+      ]
+    },
+    {
+      "key": "fennec-leap-120cm",
+      "template": "how-far",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A fennec fox can leap about 1.2 m forward.",
+      "subject": [
+        "الفنك",
+        "Fennec fox"
+      ],
+      "prompt": "الفنك أصغر ثعلب وحجمه أصغر من القطو. نطّته لقدام توصل لين كم سنتي تقريبًا؟",
+      "value": 120,
+      "unit": "سم",
+      "sources": [
+        {
+          "source": "National Geographic Kids",
+          "url": "https://kids.nationalgeographic.com/animals/mammals/facts/fennec-fox",
+          "quote": "they are able to leap a distance of 4 feet (1.2 meters)"
+        },
+        {
+          "source": "San Diego Zoo Wildlife Alliance Library",
+          "url": "https://ielc.libguides.com/sdzg/factsheets/fennec-fox/behavior",
+          "quote": "Can leap horizontally about 1.2 m (4 ft)"
+        }
+      ]
+    },
+    {
+      "key": "jerboa-leap-300cm",
+      "template": "how-far",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A jerboa can cover about 3 m in one leap.",
+      "subject": [
+        "الجربوع",
+        "Jerboa"
+      ],
+      "prompt": "لو خاف الجربوع ونطّ أقوى نطّة عنده، يقطع لين كم سنتي تقريبًا؟",
+      "value": 300,
+      "unit": "سم",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jerboa",
+          "quote": "the jerboa can jump up to 3 m (10 ft)"
+        },
+        {
+          "source": "DesertUSA",
+          "url": "https://www.desertusa.com/animals/jerboa.html",
+          "quote": "perhaps ten feet in length"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in desert-numbers.json"
+    }
+  ]
+}

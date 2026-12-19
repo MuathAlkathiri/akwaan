@@ -1,0 +1,1306 @@
+{
+  "dataset": "held-single-origin",
+  "scope": "animals/birds",
+  "generated": "2026-12-19",
+  "note": "NOT in any bank. Both pages of each row rest on one study, one record-keeper or one count (origin), so the fact has one source under the two-independent-sources rule. Otherwise ready: the owner can accept them as they are, or a second origin can be found.",
+  "rows": [
+    {
+      "key": "emperor-longest-dive",
+      "template": "birds-small-counts",
+      "origin": "One 2018 paper, repeated by Guinness",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The longest recorded dive by an emperor penguin, published in 2018, lasted 32.2 minutes.",
+      "subject": [
+        "البطريق",
+        "Penguin"
+      ],
+      "prompt": "أطول غطسة انسجّلت لبطريق إمبراطور بنَفَس واحد (بحث منشور 2018)، كم دقيقة تقريبًا؟",
+      "value": 32,
+      "unit": "دقيقة",
+      "slider": {
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/523667-longest-dive-underwater-by-a-bird-duration",
+          "quote": "Emperor penguin, Aptenodytes forsteri What 32.2 minute(s)"
+        },
+        {
+          "source": "niwa.co.nz",
+          "url": "https://www.niwa.co.nz/news/emperor-penguin-foraging-behaviour-revealed",
+          "quote": "completed dives that ranged between 1 and 32.2 mins"
+        }
+      ]
+    },
+    {
+      "key": "snowball-dance-moves",
+      "template": "birds-small-counts",
+      "origin": "One paper (2019)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Researchers counted 14 distinct dance moves by Snowball the cockatoo.",
+      "subject": [
+        "الكوكاتو",
+        "Cockatoo"
+      ],
+      "prompt": "سنوبول كوكاتو مشهور بالرقص على الأغاني، والعلماء قعدوا يعدّون حركاته المختلفة. كم حركة طلعت له؟",
+      "value": 14,
+      "unit": "حركة",
+      "slider": {
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/65891-parrot-dances-spontaneously.html",
+          "quote": "Snowball has 14 distinct dance moves and two composite moves"
+        },
+        {
+          "source": "smithsonianmag.com",
+          "url": "https://www.smithsonianmag.com/smart-news/cockatoo-helps-illuminate-why-we-dance-180972587/",
+          "quote": "she found the bird developed 14 distinct movements"
+        }
+      ]
+    },
+    {
+      "key": "raven-plan-hours",
+      "template": "birds-small-counts",
+      "origin": "One paper (2017)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Ravens chose a tool they would need only 17 hours later.",
+      "subject": [
+        "الغراب",
+        "Crow"
+      ],
+      "prompt": "في تجربة على غربان، اختاروا أداة يحتاجونها بعدين وتركوا باقي الأغراض، مع إن وقت استخدامها بعيد. أطول انتظار نجحوا فيه كم ساعة؟",
+      "value": 17,
+      "unit": "ساعة",
+      "slider": {
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/sections/thetwo-way/2017/07/13/537040868/ravens-surprise-scientists-by-showing-they-can-plan",
+          "quote": "The second extended that period to 17 hours, and the success rate was even higher"
+        },
+        {
+          "source": "PBS",
+          "url": "https://www.pbs.org/newshour/science/cunning-ravens-can-plan-ahead-study-shows",
+          "quote": "made the birds wait 17 hours rather than 15 minutes"
+        }
+      ]
+    },
+    {
+      "key": "peacock-train-shakes",
+      "template": "birds-small-counts",
+      "origin": "One paper (2016)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "A displaying peacock rattles its train about 25 times per second.",
+      "subject": [
+        "الطاووس",
+        "Peacock"
+      ],
+      "prompt": "الطاووس لما يفرش ذيله يهزّ الريش هزّ سريع عشان يلفت النظر، كم هزّة تقريبًا بالثانية؟",
+      "value": 25,
+      "unit": "هزّة",
+      "slider": {
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "PBS",
+          "url": "https://www.pbs.org/newshour/science/why-are-peacock-tail-feathers-so-enchanting",
+          "quote": "On average, they did it at a rate of 25 times a second."
+        },
+        {
+          "source": "PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4847759",
+          "quote": "train-rattling peacocks stridulate their tail feathers against the train at 25.6 Hz, on average"
+        }
+      ]
+    },
+    {
+      "key": "chicken-sounds",
+      "template": "birds-small-counts",
+      "origin": "One research line on the chicken call repertoire",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Researchers catalogued about 24 different chicken sounds.",
+      "subject": [
+        "الدجاجة",
+        "Chicken"
+      ],
+      "prompt": "فيه باحثين سجّلوا أصوات الدجاج وفرزوها، كم صوت مختلف تقريبًا طلع عندهم؟",
+      "value": 24,
+      "unit": "صوت",
+      "slider": {
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/the-startling-intelligence-of-the-common-chicken1/",
+          "quote": "chickens have a repertoire of about 24 different sounds"
+        },
+        {
+          "source": "humaneworld.org",
+          "url": "https://www.humaneworld.org/de/node/4651",
+          "quote": "Chickens have at least 24 distinct vocalizations"
+        }
+      ]
+    },
+    {
+      "key": "wisdom-age",
+      "template": "birds-up-to-140",
+      "origin": "US Fish & Wildlife Service announcement (2024)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Wisdom, a wild Laysan albatross, laid an egg in late 2024 at about 74 years old.",
+      "subject": [
+        "القطرس",
+        "Albatross"
+      ],
+      "prompt": "«ويزدم» قطرس برّية عمرها مسجّل من زمان، وحطّت بيضة نهاية 2024. كم كان عمرها وقتها تقريبًا؟",
+      "value": 74,
+      "unit": "سنة",
+      "slider": {
+        "min": 0,
+        "max": 140,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/2024/12/06/nx-s1-5220094/shes-74-and-expecting-wisdom-the-albatross-astounds-once-again",
+          "quote": "The Laysan albatross is now at least 74 years old, and she recently laid an egg"
+        },
+        {
+          "source": "cbsnews.com",
+          "url": "https://www.cbsnews.com/news/wisdom-albatross-worlds-oldest-wild-bird-lays-egg-at-74",
+          "quote": "Wisdom the albatross, world's oldest-known wild bird at about 74, lays an egg"
+        }
+      ]
+    },
+    {
+      "key": "cookie-age",
+      "template": "birds-up-to-140",
+      "origin": "Brookfield Zoo",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Cookie, a cockatoo at Brookfield Zoo, lived to 83.",
+      "subject": [
+        "الكوكاتو",
+        "Cockatoo"
+      ],
+      "prompt": "«كوكي» كوكاتو عاش بحديقة حيوان في شيكاغو من يوم افتتحت، كم سنة عاش؟",
+      "value": 83,
+      "unit": "سنة",
+      "slider": {
+        "min": 0,
+        "max": 140,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "abc7chicago.com",
+          "url": "https://abc7chicago.com/post/cookie-an-83-year-old-cockatoo-at-brookfield-zoo-has-died/1489870/",
+          "quote": "Cookie, an 83-year-old cockatoo at Brookfield Zoo, died over the weekend"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cockatoo",
+          "quote": "which lived to be 83 years old (1933–2016)"
+        }
+      ]
+    },
+    {
+      "key": "pigeon-words",
+      "template": "birds-up-to-140",
+      "origin": "One paper (2016)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The best pigeon in a 2016 study learned to recognise 58 four-letter English words.",
+      "subject": [
+        "الحمامة",
+        "Pigeon"
+      ],
+      "prompt": "علّموا حمام يفرّق بين كلمة إنجليزية صحيحة وحروف مخربطة. أشطر حمامة فيهم كم كلمة حفظت؟",
+      "value": 58,
+      "unit": "كلمة",
+      "slider": {
+        "min": 0,
+        "max": 140,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/56176-pigeons-can-learn-to-recognize-words.html",
+          "quote": "the most successful pigeon being able to recognize 58 words"
+        },
+        {
+          "source": "PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5056114/",
+          "quote": "the pigeons learned to discriminate between 26 and 58 words"
+        }
+      ]
+    },
+    {
+      "key": "albatross-round-world",
+      "template": "birds-up-to-140",
+      "origin": "One tracking study (2005)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The fastest tracked grey-headed albatross went around the world in 46 days.",
+      "subject": [
+        "القطرس",
+        "Albatross"
+      ],
+      "prompt": "قطارس ركّبوا عليها أجهزة تتبّع ولفّت حول الأرض كاملة، أسرع واحد فيها خلّص اللفّة بكم يوم؟",
+      "value": 46,
+      "unit": "يوم",
+      "slider": {
+        "min": 0,
+        "max": 140,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "eurekalert.org",
+          "url": "https://www.eurekalert.org/news-releases/880198",
+          "quote": "Over half then made amazing round-the-world journeys – the fastest in just 46 days."
+        },
+        {
+          "source": "irishexaminer.com",
+          "url": "https://www.irishexaminer.com/world/arid-10121750.html",
+          "quote": "One bird tracked by researchers took just 46 days to travel a minimum distance of 22,000 kilometres."
+        }
+      ]
+    },
+    {
+      "key": "puck-words",
+      "template": "birds-hundreds",
+      "origin": "Guinness World Records",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Puck the budgerigar knew an estimated 1,728 words.",
+      "subject": [
+        "الببغاء",
+        "Parrot"
+      ],
+      "prompt": "«بَك» ببغاء بادجي صغير دخل غينيس بأكبر عدد كلمات يعرفها طائر، كم كلمة تقريبًا؟",
+      "value": 1730,
+      "unit": "كلمة",
+      "slider": {
+        "min": 0,
+        "max": 3000,
+        "step": 10
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/70967-largest-vocabulary-for-a-bird-ever",
+          "quote": "What 1728 total number"
+        },
+        {
+          "source": "popsci.com",
+          "url": "https://www.popsci.com/environment/why-birds-talk/",
+          "quote": "had learned an astounding 1,728 words"
+        }
+      ]
+    },
+    {
+      "key": "sparrow-coal-mine",
+      "template": "birds-hundreds",
+      "origin": "One record (Frickley Colliery), repeated by Guinness",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "House sparrows lived 640 m underground in an English coal mine.",
+      "subject": [
+        "العصفور الدوري",
+        "House sparrow"
+      ],
+      "prompt": "عصافير دوري عاشت داخل منجم فحم بإنجلترا، كم متر تحت الأرض؟",
+      "value": 640,
+      "unit": "متر",
+      "slider": {
+        "min": 0,
+        "max": 3000,
+        "step": 10
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/86811-lowest-dwelling-birds",
+          "quote": "lived in Frickley Colliery, Yorkshire, UK, at a depth of 640 m"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/House_sparrow",
+          "quote": "It has been recorded breeding in an English coal mine 640 m (2,100 ft) below ground"
+        }
+      ]
+    },
+    {
+      "key": "hummingbird-heart",
+      "template": "birds-hundreds",
+      "origin": "One measured species, blue-throated hummingbird (1967)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "A blue-throated hummingbird heart has been measured at 1,260 beats per minute.",
+      "subject": [
+        "الطنّان",
+        "Hummingbird"
+      ],
+      "prompt": "قلب الطنّان أزرق الحلق وهو بكامل نشاطه، يوصل لين كم دقّة بالدقيقة؟",
+      "value": 1260,
+      "unit": "دقّة",
+      "slider": {
+        "min": 0,
+        "max": 3000,
+        "step": 10
+      },
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/hummingbirds-winter-cold-weather",
+          "quote": "drops from 1,260 beats per minute to 50 to 180 beats"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hummingbird",
+          "quote": "can reach as high as 1,260 beats per minute, a rate measured in a blue-throated hummingbird"
+        }
+      ]
+    },
+    {
+      "key": "hummingbird-feathers",
+      "template": "birds-hundreds",
+      "origin": "One counted bird",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "940 feathers were counted on a ruby-throated hummingbird.",
+      "subject": [
+        "الطنّان",
+        "Hummingbird"
+      ],
+      "prompt": "واحد جلس يعدّ ريش طنّان ياقوتي الحلق ريشة ريشة، كم ريشة طلع عليه؟",
+      "value": 940,
+      "unit": "ريشة",
+      "slider": {
+        "min": 0,
+        "max": 3000,
+        "step": 10
+      },
+      "sources": [
+        {
+          "source": "icbp.org",
+          "url": "https://icbp.org/?p=1139",
+          "quote": "The lowest recorded number is 940 for a humming bird"
+        },
+        {
+          "source": "marioncountyiowa.gov",
+          "url": "https://marioncountyiowa.gov/conservation/blog/feathers_of_course/",
+          "quote": "a ruby-throated hummingbird has been recorded with about 940 feathers"
+        }
+      ]
+    },
+    {
+      "key": "swan-feathers",
+      "template": "birds-sky-high",
+      "origin": "One counted bird",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "25,216 feathers were counted on a tundra swan.",
+      "subject": [
+        "الإوز العراقي",
+        "Swan"
+      ],
+      "prompt": "باحثين عدّوا ريش الإوز العراقي (الأبيض أبو رقبة طويلة) من نوع التندرا، كم ريشة تقريبًا طلع على الواحد؟",
+      "value": 25200,
+      "unit": "ريشة",
+      "slider": {
+        "min": 0,
+        "max": 30000,
+        "step": 100
+      },
+      "sources": [
+        {
+          "source": "ducks.org",
+          "url": "https://www.ducks.org/conservation/waterfowl-research-science/understanding-waterfowl-waterfowl-feathers",
+          "quote": "25,216 on a tundra swan"
+        },
+        {
+          "source": "BirdNote",
+          "url": "https://www.birdnote.org/node/15491",
+          "quote": "Someone counted the feathers on a Tundra Swan and came up with 25,216."
+        }
+      ]
+    },
+    {
+      "key": "vulture-plane-height",
+      "template": "birds-sky-high",
+      "origin": "One 1973 collision, repeated by Guinness",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "A Rüppell's vulture collided with an airliner at 11,300 m in 1973.",
+      "subject": [
+        "النسور الأفريقية",
+        "African vultures"
+      ],
+      "prompt": "سنة 1973 نسر أفريقي صدم طيّارة ركاب وهي طايرة، وصار صاحب أعلى طيران مسجّل لطائر. كم متر كان الارتفاع تقريبًا؟",
+      "value": 11300,
+      "unit": "متر",
+      "slider": {
+        "min": 0,
+        "max": 30000,
+        "step": 100
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/70927-highest-flying-birds",
+          "quote": "The highest altitude recorded for a bird is 11,300 m (37,000 ft)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/List_of_birds_by_flight_heights",
+          "quote": "11,300 metres (37,000 feet)"
+        }
+      ]
+    },
+    {
+      "key": "penguin-naps",
+      "template": "birds-sky-high",
+      "origin": "One study (2023)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Nesting chinstrap penguins take more than 10,000 naps of about four seconds a day.",
+      "subject": [
+        "البطريق",
+        "Penguin"
+      ],
+      "prompt": "بطريق «حزام الذقن» وهو يحرس عشه ينام غفوات مدّتها 4 ثواني، كم غفوة تقريبًا باليوم؟",
+      "value": 10000,
+      "unit": "غفوة",
+      "slider": {
+        "min": 0,
+        "max": 30000,
+        "step": 100
+      },
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/animals/birds/weird-chinstrap-penguins-sleep-over-10000-times-a-day-for-just-4-seconds-at-a-time",
+          "quote": "snatching more than 10,000 microsleeps lasting up to four seconds long every day"
+        },
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/2023/12/01/1198908746/these-penguins-take-10-000-little-naps-a-day-seconds-at-a-time",
+          "quote": "they do it over 10,000 times in seconds-long bursts throughout the day"
+        }
+      ]
+    },
+    {
+      "key": "bar-headed-goose-height",
+      "template": "birds-sky-high",
+      "origin": "One Bangor University tracking study",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The highest tracked bar-headed goose reached 7,290 m over the Himalayas.",
+      "subject": [
+        "الإوز",
+        "Goose"
+      ],
+      "prompt": "الإوز مخطّط الراس يهاجر من فوق جبال الهملايا، أعلى وحدة تتبّعوها بجهاز كم متر وصلت تقريبًا؟",
+      "value": 7300,
+      "unit": "متر",
+      "slider": {
+        "min": 0,
+        "max": 30000,
+        "step": 100
+      },
+      "sources": [
+        {
+          "source": "wetlands.bangor.ac.uk",
+          "url": "https://wetlands.bangor.ac.uk/news/high-flying-geese-take-low-profile-over-himalayas-11065",
+          "quote": "with maximum recorded heights of 6,540m and 7,290m"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bar-headed_goose",
+          "quote": "reaching 7,290 m (23,920 ft)"
+        }
+      ]
+    },
+    {
+      "key": "toucan-bill",
+      "template": "birds-body-wonders",
+      "origin": "One paper (2009)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The toco toucan sheds body heat through its huge bill.",
+      "subject": [
+        "الطوقان",
+        "Toucan"
+      ],
+      "prompt": "دراسة سنة 2009 على منقار الطوقان الضخم، وش لقته يسوي فيه؟",
+      "options": [
+        "يبرّد جسمه",
+        "يخزّن أكله",
+        "يكبّر صوته",
+        "يشرب المطر"
+      ],
+      "reasons": [
+        "حجمه يخليك تحسبه مخزن",
+        "شكله زي السمّاعة",
+        "شكله زي المغرفة وعايش بغابة مطر"
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/science/article/toucan-play-at-reducing-the-heating-bill",
+          "quote": "the toucan’s bill is a radiator"
+        },
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/2009/07/23/106920166/big-beaked-toucans-play-it-cool",
+          "quote": "An adult Toco toucan's beak helps dissipate his body heat."
+        }
+      ]
+    },
+    {
+      "key": "sparrow-cigarettes",
+      "template": "birds-how-they-do-it",
+      "origin": "One Mexico City study (2012)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Urban sparrows add cigarette butts to nests, and those nests have fewer parasites.",
+      "subject": [
+        "العصفور الدوري",
+        "House sparrow"
+      ],
+      "prompt": "عصافير بالمدن تحط أعقاب سجاير داخل أعشاشها، وش استفاد العش منها؟",
+      "options": [
+        "قلّت فيه الحشرات",
+        "صار أدفى للفراخ",
+        "خفّت ريحته عن القطط",
+        "ثبت عوده ببعض"
+      ],
+      "reasons": [
+        "الفلتر شكله زي القطن",
+        "ريحة الدخان قوية فتحسبها تغطّي",
+        "الفلتر يبان زي الحشوة اللي تلزّق"
+      ],
+      "sources": [
+        {
+          "source": "Scientific American",
+          "url": "https://www.scientificamerican.com/podcast/episode/bird-nest-ciggy-butts-lower-parasit-12-12-05/",
+          "quote": "birds that decorate their digs with discarded cigarette butts are less bothered by parasites"
+        },
+        {
+          "source": "theconversation.com",
+          "url": "https://theconversation.com/urban-birds-may-use-cigarettes-as-medicine-11212",
+          "quote": "chemical residues in the cigarette fibres appear to act as repellents that keep parasites away from vulnerable nestlings"
+        }
+      ]
+    },
+    {
+      "key": "duck-edge-eye",
+      "template": "birds-how-they-do-it",
+      "origin": "One study (1999)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Ducks at the end of a row sleep with one eye open more often.",
+      "subject": [
+        "البطة",
+        "Duck"
+      ],
+      "prompt": "بط نايم صف واحد جنب بعض، وش يفرق نوم البطة اللي بالطرف؟",
+      "options": [
+        "تنام وعين وحدة مفتوحة",
+        "تنام واقفة على رجل",
+        "تنام وراسها مرفوع",
+        "تنام بعد ما ينام الكل"
+      ],
+      "reasons": [
+        "الطيور توقف على رجل وحدة كثير",
+        "اللي يحرس طبيعي يرفع راسه",
+        "الحارس عادة ينام آخر واحد"
+      ],
+      "sources": [
+        {
+          "source": "staff.washington.edu",
+          "url": "https://staff.washington.edu/chudler/birdbrain.html",
+          "quote": "birds at the ends of the row slept with one eye open 150% more than birds in the middle of the row"
+        },
+        {
+          "source": "gi.alaska.edu",
+          "url": "https://www.gi.alaska.edu/alaska-science-forum/bird-brains-stay-alert-while-ducks-sleep",
+          "quote": "Birds that sleep at the end of the line engage in this single-hemisphere sleep more often than ducks positioned in the middle."
+        }
+      ]
+    },
+    {
+      "key": "art-critic",
+      "template": "birds-which-one",
+      "origin": "One paper (1995)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Trained pigeons could tell Monet paintings from Picasso paintings.",
+      "subject": [
+        "الحمامة",
+        "Pigeon"
+      ],
+      "prompt": "باحثين يابانيين درّبوا طائر يفرّق بين لوحات مونيه ولوحات بيكاسو، ونجح. وش كان؟",
+      "options": [
+        "حمامة",
+        "غراب",
+        "كناري",
+        "بومة"
+      ],
+      "reasons": [
+        "الغراب دايم بطل تجارب الذكاء",
+        "يعيش بالبيوت بين اللوحات",
+        "نظرها مضرب مثل"
+      ],
+      "sources": [
+        {
+          "source": "PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1334394/",
+          "quote": "Pigeons' discrimination of paintings by Monet and Picasso"
+        },
+        {
+          "source": "nippon.com",
+          "url": "https://www.nippon.com/en/japan-topics/c12401/",
+          "quote": "trained pigeons to distinguish different paintings, including those by the masters Claude Monet and Pablo Picasso"
+        }
+      ]
+    },
+    {
+      "key": "crow-masks",
+      "template": "birds-strange-stories",
+      "origin": "One University of Washington research line",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Crows remembered the mask worn by people who had trapped them and scolded anyone wearing it.",
+      "subject": [
+        "الغراب",
+        "Crow"
+      ],
+      "prompt": "باحثين لبسوا قناع ومسكوا غربان ورجّعوها. لما رجعوا بنفس القناع، وش سوّت الغربان؟",
+      "options": [
+        "هاجمت اللي لابس القناع",
+        "هجرت المكان كله",
+        "قرّبت تاخذ أكل",
+        "سكتت وتخبّت بالشجر"
+      ],
+      "reasons": [
+        "الخايف غالبًا يهرب للأبد",
+        "يمكن تربطه بالأكل",
+        "تتخيّلها تتخبّى لين يروح"
+      ],
+      "sources": [
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/2020/10/23/927088859/crows-are-they-scary-or-just-super-smart",
+          "quote": "they would alarm-call, they would dive-bomb that person"
+        },
+        {
+          "source": "Audubon",
+          "url": "https://audubon.org/news/bird-banders-beware",
+          "quote": "even crows that never had been trapped learned to recognize the dangerous face"
+        }
+      ]
+    },
+    {
+      "key": "gull-stare",
+      "template": "birds-strange-stories",
+      "origin": "One University of Exeter study (2019)",
+      "difficulty": "easy",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Gulls took longer to approach food when a person stared at them.",
+      "subject": [
+        "النورس",
+        "Gull"
+      ],
+      "prompt": "جامعة إكستر حطّت بطاطس قدام النوارس وجرّبت حركة من الإنسان تأخّرها، وش كانت؟",
+      "options": [
+        "النظر في عيونها",
+        "الصراخ عليها",
+        "التلويح باليد",
+        "التصفير لها"
+      ],
+      "reasons": [
+        "أول شي يسويه أي أحد",
+        "الحركة الكبيرة تخوّف الطيور",
+        "الصوت الحاد يزعجها"
+      ],
+      "sources": [
+        {
+          "source": "news-archive.exeter.ac.uk",
+          "url": "https://news-archive.exeter.ac.uk/2019/august/title_728549_en.html",
+          "quote": "Staring at seagulls makes them less likely to steal your food"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/gulls-stealing-food-behavior",
+          "quote": "more of them going for the chips when the researcher was looking away than when they were staring"
+        }
+      ]
+    },
+    {
+      "key": "pigeon-roads",
+      "template": "birds-strange-stories",
+      "origin": "One Oxford study (2004)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Tracked homing pigeons often follow roads and even turn at junctions.",
+      "subject": [
+        "الحمامة",
+        "Pigeon"
+      ],
+      "prompt": "ركّبوا أجهزة تتبّع على حمام زاجل وهو راجع بيته، وش طلع يتبع بالطريق؟",
+      "options": [
+        "الشوارع السريعة",
+        "خطوط الكهرب",
+        "أضواء المدن",
+        "أسراب ثانية"
+      ],
+      "reasons": [
+        "الحمام دايم واقف على الأسلاك",
+        "المدينة تنشاف من بعيد",
+        "المشي مع الجماعة أسهل"
+      ],
+      "sources": [
+        {
+          "source": "aljazeera.com",
+          "url": "https://www.aljazeera.com/news/2004/2/7/secret-of-homing-pigeons-revealed",
+          "quote": "they fly along motorways, turn at junctions and even go around roundabouts"
+        },
+        {
+          "source": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/highways-help-pigeons-fin/",
+          "quote": "the animals were more likely to follow roadways"
+        }
+      ]
+    },
+    {
+      "key": "parrot-tokens",
+      "template": "birds-strange-stories",
+      "origin": "One paper (2020)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "African grey parrots passed tokens to a partner that had none so it could get food.",
+      "subject": [
+        "الببغاء",
+        "Parrot"
+      ],
+      "prompt": "ببغاء كاسكو معه قطع يبدّلها بمكسّرات، والكاسكو اللي جنبه ما معه شي. وش سوّى؟",
+      "options": [
+        "عطاه من قطعه",
+        "بدّلها كلها لنفسه",
+        "خبّاها تحت رجله",
+        "رماها برّا القفص"
+      ],
+      "reasons": [
+        "أي أحد جوعان بيبدأ بنفسه",
+        "الطيور تخبّي أكلها عن غيرها",
+        "الببغاوات مشهورة بالعبث"
+      ],
+      "sources": [
+        {
+          "source": "Max Planck Society",
+          "url": "https://www.mpg.de/14328111/prosocial-grey-parrots",
+          "quote": "the parrot female picks up token after token and passes them over to Kimmi"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/african-gray-parrots-helping-intelligence",
+          "quote": "it would assist its tokenless partner by gifting some of them through the dividing wall"
+        }
+      ]
+    },
+    {
+      "key": "dead-crow-gathering",
+      "template": "birds-strange-stories",
+      "origin": "One study (2015)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Crows gather around a dead crow and treat people seen with it as dangerous.",
+      "subject": [
+        "الغراب",
+        "Crow"
+      ],
+      "prompt": "الغربان تتجمّع وتصيح حول غراب ميّت. باحثة شالت غراب ميّت قدامهم، وش صار لها؟",
+      "options": [
+        "صاروا يعتبرونها خطر",
+        "صاروا يجيبون لها هدايا",
+        "صاروا يمشون وراها",
+        "صاروا يقلّدون صوتها"
+      ],
+      "reasons": [
+        "قصص هدايا الغربان منتشرة",
+        "يمكن يبون يرجّعون صاحبهم",
+        "الغراب يقدر يقلّد الأصوات"
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/151003-animals-science-crows-birds-culture-brains",
+          "quote": "American crows associate people seen handling dead crows with danger"
+        },
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/2020/10/23/927088859/crows-are-they-scary-or-just-super-smart",
+          "quote": "the birds scolded and dive-bombed them again"
+        }
+      ]
+    },
+    {
+      "key": "woodpecker-brain",
+      "template": "birds-everyone-thinks",
+      "origin": "One paper (2022)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "New research says woodpecker brains survive the pecking because they are small, not because the skull absorbs shock.",
+      "subject": [
+        "نقّار الخشب",
+        "Woodpecker"
+      ],
+      "prompt": "نقّار الخشب يخبط راسه آلاف المرات وما يصير له شي. بحث 2022 قال السبب إيش؟",
+      "options": [
+        "مخّه صغير",
+        "جمجمته إسفنجية",
+        "منقاره مرن",
+        "رقبته طرية"
+      ],
+      "reasons": [
+        "التفسير القديم المشهور وعليه سوّوا خوذ",
+        "منطقي إن المنقار ياخذ الصدمة",
+        "تتخيّلها زي النابض"
+      ],
+      "sources": [
+        {
+          "source": "eurekalert.org",
+          "url": "https://www.eurekalert.org/news-releases/957444",
+          "quote": "the woodpeckers’ smaller brains can withstand it"
+        },
+        {
+          "source": "Audubon",
+          "url": "https://www.audubon.org/magazine/new-study-shakes-long-held-belief-woodpecker-hammering",
+          "quote": "Because birds are smaller, they can withstand more force than humans before incurring brain trauma."
+        }
+      ]
+    },
+    {
+      "key": "flamingo-one-leg",
+      "template": "birds-strange-stories",
+      "origin": "One study (2017)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Standing on one leg takes a flamingo almost no muscle effort; even a dead body balances.",
+      "subject": [
+        "الفلامنجو",
+        "Flamingo"
+      ],
+      "prompt": "الفلامنجو يوقف على رجل وحدة بالساعات، وش اكتشفوا عن وقفته؟",
+      "options": [
+        "ما تحتاج مجهود عضلات",
+        "تمرين يقوّي رجوله",
+        "تصير وهو نايم بس",
+        "تنفع على رجله اليمين بس"
+      ],
+      "reasons": [
+        "وقفة كذا عندنا تمرين فعلًا",
+        "كثير صوره وهو نايم كذا",
+        "حنا عندنا يد أقوى من يد"
+      ],
+      "sources": [
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/sections/thetwo-way/2017/05/25/530046238/scientists-pinpoint-how-a-flamingo-balances-on-one-leg",
+          "quote": "even a dead flamingo's body will fall into a stable one-leg balance if positioned vertically"
+        },
+        {
+          "source": "qbios.gatech.edu",
+          "url": "https://qbios.gatech.edu/node/873",
+          "quote": "they become very stable and are able to maintain that posture without activating muscle"
+        }
+      ]
+    },
+    {
+      "key": "frigatebird-sleep",
+      "template": "birds-small-counts",
+      "origin": "One paper (Rattenborg et al. 2016)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Great frigatebirds sleep about 42 minutes per day while flying over the ocean.",
+      "subject": [
+        "طائر الفرقاطة",
+        "Frigatebird"
+      ],
+      "prompt": "طائر الفرقاطة يقعد أيام فوق المحيط بدون ما ينزل، وينام وهو طاير. كم دقيقة نوم تقريبًا يجمع باليوم؟",
+      "value": 42,
+      "unit": "دقيقة",
+      "slider": {
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Max Planck Society",
+          "url": "https://www.mpg.de/10783234/frigatebirds-sleep-midflight",
+          "quote": "on average, they sleep just 42 minutes over a 24-hour period"
+        },
+        {
+          "source": "PBS",
+          "url": "https://www.pbs.org/wgbh/nova/article/huge-seabird-flies-for-months-at-a-time-by-napping-in-12-second-bursts",
+          "quote": "a good night’s sleep might be just 41 minutes long"
+        }
+      ]
+    },
+    {
+      "key": "apollo-items",
+      "template": "birds-small-counts",
+      "origin": "Guinness World Records",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Apollo the African grey parrot named 12 items in three minutes.",
+      "subject": [
+        "الببغاء",
+        "Parrot"
+      ],
+      "prompt": "«أبولو» ببغاء كاسكو يعرف يسمّي الأشياء اللي قدامه، وسجّل رقم غينيس بـ3 دقايق. كم شي سمّى صح؟",
+      "value": 12,
+      "unit": "شي",
+      "slider": {
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/757495-most-items-identified-by-a-parrot-in-one-minute",
+          "quote": "The most items identified by a parrot in three minutes is 12"
+        },
+        {
+          "source": "itv.com",
+          "url": "https://itv.com/news/2024-08-07/there-really-is-no-limit-tiktok-famous-parrot-achieves-guinness-world-record",
+          "quote": "after successfully identifying 12 items"
+        }
+      ]
+    },
+    {
+      "key": "gull-copies-packet",
+      "template": "birds-up-to-140",
+      "origin": "One study (2023)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "When herring gulls pecked at a crisp packet, 95% of pecks went to the colour the person was eating from.",
+      "subject": [
+        "النورس",
+        "Gull"
+      ],
+      "prompt": "باحث ياكل من كيس بطاطس، وقدام النوارس كيسين بلونين. من النقرات اللي صارت، كم بالمية راحت على نفس لون كيسه؟",
+      "value": 95,
+      "unit": "%",
+      "slider": {
+        "min": 0,
+        "max": 140,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "irishtimes.com",
+          "url": "https://www.irishtimes.com/science/2023/05/24/birds-eye-gulls-choose-what-to-eat-by-watching-humans",
+          "quote": "a hefty 95 per cent were directed at the same colour packet as the scientist was eating from"
+        },
+        {
+          "source": "psychologytoday.com",
+          "url": "https://psychologytoday.com/nz/blog/animal-minds/202305/that-seagull-will-have-what-youre-having",
+          "quote": "they chose the same color bag as the one from which the experimenter ate 95% of the time"
+        }
+      ]
+    },
+    {
+      "key": "merganser-ducklings",
+      "template": "birds-up-to-140",
+      "origin": "One photographer, 2018",
+      "difficulty": "easy",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "A merganser on Lake Bemidji, Minnesota was photographed in 2018 leading 76 ducklings.",
+      "subject": [
+        "البطة",
+        "Duck"
+      ],
+      "prompt": "صورة انتشرت سنة 2018 لبطة ببحيرة أمريكية تمشي ووراها طابور فراخ طويل، أغلبهم مو عيالها. كم فرخ وصل عددهم؟",
+      "value": 76,
+      "unit": "فرخ",
+      "slider": {
+        "min": 0,
+        "max": 140,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Audubon",
+          "url": "https://www.audubon.org/magazine/heres-why-mama-merganser-has-more-50-ducklings",
+          "quote": "bringing her total up to 76"
+        },
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/63221-mama-merganser-76-ducklings.html",
+          "quote": "he saw as many as 76 little quackers paddling behind their matriarch"
+        }
+      ]
+    },
+    {
+      "key": "goffin-self-control",
+      "template": "birds-up-to-140",
+      "origin": "One paper (2013)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Goffin cockatoos held a snack for up to 80 seconds to swap it for a better one.",
+      "subject": [
+        "الكوكاتو",
+        "Cockatoo"
+      ],
+      "prompt": "كوكاتو بمنقاره مكسّرات، وإذا صبر وما أكلها يبدّلونها له بشي ألذ. أطول صبر بالتجربة وصل كم ثانية؟",
+      "value": 80,
+      "unit": "ثانية",
+      "slider": {
+        "min": 0,
+        "max": 140,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3645019",
+          "quote": "Subjects were able to bridge delays of up to 80 s for a preferred food quality"
+        },
+        {
+          "source": "popsci.com",
+          "url": "https://www.popsci.com/science/article/2013-03/cockatoos-have-least-much-self-control-children/",
+          "quote": "they were able to resist temptation for an impressive 80 seconds"
+        }
+      ]
+    },
+    {
+      "key": "bellbird-decibels",
+      "template": "birds-up-to-140",
+      "origin": "One paper (2019)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The white bellbird call reaches about 125 decibels.",
+      "subject": [
+        "الطائر الجرس الأبيض",
+        "White bellbird"
+      ],
+      "prompt": "الطائر الجرس الأبيض بالأمازون يصرخ بوجه الأنثى صرخة أعلى من الحفّار، توصل لين كم ديسيبل تقريبًا؟",
+      "value": 125,
+      "unit": "ديسيبل",
+      "slider": {
+        "min": 0,
+        "max": 140,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/this-is-loudest-bird-on-earth",
+          "quote": "reaching volumes of 125 dB"
+        },
+        {
+          "source": "Scientific American",
+          "url": "https://www.scientificamerican.com/podcast/episode/when-the-bellbird-calls-you-know-it/",
+          "quote": "At 125 decibels, his short but startling songs are louder than a jackhammer."
+        }
+      ]
+    },
+    {
+      "key": "gentoo-dives",
+      "template": "birds-hundreds",
+      "origin": "One observed penguin, per PBS (\"one Gentoo penguin ... more than 450 dives in 15 hours\")",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "A gentoo penguin may make up to 450 dives in a day.",
+      "subject": [
+        "البطريق",
+        "Penguin"
+      ],
+      "prompt": "بطريق الجنتو وهو يدوّر أكله، باليوم الواحد يغطس لين كم مرة تقريبًا؟",
+      "value": 450,
+      "unit": "غطسة",
+      "slider": {
+        "min": 0,
+        "max": 3000,
+        "step": 10
+      },
+      "sources": [
+        {
+          "source": "asoc.org",
+          "url": "https://www.asoc.org/learn/gentoo-penguins/",
+          "quote": "They may take up to 450 dives per day."
+        },
+        {
+          "source": "PBS",
+          "url": "https://www.pbs.org/wnet/nature/the-world-of-penguins-deep-divers/1916",
+          "quote": "making more than 450 dives in 15 hours"
+        }
+      ]
+    },
+    {
+      "key": "pigeon-picture-memory",
+      "template": "birds-hundreds",
+      "origin": "One paper (2006)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Pigeons in a long memory study could memorise at most about 1,200 pictures.",
+      "subject": [
+        "الحمامة",
+        "Pigeon"
+      ],
+      "prompt": "باحثين قعدوا يحفّظون حمام صور ويزيدون عليه لين وقف مخّه، أقصى عدد حفظه وصل لين كم صورة تقريبًا؟",
+      "value": 1200,
+      "unit": "صورة",
+      "slider": {
+        "min": 0,
+        "max": 3000,
+        "step": 10
+      },
+      "sources": [
+        {
+          "source": "PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1634836/",
+          "quote": "800 to 1,200 picture–response associations is the maximum capacity of pigeon memory"
+        },
+        {
+          "source": "tuftsjournal.tufts.edu",
+          "url": "https://tuftsjournal.tufts.edu/archive/2007/january/corner/index.shtml",
+          "quote": "between 800 and 1,200 for the pigeons"
+        }
+      ]
+    },
+    {
+      "key": "godwit-nonstop",
+      "template": "birds-sky-high",
+      "origin": "One tagged bird, 2022",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "In 2022 a young bar-tailed godwit flew about 13,560 km non-stop from Alaska to Tasmania.",
+      "subject": [
+        "البقويقة",
+        "Bar-tailed godwit"
+      ],
+      "prompt": "طائر مهاجر صغير اسمه البقويقة، طار 2022 من ألاسكا لأستراليا 11 يوم بدون أكل ولا وقفة. كم كيلو قطع تقريبًا؟",
+      "value": 13600,
+      "unit": "كم",
+      "slider": {
+        "min": 0,
+        "max": 30000,
+        "step": 100
+      },
+      "sources": [
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/2022/10/28/1132171095/a-non-stop-flight-from-alaska-to-tasmania-may-be-for-the-birds-and-a-possible-re",
+          "quote": "The satellite trail showed it covered 13,560 kilometers (8,435 miles) without stopping."
+        },
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/juvenile-bird-breaks-continuos-flight-record/",
+          "quote": "flew 8,435 miles (13,575 kilometers) from Alaska to Tasmania"
+        }
+      ]
+    },
+    {
+      "key": "eagle-feathers",
+      "template": "birds-sky-high",
+      "origin": "One counted bird",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "An adult bald eagle has about 7,000 feathers.",
+      "subject": [
+        "النسر الأصلع",
+        "Bald eagle"
+      ],
+      "prompt": "النسر الأصلع الكبير، كم ريشة تقريبًا على جسمه كله؟",
+      "value": 7000,
+      "unit": "ريشة",
+      "slider": {
+        "min": 0,
+        "max": 30000,
+        "step": 100
+      },
+      "sources": [
+        {
+          "source": "fws.gov",
+          "url": "https://www.fws.gov/media/bald-eagle-24",
+          "quote": "A bald eagle has an average of 7,000 feathers!"
+        },
+        {
+          "source": "content.govdelivery.com",
+          "url": "https://content.govdelivery.com/accounts/MNDNR/bulletins/2883e13",
+          "quote": "A Bald Eagle has approximately 7,000-7,200 feathers."
+        }
+      ]
+    }
+  ]
+}
