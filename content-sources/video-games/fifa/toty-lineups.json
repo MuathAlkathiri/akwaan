@@ -1,0 +1,1710 @@
+{
+  "dataset": "toty-lineups",
+  "scope": "video-games/fifa",
+  "generated": "2026-12-19",
+  "note": "Bank for «مين مو من TOTY؟» (not-in-toty), اقرأ خصمك. editions = the men's starting XI, each confirmed whole by two sources; a question takes three of one line and a fourth player who is in neither source's XI. twelfthMan = the fan-vote extra card (FIFA 19 on): never an option, in any role, in that edition. honourableMention = the absent player had the smaller TOTY Honourable Mentions card that edition; only Salah FIFA 22 (the owner's own example) does, and the question says «الأساسية». difficulty and reasons are judgements, not sourced facts. « | » separates the page's own lines. FIFA 19 uses GamesRadar because FIFAUTeam's FIFA 19 list is missing Mbappé.",
+  "editions": [
+    {
+      "edition": "FIFA 12",
+      "verdict": "verified",
+      "goalkeeper": "Casillas",
+      "defenders": [
+        "Dani Alves",
+        "Ramos",
+        "Vidic",
+        "Pique"
+      ],
+      "midfielders": [
+        "Xavi",
+        "Iniesta",
+        "Xabi Alonso"
+      ],
+      "forwards": [
+        "Messi",
+        "Rooney",
+        "Cristiano Ronaldo"
+      ],
+      "twelfthMan": null,
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "12 | Team | GK | Iker Casillas | 93 | RB | Dani Alves | 91 | RB | Sérgio Ramos | 91 | CB | Nemanja Vidić | 94 | CB | Piqué | 93 | CM | Xavi | 97 | CM | Xabi Alonso | 91 | CAM | Andrés Iniesta | 96 | LW | Cristiano Ronaldo | 96 | CF | Lionel Messi | 98 | ST | Wayne Rooney | 95"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 12 TOTY | Goalkeeper | Iker Casillas (Real Madrid) | Defenders | Dani Alves (Barcelona) | Nemanja Vidic (Manchester United) | Gerard Pique (Barcelona) | Sergio Ramos (Real Madrid) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Xabi Alonso (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Wayne Rooney (Manchester United) | Cristiano Ronaldo (Real Madrid)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 13",
+      "verdict": "verified",
+      "goalkeeper": "Casillas",
+      "defenders": [
+        "Dani Alves",
+        "Ramos",
+        "Pique",
+        "Marcelo"
+      ],
+      "midfielders": [
+        "Xavi",
+        "Iniesta",
+        "Xabi Alonso"
+      ],
+      "forwards": [
+        "Messi",
+        "Falcao",
+        "Cristiano Ronaldo"
+      ],
+      "twelfthMan": null,
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "13 | Team | GK | Iker Casillas | 95 | RB | Dani Alves | 90 | CB | Sérgio Ramos | 93 | CB | Piqué | 92 | LB | Marcelo | 89 | CM | Andrés Iniesta | 96 | CM | Xavi | 95 | CM | Xabi Alonso | 93 | LW | Cristiano Ronaldo | 97 | CF | Lionel Messi | 98 | ST | Radamel Falcão | 94"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 13 TOTY | Goalkeeper | Iker Casillas (Real Madrid) | Defenders | Dani Alves (Barcelona) | Sergio Ramos (Real Madrid) | Gerard Pique (Barcelona) | Marcelo (Real Madrid) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Xabi Alonso (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Radamel Falcao (Atletico Madrid) | Cristiano Ronaldo (Real Madrid)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 14",
+      "verdict": "verified",
+      "goalkeeper": "Neuer",
+      "defenders": [
+        "Lahm",
+        "Dani Alves",
+        "Thiago Silva",
+        "Ramos"
+      ],
+      "midfielders": [
+        "Iniesta",
+        "Xavi",
+        "Ribery"
+      ],
+      "forwards": [
+        "Messi",
+        "Ibrahimovic",
+        "Cristiano Ronaldo"
+      ],
+      "twelfthMan": null,
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "14 | Team | GK | Manuel Neuer | 94 | RB | Philipp Lahm | 94 | RB | Dani Alves | 91 | CB | Thiago Silva | 94 | CB | Sérgio Ramos | 93 | CM | Andrés Iniesta | 95 | CM | Xavi | 95 | LM | Franck Ribéry | 96 | LW | Cristiano Ronaldo | 98 | CF | Lionel Messi | 98 | ST | Zlatan Ibrahimović | 96"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 14 TOTY | Goalkeeper | Manuel Neuer (Real Madrid) | Defenders | Dani Alves (Barcelona) | Thiago Silva (PSG) | Sergio Ramos (Real Madrid) | Philipp Lahm (Bayern Munich) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Franck Ribery (Bayern Munich) | Attackers | Lionel Messi (Barcelona) | Zlatan Ibrahimovic (PSG) | Cristiano Ronaldo (Real Madrid)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 15",
+      "verdict": "verified",
+      "goalkeeper": "Neuer",
+      "defenders": [
+        "Lahm",
+        "Ramos",
+        "Thiago Silva",
+        "David Luiz"
+      ],
+      "midfielders": [
+        "Iniesta",
+        "Kroos",
+        "Di Maria"
+      ],
+      "forwards": [
+        "Robben",
+        "Messi",
+        "Cristiano Ronaldo"
+      ],
+      "twelfthMan": null,
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "15 | Team | GK | Manuel Neuer | 96 | RB | Philipp Lahm | 95 | CB | Sérgio Ramos | 94 | CB | Thiago Silva | 93 | CB | David Luiz | 89 | CM | Andrés Iniesta | 95 | CM | Toni Kroos | 93 | CAM | Ángel Di María | 94 | RW | Arjen Robben | 96 | LW | Cristiano Ronaldo | 99 | CF | Lionel Messi | 98"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 15 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Philipp Lahm (Bayern Munich) | Thiago Silva (PSG) | David Luiz (PSG) | Sergio Ramos (Real Madrid) | Midfielders | Angel Di Maria (Manchester United) | Andreas Iniesta (Barcelona) | Toni Kroos (Real Madrid) | Attackers | Arjen Robben (Bayern Munich) | Lionel Messi (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 16",
+      "verdict": "verified",
+      "goalkeeper": "Neuer",
+      "defenders": [
+        "Dani Alves",
+        "Ramos",
+        "Thiago Silva",
+        "Marcelo"
+      ],
+      "midfielders": [
+        "Iniesta",
+        "Modric",
+        "Pogba"
+      ],
+      "forwards": [
+        "Messi",
+        "Neymar",
+        "Cristiano Ronaldo"
+      ],
+      "twelfthMan": null,
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "16 | Team | GK | Manuel Neuer | 96 | RB | Dani Alves | 92 | CB | Sérgio Ramos | 94 | CB | Thiago Silva | 94 | LB | Marcelo | 89 | CM | Andrés Iniesta | 95 | CM | Luka Modrić | 93 | CM | Paul Pogba | 93 | RW | Lionel Messi | 99 | LW | Cristiano Ronaldo | 98 | LW | Neymar Jr | 97"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 16 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Dani Alves (Barcelona) | Thiago Silva (PSG) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Paul Pogba (Juventus) | Andreas Iniesta (Barcelona) | Luka Modric (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Neymar Jr. (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 17",
+      "verdict": "verified",
+      "goalkeeper": "Neuer",
+      "defenders": [
+        "Dani Alves",
+        "Ramos",
+        "Pique",
+        "Marcelo"
+      ],
+      "midfielders": [
+        "Modric",
+        "Iniesta",
+        "Kroos"
+      ],
+      "forwards": [
+        "Messi",
+        "Suarez",
+        "Cristiano Ronaldo"
+      ],
+      "twelfthMan": null,
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "17 | Team | GK | Manuel Neuer | 98 | RB | Dani Alves | 93 | CB | Sérgio Ramos | 96 | CB | Piqué | 95 | LB | Marcelo | 93 | CM | Luka Modrić | 96 | CM | Andrés Iniesta | 95 | CM | Toni Kroos | 95 | RW | Lionel Messi | 98 | LW | Cristiano Ronaldo | 99 | ST | Luís Suárez | 98"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 17 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Dani Alves (Juventus) | Gerard Pique (Barcelona) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Luka Modric (Real Madrid) | Andreas Iniesta (Barcelona) | Toni Kroos (Bayern Munich) | Attackers | Lionel Messi (Barcelona) | Luiz Suarez (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 18",
+      "verdict": "verified",
+      "goalkeeper": "De Gea",
+      "defenders": [
+        "Dani Alves",
+        "Ramos",
+        "Leonardo Bonucci",
+        "Marcelo"
+      ],
+      "midfielders": [
+        "De Bruyne",
+        "Modric",
+        "Kante"
+      ],
+      "forwards": [
+        "Messi",
+        "Harry Kane",
+        "Cristiano Ronaldo"
+      ],
+      "twelfthMan": null,
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "18 | Team | GK | De Gea | 97 | RB | Dani Alves | 93 | CB | Sérgio Ramos | 97 | CB | Leonardo Bonucci | 96 | LB | Marcelo | 94 | CM | Kevin De Bruyne | 96 | CM | Luka Modrić | 96 | CM | N’Golo Kanté | 95 | RW | Lionel Messi | 98 | LW | Cristiano Ronaldo | 99 | ST | Harry Kane | 96"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 18 TOTY | Goalkeeper | David De Gea (Manchester United) | Defenders | Dani Alves (PSG) | Leonardo Boncci (AC Milan) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Kevin de Bruyne (Manchester City) | N’Golo Kante (Chelsea) | Luka Modric (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Harry Kane (Spurs) | Cristiano Ronaldo (Real Madrid)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 19",
+      "verdict": "verified",
+      "goalkeeper": "De Gea",
+      "defenders": [
+        "Virgil van Dijk",
+        "Varane",
+        "Ramos",
+        "Marcelo"
+      ],
+      "midfielders": [
+        "Modric",
+        "Kante",
+        "De Bruyne"
+      ],
+      "forwards": [
+        "Mbappe",
+        "Messi",
+        "Cristiano Ronaldo"
+      ],
+      "twelfthMan": "Neymar",
+      "sources": [
+        {
+          "source": "GamesRadar+",
+          "url": "https://www.gamesradar.com/fifa-19-team-of-the-year-announced-and-heres-how-you-can-get-it/",
+          "quote": "GK: David De Gea (Manchester United) | LB: Marcelo (Real Madrid) | CB: Sergio Ramos (Real Madrid) | CB: Virgil van Dijk (Liverpool) | CB: Raphael Varane (Real Madrid) | CAM: Kevin de Bruyne (Manchester City) | CM: Ngolo Kante (Chelsea) | CM: Luka Modric (Real Madrid) | ST: Cristiano Ronaldo (Juventus) | CF: Lionel Messi (Barcelona) | RW: Kylian Mbappe (Paris SG)"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 19 TOTY | Goalkeeper | David De Gea (Manchester United) | Defenders | Virgil van Dijk (Liverpool) | Raphael Varane (Real Madrid) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Luka Modric (Real Madrid) | N’Golo Kante (Chelsea) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Cristiano Ronaldo (Juventus) | Lionel Messi (Barcelona)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 20",
+      "verdict": "verified",
+      "goalkeeper": "Alisson",
+      "defenders": [
+        "Alexander-Arnold",
+        "Virgil van Dijk",
+        "de Ligt",
+        "Robertson"
+      ],
+      "midfielders": [
+        "Kante",
+        "de Jong",
+        "De Bruyne"
+      ],
+      "forwards": [
+        "Messi",
+        "Mane",
+        "Mbappe"
+      ],
+      "twelfthMan": "Cristiano Ronaldo",
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "20 | Team | GK | Alisson | 97 | RB | Trent Alexander-Arnold | 95 | CB | Virgil van Dijk | 99 | CB | Matthijs de Ligt | 96 | LB | Andrew Robertson | 94 | CDM | N’Golo Kanté | 97 | CM | Frenkie de Jong | 94 | CAM | Kevin De Bruyne | 98 | RW | Lionel Messi | 99 | LW | Sadio Mané | 97 | ST | Kylian Mbappé | 98"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 20 TOTY | Goalkeeper | Alisson (Liverpool) | Defenders | Trent Alexander-Arnold (Liverpool | Virgil van Dijk (Liverpool) | Matthijis de Ligt (Juventus) | Andrew Robertson (Liverpool) | Midfielders | Kevin de Bruyne (Manchester City) | Frenkie De Jong (Barcelona) | N’Golo Kante (Chelsea) | Attackers | Kylian Mbappe (PSG) | Lionel Messi (Barcelona) | Sadio Mane (Liverpool)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 21",
+      "verdict": "verified",
+      "goalkeeper": "Neuer",
+      "defenders": [
+        "Alexander-Arnold",
+        "Virgil van Dijk",
+        "Ramos",
+        "Alphonso Davies"
+      ],
+      "midfielders": [
+        "Kimmich",
+        "Bruno Fernandes",
+        "De Bruyne"
+      ],
+      "forwards": [
+        "Cristiano Ronaldo",
+        "Mbappe",
+        "Lewandowski"
+      ],
+      "twelfthMan": "Messi",
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "21 | Team | GK | Manuel Neuer | 96 | RB | Trent Alexander-Arnold | 94 | CB | Virgil van Dijk | 96 | CB | Sérgio Ramos | 96 | LB | Alphonso Davies | 93 | CDM | Joshua Kimmich | 96 | CM | Bruno Fernandes | 97 | CAM | Kevin De Bruyne | 96 | LW | Cristiano Ronaldo | 98 | ST | Kylian Mbappé | 97 | ST | Robert Lewandowski | 98"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 21 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Trent Alexander-Arnold (Liverpool) | Virgil van Dijk (Liverpool) | Sergio Ramos (Real Madrid) | Alphonso Davies (Bayern Munich) | Midfielders | Joshua Kimmich (Bayern Munich) | Bruno Fernandez (Manchester United) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Robert Lewandowski (Bayern Munich) | Cristiano Ronaldo (Juventus)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 22",
+      "verdict": "verified",
+      "goalkeeper": "Donnarumma",
+      "defenders": [
+        "Cancelo",
+        "Hakimi",
+        "Dias",
+        "Marquinhos"
+      ],
+      "midfielders": [
+        "Kante",
+        "Jorginho",
+        "De Bruyne"
+      ],
+      "forwards": [
+        "Messi",
+        "Lewandowski",
+        "Mbappe"
+      ],
+      "twelfthMan": "Cristiano Ronaldo",
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "22 | Team | GK | G Donnarumma | 96 | RB | João Cancelo | 94 | RB | Achraf Hakimi | 93 | CB | Rúben Dias | 97 | CB | Marquinhos | 95 | CDM | N’Golo Kanté | 96 | CAM | Jorginho | 97 | CAM | Kevin De Bruyne | 96 | RW | Lionel Messi | 98 | ST | Robert Lewandowski | 98 | ST | Kylian Mbappé | 97"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 22 TOTY | Goalkeeper | Gianluigi Donnarumma (PSG) | Defenders | Achraf Hakimi (PSG) | Maquinhos (PSG) | Ruben Dias (Manchester City) | Joao Cancelo (Manchester City) | Midfielders | Jorginho (Chelsea) | N’Golo Kante (Chelsea) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Robert Lewandowski (Bayern Munich) | Lionel Messi (PSG)"
+        }
+      ]
+    },
+    {
+      "edition": "FIFA 23",
+      "verdict": "verified",
+      "goalkeeper": "Courtois",
+      "defenders": [
+        "Hakimi",
+        "Virgil van Dijk",
+        "Militao",
+        "Theo Hernandez"
+      ],
+      "midfielders": [
+        "De Bruyne",
+        "Modric",
+        "Bellingham"
+      ],
+      "forwards": [
+        "Messi",
+        "Benzema",
+        "Mbappe"
+      ],
+      "twelfthMan": "Haaland",
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "23 | Team | GK | Thibaut Courtois | 96 | RB | Achraf Hakimi | 94 | CB | Virgil van Dijk | 96 | CB | Éder Militão | 94 | LB | Theo Hernández | 94 | CM | Kevin De Bruyne | 97 | CM | Luka Modric | 96 | CM | Jude Bellingham | 95 | RW | Lionel Messi | 98 | CF | Karim Benzema | 97 | ST | Kylian Mbappé | 97"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "FIFA 23 TOTY | Goalkeeper | Thibaut Courtois (Real Madrid) | Defenders | Achraf Hakimi (PSG) | Virgil Van Dijk (Liverpool) | Eder Militao (Real Madrid) | Theo Hernandez (AC Milan) | Midfielders | Luka Modric (Real Madrid) | Kevin de Bruyne (Manchester City) | Jude Bellingham (Borussia Dortmund) | Attackers | Kylian Mbappe (PSG) | Lionel Messi (PSG) | Karim Benzema (Real Madrid)"
+        }
+      ]
+    },
+    {
+      "edition": "FC 24",
+      "verdict": "verified",
+      "goalkeeper": "Alisson",
+      "defenders": [
+        "Frimpong",
+        "Virgil van Dijk",
+        "Dias",
+        "Theo Hernandez"
+      ],
+      "midfielders": [
+        "Rodri",
+        "Bellingham",
+        "De Bruyne"
+      ],
+      "forwards": [
+        "Messi",
+        "Haaland",
+        "Mbappe"
+      ],
+      "twelfthMan": "Cristiano Ronaldo",
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "Men’s Team | GK | Alisson | 95 | RB | Jeremie Frimpong | 94 | CB | Virgil van Dijk | 96 | CB | Rúben Dias | 95 | LB | Theo Hernández | 94 | CDM | Rodri | 95 | CM | Jude Bellingham | 96 | CM | Kevin de Bruyne | 96 | CF | Lionel Messi | 97 | ST | Erling Haaland | 97 | ST | Kylian Mbappé | 97"
+        },
+        {
+          "source": "Charlie INTEL",
+          "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+          "quote": "EA FC 24 TOTYs | Men’s Goalkeeper | Alisson (Liverpool) | Men’s Defenders | Jeremie Frimpong (Bayer Leverkusen) | Ruben Dias (Manchester City) | Virgil Van Dijk (Liverpool) | Theo Hernandez (AC Milan) | Men’s Midfielders | Rodri (Manchester City) | Jude Bellingham (Real Madrid) | Kevin De Bruyne (Manchester City) | Men’s Attackers | Lionel Messi (Inter Miami) | Kylian Mbappe (PSG) | Erling Haaland (Manchester City)"
+        }
+      ]
+    },
+    {
+      "edition": "FC 25",
+      "verdict": "verified",
+      "goalkeeper": "Martinez",
+      "defenders": [
+        "Carvajal",
+        "Virgil van Dijk",
+        "Saliba",
+        "Grimaldo"
+      ],
+      "midfielders": [
+        "Rodri",
+        "Bellingham",
+        "Palmer"
+      ],
+      "forwards": [
+        "Salah",
+        "Vinicius Junior",
+        "Mbappe"
+      ],
+      "twelfthMan": "Cristiano Ronaldo",
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "Men’s Team | GK | Emiliano Martínez | 94 | RB | Carvajal | 95 | CB | Virgil van Dijk | 96 | CB | William Saliba | 95 | LB | Alejandro Grimaldo | 94 | CDM | Rodri | 97 | CM | Jude Bellingham | 97 | RM | Cole Palmer | 95 | RW | Mohamed Salah | 96 | LW | Vinícius Júnior | 97 | ST | Kylian Mbappé | 96"
+        },
+        {
+          "source": "Dexerto",
+          "url": "https://www.dexerto.com/ea-sports-fc/ea-fc-25-team-of-the-year-toty-3022097/",
+          "quote": "EA FC 25 Men’s TOTY | Goalkeeper | Emi Martinez (Aston Villa) | Defenders | Grimaldo (Bayer Leverkusen) | William Saliba (Arsenal) | Virgil van Dijk (Liverpool) | Dani Carvajal (Real Madrid) | Midfielders | Rodri (Manchester City) | Jude Bellingham (Real Madrid) | Cole Palmer (Chelsea) | Attackers | Vinicius Jr (Real Madrid) | Mohamed Salah (Liverpool) | Kylian Mbappe (Real Madrid)"
+        }
+      ]
+    },
+    {
+      "edition": "FC 26",
+      "verdict": "verified",
+      "goalkeeper": "Donnarumma",
+      "defenders": [
+        "Kounde",
+        "Virgil van Dijk",
+        "Saliba",
+        "Nuno Mendes"
+      ],
+      "midfielders": [
+        "Rice",
+        "Vitinha",
+        "Pedri"
+      ],
+      "forwards": [
+        "Haaland",
+        "Dembele",
+        "Mbappe"
+      ],
+      "twelfthMan": "Raphinha",
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+          "quote": "26 | Men’s Team | GK | Gianluigi Donnarumma | 95 | RB | Jules Koundé | 94 | CB | Virgil van Dijk | 95 | CB | William Saliba | 94 | LB | Nuno Mendes | 97 | CDM | Declan Rice | 94 | CM | Vitinha | 95 | CM | Pedri | 95 | ST | Erling Haaland | 96 | ST | Ousmane Dembélé | 97 | ST | Kylian Mbappé | 96"
+        },
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/47610479/kylian-mbappe-erling-haaland-ousmane-dembele-aitana-bonmati-dominates-ea-sports-fc-26-team-year",
+          "quote": "GK: Gianluigi Donnarumma - Manchester City & Italy | DF: Jules Koundé - Barcelona & France | DF: William Saliba - Arsenal & France | DF: Virgil van Dijk - Liverpool & Netherlands | DF: Nuno Mendes - Paris Saint-Germain & Portugal | MF: Pedri - Barcelona & Spain | MF: Declan Rice - Arsenal & England | MF: Vitinha - Paris Saint-Germain & Portugal | FW: Ousmane Dembélé - Paris Saint-Germain & France | FW: Erling Haaland - Manchester City & Norway | FW: Kylian Mbappé - Real Madrid & France"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "key": "fifa-12-attackers",
+      "edition": "FIFA 12",
+      "line": "attackers",
+      "absent": "David Villa",
+      "present": [
+        "Messi",
+        "Rooney",
+        "Cristiano Ronaldo"
+      ],
+      "honourableMention": false,
+      "difficulty": "hard",
+      "bank": true,
+      "prompt": "في FIFA 12، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "ديفيد فيا",
+        "ميسي",
+        "روني",
+        "رونالدو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-12-midfielders",
+      "edition": "FIFA 12",
+      "line": "midfielders",
+      "absent": "Busquets",
+      "present": [
+        "Xavi",
+        "Iniesta",
+        "Xabi Alonso"
+      ],
+      "honourableMention": false,
+      "difficulty": "hard",
+      "bank": true,
+      "prompt": "في FIFA 12، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "بوسكيتس",
+        "تشافي",
+        "إنييستا",
+        "تشابي ألونسو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-12-defenders",
+      "edition": "FIFA 12",
+      "line": "defenders",
+      "absent": "Puyol",
+      "present": [
+        "Dani Alves",
+        "Vidic",
+        "Pique"
+      ],
+      "honourableMention": false,
+      "difficulty": "hard",
+      "bank": true,
+      "prompt": "في FIFA 12، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "بويول",
+        "داني ألفيس",
+        "فيديتش",
+        "بيكيه"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-13-attackers",
+      "edition": "FIFA 13",
+      "line": "attackers",
+      "absent": "Drogba",
+      "present": [
+        "Messi",
+        "Falcao",
+        "Cristiano Ronaldo"
+      ],
+      "honourableMention": false,
+      "difficulty": "hard",
+      "bank": true,
+      "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 13، مين اللي ما دخلها؟",
+      "options": [
+        "دروغبا",
+        "ميسي",
+        "فالكاو",
+        "رونالدو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-13-midfielders",
+      "edition": "FIFA 13",
+      "line": "midfielders",
+      "absent": "Pirlo",
+      "present": [
+        "Xavi",
+        "Iniesta",
+        "Xabi Alonso"
+      ],
+      "honourableMention": false,
+      "difficulty": "hard",
+      "bank": true,
+      "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 13، مين اللي ما دخلها؟",
+      "options": [
+        "بيرلو",
+        "تشافي",
+        "إنييستا",
+        "تشابي ألونسو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-13-defenders",
+      "edition": "FIFA 13",
+      "line": "defenders",
+      "absent": "Kompany",
+      "present": [
+        "Dani Alves",
+        "Pique",
+        "Marcelo"
+      ],
+      "honourableMention": false,
+      "difficulty": "hard",
+      "bank": false,
+      "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 13، مين اللي ما دخلها؟",
+      "options": [
+        "كومباني",
+        "داني ألفيس",
+        "بيكيه",
+        "مارسيلو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ],
+      "review": "cut: Kompany stands out beside three La Liga defenders: no read for اقرأ خصمك (D-040)."
+    },
+    {
+      "key": "fifa-14-attackers",
+      "edition": "FIFA 14",
+      "line": "attackers",
+      "absent": "Lewandowski",
+      "present": [
+        "Messi",
+        "Ibrahimovic",
+        "Cristiano Ronaldo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 14، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "ليفاندوفسكي",
+        "ميسي",
+        "إبراهيموفيتش",
+        "رونالدو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-14-midfielders",
+      "edition": "FIFA 14",
+      "line": "midfielders",
+      "absent": "Schweinsteiger",
+      "present": [
+        "Iniesta",
+        "Xavi",
+        "Ribery"
+      ],
+      "honourableMention": false,
+      "difficulty": "hard",
+      "bank": true,
+      "prompt": "في FIFA 14، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "شفاينشتايغر",
+        "إنييستا",
+        "تشافي",
+        "ريبيري"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-14-defenders",
+      "edition": "FIFA 14",
+      "line": "defenders",
+      "absent": "Alaba",
+      "present": [
+        "Lahm",
+        "Thiago Silva",
+        "Dani Alves"
+      ],
+      "honourableMention": false,
+      "difficulty": "hard",
+      "bank": true,
+      "prompt": "في FIFA 14، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "ألابا",
+        "لام",
+        "تياغو سيلفا",
+        "داني ألفيس"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-15-attackers",
+      "edition": "FIFA 15",
+      "line": "attackers",
+      "absent": "Muller",
+      "present": [
+        "Robben",
+        "Messi",
+        "Cristiano Ronaldo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 15، مين اللي ما دخلها؟",
+      "options": [
+        "مولر",
+        "روبن",
+        "ميسي",
+        "رونالدو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-15-midfielders",
+      "edition": "FIFA 15",
+      "line": "midfielders",
+      "absent": "James Rodriguez",
+      "present": [
+        "Iniesta",
+        "Kroos",
+        "Di Maria"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 15، مين اللي ما دخلها؟",
+      "options": [
+        "خاميس رودريغيز",
+        "إنييستا",
+        "كروس",
+        "دي ماريا"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "اسم ما يجي أول شي في بال اللي يتذكر وسط ذيك السنة"
+      ]
+    },
+    {
+      "key": "fifa-15-defenders",
+      "edition": "FIFA 15",
+      "line": "defenders",
+      "absent": "Hummels",
+      "present": [
+        "Lahm",
+        "Thiago Silva",
+        "David Luiz"
+      ],
+      "honourableMention": false,
+      "difficulty": "hard",
+      "bank": true,
+      "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 15، مين اللي ما دخلها؟",
+      "options": [
+        "هوملز",
+        "لام",
+        "تياغو سيلفا",
+        "دافيد لويز"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "اسم ما يتوقعه كثير بين مدافعين السنة"
+      ]
+    },
+    {
+      "key": "fifa-16-attackers",
+      "edition": "FIFA 16",
+      "line": "attackers",
+      "absent": "Suarez",
+      "present": [
+        "Messi",
+        "Neymar",
+        "Cristiano Ronaldo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 16، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "سواريز",
+        "ميسي",
+        "نيمار",
+        "رونالدو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-16-midfielders",
+      "edition": "FIFA 16",
+      "line": "midfielders",
+      "absent": "Rakitic",
+      "present": [
+        "Iniesta",
+        "Modric",
+        "Pogba"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 16، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "راكيتيتش",
+        "إنييستا",
+        "مودريتش",
+        "بوغبا"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-16-defenders",
+      "edition": "FIFA 16",
+      "line": "defenders",
+      "absent": "Pique",
+      "present": [
+        "Dani Alves",
+        "Thiago Silva",
+        "Marcelo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 16، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "بيكيه",
+        "داني ألفيس",
+        "تياغو سيلفا",
+        "مارسيلو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-17-attackers",
+      "edition": "FIFA 17",
+      "line": "attackers",
+      "absent": "Bale",
+      "present": [
+        "Messi",
+        "Suarez",
+        "Cristiano Ronaldo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 17، مين اللي ما دخلها؟",
+      "options": [
+        "بيل",
+        "ميسي",
+        "سواريز",
+        "رونالدو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-17-midfielders",
+      "edition": "FIFA 17",
+      "line": "midfielders",
+      "absent": "Kante",
+      "present": [
+        "Modric",
+        "Iniesta",
+        "Kroos"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 17، مين اللي ما دخلها؟",
+      "options": [
+        "كانتي",
+        "مودريتش",
+        "إنييستا",
+        "كروس"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-17-defenders",
+      "edition": "FIFA 17",
+      "line": "defenders",
+      "absent": "Pepe",
+      "present": [
+        "Dani Alves",
+        "Pique",
+        "Marcelo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 17، مين اللي ما دخلها؟",
+      "options": [
+        "بيبي",
+        "داني ألفيس",
+        "بيكيه",
+        "مارسيلو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-18-attackers",
+      "edition": "FIFA 18",
+      "line": "attackers",
+      "absent": "Neymar",
+      "present": [
+        "Messi",
+        "Harry Kane",
+        "Cristiano Ronaldo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 18، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "نيمار",
+        "ميسي",
+        "هاري كين",
+        "رونالدو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "الاسم الثالث جنب ميسي ورونالدو، فأول من ينشك فيه",
+        "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-18-midfielders",
+      "edition": "FIFA 18",
+      "line": "midfielders",
+      "absent": "Kroos",
+      "present": [
+        "De Bruyne",
+        "Modric",
+        "Kante"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 18، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "كروس",
+        "دي بروين",
+        "مودريتش",
+        "كانتي"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-18-defenders",
+      "edition": "FIFA 18",
+      "line": "defenders",
+      "absent": "Varane",
+      "present": [
+        "Dani Alves",
+        "Leonardo Bonucci",
+        "Marcelo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 18، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "فاران",
+        "داني ألفيس",
+        "بونوتشي",
+        "مارسيلو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "الإيطالي الوحيد في الخط، فيبان هو الغريب",
+        "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-19-attackers",
+      "edition": "FIFA 19",
+      "line": "attackers",
+      "absent": "Griezmann",
+      "present": [
+        "Mbappe",
+        "Messi",
+        "Cristiano Ronaldo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 19، مين اللي ما دخلها؟",
+      "options": [
+        "غريزمان",
+        "مبابي",
+        "ميسي",
+        "رونالدو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-19-midfielders",
+      "edition": "FIFA 19",
+      "line": "midfielders",
+      "absent": "Pogba",
+      "present": [
+        "Modric",
+        "Kante",
+        "De Bruyne"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 19، مين اللي ما دخلها؟",
+      "options": [
+        "بوغبا",
+        "مودريتش",
+        "كانتي",
+        "دي بروين"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-19-defenders",
+      "edition": "FIFA 19",
+      "line": "defenders",
+      "absent": "Umtiti",
+      "present": [
+        "Virgil van Dijk",
+        "Varane",
+        "Marcelo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 19، مين اللي ما دخلها؟",
+      "options": [
+        "أومتيتي",
+        "فان دايك",
+        "فاران",
+        "مارسيلو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-20-attackers",
+      "edition": "FIFA 20",
+      "line": "attackers",
+      "absent": "Salah",
+      "present": [
+        "Messi",
+        "Mane",
+        "Mbappe"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 20، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "محمد صلاح",
+        "ميسي",
+        "ماني",
+        "مبابي"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "ناس كثير تتذكر ليفربول بصلاح وتنسى ماني",
+        "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-20-midfielders",
+      "edition": "FIFA 20",
+      "line": "midfielders",
+      "absent": "Bernardo Silva",
+      "present": [
+        "Kante",
+        "de Jong",
+        "De Bruyne"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 20، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "برناردو سيلفا",
+        "كانتي",
+        "فرينكي دي يونغ",
+        "دي بروين"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "اسم أهدأ من غيره في الوسط، فينشك فيه",
+        "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-20-defenders",
+      "edition": "FIFA 20",
+      "line": "defenders",
+      "absent": "Ramos",
+      "present": [
+        "Alexander-Arnold",
+        "de Ligt",
+        "Robertson"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 20، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "راموس",
+        "ترينت ألكسندر أرنولد",
+        "دي ليخت",
+        "روبرتسون"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان أصغر اسم في الخط، فينشك فيه",
+        "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-21-attackers",
+      "edition": "FIFA 21",
+      "line": "attackers",
+      "absent": "Neymar",
+      "present": [
+        "Cristiano Ronaldo",
+        "Mbappe",
+        "Lewandowski"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 21، مين اللي ما دخلها؟",
+      "options": [
+        "نيمار",
+        "رونالدو",
+        "مبابي",
+        "ليفاندوفسكي"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-21-midfielders",
+      "edition": "FIFA 21",
+      "line": "midfielders",
+      "absent": "Thiago Alcantara",
+      "present": [
+        "Kimmich",
+        "Bruno Fernandes",
+        "De Bruyne"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 21، مين اللي ما دخلها؟",
+      "options": [
+        "تياغو ألكانتارا",
+        "كيميش",
+        "برونو فيرنانديز",
+        "دي بروين"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-21-defenders",
+      "edition": "FIFA 21",
+      "line": "defenders",
+      "absent": "Alaba",
+      "present": [
+        "Alexander-Arnold",
+        "Ramos",
+        "Alphonso Davies"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 21، مين اللي ما دخلها؟",
+      "options": [
+        "ألابا",
+        "ترينت ألكسندر أرنولد",
+        "راموس",
+        "ألفونسو ديفيز"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-22-attackers",
+      "edition": "FIFA 22",
+      "line": "attackers",
+      "absent": "Salah",
+      "present": [
+        "Messi",
+        "Lewandowski",
+        "Mbappe"
+      ],
+      "honourableMention": true,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 22، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "محمد صلاح",
+        "ميسي",
+        "ليفاندوفسكي",
+        "مبابي"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-22-midfielders",
+      "edition": "FIFA 22",
+      "line": "midfielders",
+      "absent": "Pedri",
+      "present": [
+        "Kante",
+        "Jorginho",
+        "De Bruyne"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 22، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "بيدري",
+        "كانتي",
+        "جورجينيو",
+        "دي بروين"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "اسم يستغربه كثير من اللاعبين في تشكيلة السنة",
+        "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-22-defenders",
+      "edition": "FIFA 22",
+      "line": "defenders",
+      "absent": "Virgil van Dijk",
+      "present": [
+        "Cancelo",
+        "Hakimi",
+        "Marquinhos"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FIFA 22، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+      "options": [
+        "فان دايك",
+        "كانسيلو",
+        "حكيمي",
+        "ماركينيوس"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-23-attackers",
+      "edition": "FIFA 23",
+      "line": "attackers",
+      "absent": "Lewandowski",
+      "present": [
+        "Messi",
+        "Benzema",
+        "Mbappe"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 23، مين اللي ما دخلها؟",
+      "options": [
+        "ليفاندوفسكي",
+        "ميسي",
+        "بنزيما",
+        "مبابي"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-23-midfielders",
+      "edition": "FIFA 23",
+      "line": "midfielders",
+      "absent": "Casemiro",
+      "present": [
+        "De Bruyne",
+        "Modric",
+        "Bellingham"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 23، مين اللي ما دخلها؟",
+      "options": [
+        "كاسيميرو",
+        "دي بروين",
+        "مودريتش",
+        "بيلينغهام"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fifa-23-defenders",
+      "edition": "FIFA 23",
+      "line": "defenders",
+      "absent": "Alexander-Arnold",
+      "present": [
+        "Hakimi",
+        "Militao",
+        "Theo Hernandez"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 23، مين اللي ما دخلها؟",
+      "options": [
+        "ترينت ألكسندر أرنولد",
+        "حكيمي",
+        "ميليتاو",
+        "ثيو هيرنانديز"
+      ],
+      "reasons": [
+        "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fc-24-attackers",
+      "edition": "FC 24",
+      "line": "attackers",
+      "absent": "Osimhen",
+      "present": [
+        "Messi",
+        "Haaland",
+        "Mbappe"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": false,
+      "prompt": "في FC 24، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية للرجال؟",
+      "options": [
+        "أوسيمين",
+        "ميسي",
+        "هالاند",
+        "مبابي"
+      ],
+      "reasons": [
+        "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ],
+      "review": "cut: Osimhen stands out beside Messi, Haaland and Mbappé: no read for اقرأ خصمك (D-040)."
+    },
+    {
+      "key": "fc-24-midfielders",
+      "edition": "FC 24",
+      "line": "midfielders",
+      "absent": "Gundogan",
+      "present": [
+        "Rodri",
+        "Bellingham",
+        "De Bruyne"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FC 24، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية للرجال؟",
+      "options": [
+        "غوندوغان",
+        "رودري",
+        "بيلينغهام",
+        "دي بروين"
+      ],
+      "reasons": [
+        "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fc-24-defenders",
+      "edition": "FC 24",
+      "line": "defenders",
+      "absent": "Stones",
+      "present": [
+        "Frimpong",
+        "Dias",
+        "Theo Hernandez"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FC 24، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية للرجال؟",
+      "options": [
+        "ستونز",
+        "فريمبونغ",
+        "روبن دياز",
+        "ثيو هيرنانديز"
+      ],
+      "reasons": [
+        "اسم أقل شهرة من باقي الخط، فيبان هو الغريب",
+        "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fc-25-attackers",
+      "edition": "FC 25",
+      "line": "attackers",
+      "absent": "Lamine Yamal",
+      "present": [
+        "Salah",
+        "Vinicius Junior",
+        "Mbappe"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية للرجال في FC 25، مين اللي ما دخلها؟",
+      "options": [
+        "لامين يامال",
+        "محمد صلاح",
+        "فينيسيوس",
+        "مبابي"
+      ],
+      "reasons": [
+        "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fc-25-midfielders",
+      "edition": "FC 25",
+      "line": "midfielders",
+      "absent": "Rice",
+      "present": [
+        "Rodri",
+        "Bellingham",
+        "Palmer"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية للرجال في FC 25، مين اللي ما دخلها؟",
+      "options": [
+        "ديكلان رايس",
+        "رودري",
+        "بيلينغهام",
+        "كول بالمر"
+      ],
+      "reasons": [
+        "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fc-25-defenders",
+      "edition": "FC 25",
+      "line": "defenders",
+      "absent": "Gabriel Magalhaes",
+      "present": [
+        "Carvajal",
+        "Saliba",
+        "Grimaldo"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية للرجال في FC 25، مين اللي ما دخلها؟",
+      "options": [
+        "غابرييل ماغالهايس",
+        "كارفاخال",
+        "ساليبا",
+        "غريمالدو"
+      ],
+      "reasons": [
+        "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "اسم أقل شهرة من باقي الخط، فيبان هو الغريب"
+      ]
+    },
+    {
+      "key": "fc-26-attackers",
+      "edition": "FC 26",
+      "line": "attackers",
+      "absent": "Vinicius Junior",
+      "present": [
+        "Haaland",
+        "Dembele",
+        "Mbappe"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FC 26، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية للرجال؟",
+      "options": [
+        "فينيسيوس",
+        "هالاند",
+        "ديمبيلي",
+        "مبابي"
+      ],
+      "reasons": [
+        "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fc-26-midfielders",
+      "edition": "FC 26",
+      "line": "midfielders",
+      "absent": "Bellingham",
+      "present": [
+        "Rice",
+        "Vitinha",
+        "Pedri"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FC 26، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية للرجال؟",
+      "options": [
+        "بيلينغهام",
+        "ديكلان رايس",
+        "فيتينيا",
+        "بيدري"
+      ],
+      "reasons": [
+        "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    },
+    {
+      "key": "fc-26-defenders",
+      "edition": "FC 26",
+      "line": "defenders",
+      "absent": "Hakimi",
+      "present": [
+        "Kounde",
+        "Saliba",
+        "Nuno Mendes"
+      ],
+      "honourableMention": false,
+      "difficulty": "medium",
+      "bank": true,
+      "prompt": "في FC 26، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية للرجال؟",
+      "options": [
+        "حكيمي",
+        "كونديه",
+        "ساليبا",
+        "نونو مينديز"
+      ],
+      "reasons": [
+        "اسمه ما يجي أول شي في بال اللي يتذكر مدافعين السنة",
+        "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+        "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "The 12th man of FIFA 19 to FC 26 (Neymar; Cristiano Ronaldo; Messi; Cristiano Ronaldo; Haaland; Cristiano Ronaldo; Cristiano Ronaldo; Raphinha)",
+      "reason": "Has a TOTY card that edition (owner's fixed rule)."
+    },
+    {
+      "what": "FIFA 09, FIFA 10 and FIFA 11",
+      "reason": "One source only (Charlie INTEL); FIFAUTeam starts at FIFA 12."
+    },
+    {
+      "what": "Goalkeepers",
+      "reason": "One per edition, so there are never three to put beside the absent one."
+    },
+    {
+      "what": "Women's TOTY (FC 24 to FC 26)",
+      "reason": "The approved family is the men's XI."
+    }
+  ]
+}
