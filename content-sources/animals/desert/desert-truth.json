@@ -1,0 +1,697 @@
+{
+  "dataset": "desert-truth",
+  "scope": "animals/desert",
+  "generated": "2026-12-19",
+  "note": "Bank for «تظن إنك تعرفه؟» (desert-truth), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "horse-lip-curl",
+      "template": "really",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A horse curling its upper lip is taking in a smell.",
+      "subject": [
+        "حصان",
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "حصان رفع راسه وشفته كأنه يضحك للكاميرا. وش يسوي فعلًا؟",
+      "options": [
+        "يركز في ريحة",
+        "يهدد اللي قدامه",
+        "يبرّد أسنانه",
+        "ينادي باقي الخيل"
+      ],
+      "reasons": [
+        "بيان الأسنان يخوّف عند الكلاب",
+        "فمه مفتوح للهوا",
+        "يشبه وضعية الصهيل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يهدد اللي قدامه",
+          "basis": "Sources describe the flehmen response to a smell, not a threat."
+        },
+        {
+          "option": "يبرّد أسنانه",
+          "basis": "Sources describe a scent response, not cooling."
+        },
+        {
+          "option": "ينادي باقي الخيل",
+          "basis": "Sources describe a scent response, not a call."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Rutgers University",
+          "url": "https://njaes.rutgers.edu/FS525/",
+          "quote": "The Flehmen response: caused by an intense or unusual smell"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Flehmen_response",
+          "quote": "The behavior facilitates the transfer of pheromones and other scents into the vomeronasal organ"
+        }
+      ]
+    },
+    {
+      "key": "camel-spider-wants-shade",
+      "template": "really",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Camel spiders run toward people to stay in their shade.",
+      "subject": [
+        "أبو شبث",
+        "Camel spider"
+      ],
+      "prompt": "أبو شبث يلحقك في البر وأنت تركض. وش يبي منك؟",
+      "options": [
+        "ظلّك",
+        "دمّك",
+        "ريحة أكلك",
+        "يبعدك عن بيضه"
+      ],
+      "reasons": [
+        "شكله يخليك تتوقع الأسوأ",
+        "يطلع حول المخيمات",
+        "أمهات كثيرة تدافع عن بيضها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "دمّك",
+          "basis": "It has no interest in human blood; sources say it follows the shade."
+        },
+        {
+          "option": "ريحة أكلك",
+          "basis": "Sources explain the chase by shade, not food."
+        },
+        {
+          "option": "يبعدك عن بيضه",
+          "basis": "Sources explain the chase by shade, not egg defence."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/40025-camel-spiders-facts.html",
+          "quote": "Camel spiders don’t want you; they want your shade."
+        },
+        {
+          "source": "Burke Museum",
+          "url": "https://www.burkemuseum.org/blog/myth-too-many-camel-spider-tall-tales",
+          "quote": "they are seeking out shade to hide in"
+        }
+      ]
+    },
+    {
+      "key": "chameleon-colour-reason",
+      "template": "really",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Chameleons change colour mainly with mood and temperature, not to copy the background.",
+      "subject": [
+        "الحرباء",
+        "Chameleon"
+      ],
+      "prompt": "وش أكثر شي يغيّر لون الحرباء؟",
+      "options": [
+        "مزاجها وحرارة جسمها",
+        "لون الشي اللي تحتها",
+        "نوع الأكل اللي أكلته",
+        "عمرها، كل سنة لون"
+      ],
+      "reasons": [
+        "الكل يحسبها تنسخ لون المكان",
+        "طيور يتغير لونها من أكلها",
+        "فيه حيوانات يتغير لونها إذا كبرت"
+      ],
+      "wrongOptions": [
+        {
+          "option": "لون الشي اللي تحتها",
+          "basis": "evidence",
+          "source": {
+            "source": "animals.sandiegozoo.org",
+            "url": "https://animals.sandiegozoo.org/animals/chameleon",
+            "quote": "they don't really change color to match their surroundings"
+          }
+        },
+        {
+          "option": "نوع الأكل اللي أكلته",
+          "basis": "Sources name mood, communication and temperature, not diet."
+        },
+        {
+          "option": "عمرها، كل سنة لون",
+          "basis": "Sources give mood, light and temperature; colour changes within minutes, not by year."
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/chameleon",
+          "quote": "It changes under the influence of the lizard's mood, such as fear or anger, the amount of light, and the temperature or humidity."
+        },
+        {
+          "source": "BBC Wildlife (Discover Wildlife)",
+          "url": "https://www.discoverwildlife.com/reptiles/chameleon-facts",
+          "quote": "It is a common misconception that these lizards change colour to match their surroundings."
+        }
+      ]
+    },
+    {
+      "key": "hare-boxing-female",
+      "template": "really",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Boxing hares are usually a female fending off a male.",
+      "subject": [
+        "أرنب",
+        "الأرنب البري",
+        "Hare"
+      ],
+      "prompt": "أرنبين بر واقفين ويتلاكمون مثل حلبة. غالبًا وش السالفة؟",
+      "options": [
+        "أنثى تصد ذكر لحوح",
+        "ذكرين يتهاوشون على أنثى",
+        "أخوان صغار يلعبون",
+        "أم تعلّم ولدها الدفاع"
+      ],
+      "reasons": [
+        "هذا أول تفسير يجي على البال",
+        "حركتهم تشبه اللعب",
+        "تتوقع الأم تدرّب عيالها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ذكرين يتهاوشون على أنثى",
+          "basis": "evidence",
+          "source": {
+            "source": "nationalgeographic.com",
+            "url": "https://www.nationalgeographic.com/animals/article/hares-fighting-mating-behavior",
+            "quote": "the male hares, or jacks, don’t usually fight each other"
+          }
+        },
+        {
+          "option": "أخوان صغار يلعبون",
+          "basis": "Sources link boxing to the mating season, not play."
+        },
+        {
+          "option": "أم تعلّم ولدها الدفاع",
+          "basis": "Sources link boxing to the mating season, not teaching."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/hares-fighting-mating-behavior",
+          "quote": "Jacks normally spar only with female hares, or jills."
+        },
+        {
+          "source": "Woodland Trust",
+          "url": "https://www.woodlandtrust.org.uk/blog/2019/03/why-do-hares-box",
+          "quote": "The boxing usually occurs when a male is being too persistent with a female"
+        }
+      ]
+    },
+    {
+      "key": "locust-eats-own-weight",
+      "template": "really",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A desert locust eats roughly its own weight every day.",
+      "subject": [
+        "الجراد",
+        "Desert locust"
+      ],
+      "prompt": "الجرادة الوحدة كم تاكل في اليوم من الأخضر تقريبًا؟",
+      "options": [
+        "قد وزنها كامل",
+        "عُشر وزنها بس",
+        "وزن حبة رز",
+        "وزنها عشر مرات"
+      ],
+      "reasons": [
+        "يبان أعقل من وزن كامل",
+        "حشرة صغيرة فتقلل",
+        "سمعتها في الخراب تخليك تبالغ"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عُشر وزنها بس",
+          "basis": "Sources say about its full own weight."
+        },
+        {
+          "option": "وزن حبة رز",
+          "basis": "Sources say about its full own weight."
+        },
+        {
+          "option": "وزنها عشر مرات",
+          "basis": "Sources say about its own weight, not a multiple."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FAO",
+          "url": "https://www.fao.org/locust-watch/resources/frequently-asked-questions-(faqs)-about-locusts/en",
+          "quote": "A Desert Locust adult can consume roughly its own weight in fresh food per day"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/locusts",
+          "quote": "Each locust can eat its weight in plants each day"
+        }
+      ]
+    },
+    {
+      "key": "chameleon-lost-tail",
+      "template": "body-truth",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Unlike many lizards, a chameleon cannot regrow a lost tail.",
+      "subject": [
+        "الحرباء",
+        "Chameleon"
+      ],
+      "prompt": "الوزغ لو راح ذيله طلع له غيره. والحرباء لو راح ذيلها؟",
+      "options": [
+        "ما يطلع لها غيره أبد",
+        "يطلع لها واحد أقصر",
+        "يطلع بلون واحد ثابت",
+        "يطلع لو كانت صغيرة بس"
+      ],
+      "reasons": [
+        "هذا اللي يصير مع سحالي كثيرة",
+        "لأن لونها يتغير فتحس الجديد غير",
+        "منطقي إن الصغير يتعافى أسرع"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يطلع لها واحد أقصر",
+          "basis": "Both sources say it is not regrown at all."
+        },
+        {
+          "option": "يطلع بلون واحد ثابت",
+          "basis": "Both sources say it is not regrown at all."
+        },
+        {
+          "option": "يطلع لو كانت صغيرة بس",
+          "basis": "Both sources say it is not regrown, with no exception for age."
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/chameleon",
+          "quote": "the chameleon's tail cannot be broken off and regrown like those of many other lizards"
+        },
+        {
+          "source": "Mental Floss",
+          "url": "https://www.mentalfloss.com/animals/reptiles/10-colorful-facts-about-chameleons",
+          "quote": "If a chameleon’s tail is severed, it won’t grow a replacement."
+        }
+      ]
+    },
+    {
+      "key": "camel-pink-balloon",
+      "template": "body-truth",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The pink sac a male camel shows is his inflated soft palate.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "البالون الوردي اللي يطلعه فحل الإبل من فمه عشان يستعرض، وش هو فعلًا؟",
+      "options": [
+        "جزء من سقف حلقه",
+        "طرف لسانه",
+        "جزء من معدته",
+        "كيس في خده"
+      ],
+      "reasons": [
+        "أغلب الناس يحسبونه لسانه",
+        "الجمل يرجّع أكله فتحسبها المعدة",
+        "يطلع من جنب الفم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "طرف لسانه",
+          "basis": "evidence",
+          "source": {
+            "source": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Dromedary",
+            "quote": "The palate, which is often mistaken for the tongue"
+          }
+        },
+        {
+          "option": "جزء من معدته",
+          "basis": "Sources identify it as the soft palate."
+        },
+        {
+          "option": "كيس في خده",
+          "basis": "Sources identify it as the soft palate, although it hangs from one side of the mouth."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dromedary",
+          "quote": "which he inflates to produce a deep pink sac"
+        },
+        {
+          "source": "Tetrapod Zoology (ScienceBlogs)",
+          "url": "https://scienceblogs.com/tetrapodzoology/2010/11/22/camel-dhula-gazelle-palatal-sac",
+          "quote": "an inflatable diverticulum on the palate"
+        }
+      ]
+    },
+    {
+      "key": "camel-spit-stomach",
+      "template": "body-truth",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "What an angry camel spits is mostly stomach contents with saliva.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "الجمل لو عصّب وتفل عليك، وش اللي جاك أغلبه؟",
+      "options": [
+        "أكل من معدته",
+        "ريق صافي",
+        "ماي كان مخزّنه",
+        "مخاط من خشمه"
+      ],
+      "reasons": [
+        "كلمة «تفل» توحي بالريق",
+        "فكرة الماي المخزّن لاصقة بالجمل",
+        "الجمل راغي وخشمه كبير"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ريق صافي",
+          "basis": "Sources say stomach contents come up with the saliva."
+        },
+        {
+          "option": "ماي كان مخزّنه",
+          "basis": "Camels do not store drinking water; sources name stomach contents."
+        },
+        {
+          "option": "مخاط من خشمه",
+          "basis": "Sources name stomach contents, brought out through the mouth."
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/camel",
+          "quote": "They bring up the contents of their stomach, along with saliva, and project it out."
+        },
+        {
+          "source": "PBS",
+          "url": "https://www.pbs.org/wgbh/nova/nature/defensive-vomiting.html",
+          "quote": "is really a combination of saliva and regurgitated stomach contents"
+        }
+      ]
+    },
+    {
+      "key": "camel-calf-no-hump",
+      "template": "body-truth",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A camel calf is born without a hump.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "الحوار أول ما ينولد، وش الشي اللي عند أمه وما تشوفه بارز فيه؟",
+      "options": [
+        "السنام",
+        "الرموش",
+        "الوبر",
+        "الأصابع"
+      ],
+      "reasons": [
+        "طويلة فتحسبها تطلع بعدين",
+        "مواليد كثيرة تطلع بدون شعر",
+        "تحسب الخف يتكوّن مع المشي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الرموش",
+          "basis": "Nothing in the sources says lashes are missing; they single out the hump."
+        },
+        {
+          "option": "الوبر",
+          "basis": "evidence",
+          "source": {
+            "source": "desertusa.com",
+            "url": "https://www.desertusa.com/animals/camel.html",
+            "quote": "The calves are born with their eyes open and with a thick coat of fur."
+          }
+        },
+        {
+          "option": "الأصابع",
+          "basis": "Camel feet have two toes from birth; sources single out the hump."
+        }
+      ],
+      "sources": [
+        {
+          "source": "DesertUSA",
+          "url": "https://www.desertusa.com/animals/camel.html",
+          "quote": "Camel calves are born without a hump."
+        },
+        {
+          "source": "Oakland Zoo",
+          "url": "https://www.oaklandzoo.org/animals/dromedary-camel/",
+          "quote": "Newborn calves are born without humps, but smaller peaks hide under tassels of curly hair"
+        }
+      ]
+    },
+    {
+      "key": "horse-cannot-vomit",
+      "template": "body-truth",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Horses cannot vomit.",
+      "subject": [
+        "حصان",
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "وش الشي اللي تسويه أنت وما يقدر عليه الحصان أبد؟",
+      "options": [
+        "يستفرغ",
+        "يعطس",
+        "يسبح",
+        "يتثاوب"
+      ],
+      "reasons": [
+        "ما عمرك شفت حصان يعطس",
+        "جسمه ثقيل فتشك في السباحة",
+        "تحسبها حركة ناس وقطاوة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يعطس",
+          "basis": "Horses do snort and sneeze through the nose; only vomiting is ruled out by the sources."
+        },
+        {
+          "option": "يسبح",
+          "basis": "Horses can swim; only vomiting is ruled out by the sources."
+        },
+        {
+          "option": "يتثاوب",
+          "basis": "Horses do yawn; only vomiting is ruled out by the sources."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Horse & Hound",
+          "url": "https://www.horseandhound.co.uk/features/horse-facts-653825",
+          "quote": "Horses can’t vomit due to them having a strong band of muscles around their oesophagus."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Horse",
+          "quote": "Horses cannot vomit"
+        }
+      ]
+    },
+    {
+      "key": "white-horse-born-dark",
+      "template": "body-truth",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Most white-looking horses are born a darker colour and turn white with age.",
+      "subject": [
+        "حصان",
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "أغلب الخيل اللي تشوفها بيضا، كيف كان لونها يوم انولدت؟",
+      "options": [
+        "غامق وفتح مع العمر",
+        "أبيض من أول يوم",
+        "وردي لين يطلع الشعر",
+        "أبيض ومنقّط بالأسود"
+      ],
+      "reasons": [
+        "اللون الأبيض يبان إنه أصلي",
+        "مواليد كثيرة لونها وردي",
+        "فيه خيل منقّطة فعلًا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أبيض من أول يوم",
+          "basis": "Sources say most are born darker and lighten."
+        },
+        {
+          "option": "وردي لين يطلع الشعر",
+          "basis": "Foals are born with a coat; sources say it is a darker colour."
+        },
+        {
+          "option": "أبيض ومنقّط بالأسود",
+          "basis": "Sources describe a solid darker birth colour for most greys."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Horse & Hound",
+          "url": "https://www.horseandhound.co.uk/features/horse-facts-653825",
+          "quote": "Most of the white horses that you see were actually a much darker colour at birth and gradually turn white."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gray_horse",
+          "quote": "Grays are typically born a darker color, but their coat will be completely or almost completely white by 6-12 years of age"
+        }
+      ]
+    },
+    {
+      "key": "mule-parents",
+      "template": "body-truth",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A mule has a donkey father and a horse mother.",
+      "subject": [
+        "البغل",
+        "Mule"
+      ],
+      "prompt": "البغل ولد مين ومين؟ انتبه، الترتيب يفرق.",
+      "options": [
+        "أبوه حمار وأمه فرس",
+        "أبوه حصان وأمه حمارة",
+        "أبوه وأمه بغال",
+        "أبوه زيبرا وأمه فرس"
+      ],
+      "reasons": [
+        "هذا موجود بعد بس له اسم ثاني",
+        "تحسبه نوع لحاله يتكاثر",
+        "مخطط وقريب من الحمار"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أبوه حصان وأمه حمارة",
+          "basis": "evidence",
+          "source": {
+            "source": "livescience.com",
+            "url": "https://www.livescience.com/54258-donkeys.html",
+            "quote": "a jenny and a male horse produce a hinny"
+          }
+        },
+        {
+          "option": "أبوه وأمه بغال",
+          "basis": "Mules are hybrids and almost always sterile; a mule is bred from a donkey and a mare."
+        },
+        {
+          "option": "أبوه زيبرا وأمه فرس",
+          "basis": "A zebra and a mare give a zebra hybrid (zorse), not a mule; sources give donkey and mare."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/54258-donkeys.html",
+          "quote": "A jack that mates with a female horse will produce an animal called a mule"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mule",
+          "quote": "It is the offspring of a male donkey (a jack) and a female horse (a mare)."
+        }
+      ]
+    },
+    {
+      "key": "snake-hears-jaw",
+      "template": "body-truth",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Snakes have no outer ears and pick up vibrations through the lower jaw.",
+      "subject": [
+        "حية",
+        "الأفعى",
+        "Horned viper"
+      ],
+      "prompt": "الحية ما لها أذان برا. وش اللي يلقط الاهتزاز من الأرض ويوصله لأذنها الداخلية؟",
+      "options": [
+        "عظم فكها",
+        "طرف لسانها",
+        "فتحات خشمها",
+        "غطا عيونها"
+      ],
+      "reasons": [
+        "لسانها طول الوقت يطلع ويدخل",
+        "الخشم قريب من الأرض",
+        "عيونها ما ترمش فتحس لها سر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "طرف لسانها",
+          "basis": "The tongue is for smell, not sound."
+        },
+        {
+          "option": "فتحات خشمها",
+          "basis": "Sources name the jaw bones as the path to the inner ear."
+        },
+        {
+          "option": "غطا عيونها",
+          "basis": "Sources name the jaw bones as the path to the inner ear."
+        }
+      ],
+      "sources": [
+        {
+          "source": "BBC Wildlife (Discover Wildlife)",
+          "url": "https://www.discoverwildlife.com/animal-facts/reptiles/snake-facts",
+          "quote": "snakes can detect low-frequency vibrations through their jawbones, which then transmit soundwaves to the inner ears"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/reptiles/facts/snakes-1",
+          "quote": "Bones in their lower jaws pick up vibrations from rodents and other scurrying animals."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in desert-numbers.json"
+    }
+  ]
+}

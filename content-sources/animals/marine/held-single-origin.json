@@ -1,0 +1,634 @@
+{
+  "dataset": "held-single-origin",
+  "scope": "animals/marine",
+  "generated": "2026-12-19",
+  "note": "NOT in any bank. Both pages of each row rest on one study, one record-keeper or one count (origin), so the fact has one source under the two-independent-sources rule. Otherwise ready: the owner can accept them as they are, or a second origin can be found.",
+  "rows": [
+    {
+      "key": "orca-speed",
+      "template": "top-speed",
+      "origin": "Guinness World Records",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The fastest recorded orca was timed at 55.5 km/h (Guinness, 1958).",
+      "subject": [
+        "الأوركا",
+        "orca"
+      ],
+      "prompt": "أسرع أوركا في أرقام غينيس، كم كانت سرعتها في الماي تقريبًا؟",
+      "value": 55,
+      "unit": "كم/س",
+      "slider": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/70461-fastest-marine-mammal",
+          "quote": "was timed at 55.5 km/h (34.5 mph)"
+        },
+        {
+          "source": "ifaw.org",
+          "url": "https://www.ifaw.org/journal/fastest-whales-dolphins-ocean",
+          "quote": "The record-holding orca reached over nearly 56 kilometers per hour"
+        }
+      ]
+    },
+    {
+      "key": "mantis-punch-speed",
+      "template": "top-speed",
+      "origin": "One lab study of the peacock mantis shrimp (Patek et al. 2004)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The smashing mantis shrimp’s punch travels at about 50 mph (80 km/h).",
+      "subject": [
+        "الروبيان السرعوف",
+        "mantis shrimp"
+      ],
+      "prompt": "فيه روبيان يصيد بالبوكسات، يكسر الصدف بضربة. ضربته كم سرعتها تقريبًا؟",
+      "value": 80,
+      "unit": "كم/س",
+      "slider": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/science/article/the-mantis-shrimp-has-the-worlds-fastest-punch",
+          "quote": "the club's edge travels at about 50 mph"
+        },
+        {
+          "source": "popsci.com",
+          "url": "https://www.popsci.com/environment/baby-mantis-shrimp-punch/",
+          "quote": "at a hair-whooshing speed of around 50 miles per hour"
+        }
+      ]
+    },
+    {
+      "key": "deepest-whale-dive",
+      "template": "how-deep",
+      "origin": "One tagging study of Cuvier's beaked whales (2014)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The deepest recorded whale dive is 2,992 m (Cuvier’s beaked whale).",
+      "subject": [
+        "حوت كوفييه",
+        "Cuvier’s beaked whale"
+      ],
+      "prompt": "أعمق غوصة سجّلوها لحوت على نفَس واحد، كم متر تقريبًا؟",
+      "value": 2990,
+      "unit": "متر",
+      "slider": {
+        "min": 0,
+        "max": 3500,
+        "step": 10
+      },
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/140326-cuvier-beaked-whale-record-dive-depth-ocean-animal-science",
+          "quote": "One exceptional whale dove to 9,816 feet (2,992 meters)"
+        },
+        {
+          "source": "Natural History Museum",
+          "url": "https://www.nhm.ac.uk/discover/secrets-of-deep-diving-whales.html",
+          "quote": "The deepest recorded dive was 2,992 metres"
+        }
+      ]
+    },
+    {
+      "key": "swordfish-depth",
+      "template": "how-deep",
+      "origin": "One record figure, 2,878 m, repeated by both sites",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Swordfish have been recorded as deep as 2,878 m.",
+      "subject": [
+        "أبو سيف",
+        "swordfish"
+      ],
+      "prompt": "سمكة أبو سيف نشوفها قريب من سطح الماي، بس أعمق مكان سجّلوها فيه كم متر تقريبًا؟",
+      "value": 2880,
+      "unit": "متر",
+      "slider": {
+        "min": 0,
+        "max": 3500,
+        "step": 10
+      },
+      "sources": [
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/swordfish/",
+          "quote": "Swordfish can dive up to 2,878 meters"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Swordfish",
+          "quote": "exceptionally up to depths of 2,878 m (9,442 ft)"
+        }
+      ]
+    },
+    {
+      "key": "mantis-color-receptors",
+      "template": "how-many",
+      "origin": "One study (2014, University of Queensland / Science, reported by Nature)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Mantis shrimp have 12 colour receptor types (extra receptors for polarised light not counted); humans have 3.",
+      "subject": [
+        "الروبيان السرعوف",
+        "mantis shrimp"
+      ],
+      "prompt": "عين الإنسان فيها 3 أنواع من مستقبلات الألوان. الروبيان السرعوف كم نوع عنده للألوان بس، بدون باقي المستقبلات؟",
+      "value": 12,
+      "unit": "نوع",
+      "slider": {
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "qbi.uq.edu.au",
+          "url": "https://qbi.uq.edu.au/node/1874",
+          "quote": "why mantis shrimp have 12 colour receptors"
+        },
+        {
+          "source": "nature.com",
+          "url": "https://www.nature.com/articles/nphoton.2014.70",
+          "quote": "having 12 photoreceptor types"
+        }
+      ]
+    },
+    {
+      "key": "sperm-whale-sleep-share",
+      "template": "how-percent",
+      "origin": "One tagging study (Miller et al. 2008, Current Biology)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Sperm whales spend about 7% of their time asleep.",
+      "subject": [
+        "حوت العنبر",
+        "sperm whale"
+      ],
+      "prompt": "إحنا ننام قريب ثلث يومنا. حوت العنبر كم بالمية من وقته ينام تقريبًا؟",
+      "value": 7,
+      "unit": "%",
+      "slider": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/photography/article/sperm-whales-nap-sleeping-photography-spd",
+          "quote": "spend seven percent of their day in these vertical sleeping positions"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sperm_whale",
+          "quote": "may fall into a deep sleep for about 7 percent of the time"
+        }
+      ]
+    },
+    {
+      "key": "archerfish-face-accuracy",
+      "template": "how-percent",
+      "origin": "One paper (Newport et al. 2016, Scientific Reports)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Trained archerfish picked the right human face 81% of the time.",
+      "subject": [
+        "السمكة الرامية",
+        "archerfish"
+      ],
+      "prompt": "علّموا سمكة تبخّ ماي على صورة وجه شخص معيّن، وبعدها كل مرة تختار بينه وبين وجه غريب. كم بالمية اختارت الصح تقريبًا؟",
+      "value": 81,
+      "unit": "%",
+      "slider": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "time.com",
+          "url": "https://time.com/4361207/archerfish-can-recognize-faces-study/",
+          "quote": "able to spot the right face 81% of the time"
+        },
+        {
+          "source": "sciencedaily.com",
+          "url": "https://www.sciencedaily.com/releases/2016/06/160607080356.htm",
+          "quote": "reaching an average peak performance of 81% in the first experiment"
+        }
+      ]
+    },
+    {
+      "key": "glowing-animals-share",
+      "template": "how-percent",
+      "origin": "One MBARI study (Martini & Haddock 2017)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "About three quarters of animals seen in Monterey Bay waters down to 4,000 m can make light.",
+      "subject": [
+        "كائنات الأعماق",
+        "deep-sea animals"
+      ],
+      "prompt": "علماء صوّروا كائنات خليج في كاليفورنيا من السطح لين عمق 4 كيلو. كم بالمية منها يقدر يطلّع ضوء من جسمه تقريبًا؟",
+      "value": 75,
+      "unit": "%",
+      "slider": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "eurekalert.org",
+          "url": "https://www.eurekalert.org/news-releases/492909",
+          "quote": "three quarters of the animals in Monterey Bay waters"
+        },
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/58653-75-percent-of-ocean-animals-glow.html",
+          "quote": "75 Percent of Ocean"
+        }
+      ]
+    },
+    {
+      "key": "octopus-longest-brood",
+      "template": "how-many",
+      "origin": "One MBARI observation series (2014)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "A deep-sea octopus guarded one clutch of eggs for 53 months.",
+      "subject": [
+        "الأخطبوط",
+        "octopus"
+      ],
+      "prompt": "أخطبوط أعماق صوّروها وهي حارسة بيضها وما تركته. كم شهر قعدت عليه؟",
+      "value": 53,
+      "unit": "شهر",
+      "slider": {
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/science/article/octopus-cares-for-her-eggs-for-53-months-then-dies",
+          "quote": "53 months in total"
+        },
+        {
+          "source": "kqed.org",
+          "url": "https://www.kqed.org/science/19970/deep-sea-octopus-is-mother-of-the-year",
+          "quote": "tends its eggs for a mind-numbing 53 months"
+        }
+      ]
+    },
+    {
+      "key": "dolphin-alert-days",
+      "template": "how-many",
+      "origin": "One experiment (2012)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Dolphins stayed alert for 15 days in a row in a test.",
+      "subject": [
+        "الدلفين",
+        "dolphin"
+      ],
+      "prompt": "اختبروا دلافين تراقب اللي حولها ليل ونهار بدون ما تفصل. كم يوم ورا بعض كمّلت وهي مركّزة؟",
+      "value": 15,
+      "unit": "يوم",
+      "slider": {
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/24061-dolphins-stay-awake-weeks.html",
+          "quote": "no sign of deteriorating performance for up to 15 days"
+        },
+        {
+          "source": "sciencedaily.com",
+          "url": "https://www.sciencedaily.com/releases/2012/10/121017181244.htm",
+          "quote": "constantly alert for at least 15 days in a row"
+        }
+      ]
+    },
+    {
+      "key": "flying-fish-air-time",
+      "template": "scared-move",
+      "origin": "Guinness World Records (NHK film, 2008)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The longest filmed flying-fish flight lasted 45 seconds.",
+      "subject": [
+        "السمك الطيار",
+        "flying fish"
+      ],
+      "prompt": "السمك الطيار ينطّ من الماي ويكمّل في الهوا عشان يهرب. كم أطول طيران صوّروه له؟",
+      "options": [
+        "45 ثانية",
+        "5 ثواني",
+        "3 دقايق",
+        "10 دقايق"
+      ],
+      "reasons": [
+        "تحسبها مجرد نطّة",
+        "له زعانف كأنها أجنحة",
+        "اسمه طيار فتبالغ"
+      ],
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/498196-longest-flight-by-a-flyingfish-duration",
+          "quote": "is 45 seconds for a fish caught on camera"
+        },
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/flying-fish.html",
+          "quote": "can be airborne for up to 45 seconds"
+        }
+      ]
+    },
+    {
+      "key": "ghost-crab-growl",
+      "template": "scared-move",
+      "origin": "One study (2019)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The Atlantic ghost crab growls using teeth in its stomach.",
+      "subject": [
+        "السلطعون",
+        "crab"
+      ],
+      "prompt": "سلطعون الشبح يهدّد خصمه بصوت كأنه زمجرة. من وين يطلع الصوت؟",
+      "options": [
+        "من أسنان داخل معدته",
+        "من حلقه ورئته",
+        "من طقطقة عيونه",
+        "من رجفة درعه كله"
+      ],
+      "reasons": [
+        "نحن نزمجر من حلوقنا",
+        "عيونه طالعة وتتحرك",
+        "الدرع الفاضي يكبّر الصوت"
+      ],
+      "sources": [
+        {
+          "source": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/smart-news/ghost-crabs-use-teeth-their-stomachs-ward-predators-180973109/",
+          "quote": "uses teeth in its stomach to produce guttural growls"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ghost_crab",
+          "quote": "rubbing the teeth inside their stomachs to make a growling sound"
+        }
+      ]
+    },
+    {
+      "key": "whale-shark-eye-teeth",
+      "template": "body-use",
+      "origin": "One paper (2020)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Whale-shark eyeballs are covered with tiny tooth-like denticles.",
+      "subject": [
+        "قرش الحوت",
+        "whale shark"
+      ],
+      "prompt": "قرش الحوت لقوا على كرة عينه شي ما يتوقعه أحد. وش هو؟",
+      "options": [
+        "أسنان صغيرة تحميها",
+        "شعر ينظّفها من الرمل",
+        "رموش طويلة شفافة",
+        "مصّاصات مثل الأخطبوط"
+      ],
+      "reasons": [
+        "الشعر ينظّف عيوننا",
+        "الرموش أول ما يجي في البال",
+        "شي غريب لكن يمكن يصدّق"
+      ],
+      "sources": [
+        {
+          "source": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/smart-news/whale-sharks-have-tiny-teeth-their-eyeballs-180975240/",
+          "quote": "Whale Sharks Have Tiny Teeth on Their Eyeballs"
+        },
+        {
+          "source": "phys.org",
+          "url": "https://phys.org/news/2020-07-whale-sharks-tiny-teeth-eyes.html",
+          "quote": "whale sharks have thousands of dermal denticles (tiny teeth) in the skin surrounding their eyeballs"
+        }
+      ]
+    },
+    {
+      "key": "elephant-seal-sleep-hours",
+      "template": "odd-life",
+      "origin": "One study (2023)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "At sea, northern elephant seals average about two hours of sleep a day.",
+      "subject": [
+        "فقمة الفيل",
+        "elephant seal"
+      ],
+      "prompt": "فقمة الفيل تقعد 7 شهور في البحر. في هالشهور كم تنام في اليوم تقريبًا؟",
+      "options": [
+        "ساعتين",
+        "8 ساعات",
+        "14 ساعة",
+        "20 ساعة"
+      ],
+      "reasons": [
+        "مثلنا بالضبط",
+        "شكلها كسلانة",
+        "على الشاطئ ما تشوفها إلا نايمة"
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://nationalgeographic.com/animals/article/elephant-seals-sleep-two-hours-california-ocean",
+          "quote": "averaged only two hours of sleep per day during the seven months"
+        },
+        {
+          "source": "npr.org",
+          "url": "https://www.npr.org/transcripts/1170967518",
+          "quote": "This animal goes for months with only two hours of sleep a day"
+        }
+      ]
+    },
+    {
+      "key": "elephant-seal-sleeps-sinking",
+      "template": "odd-life",
+      "origin": "One study (2023)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Elephant seals nap while sinking on deep dives, holding their breath.",
+      "subject": [
+        "فقمة الفيل",
+        "elephant seal"
+      ],
+      "prompt": "فقمة الفيل في نص المحيط ووقت النوم جا. وين تنام؟",
+      "options": [
+        "وهي تنزل في الغميق وكاتمة نفسها",
+        "على سطح الماي وخشمها برا",
+        "فوق قطعة جليد طافية",
+        "تسبح ونص مخها صاحي"
+      ],
+      "reasons": [
+        "التنفس يحتاج خشم برا",
+        "الفقمات نشوفها على الجليد",
+        "الدلفين ينام كذا"
+      ],
+      "sources": [
+        {
+          "source": "nsf.gov",
+          "url": "https://www.nsf.gov/news/elephant-seals-drift-sleep-while-diving-far-below-ocean",
+          "quote": "take short naps while holding their breath on deep dives"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Elephant_seal",
+          "quote": "at a time while sinking through the water"
+        }
+      ]
+    },
+    {
+      "key": "longest-whale-breath",
+      "template": "odd-life",
+      "origin": "One tagging study of Cuvier's beaked whales (2020), repeated by Guinness",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The longest recorded mammal dive is 222 minutes (3 h 42 min), by a Cuvier’s beaked whale.",
+      "subject": [
+        "حوت كوفييه",
+        "Cuvier’s beaked whale"
+      ],
+      "prompt": "فيه حوت غطس وما طلع يتنفس. كم أطول غوصة سجّلوها لثديي على نفَس واحد؟",
+      "options": [
+        "3 ساعات و42 دقيقة",
+        "38 دقيقة",
+        "ساعة و10 دقايق",
+        "9 ساعات و15 دقيقة"
+      ],
+      "reasons": [
+        "الإنسان المحترف قريب من هالرقم",
+        "رقم معقول لحوت كبير",
+        "الحيتان ضخمة ورئتها كبيرة"
+      ],
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/cuviers-beaked-whale",
+          "quote": "the longest known dive lasted 222 minutes"
+        },
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/341455-longest-dive-by-a-mammal",
+          "quote": "which spent 222 minutes (or 3 hours 42 minutes) submerged"
+        }
+      ]
+    },
+    {
+      "key": "moray-second-jaws",
+      "template": "inside-out",
+      "origin": "One UC Davis study (2007)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Moray eels have a second set of jaws in the throat that pulls food down.",
+      "subject": [
+        "الموراي",
+        "moray eel"
+      ],
+      "prompt": "الموراي، السمكة الطويلة اللي مثل الثعبان، مخبّية في حلقها شي يطلع قدّام ويسحب الأكل. وش هو؟",
+      "options": [
+        "فك ثاني بأسنانه",
+        "لسان طويل لزج",
+        "خطّاف من عظم",
+        "مصّاصات صغيرة"
+      ],
+      "reasons": [
+        "الحرباية تصيد كذا",
+        "شكل السحب يذكّر بالسنّارة",
+        "الأخطبوط يمسك كذا"
+      ],
+      "sources": [
+        {
+          "source": "npr.org",
+          "url": "https://www.npr.org/2007/09/06/14194579/concealed-weapon-eels-second-set-of-teeth",
+          "quote": "moray eels have a second set of jaws in the back of their throats"
+        },
+        {
+          "source": "ucdavis.edu",
+          "url": "https://www.ucdavis.edu/news/eels-really-put-bite-2nd-set-jaws-lunges-forward-carries-food-back",
+          "quote": "the pharyngeal jaws reach forward, grab the prey and transport it down the throat"
+        }
+      ]
+    },
+    {
+      "key": "sperm-whale-sleeps-vertical",
+      "template": "odd-life",
+      "origin": "One tagging study (2008); both pages describe it",
+      "difficulty": "easy",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Sperm whales nap in a vertical position.",
+      "subject": [
+        "حوت العنبر",
+        "sperm whale"
+      ],
+      "prompt": "حوت العنبر وهو نايم، كيف وضعية جسمه؟",
+      "options": [
+        "واقف بالطول مثل العمود",
+        "منبطح على القاع",
+        "مقلوب وبطنه فوق",
+        "ملفوف مثل الحلقة"
+      ],
+      "reasons": [
+        "القاع يبان مكان راحة",
+        "ثعلب البحر ينام على ظهره",
+        "القطط تنام كذا"
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/photography/article/sperm-whales-nap-sleeping-photography-spd",
+          "quote": "the whale's vertical sleeping position"
+        },
+        {
+          "source": "news.st-andrews.ac.uk",
+          "url": "https://news.st-andrews.ac.uk/?p=17109",
+          "quote": "sperm whales eerily floating vertically in a motionless manner"
+        }
+      ]
+    }
+  ]
+}

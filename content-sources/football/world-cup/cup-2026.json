@@ -1,0 +1,1023 @@
+{
+  "dataset": "cup-2026",
+  "scope": "football/world-cup",
+  "generated": "2026-12-19",
+  "note": "Bank for «مونديال 2026» (cup-2026), اقرأ خصمك. A finished tournament, so nothing here can change; every prompt names 2026. Every row rests on two independent sites, each quoted in its own words. difficulty is a judgement. A wrong option with basis \"evidence\" also carries a page that places it elsewhere.",
+  "rows": [
+    {
+      "key": "c26-torres",
+      "template": "wc26-who",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ferran Torres scored the only goal of the 2026 final in extra time.",
+      "subject": [
+        "Ferran Torres",
+        "2026 final"
+      ],
+      "prompt": "مين سجل هدف فوز إسبانيا على الأرجنتين في نهائي 2026؟",
+      "options": [
+        "فيران توريس",
+        "ميكيل ميرينو",
+        "لامين يامال",
+        "أويارزابال"
+      ],
+      "reasons": [
+        "سجل أهداف الفوز المتأخرة في الأدوار اللي قبل",
+        "نجم إسبانيا الأول في نفس النهائي",
+        "هداف نهائي يورو 2024"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ميكيل ميرينو",
+          "basis": "evidence",
+          "source": {
+            "source": "FOX Sports",
+            "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+            "quote": "Mikel Merino Delivers Late Winners For Spain"
+          }
+        },
+        {
+          "option": "لامين يامال",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "أويارزابال",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49404214/spain-1-0-argentina-world-cup-2026-result-score-recap-ferran-torres-enzo-fernandez",
+          "quote": "Ferran Torres celebrates scoring the winning goal for Spain in the World Cup final."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "The reigning European champions took down the reigning world champion, when Ferran Torres scored in the 106th minute of the final to beat Argentina."
+        }
+      ]
+    },
+    {
+      "key": "c26-merino",
+      "template": "wc26-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Mikel Merino came off the bench to score late winners against Portugal and Belgium in 2026.",
+      "subject": [
+        "Mikel Merino",
+        "2026"
+      ],
+      "prompt": "أي لاعب إسباني نزل احتياط في 2026 وسجل هدف الفوز آخر الوقت مرتين ورا بعض؟",
+      "options": [
+        "ميكيل ميرينو",
+        "فيران توريس",
+        "نيكو ويليامز",
+        "داني أولمو"
+      ],
+      "reasons": [
+        "هدفه الحاسم كان في النهائي",
+        "نزل احتياط في نفس البطولة",
+        "لعب في نفس الخط"
+      ],
+      "wrongOptions": [
+        {
+          "option": "فيران توريس",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "نيكو ويليامز",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "داني أولمو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Arsenal",
+          "url": "https://www.arsenal.com/news/merino-the-hero-again-for-spain-a9QKr5b0k4Je",
+          "quote": "It’s back-to-back late winners for Merino, after his 91st minute goal helped Spain beat Portugal 1-0 in the round of 16."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/49328659/super-sub-mikel-merino-strikes-late-again-fire-spain-world-cup-semis",
+          "quote": "Spain substitute Mikel Merino was left lost for words after netting a late winner for the second game running as La Roja beat Belgium 2-1 to set up a World Cup semifinal with France."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "Mikel Merino Delivers Late Winners For Spain"
+        }
+      ]
+    },
+    {
+      "key": "c26-enzo-red",
+      "template": "wc26-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Enzo Fernández was sent off in the 2026 final.",
+      "subject": [
+        "Enzo Fernández",
+        "2026 final"
+      ],
+      "prompt": "مين اللي طلع له الأحمر من الأرجنتين وهم يلعبون نهائي 2026 قدام إسبانيا؟",
+      "options": [
+        "إنزو فرنانديز",
+        "دي بول",
+        "روميرو",
+        "ماك أليستر"
+      ],
+      "reasons": [
+        "معروف بالالتحامات في نفس المنتخب",
+        "مدافع معروف بالكروت في نفس المنتخب",
+        "زميله في وسط الأرجنتين"
+      ],
+      "wrongOptions": [
+        {
+          "option": "دي بول",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "روميرو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ماك أليستر",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final",
+          "quote": "Argentina, reduced to ten players after Enzo Fernández was sent off in the second half, failed to register a single shot in regulation time, a first for a World Cup final."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49404214/spain-1-0-argentina-world-cup-2026-result-score-recap-ferran-torres-enzo-fernandez",
+          "quote": "Enzo Fernandez was sent off for a second yellow card after a poor tackle on Pau Cubarsi."
+        }
+      ]
+    },
+    {
+      "key": "c26-vozinha",
+      "template": "wc26-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Cape Verde's 40-year-old keeper Vozinha became a star in 2026.",
+      "subject": [
+        "Vozinha",
+        "Cape Verde 2026"
+      ],
+      "prompt": "الحارس «فوزينيا»، عمره 40 وصار نجم السوشال في مونديال 2026. مع أي منتخب؟",
+      "options": [
+        "الرأس الأخضر",
+        "كوراساو",
+        "باراغواي",
+        "الكونغو الديمقراطية"
+      ],
+      "reasons": [
+        "حارسها إيلوي روم تألق في نفس البطولة",
+        "طلّعت ألمانيا بالترجيح في نفس البطولة",
+        "شاركت في نفس البطولة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كوراساو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "باراغواي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الكونغو الديمقراطية",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "Cape Verde started its World Cup with a thrilling 0-0 draw against Spain that saw goalkeeper Vozinha become an international star."
+        },
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/sports/2026/6/22/lamine-yamal-spain-star-dazzles-with-world-cup-goal",
+          "quote": "Yamal, who has been recovering from a hamstring injury, came on as a 70th-minute substitute but failed to break the deadlock as Cape Verde’s heroic goalkeeper Vozinha kept a clean sheet."
+        },
+        {
+          "source": "KSL, Associated Press",
+          "url": "https://www.ksl.com/article/51599954/best-moments-of-the-2026-world-cup",
+          "quote": "Vozinha, Cape Verde's 40-year-old goalkeeper, leapt to his left to slap away Lionel Messi's quick free kick in the 73rd minute that was headed to the upper corner, keeping the score 1-1."
+        }
+      ]
+    },
+    {
+      "key": "c26-ziko",
+      "template": "wc26-who",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Mostafa Ziko scored Egypt's second goal against Argentina in 2026.",
+      "subject": [
+        "Mostafa Ziko",
+        "Egypt 2026"
+      ],
+      "prompt": "مين سجل هدف مصر الثاني لما تقدمت 2-0 على الأرجنتين في 2026؟",
+      "options": [
+        "مصطفى زيكو",
+        "محمد صلاح",
+        "عمر مرموش",
+        "تريزيغيه"
+      ],
+      "reasons": [
+        "قائد مصر في نفس المباراة",
+        "مهاجم مصر في نفس البطولة",
+        "من هجوم مصر في نفس البطولة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "محمد صلاح",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "عمر مرموش",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "تريزيغيه",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "Egypt stunned everyone, jumping out to a 2-0 lead on Moustafa Ziko’s 67th minute goal."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_knockout_stage",
+          "quote": "In the 67th minute Ziko made it 2–0 when he finished from six yards out after a low cross from Haissem Hassan from the right."
+        }
+      ]
+    },
+    {
+      "key": "c26-mora",
+      "template": "wc26-who",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gilberto Mora of Mexico was the youngest player at the 2026 World Cup.",
+      "subject": [
+        "Gilberto Mora",
+        "Mexico 2026"
+      ],
+      "prompt": "مين كان أصغر لاعب في مونديال 2026، عمره 17 سنة؟",
+      "options": [
+        "جيلبرتو مورا",
+        "لامين يامال",
+        "إستيفاو",
+        "باو كوبارسي"
+      ],
+      "reasons": [
+        "كان عمره 18 في نفس البطولة",
+        "من جيل المواهب الصغيرة في البرازيل",
+        "مدافع إسبانيا، عمره 19"
+      ],
+      "wrongOptions": [
+        {
+          "option": "لامين يامال",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "إستيفاو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "باو كوبارسي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/48955103/mexico-gilberto-mora-17-youngest-player-world-cup",
+          "quote": "A record 1,248 players will represent the 48 nations, with Tijuana's teenage midfielder Mora the youngest."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/person/player/who-is-the-youngest-player-at-the-world-cup",
+          "quote": "Gilberto Mora, 17, is the youngest player at this summer's tournament and has already made his first appearance at the Finals."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://amp.foxsports.com/stories/soccer/youngest-players-2026-fifa-world-cup",
+          "quote": "Mora became the youngest player for Mexico since Manuel \"Chaquetas\" Rosas, who represented the team at the inaugural World Cup in the 1930 World Cup."
+        }
+      ]
+    },
+    {
+      "key": "c26-balogun",
+      "template": "wc26-who",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "FIFA suspended Folarin Balogun's one-match ban in 2026.",
+      "subject": [
+        "Folarin Balogun",
+        "USA 2026"
+      ],
+      "prompt": "أي مهاجم أمريكي أخذ كرت أحمر في 2026 والفيفا سمحت له يلعب المباراة اللي بعدها؟",
+      "options": [
+        "بالوغون",
+        "بوليسيك",
+        "تيموثي ويا",
+        "ريكاردو بيبي"
+      ],
+      "reasons": [
+        "نجم أمريكا الأول في نفس البطولة",
+        "جناح أمريكا وولد النجم جورج ويا",
+        "مهاجم أمريكا الثاني"
+      ],
+      "wrongOptions": [
+        {
+          "option": "بوليسيك",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "تيموثي ويا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ريكاردو بيبي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
+          "quote": "The game was laced with extra spice before kickoff when the USMNT was aided by FIFA's surprise decision to suspend the one-match ban handed to star striker Folarin Balogun in the previous round, thus allowing him to feature against the Red Devils."
+        },
+        {
+          "source": "The Star (Malaysia)",
+          "url": "https://www.thestar.com.my/starpicks/2026/07/20/fifa-world-cup-highlights-the-biggest-moments-from-the-tournament",
+          "quote": "Days later, FIFA lifted the ban after reports emerged that President Donald Trump had called FIFA president Gianni Infantino to request a review of Balogun's red card."
+        }
+      ]
+    },
+    {
+      "key": "c26-flute",
+      "template": "wc26-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Mbappé mimed playing a flute after his first goal in 2026.",
+      "subject": [
+        "Kylian Mbappé",
+        "2026"
+      ],
+      "prompt": "مبابي سجل أول أهدافه في 2026 واحتفل كأنه يعزف على آلة. وش هي؟",
+      "options": [
+        "ناي (فلوت)",
+        "كمان",
+        "بيانو",
+        "طبلة"
+      ],
+      "reasons": [
+        "احتفال مشهور للاعبين ثانيين",
+        "آلة معروفة، بس مو اللي قلّدها",
+        "آلة الجماهير، بس مو اللي قلّدها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كمان",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "بيانو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "طبلة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49094331/how-james-corden-inspired-kylian-mbappe-new-celebration",
+          "quote": "Corden then pulled out a flute as Mbappé was challenged to show off his skills."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/person/player/kylian-mbappes-unusual-celebration-for-france-against-senegal-explained",
+          "quote": "Corden then pulled out a flute for Mbappe, with the former Paris Saint-Germain striker playing a couple of notes."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "After finding the back of the net, Mbappé ran to the corner flag and started playing an imaginary flute with his hands, which made the rounds on social media afterward."
+        }
+      ]
+    },
+    {
+      "key": "c26-viking",
+      "template": "wc26-what",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Norway's fans did the Viking row in 2026.",
+      "subject": [
+        "Norway",
+        "Viking row",
+        "2026"
+      ],
+      "prompt": "جمهور النرويج في 2026 اشتهر بحركة جماعية في المدرجات. وش كانوا يسوون؟",
+      "options": [
+        "يجدّفون",
+        "يصفقون فوق روسهم",
+        "ينطون وظهورهم للملعب",
+        "يلوّحون بالمناديل"
+      ],
+      "reasons": [
+        "تصفيق جمهور آيسلندا المشهور",
+        "احتفال جمهور مانشستر سيتي",
+        "عادة جماهير إسبانيا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يصفقون فوق روسهم",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ينطون وظهورهم للملعب",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "يلوّحون بالمناديل",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "Fans also brought the Viking row to New York City’s Times Square."
+        },
+        {
+          "source": "The Star (Malaysia)",
+          "url": "https://www.thestar.com.my/starpicks/2026/07/20/fifa-world-cup-highlights-the-biggest-moments-from-the-tournament",
+          "quote": "Norway’s fans brought a little Viking magic to the World Cup with their iconic “Viking Row” celebration."
+        }
+      ]
+    },
+    {
+      "key": "c26-keyne",
+      "template": "wc26-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lamine Yamal's little brother Keyne became a star of the stands in 2026.",
+      "subject": [
+        "Keyne Yamal",
+        "2026"
+      ],
+      "prompt": "طفل صغير خطف الكاميرات في مدرجات مونديال 2026 وهو يشجع أخوه. مين أخوه؟",
+      "options": [
+        "لامين يامال",
+        "نيكو ويليامز",
+        "كيليان مبابي",
+        "جود بيلينغهام"
+      ],
+      "reasons": [
+        "أخوه المشهور إنياكي لاعب",
+        "أخوه إيثان لاعب",
+        "أخوه جوب لاعب"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نيكو ويليامز",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "كيليان مبابي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "جود بيلينغهام",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
+          "quote": "While Lamine Yamal was busy turning heads for Spain on the pitch, it was his younger brother, Keyne, who stole the show while cheering his elder sibling on from the stands."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "Keyne Yamal became a popular figure on social media during Spain's World Cup campaign with his great reactions in the stands and interactions with big brother’s teammates on the pitch."
+        }
+      ]
+    },
+    {
+      "key": "c26-roads",
+      "template": "wc26-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Country Roads became the American fans' anthem in 2026.",
+      "subject": [
+        "USA",
+        "2026"
+      ],
+      "prompt": "أي أغنية صارت نشيد جمهور أمريكا في مونديال 2026؟",
+      "options": [
+        "Country Roads",
+        "Sweet Caroline",
+        "YMCA",
+        "Seven Nation Army"
+      ],
+      "reasons": [
+        "نشيد جمهور إنجلترا",
+        "تنلعب في ملاعب أمريكا كثير",
+        "نشيد جماهير أوروبا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Sweet Caroline",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "YMCA",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Seven Nation Army",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "As the full-time whistle blew at Seattle Stadium confirming that the U.S. had clinched a spot in the 2026 World Cup knockout rounds, John Denver’s \"Take Me Home, Country Roads\" sounded."
+        },
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/top-moments-2026-world-cup-ranked",
+          "quote": "The noise throughout the two games, including the round of 16, was a constant introduction of “Country Roads” as a victory song brought a college football vibe to U.S. soccer support, which finally seemed to break out at this tournament."
+        }
+      ]
+    },
+    {
+      "key": "c26-merlin",
+      "template": "wc26-what",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Merlin the duck was a viral star of the 2026 World Cup.",
+      "subject": [
+        "Merlin",
+        "2026"
+      ],
+      "prompt": "«ميرلين» صار ترند في مونديال 2026. وش هو؟",
+      "options": [
+        "بطة",
+        "أخطبوط",
+        "كلب",
+        "قطة"
+      ],
+      "reasons": [
+        "أشهر أخطبوط، بول، كان في 2010",
+        "بيكلز لقى الكأس في 1966",
+        "قطة «أخيل» توقعت نتائج 2018"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أخطبوط",
+          "basis": "evidence",
+          "source": {
+            "source": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Paul_the_Octopus",
+            "quote": "Wikimedia Commons has media related to Paul the Octopus."
+          }
+        },
+        {
+          "option": "كلب",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "قطة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/world-cup/meet-merlin-the-duck-the-unexpected-star-of-fifa-world-cup-2026-in-mexico-1.500575943",
+          "quote": "Meet Merlin: a two-year-old duck, World Cup superfan, and the internet’s new favourite football sensation."
+        },
+        {
+          "source": "PBS",
+          "url": "https://pbs.org/newshour/world/meet-merlin-the-duck-a-mexico-city-streetside-regular-turned-world-cup-mascot",
+          "quote": "A duck named Merlin wears a Mexico national soccer team jersey, during the World Cup in Mexico City on Monday."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
+          "quote": "Ranking the 2026 World Cup's best viral moments, from Merlin the Duck to the Viking Row"
+        }
+      ]
+    },
+    {
+      "key": "c26-henderson",
+      "template": "wc26-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Jordan Henderson broke his wrist jumping the boards after beating Mexico in 2026.",
+      "subject": [
+        "Jordan Henderson",
+        "England 2026"
+      ],
+      "prompt": "هندرسون ما لعب ولا دقيقة قدام المكسيك في 2026، ومع كذا انكسرت يده بعد المباراة. كيف؟",
+      "options": [
+        "طاح وهو ينط لوحات الإعلان",
+        "ضربته كرة وهو على الدكة",
+        "تزحلق في غرفة الملابس",
+        "انصدم بحارس المرمى وهو يحتفل"
+      ],
+      "reasons": [
+        "كان على الدكة فعلًا، بس مو هذا السبب",
+        "كان راجع للغرفة وما وصلها",
+        "انصاب بعد الاحتفال، بس لحاله"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ضربته كرة وهو على الدكة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "تزحلق في غرفة الملابس",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "انصدم بحارس المرمى وهو يحتفل",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/footballers-who-suffered-ridiculous-injuries",
+          "quote": "After joining his team-mates in a rendition of 'Wonderwall' in front of the travelling England supporters, Henderson vaulted the advertising boards to return to the dressing room but slipped on landing and fell awkwardly on his wrist."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
+          "quote": "There were questions asked when Thomas Tuchel deigned to include Jordan Henderson in his England World Cup squad but few can argue with the impact the 36-year-old Brentford midfielder had on the tournament -- specifically the impact he made just beside the advertising boards at the Azteca Stadium."
+        }
+      ]
+    },
+    {
+      "key": "c26-halftime",
+      "template": "wc26-what",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The 2026 final was the first with a half-time show.",
+      "subject": [
+        "2026 final"
+      ],
+      "prompt": "وش الشي اللي صار لأول مرة في نهائي مونديال 2026؟",
+      "options": [
+        "حفلة غنائية بين الشوطين",
+        "الحسم بركلات ترجيح",
+        "استخدام الـVAR",
+        "طرد لاعب"
+      ],
+      "reasons": [
+        "صار في نهائيات قبله، آخرها 2022",
+        "بدأ من مونديال 2018",
+        "زيدان انطرد في نهائي 2006"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الحسم بركلات ترجيح",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "استخدام الـVAR",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "طرد لاعب",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/amp/sports/2026/7/20/key-takeaways-from-the-world-cup-2026-final-as-spain-beat-argentina",
+          "quote": "Then, there was the overblown final, presented with two hydration breaks, plus a 27-minute half-time show – delays that could only take away from the drama."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
+          "quote": "The first-ever World Cup final halftime show flagrantly infringed FIFA's own laws of the game by extending well beyond the regulation 15 minutes allowed for halftime, with the 11-minute extravaganza squeezing in performances by Madonna, Justin Bieber, BTS, Shakira, Coldplay and even The Muppets."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
+          "quote": "The final match featured the first-ever Super Bowl–style halftime show in FIFA World Cup history."
+        }
+      ]
+    },
+    {
+      "key": "c26-ronaldo-back",
+      "template": "wc26-against",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ronaldo shouted I'm back to the camera after scoring against Uzbekistan in 2026.",
+      "subject": [
+        "Cristiano Ronaldo",
+        "Uzbekistan 2026"
+      ],
+      "prompt": "كريستيانو صاح للكاميرا «أنا رجعت» بعد ما سجل في 2026. على مين؟",
+      "options": [
+        "أوزبكستان",
+        "كولومبيا",
+        "الكونغو الديمقراطية",
+        "كرواتيا"
+      ],
+      "reasons": [
+        "من نفس المجموعة",
+        "من نفس المجموعة",
+        "سجل عليها في أول دور إقصائي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كولومبيا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الكونغو الديمقراطية",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "كرواتيا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/world-cup/cristiano-ronaldo-fires-back-at-critics-after-portugals-5-0-win-over-uzbekistan-just-so-you-dont-forget-1.500586366",
+          "quote": "'I'm back': Cristiano Ronaldo fires back at critics after Portugal's 5-0 win over Uzbekistan"
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/49156518/cristiano-ronaldo-underlines-world-cup-legacy-importance-portugal-brace-win-vs-uzbekistan",
+          "quote": "I'm back!\" he shouted, in English, looking straight down the camera, at full time."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "After the game, the 41-year-old global star told a TV camera, \"I’m back,\" to show he was looking to keep up with the game’s best attackers."
+        }
+      ]
+    },
+    {
+      "key": "c26-yamal-saudi",
+      "template": "wc26-against",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lamine Yamal scored his first World Cup goal against Saudi Arabia in 2026.",
+      "subject": [
+        "Lamine Yamal",
+        "Saudi Arabia 2026"
+      ],
+      "prompt": "لامين يامال سجل أول هدف له في كأس العالم سنة 2026. على مين؟",
+      "options": [
+        "السعودية",
+        "الرأس الأخضر",
+        "أوروغواي",
+        "النمسا"
+      ],
+      "reasons": [
+        "تعادلت مع إسبانيا 0-0 في نفس المجموعة",
+        "من نفس المجموعة",
+        "قابلتها إسبانيا في دور الـ32"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الرأس الأخضر",
+          "basis": "evidence",
+          "source": {
+            "source": "FOX Sports",
+            "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+            "quote": "Cape Verde started its World Cup with a thrilling 0-0 draw against Spain that saw goalkeeper Vozinha become an international star."
+          }
+        },
+        {
+          "option": "أوروغواي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "النمسا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FC Barcelona",
+          "url": "https://www.fcbarcelona.com/en/news/4523396/lamine-yamal-opens-his-goalscoring-account-in-the-world-cup",
+          "quote": "In Atlanta, USA, Lamine Yamal notched his first ever goal in World Cup, opening the scoring in Spain's 4-0 win over Saudi Arabia at the age of 18 years and 343 days."
+        },
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/lamine-yamal-record-books-spain-exploits",
+          "quote": "Lamine Yamal needed just over 10 minutes to opening the scoring in Spain’s Group H encounter with Saudi Arabia, adding himself to the history books in the process."
+        }
+      ]
+    },
+    {
+      "key": "c26-haaland-brazil",
+      "template": "wc26-against",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Haaland scored twice late on to knock Brazil out in 2026.",
+      "subject": [
+        "Erling Haaland",
+        "Brazil 2026"
+      ],
+      "prompt": "هالاند سجل هدفين آخر المباراة وطلّع منتخب كبير من مونديال 2026. مين هو؟",
+      "options": [
+        "البرازيل",
+        "إنجلترا",
+        "فرنسا",
+        "ألمانيا"
+      ],
+      "reasons": [
+        "طلّعت النرويج في الدور اللي بعده",
+        "من نفس مجموعة النرويج",
+        "طلّعتها باراغواي بالترجيح"
+      ],
+      "wrongOptions": [
+        {
+          "option": "إنجلترا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "فرنسا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ألمانيا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/erling-haaland-ends-brazils-world-cup-brace-norway-round-16",
+          "quote": "Brazil has been eliminated from the 2026 FIFA World Cup following a 2-1 loss to Norway at New York New Jersey Stadium on Sunday, in which superstar striker Erling Haaland scored two goals and entered the top of the Golden Boot race."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/49280315/haaland-brings-thunder-strikes-brazil-norway-reach-quarterfinals-2026-world-cup",
+          "quote": "Schjelderup delivered both crosses for Haaland's two goals, and Bobb's north-south running stretched Brazil on the other flank."
+        }
+      ]
+    },
+    {
+      "key": "c26-egypt-pens",
+      "template": "wc26-against",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Egypt beat Australia on penalties in 2026.",
+      "subject": [
+        "Egypt",
+        "Australia 2026"
+      ],
+      "prompt": "مصر في 2026 فازت بركلات الترجيح في أول دور إقصائي. على مين؟",
+      "options": [
+        "أستراليا",
+        "إيران",
+        "بلجيكا",
+        "الأرجنتين"
+      ],
+      "reasons": [
+        "من نفس مجموعة مصر",
+        "من نفس مجموعة مصر",
+        "طلّعت مصر في الدور اللي بعده"
+      ],
+      "wrongOptions": [
+        {
+          "option": "إيران",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "بلجيكا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الأرجنتين",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "Egypt Knocks Out Australia In Penalties"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Egypt_at_the_FIFA_World_Cup",
+          "quote": "Egypt has qualified for the FIFA World Cup on four occasions: in 1934, where it became the first Middle Eastern and African team to play in the World Cup, 1990, 2018, and 2026. they have produced 5 draws, 6 losses, and 2 wins in the competition, beating New Zealand and Australia via penalties in the knockouts during the 2026 World Cup."
+        }
+      ]
+    },
+    {
+      "key": "c26-morocco-dutch",
+      "template": "wc26-against",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Morocco knocked the Netherlands out on penalties in 2026.",
+      "subject": [
+        "Morocco",
+        "Netherlands 2026"
+      ],
+      "prompt": "المغرب في 2026 طلّع منتخب أوروبي كبير بركلات الترجيح. مين هو؟",
+      "options": [
+        "هولندا",
+        "إسبانيا",
+        "البرتغال",
+        "ألمانيا"
+      ],
+      "reasons": [
+        "طلّعها المغرب بالترجيح، بس في 2022",
+        "طلّعها المغرب في 2022",
+        "طلّعتها باراغواي بالترجيح في 2026"
+      ],
+      "wrongOptions": [
+        {
+          "option": "إسبانيا",
+          "basis": "evidence",
+          "source": {
+            "source": "KSL, Associated Press",
+            "url": "https://www.ksl.com/article/50533554/hakimis-panenka-penalty-advances-morocco-at-world-cup",
+            "quote": "Spain's goalkeeper Unai Simon looks round after Morocco's Achraf Hakimi scored the winning penalty during a shootout after the World Cup round of 16 soccer match between Morocco and Spain, at the Education City Stadium in Al Rayyan, Qatar, Tuesday, Dec. 6, 2022. (AP Photo/Martin Meissner)"
+          }
+        },
+        {
+          "option": "البرتغال",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ألمانيا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/sports/2026/6/30/morocco-netherlands-world-cup-knockout-penalty-shootout-saibari-diop-gakpo",
+          "quote": "Morocco come from behind to knock the Netherlands out in the round of 32, beating them 3-2 on penalties."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/morocco-netherlands-penalties-world-cup-takeaways",
+          "quote": "The Netherlands became yet another major European power to crash out of the 2026 FIFA World Cup when it was eliminated by Morocco in a shootout after a 1-1 draw."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Yamal as Spain's youngest World Cup scorer",
+      "reason": "FOX Sports says so, but Gavi scored younger in 2022. The question asks only for the opponent of his first goal."
+    },
+    {
+      "what": "Most saves in one match (Eloy Room)",
+      "reason": "15 or 16, by source."
+    }
+  ]
+}

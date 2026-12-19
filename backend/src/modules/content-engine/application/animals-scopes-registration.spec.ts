@@ -44,6 +44,8 @@ interface ScopeCase {
   refused: Record<string, string[]>;
   myths: string[];
   numbers: Array<[string, number]>;
+  /** Text families added 2026-12-19 (D-142); `animals-researched-banks.spec.ts` pins them. */
+  researched: string[];
 }
 
 const CASES: ScopeCase[] = [
@@ -95,6 +97,12 @@ const CASES: ScopeCase[] = [
       ['green-turtle-incubation-days', 60],
       ['leatherback-dive-depth', 1280],
       ['great-white-teeth', 300],
+    ],
+    researched: [
+      'sea-body-numbers',
+      'sea-limits',
+      'sea-tricks',
+      'sea-surprises',
     ],
   },
   {
@@ -159,6 +167,7 @@ const CASES: ScopeCase[] = [
       ['ostrich-height-record', 2.7],
       ['emperor-penguin-deepest-recorded-dive', 564],
     ],
+    researched: ['birds-numbers-close', 'birds-tricks', 'birds-stories'],
   },
   {
     scopeKey: 'desert',
@@ -199,6 +208,12 @@ const CASES: ScopeCase[] = [
       ['sheep-gestation', 5],
       ['hare-gestation-days', 42],
       ['camel-top-speed-burst', 65],
+    ],
+    researched: [
+      'desert-numbers',
+      'desert-limits',
+      'desert-tricks',
+      'desert-truth',
     ],
   },
 ];
@@ -274,7 +289,7 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
         );
     });
 
-    it('holds five active families and pauses the lookalike and the voice mimic', () => {
+    it('holds its active families and pauses the lookalike and the voice mimic', () => {
       expect(
         Object.fromEntries(
           catalog().families.map((f) => [f.familyKey, f.status]),
@@ -287,6 +302,7 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
         'animal-lookalike': 'paused',
         'animal-voice-mimic': 'paused',
         'qassa-athar-animals': 'active',
+        ...Object.fromEntries(scope.researched.map((key) => [key, 'active'])),
       });
       for (const f of catalog().families.filter((x) => x.status === 'paused'))
         expect(f.pausedReason).toBeTruthy();

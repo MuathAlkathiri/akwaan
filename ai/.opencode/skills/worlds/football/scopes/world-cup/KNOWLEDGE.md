@@ -80,8 +80,257 @@ FIFA sources and authoritative match records; label the exact edition.
 | 33 | `order-position` | موضعه في التسلسل | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 34 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Image | 1D Colour Slider |
 | 35 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Audio | Voice Recording (AI Similarity 0–100%) |
+| 36 | `cup-moments` | لحظات المونديال | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 37 | `cup-arab` | العرب في المونديال | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 38 | `cup-symbols` | تمائم وأغاني | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 39 | `cup-2026` | مونديال 2026 | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text Layout | Multiple Choice (4 options) |
+| 40 | `cup-numbers` | أرقام المونديال | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Numeric Slider |
 
 ---
+
+## Researched banks (owner, 2026-12-19)
+
+170 سؤال نصي من حقائق مبحوثة: 129 لتحدي اقرأ خصمك و41 لتحدي مين أقرب. كل سؤال وخياراته ورقمه من `bank` بالحرف، والمصادر في `content-sources/football/world-cup/` (التفاصيل والمستبعد في `DATA.md`). كل قالب ينوقف لحاله بـ`"status": "paused"`.
+
+### لحظات المونديال › مين صاحب اللقطة؟ (`cup-moments` › `who-was-it`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| مين سدد آخر ركلة ترجيح في نهائي 2006 وجاب الكأس لإيطاليا؟ | غروسو | بيرلو، ديل بييرو، ماتيرازي |
+| الكل يذكر ضربة باجيو في نهائي 1994، بس مين ضيّع أول ركلة لإيطاليا؟ | باريزي | ألبيرتيني، إيفاني، مالديني |
+| مين رفع الكرة لغوتزه في هدف نهائي 2014؟ | شورله | مولر، كروس، أوزيل |
+| مين ركل تشابي ألونسو في صدره في نهائي 2010؟ | دي يونغ | فان بوميل، هايتينغا، كاوت |
+| في مونديال 1990، أي لاعب هولندي تفل على الألماني فولر وانطرد الاثنين؟ | ريكارد | خوليت، فان باستن، كومان |
+| هولندا كانت خسرانة 2-0 من الأرجنتين في 2022. مين نزل احتياط وسجل الهدفين؟ | فيغهورست | لوك دي يونغ، غاكبو، ديباي |
+| مين صاحب التسديدة الطايرة اللي رجّعت فرنسا 2-2 مع الأرجنتين في 2018؟ | بافارد | لوكاس هيرنانديز، بوغبا، غريزمان |
+| في الـ7-1، مين سجل هدف البرازيل الوحيد؟ | أوسكار | هالك، فريد، ويليان |
+| مين المدافع اللي سجل هدفي فرنسا على كرواتيا في نصف نهائي 1998؟ | تورام | بلان، ديسايي، ليزارازو |
+| مين صاحب الصرخة والركض المشهور بعد هدفه في نهائي 1982؟ | تارديلي | باولو روسي، ألتوبيلي، كابريني |
+| أي نجم إيرلندي ترك المعسكر قبل مونديال 2002 بأيام بعد خناقة مع مدربه؟ | روي كين | روبي كين، داميان داف، شاي غيفن |
+| مين الحارس اللي دخلته هولندا بس عشان ركلات الترجيح قدام كوستاريكا في 2014؟ | كرول | سيليسن، فورم، ستيكلينبورغ |
+| مين سجل للسنغال على فرنسا في افتتاح 2002، ورقصوا حول قميصه؟ | بوبا ديوب | الحاج ضيوف، هنري كامارا، خليلو فاديغا |
+| حكم إنجليزي عطى لاعب كرواتي 3 بطاقات صفراء في مباراة وحدة بمونديال 2006. مين اللاعب؟ | سيمونيتش | سيميتش، سرنا، كوفاتش |
+| أي مغنية ضيّعت ضربة الجزاء الاستعراضية في افتتاح مونديال 1994؟ | ديانا روس | ويتني هيوستن، مادونا، ماريا كاري |
+| مين ختم هجمة الأرجنتين المشهورة، أكثر من 20 تمريرة، قدام صربيا في 2006؟ | كامبياسو | كريسبو، ريكيلمي، ماكسي رودريغيز |
+| قبل نهائي 1998 بشوي نزلت تشكيلة البرازيل بدون رونالدو. مين كان مكانه؟ | إدموندو | بيبيتو، دينيلسون، روماريو |
+| مين سجل الهدف الذهبي اللي طلّع إيطاليا من مونديال 2002؟ | آن جونغ هوان | سيول كي هيون، بارك جي سونغ، هونغ ميونغ بو |
+| الكرة ضربت رجله وطاح ماسك وجهه، قدام تركيا في 2002. مين هو؟ | ريفالدو | رونالدينيو، كافو، دينيلسون |
+| مين سجل من زاوية شبه مستحيلة على كوريا الشمالية في 2010؟ | مايكون | إيلانو، داني ألفيش، روبينيو |
+| لين نهاية مونديال 2026، مين اللاعب الوحيد اللي سجل 5 أهداف في مباراة وحدة بالمونديال؟ | سالينكو | فونتين، كلوزه، أوزيبيو |
+| مين سجل أول هدف ذهبي في تاريخ المونديال؟ | بلان | تريزيغيه، آن جونغ هوان، هنري كامارا |
+| مين صاحب الرأسية الطايرة اللي فتحت خماسية هولندا على إسبانيا في 2014؟ | فان بيرسي | روبن، سنايدر، دي فراي |
+| أي لاعب كولومبي ضرب نيمار بركبته في ظهره وخلّص بطولته في 2014؟ | زونيغا | كوادرادو، ييبيس، أرميرو |
+| أي حارس غلط في تمريرة وأهدى كرواتيا هدف على الأرجنتين في 2018؟ | كاباييرو | أرماني، روميرو، غوزمان |
+| مين كسر زجاج الدكة بيده من القهر بعد خروج بلجيكا من مونديال 2022؟ | لوكاكو | هازارد، دي بروين، كورتوا |
+| أي حارس ألماني صدم الفرنسي باتيستون في نصف نهائي 1982 وطيّر أسنانه؟ | شوماخر | سيب ماير، إيلغنر، أولي شتاين |
+| مين اللي بكى في نصف نهائي 1990 لأن الإنذار حرمه من النهائي؟ | غاسكوين | لينيكر، ستيوارت بيرس، كريس وادل |
+| مين سجل أول هدف في مونديال 2006؟ | لام | كلوزه، فرينغز، بودولسكي |
+| مين المدافع اللي عضّه سواريز في مونديال 2014؟ | كيليني | بونوتشي، بارزالي، إيفانوفيتش |
+| في 2006 روني انطرد قدام البرتغال لأنه داس على مين؟ | كارفاليو | كريستيانو رونالدو، بيتيت، مانيش |
+| بيكهام انطرد في 1998 لأنه ركل لاعب أرجنتيني وهو طايح. مين اللاعب؟ | سيميوني | فيرون، أورتيغا، باتيستوتا |
+| أي لاعب رجّعته فرنسا للبيت في مونديال 2010، وزملاؤه رفضوا يتمرنون؟ | أنيلكا | إيفرا، ريبيري، غوركوف |
+| مين الحارس اللي عدّت من فوقه ضربة رونالدينيو البعيدة في 2002؟ | سيمان | ديفيد جيمس، بول روبنسون، نايجل مارتن |
+| مين سدد الركلة اللي حسمت نهائي 2022 للأرجنتين؟ | مونتيل | ديبالا، باريديس، لاوتارو مارتينيز |
+| آخر ثواني نهائي 2022، مارتينيز تصدى برجله لفرصة مين؟ | كولو مواني | كومان، ماركوس تورام، مبابي |
+| مين الوحيد اللي ضيّع في ركلات ترجيح نهائي 2006؟ | تريزيغيه | أبيدال، سانيول، فيلتورد |
+| مين انفرد بكاسياس في نهائي 2010، وتصدى له برجله؟ | روبن | فان بيرسي، سنايدر، كاوت |
+| مين الحارس اللي طلّع رأسية بيليه في 1970 بتصدي يسمونه الأشهر في المونديال؟ | غوردن بانكس | ليف ياشين، دينو زوف، ألبيرتوزي |
+| مين سجل رابع البرازيل في نهائي 1970، بعد تمريرة بيليه الهادية؟ | كارلوس ألبرتو | جيرزينيو، غيرسون، ريفيلينو |
+| أي حارس طلع يراوغ بعيد عن مرماه في 1990، وروجيه ميلا خطفها وسجل؟ | هيغيتا | غويكوتشيا، خورخي كامبوس، زينغا |
+| في افتتاح 1990 لاعب كاميروني طارت جزمته وهو يعرقل لاعب أرجنتيني. مين الأرجنتيني؟ | كانيجيا | مارادونا، بوروتشاغا، بالبو |
+| أي مدافع إيطالي كسر خشم لويس إنريكي بكوعه في 1994؟ | تاسوتي | كوستاكورتا، بيناريفو، باريزي |
+
+### لحظات المونديال › وش صار؟ (`cup-moments` › `what-happened`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في ترجيح ألمانيا والأرجنتين 2006، وين كان ليمان مخبّي ورقة معلومات المسددين؟ | في الجورب | داخل القفاز، ورا القائم، في منشفته |
+| وش السبب اللي قاله رونالدو لقصة المثلث الغريبة في مونديال 2002؟ | عشان الصحافة تنسى إصابته | رهان مع ريفالدو، غلطة من الحلاق، نذر قبل النهائي |
+| أيام الحرب العالمية الثانية، وين خبّى مسؤول إيطالي كأس العالم؟ | كرتون جزمات تحت سريره | بير مزرعة أهله، خزنة بنك في روما، سرداب كنيسة |
+| كأس العالم انسرق قبل مونديال 1966. مين لقاه؟ | كلب طالع يتمشى مع صاحبه | عامل نظافة في محطة قطار، طفل يلعب في حديقة، شرطي متقاعد |
+| وش كان الغريب في قميص كرويف مع هولندا في مونديال 1974؟ | عليه خطين بدال 3 خطوط adidas | ما عليه شعار هولندا، لونه أصفر لحاله، عليه اسمه بدال الرقم |
+| أبوبكر سجل للكاميرون على البرازيل في 2022 وانطرد بعدها على طول. وش سوّى؟ | خلع قميصه وعليه إنذار | ركل الراية الركنية، نط على الجمهور، سبّ الحكم |
+| البرازيل جاهزة تلعب فاول في 1974. وش سوّى مدافع زائير إيلونغا؟ | طلع من الجدار وشات الكرة بعيد | حضن الكرة وجلس عليها، طلع من الملعب زعلان، أخذ بطاقة الحكم |
+| بعد تصديات هاوارد قدام بلجيكا في 2014، الجمهور عدّل ويكيبيديا وحطّه في أي منصب أمريكي؟ | وزير الدفاع | رئيس أمريكا، رئيس الأركان، مدير الـFBI |
+| قبل ينزل غوتزه في نهائي 2014، المدرب قال له: «ورّ العالم إنك أحسن من...» مين؟ | ميسي | كريستيانو رونالدو، نيمار، مارادونا |
+| لاعبين البرازيل رفعوا لافتة بعد نهائي 1994 وأهدوا الكأس لمين؟ | أيرتون سينا | غارينشا، بيليه، نيلسون بيكيه |
+| قبل مباراة إيران وأمريكا المشحونة في 1998، وش عطى لاعبين إيران خصومهم؟ | ورد | سجاد صغير، علب فستق، ساعات يد |
+| في 2018 جمهور المكسيك راح يحتفل قدام سفارة أي دولة لأنها خدمتهم؟ | كوريا الجنوبية | السويد، اليابان، روسيا |
+| ليش اشتكى الحراس من كرة «جابولاني» في مونديال 2010؟ | تلف في الهوا فجأة | تنفّس بسرعة، ثقيلة مرة، لونها يضيّع مع العشب |
+| أي شيف نزل الملعب بعد نهائي 2022 ومسك الكأس، والفيفا فتحت تحقيق؟ | نصرت | بوراك، غوردون رامزي، جيمي أوليفر |
+| سواريز صدّ كرة غانا بيده وانطرد في 2010. وش سوّى لما ضاعت ضربة الجزاء؟ | احتفل عند النفق | كان في الملابس وما شافها، بكى على الدكة، راح يواسي لاعبين غانا |
+| وش اللي صار للأوروغواياني باتيستا أول دقيقة قدام اسكتلندا في 1986؟ | انطرد | سجل في مرماه، طلع مصاب، سجل أسرع هدف |
+| وش كان وضع باولو روسي قبل ما يصير هداف مونديال 1982؟ | راجع من إيقاف سنتين | توه معتزل ورجع، يلعب في الدرجة الثانية، ينتظر أول مباراة دولية |
+| رونالدينيو سجل هدفه المشهور على إنجلترا في 2002. وش صار له بعدها بدقايق؟ | انطرد | طلع مصاب، ضيّع ضربة جزاء، تبدّل ونزل دينيلسون |
+
+### لحظات المونديال › على مين كانت؟ (`cup-moments` › `against-whom`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| مارادونا سجل وركض يصرخ في الكاميرا بمونديال 1994. على مين كان الهدف؟ | اليونان | نيجيريا، بلغاريا، رومانيا |
+| لفّة كرويف المشهورة طلعت في مونديال 1974، على مدافع أي منتخب؟ | السويد | بلغاريا، أوروغواي، البرازيل |
+| بيركامب نزّل الكرة الطويلة ولعبها في الزاوية آخر دقيقة بمونديال 1998. على مين؟ | الأرجنتين | يوغوسلافيا، البرازيل، كرواتيا |
+| كرة ميتوما اللي كانت طالعة بالملي وما طلعت، جابت فوز اليابان في 2022 على مين؟ | إسبانيا | ألمانيا، كوستاريكا، كرواتيا |
+| «معركة نورمبرغ» في 2006 فيها 4 مطرودين. هولندا ضد مين؟ | البرتغال | الأرجنتين، ساحل العاج، إنجلترا |
+| كريستيانو رونالدو سجل 3 أهداف في مباراة وحدة بمونديال 2018، آخرها فاول في الدقايق الأخيرة. على مين؟ | إسبانيا | المغرب، إيران، أوروغواي |
+| قبل نطحة 2006، زيدان أخذ كرت أحمر في مونديال 1998. قدام مين؟ | السعودية | جنوب أفريقيا، الدنمارك، باراغواي |
+| هدف خاميس رودريغيز اللي نزّلها بصدره وسددها طايرة في 2014، على مين كان؟ | أوروغواي | البرازيل، اليابان، اليونان |
+| احتفال بيبيتو المشهور وهو يهز بيبي في يديه، كان بعد هدفه على مين في 1994؟ | هولندا | أمريكا، الكاميرون، السويد |
+| كرة لامبارد دخلت المرمى والحكم ما حسبها في 2010. قدام مين؟ | ألمانيا | الأرجنتين، الجزائر، أمريكا |
+| دونوفان أهّل أمريكا بهدف في الوقت بدل الضايع في 2010. على مين؟ | الجزائر | سلوفينيا، إنجلترا، غانا |
+
+### العرب في المونديال › مين سواها؟ (`cup-arab` › `arab-who`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| مين سجل أول هدف للسعودية في تاريخ كأس العالم؟ | فؤاد أنور | ماجد عبدالله، سامي الجابر، سعيد العويران |
+| قبل صاروخ سالم على الأرجنتين في 2022، مين سجل هدف التعادل؟ | صالح الشهري | فراس البريكان، سلمان الفرج، ياسر الشهراني |
+| مين صار في 2018 أكبر لاعب يشارك في تاريخ المونديال، وعمره 45؟ | عصام الحضري | فريد موندراغون، روجيه ميلا، دينو زوف |
+| مين سجل هدف فوز السعودية على مصر في آخر ثواني مباراتهم بمونديال 2018؟ | سالم الدوسري | سلمان الفرج، فهد المولد، هتان باهبري |
+| مين سجل هدف فوز الجزائر على ألمانيا الغربية في 1982؟ | بلومي | رابح ماجر، صالح عصاد، جمال زيدان |
+| مين سجل أول هدف للعراق في تاريخ كأس العالم، سنة 1986؟ | أحمد راضي | حسين سعيد، عدنان درجال، ليث حسين |
+| مين سجل أول هدف للإمارات في كأس العالم، على ألمانيا في 1990؟ | خالد إسماعيل | علي ثاني، عدنان الطلياني، زهير بخيت |
+| مين سجل ضربة جزاء مصر المشهورة على هولندا في 1990؟ | مجدي عبدالغني | حسام حسن، جمال عبدالحميد، إبراهيم حسن |
+| مين المغربي اللي طار فوق الحارس وسجل الرأسية على البرتغال في 2022؟ | النصيري | حكيم زياش، سفيان بوفال، عطية الله |
+| مين اللي حسم التأهل على إسبانيا في 2022 بضربة بانينكا؟ | أشرف حكيمي | حكيم زياش، عبدالحميد صابيري، بدر بانون |
+| مين سجل الهدف على روسيا اللي أهّل الجزائر لدور الـ16 في 2014؟ | إسلام سليماني | ياسين براهيمي، عبدالمؤمن جابو، سفيان فغولي |
+| مين سجل هدف فوز تونس على فرنسا في مونديال 2022؟ | وهبي الخزري | يوسف المساكني، عيسى العيدوني، نعيم السليتي |
+
+### العرب في المونديال › وش القصة؟ (`cup-arab` › `arab-what`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| العويران قطع الملعب كله وسجل في 1994. على أي منتخب؟ | بلجيكا | هولندا، المغرب، السويد |
+| ليش وقف لاعبين الكويت وخلّوا فرنسا تسجل في 1982؟ | سمعوا صافرة من المدرجات | نزلت كرة ثانية للملعب، واحد من الجمهور نزل، شافوا راية الحكم المساعد |
+| الشيخ فهد الأحمد نزل الملعب يعترض على هدف فرنسا في 1982. وش صار للهدف؟ | الحكم لغاه | انحسب والكويت انسحبت، انعاد من ضربة حرة، انحسب والحكم طرد الشيخ |
+| «فضيحة خيخون» في 1982 طلّعت الجزائر من البطولة. ألمانيا الغربية كانت تلعب مع مين؟ | النمسا | تشيلي، إيطاليا، إسبانيا |
+| أي منتخب عربي حقق أول فوز للعرب في كأس العالم؟ | تونس | الجزائر، مصر، المغرب |
+| أي منتخب عربي شارك في كأس العالم قبل الكل؟ | مصر | المغرب، تونس، الجزائر |
+| أي منتخب عربي كان أول واحد يتأهل من دور المجموعات؟ | المغرب | السعودية، الجزائر، تونس |
+| أي مدرب أقالته السعودية وسط مونديال 1998، قبل آخر مباراة؟ | كارلوس ألبرتو باريرا | خورخي سولاري، ناصر الجوهر، ماركوس باكيتا |
+
+### تمائم وأغاني › التميمة (`cup-symbols` › `mascot`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| وش كانت تميمة مونديال إسبانيا 1982؟ | برتقالة | ثور، شمس، زيتونة |
+| تميمة مونديال المكسيك 1986 لابسة قبعة مكسيكية وشنب. وش هي؟ | فلفل حار | صبّارة، أفوكادو، كوز ذرة |
+| وش كان راس «تشاو»، تميمة مونديال إيطاليا 1990؟ | كرة قدم | مكعب روبيك، قطعة بيتزا، خوذة روماني |
+| وش كانت تميمة مونديال أمريكا 1994؟ | كلب | نسر، دب، حصان |
+| وش كان «فوتيكس»، تميمة مونديال فرنسا 1998؟ | ديك | ذيب، أسد، كلب |
+| ألمانيا 2006 كانت تميمتها أسد، والناس ضحكت على لبسه. وش كان ناقصه؟ | البنطلون | الجزمة، القميص، الشعر |
+| «زاكومي» تميمة جنوب أفريقيا 2010 شعره أخضر. وش هو؟ | نمر | أسد، فيل، غزال |
+| أي حيوان كان تميمة مونديال البرازيل 2014؟ | المدرّع | الببغاء، الجاغوار، القرد |
+| وش كانت تميمة مونديال روسيا 2018، اللي لابسة نظارة؟ | ذيب | دب، نمر سيبيري، قطة |
+| أول تميمة في تاريخ المونديال كانت في إنجلترا 1966. وش هي؟ | أسد | كلب بولدوغ، ثعلب، ديك |
+| مونديال 2026 له ثلاث تمائم. وش حيوان كندا؟ | موظ | قندس، دب قطبي، نسر |
+
+### تمائم وأغاني › الكرة والأغنية (`cup-symbols` › `ball-and-song`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| وش اسم كرة مونديال كوريا واليابان 2002؟ | فيفرنوفا | تريكولور، تيم غايست، جابولاني |
+| وش اسم كرة مونديال ألمانيا 2006؟ | تيم غايست | فيفرنوفا، برازوكا، تيلستار |
+| وش اسم كرة مونديال 2026؟ | تريوندا | الرحلة، برازوكا، تريكولور |
+| مين غنّى «La Copa de la Vida» (أليه أليه أليه) لمونديال 1998؟ | ريكي مارتن | إنريكي إغليسياس، مارك أنتوني، شاكيرا |
+| أغنية «Wavin' Flag» اشتهرت مع مونديال 2010. مين غنّاها؟ | كنعان | شاكيرا، إيكون، بيتبول |
+| مين غنّى أغنية مونديال 2014 مع جينيفر لوبيز؟ | بيتبول | ريكي مارتن، جيسون ديرولو، إنريكي إغليسياس |
+| أي نجم كوري غنّى في افتتاح مونديال قطر 2022؟ | جونغكوك | جيمين، PSY، جي دراغون |
+
+### مونديال 2026 › مين؟ (`cup-2026` › `wc26-who`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| مين سجل هدف فوز إسبانيا على الأرجنتين في نهائي 2026؟ | فيران توريس | ميكيل ميرينو، لامين يامال، أويارزابال |
+| أي لاعب إسباني نزل احتياط في 2026 وسجل هدف الفوز آخر الوقت مرتين ورا بعض؟ | ميكيل ميرينو | فيران توريس، نيكو ويليامز، داني أولمو |
+| مين اللي طلع له الأحمر من الأرجنتين وهم يلعبون نهائي 2026 قدام إسبانيا؟ | إنزو فرنانديز | دي بول، روميرو، ماك أليستر |
+| الحارس «فوزينيا»، عمره 40 وصار نجم السوشال في مونديال 2026. مع أي منتخب؟ | الرأس الأخضر | كوراساو، باراغواي، الكونغو الديمقراطية |
+| مين سجل هدف مصر الثاني لما تقدمت 2-0 على الأرجنتين في 2026؟ | مصطفى زيكو | محمد صلاح، عمر مرموش، تريزيغيه |
+| مين كان أصغر لاعب في مونديال 2026، عمره 17 سنة؟ | جيلبرتو مورا | لامين يامال، إستيفاو، باو كوبارسي |
+| أي مهاجم أمريكي أخذ كرت أحمر في 2026 والفيفا سمحت له يلعب المباراة اللي بعدها؟ | بالوغون | بوليسيك، تيموثي ويا، ريكاردو بيبي |
+
+### مونديال 2026 › وش صار؟ (`cup-2026` › `wc26-what`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| مبابي سجل أول أهدافه في 2026 واحتفل كأنه يعزف على آلة. وش هي؟ | ناي (فلوت) | كمان، بيانو، طبلة |
+| جمهور النرويج في 2026 اشتهر بحركة جماعية في المدرجات. وش كانوا يسوون؟ | يجدّفون | يصفقون فوق روسهم، ينطون وظهورهم للملعب، يلوّحون بالمناديل |
+| طفل صغير خطف الكاميرات في مدرجات مونديال 2026 وهو يشجع أخوه. مين أخوه؟ | لامين يامال | نيكو ويليامز، كيليان مبابي، جود بيلينغهام |
+| أي أغنية صارت نشيد جمهور أمريكا في مونديال 2026؟ | Country Roads | Sweet Caroline، YMCA، Seven Nation Army |
+| «ميرلين» صار ترند في مونديال 2026. وش هو؟ | بطة | أخطبوط، كلب، قطة |
+| هندرسون ما لعب ولا دقيقة قدام المكسيك في 2026، ومع كذا انكسرت يده بعد المباراة. كيف؟ | طاح وهو ينط لوحات الإعلان | ضربته كرة وهو على الدكة، تزحلق في غرفة الملابس، انصدم بحارس المرمى وهو يحتفل |
+| وش الشي اللي صار لأول مرة في نهائي مونديال 2026؟ | حفلة غنائية بين الشوطين | الحسم بركلات ترجيح، استخدام الـVAR، طرد لاعب |
+
+### مونديال 2026 › على مين؟ (`cup-2026` › `wc26-against`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| كريستيانو صاح للكاميرا «أنا رجعت» بعد ما سجل في 2026. على مين؟ | أوزبكستان | كولومبيا، الكونغو الديمقراطية، كرواتيا |
+| لامين يامال سجل أول هدف له في كأس العالم سنة 2026. على مين؟ | السعودية | الرأس الأخضر، أوروغواي، النمسا |
+| هالاند سجل هدفين آخر المباراة وطلّع منتخب كبير من مونديال 2026. مين هو؟ | البرازيل | إنجلترا، فرنسا، ألمانيا |
+| مصر في 2026 فازت بركلات الترجيح في أول دور إقصائي. على مين؟ | أستراليا | إيران، بلجيكا، الأرجنتين |
+| المغرب في 2026 طلّع منتخب أوروبي كبير بركلات الترجيح. مين هو؟ | هولندا | إسبانيا، البرتغال، ألمانيا |
+
+### أرقام المونديال › رقم القميص (`cup-numbers` › `shirt`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| كم كان رقم ميسي في أول مونديال له، 2006؟ | 19 رقم القميص | 1 إلى 26 |
+| كم كان رقم غوتزه لما سجل هدف نهائي 2014؟ | 19 رقم القميص | 1 إلى 26 |
+| كم كان رقم ماتيرازي لما نطحه زيدان في 2006؟ | 23 رقم القميص | 1 إلى 26 |
+| كم كان رقم أوين لما سجل هدفه الخرافي على الأرجنتين في 1998؟ | 20 رقم القميص | 1 إلى 26 |
+| كم كان رقم توماس مولر في مونديال 2010 و2014؟ | 13 رقم القميص | 1 إلى 26 |
+| كم كان رقم كرويف في مونديال 1974؟ | 14 رقم القميص | 1 إلى 26 |
+| كم كان رقم هنري مع فرنسا في مونديال 1998؟ | 12 رقم القميص | 1 إلى 26 |
+| كم كان رقم كريستيانو رونالدو في أول مونديال له، 2006؟ | 17 رقم القميص | 1 إلى 26 |
+| كم كان رقم كلوزه لما صار هداف مونديال 2006؟ | 11 رقم القميص | 1 إلى 26 |
+| كم كان رقم بيرلو في مونديال 2006؟ | 21 رقم القميص | 1 إلى 26 |
+| المهاجم الغاني جيان كان لابس رقم غريب على مهاجم في 2010. كم؟ | 3 رقم القميص | 1 إلى 26 |
+| كم كان رقم سالم الدوسري في مونديال 2018، قبل ما ياخذ الـ10؟ | 18 رقم القميص | 1 إلى 26 |
+| كم كان رقم سامي الجابر في أول مونديال له، 1994؟ | 12 رقم القميص | 1 إلى 26 |
+| كم كان رقم سعيد العويران في مونديال 1994؟ | 10 رقم القميص | 1 إلى 26 |
+| كم كان رقم روجيه ميلا وهو يرقص عند الراية في 1990؟ | 9 رقم القميص | 1 إلى 26 |
+| كم كان رقم كانتي لما أخذ مونديال 2018؟ | 13 رقم القميص | 1 إلى 26 |
+
+### أرقام المونديال › الدقيقة (`cup-numbers` › `minute`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في أي دقيقة انطرد زيدان في نهائي 2006؟ | 110 دقيقة | 1 إلى 120 |
+| في أي دقيقة انطرد روني قدام البرتغال في 2006؟ | 62 دقيقة | 1 إلى 120 |
+| في أي دقيقة سجل مارادونا هدف «يد الله» في 1986؟ | 51 دقيقة | 1 إلى 120 |
+| في أي دقيقة جا هدف سعيد العويران التاريخي في مونديال 1994؟ | 5 دقيقة | 1 إلى 120 |
+| في أي دقيقة سجل غوتزه هدف نهائي 2014؟ | 113 دقيقة | 1 إلى 120 |
+| هدف هولندا الثاني على الأرجنتين في 2022 جا بعد كم دقيقة من بداية المباراة، مع الوقت الضايع؟ | 101 دقيقة | 1 إلى 120 |
+| نهائي 2026 بين إسبانيا والأرجنتين انحسم بهدف واحد. في أي دقيقة جا؟ | 106 دقيقة | 1 إلى 120 |
+| في الـ7-1، في أي دقيقة صارت النتيجة 5-0 لألمانيا؟ | 29 دقيقة | 1 إلى 120 |
+
+### أرقام المونديال › كم العدد؟ (`cup-numbers` › `count`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| كم بطاقة صفراء طلعت في «معركة نورمبرغ» في مونديال 2006؟ | 16 بطاقة | 1 إلى 30 |
+| كم بطاقة صفراء طلّع الحكم هاورد ويب في نهائي 2010؟ | 14 بطاقة | 1 إلى 30 |
+| كم هدف سجل كلوزه في كل مشاركاته بالمونديال؟ | 16 هدف | 1 إلى 30 |
+| كم هدف سجل رونالدو البرازيلي في مونديال 2002؟ | 8 هدف | 1 إلى 30 |
+| كم هدف دخل مرمى السعودية في مبارياتها الثلاث بمونديال 2002؟ | 12 هدف | 1 إلى 30 |
+| كم مباراة لعب ميسي في تاريخ المونديال لين نهاية 2022؟ | 26 مباراة | 1 إلى 30 |
+| كم ملعب استضاف مونديال كوريا واليابان 2002؟ | 20 ملعب | 1 إلى 30 |
+| كم منتخب شارك في أول مونديال، 1930؟ | 13 منتخب | 1 إلى 30 |
+| كم تصدي سوّى مارتينيز في نهائي 2026 مع الأشواط الإضافية؟ | 11 تصدي | 1 إلى 30 |
+| بعد كم ثانية سجل التركي هاكان شوكور أسرع هدف في تاريخ المونديال، سنة 2002؟ | 11 ثانية | 1 إلى 30 |
+
+### أرقام المونديال › كم كان عمره؟ (`cup-numbers` › `age`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| كم كان عمر روجيه ميلا لما سجل على روسيا في 1994؟ | 42 سنة | 15 إلى 50 |
+| كم كان عمر الحارس دينو زوف لما رفع كأس 1982؟ | 40 سنة | 15 إلى 50 |
+| كم كان عمر أوين لما راوغ الأرجنتين كلها وسجل في 1998؟ | 18 سنة | 15 إلى 50 |
+| كم كان عمر ميسي لما رفع كأس 2022؟ | 35 سنة | 15 إلى 50 |
+| كم كان عمر مبابي لما سجل في نهائي 2018؟ | 19 سنة | 15 إلى 50 |
+| كم كان عمر كريستيانو رونالدو وهو يلعب مونديال 2026؟ | 41 سنة | 15 إلى 50 |
+| كم كان عمر مارادونا لما رفع كأس 1986؟ | 25 سنة | 15 إلى 50 |
 
 ## Machine-Readable Family Catalog
 
@@ -1482,6 +1731,6319 @@ FIFA sources and authoritative match records; label the exact edition.
       ],
       "capacity": 40,
       "pausedReason": "ما فيه ويكي صوت لكرة القدم يدوّر فيه المحرك، والمقطع يحتاج رفعًا يدويًا. تنتظر مصدر صوت (D-134)."
+    },
+    {
+      "familyKey": "cup-moments",
+      "name": "لحظات المونديال",
+      "description": "لحظة مشهورة عاشها الناس في كأس العالم: مين بطلها، وش صار فيها، وعلى مين كانت. السؤال وجوابه من bank بالحرف (content-sources/football/world-cup/cup-moments.json).",
+      "playerSolve": "تتذكر اللقطة وتختار بطلها أو تفاصيلها",
+      "modality": "text",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "who-was-it",
+          "name": "مين صاحب اللقطة؟",
+          "brief": "لاعب أو حارس أو مشهور وراء لحظة يذكرها الناس؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 43
+        },
+        {
+          "key": "what-happened",
+          "name": "وش صار؟",
+          "brief": "التفصيلة الغريبة في لحظة مشهورة؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 18
+        },
+        {
+          "key": "against-whom",
+          "name": "على مين كانت؟",
+          "brief": "خصم هدف أو لقطة مشهورة؛ السؤال والخيارات من bank بالحرف.",
+          "batchShare": 0.2,
+          "evidenceType": "none",
+          "capacity": 11
+        }
+      ],
+      "bank": [
+        {
+          "key": "wc-grosso-last-pen",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Fabio Grosso scored the decisive penalty of the 2006 World Cup final shootout. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Fabio Grosso",
+            "2006 final"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "With Zinedine Zidane having been sent off in extra-time of the 1-1 draw in Berlin, the game went to a shootout, and it fell to Grosso to score the winning kick."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup",
+              "quote": "In addition, Fabio Grosso clinched the cup for Italy with the decisive spot kick in the penalty shoot-out."
+            },
+            {
+              "source": "theScore",
+              "url": "https://www.thescore.com/mls/news/1972755",
+              "quote": "Grosso's goal propelled the Azzurri to the final, where they beat France on penalties."
+            }
+          ],
+          "prompt": "مين سدد آخر ركلة ترجيح في نهائي 2006 وجاب الكأس لإيطاليا؟",
+          "options": [
+            "غروسو",
+            "بيرلو",
+            "ديل بييرو",
+            "ماتيرازي"
+          ],
+          "reasons": [
+            "سدد أول ركلة لإيطاليا في نفس الترجيح",
+            "سدد الركلة اللي قبل الأخيرة",
+            "سجل ركلته في نفس الترجيح، بس مو الأخيرة"
+          ]
+        },
+        {
+          "key": "wc-baresi-miss",
+          "variant": "who-was-it",
+          "difficulty": "hard",
+          "brief": "Franco Baresi missed Italy's first penalty in the 1994 final shootout, before Baggio. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Franco Baresi",
+            "1994 final"
+          ],
+          "readings": [
+            {
+              "source": "These Football Times",
+              "url": "https://thesefootballtimes.co/2015/07/27/in-celebration-of-roberto-baggio/",
+              "quote": "Franco Baresi’s penalty miss in the final is rarely remembered."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Baggio stepped up to take Italy’s fifth penalty, needing to score to keep the shootout alive after misses from Franco Baresi and Daniele Massaro."
+            },
+            {
+              "source": "WhatCulture",
+              "url": "https://whatculture.com/sport/10-most-famous-world-cup-penalty-misses?page=9",
+              "quote": "Franco Baresi, the captain of Italy, blasted his strike way over the bar to start the shootout but Brazil's Marcio Santos saw his strike saved to even the odds."
+            }
+          ],
+          "prompt": "الكل يذكر ضربة باجيو في نهائي 1994، بس مين ضيّع أول ركلة لإيطاليا؟",
+          "options": [
+            "باريزي",
+            "ألبيرتيني",
+            "إيفاني",
+            "مالديني"
+          ],
+          "reasons": [
+            "سدد في نفس الترجيح وسجل",
+            "سدد في نفس الترجيح وسجل",
+            "لعب النهائي كامل وما سدد"
+          ]
+        },
+        {
+          "key": "wc-schurrle-cross",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "André Schürrle crossed for Mario Götze's winner in the 2014 final. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "André Schürrle",
+            "Mario Götze",
+            "2014 final"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "In the 113th minute, Götze found himself on the end of a cross from fellow substitute André Schürrle."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Andre Schurrle’s cross from the left was taken in stride by Gotze, who volleyed past Sergio Romero in goal."
+            }
+          ],
+          "prompt": "مين رفع الكرة لغوتزه في هدف نهائي 2014؟",
+          "options": [
+            "شورله",
+            "مولر",
+            "كروس",
+            "أوزيل"
+          ],
+          "reasons": [
+            "كان أخطر مهاجمين ألمانيا في البطولة",
+            "أكثر لاعب يوزع في وسط ألمانيا",
+            "غوتزه دخل وهو في الملعب، وتمريراته مشهورة"
+          ]
+        },
+        {
+          "key": "wc-dejong-kick",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Nigel de Jong kicked Xabi Alonso in the chest in the 2010 final. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Nigel de Jong",
+            "Xabi Alonso",
+            "2010 final"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "The 2010 World Cup final is often remembered for a single shocking moment: Nigel de Jong’s flying, studs-to-the-chest kick on Spain’s Xabi Alonso."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Just after Alonso headed the ball, De Jong caught the midfielder with a foot straight to his chest, prompting understandable outrage from the Spanish team."
+            },
+            {
+              "source": "Sky Sports",
+              "url": "https://www.skysports.com/football/news/6256210/world-domination-for-spain",
+              "quote": "Cue another brutish incident in the 28th minute, with De Jong the culprit. The Manchester City enforcer dangled a high boot and his studs slammed into the chest of Alonso."
+            }
+          ],
+          "prompt": "مين ركل تشابي ألونسو في صدره في نهائي 2010؟",
+          "options": [
+            "دي يونغ",
+            "فان بوميل",
+            "هايتينغا",
+            "كاوت"
+          ],
+          "reasons": [
+            "شريكه في الوسط ومعروف بخشونته",
+            "انطرد في نفس النهائي، بس على مخالفة ثانية",
+            "لعب نفس النهائي"
+          ]
+        },
+        {
+          "key": "wc-rijkaard-spit",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Frank Rijkaard spat on Rudi Völler at the 1990 World Cup. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Frank Rijkaard",
+            "Rudi Völler",
+            "1990"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/2019/06/21/50-biggest-controversies-football-history",
+              "quote": "Remember when Frank Rijkaard spat on him during the World Cup?"
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "The referee thus sent both players off, and Rijkaard again spat at Voller’s curly mullet as the pair walked off the pitch."
+            }
+          ],
+          "prompt": "في مونديال 1990، أي لاعب هولندي تفل على الألماني فولر وانطرد الاثنين؟",
+          "options": [
+            "ريكارد",
+            "خوليت",
+            "فان باستن",
+            "كومان"
+          ],
+          "reasons": [
+            "نجم هولندا وشعره أشهر من ريكارد",
+            "لعب نفس المباراة",
+            "مدافع هولندا وكان قريب من فولر"
+          ]
+        },
+        {
+          "key": "wc-weghorst-two",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Wout Weghorst came on and scored both Dutch goals against Argentina in 2022. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Wout Weghorst",
+            "2022"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "In the 101st minute, a daring, low-pass free kick fooled the world, allowing Weghorst to equalize and send the match into extra time."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Argentina eventually won 4-3 on penalties after a 2-2 draw, but they had been leading 2-0 untl the 83rd minute, only for substitute Wout Weghorst to score a late brace and force extra-time and, subsequently, a shootout."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+              "quote": "The second quarter-final match, between Argentina and the Netherlands, later dubbed as the Battle of Lusail saw Nahuel Molina and Messi score for Argentina before Wout Weghorst equalised with two goals shortly before the end of the game."
+            }
+          ],
+          "prompt": "هولندا كانت خسرانة 2-0 من الأرجنتين في 2022. مين نزل احتياط وسجل الهدفين؟",
+          "options": [
+            "فيغهورست",
+            "لوك دي يونغ",
+            "غاكبو",
+            "ديباي"
+          ],
+          "reasons": [
+            "مهاجم طويل نزل احتياط في نفس المباراة",
+            "هداف هولندا في نفس البطولة",
+            "بدأ المباراة وطلع"
+          ]
+        },
+        {
+          "key": "wc-pavard",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Benjamin Pavard scored the volley that made it 2-2 against Argentina in 2018. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Benjamin Pavard",
+            "2018"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "Pavard would hit a half-volley with his right foot, which created a top-spin effect that sent the ball swerving into the top-left corner, far beyond reach of Argentinian goalkeeper Franco Armani."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_final",
+              "quote": "However, in the 57th minute, Benjamin Pavard shot a half-volley from outside the penalty area of 21 yards; to the top-left corner to brought France level again."
+            }
+          ],
+          "prompt": "مين صاحب التسديدة الطايرة اللي رجّعت فرنسا 2-2 مع الأرجنتين في 2018؟",
+          "options": [
+            "بافارد",
+            "لوكاس هيرنانديز",
+            "بوغبا",
+            "غريزمان"
+          ],
+          "reasons": [
+            "هو اللي رفع الكرة، مو اللي سددها",
+            "تسديداته البعيدة مشهورة",
+            "سجل في نفس المباراة من ضربة جزاء"
+          ]
+        },
+        {
+          "key": "wc-oscar-7-1",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Oscar scored Brazil's only goal in the 7-1 loss to Germany in 2014. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Oscar",
+            "Brazil 1-7 Germany"
+          ],
+          "readings": [
+            {
+              "source": "theScore",
+              "url": "https://thescore.com/worldcup/news/534626",
+              "quote": "Oscar picks up a long pass and finishes the consolation goal smartly all alone past Neuer, which sends the German keeper (and Jerome Boateng) into a total rage."
+            },
+            {
+              "source": "Bleacher Report",
+              "url": "https://bleacherreport.com/articles/2123429-brazils-worst-nightmare-comes-true-as-germany-eviscerate-world-cup-dreams",
+              "quote": "Oscar then belatedly, perhaps undeservedly, scored a well-taken equaliser after breaking in behind the German defence—a turn of events that was greeted with anger by Neuer and boos from a thoroughly disgusted crowd."
+            },
+            {
+              "source": "Yahoo Sports UK",
+              "url": "https://uk.sports.yahoo.com/news/world-cup-stunning-moments-germany-100020526.html",
+              "quote": "There were two more German goals in the second half, both scored by the substitute Andre Schürrle, though there could have been more: Oscar's last-minute consolation for Brazil came seconds after Mesut Özil had been one on one with Júlio César, only to miss the chance."
+            }
+          ],
+          "prompt": "في الـ7-1، مين سجل هدف البرازيل الوحيد؟",
+          "options": [
+            "أوسكار",
+            "هالك",
+            "فريد",
+            "ويليان"
+          ],
+          "reasons": [
+            "بدأ نفس المباراة وطلع بين الشوطين",
+            "كان مهاجم البرازيل الأساسي",
+            "نزل احتياط في نفس المباراة"
+          ]
+        },
+        {
+          "key": "wc-thuram-two",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Defender Lilian Thuram scored both France goals in the 1998 semi-final with Croatia. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Lilian Thuram",
+            "1998"
+          ],
+          "readings": [
+            {
+              "source": "Sportskeeda",
+              "url": "https://sportskeeda.com/football/5-footballers-scored-all-international-goals-fifa-world-cup/3",
+              "quote": "In his 142 appearances for the national team, Thuram scored only two goals and both of them came in a World Cup Semifinal!"
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Croatia had taken the lead through Davor Suker when Thuram, France’s right-back, burst forward and equalised."
+            },
+            {
+              "source": "FIFA",
+              "url": "https://inside.fifa.com/en/news/worldcupathome-titanic-thuram-sinks-croatia-3072150",
+              "quote": "It is practically impossible to discuss the 1998 semi-final without considering the role played by Thuram."
+            }
+          ],
+          "prompt": "مين المدافع اللي سجل هدفي فرنسا على كرواتيا في نصف نهائي 1998؟",
+          "options": [
+            "تورام",
+            "بلان",
+            "ديسايي",
+            "ليزارازو"
+          ],
+          "reasons": [
+            "مدافع هداف، بس انطرد في هذي المباراة",
+            "مدافع فرنسا، وطرده كان في النهائي",
+            "سجل في نفس البطولة على السعودية"
+          ]
+        },
+        {
+          "key": "wc-tardelli",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Marco Tardelli's screaming run after scoring in the 1982 final. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Marco Tardelli",
+            "1982 final"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/26-world-cup-images-world-will-never-forget",
+              "quote": "Another iconic celebration, this time from Italy’s Marco Tardelli."
+            },
+            {
+              "source": "theScore",
+              "url": "https://www.thescore.com/mls/news/1972755",
+              "quote": "Marco Tardelli's celebration had it all: clenched fists, a guttural roar, and the look of madness in his eyes."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/features/the-most-iconic-goal-celebrations",
+              "quote": "Fists clenched, Marco Tardelli ran towards the Italian bench, screaming \"gol, gol\" after scoring against West Germany in the 1982 World Cup final."
+            }
+          ],
+          "prompt": "مين صاحب الصرخة والركض المشهور بعد هدفه في نهائي 1982؟",
+          "options": [
+            "تارديلي",
+            "باولو روسي",
+            "ألتوبيلي",
+            "كابريني"
+          ],
+          "reasons": [
+            "سجل الهدف الأول في نفس النهائي",
+            "سجل الهدف الثالث في نفس النهائي",
+            "ضيّع ضربة جزاء في نفس النهائي"
+          ]
+        },
+        {
+          "key": "wc-keane-saipan",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Roy Keane left the Ireland camp in Saipan before the 2002 World Cup after a row with Mick McCarthy. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Roy Keane",
+            "Republic of Ireland 2002"
+          ],
+          "readings": [
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/gallery/50-greatest-footballing-feuds",
+              "quote": "Unsurprisingly, Keane was sent home and didn’t play for Ireland, who reached the last 16, again under McCarthy."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Keane launched a scathing attack on Ireland’s preparations and training base in Saipan, which sparked a blazing row with McCarthy."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/2019/06/21/50-biggest-controversies-football-history",
+              "quote": "The happy-go-lucky, man-of-the-people Roy Keane walked out on his Republic of Ireland teammates in the build-up to the 2002 World Cup in South Korea following an altercation with coach Mick McCarthy, which I'm sure was very civil and courteous."
+            }
+          ],
+          "prompt": "أي نجم إيرلندي ترك المعسكر قبل مونديال 2002 بأيام بعد خناقة مع مدربه؟",
+          "options": [
+            "روي كين",
+            "روبي كين",
+            "داميان داف",
+            "شاي غيفن"
+          ],
+          "reasons": [
+            "نفس اسم العائلة، بس كمّل البطولة وسجل",
+            "من نجوم إيرلندا في نفس البطولة",
+            "حارس إيرلندا في نفس البطولة"
+          ]
+        },
+        {
+          "key": "wc-krul",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Tim Krul came on only for the shootout against Costa Rica in 2014. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Tim Krul",
+            "2014"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "With seconds to go in extra-time against Costa Rica, and with the match heading to a penalty shootout, Krul was substituted on in the final minute so that he could face the spot kicks."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup",
+              "quote": "The Netherlands reached the semi-finals for the second consecutive tournament, after overcoming Costa Rica in a penalty shoot-out following a 0–0 draw at the end of extra time, with goalkeeper Tim Krul having been substituted on for the shoot-out and saving two penalties."
+            }
+          ],
+          "prompt": "مين الحارس اللي دخلته هولندا بس عشان ركلات الترجيح قدام كوستاريكا في 2014؟",
+          "options": [
+            "كرول",
+            "سيليسن",
+            "فورم",
+            "ستيكلينبورغ"
+          ],
+          "reasons": [
+            "هو الحارس اللي طلع عشانه",
+            "من حراس هولندا في نفس البطولة",
+            "حارس هولندا في نهائي 2010"
+          ]
+        },
+        {
+          "key": "wc-bouba-diop",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Papa Bouba Diop scored against France in 2002 and Senegal danced around his shirt. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Papa Bouba Diop",
+            "Senegal 2002"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/26-world-cup-images-world-will-never-forget",
+              "quote": "Senegal made its World Cup debut in 2002 and pulled off the unthinkable in its very first game on the world stage—beating reigning champions France 1–0, thanks to a goal from the late Papa Bouba Diop, famously celebrated as he and his teammates danced around his shirt on the pitch."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en-us/lists/bebeto-tardelli--the-most-iconic-world-cup-celebrations-of-all-time/78j6ea7zmn8h1vsnboz4ueavm",
+              "quote": "Senegal were less than favourites heading into their fixture against defending champions France in 2002, and when Papa Boupa Diop scored unexpectedly to stun Les Bleus, he and his team celebrated accordingly."
+            }
+          ],
+          "prompt": "مين سجل للسنغال على فرنسا في افتتاح 2002، ورقصوا حول قميصه؟",
+          "options": [
+            "بوبا ديوب",
+            "الحاج ضيوف",
+            "هنري كامارا",
+            "خليلو فاديغا"
+          ],
+          "reasons": [
+            "صنع الهدف وما سجله",
+            "هداف السنغال على السويد في نفس البطولة",
+            "كان نجم وسط السنغال في نفس البطولة"
+          ]
+        },
+        {
+          "key": "wc-simunic",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Josip Šimunić was booked three times by referee Graham Poll in 2006. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Josip Šimunić",
+            "Graham Poll",
+            "2006"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "Only until a third card was shown to Šimunić that the defender actually left the pitch."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/2019/06/21/50-biggest-controversies-football-history",
+              "quote": "Croat defender Josip Simunic managed to earn three bookings in the match, eventually walking when Poll showed the hat-trick-completing yellow AFTER the final whistle had been blown."
+            }
+          ],
+          "prompt": "حكم إنجليزي عطى لاعب كرواتي 3 بطاقات صفراء في مباراة وحدة بمونديال 2006. مين اللاعب؟",
+          "options": [
+            "سيمونيتش",
+            "سيميتش",
+            "سرنا",
+            "كوفاتش"
+          ],
+          "reasons": [
+            "كرواتي انطرد في نفس المباراة",
+            "سجل لكرواتيا في نفس المباراة",
+            "سجل لكرواتيا في نفس المباراة"
+          ]
+        },
+        {
+          "key": "wc-diana-ross",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Diana Ross missed a staged penalty at the 1994 opening ceremony. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Diana Ross",
+            "1994 opening ceremony"
+          ],
+          "readings": [
+            {
+              "source": "These Football Times",
+              "url": "https://thesefootballtimes.co/2015/07/27/in-celebration-of-roberto-baggio/",
+              "quote": "Diana Ross’s penalty miss should have been the lowlight of the 1994 World Cup, but Roberto Baggio’s misfortunes would not be outdone."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/26-world-cup-images-world-will-never-forget",
+              "quote": "Diana Ross performed “I’m Coming Out” at the opening ceremony, where she famously missed an open goal penalty at the start of her performance."
+            },
+            {
+              "source": "Flashscore",
+              "url": "https://www.flashscore.com/news/football-fifa-world-cup-most-iconic-moments-list-ranked/zVUnPAt3/",
+              "quote": "Think of the Battle of Nuremberg between Portugal and the Netherlands in 2006, Diana Ross missing a penalty in the opening of the 1994 World Cup, the Battle of Santiago between Uruguay and Italy in 1962, or Paul Gascoigne's tears after losing the semi-final of the 1990 World Cup against Germany?"
+            }
+          ],
+          "prompt": "أي مغنية ضيّعت ضربة الجزاء الاستعراضية في افتتاح مونديال 1994؟",
+          "options": [
+            "ديانا روس",
+            "ويتني هيوستن",
+            "مادونا",
+            "ماريا كاري"
+          ],
+          "reasons": [
+            "من أكبر نجمات أمريكا وقتها، وغنّت في ختام نفس البطولة",
+            "نجمة أمريكا الأولى في التسعينات",
+            "كانت في قمة شهرتها في نفس السنة"
+          ]
+        },
+        {
+          "key": "wc-cambiasso",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Esteban Cambiasso finished Argentina's long passing move against Serbia and Montenegro in 2006. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Esteban Cambiasso",
+            "Argentina 2006"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Consisting of 24 passes, Cambiasso's strike went down in World Cup folklore while Argentina went on to win the game 6-0, as they briefly looked like favourites to win it all."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "In the 31st minute, a patient ballet of teamwork that involved a combination of on-target passes led to Hernán Crespo looping a ball to early-match substitute Esteban Cambiasso."
+            }
+          ],
+          "prompt": "مين ختم هجمة الأرجنتين المشهورة، أكثر من 20 تمريرة، قدام صربيا في 2006؟",
+          "options": [
+            "كامبياسو",
+            "كريسبو",
+            "ريكيلمي",
+            "ماكسي رودريغيز"
+          ],
+          "reasons": [
+            "لعبها له بالكعب قبل الهدف",
+            "صانع لعب الأرجنتين في نفس المباراة",
+            "سجل هدفين في نفس المباراة"
+          ]
+        },
+        {
+          "key": "wc-edmundo",
+          "variant": "who-was-it",
+          "difficulty": "hard",
+          "brief": "Edmundo was named in Ronaldo's place on the first team sheet for the 1998 final. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Edmundo",
+            "Ronaldo",
+            "1998 final"
+          ],
+          "readings": [
+            {
+              "source": "The National",
+              "url": "https://www.thenationalnews.com/sport/football/my-favourite-world-cup-moment-the-ronaldo-mystery-at-france-98-1.737445",
+              "quote": "On it, showing Edmundo starting in Ronaldo's place."
+            },
+            {
+              "source": "The Irish Times",
+              "url": "https://www.irishtimes.com/sport/soccer/international/world-cup-moments-mystery-surrounds-ronaldo-in-1998-1.3494639",
+              "quote": "Sure enough, when it arrived at 8.18pm, a furious Edmundo was on the bench and Ronaldo was in the team."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_final",
+              "quote": "A number of conspiracy theories regarding the incident emerged, including an allegation by striker Edmundo (who had been set to play in Ronaldo's place) that Brazil's team sponsor Nike had pressured Zagallo to reinstate the player."
+            }
+          ],
+          "prompt": "قبل نهائي 1998 بشوي نزلت تشكيلة البرازيل بدون رونالدو. مين كان مكانه؟",
+          "options": [
+            "إدموندو",
+            "بيبيتو",
+            "دينيلسون",
+            "روماريو"
+          ],
+          "reasons": [
+            "لعب النهائي أساسي جنب رونالدو",
+            "نزل احتياط في نفس النهائي",
+            "طلع من القائمة قبل البطولة بسبب الإصابة"
+          ]
+        },
+        {
+          "key": "wc-ahn",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Ahn Jung-hwan's golden goal knocked Italy out in 2002. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Ahn Jung-hwan",
+            "South Korea 2002"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "Italy just couldn’t beat both the host and the officiating; Ahn's game winner for the South Koreans mercifully ended the contest with just three minutes left."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup",
+              "quote": "The other co-hosts, South Korea, defeated Italy 2–1 in extra time in Daejeon with a goal by Ahn Jung-hwan in the 117th minute."
+            }
+          ],
+          "prompt": "مين سجل الهدف الذهبي اللي طلّع إيطاليا من مونديال 2002؟",
+          "options": [
+            "آن جونغ هوان",
+            "سيول كي هيون",
+            "بارك جي سونغ",
+            "هونغ ميونغ بو"
+          ],
+          "reasons": [
+            "سجل هدف التعادل في نفس المباراة",
+            "سجل هدف التأهل على البرتغال في نفس البطولة",
+            "قائد كوريا، وركلته هي اللي طلّعت إسبانيا"
+          ]
+        },
+        {
+          "key": "wc-rivaldo",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Rivaldo held his face after the ball hit his leg against Turkey in 2002. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Rivaldo",
+            "2002"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "Ünsal was shown a red card and the ridicule against Rivaldo began."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Brazil superstar Rivaldo caused a real stir against Turkey in 2002 when he took play-acting to a new level."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/2019/06/21/50-biggest-controversies-football-history",
+              "quote": "Preparing to take a corner, the forward went down like he'd been shot by a sniper after being passed to by Hakan Unsal. In Rivaldo's mind, he had been viciously attacked with a football."
+            }
+          ],
+          "prompt": "الكرة ضربت رجله وطاح ماسك وجهه، قدام تركيا في 2002. مين هو؟",
+          "options": [
+            "ريفالدو",
+            "رونالدينيو",
+            "كافو",
+            "دينيلسون"
+          ],
+          "reasons": [
+            "لعب نفس المباراة",
+            "قائد البرازيل في نفس المباراة",
+            "كان يغيظ الأتراك بمراوغاته في نفس البطولة"
+          ]
+        },
+        {
+          "key": "wc-maicon",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Maicon scored from a very tight angle against North Korea in 2010. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Maicon",
+            "Brazil 2010"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "As Maicon barreled down the flank and into the 18-yard box and caught up to a pinpoint pass by Elano, he powered a shot that whizzed behind keeper Ri Myong-guk and into the net on the tightest of angles."
+            },
+            {
+              "source": "Al Jazeera",
+              "url": "https://www.aljazeera.com/features/2010/6/16/maicons-moment-of-magic",
+              "quote": "Maicon’s run and shot bore more than a passing resemblance to Carlos Alberto’s classic goal from the 1970 final in Mexico."
+            },
+            {
+              "source": "The Irish Times",
+              "url": "https://www.irishtimes.com/sport/no-samba-no-sand-but-maicon-frees-the-frozen-favourites-1.678934",
+              "quote": "The first goal came as a relief to the Brazilians and it came not from any of their illustrious frontmen but from a deft strike by right-back Maicon."
+            }
+          ],
+          "prompt": "مين سجل من زاوية شبه مستحيلة على كوريا الشمالية في 2010؟",
+          "options": [
+            "مايكون",
+            "إيلانو",
+            "داني ألفيش",
+            "روبينيو"
+          ],
+          "reasons": [
+            "سجل الهدف الثاني في نفس المباراة",
+            "ظهير أيمن مثله، ونزل احتياط",
+            "صنع في نفس المباراة وما سجل"
+          ]
+        },
+        {
+          "key": "wc-salenko",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Oleg Salenko scored five goals in one match, against Cameroon in 1994. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Oleg Salenko",
+            "1994"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "Russia's Salenko scores five goals against Cameroon in the 1994 FIFA World Cup."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "While iconic forward Roger Milla got on the scoresheet for the Indomitable Lions, it was Salenko who wrote himself into the history books by becoming the first player to ever score five goals in a single World Cup game as Russia ran out 6-1 winners."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics",
+              "quote": "Bottom: Oleg Salenko (lower left) the only player to score five goals in a single FIFA World Cup match."
+            }
+          ],
+          "prompt": "لين نهاية مونديال 2026، مين اللاعب الوحيد اللي سجل 5 أهداف في مباراة وحدة بالمونديال؟",
+          "options": [
+            "سالينكو",
+            "فونتين",
+            "كلوزه",
+            "أوزيبيو"
+          ],
+          "reasons": [
+            "سجل 13 في بطولة وحدة، بس أكثر شي 4 في مباراة",
+            "هداف تاريخي، وأكثر شي له 3 في مباراة",
+            "سجل 4 في مباراة وحدة سنة 1966"
+          ]
+        },
+        {
+          "key": "wc-golden-goal",
+          "variant": "who-was-it",
+          "difficulty": "hard",
+          "brief": "Laurent Blanc scored the first golden goal in World Cup history, against Paraguay in 1998. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Laurent Blanc",
+            "1998"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "French defender Laurent Blanc scored the first golden goal to eliminate Paraguay in the 1998 FIFA World Cup."
+            },
+            {
+              "source": "FIFA",
+              "url": "https://inside.fifa.com/en/news/worldcupathome-titanic-thuram-sinks-croatia-3072150",
+              "quote": "All that changed, however, in the Round of 16, where they required a golden goal from Laurent Blanc to see off the resilient challenge of Paraguay."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "67Blanc's Golden Goal (1998)"
+            }
+          ],
+          "prompt": "مين سجل أول هدف ذهبي في تاريخ المونديال؟",
+          "options": [
+            "بلان",
+            "تريزيغيه",
+            "آن جونغ هوان",
+            "هنري كامارا"
+          ],
+          "reasons": [
+            "هدفه الذهبي المشهور كان في نهائي يورو 2000",
+            "سجل هدف ذهبي، بس بعدها بأربع سنين",
+            "سجل هدف ذهبي للسنغال بعدها بأربع سنين"
+          ]
+        },
+        {
+          "key": "wc-van-persie",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Robin van Persie's flying header against Spain in 2014. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Robin van Persie",
+            "2014"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "Robin Van Persie's header helped Netherlands defeat Spain."
+            },
+            {
+              "source": "90min",
+              "url": "https://www.90min.com/best-goals-football-history",
+              "quote": "A 5-1 comeback thrashing was led by Arjen Robben and Robin van Persie, the latter equalising with a truly extraordinary diving header."
+            }
+          ],
+          "prompt": "مين صاحب الرأسية الطايرة اللي فتحت خماسية هولندا على إسبانيا في 2014؟",
+          "options": [
+            "فان بيرسي",
+            "روبن",
+            "سنايدر",
+            "دي فراي"
+          ],
+          "reasons": [
+            "سجل هدفين في نفس المباراة",
+            "لعب نفس المباراة وما سجل",
+            "مدافع سجل في نفس المباراة"
+          ]
+        },
+        {
+          "key": "wc-zuniga",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Colombia's Juan Zúñiga injured Neymar's back in 2014. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Juan Zúñiga",
+            "Neymar",
+            "2014"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/37371055/neymar-injured-brazil-win",
+              "quote": "However, the gloss was taken off the win after Neymar went down injured following a heavy challenge from Zuniga."
+            },
+            {
+              "source": "FC Barcelona",
+              "url": "https://www.fcbarcelona.com/en/news/1122582/injured-neymar-out-of-the-world-cup",
+              "quote": "Towards the end of last night’s game, which saw the hosts through to the final four, Neymar Jr took a knock in the back from Zúñiga, causing a fracture to his third lumbar vertebra."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "A knee in the back from Juan Zuniga had fractured his vertebra, ruling him out for the rest of the competition. It was an emotional moment for the home crowd and Neymar’s team-mates, but what followed in the semi-finals was even more devastating..."
+            }
+          ],
+          "prompt": "أي لاعب كولومبي ضرب نيمار بركبته في ظهره وخلّص بطولته في 2014؟",
+          "options": [
+            "زونيغا",
+            "كوادرادو",
+            "ييبيس",
+            "أرميرو"
+          ],
+          "reasons": [
+            "لعب نفس المباراة",
+            "قائد كولومبيا في نفس المباراة",
+            "ظهير كولومبيا الثاني"
+          ]
+        },
+        {
+          "key": "wc-caballero",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Argentina keeper Willy Caballero gifted Croatia's Ante Rebić a goal in 2018. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Willy Caballero",
+            "Argentina 2018"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "For some reason, Caballero decided to try and chip the ball over Ante Rebic, but failed miserably, allowing the striker to simply volley the opener into an empty net early in the second half."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_final",
+              "quote": "Croatia went on to beat Argentina 3–0, taking the lead in the second half when goalkeeper Willy Caballero's attempted clearance was intercepted by Ante Rebić, and then scoring twice more through Modrić and Ivan Rakitić."
+            }
+          ],
+          "prompt": "أي حارس غلط في تمريرة وأهدى كرواتيا هدف على الأرجنتين في 2018؟",
+          "options": [
+            "كاباييرو",
+            "أرماني",
+            "روميرو",
+            "غوزمان"
+          ],
+          "reasons": [
+            "أخذ مكانه بعد هذي المباراة",
+            "الحارس الأساسي، طلع من القائمة قبل البطولة بإصابة",
+            "حارس ثالث في نفس القائمة"
+          ]
+        },
+        {
+          "key": "wc-lukaku-dugout",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Romelu Lukaku punched the dugout after missing chances against Croatia in 2022. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Romelu Lukaku",
+            "Belgium 2022"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "After full-time, Lukaku was fuming, and punched a dugout in chaotic, embarrassing scenes for the former Chelsea star."
+            },
+            {
+              "source": "Yahoo Sports UK",
+              "url": "https://uk.sports.yahoo.com/news/watch-angry-romelu-lukaku-breaks-232359413.html",
+              "quote": "Television cameras then picked up a distraught Lukaku smashing the dugout window with one punch before heading off down the tunnel."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://fourfourtwo.com/news/lukaku-punches-glass-out-of-the-dugout-after-missing-four-clear-changes-to-put-belgium-through",
+              "quote": "Romelu Lukaku punched the glass in the dugout so hard at the end of Belgium's draw with Croatia at World Cup 2022 that he removed it from its frame, the striker fuming with himself after missing four clear chances during the game."
+            }
+          ],
+          "prompt": "مين كسر زجاج الدكة بيده من القهر بعد خروج بلجيكا من مونديال 2022؟",
+          "options": [
+            "لوكاكو",
+            "هازارد",
+            "دي بروين",
+            "كورتوا"
+          ],
+          "reasons": [
+            "قائد بلجيكا، وكانت آخر بطولة له",
+            "كان معصّب طول البطولة",
+            "حارس بلجيكا في نفس المباراة"
+          ]
+        },
+        {
+          "key": "wc-schumacher",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "West Germany keeper Harald Schumacher crashed into Patrick Battiston in the 1982 semi-final. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Harald Schumacher",
+            "Patrick Battiston",
+            "1982"
+          ],
+          "readings": [
+            {
+              "source": "Bleacher Report",
+              "url": "https://bleacherreport.com/articles/1586878-10-most-baffling-and-bizarre-moments-in-soccer-history",
+              "quote": "1982: Harald Schumacher Tries to Decapitate Patrick Battiston!"
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/2019/06/21/50-biggest-controversies-football-history",
+              "quote": "Watching the footage of Schumacher's vile attack on Battiston is enough to make the stomach turn."
+            },
+            {
+              "source": "Scroll.in",
+              "url": "https://scroll.in/field/1038726/pause-rewind-play-infamous-luis-suarez-handball-ghana-s-heartbreaking-miss-at-the-2010-world-cup",
+              "quote": "The same edition saw West Germany’s Harald ‘Toni’ Schumacher’s sickening tackle on Patrick Battiston go unpunished."
+            }
+          ],
+          "prompt": "أي حارس ألماني صدم الفرنسي باتيستون في نصف نهائي 1982 وطيّر أسنانه؟",
+          "options": [
+            "شوماخر",
+            "سيب ماير",
+            "إيلغنر",
+            "أولي شتاين"
+          ],
+          "reasons": [
+            "حارس ألمانيا في البطولات اللي قبلها",
+            "حارس ألمانيا بطل 1990",
+            "كان مع ألمانيا في مونديال 1986"
+          ]
+        },
+        {
+          "key": "wc-gazza",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Paul Gascoigne cried after his yellow card in the 1990 semi-final. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Paul Gascoigne",
+            "1990"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/26-world-cup-images-world-will-never-forget",
+              "quote": "While Gascoigne was in tears, Cameroon’s Roger Milla was dancing—celebrating his 1990 World Cup goals with his iconic corner flag routine."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/37397105/top-tenner-gazza-suarez-feature-infamous-world-cup-bans",
+              "quote": "Of course, Gascoigne knew he would be missing the final, and he went to pieces, bursting into tears on the pitch and wandering around for the remainder of the game against West Germany in something of a daze."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Fans were left stunned as Gascoigne’s bottom lip wobbled and the tears flowed on the pitch, while the sight of Gary Lineker gesturing for Robson to \"have a word\" with the midfielder as the game continued lives on in infamy."
+            }
+          ],
+          "prompt": "مين اللي بكى في نصف نهائي 1990 لأن الإنذار حرمه من النهائي؟",
+          "options": [
+            "غاسكوين",
+            "لينيكر",
+            "ستيوارت بيرس",
+            "كريس وادل"
+          ],
+          "reasons": [
+            "هو اللي كان يأشر للمدرب إنه متأثر",
+            "ضيّع ركلة في نفس المباراة",
+            "ضيّع الركلة الأخيرة في نفس المباراة"
+          ]
+        },
+        {
+          "key": "wc-lahm-opener",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Philipp Lahm scored the first goal of the 2006 World Cup. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Philipp Lahm",
+            "2006"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "In 2006, Germany legend Philipp Lahm scored one of the best opening goals to a World Cup ever."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup",
+              "quote": "German left-back Philipp Lahm scored the opener against Costa Rica after only 5 minutes of the opening match."
+            }
+          ],
+          "prompt": "مين سجل أول هدف في مونديال 2006؟",
+          "options": [
+            "لام",
+            "كلوزه",
+            "فرينغز",
+            "بودولسكي"
+          ],
+          "reasons": [
+            "سجل هدفين في نفس المباراة بعده",
+            "سجل من بعيد في نفس المباراة",
+            "سجل في نفس البطولة، مو في الافتتاح"
+          ]
+        },
+        {
+          "key": "wc-chiellini",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Luis Suárez bit Giorgio Chiellini in 2014. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Luis Suárez",
+            "Giorgio Chiellini",
+            "2014"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "Luis Suárez dug his teeth into Giorgio Chiellini's shoulder."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/gallery/ranked-21-most-shocking-world-cup-moments-ever",
+              "quote": "With 11 minutes of Uruguay’s group game against Italy remaining, Suarez and Giorgio Chiellini tussled, and both players fell to the floor."
+            },
+            {
+              "source": "Khel Now",
+              "url": "https://khelnow.com/football/2023-04-world-football-longest-bans-english-football-history",
+              "quote": "Luis Suarez, who received a four-month ban and was banned for nine international matches in 2014 for after being found guilty of biting Italy's Giorgio Chiellini."
+            }
+          ],
+          "prompt": "مين المدافع اللي عضّه سواريز في مونديال 2014؟",
+          "options": [
+            "كيليني",
+            "بونوتشي",
+            "بارزالي",
+            "إيفانوفيتش"
+          ],
+          "reasons": [
+            "شريكه في نفس الدفاع",
+            "من نفس دفاع إيطاليا ويوفنتوس",
+            "سواريز عضّه، بس في الدوري الإنجليزي"
+          ]
+        },
+        {
+          "key": "wc-carvalho",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Wayne Rooney was sent off for stamping on Ricardo Carvalho in 2006. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Wayne Rooney",
+            "Ricardo Carvalho",
+            "2006"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "In the second half, Rooney stamped on Portugal’s Ricardo Carvalho and the referee reached for red."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "A tight, nervy game followed, but in the 62nd minute, Wayne Rooney either - depending on your allegiance - stepped back and inadvertently stepped on Ricardo Carvalho’s crotch, or violently stamped on the Portugal defender."
+            }
+          ],
+          "prompt": "في 2006 روني انطرد قدام البرتغال لأنه داس على مين؟",
+          "options": [
+            "كارفاليو",
+            "كريستيانو رونالدو",
+            "بيتيت",
+            "مانيش"
+          ],
+          "reasons": [
+            "هو اللي راح للحكم وغمز، مو اللي انداس",
+            "كان في اللقطة نفسها",
+            "لعب نفس المباراة في الوسط"
+          ]
+        },
+        {
+          "key": "wc-simeone",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "David Beckham was sent off for kicking out at Diego Simeone in 1998. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "David Beckham",
+            "Diego Simeone",
+            "1998"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "At that point, Beckham, lying on the ground after a foul by Diego Simeone, flicked his boot towards his tormentor."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "After being fouled by Diego Simeone, Beckham—still lying on the turf—retaliated with a bad-tempered flick of his heel."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/26-world-cup-images-world-will-never-forget",
+              "quote": "With the Round of 16 tie against Argentina finely poised at 2-2 in the second half, Beckham lost his composure and kicked out at Diego Simeone while he was on the ground."
+            }
+          ],
+          "prompt": "بيكهام انطرد في 1998 لأنه ركل لاعب أرجنتيني وهو طايح. مين اللاعب؟",
+          "options": [
+            "سيميوني",
+            "فيرون",
+            "أورتيغا",
+            "باتيستوتا"
+          ],
+          "reasons": [
+            "زميله في وسط الأرجنتين في نفس المباراة",
+            "انطرد في نفس البطولة قدام هولندا",
+            "سجل في نفس المباراة"
+          ]
+        },
+        {
+          "key": "wc-anelka",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Nicolas Anelka was sent home from the 2010 World Cup and the players refused to train. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Nicolas Anelka",
+            "France 2010"
+          ],
+          "readings": [
+            {
+              "source": "Sportskeeda",
+              "url": "https://www.sportskeeda.com/football/top-10-infamous-player-manager-clashes-football",
+              "quote": "Anelka was subsequently sent home, sparking a player strike that left France in disarray."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "There were no winners in the fight between French striker Nicolas Anelka and coach Raymond Domenech."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Anelka reportedly refused to apologise after telling Domenech to 'go f*ck yourself, you son of a wh*re' at half-time."
+            }
+          ],
+          "prompt": "أي لاعب رجّعته فرنسا للبيت في مونديال 2010، وزملاؤه رفضوا يتمرنون؟",
+          "options": [
+            "أنيلكا",
+            "إيفرا",
+            "ريبيري",
+            "غوركوف"
+          ],
+          "reasons": [
+            "القائد اللي قاد الاحتجاج",
+            "من نجوم نفس البطولة",
+            "انطرد في آخر مباراة بنفس البطولة"
+          ]
+        },
+        {
+          "key": "wc-seaman",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Ronaldinho's long free kick went over David Seaman in 2002. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Ronaldinho",
+            "David Seaman",
+            "2002"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Everyone expected Ronaldinho to flight the ball into the penalty area, but he had other ideas, as he floated the ball towards goal, over a helpless David Seaman and into the back of the net."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "Expecting a routine cross, England goalkeeper David Seaman drifted off his line. Instead, Ronaldinho lofted a daring strike that sailed over the backpedaling keeper and tucked neatly under the crossbar."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup",
+              "quote": "In the quarter-finals, England and Brazil squared off in Shizuoka, where Ronaldinho scored a free-kick goal over England's David Seaman early in the second half as Brazil won 2–1."
+            }
+          ],
+          "prompt": "مين الحارس اللي عدّت من فوقه ضربة رونالدينيو البعيدة في 2002؟",
+          "options": [
+            "سيمان",
+            "ديفيد جيمس",
+            "بول روبنسون",
+            "نايجل مارتن"
+          ],
+          "reasons": [
+            "احتياطي في نفس البطولة",
+            "حارس إنجلترا في 2006",
+            "احتياطي في نفس البطولة"
+          ]
+        },
+        {
+          "key": "wc-montiel",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Gonzalo Montiel scored the penalty that won the 2022 final. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Gonzalo Montiel",
+            "2022 final"
+          ],
+          "readings": [
+            {
+              "source": "Sky Sports",
+              "url": "https://www.skysports.com/football/news/12098/12768573/argentina-3-3-france-4-2-on-pens-lionel-messi-leads-argentina-to-world-cup-glory-despite-kylian-mbappe-hat-trick",
+              "quote": "Penalties: Montiel scores winning penalty in the shootout to win the game for Argentina."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+              "quote": "2022 FIFA World Cup finalGonzalo Montiel's match-winning penalty kick in the penalty shoot-out"
+            }
+          ],
+          "prompt": "مين سدد الركلة اللي حسمت نهائي 2022 للأرجنتين؟",
+          "options": [
+            "مونتيل",
+            "ديبالا",
+            "باريديس",
+            "لاوتارو مارتينيز"
+          ],
+          "reasons": [
+            "سجل ثاني ركلة في نفس الترجيح",
+            "سجل ثالث ركلة في نفس الترجيح",
+            "سجل ركلة الحسم على هولندا، مو في النهائي"
+          ]
+        },
+        {
+          "key": "wc-kolo-muani",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Emiliano Martínez saved from Randal Kolo Muani at the end of extra time in the 2022 final. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Randal Kolo Muani",
+            "Emiliano Martínez",
+            "2022 final"
+          ],
+          "readings": [
+            {
+              "source": "Premier League",
+              "url": "https://premierleague.com/news/2987197",
+              "quote": "France almost won it at the death, but Martinez, who was named goalkeeper of the tournament, superbly denied substitute Randal Kolo Muani with an outstretched leg."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/perfect-finish-reliving-2022-world-cup-final-one-year-ahead-2026-final",
+              "quote": "Emiliano Martinez kept Argentina from the mother of all heartbreaks when he finds himself one-on-one with Randal Kolo Muani."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/news/there-for-life-france-kolo-muani-haunted-miss-world-cup-final-argentina/blteef07d7bb5c17ebe",
+              "quote": "THE BIGGER PICTURE: Martinez's save ensured the final went on to a penalty shootout, which Argentina won. Although Kolo Muani converted his spot kick, it was not enough to keep France in contention as the South American side went on to win 4-2."
+            }
+          ],
+          "prompt": "آخر ثواني نهائي 2022، مارتينيز تصدى برجله لفرصة مين؟",
+          "options": [
+            "كولو مواني",
+            "كومان",
+            "ماركوس تورام",
+            "مبابي"
+          ],
+          "reasons": [
+            "نزل احتياط، وضيّع ركلة في الترجيح",
+            "نزل احتياط في نفس النهائي",
+            "سجل الثلاثة في نفس النهائي"
+          ]
+        },
+        {
+          "key": "wc-trezeguet",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "David Trezeguet hit the bar, the only miss of the 2006 final shootout. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "David Trezeguet",
+            "2006 final"
+          ],
+          "readings": [
+            {
+              "source": "WhatCulture",
+              "url": "https://whatculture.com/sport/10-most-famous-world-cup-penalty-misses?page=9",
+              "quote": "Trezeguet was second in line and blasted his penalty against the underside of the crossbar."
+            },
+            {
+              "source": "FIFA",
+              "url": "https://inside.fifa.com/news/grosso-strikes-gold-for-italy-2861579",
+              "quote": "All four of the Azzurri players preceding him had kept their cool, while David Trezeguet – whose shootout miss had cost Lippi’s Juventus the 2003 UEFA Champions League final – struck the crossbar."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/news/why-zidane-headbutt-materazzi-reasons-france-world-cup-2006/blt835b71c97201b52f",
+              "quote": "France went on to lose 5-3 on penalties, with David Trezeguet fluffing his lines for Les Bleus, and Zidane was quick to apologise for his costly rush of blood when disappointed team-mates returned to the dressing room with silver medals in hand."
+            }
+          ],
+          "prompt": "مين الوحيد اللي ضيّع في ركلات ترجيح نهائي 2006؟",
+          "options": [
+            "تريزيغيه",
+            "أبيدال",
+            "سانيول",
+            "فيلتورد"
+          ],
+          "reasons": [
+            "سدد وسجل في نفس الترجيح",
+            "سدد وسجل في نفس الترجيح",
+            "سدد وسجل في نفس الترجيح"
+          ]
+        },
+        {
+          "key": "wc-robben",
+          "variant": "who-was-it",
+          "difficulty": "easy",
+          "brief": "Iker Casillas saved with his foot from Arjen Robben in the 2010 final. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Arjen Robben",
+            "Iker Casillas",
+            "2010 final"
+          ],
+          "readings": [
+            {
+              "source": "Sky Sports",
+              "url": "https://www.skysports.com/football/news/6256210/world-domination-for-spain",
+              "quote": "Robben waited and waited for Casillas to commit before striking, only to see his effort clip off the dangling leg of the keeper, who deserves many plaudits for the stop."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+              "quote": "The Netherlands had chances to score, most notably in the 60th minute when Arjen Robben was released by Wesley Sneijder to be one-on-one with Spain's goalkeeper Iker Casillas, only for Casillas to save the shot with an outstretched leg."
+            }
+          ],
+          "prompt": "مين انفرد بكاسياس في نهائي 2010، وتصدى له برجله؟",
+          "options": [
+            "روبن",
+            "فان بيرسي",
+            "سنايدر",
+            "كاوت"
+          ],
+          "reasons": [
+            "مهاجم هولندا الأساسي في نفس النهائي",
+            "هداف هولندا في نفس البطولة، وهو اللي مرر له",
+            "لعب نفس النهائي"
+          ]
+        },
+        {
+          "key": "wc-banks",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Gordon Banks saved Pelé's header in 1970. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Gordon Banks",
+            "Pelé",
+            "1970"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/37372857/shilton-buffon-banks-vs-pele-world-cup-greatest-ever-saves",
+              "quote": "Gordon Banks somehow managed to keep Pele's header out at the 1970 World Cup."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "Everyone but English goalkeeper Gordon Banks thought Pele's header would cross the goal line."
+            },
+            {
+              "source": "Flashscore",
+              "url": "https://www.flashscore.com/news/football-fifa-world-cup-most-iconic-moments-list-ranked/zVUnPAt3/",
+              "quote": "Despite that save from Gordon Banks being talked about a lot, Pelé's tournament with Brazil was one for the ages."
+            }
+          ],
+          "prompt": "مين الحارس اللي طلّع رأسية بيليه في 1970 بتصدي يسمونه الأشهر في المونديال؟",
+          "options": [
+            "غوردن بانكس",
+            "ليف ياشين",
+            "دينو زوف",
+            "ألبيرتوزي"
+          ],
+          "reasons": [
+            "أشهر حراس جيله، بس مو هو",
+            "حارس إيطاليا، ولعب في بطولات بعدها",
+            "حارس إيطاليا اللي قابل بيليه في النهائي"
+          ]
+        },
+        {
+          "key": "wc-carlos-alberto",
+          "variant": "who-was-it",
+          "difficulty": "hard",
+          "brief": "Carlos Alberto scored Brazil's fourth goal in the 1970 final from Pelé's pass. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Carlos Alberto",
+            "1970 final"
+          ],
+          "readings": [
+            {
+              "source": "Al Jazeera",
+              "url": "https://www.aljazeera.com/features/2010/6/16/maicons-moment-of-magic",
+              "quote": "Maicon’s run and shot bore more than a passing resemblance to Carlos Alberto’s classic goal from the 1970 final in Mexico."
+            },
+            {
+              "source": "90min",
+              "url": "https://www.90min.com/best-goals-football-history",
+              "quote": "A beautiful team move ended with Pele releasing Carlos Alberto in the penalty area and the flying full-back hammering an effort into the far corner."
+            },
+            {
+              "source": "Sports Mole",
+              "url": "https://www.sportsmole.co.uk/football/feature/the-greatest-goals-of-all-time_579482.html",
+              "quote": "The crowning moment for arguably the greatest football team of all time, Carlos Alberto’s goal that completed Brazil’s 4-1 victory over Italy in the 1970 World Cup remains the best team goal in the history of the sport, even five decades on."
+            }
+          ],
+          "prompt": "مين سجل رابع البرازيل في نهائي 1970، بعد تمريرة بيليه الهادية؟",
+          "options": [
+            "كارلوس ألبرتو",
+            "جيرزينيو",
+            "غيرسون",
+            "ريفيلينو"
+          ],
+          "reasons": [
+            "سجل الهدف الثالث في نفس النهائي",
+            "سجل الهدف الثاني في نفس النهائي",
+            "لعب نفس النهائي وما سجل"
+          ]
+        },
+        {
+          "key": "wc-higuita-milla",
+          "variant": "who-was-it",
+          "difficulty": "medium",
+          "brief": "Roger Milla took the ball off René Higuita far from goal and scored in 1990. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "René Higuita",
+            "Roger Milla",
+            "1990"
+          ],
+          "readings": [
+            {
+              "source": "FIFA",
+              "url": "https://inside.fifa.com/en/news/when-rene-met-roger-2764040",
+              "quote": "Rene Higuita may not appreciate our reminder of the moment in which he was famously dispossessed by Roger Milla, allowing the 38-year-old striker to run through for the goal that took Cameroon to the last eight at Colombia’s expense."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1990_FIFA_World_Cup",
+              "quote": "Three minutes later he netted a second after Colombian goalkeeper, René Higuita was dispossessed by Milla while well out of his goal, leaving the striker free to slot the ball into the empty net."
+            }
+          ],
+          "prompt": "أي حارس طلع يراوغ بعيد عن مرماه في 1990، وروجيه ميلا خطفها وسجل؟",
+          "options": [
+            "هيغيتا",
+            "غويكوتشيا",
+            "خورخي كامبوس",
+            "زينغا"
+          ],
+          "reasons": [
+            "حارس الأرجنتين في نفس البطولة",
+            "حارس يحب يطلع، بس ظهر في بطولة بعدها",
+            "حارس إيطاليا في نفس البطولة"
+          ]
+        },
+        {
+          "key": "wc-massing",
+          "variant": "who-was-it",
+          "difficulty": "hard",
+          "brief": "Cameroon's Benjamin Massing lost his boot fouling Claudio Caniggia in the 1990 opener. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Claudio Caniggia",
+            "Benjamin Massing",
+            "1990"
+          ],
+          "readings": [
+            {
+              "source": "These Football Times",
+              "url": "https://thesefootballtimes.co/2018/03/02/when-two-worlds-collide-claudio-caniggia-and-benjamin-massing-at-italia-90/",
+              "quote": "Massing, who had lost a boot in the challenge, still managed to look surprised and disappointed to see red."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Cameroon were reduced to 10 men when Andre Kana-Biyik was sent off on the hour for a trip on Claudio Caniggia, and then ended the game with only nine after Benjamin Massing saw red for wiping out Caniggia as he raced forwards again, a challenge so ridiculous he even lost a boot in the process."
+            }
+          ],
+          "prompt": "في افتتاح 1990 لاعب كاميروني طارت جزمته وهو يعرقل لاعب أرجنتيني. مين الأرجنتيني؟",
+          "options": [
+            "كانيجيا",
+            "مارادونا",
+            "بوروتشاغا",
+            "بالبو"
+          ],
+          "reasons": [
+            "انضرب كثير في نفس المباراة",
+            "لعب نفس المباراة",
+            "لعب أساسي في نفس المباراة"
+          ]
+        },
+        {
+          "key": "wc-tassotti",
+          "variant": "who-was-it",
+          "difficulty": "hard",
+          "brief": "Mauro Tassotti broke Luis Enrique's nose with an elbow in 1994. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Mauro Tassotti",
+            "Luis Enrique",
+            "1994"
+          ],
+          "readings": [
+            {
+              "source": "FC Barcelona",
+              "url": "https://www.fcbarcelona.com/en/news/759044/barca-at-the-world-cup-part-11-luis-enrique-is-a-victim-of-aggression",
+              "quote": "But Italy’s Mauro Tassotti, defending, elbowed Luis Enrique in the face, breaking his nose on the play and leaving him lying on the ground, gushing blood all over the grass."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/37397105/top-tenner-gazza-suarez-feature-infamous-world-cup-bans",
+              "quote": "Tassotti, during Italy's quarterfinal win over Spain in the 1994 World Cup, made a significant impression with his elbow on Luis Enrique's nose -- significant to the tune of a pint of blood, reportedly."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/luis-enrique-to-forgive-tassotti-for-broken-nose",
+              "quote": "Luis Enrique to forgive Tassotti for broken nose"
+            }
+          ],
+          "prompt": "أي مدافع إيطالي كسر خشم لويس إنريكي بكوعه في 1994؟",
+          "options": [
+            "تاسوتي",
+            "كوستاكورتا",
+            "بيناريفو",
+            "باريزي"
+          ],
+          "reasons": [
+            "لعب نفس المباراة في نفس الدفاع",
+            "ظهير إيطاليا الثاني في نفس المباراة",
+            "كان مصاب وغاب عن هذي المباراة"
+          ]
+        },
+        {
+          "key": "wc-lehmann-note",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "Jens Lehmann kept a note about Argentina's penalty takers in his sock in 2006. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Jens Lehmann",
+            "2006"
+          ],
+          "readings": [
+            {
+              "source": "Sportskeeda",
+              "url": "https://www.sportskeeda.com/football/football-gossip-lehmanns-legendary-notes",
+              "quote": "Remember when German goalkeeper Jens Lehmann took a note out of his socks before stoning Argentina in the 2006 FIFA World Cup quarterfinals shootout?"
+            },
+            {
+              "source": "Tehran Times",
+              "url": "https://www.tehrantimes.com/news/128993/Lehmann-to-auction-Argentina-penalty-note",
+              "quote": "BERLIN (Reuters) -- Jens Lehmann is to auction a crumpled note on the penalty habits of Argentina's players that he stuffed in his sock at the World Cup."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_knockout_stage",
+              "quote": "With no goals scored, the semi-final spot came down to penalties, during which German goalkeeper Jens Lehmann was seen looking at a piece of paper kept in his sock before each Argentinian player would come forward for a penalty kick."
+            }
+          ],
+          "prompt": "في ترجيح ألمانيا والأرجنتين 2006، وين كان ليمان مخبّي ورقة معلومات المسددين؟",
+          "options": [
+            "في الجورب",
+            "داخل القفاز",
+            "ورا القائم",
+            "في منشفته"
+          ],
+          "reasons": [
+            "مكان منطقي لأي حارس",
+            "كان لازم يروح لها كل ركلة",
+            "الحراس يحطون أوراقهم هناك أحيانًا"
+          ]
+        },
+        {
+          "key": "wc-ronaldo-hair",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "Ronaldo said his 2002 haircut was meant to draw attention away from his injury. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Ronaldo",
+            "2002"
+          ],
+          "readings": [
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/news/iconic-2002-world-cup-haircut-was-media-distraction-reveals-ronaldo",
+              "quote": "Brazil legend Ronaldo revealed his famous 2002 World Cup haircut was a deliberate distraction to shift attention away from a leg injury before the country's fifth title."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/2018/03/21/brazil-legend-ronaldo-reveals-reason-behind-his-strange-fifa-world-cup-final-haircut",
+              "quote": "Former Barcelona and Real Madrid striker Ronaldo has claimed that his infamous haircut at the 2002 World Cup was to divert attention away from a high profile leg injury the forward had sustained."
+            }
+          ],
+          "prompt": "وش السبب اللي قاله رونالدو لقصة المثلث الغريبة في مونديال 2002؟",
+          "options": [
+            "عشان الصحافة تنسى إصابته",
+            "رهان مع ريفالدو",
+            "غلطة من الحلاق",
+            "نذر قبل النهائي"
+          ],
+          "reasons": [
+            "كانوا أصحاب في نفس الهجوم",
+            "شكلها يوحي بكذا، بس هو اختارها",
+            "القصة طلعت قبل نصف النهائي"
+          ]
+        },
+        {
+          "key": "wc-shoebox",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "Ottorino Barassi hid the World Cup trophy in a shoebox under his bed during the Second World War. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Ottorino Barassi",
+            "World Cup trophy"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://amp.foxsports.com/stories/soccer/fifa-world-cup-trophy-10-facts",
+              "quote": "He then hid the trophy in a shoebox under his bed for the remainder of the war."
+            },
+            {
+              "source": "VICE",
+              "url": "https://www.vice.com/en/article/nazis-thieves-and-a-dog-named-pickles-the-unsolved-mystery-of-the-first-world-cup-trophy/",
+              "quote": "Correctly sensing the danger, Italian FA official Ottorino Barassi took the trophy home and hid it in a shoebox under his bed."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/us/features/missing-30-years-what-happened-jules-rimet-trophy",
+              "quote": "That’s not to say both the tournament and trophy weren’t sought after – Adolf Hitler famously applied for a 1942 tournament to be held in Germany, while FIFA vice-president Ottorino Barassi prevented Nazi officers from pinching the Jules Rimet by storing it in a shoebox beneath his bed, a place they failed to look when searching the Italian official’s property."
+            }
+          ],
+          "prompt": "أيام الحرب العالمية الثانية، وين خبّى مسؤول إيطالي كأس العالم؟",
+          "options": [
+            "كرتون جزمات تحت سريره",
+            "بير مزرعة أهله",
+            "خزنة بنك في روما",
+            "سرداب كنيسة"
+          ],
+          "reasons": [
+            "مخبأ منطقي وقت الحرب",
+            "كان فيها أول، وهو طلّعه منها",
+            "ناس كثير خبّت أشياءها هناك وقت الحرب"
+          ]
+        },
+        {
+          "key": "wc-pickles",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "Pickles the dog found the stolen World Cup trophy in 1966. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Pickles",
+            "World Cup trophy 1966"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://amp.foxsports.com/stories/soccer/fifa-world-cup-trophy-10-facts",
+              "quote": "Miraculously, a dog named Pickles sniffed out a package wrapped in newspaper while on a walk with his owner."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/gallery/ranked-21-most-shocking-world-cup-moments-ever",
+              "quote": "That's until David Corbett, south London resident, took his dog Pickles out for a walk."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Days later, Dave Corbett was out for a walk with his dog, Pickles, when the clever canine sniffed out the World Cup beneath a tree!"
+            }
+          ],
+          "prompt": "كأس العالم انسرق قبل مونديال 1966. مين لقاه؟",
+          "options": [
+            "كلب طالع يتمشى مع صاحبه",
+            "عامل نظافة في محطة قطار",
+            "طفل يلعب في حديقة",
+            "شرطي متقاعد"
+          ],
+          "reasons": [
+            "ناس كثير دوّرت عليه في لندن",
+            "انلقى جنب بيت فعلًا، بس مو طفل",
+            "الشرطة دوّرت وما لقته"
+          ]
+        },
+        {
+          "key": "wc-cruyff-stripes",
+          "variant": "what-happened",
+          "difficulty": "hard",
+          "brief": "Johan Cruyff wore two stripes instead of Adidas's three in 1974 because he was with Puma. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Johan Cruyff",
+            "1974"
+          ],
+          "readings": [
+            {
+              "source": "Póg Mo Goal",
+              "url": "https://pogmogoal.com/culture/cruyff-versus-the-three-stripes/23293",
+              "quote": "And the sight of Cruyff wearing an Adidas kit with only two stripes down the sleeves illustrates one of the great World Cup stories."
+            },
+            {
+              "source": "Flashscore",
+              "url": "https://www.flashscore.com/news/forever-johan-14-short-stories-to-remember-the-legendary-johan-cruyff/4M61Xdme",
+              "quote": "Instead of the traditional three-striped shirts, Cruyff was given Oranje kits with two stripes on the shoulder, thus becoming the only athlete in history to sport an Adidas shirt with just two stripes."
+            },
+            {
+              "source": "Fútbol Retro (Spanish)",
+              "url": "https://futbolretro.es/las-dos-rayas-de-la-camiseta-de-johan-cruyff/?lang=en",
+              "quote": "The two stripes jersey Johan Cruyff in the World 1974"
+            }
+          ],
+          "prompt": "وش كان الغريب في قميص كرويف مع هولندا في مونديال 1974؟",
+          "options": [
+            "عليه خطين بدال 3 خطوط adidas",
+            "ما عليه شعار هولندا",
+            "لونه أصفر لحاله",
+            "عليه اسمه بدال الرقم"
+          ],
+          "reasons": [
+            "القصة كانت مع الشركة، مو الاتحاد",
+            "لون قميصه كان نفس لون زملائه",
+            "الأسماء ما كانت تنكتب على القمصان وقتها"
+          ]
+        },
+        {
+          "key": "wc-aboubakar",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "Vincent Aboubakar was sent off for taking his shirt off after scoring against Brazil in 2022. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Vincent Aboubakar",
+            "Cameroon 2022"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/news/watch-aboubakar-red-card-celebration-cameroon-world-cup-win-brazil/bltdd7416cae4de0200",
+              "quote": "Aboubakar took his jersey off as he and his team-mates went wild and was shown a second yellow card for the offence."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/extra-mustard/2022/12/02/cameroon-aboubakar-gets-red-card-after-game-winning-goal-against-brazil",
+              "quote": "However, immediately after Aboubakar found the back of the net to break the deadlock, the forward removed shirt in a celebratory moment and displayed it to the crowd, which is an automatic yellow card."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+              "quote": "Having already qualified, Brazil were unable to win their final group game, as they were defeated by Cameroon 1–0 following a goal by Vincent Aboubakar. Already having a yellow card, he was later sent off for removing his shirt in celebrating the goal."
+            }
+          ],
+          "prompt": "أبوبكر سجل للكاميرون على البرازيل في 2022 وانطرد بعدها على طول. وش سوّى؟",
+          "options": [
+            "خلع قميصه وعليه إنذار",
+            "ركل الراية الركنية",
+            "نط على الجمهور",
+            "سبّ الحكم"
+          ],
+          "reasons": [
+            "احتفالات كثيرة تنتهي كذا",
+            "سبب معروف للإنذار، بس مو هنا",
+            "الحكم أصلًا صافحه وهو يطرده"
+          ]
+        },
+        {
+          "key": "wc-zaire",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "Zaire's Mwepu Ilunga ran from the wall and kicked away Brazil's free kick in 1974. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Mwepu Ilunga",
+            "Zaire 1974"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "So, down three late in the game, Zaire’s Mwepu Ilunga raced from the defensive wall and booted the ball down the field."
+            },
+            {
+              "source": "WhatCulture",
+              "url": "https://whatculture.com/sport/20-worst-squads-in-fifa-world-cup-history?page=18",
+              "quote": "Zaire's World Cup antics included the famous case of defender, Mwepu Ilunga, kicking away the ball from a free kick before the Brazilian opponents had even taken it."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "In a moment of defiance during that game against the Selecao, with his side trailing 3-0, defender Mwepu Ilunga charged out of a wall defending a free-kick and kicked the ball away."
+            }
+          ],
+          "prompt": "البرازيل جاهزة تلعب فاول في 1974. وش سوّى مدافع زائير إيلونغا؟",
+          "options": [
+            "طلع من الجدار وشات الكرة بعيد",
+            "حضن الكرة وجلس عليها",
+            "طلع من الملعب زعلان",
+            "أخذ بطاقة الحكم"
+          ],
+          "reasons": [
+            "الكرة ما مسكها بيده",
+            "كمّل المباراة عادي",
+            "أخذ إنذار، بس ما لمس البطاقة"
+          ]
+        },
+        {
+          "key": "wc-howard",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "After Tim Howard's saves against Belgium in 2014 fans edited Wikipedia to make him US Secretary of Defense. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Tim Howard",
+            "USA 2014"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "It was such a heroic performance that within hours of the match, Howard’s Wikipedia page had been edited to list him as the ‘Secretary of Defence’."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "In the 2014 World Cup Round of 16, Tim Howard’s record-setting performance rewrote the history books and earned him the nickname 'The Secretary of Defense.'."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics",
+              "quote": "\"Did Eloy Room just tie 'Secretary of Defense' Tim Howard's disputed World Cup saves record?\". The Athletic. 20 June 2026."
+            }
+          ],
+          "prompt": "بعد تصديات هاوارد قدام بلجيكا في 2014، الجمهور عدّل ويكيبيديا وحطّه في أي منصب أمريكي؟",
+          "options": [
+            "وزير الدفاع",
+            "رئيس أمريكا",
+            "رئيس الأركان",
+            "مدير الـFBI"
+          ],
+          "reasons": [
+            "أعلى منصب، بس مو اللي انكتب",
+            "أعلى رتبة عسكرية، بس المنصب اللي انكتب مدني",
+            "منصب أمني مشهور"
+          ]
+        },
+        {
+          "key": "wc-low-whisper",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "Joachim Löw told Mario Götze to show the world he was better than Messi. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Joachim Löw",
+            "Mario Götze",
+            "2014 final"
+          ],
+          "readings": [
+            {
+              "source": "FourFourTwo",
+              "url": "https://fourfourtwo.com/news/messi-comparison-inspired-gotze-says-low",
+              "quote": "\"I told Gotze to show the world you're better than Messi."
+            },
+            {
+              "source": "Bleacher Report",
+              "url": "https://bleacherreport.com/articles/2128704-joachim-low-comments-on-mario-gotzes-decisive-goal-in-2014-world-cup",
+              "quote": "\"I said to Gotze: ‘OK, show the world you are better than Messi and can decide the World Cup.' I told him that."
+            },
+            {
+              "source": "Sports Mole",
+              "url": "https://www.sportsmole.co.uk/football/germany/world-cup/news/low-told-gotze-to-outshine-messi_165035.html",
+              "quote": "Germany coach Joachim Low has revealed that he told Mario Gotze to show the world that he was a better player than Argentina's Lionel Messi, minutes before he scored the winning goal in the World Cup final."
+            }
+          ],
+          "prompt": "قبل ينزل غوتزه في نهائي 2014، المدرب قال له: «ورّ العالم إنك أحسن من...» مين؟",
+          "options": [
+            "ميسي",
+            "كريستيانو رونالدو",
+            "نيمار",
+            "مارادونا"
+          ],
+          "reasons": [
+            "كان حامل الكرة الذهبية وقتها، بس منتخبه طلع بدري",
+            "نجم البلد المستضيف في نفس البطولة",
+            "أشهر أرجنتيني، بس معتزل من زمان"
+          ]
+        },
+        {
+          "key": "wc-senna",
+          "variant": "what-happened",
+          "difficulty": "hard",
+          "brief": "Brazil dedicated the 1994 World Cup to Ayrton Senna. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Ayrton Senna",
+            "Brazil 1994"
+          ],
+          "readings": [
+            {
+              "source": "The Daily Star",
+              "url": "https://www.thedailystar.net/sports/football/news/how-ayrton-senna-inspired-brazils-fourth-star-3599851",
+              "quote": "\"Ayrton Senna was an idol for everyone in Brazil."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup_final",
+              "quote": "The Brazilian team dedicated its win to the late triple Formula One motor racing world champion Ayrton Senna, who had died in an accident at that year's San Marino Grand Prix in Italy two and a half months before."
+            }
+          ],
+          "prompt": "لاعبين البرازيل رفعوا لافتة بعد نهائي 1994 وأهدوا الكأس لمين؟",
+          "options": [
+            "أيرتون سينا",
+            "غارينشا",
+            "بيليه",
+            "نيلسون بيكيه"
+          ],
+          "reasons": [
+            "أسطورة برازيلية، بس توفى قبلها بسنين",
+            "كان موجود في الملعب وقتها",
+            "بطل فورمولا برازيلي ثاني"
+          ]
+        },
+        {
+          "key": "wc-iran-usa",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "Iran's players gave flowers to the USA players before their 1998 match. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Iran",
+            "USA",
+            "1998"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "Members from Iran gifted the USMNT bouquets of flowers."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "However, just a few days before the match, Iran players presented their opponents with white flowers as a gesture of goodwill."
+            },
+            {
+              "source": "The National",
+              "url": "https://www.thenationalnews.com/sport/football/in-pictures-mena-s-most-memorable-world-cup-moments-1.459442",
+              "quote": "However, a carefully choreographed security operation took place, culminating in Iran presenting their American counterparts with flowers before posing for joint team photos."
+            }
+          ],
+          "prompt": "قبل مباراة إيران وأمريكا المشحونة في 1998، وش عطى لاعبين إيران خصومهم؟",
+          "options": [
+            "ورد",
+            "سجاد صغير",
+            "علب فستق",
+            "ساعات يد"
+          ],
+          "reasons": [
+            "تراث إيراني مشهور",
+            "من أشهر منتجات إيران",
+            "هدية رسمية مشهورة بين الوفود"
+          ]
+        },
+        {
+          "key": "wc-mexico-korea",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "Mexican fans celebrated at the South Korean embassy after Korea beat Germany in 2018. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Mexico",
+            "South Korea",
+            "Germany 2018"
+          ],
+          "readings": [
+            {
+              "source": "RTÉ",
+              "url": "https://www.rte.ie/sport/soccer/2018/0627/973728-mexico-fans-party-outside-korea-embassy",
+              "quote": "Though South Korea were knocked out, Mexicans flocked to the embassy to celebrate the Asian team."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "A sigh of relief for El Tri fans, who gratefully serenaded Korean players and fans in Russia – and even held celebrations outside of South Korea's diplomatic offices across Mexico."
+            }
+          ],
+          "prompt": "في 2018 جمهور المكسيك راح يحتفل قدام سفارة أي دولة لأنها خدمتهم؟",
+          "options": [
+            "كوريا الجنوبية",
+            "السويد",
+            "اليابان",
+            "روسيا"
+          ],
+          "reasons": [
+            "فازت على المكسيك في نفس اليوم",
+            "تأهلت في نفس البطولة، بس من مجموعة ثانية",
+            "البلد المستضيف"
+          ]
+        },
+        {
+          "key": "wc-jabulani",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "The Jabulani, the 2010 ball, was criticised for swerving in the air. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Jabulani",
+            "2010"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "The 2010 Jabulani ended up being the most controversial match ball in World Cup history. adidas had designed it in an attempt to reinvent modern football with the most accurate and perfectly-round ball in history, but instead the Jabulani would veer all over the place with knuckle-ball effects, prompting criticism, especially from goalkeepers playing at the tournament."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "At the 2010 World Cup in South Africa, the Jabulani ball was noted for some of its aerodynamic quirks when in flight."
+            }
+          ],
+          "prompt": "ليش اشتكى الحراس من كرة «جابولاني» في مونديال 2010؟",
+          "options": [
+            "تلف في الهوا فجأة",
+            "تنفّس بسرعة",
+            "ثقيلة مرة",
+            "لونها يضيّع مع العشب"
+          ],
+          "reasons": [
+            "ما انعرف عنها",
+            "العكس، الشكوى إنها خفيفة",
+            "لونها أبيض واضح"
+          ]
+        },
+        {
+          "key": "wc-saltbae",
+          "variant": "what-happened",
+          "difficulty": "easy",
+          "brief": "Chef Salt Bae held the World Cup trophy on the pitch after the 2022 final and FIFA investigated. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Nusret Gökçe (Salt Bae)",
+            "2022 final"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/fifa-reviews-salt-baes-undue-access-to-hold-world-cup-trophy",
+              "quote": "FIFA reviews Salt Bae's 'undue access' to hold World Cup trophy"
+            },
+            {
+              "source": "Sky Sports",
+              "url": "https://skysports.com/football/news/11095/12773268/salt-bae-s-world-cup-final-antics-on-pitch-being-investigated-by-fifa",
+              "quote": "The celebrity restaurant owner, whose real name is Nusret Gokce, was seen on the pitch after the final trying to take selfies with Argentina players, including Lionel Messi, and holding the World Cup; FIFA has told Sky Sports News his access to the pitch was unauthorised"
+            }
+          ],
+          "prompt": "أي شيف نزل الملعب بعد نهائي 2022 ومسك الكأس، والفيفا فتحت تحقيق؟",
+          "options": [
+            "نصرت",
+            "بوراك",
+            "غوردون رامزي",
+            "جيمي أوليفر"
+          ],
+          "reasons": [
+            "شيف تركي مشهور مثله",
+            "شيف مشهور ويحب الكرة",
+            "شيف إنجليزي مشهور"
+          ]
+        },
+        {
+          "key": "wc-suarez-hand",
+          "variant": "what-happened",
+          "difficulty": "easy",
+          "brief": "Luis Suárez was sent off for a goal-line handball against Ghana in 2010 and then celebrated the missed penalty. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Luis Suárez",
+            "Ghana",
+            "2010"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/news/ghana-vs-uruguay-luis-suarez-handball-world-cup-rivalry-explained/blt03962b64e1d9149b",
+              "quote": "As if to rub salt into the wound, Suarez stopped in the tunnel to watch Ghana's penalty before exiting the pitch and was pictured celebrating with his teammates when Asamoah Gyan missed."
+            },
+            {
+              "source": "Scroll.in",
+              "url": "https://scroll.in/field/1038726/pause-rewind-play-infamous-luis-suarez-handball-ghana-s-heartbreaking-miss-at-the-2010-world-cup",
+              "quote": "As he was walking into the players tunnel, Suarez celebrated wildly rubbing salt in Ghanaian wounds."
+            }
+          ],
+          "prompt": "سواريز صدّ كرة غانا بيده وانطرد في 2010. وش سوّى لما ضاعت ضربة الجزاء؟",
+          "options": [
+            "احتفل عند النفق",
+            "كان في الملابس وما شافها",
+            "بكى على الدكة",
+            "راح يواسي لاعبين غانا"
+          ],
+          "reasons": [
+            "كان باقي واقف عند النفق",
+            "بكى وهو طالع، بس قبل الضربة",
+            "انتقدوه لأنه سوّى العكس"
+          ]
+        },
+        {
+          "key": "wc-batista",
+          "variant": "what-happened",
+          "difficulty": "hard",
+          "brief": "Uruguay's José Batista was sent off in under a minute in 1986. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "José Batista",
+            "Uruguay 1986"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "The fastest red card in World Cup history was awarded after just 56 seconds, with Uruguay’s Jose Batista the unfortunate recipient of the sanction from French referee Joel Quiniou in 1986."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_records_and_statistics",
+              "quote": "Fastest red card: 56 seconds – José Batista, for Uruguay v Scotland, 1986"
+            }
+          ],
+          "prompt": "وش اللي صار للأوروغواياني باتيستا أول دقيقة قدام اسكتلندا في 1986؟",
+          "options": [
+            "انطرد",
+            "سجل في مرماه",
+            "طلع مصاب",
+            "سجل أسرع هدف"
+          ],
+          "reasons": [
+            "أسرع هدف عكسي جا في بطولة ثانية",
+            "الإصابة كانت للاعب اللي دخل عليه",
+            "أسرع هدف للتركي هاكان شوكور في 2002"
+          ]
+        },
+        {
+          "key": "wc-rossi-ban",
+          "variant": "what-happened",
+          "difficulty": "medium",
+          "brief": "Paolo Rossi came back from a two-year ban just before the 1982 World Cup and finished top scorer. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Paolo Rossi",
+            "1982"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "Paolo Rossi had barely played in two years."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Paolo Rossi was not meant to be in Italy’s 1982 World Cup squad. The striker had been handed a two-year ban for his role in match-fixing, and Italy boss Enzo Bearzot was widely criticised for selecting him."
+            }
+          ],
+          "prompt": "وش كان وضع باولو روسي قبل ما يصير هداف مونديال 1982؟",
+          "options": [
+            "راجع من إيقاف سنتين",
+            "توه معتزل ورجع",
+            "يلعب في الدرجة الثانية",
+            "ينتظر أول مباراة دولية"
+          ],
+          "reasons": [
+            "كان عمره 25 وما اعتزل",
+            "كان مسجل في يوفنتوس",
+            "لعب مونديال 1978 قبلها"
+          ]
+        },
+        {
+          "key": "wc-ronaldinho-after",
+          "variant": "what-happened",
+          "difficulty": "hard",
+          "brief": "Ronaldinho was sent off in the same match he scored over Seaman. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Ronaldinho",
+            "England 2002"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Ronaldinho ended up being sent off in the second half, but his goal was enough to knock England out of the tournament."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_final",
+              "quote": "Ronaldinho was sent off by referee Felipe Ramos Rizo seven minutes later, which meant he was suspended for the semi-final."
+            }
+          ],
+          "prompt": "رونالدينيو سجل هدفه المشهور على إنجلترا في 2002. وش صار له بعدها بدقايق؟",
+          "options": [
+            "انطرد",
+            "طلع مصاب",
+            "ضيّع ضربة جزاء",
+            "تبدّل ونزل دينيلسون"
+          ],
+          "reasons": [
+            "كمّل البطولة ورجع في النهائي",
+            "ما كان فيه ضربة جزاء في المباراة",
+            "ما كمّل المباراة، بس مو بتبديل"
+          ]
+        },
+        {
+          "key": "wc-maradona-camera",
+          "variant": "against-whom",
+          "difficulty": "medium",
+          "brief": "Maradona screamed into the camera after scoring against Greece in 1994. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Diego Maradona",
+            "Greece 1994"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/most-uncontrollable-world-cup-goal-celebrations",
+              "quote": "Diego Maradona’s celebration after scoring against Greece at the 1994 World Cup was certainly uncontrollable—but not for the right reasons."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "The legendary Diego Maradona scored some of the greatest World Cup goals ever, so his fantastic finish to a flowing Argentina move against Greece was not a peculiar sight in itself."
+            }
+          ],
+          "prompt": "مارادونا سجل وركض يصرخ في الكاميرا بمونديال 1994. على مين كان الهدف؟",
+          "options": [
+            "اليونان",
+            "نيجيريا",
+            "بلغاريا",
+            "رومانيا"
+          ],
+          "reasons": [
+            "المباراة اللي بعدها، وكانت آخر مباراة له",
+            "من نفس المجموعة، بس كان موقوف",
+            "طلّعت الأرجنتين، ومارادونا موقوف"
+          ]
+        },
+        {
+          "key": "wc-cruyff-turn",
+          "variant": "against-whom",
+          "difficulty": "medium",
+          "brief": "Johan Cruyff first showed his turn against Sweden in 1974. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Johan Cruyff",
+            "Sweden 1974"
+          ],
+          "readings": [
+            {
+              "source": "World Soccer Talk",
+              "url": "https://worldsoccertalk.com/news/johan-cruyff-was-the-stylish-incarnation-of-total-football-20160324-CMS-166590.html",
+              "quote": "It was during a group-stage match against Sweden at the 1974 World Cup in Germany that Johan Cruyff unveiled the move that would come to bear his name."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Before the Maradona Spin and the Ronaldo Chop, there was the Johann Cruyff Turn, named after the Netherlands’ greatest ever player after he produced a sublime bit of skill during a 1974 World Cup clash with Sweden."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/the-10-most-iconic-moments-in-world-cup-history-ranked",
+              "quote": "With the ball at his feet and Swedish defender Jan Olsson tight to him, Cruyff feigned a pass before suddenly pulling the ball behind his leg, turning sharply and bursting into space—leaving his marker completely wrong-footed."
+            }
+          ],
+          "prompt": "لفّة كرويف المشهورة طلعت في مونديال 1974، على مدافع أي منتخب؟",
+          "options": [
+            "السويد",
+            "بلغاريا",
+            "أوروغواي",
+            "البرازيل"
+          ],
+          "reasons": [
+            "من نفس المجموعة",
+            "من نفس المجموعة",
+            "كرويف سجل عليها هدف طاير في نفس البطولة"
+          ]
+        },
+        {
+          "key": "wc-bergkamp",
+          "variant": "against-whom",
+          "difficulty": "medium",
+          "brief": "Dennis Bergkamp's last-minute goal against Argentina in 1998. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Dennis Bergkamp",
+            "Argentina 1998"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "Dennis Bergkamp scored a sensational match-winner against Argentina."
+            },
+            {
+              "source": "Flashscore",
+              "url": "https://www.flashscore.com/news/football-fifa-world-cup-most-iconic-moments-list-ranked/zVUnPAt3/",
+              "quote": "Frank de Boer launched the ball deep into Argentina's half, which Bergkamp controlled majestically."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "23Bergkamp stunner sends Argentina home (1998)"
+            }
+          ],
+          "prompt": "بيركامب نزّل الكرة الطويلة ولعبها في الزاوية آخر دقيقة بمونديال 1998. على مين؟",
+          "options": [
+            "الأرجنتين",
+            "يوغوسلافيا",
+            "البرازيل",
+            "كرواتيا"
+          ],
+          "reasons": [
+            "سجل عليها في الدور اللي قبله",
+            "هولندا خسرت منها في الدور اللي بعده",
+            "خسرت منها هولندا في مباراة المركز الثالث"
+          ]
+        },
+        {
+          "key": "wc-mitoma",
+          "variant": "against-whom",
+          "difficulty": "medium",
+          "brief": "Mitoma kept the ball in by millimetres for Japan's winner against Spain in 2022. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Kaoru Mitoma",
+            "Japan 2022",
+            "Spain"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "In the 51st minute of the Japan-Spain game, Kaoru Mitoma chases the ball down — it looks out."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Prior to Kauro Mitoma crossing for Ao Tanaka to fire home the winner, the ball seemed to cross the byline, but VAR could not find clear evidence to disallow the goal."
+            }
+          ],
+          "prompt": "كرة ميتوما اللي كانت طالعة بالملي وما طلعت، جابت فوز اليابان في 2022 على مين؟",
+          "options": [
+            "إسبانيا",
+            "ألمانيا",
+            "كوستاريكا",
+            "كرواتيا"
+          ],
+          "reasons": [
+            "فازت عليها اليابان 2-1 في نفس المجموعة",
+            "خسرت منها اليابان في نفس المجموعة",
+            "طلّعت اليابان بالترجيح في الدور اللي بعده"
+          ]
+        },
+        {
+          "key": "wc-nuremberg",
+          "variant": "against-whom",
+          "difficulty": "medium",
+          "brief": "The Battle of Nuremberg in 2006 was Portugal against the Netherlands. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Netherlands",
+            "Portugal",
+            "2006"
+          ],
+          "readings": [
+            {
+              "source": "Flashscore",
+              "url": "https://www.flashscore.com/news/football-fifa-world-cup-most-iconic-moments-list-ranked/zVUnPAt3/",
+              "quote": "Think of the Battle of Nuremberg between Portugal and the Netherlands in 2006, Diana Ross missing a penalty in the opening of the 1994 World Cup, the Battle of Santiago between Uruguay and Italy in 1962, or Paul Gascoigne's tears after losing the semi-final of the 1990 World Cup against Germany?"
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "41'Battle of Nuremberg' - Portugal & Netherlands combine for 16 yellows & four reds (2006)"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_Group_A",
+              "quote": "It also has the most red cards since the Battle of Nuremberg, which was a match between Portugal vs Netherlands in the 2006 FIFA World Cup that had a total of 4 red cards."
+            }
+          ],
+          "prompt": "«معركة نورمبرغ» في 2006 فيها 4 مطرودين. هولندا ضد مين؟",
+          "options": [
+            "البرتغال",
+            "الأرجنتين",
+            "ساحل العاج",
+            "إنجلترا"
+          ],
+          "reasons": [
+            "قابلتها هولندا في نفس البطولة وتعادلوا",
+            "من مجموعة هولندا في نفس البطولة",
+            "قابلت البرتغال بعدها، وفيها طرد روني"
+          ]
+        },
+        {
+          "key": "wc-ronaldo-hat-trick",
+          "variant": "against-whom",
+          "difficulty": "medium",
+          "brief": "Cristiano Ronaldo scored a hat-trick against Spain in 2018, with a late free kick. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Cristiano Ronaldo",
+            "Spain 2018"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Portugal and Spain played out a six-goal thriller during the 2018 group stages, with Cristiano Ronaldo earning the headlines thanks to a brilliant hat-trick."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "On the second day of the 2018 World Cup, Cristiano Ronaldo delivered a performance for the ages, netting a legendary hat trick to rescue a 3–3 draw against rivals Spain."
+            },
+            {
+              "source": "WhatCulture",
+              "url": "https://whatculture.com/sport/10-most-famous-world-cup-penalty-misses?page=9",
+              "quote": "Just a day before Argentina were set to take on Iceland, Ronaldo crushed his critics with an astounding performance against Spain, scoring a penalty, a free kick, and another fine goal in a fantastic hat-trick."
+            }
+          ],
+          "prompt": "كريستيانو رونالدو سجل 3 أهداف في مباراة وحدة بمونديال 2018، آخرها فاول في الدقايق الأخيرة. على مين؟",
+          "options": [
+            "إسبانيا",
+            "المغرب",
+            "إيران",
+            "أوروغواي"
+          ],
+          "reasons": [
+            "سجل عليها هدف واحد في نفس المجموعة",
+            "ضيّع عليها ضربة جزاء في نفس المجموعة",
+            "طلّعت البرتغال في الدور اللي بعده"
+          ]
+        },
+        {
+          "key": "wc-zidane-red-98",
+          "variant": "against-whom",
+          "difficulty": "medium",
+          "brief": "Zidane was sent off against Saudi Arabia in 1998. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Zinedine Zidane",
+            "Saudi Arabia 1998"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "The midfielder's red card against Saudi Arabia in the group stage had been the defining moment of Zidane's competition ahead of the showdown with Brazil, but he saved his best for the most crucial of moments."
+            },
+            {
+              "source": "The Irish Times",
+              "url": "https://www.irishtimes.com/sport/soccer/international/world-cup-moments-mystery-surrounds-ronaldo-in-1998-1.3494639",
+              "quote": "Zidane, who had been in disgrace after his foolish red card against Saudi Arabia in the group stage, had finally arrived on the big stage after disappointing in successive Champions League final defeats for Juventus against Borussia Dortmund and Real Madrid."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_final",
+              "quote": "Both sides had a player sent off – Mohammed Al-Khilaiwi in the 18th minute for Saudi Arabia and Zidane for France on 70 minutes for a stamp on Fuad Anwar."
+            }
+          ],
+          "prompt": "قبل نطحة 2006، زيدان أخذ كرت أحمر في مونديال 1998. قدام مين؟",
+          "options": [
+            "السعودية",
+            "جنوب أفريقيا",
+            "الدنمارك",
+            "باراغواي"
+          ],
+          "reasons": [
+            "أول مباراة لفرنسا في نفس المجموعة",
+            "زيدان كان موقوف في هذي المباراة",
+            "زيدان كان موقوف في هذي المباراة"
+          ]
+        },
+        {
+          "key": "wc-james",
+          "variant": "against-whom",
+          "difficulty": "easy",
+          "brief": "James Rodríguez's chest-and-volley goal in 2014 was against Uruguay. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "James Rodríguez",
+            "Uruguay 2014"
+          ],
+          "readings": [
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/us/features/ranked-10-best-goals-2014-world-cup",
+              "quote": "With his back to goal, 25 yards out and 28 minutes into a goalless last-16 clash with Uruguay, Rodriguez chested a looping header over his own head, swivelled instantly and unleashed a ferocious, dipping volley which crashed in off the underside of the crossbar."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/2019/06/28/james-rodriguez-otd-colombian-superstar-scored-world-cup-volley",
+              "quote": "If anyone, any goal, is deserving of a serenade from Peter Drury as effusive as that, then James Rodriguez, and his Puskas award-winning World Cup volley against Uruguay, is the one."
+            }
+          ],
+          "prompt": "هدف خاميس رودريغيز اللي نزّلها بصدره وسددها طايرة في 2014، على مين كان؟",
+          "options": [
+            "أوروغواي",
+            "البرازيل",
+            "اليابان",
+            "اليونان"
+          ],
+          "reasons": [
+            "سجل عليها ضربة جزاء في الدور اللي بعده",
+            "سجل عليها في دور المجموعات",
+            "سجل عليها في أول مباراة"
+          ]
+        },
+        {
+          "key": "wc-bebeto-baby",
+          "variant": "against-whom",
+          "difficulty": "medium",
+          "brief": "Bebeto's baby-rocking celebration came against the Netherlands in 1994. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Bebeto",
+            "Netherlands 1994"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "Brazil's Bebeto scores against the Netherlands and celebrates by rocking the baby for the birth of this newborn child."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Everything ended up being just fine and Bebeto got the chance to share his joy with the entire planet when he scored against the Dutch."
+            },
+            {
+              "source": "Bleacher Report",
+              "url": "https://bleacherreport.com/articles/896237-50-of-our-all-time-favorite-must-see-goal-celebrations",
+              "quote": "Brazilian forward Bebeto played in a 1994 World Cup quarter-final match against the Netherlands days after his wife gave birth to their third child."
+            }
+          ],
+          "prompt": "احتفال بيبيتو المشهور وهو يهز بيبي في يديه، كان بعد هدفه على مين في 1994؟",
+          "options": [
+            "هولندا",
+            "أمريكا",
+            "الكاميرون",
+            "السويد"
+          ],
+          "reasons": [
+            "سجل عليها هدف الفوز في الدور اللي قبله",
+            "سجل عليها في دور المجموعات",
+            "البرازيل قابلتها مرتين في نفس البطولة"
+          ]
+        },
+        {
+          "key": "wc-lampard-ghost",
+          "variant": "against-whom",
+          "difficulty": "easy",
+          "brief": "Frank Lampard's shot crossed the line against Germany in 2010 but was not given. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Frank Lampard",
+            "Germany 2010"
+          ],
+          "readings": [
+            {
+              "source": "Bleacher Report",
+              "url": "https://bleacherreport.com/articles/1482024-world-football-the-10-strangest-scenes-from-the-last-50-years",
+              "quote": "Perhaps England should have taken the same action when Frank Lampard's goal wasn't given against Germany in 2010."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/26-world-cup-images-world-will-never-forget",
+              "quote": "Everyone watching in the stadium, at home, and on replay could see that Frank Lampard’s long-range strike against Germany in the 2010 Round of 16 had clearly crossed the line."
+            }
+          ],
+          "prompt": "كرة لامبارد دخلت المرمى والحكم ما حسبها في 2010. قدام مين؟",
+          "options": [
+            "ألمانيا",
+            "الأرجنتين",
+            "الجزائر",
+            "أمريكا"
+          ],
+          "reasons": [
+            "ألمانيا قابلتها في الدور اللي بعده",
+            "تعادلت معها إنجلترا 0-0 في نفس البطولة",
+            "تعادلت معها إنجلترا 1-1، وفيها غلطة الحارس غرين"
+          ]
+        },
+        {
+          "key": "wc-donovan",
+          "variant": "against-whom",
+          "difficulty": "medium",
+          "brief": "Landon Donovan's stoppage-time goal in 2010 was against Algeria. (sources in content-sources/football/world-cup/cup-moments.json). Text question, no picture.",
+          "subject": [
+            "Landon Donovan",
+            "Algeria 2010"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Donovan carried the move, kept running after Jozy Altidore’s cross found Dempsey, and pounced when Algeria goalkeeper Rais M’Bolhi spilled the shot."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "U.S. goalkeeper Tim Howard confidently claimed an Algerian cross, spun around, and didn't look back. He unleashed a massive, pinpoint outlet throw to Landon Donovan, igniting a furious, length-of-the-field counterattack."
+            }
+          ],
+          "prompt": "دونوفان أهّل أمريكا بهدف في الوقت بدل الضايع في 2010. على مين؟",
+          "options": [
+            "الجزائر",
+            "سلوفينيا",
+            "إنجلترا",
+            "غانا"
+          ],
+          "reasons": [
+            "تعادلت معها أمريكا 2-2 في نفس المجموعة",
+            "تعادلت معها أمريكا 1-1 في نفس المجموعة",
+            "طلّعت أمريكا في الدور اللي بعده"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "cup-arab",
+      "name": "العرب في المونديال",
+      "description": "لحظات السعودية والمنتخبات العربية في كأس العالم. السؤال وجوابه من bank بالحرف (content-sources/football/world-cup/cup-arab.json).",
+      "playerSolve": "تتذكر أهداف العرب وقصصهم في المونديال",
+      "modality": "text",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "arab-who",
+          "name": "مين سواها؟",
+          "brief": "صاحب هدف أو رقم عربي في المونديال؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 12
+        },
+        {
+          "key": "arab-what",
+          "name": "وش القصة؟",
+          "brief": "قصة أو إنجاز عربي في المونديال؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 8
+        }
+      ],
+      "bank": [
+        {
+          "key": "ar-first-saudi-goal",
+          "variant": "arab-who",
+          "difficulty": "medium",
+          "brief": "Fuad Anwar scored Saudi Arabia's first World Cup goal, against the Netherlands in 1994. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Fuad Anwar",
+            "Saudi Arabia 1994"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en-om/lists/legacy-saudi-arabia-world-cup-journey-maradona-goal-stunning-lionel-messi-argentina/blt1a485c2ca4d9f703",
+              "quote": "Drawn into a group containing the Netherlands, Belgium, and Morocco, Fuad Anwar ensured the perfect start when he opened the scoring against the Dutch."
+            },
+            {
+              "source": "Saudipedia",
+              "url": "https://saudipedia.com/en/article/1077/society/sports/saudi-arabia-in-the-fifa-world-cup",
+              "quote": "June 20, 1994 | Washington DC | Saudi Arabia X Netherlands | 1 - 2 | Fuad Anwar |"
+            }
+          ],
+          "prompt": "مين سجل أول هدف للسعودية في تاريخ كأس العالم؟",
+          "options": [
+            "فؤاد أنور",
+            "ماجد عبدالله",
+            "سامي الجابر",
+            "سعيد العويران"
+          ],
+          "reasons": [
+            "قائد المنتخب في نفس المباراة وما سجل",
+            "سجل ثاني هدف للسعودية، على المغرب",
+            "سجل هدف بلجيكا في نفس البطولة"
+          ]
+        },
+        {
+          "key": "ar-shehri",
+          "variant": "arab-who",
+          "difficulty": "medium",
+          "brief": "Saleh Al-Shehri scored Saudi Arabia's equaliser against Argentina in 2022. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Saleh Al-Shehri",
+            "Saudi Arabia 2022"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Lionel Messi scored from the penalty spot in the 10th minute, but Saleh Al-Shehri equalised just after half-time."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+              "quote": "Argentina took an early lead against Saudi Arabia after Lionel Messi scored a penalty kick after ten minutes; however, second-half goals by Saleh Al-Shehri and Salem Al-Dawsari won the match 2–1 for Saudi Arabia, a result the media considered one of the biggest upsets in the history of the event."
+            }
+          ],
+          "prompt": "قبل صاروخ سالم على الأرجنتين في 2022، مين سجل هدف التعادل؟",
+          "options": [
+            "صالح الشهري",
+            "فراس البريكان",
+            "سلمان الفرج",
+            "ياسر الشهراني"
+          ],
+          "reasons": [
+            "مهاجم لعب نفس المباراة وما سجل",
+            "القائد، طلع مصاب قبل الهدف",
+            "طلع مصاب آخر نفس المباراة"
+          ]
+        },
+        {
+          "key": "ar-hadary-oldest",
+          "variant": "arab-who",
+          "difficulty": "easy",
+          "brief": "Essam El-Hadary, 45, became the oldest player in World Cup history in 2018. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Essam El-Hadary",
+            "2018"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/oldest-soccer-players-past-present",
+              "quote": "The record for the oldest player in World Cup history belongs to Egyptian goalkeeper Essam El-Hadary."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en-om/lists/legacy-saudi-arabia-world-cup-journey-maradona-goal-stunning-lionel-messi-argentina/blt1a485c2ca4d9f703",
+              "quote": "Against Egypt in their final match, legendary goalkeeper Essam El-Hadary stood tall, saving a penalty to make World Cup history as the oldest man to do so."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/features/footballers-who-played-into-their-40s",
+              "quote": "Egypt goalkeeper Essam El-Hadary became the oldest player in World Cup history when he featured for the Pharaohs against Saudi Arabia at Russia 2018."
+            }
+          ],
+          "prompt": "مين صار في 2018 أكبر لاعب يشارك في تاريخ المونديال، وعمره 45؟",
+          "options": [
+            "عصام الحضري",
+            "فريد موندراغون",
+            "روجيه ميلا",
+            "دينو زوف"
+          ],
+          "reasons": [
+            "صاحب الرقم قبله، 43 سنة في 2014",
+            "لعب وعمره 42 في 1994",
+            "رفع الكأس وعمره 40 في 1982"
+          ]
+        },
+        {
+          "key": "ar-salem-egypt",
+          "variant": "arab-who",
+          "difficulty": "medium",
+          "brief": "Salem Al-Dawsari scored the stoppage-time winner against Egypt in 2018. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Salem Al-Dawsari",
+            "2018"
+          ],
+          "readings": [
+            {
+              "source": "Saudipedia",
+              "url": "https://saudipedia.com/en/article/1077/society/sports/saudi-arabia-in-the-fifa-world-cup",
+              "quote": "June 25, 2018 | Volgograd | Saudi Arabia X Egypt | 2 - 1 | Salem Al-Dawsari"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Salem_Al-Dawsari",
+              "quote": "On 25 June, Al-Dawsari scored a late winning goal as his side won 2–1 over Egypt in their last group stage match of the World Cup."
+            }
+          ],
+          "prompt": "مين سجل هدف فوز السعودية على مصر في آخر ثواني مباراتهم بمونديال 2018؟",
+          "options": [
+            "سالم الدوسري",
+            "سلمان الفرج",
+            "فهد المولد",
+            "هتان باهبري"
+          ],
+          "reasons": [
+            "سجل هدف التعادل من ضربة جزاء في نفس المباراة",
+            "ضيّع ضربة جزاء في نفس المباراة",
+            "من نفس المنتخب وما سجل في البطولة"
+          ]
+        },
+        {
+          "key": "ar-belloumi",
+          "variant": "arab-who",
+          "difficulty": "medium",
+          "brief": "Lakhdar Belloumi scored the winner when Algeria beat West Germany in 1982. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Lakhdar Belloumi",
+            "Algeria 1982"
+          ],
+          "readings": [
+            {
+              "source": "The National",
+              "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+              "quote": "Algeria's Lakhdar Belloumi celebrates after victory over West Germany at Estadio El Molinon on June 16, 1982."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Karl-Heinz Rummenigge equalised, but Algeria were back ahead just 60 seconds later, putting together a flowing passing move that ended in Lakhdar Belloumi scoring a winner that the West Germans could scarcely believe."
+            }
+          ],
+          "prompt": "مين سجل هدف فوز الجزائر على ألمانيا الغربية في 1982؟",
+          "options": [
+            "بلومي",
+            "رابح ماجر",
+            "صالح عصاد",
+            "جمال زيدان"
+          ],
+          "reasons": [
+            "سجل الهدف الأول في نفس المباراة",
+            "سجل في نفس البطولة، بس على تشيلي",
+            "لعب نفس المباراة وما سجل"
+          ]
+        },
+        {
+          "key": "ar-radhi",
+          "variant": "arab-who",
+          "difficulty": "medium",
+          "brief": "Ahmed Radhi scored Iraq's first World Cup goal, against Belgium in 1986. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Ahmed Radhi",
+            "Iraq 1986"
+          ],
+          "readings": [
+            {
+              "source": "The National",
+              "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+              "quote": "At the tournament, Iraq lost all three group games, including to the hosts and a majestic Belgium side, but could still celebrate Ahmed Radhi’s historic goal against the former."
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/amp/sport/football/covid-19-iraqi-football-legend-radhi-dies-from-coronavirus-1.72169060",
+              "quote": "Radhi, 56, is an Iraqi football legend and scored what remains Iraq’s only World Cup goal in 1986 against Belgium, and he passed away on Sunday just hours before he was to be flown for treatment in Jordan."
+            }
+          ],
+          "prompt": "مين سجل أول هدف للعراق في تاريخ كأس العالم، سنة 1986؟",
+          "options": [
+            "أحمد راضي",
+            "حسين سعيد",
+            "عدنان درجال",
+            "ليث حسين"
+          ],
+          "reasons": [
+            "هداف العراق التاريخي، ولعب نفس البطولة",
+            "مدافع العراق المشهور، وغاب عن البطولة",
+            "من نجوم جيله، وكان صغير وقتها"
+          ]
+        },
+        {
+          "key": "ar-khalid-ismail",
+          "variant": "arab-who",
+          "difficulty": "hard",
+          "brief": "Khalid Ismail scored the UAE's first World Cup goal, against West Germany in 1990. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Khalid Ismail",
+            "UAE 1990"
+          ],
+          "readings": [
+            {
+              "source": "Al Jazeera",
+              "url": "https://www.aljazeera.com/news/2006/6/26/a-roller-for-a-goal",
+              "quote": "Khalid will forever be remembered as the man who scored the UAE’s first ever goal in a World Cup finals – thus winning himself one of Sheikh Zayed’s Rolls Royces."
+            },
+            {
+              "source": "The National",
+              "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+              "quote": "Placed in a fiendishly difficult Group D, the national team performed admirably in the opening 2-0 defeat to a star-studded Colombia, before Khalid Ismail’s historic goal at San Siro in the 5-1 loss to West Germany – the eventual champions – and Ali Thani’s strike in the 4-1 reverse to a gifted Yugoslavia showcased the unheralded team’s ability."
+            }
+          ],
+          "prompt": "مين سجل أول هدف للإمارات في كأس العالم، على ألمانيا في 1990؟",
+          "options": [
+            "خالد إسماعيل",
+            "علي ثاني",
+            "عدنان الطلياني",
+            "زهير بخيت"
+          ],
+          "reasons": [
+            "سجل هدف الإمارات الثاني، على يوغوسلافيا",
+            "نجم المنتخب الأول وما سجل في البطولة",
+            "من نجوم نفس الجيل"
+          ]
+        },
+        {
+          "key": "ar-abdelghani",
+          "variant": "arab-who",
+          "difficulty": "medium",
+          "brief": "Magdi Abdelghani scored Egypt's penalty against the Netherlands in 1990. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Magdi Abdelghani",
+            "Egypt 1990"
+          ],
+          "readings": [
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/the-history-of-arab-nations-at-the-world-cup-1.2105382",
+              "quote": "Magdi Abdel Ghani got the goal against the Dutch."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1990_FIFA_World_Cup",
+              "quote": "The Netherlands drew with Egypt: they had taken a 1–0 lead, but Egypt equalised with a penalty by Abdelghani."
+            }
+          ],
+          "prompt": "مين سجل ضربة جزاء مصر المشهورة على هولندا في 1990؟",
+          "options": [
+            "مجدي عبدالغني",
+            "حسام حسن",
+            "جمال عبدالحميد",
+            "إبراهيم حسن"
+          ],
+          "reasons": [
+            "هو اللي جاب ضربة الجزاء",
+            "قائد مصر في نفس البطولة",
+            "لعب نفس المباراة"
+          ]
+        },
+        {
+          "key": "ar-nesyri",
+          "variant": "arab-who",
+          "difficulty": "easy",
+          "brief": "Youssef En-Nesyri's header beat Portugal in 2022. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Youssef En-Nesyri",
+            "Morocco 2022"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Youssef En-Nesyri headed home in the 42nd minute, and despite a siege-like second half in which Portugal were dominant, Morocco stood firm thanks to heroics in goal from Yassine Bounou and a late miss from Pepe."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+              "quote": "Morocco defeated Portugal 1–0, with Youssef En-Nesyri scoring at the end of the first half."
+            }
+          ],
+          "prompt": "مين المغربي اللي طار فوق الحارس وسجل الرأسية على البرتغال في 2022؟",
+          "options": [
+            "النصيري",
+            "حكيم زياش",
+            "سفيان بوفال",
+            "عطية الله"
+          ],
+          "reasons": [
+            "لعب نفس المباراة وما سجل",
+            "لعب نفس المباراة وما سجل",
+            "هو اللي رفع الكرة"
+          ]
+        },
+        {
+          "key": "ar-hakimi",
+          "variant": "arab-who",
+          "difficulty": "easy",
+          "brief": "Achraf Hakimi scored the deciding penalty against Spain with a Panenka in 2022. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Achraf Hakimi",
+            "Morocco 2022"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/37634619/morocco-make-history-shock-spain-reach-world-cup-quarterfinals",
+              "quote": "Paris Saint-Germain defender Hakimi scored with a Panenka penalty after Spain missed three spot-kicks and exited with a 3-0 shootout defeat."
+            },
+            {
+              "source": "KSL, Associated Press",
+              "url": "https://www.ksl.com/article/50533554/hakimis-panenka-penalty-advances-morocco-at-world-cup",
+              "quote": "The penalty kick technique that Hakimi employed is named for Czech player Antonín Panenka, who introduced it to an international audience during the 1976 European Championship final."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/spain-out-winners-losers-ratings-hakimi-morocco-through-world-cup-panenka/blt585b1211ef7a22c9",
+              "quote": "Achraf Hakimi, Madrid born and Morocco's star player, was the man to seal it, the Paris Saint-Germain star staying cool amid the maelstrom to score with an outrageous 'Panenka' and clinch a famous victory."
+            }
+          ],
+          "prompt": "مين اللي حسم التأهل على إسبانيا في 2022 بضربة بانينكا؟",
+          "options": [
+            "أشرف حكيمي",
+            "حكيم زياش",
+            "عبدالحميد صابيري",
+            "بدر بانون"
+          ],
+          "reasons": [
+            "سجل الركلة الثانية في نفس الترجيح",
+            "سجل الركلة الأولى في نفس الترجيح",
+            "سدد في نفس الترجيح وضاعت"
+          ]
+        },
+        {
+          "key": "ar-slimani",
+          "variant": "arab-who",
+          "difficulty": "medium",
+          "brief": "Islam Slimani's header against Russia took Algeria to the last 16 in 2014. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Islam Slimani",
+            "Algeria 2014"
+          ],
+          "readings": [
+            {
+              "source": "Al Jazeera",
+              "url": "https://www.aljazeera.com/sports/2014/6/26/unfancied-algeria-through-to-last-16",
+              "quote": "Slimani seized his chance in the 60th minute with a powerful header at the near post from a Yacine Brahimi free kick that Akinfeev failed to reach."
+            },
+            {
+              "source": "The National",
+              "url": "https://www.thenationalnews.com/sport/football/1-1-2-3-viva-lalgerie-islam-slimani-heads-algeria-on-with-russia-draw-1.278135",
+              "quote": "Algeria progressed to the last-16 for the first time on Thursday, as an Islam Slimani second-half equaliser secured them a 1-1 draw and second place in Group H."
+            }
+          ],
+          "prompt": "مين سجل الهدف على روسيا اللي أهّل الجزائر لدور الـ16 في 2014؟",
+          "options": [
+            "إسلام سليماني",
+            "ياسين براهيمي",
+            "عبدالمؤمن جابو",
+            "سفيان فغولي"
+          ],
+          "reasons": [
+            "سجل على كوريا في نفس البطولة",
+            "سجل على ألمانيا في الدور اللي بعده",
+            "سجل على بلجيكا في أول مباراة"
+          ]
+        },
+        {
+          "key": "ar-khazri",
+          "variant": "arab-who",
+          "difficulty": "medium",
+          "brief": "Wahbi Khazri scored when Tunisia beat France in 2022. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Wahbi Khazri",
+            "Tunisia 2022"
+          ],
+          "readings": [
+            {
+              "source": "Al Jazeera",
+              "url": "https://www.aljazeera.com/sports/2022/11/30/recap-tunisia-vs-france-world-cup-2022",
+              "quote": "Second-half goal by captain Khazri helps Tunisia beat France but Australia’s win over Denmark seals their exit."
+            },
+            {
+              "source": "Sky Sports",
+              "url": "https://www.skysports.com/football/news/11095/12757071/world-cup-2022-tunisia-1-0-france-wahbi-khazri-stuns-france-as-antoine-griezmann-late-goal-is-chalked-off-by-var",
+              "quote": "There was no whistle and Khazri showed remarkable composure to saunter through on goal and slide a finish into the far corner."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+              "quote": "Wahbi Khazri scored for Tunisia against France in the 58th minute."
+            }
+          ],
+          "prompt": "مين سجل هدف فوز تونس على فرنسا في مونديال 2022؟",
+          "options": [
+            "وهبي الخزري",
+            "يوسف المساكني",
+            "عيسى العيدوني",
+            "نعيم السليتي"
+          ],
+          "reasons": [
+            "من نجوم نفس المنتخب",
+            "لعب نفس المباراة وما سجل",
+            "من نجوم نفس المنتخب"
+          ]
+        },
+        {
+          "key": "ar-owairan-against",
+          "variant": "arab-what",
+          "difficulty": "easy",
+          "brief": "Saeed Al-Owairan's solo goal in 1994 was against Belgium. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Saeed Al-Owairan",
+            "Belgium 1994"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "Al-Owairan's goal gave Saudi Arabia the 1-0 win over Belgium."
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/the-history-of-arab-nations-at-the-world-cup-1.2105382",
+              "quote": "Sami Al Jaber got the other against Morocco, while Saeed Al Owairan scored the famous goal against Belgium."
+            },
+            {
+              "source": "Sportskeeda",
+              "url": "https://www.sportskeeda.com/football/40-greatest-goals-fifa-world-cup-history-said-al-owairan-saudi-arabia-vs-belgium-1994",
+              "quote": "But most of his teammates were behind him and, with acres of space in front of him, Al-Owairan accelerated away into Belgium's half."
+            }
+          ],
+          "prompt": "العويران قطع الملعب كله وسجل في 1994. على أي منتخب؟",
+          "options": [
+            "بلجيكا",
+            "هولندا",
+            "المغرب",
+            "السويد"
+          ],
+          "reasons": [
+            "السعودية خسرت منها في أول مباراة",
+            "السعودية فازت عليها، والعويران ما سجل",
+            "طلّعت السعودية في دور الـ16"
+          ]
+        },
+        {
+          "key": "ar-kuwait-whistle",
+          "variant": "arab-what",
+          "difficulty": "medium",
+          "brief": "Kuwait's players stopped against France in 1982 because they heard a whistle from the crowd. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Kuwait",
+            "France 1982"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "The Prince of Kuwait came onto the field to protest an errant whistle heard during France's fourth goal."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/gallery/ranked-21-most-shocking-world-cup-moments-ever",
+              "quote": "The Kuwait defenders had heard a whistle and, adhering to the first rule of Sunday league football, played to it."
+            },
+            {
+              "source": "The National",
+              "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+              "quote": "However, a furious Kuwait claimed they had heard a whistle – it transpired that it may have come from the stands – and chaos ensued."
+            }
+          ],
+          "prompt": "ليش وقف لاعبين الكويت وخلّوا فرنسا تسجل في 1982؟",
+          "options": [
+            "سمعوا صافرة من المدرجات",
+            "نزلت كرة ثانية للملعب",
+            "واحد من الجمهور نزل",
+            "شافوا راية الحكم المساعد"
+          ],
+          "reasons": [
+            "سبب معروف لإيقاف اللعب، بس مو هنا",
+            "اللي نزل مسؤول، وبعد الهدف مو قبله",
+            "احتجوا على الصافرة، مو الراية"
+          ]
+        },
+        {
+          "key": "ar-kuwait-sheikh",
+          "variant": "arab-what",
+          "difficulty": "medium",
+          "brief": "Sheikh Fahad Al-Ahmad came down to the pitch and the goal against Kuwait was disallowed in 1982. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Sheikh Fahad Al-Ahmad",
+            "Kuwait 1982"
+          ],
+          "readings": [
+            {
+              "source": "Bleacher Report",
+              "url": "https://bleacherreport.com/articles/1586878-10-most-baffling-and-bizarre-moments-in-soccer-history",
+              "quote": "1982: Kuwaiti Sheikh Gets a Goal Disallowed After Protests!"
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/gallery/ranked-21-most-shocking-world-cup-moments-ever",
+              "quote": "Not half as miffed as Sheikh Fahad Al-Ahmad Al-Sabah, president of the Kuwait Football Association. He marched onto the pitch and told his players to leave unless the goal was chalked off."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1982_FIFA_World_Cup",
+              "quote": "Play had not yet resumed when Sheikh Fahad Al-Ahmed Al-Jaber Al-Sabah, brother of the then-Kuwaiti Emir and president of the Kuwait Football Association, rushed onto the pitch to remonstrate with the referee. Stupar reversed his initial decision and disallowed the goal to the fury of the French."
+            }
+          ],
+          "prompt": "الشيخ فهد الأحمد نزل الملعب يعترض على هدف فرنسا في 1982. وش صار للهدف؟",
+          "options": [
+            "الحكم لغاه",
+            "انحسب والكويت انسحبت",
+            "انعاد من ضربة حرة",
+            "انحسب والحكم طرد الشيخ"
+          ],
+          "reasons": [
+            "هدّدوا يطلعون، بس كمّلوا المباراة",
+            "اللعب رجع بإسقاط، مو ضربة حرة",
+            "اللي انلغى هو الهدف"
+          ]
+        },
+        {
+          "key": "ar-gijon",
+          "variant": "arab-what",
+          "difficulty": "medium",
+          "brief": "West Germany beat Austria 1-0 and both went through at Algeria's expense in 1982. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Algeria",
+            "West Germany",
+            "Austria",
+            "1982"
+          ],
+          "readings": [
+            {
+              "source": "Scroll.in",
+              "url": "https://scroll.in/field/1038726/pause-rewind-play-infamous-luis-suarez-handball-ghana-s-heartbreaking-miss-at-the-2010-world-cup",
+              "quote": "The ‘Disgrace of Gijon’ in Spain 1982 saw the Austrian and West German team being criticized by many in their own countries."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "While Algeria had beaten West Germany in their opening group game of the 1982 World Cup, they then lost to Austria 2-0 before earning a 3-2 win over Chile."
+            },
+            {
+              "source": "Khaleej Times",
+              "url": "https://www.khaleejtimes.com/sports/fifa-world-cup/fifa-world-cup-arab-nations-eye-breakthrough-in-qatar",
+              "quote": "But the North Africans didn't advance after the German team eased to a 1-0 win over Austria four days later in a controversial game known as the “ Disgrace of Gijon.\""
+            }
+          ],
+          "prompt": "«فضيحة خيخون» في 1982 طلّعت الجزائر من البطولة. ألمانيا الغربية كانت تلعب مع مين؟",
+          "options": [
+            "النمسا",
+            "تشيلي",
+            "إيطاليا",
+            "إسبانيا"
+          ],
+          "reasons": [
+            "رابع نفس المجموعة، والجزائر فازت عليها",
+            "بطلة نفس البطولة، قابلت ألمانيا في النهائي",
+            "البلد المستضيف"
+          ]
+        },
+        {
+          "key": "ar-first-win",
+          "variant": "arab-what",
+          "difficulty": "medium",
+          "brief": "Tunisia were the first Arab and African team to win a World Cup match, in 1978. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Tunisia",
+            "Mexico 1978"
+          ],
+          "readings": [
+            {
+              "source": "Guinness World Records",
+              "url": "https://www.guinnessworldrecords.com/world-records/484189-first-victory-by-an-african-football-soccer-nation-at-a-fifa-world-cup",
+              "quote": "Tunisia became the first African nation to win a game at the FIFA World Cup when they defeated Mexico 3–1 in a Group 2 game on 2 June 1978 at the Estadio Gigante de Arroyito in Rosario, Argentina."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Tunisia_at_the_FIFA_World_Cup",
+              "quote": "Tunisia became the first African and Arab team to win a World Cup match, after defeating Mexico 3−1 in Tunisia's first match in the competition."
+            }
+          ],
+          "prompt": "أي منتخب عربي حقق أول فوز للعرب في كأس العالم؟",
+          "options": [
+            "تونس",
+            "الجزائر",
+            "مصر",
+            "المغرب"
+          ],
+          "reasons": [
+            "فوزها المشهور على ألمانيا جا بعدها بأربع سنين",
+            "أول منتخب عربي يشارك، بس خسر",
+            "شارك في 1970 وما فاز"
+          ]
+        },
+        {
+          "key": "ar-first-arab",
+          "variant": "arab-what",
+          "difficulty": "medium",
+          "brief": "Egypt were the first Arab and African team at a World Cup, in 1934. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Egypt",
+            "1934"
+          ],
+          "readings": [
+            {
+              "source": "The National",
+              "url": "https://www.thenationalnews.com/fifa-world-cup-2022/2022/11/18/egyptian-pioneers-to-algerian-powerhouses-top-arab-teams-at-the-world-cup/",
+              "quote": "The Egyptian national team at the second World Cup in Italy in 1934."
+            },
+            {
+              "source": "Khaleej Times",
+              "url": "https://www.khaleejtimes.com/sports/fifa-world-cup/fifa-world-cup-arab-nations-eye-breakthrough-in-qatar",
+              "quote": "Eight Arab teams have played in the World Cup, beginning with Egypt at the second tournament in 1934."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_Group_G",
+              "quote": "This was the first World Cup match won by Egypt in its history since their debut in 1934."
+            }
+          ],
+          "prompt": "أي منتخب عربي شارك في كأس العالم قبل الكل؟",
+          "options": [
+            "مصر",
+            "المغرب",
+            "تونس",
+            "الجزائر"
+          ],
+          "reasons": [
+            "أول مشاركة له في 1970",
+            "أول مشاركة لها في 1978",
+            "أول مشاركة لها في 1982"
+          ]
+        },
+        {
+          "key": "ar-first-knockout",
+          "variant": "arab-what",
+          "difficulty": "medium",
+          "brief": "Morocco in 1986 were the first Arab team to get out of the group. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Morocco",
+            "1986"
+          ],
+          "readings": [
+            {
+              "source": "Khaleej Times",
+              "url": "https://www.khaleejtimes.com/sports/fifa-world-cup/fifa-world-cup-arab-nations-eye-breakthrough-in-qatar",
+              "quote": "Morocco did it in 1986 - in a first for Africa, as well - followed by Saudi Arabia in 1994 and Algeria eight years ago."
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/the-history-of-arab-nations-at-the-world-cup-1.2105382",
+              "quote": "Jose Faria – Not only was he the first man to get an Arab nation past the group stages of a World Cup but he was also the first to get an African side into the knockouts when reaching the last 16 with Morocco in 1986."
+            }
+          ],
+          "prompt": "أي منتخب عربي كان أول واحد يتأهل من دور المجموعات؟",
+          "options": [
+            "المغرب",
+            "السعودية",
+            "الجزائر",
+            "تونس"
+          ],
+          "reasons": [
+            "تأهلت من المجموعات في 1994",
+            "فازت مرتين في 1982 وما تأهلت",
+            "فازت في 1978 وما تأهلت"
+          ]
+        },
+        {
+          "key": "ar-parreira",
+          "variant": "arab-what",
+          "difficulty": "hard",
+          "brief": "Saudi Arabia sacked Carlos Alberto Parreira during the 1998 World Cup. (sources in content-sources/football/world-cup/cup-arab.json). Text question, no picture.",
+          "subject": [
+            "Carlos Alberto Parreira",
+            "Saudi Arabia 1998"
+          ],
+          "readings": [
+            {
+              "source": "Deseret News",
+              "url": "https://www.deseret.com/1998/6/21/19386936/first-to-go-saudi-arabia-fires-coach/",
+              "quote": "Parreira, who left the MetroStars of MLS in the middle of a two-year deal to work for Saudi Arabia, was the eighth coach sacked by the Saudis in less than four years."
+            },
+            {
+              "source": "Saudipedia",
+              "url": "https://saudipedia.com/en/article/1077/society/sports/saudi-arabia-in-the-fifa-world-cup",
+              "quote": "The team was coached by the Brazilian Carlos Alberto Parreira who was dismissed before the third match and the Saudi coach, Mohammed Al-Kharashi guided the team in his place."
+            }
+          ],
+          "prompt": "أي مدرب أقالته السعودية وسط مونديال 1998، قبل آخر مباراة؟",
+          "options": [
+            "كارلوس ألبرتو باريرا",
+            "خورخي سولاري",
+            "ناصر الجوهر",
+            "ماركوس باكيتا"
+          ],
+          "reasons": [
+            "درّب السعودية في مونديال 1994",
+            "درّب السعودية في مونديال 2002",
+            "درّب السعودية في مونديال 2006"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "cup-symbols",
+      "name": "تمائم وأغاني",
+      "description": "تميمة البطولة وكرتها وأغنيتها. السؤال وجوابه من bank بالحرف (content-sources/football/world-cup/cup-symbols.json).",
+      "playerSolve": "تتذكر شكل التميمة أو اسم الكرة أو صوت الأغنية",
+      "modality": "text",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "mascot",
+          "name": "التميمة",
+          "brief": "وش كانت تميمة البطولة أو وش الغريب فيها؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 11
+        },
+        {
+          "key": "ball-and-song",
+          "name": "الكرة والأغنية",
+          "brief": "اسم كرة البطولة أو مين غنّى لها؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "bank": [
+        {
+          "key": "sy-naranjito",
+          "variant": "mascot",
+          "difficulty": "easy",
+          "brief": "Naranjito, the 1982 mascot, was an orange. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Naranjito",
+            "Spain 1982"
+          ],
+          "readings": [
+            {
+              "source": "HOLA!",
+              "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+              "quote": "Naranjito, an anthropomorphic orange, was a turning point."
+            },
+            {
+              "source": "365Scores",
+              "url": "https://www.365scores.com/news/?p=14026",
+              "quote": "Spain 1982 introduced Naranjito, an anthropomorphic orange in a football kit was simple, bold and most importantly, unmistakably ‘Spain’."
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+              "quote": "A smiling orange wearing the Spanish national kit, Naranjito was one of the more unusual mascots in the tournament's history and also one of the most beloved."
+            }
+          ],
+          "prompt": "وش كانت تميمة مونديال إسبانيا 1982؟",
+          "options": [
+            "برتقالة",
+            "ثور",
+            "شمس",
+            "زيتونة"
+          ],
+          "reasons": [
+            "أشهر رمز لإسبانيا، فالكل يروح له",
+            "الشمس مشهورة في دعايات إسبانيا",
+            "إسبانيا أكبر منتج زيتون"
+          ]
+        },
+        {
+          "key": "sy-pique",
+          "variant": "mascot",
+          "difficulty": "medium",
+          "brief": "Pique, the 1986 mascot, was a chili pepper in a sombrero. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Pique",
+            "Mexico 1986"
+          ],
+          "readings": [
+            {
+              "source": "HOLA!",
+              "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+              "quote": "Pique, the jalapeño pepper with a sombrero and mustache, leaned fully into playful exaggeration."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/features/ranked-every-world-cup-mascot-worst-best",
+              "quote": "Doubling down on the stereotypes of 1970, Pique is a jalapeno pepper sporting a sombrero and bushy moustachio."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/46384612/world-cup-mascots-ranking-world-cup-willie-maple-zayu-clutch",
+              "quote": "Emerging from the 1980s like a surrealist Mexican dream, Pique is a soccer-playing chili pepper -- one of just two forms of produce that have made their way onto the World Cup mascots list."
+            }
+          ],
+          "prompt": "تميمة مونديال المكسيك 1986 لابسة قبعة مكسيكية وشنب. وش هي؟",
+          "options": [
+            "فلفل حار",
+            "صبّارة",
+            "أفوكادو",
+            "كوز ذرة"
+          ],
+          "reasons": [
+            "أول شي يخطر مع المكسيك",
+            "أصله من المكسيك",
+            "أساس الأكل المكسيكي"
+          ]
+        },
+        {
+          "key": "sy-ciao",
+          "variant": "mascot",
+          "difficulty": "medium",
+          "brief": "Ciao, the 1990 mascot, was a stick figure with a football for a head. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Ciao",
+            "Italy 1990"
+          ],
+          "readings": [
+            {
+              "source": "365Scores",
+              "url": "https://www.365scores.com/news/?p=14026",
+              "quote": "Italy 1990 went abstract with Ciao, a geometric stick figure with Italian colours and topped with a football head."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/features/ranked-every-world-cup-mascot-worst-best",
+              "quote": "Ciao! – an absurdly happy name for such a nightmarish figure – has a stickman body made from bits of Rubik’s Cube and, you’ll have noticed, a football for a head."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/46384612/world-cup-mascots-ranking-world-cup-willie-maple-zayu-clutch",
+              "quote": "You get Ciao, a delightfully perplexing stick figure that perfectly represents our obsession for the sport when you realize that it's headless without a soccer ball."
+            }
+          ],
+          "prompt": "وش كان راس «تشاو»، تميمة مونديال إيطاليا 1990؟",
+          "options": [
+            "كرة قدم",
+            "مكعب روبيك",
+            "قطعة بيتزا",
+            "خوذة روماني"
+          ],
+          "reasons": [
+            "جسمه هو اللي يشبه المكعبات",
+            "أشهر أكلة إيطالية",
+            "رمز روما القديم"
+          ]
+        },
+        {
+          "key": "sy-striker",
+          "variant": "mascot",
+          "difficulty": "medium",
+          "brief": "Striker, the 1994 mascot, was a dog. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Striker",
+            "USA 1994"
+          ],
+          "readings": [
+            {
+              "source": "HOLA!",
+              "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+              "quote": "The United States leaned into familiarity with Striker, a cartoon dog designed by Warner Bros."
+            },
+            {
+              "source": "Planet Football",
+              "url": "https://www.planetfootball.com/quick-reads/ranking-every-world-cup-mascot-ever-zabivaka-footix-world-cup-willie",
+              "quote": "Designed by the Warner Bros animation department, Striker is a common American dog dressed as a fan."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/features/ranked-every-world-cup-mascot-worst-best",
+              "quote": "There was nothing to like about Striker: a bland, nondescript cartoon dog with a drearily prosaic name."
+            }
+          ],
+          "prompt": "وش كانت تميمة مونديال أمريكا 1994؟",
+          "options": [
+            "كلب",
+            "نسر",
+            "دب",
+            "حصان"
+          ],
+          "reasons": [
+            "رمز أمريكا، وصار تميمتها في 2026",
+            "رمز ولاية كاليفورنيا",
+            "رمز الكاوبوي"
+          ]
+        },
+        {
+          "key": "sy-footix",
+          "variant": "mascot",
+          "difficulty": "easy",
+          "brief": "Footix, the 1998 mascot, was a rooster. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Footix",
+            "France 1998"
+          ],
+          "readings": [
+            {
+              "source": "HOLA!",
+              "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+              "quote": "Footix, the rooster, tapped directly into French symbolism."
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+              "quote": "A rooster in France's navy blue kit, Footix drew on one of the country's most enduring national symbols."
+            },
+            {
+              "source": "365Scores",
+              "url": "https://www.365scores.com/news/?p=14026",
+              "quote": "This was first shown in France in 1998, where Footix, a symbol of French symbolism highlighted as a cartoon cockerel."
+            }
+          ],
+          "prompt": "وش كان «فوتيكس»، تميمة مونديال فرنسا 1998؟",
+          "options": [
+            "ديك",
+            "ذيب",
+            "أسد",
+            "كلب"
+          ],
+          "reasons": [
+            "تميمة روسيا 2018",
+            "تميمة ألمانيا 2006",
+            "تميمة أمريكا 1994"
+          ]
+        },
+        {
+          "key": "sy-goleo",
+          "variant": "mascot",
+          "difficulty": "hard",
+          "brief": "Goleo, the 2006 lion mascot, wore no trousers. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Goleo",
+            "Germany 2006"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/46384612/world-cup-mascots-ranking-world-cup-willie-maple-zayu-clutch",
+              "quote": "Who needs CGI or any fancy editing software when you can have the Jim Henson Company build a singing, pants-less lion?"
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/features/ranked-every-world-cup-mascot-worst-best",
+              "quote": "He was criticised in his homeland for being a lion (apparently people would’ve preferred a beast native to Germany), which seems a trifle cruel, and for not wearing trousers."
+            },
+            {
+              "source": "Planet Football",
+              "url": "https://www.planetfootball.com/quick-reads/ranking-every-world-cup-mascot-ever-zabivaka-footix-world-cup-willie",
+              "quote": "A lion without pants and a speaking football. pic.twitter.com/i2Zxi7bIOP"
+            }
+          ],
+          "prompt": "ألمانيا 2006 كانت تميمتها أسد، والناس ضحكت على لبسه. وش كان ناقصه؟",
+          "options": [
+            "البنطلون",
+            "الجزمة",
+            "القميص",
+            "الشعر"
+          ],
+          "reasons": [
+            "كان لابس جزمة كرة",
+            "كان لابس قميص ألمانيا رقم 06",
+            "شعره كان كثيف مثل أي أسد"
+          ]
+        },
+        {
+          "key": "sy-zakumi",
+          "variant": "mascot",
+          "difficulty": "medium",
+          "brief": "Zakumi, the 2010 mascot, was a leopard. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Zakumi",
+            "South Africa 2010"
+          ],
+          "readings": [
+            {
+              "source": "HOLA!",
+              "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+              "quote": "Zakumi, the green-haired leopard, is often cited as one of the most successful mascots ever."
+            },
+            {
+              "source": "Planet Football",
+              "url": "https://www.planetfootball.com/quick-reads/ranking-every-world-cup-mascot-ever-zabivaka-footix-world-cup-willie",
+              "quote": "Zakumi the leopard arrived in 2010 and was a decent effort to represent the first World Cup held in Africa."
+            },
+            {
+              "source": "365Scores",
+              "url": "https://www.365scores.com/news/?p=14026",
+              "quote": "The South Africa 2010 icon named Zakumi was a leopard with green hair, using friendly styling and intentional design to act as an energetic host for the tournament."
+            }
+          ],
+          "prompt": "«زاكومي» تميمة جنوب أفريقيا 2010 شعره أخضر. وش هو؟",
+          "options": [
+            "نمر",
+            "أسد",
+            "فيل",
+            "غزال"
+          ],
+          "reasons": [
+            "أشهر حيوان أفريقي، بس هو تميمة ألمانيا 2006",
+            "من حيوانات جنوب أفريقيا المشهورة",
+            "على شعار منتخب جنوب أفريقيا للرقبي"
+          ]
+        },
+        {
+          "key": "sy-fuleco",
+          "variant": "mascot",
+          "difficulty": "medium",
+          "brief": "Fuleco, the 2014 mascot, was an armadillo. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Fuleco",
+            "Brazil 2014"
+          ],
+          "readings": [
+            {
+              "source": "HOLA!",
+              "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+              "quote": "Fuleco, the armadillo, introduced sustainability into the mascot conversation."
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+              "quote": "Brazil used a three-banded armadillo named Fuleco, an endangered species native to Brazil."
+            },
+            {
+              "source": "365Scores",
+              "url": "https://www.365scores.com/news/?p=14026",
+              "quote": "Brazil 2014 used a three-banded armadillo named Fuleco, an endangered species home in Brazil."
+            }
+          ],
+          "prompt": "أي حيوان كان تميمة مونديال البرازيل 2014؟",
+          "options": [
+            "المدرّع",
+            "الببغاء",
+            "الجاغوار",
+            "القرد"
+          ],
+          "reasons": [
+            "أشهر طير برازيلي",
+            "من غابات الأمازون، وصار تميمة المكسيك في 2026",
+            "من حيوانات الأمازون"
+          ]
+        },
+        {
+          "key": "sy-zabivaka",
+          "variant": "mascot",
+          "difficulty": "medium",
+          "brief": "Zabivaka, the 2018 mascot, was a wolf. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Zabivaka",
+            "Russia 2018"
+          ],
+          "readings": [
+            {
+              "source": "Planet Football",
+              "url": "https://www.planetfootball.com/quick-reads/ranking-every-world-cup-mascot-ever-zabivaka-footix-world-cup-willie",
+              "quote": "The name, Zabivaka, translates to Goalscorer, and it is supposed to be a wolf."
+            },
+            {
+              "source": "365Scores",
+              "url": "https://www.365scores.com/news/?p=14026",
+              "quote": "Russia 2018 used Zabivaka to feel like an influencer rather than a static emblem with a wolf in a jersey."
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+              "quote": "A wolf whose name means the one who scores in Russian, Zabivaka was confident, stylish and instantly likeable."
+            }
+          ],
+          "prompt": "وش كانت تميمة مونديال روسيا 2018، اللي لابسة نظارة؟",
+          "options": [
+            "ذيب",
+            "دب",
+            "نمر سيبيري",
+            "قطة"
+          ],
+          "reasons": [
+            "رمز روسيا المعروف",
+            "من أشهر حيوانات روسيا",
+            "كانت من ضمن التصويت النهائي"
+          ]
+        },
+        {
+          "key": "sy-willie",
+          "variant": "mascot",
+          "difficulty": "hard",
+          "brief": "World Cup Willie, the first mascot (1966), was a lion. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "World Cup Willie",
+            "England 1966"
+          ],
+          "readings": [
+            {
+              "source": "Global Voices",
+              "url": "https://globalvoices.org/2022/07/27/world-cup-theme-songs-through-the-ages/",
+              "quote": "The song was an ode to the mascot Willie — a first for the World Cup, featuring an old lion dressed in the English or British flag."
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+              "quote": "The mascot tradition began with Willie, a lion dressed in a Union Jack jersey who greeted the world at the 1966 tournament in England."
+            },
+            {
+              "source": "HOLA!",
+              "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+              "quote": "A lion wearing a Union Jack shirt and sporting a 1960s pop haircut, Willie reflected Britain’s national animal and the playful confidence of Swinging London."
+            }
+          ],
+          "prompt": "أول تميمة في تاريخ المونديال كانت في إنجلترا 1966. وش هي؟",
+          "options": [
+            "أسد",
+            "كلب بولدوغ",
+            "ثعلب",
+            "ديك"
+          ],
+          "reasons": [
+            "رمز إنجليزي مشهور",
+            "حيوان معروف في إنجلترا",
+            "تميمة فرنسا 1998"
+          ]
+        },
+        {
+          "key": "sy-2026-canada",
+          "variant": "mascot",
+          "difficulty": "medium",
+          "brief": "Maple, Canada's 2026 mascot, is a moose. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Maple",
+            "Canada 2026"
+          ],
+          "readings": [
+            {
+              "source": "HOLA!",
+              "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+              "quote": "Maple the moose, Zayu the jaguar, and Clutch the eagle reflect modern storytelling, inclusivity, and shared celebration."
+            },
+            {
+              "source": "365Scores",
+              "url": "https://www.365scores.com/news/?p=14026",
+              "quote": "Each country has a mascot, with Maple the Moose for Canada, Zayu the Jaguar for Mexico and Clutch the Bald Eagle for the USA."
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+              "quote": "Maple the Moose represents Canada, Zayu the Jaguar represents Mexico, and Clutch the Bald Eagle represents the United States, each one drawn from the wildlife and national identity of their respective countries."
+            }
+          ],
+          "prompt": "مونديال 2026 له ثلاث تمائم. وش حيوان كندا؟",
+          "options": [
+            "موظ",
+            "قندس",
+            "دب قطبي",
+            "نسر"
+          ],
+          "reasons": [
+            "رمز كندا الرسمي",
+            "من أشهر حيوانات كندا",
+            "تميمة أمريكا في نفس البطولة"
+          ]
+        },
+        {
+          "key": "sy-fevernova",
+          "variant": "ball-and-song",
+          "difficulty": "medium",
+          "brief": "The 2002 ball was the Fevernova. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Fevernova",
+            "2002"
+          ],
+          "readings": [
+            {
+              "source": "SBS",
+              "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+              "quote": "2002 FIFA World Cup Korea and Japan adidas Fevernova"
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/fifa-world-cup-match-balls-from-1930-to-2026-history-design-and-fun-facts-1.500564465",
+              "quote": "17. 2002 Korea/Japan: Fevernova"
+            }
+          ],
+          "prompt": "وش اسم كرة مونديال كوريا واليابان 2002؟",
+          "options": [
+            "فيفرنوفا",
+            "تريكولور",
+            "تيم غايست",
+            "جابولاني"
+          ],
+          "reasons": [
+            "كرة مونديال 1998",
+            "كرة مونديال 2006",
+            "كرة مونديال 2010"
+          ]
+        },
+        {
+          "key": "sy-teamgeist",
+          "variant": "ball-and-song",
+          "difficulty": "hard",
+          "brief": "The 2006 ball was the Teamgeist. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Teamgeist",
+            "2006"
+          ],
+          "readings": [
+            {
+              "source": "SBS",
+              "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+              "quote": "2006 FIFA World Cup Germany adidas TeamgeistImage"
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/fifa-world-cup-match-balls-from-1930-to-2026-history-design-and-fun-facts-1.500564465",
+              "quote": "18. 2006 Germany: Teamgeist"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final",
+              "quote": "It was the third ball released specifically for FIFA World Cup final matches, after the Teamgeist Berlin (2006) and the Jo'bulani (2010)."
+            }
+          ],
+          "prompt": "وش اسم كرة مونديال ألمانيا 2006؟",
+          "options": [
+            "تيم غايست",
+            "فيفرنوفا",
+            "برازوكا",
+            "تيلستار"
+          ],
+          "reasons": [
+            "كرة مونديال 2002",
+            "كرة مونديال 2014",
+            "كرة مونديال 1970، ورجعت في 2018"
+          ]
+        },
+        {
+          "key": "sy-trionda",
+          "variant": "ball-and-song",
+          "difficulty": "medium",
+          "brief": "The 2026 ball is the Trionda. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Trionda",
+            "2026"
+          ],
+          "readings": [
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/fifa-world-cup-match-balls-from-1930-to-2026-history-design-and-fun-facts-1.500564465",
+              "quote": "Also Read: WhatsApp turns football emoji into Trionda, FIFA World Cup 2026 match ball"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
+              "quote": "The Trionda Final was announced by Adidas on July 6, 2026, as the official match ball to be used for the semifinals, match for third place, and final."
+            }
+          ],
+          "prompt": "وش اسم كرة مونديال 2026؟",
+          "options": [
+            "تريوندا",
+            "الرحلة",
+            "برازوكا",
+            "تريكولور"
+          ],
+          "reasons": [
+            "كرة مونديال 2022",
+            "كرة مونديال 2014",
+            "كرة مونديال 1998"
+          ]
+        },
+        {
+          "key": "sy-ricky",
+          "variant": "ball-and-song",
+          "difficulty": "medium",
+          "brief": "Ricky Martin sang The Cup of Life for the 1998 World Cup. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Ricky Martin",
+            "1998"
+          ],
+          "readings": [
+            {
+              "source": "Global Voices",
+              "url": "https://globalvoices.org/2022/07/27/world-cup-theme-songs-through-the-ages/",
+              "quote": "Ricky Martin recorded the theme song titled La Copa De La Vida (The Cup of Life)."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/best-world-cup-songs-ever-ranked",
+              "quote": "Those lyrics from the chorus of Ricky Martin’s “The Cup of Life (La Copa de la Vida)”, the official anthem of the 1998 World Cup in France, tell you pretty much everything you need to know."
+            },
+            {
+              "source": "Flashscore",
+              "url": "https://www.flashscore.com/news/soccer-world-cup-fifa-the-best-songs-ever/GWIv3UNk/",
+              "quote": "Porto Rican singer Ricky Martin performs 12 July 1998 on the pitch of the Stade de FranceCredit: GABRIEL BOUYS / AFP / AFP / ProfimediaEvery four years, when the World Cup arrives, we are treated to much more than just the biggest spectacle in sport."
+            }
+          ],
+          "prompt": "مين غنّى «La Copa de la Vida» (أليه أليه أليه) لمونديال 1998؟",
+          "options": [
+            "ريكي مارتن",
+            "إنريكي إغليسياس",
+            "مارك أنتوني",
+            "شاكيرا"
+          ],
+          "reasons": [
+            "نجم لاتيني من نفس الجيل",
+            "نجم لاتيني من نفس الجيل",
+            "أغنيتها المشهورة كانت في 2010"
+          ]
+        },
+        {
+          "key": "sy-knaan",
+          "variant": "ball-and-song",
+          "difficulty": "medium",
+          "brief": "K'naan's Wavin' Flag was the Coca-Cola anthem of the 2010 World Cup. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "K'naan",
+            "2010"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/best-world-cup-songs-ever-ranked",
+              "quote": "Shakira may have had the official anthem for the 2010 World Cup, but K’naan gave the tournament its soul with “Wavin' Flag.”"
+            },
+            {
+              "source": "NBC New York",
+              "url": "https://nbcnewyork.com/news/sports/best-fifa-world-cup-anthems-of-all-time/3903201",
+              "quote": "K’Naan’s “Wavin’ Flag” was released ahead of the 2010 World Cup hosted by South Africa and is still regarded as a masterpiece to this day – and likely always will be."
+            },
+            {
+              "source": "Global Voices",
+              "url": "https://globalvoices.org/2022/07/27/world-cup-theme-songs-through-the-ages/",
+              "quote": "Wavin’ Flag – K’Naan (2010)"
+            }
+          ],
+          "prompt": "أغنية «Wavin' Flag» اشتهرت مع مونديال 2010. مين غنّاها؟",
+          "options": [
+            "كنعان",
+            "شاكيرا",
+            "إيكون",
+            "بيتبول"
+          ],
+          "reasons": [
+            "غنّت واكا واكا لنفس البطولة",
+            "نجم أفريقي الأصل من نفس الفترة",
+            "غنّى أغنية مونديال 2014"
+          ]
+        },
+        {
+          "key": "sy-pitbull",
+          "variant": "ball-and-song",
+          "difficulty": "medium",
+          "brief": "Pitbull sang the official 2014 song We Are One with Jennifer Lopez and Claudia Leitte. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Pitbull",
+            "2014"
+          ],
+          "readings": [
+            {
+              "source": "Global Voices",
+              "url": "https://globalvoices.org/2022/07/27/world-cup-theme-songs-through-the-ages/",
+              "quote": "The 2014 Brazil games song featured not one but three musicians, with Latino musicians Pitbull featuring Jennifer Lopez and Brazillian singer Claudia Leitte."
+            },
+            {
+              "source": "NBC New York",
+              "url": "https://nbcnewyork.com/news/sports/best-fifa-world-cup-anthems-of-all-time/3903201",
+              "quote": "Pitbull’s “We Are One” featuring Jennifer Lopez and Claudia Leitte was the official song of the 2014 World Cup in Brazil, which wonderfully highlighted Brazilian culture from dances, clothes and playing the game on the beach."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup",
+              "quote": "The official song of the tournament was \"We Are One (Ole Ola)\" with vocals from Pitbull, Jennifer Lopez and Claudia Leitte."
+            }
+          ],
+          "prompt": "مين غنّى أغنية مونديال 2014 مع جينيفر لوبيز؟",
+          "options": [
+            "بيتبول",
+            "ريكي مارتن",
+            "جيسون ديرولو",
+            "إنريكي إغليسياس"
+          ],
+          "reasons": [
+            "غنّى لمونديال 1998",
+            "غنّى أغنية لمونديال 2018",
+            "نجم لاتيني يغني مع نجوم أمريكا كثير"
+          ]
+        },
+        {
+          "key": "sy-jungkook",
+          "variant": "ball-and-song",
+          "difficulty": "medium",
+          "brief": "Jung Kook of BTS performed Dreamers at the 2022 opening ceremony. (sources in content-sources/football/world-cup/cup-symbols.json). Text question, no picture.",
+          "subject": [
+            "Jung Kook",
+            "2022"
+          ],
+          "readings": [
+            {
+              "source": "Korea.net",
+              "url": "https://www.korea.net/NewsFocus/Culture/view?articleId=224580",
+              "quote": "BTS member Jungkook is the first Korean act to sing the official song of the World Cup soccer finals by performing \"Dreamers\" at the opening ceremony of this year's tournament in Qatar."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en-au/news/bts-frontman-jung-kook-performs-world-cup-anthem-dreamers-opening-ceremony/blt88b814a1ca83408b",
+              "quote": "Jung Kook lights up opening ceremony"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+              "quote": "The final song is \"Dreamers\" by Jungkook of BTS released on 20 November 2022."
+            }
+          ],
+          "prompt": "أي نجم كوري غنّى في افتتاح مونديال قطر 2022؟",
+          "options": [
+            "جونغكوك",
+            "جيمين",
+            "PSY",
+            "جي دراغون"
+          ],
+          "reasons": [
+            "من نفس فرقة BTS",
+            "أشهر أغنية كورية له كانت في 2012",
+            "نجم كوري من فرقة BIGBANG"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "cup-2026",
+      "name": "مونديال 2026",
+      "description": "لحظات مونديال 2026 اللي تكلم عنها الناس. السؤال وجوابه من bank بالحرف (content-sources/football/world-cup/cup-2026.json).",
+      "playerSolve": "تتذكر آخر مونديال شفته",
+      "modality": "text",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "wc26-who",
+          "name": "مين؟",
+          "brief": "بطل لحظة في 2026؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 7
+        },
+        {
+          "key": "wc26-what",
+          "name": "وش صار؟",
+          "brief": "حكاية من مدرجات 2026 أو ملاعبها؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 7
+        },
+        {
+          "key": "wc26-against",
+          "name": "على مين؟",
+          "brief": "خصم لحظة مشهورة في 2026؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "bank": [
+        {
+          "key": "c26-torres",
+          "variant": "wc26-who",
+          "difficulty": "easy",
+          "brief": "Ferran Torres scored the only goal of the 2026 final in extra time. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Ferran Torres",
+            "2026 final"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49404214/spain-1-0-argentina-world-cup-2026-result-score-recap-ferran-torres-enzo-fernandez",
+              "quote": "Ferran Torres celebrates scoring the winning goal for Spain in the World Cup final."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "The reigning European champions took down the reigning world champion, when Ferran Torres scored in the 106th minute of the final to beat Argentina."
+            }
+          ],
+          "prompt": "مين سجل هدف فوز إسبانيا على الأرجنتين في نهائي 2026؟",
+          "options": [
+            "فيران توريس",
+            "ميكيل ميرينو",
+            "لامين يامال",
+            "أويارزابال"
+          ],
+          "reasons": [
+            "سجل أهداف الفوز المتأخرة في الأدوار اللي قبل",
+            "نجم إسبانيا الأول في نفس النهائي",
+            "هداف نهائي يورو 2024"
+          ]
+        },
+        {
+          "key": "c26-merino",
+          "variant": "wc26-who",
+          "difficulty": "medium",
+          "brief": "Mikel Merino came off the bench to score late winners against Portugal and Belgium in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Mikel Merino",
+            "2026"
+          ],
+          "readings": [
+            {
+              "source": "Arsenal",
+              "url": "https://www.arsenal.com/news/merino-the-hero-again-for-spain-a9QKr5b0k4Je",
+              "quote": "It’s back-to-back late winners for Merino, after his 91st minute goal helped Spain beat Portugal 1-0 in the round of 16."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/49328659/super-sub-mikel-merino-strikes-late-again-fire-spain-world-cup-semis",
+              "quote": "Spain substitute Mikel Merino was left lost for words after netting a late winner for the second game running as La Roja beat Belgium 2-1 to set up a World Cup semifinal with France."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "Mikel Merino Delivers Late Winners For Spain"
+            }
+          ],
+          "prompt": "أي لاعب إسباني نزل احتياط في 2026 وسجل هدف الفوز آخر الوقت مرتين ورا بعض؟",
+          "options": [
+            "ميكيل ميرينو",
+            "فيران توريس",
+            "نيكو ويليامز",
+            "داني أولمو"
+          ],
+          "reasons": [
+            "هدفه الحاسم كان في النهائي",
+            "نزل احتياط في نفس البطولة",
+            "لعب في نفس الخط"
+          ]
+        },
+        {
+          "key": "c26-enzo-red",
+          "variant": "wc26-who",
+          "difficulty": "medium",
+          "brief": "Enzo Fernández was sent off in the 2026 final. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Enzo Fernández",
+            "2026 final"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final",
+              "quote": "Argentina, reduced to ten players after Enzo Fernández was sent off in the second half, failed to register a single shot in regulation time, a first for a World Cup final."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49404214/spain-1-0-argentina-world-cup-2026-result-score-recap-ferran-torres-enzo-fernandez",
+              "quote": "Enzo Fernandez was sent off for a second yellow card after a poor tackle on Pau Cubarsi."
+            }
+          ],
+          "prompt": "مين اللي طلع له الأحمر من الأرجنتين وهم يلعبون نهائي 2026 قدام إسبانيا؟",
+          "options": [
+            "إنزو فرنانديز",
+            "دي بول",
+            "روميرو",
+            "ماك أليستر"
+          ],
+          "reasons": [
+            "معروف بالالتحامات في نفس المنتخب",
+            "مدافع معروف بالكروت في نفس المنتخب",
+            "زميله في وسط الأرجنتين"
+          ]
+        },
+        {
+          "key": "c26-vozinha",
+          "variant": "wc26-who",
+          "difficulty": "medium",
+          "brief": "Cape Verde's 40-year-old keeper Vozinha became a star in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Vozinha",
+            "Cape Verde 2026"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "Cape Verde started its World Cup with a thrilling 0-0 draw against Spain that saw goalkeeper Vozinha become an international star."
+            },
+            {
+              "source": "Al Jazeera",
+              "url": "https://www.aljazeera.com/sports/2026/6/22/lamine-yamal-spain-star-dazzles-with-world-cup-goal",
+              "quote": "Yamal, who has been recovering from a hamstring injury, came on as a 70th-minute substitute but failed to break the deadlock as Cape Verde’s heroic goalkeeper Vozinha kept a clean sheet."
+            },
+            {
+              "source": "KSL, Associated Press",
+              "url": "https://www.ksl.com/article/51599954/best-moments-of-the-2026-world-cup",
+              "quote": "Vozinha, Cape Verde's 40-year-old goalkeeper, leapt to his left to slap away Lionel Messi's quick free kick in the 73rd minute that was headed to the upper corner, keeping the score 1-1."
+            }
+          ],
+          "prompt": "الحارس «فوزينيا»، عمره 40 وصار نجم السوشال في مونديال 2026. مع أي منتخب؟",
+          "options": [
+            "الرأس الأخضر",
+            "كوراساو",
+            "باراغواي",
+            "الكونغو الديمقراطية"
+          ],
+          "reasons": [
+            "حارسها إيلوي روم تألق في نفس البطولة",
+            "طلّعت ألمانيا بالترجيح في نفس البطولة",
+            "شاركت في نفس البطولة"
+          ]
+        },
+        {
+          "key": "c26-ziko",
+          "variant": "wc26-who",
+          "difficulty": "hard",
+          "brief": "Mostafa Ziko scored Egypt's second goal against Argentina in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Mostafa Ziko",
+            "Egypt 2026"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "Egypt stunned everyone, jumping out to a 2-0 lead on Moustafa Ziko’s 67th minute goal."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_knockout_stage",
+              "quote": "In the 67th minute Ziko made it 2–0 when he finished from six yards out after a low cross from Haissem Hassan from the right."
+            }
+          ],
+          "prompt": "مين سجل هدف مصر الثاني لما تقدمت 2-0 على الأرجنتين في 2026؟",
+          "options": [
+            "مصطفى زيكو",
+            "محمد صلاح",
+            "عمر مرموش",
+            "تريزيغيه"
+          ],
+          "reasons": [
+            "قائد مصر في نفس المباراة",
+            "مهاجم مصر في نفس البطولة",
+            "من هجوم مصر في نفس البطولة"
+          ]
+        },
+        {
+          "key": "c26-mora",
+          "variant": "wc26-who",
+          "difficulty": "hard",
+          "brief": "Gilberto Mora of Mexico was the youngest player at the 2026 World Cup. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Gilberto Mora",
+            "Mexico 2026"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/48955103/mexico-gilberto-mora-17-youngest-player-world-cup",
+              "quote": "A record 1,248 players will represent the 48 nations, with Tijuana's teenage midfielder Mora the youngest."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/person/player/who-is-the-youngest-player-at-the-world-cup",
+              "quote": "Gilberto Mora, 17, is the youngest player at this summer's tournament and has already made his first appearance at the Finals."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://amp.foxsports.com/stories/soccer/youngest-players-2026-fifa-world-cup",
+              "quote": "Mora became the youngest player for Mexico since Manuel \"Chaquetas\" Rosas, who represented the team at the inaugural World Cup in the 1930 World Cup."
+            }
+          ],
+          "prompt": "مين كان أصغر لاعب في مونديال 2026، عمره 17 سنة؟",
+          "options": [
+            "جيلبرتو مورا",
+            "لامين يامال",
+            "إستيفاو",
+            "باو كوبارسي"
+          ],
+          "reasons": [
+            "كان عمره 18 في نفس البطولة",
+            "من جيل المواهب الصغيرة في البرازيل",
+            "مدافع إسبانيا، عمره 19"
+          ]
+        },
+        {
+          "key": "c26-balogun",
+          "variant": "wc26-who",
+          "difficulty": "medium",
+          "brief": "FIFA suspended Folarin Balogun's one-match ban in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Folarin Balogun",
+            "USA 2026"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
+              "quote": "The game was laced with extra spice before kickoff when the USMNT was aided by FIFA's surprise decision to suspend the one-match ban handed to star striker Folarin Balogun in the previous round, thus allowing him to feature against the Red Devils."
+            },
+            {
+              "source": "The Star (Malaysia)",
+              "url": "https://www.thestar.com.my/starpicks/2026/07/20/fifa-world-cup-highlights-the-biggest-moments-from-the-tournament",
+              "quote": "Days later, FIFA lifted the ban after reports emerged that President Donald Trump had called FIFA president Gianni Infantino to request a review of Balogun's red card."
+            }
+          ],
+          "prompt": "أي مهاجم أمريكي أخذ كرت أحمر في 2026 والفيفا سمحت له يلعب المباراة اللي بعدها؟",
+          "options": [
+            "بالوغون",
+            "بوليسيك",
+            "تيموثي ويا",
+            "ريكاردو بيبي"
+          ],
+          "reasons": [
+            "نجم أمريكا الأول في نفس البطولة",
+            "جناح أمريكا وولد النجم جورج ويا",
+            "مهاجم أمريكا الثاني"
+          ]
+        },
+        {
+          "key": "c26-flute",
+          "variant": "wc26-what",
+          "difficulty": "medium",
+          "brief": "Mbappé mimed playing a flute after his first goal in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Kylian Mbappé",
+            "2026"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49094331/how-james-corden-inspired-kylian-mbappe-new-celebration",
+              "quote": "Corden then pulled out a flute as Mbappé was challenged to show off his skills."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/person/player/kylian-mbappes-unusual-celebration-for-france-against-senegal-explained",
+              "quote": "Corden then pulled out a flute for Mbappe, with the former Paris Saint-Germain striker playing a couple of notes."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "After finding the back of the net, Mbappé ran to the corner flag and started playing an imaginary flute with his hands, which made the rounds on social media afterward."
+            }
+          ],
+          "prompt": "مبابي سجل أول أهدافه في 2026 واحتفل كأنه يعزف على آلة. وش هي؟",
+          "options": [
+            "ناي (فلوت)",
+            "كمان",
+            "بيانو",
+            "طبلة"
+          ],
+          "reasons": [
+            "احتفال مشهور للاعبين ثانيين",
+            "آلة معروفة، بس مو اللي قلّدها",
+            "آلة الجماهير، بس مو اللي قلّدها"
+          ]
+        },
+        {
+          "key": "c26-viking",
+          "variant": "wc26-what",
+          "difficulty": "easy",
+          "brief": "Norway's fans did the Viking row in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Norway",
+            "Viking row",
+            "2026"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "Fans also brought the Viking row to New York City’s Times Square."
+            },
+            {
+              "source": "The Star (Malaysia)",
+              "url": "https://www.thestar.com.my/starpicks/2026/07/20/fifa-world-cup-highlights-the-biggest-moments-from-the-tournament",
+              "quote": "Norway’s fans brought a little Viking magic to the World Cup with their iconic “Viking Row” celebration."
+            }
+          ],
+          "prompt": "جمهور النرويج في 2026 اشتهر بحركة جماعية في المدرجات. وش كانوا يسوون؟",
+          "options": [
+            "يجدّفون",
+            "يصفقون فوق روسهم",
+            "ينطون وظهورهم للملعب",
+            "يلوّحون بالمناديل"
+          ],
+          "reasons": [
+            "تصفيق جمهور آيسلندا المشهور",
+            "احتفال جمهور مانشستر سيتي",
+            "عادة جماهير إسبانيا"
+          ]
+        },
+        {
+          "key": "c26-keyne",
+          "variant": "wc26-what",
+          "difficulty": "medium",
+          "brief": "Lamine Yamal's little brother Keyne became a star of the stands in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Keyne Yamal",
+            "2026"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
+              "quote": "While Lamine Yamal was busy turning heads for Spain on the pitch, it was his younger brother, Keyne, who stole the show while cheering his elder sibling on from the stands."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "Keyne Yamal became a popular figure on social media during Spain's World Cup campaign with his great reactions in the stands and interactions with big brother’s teammates on the pitch."
+            }
+          ],
+          "prompt": "طفل صغير خطف الكاميرات في مدرجات مونديال 2026 وهو يشجع أخوه. مين أخوه؟",
+          "options": [
+            "لامين يامال",
+            "نيكو ويليامز",
+            "كيليان مبابي",
+            "جود بيلينغهام"
+          ],
+          "reasons": [
+            "أخوه المشهور إنياكي لاعب",
+            "أخوه إيثان لاعب",
+            "أخوه جوب لاعب"
+          ]
+        },
+        {
+          "key": "c26-roads",
+          "variant": "wc26-what",
+          "difficulty": "medium",
+          "brief": "Country Roads became the American fans' anthem in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "USA",
+            "2026"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "As the full-time whistle blew at Seattle Stadium confirming that the U.S. had clinched a spot in the 2026 World Cup knockout rounds, John Denver’s \"Take Me Home, Country Roads\" sounded."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/top-moments-2026-world-cup-ranked",
+              "quote": "The noise throughout the two games, including the round of 16, was a constant introduction of “Country Roads” as a victory song brought a college football vibe to U.S. soccer support, which finally seemed to break out at this tournament."
+            }
+          ],
+          "prompt": "أي أغنية صارت نشيد جمهور أمريكا في مونديال 2026؟",
+          "options": [
+            "Country Roads",
+            "Sweet Caroline",
+            "YMCA",
+            "Seven Nation Army"
+          ],
+          "reasons": [
+            "نشيد جمهور إنجلترا",
+            "تنلعب في ملاعب أمريكا كثير",
+            "نشيد جماهير أوروبا"
+          ]
+        },
+        {
+          "key": "c26-merlin",
+          "variant": "wc26-what",
+          "difficulty": "hard",
+          "brief": "Merlin the duck was a viral star of the 2026 World Cup. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Merlin",
+            "2026"
+          ],
+          "readings": [
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/world-cup/meet-merlin-the-duck-the-unexpected-star-of-fifa-world-cup-2026-in-mexico-1.500575943",
+              "quote": "Meet Merlin: a two-year-old duck, World Cup superfan, and the internet’s new favourite football sensation."
+            },
+            {
+              "source": "PBS",
+              "url": "https://pbs.org/newshour/world/meet-merlin-the-duck-a-mexico-city-streetside-regular-turned-world-cup-mascot",
+              "quote": "A duck named Merlin wears a Mexico national soccer team jersey, during the World Cup in Mexico City on Monday."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
+              "quote": "Ranking the 2026 World Cup's best viral moments, from Merlin the Duck to the Viking Row"
+            }
+          ],
+          "prompt": "«ميرلين» صار ترند في مونديال 2026. وش هو؟",
+          "options": [
+            "بطة",
+            "أخطبوط",
+            "كلب",
+            "قطة"
+          ],
+          "reasons": [
+            "أشهر أخطبوط، بول، كان في 2010",
+            "بيكلز لقى الكأس في 1966",
+            "قطة «أخيل» توقعت نتائج 2018"
+          ]
+        },
+        {
+          "key": "c26-henderson",
+          "variant": "wc26-what",
+          "difficulty": "medium",
+          "brief": "Jordan Henderson broke his wrist jumping the boards after beating Mexico in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Jordan Henderson",
+            "England 2026"
+          ],
+          "readings": [
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/features/footballers-who-suffered-ridiculous-injuries",
+              "quote": "After joining his team-mates in a rendition of 'Wonderwall' in front of the travelling England supporters, Henderson vaulted the advertising boards to return to the dressing room but slipped on landing and fell awkwardly on his wrist."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
+              "quote": "There were questions asked when Thomas Tuchel deigned to include Jordan Henderson in his England World Cup squad but few can argue with the impact the 36-year-old Brentford midfielder had on the tournament -- specifically the impact he made just beside the advertising boards at the Azteca Stadium."
+            }
+          ],
+          "prompt": "هندرسون ما لعب ولا دقيقة قدام المكسيك في 2026، ومع كذا انكسرت يده بعد المباراة. كيف؟",
+          "options": [
+            "طاح وهو ينط لوحات الإعلان",
+            "ضربته كرة وهو على الدكة",
+            "تزحلق في غرفة الملابس",
+            "انصدم بحارس المرمى وهو يحتفل"
+          ],
+          "reasons": [
+            "كان على الدكة فعلًا، بس مو هذا السبب",
+            "كان راجع للغرفة وما وصلها",
+            "انصاب بعد الاحتفال، بس لحاله"
+          ]
+        },
+        {
+          "key": "c26-halftime",
+          "variant": "wc26-what",
+          "difficulty": "medium",
+          "brief": "The 2026 final was the first with a half-time show. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "2026 final"
+          ],
+          "readings": [
+            {
+              "source": "Al Jazeera",
+              "url": "https://www.aljazeera.com/amp/sports/2026/7/20/key-takeaways-from-the-world-cup-2026-final-as-spain-beat-argentina",
+              "quote": "Then, there was the overblown final, presented with two hydration breaks, plus a 27-minute half-time show – delays that could only take away from the drama."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49395879/ranking-2026-world-cups-best-viral-moments-merlin-duck-viking-row",
+              "quote": "The first-ever World Cup final halftime show flagrantly infringed FIFA's own laws of the game by extending well beyond the regulation 15 minutes allowed for halftime, with the 11-minute extravaganza squeezing in performances by Madonna, Justin Bieber, BTS, Shakira, Coldplay and even The Muppets."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
+              "quote": "The final match featured the first-ever Super Bowl–style halftime show in FIFA World Cup history."
+            }
+          ],
+          "prompt": "وش الشي اللي صار لأول مرة في نهائي مونديال 2026؟",
+          "options": [
+            "حفلة غنائية بين الشوطين",
+            "الحسم بركلات ترجيح",
+            "استخدام الـVAR",
+            "طرد لاعب"
+          ],
+          "reasons": [
+            "صار في نهائيات قبله، آخرها 2022",
+            "بدأ من مونديال 2018",
+            "زيدان انطرد في نهائي 2006"
+          ]
+        },
+        {
+          "key": "c26-ronaldo-back",
+          "variant": "wc26-against",
+          "difficulty": "hard",
+          "brief": "Ronaldo shouted I'm back to the camera after scoring against Uzbekistan in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Cristiano Ronaldo",
+            "Uzbekistan 2026"
+          ],
+          "readings": [
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/world-cup/cristiano-ronaldo-fires-back-at-critics-after-portugals-5-0-win-over-uzbekistan-just-so-you-dont-forget-1.500586366",
+              "quote": "'I'm back': Cristiano Ronaldo fires back at critics after Portugal's 5-0 win over Uzbekistan"
+            },
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/49156518/cristiano-ronaldo-underlines-world-cup-legacy-importance-portugal-brace-win-vs-uzbekistan",
+              "quote": "I'm back!\" he shouted, in English, looking straight down the camera, at full time."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "After the game, the 41-year-old global star told a TV camera, \"I’m back,\" to show he was looking to keep up with the game’s best attackers."
+            }
+          ],
+          "prompt": "كريستيانو صاح للكاميرا «أنا رجعت» بعد ما سجل في 2026. على مين؟",
+          "options": [
+            "أوزبكستان",
+            "كولومبيا",
+            "الكونغو الديمقراطية",
+            "كرواتيا"
+          ],
+          "reasons": [
+            "من نفس المجموعة",
+            "من نفس المجموعة",
+            "سجل عليها في أول دور إقصائي"
+          ]
+        },
+        {
+          "key": "c26-yamal-saudi",
+          "variant": "wc26-against",
+          "difficulty": "medium",
+          "brief": "Lamine Yamal scored his first World Cup goal against Saudi Arabia in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Lamine Yamal",
+            "Saudi Arabia 2026"
+          ],
+          "readings": [
+            {
+              "source": "FC Barcelona",
+              "url": "https://www.fcbarcelona.com/en/news/4523396/lamine-yamal-opens-his-goalscoring-account-in-the-world-cup",
+              "quote": "In Atlanta, USA, Lamine Yamal notched his first ever goal in World Cup, opening the scoring in Spain's 4-0 win over Saudi Arabia at the age of 18 years and 343 days."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/lamine-yamal-record-books-spain-exploits",
+              "quote": "Lamine Yamal needed just over 10 minutes to opening the scoring in Spain’s Group H encounter with Saudi Arabia, adding himself to the history books in the process."
+            }
+          ],
+          "prompt": "لامين يامال سجل أول هدف له في كأس العالم سنة 2026. على مين؟",
+          "options": [
+            "السعودية",
+            "الرأس الأخضر",
+            "أوروغواي",
+            "النمسا"
+          ],
+          "reasons": [
+            "تعادلت مع إسبانيا 0-0 في نفس المجموعة",
+            "من نفس المجموعة",
+            "قابلتها إسبانيا في دور الـ32"
+          ]
+        },
+        {
+          "key": "c26-haaland-brazil",
+          "variant": "wc26-against",
+          "difficulty": "medium",
+          "brief": "Haaland scored twice late on to knock Brazil out in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Erling Haaland",
+            "Brazil 2026"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/erling-haaland-ends-brazils-world-cup-brace-norway-round-16",
+              "quote": "Brazil has been eliminated from the 2026 FIFA World Cup following a 2-1 loss to Norway at New York New Jersey Stadium on Sunday, in which superstar striker Erling Haaland scored two goals and entered the top of the Golden Boot race."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://global.espn.com/football/story/_/id/49280315/haaland-brings-thunder-strikes-brazil-norway-reach-quarterfinals-2026-world-cup",
+              "quote": "Schjelderup delivered both crosses for Haaland's two goals, and Bobb's north-south running stretched Brazil on the other flank."
+            }
+          ],
+          "prompt": "هالاند سجل هدفين آخر المباراة وطلّع منتخب كبير من مونديال 2026. مين هو؟",
+          "options": [
+            "البرازيل",
+            "إنجلترا",
+            "فرنسا",
+            "ألمانيا"
+          ],
+          "reasons": [
+            "طلّعت النرويج في الدور اللي بعده",
+            "من نفس مجموعة النرويج",
+            "طلّعتها باراغواي بالترجيح"
+          ]
+        },
+        {
+          "key": "c26-egypt-pens",
+          "variant": "wc26-against",
+          "difficulty": "medium",
+          "brief": "Egypt beat Australia on penalties in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Egypt",
+            "Australia 2026"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "Egypt Knocks Out Australia In Penalties"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Egypt_at_the_FIFA_World_Cup",
+              "quote": "Egypt has qualified for the FIFA World Cup on four occasions: in 1934, where it became the first Middle Eastern and African team to play in the World Cup, 1990, 2018, and 2026. they have produced 5 draws, 6 losses, and 2 wins in the competition, beating New Zealand and Australia via penalties in the knockouts during the 2026 World Cup."
+            }
+          ],
+          "prompt": "مصر في 2026 فازت بركلات الترجيح في أول دور إقصائي. على مين؟",
+          "options": [
+            "أستراليا",
+            "إيران",
+            "بلجيكا",
+            "الأرجنتين"
+          ],
+          "reasons": [
+            "من نفس مجموعة مصر",
+            "من نفس مجموعة مصر",
+            "طلّعت مصر في الدور اللي بعده"
+          ]
+        },
+        {
+          "key": "c26-morocco-dutch",
+          "variant": "wc26-against",
+          "difficulty": "medium",
+          "brief": "Morocco knocked the Netherlands out on penalties in 2026. (sources in content-sources/football/world-cup/cup-2026.json). Text question, no picture.",
+          "subject": [
+            "Morocco",
+            "Netherlands 2026"
+          ],
+          "readings": [
+            {
+              "source": "Al Jazeera",
+              "url": "https://www.aljazeera.com/sports/2026/6/30/morocco-netherlands-world-cup-knockout-penalty-shootout-saibari-diop-gakpo",
+              "quote": "Morocco come from behind to knock the Netherlands out in the round of 32, beating them 3-2 on penalties."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/morocco-netherlands-penalties-world-cup-takeaways",
+              "quote": "The Netherlands became yet another major European power to crash out of the 2026 FIFA World Cup when it was eliminated by Morocco in a shootout after a 1-1 draw."
+            }
+          ],
+          "prompt": "المغرب في 2026 طلّع منتخب أوروبي كبير بركلات الترجيح. مين هو؟",
+          "options": [
+            "هولندا",
+            "إسبانيا",
+            "البرتغال",
+            "ألمانيا"
+          ],
+          "reasons": [
+            "طلّعها المغرب بالترجيح، بس في 2022",
+            "طلّعها المغرب في 2022",
+            "طلّعتها باراغواي بالترجيح في 2026"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "cup-numbers",
+      "name": "أرقام المونديال",
+      "description": "رقم مرتبط بلحظة أو لاعب في كأس العالم: رقم القميص، الدقيقة، العدد، أو العمر. السؤال وجوابه من bank بالحرف (content-sources/football/world-cup/cup-numbers.json).",
+      "playerSolve": "تتذكر الرقم أو تقدّره من اللحظة",
+      "modality": "numeric",
+      "mechanicFit": {
+        "top-5": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "shirt",
+          "name": "رقم القميص",
+          "brief": "رقم لاعب مشهور في بطولة مسمّاة؛ السؤال والرقم من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.2,
+          "evidenceType": "none",
+          "capacity": 16
+        },
+        {
+          "key": "minute",
+          "name": "الدقيقة",
+          "brief": "دقيقة لحظة مشهورة؛ السؤال والرقم من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 8
+        },
+        {
+          "key": "count",
+          "name": "كم العدد؟",
+          "brief": "عدد له قصة في بطولة مسمّاة؛ السؤال والرقم من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 10
+        },
+        {
+          "key": "age",
+          "name": "كم كان عمره؟",
+          "brief": "عمر لاعب في لحظة مشهورة؛ السؤال والرقم من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "bank": [
+        {
+          "key": "sh-messi-06",
+          "variant": "shirt",
+          "difficulty": "medium",
+          "brief": "Lionel Messi wore 19 at the 2006 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Lionel Messi",
+            "Argentina 2006"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/2006/squad_arg06.html",
+              "quote": "19 FW Lionel Messi 24 Jun 1987 Barcelona (SPA)"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads",
+              "quote": "19 | FW | Lionel Messi | 24 June 1987 (aged 18)"
+            }
+          ],
+          "prompt": "كم كان رقم ميسي في أول مونديال له، 2006؟",
+          "correctValue": 19,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-gotze",
+          "variant": "shirt",
+          "difficulty": "hard",
+          "brief": "Mario Götze wore 19 at the 2014 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Mario Götze",
+            "Germany 2014"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/2014/squad_ger14.html",
+              "quote": "19 FW Mario Götze 03 Jun 1992 Bayern Munich"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads",
+              "quote": "19 | MF | Mario Götze | 3 June 1992 (aged 22)"
+            }
+          ],
+          "prompt": "كم كان رقم غوتزه لما سجل هدف نهائي 2014؟",
+          "correctValue": 19,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-materazzi",
+          "variant": "shirt",
+          "difficulty": "medium",
+          "brief": "Marco Materazzi wore 23 at the 2006 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Marco Materazzi",
+            "Italy 2006"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/2006/squad_ita06.html",
+              "quote": "23 DF Marco Materazzi 19 Aug 1973 Internazionale 2002"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads",
+              "quote": "23 | DF | Marco Materazzi | 19 August 1973 (aged 32)"
+            }
+          ],
+          "prompt": "كم كان رقم ماتيرازي لما نطحه زيدان في 2006؟",
+          "correctValue": 23,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-owen",
+          "variant": "shirt",
+          "difficulty": "hard",
+          "brief": "Michael Owen wore 20 at the 1998 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Michael Owen",
+            "England 1998"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/1998/squad_eng98.html",
+              "quote": "20 FW Michael Owen 14 Dec 1979 Liverpool"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_squads",
+              "quote": "20 | FW | Michael Owen | 14 December 1979 (aged 18)"
+            }
+          ],
+          "prompt": "كم كان رقم أوين لما سجل هدفه الخرافي على الأرجنتين في 1998؟",
+          "correctValue": 20,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-muller",
+          "variant": "shirt",
+          "difficulty": "medium",
+          "brief": "Thomas Müller wore 13 in 2010 and 2014. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Thomas Müller",
+            "Germany 2010"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/2010/squad_ger10.html",
+              "quote": "13 MD Thomas Müller 13 Sep 1989 Bayern Munich"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads",
+              "quote": "13 | MF | Thomas Müller | 13 September 1989 (aged 20)"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads",
+              "quote": "13 | FW | Thomas Müller | 13 September 1989 (aged 24)"
+            }
+          ],
+          "prompt": "كم كان رقم توماس مولر في مونديال 2010 و2014؟",
+          "correctValue": 13,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-cruyff",
+          "variant": "shirt",
+          "difficulty": "easy",
+          "brief": "Johan Cruyff wore 14 at the 1974 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Johan Cruyff",
+            "Netherlands 1974"
+          ],
+          "readings": [
+            {
+              "source": "Flashscore",
+              "url": "https://www.flashscore.com/news/forever-johan-14-short-stories-to-remember-the-legendary-johan-cruyff/4M61Xdme",
+              "quote": "And that's the bond between Johan Cruyff and the number '14'."
+            },
+            {
+              "source": "Teletica (Spanish)",
+              "url": "https://www.teletica.com/bbc-news-mundo/la-historia-detras-de-los-numeros-mas-extranos-utilizados-por-los-futbolistas_149827",
+              "quote": "En el fútbol, el número se puede volver una marca: el 10 de Pelé y Maradona, el 14 de Johan Cruyff, el 7 de David Beckham y Cristiano."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/features/footballers-who-wore-unusual-shirt-numbers",
+              "quote": "The Dutch Football Association were not impressed but, when the Netherlands opted to allocate numbers alphabetically for the 1974 World Cup, an exception was made for Cruyff to wear 14."
+            }
+          ],
+          "prompt": "كم كان رقم كرويف في مونديال 1974؟",
+          "correctValue": 14,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-henry",
+          "variant": "shirt",
+          "difficulty": "medium",
+          "brief": "Thierry Henry wore 12 at the 1998 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Thierry Henry",
+            "France 1998"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/1998/squad_fra98.html",
+              "quote": "12 FW Thierry Henry 17 Aug 1977 AS Monaco"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_squads",
+              "quote": "12 | FW | Thierry Henry | 17 August 1977 (aged 20)"
+            }
+          ],
+          "prompt": "كم كان رقم هنري مع فرنسا في مونديال 1998؟",
+          "correctValue": 12,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-ronaldo-cr",
+          "variant": "shirt",
+          "difficulty": "medium",
+          "brief": "Cristiano Ronaldo wore 17 at the 2006 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Cristiano Ronaldo",
+            "Portugal 2006"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/2006/squad_por06.html",
+              "quote": "17 FW CRISTIANO RONALDO 05 Feb 1985 Manchester United (ENG)"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads",
+              "quote": "17 | FW | Cristiano Ronaldo | 5 February 1985 (aged 21)"
+            }
+          ],
+          "prompt": "كم كان رقم كريستيانو رونالدو في أول مونديال له، 2006؟",
+          "correctValue": 17,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-klose",
+          "variant": "shirt",
+          "difficulty": "medium",
+          "brief": "Miroslav Klose wore 11 at his World Cups. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Miroslav Klose",
+            "Germany"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/2006/squad_ger06.html",
+              "quote": "11 FW Miroslav Klose 09 Jun 1978 Werder Bremen 2002"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads",
+              "quote": "11 | FW | Miroslav Klose | 9 June 1978 (aged 28)"
+            }
+          ],
+          "prompt": "كم كان رقم كلوزه لما صار هداف مونديال 2006؟",
+          "correctValue": 11,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-pirlo",
+          "variant": "shirt",
+          "difficulty": "medium",
+          "brief": "Andrea Pirlo wore 21 at the 2006 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Andrea Pirlo",
+            "Italy 2006"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/2006/squad_ita06.html",
+              "quote": "21 MD Andrea Pirlo 19 May 1979 AC Milan"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads",
+              "quote": "21 | MF | Andrea Pirlo | 19 May 1979 (aged 27)"
+            }
+          ],
+          "prompt": "كم كان رقم بيرلو في مونديال 2006؟",
+          "correctValue": 21,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-gyan",
+          "variant": "shirt",
+          "difficulty": "hard",
+          "brief": "Asamoah Gyan, a striker, wore 3 at the 2010 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Asamoah Gyan",
+            "Ghana 2010"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/2010/squad_gha10.html",
+              "quote": "3 FW Asamoah Gyan 22 Nov 1985 Rennes (FRA) 2006"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads",
+              "quote": "3 | FW | Asamoah Gyan | 22 November 1985 (aged 24)"
+            }
+          ],
+          "prompt": "المهاجم الغاني جيان كان لابس رقم غريب على مهاجم في 2010. كم؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-salem",
+          "variant": "shirt",
+          "difficulty": "easy",
+          "brief": "Salem Al-Dawsari wore 18 at the 2018 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Salem Al-Dawsari",
+            "Saudi Arabia 2018"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/2018/squad_ksa18.html",
+              "quote": "18 MD Salem Al-Dawsari 19 Aug 1991 Villarreal (SPA)"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+              "quote": "18 | MF | Salem Al-Dawsari | 19 August 1991 (aged 26)"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_squads",
+              "quote": "10 | FW | Salem Al-Dawsari | 19 August 1991 (aged 31)"
+            }
+          ],
+          "prompt": "كم كان رقم سالم الدوسري في مونديال 2018، قبل ما ياخذ الـ10؟",
+          "correctValue": 18,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-sami",
+          "variant": "shirt",
+          "difficulty": "hard",
+          "brief": "Sami Al-Jaber wore 12 at the 1994 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Sami Al-Jaber",
+            "Saudi Arabia 1994"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/1994/squad_ksa94.html",
+              "quote": "12 FW Sami Al-Jaber 11 Dec 1972 Al-Helal"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup_squads",
+              "quote": "12 | FW | Sami Al-Jaber | December 11, 1972 (aged 21)"
+            }
+          ],
+          "prompt": "كم كان رقم سامي الجابر في أول مونديال له، 1994؟",
+          "correctValue": 12,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-owairan",
+          "variant": "shirt",
+          "difficulty": "medium",
+          "brief": "Saeed Al-Owairan wore 10 at the 1994 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Saeed Al-Owairan",
+            "Saudi Arabia 1994"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/1994/squad_ksa94.html",
+              "quote": "10 FW Saeed Owairan 19 Aug 1967 Al-Shabab"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup_squads",
+              "quote": "10 | MF | Saeed Al-Owairan | August 19, 1967 (aged 26)"
+            }
+          ],
+          "prompt": "كم كان رقم سعيد العويران في مونديال 1994؟",
+          "correctValue": 10,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-milla",
+          "variant": "shirt",
+          "difficulty": "medium",
+          "brief": "Roger Milla wore 9 in 1990. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Roger Milla",
+            "Cameroon 1990"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/1990/squad_cmr90.html",
+              "quote": "9 FW Roger Milla 20 May 1952 JS Saint-Pierroise (FRA) 1982"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1990_FIFA_World_Cup_squads",
+              "quote": "9 | FW | Roger Milla | 20 May 1952 (aged 38)"
+            }
+          ],
+          "prompt": "كم كان رقم روجيه ميلا وهو يرقص عند الراية في 1990؟",
+          "correctValue": 9,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "sh-kante",
+          "variant": "shirt",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté wore 13 at the 2018 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "N'Golo Kanté",
+            "France 2018"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/2018/squad_fra18.html",
+              "quote": "13 MD Ngolo Kante 29 Mar 1991 Chelsea (ENG)"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+              "quote": "13 | MF | N'Golo Kanté | 29 March 1991 (aged 27)"
+            }
+          ],
+          "prompt": "كم كان رقم كانتي لما أخذ مونديال 2018؟",
+          "correctValue": 13,
+          "slider": {
+            "min": 1,
+            "max": 26,
+            "step": 1,
+            "unit": "رقم القميص"
+          }
+        },
+        {
+          "key": "mn-headbutt",
+          "variant": "minute",
+          "difficulty": "medium",
+          "brief": "Zidane was sent off in the 110th minute of the 2006 final. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Zinedine Zidane",
+            "2006 final"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/news/why-zidane-headbutt-materazzi-reasons-france-world-cup-2006/blt835b71c97201b52f",
+              "quote": "Zidane was unable to step up from 12 yards for a second time as he was given his marching orders in the 110th minute after tangling with Materazzi midway inside the Italian half."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final",
+              "quote": "Elizondo then issued Zidane a red card in the 110th minute."
+            }
+          ],
+          "prompt": "في أي دقيقة انطرد زيدان في نهائي 2006؟",
+          "correctValue": 110,
+          "slider": {
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "unit": "دقيقة"
+          }
+        },
+        {
+          "key": "mn-rooney",
+          "variant": "minute",
+          "difficulty": "hard",
+          "brief": "Wayne Rooney was sent off in the 62nd minute against Portugal in 2006. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Wayne Rooney",
+            "2006"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "A tight, nervy game followed, but in the 62nd minute, Wayne Rooney either - depending on your allegiance - stepped back and inadvertently stepped on Ricardo Carvalho’s crotch, or violently stamped on the Portugal defender."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_knockout_stage",
+              "quote": "Wayne Rooney | 62'"
+            }
+          ],
+          "prompt": "في أي دقيقة انطرد روني قدام البرتغال في 2006؟",
+          "correctValue": 62,
+          "slider": {
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "unit": "دقيقة"
+          }
+        },
+        {
+          "key": "mn-hand",
+          "variant": "minute",
+          "difficulty": "medium",
+          "brief": "The Hand of God goal came in the 51st minute. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Diego Maradona",
+            "1986"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/the-10-most-iconic-moments-in-world-cup-history-ranked",
+              "quote": "With the match still goalless in the 51st minute, Maradona first took matters into his own hands—quite literally—leaping above England goalkeeper Peter Shilton to punch the ball into the net."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Argentina_v_England_(1986_FIFA_World_Cup)",
+              "quote": "The first goal, referred to as the \"Hand of God\" goal, was illegally scored by Maradona using his hand in the 51st minute."
+            }
+          ],
+          "prompt": "في أي دقيقة سجل مارادونا هدف «يد الله» في 1986؟",
+          "correctValue": 51,
+          "slider": {
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "unit": "دقيقة"
+          }
+        },
+        {
+          "key": "mn-owairan",
+          "variant": "minute",
+          "difficulty": "medium",
+          "brief": "Al-Owairan scored against Belgium in the 5th minute. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Saeed Al-Owairan",
+            "1994"
+          ],
+          "readings": [
+            {
+              "source": "Saudipedia",
+              "url": "https://saudipedia.com/en/article/1077/society/sports/saudi-arabia-in-the-fifa-world-cup",
+              "quote": "Player Saeed Al-Owairan achieved the fastest goal when he scored in the fifth minute against Belgium in the 1994 FIFA World Cup held in the United States."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en-om/lists/legacy-saudi-arabia-world-cup-journey-maradona-goal-stunning-lionel-messi-argentina/blt1a485c2ca4d9f703",
+              "quote": "Belgium expected an easy win, but Saeed Al-Owairan had other plans as, in just the fifth minute, he took the ball from midfield, darted forward like an arrow, dribbled past three defenders and fired home."
+            },
+            {
+              "source": "Sportskeeda",
+              "url": "https://www.sportskeeda.com/football/40-greatest-goals-fifa-world-cup-history-said-al-owairan-saudi-arabia-vs-belgium-1994",
+              "quote": "Said Al-Owairan. In only the fifth minute of the game!"
+            }
+          ],
+          "prompt": "في أي دقيقة جا هدف سعيد العويران التاريخي في مونديال 1994؟",
+          "correctValue": 5,
+          "slider": {
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "unit": "دقيقة"
+          }
+        },
+        {
+          "key": "mn-gotze",
+          "variant": "minute",
+          "difficulty": "medium",
+          "brief": "Götze scored in the 113th minute of the 2014 final. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Mario Götze",
+            "2014 final"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "In the 113th minute, Götze found himself on the end of a cross from fellow substitute André Schürrle."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://fourfourtwo.com/news/messi-comparison-inspired-gotze-says-low",
+              "quote": "Gotze struck the decisive goal in the 113th minute at the Maracana, sealing Germany's fourth World Cup success with a 1-0 extra-time victory."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final",
+              "quote": "In the second half of extra time, Germany broke the deadlock when Götze scored in the 113th minute."
+            }
+          ],
+          "prompt": "في أي دقيقة سجل غوتزه هدف نهائي 2014؟",
+          "correctValue": 113,
+          "slider": {
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "unit": "دقيقة"
+          }
+        },
+        {
+          "key": "mn-weghorst",
+          "variant": "minute",
+          "difficulty": "hard",
+          "brief": "Weghorst's second goal against Argentina came in the 101st minute (90+11). (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Wout Weghorst",
+            "2022"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "In the 101st minute, a daring, low-pass free kick fooled the world, allowing Weghorst to equalize and send the match into extra time."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+              "quote": "Weghorst 83', 90+11'"
+            }
+          ],
+          "prompt": "هدف هولندا الثاني على الأرجنتين في 2022 جا بعد كم دقيقة من بداية المباراة، مع الوقت الضايع؟",
+          "correctValue": 101,
+          "slider": {
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "unit": "دقيقة"
+          }
+        },
+        {
+          "key": "mn-torres",
+          "variant": "minute",
+          "difficulty": "medium",
+          "brief": "Ferran Torres scored in the 106th minute of the 2026 final. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Ferran Torres",
+            "2026 final"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49404214/spain-1-0-argentina-world-cup-2026-result-score-recap-ferran-torres-enzo-fernandez",
+              "quote": "- Ferran Torres (ESP): Goal 106'; 3rd career World Cup goal and first since scoring 2 vs Costa Rica in 2022."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "The reigning European champions took down the reigning world champion, when Ferran Torres scored in the 106th minute of the final to beat Argentina."
+            },
+            {
+              "source": "The Star (Malaysia)",
+              "url": "https://www.thestar.com.my/starpicks/2026/07/20/fifa-world-cup-highlights-the-biggest-moments-from-the-tournament",
+              "quote": "For 90 goalless minutes, Argentina's defence – and a heroic Emiliano Martinez, who broke the World Cup final record with 11 saves – kept Spain at bay, till substitute Ferran Torres finally found the breakthrough in the 106th minute to settle it."
+            }
+          ],
+          "prompt": "نهائي 2026 بين إسبانيا والأرجنتين انحسم بهدف واحد. في أي دقيقة جا؟",
+          "correctValue": 106,
+          "slider": {
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "unit": "دقيقة"
+          }
+        },
+        {
+          "key": "mn-7-1",
+          "variant": "minute",
+          "difficulty": "hard",
+          "brief": "Germany were 5-0 up after 29 minutes in the 7-1. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Germany",
+            "Brazil 2014"
+          ],
+          "readings": [
+            {
+              "source": "theScore",
+              "url": "https://thescore.com/worldcup/news/534626",
+              "quote": "Sami Khedira (GER) 29th min."
+            },
+            {
+              "source": "Yahoo Sports UK",
+              "url": "https://uk.sports.yahoo.com/news/world-cup-stunning-moments-germany-100020526.html",
+              "quote": "Between the eighth second of the 23rd minute and the 49th second of the 29th minute Germany, one goal to the good already, scored four more, piercing Brazil's defence with such frequency and brutality and engendering such horror among onlookers that footage really should be viewed through an opaque shower curtain and accompanied by a screeching Bernard Herrmann score."
+            }
+          ],
+          "prompt": "في الـ7-1، في أي دقيقة صارت النتيجة 5-0 لألمانيا؟",
+          "correctValue": 29,
+          "slider": {
+            "min": 1,
+            "max": 120,
+            "step": 1,
+            "unit": "دقيقة"
+          }
+        },
+        {
+          "key": "ct-nuremberg",
+          "variant": "count",
+          "difficulty": "medium",
+          "brief": "There were 16 yellow cards in the Battle of Nuremberg. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Portugal",
+            "Netherlands",
+            "2006"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "Portugal and Netherlands turned this 2006 Round of 16 clash into a record-breaking foul fest."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "41'Battle of Nuremberg' - Portugal & Netherlands combine for 16 yellows & four reds (2006)"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup",
+              "quote": "The only goal came courtesy of a Maniche strike in an acrimonious match, which marked a new World Cup record with 16 yellow cards (Portugal: 9, the Netherlands: 7) and 4 players being sent off for a second bookable offence."
+            }
+          ],
+          "prompt": "كم بطاقة صفراء طلعت في «معركة نورمبرغ» في مونديال 2006؟",
+          "correctValue": 16,
+          "slider": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "بطاقة"
+          }
+        },
+        {
+          "key": "ct-final-2010",
+          "variant": "count",
+          "difficulty": "hard",
+          "brief": "There were 14 yellow cards in the 2010 final. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "2010 final"
+          ],
+          "readings": [
+            {
+              "source": "Bleacher Report",
+              "url": "https://bleacherreport.com/articles/1765504-world-cup-infamy-the-5-players-sent-off-in-world-cup-finals",
+              "quote": "If the 1990 Final was the most vicious the tournament had ever seen, the 2010 match was a close second—referee Howard Webb presented 14 yellow cards, two of which were shown to defender John Heitinga."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Referee Howard Webb dished out 14 yellow cards, the most ever in a World Cup final, but somehow the English official only gave Dutch midfielder Nigel de Jong a booking for his now infamous 'challenge' on Xabi Alonso in the 28th minute."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+              "quote": "Referee Howard Webb handed out 14 yellow cards, more than doubling the previous record for this fixture, set when Argentina and West Germany shared six cards in 1986, and John Heitinga of the Netherlands was sent off for receiving a second yellow card."
+            }
+          ],
+          "prompt": "كم بطاقة صفراء طلّع الحكم هاورد ويب في نهائي 2010؟",
+          "correctValue": 14,
+          "slider": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "بطاقة"
+          }
+        },
+        {
+          "key": "ct-klose",
+          "variant": "count",
+          "difficulty": "medium",
+          "brief": "Miroslav Klose scored 16 World Cup goals. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Miroslav Klose",
+            "World Cup total"
+          ],
+          "readings": [
+            {
+              "source": "Flashscore",
+              "url": "https://www.flashscore.com/news/football-fifa-world-cup-most-iconic-moments-list-ranked/zVUnPAt3/",
+              "quote": "Germany's Miroslav Klose holds the record for most goals scored at the FIFA World Cup with 16."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/2019/07/08/brazil-1-7-germany-remembering-die-mannschafts-seven-goal-annihilation-selecao",
+              "quote": "Midway through the opening half, Miroslav Klose's moment in the sun came as the striker grabbed a rather unattractive goal to make himself the World Cup's all-time leading scorer with 16."
+            },
+            {
+              "source": "Yahoo Sports UK",
+              "url": "https://uk.sports.yahoo.com/news/world-cup-stunning-moments-germany-100020526.html",
+              "quote": "In the 23rd minute, when Miroslav Klose became the first man to score 16 World Cup goals and put Germany two up, television cameras picked out a female Brazil fan, face painted green and gold, a single tear rolling down her cheek."
+            }
+          ],
+          "prompt": "كم هدف سجل كلوزه في كل مشاركاته بالمونديال؟",
+          "correctValue": 16,
+          "slider": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "هدف"
+          }
+        },
+        {
+          "key": "ct-r9-2002",
+          "variant": "count",
+          "difficulty": "medium",
+          "brief": "Ronaldo scored 8 goals at the 2002 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Ronaldo",
+            "2002"
+          ],
+          "readings": [
+            {
+              "source": "The National",
+              "url": "https://www.thenationalnews.com/sport/football/my-favourite-world-cup-moment-the-ronaldo-mystery-at-france-98-1.737445",
+              "quote": "Ronaldo would suffer a career-threatening knee injury in 1999, but he recovered to the peak of his powers to score eight goals as Brazil lifted the 2002 World Cup in Japan and Korea."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+              "quote": "France forward Kylian Mbappé won the Golden Boot award after scoring eight goals in the tournament, the most since Ronaldo in 2002."
+            }
+          ],
+          "prompt": "كم هدف سجل رونالدو البرازيلي في مونديال 2002؟",
+          "correctValue": 8,
+          "slider": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "هدف"
+          }
+        },
+        {
+          "key": "ct-saudi-2002",
+          "variant": "count",
+          "difficulty": "medium",
+          "brief": "Saudi Arabia conceded 12 goals at the 2002 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Saudi Arabia 2002"
+          ],
+          "readings": [
+            {
+              "source": "WhatCulture",
+              "url": "https://whatculture.com/sport/20-worst-squads-in-fifa-world-cup-history?page=18",
+              "quote": "This meant Saudi Arabia conceded a whopping 12 goals and failed to score any of their own in the process."
+            },
+            {
+              "source": "Macau Daily Times",
+              "url": "https://macaudailytimes.com.mo/?p=93671",
+              "quote": "Saudi Arabia was eliminated from the group stage with zero goals scored and 12 conceded, while Germany went on to reach the final and lose to Brazil."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en-om/lists/legacy-saudi-arabia-world-cup-journey-maradona-goal-stunning-lionel-messi-argentina/blt1a485c2ca4d9f703",
+              "quote": "The 8-0 defeat carved a deep scar into Saudi football history, but as they say, ‘every bitter night will pass.’ The wounded Falcons carried on, losing to Cameroon via Samuel Eto’o’s lone goal before going down 3-0 to Ireland."
+            }
+          ],
+          "prompt": "كم هدف دخل مرمى السعودية في مبارياتها الثلاث بمونديال 2002؟",
+          "correctValue": 12,
+          "slider": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "هدف"
+          }
+        },
+        {
+          "key": "ct-messi-matches",
+          "variant": "count",
+          "difficulty": "hard",
+          "brief": "Lionel Messi had played 26 World Cup matches by the end of the 2022 tournament. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Lionel Messi",
+            "World Cup matches to 2022"
+          ],
+          "readings": [
+            {
+              "source": "Sky Sports",
+              "url": "https://www.skysports.com/football/news/12098/12768573/argentina-3-3-france-4-2-on-pens-lionel-messi-leads-argentina-to-world-cup-glory-despite-kylian-mbappe-hat-trick",
+              "quote": "Argentina's Lionel Messi made his 26th appearance in a World Cup match, becoming the all-time record holder for most games played at the tournament, overtaking Lothar Matthaus (25)."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+              "quote": "Messi's appearance in the final, his 26th World Cup game, meant he surpassed Lothar Matthäus as the player with the most appearances in the World Cup."
+            }
+          ],
+          "prompt": "كم مباراة لعب ميسي في تاريخ المونديال لين نهاية 2022؟",
+          "correctValue": 26,
+          "slider": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "مباراة"
+          }
+        },
+        {
+          "key": "ct-stadiums-2002",
+          "variant": "count",
+          "difficulty": "hard",
+          "brief": "The 2002 World Cup used 20 stadiums. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "2002"
+          ],
+          "readings": [
+            {
+              "source": "Guinness World Records",
+              "url": "https://www.guinnessworldrecords.com/world-records/90681-most-venues-at-a-football-soccer-fifa-world-cup-finals",
+              "quote": "The 2002 World Cup finals were split between the two host countries of Japan and South Korea. Each of the countries had 10 venues hosting matches, making a total of 20 different locations in all, hosting 64 matches."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1982_FIFA_World_Cup",
+              "quote": "Seventeen stadiums in fourteen cities hosted the tournament, a record that stood until the 2002 tournament, which was played in twenty stadiums in two countries."
+            }
+          ],
+          "prompt": "كم ملعب استضاف مونديال كوريا واليابان 2002؟",
+          "correctValue": 20,
+          "slider": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ملعب"
+          }
+        },
+        {
+          "key": "ct-teams-1930",
+          "variant": "count",
+          "difficulty": "hard",
+          "brief": "13 teams played in the first World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "1930"
+          ],
+          "readings": [
+            {
+              "source": "WhatCulture",
+              "url": "https://whatculture.com/sport/20-worst-squads-in-fifa-world-cup-history?page=18",
+              "quote": "As our first entrant from the inaugural World Cup, Bolivia qualified for the tournament via invitation and were one of thirteen teams in the World Cup finals."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "In an era without qualification, every FIFA nation was invited, and 13 teams – including the United States – gathered in Montevideo for the inaugural tournament."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "The first men’s World Cup was pretty far removed from the global beast FIFA has created in the modern age, with only 13 teams taking part in the inaugural event."
+            }
+          ],
+          "prompt": "كم منتخب شارك في أول مونديال، 1930؟",
+          "correctValue": 13,
+          "slider": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "منتخب"
+          }
+        },
+        {
+          "key": "ct-saves-martinez",
+          "variant": "count",
+          "difficulty": "medium",
+          "brief": "Emiliano Martínez made 11 saves in the 2026 final. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Emiliano Martínez",
+            "2026 final"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49404214/spain-1-0-argentina-world-cup-2026-result-score-recap-ferran-torres-enzo-fernandez",
+              "quote": "- Emiliano Martínez (ARG): 11 saves, the most in a World Cup final over the last 60 years."
+            },
+            {
+              "source": "The Star (Malaysia)",
+              "url": "https://www.thestar.com.my/starpicks/2026/07/20/fifa-world-cup-highlights-the-biggest-moments-from-the-tournament",
+              "quote": "For 90 goalless minutes, Argentina's defence – and a heroic Emiliano Martinez, who broke the World Cup final record with 11 saves – kept Spain at bay, till substitute Ferran Torres finally found the breakthrough in the 106th minute to settle it."
+            },
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+              "quote": "It looked like Argentina goalkeeper Emiliano Martínez was not going to be beaten for most of the game. He had 11 saves, the most in a final on record (since 1966)."
+            }
+          ],
+          "prompt": "كم تصدي سوّى مارتينيز في نهائي 2026 مع الأشواط الإضافية؟",
+          "correctValue": 11,
+          "slider": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "تصدي"
+          }
+        },
+        {
+          "key": "ct-ilhan",
+          "variant": "count",
+          "difficulty": "hard",
+          "brief": "Hakan Şükür scored after 11 seconds, the fastest World Cup goal. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Hakan Şükür",
+            "2002"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/fastest-goals-world-cup-history-ranked",
+              "quote": "However, it was an effort from Hakan Şükür after just 11 seconds which made history."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/49022241/who-scored-fastest-goal-men-world-cup-history",
+              "quote": "Türkiye's Hakan Sukur scored the fastest goal in World Cup history in 2002 when he scored 11 seconds into a match against South Korea."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup",
+              "quote": "In the match for third place in Daegu, Turkey beat the South Koreans 3–2, their first goal coming from Hakan Şükür straight from the opening kick-off (even though South Korea kicked off) in 10.8 seconds, the fastest ever goal in World Cup history."
+            }
+          ],
+          "prompt": "بعد كم ثانية سجل التركي هاكان شوكور أسرع هدف في تاريخ المونديال، سنة 2002؟",
+          "correctValue": 11,
+          "slider": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "unit": "ثانية"
+          }
+        },
+        {
+          "key": "ag-milla",
+          "variant": "age",
+          "difficulty": "medium",
+          "brief": "Roger Milla scored against Russia in 1994 aged 42. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Roger Milla",
+            "1994"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "Four years later in 1994, Milla found the back of the net again, becoming the oldest player to ever score in a World Cup at 42 years old."
+            },
+            {
+              "source": "Sports Illustrated",
+              "url": "https://www.si.com/soccer/the-10-most-iconic-moments-in-world-cup-history-ranked",
+              "quote": "He doubled down on that legacy in 1994, scoring again at 42 to break his own record—proving once more that for Milla, time was just another opponent to beat."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "Milla wasn’t finished there, though, as he popped up again at in 1994 at the age of 42, becoming the oldest goal-scorer in World Cup history with his strike against Russia."
+            }
+          ],
+          "prompt": "كم كان عمر روجيه ميلا لما سجل على روسيا في 1994؟",
+          "correctValue": 42,
+          "slider": {
+            "min": 15,
+            "max": 50,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "ag-zoff",
+          "variant": "age",
+          "difficulty": "medium",
+          "brief": "Dino Zoff won the 1982 World Cup aged 40. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Dino Zoff",
+            "1982"
+          ],
+          "readings": [
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en-qa/lists/buffon-giggs-maldini-totti-and-the-stars-who-played-past-their-40th-birthday/8uc3knbnr6zk191zrar30k8u7",
+              "quote": "Like Zoff before him, the England legend graced the World Cup finals at the age of 40, as the Three Lions reached the semi-finals at Italia 90."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/features/footballers-who-played-into-their-40s",
+              "quote": "Dino Zoff made his Italy debut in 1968 as the Azzurri won the European Championship and captained the team to victory as a 40-year-old at the 1982 World Cup."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1982_FIFA_World_Cup",
+              "quote": "Italy's 40-year-old captain-goalkeeper Dino Zoff became the oldest player to win the World Cup."
+            }
+          ],
+          "prompt": "كم كان عمر الحارس دينو زوف لما رفع كأس 1982؟",
+          "correctValue": 40,
+          "slider": {
+            "min": 15,
+            "max": 50,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "ag-owen",
+          "variant": "age",
+          "difficulty": "medium",
+          "brief": "Michael Owen was 18 when he scored against Argentina in 1998. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Michael Owen",
+            "1998"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+              "quote": "An 18-year-old Michael Owen stole the show against Argentina."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/48955103/mexico-gilberto-mora-17-youngest-player-world-cup",
+              "quote": "Two decades earlier, England's Michael Owen had a coming-of-age moment as an 18-year-old at the 1998 World Cup in France."
+            },
+            {
+              "source": "FourFourTwo",
+              "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
+              "quote": "Michael Owen was just 18 years old at 1998's World Cup – younger than his daughter Gemma when she entered the Love Island villa."
+            }
+          ],
+          "prompt": "كم كان عمر أوين لما راوغ الأرجنتين كلها وسجل في 1998؟",
+          "correctValue": 18,
+          "slider": {
+            "min": 15,
+            "max": 50,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "ag-messi",
+          "variant": "age",
+          "difficulty": "medium",
+          "brief": "Messi was 35 when he won the 2022 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Lionel Messi",
+            "2022"
+          ],
+          "readings": [
+            {
+              "source": "Al Jazeera",
+              "url": "https://www.aljazeera.com/sports/2022/12/18/messis-argentina-beat-france-on-penalties-to-win-world-cup",
+              "quote": "The roller-coaster contest was one of the all-time great finals and cemented Argentina captain Lionel Messi’s already glittering legacy, with the 35-year-old guiding his side to their first World Cup win since 1986 – and third overall."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_squads",
+              "quote": "10 | FW | Lionel Messi (captain) | 24 June 1987 (aged 35)"
+            }
+          ],
+          "prompt": "كم كان عمر ميسي لما رفع كأس 2022؟",
+          "correctValue": 35,
+          "slider": {
+            "min": 15,
+            "max": 50,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "ag-mbappe",
+          "variant": "age",
+          "difficulty": "medium",
+          "brief": "Mbappé was 19 when he won the 2018 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Kylian Mbappé",
+            "2018"
+          ],
+          "readings": [
+            {
+              "source": "FOX Sports",
+              "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+              "quote": "But Kylian Mbappé then scored the clincher as he became the first teenager since Pele to score in a final."
+            },
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/48955103/mexico-gilberto-mora-17-youngest-player-world-cup",
+              "quote": "Kylian Mbappé was 19 when he cemented his superstar credentials by leading France to the World Cup title in 2018."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+              "quote": "France beat Argentina 4-3 in a classic round-of-16 encounter in 2018 as a teenage Kylian Mbappe outshone Lionel Messi in Russia."
+            }
+          ],
+          "prompt": "كم كان عمر مبابي لما سجل في نهائي 2018؟",
+          "correctValue": 19,
+          "slider": {
+            "min": 15,
+            "max": 50,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "ag-ronaldo-26",
+          "variant": "age",
+          "difficulty": "medium",
+          "brief": "Ronaldo was 41 at the 2026 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Cristiano Ronaldo",
+            "2026"
+          ],
+          "readings": [
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/48955103/mexico-gilberto-mora-17-youngest-player-world-cup",
+              "quote": "Portugal captain Cristiano Ronaldo, 41, is one of seven players aged 40 or over."
+            },
+            {
+              "source": "Gulf News",
+              "url": "https://gulfnews.com/sport/football/world-cup/cristiano-ronaldo-fires-back-at-critics-after-portugals-5-0-win-over-uzbekistan-just-so-you-dont-forget-1.500586366",
+              "quote": "At 41, Ronaldo acknowledged that the criticism had intensified following a performance against DR Congo in Portugal's opening match."
+            },
+            {
+              "source": "GOAL",
+              "url": "https://www.goal.com/en/lists/cristiano-ronaldo-message-goat-history-2026-world-cup/blte171dbcf1b348c45",
+              "quote": "‘WE ARE HERE!’ - Cristiano Ronaldo sends message to critics as 41-year-old GOAT makes more history at 2026 World Cup"
+            }
+          ],
+          "prompt": "كم كان عمر كريستيانو رونالدو وهو يلعب مونديال 2026؟",
+          "correctValue": 41,
+          "slider": {
+            "min": 15,
+            "max": 50,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "ag-maradona",
+          "variant": "age",
+          "difficulty": "hard",
+          "brief": "Maradona was 25 at the 1986 World Cup. (sources in content-sources/football/world-cup/cup-numbers.json). Text question, no picture.",
+          "subject": [
+            "Diego Maradona",
+            "1986"
+          ],
+          "readings": [
+            {
+              "source": "Planet World Cup",
+              "url": "https://www.planetworldcup.com/CUPS/1986/squad_arg86.html",
+              "quote": "10 MD Diego Maradona 30 Oct 1960 Napoli (ITA) 1982"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Diego_Maradona",
+              "quote": "Maradona was born on 30 October 1960, at the Policlínico Evita Hospital in Lanús, Buenos Aires Province, to a poor Roman Catholic family."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1986_FIFA_World_Cup_final",
+              "quote": "The final match of the 1986 FIFA World Cup, the thirteenth edition of FIFA's football competition for men's national teams, was played at Estadio Azteca in Mexico City on 29 June 1986, and was contested between Argentina and West Germany."
+            }
+          ],
+          "prompt": "كم كان عمر مارادونا لما رفع كأس 1986؟",
+          "correctValue": 25,
+          "slider": {
+            "min": 15,
+            "max": 50,
+            "step": 1,
+            "unit": "سنة"
+          }
+        }
+      ]
     }
   ]
 }

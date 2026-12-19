@@ -43,3 +43,7 @@
 | 29 | `order-position` | موضعه في التسلسل | Text only | `closest` |
 | 30 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 31 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
+| 32 | `legend-moments` | حكايات الأساطير | Text Layout | `multiple_choice` |
+| 33 | `legend-nicknames` | ألقاب النجوم | Text Layout | `multiple_choice` |
+| 34 | `legend-gulf` | نجوم في الخليج | Text Layout | `multiple_choice` |
+| 35 | `legend-numbers` | أرقام الأساطير | Text only | `closest` |

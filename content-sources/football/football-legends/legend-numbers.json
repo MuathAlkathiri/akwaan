@@ -1,0 +1,1003 @@
+{
+  "dataset": "legend-numbers",
+  "scope": "football/football-legends",
+  "generated": "2026-12-19",
+  "note": "«مين أقرب» bank. One slider per template, so the ends never hint at one answer; the unit is the row's own. Squad rows quote the table line of the player (cells joined by \" | \" on the Wikipedia squads page).",
+  "sliders": {
+    "shirt": {
+      "min": 1,
+      "max": 99,
+      "step": 1
+    },
+    "small-count": {
+      "min": 1,
+      "max": 30,
+      "step": 1
+    },
+    "big-count": {
+      "min": 1,
+      "max": 150,
+      "step": 1
+    },
+    "career-end": {
+      "min": 15,
+      "max": 60,
+      "step": 1
+    }
+  },
+  "rows": [
+    {
+      "key": "ls-dinho",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ronaldinho wore 80 at AC Milan.",
+      "subject": [
+        "Ronaldinho",
+        "AC Milan 2008"
+      ],
+      "prompt": "كم كان رقم رونالدينيو في ميلان؟",
+      "value": 80,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "MLSsoccer.com",
+          "url": "https://mlssoccer.com/news/ronaldinho-wear-no-80-ac-milan",
+          "quote": "Ronaldinho will wear the number 80 jersey at AC Milan, the club have confirmed."
+        },
+        {
+          "source": "The Daily Star",
+          "url": "https://www.thedailystar.net/news-detail-47007",
+          "quote": "New AC Milan signing Ronaldinho will wear the number 80 shirt this season, the club said on Monday."
+        },
+        {
+          "source": "Teletica (Spanish)",
+          "url": "https://www.teletica.com/bbc-news-mundo/la-historia-detras-de-los-numeros-mas-extranos-utilizados-por-los-futbolistas_149827",
+          "quote": "La elección del 80 de Ronaldinho ocurrió porque cuando llegó al Milán, el 10 que él quería ya lo tenía Clarence Seedorf."
+        }
+      ]
+    },
+    {
+      "key": "ls-sheva",
+      "template": "shirt",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Shevchenko wore 76 on his return to Milan.",
+      "subject": [
+        "Andriy Shevchenko",
+        "AC Milan 2008"
+      ],
+      "prompt": "شيفتشينكو رجع لميلان في 2008 ورقمه القديم مأخوذ. كم لبس؟",
+      "value": 76,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/football/history-football-squad-numbers-explained",
+          "quote": "The likes of Ronaldinho, Andriy Shevchenko and Mathieu Flamini have played with 80, 76 and 84 on their backs respectively, for AC Milan."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
+          "quote": "Mathieu Flamini took the No.84 when he joined, as that was he birth year; Andriy Shevchenko re-signed and found his old number was taken, so plumped for the No.76."
+        },
+        {
+          "source": "Teletica (Spanish)",
+          "url": "https://www.teletica.com/bbc-news-mundo/la-historia-detras-de-los-numeros-mas-extranos-utilizados-por-los-futbolistas_149827",
+          "quote": "Entonces escogió el 80, el año de su nacimiento, y de esta manera inició una tendencia que se extendió a jugadores como Andriy Shevchenko, que eligió el 76, o Mathieu Flamini, que tenía el 84."
+        }
+      ]
+    },
+    {
+      "key": "ls-buffon",
+      "template": "shirt",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Buffon wore 77 when he returned to Juventus in 2019.",
+      "subject": [
+        "Gianluigi Buffon",
+        "Juventus 2019"
+      ],
+      "prompt": "بوفون رجع ليوفنتوس في 2019 وما أخذ الـ1. كم كان رقمه؟",
+      "value": 77,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Sportskeeda",
+          "url": "https://sportskeeda.com/football/5-famous-footballers-weird-jersey-numbers-alexander-arnold-ronaldinho",
+          "quote": "Incidentially, Buffon still wears 77 to this day during his second spell with Juventus after turning down Wojciech Szczesny's offer of wearing his famous number one shirt again."
+        },
+        {
+          "source": "90min",
+          "url": "https://www.90min.com/es/posts/10-futbolistas-que-llevaron-dorsales-peculiares",
+          "quote": "Gianluigi Buffon (88 y 77)"
+        }
+      ]
+    },
+    {
+      "key": "ls-liza",
+      "template": "shirt",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lizarazu wore 69 at Bayern Munich.",
+      "subject": [
+        "Bixente Lizarazu",
+        "Bayern 2005"
+      ],
+      "prompt": "كم كان رقم ليزارازو لما رجع لبايرن ميونخ في 2005؟",
+      "value": 69,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Bleacher Report",
+          "url": "https://bleacherreport.com/articles/1092034-world-football-the-eight-worst-squad-number-blasphemers",
+          "quote": "Instead of taking a respectable ‘teen’ squad number, Lizarazu chose 69."
+        },
+        {
+          "source": "90min",
+          "url": "https://www.90min.com/posts/strangest-shirt-numbers-football-history-donnarumma-ronaldo-messi",
+          "quote": "Upon his 2005 return to Bayern Munich, Lizarazu opted to take the shirt number 69, which at a glance, is rather funny."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
+          "quote": "World Cup winner Bixente Lizarazu wore the squad No.69 at Bayern Munich as he was born in 1969, measured 169cm and weighed 69kg."
+        }
+      ]
+    },
+    {
+      "key": "ls-trent",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Alexander-Arnold wore 66 at Liverpool.",
+      "subject": [
+        "Trent Alexander-Arnold",
+        "Liverpool"
+      ],
+      "prompt": "كم كان رقم ترينت أرنولد في ليفربول؟",
+      "value": 66,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "SPORTbible",
+          "url": "https://www.sportbible.com/football/england/phil-foden-man-city-england-tattoo-euro-2024-757672-20240617",
+          "quote": "He isn't the only player to don an unusual shirt number, with Trent Alexander-Arnold still wearing number 66 at Liverpool despite his status as a key player at Anfield."
+        },
+        {
+          "source": "Sportskeeda",
+          "url": "https://sportskeeda.com/football/5-famous-footballers-weird-jersey-numbers-alexander-arnold-ronaldinho",
+          "quote": "While many academy players generally have higher numbers before moving onto conventional first-team numbers, Alexander-Arnold has chosen to keep wearing the shirt number 66."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/37613741/what-inspires-soccer-players-strange-squad-numbers-clairvoyants-michael-jordan-basic-arithmetic",
+          "quote": "He may be well established as Liverpool's first-choice right-back, as well as being a Premier League and Champions League winner, but Alexander-Arnold still eschews the more orthodox No.2 shirt in favour of his old No.66 squad number."
+        }
+      ]
+    },
+    {
+      "key": "ls-balo",
+      "template": "shirt",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Balotelli wore 45 at Inter, City, Milan and Liverpool.",
+      "subject": [
+        "Mario Balotelli",
+        "Manchester City"
+      ],
+      "prompt": "كم كان رقم بالوتيلي المشهور في سيتي وميلان؟",
+      "value": 45,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Sports Mole",
+          "url": "https://sportsmole.co.uk/football/liverpool/news/balotelli-explains-his-squad-number-choice_173185.html",
+          "quote": "New Liverpool striker Mario Balotelli has revealed why he has chosen 45 as his squad number throughout his career."
+        },
+        {
+          "source": "90min",
+          "url": "https://www.90min.com/posts/strangest-shirt-numbers-football-history-donnarumma-ronaldo-messi",
+          "quote": "Football's favourite loose cannon of the 2010s, Balotelli's justification for wearing number 45 is honestly bulletproof."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/ranked-the-10-worst-squad-number-choices-in-history",
+          "quote": "While fellow forward Mario Balotelli opted for the No.45 at Manchester City, since four and five equals nine, Big Zamo was a little more on-the-nose, wearing the No.18 in Serie A but putting a little \"+\" between the two numbers."
+        }
+      ]
+    },
+    {
+      "key": "ls-yaya",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Yaya Touré wore 42 at Manchester City.",
+      "subject": [
+        "Yaya Touré",
+        "Manchester City"
+      ],
+      "prompt": "كم كان رقم يايا توريه في مانشستر سيتي؟",
+      "value": 42,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/antoine-semenyo-shirt-number-revealed-transfer-man-city-ghana-international-winger-yaya-toure/bltbc69e36a8a0efa16",
+          "quote": "He is, however, adamant that Blues legend Yaya Toure had no bearing on his decision to take No.42."
+        },
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/antoine-semenyo-man-city-legend-shirt-number-blockbuster-transfer",
+          "quote": "No player has worn the No. 42 at City since Toure who took it up throughout his eight seasons in Manchester."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
+          "quote": "No.42: Yaya Toure"
+        }
+      ]
+    },
+    {
+      "key": "ls-foden",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Phil Foden wears 47 at Manchester City.",
+      "subject": [
+        "Phil Foden",
+        "Manchester City"
+      ],
+      "prompt": "كم رقم فيل فودين مع مانشستر سيتي في موسم الثلاثية 2022-23؟",
+      "value": 47,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Heart",
+          "url": "https://heart.co.uk/showbiz/phil-foden-number-47-tattoo-meaning",
+          "quote": "Why does Phil Foden have the number 47 tattoo?"
+        },
+        {
+          "source": "SPORTbible",
+          "url": "https://www.sportbible.com/football/england/phil-foden-man-city-england-tattoo-euro-2024-757672-20240617",
+          "quote": "The reason is his grandfather, Walter, who passed away at the age of just 47 when Foden was young."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
+          "quote": "The fact that Phil Foden didn't get the No.10 when Sergio Aguero left suggests he might never upgrade his No.47."
+        }
+      ]
+    },
+    {
+      "key": "ls-messi30",
+      "template": "shirt",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Messi wore 30 at PSG.",
+      "subject": [
+        "Lionel Messi",
+        "PSG 2021"
+      ],
+      "prompt": "كم كان رقم ميسي في باريس سان جيرمان؟",
+      "value": 30,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/football/5-famous-footballers-took-strange-jersey-numbers-messi-ronaldinho/2",
+          "quote": "Many have argued that Messi's decision to wear the number 30 jersey represents his emotional attachment to his boyhood club."
+        },
+        {
+          "source": "90min",
+          "url": "https://www.90min.com/posts/strangest-shirt-numbers-football-history-donnarumma-ronaldo-messi",
+          "quote": "Seeing Messi in anything but a Barcelona shirt is strange enough on the eye, so to add in the fact that he is now wearing number 30 for Paris Saint-Germain is even worse."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
+          "quote": "In case you're wondering Lionel Messi apparently originally had the No.30 jersey at Barcelona because Ronaldinho was No.10 and Deco was No.20: the three big playmakers all a multiple of 10. When PSG signed the little genius with a squad already stacked in 2021, however, there was only one number he was going to take."
+        }
+      ]
+    },
+    {
+      "key": "ls-terry",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "John Terry wore 26 at Chelsea.",
+      "subject": [
+        "John Terry",
+        "Chelsea"
+      ],
+      "prompt": "كم كان رقم جون تيري في تشيلسي؟",
+      "value": 26,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/why-emiliano-martinez-discarded-john-terry-26-jersey-one-game",
+          "quote": "All 717 of Terry’s senior appearances for Chelsea came with the iconic No. 26 on his back."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
+          "quote": "No.26: John Terry"
+        }
+      ]
+    },
+    {
+      "key": "ls-beckham",
+      "template": "shirt",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "David Beckham wore 23 at Real Madrid.",
+      "subject": [
+        "David Beckham",
+        "Real Madrid 2003"
+      ],
+      "prompt": "بيكهام راح ريال مدريد والـ7 عند راؤول. كم رقم اختار؟",
+      "value": 23,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "ESPN Deportes (Spanish)",
+          "url": "https://espndeportes.espn.com/futbol/nota/_/id/8140408/michael-jordan-y-otros-secretos-detras-de-los-numeros-mas-inusuales-en-el-futbol",
+          "quote": "Beckham también vistió la camiseta número 23 durante su estancia con el LA Galaxy, antes de cambiar al 32 durante sus cesiones posteriores al AC Milan y Paris Saint-Germain."
+        },
+        {
+          "source": "Squad Numbers",
+          "url": "https://www.squadnumbers.com/?p=7056",
+          "quote": "Manchester City haven’t assigned it as a squad number since the unfortunate passing of Marc Vivien Foe in 2003; later that year, David Beckham took on 23 when he moved to Real Madrid, taking inspiration from Michael Jordan, and the number came to be as strongly associated with him as the number 7."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
+          "quote": "No.23: David Beckham"
+        }
+      ]
+    },
+    {
+      "key": "ls-schweini",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Schweinsteiger wore 31 at Bayern Munich.",
+      "subject": [
+        "Bastian Schweinsteiger",
+        "Bayern"
+      ],
+      "prompt": "كم كان رقم شفاينشتايغر في بايرن ميونخ؟",
+      "value": 31,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/37424612/bayern-retire-schweinsteiger-31-jersey-says-hitzfeld",
+          "quote": "Bastian Schweinsteiger No. 31 Bayern jersey should be retired - Hitzfeld"
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
+          "quote": "No.31: Bastien Schweinsteiger"
+        }
+      ]
+    },
+    {
+      "key": "ls-drogba",
+      "template": "shirt",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Didier Drogba wore 15 in his first Chelsea seasons.",
+      "subject": [
+        "Didier Drogba",
+        "Chelsea 2004"
+      ],
+      "prompt": "دروغبا ما بدأ بالـ11 في تشيلسي. كم كان رقمه أول ما جا؟",
+      "value": 15,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "90min",
+          "url": "https://www.90min.com/posts/chelsea-most-iconic-shirt-numbers",
+          "quote": "Didier Drogba enjoyed an immediate scoring uptick once he swapped 15 for 11 | Ian Walton/GettyImages"
+        },
+        {
+          "source": "Last Word on Sports",
+          "url": "https://lastwordonsports.com/football/2025/08/06/best-chelsea-players-number-15-jersey/",
+          "quote": "While his more iconic moments came with a different number on his back, Didier Drogba initially wore the number 15 jersey and is eligible for this list."
+        }
+      ]
+    },
+    {
+      "key": "ls-mahrez",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Riyad Mahrez wore 26 at Manchester City.",
+      "subject": [
+        "Riyad Mahrez",
+        "Manchester City"
+      ],
+      "prompt": "كم كان رقم رياض محرز في مانشستر سيتي؟",
+      "value": 26,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/37558039/manchester-city-sign-riyad-mahrez-leicester-city-club-record-deal",
+          "quote": "Mahrez, 27, moved for a fee of £60 million -- a club record for Man City -- after undergoing a medical and will wear the No. 26 shirt."
+        },
+        {
+          "source": "Trivela (Portuguese)",
+          "url": "https://trivela.com.br/inglaterra/por-que-savinho-escolheu-o-numero-26-no-manchester-city/",
+          "quote": "Destaque do Girona e da Seleção Brasileira, Savinho escolheu a camisa 26 do City, que já foi de Riyad Mahrez, ídolo do brasileiro."
+        }
+      ]
+    },
+    {
+      "key": "lc-lewa5",
+      "template": "small-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lewandowski scored 5 goals in nine minutes against Wolfsburg.",
+      "subject": [
+        "Robert Lewandowski",
+        "2015"
+      ],
+      "prompt": "ليفاندوفسكي نزل احتياط قدام فولفسبورغ في 2015 وسجل 5 أهداف. كم دقيقة بين الأول والخامس؟",
+      "value": 9,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/sports/2015/9/22/bayerns-lewandowski-scores-five-goals-in-nine-minutes",
+          "quote": "Bayern Munich substitute Robert Lewandowski single-handedly obliterated VfL Wolfsburg by scoring five times in nine minutes, including the league’s fastest hat-trick, as the champions crushed their rivals 5-1 to extend their perfect Bundesliga start to six wins."
+        },
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/2015/09/22/robert-lewandowski-five-goals-bayern-munich-wolfsburg-video",
+          "quote": "Lewandowski scored an incredible five goals in nine minutes after coming in as a halftime substitute, seizing control for Bayern in stunning fashion by tallying in the 51st, 52nd, 55th, 57th and 60th minutes of an eventual 5-1 win."
+        }
+      ]
+    },
+    {
+      "key": "bn-evra",
+      "template": "small-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Luis Suárez was banned for 8 matches for abusing Evra.",
+      "subject": [
+        "Luis Suárez",
+        "Patrice Evra",
+        "2011"
+      ],
+      "prompt": "كم مباراة انوقف سواريز بعد قضية إيفرا في 2011؟",
+      "value": 8,
+      "unit": "مباراة",
+      "sources": [
+        {
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/7774218/rogues-gallery",
+          "quote": "The Liverpool striker was banned for eight matches and fined £40,000 by the Football Association for racially abusing Manchester United defender Patrice Evra earlier this season."
+        },
+        {
+          "source": "WhatCulture",
+          "url": "https://whatculture.com/sport/10-notorious-long-bans-football-history",
+          "quote": "For the racial abuse, he was slapped with an eight-match ban from the FA, but that wasn't the only incident of note Suarez had with a Premier League opponent, as in April 2013, Branislav Ivanovic became the second player to feel the cold, hard edge of Suarez's teeth."
+        }
+      ]
+    },
+    {
+      "key": "bn-dicanio",
+      "template": "small-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Paolo Di Canio was banned for 11 matches for pushing Paul Alcock.",
+      "subject": [
+        "Paolo Di Canio",
+        "1998"
+      ],
+      "prompt": "لاعب دف الحكم بول ألكوك وطيّحه على الأرض في 1998. كم مباراة وقّفوه؟",
+      "value": 11,
+      "unit": "مباراة",
+      "sources": [
+        {
+          "source": "Khel Now",
+          "url": "https://khelnow.com/football/2023-04-world-football-longest-bans-english-football-history",
+          "quote": "Paolo Di Canio, who was banned for eleven games in 1998 for pushing a referee, is ranked tenth."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/37637360/fulhams-aleksandar-mitrovic-handed-eight-game-ban-pushing-referee",
+          "quote": "Former Sheffield Wednesday forward Paulo Di Canio was banned for 11 games after shoving referee Paul Alcock to the ground during a Premier League match in 1998."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-most-eccentric-characters-in-football",
+          "quote": "A proper Premier League madman, Paolo Di Canio gained notoriety for his shove on referee Paul Alcock during his Sheffield Wednesday days (ok, Alcock made a right meal of it, but Di Canio still got an 11-match ban)."
+        }
+      ]
+    },
+    {
+      "key": "bn-barton",
+      "template": "small-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Joey Barton was banned for 12 matches after the 2012 match at Manchester City.",
+      "subject": [
+        "Joey Barton",
+        "2012"
+      ],
+      "prompt": "كم مباراة انوقف جوي بارتون بعد جنونه في مباراة هدف أغويرو 2012؟",
+      "value": 12,
+      "unit": "مباراة",
+      "sources": [
+        {
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/7774218/rogues-gallery",
+          "quote": "After Joey Barton's 12-match ban, Sky Sports looks at some of the game's longest suspensions."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/37637746/english-footballs-longest-bans-suarez-cantona-eclipse-mitrovics-8-game-suspension",
+          "quote": "Barton has a catalogue of misdemeanours to choose from -- including a 12-game ban for violent conduct he received in 2012 after his red card for QPR at Manchester City on the day Sergio Aguero's late goal dramatically sealed the Premier League title."
+        },
+        {
+          "source": "WhatCulture",
+          "url": "https://whatculture.com/sport/10-notorious-long-bans-football-history",
+          "quote": "Joey Barton - 12 Games"
+        }
+      ]
+    },
+    {
+      "key": "bn-mitrovic",
+      "template": "small-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Aleksandar Mitrović was banned for 8 matches for pushing the referee in 2023.",
+      "subject": [
+        "Aleksandar Mitrović",
+        "2023"
+      ],
+      "prompt": "كم مباراة انوقف ميتروفيتش، مهاجم الهلال بعدها، لما دف الحكم في 2023؟",
+      "value": 8,
+      "unit": "مباراة",
+      "sources": [
+        {
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/12040/12838668/aleksandar-mitrovic-fulham-striker-handed-eight-game-ban-for-pushing-referee-chris-kavanagh",
+          "quote": "Aleksandar Mitrovic has been handed an eight-game ban after pushing referee Chris Kavanagh in Fulham's FA Cup quarter-final defeat at Manchester United on March 19."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/37637746/english-footballs-longest-bans-suarez-cantona-eclipse-mitrovics-8-game-suspension",
+          "quote": "Aleksandar Mitrovic faced the consequences of his baffling actions this week after the Fulham striker was handed a hefty eight-game ban for pushing the referee during his side's recent FA Cup defeat against Manchester United."
+        }
+      ]
+    },
+    {
+      "key": "bn-bakkal",
+      "template": "small-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Luis Suárez was banned for 7 matches for biting Bakkal.",
+      "subject": [
+        "Luis Suárez",
+        "Otman Bakkal",
+        "2010"
+      ],
+      "prompt": "كم مباراة انوقف سواريز بعد أول عضة له، مع أياكس؟",
+      "value": 7,
+      "unit": "مباراة",
+      "sources": [
+        {
+          "source": "FourFourTwo",
+          "url": "https://fourfourtwo.com/news/suarez-handed-seven-match-ban-biting",
+          "quote": "ROTTERDAM- Ajax Amsterdam's Uruguay striker Luis Suarez has been banned for seven matches after biting PSV Eindhoven's Otman Bakkal on the shoulder in their league match on Saturday, the Dutch FA (KNVB) said."
+        },
+        {
+          "source": "DutchNews.nl",
+          "url": "https://www.dutchnews.nl/2010/11/suarez_suspended_for_seven_lea/",
+          "quote": "The Dutch football association has suspended Ajax captain Luiz Suarez for seven matches for biting a PSV player during Saturday’s 0-0 dual."
+        }
+      ]
+    },
+    {
+      "key": "bn-pepe",
+      "template": "small-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Pepe was banned for 10 matches for kicking Casquero in 2009.",
+      "subject": [
+        "Pepe",
+        "2009"
+      ],
+      "prompt": "كم مباراة انوقف بيبي لما ركل لاعب خيتافي في 2009؟",
+      "value": 10,
+      "unit": "مباراة",
+      "sources": [
+        {
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/5233779/pepe-handed-10-game-ban",
+          "quote": "Real Madrid defender Pepe has been banned for 10 matches following his sending-off against Getafe."
+        },
+        {
+          "source": "WhatCulture",
+          "url": "https://whatculture.com/sport/10-notorious-long-bans-football-history",
+          "quote": "Back in 2009, Pepe picked up an astonishing ten-match ban for a pretty disgraceful incident with several Getafe players during a La Liga match."
+        },
+        {
+          "source": "RTÉ",
+          "url": "https://www.rte.ie/sport/soccer/2009/0424/248289-pepe/",
+          "quote": "Real Madrid defender Pepe has been handed a 10-match ban by Spain's Competition Committee following his actions in Tuesday's 3-2 win over Getafe."
+        }
+      ]
+    },
+    {
+      "key": "lc-messi91",
+      "template": "big-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Messi scored 91 goals in 2012.",
+      "subject": [
+        "Lionel Messi",
+        "2012"
+      ],
+      "prompt": "كم هدف سجل ميسي في سنة 2012 لحالها؟",
+      "value": 91,
+      "unit": "هدف",
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/37387746/recapping-messi-record-breaking-2012",
+          "quote": "Messi scored 78 of his 91 goals inside the penalty area, including 14 penalties."
+        },
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/players-most-goals-calendar-year-ranked",
+          "quote": "In 2012, he produced an extraordinary 91 goals for both FC Barcelona (79) and Argentina (12)."
+        }
+      ]
+    },
+    {
+      "key": "lc-arsenal49",
+      "template": "big-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Arsenal went 49 league matches unbeaten.",
+      "subject": [
+        "Arsenal Invincibles"
+      ],
+      "prompt": "كم مباراة ورا بعض لعبها أرسنال في الدوري بدون خسارة في أيام «اللي ما ينهزمون»؟",
+      "value": 49,
+      "unit": "مباراة",
+      "sources": [
+        {
+          "source": "Irish Examiner",
+          "url": "https://www.irishexaminer.com/sport/soccer/arid-30808507.html",
+          "quote": "Arsenal, Fabregas' former club, saw their 49-game unbeaten run come to an end at Old Trafford in October 2004 and a clash in the tunnel followed."
+        },
+        {
+          "source": "theScore",
+          "url": "https://www.thescore.com/epl/news/1347935",
+          "quote": "The event itself was a typically bruising encounter between Manchester United and Arsenal, with the former prevailing 2-0 that ended the Gunners' record 49-game unbeaten streak."
+        },
+        {
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/11670/11067044/cesc-fabregas-confirms-he-threw-pizza-at-sir-alex-ferguson-during-2004-battle-of-the-buffet",
+          "quote": "The Chelsea midfielder had long been suspected as the culprit in 2004 after Manchester United had beaten Arsenal 2-0 to end their 49-game unbeaten Premier League run and he has confessed on Sky One's A League Of Their Own."
+        }
+      ]
+    },
+    {
+      "key": "lc-cantona120",
+      "template": "big-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Eric Cantona did 120 hours of community service.",
+      "subject": [
+        "Eric Cantona",
+        "1995"
+      ],
+      "prompt": "كم ساعة خدمة مجتمع حكموا على كانتونا بعد الركلة الطايرة؟",
+      "value": 120,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "90min",
+          "url": "https://www.90min.com/posts/the-biggest-bans-in-football-history",
+          "quote": "That soon changed to 120 hours of community service."
+        },
+        {
+          "source": "Listverse",
+          "url": "https://listverse.com/2022/03/29/top-10-weirdest-things-to-have-happened-in-football/",
+          "quote": "After a lengthy investigation, he was banned for eight months and forced to serve 120 hours of community service."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/longest-bans-in-english-football-history-suspensions",
+          "quote": "As well as being suspended from football for nine months by the FA, Cantona was also ordered to complete 120 hours of community service."
+        }
+      ]
+    },
+    {
+      "key": "lc-r9-barca",
+      "template": "big-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ronaldo scored 47 goals in his only Barcelona season.",
+      "subject": [
+        "Ronaldo",
+        "Barcelona 1996-97"
+      ],
+      "prompt": "رونالدو البرازيلي لعب مع برشلونة موسم واحد بس. كم هدف سجل فيه بكل البطولات؟",
+      "value": 47,
+      "unit": "هدف",
+      "sources": [
+        {
+          "source": "FourFourTwo",
+          "url": "https://fourfourtwo.com/features/year-zero-making-ronaldo-barcelona-199697",
+          "quote": "The numbers from Ronaldo's year in Barcelona might be enough for you: 47 goals in 49 games, 34 in 37 league appearances."
+        },
+        {
+          "source": "FC Barcelona",
+          "url": "https://fcbarcelona.com/en/news/1144618/legendary-goals-ronaldo",
+          "quote": "That year he netted 47 goals in 51 matches."
+        }
+      ]
+    },
+    {
+      "key": "lc-totti25",
+      "template": "career-end",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Francesco Totti played 25 seasons for Roma.",
+      "subject": [
+        "Francesco Totti",
+        "Roma"
+      ],
+      "prompt": "توتي ما لعب لنادي غير روما. كم موسم كمّل معهم؟",
+      "value": 25,
+      "unit": "موسم",
+      "sources": [
+        {
+          "source": "KSL, Associated Press",
+          "url": "https://www.ksl.com/article/44418801",
+          "quote": "Francesco Totti bid an emotional farewell to Roma after a remarkable 25-season career with his hometown club on Sunday, contributing to a 3-2 win over Genoa in Serie A that secured the Giallorossi a spot in the Champions League."
+        },
+        {
+          "source": "AS Roma",
+          "url": "https://www.asroma.com/en/news/61162/summary_large_image",
+          "quote": "On Sunday 28 May 2017, Francesco Totti played his 786th and final game for AS Roma, bringing to a close an unforgettable 25-year, one-club career."
+        }
+      ]
+    },
+    {
+      "key": "rt-cantona",
+      "template": "career-end",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Eric Cantona retired at 30.",
+      "subject": [
+        "Eric Cantona",
+        "1997"
+      ],
+      "prompt": "كانتونا اعتزل فجأة وهو في قمته مع مانشستر يونايتد. كم كان عمره؟",
+      "value": 30,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Bleacher Report",
+          "url": "https://bleacherreport.com/articles/1051005-25-footballers-who-retired-too-early",
+          "quote": "French midfielder Eric Cantona retired in 1997 at age 30 while still at the absolute height of his game."
+        },
+        {
+          "source": "Sportskeeda",
+          "url": "https://sportskeeda.com/football/footballers-unusual-jobs",
+          "quote": "Cantona eventually grew tired of the off-the-field restraint that football demanded of players and retired from the game at the age of 30 to pursue a career as a full-time actor."
+        }
+      ]
+    },
+    {
+      "key": "rt-hazard",
+      "template": "career-end",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Eden Hazard retired at 32.",
+      "subject": [
+        "Eden Hazard",
+        "2023"
+      ],
+      "prompt": "كم كان عمر هازارد لما أعلن اعتزاله بعد ما خلّص مع ريال مدريد؟",
+      "value": 32,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/11095/12981538/eden-hazard-former-chelsea-and-real-madrid-forward-announces-retirement-from-football-aged-32",
+          "quote": "Former Chelsea and Real Madrid forward Eden Hazard has announced his retirement from football at the age of 32."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/38621208/real-madrid-chelsea-forward-eden-hazard-retires-football",
+          "quote": "Eden Hazard announced his retirement from professional football on Tuesday at the age of 32, bringing an end to his 16-year career."
+        }
+      ]
+    },
+    {
+      "key": "rt-giggs",
+      "template": "career-end",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ryan Giggs retired at 40.",
+      "subject": [
+        "Ryan Giggs",
+        "2014"
+      ],
+      "prompt": "كم كان عمر رايان غيغز لما اعتزل اللعب في 2014؟",
+      "value": 40,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "The Christian Science Monitor",
+          "url": "https://csmonitor.com/World/Latest-News-Wires/2014/0520/Ryan-Giggs-retires-after-23-years-with-Manchester-United",
+          "quote": "\"For me, today is new chapter filled with many emotions — immense pride, sadness, but most of all, excitement towards the future,\" the 40-year-old Giggs said."
+        },
+        {
+          "source": "NBC Sports",
+          "url": "https://www.nbcsports.com/soccer/news/giggs-retires-issues-open-letter-to-fans-a-look-back-at-a-legend",
+          "quote": "Ryan Giggs will not be a player-assistant, as the 40-year-old Manchester United legend is retiring after a storied career saw him shower the club in honors while accumulating a great deal of individual recognition as well."
+        }
+      ]
+    },
+    {
+      "key": "rt-ibra",
+      "template": "career-end",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Zlatan Ibrahimović retired at 41.",
+      "subject": [
+        "Zlatan Ibrahimović",
+        "2023"
+      ],
+      "prompt": "كم كان عمر زلاتان إبراهيموفيتش لما ودّع الكورة في سان سيرو 2023؟",
+      "value": 41,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en-in/news/zlatan-ibrahimovic-announces-retirement-41-emotional-speech-after-ac-milan/blt1838d16f323ece49",
+          "quote": "Milan icon Zlatan Ibrahimovic has announced his retirement from football at the age of 41."
+        },
+        {
+          "source": "World Soccer Talk",
+          "url": "https://worldsoccertalk.com/news/notable-players-to-retire-in-2023-ibra-bale-and-hazard-20231227-WST-479835.html",
+          "quote": "Zlatan Ibrahimovic, at 41 years old, announced his retirement from AC Milan before the last game of the 2022–23 season against Hellas Verona."
+        }
+      ]
+    },
+    {
+      "key": "rt-buffon",
+      "template": "career-end",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gianluigi Buffon retired at 45.",
+      "subject": [
+        "Gianluigi Buffon",
+        "2023"
+      ],
+      "prompt": "كم كان عمر بوفون لما علّق القفازات في 2023؟",
+      "value": 45,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/oldest-soccer-players-past-present",
+          "quote": "Some of the other most famous examples of soccer players who extended their careers well beyond the norm include Paolo Maldini, who retired at 41 after over two decades at AC Milan, and Gianluigi Buffon, who finally hung up his gloves at 45."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://foxsports.com/stories/soccer/legendary-italy-juventus-goalkeeper-gianluigi-buffon-retires-from-soccer-at-age-45",
+          "quote": "At age 45 and after a career that included a World Cup title with Italy, a long list of trophies with Juventus and many years when he was considered among the best goalkeepers in soccer, Gianluigi Buffon announced his retirement on Wednesday."
+        }
+      ]
+    },
+    {
+      "key": "rt-matthews",
+      "template": "career-end",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Stanley Matthews played until 50.",
+      "subject": [
+        "Stanley Matthews",
+        "1965"
+      ],
+      "prompt": "ستانلي ماثيوز، أول فايز بالكرة الذهبية، كم كان عمره في آخر مباراة له بالدوري الإنجليزي؟",
+      "value": 50,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/footballers-who-played-into-their-40s",
+          "quote": "Stanley Matthews did not only play into his 40s, he carried on until the age of 50, eventually hanging up his boots in 1965 following a second spell at Stoke City."
+        },
+        {
+          "source": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/football/football-10-stars-who-retired-from-football-too-early",
+          "quote": "Even more of a novelty are theplayers who pushed their playing days close to 50, much like Englands Sir Stanley Matthews did when he played his final professional match just five days after his half-century birthday.The game has changed so much between then and now."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Cantona's ban after the kick",
+      "reason": "Eight or nine months, by source."
+    },
+    {
+      "what": "Cristiano Ronaldo's Real Madrid goals",
+      "reason": "450 or 451, by source."
+    },
+    {
+      "what": "Seconds Messi played on his Argentina debut",
+      "reason": "Between 30 and 92, by source."
+    },
+    {
+      "what": "Maldini's age when he stopped",
+      "reason": "40 or 41, by source."
+    },
+    {
+      "what": "Shirt 39 of Anelka",
+      "reason": "One good source."
+    },
+    {
+      "what": "Length of Suárez's ban for biting Ivanović",
+      "reason": "True (10), but the bite already has its own question and two other Suárez bans are here."
+    },
+    {
+      "what": "Transfer fees",
+      "reason": "Sources differ by currency, bonuses and year."
+    },
+    {
+      "what": "Career goal totals of active players",
+      "reason": "Can change (D-005)."
+    },
+    {
+      "what": "Maradona's and Rio Ferdinand's bans",
+      "reason": "Drug-test cases, left out of a family game."
+    }
+  ]
+}

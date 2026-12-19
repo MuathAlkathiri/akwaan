@@ -14,6 +14,7 @@
 «الطيور»: طيور يعرفها أغلب السعوديين من أول نظرة، ولكل واحد اسم عربي شائع واحد. الطيور 15
 بالضبط: الصقر، النسر، البومة، الطاووس، النعامة، البطريق، الببغاء، الحمامة، الهدهد، الفلامنجو،
 الديك، البطة، الغراب، نقّار الخشب، النورس. الحدود في `SCOPE.md`.
+والعوائل النصية الجديدة (D-142) تسأل عن حيوانات أوسع، وبنوكها في «Researched banks» تحت.
 
 ## Experience-Native Knowledge
 الناس يعرفون هالطيور من الحوش والمزرعة والسوق والوثائقيات وحدائق الحيوان، ويعرفون خرافات مثل
@@ -24,11 +25,11 @@
   بومة الحظائر، عرف الديك، راس ذكر البط البري الأخضر، شنب الصقر، راس النسر الأبيض).
 - صورة كاملة لطير في حركة أو طيران (نعامة تركض، بطريق يتزحلق، ديك يصيح).
 - خرافة شائعة يصحّحها مصدر، والخرافة نفسها خيار يغري.
-- أرقام البنك تحت فقط: الحضانة، السرعة، الطول، الغوص.
+- أرقام البنوك تحت فقط: الحضانة، السرعة، الطول، الغوص، وبنوك «Researched banks».
 
 ## Weak / Boring Territories
 - صورة باهتة أو مظلمة أو مقصوصة لين ما تنعرف (D-029).
-- أي رقم أو حقيقة مو في البنك تحت. والأوزان ما تنسأل.
+- أي رقم أو حقيقة مو في البنوك تحت. والأوزان ما تنسأل.
 - جزء يحتمل جوابين: رقبة الحمامة اللامعة، ريش الغراب الأسود، أي جزء من النورس، الرجل المكففة
   (بط أو وز أو نورس أو بطريق)، المخلب أو الريش بروحه.
 
@@ -73,6 +74,103 @@
 الأصلع 35 يوم، حضانة بومة الحظائر 30 يوم، سرعة النعامة 70 كم/س، أطول ذكر نعامة 2.7 متر، أعمق
 غوصة سجّلها العلماء لبطريق إمبراطور 564 متر. حضانتين بالكثير في الدفعة. **محجوب:** حضانة البطريق
 الإمبراطور، حضانة النعامة، سرعة انقضاض الشاهين، لفّة راس البومة (مكانها الخرافات)، وكل الأوزان.
+
+## Researched banks (owner, 2026-12-19)
+
+عوائل نصية من حقائق مبحوثة، وكل حقيقة لها مصدرين مستقلين. كل سؤال وخياراته ورقمه من `bank` بالحرف، والمصادر والمستبعد في `content-sources/animals/birds/` (`DATA.md`). الحيوانات هنا أوسع من قائمة الصور (D-142)، ومن السؤال النصي بس. كل قالب ينوقف لحاله بـ`"status": "paused"`.
+
+### أرقام الطيور › عدّها عالطاير (`birds-numbers-close` › `birds-small-counts`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| حط بيضة نعامة بكفّة ميزان، كم بيضة دجاج تقريبًا تحتاج بالكفّة الثانية عشان تتعادل؟ | 24 بيضة | 0 إلى 60 |
+| بطريق الجنتو أسرع البطاريق بالسباحة، سرعته تحت الماي توصل لين كم كيلو بالساعة تقريبًا؟ | 36 كم/س | 0 إلى 60 |
+| البيضة وهي تتكوّن داخل الدجاجة، القشرة لحالها تاخذ كم ساعة تقريبًا؟ | 20 ساعة | 0 إلى 60 |
+| البجع الأبيض الأمريكي لو عبّيت جيب منقاره ماي، ياخذ لين كم لتر تقريبًا؟ | 11 لتر | 0 إلى 60 |
+| الإيمو ما يطير بس رجوله تعوّضه، إذا انطلق ركض يوصل لين كم كيلو بالساعة تقريبًا؟ | 48 كم/س | 0 إلى 60 |
+| الطنّان ياقوتي الحلق وهو واقف بالهوا قدام الوردة، كم مرة يرفرف تقريبًا بالثانية؟ | 53 رفّة | 0 إلى 60 |
+| رقبتنا فيها 7 فقرات بس، ورقبة الفلامنجو الملتوية كم فقرة فيها؟ | 19 فقرة | 0 إلى 60 |
+
+### أرقام الطيور › كم تتوقع؟ (`birds-numbers-close` › `birds-up-to-140`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| الديك الرومي البرّي ثقيل بس يطير مسافات قصيرة بسرعة، يوصل لين كم كيلو بالساعة تقريبًا؟ | 88 كم/س | 0 إلى 140 |
+| أبو الإيمو يجلس على البيض لين يفقس، بدون أكل ولا شرب. كم يوم تقريبًا؟ | 56 يوم | 0 إلى 140 |
+| أنثى الوقواق تدور على أعشاش غيرها عشان تدسّ بيضها، بالموسم الواحد ممكن تزور لين كم عش؟ | 50 عش | 0 إلى 140 |
+| فرخ النعامة يطوّل بسرعة تخوّف، كم سنتي تقريبًا يزيد طوله كل شهر وهو صغير؟ | 30 سم | 0 إلى 140 |
+| طائر القيثارة الأسترالي يقلّد كل شي يسمعه، حتى المنشار ومحرّك السيارة. كم بالمية تقريبًا من غناه تقليد؟ | 80 % | 0 إلى 140 |
+
+### أرقام الطيور › مئات ولا آلاف؟ (`birds-numbers-close` › `birds-hundreds`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| أبو وأم السنونو رايحين جايين يأكّلون فراخهم، باليوم الواحد توصل الوجبات لين كم مرة؟ | 400 مرة | 0 إلى 3000 |
+| الطنّان بحجم الإصبع ويعبر خليج المكسيك بدون ولا وقفة، كم كيلو تقريبًا؟ | 800 كم | 0 إلى 3000 |
+| سرب الفلامنجو يحب يسافر بالليل، بالليلة الواحدة يقطع لين كم كيلو تقريبًا؟ | 600 كم | 0 إلى 3000 |
+| صوت الإيمو يطلع زي الطبل من كيس هوا برقبته، ينسمع من بُعد يوصل لين كم متر؟ | 2000 متر | 0 إلى 3000 |
+
+### حِيَل الطيور › حيلة يسويها (`birds-tricks` › `birds-how-they-do-it`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| فراخ القطا بالصحرا ما تقدر تطير للماي، كيف يوصّله لهم أبوهم؟ | ينقع ريش بطنه ويعصرونه | يخزّنه بحوصلته ويرجّعه · يعبّي منقاره ويقطّر لهم · يبلّل ورق شجر ويجيبه |
+| عش الطنّان صغير مرة ومتماسك، بإيش يمسك أجزاءه ببعض؟ | خيوط عنكبوت | لعاب لزج · صمغ شجر · طين رطب |
+| فرخ الوقواق يفقس بعش طيور غيره، وش أول شي يسويه ببيضهم؟ | يدفّه برّا العش | يكسره ويشربه · يغطّيه بالريش · يجلس عليه ويدفّيه |
+| لو حيوان قرّب من عش الهدهد، فراخه كيف يدافعون عن نفسهم؟ | يرشّونه بفضلاتهم | يرمون عليه الحصى · يتصنّعون إنهم ميتين · يقلّدون صوت صقر |
+| اللقلق بعزّ الحر وما عنده عرق، وش يسوي بأرجوله عشان يبرد؟ | يطلّع فضلاته عليها | يدفنها بالرمل · يدهنها بالطين · يفركها بالعشب |
+| بيض النعام بالعش، مين غالبًا يجلس عليه بالليل؟ | الأب الأسود | الأم البنيّة · كل الإناث بالدور · ولا أحد، الرمل يدفّيه |
+| الديك الرومي البرّي جسمه ثقيل ويمشي طول النهار، وين ينام بالليل؟ | فوق الشجر | وسط الشجيرات · داخل حفرة · جنب الماي |
+| بطريق أديلي يبني عشه من حصى، وإذا ما لقى يكفيه وش يسوي كثير؟ | يسرق من عش جاره | يكسّر حصى كبيرة · يكمّل العش بالثلج · يبدّل الحصى بسمك |
+| النسر الأصلع إذا طاح بالماي مع سمكة ثقيلة وما قدر يطير، كيف يرجع للشاطي؟ | يجدّف بجناحينه | يرفس برجوله · يطفو مع الموج · يفرد ذيله زي الشراع |
+| بطاريق الإمبراطور تتلاصق بالبرد، واللي بالطرف ياكل الهوا. كيف يحلّونها؟ | يتبادلون الأماكن | يحطّون الصغار بالطرف · ينامون فوق بعض · يلفّون ظهورهم بالثلج |
+
+### حِيَل الطيور › جسمه العجيب (`birds-tricks` › `birds-body-wonders`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| النورس يشرب ماي البحر عادي، وين يطلع الملح الزايد من جسمه؟ | من فتحات خشمه | من دموع عيونه · من جلد رجوله · من ريش جناحه |
+| لسان نقّار الخشب طويل مرة، وين يروح لما يدخّله؟ | يلتفّ حول جمجمته | ينطوي داخل فمه · ينزل داخل رقبته · يتكوّر بحوصلته |
+| أبو وأم الفلامنجو وهم يربّون فرخهم، وش يصير لشكلهم؟ | يبهت لونهم الوردي | يغمق لون منقارهم · يطيح ريش رقبتهم · تنتفخ ركبهم |
+| النعامة تبلع حصى وهي تاكل، وش فايدته؟ | يطحن الأكل ببطنها | يثقّلها ضد الريح · يعطيها كالسيوم للبيض · يبرّد معدتها |
+| النعامة ما تطير، ليش تفرد جناحها وهي تركض بسرعة؟ | عشان تتوازن وهي تلفّ | عشان تندفع أسرع قدام · عشان تغطّي بيضها من الشمس · عشان ترتفع شوي عن الأرض |
+| الطنّان يحرق طاقته بسرعة وياكل كل شوي، كيف يمشّي الليل بدون أكل؟ | يدخل سبات لين الصبح | يخزّن رحيق بمنقاره · يصحى ياكل كل ساعة · ينام فوق الورد نفسه |
+| القطرس يقعد ساعات فوق البحر بدون ما يرفرف رفّة وحدة، على إيش معتمد؟ | هوا البحر القوي | ريشه المليان هوا · عظامه الخفيفة · ذيله العريض |
+| جزء براس الدجاجة لونه يدل غالبًا على لون بيضها، وش هو؟ | شحمة أذنها | عرفها · منقارها · عيونها |
+
+### حِيَل الطيور › مين فيهم؟ (`birds-tricks` › `birds-which-one`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| صرخة النسر الأصلع اللي تسمعها بالأفلام أغلبها مو صوته، حق مين؟ | الصقر أحمر الذيل | البومة القرناء · الغراب الأسود · النورس الفضي |
+| طائر بحديقة حيوان إدنبرة عنده رتبة لواء بالحرس الملكي النرويجي، وش نوعه؟ | بطريق | نعامة · ببغاء · فلامنجو |
+| مين من هالطيور رجوله قصيرة لدرجة إنه ما يعرف يمشي عليها؟ | الطنّان | البطريق · الببغاء · نقّار الخشب |
+| طائر خشمه بطرف منقاره، يدخّله بالتراب ويشمّ الأكل. مين؟ | الكيوي | الهدهد · اللقلق · الطوقان |
+| مين الطائر اللي يكسر بيضة النعامة القاسية بإنه يرمي عليها حجر؟ | الرخمة | البومة · اللقلق · النورس |
+| مين الطائر اللي يمسك عود ويطبّل فيه على الشجر عشان يوصّل رسالة؟ | كوكاتو النخيل | نقّار الخشب · الغراب الأسود · الديك الرومي |
+| الوقواق يبي أصحاب العش يخافون ويبعدون، فيتشبّه بمين؟ | الصقر | البومة · الغراب · النورس |
+| طائر كبير شبه أخرس، يسلّم على شريكه بإنه يطقطق منقاره. مين؟ | اللقلق | الفلامنجو · الكركي · النعامة |
+
+### سوالف الطيور › سالفة غريبة (`birds-stories` › `birds-strange-stories`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| غربان بألاسكا تطلع فوق سطوح مليانة ثلج. وش تسوي هناك وتعيدها كل شوي؟ | تتزحلق لتحت | تكوّر الثلج · تحفر جحور · تدفّ الثلج على الناس |
+| عالم خلّى بيض إوز يفقس قدامه بدون الأم، وصارت الفراخ تمشي وراه بكل مكان. ليش؟ | لأنه أول شي متحرك شافوه | لأنه كان يأكّلهم بيده · لأن ريحته مثل ريحة العش · لأنه دفّاهم بحضنه |
+| عندك ببغاء وقطّعت له فواكه. أي وحدة لازم تبعدها عنه؟ | الأفوكادو | المانجو · البطيخ · الموز |
+
+### سوالف الطيور › كلنا نحسبها كذا (`birds-stories` › `birds-everyone-thinks`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| لقيت فرخ طايح من عشه ورجّعته بيدك، وش غالبًا بيسوي أهله؟ | يكمّلون تربيته عادي | يتركون العش كله · يرمونه مرة ثانية · يوقفون أكله بس |
+| ريش الطاووس الأزرق والأخضر، وش اللي يطلّع لونه فعلًا؟ | تركيب الريشة مع الضوء | صبغة زرقا بالريش · أكل فيه توت وأعشاب · زيت يدهن فيه ريشه |
+| صوت «كواك كواك» المشهور عند البط البرّي، مين اللي يطلّعه؟ | الأنثى بس | الذكر بس · الفراخ بس · الكل بدون فرق |
+| الكيس اللي تحت منقار البجع، وش يستخدمه له وهو يصيد؟ | شبكة يغرف فيها السمك | مخزن أكل لبعدين · حوض يعيش فيه السمك · عوّامة ترفعه بالماي |
+| بعض البوم لها شي زي القرون فوق راسها، وش هي بالضبط؟ | ريش عادي | آذانها · عظم بارز · جلد قاسي |
+| بومة الحظيرة (أم وجه أبيض زي القلب) وش صوتها المعروف بالليل؟ | صرخة حادّة | هوو هوو هادية · صفير طويل · نقيق متقطّع |
+| البومة تلفّ راسها كثير لأن فيه شي ما تقدر تسويه، وش هو؟ | تحرّك عيونها | تسكّر جفونها · تشوف بالنهار · تسمع من ورا |
+| ذيل الطاووس الطويل اللي يتباهى فيه، وش يصير له بعد موسم التزاوج؟ | يطيح وينبت غيره | يبهت لونه ويبقى · يقصر شوي كل سنة · يطوّل لين يموت |
 
 ## Machine-Readable Family Catalog
 
@@ -1225,6 +1323,1895 @@ The two picture families declare `subjectPresentation`.
         "match"
       ],
       "status": "active"
+    },
+    {
+      "familyKey": "birds-numbers-close",
+      "name": "أرقام الطيور",
+      "description": "أرقام من حياة الطيور: عدد، مدة، طول، سرعة، مسافة. الفريقين يخمّنون على المؤشّر والأقرب يفوز (D-010، D-050). نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/birds-numbers-close.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يقارن بشي يعرفه (يده، عمره، سيارة، مشوار) ويخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "birds-small-counts",
+          "name": "عدّها عالطاير",
+          "brief": "أرقام صغيرة يقدر الفريق يتخيّلها: نقرات بالثانية، دقايق غطس، حركات رقص؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 7
+        },
+        {
+          "key": "birds-up-to-140",
+          "name": "كم تتوقع؟",
+          "brief": "سرعات وأعمار وأيام ونِسَب، الجواب في مكان ما بين الصفر والـ140؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "birds-hundreds",
+          "name": "مئات ولا آلاف؟",
+          "brief": "أرقام كبيرة لطيور صغيرة، والخلاف على الحجم كله؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "bank": [
+        {
+          "key": "ostrich-egg-in-chicken-eggs",
+          "variant": "birds-small-counts",
+          "difficulty": "easy",
+          "brief": "One ostrich egg weighs about as much as 24 chicken eggs. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "نعامة",
+            "النعامة",
+            "Ostrich"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/ostrich",
+              "quote": "One ostrich egg is equivalent to the weight of about 24 chicken eggs."
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/ostrich",
+              "quote": "each one of which weighs as much as two dozen chicken eggs"
+            }
+          ],
+          "prompt": "حط بيضة نعامة بكفّة ميزان، كم بيضة دجاج تقريبًا تحتاج بالكفّة الثانية عشان تتعادل؟",
+          "correctValue": 24,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "بيضة"
+          }
+        },
+        {
+          "key": "gentoo-swim-speed",
+          "variant": "birds-small-counts",
+          "difficulty": "medium",
+          "brief": "The gentoo, the fastest-swimming penguin, can reach about 36 km/h. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "بطريق",
+            "البطريق",
+            "Penguin"
+          ],
+          "readings": [
+            {
+              "source": "belfastcity.gov.uk",
+              "url": "https://www.belfastcity.gov.uk/zoo/our-animals/birds/gentoo-penguin",
+              "quote": "This penguin can reach speeds of up to 22.4 miles per hour."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Penguin",
+              "quote": "They are capable of reaching speeds up to 36 km (about 22 miles) per hour"
+            }
+          ],
+          "prompt": "بطريق الجنتو أسرع البطاريق بالسباحة، سرعته تحت الماي توصل لين كم كيلو بالساعة تقريبًا؟",
+          "correctValue": 36,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "كم/س"
+          }
+        },
+        {
+          "key": "eggshell-hours",
+          "variant": "birds-small-counts",
+          "difficulty": "medium",
+          "brief": "The shell of a hen egg takes about 20 hours to form. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "ديك",
+            "الدجاجة",
+            "Chicken"
+          ],
+          "readings": [
+            {
+              "source": "almanac.com",
+              "url": "https://www.almanac.com/how-many-eggs-does-chicken-lay-each-day",
+              "quote": "The next 20 hours are spent in shell formation."
+            },
+            {
+              "source": "australianeggs.org.au",
+              "url": "https://australianeggs.org.au/farming/how-chickens-make-eggs",
+              "quote": "the egg enters the shell gland where the shell forms over about 20 hours"
+            }
+          ],
+          "prompt": "البيضة وهي تتكوّن داخل الدجاجة، القشرة لحالها تاخذ كم ساعة تقريبًا؟",
+          "correctValue": 20,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "ساعة"
+          }
+        },
+        {
+          "key": "pelican-bill-litres",
+          "variant": "birds-small-counts",
+          "difficulty": "easy",
+          "brief": "An American white pelican bill can hold about 3 gallons (11 liters) of water. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "البجع",
+            "Pelican"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/pelican",
+              "quote": "The lower half of a pelican's bill can hold up to 3 gallons (11 liters) of water"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/pelicans",
+              "quote": "The American white pelican can hold some 3 gallons of water in its bill."
+            }
+          ],
+          "prompt": "البجع الأبيض الأمريكي لو عبّيت جيب منقاره ماي، ياخذ لين كم لتر تقريبًا؟",
+          "correctValue": 11,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "لتر"
+          }
+        },
+        {
+          "key": "emu-sprint",
+          "variant": "birds-small-counts",
+          "difficulty": "medium",
+          "brief": "An emu can sprint at about 48 km/h. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "الإيمو",
+            "Emu"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/emu",
+              "quote": "can sprint at 30 miles (48 kilometers) per hour for quite a distance"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Emu",
+              "quote": "when necessary can sprint at 48 km/h (30 mph)"
+            }
+          ],
+          "prompt": "الإيمو ما يطير بس رجوله تعوّضه، إذا انطلق ركض يوصل لين كم كيلو بالساعة تقريبًا؟",
+          "correctValue": 48,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "كم/س"
+          }
+        },
+        {
+          "key": "hummingbird-wingbeats",
+          "variant": "birds-small-counts",
+          "difficulty": "medium",
+          "brief": "The ruby-throated hummingbird beats its wings about 53 times per second. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "الطنّان",
+            "Hummingbird"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/ruby-throated-hummingbird",
+              "quote": "these speedy little birds can beat their wings 53 times a second"
+            },
+            {
+              "source": "tn.gov",
+              "url": "https://tn.gov/twra/wildlife/birds/forest-birds/ruby-throated-hummingbird.html",
+              "quote": "The Ruby-throated Hummingbird beats its wings an average of 53 times per second."
+            }
+          ],
+          "prompt": "الطنّان ياقوتي الحلق وهو واقف بالهوا قدام الوردة، كم مرة يرفرف تقريبًا بالثانية؟",
+          "correctValue": 53,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "رفّة"
+          }
+        },
+        {
+          "key": "flamingo-neck-bones",
+          "variant": "birds-small-counts",
+          "difficulty": "medium",
+          "brief": "A flamingo has 19 neck vertebrae. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "فلامنجو",
+            "الفلامنجو",
+            "Flamingo"
+          ],
+          "readings": [
+            {
+              "source": "sicb.org",
+              "url": "https://sicb.org/?p=10090",
+              "quote": "the long-legged flamingos have only 19 cervical vertebrae"
+            },
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/all-about/flamingos/characteristics/",
+              "quote": "A flamingo has 19 elongated cervical (neck) vertebrae"
+            }
+          ],
+          "prompt": "رقبتنا فيها 7 فقرات بس، ورقبة الفلامنجو الملتوية كم فقرة فيها؟",
+          "correctValue": 19,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "فقرة"
+          }
+        },
+        {
+          "key": "turkey-flight-speed",
+          "variant": "birds-up-to-140",
+          "difficulty": "hard",
+          "brief": "Wild turkeys can fly at up to about 88 km/h. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "الديك الرومي",
+            "Turkey"
+          ],
+          "readings": [
+            {
+              "source": "Smithsonian's National Zoo",
+              "url": "https://nationalzoo.si.edu/animals/wild-turkey",
+              "quote": "they can fly quickly – up to 54 miles per hour (88.5 kilometers per hour)"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+              "quote": "Turkeys have been recorded flying at 88.5 km/h."
+            }
+          ],
+          "prompt": "الديك الرومي البرّي ثقيل بس يطير مسافات قصيرة بسرعة، يوصل لين كم كيلو بالساعة تقريبًا؟",
+          "correctValue": 88,
+          "slider": {
+            "min": 0,
+            "max": 140,
+            "step": 1,
+            "unit": "كم/س"
+          }
+        },
+        {
+          "key": "emu-dad-fast",
+          "variant": "birds-up-to-140",
+          "difficulty": "medium",
+          "brief": "The male emu sits on the eggs about 56 days without eating or drinking. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "الإيمو",
+            "Emu"
+          ],
+          "readings": [
+            {
+              "source": "Smithsonian's National Zoo",
+              "url": "https://nationalzoo.si.edu/animals/emu",
+              "quote": "During incubation, which lasts 56 days, the male doesn't eat, drink or defecate."
+            },
+            {
+              "source": "australian.museum",
+              "url": "https://australian.museum/learn/animals/birds/emu/",
+              "quote": "leaves the male to incubate them for about eight weeks"
+            }
+          ],
+          "prompt": "أبو الإيمو يجلس على البيض لين يفقس، بدون أكل ولا شرب. كم يوم تقريبًا؟",
+          "correctValue": 56,
+          "slider": {
+            "min": 0,
+            "max": 140,
+            "step": 1,
+            "unit": "يوم"
+          }
+        },
+        {
+          "key": "cuckoo-nest-visits",
+          "variant": "birds-up-to-140",
+          "difficulty": "medium",
+          "brief": "A female cuckoo may visit up to 50 nests in one breeding season. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "الوقواق",
+            "Cuckoo"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Cuculus_canorus/",
+              "quote": "the females visit up to fifty nests"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Common_cuckoo",
+              "quote": "A female may visit up to 50 nests during a breeding season."
+            }
+          ],
+          "prompt": "أنثى الوقواق تدور على أعشاش غيرها عشان تدسّ بيضها، بالموسم الواحد ممكن تزور لين كم عش؟",
+          "correctValue": 50,
+          "slider": {
+            "min": 0,
+            "max": 140,
+            "step": 1,
+            "unit": "عش"
+          }
+        },
+        {
+          "key": "ostrich-chick-growth",
+          "variant": "birds-up-to-140",
+          "difficulty": "medium",
+          "brief": "Ostrich chicks grow about 30 cm taller each month at first. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "نعامة",
+            "النعامة",
+            "Ostrich"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/ostrich",
+              "quote": "they grow at a rate of 1 foot (30 centimeters) per month"
+            },
+            {
+              "source": "Columbus Zoo",
+              "url": "https://columbuszoo.org/animals/common-ostrich",
+              "quote": "These chicks grow quickly—about one foot each month"
+            }
+          ],
+          "prompt": "فرخ النعامة يطوّل بسرعة تخوّف، كم سنتي تقريبًا يزيد طوله كل شهر وهو صغير؟",
+          "correctValue": 30,
+          "slider": {
+            "min": 0,
+            "max": 140,
+            "step": 1,
+            "unit": "سم"
+          }
+        },
+        {
+          "key": "lyrebird-mimicry",
+          "variant": "birds-up-to-140",
+          "difficulty": "medium",
+          "brief": "About 80% of the song of the superb lyrebird is mimicry. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "طائر القيثارة",
+            "Lyrebird"
+          ],
+          "readings": [
+            {
+              "source": "birdlife.org.au",
+              "url": "https://birdlife.org.au/bird-profiles/superb-lyrebird",
+              "quote": "About 80% of the Superb Lyrebird’s song consists of expert mimicry"
+            },
+            {
+              "source": "PBS",
+              "url": "https://www.pbs.org/wnet/nature/blog/superb-lyrebird-fact-sheet",
+              "quote": "About 80% of the song consists of expert mimicry"
+            }
+          ],
+          "prompt": "طائر القيثارة الأسترالي يقلّد كل شي يسمعه، حتى المنشار ومحرّك السيارة. كم بالمية تقريبًا من غناه تقليد؟",
+          "correctValue": 80,
+          "slider": {
+            "min": 0,
+            "max": 140,
+            "step": 1,
+            "unit": "%"
+          }
+        },
+        {
+          "key": "swallow-feeding-trips",
+          "variant": "birds-hundreds",
+          "difficulty": "medium",
+          "brief": "Barn swallow parents may feed their nestlings up to 400 times a day. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "السنونو",
+            "Barn swallow"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Hirundo_rustica/",
+              "quote": "barn swallow parents may feed their nestlings up to 400 times per day"
+            },
+            {
+              "source": "BirdNote",
+              "url": "https://birdnote.org/node/11338",
+              "quote": "Barn Swallows may visit the nest 400 times per day"
+            }
+          ],
+          "prompt": "أبو وأم السنونو رايحين جايين يأكّلون فراخهم، باليوم الواحد توصل الوجبات لين كم مرة؟",
+          "correctValue": 400,
+          "slider": {
+            "min": 0,
+            "max": 3000,
+            "step": 10,
+            "unit": "مرة"
+          }
+        },
+        {
+          "key": "hummingbird-nonstop",
+          "variant": "birds-hundreds",
+          "difficulty": "medium",
+          "brief": "The ruby-throated hummingbird crosses the Gulf of Mexico non-stop, about 800 km. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "الطنّان",
+            "Hummingbird"
+          ],
+          "readings": [
+            {
+              "source": "tn.gov",
+              "url": "https://tn.gov/twra/wildlife/birds/forest-birds/ruby-throated-hummingbird.html",
+              "quote": "it flies nonstop across the Gulf of Mexico, a distance of nearly 500 miles"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hummingbird",
+              "quote": "can cross 800 km (500 mi) of the Gulf of Mexico on a nonstop flight"
+            }
+          ],
+          "prompt": "الطنّان بحجم الإصبع ويعبر خليج المكسيك بدون ولا وقفة، كم كيلو تقريبًا؟",
+          "correctValue": 800,
+          "slider": {
+            "min": 0,
+            "max": 3000,
+            "step": 10,
+            "unit": "كم"
+          }
+        },
+        {
+          "key": "flamingo-night-flight",
+          "variant": "birds-hundreds",
+          "difficulty": "medium",
+          "brief": "A flamingo flock can fly up to about 600 km in one night. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "فلامنجو",
+            "الفلامنجو",
+            "Flamingo"
+          ],
+          "readings": [
+            {
+              "source": "sciencefocus.com",
+              "url": "https://www.sciencefocus.com/nature/why-are-flamingos-pink/",
+              "quote": "A flock can travel up to 600km (372 miles) in a single night."
+            },
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/all-about/flamingos/habitat/",
+              "quote": "They can travel approximately 600 km (373 miles) in one night"
+            }
+          ],
+          "prompt": "سرب الفلامنجو يحب يسافر بالليل، بالليلة الواحدة يقطع لين كم كيلو تقريبًا؟",
+          "correctValue": 600,
+          "slider": {
+            "min": 0,
+            "max": 3000,
+            "step": 10,
+            "unit": "كم"
+          }
+        },
+        {
+          "key": "emu-boom-distance",
+          "variant": "birds-hundreds",
+          "difficulty": "hard",
+          "brief": "The booming call of an emu can be heard up to 2 km away. (sources in content-sources/animals/birds/birds-numbers-close.json). Text question, no picture.",
+          "subject": [
+            "الإيمو",
+            "Emu"
+          ],
+          "readings": [
+            {
+              "source": "australian.museum",
+              "url": "https://australian.museum/learn/animals/birds/emu/",
+              "quote": "Booming and grunting can be heard up to 2 km away."
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/emu",
+              "quote": "heard up to 1.2 miles (2 kilometers) away"
+            }
+          ],
+          "prompt": "صوت الإيمو يطلع زي الطبل من كيس هوا برقبته، ينسمع من بُعد يوصل لين كم متر؟",
+          "correctValue": 2000,
+          "slider": {
+            "min": 0,
+            "max": 3000,
+            "step": 10,
+            "unit": "متر"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "birds-tricks",
+      "name": "حِيَل الطيور",
+      "description": "حيل الطيور والعجيب في أجسامها. سؤال قصير بأربع خيارات من نفس النوع، كل واحد يغري، وواحد صح. نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/birds-tricks.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يتخيل الطير ويستبعد اللي ما يركب عليه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "birds-how-they-do-it",
+          "name": "حيلة يسويها",
+          "brief": "تصرّف غريب يسويه الطائر بعشه أو فراخه أو نومه، والأربع إجابات كلها معقولة؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 10
+        },
+        {
+          "key": "birds-body-wonders",
+          "name": "جسمه العجيب",
+          "brief": "جزء من جسم الطائر يسوي شي ما تتوقعه: المنقار، اللسان، الخشم، الجناح؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 8
+        },
+        {
+          "key": "birds-which-one",
+          "name": "مين فيهم؟",
+          "brief": "وصف واحد وأربع طيور، وكلهم يمكن يطلعون هم؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 8
+        }
+      ],
+      "bank": [
+        {
+          "key": "sandgrouse-water",
+          "variant": "birds-how-they-do-it",
+          "difficulty": "medium",
+          "brief": "Male sandgrouse carry water to their chicks soaked into their belly feathers. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "القطا",
+            "Sandgrouse"
+          ],
+          "readings": [
+            {
+              "source": "news.mit.edu",
+              "url": "https://news.mit.edu/2023/scientists-uncover-sandgrouse-hold-water-feathers-0411",
+              "quote": "The structure of the desert birds’ belly feathers enables males to carry water over long distances to their chicks."
+            },
+            {
+              "source": "Audubon",
+              "url": "https://www.audubon.org/magazine/why-would-bird-carry-water-its-feathers",
+              "quote": "“milking” their father’s belly feathers for water they so desperately need"
+            }
+          ],
+          "prompt": "فراخ القطا بالصحرا ما تقدر تطير للماي، كيف يوصّله لهم أبوهم؟",
+          "options": [
+            "ينقع ريش بطنه ويعصرونه",
+            "يخزّنه بحوصلته ويرجّعه",
+            "يعبّي منقاره ويقطّر لهم",
+            "يبلّل ورق شجر ويجيبه"
+          ],
+          "reasons": [
+            "الحمام يأكّل فراخه من حوصلته فالفكرة قريبة",
+            "أول شي يخطر بالبال هو المنقار",
+            "تحسّه حل ذكي من طائر صحراوي"
+          ]
+        },
+        {
+          "key": "hummingbird-nest-silk",
+          "variant": "birds-how-they-do-it",
+          "difficulty": "medium",
+          "brief": "Hummingbirds bind their nests with spider silk. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "الطنّان",
+            "Hummingbird"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/hummingbird",
+              "quote": "It is held together and attached to branches using spider webs."
+            },
+            {
+              "source": "tn.gov",
+              "url": "https://tn.gov/twra/wildlife/birds/forest-birds/ruby-throated-hummingbird.html",
+              "quote": "held together with spider web"
+            }
+          ],
+          "prompt": "عش الطنّان صغير مرة ومتماسك، بإيش يمسك أجزاءه ببعض؟",
+          "options": [
+            "خيوط عنكبوت",
+            "لعاب لزج",
+            "صمغ شجر",
+            "طين رطب"
+          ],
+          "reasons": [
+            "فيه طيور ثانية فعلًا تبني بلعابها",
+            "الصمغ موجود على كل شجرة",
+            "السنونو يبني بالطين"
+          ]
+        },
+        {
+          "key": "cuckoo-chick",
+          "variant": "birds-how-they-do-it",
+          "difficulty": "easy",
+          "brief": "A newly hatched cuckoo chick pushes the host eggs out of the nest. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "الوقواق",
+            "Cuckoo"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Common_cuckoo",
+              "quote": "Hatched cuckoo chicks push host eggs out of the nest."
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Cuculus_canorus/",
+              "quote": "the young cuckoo chicks remove the host species’ eggs and nestlings from the nest"
+            }
+          ],
+          "prompt": "فرخ الوقواق يفقس بعش طيور غيره، وش أول شي يسويه ببيضهم؟",
+          "options": [
+            "يدفّه برّا العش",
+            "يكسره ويشربه",
+            "يغطّيه بالريش",
+            "يجلس عليه ويدفّيه"
+          ],
+          "reasons": [
+            "تتوقع إنه جوعان ويبي ياكله",
+            "كأنه يخبّيه عن الأم",
+            "فرخ وسط بيض، تحسبه يتدفّى معه"
+          ]
+        },
+        {
+          "key": "hoopoe-chicks-defence",
+          "variant": "birds-how-they-do-it",
+          "difficulty": "medium",
+          "brief": "Hoopoe chicks squirt liquid droppings at intruders. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "الهدهد",
+            "Hoopoe"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/science/article/the-bird-that-paints-its-eggs-with-bacteria",
+              "quote": "Hoopoe nestlings can defend themselves by squirting streams of faeces at intruders"
+            },
+            {
+              "source": "Audubon",
+              "url": "https://www.audubon.org/magazine/hoopoe-emissary-kings-secreter-stink",
+              "quote": "they’ll turn their tails to face their enemy and squirt liquid feces in its general direction"
+            }
+          ],
+          "prompt": "لو حيوان قرّب من عش الهدهد، فراخه كيف يدافعون عن نفسهم؟",
+          "options": [
+            "يرشّونه بفضلاتهم",
+            "يرمون عليه الحصى",
+            "يتصنّعون إنهم ميتين",
+            "يقلّدون صوت صقر"
+          ],
+          "reasons": [
+            "فيه طيور تستعمل الحصى فعلًا",
+            "التماوت حيلة مشهورة عند الحيوانات",
+            "التقليد حيلة معروفة عند الطيور"
+          ]
+        },
+        {
+          "key": "stork-cooling",
+          "variant": "birds-how-they-do-it",
+          "difficulty": "hard",
+          "brief": "White storks cool down by defecating on their own legs. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "اللقلق",
+            "Stork"
+          ],
+          "readings": [
+            {
+              "source": "birdlife.org",
+              "url": "https://birdlife.org/news/2024/03/13/migratory-bird-of-the-month-white-stork",
+              "quote": "they have a rather peculiar method—they poop on their legs!"
+            },
+            {
+              "source": "PubMed Central",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8501033/",
+              "quote": "storks can deliberately excrete onto their legs when exposed to increasing environmental temperatures"
+            }
+          ],
+          "prompt": "اللقلق بعزّ الحر وما عنده عرق، وش يسوي بأرجوله عشان يبرد؟",
+          "options": [
+            "يطلّع فضلاته عليها",
+            "يدفنها بالرمل",
+            "يدهنها بالطين",
+            "يفركها بالعشب"
+          ],
+          "reasons": [
+            "الرمل تحت بارد عند حيوانات كثير",
+            "الطين يبرّد وحيوانات ثانية تسويها",
+            "العشب رطب وقريب منه"
+          ]
+        },
+        {
+          "key": "ostrich-night-shift",
+          "variant": "birds-how-they-do-it",
+          "difficulty": "medium",
+          "brief": "The black male ostrich usually sits on the eggs at night and the drab hen by day. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "نعامة",
+            "النعامة",
+            "Ostrich"
+          ],
+          "readings": [
+            {
+              "source": "marylandzoo.org",
+              "url": "https://www.marylandzoo.org/animal/ostrich",
+              "quote": "The dominant female will incubate the eggs by day and the male will incubate by night."
+            },
+            {
+              "source": "aucklandzoo.co.nz",
+              "url": "https://www.aucklandzoo.co.nz/animals/common-ostrich",
+              "quote": "Males will predominately sit on the nest at night and the females during the day."
+            }
+          ],
+          "prompt": "بيض النعام بالعش، مين غالبًا يجلس عليه بالليل؟",
+          "options": [
+            "الأب الأسود",
+            "الأم البنيّة",
+            "كل الإناث بالدور",
+            "ولا أحد، الرمل يدفّيه"
+          ],
+          "reasons": [
+            "أغلب الطيور الأم هي اللي تحضن",
+            "أكثر من أنثى تبيض بنفس العش",
+            "الصحرا حارة فتحسب الرمل يكفي"
+          ]
+        },
+        {
+          "key": "wild-turkey-bed",
+          "variant": "birds-how-they-do-it",
+          "difficulty": "medium",
+          "brief": "Wild turkeys sleep in trees at night. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "الديك الرومي",
+            "Turkey"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+              "quote": "At night, they roost in trees."
+            },
+            {
+              "source": "Smithsonian's National Zoo",
+              "url": "https://nationalzoo.si.edu/animals/wild-turkey",
+              "quote": "roost in trees to sleep at night"
+            }
+          ],
+          "prompt": "الديك الرومي البرّي جسمه ثقيل ويمشي طول النهار، وين ينام بالليل؟",
+          "options": [
+            "فوق الشجر",
+            "وسط الشجيرات",
+            "داخل حفرة",
+            "جنب الماي"
+          ],
+          "reasons": [
+            "طائر أرضي، فتتوقعه يتخبّى بالأرض",
+            "الحفرة تحميه من الهوا",
+            "يمكن يحتمي بالماي من الثعالب"
+          ]
+        },
+        {
+          "key": "adelie-stones",
+          "variant": "birds-how-they-do-it",
+          "difficulty": "medium",
+          "brief": "Adélie penguins steal stones from other penguins nests. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "بطريق",
+            "البطريق",
+            "Penguin"
+          ],
+          "readings": [
+            {
+              "source": "Australian Antarctic Program",
+              "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/adelie-penguin/",
+              "quote": "Stealing rocks from other penguins, that's a major thing that they do."
+            },
+            {
+              "source": "BBC Wildlife",
+              "url": "https://www.discoverwildlife.com/animal-facts/birds/why-do-penguins-give-stones-to-each-other",
+              "quote": "will readily steal from their neighbours"
+            }
+          ],
+          "prompt": "بطريق أديلي يبني عشه من حصى، وإذا ما لقى يكفيه وش يسوي كثير؟",
+          "options": [
+            "يسرق من عش جاره",
+            "يكسّر حصى كبيرة",
+            "يكمّل العش بالثلج",
+            "يبدّل الحصى بسمك"
+          ],
+          "reasons": [
+            "منقاره قوي فتحسبه يكسّر",
+            "الثلج حوله ببلاش",
+            "سمعنا إنه يهدي حصى، فليش ما يقايض"
+          ]
+        },
+        {
+          "key": "eagle-swim",
+          "variant": "birds-how-they-do-it",
+          "difficulty": "hard",
+          "brief": "A bald eagle that cannot lift off swims by rowing with its wings. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "نسر",
+            "النسر الأصلع",
+            "Bald eagle"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/bald-eagle",
+              "quote": "Bald eagles swim by moving their wings in a rowing motion"
+            },
+            {
+              "source": "NPR",
+              "url": "https://www.npr.org/2019/06/14/732843218/bald-eagle-caught-elegantly-swimming",
+              "quote": "moving through the water using an avian-style butterfly stroke"
+            }
+          ],
+          "prompt": "النسر الأصلع إذا طاح بالماي مع سمكة ثقيلة وما قدر يطير، كيف يرجع للشاطي؟",
+          "options": [
+            "يجدّف بجناحينه",
+            "يرفس برجوله",
+            "يطفو مع الموج",
+            "يفرد ذيله زي الشراع"
+          ],
+          "reasons": [
+            "البط يسبح كذا فتقيس عليه",
+            "الريش يطفو والموج يسوي الباقي",
+            "ذيله كبير والهوا يدفه"
+          ]
+        },
+        {
+          "key": "penguin-huddle",
+          "variant": "birds-how-they-do-it",
+          "difficulty": "medium",
+          "brief": "Emperor penguins in a huddle keep moving so everyone gets a turn in the warm centre. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "بطريق",
+            "البطريق",
+            "Penguin"
+          ],
+          "readings": [
+            {
+              "source": "Australian Antarctic Program",
+              "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/",
+              "quote": "taking turns to occupy the warmest and coldest positions in the huddle"
+            },
+            {
+              "source": "Audubon",
+              "url": "https://audubon.org/news/not-so-black-and-white-research-reveals-intricacies-penguin-huddles",
+              "quote": "The huddle “looks like one large life form that’s constantly moving,”"
+            }
+          ],
+          "prompt": "بطاريق الإمبراطور تتلاصق بالبرد، واللي بالطرف ياكل الهوا. كيف يحلّونها؟",
+          "options": [
+            "يتبادلون الأماكن",
+            "يحطّون الصغار بالطرف",
+            "ينامون فوق بعض",
+            "يلفّون ظهورهم بالثلج"
+          ],
+          "reasons": [
+            "يبان إن الكبار ياخذون الدفا",
+            "التكويم يدفّي أكثر بالخيال",
+            "بيوت الثلج تدفّي فتحسبها تنفع"
+          ]
+        },
+        {
+          "key": "gull-salt",
+          "variant": "birds-body-wonders",
+          "difficulty": "hard",
+          "brief": "Gulls drink seawater and get rid of the salt through their nostrils. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "النورس",
+            "Gull"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gull",
+              "quote": "by which salt can be excreted through the nostrils"
+            },
+            {
+              "source": "BBC Wildlife",
+              "url": "https://www.discoverwildlife.com/animal-facts/birds/do-seabirds-drink-saltwater",
+              "quote": "the super salty waste fluid flows down through the nostrils"
+            }
+          ],
+          "prompt": "النورس يشرب ماي البحر عادي، وين يطلع الملح الزايد من جسمه؟",
+          "options": [
+            "من فتحات خشمه",
+            "من دموع عيونه",
+            "من جلد رجوله",
+            "من ريش جناحه"
+          ],
+          "reasons": [
+            "الملح والدموع مرتبطين ببالنا، وغدّة الملح فعلًا قريبة من العين",
+            "رجوله بالماي طول الوقت",
+            "يبان إن الملح ينشف على الريش ويطيح"
+          ]
+        },
+        {
+          "key": "woodpecker-tongue",
+          "variant": "birds-body-wonders",
+          "difficulty": "medium",
+          "brief": "A woodpecker stores its very long tongue wrapped around its skull. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "نقّار الخشب",
+            "Woodpecker"
+          ],
+          "readings": [
+            {
+              "source": "American Bird Conservancy",
+              "url": "https://abcbirds.org/news/woodpecker-tongues/",
+              "quote": "its two arms wrap completely around the woodpecker’s skull"
+            },
+            {
+              "source": "Missouri Department of Conservation",
+              "url": "https://mdc.mo.gov/blogs/discover-nature-notes/woodpecker-superpowers-0",
+              "quote": "When retracted, their tongues will wrap around their skulls."
+            }
+          ],
+          "prompt": "لسان نقّار الخشب طويل مرة، وين يروح لما يدخّله؟",
+          "options": [
+            "يلتفّ حول جمجمته",
+            "ينطوي داخل فمه",
+            "ينزل داخل رقبته",
+            "يتكوّر بحوصلته"
+          ],
+          "reasons": [
+            "الطيّ أسهل حل تتخيّله",
+            "الرقبة تبان المكان الطبيعي",
+            "الحوصلة كيس فاضي فتحسّها تكفّيه"
+          ]
+        },
+        {
+          "key": "flamingo-parents-fade",
+          "variant": "birds-body-wonders",
+          "difficulty": "medium",
+          "brief": "Flamingo parents lose their pink colour while feeding chicks. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "فلامنجو",
+            "الفلامنجو",
+            "Flamingo"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/flamingo",
+              "quote": "they are drained of their color—so much so that their plumage turns a pale pink or white!"
+            },
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/all-about/flamingos/characteristics/",
+              "quote": "Parents may lose some of their pink coloration while raising young."
+            }
+          ],
+          "prompt": "أبو وأم الفلامنجو وهم يربّون فرخهم، وش يصير لشكلهم؟",
+          "options": [
+            "يبهت لونهم الوردي",
+            "يغمق لون منقارهم",
+            "يطيح ريش رقبتهم",
+            "تنتفخ ركبهم"
+          ],
+          "reasons": [
+            "تغيّر اللون صح بس مو بالمنقار",
+            "تعب التربية يخليك تتخيّل تساقط",
+            "يوقفون كثير على رجولهم"
+          ]
+        },
+        {
+          "key": "ostrich-stones",
+          "variant": "birds-body-wonders",
+          "difficulty": "easy",
+          "brief": "Ostriches swallow pebbles to grind food in the gizzard. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "نعامة",
+            "النعامة",
+            "Ostrich"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/ostrich",
+              "quote": "They swallow sand, pebbles, and small stones that help grind up food in their gizzard."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+              "quote": "Lacking teeth, they swallow pebbles that act as gastroliths to grind food in the gizzard."
+            }
+          ],
+          "prompt": "النعامة تبلع حصى وهي تاكل، وش فايدته؟",
+          "options": [
+            "يطحن الأكل ببطنها",
+            "يثقّلها ضد الريح",
+            "يعطيها كالسيوم للبيض",
+            "يبرّد معدتها"
+          ],
+          "reasons": [
+            "حجمها كبير وتركض بصحرا كلها هوا",
+            "بيضها كبير ويحتاج قشرة قوية",
+            "الصحرا حارة والحصى بارد"
+          ]
+        },
+        {
+          "key": "ostrich-wings",
+          "variant": "birds-body-wonders",
+          "difficulty": "easy",
+          "brief": "Running ostriches use their wings as rudders to change direction. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "نعامة",
+            "النعامة",
+            "Ostrich"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/ostrich",
+              "quote": "ostriches hold their wings out to help them balance when they run, especially if they suddenly change direction"
+            },
+            {
+              "source": "Smithsonian's National Zoo",
+              "url": "https://nationalzoo.si.edu/animals/ostrich",
+              "quote": "creates a rudder-like effect and helps the ostrich change direction at high speed"
+            }
+          ],
+          "prompt": "النعامة ما تطير، ليش تفرد جناحها وهي تركض بسرعة؟",
+          "options": [
+            "عشان تتوازن وهي تلفّ",
+            "عشان تندفع أسرع قدام",
+            "عشان تغطّي بيضها من الشمس",
+            "عشان ترتفع شوي عن الأرض"
+          ],
+          "reasons": [
+            "الجناح والسرعة مرتبطين ببالنا",
+            "فعلًا تظلّل بجناحها بس وهي واقفة عند العش",
+            "الجناح للطيران فتحسبه يخفّف وزنها"
+          ]
+        },
+        {
+          "key": "hummingbird-night",
+          "variant": "birds-body-wonders",
+          "difficulty": "medium",
+          "brief": "At night hummingbirds enter torpor, a short hibernation-like state. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "الطنّان",
+            "Hummingbird"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/hummingbird",
+              "quote": "hummingbirds go into a kind of nocturnal hibernation, lowering their body temperature and heart rate"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/article/hummingbirds-winter-cold-weather",
+              "quote": "Birds that stay north for the winter experience a nightly \"mini-hibernation,\""
+            }
+          ],
+          "prompt": "الطنّان يحرق طاقته بسرعة وياكل كل شوي، كيف يمشّي الليل بدون أكل؟",
+          "options": [
+            "يدخل سبات لين الصبح",
+            "يخزّن رحيق بمنقاره",
+            "يصحى ياكل كل ساعة",
+            "ينام فوق الورد نفسه"
+          ],
+          "reasons": [
+            "منقاره طويل وتحسّه زي القصبة يخزّن",
+            "نهاره كله أكل فليش يوقف بالليل",
+            "يبان أسهل حل إنه ينام عند الأكل"
+          ]
+        },
+        {
+          "key": "albatross-glide",
+          "variant": "birds-body-wonders",
+          "difficulty": "easy",
+          "brief": "Albatrosses ride the wind and can glide for hours without flapping. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "القطرس",
+            "Albatross"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/albatrosses",
+              "quote": "Albatrosses use their formidable wingspans to ride the ocean winds"
+            },
+            {
+              "source": "spectrum.ieee.org",
+              "url": "https://spectrum.ieee.org/the-nearly-effortless-flight-of-the-albatross",
+              "quote": "enabling the albatross to fly in any direction, even against the wind, with hardly any effort"
+            }
+          ],
+          "prompt": "القطرس يقعد ساعات فوق البحر بدون ما يرفرف رفّة وحدة، على إيش معتمد؟",
+          "options": [
+            "هوا البحر القوي",
+            "ريشه المليان هوا",
+            "عظامه الخفيفة",
+            "ذيله العريض"
+          ],
+          "reasons": [
+            "تتخيّله منفوخ زي البالون",
+            "خفّة العظام صفة مشهورة للطيور",
+            "الذيل هو اللي يوجّه فتحسبه يشيله بعد"
+          ]
+        },
+        {
+          "key": "hen-egg-colour",
+          "variant": "birds-body-wonders",
+          "difficulty": "hard",
+          "brief": "A hen earlobe colour usually predicts her egg colour. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "ديك",
+            "الدجاجة",
+            "Chicken"
+          ],
+          "readings": [
+            {
+              "source": "agrilifeextension.tamu.edu",
+              "url": "https://agrilifeextension.tamu.edu/asset-external/chicken-breeds-and-the-colors-of-their-eggs",
+              "quote": "the color of the chicken's earlobe accurately predicts the color of egg the hen will produce"
+            },
+            {
+              "source": "askdruniverse.wsu.edu",
+              "url": "https://askdruniverse.wsu.edu/2016/01/11/can-you-tell-what-color-eggs-a-chicken-will-lay/",
+              "quote": "if a chicken’s earlobes are white, the eggs it lays tend to be white"
+            }
+          ],
+          "prompt": "جزء براس الدجاجة لونه يدل غالبًا على لون بيضها، وش هو؟",
+          "options": [
+            "شحمة أذنها",
+            "عرفها",
+            "منقارها",
+            "عيونها"
+          ],
+          "reasons": [
+            "العرف أوضح شي براسها",
+            "لون المنقار يختلف بين الدجاج",
+            "العيون ألوانها تختلف فتحس لها علاقة"
+          ]
+        },
+        {
+          "key": "movie-eagle-voice",
+          "variant": "birds-which-one",
+          "difficulty": "hard",
+          "brief": "The scream given to bald eagles in films is usually a red-tailed hawk. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "نسر",
+            "النسر الأصلع",
+            "Bald eagle"
+          ],
+          "readings": [
+            {
+              "source": "Audubon",
+              "url": "https://audubon.org/news/birdist-rule-50-learn-live-bird-errors-tv-and-movies",
+              "quote": "On screen, Bald Eagles are routinely given the call of a Red-tailed Hawk."
+            },
+            {
+              "source": "nhpr.org",
+              "url": "https://www.nhpr.org/2025-07-03/bald-eagle-sound-hollywood-red-tailed-hawk",
+              "quote": "That classic screech is actually the sound of another raptor: the red-tailed hawk."
+            }
+          ],
+          "prompt": "صرخة النسر الأصلع اللي تسمعها بالأفلام أغلبها مو صوته، حق مين؟",
+          "options": [
+            "الصقر أحمر الذيل",
+            "البومة القرناء",
+            "الغراب الأسود",
+            "النورس الفضي"
+          ],
+          "reasons": [
+            "صرختها ترعب بالليل",
+            "يستخدمونه بالأفلام كثير للأجواء",
+            "صوته عالي وحاد"
+          ]
+        },
+        {
+          "key": "general-bird",
+          "variant": "birds-which-one",
+          "difficulty": "medium",
+          "brief": "Sir Nils Olav, a king penguin at Edinburgh Zoo, holds the rank of Major General in the Norwegian King Guard. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "بطريق",
+            "البطريق",
+            "Penguin"
+          ],
+          "readings": [
+            {
+              "source": "edinburghzoo.org.uk",
+              "url": "https://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands",
+              "quote": "Meet the world's highest-ranking animal, Major General Sir Nils Olav!"
+            },
+            {
+              "source": "Guinness World Records",
+              "url": "https://www.guinnessworldrecords.com/world-records/103607-highest-ranking-penguin",
+              "quote": "The highest-ranking penguin is Sir Nils Olav III, a male king penguin"
+            }
+          ],
+          "prompt": "طائر بحديقة حيوان إدنبرة عنده رتبة لواء بالحرس الملكي النرويجي، وش نوعه؟",
+          "options": [
+            "بطريق",
+            "نعامة",
+            "ببغاء",
+            "فلامنجو"
+          ],
+          "reasons": [
+            "طائر معروف في حدائق الحيوان",
+            "يقدر يردّ التحية بصوته",
+            "طائر حدائق معروف"
+          ]
+        },
+        {
+          "key": "cannot-walk",
+          "variant": "birds-which-one",
+          "difficulty": "medium",
+          "brief": "Hummingbird legs are so short that they cannot walk properly. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "الطنّان",
+            "Hummingbird"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/hummingbirds",
+              "quote": "These hummingbirds have extremely short legs, so they cannot walk or even hop with any efficiency."
+            },
+            {
+              "source": "home.nps.gov",
+              "url": "https://home.nps.gov/articles/netn-species-spotlight-ruby-throated-hummingbird.htm",
+              "quote": "very tiny feet which only allow them to kind-of scoot along a perch"
+            }
+          ],
+          "prompt": "مين من هالطيور رجوله قصيرة لدرجة إنه ما يعرف يمشي عليها؟",
+          "options": [
+            "الطنّان",
+            "البطريق",
+            "الببغاء",
+            "نقّار الخشب"
+          ],
+          "reasons": [
+            "رجوله قصيرة مرة ومشيته تتمايل",
+            "يتشعلق أكثر مما يمشي",
+            "تشوفه لاصق بالجذع مو على الأرض"
+          ]
+        },
+        {
+          "key": "bill-tip-nostrils",
+          "variant": "birds-which-one",
+          "difficulty": "medium",
+          "brief": "The kiwi is the only bird with nostrils at the tip of its bill. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "الكيوي",
+            "Kiwi"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/kiwi",
+              "quote": "The kiwi is the only bird in the world that has nostrils at the tip of its bill."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Kiwi_(bird)",
+              "quote": "are the only birds with nostrils at the end of their long beaks"
+            }
+          ],
+          "prompt": "طائر خشمه بطرف منقاره، يدخّله بالتراب ويشمّ الأكل. مين؟",
+          "options": [
+            "الكيوي",
+            "الهدهد",
+            "اللقلق",
+            "الطوقان"
+          ],
+          "reasons": [
+            "يدخّل منقاره بالتراب قدامنا كل يوم",
+            "منقاره طويل ويدوّر فيه بالطين",
+            "منقاره أكبر شي فيه"
+          ]
+        },
+        {
+          "key": "ostrich-egg-breaker",
+          "variant": "birds-which-one",
+          "difficulty": "hard",
+          "brief": "The Egyptian vulture breaks ostrich eggs by dropping stones on them. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "الرخمة",
+            "Egyptian vulture"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/vulture",
+              "quote": "The Egyptian vulture breaks open ostrich eggs by dropping stones on them."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+              "quote": "Egyptian vultures have been known to hurl stones at ostrich eggs to crack them open"
+            }
+          ],
+          "prompt": "مين الطائر اللي يكسر بيضة النعامة القاسية بإنه يرمي عليها حجر؟",
+          "options": [
+            "الرخمة",
+            "البومة",
+            "اللقلق",
+            "النورس"
+          ],
+          "reasons": [
+            "صيّادة وذكية بنظر الناس",
+            "منقاره طويل ويقدر يشيل",
+            "يكسر الأصداف بإنه يرميها من فوق"
+          ]
+        },
+        {
+          "key": "stick-drummer",
+          "variant": "birds-which-one",
+          "difficulty": "hard",
+          "brief": "The palm cockatoo drums on dead branches with a stick it holds. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "الكوكاتو",
+            "Cockatoo"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cockatoo",
+              "quote": "palm cockatoos communicate over large distances by drumming on a dead branch with a stick"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/cockatoo",
+              "quote": "The drumming sound probably serves as a territory announcement"
+            }
+          ],
+          "prompt": "مين الطائر اللي يمسك عود ويطبّل فيه على الشجر عشان يوصّل رسالة؟",
+          "options": [
+            "كوكاتو النخيل",
+            "نقّار الخشب",
+            "الغراب الأسود",
+            "الديك الرومي"
+          ],
+          "reasons": [
+            "يدقّ على الشجر بس بمنقاره",
+            "معروف إنه يستخدم الأدوات",
+            "يطلّع صوت زي الطبل"
+          ]
+        },
+        {
+          "key": "cuckoo-disguise",
+          "variant": "birds-which-one",
+          "difficulty": "hard",
+          "brief": "Cuckoos resemble a sparrowhawk in looks and the female call, which scares host birds. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "الوقواق",
+            "Cuckoo"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Common_cuckoo",
+              "quote": "The barred underparts of the common cuckoo resemble those of the Eurasian sparrowhawk"
+            },
+            {
+              "source": "BBC Wildlife",
+              "url": "https://discoverwildlife.com/news/crafty-cuckoo-has-the-last-laugh",
+              "quote": "female cuckoo chuckle calls share several acoustic features with those of sparrowhawks"
+            }
+          ],
+          "prompt": "الوقواق يبي أصحاب العش يخافون ويبعدون، فيتشبّه بمين؟",
+          "options": [
+            "الصقر",
+            "البومة",
+            "الغراب",
+            "النورس"
+          ],
+          "reasons": [
+            "الطيور الصغيرة تخاف منها صدق",
+            "يسرق البيض من الأعشاش",
+            "يخطف أي شي قدامه"
+          ]
+        },
+        {
+          "key": "no-song-clatter",
+          "variant": "birds-which-one",
+          "difficulty": "medium",
+          "brief": "White storks have almost no voice and communicate by clattering their bills. (sources in content-sources/animals/birds/birds-tricks.json). Text question, no picture.",
+          "subject": [
+            "اللقلق",
+            "Stork"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/White_stork",
+              "quote": "The adult white stork's main sound is noisy bill-clattering"
+            },
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/stork",
+              "quote": "making birdsong impossible"
+            }
+          ],
+          "prompt": "طائر كبير شبه أخرس، يسلّم على شريكه بإنه يطقطق منقاره. مين؟",
+          "options": [
+            "اللقلق",
+            "الفلامنجو",
+            "الكركي",
+            "النعامة"
+          ],
+          "reasons": [
+            "نفس الشكل الطويل ونفس المنقار الغريب",
+            "يلخبط الناس بينه وبينه",
+            "نادر تسمع لها صوت"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "birds-stories",
+      "name": "سوالف الطيور",
+      "description": "سوالف صارت مع طيور، وأشياء كلنا نحسبها كذا وهي غير. سؤال قصير بأربع خيارات من نفس النوع، كل واحد يغري، وواحد صح. نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/birds/birds-stories.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يقرر هل السالفة الغريبة هي الصح أو الفخ.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "birds-strange-stories",
+          "name": "سالفة غريبة",
+          "brief": "تجربة أو موقف أو معلومة غريبة عن طائر، وش الصح؟؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "birds-everyone-thinks",
+          "name": "كلنا نحسبها كذا",
+          "brief": "الفكرة المشهورة موجودة بين الخيارات، والصح غيرها؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 8
+        }
+      ],
+      "bank": [
+        {
+          "key": "raven-snow",
+          "variant": "birds-strange-stories",
+          "difficulty": "easy",
+          "brief": "Ravens have been seen repeatedly sliding down snow, apparently for fun. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "الغراب",
+            "Crow"
+          ],
+          "readings": [
+            {
+              "source": "Scientific American",
+              "url": "https://www.scientificamerican.com/blog/thoughtful-animal/snowboarding-crows-the-plot-thickens/",
+              "quote": "seeing ravens slide down steep snow covered roofs, only to fly or walk back up and repeat the slide"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Common_raven",
+              "quote": "They have been observed to slide down snowbanks, apparently purely for fun."
+            }
+          ],
+          "prompt": "غربان بألاسكا تطلع فوق سطوح مليانة ثلج. وش تسوي هناك وتعيدها كل شوي؟",
+          "options": [
+            "تتزحلق لتحت",
+            "تكوّر الثلج",
+            "تحفر جحور",
+            "تدفّ الثلج على الناس"
+          ],
+          "reasons": [
+            "تبان لعبة تناسب ذكاءها",
+            "يمكن تخبّي أكلها بالثلج",
+            "سمعتها بالمقالب تخليك تصدّق"
+          ]
+        },
+        {
+          "key": "gosling-first-seen",
+          "variant": "birds-strange-stories",
+          "difficulty": "easy",
+          "brief": "Newly hatched goslings follow the first moving thing they see. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "الإوز",
+            "Goose"
+          ],
+          "readings": [
+            {
+              "source": "simplypsychology.org",
+              "url": "https://www.simplypsychology.org/konrad-lorenz.html",
+              "quote": "form a lasting attachment to the first moving object they see after birth"
+            },
+            {
+              "source": "PBS",
+              "url": "https://www.pbs.org/wnet/nature/flight-school-the-man-who-walked-with-geese/2656/",
+              "quote": "if they were the first moving object seen by newborn chicks, the young birds would soon follow them around devotedly"
+            }
+          ],
+          "prompt": "عالم خلّى بيض إوز يفقس قدامه بدون الأم، وصارت الفراخ تمشي وراه بكل مكان. ليش؟",
+          "options": [
+            "لأنه أول شي متحرك شافوه",
+            "لأنه كان يأكّلهم بيده",
+            "لأن ريحته مثل ريحة العش",
+            "لأنه دفّاهم بحضنه"
+          ],
+          "reasons": [
+            "الأكل أقرب تفسير لأي حيوان",
+            "الريحة تدل حيوانات كثيرة على أهلها",
+            "الفرخ يدوّر الدفا أول ما يطلع"
+          ]
+        },
+        {
+          "key": "parrot-avocado",
+          "variant": "birds-strange-stories",
+          "difficulty": "medium",
+          "brief": "Avocado is toxic to parrots and other pet birds. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "ببغاء",
+            "الببغاء",
+            "Parrot"
+          ],
+          "readings": [
+            {
+              "source": "vetmed.illinois.edu",
+              "url": "https://vetmed.illinois.edu/?p=5307",
+              "quote": "Three common household toxins—TeflonTM, avocado, and heavy metals—present deadly dangers to your feathered friends"
+            },
+            {
+              "source": "msdvetmanual.com",
+              "url": "https://www.msdvetmanual.com/toxicology/food-hazards/avocado",
+              "quote": "Caged birds seem more susceptible to the effects of avocado"
+            }
+          ],
+          "prompt": "عندك ببغاء وقطّعت له فواكه. أي وحدة لازم تبعدها عنه؟",
+          "options": [
+            "الأفوكادو",
+            "المانجو",
+            "البطيخ",
+            "الموز"
+          ],
+          "reasons": [
+            "فاكهة ثقيلة وحلوة مرة",
+            "ماي كثير وتحسبه يضرّ بطنه",
+            "لزج وتحسبه يسدّ حلقه"
+          ]
+        },
+        {
+          "key": "touched-chick",
+          "variant": "birds-everyone-thinks",
+          "difficulty": "easy",
+          "brief": "Most parent birds do not abandon a chick because a person touched it. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "الطيور",
+            "Wild birds"
+          ],
+          "readings": [
+            {
+              "source": "Scientific American",
+              "url": "https://www.scientificamerican.com/article/fact-or-fiction-birds-abandon-young-at-human-touch/",
+              "quote": "they do not readily abandon their young, especially not in response to human touch"
+            },
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/33620-baby-bird-touch-mother-abandon.html",
+              "quote": "most bird parents are unlikely to abandon their chicks over a little human fiddling"
+            }
+          ],
+          "prompt": "لقيت فرخ طايح من عشه ورجّعته بيدك، وش غالبًا بيسوي أهله؟",
+          "options": [
+            "يكمّلون تربيته عادي",
+            "يتركون العش كله",
+            "يرمونه مرة ثانية",
+            "يوقفون أكله بس"
+          ],
+          "reasons": [
+            "هذي اللي كلنا سمعناها من صغرنا",
+            "كأنه صار غريب عليهم",
+            "حل وسط يبان معقول"
+          ]
+        },
+        {
+          "key": "peacock-blue",
+          "variant": "birds-everyone-thinks",
+          "difficulty": "hard",
+          "brief": "Peacock colours come from the microscopic structure of the feathers, not from coloured pigment. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "طاووس",
+            "الطاووس",
+            "Peacock"
+          ],
+          "readings": [
+            {
+              "source": "hyperphysics.gsu.edu",
+              "url": "https://hyperphysics.gsu.edu/hbase/vision/peacock.html",
+              "quote": "Irridescence in the colored regions is taken as evidence of color which is structural in its origin, as opposed to pigment color."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Indian_peafowl",
+              "quote": "the colorization is a result of the micro-structure of the feathers"
+            }
+          ],
+          "prompt": "ريش الطاووس الأزرق والأخضر، وش اللي يطلّع لونه فعلًا؟",
+          "options": [
+            "تركيب الريشة مع الضوء",
+            "صبغة زرقا بالريش",
+            "أكل فيه توت وأعشاب",
+            "زيت يدهن فيه ريشه"
+          ],
+          "reasons": [
+            "أي لون نتوقع وراه صبغة",
+            "الفلامنجو لونه من أكله",
+            "الطيور فعلًا تدهن ريشها والطاووس يلمع"
+          ]
+        },
+        {
+          "key": "mallard-quack",
+          "variant": "birds-everyone-thinks",
+          "difficulty": "medium",
+          "brief": "Among mallards only the female makes the classic quack. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "البطة",
+            "Duck"
+          ],
+          "readings": [
+            {
+              "source": "extension.illinois.edu",
+              "url": "https://extension.illinois.edu/podcasts/voice-wild/episode-128-mallard-voice-wild",
+              "quote": "they and only they give the mallard’s quintessential “quack.”"
+            },
+            {
+              "source": "reconnectwithnature.org",
+              "url": "https://www.reconnectwithnature.org/headlines/news/five-facts-about-mallard-ducks",
+              "quote": "Among mallards, it's only the females that quack."
+            }
+          ],
+          "prompt": "صوت «كواك كواك» المشهور عند البط البرّي، مين اللي يطلّعه؟",
+          "options": [
+            "الأنثى بس",
+            "الذكر بس",
+            "الفراخ بس",
+            "الكل بدون فرق"
+          ],
+          "reasons": [
+            "الديك هو اللي يصيح فتقيس عليه",
+            "الصغار هم الأزعج عادة",
+            "ما عمر أحد فرّق بينهم"
+          ]
+        },
+        {
+          "key": "pelican-pouch",
+          "variant": "birds-everyone-thinks",
+          "difficulty": "medium",
+          "brief": "Pelicans do not store fish in the pouch; they use it as a net and swallow at once. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "البجع",
+            "Pelican"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/pelican",
+              "quote": "Pelicans use their bill pouch like a fishing net to scoop the fish into their bill."
+            },
+            {
+              "source": "Smithsonian's National Zoo",
+              "url": "https://nationalzoo.si.edu/animals/brown-pelican",
+              "quote": "Their pouch, which they use as a dip net"
+            }
+          ],
+          "prompt": "الكيس اللي تحت منقار البجع، وش يستخدمه له وهو يصيد؟",
+          "options": [
+            "شبكة يغرف فيها السمك",
+            "مخزن أكل لبعدين",
+            "حوض يعيش فيه السمك",
+            "عوّامة ترفعه بالماي"
+          ],
+          "reasons": [
+            "الكرتون علّمنا إنه شنطة أكل",
+            "فيه ماي فليش ما يخلي السمك حي",
+            "منفوخ وشكله يطفو"
+          ]
+        },
+        {
+          "key": "owl-horns",
+          "variant": "birds-everyone-thinks",
+          "difficulty": "medium",
+          "brief": "Owl ear tufts are only feathers and have nothing to do with hearing. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "بومة",
+            "البومة",
+            "Owl"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Owl",
+              "quote": "This is not the case; they are merely feather tufts."
+            },
+            {
+              "source": "Missouri Department of Conservation",
+              "url": "https://mdc.mo.gov/wildlife/wildlife-facts/bird-facts/owl-facts",
+              "quote": "The ear tufts of some owls, such as the great horned and long-eared owls, have nothing to do with hearing."
+            }
+          ],
+          "prompt": "بعض البوم لها شي زي القرون فوق راسها، وش هي بالضبط؟",
+          "options": [
+            "ريش عادي",
+            "آذانها",
+            "عظم بارز",
+            "جلد قاسي"
+          ],
+          "reasons": [
+            "مكانها بالضبط مكان آذان القطو",
+            "اسمها قرناء فتتخيّل قرن",
+            "تشبه عرف الديك"
+          ]
+        },
+        {
+          "key": "barn-owl-voice",
+          "variant": "birds-everyone-thinks",
+          "difficulty": "medium",
+          "brief": "Barn owls do not hoot; they make a harsh scream. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "بومة",
+            "البومة",
+            "Owl"
+          ],
+          "readings": [
+            {
+              "source": "American Bird Conservancy",
+              "url": "https://abcbirds.org/news/know-your-nocturnal-neighbors-nine-owl-calls-to-listen-for/",
+              "quote": "Barn Owls emit a bloodcurdling shriek that almost sounds like a classic horror movie scream"
+            },
+            {
+              "source": "pages.vassar.edu",
+              "url": "https://pages.vassar.edu/sensoryecology/?p=1180",
+              "quote": "Barn Owls do not hoot"
+            }
+          ],
+          "prompt": "بومة الحظيرة (أم وجه أبيض زي القلب) وش صوتها المعروف بالليل؟",
+          "options": [
+            "صرخة حادّة",
+            "هوو هوو هادية",
+            "صفير طويل",
+            "نقيق متقطّع"
+          ],
+          "reasons": [
+            "هذا صوت البوم بكل فيلم",
+            "الليل والصفير راكبين على بعض",
+            "شكلها يخليك تتوقع صوت غريب"
+          ]
+        },
+        {
+          "key": "owl-eyes",
+          "variant": "birds-everyone-thinks",
+          "difficulty": "medium",
+          "brief": "Owls cannot move their eyes in the sockets. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "بومة",
+            "البومة",
+            "Owl"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo",
+              "url": "https://animals.sandiegozoo.org/animals/owl",
+              "quote": "meaning owls can’t move their eyes"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/birds/facts/owls",
+              "quote": "Although they can’t move their large eyes"
+            }
+          ],
+          "prompt": "البومة تلفّ راسها كثير لأن فيه شي ما تقدر تسويه، وش هو؟",
+          "options": [
+            "تحرّك عيونها",
+            "تسكّر جفونها",
+            "تشوف بالنهار",
+            "تسمع من ورا"
+          ],
+          "reasons": [
+            "نظرتها ثابتة كأنها ما ترمش",
+            "مشهور عنها إنها عميا بالنهار",
+            "تحسبها تلفّ عشان تسمع"
+          ]
+        },
+        {
+          "key": "peacock-train-yearly",
+          "variant": "birds-everyone-thinks",
+          "difficulty": "medium",
+          "brief": "A peacock sheds its train every year and grows it again. (sources in content-sources/animals/birds/birds-stories.json). Text question, no picture.",
+          "subject": [
+            "طاووس",
+            "الطاووس",
+            "Peacock"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Indian_peafowl",
+              "quote": "The train feathers of the male Indian peafowl are also moulted every year"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+              "quote": "Over one hundred feathers can be collected from a single peacock when it molts"
+            }
+          ],
+          "prompt": "ذيل الطاووس الطويل اللي يتباهى فيه، وش يصير له بعد موسم التزاوج؟",
+          "options": [
+            "يطيح وينبت غيره",
+            "يبهت لونه ويبقى",
+            "يقصر شوي كل سنة",
+            "يطوّل لين يموت"
+          ],
+          "reasons": [
+            "اللون يروح بالشمس فتصدّقها",
+            "تقيسها على الشيب والعمر",
+            "الذيل الأطول يعني أكبر عمر"
+          ]
+        }
+      ]
     }
   ]
 }
