@@ -5,6 +5,9 @@
 | `gameplay-numbers.json` | gameplay-numbers (مين أقرب) | sourced game numbers | see `docs/content/scopes/video-games/call-of-duty/STATUS.md` |
 | `killstreak-costs.json` | killstreak-recognition › `kill-cost` (اقرأ خصمك) | killstreak → kills needed, per entry, and the question rows | its questions marked `"bank": true` are the family's `bank` in `KNOWLEDGE.md` (`domain/family-bank.ts`): the engine writes the question and the four options, all from the same entry |
 | `specialists.json` | specialist-kit «سلاح وقدرة الـSpecialist» (اقرأ خصمك) | Specialist weapons and abilities in Black Ops 3 and Black Ops 4, and who is new in Black Ops 4 | every row is a `bank` entry in `KNOWLEDGE.md`: its question and four Specialists of the same game |
+| `prestige.json` | rank-and-unlocks «اللفل والبرستيج» › `prestige-levels`, `prestige-count` (مين أقرب) | levels in one prestige, and number of prestiges, per game | every row is a `bank` entry: its question, number and slider |
+| `weapon-unlocks.json` | rank-and-unlocks › `weapon-unlock-level` (مين أقرب) | the multiplayer level that opens a weapon, per game | every row is a `bank` entry: its question, number and slider |
+| `wonder-weapons.json` | zombies-lab › `wonder-weapon-map` (اقرأ خصمك) | a wonder weapon and its Zombies map | every row is a `bank` entry: its question and four maps |
 
 ## killstreak-costs.json (read 2026-12-12)
 
@@ -62,3 +65,30 @@
   - Vision Pulse → Recon (Black Ops 4): The same ability is Outrider's in Black Ops 3, so the two questions would look like one with two answers.
   - Tempest, War Machine, Annihilator and Purifier in Black Ops 4: Same pair as in Black Ops 3: the same question twice.
   - Blackjack (Black Ops 3) and Advanced Warfare: Blackjack borrows the others' kits; no source confirms Specialists in Advanced Warfare.
+
+## prestige.json (read 2026-12-19)
+
+- **14 rows, all banked:** 8 on levels per prestige, 6 on the number of prestiges. Asked for by the owner on 2026-12-19.
+- **Why a family of its own and not `gameplay-numbers`:** a family with a `bank` writes every slot of the same challenge from that bank (`domain/family-bank.ts`, `drawsFromBank`). Adding these entries there would have stopped its generated templates (damage, range, magazine). `gameplay-numbers` is unchanged.
+- **Sources:** the Prestige Mode page of the Call of Duty Wiki, then the game's own rank table (a dump on GitHub, akaTrxgic/CoD-Tables), Shacknews, GamesRadar+, GamingBolt, CharlieIntel, Dummies, Activision Support or Wikipedia. The rank tables count from 0: `maxrank,79` is level 80.
+- **Moving numbers:** the question fixes the moment. Advanced Warfare is asked at launch (15). Modern Warfare 3 (2011) is asked after all updates (20), and Infinite Warfare after the March 2017 update (30).
+- **Call of Duty 4** is asked about the original on console: the PC version has no prestige, and Remastered has 20.
+- **Sliders:** one for each template, 30 to 120 levels and 1 to 50 prestiges, so the ends never hint at an answer.
+- **Withheld:** games with seasonal levels, repeated answers (55 and 10), Ghosts' count and others, each with its reason in the file.
+
+## weapon-unlocks.json (read 2026-12-19)
+
+- **51 rows, all banked**, one question per weapon across all games: Modern Warfare 2 (2009) 16, Black Ops 9, World at War 8, Modern Warfare 3 (2011) 7, Black Ops 2 6, Call of Duty 4 5.
+- **Sources:** the weapon's own page on the Call of Duty Wiki, then the game's own unlock table (MW2, MW3, Black Ops 2, World at War), PSU (World at War), Dummies (MW2), GamesRadar+ (Call of Duty 4) or Altered Gamer (Black Ops). The MW2, MW3 and Black Ops 2 tables count from 0.
+- **M4A1 in MW2 = 4** (approved by the owner): the wiki and Dummies say 4, when Create-a-Class opens. The game table stores no level for it, because it is already open by then.
+- **Multiplayer only:** MW3 weapons open at other levels in Survival, so every question says multiplayer.
+- **Slider:** 1 to 80 for every weapon.
+- **Withheld:** FAMAS, Intervention, AA-12 and Barrett in MW2, PPSh-41, TT-33 and P38 in World at War, and others where the sources disagree; weapons confirmed in a second game; and confirmed weapons cut in review.
+
+## wonder-weapons.json (read 2026-12-19)
+
+- **21 rows, all banked**, inside `zombies-lab` as the text template `wonder-weapon-map`. The picture template for القنبلة (`lab-picture`) keeps its old wording and gets a capacity of 60, the same estimate `streak-picture` has, because a family with templates is otherwise capped at 6 each.
+- **Sources:** the weapon's own page on the Call of Duty Wiki, and a second page that ties it to the map: SegmentNext, Accelerated Ideas, CharlieIntel, WatchMojo, Dexerto, Gameranx, GamesRadar+, PC Gamer, Game Rant, Item Level Gaming, or the Zombies Field Manual fan guide (the weakest of them, used for 5 weapons).
+- **Wrong maps:** each was looked up on the weapon's wiki page. None has the weapon as a usable one. Posters, loading screens and cut content do not count.
+- **Weapons in several maps:** either the question asks for the first map (Jet Gun, Blundergat, V-R11, Wunderwaffe DG-2), or every other option is a map without it (Thundergun, Winter's Howl, Elemental Staffs, Apothicon Servant).
+- **Review of all three files:** judged with `akwaan-content-critic` by the session that wrote them, not by an independent reviewer.

@@ -1,0 +1,393 @@
+{
+  "dataset": "prestige",
+  "scope": "video-games/call-of-duty",
+  "generated": "2026-12-19",
+  "note": "Bank for two templates of «اللفل والبرستيج» (rank-and-unlocks), مين أقرب. Multiplayer only. One slider per template. Reused names carry their year. Where updates changed the number, the question fixes the moment. difficulty is a judgement.",
+  "sliders": {
+    "prestige-levels": {
+      "min": 30,
+      "max": 120,
+      "step": 1,
+      "unit": "لفل"
+    },
+    "prestige-count": {
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "unit": "برستيج"
+    }
+  },
+  "rows": [
+    {
+      "key": "cod4-levels-per-prestige",
+      "template": "prestige-levels",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Call of Duty 4 (2007)",
+      "value": 55,
+      "prompt": "في المالتي بلاير حق Call of Duty 4 (2007)، كم لفل في البرستيج الواحد؟",
+      "fact": "One prestige in Call of Duty 4 (2007) multiplayer is 55 levels.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "Prestige Mode is an option that players can choose after they progress to Level 55"
+        },
+        {
+          "source": "GamesRadar+, Call of Duty 4 unlocks",
+          "url": "https://www.gamesradar.com/call-of-duty-4-modern-warfare-cheats",
+          "quote": "Commander Prestige Mode - get rank 55"
+        }
+      ]
+    },
+    {
+      "key": "waw-levels-per-prestige",
+      "template": "prestige-levels",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "World at War",
+      "value": 65,
+      "prompt": "كم لفل لازم تخلص في مالتي بلاير World at War عشان تسوي برستيج؟",
+      "fact": "One prestige in World at War multiplayer is 65 levels.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "In Call of Duty: World at War, Prestige Mode is unlocked after Level 65."
+        },
+        {
+          "source": "The game's own table WAW/ranktable (dump on GitHub, akaTrxgic/CoD-Tables); ranks count from 0, so 64 is level 65",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/WAW/ranktable.csv",
+          "quote": "maxrank,64"
+        }
+      ]
+    },
+    {
+      "key": "mw2-levels-per-prestige",
+      "template": "prestige-levels",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 2 (2009)",
+      "value": 70,
+      "prompt": "البرستيج الواحد في مالتي بلاير Modern Warfare 2 (2009)، كم لفل؟",
+      "fact": "One prestige in Modern Warfare 2 (2009) multiplayer is 70 levels.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "Prestige Mode is unlocked after both reaching and completing Level 70."
+        },
+        {
+          "source": "Dummies, Modern Warfare 2 cheats and unlocks",
+          "url": "https://dummies.com/article/home-auto-hobbies/games/computer-games/game-cheats-for-call-of-duty-modern-warfare-2-194376",
+          "quote": "when you reach level 70 in multiplayer mode. Enter Prestige Mode"
+        },
+        {
+          "source": "The game's own table MW2/rankTable (dump on GitHub, akaTrxgic/CoD-Tables); ranks count from 0, so 69 is level 70",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW2/rankTable.csv",
+          "quote": "maxrank,69"
+        }
+      ]
+    },
+    {
+      "key": "bo-levels-per-prestige",
+      "template": "prestige-levels",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "value": 50,
+      "prompt": "في المالتي بلاير حق Black Ops (2010)، كم لفل في البرستيج الواحد؟",
+      "fact": "One prestige in Black Ops (2010) multiplayer is 50 levels.",
+      "sources": [
+        {
+          "source": "Shacknews, 2011",
+          "url": "https://shacknews.com/article/70916/modern-warfare-3-multiplayer-has-880-total-levels",
+          "quote": "Call of Duty: Black Ops featured 800 levels; fifteen Prestige opportunities with 50 levels per loop"
+        },
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "players are able to enter Prestige Mode at the highest rank of 50."
+        }
+      ]
+    },
+    {
+      "key": "mw3-levels-per-prestige",
+      "template": "prestige-levels",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 3 (2011)",
+      "value": 80,
+      "prompt": "كم لفل لازم تخلص في مالتي بلاير Modern Warfare 3 (2011) عشان تسوي برستيج؟",
+      "fact": "One prestige in Modern Warfare 3 (2011) multiplayer is 80 levels.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "The player can enter Prestige Mode when they reach the maximum rank of 80."
+        },
+        {
+          "source": "Shacknews, 2011",
+          "url": "https://shacknews.com/article/70916/modern-warfare-3-multiplayer-has-880-total-levels",
+          "quote": "ten opportunities to Prestige in Modern Warfare 3, each with an 80 level loop"
+        },
+        {
+          "source": "The game's own table MW3/ranktable (dump on GitHub, akaTrxgic/CoD-Tables); ranks count from 0, so 79 is level 80",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW3/ranktable.csv",
+          "quote": "maxrank,79"
+        }
+      ]
+    },
+    {
+      "key": "bo2-levels-per-prestige",
+      "template": "prestige-levels",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops 2",
+      "value": 55,
+      "prompt": "البرستيج الواحد في مالتي بلاير Black Ops 2، كم لفل؟",
+      "fact": "One prestige in Black Ops 2 multiplayer is 55 levels.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "It is unlocked when the player reaches the maximum rank of 55, with 10 levels in total."
+        },
+        {
+          "source": "The game's own table BO2/ranktable (dump on GitHub, akaTrxgic/CoD-Tables); ranks count from 0, so 54 is level 55",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/BO2/ranktable.csv",
+          "quote": "maxrank,54"
+        }
+      ]
+    },
+    {
+      "key": "ghosts-levels-per-prestige",
+      "template": "prestige-levels",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Ghosts",
+      "value": 60,
+      "prompt": "في المالتي بلاير حق Ghosts، كم لفل في البرستيج الواحد؟",
+      "fact": "One prestige in Ghosts multiplayer is 60 levels.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "When a \"Soldier\" reaches level 60, players have to fill an additional 60,000 XP before reaching the end"
+        },
+        {
+          "source": "The game's own table Ghosts/ranktable (dump on GitHub, akaTrxgic/CoD-Tables); ranks count from 0, so 59 is level 60",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/Ghosts/ranktable.csv",
+          "quote": "maxrank,59"
+        }
+      ]
+    },
+    {
+      "key": "aw-levels-per-prestige",
+      "template": "prestige-levels",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Advanced Warfare",
+      "value": 50,
+      "prompt": "كم لفل لازم تخلص في مالتي بلاير Advanced Warfare عشان تسوي برستيج؟",
+      "fact": "One prestige in Advanced Warfare multiplayer is 50 levels.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "there were originally 15 Prestiges with 50 levels each."
+        },
+        {
+          "source": "GamingBolt, 2014 (Sledgehammer Q&A)",
+          "url": "https://gamingbolt.com/call-of-duty-advanced-warfare-has-15-prestige-levels-new-uplink-mode-13-mp-maps",
+          "quote": "Fifteen prestige levels, with 50 levels per prestige, at launch."
+        }
+      ]
+    },
+    {
+      "key": "cod4-prestige-count",
+      "template": "prestige-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Call of Duty 4 (2007)",
+      "value": 10,
+      "prompt": "النسخة الأصلية من Call of Duty 4 (2007) على الكونسول، كم برستيج كان فيها؟",
+      "fact": "The original Call of Duty 4 (2007) on console has 10 prestiges (Remastered: 20; PC: none).",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "The player can enter Prestige Mode a total of ten times (increased to twenty for Call of Duty: Modern Warfare Remastered)"
+        },
+        {
+          "source": "Wikipedia, Call of Duty 4: Modern Warfare",
+          "url": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare",
+          "quote": "this can be repeated up to ten times"
+        }
+      ]
+    },
+    {
+      "key": "bo-prestige-count",
+      "template": "prestige-count",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops (2010)",
+      "value": 15,
+      "prompt": "في المالتي بلاير حق Black Ops (2010)، كم برستيج كان فيها؟",
+      "fact": "Black Ops (2010) has 15 prestiges.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "The maximum number of Prestige levels is 15."
+        },
+        {
+          "source": "Shacknews, 2011",
+          "url": "https://shacknews.com/article/70916/modern-warfare-3-multiplayer-has-880-total-levels",
+          "quote": "Call of Duty: Black Ops featured 800 levels; fifteen Prestige opportunities"
+        }
+      ]
+    },
+    {
+      "key": "mw3-prestige-count",
+      "template": "prestige-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Modern Warfare 3 (2011)",
+      "value": 20,
+      "prompt": "بعد كل التحديثات، لكم برستيج وصلت Modern Warfare 3 (2011)؟",
+      "fact": "Modern Warfare 3 (2011) launched with 10 prestiges; updates raised it to 15, then 20.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "Version 1.5 added five more prestiges, and update 1.5.1 added another five on Xbox 360 and PS3."
+        },
+        {
+          "source": "The game's own table MW3/rankicontable (dump on GitHub, akaTrxgic/CoD-Tables); the number is the count itself",
+          "url": "https://raw.githubusercontent.com/akaTrxgic/CoD-Tables/main/MW3/rankicontable.csv",
+          "quote": "maxprestige,20"
+        },
+        {
+          "source": "CharlieIntel (Vonderhaar on adding prestiges)",
+          "url": "https://www.charlieintel.com/call-of-duty/vonderhaar-says-treyarch-are-not-fans-of-adding-prestige-levels-after-launch-31097/",
+          "quote": "for their older release, Modern Warfare 3, they added 10 additional prestiges after that title's launch"
+        }
+      ]
+    },
+    {
+      "key": "aw-prestige-count",
+      "template": "prestige-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Advanced Warfare",
+      "value": 15,
+      "prompt": "أول ما نزلت Advanced Warfare، كم برستيج كان فيها؟",
+      "fact": "Advanced Warfare launched with 15 prestiges; 15 more came in March 2015.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "there were originally 15 Prestiges with 50 levels each."
+        },
+        {
+          "source": "GamingBolt, 2014 (Sledgehammer Q&A)",
+          "url": "https://gamingbolt.com/call-of-duty-advanced-warfare-has-15-prestige-levels-new-uplink-mode-13-mp-maps",
+          "quote": "Fifteen prestige levels, with 50 levels per prestige, at launch."
+        }
+      ]
+    },
+    {
+      "key": "bo3-prestige-count",
+      "template": "prestige-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Black Ops 3",
+      "value": 10,
+      "prompt": "في المالتي بلاير حق Black Ops 3، كم برستيج قبل الـPrestige Master؟",
+      "fact": "Black Ops 3 has 10 prestiges, then Prestige Master.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "There are ten prestige levels, with the inclusion of an eleventh emblem, Master Prestige"
+        },
+        {
+          "source": "Activision Support, Prestige Mode in Black Ops III",
+          "url": "https://support.activision.com/uk/en/call-of-duty--black-ops-iii/articles/prestige-mode-in-call-of-duty-black-ops-iii",
+          "quote": "Players can achieve 10 levels of Prestige"
+        }
+      ]
+    },
+    {
+      "key": "iw-prestige-count",
+      "template": "prestige-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "game": "Infinite Warfare",
+      "value": 30,
+      "prompt": "بعد تحديث مارس 2017، كم برستيج صار في Infinite Warfare؟",
+      "fact": "Infinite Warfare went from 10 prestiges to 30 in March 2017.",
+      "sources": [
+        {
+          "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+          "url": "https://callofduty.fandom.com/wiki/Prestige_Mode",
+          "quote": "On March 14, 2017, 20 new Prestiges were added into the game."
+        },
+        {
+          "source": "CharlieIntel, Infinite Warfare patch 1.11",
+          "url": "https://www.charlieintel.com/call-of-duty/patch-update-1-11-infinite-warfare-now-live-ps4xb1pc-new-prestige-levels-42125/",
+          "quote": "there's now a total of 30 prestiges in the game"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Levels: Modern Warfare (2019), Black Ops Cold War, Vanguard, MWII (2022), MWIII (2023)",
+      "reason": "Seasonal levels: the ceiling moved every season, so no single number is right."
+    },
+    {
+      "what": "Levels: Black Ops 3, Infinite Warfare, Black Ops 4, Black Ops 6, Black Ops 7 = 55",
+      "reason": "Same answer as Call of Duty 4 and Black Ops 2. Two questions with 55 are enough; more would teach the number."
+    },
+    {
+      "what": "Count: World at War, Modern Warfare 2 (2009) = 10",
+      "reason": "The game tables say 10, but no second page was found that states the total plainly. Also a third and fourth 10."
+    },
+    {
+      "what": "Count: Black Ops 2 = 10",
+      "reason": "The game table counts 11 because it includes Prestige Master. Same shape and answer as Black Ops 3."
+    },
+    {
+      "what": "Count: Ghosts",
+      "reason": "The wiki says 10 and then that only 9 are real prestiges; players also have 10 soldiers."
+    },
+    {
+      "what": "Count: Modern Warfare 3 (2011) at launch = 10, Advanced Warfare after March 2015 = 30, Infinite Warfare at launch = 10",
+      "reason": "Each game is asked about once, at the moment with the clearer number. The 2015 Advanced Warfare total also depends on how Grand Master is counted."
+    },
+    {
+      "what": "Count: Modern Warfare Remastered",
+      "reason": "20 in the wiki and in the game files, but not checked whether all 20 were there at launch."
+    },
+    {
+      "what": "Count: Black Ops 4, Black Ops 6, Black Ops 7, Modern Warfare (2019) and the seasonal titles",
+      "reason": "Another 10, or no fixed number."
+    }
+  ]
+}
