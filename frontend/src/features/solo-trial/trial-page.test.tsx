@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Providers } from "@/app/providers";
 import { games1 } from "./packs/games-1";
 import type { ChallengeResult } from "./rules";
 import { trackTrial } from "./track";
@@ -8,6 +9,10 @@ import { TrialPage } from "./trial-page";
 vi.mock("./track", async (original) => ({
   ...(await original<typeof import("./track")>()),
   trackTrial: vi.fn(),
+}));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }),
+  usePathname: () => "/try",
 }));
 vi.mock("./trial-card-image", async (original) => ({
   ...(await original<typeof import("./trial-card-image")>()),
@@ -45,8 +50,14 @@ vi.mock("./challenges/race-challenge", () => ({
 }));
 
 const events = () => vi.mocked(trackTrial).mock.calls.map((call) => call[2]);
-const tap = (name: string | RegExp) =>
+let now = 0;
+/** A tap with no pause before it, as the second of a double tap. */
+const tapAtOnce = (name: string | RegExp) =>
   fireEvent.click(screen.getByRole("button", { name }));
+const tap = (name: string | RegExp) => {
+  now += 1_000;
+  tapAtOnce(name);
+};
 
 const results: Record<string, ChallengeResult> = {
   colour: { winner: "player", points: 30, max: 30 },
@@ -69,6 +80,7 @@ beforeEach(() => {
     addEventListener: () => undefined,
     removeEventListener: () => undefined,
   }));
+  vi.spyOn(Date, "now").mockImplementation(() => now);
   window.localStorage.clear();
   window.history.replaceState(null, "", "/try?from=snap");
   vi.mocked(trackTrial).mockClear();
@@ -131,6 +143,30 @@ describe("the solo trial page", () => {
     tap("كمّل");
     expect(screen.getByText("التحدي 2 من 3")).toBeVisible();
     expect(events()).toEqual(["open"]);
+  });
+
+  it("ignores the second of a double tap on the screen it opened", async () => {
+    await open();
+    tap("ابدأ");
+    tapAtOnce("يلا");
+    expect(screen.getByText("التحدي 1 من 3")).toBeVisible();
+    tap("يلا");
+    expect(screen.getByRole("button", { name: "colour" })).toBeVisible();
+  });
+
+  it("opens inside the whole site when the browser refuses storage", async () => {
+    vi.spyOn(window, "localStorage", "get").mockImplementation(() => {
+      throw new DOMException("denied", "SecurityError");
+    });
+    render(
+      <Providers>
+        <TrialPage pack={games1} />
+      </Providers>,
+    );
+    await act(async () => undefined);
+    expect(
+      screen.getByRole("heading", { name: "تقدر على معذه؟" }),
+    ).toBeVisible();
   });
 
   it("forgets the old run when the player starts over", async () => {

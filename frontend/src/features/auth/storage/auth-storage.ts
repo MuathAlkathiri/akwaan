@@ -9,8 +9,29 @@ export const USER_KEY = "akwaan_user";
 const LEGACY_TOKEN_KEY = "lammah_access_token";
 const LEGACY_USER_KEY = "lammah_user";
 
-const browserStorage = () =>
-  typeof window === "undefined" ? undefined : window.localStorage;
+/**
+ * The browser's storage, or nothing where it may not be used. A browser that
+ * blocks it, as some apps' built-in ones do, throws on the property itself or on
+ * each call; that visitor is signed out, and the page still opens.
+ */
+const browserStorage = () => {
+  if (typeof window === "undefined") return undefined;
+  const attempt = <T>(run: (storage: Storage) => T, refused: T): T => {
+    try {
+      return run(window.localStorage);
+    } catch {
+      return refused;
+    }
+  };
+  return {
+    getItem: (key: string) =>
+      attempt<string | null>((storage) => storage.getItem(key), null),
+    setItem: (key: string, value: string) =>
+      attempt((storage) => storage.setItem(key, value), undefined),
+    removeItem: (key: string) =>
+      attempt((storage) => storage.removeItem(key), undefined),
+  };
+};
 
 /** Reads `key`, falling back to `legacyKey` and promoting it to `key`. */
 const readMigrating = (key: string, legacyKey: string): string | null => {

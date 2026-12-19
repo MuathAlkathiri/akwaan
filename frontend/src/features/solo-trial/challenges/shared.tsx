@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useRef, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  type ReactNode,
+} from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { PHONE_GOLD_BUTTON } from "@/features/live-game-session/components/bomb-phone-screen";
 import { Stamp } from "@/features/live-game-session/components/marhala-phone-screen";
@@ -27,6 +34,49 @@ export function useOnce<T>(callback: (value: T) => void): (value: T) => void {
     },
     [callback],
   );
+}
+
+/** Longer than a double tap, shorter than reading anything. */
+const SETTLE_MS = 350;
+
+const ScreenChange = createContext<() => void>(() => undefined);
+
+/**
+ * Drops a tap that lands within a moment of the screen changing under it. Every
+ * screen here keeps its buttons in the same place, so the second of a double
+ * tap would otherwise answer a question nobody has read yet.
+ */
+export function TapGuard({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  const changedAt = useRef(0);
+  const changed = useCallback(() => {
+    changedAt.current = Date.now();
+  }, []);
+  return (
+    <ScreenChange.Provider value={changed}>
+      <div
+        className={className}
+        onClickCapture={(event) => {
+          if (Date.now() - changedAt.current >= SETTLE_MS) return;
+          event.preventDefault();
+          event.stopPropagation();
+        }}
+      >
+        {children}
+      </div>
+    </ScreenChange.Provider>
+  );
+}
+
+/** Tells the guard that the player now sees another screen. */
+export function useScreen(name: string) {
+  const changed = useContext(ScreenChange);
+  useLayoutEffect(() => changed(), [name, changed]);
 }
 
 function Dot({ className }: { className: string }) {

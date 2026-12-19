@@ -12,6 +12,7 @@ import {
   TrialButton,
   TrialHeader,
   useOnce,
+  useScreen,
   type ChallengeProps,
 } from "./shared";
 
@@ -38,6 +39,7 @@ export function ColourChallenge({
   const finish = useOnce(onFinish);
   const item = items[index]!;
   const locked = hues.length > index;
+  useScreen(`${index}-${locked}`);
   const wins = hues.map((hue, at) => scoreColourItem(items[at]!, hue).winner);
 
   return (

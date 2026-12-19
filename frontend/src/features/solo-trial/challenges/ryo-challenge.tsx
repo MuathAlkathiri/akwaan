@@ -16,6 +16,7 @@ import {
   TrialHeader,
   TrialReveal,
   useOnce,
+  useScreen,
   type ChallengeProps,
 } from "./shared";
 
@@ -71,6 +72,7 @@ export function RyoChallenge({
   const [choices, setChoices] = useState<(string | null)[]>([]);
   const finish = useOnce(onFinish);
   const turn = turns[index]!;
+  useScreen(`${index}-${choices.length > index}`);
   const scores = choices.map((choice, at) => scoreRyoTurn(turns[at]!, choice));
   const total = (side: "player" | "opponent") =>
     scores.reduce((sum, score) => sum + score[side], 0);

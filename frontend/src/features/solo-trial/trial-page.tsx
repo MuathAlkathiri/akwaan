@@ -15,7 +15,12 @@ import { TeamMascot } from "@/features/live-game-session/match/components/stage/
 import { ColourChallenge } from "./challenges/colour-challenge";
 import { RaceChallenge } from "./challenges/race-challenge";
 import { RyoChallenge } from "./challenges/ryo-challenge";
-import { TrialButton, type ChallengeProps } from "./challenges/shared";
+import {
+  TapGuard,
+  TrialButton,
+  useScreen,
+  type ChallengeProps,
+} from "./challenges/shared";
 import type { TrialChallenge, TrialChallengeOf, TrialPack } from "./pack";
 import { ResultScreen } from "./result-screen";
 import { trialResult, type ChallengeResult, type TrialResult } from "./rules";
@@ -131,7 +136,7 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
 
   if (state.step === "intro") {
     return (
-      <div className={FRAME}>
+      <TapGuard className={FRAME}>
         <Intro
           pack={pack}
           onStart={start}
@@ -141,13 +146,13 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
               : undefined
           }
         />
-      </div>
+      </TapGuard>
     );
   }
 
   if (state.step === "result") {
     return (
-      <div className={FRAME}>
+      <TapGuard className={FRAME}>
         {final && (
           <ResultScreen
             pack={pack}
@@ -157,7 +162,7 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
             onEvent={count}
           />
         )}
-      </div>
+      </TapGuard>
     );
   }
 
@@ -168,7 +173,7 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
   const Play = play as ComponentType<ChallengeProps<TrialChallenge>>;
 
   return (
-    <div className={FRAME}>
+    <TapGuard className={FRAME}>
       {state.step === "brief" ? (
         <Brief
           step={`التحدي ${index + 1} من ${pack.challenges.length}`}
@@ -184,7 +189,7 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
           onFinish={(result) => finish(index, result)}
         />
       )}
-    </div>
+    </TapGuard>
   );
 }
 
@@ -198,6 +203,7 @@ function Intro({
   onResume?: () => void;
 }) {
   const { name } = pack.opponent;
+  useScreen("intro");
   return (
     <main className="flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-5 text-center font-play text-brand-navy">
       <WorldRays color="#EAE4FA" centerY="42%" className="-z-10" />
@@ -256,6 +262,7 @@ function Brief({
   line: string;
   onPlay: () => void;
 }) {
+  useScreen(step);
   return (
     <main className="flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-5 text-center font-play text-brand-navy">
       <WorldRays color="#EAE4FA" centerY="42%" className="-z-10" />

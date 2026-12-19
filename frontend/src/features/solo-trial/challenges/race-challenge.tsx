@@ -39,6 +39,7 @@ import {
   TrialHeader,
   TrialReveal,
   useOnce,
+  useScreen,
   type ChallengeProps,
 } from "./shared";
 
@@ -138,6 +139,7 @@ export function RaceChallenge({
   const [opponent, setOpponent] = useState(1);
   const [stage, setStage] = useState<Stage>({ step: "board" });
   const turn = turns[turnIndex]!;
+  useScreen(`${turnIndex}-${stage.step}`);
 
   const opponentMoves = () => {
     const { level, correct } = turn.opponent;
@@ -391,6 +393,8 @@ function RaceStage({
       >
         <MarhalaBoard
           spec={board}
+          // A token hopping on the top row leaves the drawing for a moment.
+          className="overflow-visible"
           teams={TEAMS}
           positions={
             beat && movingId ? { ...positions, [movingId]: beat.at } : positions

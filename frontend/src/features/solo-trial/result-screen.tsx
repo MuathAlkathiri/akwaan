@@ -7,7 +7,7 @@ import { TeamMascot } from "@/features/live-game-session/match/components/stage/
 import { downloadBlob, shareImageOrDownload, shareOrCopy } from "@/lib/share";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { TrialButton } from "./challenges/shared";
+import { TrialButton, useScreen } from "./challenges/shared";
 import type { TrialPack } from "./pack";
 import type { TrialResult } from "./rules";
 import type { TrialEvent } from "./track";
@@ -44,6 +44,7 @@ export function ResultScreen({
   const [cardUrl, setCardUrl] = useState<string>();
   const [notice, setNotice] = useState("");
   const [withFriends, setWithFriends] = useState(false);
+  useScreen(withFriends ? "friends" : cardUrl ? "card" : "result");
 
   useEffect(() => {
     let current = true;

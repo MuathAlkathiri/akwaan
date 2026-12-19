@@ -148,7 +148,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div
       className={cn(
-        "relative flex min-h-screen flex-col",
+        "relative flex flex-col",
+        // The trial is as tall as the visible screen; 100vh would let a phone's
+        // address bar add a strip to scroll.
+        isTrial ? "min-h-[100dvh]" : "min-h-screen",
         hasPageArtwork && "isolate bg-white",
       )}
     >

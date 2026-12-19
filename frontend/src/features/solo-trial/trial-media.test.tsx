@@ -91,6 +91,19 @@ describe("a question's clip", () => {
     expect(onGiveUp).toHaveBeenCalledTimes(1);
   });
 
+  it("does not wait for ever after the tap, but does before it", () => {
+    vi.useFakeTimers();
+    const { onGiveUp } = start(audio);
+    act(() => void vi.advanceTimersByTime(60_000));
+    expect(again()).toBeNull();
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      fireEvent.click(screen.getByRole("button", { name: "شغّل الصوت" }));
+      act(() => void vi.advanceTimersByTime(12_100));
+      if (again()) fireEvent.click(again()!);
+    }
+    expect(onGiveUp).toHaveBeenCalledTimes(1);
+  });
+
   it("keeps the question when a replay fails after it was heard", () => {
     const { onGiveUp, node } = start(audio);
     fireEvent.click(screen.getByRole("button", { name: "شغّل الصوت" }));

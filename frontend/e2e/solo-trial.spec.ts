@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import type { TrialQuestion } from "../src/features/solo-trial/pack";
 import { games1 } from "../src/features/solo-trial/packs/games-1";
 
@@ -70,8 +70,16 @@ async function look(page: Page, name: string) {
   expect.soft(outside, `${name} fits`).toEqual([]);
 }
 
-const tap = (page: Page, name: string | RegExp) =>
-  page.getByRole("button", { name }).click();
+/** A tap by someone who has seen the screen: the trial drops a double tap. */
+async function tap(page: Page, target: string | RegExp | Locator) {
+  const button =
+    typeof target === "string" || target instanceof RegExp
+      ? page.getByRole("button", { name: target })
+      : target;
+  await expect(button).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(400);
+  await button.click();
+}
 
 const right = (question: TrialQuestion) =>
   question.options.find((entry) => entry.id === question.correctOptionId)!;
@@ -95,9 +103,7 @@ async function playRyo(page: Page) {
     await expect(page.getByText(turn.question.prompt)).toBeVisible();
     await look(page, `2${index}-ryo-${turn.by}`);
     if (turn.by === "player") {
-      await page
-        .getByRole("button", { name: right(turn.question).label })
-        .click();
+      await tap(page, right(turn.question).label);
     } else {
       const truth = turn.opponentOptionId === turn.question.correctOptionId;
       await tap(page, truth ? /متأكد منه/ : /شاك فيه/);
@@ -110,11 +116,9 @@ async function playRyo(page: Page) {
 async function playRace(page: Page) {
   if (race.kind !== "race") return;
   for (const [index, turn] of race.turns.entries()) {
-    await page
-      .getByRole("button", { name: /^(اختر المستوى|دورك)$/ })
-      .click({ timeout: 30_000 });
+    await tap(page, /^(اختر المستوى|دورك)$/);
     if (index === 0) await look(page, "31-race-level");
-    await page.getByTestId("marhala-difficulty-hard").click();
+    await tap(page, page.getByTestId("marhala-difficulty-hard"));
 
     const asked = turn.questions.hard;
     const option = page.getByTestId(/^marhala-option-/).first();
@@ -134,7 +138,7 @@ async function playRace(page: Page) {
     const shown = (await page.getByText(asked.prompt).isVisible())
       ? asked
       : asked.alternate!;
-    await page.getByTestId(`marhala-option-${right(shown).id}`).click();
+    await tap(page, page.getByTestId(`marhala-option-${right(shown).id}`));
     if (index === 0) await look(page, "34-race-throw");
     await tap(page, "ارم النرد");
     if (index === 0) await look(page, "35-race-rolled");
@@ -146,6 +150,18 @@ async function playRace(page: Page) {
 }
 
 test.describe("the solo trial", () => {
+  test("a double tap never reaches the next screen", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
+    await page.goto("/try");
+    const start = page.getByRole("button", { name: "ابدأ" });
+    await expect(start).toBeVisible();
+    await page.waitForTimeout(1_000);
+    await start.dblclick();
+    await page.waitForTimeout(600);
+    await expect(page.getByText("التحدي 1 من 3")).toBeVisible();
+  });
+
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 360, height: 640 },

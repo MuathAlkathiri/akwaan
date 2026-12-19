@@ -134,14 +134,33 @@ function Picture(props: AttemptProps) {
 
 function Clip(props: AttemptProps) {
   const audio = useRef<HTMLAudioElement>(null);
-  const [state, setState] = useState<"new" | "playing" | "heard">("new");
+  const [state, setState] = useState<"new" | "waiting" | "playing" | "heard">(
+    "new",
+  );
+  const callbacks = useRef(props);
+  useEffect(() => {
+    callbacks.current = props;
+  });
+
+  // Counted from the tap: before it, the player has simply not asked yet.
+  useEffect(() => {
+    if (state !== "waiting") return;
+    const timer = window.setTimeout(
+      () => callbacks.current.onFail(),
+      PATIENCE_MS,
+    );
+    return () => window.clearTimeout(timer);
+  }, [state]);
 
   const play = () => {
     const node = audio.current;
     if (!node) return;
+    if (state === "new") setState("waiting");
     node.currentTime = 0;
     // A refused tap leaves the button where it is; a broken file says `error`.
-    node.play()?.catch(() => undefined);
+    node
+      .play()
+      ?.catch(() => setState((was) => (was === "waiting" ? "new" : was)));
   };
 
   return (
@@ -160,14 +179,19 @@ function Clip(props: AttemptProps) {
       <button
         type="button"
         onClick={play}
+        disabled={state === "waiting"}
         className="box-border flex h-[clamp(60px,10dvh,76px)] items-center justify-center gap-3 rounded-full border-[3px] border-brand-navy bg-[hsl(var(--brand-gold))] px-7 font-play text-[24px] font-bold shadow-[4px_5px_0_hsl(var(--brand-navy))] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))]"
       >
-        {state === "new" ? (
+        {state === "new" || state === "waiting" ? (
           <Play className="size-6 fill-current" aria-hidden />
         ) : (
           <RotateCcw className="size-6" aria-hidden />
         )}
-        {state === "new" ? "شغّل الصوت" : "إعادة"}
+        {state === "new"
+          ? "شغّل الصوت"
+          : state === "waiting"
+            ? "نجهّز الصوت…"
+            : "إعادة"}
       </button>
     </div>
   );
