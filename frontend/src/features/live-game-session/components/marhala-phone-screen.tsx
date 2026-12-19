@@ -209,6 +209,7 @@ export function MarhalaPhoneAnswer({
   onPick,
   typed,
   disabled,
+  compact = false,
 }: {
   timer?: { seconds: number; fraction: number };
   levelLabel: string;
@@ -220,6 +221,8 @@ export function MarhalaPhoneAnswer({
   onPick?: (optionId: string) => void;
   typed?: ReactNode;
   disabled: boolean;
+  /** Lower choices, so a picture above them keeps its size on a short phone. */
+  compact?: boolean;
 }) {
   return (
     <PhoneFrameBody>
@@ -246,7 +249,10 @@ export function MarhalaPhoneAnswer({
         </h1>
         {options ? (
           <div
-            className="flex flex-col gap-[min(1.9dvh,15px)]"
+            className={cn(
+              "flex flex-col gap-[min(1.9dvh,15px)]",
+              compact && "gap-[min(1.5dvh,12px)]",
+            )}
             data-testid="marhala-options"
           >
             {options.map((option, index) => (
@@ -256,7 +262,10 @@ export function MarhalaPhoneAnswer({
                 data-testid={`marhala-option-${option.id}`}
                 disabled={!onPick || disabled}
                 onClick={onPick ? () => onPick(option.id) : undefined}
-                className="box-border flex h-[clamp(48px,10dvh,78px)] w-full items-center gap-4 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-4 text-right font-question text-[25px] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:cursor-default"
+                className={cn(
+                  "box-border flex h-[clamp(48px,10dvh,78px)] w-full items-center gap-4 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-4 text-right font-question text-[25px] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:cursor-default",
+                  compact && "h-[clamp(46px,7.4dvh,64px)]",
+                )}
               >
                 <span className="size-[min(5.6dvh,44px)] flex-none rounded-xl bg-[#57429F] text-center text-[25px] leading-[min(5.4dvh,42px)] text-white">
                   {OPTION_LETTERS[index]}

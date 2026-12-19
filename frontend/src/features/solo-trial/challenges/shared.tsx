@@ -52,7 +52,8 @@ export function TrialHeader({
 }: {
   opponentName: string;
   score: { player: ReactNode; opponent: ReactNode };
-  tag: string;
+  /** Absent where the screen below says it itself. */
+  tag?: string;
 }) {
   return (
     <header className="grid flex-none grid-cols-[1fr_auto_1fr] items-center gap-2 px-[18px] pb-1 pt-3 font-play text-[18px] font-bold leading-7 text-brand-navy">
@@ -72,12 +73,14 @@ export function TrialHeader({
         <bdi className="truncate">{opponentName}</bdi>
         <Dot className="bg-team-2-base" />
       </span>
-      <span
-        data-testid="trial-tag"
-        className="col-span-3 mt-0.5 text-center text-[16px] font-medium leading-6 text-brand-slate"
-      >
-        <bdi>{tag}</bdi>
-      </span>
+      {tag && (
+        <span
+          data-testid="trial-tag"
+          className="col-span-3 mt-0.5 text-center text-[16px] font-medium leading-6 text-brand-slate"
+        >
+          <bdi>{tag}</bdi>
+        </span>
+      )}
     </header>
   );
 }
