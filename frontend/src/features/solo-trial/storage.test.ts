@@ -5,7 +5,7 @@ import { trialResult, type ChallengeResult } from "./rules";
 import { readTrialSave, saveFirstResult, saveProgress } from "./storage";
 
 const EMPTY = { progress: null, first: null };
-const KEY = "akwaan:trial:games-1:v1";
+const KEY = "akwaan:trial:games-1:v2";
 const won: ChallengeResult = { winner: "player", points: 24, max: 30 };
 const lost: ChallengeResult = { winner: "opponent", points: 10, max: 30 };
 
@@ -36,7 +36,7 @@ describe("the saved trial", () => {
 
   it("starts fresh on another version of the pack", () => {
     saveProgress(games1, [won]);
-    const next: TrialPack = { ...games1, version: 2 };
+    const next: TrialPack = { ...games1, version: games1.version + 1 };
     expect(readTrialSave(next)).toEqual(EMPTY);
   });
 

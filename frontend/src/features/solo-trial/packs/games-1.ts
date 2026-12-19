@@ -45,11 +45,14 @@ const file = (name: string) => `/try/games-1/${name}`;
 
 /**
  * The files in `public/try/games-1/`. A question whose picture or clip is not
- * listed here asks its text alternate from the start, so one file can be pulled
+ * listed here plays its alternate from the start, so one file can be pulled
  * by deleting its line. Where each came from: `SOURCES.md` beside them.
  * `cod-announcer.mp3` is missing: YouTube refused the download.
  */
 const PUBLISHED_FILES: readonly string[] = [
+  "colour-axe.webp",
+  "colour-robot.webp",
+  "colour-poison.webp",
   "cod-map.webp",
   "cod-weapon.webp",
   "fifa-neuer.webp",
@@ -60,7 +63,7 @@ const PUBLISHED_FILES: readonly string[] = [
 
 const games1Draft: TrialPack = {
   id: "games-1",
-  version: 1,
+  version: 2,
   title: "الألعاب",
   opponent: { name: "مقمق" },
   disclaimer: "أسئلة من محبين الألعاب، وما لها علاقة رسمية بالشركات المالكة",
@@ -70,25 +73,46 @@ const games1Draft: TrialPack = {
       world: "الألعاب",
       items: [
         {
-          id: "colour-car",
-          prompt: "وش كان لون السيارة؟",
-          drawing: "car",
-          hue: 285,
-          opponentHue: 265,
+          id: "colour-axe",
+          prompt: "وش كان لون توهج الفأس؟",
+          picture: { url: file("colour-axe.webp"), alt: "فأس كريتوس" },
+          hue: 190,
+          opponentHue: 210,
+          alternate: {
+            id: "colour-car",
+            prompt: "وش كان لون السيارة؟",
+            drawing: "car",
+            hue: 285,
+            opponentHue: 265,
+          },
         },
         {
-          id: "colour-boot",
-          prompt: "وش كان لون الجزمة؟",
-          drawing: "boot",
-          hue: 165,
-          opponentHue: 215,
+          id: "colour-robot",
+          prompt: "وش كان لون الروبوت؟",
+          picture: { url: file("colour-robot.webp"), alt: "روبوت دي فا" },
+          hue: 319,
+          opponentHue: 269,
+          alternate: {
+            id: "colour-boot",
+            prompt: "وش كان لون الجزمة؟",
+            drawing: "boot",
+            hue: 165,
+            opponentHue: 215,
+          },
         },
         {
-          id: "colour-controller",
-          prompt: "وش كان لون يد التحكم؟",
-          drawing: "controller",
-          hue: 225,
-          opponentHue: 218,
+          id: "colour-poison",
+          prompt: "وش كان لون السم؟",
+          picture: { url: file("colour-poison.webp"), alt: "يد فايبر والسم" },
+          hue: 141,
+          opponentHue: 148,
+          alternate: {
+            id: "colour-controller",
+            prompt: "وش كان لون يد التحكم؟",
+            drawing: "controller",
+            hue: 225,
+            opponentHue: 218,
+          },
         },
       ],
     },
@@ -340,34 +364,42 @@ const games1Draft: TrialPack = {
 
 /** The pack as it plays when only `files` are there to be shown. */
 export function games1With(files: readonly string[]): TrialPack {
+  const missing = (shown?: { url: string }) =>
+    shown !== undefined && !files.some((name) => file(name) === shown.url);
   const asked = (entry: TrialQuestion): TrialQuestion =>
-    entry.media &&
-    entry.alternate &&
-    !files.some((name) => file(name) === entry.media?.url)
-      ? entry.alternate
-      : entry;
+    missing(entry.media) ? (entry.alternate ?? entry) : entry;
   return {
     ...games1Draft,
     challenges: games1Draft.challenges.map((challenge) =>
-      challenge.kind === "race"
+      challenge.kind === "colour"
         ? {
             ...challenge,
-            turns: challenge.turns.map((turn) => ({
-              ...turn,
-              questions: {
-                easy: asked(turn.questions.easy),
-                medium: asked(turn.questions.medium),
-                hard: asked(turn.questions.hard),
-              },
-            })),
+            items: challenge.items.map((item) =>
+              missing(item.picture) ? (item.alternate ?? item) : item,
+            ),
           }
-        : challenge,
+        : challenge.kind === "race"
+          ? {
+              ...challenge,
+              turns: challenge.turns.map((turn) => ({
+                ...turn,
+                questions: {
+                  easy: asked(turn.questions.easy),
+                  medium: asked(turn.questions.medium),
+                  hard: asked(turn.questions.hard),
+                },
+              })),
+            }
+          : challenge,
     ),
   };
 }
 
 /** Every file the pack was written for. */
 export const GAMES_1_FILES: readonly string[] = [
+  "colour-axe.webp",
+  "colour-robot.webp",
+  "colour-poison.webp",
   "cod-map.webp",
   "cod-weapon.webp",
   "cod-announcer.mp3",

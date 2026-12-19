@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play, RotateCcw } from "lucide-react";
-import type { TrialChallenge, TrialQuestion } from "./pack";
+import { cn } from "@/lib/utils";
+import { trialFiles, type TrialChallenge, type TrialQuestion } from "./pack";
 
 type Media = NonNullable<TrialQuestion["media"]>;
 
@@ -12,16 +13,20 @@ const PATIENCE_MS = 12_000;
 /**
  * A question's picture or clip. The question's clock waits for `onReady`: the
  * picture has loaded, or the clip was heard. One failure offers another try;
- * the second hands the question over to its text alternate.
+ * the second hands the question over to its alternate.
  */
 export function TrialMedia({
   media,
   onReady,
   onGiveUp,
+  className,
 }: {
   media: Media;
-  onReady: () => void;
+  /** Given the address that worked, for showing the picture again. */
+  onReady: (address: string) => void;
   onGiveUp: () => void;
+  /** The picture's size, where a question's is not it. */
+  className?: string;
 }) {
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -30,7 +35,7 @@ export function TrialMedia({
   const succeed = () => {
     if (ready.current) return;
     ready.current = true;
-    onReady();
+    onReady(addressOf({ media, attempt }));
   };
   const fail = () => {
     // Heard once already: the question stands, whatever a replay does.
@@ -58,7 +63,13 @@ export function TrialMedia({
       </div>
     );
   }
-  const props = { media, attempt, onReady: succeed, onFail: fail };
+  const props = {
+    media,
+    attempt,
+    className,
+    onReady: succeed,
+    onFail: fail,
+  };
   return media.type === "image" ? (
     <Picture key={attempt} {...props} />
   ) : (
@@ -69,12 +80,16 @@ export function TrialMedia({
 interface AttemptProps {
   media: Media;
   attempt: number;
+  className?: string;
   onReady: () => void;
   onFail: () => void;
 }
 
 /** A second try asks for another address, past whatever the first one cached. */
-const addressOf = ({ media, attempt }: AttemptProps) =>
+const addressOf = ({
+  media,
+  attempt,
+}: Pick<AttemptProps, "media" | "attempt">) =>
   attempt ? `${media.url}?retry=${attempt}` : media.url;
 
 function Picture(props: AttemptProps) {
@@ -124,7 +139,10 @@ function Picture(props: AttemptProps) {
         onError={props.onFail}
         className={
           loaded
-            ? "max-h-[min(28dvh,270px)] max-w-full rounded-2xl border-[3px] border-brand-navy bg-brand-lavender object-contain"
+            ? cn(
+                "max-h-[min(28dvh,270px)] max-w-full rounded-2xl border-[3px] border-brand-navy bg-brand-lavender object-contain",
+                props.className,
+              )
             : "absolute size-px opacity-0"
         }
       />
@@ -199,16 +217,12 @@ function Clip(props: AttemptProps) {
 
 /** Starts fetching a challenge's pictures and clips while its brief is read. */
 export function preloadTrialMedia(challenge: TrialChallenge | undefined) {
-  if (challenge?.kind !== "race") return;
-  for (const turn of challenge.turns) {
-    for (const { media } of Object.values(turn.questions)) {
-      if (!media) continue;
-      if (media.type === "image") new Image().src = media.url;
-      else {
-        const clip = new Audio();
-        clip.preload = "auto";
-        clip.src = media.url;
-      }
+  for (const media of challenge ? trialFiles(challenge) : []) {
+    if (media.type === "image") new Image().src = media.url;
+    else {
+      const clip = new Audio();
+      clip.preload = "auto";
+      clip.src = media.url;
     }
   }
 }

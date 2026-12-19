@@ -16,7 +16,7 @@ import {
 const colour = games1.challenges[0] as TrialChallengeOf<"colour">;
 const ryo = games1.challenges[1] as TrialChallengeOf<"ryo">;
 const race = games1.challenges[2] as TrialChallengeOf<"race">;
-const [car] = colour.items as [(typeof colour.items)[0]];
+const [axe] = colour.items as [(typeof colour.items)[0]];
 const { turns } = ryo;
 const { board } = race;
 
@@ -31,29 +31,29 @@ const PERFECT = turns.map((turn) =>
 
 describe("the colour challenge", () => {
   it("gives the nearer side the item and points by distance", () => {
-    expect(scoreColourItem(car, 285)).toEqual({ winner: "player", points: 10 });
-    expect(scoreColourItem(car, 250)).toEqual({
+    expect(scoreColourItem(axe, 190)).toEqual({ winner: "player", points: 10 });
+    expect(scoreColourItem(axe, 155)).toEqual({
       winner: "opponent",
       points: 6,
     });
   });
   it("gives a tie to nobody", () => {
-    expect(scoreColourItem(car, 305)).toEqual({ winner: null, points: 8 });
+    expect(scoreColourItem(axe, 170)).toEqual({ winner: null, points: 8 });
   });
   it("gives an unmoved pointer nothing", () => {
-    expect(scoreColourItem(car, null)).toEqual({
+    expect(scoreColourItem(axe, null)).toEqual({
       winner: "opponent",
       points: 0,
     });
   });
   it("never goes below zero and wraps round the wheel", () => {
-    expect(scoreColourItem(car, 105).points).toBe(0);
+    expect(scoreColourItem(axe, 10).points).toBe(0);
     expect(
-      scoreColourItem({ ...car, hue: 355, opponentHue: 300 }, 5).points,
+      scoreColourItem({ ...axe, hue: 355, opponentHue: 300 }, 5).points,
     ).toBe(9);
   });
   it("is won by whoever took more items, out of 30", () => {
-    expect(colourResult(colour.items, [285, 165, 225])).toEqual({
+    expect(colourResult(colour.items, [190, 319, 141])).toEqual({
       winner: "player",
       points: 30,
       max: 30,
@@ -63,11 +63,11 @@ describe("the colour challenge", () => {
       points: 0,
       max: 30,
     });
-    expect(colourResult(colour.items, [285, null, null]).winner).toBe(
+    expect(colourResult(colour.items, [190, null, null]).winner).toBe(
       "opponent",
     );
     // One each and one tie.
-    expect(colourResult(colour.items, [305, 165, null]).winner).toBeNull();
+    expect(colourResult(colour.items, [170, 319, null]).winner).toBeNull();
   });
 });
 

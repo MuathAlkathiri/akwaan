@@ -29,7 +29,7 @@ describe("trackTrial", () => {
     });
     expect(JSON.parse(init.body)).toEqual({
       packId: "games-1",
-      version: 1,
+      version: 2,
       source: "x",
       event: "open",
     });

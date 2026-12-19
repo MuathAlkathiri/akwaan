@@ -10,8 +10,8 @@ import {
 } from "react";
 import Image from "next/image";
 import { WorldRays } from "@/components/akwaan/world-rays";
-import { Stamp } from "@/features/live-game-session/components/marhala-phone-screen";
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
+import { briefSteps, TrialBrief } from "./brief";
 import { ColourChallenge } from "./challenges/colour-challenge";
 import { RaceChallenge } from "./challenges/race-challenge";
 import { RyoChallenge } from "./challenges/ryo-challenge";
@@ -38,23 +38,19 @@ import { preloadTrialMedia } from "./trial-media";
 const CHALLENGES: {
   [K in TrialChallenge["kind"]]: {
     name: string;
-    brief: (opponentName: string) => string;
     play: ComponentType<ChallengeProps<TrialChallengeOf<K>>>;
   };
 } = {
   colour: {
     name: "تذكّر اللون",
-    brief: () => "شوف اللون 3 ثواني، وبعدها رجّعه من ذاكرتك",
     play: ColourChallenge,
   },
   ryo: {
     name: "اقرأ خصمك",
-    brief: (name) => `جاوب صح، ولا جا دور ${name} قول: متأكد ولا شاك؟`,
     play: RyoChallenge,
   },
   race: {
     name: "المرحلة",
-    brief: (name) => `كل ما صعّبت السؤال مشيت أكثر، اسبق ${name} في 3 أدوار`,
     play: RaceChallenge,
   },
 };
@@ -168,17 +164,19 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
 
   const { index } = state;
   const challenge = pack.challenges[index];
-  const { name, brief, play } = CHALLENGES[challenge.kind];
+  const { name, play } = CHALLENGES[challenge.kind];
   // The record above pairs each kind with its own module.
   const Play = play as ComponentType<ChallengeProps<TrialChallenge>>;
 
   return (
     <TapGuard className={FRAME}>
       {state.step === "brief" ? (
-        <Brief
-          step={`التحدي ${index + 1} من ${pack.challenges.length}`}
-          name={name}
-          line={brief(pack.opponent.name)}
+        <TrialBrief
+          tag={`التحدي ${index + 1} من ${pack.challenges.length}`}
+          title={name}
+          standing={index > 0 ? trialResult(state.results).wins : undefined}
+          opponentName={pack.opponent.name}
+          steps={briefSteps(challenge, pack.opponent.name)}
           onPlay={() => dispatch({ type: "play" })}
         />
       ) : (
@@ -224,8 +222,12 @@ function Intro({
         <h1 className="m-0 text-[42px] font-bold leading-[60px]">
           تقدر على {name}؟
         </h1>
-        <p className="m-0 text-[23px] font-bold leading-9">
-          {pack.challenges.length} تحديات، بدون تسجيل
+        <p className="m-0 max-w-[330px] text-[21px] font-bold leading-[34px] [text-wrap:balance]">
+          أنت ضده في {pack.challenges.length} تحديات قصيرة، واللي يفوز بتحديات
+          أكثر يكسب.
+        </p>
+        <p className="m-0 rounded-full border-[2.5px] border-brand-navy bg-brand-mint px-5 text-[18px] font-bold leading-[34px]">
+          بدون تسجيل
         </p>
       </div>
       <div className="flex flex-none flex-col items-center gap-2">
@@ -247,39 +249,6 @@ function Intro({
           {name} خصم تجريبي، وحركاته نفسها للكل
         </p>
       </div>
-    </main>
-  );
-}
-
-function Brief({
-  step,
-  name,
-  line,
-  onPlay,
-}: {
-  step: string;
-  name: string;
-  line: string;
-  onPlay: () => void;
-}) {
-  useScreen(step);
-  return (
-    <main className="flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-5 text-center font-play text-brand-navy">
-      <WorldRays color="#EAE4FA" centerY="42%" className="-z-10" />
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[3.4dvh]">
-        <p className="m-0 text-[20px] font-medium leading-8 text-brand-slate">
-          {step}
-        </p>
-        <h1 className="m-0">
-          <Stamp tone="green" size={44}>
-            {name}
-          </Stamp>
-        </h1>
-        <p className="m-0 max-w-[320px] text-[25px] font-bold leading-[42px] [text-wrap:balance]">
-          {line}
-        </p>
-      </div>
-      <TrialButton onClick={onPlay}>يلا</TrialButton>
     </main>
   );
 }

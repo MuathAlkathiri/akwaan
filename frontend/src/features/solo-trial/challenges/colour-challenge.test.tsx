@@ -6,9 +6,10 @@ import { games1 } from "../packs/games-1";
 import { ColourChallenge } from "./colour-challenge";
 
 const challenge = games1.challenges[0] as TrialChallengeOf<"colour">;
+const [axe, robot] = challenge.items;
 const pass = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
-const paint = () =>
-  screen.getByTestId("trial-drawing").getAttribute("data-fill");
+const picture = () => screen.getByTestId<HTMLImageElement>("trial-picture");
+const loaded = () => fireEvent.load(screen.getByAltText(axe!.picture!.alt));
 const choose = (hue: number) =>
   fireEvent.change(screen.getByRole("slider"), {
     target: { value: String(hue) },
@@ -34,36 +35,49 @@ const start = () => {
   );
   return onFinish;
 };
+/** Past the three seconds, with the pointer in hand. */
+const look = () => {
+  loaded();
+  pass(3_100);
+};
 
 describe("تذكّر اللون, alone", () => {
-  it("shows the colour for three seconds, then takes it away", () => {
+  it("counts the three seconds from the picture, then takes its colour away", () => {
     start();
-    expect(paint()).toBe(hueColour(285));
+    pass(8_000);
     expect(screen.queryByRole("slider")).toBeNull();
+    loaded();
     pass(2_800);
-    expect(paint()).toBe(hueColour(285));
+    expect(screen.queryByRole("slider")).toBeNull();
     pass(300);
-    expect(paint()).toBe("#B9BDC9");
-    expect(screen.getByText("وش كان لون السيارة؟")).toBeInTheDocument();
+    expect(picture()).toHaveAttribute("src", axe!.picture!.url);
+    expect(picture()).toHaveClass("grayscale");
+    expect(screen.getByText(axe!.prompt)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "ثبّتها" })).toBeDisabled();
   });
 
-  it("reveals both colours, the right one and who was nearer", () => {
+  it("reveals the picture in colour, both choices and who was nearer", () => {
     start();
-    pass(3_100);
-    choose(280);
+    look();
+    choose(axe!.hue - 5);
     press("ثبّتها");
     expect(screen.getByText("أنت الأقرب!")).toBeInTheDocument();
     const swatch = (name: string) => screen.getByLabelText(name);
-    expect(swatch("لونك")).toHaveStyle({ background: hueColour(280) });
-    expect(swatch("لون مقمق")).toHaveStyle({ background: hueColour(265) });
-    expect(paint()).toBe(hueColour(285));
+    expect(swatch("لونك")).toHaveStyle({
+      background: hueColour(axe!.hue - 5),
+    });
+    expect(swatch("الصح")).toHaveStyle({ background: hueColour(axe!.hue) });
+    expect(swatch("لون مقمق")).toHaveStyle({
+      background: hueColour(axe!.opponentHue),
+    });
+    expect(picture()).not.toHaveClass("grayscale");
     expect(screen.getByTestId("trial-score")).toHaveTextContent("1 : 0");
   });
 
-  it("plays the three drawings and finishes once", () => {
+  it("plays the three pictures and finishes once", () => {
     const onFinish = start();
     for (const item of challenge.items) {
+      fireEvent.load(screen.getByAltText(item.picture!.alt));
       pass(3_100);
       expect(screen.getByText(item.prompt)).toBeInTheDocument();
       choose(item.hue);
@@ -81,10 +95,38 @@ describe("تذكّر اللون, alone", () => {
     });
   });
 
+  it("plays and scores the drawing when the picture fails twice", () => {
+    start();
+    fireEvent.error(screen.getByAltText(axe!.picture!.alt));
+    press("حاول مرة ثانية");
+    fireEvent.error(screen.getByAltText(axe!.picture!.alt));
+    const drawn = axe!.alternate!;
+    const paint = () =>
+      screen.getByTestId("trial-drawing").getAttribute("data-fill");
+    expect(paint()).toBe(hueColour(drawn.hue));
+    pass(3_100);
+    expect(paint()).toBe("#B9BDC9");
+    expect(screen.getByText(drawn.prompt)).toBeInTheDocument();
+    choose(drawn.hue);
+    press("ثبّتها");
+    expect(screen.getByText("جبت 10 من 10")).toBeInTheDocument();
+    press("التالي");
+    // The next round has its own picture again.
+    expect(screen.getByAltText(robot!.picture!.alt)).toBeInTheDocument();
+  });
+
+  it("keeps the address that worked when the first try failed", () => {
+    start();
+    fireEvent.error(screen.getByAltText(axe!.picture!.alt));
+    press("حاول مرة ثانية");
+    look();
+    expect(picture()).toHaveAttribute("src", `${axe!.picture!.url}?retry=1`);
+  });
+
   it("counts a double tap on «ثبّتها» once", () => {
     start();
-    pass(3_100);
-    choose(285);
+    look();
+    choose(axe!.hue);
     const lock = screen.getByRole("button", { name: "ثبّتها" });
     act(() => {
       lock.click();
@@ -92,20 +134,20 @@ describe("تذكّر اللون, alone", () => {
     });
     expect(screen.getByText("أنت الأقرب!")).toBeInTheDocument();
     press("التالي");
-    expect(paint()).toBe(hueColour(165));
+    expect(screen.getByAltText(robot!.picture!.alt)).toBeInTheDocument();
   });
 
   it("takes the pointer where it stands when the time runs out", () => {
     start();
-    pass(3_100);
-    choose(285);
+    look();
+    choose(axe!.hue);
     pass(15_100);
     expect(screen.getByText("أنت الأقرب!")).toBeInTheDocument();
   });
 
   it("gives the item away when the pointer never moved", () => {
     start();
-    pass(3_100);
+    look();
     pass(15_100);
     expect(screen.getByText("مقمق أقرب")).toBeInTheDocument();
     expect(screen.getByText("ما اخترت لون")).toBeInTheDocument();
@@ -113,8 +155,8 @@ describe("تذكّر اللون, alone", () => {
 
   it("says so when both are as near", () => {
     start();
-    pass(3_100);
-    choose(305);
+    look();
+    choose(axe!.hue - 20);
     press("ثبّتها");
     expect(screen.getByText("نفس القرب!")).toBeInTheDocument();
     expect(screen.getByTestId("trial-score")).toHaveTextContent("0 : 0");

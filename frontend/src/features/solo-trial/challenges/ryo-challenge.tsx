@@ -7,6 +7,7 @@ import {
   RyoPhoneRead,
 } from "@/features/live-game-session/components/ryo-phone-screen";
 import type { RyoItem } from "@/features/live-game-session/components/ryo-view-model";
+import { ryoSteps, TrialBrief } from "../brief";
 import type { RyoTurn, TrialChallengeOf, TrialQuestion } from "../pack";
 import { ryoResult, scoreRyoTurn } from "../rules";
 import { useTrialClock } from "../use-trial-clock";
@@ -72,7 +73,13 @@ export function RyoChallenge({
   const [choices, setChoices] = useState<(string | null)[]>([]);
   const finish = useOnce(onFinish);
   const turn = turns[index]!;
-  useScreen(`${index}-${choices.length > index}`);
+  // The page explained the first turn. The other kind is explained here, just
+  // before its own first turn, and no clock runs until «يلا».
+  const [explained, setExplained] = useState<readonly RyoTurn["by"][]>([
+    turns[0]!.by,
+  ]);
+  const explaining = !explained.includes(turn.by);
+  useScreen(`${index}-${choices.length > index}-${explaining}`);
   const scores = choices.map((choice, at) => scoreRyoTurn(turns[at]!, choice));
   const total = (side: "player" | "opponent") =>
     scores.reduce((sum, score) => sum + score[side], 0);
@@ -82,9 +89,20 @@ export function RyoChallenge({
       <TrialHeader
         opponentName={opponentName}
         score={{ player: total("player"), opponent: total("opponent") }}
-        tag={`${turn.by === "player" ? "سؤالك" : `سؤال ${opponentName}`} · ${turn.question.game}`}
+        tag={
+          explaining
+            ? undefined
+            : `${turn.by === "player" ? "سؤالك" : `سؤال ${opponentName}`} · ${turn.question.game}`
+        }
       />
-      {choices.length > index ? (
+      {explaining ? (
+        <TrialBrief
+          title={turn.by === "player" ? "دورك" : `دور ${opponentName}`}
+          opponentName={opponentName}
+          steps={ryoSteps(turn.by, opponentName)}
+          onPlay={() => setExplained([...explained, turn.by])}
+        />
+      ) : choices.length > index ? (
         <RyoReveal
           turn={turn}
           choice={choices[index] ?? null}

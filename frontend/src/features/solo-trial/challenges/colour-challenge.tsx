@@ -6,7 +6,8 @@ import { ClosestPhonePointer } from "@/features/live-game-session/components/clo
 import { cn } from "@/lib/utils";
 import { TrialDrawing } from "../drawings";
 import type { ColourItem, TrialChallengeOf } from "../pack";
-import { colourResult, scoreColourItem } from "../rules";
+import { COLOUR_LOOK_SECONDS, colourResult, scoreColourItem } from "../rules";
+import { TrialMedia } from "../trial-media";
 import { useTrialClock } from "../use-trial-clock";
 import {
   TrialButton,
@@ -16,23 +17,30 @@ import {
   type ChallengeProps,
 } from "./shared";
 
-const SHOW_MS = 3_000;
 const CHOOSE_MS = 15_000;
 /** The drawing with its colour taken away. */
 const GREY = "#B9BDC9";
 const NUDGE = 2;
+const DRAWN_SIZE = "h-[clamp(84px,17dvh,150px)]";
 
 /**
- * «تذكّر اللون» for one person. The TV's half (the drawing) and the phone's
+ * «تذكّر اللون» for one person. The TV's half (the picture) and the phone's
  * (the pointer) share one screen: three seconds of colour, then grey and the
- * pointer, then both colours beside the right one.
+ * pointer, then both colours beside the right one. A picture that will not load
+ * gives its round to a drawing, with that drawing's own question and colour.
  */
 export function ColourChallenge({
   challenge,
   opponentName,
   onFinish,
 }: ChallengeProps<TrialChallengeOf<"colour">>) {
-  const { items } = challenge;
+  /** The rounds whose picture failed: each plays its drawing instead. */
+  const [drawn, setDrawn] = useState<readonly number[]>([]);
+  const items = challenge.items.map((entry, at) =>
+    drawn.includes(at) ? (entry.alternate ?? entry) : entry,
+  );
+  /** The address this round's picture did load from. */
+  const [address, setAddress] = useState<string>();
   const [index, setIndex] = useState(0);
   /** What the player locked for each drawing; `null` is never having chosen. */
   const [hues, setHues] = useState<(number | null)[]>([]);
@@ -55,18 +63,25 @@ export function ColourChallenge({
       {locked ? (
         <ColourReveal
           item={item}
+          address={address}
           hue={hues[index] ?? null}
           opponentName={opponentName}
-          onNext={() =>
-            index + 1 < items.length
-              ? setIndex(index + 1)
-              : finish(colourResult(items, hues))
-          }
+          onNext={() => {
+            if (index + 1 === items.length) {
+              finish(colourResult(items, hues));
+              return;
+            }
+            setAddress(undefined);
+            setIndex(index + 1);
+          }}
         />
       ) : (
         <ColourRound
           key={item.id}
           item={item}
+          address={address}
+          onShown={setAddress}
+          onGiveUp={() => setDrawn([...drawn, index])}
           onLock={(hue) =>
             setHues((now) => (now.length === index ? [...now, hue] : now))
           }
@@ -76,20 +91,64 @@ export function ColourChallenge({
   );
 }
 
-const DRAWING = "mx-auto w-full";
+/** What carries the colour: the picture already loaded, or our own drawing. */
+function ColourSubject({
+  item,
+  address,
+  grey = false,
+  className,
+}: {
+  item: ColourItem;
+  address?: string;
+  grey?: boolean;
+  className: string;
+}) {
+  if (item.drawing) {
+    return (
+      <TrialDrawing
+        drawing={item.drawing}
+        fill={grey ? GREY : hueColour(item.hue)}
+        className={cn("mx-auto w-full flex-none", className)}
+      />
+    );
+  }
+  return (
+    // The same address it loaded from, so it is here at once.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={address ?? item.picture?.url}
+      alt={item.picture?.alt ?? ""}
+      decoding="sync"
+      draggable={false}
+      data-testid="trial-picture"
+      className={cn(
+        "mx-auto box-border w-auto max-w-full flex-none rounded-2xl border-[3px] border-brand-navy object-contain",
+        // No fade: a colour on its way out would be a longer look.
+        grey && "grayscale",
+        className,
+      )}
+    />
+  );
+}
 
 function ColourRound({
   item,
+  address,
+  onShown,
+  onGiveUp,
   onLock,
 }: {
   item: ColourItem;
+  address?: string;
+  onShown: (address: string) => void;
+  onGiveUp: () => void;
   onLock: (hue: number | null) => void;
 }) {
   const [hidden, setHidden] = useState(false);
   const [hue, setHue] = useState<number | null>(null);
   const look = useTrialClock({
-    durationMs: SHOW_MS,
-    running: !hidden,
+    durationMs: COLOUR_LOOK_SECONDS * 1_000,
+    running: !hidden && (item.drawing !== undefined || address !== undefined),
     onExpire: () => setHidden(true),
   });
   const choose = useTrialClock({
@@ -104,11 +163,16 @@ function ColourRound({
         <h1 className="m-0 text-[34px] font-bold leading-[50px]">
           احفظ اللون!
         </h1>
-        <TrialDrawing
-          drawing={item.drawing}
-          fill={hueColour(item.hue)}
-          className={cn(DRAWING, "max-w-[340px]")}
-        />
+        {item.picture ? (
+          <TrialMedia
+            media={{ type: "image", ...item.picture }}
+            onReady={onShown}
+            onGiveUp={onGiveUp}
+            className="max-h-[min(50dvh,400px)]"
+          />
+        ) : (
+          <ColourSubject item={item} className="max-w-[340px]" />
+        )}
         <span
           aria-hidden
           className="box-border h-4 w-full max-w-[240px] overflow-hidden rounded-full border-[2.5px] border-brand-navy bg-white"
@@ -126,10 +190,11 @@ function ColourRound({
   const value = hue ?? 180;
   return (
     <>
-      <TrialDrawing
-        drawing={item.drawing}
-        fill={GREY}
-        className={cn(DRAWING, "h-[clamp(84px,17dvh,150px)] flex-none")}
+      <ColourSubject
+        item={item}
+        address={address}
+        grey
+        className={item.drawing ? DRAWN_SIZE : "h-[clamp(112px,24dvh,230px)]"}
       />
       <ClosestPhonePointer
         form="hue"
@@ -180,11 +245,13 @@ function Swatch({ label, hue }: { label: string; hue: number | null }) {
 
 function ColourReveal({
   item,
+  address,
   hue,
   opponentName,
   onNext,
 }: {
   item: ColourItem;
+  address?: string;
   hue: number | null;
   opponentName: string;
   onNext: () => void;
@@ -200,18 +267,14 @@ function ColourReveal({
               ? `${opponentName} أقرب`
               : "نفس القرب!"}
         </h1>
-        <div>
-          <TrialDrawing
-            drawing={item.drawing}
-            fill={hueColour(item.hue)}
-            className={cn(DRAWING, "h-[clamp(96px,21dvh,180px)]")}
-          />
-          <p className="m-0 mt-1 text-[18px] leading-7 text-brand-slate">
-            اللون الصح
-          </p>
-        </div>
-        <div className="flex w-full max-w-[300px]">
+        <ColourSubject
+          item={item}
+          address={address}
+          className="h-[clamp(96px,24dvh,220px)]"
+        />
+        <div className="flex w-full max-w-[330px]">
           <Swatch label="لونك" hue={hue} />
+          <Swatch label="الصح" hue={item.hue} />
           <Swatch label={`لون ${opponentName}`} hue={item.opponentHue} />
         </div>
         <p className="m-0 text-[19px] leading-[30px] text-brand-slate">

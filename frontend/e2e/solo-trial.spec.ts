@@ -87,12 +87,16 @@ const right = (question: TrialQuestion) =>
 async function playColour(page: Page) {
   if (colour.kind !== "colour") return;
   for (const [index, item] of colour.items.entries()) {
-    if (index === 0) await look(page, "10-colour-look");
+    const picture = page.getByAltText(item.picture!.alt);
+    await expect(picture).toBeVisible();
+    await look(page, `1${index}-colour-look`);
     const pointer = page.getByRole("slider");
     await pointer.fill(String(item.hue), { timeout: 10_000 });
-    if (index === 0) await look(page, "11-colour-choose");
+    await expect(picture).toHaveCSS("filter", "grayscale(1)");
+    await look(page, `1${index}-colour-choose`);
     await tap(page, "ثبّتها");
-    if (index === 0) await look(page, "12-colour-reveal");
+    await expect(picture).toHaveCSS("filter", "none");
+    await look(page, `1${index}-colour-reveal`);
     await tap(page, "التالي");
   }
 }
@@ -100,6 +104,11 @@ async function playColour(page: Page) {
 async function playRyo(page: Page) {
   if (ryo.kind !== "ryo") return;
   for (const [index, turn] of ryo.turns.entries()) {
+    if (index === 1) {
+      await expect(page.getByText(/جوابه مخفي عنك/)).toBeVisible();
+      await look(page, "21-ryo-brief-read");
+      await tap(page, "يلا");
+    }
     await expect(page.getByText(turn.question.prompt)).toBeVisible();
     await look(page, `2${index}-ryo-${turn.by}`);
     if (turn.by === "player") {
@@ -201,6 +210,36 @@ test.describe("the solo trial", () => {
       }
     });
   }
+
+  test("a colour picture that will not load gives way to a drawing", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.route(/\/trial-counters|:3000\/|\/colour-/, (route) =>
+      route.abort(),
+    );
+    await page.goto("/try");
+    await tap(page, "ابدأ");
+    await tap(page, "يلا");
+    for (const [index, item] of colour.items.entries()) {
+      const again = page.getByRole("button", { name: "حاول مرة ثانية" });
+      await expect(again).toBeVisible();
+      if (index === 0) await look(page, "60-colour-failed");
+      await tap(page, again);
+      const drawn = item.alternate!;
+      await expect(page.getByTestId("trial-drawing")).toBeVisible();
+      await page
+        .getByRole("slider")
+        .fill(String(drawn.hue), { timeout: 10_000 });
+      await expect(page.getByText(drawn.prompt)).toBeVisible();
+      await look(page, `6${index}-colour-drawn`);
+      await tap(page, "ثبّتها");
+      await expect(page.getByText("جبت 10 من 10")).toBeVisible();
+      await tap(page, "التالي");
+    }
+    await expect(page.getByText("التحدي 2 من 3")).toBeVisible();
+  });
 
   for (const viewport of [
     { width: 390, height: 844 },

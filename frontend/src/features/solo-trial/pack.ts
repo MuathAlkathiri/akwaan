@@ -20,12 +20,19 @@ export interface TrialQuestion {
   alternate?: TrialQuestion;
 }
 
+export type TrialDrawingName = "car" | "boot" | "controller";
+
+/** One colour to remember, on a picture or on one of our own drawings. */
 export interface ColourItem {
   id: string;
   prompt: string;
-  drawing: "car" | "boot" | "controller";
   hue: number;
   opponentHue: number;
+  drawing?: TrialDrawingName;
+  /** Its words must not name the colour. */
+  picture?: { url: string; alt: string };
+  /** A drawing with its own colour: played when the picture cannot be. */
+  alternate?: ColourItem;
 }
 
 /** `trust` is the doubting read and `steal` the confident one, as in the Match. */
@@ -89,6 +96,17 @@ function questionsOf(challenge: TrialChallenge): TrialQuestion[] {
   return [];
 }
 
+/** Every picture and clip a challenge may show. */
+export function trialFiles(
+  challenge: TrialChallenge,
+): NonNullable<TrialQuestion["media"]>[] {
+  return challenge.kind === "colour"
+    ? challenge.items.flatMap(({ picture }) =>
+        picture ? [{ type: "image" as const, ...picture }] : [],
+      )
+    : questionsOf(challenge).flatMap(({ media }) => media ?? []);
+}
+
 function questionProblems(question: TrialQuestion): string[] {
   const problems: string[] = [];
   const ids = question.options.map((option) => option.id);
@@ -112,6 +130,20 @@ function questionProblems(question: TrialQuestion): string[] {
 
 const offWheel = (hue: number) => !(hue >= 0 && hue <= 359);
 
+function colourProblems(item: ColourItem): string[] {
+  const problems: string[] = [];
+  if (offWheel(item.hue) || offWheel(item.opponentHue))
+    problems.push(`${item.id}: a hue is outside 0–359`);
+  if (!item.drawing === !item.picture)
+    problems.push(`${item.id}: needs one drawing or one picture`);
+  if (item.picture && !item.alternate)
+    problems.push(`${item.id}: has a picture and no drawing to fall back on`);
+  if (item.alternate?.picture)
+    problems.push(`${item.id}: its alternate needs a picture too`);
+  else if (item.alternate) problems.push(...colourProblems(item.alternate));
+  return problems;
+}
+
 /** Everything wrong with a pack, one line each. Empty means it can be played. */
 export function validateTrialPack(pack: TrialPack): string[] {
   const problems: string[] = [];
@@ -130,8 +162,8 @@ export function validateTrialPack(pack: TrialPack): string[] {
     if (challenge.kind === "colour") {
       for (const item of challenge.items) {
         claim(item.id);
-        if (offWheel(item.hue) || offWheel(item.opponentHue))
-          problems.push(`${item.id}: a hue is outside 0–359`);
+        if (item.alternate) claim(item.alternate.id);
+        problems.push(...colourProblems(item));
       }
     }
     if (challenge.kind === "ryo") {

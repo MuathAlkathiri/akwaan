@@ -17,6 +17,9 @@ export interface ChallengeResult {
   max: number;
 }
 
+/** How long a colour is shown before it is taken away. */
+export const COLOUR_LOOK_SECONDS = 3;
+
 const COLOUR_POINTS = 10;
 const RYO_POINTS = 10;
 const RACE_POINTS = 30;

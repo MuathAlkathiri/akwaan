@@ -46,6 +46,14 @@ describe("اقرأ خصمك, alone", () => {
     expect(score()).toBe("1 : -1");
     next();
 
+    // The other half is explained when it comes, once, with no clock running.
+    expect(shown()).toContain("مقمق يجاوب، وجوابه مخفي عنك.");
+    expect(shown()).toContain("توقعك صح: +1. توقعك غلط: −1.");
+    expect(shown()).not.toContain("هالاند");
+    pass(60_000);
+    expect(shown()).not.toContain("خلص الوقت!");
+    press("يلا");
+
     expect(shown()).toContain("هالاند؟ من يومه وحش!");
     for (const option of ["58", "64", "70", "75"])
       expect(screen.getByText(option)).toBeInTheDocument();
@@ -78,6 +86,7 @@ describe("اقرأ خصمك, alone", () => {
     start();
     press(/جيسون/);
     next();
+    press("يلا");
     expect(screen.queryByTestId("trial-opponent-answer")).toBeNull();
     expect(document.body.innerHTML).not.toMatch(/مقمق جاوب/);
     expect(screen.getByRole("button", { name: /متأكد منه/ })).toBeEnabled();
@@ -98,6 +107,7 @@ describe("اقرأ خصمك, alone", () => {
     expect(shown()).toContain("خلص الوقت!");
     expect(score()).toBe("0 : 1");
     next();
+    press("يلا");
     pass(20_100);
     expect(shown()).toContain("خلص الوقت!");
     expect(screen.getByTestId("trial-points-player")).toHaveTextContent("−1");
@@ -113,6 +123,7 @@ describe("اقرأ خصمك, alone", () => {
     });
     expect(shown()).toContain("صح عليك!");
     next();
+    press("يلا");
     expect(shown()).toContain("هالاند");
   });
 });

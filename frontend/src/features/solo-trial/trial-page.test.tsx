@@ -96,7 +96,12 @@ describe("the solo trial page", () => {
     expect(
       screen.getByRole("heading", { name: "تقدر على مقمق؟" }),
     ).toBeVisible();
-    expect(screen.getByText("3 تحديات، بدون تسجيل")).toBeVisible();
+    expect(
+      screen.getByText(
+        "أنت ضده في 3 تحديات قصيرة، واللي يفوز بتحديات أكثر يكسب.",
+      ),
+    ).toBeVisible();
+    expect(screen.getByText("بدون تسجيل")).toBeVisible();
     expect(
       screen.getByText("مقمق خصم تجريبي، وحركاته نفسها للكل"),
     ).toBeVisible();
@@ -130,6 +135,39 @@ describe("the solo trial page", () => {
       "snap",
       "open",
     ]);
+  });
+
+  it("explains each challenge in three steps, and says where things stand", async () => {
+    const steps = () =>
+      screen
+        .getAllByRole("listitem")
+        .map((item) => item.querySelector("p")?.textContent);
+    await open();
+    tap("ابدأ");
+    expect(steps()).toEqual([
+      "شوف الصورة 3 ثواني واحفظ لونها.",
+      "يختفي اللون، وأنت ترجّعه بالمؤشر.",
+      "الأقرب للون الصح ياخذ النقطة.",
+    ]);
+    expect(screen.queryByTestId("trial-standing")).toBeNull();
+    play("colour");
+    expect(steps()).toEqual([
+      "جاوب على السؤال.",
+      "مقمق يتوقع: بتعرفها أو لا؟",
+      "إذا شك فيك وجاوبت صح، النقطة لك.",
+    ]);
+    expect(screen.getByTestId("trial-standing")).toHaveTextContent(
+      "أنت 1 - مقمق 0",
+    );
+    play("ryo", { winner: "opponent", points: 10, max: 40 });
+    expect(steps()).toEqual([
+      "اختر المستوى: كل ما صعب السؤال، مشيت أكثر.",
+      "جاوبت صح؟ ارم النرد وامش. غلطت؟ تبقى مكانك.",
+      "السلم يرفعك والزحليقة ترجعك. الأبعد بعد 3 أدوار يفوز، أو أول واصل للنهاية.",
+    ]);
+    expect(screen.getByTestId("trial-standing")).toHaveTextContent(
+      "أنت 1 - مقمق 1",
+    );
   });
 
   it("picks up where the player left off, without counting a second start", async () => {
