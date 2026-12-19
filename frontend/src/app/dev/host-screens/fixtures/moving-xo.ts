@@ -178,6 +178,19 @@ const wrong = (over: ModeState = {}): ModeState => ({
   ...over,
 });
 
+/** Team-a's clock ran out on the same puzzle. */
+const TIMED_OUT: ModeState = {
+  lastAnswerRevealJson: JSON.stringify({
+    teamId: "team-a",
+    contentItemId: "xo-item-6",
+    answerMode: "multiple_choice",
+    submittedAnswer: "",
+    correct: false,
+    correctAnswer: "ج",
+    resolvedAt: at(-1_000),
+  }),
+};
+
 export const movingXo: MechanicBenchFixture = {
   modeKey: "moving-xo",
   challengeKey: "moving-xo",
@@ -197,19 +210,7 @@ export const movingXo: MechanicBenchFixture = {
     place: state(placing()),
     move: state(moved()),
     wrong: state(wrong()),
-    timeout: state(
-      wrong({
-        lastAnswerRevealJson: JSON.stringify({
-          teamId: "team-a",
-          contentItemId: "xo-item-6",
-          answerMode: "multiple_choice",
-          submittedAnswer: "",
-          correct: false,
-          correctAnswer: "ج",
-          resolvedAt: at(-1_000),
-        }),
-      }),
-    ),
+    timeout: state(wrong(TIMED_OUT)),
     final: state(
       moved({
         activeTeamId: "team-a",
@@ -302,6 +303,33 @@ export const movingXo: MechanicBenchFixture = {
         availableActions: ["mode:place-moving-xo-mark"],
       }),
     },
+    // Team-a missed a second ago: the sender, then the other team, then a
+    // typed answer and a clock that ran out.
+    wrong: { participantId: "p-a2", runtime: state(wrong()) },
+    "wrong-other": {
+      participantId: "p-b1",
+      runtime: state(wrong({ isAssignedActor: true }), {
+        availableActions: ["mode:submit-moving-xo-answer"],
+      }),
+    },
+    "wrong-text": {
+      participantId: "p-a2",
+      runtime: state(
+        wrong({
+          lastAnswerRevealJson: JSON.stringify({
+            teamId: "team-a",
+            contentItemId: "xo-item-7",
+            answerMode: "match",
+            submittedAnswer: "كتاب الجغرافيا حق ثالث متوسط",
+            correct: false,
+            correctAnswer: "الخريطة",
+            resolvedAt: at(-1_000),
+          }),
+        }),
+      ),
+    },
+    timeout: { participantId: "p-a2", runtime: state(wrong(TIMED_OUT)) },
+    "timeout-other": { participantId: "p-b1", runtime: state(wrong(TIMED_OUT)) },
     wait: {
       participantId: "p-b1",
       runtime: state(answering({ legalCells: [] })),

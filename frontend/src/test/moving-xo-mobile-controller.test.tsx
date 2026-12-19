@@ -3,10 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MovingXoPhonePanel } from "@/features/live-game-session/components/moving-xo-phone-panel";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
+import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import { MOVING_XO_MODE_KEY } from "@/features/live-game-session/match/moving-xo.presentation";
 import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model";
 
 const NOW = Date.parse("2026-10-07T00:00:10.000Z");
+const clock = vi.hoisted(() => ({ elapsedMs: 0 }));
 const TEAMS = [
   { id: "team-alpha", name: "أسود الشمال", active: true },
   { id: "team-beta", name: "صقور الرياض", active: true },
@@ -14,7 +16,7 @@ const TEAMS = [
 
 vi.mock(
   "@/features/live-game-session/hooks/live-session-clock-context",
-  () => ({ useLiveSessionClock: () => NOW }),
+  () => ({ useLiveSessionClock: () => NOW + clock.elapsedMs }),
 );
 
 const board = (cells: Array<string | null>, markOrder = {}) => ({
@@ -131,6 +133,7 @@ const renderPhone = (
 };
 
 beforeEach(() => {
+  clock.elapsedMs = 0;
   window.HTMLMediaElement.prototype.load = vi.fn();
   window.HTMLMediaElement.prototype.play = vi
     .fn()
@@ -456,5 +459,151 @@ describe("the turn holder", () => {
       "gameplay-command",
       expect.objectContaining({ payload: { cell: 5 } }),
     );
+  });
+});
+
+describe("a missed answer, on the phones", () => {
+  const ANSWER = ["mode:submit-moving-xo-answer"];
+  /** The server has already handed the turn to beta when a phone hears of it. */
+  const missed = (
+    answer: Record<string, unknown> = {},
+    overrides: Record<string, unknown> = {},
+  ) =>
+    answerState({
+      activeTeamId: "team-beta",
+      question: { ...answerState().question, contentItemId: "item-2" },
+      deadlineAt: "2026-10-07T00:01:12.000Z",
+      lastAnswerRevealJson: JSON.stringify({
+        teamId: "team-alpha",
+        contentItemId: "item-1",
+        answerMode: "multiple_choice",
+        submittedAnswer: "ب",
+        correct: false,
+        correctAnswer: "ج",
+        resolvedAt: "2026-10-07T00:00:09.000Z",
+        ...answer,
+      }),
+      ...overrides,
+    });
+  const phoneOf = (
+    teamId: string,
+    state: Record<string, unknown>,
+    actions: string[] = [],
+  ) => (
+    <LiveSessionContext.Provider
+      value={
+        {
+          ...(context(vi.fn()) as Record<string, unknown>),
+          snapshot: {
+            sessionId: "session-1",
+            revision: 8,
+            serverTimestamp: "2026-10-07T00:00:10.000Z",
+            teams: TEAMS,
+            participants: [{ id: "me", displayName: "معاذ", teamId }],
+            availableActions: [],
+          },
+        } as never
+      }
+    >
+      <MobileGameplayShell participantId="me">
+        <MovingXoPhonePanel runtime={runtime(state, actions)} />
+      </MobileGameplayShell>
+    </LiveSessionContext.Provider>
+  );
+  const noBoard = () =>
+    expect(screen.queryByTestId("moving-xo-board")).toBeNull();
+
+  it("says a wrong choice is wrong, what it was, the right one and whose turn", () => {
+    render(phoneOf("team-alpha", missed()));
+    const wrong = screen.getByTestId("moving-xo-phone-wrong");
+    expect(wrong).toHaveTextContent("غلط!");
+    expect(wrong).toHaveTextContent("اخترتوا ب");
+    expect(wrong).toHaveTextContent("الجواب ج");
+    expect(wrong).toHaveTextContent("الدور على صقور الرياض");
+    noBoard();
+  });
+
+  it("repeats a wrong typed answer as it was sent", () => {
+    render(
+      phoneOf(
+        "team-alpha",
+        missed({
+          answerMode: "match",
+          submittedAnswer: "كتاب",
+          correctAnswer: "الخريطة",
+        }),
+      ),
+    );
+    const wrong = screen.getByTestId("moving-xo-phone-wrong");
+    expect(wrong).toHaveTextContent("قلتوا كتاب");
+    expect(wrong).toHaveTextContent("الجواب الخريطة");
+    noBoard();
+  });
+
+  it("says the time ran out, not that an answer was wrong", () => {
+    render(phoneOf("team-alpha", missed({ submittedAnswer: "" })));
+    const wrong = screen.getByTestId("moving-xo-phone-wrong");
+    expect(wrong).toHaveTextContent("خلص الوقت!");
+    expect(wrong).not.toHaveTextContent("غلط");
+    expect(wrong).not.toHaveTextContent("اخترتوا");
+    noBoard();
+  });
+
+  it("tells the other team they missed and the turn is here, then opens its puzzle with the whole clock", () => {
+    const state = missed({}, { isAssignedActor: true });
+    const { rerender } = render(phoneOf("team-beta", state, ANSWER));
+    const handed = screen.getByTestId("moving-xo-phone-handed");
+    expect(handed).toHaveTextContent("جاكم الدور");
+    expect(handed).toHaveTextContent("أسود الشمال غلطوا");
+    expect(screen.queryByTestId("moving-xo-answer-form")).toBeNull();
+    noBoard();
+
+    clock.elapsedMs = 2_000;
+    rerender(phoneOf("team-beta", state, ANSWER));
+    expect(screen.queryByTestId("moving-xo-phone-handed")).toBeNull();
+    expect(screen.getByTestId("moving-xo-answer-input")).toHaveFocus();
+    expect(screen.getByTestId("moving-xo-timer")).toHaveTextContent("60");
+  });
+
+  it("tells the other team when the clock ran out", () => {
+    render(phoneOf("team-beta", missed({ submittedAnswer: "" })));
+    expect(screen.getByTestId("moving-xo-phone-handed")).toHaveTextContent(
+      "أسود الشمال خلص وقتهم",
+    );
+  });
+
+  it("goes back to the waiting board when the beat ends", () => {
+    const { rerender } = render(phoneOf("team-alpha", missed()));
+    clock.elapsedMs = 2_000;
+    rerender(phoneOf("team-alpha", missed()));
+    expect(screen.queryByTestId("moving-xo-phone-wrong")).toBeNull();
+    expect(screen.getByTestId("moving-xo-phone-waiting")).toHaveTextContent(
+      "الدور على صقور الرياض",
+    );
+    expect(screen.getByTestId("moving-xo-board")).toBeInTheDocument();
+  });
+
+  it("keeps a right answer on «صح عليكم!» and the board", () => {
+    render(
+      phoneOf(
+        "team-alpha",
+        placementState({
+          isAssignedActor: true,
+          lastAnswerRevealJson: JSON.stringify({
+            teamId: "team-alpha",
+            contentItemId: "item-1",
+            answerMode: "multiple_choice",
+            submittedAnswer: "ج",
+            correct: true,
+            correctAnswer: "ج",
+            resolvedAt: "2026-10-07T00:00:09.000Z",
+          }),
+        }),
+        ["mode:place-moving-xo-mark"],
+      ),
+    );
+    expect(screen.queryByTestId("moving-xo-phone-wrong")).toBeNull();
+    expect(screen.getByText("صح عليكم!")).toBeInTheDocument();
+    expect(screen.getByTestId("moving-xo-board")).toBeInTheDocument();
   });
 });
