@@ -11,7 +11,6 @@ import {
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { PHONE_GOLD_BUTTON } from "@/features/live-game-session/components/bomb-phone-screen";
 import { Stamp } from "@/features/live-game-session/components/marhala-phone-screen";
-import { signedPoint } from "@/features/live-game-session/match/components/stage/teams-stage";
 import { cn } from "@/lib/utils";
 import type { TrialChallenge } from "../pack";
 import type { ChallengeResult } from "../rules";
@@ -188,44 +187,6 @@ export function RevealLine({
       <strong className="min-w-0 break-words text-left font-question text-[20px] font-bold leading-8">
         <BidiText>{value}</BidiText>
       </strong>
-    </div>
-  );
-}
-
-/** What a question gave each side, side by side. */
-export function RevealPoints({
-  opponentName,
-  player,
-  opponent,
-}: {
-  opponentName: string;
-  player: number;
-  opponent: number;
-}) {
-  const cell = (name: string, value: number, testId: string) => (
-    <div className="flex flex-1 flex-col items-center gap-0.5">
-      <strong
-        data-testid={testId}
-        className={cn(
-          "min-w-[84px] rounded-2xl border-[2.5px] border-brand-navy px-4 text-[32px] font-bold leading-[48px] shadow-[3px_4px_0_hsl(var(--brand-navy))]",
-          value > 0
-            ? "bg-brand-mint"
-            : value < 0
-              ? "bg-brand-coral"
-              : "bg-white",
-        )}
-      >
-        <bdi dir="ltr">{signedPoint(value)}</bdi>
-      </strong>
-      <span className="text-[18px] font-bold leading-7">
-        <bdi>{name}</bdi>
-      </span>
-    </div>
-  );
-  return (
-    <div className="flex w-full max-w-[300px]">
-      {cell("أنت", player, "trial-points-player")}
-      {cell(opponentName, opponent, "trial-points-opponent")}
     </div>
   );
 }

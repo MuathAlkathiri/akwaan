@@ -12,7 +12,7 @@ export type BriefArt =
   | "nearest"
   | "answer"
   | "opponent-read"
-  | "point"
+  | "either-point"
   | "hidden"
   | "read"
   | "plus-minus"
@@ -214,22 +214,29 @@ const DRAWINGS: Record<BriefArt, ReactNode> = {
       </Mark>
     </Beside>
   ),
-  point: (
-    <Beside slot="1">
-      <rect
-        x={2}
-        y={9}
-        width={32}
-        height={30}
-        rx={9}
-        fill={MINT}
-        {...line}
-        strokeWidth={3}
-      />
-      <Mark x={18} y={31} size={20}>
-        +1
-      </Mark>
-    </Beside>
+  "either-point": (
+    <span className="flex h-full items-center justify-center gap-2">
+      {(["1", "2"] as const).map((slot) => (
+        <span key={slot} className="flex flex-col items-center gap-1">
+          <TeamMascot slot={slot} className="h-[30px] w-auto" />
+          <svg viewBox="0 0 36 28" className="h-[26px] w-auto">
+            <rect
+              x={2}
+              y={2}
+              width={32}
+              height={24}
+              rx={8}
+              fill={MINT}
+              {...line}
+              strokeWidth={3}
+            />
+            <Mark x={18} y={20} size={17}>
+              +1
+            </Mark>
+          </svg>
+        </span>
+      ))}
+    </span>
   ),
   hidden: (
     <Beside slot="2">

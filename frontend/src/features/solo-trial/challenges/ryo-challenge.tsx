@@ -13,13 +13,13 @@ import { ryoResult, scoreRyoTurn } from "../rules";
 import { useTrialClock } from "../use-trial-clock";
 import {
   RevealLine,
-  RevealPoints,
   TrialHeader,
   TrialReveal,
   useOnce,
   useScreen,
   type ChallengeProps,
 } from "./shared";
+import { RyoWhy } from "./ryo-why";
 
 const ANSWER_MS = 20_000;
 const URGENT_SECONDS = 5;
@@ -254,17 +254,7 @@ function RyoReveal({
           />
         )}
       </div>
-      {turn.by === "player" && (
-        <p className="m-0 text-[21px] font-bold leading-8">
-          <bdi>{opponentName}</bdi>{" "}
-          {turn.opponentRead === "trust" ? "كان شاك فيك" : "كان متأكد منك"}
-        </p>
-      )}
-      <RevealPoints
-        opponentName={opponentName}
-        player={score.player}
-        opponent={score.opponent}
-      />
+      <RyoWhy turn={turn} choice={choice} opponentName={opponentName} />
     </TrialReveal>
   );
 }
