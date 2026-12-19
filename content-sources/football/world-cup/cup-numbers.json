@@ -1,0 +1,1255 @@
+{
+  "dataset": "cup-numbers",
+  "scope": "football/world-cup",
+  "generated": "2026-12-19",
+  "note": "«مين أقرب» bank. One slider per template, so the ends never hint at one answer; the unit is the row's own. Squad rows quote the table line of the player (cells joined by \" | \" on the Wikipedia squads page).",
+  "sliders": {
+    "shirt": {
+      "min": 1,
+      "max": 26,
+      "step": 1
+    },
+    "minute": {
+      "min": 1,
+      "max": 120,
+      "step": 1
+    },
+    "count": {
+      "min": 1,
+      "max": 30,
+      "step": 1
+    },
+    "age": {
+      "min": 15,
+      "max": 50,
+      "step": 1
+    }
+  },
+  "rows": [
+    {
+      "key": "sh-messi-06",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lionel Messi wore 19 at the 2006 World Cup.",
+      "subject": [
+        "Lionel Messi",
+        "Argentina 2006"
+      ],
+      "prompt": "كم كان رقم ميسي في أول مونديال له، 2006؟",
+      "value": 19,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/2006/squad_arg06.html",
+          "quote": "19 FW Lionel Messi 24 Jun 1987 Barcelona (SPA)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads",
+          "quote": "19 | FW | Lionel Messi | 24 June 1987 (aged 18)"
+        }
+      ]
+    },
+    {
+      "key": "sh-gotze",
+      "template": "shirt",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Mario Götze wore 19 at the 2014 World Cup.",
+      "subject": [
+        "Mario Götze",
+        "Germany 2014"
+      ],
+      "prompt": "كم كان رقم غوتزه لما سجل هدف نهائي 2014؟",
+      "value": 19,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/2014/squad_ger14.html",
+          "quote": "19 FW Mario Götze 03 Jun 1992 Bayern Munich"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads",
+          "quote": "19 | MF | Mario Götze | 3 June 1992 (aged 22)"
+        }
+      ]
+    },
+    {
+      "key": "sh-materazzi",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Marco Materazzi wore 23 at the 2006 World Cup.",
+      "subject": [
+        "Marco Materazzi",
+        "Italy 2006"
+      ],
+      "prompt": "كم كان رقم ماتيرازي لما نطحه زيدان في 2006؟",
+      "value": 23,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/2006/squad_ita06.html",
+          "quote": "23 DF Marco Materazzi 19 Aug 1973 Internazionale 2002"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads",
+          "quote": "23 | DF | Marco Materazzi | 19 August 1973 (aged 32)"
+        }
+      ]
+    },
+    {
+      "key": "sh-owen",
+      "template": "shirt",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Michael Owen wore 20 at the 1998 World Cup.",
+      "subject": [
+        "Michael Owen",
+        "England 1998"
+      ],
+      "prompt": "كم كان رقم أوين لما سجل هدفه الخرافي على الأرجنتين في 1998؟",
+      "value": 20,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/1998/squad_eng98.html",
+          "quote": "20 FW Michael Owen 14 Dec 1979 Liverpool"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_squads",
+          "quote": "20 | FW | Michael Owen | 14 December 1979 (aged 18)"
+        }
+      ]
+    },
+    {
+      "key": "sh-muller",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Thomas Müller wore 13 in 2010 and 2014.",
+      "subject": [
+        "Thomas Müller",
+        "Germany 2010"
+      ],
+      "prompt": "كم كان رقم توماس مولر في مونديال 2010 و2014؟",
+      "value": 13,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/2010/squad_ger10.html",
+          "quote": "13 MD Thomas Müller 13 Sep 1989 Bayern Munich"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads",
+          "quote": "13 | MF | Thomas Müller | 13 September 1989 (aged 20)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads",
+          "quote": "13 | FW | Thomas Müller | 13 September 1989 (aged 24)"
+        }
+      ]
+    },
+    {
+      "key": "sh-cruyff",
+      "template": "shirt",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Johan Cruyff wore 14 at the 1974 World Cup.",
+      "subject": [
+        "Johan Cruyff",
+        "Netherlands 1974"
+      ],
+      "prompt": "كم كان رقم كرويف في مونديال 1974؟",
+      "value": 14,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Flashscore",
+          "url": "https://www.flashscore.com/news/forever-johan-14-short-stories-to-remember-the-legendary-johan-cruyff/4M61Xdme",
+          "quote": "And that's the bond between Johan Cruyff and the number '14'."
+        },
+        {
+          "source": "Teletica (Spanish)",
+          "url": "https://www.teletica.com/bbc-news-mundo/la-historia-detras-de-los-numeros-mas-extranos-utilizados-por-los-futbolistas_149827",
+          "quote": "En el fútbol, el número se puede volver una marca: el 10 de Pelé y Maradona, el 14 de Johan Cruyff, el 7 de David Beckham y Cristiano."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/footballers-who-wore-unusual-shirt-numbers",
+          "quote": "The Dutch Football Association were not impressed but, when the Netherlands opted to allocate numbers alphabetically for the 1974 World Cup, an exception was made for Cruyff to wear 14."
+        }
+      ]
+    },
+    {
+      "key": "sh-henry",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Thierry Henry wore 12 at the 1998 World Cup.",
+      "subject": [
+        "Thierry Henry",
+        "France 1998"
+      ],
+      "prompt": "كم كان رقم هنري مع فرنسا في مونديال 1998؟",
+      "value": 12,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/1998/squad_fra98.html",
+          "quote": "12 FW Thierry Henry 17 Aug 1977 AS Monaco"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup_squads",
+          "quote": "12 | FW | Thierry Henry | 17 August 1977 (aged 20)"
+        }
+      ]
+    },
+    {
+      "key": "sh-ronaldo-cr",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Cristiano Ronaldo wore 17 at the 2006 World Cup.",
+      "subject": [
+        "Cristiano Ronaldo",
+        "Portugal 2006"
+      ],
+      "prompt": "كم كان رقم كريستيانو رونالدو في أول مونديال له، 2006؟",
+      "value": 17,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/2006/squad_por06.html",
+          "quote": "17 FW CRISTIANO RONALDO 05 Feb 1985 Manchester United (ENG)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads",
+          "quote": "17 | FW | Cristiano Ronaldo | 5 February 1985 (aged 21)"
+        }
+      ]
+    },
+    {
+      "key": "sh-klose",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Miroslav Klose wore 11 at his World Cups.",
+      "subject": [
+        "Miroslav Klose",
+        "Germany"
+      ],
+      "prompt": "كم كان رقم كلوزه لما صار هداف مونديال 2006؟",
+      "value": 11,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/2006/squad_ger06.html",
+          "quote": "11 FW Miroslav Klose 09 Jun 1978 Werder Bremen 2002"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads",
+          "quote": "11 | FW | Miroslav Klose | 9 June 1978 (aged 28)"
+        }
+      ]
+    },
+    {
+      "key": "sh-pirlo",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Andrea Pirlo wore 21 at the 2006 World Cup.",
+      "subject": [
+        "Andrea Pirlo",
+        "Italy 2006"
+      ],
+      "prompt": "كم كان رقم بيرلو في مونديال 2006؟",
+      "value": 21,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/2006/squad_ita06.html",
+          "quote": "21 MD Andrea Pirlo 19 May 1979 AC Milan"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads",
+          "quote": "21 | MF | Andrea Pirlo | 19 May 1979 (aged 27)"
+        }
+      ]
+    },
+    {
+      "key": "sh-gyan",
+      "template": "shirt",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Asamoah Gyan, a striker, wore 3 at the 2010 World Cup.",
+      "subject": [
+        "Asamoah Gyan",
+        "Ghana 2010"
+      ],
+      "prompt": "المهاجم الغاني جيان كان لابس رقم غريب على مهاجم في 2010. كم؟",
+      "value": 3,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/2010/squad_gha10.html",
+          "quote": "3 FW Asamoah Gyan 22 Nov 1985 Rennes (FRA) 2006"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads",
+          "quote": "3 | FW | Asamoah Gyan | 22 November 1985 (aged 24)"
+        }
+      ]
+    },
+    {
+      "key": "sh-salem",
+      "template": "shirt",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Salem Al-Dawsari wore 18 at the 2018 World Cup.",
+      "subject": [
+        "Salem Al-Dawsari",
+        "Saudi Arabia 2018"
+      ],
+      "prompt": "كم كان رقم سالم الدوسري في مونديال 2018، قبل ما ياخذ الـ10؟",
+      "value": 18,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/2018/squad_ksa18.html",
+          "quote": "18 MD Salem Al-Dawsari 19 Aug 1991 Villarreal (SPA)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+          "quote": "18 | MF | Salem Al-Dawsari | 19 August 1991 (aged 26)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_squads",
+          "quote": "10 | FW | Salem Al-Dawsari | 19 August 1991 (aged 31)"
+        }
+      ]
+    },
+    {
+      "key": "sh-sami",
+      "template": "shirt",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sami Al-Jaber wore 12 at the 1994 World Cup.",
+      "subject": [
+        "Sami Al-Jaber",
+        "Saudi Arabia 1994"
+      ],
+      "prompt": "كم كان رقم سامي الجابر في أول مونديال له، 1994؟",
+      "value": 12,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/1994/squad_ksa94.html",
+          "quote": "12 FW Sami Al-Jaber 11 Dec 1972 Al-Helal"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup_squads",
+          "quote": "12 | FW | Sami Al-Jaber | December 11, 1972 (aged 21)"
+        }
+      ]
+    },
+    {
+      "key": "sh-owairan",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Saeed Al-Owairan wore 10 at the 1994 World Cup.",
+      "subject": [
+        "Saeed Al-Owairan",
+        "Saudi Arabia 1994"
+      ],
+      "prompt": "كم كان رقم سعيد العويران في مونديال 1994؟",
+      "value": 10,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/1994/squad_ksa94.html",
+          "quote": "10 FW Saeed Owairan 19 Aug 1967 Al-Shabab"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup_squads",
+          "quote": "10 | MF | Saeed Al-Owairan | August 19, 1967 (aged 26)"
+        }
+      ]
+    },
+    {
+      "key": "sh-milla",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Roger Milla wore 9 in 1990.",
+      "subject": [
+        "Roger Milla",
+        "Cameroon 1990"
+      ],
+      "prompt": "كم كان رقم روجيه ميلا وهو يرقص عند الراية في 1990؟",
+      "value": 9,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/1990/squad_cmr90.html",
+          "quote": "9 FW Roger Milla 20 May 1952 JS Saint-Pierroise (FRA) 1982"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1990_FIFA_World_Cup_squads",
+          "quote": "9 | FW | Roger Milla | 20 May 1952 (aged 38)"
+        }
+      ]
+    },
+    {
+      "key": "sh-kante",
+      "template": "shirt",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "N'Golo Kanté wore 13 at the 2018 World Cup.",
+      "subject": [
+        "N'Golo Kanté",
+        "France 2018"
+      ],
+      "prompt": "كم كان رقم كانتي لما أخذ مونديال 2018؟",
+      "value": 13,
+      "unit": "رقم القميص",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/2018/squad_fra18.html",
+          "quote": "13 MD Ngolo Kante 29 Mar 1991 Chelsea (ENG)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+          "quote": "13 | MF | N'Golo Kanté | 29 March 1991 (aged 27)"
+        }
+      ]
+    },
+    {
+      "key": "mn-headbutt",
+      "template": "minute",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Zidane was sent off in the 110th minute of the 2006 final.",
+      "subject": [
+        "Zinedine Zidane",
+        "2006 final"
+      ],
+      "prompt": "في أي دقيقة انطرد زيدان في نهائي 2006؟",
+      "value": 110,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/news/why-zidane-headbutt-materazzi-reasons-france-world-cup-2006/blt835b71c97201b52f",
+          "quote": "Zidane was unable to step up from 12 yards for a second time as he was given his marching orders in the 110th minute after tangling with Materazzi midway inside the Italian half."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final",
+          "quote": "Elizondo then issued Zidane a red card in the 110th minute."
+        }
+      ]
+    },
+    {
+      "key": "mn-rooney",
+      "template": "minute",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Wayne Rooney was sent off in the 62nd minute against Portugal in 2006.",
+      "subject": [
+        "Wayne Rooney",
+        "2006"
+      ],
+      "prompt": "في أي دقيقة انطرد روني قدام البرتغال في 2006؟",
+      "value": 62,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+          "quote": "A tight, nervy game followed, but in the 62nd minute, Wayne Rooney either - depending on your allegiance - stepped back and inadvertently stepped on Ricardo Carvalho’s crotch, or violently stamped on the Portugal defender."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_knockout_stage",
+          "quote": "Wayne Rooney | 62'"
+        }
+      ]
+    },
+    {
+      "key": "mn-hand",
+      "template": "minute",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Hand of God goal came in the 51st minute.",
+      "subject": [
+        "Diego Maradona",
+        "1986"
+      ],
+      "prompt": "في أي دقيقة سجل مارادونا هدف «يد الله» في 1986؟",
+      "value": 51,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/the-10-most-iconic-moments-in-world-cup-history-ranked",
+          "quote": "With the match still goalless in the 51st minute, Maradona first took matters into his own hands—quite literally—leaping above England goalkeeper Peter Shilton to punch the ball into the net."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Argentina_v_England_(1986_FIFA_World_Cup)",
+          "quote": "The first goal, referred to as the \"Hand of God\" goal, was illegally scored by Maradona using his hand in the 51st minute."
+        }
+      ]
+    },
+    {
+      "key": "mn-owairan",
+      "template": "minute",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Al-Owairan scored against Belgium in the 5th minute.",
+      "subject": [
+        "Saeed Al-Owairan",
+        "1994"
+      ],
+      "prompt": "في أي دقيقة جا هدف سعيد العويران التاريخي في مونديال 1994؟",
+      "value": 5,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "Saudipedia",
+          "url": "https://saudipedia.com/en/article/1077/society/sports/saudi-arabia-in-the-fifa-world-cup",
+          "quote": "Player Saeed Al-Owairan achieved the fastest goal when he scored in the fifth minute against Belgium in the 1994 FIFA World Cup held in the United States."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en-om/lists/legacy-saudi-arabia-world-cup-journey-maradona-goal-stunning-lionel-messi-argentina/blt1a485c2ca4d9f703",
+          "quote": "Belgium expected an easy win, but Saeed Al-Owairan had other plans as, in just the fifth minute, he took the ball from midfield, darted forward like an arrow, dribbled past three defenders and fired home."
+        },
+        {
+          "source": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/football/40-greatest-goals-fifa-world-cup-history-said-al-owairan-saudi-arabia-vs-belgium-1994",
+          "quote": "Said Al-Owairan. In only the fifth minute of the game!"
+        }
+      ]
+    },
+    {
+      "key": "mn-gotze",
+      "template": "minute",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Götze scored in the 113th minute of the 2014 final.",
+      "subject": [
+        "Mario Götze",
+        "2014 final"
+      ],
+      "prompt": "في أي دقيقة سجل غوتزه هدف نهائي 2014؟",
+      "value": 113,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+          "quote": "In the 113th minute, Götze found himself on the end of a cross from fellow substitute André Schürrle."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://fourfourtwo.com/news/messi-comparison-inspired-gotze-says-low",
+          "quote": "Gotze struck the decisive goal in the 113th minute at the Maracana, sealing Germany's fourth World Cup success with a 1-0 extra-time victory."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final",
+          "quote": "In the second half of extra time, Germany broke the deadlock when Götze scored in the 113th minute."
+        }
+      ]
+    },
+    {
+      "key": "mn-weghorst",
+      "template": "minute",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Weghorst's second goal against Argentina came in the 101st minute (90+11).",
+      "subject": [
+        "Wout Weghorst",
+        "2022"
+      ],
+      "prompt": "هدف هولندا الثاني على الأرجنتين في 2022 جا بعد كم دقيقة من بداية المباراة، مع الوقت الضايع؟",
+      "value": 101,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+          "quote": "In the 101st minute, a daring, low-pass free kick fooled the world, allowing Weghorst to equalize and send the match into extra time."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+          "quote": "Weghorst 83', 90+11'"
+        }
+      ]
+    },
+    {
+      "key": "mn-torres",
+      "template": "minute",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ferran Torres scored in the 106th minute of the 2026 final.",
+      "subject": [
+        "Ferran Torres",
+        "2026 final"
+      ],
+      "prompt": "نهائي 2026 بين إسبانيا والأرجنتين انحسم بهدف واحد. في أي دقيقة جا؟",
+      "value": 106,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49404214/spain-1-0-argentina-world-cup-2026-result-score-recap-ferran-torres-enzo-fernandez",
+          "quote": "- Ferran Torres (ESP): Goal 106'; 3rd career World Cup goal and first since scoring 2 vs Costa Rica in 2022."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "The reigning European champions took down the reigning world champion, when Ferran Torres scored in the 106th minute of the final to beat Argentina."
+        },
+        {
+          "source": "The Star (Malaysia)",
+          "url": "https://www.thestar.com.my/starpicks/2026/07/20/fifa-world-cup-highlights-the-biggest-moments-from-the-tournament",
+          "quote": "For 90 goalless minutes, Argentina's defence – and a heroic Emiliano Martinez, who broke the World Cup final record with 11 saves – kept Spain at bay, till substitute Ferran Torres finally found the breakthrough in the 106th minute to settle it."
+        }
+      ]
+    },
+    {
+      "key": "mn-7-1",
+      "template": "minute",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Germany were 5-0 up after 29 minutes in the 7-1.",
+      "subject": [
+        "Germany",
+        "Brazil 2014"
+      ],
+      "prompt": "في الـ7-1، في أي دقيقة صارت النتيجة 5-0 لألمانيا؟",
+      "value": 29,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "theScore",
+          "url": "https://thescore.com/worldcup/news/534626",
+          "quote": "Sami Khedira (GER) 29th min."
+        },
+        {
+          "source": "Yahoo Sports UK",
+          "url": "https://uk.sports.yahoo.com/news/world-cup-stunning-moments-germany-100020526.html",
+          "quote": "Between the eighth second of the 23rd minute and the 49th second of the 29th minute Germany, one goal to the good already, scored four more, piercing Brazil's defence with such frequency and brutality and engendering such horror among onlookers that footage really should be viewed through an opaque shower curtain and accompanied by a screeching Bernard Herrmann score."
+        }
+      ]
+    },
+    {
+      "key": "ct-nuremberg",
+      "template": "count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "There were 16 yellow cards in the Battle of Nuremberg.",
+      "subject": [
+        "Portugal",
+        "Netherlands",
+        "2006"
+      ],
+      "prompt": "كم بطاقة صفراء طلعت في «معركة نورمبرغ» في مونديال 2006؟",
+      "value": 16,
+      "unit": "بطاقة",
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+          "quote": "Portugal and Netherlands turned this 2006 Round of 16 clash into a record-breaking foul fest."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+          "quote": "41'Battle of Nuremberg' - Portugal & Netherlands combine for 16 yellows & four reds (2006)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup",
+          "quote": "The only goal came courtesy of a Maniche strike in an acrimonious match, which marked a new World Cup record with 16 yellow cards (Portugal: 9, the Netherlands: 7) and 4 players being sent off for a second bookable offence."
+        }
+      ]
+    },
+    {
+      "key": "ct-final-2010",
+      "template": "count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "There were 14 yellow cards in the 2010 final.",
+      "subject": [
+        "2010 final"
+      ],
+      "prompt": "كم بطاقة صفراء طلّع الحكم هاورد ويب في نهائي 2010؟",
+      "value": 14,
+      "unit": "بطاقة",
+      "sources": [
+        {
+          "source": "Bleacher Report",
+          "url": "https://bleacherreport.com/articles/1765504-world-cup-infamy-the-5-players-sent-off-in-world-cup-finals",
+          "quote": "If the 1990 Final was the most vicious the tournament had ever seen, the 2010 match was a close second—referee Howard Webb presented 14 yellow cards, two of which were shown to defender John Heitinga."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+          "quote": "Referee Howard Webb dished out 14 yellow cards, the most ever in a World Cup final, but somehow the English official only gave Dutch midfielder Nigel de Jong a booking for his now infamous 'challenge' on Xabi Alonso in the 28th minute."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup",
+          "quote": "Referee Howard Webb handed out 14 yellow cards, more than doubling the previous record for this fixture, set when Argentina and West Germany shared six cards in 1986, and John Heitinga of the Netherlands was sent off for receiving a second yellow card."
+        }
+      ]
+    },
+    {
+      "key": "ct-klose",
+      "template": "count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Miroslav Klose scored 16 World Cup goals.",
+      "subject": [
+        "Miroslav Klose",
+        "World Cup total"
+      ],
+      "prompt": "كم هدف سجل كلوزه في كل مشاركاته بالمونديال؟",
+      "value": 16,
+      "unit": "هدف",
+      "sources": [
+        {
+          "source": "Flashscore",
+          "url": "https://www.flashscore.com/news/football-fifa-world-cup-most-iconic-moments-list-ranked/zVUnPAt3/",
+          "quote": "Germany's Miroslav Klose holds the record for most goals scored at the FIFA World Cup with 16."
+        },
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/2019/07/08/brazil-1-7-germany-remembering-die-mannschafts-seven-goal-annihilation-selecao",
+          "quote": "Midway through the opening half, Miroslav Klose's moment in the sun came as the striker grabbed a rather unattractive goal to make himself the World Cup's all-time leading scorer with 16."
+        },
+        {
+          "source": "Yahoo Sports UK",
+          "url": "https://uk.sports.yahoo.com/news/world-cup-stunning-moments-germany-100020526.html",
+          "quote": "In the 23rd minute, when Miroslav Klose became the first man to score 16 World Cup goals and put Germany two up, television cameras picked out a female Brazil fan, face painted green and gold, a single tear rolling down her cheek."
+        }
+      ]
+    },
+    {
+      "key": "ct-r9-2002",
+      "template": "count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ronaldo scored 8 goals at the 2002 World Cup.",
+      "subject": [
+        "Ronaldo",
+        "2002"
+      ],
+      "prompt": "كم هدف سجل رونالدو البرازيلي في مونديال 2002؟",
+      "value": 8,
+      "unit": "هدف",
+      "sources": [
+        {
+          "source": "The National",
+          "url": "https://www.thenationalnews.com/sport/football/my-favourite-world-cup-moment-the-ronaldo-mystery-at-france-98-1.737445",
+          "quote": "Ronaldo would suffer a career-threatening knee injury in 1999, but he recovered to the peak of his powers to score eight goals as Brazil lifted the 2002 World Cup in Japan and Korea."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+          "quote": "France forward Kylian Mbappé won the Golden Boot award after scoring eight goals in the tournament, the most since Ronaldo in 2002."
+        }
+      ]
+    },
+    {
+      "key": "ct-saudi-2002",
+      "template": "count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Saudi Arabia conceded 12 goals at the 2002 World Cup.",
+      "subject": [
+        "Saudi Arabia 2002"
+      ],
+      "prompt": "كم هدف دخل مرمى السعودية في مبارياتها الثلاث بمونديال 2002؟",
+      "value": 12,
+      "unit": "هدف",
+      "sources": [
+        {
+          "source": "WhatCulture",
+          "url": "https://whatculture.com/sport/20-worst-squads-in-fifa-world-cup-history?page=18",
+          "quote": "This meant Saudi Arabia conceded a whopping 12 goals and failed to score any of their own in the process."
+        },
+        {
+          "source": "Macau Daily Times",
+          "url": "https://macaudailytimes.com.mo/?p=93671",
+          "quote": "Saudi Arabia was eliminated from the group stage with zero goals scored and 12 conceded, while Germany went on to reach the final and lose to Brazil."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en-om/lists/legacy-saudi-arabia-world-cup-journey-maradona-goal-stunning-lionel-messi-argentina/blt1a485c2ca4d9f703",
+          "quote": "The 8-0 defeat carved a deep scar into Saudi football history, but as they say, ‘every bitter night will pass.’ The wounded Falcons carried on, losing to Cameroon via Samuel Eto’o’s lone goal before going down 3-0 to Ireland."
+        }
+      ]
+    },
+    {
+      "key": "ct-messi-matches",
+      "template": "count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lionel Messi had played 26 World Cup matches by the end of the 2022 tournament.",
+      "subject": [
+        "Lionel Messi",
+        "World Cup matches to 2022"
+      ],
+      "prompt": "كم مباراة لعب ميسي في تاريخ المونديال لين نهاية 2022؟",
+      "value": 26,
+      "unit": "مباراة",
+      "sources": [
+        {
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/12098/12768573/argentina-3-3-france-4-2-on-pens-lionel-messi-leads-argentina-to-world-cup-glory-despite-kylian-mbappe-hat-trick",
+          "quote": "Argentina's Lionel Messi made his 26th appearance in a World Cup match, becoming the all-time record holder for most games played at the tournament, overtaking Lothar Matthaus (25)."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+          "quote": "Messi's appearance in the final, his 26th World Cup game, meant he surpassed Lothar Matthäus as the player with the most appearances in the World Cup."
+        }
+      ]
+    },
+    {
+      "key": "ct-stadiums-2002",
+      "template": "count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The 2002 World Cup used 20 stadiums.",
+      "subject": [
+        "2002"
+      ],
+      "prompt": "كم ملعب استضاف مونديال كوريا واليابان 2002؟",
+      "value": 20,
+      "unit": "ملعب",
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/90681-most-venues-at-a-football-soccer-fifa-world-cup-finals",
+          "quote": "The 2002 World Cup finals were split between the two host countries of Japan and South Korea. Each of the countries had 10 venues hosting matches, making a total of 20 different locations in all, hosting 64 matches."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1982_FIFA_World_Cup",
+          "quote": "Seventeen stadiums in fourteen cities hosted the tournament, a record that stood until the 2002 tournament, which was played in twenty stadiums in two countries."
+        }
+      ]
+    },
+    {
+      "key": "ct-teams-1930",
+      "template": "count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "13 teams played in the first World Cup.",
+      "subject": [
+        "1930"
+      ],
+      "prompt": "كم منتخب شارك في أول مونديال، 1930؟",
+      "value": 13,
+      "unit": "منتخب",
+      "sources": [
+        {
+          "source": "WhatCulture",
+          "url": "https://whatculture.com/sport/20-worst-squads-in-fifa-world-cup-history?page=18",
+          "quote": "As our first entrant from the inaugural World Cup, Bolivia qualified for the tournament via invitation and were one of thirteen teams in the World Cup finals."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+          "quote": "In an era without qualification, every FIFA nation was invited, and 13 teams – including the United States – gathered in Montevideo for the inaugural tournament."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+          "quote": "The first men’s World Cup was pretty far removed from the global beast FIFA has created in the modern age, with only 13 teams taking part in the inaugural event."
+        }
+      ]
+    },
+    {
+      "key": "ct-saves-martinez",
+      "template": "count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Emiliano Martínez made 11 saves in the 2026 final.",
+      "subject": [
+        "Emiliano Martínez",
+        "2026 final"
+      ],
+      "prompt": "كم تصدي سوّى مارتينيز في نهائي 2026 مع الأشواط الإضافية؟",
+      "value": 11,
+      "unit": "تصدي",
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49404214/spain-1-0-argentina-world-cup-2026-result-score-recap-ferran-torres-enzo-fernandez",
+          "quote": "- Emiliano Martínez (ARG): 11 saves, the most in a World Cup final over the last 60 years."
+        },
+        {
+          "source": "The Star (Malaysia)",
+          "url": "https://www.thestar.com.my/starpicks/2026/07/20/fifa-world-cup-highlights-the-biggest-moments-from-the-tournament",
+          "quote": "For 90 goalless minutes, Argentina's defence – and a heroic Emiliano Martinez, who broke the World Cup final record with 11 saves – kept Spain at bay, till substitute Ferran Torres finally found the breakthrough in the 106th minute to settle it."
+        },
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/50-best-moments-2026-fifa-world-cup",
+          "quote": "It looked like Argentina goalkeeper Emiliano Martínez was not going to be beaten for most of the game. He had 11 saves, the most in a final on record (since 1966)."
+        }
+      ]
+    },
+    {
+      "key": "ct-ilhan",
+      "template": "count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hakan Şükür scored after 11 seconds, the fastest World Cup goal.",
+      "subject": [
+        "Hakan Şükür",
+        "2002"
+      ],
+      "prompt": "بعد كم ثانية سجل التركي هاكان شوكور أسرع هدف في تاريخ المونديال، سنة 2002؟",
+      "value": 11,
+      "unit": "ثانية",
+      "sources": [
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/fastest-goals-world-cup-history-ranked",
+          "quote": "However, it was an effort from Hakan Şükür after just 11 seconds which made history."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/49022241/who-scored-fastest-goal-men-world-cup-history",
+          "quote": "Türkiye's Hakan Sukur scored the fastest goal in World Cup history in 2002 when he scored 11 seconds into a match against South Korea."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup",
+          "quote": "In the match for third place in Daegu, Turkey beat the South Koreans 3–2, their first goal coming from Hakan Şükür straight from the opening kick-off (even though South Korea kicked off) in 10.8 seconds, the fastest ever goal in World Cup history."
+        }
+      ]
+    },
+    {
+      "key": "ag-milla",
+      "template": "age",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Roger Milla scored against Russia in 1994 aged 42.",
+      "subject": [
+        "Roger Milla",
+        "1994"
+      ],
+      "prompt": "كم كان عمر روجيه ميلا لما سجل على روسيا في 1994؟",
+      "value": 42,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+          "quote": "Four years later in 1994, Milla found the back of the net again, becoming the oldest player to ever score in a World Cup at 42 years old."
+        },
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/the-10-most-iconic-moments-in-world-cup-history-ranked",
+          "quote": "He doubled down on that legacy in 1994, scoring again at 42 to break his own record—proving once more that for Milla, time was just another opponent to beat."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+          "quote": "Milla wasn’t finished there, though, as he popped up again at in 1994 at the age of 42, becoming the oldest goal-scorer in World Cup history with his strike against Russia."
+        }
+      ]
+    },
+    {
+      "key": "ag-zoff",
+      "template": "age",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Dino Zoff won the 1982 World Cup aged 40.",
+      "subject": [
+        "Dino Zoff",
+        "1982"
+      ],
+      "prompt": "كم كان عمر الحارس دينو زوف لما رفع كأس 1982؟",
+      "value": 40,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en-qa/lists/buffon-giggs-maldini-totti-and-the-stars-who-played-past-their-40th-birthday/8uc3knbnr6zk191zrar30k8u7",
+          "quote": "Like Zoff before him, the England legend graced the World Cup finals at the age of 40, as the Three Lions reached the semi-finals at Italia 90."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/footballers-who-played-into-their-40s",
+          "quote": "Dino Zoff made his Italy debut in 1968 as the Azzurri won the European Championship and captained the team to victory as a 40-year-old at the 1982 World Cup."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1982_FIFA_World_Cup",
+          "quote": "Italy's 40-year-old captain-goalkeeper Dino Zoff became the oldest player to win the World Cup."
+        }
+      ]
+    },
+    {
+      "key": "ag-owen",
+      "template": "age",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Michael Owen was 18 when he scored against Argentina in 1998.",
+      "subject": [
+        "Michael Owen",
+        "1998"
+      ],
+      "prompt": "كم كان عمر أوين لما راوغ الأرجنتين كلها وسجل في 1998؟",
+      "value": 18,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/world-cup-101-most-memorable-tournament-moments",
+          "quote": "An 18-year-old Michael Owen stole the show against Argentina."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/48955103/mexico-gilberto-mora-17-youngest-player-world-cup",
+          "quote": "Two decades earlier, England's Michael Owen had a coming-of-age moment as an 18-year-old at the 1998 World Cup in France."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-most-iconic-player-to-wear-every-shirt-number",
+          "quote": "Michael Owen was just 18 years old at 1998's World Cup – younger than his daughter Gemma when she entered the Love Island villa."
+        }
+      ]
+    },
+    {
+      "key": "ag-messi",
+      "template": "age",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Messi was 35 when he won the 2022 World Cup.",
+      "subject": [
+        "Lionel Messi",
+        "2022"
+      ],
+      "prompt": "كم كان عمر ميسي لما رفع كأس 2022؟",
+      "value": 35,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Al Jazeera",
+          "url": "https://www.aljazeera.com/sports/2022/12/18/messis-argentina-beat-france-on-penalties-to-win-world-cup",
+          "quote": "The roller-coaster contest was one of the all-time great finals and cemented Argentina captain Lionel Messi’s already glittering legacy, with the 35-year-old guiding his side to their first World Cup win since 1986 – and third overall."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_squads",
+          "quote": "10 | FW | Lionel Messi (captain) | 24 June 1987 (aged 35)"
+        }
+      ]
+    },
+    {
+      "key": "ag-mbappe",
+      "template": "age",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Mbappé was 19 when he won the 2018 World Cup.",
+      "subject": [
+        "Kylian Mbappé",
+        "2018"
+      ],
+      "prompt": "كم كان عمر مبابي لما سجل في نهائي 2018؟",
+      "value": 19,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+          "quote": "But Kylian Mbappé then scored the clincher as he became the first teenager since Pele to score in a final."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/48955103/mexico-gilberto-mora-17-youngest-player-world-cup",
+          "quote": "Kylian Mbappé was 19 when he cemented his superstar credentials by leading France to the World Cup title in 2018."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/most-iconic-moments-world-cup-history-ranked/bltaa199ce4060672bf",
+          "quote": "France beat Argentina 4-3 in a classic round-of-16 encounter in 2018 as a teenage Kylian Mbappe outshone Lionel Messi in Russia."
+        }
+      ]
+    },
+    {
+      "key": "ag-ronaldo-26",
+      "template": "age",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ronaldo was 41 at the 2026 World Cup.",
+      "subject": [
+        "Cristiano Ronaldo",
+        "2026"
+      ],
+      "prompt": "كم كان عمر كريستيانو رونالدو وهو يلعب مونديال 2026؟",
+      "value": 41,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://africa.espn.com/football/story/_/id/48955103/mexico-gilberto-mora-17-youngest-player-world-cup",
+          "quote": "Portugal captain Cristiano Ronaldo, 41, is one of seven players aged 40 or over."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/world-cup/cristiano-ronaldo-fires-back-at-critics-after-portugals-5-0-win-over-uzbekistan-just-so-you-dont-forget-1.500586366",
+          "quote": "At 41, Ronaldo acknowledged that the criticism had intensified following a performance against DR Congo in Portugal's opening match."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en/lists/cristiano-ronaldo-message-goat-history-2026-world-cup/blte171dbcf1b348c45",
+          "quote": "‘WE ARE HERE!’ - Cristiano Ronaldo sends message to critics as 41-year-old GOAT makes more history at 2026 World Cup"
+        }
+      ]
+    },
+    {
+      "key": "ag-maradona",
+      "template": "age",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Maradona was 25 at the 1986 World Cup.",
+      "subject": [
+        "Diego Maradona",
+        "1986"
+      ],
+      "prompt": "كم كان عمر مارادونا لما رفع كأس 1986؟",
+      "value": 25,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Planet World Cup",
+          "url": "https://www.planetworldcup.com/CUPS/1986/squad_arg86.html",
+          "quote": "10 MD Diego Maradona 30 Oct 1960 Napoli (ITA) 1982"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Diego_Maradona",
+          "quote": "Maradona was born on 30 October 1960, at the Policlínico Evita Hospital in Lanús, Buenos Aires Province, to a poor Roman Catholic family."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1986_FIFA_World_Cup_final",
+          "quote": "The final match of the 1986 FIFA World Cup, the thirteenth edition of FIFA's football competition for men's national teams, was played at Estadio Azteca in Mexico City on 29 June 1986, and was contested between Argentina and West Germany."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Tim Howard's saves against Belgium (2014)",
+      "reason": "15 or 16, by source."
+    },
+    {
+      "what": "Passes before Cambiasso's goal (2006)",
+      "reason": "24 or 25, by source."
+    },
+    {
+      "what": "Shirts of Fillol, Grosso, Baggio 1990, Kahn, Barthez and Rossi",
+      "reason": "Proved, but left out: shirt numbers few fans remember, and the angle was too large."
+    },
+    {
+      "what": "The minute of Salem Al-Dawsari's goal against Argentina (2022)",
+      "reason": "No second readable page gives 53."
+    },
+    {
+      "what": "Yellow cards in Netherlands v Argentina (2022)",
+      "reason": "The count changes with who is included (players, bench, after the match)."
+    },
+    {
+      "what": "Attendances, winners by year, top scorers by year",
+      "reason": "Archive numbers, or already asked by older families."
+    }
+  ]
+}

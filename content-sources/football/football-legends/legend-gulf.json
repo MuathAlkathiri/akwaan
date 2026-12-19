@@ -1,0 +1,416 @@
+{
+  "dataset": "legend-gulf",
+  "scope": "football/football-legends",
+  "generated": "2026-12-19",
+  "note": "Bank for «نجوم في الخليج» (legend-gulf), اقرأ خصمك. Sports Village Square, Flashscore and Soccerway carry one agency text and count as one source. Every row rests on two independent sites, each quoted in its own words. difficulty is a judgement. A wrong option with basis \"evidence\" also carries a page that places it elsewhere.",
+  "rows": [
+    {
+      "key": "gf-batistuta",
+      "template": "gulf-club",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gabriel Batistuta played for Al-Arabi in Qatar.",
+      "subject": [
+        "Gabriel Batistuta"
+      ],
+      "prompt": "وين ختم باتيستوتا مشواره في 2005، في أي نادي خليجي؟",
+      "options": [
+        "العربي القطري",
+        "السد القطري",
+        "الريان القطري",
+        "الغرافة القطري"
+      ],
+      "reasons": [
+        "لعب له راؤول وتشافي",
+        "لعب له هييرو",
+        "لعب له ديسايي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "السد القطري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الريان القطري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الغرافة القطري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Sports Village Square",
+          "url": "https://sportsvillagesquare.com/2023/01/04/ageing-stars-drawn-to-gulf-for-one-last-payday/",
+          "quote": "These included French defenders Frank Leboeuf and Marcel Desailly, as well as Spain’s Pep Guardiola and Fernando Hierro, in addition to Argentina’s Gabriel Batistuta, who scored a record-breaking 25 goals in his first season with the Al-Arabi club."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/the-maddest-career-moves-of-football-legends",
+          "quote": "An Argentina, Fiorentina and Roma icon, Gabriel Batistuta went out with a bang (in a way) by scoring typically prolifically for Qatari club Al-Arabi."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/37619440/batistuta-desailly-xavi-sneijder-qatari-football-highest-profile-signings-ever",
+          "quote": "Gabriel Batistuta - Al Arabi (2003-05)"
+        }
+      ]
+    },
+    {
+      "key": "gf-guardiola",
+      "template": "gulf-club",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Pep Guardiola played for Al-Ahli in Doha.",
+      "subject": [
+        "Pep Guardiola"
+      ],
+      "prompt": "غوارديولا لعب في الخليج قبل ما يصير مدرب. مع أي نادي؟",
+      "options": [
+        "الأهلي القطري",
+        "السد القطري",
+        "العربي القطري",
+        "الجزيرة الإماراتي"
+      ],
+      "reasons": [
+        "لعب له راؤول وتشافي",
+        "لعب له باتيستوتا",
+        "لعب له جورج ويا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "السد القطري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "العربي القطري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الجزيرة الإماراتي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/37619440/batistuta-desailly-xavi-sneijder-qatari-football-highest-profile-signings-ever",
+          "quote": "Pep Guardiola is perhaps less synonymous with Al Ahli Doha as he is with Barcelona, the club he played for, captained and managed with tremendous success."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/football-legends-who-played-in-bizarre-places",
+          "quote": "The midfielder was then lured to Qatar by Al-Ahli in 2003. Two years later, Guardiola judged he had one more move left in him, joining Dorados de Sinaloa in Mexico so he could work under his future assistant, Juanma Lillo."
+        }
+      ]
+    },
+    {
+      "key": "gf-raul",
+      "template": "gulf-club",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Raúl played for Al-Sadd in Qatar.",
+      "subject": [
+        "Raúl"
+      ],
+      "prompt": "أسطورة ريال مدريد راؤول لعب في أي نادي قطري؟",
+      "options": [
+        "السد",
+        "الريان",
+        "العربي",
+        "الغرافة"
+      ],
+      "reasons": [
+        "لعب له هييرو",
+        "لعب له باتيستوتا",
+        "لعب له ديسايي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الريان",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "العربي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الغرافة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Sports Village Square",
+          "url": "https://sportsvillagesquare.com/2023/01/04/ageing-stars-drawn-to-gulf-for-one-last-payday/",
+          "quote": "Al-Sadd’s more successful snatches include Spaniard Raul, who joined in 2012 and clinched the Qatar League title in his first season."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/37619440/batistuta-desailly-xavi-sneijder-qatari-football-highest-profile-signings-ever",
+          "quote": "Jasper Juinen/Getty ImagesA veteran of three FIFA World Cups and two European Championships with Spain, Raul arrived in Qatar in 2012 by signing a one-year contract with Al Sadd, who had won the AFC Champions League a season prior."
+        }
+      ]
+    },
+    {
+      "key": "gf-stoichkov",
+      "template": "gulf-club",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hristo Stoichkov played for Al-Nassr.",
+      "subject": [
+        "Hristo Stoichkov",
+        "1998"
+      ],
+      "prompt": "أي نجم لبس قميص النصر السعودي في 1998، وهو فايز بالكرة الذهبية؟",
+      "options": [
+        "ستويتشكوف",
+        "جورج ويا",
+        "لوثار ماتيوس",
+        "جان بيير بابان"
+      ],
+      "reasons": [
+        "لعب للجزيرة الإماراتي",
+        "فاز بها في 1990 وما لعب في السعودية",
+        "فاز بها في 1991 وما لعب في السعودية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "جورج ويا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "لوثار ماتيوس",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "جان بيير بابان",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Sports Village Square",
+          "url": "https://sportsvillagesquare.com/2023/01/04/ageing-stars-drawn-to-gulf-for-one-last-payday/",
+          "quote": "In 1998, Al Nassr launched its own bid to attract top talent by signing Hristo Stoichkov, widely regarded as the greatest Bulgarian football player of all time."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/football-legends-who-played-in-bizarre-places",
+          "quote": "His second spell at the Camp Nou ended in 1998, when the Bulgarian was snapped up by Al-Nassr in Saudi Arabia (long before that was the done thing)."
+        }
+      ]
+    },
+    {
+      "key": "gf-bebeto",
+      "template": "gulf-club",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Bebeto played for Al-Ittihad in Saudi Arabia.",
+      "subject": [
+        "Bebeto",
+        "Al-Ittihad"
+      ],
+      "prompt": "بطل العالم 1994 بيبيتو لعب في أي نادي سعودي؟",
+      "options": [
+        "الاتحاد",
+        "النصر",
+        "الهلال",
+        "الأهلي"
+      ],
+      "reasons": [
+        "لعب له ستويتشكوف",
+        "لعب له ريفيلينو",
+        "من كبار جدة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "النصر",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الهلال",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الأهلي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Record (Portuguese)",
+          "url": "https://www.record.pt/internacional/detalhe/bebeto-despedido",
+          "quote": "O atacante brasileiro Bebeto foi este fim-de-semana despedido pelo Al Ittihad, informou o clube da Arábia Saudita."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/football-legends-who-played-in-bizarre-places",
+          "quote": "But Bebeto also turned out for Mexican side Toros Neza and Japanese outfit Kashima Antlers, before finishing up at Al-Ittihad in Saudi Arabia."
+        }
+      ]
+    },
+    {
+      "key": "gf-cannavaro",
+      "template": "gulf-club",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Fabio Cannavaro finished his career at Al-Ahli in Dubai.",
+      "subject": [
+        "Fabio Cannavaro",
+        "Al-Ahli Dubai"
+      ],
+      "prompt": "كانافارو رفع كأس العالم 2006 وختم مسيرته في أي نادي خليجي؟",
+      "options": [
+        "الأهلي الإماراتي",
+        "الجزيرة الإماراتي",
+        "السد القطري",
+        "العربي القطري"
+      ],
+      "reasons": [
+        "لعب له جورج ويا",
+        "لعب له راؤول وتشافي",
+        "لعب له باتيستوتا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الجزيرة الإماراتي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "السد القطري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "العربي القطري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Sports Village Square",
+          "url": "https://sportsvillagesquare.com/2023/01/04/ageing-stars-drawn-to-gulf-for-one-last-payday/",
+          "quote": "Fabio Cannavaro, who led Italy to World Cup glory in 2006, joined the Al-Ahli club in Dubai for one season in 2011."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/al-ahli-captain-fabio-cannavaro-retires-1.430153",
+          "quote": "Dubai: After weeks of speculation, Al Ahli captain Fabio Cannavaro announced his retirement from football on Saturday."
+        }
+      ]
+    },
+    {
+      "key": "gf-rivelino",
+      "template": "gulf-club",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Rivellino played for Al-Hilal in the late 1970s.",
+      "subject": [
+        "Rivellino",
+        "Al-Hilal"
+      ],
+      "prompt": "أي بطل عالم برازيلي لعب للهلال السعودي في آخر السبعينات؟",
+      "options": [
+        "ريفيلينو",
+        "جيرزينيو",
+        "توستاو",
+        "كارلوس ألبرتو"
+      ],
+      "reasons": [
+        "زميله في منتخب 1970",
+        "زميله في منتخب 1970",
+        "قائد منتخب 1970"
+      ],
+      "wrongOptions": [
+        {
+          "option": "جيرزينيو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "توستاو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "كارلوس ألبرتو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Sports Village Square",
+          "url": "https://sportsvillagesquare.com/2023/01/04/ageing-stars-drawn-to-gulf-for-one-last-payday/",
+          "quote": "Since Brazilian legend Rivelino joined Saudi Arabian side Al-Hilal in the late 1970s the Gulf region has become a lucrative haven as a final staging post for ageing stars."
+        },
+        {
+          "source": "DAZN",
+          "url": "https://www.dazn.com/en-CA/news/soccer/al-hilal-return-to-their-brazilian-roots/16ffcb9jfum6i1wk7o2zetsw82",
+          "quote": "Rivellino’s influence and his 'atomic kick' had such an impact that Al Hilal continued to invest heavily in talent from the five-time world champions."
+        }
+      ]
+    },
+    {
+      "key": "gf-weah",
+      "template": "gulf-club",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "George Weah played for Al-Jazira in Abu Dhabi.",
+      "subject": [
+        "George Weah",
+        "Al-Jazira"
+      ],
+      "prompt": "جورج ويا لعب في أي نادي خليجي؟",
+      "options": [
+        "الجزيرة الإماراتي",
+        "الأهلي الإماراتي",
+        "العربي القطري",
+        "الأهلي القطري"
+      ],
+      "reasons": [
+        "لعب له كانافارو",
+        "لعب له باتيستوتا",
+        "لعب له غوارديولا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الأهلي الإماراتي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "العربي القطري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الأهلي القطري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Flashscore",
+          "url": "https://www.flashscore.co.uk/news/ageing-football-stars-drawn-to-gulf-for-one-last-payday/0UsIBFbE/",
+          "quote": "Liberian George Weah, 1995 Ballon d'Or winner, played with Abu Dhabi's Al Jazira club for two seasons between 2001 and 2003."
+        },
+        {
+          "source": "The National",
+          "url": "https://www.thenationalnews.com/sport/the-10-greatest-foreign-players-to-grace-uae-football-part-i-10-6-1.39794",
+          "quote": "“The great George Weah played for Al Jazira, but I have to say maybe Oliveira’s impact was very important, as we won many trophies.”"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Players still active in the Saudi League",
+      "reason": "Can change (D-005)."
+    }
+  ]
+}

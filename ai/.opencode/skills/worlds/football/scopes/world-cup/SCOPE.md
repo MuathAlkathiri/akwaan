@@ -47,3 +47,8 @@
 | 33 | `order-position` | موضعه في التسلسل | Text only | `closest` |
 | 34 | `character-colour-recall` | تذكّر اللون | Image | `closest` |
 | 35 | `voice-mimic` | تقليد الصوت | Audio | `closest` |
+| 36 | `cup-moments` | لحظات المونديال | Text Layout | `multiple_choice` |
+| 37 | `cup-arab` | العرب في المونديال | Text Layout | `multiple_choice` |
+| 38 | `cup-symbols` | تمائم وأغاني | Text Layout | `multiple_choice` |
+| 39 | `cup-2026` | مونديال 2026 | Text Layout | `multiple_choice` |
+| 40 | `cup-numbers` | أرقام المونديال | Text only | `closest` |

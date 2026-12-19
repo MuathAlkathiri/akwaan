@@ -1,0 +1,1097 @@
+{
+  "dataset": "cup-symbols",
+  "scope": "football/world-cup",
+  "generated": "2026-12-19",
+  "note": "Bank for «تمائم وأغاني» (cup-symbols), اقرأ خصمك. Every row rests on two independent sites, each quoted in its own words. difficulty is a judgement. A wrong option with basis \"evidence\" also carries a page that places it elsewhere.",
+  "rows": [
+    {
+      "key": "sy-naranjito",
+      "template": "mascot",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Naranjito, the 1982 mascot, was an orange.",
+      "subject": [
+        "Naranjito",
+        "Spain 1982"
+      ],
+      "prompt": "وش كانت تميمة مونديال إسبانيا 1982؟",
+      "options": [
+        "برتقالة",
+        "ثور",
+        "شمس",
+        "زيتونة"
+      ],
+      "reasons": [
+        "أشهر رمز لإسبانيا، فالكل يروح له",
+        "الشمس مشهورة في دعايات إسبانيا",
+        "إسبانيا أكبر منتج زيتون"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ثور",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "شمس",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "زيتونة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "HOLA!",
+          "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+          "quote": "Naranjito, an anthropomorphic orange, was a turning point."
+        },
+        {
+          "source": "365Scores",
+          "url": "https://www.365scores.com/news/?p=14026",
+          "quote": "Spain 1982 introduced Naranjito, an anthropomorphic orange in a football kit was simple, bold and most importantly, unmistakably ‘Spain’."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+          "quote": "A smiling orange wearing the Spanish national kit, Naranjito was one of the more unusual mascots in the tournament's history and also one of the most beloved."
+        }
+      ]
+    },
+    {
+      "key": "sy-pique",
+      "template": "mascot",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Pique, the 1986 mascot, was a chili pepper in a sombrero.",
+      "subject": [
+        "Pique",
+        "Mexico 1986"
+      ],
+      "prompt": "تميمة مونديال المكسيك 1986 لابسة قبعة مكسيكية وشنب. وش هي؟",
+      "options": [
+        "فلفل حار",
+        "صبّارة",
+        "أفوكادو",
+        "كوز ذرة"
+      ],
+      "reasons": [
+        "أول شي يخطر مع المكسيك",
+        "أصله من المكسيك",
+        "أساس الأكل المكسيكي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "صبّارة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "أفوكادو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "كوز ذرة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "HOLA!",
+          "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+          "quote": "Pique, the jalapeño pepper with a sombrero and mustache, leaned fully into playful exaggeration."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/ranked-every-world-cup-mascot-worst-best",
+          "quote": "Doubling down on the stereotypes of 1970, Pique is a jalapeno pepper sporting a sombrero and bushy moustachio."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/46384612/world-cup-mascots-ranking-world-cup-willie-maple-zayu-clutch",
+          "quote": "Emerging from the 1980s like a surrealist Mexican dream, Pique is a soccer-playing chili pepper -- one of just two forms of produce that have made their way onto the World Cup mascots list."
+        }
+      ]
+    },
+    {
+      "key": "sy-ciao",
+      "template": "mascot",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ciao, the 1990 mascot, was a stick figure with a football for a head.",
+      "subject": [
+        "Ciao",
+        "Italy 1990"
+      ],
+      "prompt": "وش كان راس «تشاو»، تميمة مونديال إيطاليا 1990؟",
+      "options": [
+        "كرة قدم",
+        "مكعب روبيك",
+        "قطعة بيتزا",
+        "خوذة روماني"
+      ],
+      "reasons": [
+        "جسمه هو اللي يشبه المكعبات",
+        "أشهر أكلة إيطالية",
+        "رمز روما القديم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "مكعب روبيك",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "قطعة بيتزا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "خوذة روماني",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "365Scores",
+          "url": "https://www.365scores.com/news/?p=14026",
+          "quote": "Italy 1990 went abstract with Ciao, a geometric stick figure with Italian colours and topped with a football head."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/ranked-every-world-cup-mascot-worst-best",
+          "quote": "Ciao! – an absurdly happy name for such a nightmarish figure – has a stickman body made from bits of Rubik’s Cube and, you’ll have noticed, a football for a head."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/46384612/world-cup-mascots-ranking-world-cup-willie-maple-zayu-clutch",
+          "quote": "You get Ciao, a delightfully perplexing stick figure that perfectly represents our obsession for the sport when you realize that it's headless without a soccer ball."
+        }
+      ]
+    },
+    {
+      "key": "sy-striker",
+      "template": "mascot",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Striker, the 1994 mascot, was a dog.",
+      "subject": [
+        "Striker",
+        "USA 1994"
+      ],
+      "prompt": "وش كانت تميمة مونديال أمريكا 1994؟",
+      "options": [
+        "كلب",
+        "نسر",
+        "دب",
+        "حصان"
+      ],
+      "reasons": [
+        "رمز أمريكا، وصار تميمتها في 2026",
+        "رمز ولاية كاليفورنيا",
+        "رمز الكاوبوي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نسر",
+          "basis": "evidence",
+          "source": {
+            "source": "HOLA!",
+            "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+            "quote": "Maple the moose, Zayu the jaguar, and Clutch the eagle reflect modern storytelling, inclusivity, and shared celebration."
+          }
+        },
+        {
+          "option": "دب",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "حصان",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "HOLA!",
+          "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+          "quote": "The United States leaned into familiarity with Striker, a cartoon dog designed by Warner Bros."
+        },
+        {
+          "source": "Planet Football",
+          "url": "https://www.planetfootball.com/quick-reads/ranking-every-world-cup-mascot-ever-zabivaka-footix-world-cup-willie",
+          "quote": "Designed by the Warner Bros animation department, Striker is a common American dog dressed as a fan."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/ranked-every-world-cup-mascot-worst-best",
+          "quote": "There was nothing to like about Striker: a bland, nondescript cartoon dog with a drearily prosaic name."
+        }
+      ]
+    },
+    {
+      "key": "sy-footix",
+      "template": "mascot",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Footix, the 1998 mascot, was a rooster.",
+      "subject": [
+        "Footix",
+        "France 1998"
+      ],
+      "prompt": "وش كان «فوتيكس»، تميمة مونديال فرنسا 1998؟",
+      "options": [
+        "ديك",
+        "ذيب",
+        "أسد",
+        "كلب"
+      ],
+      "reasons": [
+        "تميمة روسيا 2018",
+        "تميمة ألمانيا 2006",
+        "تميمة أمريكا 1994"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ذيب",
+          "basis": "evidence",
+          "source": {
+            "source": "Planet Football",
+            "url": "https://www.planetfootball.com/quick-reads/ranking-every-world-cup-mascot-ever-zabivaka-footix-world-cup-willie",
+            "quote": "The name, Zabivaka, translates to Goalscorer, and it is supposed to be a wolf."
+          }
+        },
+        {
+          "option": "أسد",
+          "basis": "evidence",
+          "source": {
+            "source": "HOLA!",
+            "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+            "quote": "Goleo VI, a lion brought to life by the Jim Henson Creature Shop, aimed to turn mascots into live performers."
+          }
+        },
+        {
+          "option": "كلب",
+          "basis": "evidence",
+          "source": {
+            "source": "HOLA!",
+            "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+            "quote": "The United States leaned into familiarity with Striker, a cartoon dog designed by Warner Bros."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "HOLA!",
+          "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+          "quote": "Footix, the rooster, tapped directly into French symbolism."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+          "quote": "A rooster in France's navy blue kit, Footix drew on one of the country's most enduring national symbols."
+        },
+        {
+          "source": "365Scores",
+          "url": "https://www.365scores.com/news/?p=14026",
+          "quote": "This was first shown in France in 1998, where Footix, a symbol of French symbolism highlighted as a cartoon cockerel."
+        }
+      ]
+    },
+    {
+      "key": "sy-goleo",
+      "template": "mascot",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Goleo, the 2006 lion mascot, wore no trousers.",
+      "subject": [
+        "Goleo",
+        "Germany 2006"
+      ],
+      "prompt": "ألمانيا 2006 كانت تميمتها أسد، والناس ضحكت على لبسه. وش كان ناقصه؟",
+      "options": [
+        "البنطلون",
+        "الجزمة",
+        "القميص",
+        "الشعر"
+      ],
+      "reasons": [
+        "كان لابس جزمة كرة",
+        "كان لابس قميص ألمانيا رقم 06",
+        "شعره كان كثيف مثل أي أسد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الجزمة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "القميص",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الشعر",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/46384612/world-cup-mascots-ranking-world-cup-willie-maple-zayu-clutch",
+          "quote": "Who needs CGI or any fancy editing software when you can have the Jim Henson Company build a singing, pants-less lion?"
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/ranked-every-world-cup-mascot-worst-best",
+          "quote": "He was criticised in his homeland for being a lion (apparently people would’ve preferred a beast native to Germany), which seems a trifle cruel, and for not wearing trousers."
+        },
+        {
+          "source": "Planet Football",
+          "url": "https://www.planetfootball.com/quick-reads/ranking-every-world-cup-mascot-ever-zabivaka-footix-world-cup-willie",
+          "quote": "A lion without pants and a speaking football. pic.twitter.com/i2Zxi7bIOP"
+        }
+      ]
+    },
+    {
+      "key": "sy-zakumi",
+      "template": "mascot",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Zakumi, the 2010 mascot, was a leopard.",
+      "subject": [
+        "Zakumi",
+        "South Africa 2010"
+      ],
+      "prompt": "«زاكومي» تميمة جنوب أفريقيا 2010 شعره أخضر. وش هو؟",
+      "options": [
+        "نمر",
+        "أسد",
+        "فيل",
+        "غزال"
+      ],
+      "reasons": [
+        "أشهر حيوان أفريقي، بس هو تميمة ألمانيا 2006",
+        "من حيوانات جنوب أفريقيا المشهورة",
+        "على شعار منتخب جنوب أفريقيا للرقبي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أسد",
+          "basis": "evidence",
+          "source": {
+            "source": "HOLA!",
+            "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+            "quote": "Goleo VI, a lion brought to life by the Jim Henson Creature Shop, aimed to turn mascots into live performers."
+          }
+        },
+        {
+          "option": "فيل",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "غزال",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "HOLA!",
+          "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+          "quote": "Zakumi, the green-haired leopard, is often cited as one of the most successful mascots ever."
+        },
+        {
+          "source": "Planet Football",
+          "url": "https://www.planetfootball.com/quick-reads/ranking-every-world-cup-mascot-ever-zabivaka-footix-world-cup-willie",
+          "quote": "Zakumi the leopard arrived in 2010 and was a decent effort to represent the first World Cup held in Africa."
+        },
+        {
+          "source": "365Scores",
+          "url": "https://www.365scores.com/news/?p=14026",
+          "quote": "The South Africa 2010 icon named Zakumi was a leopard with green hair, using friendly styling and intentional design to act as an energetic host for the tournament."
+        }
+      ]
+    },
+    {
+      "key": "sy-fuleco",
+      "template": "mascot",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Fuleco, the 2014 mascot, was an armadillo.",
+      "subject": [
+        "Fuleco",
+        "Brazil 2014"
+      ],
+      "prompt": "أي حيوان كان تميمة مونديال البرازيل 2014؟",
+      "options": [
+        "المدرّع",
+        "الببغاء",
+        "الجاغوار",
+        "القرد"
+      ],
+      "reasons": [
+        "أشهر طير برازيلي",
+        "من غابات الأمازون، وصار تميمة المكسيك في 2026",
+        "من حيوانات الأمازون"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الببغاء",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الجاغوار",
+          "basis": "evidence",
+          "source": {
+            "source": "HOLA!",
+            "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+            "quote": "Maple the moose, Zayu the jaguar, and Clutch the eagle reflect modern storytelling, inclusivity, and shared celebration."
+          }
+        },
+        {
+          "option": "القرد",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "HOLA!",
+          "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+          "quote": "Fuleco, the armadillo, introduced sustainability into the mascot conversation."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+          "quote": "Brazil used a three-banded armadillo named Fuleco, an endangered species native to Brazil."
+        },
+        {
+          "source": "365Scores",
+          "url": "https://www.365scores.com/news/?p=14026",
+          "quote": "Brazil 2014 used a three-banded armadillo named Fuleco, an endangered species home in Brazil."
+        }
+      ]
+    },
+    {
+      "key": "sy-zabivaka",
+      "template": "mascot",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Zabivaka, the 2018 mascot, was a wolf.",
+      "subject": [
+        "Zabivaka",
+        "Russia 2018"
+      ],
+      "prompt": "وش كانت تميمة مونديال روسيا 2018، اللي لابسة نظارة؟",
+      "options": [
+        "ذيب",
+        "دب",
+        "نمر سيبيري",
+        "قطة"
+      ],
+      "reasons": [
+        "رمز روسيا المعروف",
+        "من أشهر حيوانات روسيا",
+        "كانت من ضمن التصويت النهائي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "دب",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "نمر سيبيري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "قطة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Planet Football",
+          "url": "https://www.planetfootball.com/quick-reads/ranking-every-world-cup-mascot-ever-zabivaka-footix-world-cup-willie",
+          "quote": "The name, Zabivaka, translates to Goalscorer, and it is supposed to be a wolf."
+        },
+        {
+          "source": "365Scores",
+          "url": "https://www.365scores.com/news/?p=14026",
+          "quote": "Russia 2018 used Zabivaka to feel like an influencer rather than a static emblem with a wolf in a jersey."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+          "quote": "A wolf whose name means the one who scores in Russian, Zabivaka was confident, stylish and instantly likeable."
+        }
+      ]
+    },
+    {
+      "key": "sy-willie",
+      "template": "mascot",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "World Cup Willie, the first mascot (1966), was a lion.",
+      "subject": [
+        "World Cup Willie",
+        "England 1966"
+      ],
+      "prompt": "أول تميمة في تاريخ المونديال كانت في إنجلترا 1966. وش هي؟",
+      "options": [
+        "أسد",
+        "كلب بولدوغ",
+        "ثعلب",
+        "ديك"
+      ],
+      "reasons": [
+        "رمز إنجليزي مشهور",
+        "حيوان معروف في إنجلترا",
+        "تميمة فرنسا 1998"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كلب بولدوغ",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ثعلب",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ديك",
+          "basis": "evidence",
+          "source": {
+            "source": "HOLA!",
+            "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+            "quote": "Footix, the rooster, tapped directly into French symbolism."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Global Voices",
+          "url": "https://globalvoices.org/2022/07/27/world-cup-theme-songs-through-the-ages/",
+          "quote": "The song was an ode to the mascot Willie — a first for the World Cup, featuring an old lion dressed in the English or British flag."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+          "quote": "The mascot tradition began with Willie, a lion dressed in a Union Jack jersey who greeted the world at the 1966 tournament in England."
+        },
+        {
+          "source": "HOLA!",
+          "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+          "quote": "A lion wearing a Union Jack shirt and sporting a 1960s pop haircut, Willie reflected Britain’s national animal and the playful confidence of Swinging London."
+        }
+      ]
+    },
+    {
+      "key": "sy-2026-canada",
+      "template": "mascot",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Maple, Canada's 2026 mascot, is a moose.",
+      "subject": [
+        "Maple",
+        "Canada 2026"
+      ],
+      "prompt": "مونديال 2026 له ثلاث تمائم. وش حيوان كندا؟",
+      "options": [
+        "موظ",
+        "قندس",
+        "دب قطبي",
+        "نسر"
+      ],
+      "reasons": [
+        "رمز كندا الرسمي",
+        "من أشهر حيوانات كندا",
+        "تميمة أمريكا في نفس البطولة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قندس",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "دب قطبي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "نسر",
+          "basis": "evidence",
+          "source": {
+            "source": "HOLA!",
+            "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+            "quote": "Maple the moose, Zayu the jaguar, and Clutch the eagle reflect modern storytelling, inclusivity, and shared celebration."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "HOLA!",
+          "url": "https://www.hola.com/us/entertainment/20260126879782/fifa-world-cup-mascots/",
+          "quote": "Maple the moose, Zayu the jaguar, and Clutch the eagle reflect modern storytelling, inclusivity, and shared celebration."
+        },
+        {
+          "source": "365Scores",
+          "url": "https://www.365scores.com/news/?p=14026",
+          "quote": "Each country has a mascot, with Maple the Moose for Canada, Zayu the Jaguar for Mexico and Clutch the Bald Eagle for the USA."
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/world-cup/every-fifa-world-cup-mascot-from-1966-to-2026-and-their-stories-1.500563187",
+          "quote": "Maple the Moose represents Canada, Zayu the Jaguar represents Mexico, and Clutch the Bald Eagle represents the United States, each one drawn from the wildlife and national identity of their respective countries."
+        }
+      ]
+    },
+    {
+      "key": "sy-fevernova",
+      "template": "ball-and-song",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The 2002 ball was the Fevernova.",
+      "subject": [
+        "Fevernova",
+        "2002"
+      ],
+      "prompt": "وش اسم كرة مونديال كوريا واليابان 2002؟",
+      "options": [
+        "فيفرنوفا",
+        "تريكولور",
+        "تيم غايست",
+        "جابولاني"
+      ],
+      "reasons": [
+        "كرة مونديال 1998",
+        "كرة مونديال 2006",
+        "كرة مونديال 2010"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تريكولور",
+          "basis": "evidence",
+          "source": {
+            "source": "SBS",
+            "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+            "quote": "1998 FIFA World Cup France adidas Tricolore"
+          }
+        },
+        {
+          "option": "تيم غايست",
+          "basis": "evidence",
+          "source": {
+            "source": "SBS",
+            "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+            "quote": "2006 FIFA World Cup Germany adidas TeamgeistImage"
+          }
+        },
+        {
+          "option": "جابولاني",
+          "basis": "evidence",
+          "source": {
+            "source": "FOX Sports",
+            "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+            "quote": "At the 2010 World Cup in South Africa, the Jabulani ball was noted for some of its aerodynamic quirks when in flight."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "SBS",
+          "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+          "quote": "2002 FIFA World Cup Korea and Japan adidas Fevernova"
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/fifa-world-cup-match-balls-from-1930-to-2026-history-design-and-fun-facts-1.500564465",
+          "quote": "17. 2002 Korea/Japan: Fevernova"
+        }
+      ]
+    },
+    {
+      "key": "sy-teamgeist",
+      "template": "ball-and-song",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The 2006 ball was the Teamgeist.",
+      "subject": [
+        "Teamgeist",
+        "2006"
+      ],
+      "prompt": "وش اسم كرة مونديال ألمانيا 2006؟",
+      "options": [
+        "تيم غايست",
+        "فيفرنوفا",
+        "برازوكا",
+        "تيلستار"
+      ],
+      "reasons": [
+        "كرة مونديال 2002",
+        "كرة مونديال 2014",
+        "كرة مونديال 1970، ورجعت في 2018"
+      ],
+      "wrongOptions": [
+        {
+          "option": "فيفرنوفا",
+          "basis": "evidence",
+          "source": {
+            "source": "SBS",
+            "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+            "quote": "2002 FIFA World Cup Korea and Japan adidas Fevernova"
+          }
+        },
+        {
+          "option": "برازوكا",
+          "basis": "evidence",
+          "source": {
+            "source": "SBS",
+            "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+            "quote": "adidas provided the official match ball for their 12th straight FIFA World Cup in 2014 as Brazuca was unveiled on December 3, 2013."
+          }
+        },
+        {
+          "option": "تيلستار",
+          "basis": "evidence",
+          "source": {
+            "source": "SBS",
+            "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+            "quote": "The new Telstar 18 is a reimagining of the first adidas FIFA World Cup Official Match Ball, the Telstar, which was used at the 1970 tournament in Mexico."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "SBS",
+          "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+          "quote": "2006 FIFA World Cup Germany adidas TeamgeistImage"
+        },
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/fifa-world-cup-match-balls-from-1930-to-2026-history-design-and-fun-facts-1.500564465",
+          "quote": "18. 2006 Germany: Teamgeist"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_final",
+          "quote": "It was the third ball released specifically for FIFA World Cup final matches, after the Teamgeist Berlin (2006) and the Jo'bulani (2010)."
+        }
+      ]
+    },
+    {
+      "key": "sy-trionda",
+      "template": "ball-and-song",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The 2026 ball is the Trionda.",
+      "subject": [
+        "Trionda",
+        "2026"
+      ],
+      "prompt": "وش اسم كرة مونديال 2026؟",
+      "options": [
+        "تريوندا",
+        "الرحلة",
+        "برازوكا",
+        "تريكولور"
+      ],
+      "reasons": [
+        "كرة مونديال 2022",
+        "كرة مونديال 2014",
+        "كرة مونديال 1998"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الرحلة",
+          "basis": "evidence",
+          "source": {
+            "source": "Gulf News",
+            "url": "https://gulfnews.com/sport/football/fifa-world-cup-match-balls-from-1930-to-2026-history-design-and-fun-facts-1.500564465",
+            "quote": "22. 2022 Qatar: Al Rihla"
+          }
+        },
+        {
+          "option": "برازوكا",
+          "basis": "evidence",
+          "source": {
+            "source": "SBS",
+            "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+            "quote": "adidas provided the official match ball for their 12th straight FIFA World Cup in 2014 as Brazuca was unveiled on December 3, 2013."
+          }
+        },
+        {
+          "option": "تريكولور",
+          "basis": "evidence",
+          "source": {
+            "source": "SBS",
+            "url": "https://www.sbs.com.au/sport/article/the-history-of-the-world-cup-ball/0u311k981",
+            "quote": "1998 FIFA World Cup France adidas Tricolore"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Gulf News",
+          "url": "https://gulfnews.com/sport/football/fifa-world-cup-match-balls-from-1930-to-2026-history-design-and-fun-facts-1.500564465",
+          "quote": "Also Read: WhatsApp turns football emoji into Trionda, FIFA World Cup 2026 match ball"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
+          "quote": "The Trionda Final was announced by Adidas on July 6, 2026, as the official match ball to be used for the semifinals, match for third place, and final."
+        }
+      ]
+    },
+    {
+      "key": "sy-ricky",
+      "template": "ball-and-song",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ricky Martin sang The Cup of Life for the 1998 World Cup.",
+      "subject": [
+        "Ricky Martin",
+        "1998"
+      ],
+      "prompt": "مين غنّى «La Copa de la Vida» (أليه أليه أليه) لمونديال 1998؟",
+      "options": [
+        "ريكي مارتن",
+        "إنريكي إغليسياس",
+        "مارك أنتوني",
+        "شاكيرا"
+      ],
+      "reasons": [
+        "نجم لاتيني من نفس الجيل",
+        "نجم لاتيني من نفس الجيل",
+        "أغنيتها المشهورة كانت في 2010"
+      ],
+      "wrongOptions": [
+        {
+          "option": "إنريكي إغليسياس",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "مارك أنتوني",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "شاكيرا",
+          "basis": "evidence",
+          "source": {
+            "source": "NBC New York",
+            "url": "https://nbcnewyork.com/news/sports/best-fifa-world-cup-anthems-of-all-time/3903201",
+            "quote": "Shakira’s “Waka Waka” song was the official one of 2010 and has accumulated 3.2 billion views and counting on YouTube."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Global Voices",
+          "url": "https://globalvoices.org/2022/07/27/world-cup-theme-songs-through-the-ages/",
+          "quote": "Ricky Martin recorded the theme song titled La Copa De La Vida (The Cup of Life)."
+        },
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/best-world-cup-songs-ever-ranked",
+          "quote": "Those lyrics from the chorus of Ricky Martin’s “The Cup of Life (La Copa de la Vida)”, the official anthem of the 1998 World Cup in France, tell you pretty much everything you need to know."
+        },
+        {
+          "source": "Flashscore",
+          "url": "https://www.flashscore.com/news/soccer-world-cup-fifa-the-best-songs-ever/GWIv3UNk/",
+          "quote": "Porto Rican singer Ricky Martin performs 12 July 1998 on the pitch of the Stade de FranceCredit: GABRIEL BOUYS / AFP / AFP / ProfimediaEvery four years, when the World Cup arrives, we are treated to much more than just the biggest spectacle in sport."
+        }
+      ]
+    },
+    {
+      "key": "sy-knaan",
+      "template": "ball-and-song",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "K'naan's Wavin' Flag was the Coca-Cola anthem of the 2010 World Cup.",
+      "subject": [
+        "K'naan",
+        "2010"
+      ],
+      "prompt": "أغنية «Wavin' Flag» اشتهرت مع مونديال 2010. مين غنّاها؟",
+      "options": [
+        "كنعان",
+        "شاكيرا",
+        "إيكون",
+        "بيتبول"
+      ],
+      "reasons": [
+        "غنّت واكا واكا لنفس البطولة",
+        "نجم أفريقي الأصل من نفس الفترة",
+        "غنّى أغنية مونديال 2014"
+      ],
+      "wrongOptions": [
+        {
+          "option": "شاكيرا",
+          "basis": "evidence",
+          "source": {
+            "source": "NBC New York",
+            "url": "https://nbcnewyork.com/news/sports/best-fifa-world-cup-anthems-of-all-time/3903201",
+            "quote": "Shakira’s “Waka Waka” song was the official one of 2010 and has accumulated 3.2 billion views and counting on YouTube."
+          }
+        },
+        {
+          "option": "إيكون",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "بيتبول",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/best-world-cup-songs-ever-ranked",
+          "quote": "Shakira may have had the official anthem for the 2010 World Cup, but K’naan gave the tournament its soul with “Wavin' Flag.”"
+        },
+        {
+          "source": "NBC New York",
+          "url": "https://nbcnewyork.com/news/sports/best-fifa-world-cup-anthems-of-all-time/3903201",
+          "quote": "K’Naan’s “Wavin’ Flag” was released ahead of the 2010 World Cup hosted by South Africa and is still regarded as a masterpiece to this day – and likely always will be."
+        },
+        {
+          "source": "Global Voices",
+          "url": "https://globalvoices.org/2022/07/27/world-cup-theme-songs-through-the-ages/",
+          "quote": "Wavin’ Flag – K’Naan (2010)"
+        }
+      ]
+    },
+    {
+      "key": "sy-pitbull",
+      "template": "ball-and-song",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Pitbull sang the official 2014 song We Are One with Jennifer Lopez and Claudia Leitte.",
+      "subject": [
+        "Pitbull",
+        "2014"
+      ],
+      "prompt": "مين غنّى أغنية مونديال 2014 مع جينيفر لوبيز؟",
+      "options": [
+        "بيتبول",
+        "ريكي مارتن",
+        "جيسون ديرولو",
+        "إنريكي إغليسياس"
+      ],
+      "reasons": [
+        "غنّى لمونديال 1998",
+        "غنّى أغنية لمونديال 2018",
+        "نجم لاتيني يغني مع نجوم أمريكا كثير"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ريكي مارتن",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "جيسون ديرولو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "إنريكي إغليسياس",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Global Voices",
+          "url": "https://globalvoices.org/2022/07/27/world-cup-theme-songs-through-the-ages/",
+          "quote": "The 2014 Brazil games song featured not one but three musicians, with Latino musicians Pitbull featuring Jennifer Lopez and Brazillian singer Claudia Leitte."
+        },
+        {
+          "source": "NBC New York",
+          "url": "https://nbcnewyork.com/news/sports/best-fifa-world-cup-anthems-of-all-time/3903201",
+          "quote": "Pitbull’s “We Are One” featuring Jennifer Lopez and Claudia Leitte was the official song of the 2014 World Cup in Brazil, which wonderfully highlighted Brazilian culture from dances, clothes and playing the game on the beach."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup",
+          "quote": "The official song of the tournament was \"We Are One (Ole Ola)\" with vocals from Pitbull, Jennifer Lopez and Claudia Leitte."
+        }
+      ]
+    },
+    {
+      "key": "sy-jungkook",
+      "template": "ball-and-song",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Jung Kook of BTS performed Dreamers at the 2022 opening ceremony.",
+      "subject": [
+        "Jung Kook",
+        "2022"
+      ],
+      "prompt": "أي نجم كوري غنّى في افتتاح مونديال قطر 2022؟",
+      "options": [
+        "جونغكوك",
+        "جيمين",
+        "PSY",
+        "جي دراغون"
+      ],
+      "reasons": [
+        "من نفس فرقة BTS",
+        "أشهر أغنية كورية له كانت في 2012",
+        "نجم كوري من فرقة BIGBANG"
+      ],
+      "wrongOptions": [
+        {
+          "option": "جيمين",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "PSY",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "جي دراغون",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Korea.net",
+          "url": "https://www.korea.net/NewsFocus/Culture/view?articleId=224580",
+          "quote": "BTS member Jungkook is the first Korean act to sing the official song of the World Cup soccer finals by performing \"Dreamers\" at the opening ceremony of this year's tournament in Qatar."
+        },
+        {
+          "source": "GOAL",
+          "url": "https://www.goal.com/en-au/news/bts-frontman-jung-kook-performs-world-cup-anthem-dreamers-opening-ceremony/blt88b814a1ca83408b",
+          "quote": "Jung Kook lights up opening ceremony"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup",
+          "quote": "The final song is \"Dreamers\" by Jungkook of BTS released on 20 November 2022."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Juanito (1970), Tip and Tap (1974), Gauchito (1978)",
+      "reason": "No guessable shape to ask about (judgement)."
+    },
+    {
+      "what": "The Ato, Kaz and Nik creatures (2002)",
+      "reason": "No fair option set was found (judgement)."
+    },
+    {
+      "what": "The 2022 mascot La'eeb",
+      "reason": "Its shape has no plain one-word name, so fair options were not found (judgement)."
+    }
+  ]
+}
