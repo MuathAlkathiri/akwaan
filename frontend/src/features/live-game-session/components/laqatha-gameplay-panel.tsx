@@ -50,6 +50,7 @@ import {
   LaqathaPhoneWait,
   LaqathaPlayerFigure,
 } from "./laqatha-phone-screen";
+import { personPhrase } from "../match/person-phrases";
 
 /** The last stretch of the answer window that ticks. */
 const TICK_FROM_SECONDS = 5;
@@ -348,7 +349,7 @@ export function LaqathaGameplayPanel({
               : navName && navigator
                 ? {
                     kind: "line",
-                    text: `${navName} تنقلنا`,
+                    text: personPhrase("moving", navName),
                     slot: slotOf(navigator.teamId),
                     ...(navigatorPerson?.avatarKey
                       ? { avatarKey: navigatorPerson.avatarKey }
@@ -418,7 +419,7 @@ export function LaqathaGameplayPanel({
                 slot={ownSlot}
               />
             }
-            title={<bdi>{`${claimantName} تكتب`}</bdi>}
+            title={<bdi>{personPhrase("writing", claimantName)}</bdi>}
             line={
               <>
                 لكم <bdi dir="ltr">+{view.currentReward}</bdi> لو صح
@@ -521,8 +522,9 @@ export function LaqathaGameplayPanel({
             label={nextLabel}
             {...(navName && navigator
               ? {
-                  line: `${navName} تنقلنا`,
-                  lineAvatar: {
+                  person: {
+                    kind: "moving" as const,
+                    name: navName,
                     avatarKey: navigatorPerson?.avatarKey,
                     slot: slotOf(navigator.teamId),
                   },
@@ -578,7 +580,8 @@ export function LaqathaGameplayPanel({
           <LaqathaPlayerStatus
             avatarKey={claimant?.avatarKey}
             slot={slot}
-            text={`${claimantName} تكتب`}
+            kind="writing"
+            name={claimantName}
           />,
           <DrawnPhone slot={slot} state="typing" tilt={tilt(index)} />,
           true,
@@ -608,7 +611,7 @@ export function LaqathaGameplayPanel({
         center={
           // No clue on this screen while a team types: the server sends none.
           <LaqathaGrabCenter
-            line={`${claimantName} لقطتها!`}
+            line={personPhrase("grab", claimantName)}
             avatarKey={claimant?.avatarKey}
             slot={ownerSlot}
             reward={view.currentReward}
@@ -648,6 +651,7 @@ export function LaqathaGameplayPanel({
           ? `غلط! باقي ${teamName(stillIn)}`
           : "وش اسم الفيلم؟"
       }
+      question={!(failedTeam && stillIn)}
       subtitle={
         failedTeam ? `${teamName(failedTeam)} طلعوا من هالفيلم` : subtitle
       }

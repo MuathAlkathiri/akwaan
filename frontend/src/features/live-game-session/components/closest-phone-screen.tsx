@@ -100,7 +100,7 @@ export function ClosestPhonePointer({
             className="mt-1 flex-none scale-[0.92]"
           />
         )}
-        <h1 className="m-0 mt-[clamp(6px,1.6dvh,12px)] flex-none font-play text-[24px] font-bold leading-[36px] [overflow-wrap:anywhere] [text-wrap:balance]">
+        <h1 className="m-0 mt-[clamp(6px,1.6dvh,12px)] flex-none font-question text-[24px] font-bold leading-[36px] [overflow-wrap:anywhere] [text-wrap:balance]">
           <BidiText>{prompt}</BidiText>
         </h1>
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2">
@@ -111,7 +111,7 @@ export function ClosestPhonePointer({
             >
               <strong
                 data-testid="closest-value"
-                className="akwaan-numeral font-play text-[clamp(64px,14dvh,116px)] font-bold leading-none"
+                className="akwaan-numeral text-[clamp(64px,14dvh,116px)] font-bold leading-none"
               >
                 {chosen ? display : "؟"}
               </strong>

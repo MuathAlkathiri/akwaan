@@ -59,7 +59,7 @@ export function Top5PhoneDecide({
         <span data-testid="top5-card-counter" className="sr-only">
           {top5CardLine(cardNumber, cardCount)}
         </span>
-        <strong className="block flex-none rounded-[18px] bg-[hsl(var(--brand-navy))] px-4 py-[clamp(6px,1.5dvh,12px)] text-center text-[19px] font-bold leading-[30px] text-white [text-wrap:balance]">
+        <strong className="block flex-none rounded-[18px] bg-[hsl(var(--brand-navy))] px-4 py-[clamp(6px,1.5dvh,12px)] text-center font-question text-[19px] font-bold leading-[30px] text-white [text-wrap:balance]">
           <BidiText>{title}</BidiText>
         </strong>
         <div className="mt-[clamp(4px,1dvh,14px)] flex flex-none items-center justify-center gap-3.5 [@media(max-height:700px)]:-my-[7px]">

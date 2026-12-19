@@ -16,6 +16,11 @@ import { RingTimer } from "../match/components/stage/ring-timer";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import styles from "../match/components/stage/stage.module.css";
 import { COMBO_CHALLENGE_NAME } from "../match/combo.presentation";
+import type { PersonPhraseKind } from "../match/person-phrases";
+import {
+  DeciderHighlight,
+  type Decider,
+} from "../match/components/stage/decider-highlight";
 
 /** «نقطة», «نقطتين», «3 نقاط» — never «2 نقاط». */
 export function comboPointsLabel(count: number): string {
@@ -183,7 +188,7 @@ export function ComboStake({
       <strong
         data-testid="combo-streak-points"
         className={cn(
-          "akwaan-numeral box-border min-w-[118px] rounded-3xl border-[3.5px] border-[hsl(var(--brand-navy))] px-5 pb-1 font-play text-[72px] font-bold leading-[96px] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+          "akwaan-numeral box-border min-w-[118px] rounded-3xl border-[3.5px] border-[hsl(var(--brand-navy))] px-5 pb-1 text-[72px] font-bold leading-[96px] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
           tone === "mint" ? "bg-brand-mint" : "bg-[hsl(var(--brand-gold))]",
         )}
       >
@@ -282,8 +287,8 @@ function FallenLadder({ slot, cleared }: { slot: TeamSlot; cleared: number }) {
 
 export interface ComboTvNav {
   label: string;
-  line?: string;
-  lineAvatar?: { avatarKey: string | undefined; slot: TeamSlot };
+  /** Whose phone starts the next round. */
+  person?: Decider;
   onAdvance?: () => void;
   advancing?: boolean;
 }
@@ -343,24 +348,25 @@ export function ComboTvPlay({
     (_, index) => cleared + 1 + index,
   );
 
-  const holderStatus = (text: string) =>
+  const holderStatus = (kind: PersonPhraseKind, nobody: string) =>
     holder ? (
       <FieldTurnStatus
-        text={text}
+        kind={kind}
+        name={holder.name}
         avatarKey={holder.avatarKey}
         slot={active.slot}
       />
     ) : (
-      text
+      nobody
     );
 
   const activeStatus: ReactNode =
     kind === "question"
       ? moment.forced
         ? "مجبورين يكملون"
-        : holderStatus(holder ? `الدور على ${holder.name}` : "يجاوبون")
+        : holderStatus("turn", "يجاوبون")
       : kind === "decide"
-        ? holderStatus(holder ? `القرار عند ${holder.name}` : "يقررون")
+        ? holderStatus("decision", "يقررون")
         : kind === "trap"
           ? "مجبورين يكملون"
           : kind === "fall"
@@ -513,8 +519,7 @@ export function ComboTvPlay({
   const end: ReactNode = nav ? (
     <NavigatorCta
       label={nav.label}
-      {...(nav.line ? { line: nav.line } : {})}
-      {...(nav.lineAvatar ? { lineAvatar: nav.lineAvatar } : {})}
+      {...(nav.person ? { person: nav.person } : {})}
       {...(nav.onAdvance
         ? { onAdvance: nav.onAdvance, advancing: nav.advancing ?? false }
         : {})}
@@ -530,6 +535,16 @@ export function ComboTvPlay({
       data-moment={kind}
       className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
     >
+      {/* Trapped into one more question: their plate says so, and the room
+          still sees whose phone it is on. */}
+      {forcedNext && holder && (
+        <DeciderHighlight
+          kind="turn"
+          name={holder.name}
+          avatarKey={holder.avatarKey}
+          slot={active.slot}
+        />
+      )}
       <PlayTopRow
         {...(scope ? { scope } : {})}
         challengeName={COMBO_CHALLENGE_NAME}
@@ -542,6 +557,7 @@ export function ComboTvPlay({
             title
           )
         }
+        question={kind === "question"}
         titleSize={
           kind === "question" ? (title.length > 60 ? "sm" : "md") : "xl"
         }

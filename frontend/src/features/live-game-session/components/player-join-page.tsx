@@ -46,7 +46,7 @@ const DISPLAY_NAME_PATTERN = /^[\p{L}\p{M}\p{N} _-]*$/u;
 /** Why the name cannot go on, or nothing when it can. */
 function nameProblem(name: string): string | undefined {
   const trimmed = name.trim();
-  if (!trimmed) return "اكتب اسمك مثل ما تحب يشوفونه";
+  if (!trimmed) return "اسمك أول، عشان يعرفونك";
   if (!DISPLAY_NAME_PATTERN.test(trimmed)) return "استخدم الحروف والأرقام فقط";
   return undefined;
 }

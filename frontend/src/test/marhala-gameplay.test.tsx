@@ -888,7 +888,7 @@ describe("the active team's phone", () => {
     );
     expect(screen.queryByTestId("marhala-roll")).toBeNull();
     expect(screen.getByTestId("marhala-roll-holder")).toHaveTextContent(
-      "يرمي النرد",
+      "النرد عند",
     );
   });
 });

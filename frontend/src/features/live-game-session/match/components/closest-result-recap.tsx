@@ -1,9 +1,14 @@
 "use client";
 
+import { teamIdentityOf } from "@/lib/team-identity";
+import { cn } from "@/lib/utils";
+import { teamName } from "../presentation";
 import {
-  ChallengeWinnerBanner,
-  ResultRoundCard,
-} from "./challenge-result-banner";
+  ChallengeResultCanvas,
+  ResultPoints,
+  ResultQuiet,
+} from "./challenge-result-canvas";
+import { TeamDot } from "./stage/play-field";
 import { hueColour } from "../../closest-colour";
 import {
   CLOSEST_VOICE_MIMIC_MODE,
@@ -98,7 +103,7 @@ function renderValue(
         role="img"
         aria-label={label}
         data-testid={testId}
-        className="inline-block size-7 rounded-full border-2 border-brand-navy align-middle"
+        className="inline-block size-8 rounded-full border-2 border-brand-navy align-middle"
         style={{ background: hueColour(value) }}
       />
     );
@@ -125,12 +130,19 @@ function renderValue(
   );
 }
 
+/**
+ * The finished «مين أقرب»: each question's answer first and large, what each
+ * team put down under it (the closer one marked), and whose round it was. The
+ * judge's words stay with a voice round, because they are its answer.
+ */
 export function ClosestResultRecap({
   result,
   snapshot,
+  sound,
 }: {
   result: MatchChallengeResult;
   snapshot: LiveSessionSnapshot;
+  sound?: boolean;
 }) {
   const items = Array.isArray(result.details.items)
     ? (result.details.items as unknown as ClosestRecapItem[])
@@ -140,118 +152,107 @@ export function ClosestResultRecap({
     typeof result.details.mechanicTotals === "object"
       ? (result.details.mechanicTotals as Record<string, number>)
       : {};
-  const teams = snapshot.teams.filter((team) => team.active);
+  const teams = snapshot.teams.filter((team) => team.active !== false);
   return (
-    <div className="space-y-5" data-testid="closest-challenge-result">
-      <ol className="grid list-none gap-5 sm:grid-cols-3">
-        {items.map((item) => {
-          const voiceComments = isVoiceMimic(item)
-            ? teams
-                .map((team) => ({
-                  teamId: team.id,
-                  teamName: team.name,
-                  comment: item.voiceComments?.[team.id],
-                }))
-                .filter(
-                  (entry): entry is {
-                    teamId: string;
-                    teamName: string;
-                    comment: string;
-                  } =>
-                    typeof entry.comment === "string" &&
-                    entry.comment.trim().length > 0,
-                )
-            : [];
-          return (
-            <ResultRoundCard
-              key={item.itemIndex}
-              round={item.itemIndex + 1}
-              snapshot={snapshot}
-              facts={[
-                ...teams.map((team) => ({
-                  label: isVoiceMimic(item)
-                    ? `تقليد ${team.name}`
-                    : `تقدير ${team.name}`,
-                  value: renderValue(
-                    item,
-                    item.answers[team.id],
-                    `لون ${team.name}`,
-                  ),
-                })),
-                {
-                  label: isColour(item)
-                    ? "اللون الصحيح"
-                    : isVoiceMimic(item)
-                      ? "التطابق الكامل"
-                      : isAnchors(item)
-                        ? "المكان الصحيح"
-                        : "الرقم الصحيح",
-                  value: isAnchors(item) && item.answerLabel?.trim() ? (
-                    <bdi data-testid={`closest-recap-label-${item.itemIndex}`}>
-                      {item.answerLabel.trim()}
-                    </bdi>
-                  ) : renderValue(
-                    item,
-                    item.correctValue,
-                    "اللون الصحيح",
-                    isColour(item)
-                      ? `closest-recap-colour-${item.itemIndex}`
-                      : isVoiceMimic(item)
-                        ? `closest-recap-voice-target-${item.itemIndex}`
-                        : undefined,
-                  ),
-                },
-              ]}
-              // Closest to the number takes the round; an equal distance goes to the
-              // team that answered first, so only an unanswered round is a tie.
-              points={
-                item.winnerTeamId
-                  ? [{ teamId: item.winnerTeamId, points: 1 }]
-                  : []
-              }
-            >
-              {voiceComments.length > 0 && (
-                <div
-                  data-testid={`closest-recap-voice-comments-${item.itemIndex}`}
-                  className="space-y-1.5"
+    <ChallengeResultCanvas
+      result={result}
+      snapshot={snapshot}
+      testId="closest-challenge-result"
+      listTitle="مين كان أقرب؟"
+      totals={totals}
+      unit="جولات"
+      {...(sound === undefined ? {} : { sound })}
+      rows={items.map((item) => {
+        const n = item.itemIndex;
+        const comments = isVoiceMimic(item)
+          ? teams.flatMap((team) => {
+              const comment = item.voiceComments?.[team.id]?.trim();
+              return comment ? [{ team, comment }] : [];
+            })
+          : [];
+        return {
+          key: String(n),
+          testId: `closest-result-item-${n}`,
+          main: isVoiceMimic(item) ? (
+            item.winnerTeamId ? (
+              <>
+                الأقرب <bdi>{teamName(snapshot, item.winnerTeamId)}</bdi>
+              </>
+            ) : (
+              "تعادل"
+            )
+          ) : isAnchors(item) && item.answerLabel?.trim() ? (
+            <bdi data-testid={`closest-recap-label-${n}`}>
+              {item.answerLabel.trim()}
+            </bdi>
+          ) : (
+            <span className="flex items-center gap-2.5">
+              {renderValue(
+                item,
+                item.correctValue,
+                "اللون الصحيح",
+                isColour(item) ? `closest-recap-colour-${n}` : undefined,
+              )}
+              {isColour(item) && "اللون الصحيح"}
+            </span>
+          ),
+          sub: (
+            <>
+              <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                {teams.map((team) => (
+                  <span
+                    key={team.id}
+                    className={cn(
+                      "flex items-center gap-2 text-[20px]",
+                      item.winnerTeamId === team.id &&
+                        "font-bold text-[hsl(var(--brand-navy))]",
+                    )}
+                  >
+                    <TeamDot slot={teamIdentityOf(team.id, snapshot.teams).slot} />
+                    {item.answers[team.id] == null
+                      ? "ما جاوبوا"
+                      : renderValue(item, item.answers[team.id], `لون ${team.name}`)}
+                  </span>
+                ))}
+                {item.decidedBy === "first-answer" && (
+                  <span
+                    data-testid={`closest-recap-first-answer-${n}`}
+                    className="text-[17px]"
+                  >
+                    نفس المسافة، والنقطة للأسرع
+                  </span>
+                )}
+              </span>
+              {comments.length > 0 && (
+                <span
+                  data-testid={`closest-recap-voice-comments-${n}`}
+                  className="mt-0.5 flex flex-col"
                 >
-                  {voiceComments.map((entry) => (
-                    <p
-                      key={entry.teamId}
-                      className="rounded-[12px] border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-small font-bold text-brand-plum"
-                    >
-                      <span className="font-extrabold text-[hsl(var(--brand-navy))]">
-                        {entry.teamName}:
-                      </span>{" "}
-                      {entry.comment}
-                    </p>
+                  {comments.map(({ team, comment }) => (
+                    <span key={team.id} className="flex items-center gap-2">
+                      <TeamDot
+                        slot={teamIdentityOf(team.id, snapshot.teams).slot}
+                        size={11}
+                      />
+                      <span className="line-clamp-2 min-w-0 text-[17px] leading-6">
+                        {comment}
+                      </span>
+                    </span>
                   ))}
-                </div>
+                </span>
               )}
-              {item.decidedBy === "first-answer" && (
-                <p
-                  data-testid={`closest-recap-first-answer-${item.itemIndex}`}
-                  className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-body font-bold text-brand-plum"
-                >
-                  نفس المسافة، والنقطة للأسرع
-                </p>
-              )}
-              {item.tie && (
-                <p className="rounded-full border-2 border-dashed border-brand-dash bg-white px-3 py-1.5 text-center text-body font-bold text-brand-plum">
-                  تعادل في هالجولة
-                </p>
-              )}
-            </ResultRoundCard>
-          );
-        })}
-      </ol>
-      <ChallengeWinnerBanner
-        result={result}
-        snapshot={snapshot}
-        totals={Object.fromEntries(
-          teams.map((team) => [team.id, totals[team.id] ?? 0]),
-        )}
-      />
-    </div>
+            </>
+          ),
+          end: item.winnerTeamId ? (
+            <ResultPoints
+              slot={teamIdentityOf(item.winnerTeamId, snapshot.teams).slot}
+              points={1}
+            />
+          ) : (
+            <ResultQuiet>تعادل</ResultQuiet>
+          ),
+        };
+      })}
+    />
   );
 }

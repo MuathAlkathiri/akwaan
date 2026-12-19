@@ -109,6 +109,10 @@ import { approvedPicturesOf } from '../domain/library-growth';
 import { MediaRightsService } from '../../media-rights/application/media-rights.service';
 import { MediaLibraryService } from './media-library.service';
 import { REVIEWABLE_PIPELINE_STATUSES } from '../domain/content-engine.constants';
+import {
+  standingParkedFindings,
+  statusAfterRescreen,
+} from '../domain/parked-findings';
 
 class ApprovalCasMiss extends Error {}
 
@@ -741,6 +745,11 @@ export class ContentEngineReviewService {
         references.job,
       ),
     );
+    // A material edit asks a different question, so what its media stage found
+    // is withdrawn with it; the media gate still asks for the picture.
+    if (!editDiff.materialChange) {
+      this.mergeFindings(screened.findings, standingParkedFindings(current));
+    }
     screened.passed = !screened.findings.some(
       (finding) => finding.severity === 'blocking',
     );
@@ -795,7 +804,11 @@ export class ContentEngineReviewService {
               factualClaims: normalizedClaims,
               findings: screened.findings,
               compatibilityEvaluation: compatibility,
-              status: screened.passed ? current.status : 'screened_reject',
+              status: statusAfterRescreen(
+                current,
+                screened.passed,
+                compatibility,
+              ),
               humanAssessment: carriedAssessment,
               reviewStatus: nextReviewStatus,
               reviewDecision: nextReviewDecision,
@@ -1729,12 +1742,13 @@ export class ContentEngineReviewService {
         references.job,
       ),
     );
+    this.mergeFindings(screened.findings, standingParkedFindings(current));
     screened.passed = !screened.findings.some(
       (finding) => finding.severity === 'blocking',
     );
 
     const nextRevision = expectedRevision + 1;
-    const nextStatus = screened.passed ? current.status : 'screened_reject';
+    const nextStatus = statusAfterRescreen(current, screened.passed);
 
     const assignedFamilyKey = (
       current.authoring as { assignedSlot?: { familyKey?: string } } | undefined

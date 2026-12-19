@@ -1,7 +1,9 @@
 "use client";
 
+import { Pencil } from "lucide-react";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
+import { STICKER } from "@/components/akwaan/sticker";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { TeamMascot } from "../match/components/stage/team-mascot";
@@ -89,8 +91,11 @@ function JoinHeader({ step }: { step?: 1 | 2 }) {
 
 const PRIMARY =
   "box-border h-[clamp(48px,9.746cqh,76px)] w-full rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[26px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] disabled:opacity-60";
-const LINK =
-  "h-12 self-center bg-transparent px-6 text-[19px] font-bold text-[#57429F] underline underline-offset-[5px]";
+/** The white pill: a step back, quieter than the cards and the gold button. */
+const SECONDARY = cn(
+  "inline-flex h-12 flex-none items-center justify-center gap-2 self-center rounded-full bg-white px-6 text-[19px] text-[hsl(var(--brand-navy))] disabled:opacity-60",
+  STICKER.small,
+);
 
 /**
  * A line that tells the player what to do next — gold, never red (rules.md);
@@ -175,7 +180,7 @@ export function JoinNameStep({
           value={name}
           aria-invalid={Boolean(nameError)}
           aria-describedby={nameError ? "join-name-error" : undefined}
-          placeholder="اكتب اسمك"
+          placeholder="اسمك هنا"
           onChange={(event) => onName(event.target.value)}
           className="box-border h-[clamp(48px,8.464cqh,66px)] w-full rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-[25px] font-bold text-[hsl(var(--brand-navy))] placeholder:font-medium placeholder:text-[#9C92C4]"
         />
@@ -369,9 +374,10 @@ export function JoinTeamStep({
           type="button"
           onClick={onBack}
           disabled={busy}
-          className={cn(LINK, "mt-[min(2.31cqh,18px)]")}
+          className={cn(SECONDARY, "mt-[min(2.31cqh,18px)]")}
         >
-          أغيّر اسمي أو شخصيتي
+          <Pencil className="size-[18px] flex-none" aria-hidden />
+          بغير اسمي أو شخصيتي
         </button>
       </main>
     </JoinPhone>

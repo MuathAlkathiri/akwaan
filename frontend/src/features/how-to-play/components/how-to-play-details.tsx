@@ -249,7 +249,7 @@ export function HowToPlayDetails() {
         </ul>
         <p className="max-w-[760px] self-center text-center text-lead text-[hsl(var(--brand-navy))]">
           المباراة الكاملة تأخذ منكم حوالي{" "}
-          <b className="font-extrabold">40 إلى 45 دقيقة</b> مع النقاش والضحك،
+          <b className="text-lobby-card-2">40 إلى 45 دقيقة</b> مع النقاش والضحك،
           وتنتهي بشاشة نتيجة تبيّن الفريق الفايز. وما تختارون التحديات بنفسكم:
           أكوان هو اللي يركّب اللوحة ويغيّر ترتيبها من مباراة لمباراة.
         </p>
@@ -336,7 +336,7 @@ export function HowToPlayDetails() {
           </p>
           </Fold>
           <p className="border-t-2 border-dashed border-brand-dash pt-4 text-[hsl(var(--brand-navy))]">
-            <b className="font-extrabold">ولا سؤال يتكرر عليك:</b> أي محتوى
+            <b className="text-lobby-card-2">ولا سؤال يتكرر عليك:</b> أي محتوى
             لعبته في تحدي معيّن ما يرجع لك في نفس التحدي مرة ثانية على نفس
             الحساب. عندك سؤال ثاني؟ جوابه موجود في{" "}
             <Link href="/faq" className={LINK}>

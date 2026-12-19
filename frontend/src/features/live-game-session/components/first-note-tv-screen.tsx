@@ -20,6 +20,8 @@ import {
   FIRST_NOTE_NAME,
   firstNoteSecondsLabel,
 } from "../match/first-note.presentation";
+import { DeciderHighlight } from "../match/components/stage/decider-highlight";
+import { personPhrase, type PersonPhraseKind } from "../match/person-phrases";
 
 /**
  * The clip's fifteen seconds as bars, one a second: the seconds a team asked
@@ -116,7 +118,7 @@ export function FirstNoteClueChip({
           <BidiText>{label}</BidiText>
         </span>
       )}
-      <span className="min-w-0 truncate">
+      <span className="min-w-0 truncate font-question">
         <BidiText>{clue}</BidiText>
       </span>
     </div>
@@ -125,11 +127,13 @@ export function FirstNoteClueChip({
 
 /** A team's line on the field with the acting player's character before it. */
 export function FirstNoteWho({
-  text,
+  kind,
+  name,
   avatarKey,
   slot,
 }: {
-  text: string;
+  kind: PersonPhraseKind;
+  name: string;
   avatarKey: string | undefined;
   slot: TeamSlot;
 }) {
@@ -139,7 +143,13 @@ export function FirstNoteWho({
       className="flex min-w-0 items-center justify-center gap-2"
     >
       <PlayerAvatar avatarKey={avatarKey} slot={slot} size={42} />
-      <bdi className="truncate">{text}</bdi>
+      <bdi className="truncate">{personPhrase(kind, name)}</bdi>
+      <DeciderHighlight
+        kind={kind}
+        name={name}
+        avatarKey={avatarKey}
+        slot={slot}
+      />
     </span>
   );
 }
@@ -300,7 +310,7 @@ export function FirstNoteRevealCenter({
         {title}
       </FirstNoteStamp>
       {clue && (
-        <span className="text-[26px] font-medium leading-[38px]">
+        <span className="font-question text-[26px] font-medium leading-[38px]">
           <BidiText>{clue}</BidiText>
         </span>
       )}

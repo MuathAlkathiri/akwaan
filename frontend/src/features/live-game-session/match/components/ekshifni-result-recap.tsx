@@ -1,11 +1,12 @@
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { teamIdentityOf } from "@/lib/team-identity";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
-import { teamName } from "../presentation";
 import {
-  ChallengeWinnerBanner,
-  ResultRoundCard,
-} from "./challenge-result-banner";
+  ChallengeResultCanvas,
+  ResultPoints,
+  ResultQuiet,
+} from "./challenge-result-canvas";
 
 interface EkshifniDetails {
   mechanicTotals?: Record<string, number>;
@@ -29,56 +30,46 @@ const regionsLabel = (count: number) =>
         : `${count} مناطق`;
 
 /**
- * What the three pictures cost.
- *
- * One card a picture, on the same result shell as every other challenge: who
- * got it and how many windows were open by then, which is the whole story of
- * the mechanic. A picture nobody solved carries no point, because a timeout
- * rewards no one.
+ * The finished «اكشفني»: each picture, who got it and how many regions were
+ * open by then, which is the whole story of the mechanic. A picture nobody
+ * solved carries no point, because a timeout rewards no one.
  */
 export function EkshifniResultRecap({
   result,
   snapshot,
+  sound,
 }: {
   result: MatchChallengeResult;
   snapshot: LiveSessionSnapshot;
+  sound?: boolean;
 }) {
   const details = (result.details ?? {}) as EkshifniDetails;
   return (
-    <div className="space-y-5" data-testid="ekshifni-challenge-result">
-      <ol className="grid list-none gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {details.items?.map((item, index) => (
-          <ResultRoundCard
-            key={`${index}:${item.identity}`}
-            data-testid={`ekshifni-result-item-${index}`}
-            round={index + 1}
-            snapshot={snapshot}
-            question={<BidiText>{item.identity}</BidiText>}
-            facts={[
-              {
-                label: "اللي عرفه",
-                value: item.winnerTeamId
-                  ? teamName(snapshot, item.winnerTeamId)
-                  : "ما أحد عرفه",
-              },
-              {
-                label: "انكشف قبلها",
-                value: regionsLabel(item.revealedRegionIds?.length ?? 0),
-              },
-            ]}
-            points={
-              item.winnerTeamId
-                ? [{ teamId: item.winnerTeamId, points: item.value }]
-                : []
-            }
+    <ChallengeResultCanvas
+      result={result}
+      snapshot={snapshot}
+      testId="ekshifni-challenge-result"
+      listTitle="مين كشفها؟"
+      {...(details.mechanicTotals ? { totals: details.mechanicTotals } : {})}
+      {...(sound === undefined ? {} : { sound })}
+      rows={(details.items ?? []).map((item, index) => ({
+        key: `${index}:${item.identity}`,
+        testId: `ekshifni-result-item-${index}`,
+        main: <BidiText>{item.identity}</BidiText>,
+        sub: item.winnerTeamId ? (
+          `انكشف قبلها ${regionsLabel(item.revealedRegionIds?.length ?? 0)}`
+        ) : (
+          "محد عرفها"
+        ),
+        end: item.winnerTeamId ? (
+          <ResultPoints
+            slot={teamIdentityOf(item.winnerTeamId, snapshot.teams).slot}
+            points={item.value}
           />
-        ))}
-      </ol>
-      <ChallengeWinnerBanner
-        result={result}
-        snapshot={snapshot}
-        {...(details.mechanicTotals ? { totals: details.mechanicTotals } : {})}
-      />
-    </div>
+        ) : (
+          <ResultQuiet>محد</ResultQuiet>
+        ),
+      }))}
+    />
   );
 }

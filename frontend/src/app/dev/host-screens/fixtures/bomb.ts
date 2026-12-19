@@ -120,6 +120,35 @@ const passing = withState({
   bench: { clocks: { a: 32, b: 21, running: "team-a" } },
 });
 
+/** The same pass, with another answer, next question or picture under it. */
+function passingTo(
+  correctAnswer: string,
+  next: ReturnType<typeof presenting>,
+): BenchRuntime {
+  return {
+    ...next,
+    modeState: {
+      ...next.modeState,
+      lastOutcomeJson: JSON.stringify({
+        itemIndex: next.currentItem.index - 1,
+        teamId: "team-b",
+        outcome: "correct",
+        correctAnswer,
+        resolvedAt: at(-600),
+      }),
+    },
+    bench: { clocks: { a: 32, b: 21, running: "team-a" } },
+  } as BenchRuntime;
+}
+
+/** A 4:3 question card with its words drawn on it, the full 424px tall. */
+const TEXT_CARD = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900"><rect width="1200" height="900" fill="#E9E1FB"/><g font-family="sans-serif" font-weight="700" text-anchor="middle" direction="rtl" fill="#1B173B"><text x="600" y="110" font-size="56">كمّل الجملة</text><text x="600" y="440" font-size="88">اللي ما يعرف الصقر</text><text x="600" y="820" font-size="60">وش تكملتها؟</text></g></svg>`,
+)}`;
+
+const LONG_PROMPT =
+  "مين اللاعب اللي سجّل هدف الفوز في نهائي كأس العالم 2010 بين إسبانيا وهولندا في الوقت الإضافي؟";
+
 /** `team-a`'s clock ran out on the stadium. */
 const booming = withState({
   runtime: {
@@ -139,6 +168,32 @@ const booming = withState({
 
 const HOLDER_ACTIONS = ["mode:submit-answer", "mode:skip"];
 
+/** The questions the bomb stopped on, the last one on a clock that ran out. */
+function bombItems(count: number) {
+  const answers = [
+    "أنفيلد",
+    "أندريس إنييستا",
+    "15 مرة",
+    "ملعب الملك فهد",
+    "زين الدين زيدان",
+    "البرازيل",
+    "ستاد الجوهرة المشعة",
+    "كريستيانو رونالدو",
+  ];
+  return Array.from({ length: count }, (_unused, index) => {
+    const outcome =
+      index === count - 1 ? "timeout" : index % 6 === 4 ? "skipped" : "correct";
+    const correctAnswer = answers[index % answers.length]!;
+    return {
+      teamId: index % 2 === 0 ? "team-a" : "team-b",
+      prompt: `سؤال ${index + 1}`,
+      submittedAnswer: outcome === "correct" ? correctAnswer : null,
+      correctAnswer,
+      outcome,
+    };
+  });
+}
+
 export const bomb: MechanicBenchFixture = {
   modeKey: "bomb",
   challengeKey: "bomb",
@@ -149,6 +204,12 @@ export const bomb: MechanicBenchFixture = {
     // The last ten seconds: the bomb grows, shakes and sends out a wave.
     hurry: withState({ bench: { clocks: { a: 6, b: 38, running: "team-a" } } }),
     pass: passing,
+    "pass-card": passingTo("أنفيلد", presenting("وش تكملة المثل؟", 4, TEXT_CARD)),
+    "pass-long": passingTo(
+      "أسطورة زيلدا: دموع المملكة (The Legend of Zelda: Tears of the Kingdom)",
+      presenting(LONG_PROMPT, 4, TEXT_CARD),
+    ),
+    "pass-text": passingTo("زين الدين زيدان", presenting(LONG_PROMPT, 4)),
     boom: booming,
     "count-before": counting("before"),
     count: counting(1),
@@ -242,5 +303,11 @@ export const bomb: MechanicBenchFixture = {
         },
       ],
     },
+  },
+  resultVariants: {
+    five: { winnerTeamId: "team-b", details: { items: bombItems(5) } },
+    fifteen: { winnerTeamId: "team-b", details: { items: bombItems(15) } },
+    twenty: { winnerTeamId: "team-a", details: { items: bombItems(20) } },
+    tie: { winnerTeamId: null, tie: true, details: { items: bombItems(5) } },
   },
 };

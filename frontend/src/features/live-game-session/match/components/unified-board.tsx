@@ -3,6 +3,9 @@
 import { STATE_ACTION, StateCard } from "@/components/akwaan/state-card";
 import { createPortal } from "react-dom";
 import { useTurnSlot } from "./turn-slot";
+import { readPicker } from "../next-pick";
+import { NextPickerHighlight } from "./next-picker-highlight";
+import { DeciderSlotContext } from "./stage/decider-highlight";
 import {
   createContext,
   useCallback,
@@ -153,10 +156,14 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
   // Whose turn it is, said once and out loud: one gold sticker, with the
   // side's dot. Gold because it is game state; the dot because a team's
   // colour is never more than that.
+  // Once the server names the player who picks, the room looks for them: the
+  // same highlight, in the same place, as every other moment a player decides.
+  const pickerNamed = Boolean(turnSlot && selectionOpen && readPicker(match));
   const turnSticker = selectingTeamName ? (
     <h1
       data-testid="selecting-team-board"
       className={cn(
+        pickerNamed && "sr-only",
         "font-display inline-flex min-h-12 -rotate-1 items-center gap-3 text-balance rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-center text-h2 font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-16 sm:px-7",
         // The board's big screens: the reference's Lalezar and its two
         // purple shadows. Phones keep theirs.
@@ -187,6 +194,11 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
       data-testid="unified-board"
       {...(laptop ? { "data-fit-max-zoom": "1" } : {})}
     >
+      {pickerNamed && (
+        <DeciderSlotContext.Provider value={turnSlot}>
+          <NextPickerHighlight snapshot={snapshot} />
+        </DeciderSlotContext.Provider>
+      )}
       {turnSticker &&
         (turnSlot ? (
           createPortal(turnSticker, turnSlot)

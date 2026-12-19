@@ -287,13 +287,16 @@ function MarhalaScreenBody({
       (beat.kind === "settled" || beat.kind === "effect") &&
       beat.to >= MARHALA_FINISH_POSITION;
     let title: string;
+    let question = false;
     let subtitle: ReactNode | undefined;
     let moverStatus: string;
     let moverPhone: ReactNode;
     const moverSlot = slotOf(mover);
     const moverIndex = stageTeamIds.indexOf(mover);
     if (beat.kind === "miss") {
-      title = marhalaPromptTextOf(reveal) ?? "غلطوا!";
+      const prompt = marhalaPromptTextOf(reveal);
+      title = prompt ?? "غلطوا!";
+      question = prompt !== undefined;
       subtitle =
         options || !answer ? undefined : (
           <>
@@ -373,6 +376,7 @@ function MarhalaScreenBody({
         testId={beat.kind === "miss" ? "marhala-tv-wrong" : "marhala-tv-move"}
         {...(scope ? { scope } : {})}
         title={title}
+        question={question}
         titleSize={beat.kind === "miss" ? (title.length > 40 ? "sm" : "md") : "xl"}
         {...(subtitle ? { subtitle } : {})}
         {...(beat.kind === "miss" && options
@@ -457,15 +461,26 @@ function MarhalaScreenBody({
       <MarhalaPlayerStatus
         avatarKey={holder?.avatarKey}
         slot={slotOf(active)}
-        text={`القرار عند ${holderName}`}
+        kind="decision"
+        name={holderName}
       />
     ) : view.phase === "rolling" ? (
-      "يرمون النرد"
+      holder ? (
+        <MarhalaPlayerStatus
+          avatarKey={holder.avatarKey}
+          slot={slotOf(active)}
+          kind="dice"
+          name={holderName}
+        />
+      ) : (
+        "يرمون النرد"
+      )
     ) : (
       <MarhalaPlayerStatus
         avatarKey={holder?.avatarKey}
         slot={slotOf(active)}
-        text={`الدور على ${holderName}`}
+        kind="turn"
+        name={holderName}
       />
     );
   const teams = stageTeamIds.map((teamId, index) => ({
@@ -573,6 +588,7 @@ function MarhalaScreenBody({
       testId={mediaNode ? "marhala-tv-image" : "marhala-tv-question"}
       {...(scope ? { scope } : {})}
       title={prompt}
+      question
       titleSize={prompt.length > 48 ? "sm" : prompt.length > 28 ? "md" : "lg"}
       {...(timer ? { end: timer } : {})}
       {...(options ? { options: <MarhalaOptionsRow options={options} /> } : {})}

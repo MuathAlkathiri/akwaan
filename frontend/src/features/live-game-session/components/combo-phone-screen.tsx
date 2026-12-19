@@ -57,7 +57,7 @@ function Balance({ points }: { points: number }) {
       className="flex flex-none items-center justify-between rounded-[18px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-[18px] py-[min(1dvh,8px)]"
     >
       <span className="font-play text-[19px] font-bold">رصيدكم على المحك</span>
-      <strong className="akwaan-numeral font-play text-[32px] font-bold leading-[44px]">
+      <strong className="akwaan-numeral text-[32px] font-bold leading-[44px]">
         {points}
       </strong>
     </div>
@@ -147,7 +147,7 @@ export function ComboAnswerPicker({
         autoComplete="off"
         value={typed}
         disabled={disabled}
-        placeholder="اكتب أول حرفين واختر"
+        placeholder="أول حرفين تكفي"
         data-testid="combo-answer-input"
         onChange={(event) => type(event.target.value)}
         onKeyDown={(event) => {
@@ -279,7 +279,7 @@ export function ComboPhoneAnswer({
             )}
             <h1
               data-testid="combo-prompt"
-              className="m-0 min-w-0 flex-1 font-play text-[23px] font-bold leading-[34px] [overflow-wrap:anywhere] [text-wrap:balance]"
+              className="m-0 min-w-0 flex-1 font-question text-[23px] font-bold leading-[34px] [overflow-wrap:anywhere] [text-wrap:balance]"
             >
               <BidiText>{prompt}</BidiText>
             </h1>
@@ -323,7 +323,7 @@ export function ComboPhoneAnswer({
               )}
               <h1
                 data-testid="combo-prompt"
-                className="m-0 text-center font-play text-[clamp(22px,3.4dvh,30px)] font-bold leading-[1.5] [overflow-wrap:anywhere] [text-wrap:balance]"
+                className="m-0 text-center font-question text-[clamp(22px,3.4dvh,30px)] font-bold leading-[1.5] [overflow-wrap:anywhere] [text-wrap:balance]"
               >
                 <BidiText>{prompt}</BidiText>
               </h1>
@@ -344,7 +344,7 @@ export function ComboPhoneAnswer({
                   aria-label="إجابتك"
                   autoComplete="off"
                   value={textAnswer.value}
-                  placeholder="اكتب الجواب"
+                  placeholder="الجواب هنا"
                   data-testid="combo-answer-input"
                   onChange={(event) => textAnswer.onChange(event.target.value)}
                   onKeyDown={(event) => {
@@ -414,7 +414,7 @@ export function ComboPhoneDecide({
           <span className="font-play text-[20px] leading-[30px] text-brand-slate">
             صح عليكم! رصيدكم
           </span>
-          <strong className="akwaan-numeral font-play text-[clamp(64px,11.8dvh,92px)] font-bold leading-[1.13]">
+          <strong className="akwaan-numeral text-[clamp(64px,11.8dvh,92px)] font-bold leading-[1.13]">
             {stake}
           </strong>
           <h1 className="m-0 mt-1.5 font-play text-[28px] font-bold leading-[42px]">
@@ -564,7 +564,7 @@ export function ComboPhoneForced({
   watch?: ComboTurnLine;
 }) {
   const box =
-    "akwaan-numeral box-border min-w-[118px] rounded-3xl border-[3.5px] border-[hsl(var(--brand-navy))] px-5 pb-1 font-play text-[clamp(52px,9.2dvh,72px)] font-bold leading-[1.33] shadow-[5px_6px_0_hsl(var(--brand-navy))]";
+    "akwaan-numeral box-border min-w-[118px] rounded-3xl border-[3.5px] border-[hsl(var(--brand-navy))] px-5 pb-1 text-[clamp(52px,9.2dvh,72px)] font-bold leading-[1.33] shadow-[5px_6px_0_hsl(var(--brand-navy))]";
   return (
     <PhoneFrameBody>
       <main

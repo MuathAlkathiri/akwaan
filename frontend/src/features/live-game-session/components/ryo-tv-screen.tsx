@@ -15,12 +15,16 @@ import {
   useStageRayColor,
 } from "../match/components/stage/stage-context";
 import { ChallengeTvCount } from "../match/components/stage/challenge-count-screens";
-import { PlayerAvatar } from "../match/components/stage/player-badge";
+import {
+  DeciderHighlight,
+  useHasDeciderSlot,
+  type Decider,
+} from "../match/components/stage/decider-highlight";
+import { PlayerLine } from "../match/components/stage/player-badge";
 import {
   DrawnPhone,
   NextArrow,
   OPTION_LETTERS,
-  PhoneGlyph,
   type DrawnPhoneResult,
 } from "../match/components/stage/drawn-phone";
 import { RingTimer } from "../match/components/stage/ring-timer";
@@ -30,6 +34,7 @@ import {
   type StageTeam,
 } from "../match/components/stage/teams-stage";
 import styles from "../match/components/stage/stage.module.css";
+import { personPhrase } from "../match/person-phrases";
 import type { RyoItem, RyoPoints } from "./ryo-view-model";
 
 // Shared with every challenge on the phone stage; re-exported for the callers
@@ -237,7 +242,7 @@ export function RyoTvQuestion({
             <h1
               data-testid="ryo-tv-prompt"
               className={cn(
-                "m-0 font-play font-bold text-[hsl(var(--brand-navy))] [text-wrap:balance]",
+                "m-0 font-question font-bold text-[hsl(var(--brand-navy))] [text-wrap:balance]",
                 longPrompt ? "text-[32px] leading-[46px]" : "text-[38px] leading-[56px]",
               )}
             >
@@ -276,7 +281,7 @@ export function RyoTvQuestion({
             <h1
               data-testid="ryo-tv-prompt"
               className={cn(
-                "m-0 text-center font-play font-bold text-[hsl(var(--brand-navy))] [text-wrap:balance]",
+                "m-0 text-center font-question font-bold text-[hsl(var(--brand-navy))] [text-wrap:balance]",
                 longPrompt ? "text-[36px] leading-[50px]" : "text-[44px] leading-[60px]",
               )}
             >
@@ -340,7 +345,7 @@ function OptionsList({
         <li
           key={option.id}
           className={cn(
-            "box-border flex min-w-0 items-center rounded-2xl border-[2.5px] border-lobby-line bg-brand-lavender py-1.5 font-play font-bold text-[hsl(var(--brand-navy))]",
+            "box-border flex min-w-0 items-center rounded-2xl border-[2.5px] border-lobby-line bg-brand-lavender py-1.5 font-question font-bold text-[hsl(var(--brand-navy))]",
             size === "lg"
               ? "min-h-[68px] gap-4 pe-3 ps-5"
               : "min-h-[62px] gap-3.5 pe-3 ps-[18px]",
@@ -386,9 +391,7 @@ export function RyoTvAfter({
   teams,
   rayColor,
   lastItem,
-  navigatorLine,
-  navigatorSlot,
-  navigatorAvatarKey,
+  navigator,
   onAdvance,
   advancing,
 }: {
@@ -399,15 +402,13 @@ export function RyoTvAfter({
   teams: readonly [RyoTvAfterTeam, RyoTvAfterTeam];
   rayColor: string;
   lastItem: boolean;
-  /** «كابتن … ينقلنا», from the server's navigator; absent when nobody is. */
-  navigatorLine?: string;
-  navigatorSlot?: TeamSlot;
-  /** The navigator's character, drawn beside the line. */
-  navigatorAvatarKey?: string;
+  /** Whose phone moves the room on, by the server; absent when nobody's. */
+  navigator?: Decider;
   /** Present only where the server lets this screen move the room on. */
   onAdvance?: () => void;
   advancing?: boolean;
 }) {
+  const said = useHasDeciderSlot();
   const label = lastItem ? "شوفوا النتيجة" : `السؤال ${itemIndex + 2}`;
   const stageTeams = teams.map((team, index) => ({
     id: team.id,
@@ -439,7 +440,7 @@ export function RyoTvAfter({
       <RyoTopRow {...(scope ? { scope } : {})} itemNumber={Math.min(3, itemIndex + 1)} />
       <div className="mx-auto box-border flex w-full max-w-[1180px] flex-1 flex-col items-center justify-center gap-3.5 px-8 pb-[18px] pt-1.5">
         {item && (
-          <p className="m-0 line-clamp-2 text-center font-play text-[22px] font-medium leading-[34px] text-brand-slate">
+          <p className="m-0 line-clamp-2 text-center font-question text-[22px] font-medium leading-[34px] text-brand-slate">
             <BidiText>{authoredText(item.prompt)}</BidiText>
           </p>
         )}
@@ -490,19 +491,17 @@ export function RyoTvAfter({
                 <NextArrow size={32} />
               </strong>
             )}
-            {navigatorLine && (
-              <span
-                data-testid="ryo-tv-navigator"
-                className="flex max-w-[300px] items-center gap-[9px] font-play text-[20px] font-bold leading-[30px] text-[hsl(var(--brand-navy))]"
+            {navigator && <DeciderHighlight {...navigator} />}
+            {navigator && !said && (
+              <PlayerLine
+                avatarKey={navigator.avatarKey}
+                slot={navigator.slot}
+                className="max-w-[300px] gap-[9px] font-play text-[20px] font-bold leading-[30px] text-[hsl(var(--brand-navy))]"
               >
-                {navigatorSlot &&
-                  (navigatorAvatarKey ? (
-                    <PlayerAvatar avatarKey={navigatorAvatarKey} slot={navigatorSlot} size={36} />
-                  ) : (
-                    <PhoneGlyph slot={navigatorSlot} />
-                  ))}
-                <bdi className="line-clamp-2">{navigatorLine}</bdi>
-              </span>
+                <bdi data-testid="ryo-tv-navigator" className="line-clamp-2">
+                  {personPhrase(navigator.kind, navigator.name)}
+                </bdi>
+              </PlayerLine>
             )}
           </div>
         }

@@ -34,7 +34,7 @@ export function LaqathaPhoneGrab({
         <div className="my-auto flex items-center gap-4">
           <strong
             data-testid="laqatha-phone-reward"
-            className="akwaan-numeral box-border flex h-[min(12.8dvh,100px)] min-w-[100px] items-center justify-center rounded-[28px] border-[3.5px] border-[hsl(var(--brand-navy))] bg-white font-play text-[66px] font-bold shadow-[5px_6px_0_hsl(var(--brand-navy))]"
+            className="akwaan-numeral box-border flex h-[min(12.8dvh,100px)] min-w-[100px] items-center justify-center rounded-[28px] border-[3.5px] border-[hsl(var(--brand-navy))] bg-white text-[66px] font-bold shadow-[5px_6px_0_hsl(var(--brand-navy))]"
           >
             {reward}
           </strong>
@@ -114,7 +114,7 @@ export function LaqathaPhoneType({
         </div>
       </div>
       <main className="box-border flex flex-1 flex-col px-[18px] py-[min(3.3dvh,26px)]">
-        <h1 className="m-0 mb-[min(2.8dvh,22px)] text-center font-play text-[34px] font-bold leading-[50px]">
+        <h1 className="m-0 mb-[min(2.8dvh,22px)] text-center font-question text-[34px] font-bold leading-[50px]">
           وش اسم الفيلم؟
         </h1>
         <label>

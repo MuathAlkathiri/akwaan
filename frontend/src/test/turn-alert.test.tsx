@@ -298,17 +298,17 @@ describe("the television names who is acting", () => {
     );
     const line = screen.getByTestId("acting-player");
     expect(line.textContent?.replace(/ /g, " ")).toBe(
-      "دور أحمد — جاوب من جوالك",
+      "الدور على أحمد، من الجوال",
     );
     expect(line.querySelector("[data-character]")).not.toBeNull();
   });
 
-  it("says «اختر» when the player is choosing, not answering", () => {
+  it("says whose decision it is when the player is choosing, not answering", () => {
     strip(
       gameplay("combo", { phase: "decision", assignedParticipantId: "p-1" }),
     );
     expect(screen.getByTestId("acting-player")).toHaveTextContent(
-      "اختر من جوالك",
+      "القرار عند أحمد، من الجوال",
     );
   });
 

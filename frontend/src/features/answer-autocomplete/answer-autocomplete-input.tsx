@@ -27,7 +27,7 @@ export function AnswerAutocompleteInput({
   selected,
   onSelect,
   disabled = false,
-  placeholder = "اكتب أول حرفين واختر",
+  placeholder = "أول حرفين تكفي",
   inputTestId,
   className,
 }: {

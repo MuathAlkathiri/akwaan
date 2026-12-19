@@ -115,7 +115,7 @@ export function BombPhoneHolder({
         {picture}
         <h1
           data-testid="bomb-phone-prompt"
-          className="m-0 my-[clamp(6px,1.8dvh,14px)] flex-none text-center font-play text-[clamp(21px,3.4dvh,25px)] font-bold leading-[1.42] [overflow-wrap:anywhere] [text-wrap:balance]"
+          className="m-0 my-[clamp(6px,1.8dvh,14px)] flex-none text-center font-question text-[clamp(21px,3.4dvh,25px)] font-bold leading-[1.42] [overflow-wrap:anywhere] [text-wrap:balance]"
         >
           {prompt}
         </h1>
@@ -269,7 +269,7 @@ export function BombPhoneWait({
             <span className="font-play text-[19px] font-medium">
               {BOMB_COPY.stoppedAt}
             </span>
-            <strong className="akwaan-numeral font-play text-[34px] font-bold leading-[44px]">
+            <strong className="akwaan-numeral text-[34px] font-bold leading-[44px]">
               {stoppedSeconds}
             </strong>
           </div>

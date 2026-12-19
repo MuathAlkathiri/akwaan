@@ -44,6 +44,7 @@ import {
   type MovingXoQuestionView,
   type MovingXoView,
 } from "../match/moving-xo.presentation";
+import type { PersonPhraseKind } from "../match/person-phrases";
 import {
   movingXoMoment,
   type MovingXoMoment,
@@ -278,10 +279,11 @@ export function MovingXoScreen({
   const watching = (teamId: string, index: number) => (
     <DrawnPhone slot={slotOf(teamId)} state="watching" tilt={tilt(index)} />
   );
-  const holderStatus = (prefix: string, teamId: string) =>
+  const holderStatus = (kind: PersonPhraseKind, teamId: string) =>
     holder ? (
       <FieldTurnStatus
-        text={`${prefix} ${holder.displayName}`}
+        kind={kind}
+        name={holder.displayName}
         avatarKey={holder.avatarKey}
         slot={slotOf(teamId)}
       />
@@ -316,6 +318,8 @@ export function MovingXoScreen({
 
   let title: ReactNode;
   let titleSize: "xl" | "lg" | "md" | "sm" = "xl";
+  // The title is the puzzle itself, so it wears the question face.
+  let asking = false;
   let subtitle: ReactNode | undefined;
   let end: ReactNode | undefined;
   let center: ReactNode;
@@ -326,6 +330,7 @@ export function MovingXoScreen({
       const question = view.question!;
       const prompt = authoredText(question.prompt, "اللغز جاهز");
       title = prompt;
+      asking = true;
       titleSize = prompt.length > 70 ? "sm" : "md";
       end = timer;
       center = (
@@ -347,7 +352,7 @@ export function MovingXoScreen({
         subtitle = (
           <span
             data-testid="moving-xo-public-options"
-            className="flex flex-wrap justify-center gap-x-5 gap-y-1"
+            className="flex flex-wrap justify-center gap-x-5 gap-y-1 font-question"
           >
             {labels.map((label, index) => (
               <span key={question.options[index]!.id}>
@@ -361,7 +366,7 @@ export function MovingXoScreen({
       field = fieldTeams((teamId, index) =>
         teamId === view.activeTeamId
           ? {
-              status: holderStatus("الدور على", teamId),
+              status: holderStatus("turn", teamId),
               phone: (
                 <DrawnPhone
                   slot={slotOf(teamId)}
@@ -403,7 +408,7 @@ export function MovingXoScreen({
       field = fieldTeams((teamId, index) =>
         teamId === view.activeTeamId
           ? {
-              status: holderStatus("القرار عند", teamId),
+              status: holderStatus("decision", teamId),
               phone: (
                 <DrawnPhone
                   slot={slotOf(teamId)}
@@ -569,6 +574,7 @@ export function MovingXoScreen({
         {...(scope ? { scope } : {})}
         challengeName={MOVING_XO_CHALLENGE_NAME}
         title={title}
+        question={asking}
         titleSize={titleSize}
         {...(subtitle ? { subtitle } : {})}
         sideWidth={210}

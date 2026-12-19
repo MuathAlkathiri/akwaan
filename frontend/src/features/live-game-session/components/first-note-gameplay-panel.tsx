@@ -18,6 +18,11 @@ import {
   firstNoteStealSecondsFor,
   readFirstNoteView,
 } from "../match/first-note.presentation";
+import {
+  personNameOf,
+  personPhrase,
+  type PersonPhraseKind,
+} from "../match/person-phrases";
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
 import {
   challengeCountWindow,
@@ -303,12 +308,11 @@ export function FirstNoteGameplayPanel({
     (runtime as { navigator?: unknown }).navigator,
   );
   const navPerson = navigator ? person(navigator.participantId) : undefined;
-  const navLine = navigator
-    ? FIRST_NOTE_COPY.navigates(
-        navigator.isCaptain
-          ? `كابتن ${teamName(navigator.teamId)}`
-          : (navPerson?.displayName ?? teamName(navigator.teamId)),
-      )
+  const navName = navigator
+    ? personNameOf({
+        displayName: navPerson?.displayName,
+        teamName: teamName(navigator.teamId),
+      })
     : undefined;
   const lastSong = view.songIndex + 1 >= view.songCount;
   const nextLabel = lastSong
@@ -355,9 +359,10 @@ export function FirstNoteGameplayPanel({
     if (teams.length !== 2) return null;
     const [first, second] = teams as [string, string];
     const scope = runtimeScopeName(runtime);
-    const who = (teamId: string, text: string) => (
+    const who = (teamId: string, kind: PersonPhraseKind) => (
       <FirstNoteWho
-        text={text}
+        kind={kind}
+        name={turnName}
         avatarKey={turnPerson?.avatarKey}
         slot={slotOf(teamId)}
       />
@@ -396,8 +401,8 @@ export function FirstNoteGameplayPanel({
       const statusOf = (teamId: string) => {
         if (teamId === bidder && view.phase === "auction")
           return turnName
-            ? who(teamId, FIRST_NOTE_COPY.decisionWith(turnName))
-            : FIRST_NOTE_COPY.decisionWith(teamName(teamId));
+            ? who(teamId, "decision")
+            : personPhrase("decision", teamName(teamId));
         const said = lastBidOf(teamId);
         return said
           ? FIRST_NOTE_COPY.saidSeconds(said.seconds)
@@ -456,8 +461,8 @@ export function FirstNoteGameplayPanel({
           ? field(
               teamId,
               turnName
-                ? who(teamId, FIRST_NOTE_COPY.answering(turnName))
-                : FIRST_NOTE_COPY.answering(teamName(teamId)),
+                ? who(teamId, "turn")
+                : personPhrase("turn", teamName(teamId)),
               "typing",
               true,
             )
@@ -486,8 +491,8 @@ export function FirstNoteGameplayPanel({
           ? field(
               teamId,
               turnName
-                ? who(teamId, FIRST_NOTE_COPY.answering(turnName))
-                : FIRST_NOTE_COPY.answering(teamName(teamId)),
+                ? who(teamId, "turn")
+                : personPhrase("turn", teamName(teamId)),
               "typing",
               true,
             )
@@ -553,10 +558,11 @@ export function FirstNoteGameplayPanel({
         end = (
           <NavigatorCta
             label={nextLabel}
-            {...(navLine
+            {...(navName
               ? {
-                  line: navLine,
-                  lineAvatar: {
+                  person: {
+                    kind: "moving" as const,
+                    name: navName,
                     avatarKey: navPerson?.avatarKey,
                     slot: slotOf(navigator?.teamId),
                   },
@@ -610,14 +616,16 @@ export function FirstNoteGameplayPanel({
       : undefined;
   const ownSlot = slotOf(ownTeam);
   const holderPerson = person(view.assignedParticipantId);
-  const holderLine = (text: (name: string) => string) => (
+  const holderLine = (kind: PersonPhraseKind) => (
     <PlayerLine
       avatarKey={holderPerson?.avatarKey}
       slot={ownSlot}
       size={34}
       className="gap-2"
     >
-      <bdi>{text(holderPerson?.displayName ?? "زميلكم")}</bdi>
+      <bdi>
+        {personPhrase(kind, holderPerson?.displayName ?? "زميلكم")}
+      </bdi>
     </PlayerLine>
   );
 
@@ -667,7 +675,7 @@ export function FirstNoteGameplayPanel({
               }
             : {})}
           readOnly={!holds}
-          readOnlyLine={holderLine(FIRST_NOTE_COPY.decisionWith)}
+          readOnlyLine={holderLine("decision")}
         />
       );
     }
@@ -703,7 +711,7 @@ export function FirstNoteGameplayPanel({
           sendDisabled={!live || Boolean(sending) || !answer.trim()}
           sending={sending === "answer"}
           readOnly={!holds}
-          readOnlyLine={holderLine(FIRST_NOTE_COPY.answering)}
+          readOnlyLine={holderLine("turn")}
         />
       );
     }
@@ -754,10 +762,10 @@ export function FirstNoteGameplayPanel({
                 onClick: advance,
                 busy: advancing,
               }
-            : navLine
+            : navName
               ? {
                   kind: "line",
-                  text: `${navLine}…`,
+                  text: personPhrase("moving", navName),
                   slot: slotOf(navigator?.teamId),
                   ...(navPerson?.avatarKey
                     ? { avatarKey: navPerson.avatarKey }

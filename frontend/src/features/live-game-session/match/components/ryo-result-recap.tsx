@@ -6,7 +6,7 @@ import { WorldRays } from "@/components/akwaan/world-rays";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { teamName } from "../presentation";
-import { ChallengeResultActionContext } from "./challenge-result-banner";
+import { ChallengeResultActionContext } from "./challenge-result-action";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
 import {
   ryoAnswered,

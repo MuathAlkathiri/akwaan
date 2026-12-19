@@ -127,11 +127,11 @@ describe("who moves the room on", () => {
     expect(ryoNavigatorOf(runtime({ ryoNavigator: null }))).toBeUndefined();
   });
 
-  it("names a captain by the team, and anyone else by their own name", () => {
+  it("names the player, captain or not", () => {
     const names = { team: () => "معذه", person: () => "سارة" };
     expect(
       ryoNavigatorName({ teamId: "a", participantId: "p", isCaptain: true }, names),
-    ).toBe("كابتن معذه");
+    ).toBe("سارة");
     expect(
       ryoNavigatorName({ teamId: "a", participantId: "p", isCaptain: false }, names),
     ).toBe("سارة");

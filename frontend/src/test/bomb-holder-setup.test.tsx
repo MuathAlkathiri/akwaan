@@ -116,9 +116,9 @@ describe("the room's screen", () => {
     const b = screen.getByTestId("bomb-holder-team-team-b");
     expect(a).toHaveAttribute("data-ready", "false");
     expect(a).toHaveTextContent("القائد: خالد");
-    expect(a).toHaveTextContent("ينتظر اختيار القائد");
+    expect(a).toHaveTextContent("ننتظر اختيارهم");
     expect(b).toHaveAttribute("data-ready", "true");
-    expect(b).toHaveTextContent("القنبلة مع فهد");
+    expect(b).toHaveTextContent("القنبلة عند فهد");
     expect(b).toHaveTextContent("بدون قائد — اختيار تلقائي بالتناوب");
     // Readiness in words, not by colour or icon alone.
     expect(
@@ -169,7 +169,7 @@ describe("the captain's phone", () => {
   it("lists connected teammates, the captain included, and sends the choice", () => {
     const command = mount("participant", "a2");
     expect(screen.getByTestId("bomb-holder-picker")).toHaveTextContent(
-      "اللي تختارونه يجاوب لحاله، وساعتكم تمشي وهو يفكر.",
+      "اللي تختارونه عليه الجواب لحاله، وساعتكم تمشي.",
     );
     expect(screen.getByTestId("bomb-holder-picker")).toBeInTheDocument();
     expect(screen.getByTestId("bomb-holder-option-a2")).toHaveTextContent(
@@ -200,14 +200,14 @@ describe("everyone else's phone", () => {
   it("tells an auto-assigned team who holds its bomb", () => {
     mount("participant", "b1");
     expect(screen.getByTestId("bomb-holder-waiting")).toHaveTextContent(
-      "القنبلة مع فهد",
+      "القنبلة عند فهد",
     );
   });
 
   it("tells a ready team it is waiting for the host", () => {
     mount("participant", "a1", "a1");
     expect(screen.getByTestId("bomb-holder-waiting")).toHaveTextContent(
-      "ننتظر المضيف يبدأ التحدي",
+      "الفريقين جاهزين، والبداية من الشاشة",
     );
   });
 
@@ -225,7 +225,7 @@ describe("the picker's phone, when the server gives it the Start", () => {
 
   it("shows the gold «ابدأ التحدي» instead of waiting for the host", () => {
     const command = mount("participant", "a1", "a1", PEOPLE, START);
-    expect(screen.queryByText(/ننتظر المضيف/)).toBeNull();
+    expect(screen.queryByText(/البداية من الشاشة/)).toBeNull();
     const start = screen.getByTestId("bomb-holder-phone-start");
     expect(start).toHaveTextContent("ابدأ التحدي");
     expect(start).toBeEnabled();
@@ -242,7 +242,7 @@ describe("the picker's phone, when the server gives it the Start", () => {
     mount("participant", "b1", null, PEOPLE, START);
     expect(screen.getByTestId("bomb-holder-phone-start")).toBeDisabled();
     expect(screen.getByTestId("bomb-holder-phone-ready")).toHaveTextContent(
-      "ما يبدأ الوقت لين يختار الفريقين",
+      "الوقت واقف لين يجهز الفريقين",
     );
   });
 
@@ -253,7 +253,7 @@ describe("the picker's phone, when the server gives it the Start", () => {
       isCaptain: true,
     });
     expect(screen.getByTestId("bomb-holder-waiting")).toHaveTextContent(
-      "ننتظر خالد يبدأ التحدي",
+      "والبداية عند خالد",
     );
   });
 

@@ -24,6 +24,7 @@ import {
 import { FitLabel, type LabelSizes } from "./fit-label";
 import { LaTahriqhaFlame } from "./la-tahriqha-tv-screen";
 import styles from "./la-tahriqha.module.css";
+import { personPhrase } from "../match/person-phrases";
 
 const NAVY = "hsl(var(--brand-navy))";
 
@@ -136,7 +137,7 @@ export function LatPhoneTop({
         <strong
           data-testid="la-tahriqha-phone-dish"
           className={cn(
-            "block break-words font-bold",
+            "block break-words font-question font-bold",
             compact ? "text-[20px] leading-[30px]" : "text-[24px] leading-[35px]",
           )}
         >
@@ -277,8 +278,8 @@ export function LatPhonePick({
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
-            aria-label="اكتب مكوّن"
-            placeholder="اكتب مكوّن"
+            aria-label="اسم المكوّن"
+            placeholder="اسم المكوّن"
             data-testid="la-tahriqha-phone-input"
             value={query}
             onChange={(event) => onQuery(event.target.value)}
@@ -460,7 +461,7 @@ export function LatPhoneReady({
   );
 }
 
-/** «القرار عند نورة، قولوا لها رايكم», with her character. */
+/** «القرار عند نورة، قولوا رايكم», with her character. */
 export function LatDeciderLine({
   name,
   avatarKey,
@@ -476,7 +477,7 @@ export function LatDeciderLine({
       className="flex min-w-0 items-center gap-2"
     >
       <PlayerAvatar avatarKey={avatarKey} slot={slot} size={36} />
-      <bdi className="min-w-0">{`القرار عند ${name}، قولوا لها رايكم`}</bdi>
+      <bdi className="min-w-0">{`${personPhrase("decision", name)}، قولوا رايكم`}</bdi>
     </span>
   );
 }
@@ -612,7 +613,7 @@ export function LatPhoneCards({
           {cards.map((card) => {
             const on = chosen.has(card.localId);
             const className = cn(
-              "box-border flex h-[clamp(40px,7.4dvh,58px)] w-full items-center justify-center rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2 text-center font-play text-[18px] font-bold leading-6 text-[hsl(var(--brand-navy))]",
+              "box-border flex h-[clamp(40px,7.4dvh,58px)] w-full items-center justify-center rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2 text-center font-question text-[18px] font-bold leading-6 text-[hsl(var(--brand-navy))]",
               on
                 ? "bg-[hsl(var(--brand-gold))] shadow-[3px_4px_0_hsl(var(--brand-navy))]"
                 : "bg-white",

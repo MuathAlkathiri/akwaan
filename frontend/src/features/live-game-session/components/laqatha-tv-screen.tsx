@@ -20,6 +20,8 @@ import {
   type LaqathaClueView,
 } from "../match/laqatha.presentation";
 import { MarhalaQuestionImage } from "./marhala-screen";
+import { DeciderHighlight } from "../match/components/stage/decider-highlight";
+import { personPhrase, type PersonPhraseKind } from "../match/person-phrases";
 
 /** Every clue a movie has, worth 5 down to 1. */
 const CLUE_COUNT = 5;
@@ -32,6 +34,7 @@ const CLUE_COUNT = 5;
 export function LaqathaTvScreen({
   scope,
   title,
+  question = false,
   subtitle,
   titleSize = "xl",
   end,
@@ -42,6 +45,8 @@ export function LaqathaTvScreen({
 }: {
   scope?: string;
   title: ReactNode;
+  /** The title is the question itself, so it wears the question face. */
+  question?: boolean;
   subtitle?: ReactNode;
   titleSize?: "xl" | "lg" | "md";
   end?: ReactNode;
@@ -60,6 +65,7 @@ export function LaqathaTvScreen({
         {...(scope ? { scope } : {})}
         challengeName={LAQATHA_CHALLENGE_NAME}
         title={title}
+        question={question}
         titleSize={titleSize}
         {...(subtitle ? { subtitle } : {})}
         sideWidth={210}
@@ -151,7 +157,7 @@ function ClueBody({
         {clue.text?.ar && (
           <span
             className={cn(
-              "min-w-0 font-medium",
+              "min-w-0 font-question font-medium",
               current ? "text-[24px] leading-[34px]" : "text-[19px] leading-[26px]",
             )}
           >
@@ -164,7 +170,7 @@ function ClueBody({
   return (
     <span
       className={cn(
-        "min-w-0 flex-1",
+        "min-w-0 flex-1 font-question",
         current
           ? "text-[36px] font-bold leading-[52px] [text-wrap:balance]"
           : "text-[23px] font-medium leading-8",
@@ -256,28 +262,36 @@ export function LaqathaClueLadder({
   );
 }
 
-/** «<name> تكتب» / «<name> تنقلنا», with the player's character. */
+/** «الكتابة عند سارة», with the player's character. */
 export function LaqathaPlayerStatus({
   avatarKey,
   slot,
-  text,
+  kind,
+  name,
   size = 42,
 }: {
   avatarKey: string | undefined;
   slot: TeamSlot;
-  text: string;
+  kind: PersonPhraseKind;
+  name: string;
   size?: number;
 }) {
   return (
     <span className="flex min-w-0 items-center justify-center gap-2">
       <PlayerAvatar avatarKey={avatarKey} slot={slot} size={size} />
-      <bdi className="line-clamp-2 min-w-0">{text}</bdi>
+      <bdi className="line-clamp-2 min-w-0">{personPhrase(kind, name)}</bdi>
+      <DeciderHighlight
+        kind={kind}
+        name={name}
+        avatarKey={avatarKey}
+        slot={slot}
+      />
     </span>
   );
 }
 
 /**
- * A player has grabbed: their character and «سارة لقطتها!» stamped across the
+ * A player has grabbed: their character and «اللقطة عند سارة» stamped across the
  * middle, and what the grab is worth — the clues are gone from the screen
  * while they type, so the other team gets no extra reading.
  */
@@ -311,7 +325,7 @@ export function LaqathaGrabCenter({
       <div className="mt-1.5 flex items-center gap-[22px]">
         <span
           data-testid="laqatha-reward"
-          className="akwaan-numeral box-border h-[150px] min-w-[150px] rounded-[40px] border-4 border-[hsl(var(--brand-navy))] bg-white text-center font-play text-[104px] font-bold leading-[132px] shadow-[7px_8px_0_hsl(var(--brand-navy))]"
+          className="akwaan-numeral box-border h-[150px] min-w-[150px] rounded-[40px] border-4 border-[hsl(var(--brand-navy))] bg-white text-center text-[104px] font-bold leading-[132px] shadow-[7px_8px_0_hsl(var(--brand-navy))]"
         >
           {reward}
         </span>

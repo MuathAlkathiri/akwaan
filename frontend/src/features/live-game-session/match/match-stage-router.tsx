@@ -200,13 +200,13 @@ export function MatchStageRouter({
       dir="rtl"
       className={cn(
         "mx-auto flex w-full flex-col gap-4",
-        // The board and a challenge in play are laid out across the whole
-        // region; a result or the final score reads better in one column —
-        // except أفضل 5, whose result is two teams' ten cards side by side.
+        // The board, a challenge in play and its result are laid out across
+        // the whole region; the result stage narrows the canvases drawn for
+        // less.
         stage === "board" ||
           stage === "challenge" ||
           (stage === "match_complete" && !isPhone) ||
-          snapshot?.match?.challengeResult?.challengeKey === "top-5"
+          (stage === "challenge_result" && !isPhone)
           ? "max-w-[92rem]"
           : "max-w-6xl",
         // The laptop board spreads its three Worlds across the whole screen.

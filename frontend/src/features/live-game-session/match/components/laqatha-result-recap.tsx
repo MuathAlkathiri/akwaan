@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
 import { teamName } from "../presentation";
-import { ChallengeResultActionContext } from "./challenge-result-banner";
+import { ChallengeResultActionContext } from "./challenge-result-action";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
 import { Confetti, Crown, WinSound } from "./ryo-result-recap";
 import { NextArrow } from "./stage/drawn-phone";
@@ -134,7 +134,7 @@ export function LaqathaResultRecap({
                     <strong className="block truncate text-[22px] font-bold leading-8">
                       <BidiText>{item.title}</BidiText>
                     </strong>
-                    <span className="flex items-center gap-2 text-[18px] font-medium leading-[26px] text-brand-slate">
+                    <span className="flex items-center gap-2 text-[17px] font-medium leading-[26px] text-brand-slate">
                       {won ? (
                         <>
                           <Dot slot={teamIdentityOf(won, teams).slot} />

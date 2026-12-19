@@ -13,6 +13,18 @@
   }
 }
 
+/* Who the room is waiting on: a halo in the team's colour that breathes. With
+   reduced motion the halo stays, still. */
+.decider {
+  box-shadow: 0 0 0 5px var(--lit-ring);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    box-shadow: 0 0 0 9px var(--lit-ring);
+  }
+}
+
 /* A number of the count: pops in large, settles, then leaves small. */
 .countNumber {
   animation: pop 650ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
@@ -273,6 +285,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lit,
+  .decider,
   .countRise,
   .phoneRise,
   .resultRise,

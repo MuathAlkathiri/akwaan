@@ -49,6 +49,7 @@ const TONE_FILL = {
 export function QassaAtharTvScreen({
   scope,
   title,
+  question = false,
   subtitle,
   end,
   teams,
@@ -58,6 +59,8 @@ export function QassaAtharTvScreen({
 }: {
   scope?: string;
   title: ReactNode;
+  /** The title is the question itself, so it wears the question face. */
+  question?: boolean;
   subtitle?: ReactNode;
   end?: ReactNode;
   teams: readonly [FieldTeam, FieldTeam];
@@ -75,6 +78,7 @@ export function QassaAtharTvScreen({
         {...(scope ? { scope } : {})}
         challengeName={QASSA_ATHAR_CHALLENGE_NAME}
         title={title}
+        question={question}
         titleSize="lg"
         {...(subtitle ? { subtitle } : {})}
         sideWidth={210}

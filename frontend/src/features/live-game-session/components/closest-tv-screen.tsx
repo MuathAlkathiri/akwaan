@@ -7,6 +7,7 @@ import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { hueColour, HUE_TRACK } from "../closest-colour";
 import { AnswerChip } from "../match/components/stage/bomb-dial";
+import type { Decider } from "../match/components/stage/decider-highlight";
 import { DrawnPhone, SoundBars } from "../match/components/stage/drawn-phone";
 import {
   NavigatorCta,
@@ -105,6 +106,7 @@ export function ClosestTvQuestion({
   progress,
   form,
   title,
+  question = false,
   teams,
   doing,
   timer,
@@ -118,6 +120,8 @@ export function ClosestTvQuestion({
   progress: { current: number; total: number };
   form: ClosestForm;
   title: string;
+  /** The title is the question itself, not a line about the moment. */
+  question?: boolean;
   teams: readonly [ClosestTvTeam, ClosestTvTeam];
   doing: readonly [ClosestTeamDoing, ClosestTeamDoing];
   timer?: ClosestTimer;
@@ -176,7 +180,7 @@ export function ClosestTvQuestion({
           {[anchors.right, anchors.left].map((label) => (
             <span
               key={label}
-              className="rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 font-play text-[24px] font-bold leading-[52px] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+              className="rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 font-question text-[24px] font-bold leading-[52px] shadow-[4px_5px_0_hsl(var(--brand-navy))]"
             >
               <bdi>{label}</bdi>
             </span>
@@ -232,7 +236,7 @@ export function ClosestTvQuestion({
             height={70}
           />
           {transcript && (
-            <p className="m-0 text-center font-play text-[30px] font-bold leading-[44px] [text-wrap:balance]">
+            <p className="m-0 text-center font-question text-[30px] font-bold leading-[44px] [text-wrap:balance]">
               «<bdi>{transcript}</bdi>»
             </p>
           )}
@@ -279,6 +283,7 @@ export function ClosestTvQuestion({
         challengeName={CLOSEST_COPY.challenge}
         progress={progress}
         title={title}
+        question={question}
         titleSize={title.length > 48 ? "sm" : "lg"}
         {...(!timerInCentre && timer
           ? {
@@ -300,8 +305,8 @@ export function ClosestTvQuestion({
 /** Where the way on stands after a reveal. */
 export interface ClosestNav {
   label: string;
-  line?: string;
-  lineAvatar?: { avatarKey: string | undefined; slot: TeamSlot };
+  /** Whose phone moves the room on. */
+  person?: Decider;
   onAdvance?: () => void;
   advancing?: boolean;
 }
@@ -317,6 +322,7 @@ export function ClosestTvReveal({
   progress,
   form,
   title,
+  question = false,
   teams,
   markers,
   ends,
@@ -331,6 +337,8 @@ export function ClosestTvReveal({
   progress: { current: number; total: number };
   form: Exclude<ClosestForm, "voice">;
   title: string;
+  /** The title is the question itself, not a line about the moment. */
+  question?: boolean;
   teams: readonly ClosestTvTeam[];
   markers: readonly ClosestMarker[];
   ends?: { left: string; right: string };
@@ -365,6 +373,7 @@ export function ClosestTvReveal({
         challengeName={CLOSEST_COPY.challenge}
         progress={progress}
         title={title}
+        question={question}
         titleSize={title.length > 48 ? "sm" : "md"}
         {...(nav ? { end: <NavigatorCta {...nav} /> } : {})}
       />
@@ -584,6 +593,7 @@ export function ClosestTvVoiceReveal({
   scope,
   progress,
   title,
+  question = false,
   takes,
   nav,
   rayColor,
@@ -592,6 +602,8 @@ export function ClosestTvVoiceReveal({
   scope?: string;
   progress: { current: number; total: number };
   title: string;
+  /** The title is the question itself, not a line about the moment. */
+  question?: boolean;
   takes: readonly [ClosestVoiceTake, ClosestVoiceTake];
   nav?: ClosestNav;
   rayColor: string;
@@ -611,6 +623,7 @@ export function ClosestTvVoiceReveal({
         challengeName={CLOSEST_COPY.challenge}
         progress={progress}
         title={title}
+        question={question}
         titleSize="md"
         {...(nav ? { end: <NavigatorCta {...nav} /> } : {})}
       />

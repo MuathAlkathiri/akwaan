@@ -33,6 +33,8 @@ import {
 } from "../match/ekshifni.presentation";
 import { WatchOnly } from "./watch-only";
 import { WatchTheTv } from "../match/components/watch-the-tv";
+import { PERSON_PHRASES } from "../match/person-phrases";
+import { DeciderHighlight } from "../match/components/stage/decider-highlight";
 
 const GOLD_ACTION =
   "inline-flex min-h-[62px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:shadow-none";
@@ -298,7 +300,7 @@ export function EkshifniGameplayPanel({
     return (
       <WatchTheTv
         testId="ekshifni-answer-locked"
-        note="جوابكم ما كان صح. ترجع لكم الإجابة بعد ما يتحرك الخصم."
+        note="جوابكم ما كان صح. ترجع لكم الإجابة بعد حركة الخصم."
       />
     );
   }
@@ -374,10 +376,10 @@ export function EkshifniGameplayPanel({
                     >
                       {view.canReveal ? (
                         <>
-                          <bdi>{holderName}</bdi> يختار المنطقة عنكم
+                          {PERSON_PHRASES.choice} <bdi>{holderName}</bdi>
                         </>
                       ) : (
-                        "الخصم يختار المنطقة الجاية"
+                        "الخصم يختارون المنطقة الجاية"
                       )}
                     </p>
                     <RegionNumbers regions={view.regions} />
@@ -443,7 +445,7 @@ export function EkshifniGameplayPanel({
                 >
                   <p className="text-body font-extrabold">جوابكم ما كان صح</p>
                   <p className="mt-1 text-small font-bold text-brand-slate">
-                    ترجع لكم الإجابة بعد ما يتحرك الخصم.
+                    ترجع لكم الإجابة بعد حركة الخصم.
                   </p>
                 </div>
               )}
@@ -465,6 +467,16 @@ export function EkshifniGameplayPanel({
       data-testid="ekshifni-panel"
       className="flex min-h-0 flex-1 flex-col gap-[18px] text-[hsl(var(--brand-navy))]"
     >
+      {/* The server tells the room which team opens the next region, not which
+          player, so the team stands here. */}
+      {playing && view.initiativeTeamId && (
+        <DeciderHighlight
+          kind="choice"
+          team
+          name={teamName(view.initiativeTeamId)}
+          slot={teamIdentityOf(view.initiativeTeamId, teams).slot}
+        />
+      )}
       <ChallengeContextStrip
         {...(context.eyebrow ? { eyebrow: context.eyebrow } : {})}
         title={context.title ?? EKSHIFNI_CHALLENGE_NAME}
@@ -472,7 +484,7 @@ export function EkshifniGameplayPanel({
           playing && view.initiativeTeamId ? (
             <span className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-full border-2 border-white bg-[hsl(var(--brand-gold))] px-[18px] text-lead font-extrabold text-[hsl(var(--brand-navy))]">
               <TeamDot className={dotOf(view.initiativeTeamId)} />
-              {teamName(view.initiativeTeamId)} يختار المنطقة
+              {teamName(view.initiativeTeamId)} يختارون المنطقة
             </span>
           ) : (
             <span className="inline-flex min-h-9 items-center whitespace-nowrap rounded-full bg-white px-4 text-body font-bold text-[hsl(var(--brand-navy))]">
@@ -538,7 +550,7 @@ export function EkshifniGameplayPanel({
                       </span>
                       <span className="text-small font-bold">
                         {team.id === view.answerPenaltyTeamId
-                          ? "موقوفين لين يتحرك الخصم"
+                          ? "موقوفين لين يلعبون الخصم"
                           : "يقدرون يجاوبون"}
                       </span>
                     </div>

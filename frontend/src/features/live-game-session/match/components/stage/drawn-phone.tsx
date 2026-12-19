@@ -261,7 +261,7 @@ export function DrawnPhone({
           )}
           {state === "paused" && (
             <span className="flex flex-col items-center gap-1.5 pt-[26px] text-brand-dash">
-              <strong className="akwaan-numeral font-play text-[62px] font-bold leading-[66px]">
+              <strong className="akwaan-numeral text-[62px] font-bold leading-[66px]">
                 {figure}
               </strong>
               <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden>

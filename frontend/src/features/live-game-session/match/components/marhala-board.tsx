@@ -21,7 +21,6 @@ const GREEN = "#5FD6A0";
 const CORAL = "#FF7B6B";
 const GOLD = "#D9B168";
 const SLATE = "#4A5468";
-const FONT = "Google Sans, sans-serif";
 
 /** Horizontal distance between two stations, and the rows' height. */
 const STEP_X = 150;
@@ -142,7 +141,7 @@ function Station({
   destination: number;
 }) {
   const { x, y } = marhalaStationPoint(position);
-  const label = { direction: "rtl", textAnchor: "middle", fontFamily: FONT, fontWeight: 700 } as const;
+  const label = { direction: "rtl", textAnchor: "middle", fontWeight: 700 } as const;
   if (position === MARHALA_FINISH_POSITION) {
     return (
       <g data-station={position} data-kind="finish">

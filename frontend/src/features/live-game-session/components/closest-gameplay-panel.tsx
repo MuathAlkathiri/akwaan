@@ -62,7 +62,6 @@ import {
   closestTieOf,
   closestVoiceTurnTitle,
   closestVoiceWinnerTitle,
-  navigatorLine,
   navigatorName,
   readNavigator,
 } from "./closest-view-model";
@@ -78,6 +77,11 @@ import {
 import { ClosestPhoneLocked, ClosestPhonePointer } from "./closest-phone-screen";
 import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
 import { useRyoTvSounds } from "./use-ryo-tv-sounds";
+import { personPhrase } from "../match/person-phrases";
+import {
+  DeciderHighlight,
+  type Decider,
+} from "../match/components/stage/decider-highlight";
 
 /** «مين أقرب»'s answer window. */
 const CLOSEST_TIMER_MS = 45_000;
@@ -909,8 +913,12 @@ export function ClosestGameplayPanel({
         label: closestNextLabelTv(itemIndex),
         ...(navName
           ? {
-              line: navigatorLine(navName, "tv"),
-              lineAvatar: { avatarKey: navigatorPerson?.avatarKey, slot: navSlot },
+              person: {
+                kind: "moving" as const,
+                name: navName,
+                avatarKey: navigatorPerson?.avatarKey,
+                slot: navSlot,
+              },
             }
           : {}),
         ...(advanceButton ? { onAdvance: advanceButton, advancing } : {}),
@@ -936,6 +944,7 @@ export function ClosestGameplayPanel({
             {...(scope ? { scope } : {})}
             progress={progress}
             title={winnerId ? closestVoiceWinnerTitle(teamName(winnerId)) : prompt}
+            question={!winnerId}
             takes={[take(stageTeams[0]!), take(stageTeams[1]!)]}
             nav={nav}
             rayColor={rayColor}
@@ -981,6 +990,7 @@ export function ClosestGameplayPanel({
             progress={progress}
             form={form}
             title={form === "hue" ? CLOSEST_COPY.hueReveal : prompt}
+            question={form !== "hue"}
             teams={stageTeams}
             markers={closestMarkers({ result, teamIds: teams, min, max })}
             {...(ends ? { ends } : {})}
@@ -1029,7 +1039,7 @@ export function ClosestGameplayPanel({
             : navName
               ? {
                   kind: "line",
-                  text: navigatorLine(navName, "phone"),
+                  text: personPhrase("moving", navName),
                   slot: navSlot,
                   ...(navigatorPerson?.avatarKey ? { avatarKey: navigatorPerson.avatarKey } : {}),
                 }
@@ -1059,6 +1069,25 @@ export function ClosestGameplayPanel({
     };
     const turnTeam = stageTeams.find((team) => team.id === voiceTurnTeamId) ?? stageTeams[0]!;
     const nextTeam = stageTeams.find((team) => team.id !== turnTeam.id && !submitted[team.id]);
+    // Whose phones the room is waiting on: one player a team on the pointer,
+    // or the one recording. Each name goes once that team's answer is in.
+    const deciders: Decider[] = stageTeams.flatMap((team) => {
+      const doing = doingOf(team.id);
+      const person =
+        doing === "moving" || (doing === "recording" && !voiceJudging)
+          ? snapshot?.participants.find((entry) => entry.id === assigned[team.id])
+          : undefined;
+      return person
+        ? [
+            {
+              kind: doing === "moving" ? ("pointer" as const) : ("recording" as const),
+              name: person.displayName,
+              slot: team.slot,
+              avatarKey: person.avatarKey,
+            },
+          ]
+        : [];
+    });
     const title =
       form === "hue" && colourShowing
         ? CLOSEST_COPY.showColour
@@ -1069,6 +1098,9 @@ export function ClosestGameplayPanel({
           : prompt;
     return (
       <>
+        {deciders.map((decider) => (
+          <DeciderHighlight key={decider.slot} {...decider} />
+        ))}
         {form === "voice" && item?.media?.type === "audio" && item.media.url && (
           <div className="sr-only">
             <VoiceMimicReferenceAudio
@@ -1091,6 +1123,7 @@ export function ClosestGameplayPanel({
           progress={progress}
           form={form}
           title={title}
+          question={title === prompt}
           teams={[stageTeams[0]!, stageTeams[1]!]}
           doing={[doingOf(stageTeams[0]!.id), doingOf(stageTeams[1]!.id)]}
           {...(timer && !(form === "voice" && (voiceListening || voiceJudging)) ? { timer } : {})}
@@ -1222,7 +1255,7 @@ export function ClosestGameplayPanel({
       <RyoPhoneWaiting testId="closest-voice-wait-turn">
         {voiceJudgingTeamId
           ? `جاري تحكيم تقليد ${teamName(voiceJudgingTeamId)}…`
-          : `دور ${teamName(voiceTurnTeamId ?? "")} يسجّل الحين`}
+          : `${teamName(voiceTurnTeamId ?? "")} يسجّلون الحين`}
       </RyoPhoneWaiting>
     );
   }
@@ -1274,7 +1307,7 @@ export function ClosestGameplayPanel({
         sending={sending}
         onLock={submitEstimate}
         readOnly={watching}
-        {...(watching ? { readOnlyLine: `${nameOf(holder ?? "")} يحرّك المؤشر…` } : {})}
+        {...(watching ? { readOnlyLine: personPhrase("pointer", nameOf(holder ?? "")) } : {})}
       />
     );
   }

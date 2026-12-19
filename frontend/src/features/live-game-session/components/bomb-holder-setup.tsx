@@ -9,6 +9,11 @@ import { useLiveSession } from "../hooks/live-session-context";
 import { useMobileParticipantId } from "../match/components/mobile-gameplay-shell";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
+import { PERSON_PHRASES, personPhrase } from "../match/person-phrases";
+import {
+  DeciderHighlight,
+  type Decider,
+} from "../match/components/stage/decider-highlight";
 
 /**
  * Before القنبلة starts, each team's captain chooses who holds its bomb first.
@@ -142,7 +147,7 @@ export function BombHolderSetup({
       </button>
       {!allReady && (
         <p className="m-0 text-center font-play text-[18px] font-medium leading-7 text-brand-slate">
-          ما يبدأ الوقت لين يختار الفريقين.
+          الوقت واقف لين يجهز الفريقين.
         </p>
       )}
     </div>
@@ -166,13 +171,13 @@ export function BombHolderSetup({
           <header className="text-center">
             <p className="flex items-center justify-center gap-1.5 text-lead font-black">
               <Bomb className="size-5" aria-hidden />
-              مين يمسك القنبلة؟
+              القنبلة عند مين؟
             </p>
             <p className="text-small font-bold text-muted-foreground">
-              اللي تختارونه يجاوب لحاله، وساعتكم تمشي وهو يفكر.
+              اللي تختارونه عليه الجواب لحاله، وساعتكم تمشي.
             </p>
             <p className="text-small font-bold text-muted-foreground">
-              تقدر تختار نفسك. ما يبدأ الوقت لين يختار الفريقين.
+              وعادي تكون عندك أنت. الوقت واقف لين يجهز الفريقين.
             </p>
           </header>
           <ul className="flex flex-col gap-2">
@@ -219,8 +224,8 @@ export function BombHolderSetup({
         >
           <p className="m-0 font-play text-[24px] font-bold leading-9">
             {mine.holderParticipantId
-              ? `القنبلة مع ${nameOf(mine.holderParticipantId)}`
-              : `الاختيار عند ${nameOf(chooserOf(mine) ?? null)}`}
+              ? personPhrase("bomb", nameOf(mine.holderParticipantId))
+              : personPhrase("choice", nameOf(chooserOf(mine) ?? null))}
           </p>
           {phoneStart}
         </section>
@@ -231,20 +236,42 @@ export function BombHolderSetup({
         testId="bomb-holder-waiting"
         title={
           mine.holderParticipantId
-            ? `القنبلة مع ${nameOf(mine.holderParticipantId)}`
-            : `الاختيار عند ${nameOf(chooserOf(mine) ?? null)}`
+            ? personPhrase("bomb", nameOf(mine.holderParticipantId))
+            : personPhrase("choice", nameOf(chooserOf(mine) ?? null))
         }
         body={
           allReady
             ? runtime.navigator
               ? // Contract v5: the phone that starts it, by name.
-                `الفريقين جاهزين — ننتظر ${nameOf(runtime.navigator.participantId)} يبدأ التحدي.`
-              : "الفريقين جاهزين — ننتظر المضيف يبدأ التحدي."
-            : "ما يبدأ الوقت لين يختار الفريقين."
+                `الفريقين جاهزين، و${personPhrase("start", nameOf(runtime.navigator.participantId))}`
+              : "الفريقين جاهزين، والبداية من الشاشة"
+            : "الوقت واقف لين يجهز الفريقين."
         }
       />
     );
   }
+
+  // Who the room waits on: each team's chooser until their team has a holder,
+  // then the player whose phone starts it.
+  const decider = (kind: Decider["kind"], id: string | undefined): Decider[] => {
+    const person = people.find((entry) => entry.id === id);
+    const identity = teams.find((entry) => entry.id === person?.teamId)?.identity;
+    return person && identity
+      ? [
+          {
+            kind,
+            name: person.displayName,
+            slot: identity.slot,
+            avatarKey: person.avatarKey,
+          },
+        ]
+      : [];
+  };
+  const deciders = allReady
+    ? decider("start", runtime.navigator?.participantId)
+    : setup
+        .filter((team) => !team.holderParticipantId)
+        .flatMap((team) => decider("choice", chooserOf(team)));
 
   // The room's screen (and the host): both teams, their holder, ready or not.
   return (
@@ -257,8 +284,11 @@ export function BombHolderSetup({
     >
       <h2 className="flex items-center justify-center gap-2 text-center text-h3 font-black md:text-h2">
         <Bomb className="size-7 lg:size-9" aria-hidden />
-        كل فريق يختار مين يمسك القنبلة
+        القنبلة عند مين في كل فريق؟
       </h2>
+      {deciders.map((decider) => (
+        <DeciderHighlight key={decider.slot} {...decider} />
+      ))}
       <div className="grid gap-3 sm:grid-cols-2 lg:gap-5">
         {setup.map((team) => {
           const identity = teams.find((entry) => entry.id === team.teamId);
@@ -286,7 +316,7 @@ export function BombHolderSetup({
                         : "border-border bg-muted text-muted-foreground",
                     )}
                   >
-                    {ready ? "جاهز" : "ما بعد اختار"}
+                    {ready ? "جاهزين" : "ما بعد اختاروا"}
                   </span>
                 </div>
                 {team.captainParticipantId && (
@@ -303,7 +333,7 @@ export function BombHolderSetup({
                     <>
                       <Check className="size-5 shrink-0" aria-hidden />
                       <span className="min-w-0">
-                        القنبلة مع{" "}
+                        {PERSON_PHRASES.bomb}{" "}
                         <bdi>{nameOf(team.holderParticipantId)}</bdi>
                       </span>
                     </>
@@ -313,7 +343,7 @@ export function BombHolderSetup({
                         className="size-5 animate-spin motion-reduce:animate-none"
                         aria-hidden
                       />
-                      ينتظر اختيار القائد
+                      ننتظر اختيارهم
                     </>
                   )}
                 </p>

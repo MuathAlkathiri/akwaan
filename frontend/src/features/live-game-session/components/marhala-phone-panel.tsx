@@ -47,6 +47,7 @@ import {
   MarhalaTypedAnswer,
 } from "./marhala-phone-screen";
 import { RyoPhoneWaiting } from "./ryo-phone-screen";
+import { personPhrase } from "../match/person-phrases";
 
 const VOICE_NOTE: Partial<Record<string, string>> = {
   listening: "نسمعكم…",
@@ -196,7 +197,7 @@ function MarhalaPhonePanelBody({
   const waitFor = (teamId: string) => (
     <MarhalaPhoneWait
       slot={slotOf(teamId)}
-      title={<bdi>{`الدور على ${teamName(teamId)}`}</bdi>}
+      title={<bdi>{personPhrase("turn", teamName(teamId))}</bdi>}
       position={ownPosition}
       remaining={remainingFor(ownPosition)}
     />
@@ -366,7 +367,7 @@ function MarhalaPhonePanelBody({
         {...(mayChoose ? { onChoose: choose } : {})}
         disabled={!live || Boolean(sending)}
         {...(!mayChoose
-          ? { holderLine: holderLine(`القرار عند ${holderName}`) }
+          ? { holderLine: holderLine(personPhrase("decision", holderName)) }
           : {})}
       />
     );
@@ -403,7 +404,7 @@ function MarhalaPhonePanelBody({
                 send("roll-marhala-dice");
               },
             }
-          : { holderLine: holderLine(`${holderName} يرمي النرد`) })}
+          : { holderLine: holderLine(personPhrase("dice", holderName)) })}
         sending={sending === "roll"}
         disabled={!live || Boolean(sending)}
         reducedMotion={reducedMotion}
@@ -450,7 +451,7 @@ function MarhalaPhonePanelBody({
         difficulty ? `سؤال ${MARHALA_DIFFICULTY_LABEL[difficulty]}` : "السؤال"
       }
       line={
-        mayAnswer ? "جاوبوا صح وارموا النرد" : holderLine(`الدور على ${holderName}`)
+        mayAnswer ? "جاوبوا صح وارموا النرد" : holderLine(personPhrase("turn", holderName))
       }
       prompt={marhalaPromptText(view)}
       {...(mediaNode ? { media: mediaNode } : {})}

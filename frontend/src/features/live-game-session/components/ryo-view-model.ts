@@ -14,6 +14,7 @@ import {
   type ChallengeCountWindow,
 } from "../match/components/stage/challenge-count";
 import { ryoDecisionRevealLabel } from "../match/ryo-decision.presentation";
+import { personNameOf } from "../match/person-phrases";
 
 /**
  * The one-time count before the first question, in ms: «3، 2، 1» at 650 each
@@ -198,9 +199,10 @@ export function ryoNavigatorName(
   navigator: RyoNavigator,
   names: { team: (id: string) => string; person: (id: string) => string },
 ): string {
-  return navigator.isCaptain
-    ? `كابتن ${names.team(navigator.teamId)}`
-    : names.person(navigator.participantId) || `كابتن ${names.team(navigator.teamId)}`;
+  return personNameOf({
+    displayName: names.person(navigator.participantId),
+    teamName: names.team(navigator.teamId),
+  });
 }
 
 /** The decision a row or phone shows, or «ما قرروا» when nobody decided. */

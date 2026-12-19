@@ -47,6 +47,7 @@ import {
   RyoPhoneWaiting,
 } from "./ryo-phone-screen";
 import { useRyoTvSounds } from "./use-ryo-tv-sounds";
+import { personPhrase } from "../match/person-phrases";
 
 /**
  * Every score event the latest resolved item minted, the deciding team's
@@ -831,7 +832,7 @@ export function RyoGameplayPanel({
               : navigatorName && runtime.modeState.phase === "between_items"
                 ? {
                     kind: "line",
-                    text: `${navigatorName} ينقلنا ${whereTo}`,
+                    text: `${personPhrase("moving", navigatorName)} ${whereTo}`,
                     slot: navSlot,
                     ...(navigatorAvatarKey ? { avatarKey: navigatorAvatarKey } : {}),
                   }
@@ -998,9 +999,12 @@ export function RyoGameplayPanel({
           lastItem={lastItem}
           {...(navigatorName
             ? {
-                navigatorLine: `${navigatorName} ينقلنا`,
-                navigatorSlot: teamIdentityOf(navigator?.teamId, teams).slot,
-                ...(navigatorAvatarKey ? { navigatorAvatarKey } : {}),
+                navigator: {
+                  kind: "moving" as const,
+                  name: navigatorName,
+                  slot: teamIdentityOf(navigator?.teamId, teams).slot,
+                  avatarKey: navigatorAvatarKey,
+                },
               }
             : {})}
           {...(canAdvance ? { onAdvance: advance, advancing } : {})}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { TurnSlotContext } from "./turn-slot";
+import { DeciderSlotContext } from "./stage/decider-highlight";
 import { ArrowLeftRight } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -41,6 +42,8 @@ export function MatchShell({
   const [pendingControl, setPendingControl] = useState<string>();
   // A place in the turn row the board fills with its own sticker.
   const [turnSlot, setTurnSlot] = useState<HTMLElement | null>(null);
+  // The strip under the header that names whoever the Match is waiting on.
+  const [deciderSlot, setDeciderSlot] = useState<HTMLElement | null>(null);
   // A layer behind the board, where it draws its World panels.
   const [boardBackdrop, setBoardBackdrop] = useState<HTMLElement | null>(null);
   const match = snapshot?.match;
@@ -68,7 +71,7 @@ export function MatchShell({
     ? teamIdentityOf(activeTeamId, teams)
     : undefined;
   const availableActions = match?.availableActions ?? [];
-  // The preflight card carries its own compact "{team} يبدأ" chip, so the Match-wide
+  // The preflight card carries its own compact "أول دور على {team}" chip, so the Match-wide
   // active-team band would only repeat it there. The band (and the manual-turn
   // control it hosts) stays for every other stage — its logic is untouched.
   // Nothing has a turn before the session starts, so the band would be
@@ -82,6 +85,15 @@ export function MatchShell({
   const showTurnBand =
     started && match?.stage.key !== "preflight" && !challengeSaysTurn;
   const onBoard = started && match?.stage.key === "board";
+  // Where a player may be named at any moment, the strip keeps its height while
+  // it is empty: the stage below must not grow and shrink from one question to
+  // the next. The board lends its own turn row instead.
+  const namesDecider =
+    started &&
+    actor !== "participant" &&
+    (match?.stage.key === "challenge" ||
+      match?.stage.key === "challenge_result" ||
+      match?.stage.key === "preflight");
   // The room before the first challenge, on the big screen: its header carries
   // the Match's Worlds and «افتحها على شاشة ثانية», and the lavender rays sit
   // under everything below it (RoomEmpty).
@@ -319,6 +331,14 @@ export function MatchShell({
           </div>
         )}
 
+        {namesDecider && (
+          <div
+            ref={setDeciderSlot}
+            data-testid="decider-slot"
+            className="relative z-10 mx-auto flex w-full max-w-[92rem] flex-none items-center justify-center gap-5 px-3 pt-3 empty:pt-0 sm:px-5 md:h-[72px] md:empty:pt-3"
+          />
+        )}
+
         {/* The Match owns the viewport, so this region takes whatever height the
           HUD and turn band leave behind. A full board simply grows past it; a
           transient state (hydrating, or failed) can centre itself inside it
@@ -333,6 +353,7 @@ export function MatchShell({
             laptopBoard && "max-w-none",
           )}
         >
+          <DeciderSlotContext.Provider value={deciderSlot}>
           <TurnSlotContext.Provider value={turnSlot}>
             <BoardBackdropSlotContext.Provider value={boardBackdrop}>
               {/* A little room inside the fitted region, so the stickers'
@@ -347,6 +368,7 @@ export function MatchShell({
               </FitStage>
             </BoardBackdropSlotContext.Provider>
           </TurnSlotContext.Provider>
+          </DeciderSlotContext.Provider>
         </div>
       </CaptainControlContext.Provider>
     </div>

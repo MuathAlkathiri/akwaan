@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
 import { teamName } from "../presentation";
-import { ChallengeResultActionContext } from "./challenge-result-banner";
+import { ChallengeResultActionContext } from "./challenge-result-action";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
 import { Confetti, Crown, WinSound } from "./ryo-result-recap";
 import { useRyoRayColor } from "../../components/ryo-tv-screen";

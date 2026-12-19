@@ -357,7 +357,7 @@ describe("اقرأ خصمك after a question, on the room's screen", () => {
       "1",
     ]);
     expect(screen.getByTestId("ryo-tv-navigator")).toHaveTextContent(
-      "كابتن أسود الشمال ينقلنا",
+      "الانتقال عند كابتن أسود الشمال",
     );
     const next = screen.getByTestId("ryo-tv-next");
     expect(next.tagName).toBe("BUTTON");

@@ -16,7 +16,6 @@ import styles from "./top5.module.css";
 import {
   TOP5_COPY,
   top5CardLine,
-  top5TurnLine,
 } from "./top5-view-model";
 
 /** One side of «أفضل 5» on the room's screen. */
@@ -104,7 +103,8 @@ export function Top5TvScreen({
       status: active ? (
         team.decider ? (
           <FieldTurnStatus
-            text={top5TurnLine(team.decider.name)}
+            kind="decision"
+            name={team.decider.name}
             avatarKey={team.decider.avatarKey}
             slot={team.slot}
           />
@@ -147,6 +147,7 @@ export function Top5TvScreen({
         {...(scope ? { scope } : {})}
         challengeName={TOP5_COPY.name}
         title={title}
+        question
         titleSize={title.length > 48 ? "sm" : "md"}
         sideWidth={256}
         end={
@@ -297,7 +298,9 @@ export function Top5BigCard({
       <strong
         data-testid={testId}
         className={cn(
-          "block font-play font-bold [overflow-wrap:anywhere] [text-wrap:balance]",
+          "block font-bold [overflow-wrap:anywhere] [text-wrap:balance]",
+          // The card is the question while it is asked, and a result once shown.
+          size === "reveal" ? "font-play" : "font-question",
           size === "tv"
             ? "text-[50px] leading-[70px]"
             : size === "reveal"

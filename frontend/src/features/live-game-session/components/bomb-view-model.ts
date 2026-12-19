@@ -1,3 +1,5 @@
+import { personPhrase } from "../match/person-phrases";
+
 /**
  * «القنبلة»'s screens as plain data: which moment the room is in, and what
  * each side and each phone says about it. Pure, so the moments and their
@@ -151,7 +153,7 @@ export const BOMB_COPY = {
   hurry: "بسرعة!",
   throw: "ارمها عليهم!",
   mic: "قلها بصوتك",
-  placeholder: "اكتب الجواب",
+  placeholder: "الجواب هنا",
   answerLabel: "الجواب",
   skip: "تخطي السؤال، يروح منك 3 ثواني",
   waitLine: "لو جاوبوا صح تجيكم، تجهزوا",
@@ -163,17 +165,12 @@ export const BOMB_COPY = {
 
 /** «القنبلة عند معذه». */
 export function bombAtLine(name: string): string {
-  return `القنبلة عند ${name}`;
+  return personPhrase("bomb", name);
 }
 
 /** «الفريق الثاني باقي له 38». */
 export function bombOtherLeftLine(teamName: string, seconds: number): string {
   return `${teamName} باقي له ${seconds}`;
-}
-
-/** «الدور على سارة». */
-export function bombTurnLine(name: string): string {
-  return `الدور على ${name}`;
 }
 
 /**

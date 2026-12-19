@@ -18,6 +18,7 @@ import { ChallengePhoneCount } from "../match/components/stage/challenge-count-s
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerLine } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
+import { TeamMascot } from "../match/components/stage/team-mascot";
 import {
   MOVING_XO_CHALLENGE_NAME,
   MOVING_XO_CONTENT_EXHAUSTED_COPY,
@@ -26,9 +27,13 @@ import {
   movingMarkCell,
   readMovingXoView,
   winningLineOf,
+  type MovingXoLastAnswer,
   type MovingXoQuestionView,
 } from "../match/moving-xo.presentation";
+import { movingXoMoment } from "../match/moving-xo-moment";
+import { personPhrase } from "../match/person-phrases";
 import type { GameplayRuntimeSnapshot } from "../model";
+import { Stamp } from "./marhala-phone-screen";
 import { MovingXoBoard } from "./moving-xo-board";
 import { QuestionMedia } from "./moving-xo-screen";
 
@@ -43,6 +48,10 @@ const PLACE_COMMAND = "place-moving-xo-mark";
  * sends it — and, if right, taps a free cell, which places the mark at once.
  * Teammates see the same screen without the buttons and who is acting. The
  * other team watches the board and thinks about its next move.
+ *
+ * A wrong answer, or a clock that ran out, hands the turn over on the server
+ * at once. Both teams' phones say so first, for as long as the room's screen
+ * does (`movingXoMoment`), and only then move on.
  */
 export function MovingXoPhonePanel({
   runtime,
@@ -93,6 +102,26 @@ export function MovingXoPhonePanel({
   );
   const live = connection === "connected";
 
+  // «3، 2، 1، يلا!» before the first puzzle, on the server's clock.
+  const serverAnchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
+  const serverNowMs = Number.isFinite(serverAnchorMs)
+    ? serverAnchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
+    : undefined;
+  const countWindow =
+    phase === "answering" && serverNowMs !== undefined
+      ? challengeCountWindow({ visibleFrom: view.visibleFrom, serverNowMs })
+      : undefined;
+  // The same beat the room's screen draws, so both change together.
+  const moment = movingXoMoment({
+    view,
+    phase,
+    serverNowMs,
+    counting: Boolean(countWindow),
+  });
+  const missed = moment.kind === "wrong" ? moment.answer : undefined;
+  const typing =
+    mayAnswer && !missed && view.question?.answerMode === "match";
+
   // Pending feedback is local only. Any authoritative move releases it.
   useEffect(() => {
     setSending(undefined);
@@ -104,10 +133,8 @@ export function MovingXoPhonePanel({
     view.question?.contentItemId,
   ]);
   useEffect(() => {
-    if (mayAnswer && view.question?.answerMode === "match") {
-      answerInput.current?.focus();
-    }
-  }, [mayAnswer, view.question?.answerMode, view.question?.contentItemId]);
+    if (typing) answerInput.current?.focus();
+  }, [typing, view.question?.contentItemId]);
 
   const send = (
     commandType: string,
@@ -142,15 +169,6 @@ export function MovingXoPhonePanel({
     send(PLACE_COMMAND, { cell });
   };
 
-  // «3، 2، 1، يلا!» before the first puzzle, on the server's clock.
-  const serverAnchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
-  const serverNowMs = Number.isFinite(serverAnchorMs)
-    ? serverAnchorMs + Math.max(0, nowMs - (snapshotReceivedAtMs ?? nowMs))
-    : undefined;
-  const countWindow =
-    phase === "answering" && serverNowMs !== undefined
-      ? challengeCountWindow({ visibleFrom: view.visibleFrom, serverNowMs })
-      : undefined;
   if (countWindow) {
     return (
       <ChallengePhoneCount
@@ -231,6 +249,25 @@ export function MovingXoPhonePanel({
     );
   }
 
+  if (missed) {
+    return ownTeamId === missed.teamId ? (
+      <XoPhoneWrong answer={missed} nextTeamName={nameOf(view.activeTeamId)} />
+    ) : (
+      <XoPhoneHanded
+        answer={missed}
+        teamName={nameOf(missed.teamId)}
+        slot={slotOf(ownTeamId ?? view.activeTeamId)}
+        title={
+          ownTeamId ? (
+            "جاكم الدور"
+          ) : (
+            <bdi>{personPhrase("turn", nameOf(view.activeTeamId))}</bdi>
+          )
+        }
+      />
+    );
+  }
+
   if (ownActive && phase === "answering" && view.question) {
     return (
       <XoPhoneAnswer
@@ -253,7 +290,7 @@ export function MovingXoPhonePanel({
                       disabled={!live || Boolean(sending)}
                       onClick={() => submitOption(option.id)}
                       className={cn(
-                        "box-border h-[clamp(48px,10.8dvh,84px)] min-w-0 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-2 font-play font-bold leading-tight text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:opacity-60",
+                        "box-border h-[clamp(48px,10.8dvh,84px)] min-w-0 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-2 font-question font-bold leading-tight text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:opacity-60",
                         label.length <= 3
                           ? "text-[36px]"
                           : label.length <= 14
@@ -448,11 +485,110 @@ function XoPhoneAnswer({
         )}
         <h1
           data-testid="moving-xo-prompt"
-          className="my-auto py-[min(1dvh,8px)] text-center font-play text-[22px] font-bold leading-[34px] [text-wrap:balance]"
+          className="my-auto py-[min(1dvh,8px)] text-center font-question text-[22px] font-bold leading-[34px] [text-wrap:balance]"
         >
           <BidiText>{authoredText(question.prompt, "اللغز جاهز")}</BidiText>
         </h1>
         {actions}
+      </main>
+    </PhoneFrameBody>
+  );
+}
+
+/** «الجواب ج», the word the room's screen uses. */
+function RightAnswer({ answer }: { answer: string }) {
+  return (
+    <>
+      الجواب{" "}
+      <strong className="text-[hsl(var(--brand-navy))]">
+        <BidiText>{answer}</BidiText>
+      </strong>
+    </>
+  );
+}
+
+/**
+ * The team that missed: «غلط!» (or the clock), what was sent, the right
+ * answer, and whose turn it is now. No board: that is what a right answer
+ * opens.
+ */
+function XoPhoneWrong({
+  answer,
+  nextTeamName,
+}: {
+  answer: MovingXoLastAnswer;
+  nextTeamName: string;
+}) {
+  const timedOut = answer.submittedAnswer === "";
+  return (
+    <PhoneFrameBody>
+      <main
+        data-testid="moving-xo-phone-wrong"
+        data-timed-out={timedOut || undefined}
+        className="box-border flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(2.6dvh,20px)] overflow-hidden px-[18px] pb-[min(3.8dvh,30px)] pt-[min(1.5dvh,12px)] text-center"
+      >
+        <Stamp tone="coral" size={44}>
+          {timedOut ? "خلص الوقت!" : "غلط!"}
+        </Stamp>
+        <h1 className="m-0 mt-[min(1.3dvh,10px)] max-w-full break-words font-play text-[32px] font-bold leading-[46px] [text-wrap:balance]">
+          {timedOut ? (
+            "ما وصلنا جوابكم"
+          ) : (
+            <>
+              {answer.answerMode === "match" ? "قلتوا" : "اخترتوا"}{" "}
+              <BidiText>{answer.submittedAnswer}</BidiText>
+            </>
+          )}
+        </h1>
+        {answer.correctAnswer && (
+          <p className="m-0 max-w-full break-words font-play text-[24px] leading-[36px] text-brand-slate">
+            <RightAnswer answer={answer.correctAnswer} />
+          </p>
+        )}
+        <p className="m-0 font-play text-[20px] leading-[31px] text-brand-slate">
+          <bdi>{personPhrase("turn", nextTeamName)}</bdi>
+        </p>
+      </main>
+    </PhoneFrameBody>
+  );
+}
+
+/** The other team, for the same beat: they missed, and the turn is here. */
+function XoPhoneHanded({
+  answer,
+  teamName,
+  slot,
+  title,
+}: {
+  answer: MovingXoLastAnswer;
+  teamName: string;
+  slot: TeamSlot;
+  title: ReactNode;
+}) {
+  return (
+    <PhoneFrameBody tone="lavender">
+      <main
+        data-testid="moving-xo-phone-handed"
+        className="box-border flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.8dvh,14px)] px-[18px] pb-[min(3.8dvh,30px)] pt-[min(1.5dvh,12px)] text-center"
+      >
+        <span className="block h-[min(16.7dvh,130px)] w-[120px]">
+          <TeamMascot slot={slot} className="size-full" />
+        </span>
+        <h1 className="m-0 max-w-full break-words font-play text-[32px] font-bold leading-[46px]">
+          {title}
+        </h1>
+        <p className="m-0 font-play text-[20px] leading-[31px] text-brand-slate">
+          <bdi>
+            {answer.submittedAnswer === ""
+              ? `${teamName} خلص وقتهم`
+              : `${teamName} غلطوا`}
+          </bdi>
+        </p>
+        {answer.correctAnswer && (
+          <p className="m-0 max-w-full break-words font-play text-[20px] leading-[31px] text-brand-slate">
+            <RightAnswer answer={answer.correctAnswer} />
+          </p>
+        )}
       </main>
     </PhoneFrameBody>
   );

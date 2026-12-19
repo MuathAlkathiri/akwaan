@@ -7,11 +7,11 @@ import { PHONE_GOLD_BUTTON } from "../../components/bomb-phone-screen";
 import {
   NEXT_PICK_COPY,
   isPickable,
-  pickerWaitingLine,
   type PickGroup,
 } from "../next-pick";
 import { PhoneFrameBody } from "./stage/phone-frame";
 import { PlayerAvatar } from "./stage/player-badge";
+import { personPhrase } from "../person-phrases";
 
 /** Each World card's wash, in board order (mint, lavender, sky). */
 const WORLD_WASH = [
@@ -111,7 +111,7 @@ export function NextPickPhone({
 
 /**
  * JoinNext: every other phone while the picker chooses — their character in
- * their team's ring, «خالد يختار التحدي الجاي», «خلوا جوالاتكم بيدكم».
+ * their team's ring, «اختيار التحدي الجاي عند خالد», «خلوا جوالاتكم بيدكم».
  */
 export function NextPickWait({
   name,
@@ -136,7 +136,7 @@ export function NextPickWait({
           className="!size-[clamp(110px,21.8dvh,170px)] [&>svg]:!size-[82%]"
         />
         <h1 className="m-0 mt-[clamp(4px,1.3dvh,10px)] font-play text-[32px] font-bold leading-[47px]">
-          {pickerWaitingLine(name)}
+          {personPhrase("pick", name)}
         </h1>
         <p className="m-0 font-play text-[20px] leading-[31px] text-brand-slate">
           {NEXT_PICK_COPY.keepPhones}

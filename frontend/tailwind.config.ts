@@ -40,12 +40,11 @@ const config = {
       fontFamily: {
         sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
-        // Raw Lalezar: the challenge setup screen's name and «كيف تنلعب» only.
-        lalezar: ["var(--font-lalezar)", "var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
-        // Google Sans: the play screens (question, phone, result). `--font-play`
-        // is set in globals.css (Latin cut first, then Arabic).
-        play: ["var(--font-play)", "var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
+        play: ["var(--font-play)", "ui-sans-serif", "system-ui", "sans-serif"],
+        // The question's own text and its choices, on the TV and the phone.
+        // Nothing else: every other word on the site is Lalezar.
+        question: ["var(--font-question)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       // The type scale. Like the colours below, sizes are named once here so no
       // component carries a pixel size of its own (`text-[Npx]`). Six steps with
@@ -58,8 +57,10 @@ const config = {
         h2: ["clamp(1.5rem, 1.2rem + 1.3vw, 1.875rem)", { lineHeight: "1.3" }], // 24 → 30
         h3: ["clamp(1.1875rem, 1.05rem + 0.6vw, 1.375rem)", { lineHeight: "1.3" }], // 19 → 22
         lead: ["clamp(1.0625rem, 1rem + 0.4vw, 1.1875rem)", { lineHeight: "1.65" }], // 17 → 19
-        body: ["1rem", { lineHeight: "1.65" }], // 16
-        small: ["0.875rem", { lineHeight: "1.5" }], // 14
+        // `body` and `small` are a step larger outside the admin: Lalezar is heavy
+        // and closes up when small (`--text-*` in globals.css).
+        body: ["var(--text-body)", { lineHeight: "1.65" }], // 17, admin 16
+        small: ["var(--text-small)", { lineHeight: "1.5" }], // 15, admin 14
         // Admin and dense badges only. Never on public pages or on a challenge
         // screen on a phone, where nothing goes below `small`.
         caption: ["0.75rem", { lineHeight: "1.5" }], // 12
