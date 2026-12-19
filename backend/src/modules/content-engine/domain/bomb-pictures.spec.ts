@@ -182,9 +182,34 @@ describe('bomb pictures', () => {
         ),
         'utf8',
       ),
-    ) as { subjects: unknown[] };
+    ) as {
+      subjects: Array<{
+        key: string;
+        image: { url: string } | null;
+        ownerNoPick?: string;
+        ownerRejected?: boolean;
+        retired?: string;
+      }>;
+    };
     const records = readBombPictureFile(raw);
-    expect(records).toHaveLength(raw.subjects.length);
+    // Every subject with a picture is asked, none is dropped for another
+    // reason; one with no picture is not asked, and the file says why.
+    const pictured = raw.subjects.filter((row) => row.image);
+    expect(records.map((row) => row.key)).toEqual(
+      pictured.map((row) => row.key),
+    );
+    expect(new Set(raw.subjects.map((row) => row.key)).size).toBe(
+      raw.subjects.length,
+    );
+    for (const row of raw.subjects.filter(({ image }) => !image)) {
+      expect([
+        row.key,
+        Boolean(row.ownerNoPick || row.ownerRejected || row.retired),
+      ]).toEqual([row.key, true]);
+    }
+    for (const row of pictured) {
+      expect(row.image!.url).toMatch(/^https:\/\/media\.playakwaan\.com\//);
+    }
     expect(records.length).toBeGreaterThanOrEqual(26);
     const firstNames = new Set<string>();
     for (const row of records) {
