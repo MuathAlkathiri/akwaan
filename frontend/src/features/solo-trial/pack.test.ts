@@ -1,7 +1,9 @@
 import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { hueDistance } from "@/features/live-game-session/closest-colour";
 import {
+  trialFiles,
   validateTrialPack,
   type TrialChallenge,
   type TrialPack,
@@ -52,25 +54,42 @@ describe("the solo trial packs", () => {
     ]);
   });
 
+  it("remembers a drawing where a colour picture is not published", () => {
+    const looks = (files: string[]) =>
+      part(games1With(files), "colour").items.map((item) => item.id);
+    expect(looks([])).toEqual([
+      "colour-car",
+      "colour-boot",
+      "colour-controller",
+    ]);
+    expect(looks(["colour-robot.webp"])[1]).toBe("colour-robot");
+  });
+
   it.each(ALL_TRIAL_PACKS)("$id ships every file it shows, small", (pack) => {
-    for (const challenge of pack.challenges) {
-      if (challenge.kind !== "race") continue;
-      for (const turn of challenge.turns)
-        for (const { media } of Object.values(turn.questions)) {
-          if (!media) continue;
-          const path = join(process.cwd(), "public", media.url);
-          expect(existsSync(path), media.url).toBe(true);
-          expect(statSync(path).size, media.url).toBeLessThanOrEqual(
-            (media.type === "image" ? 150 : 120) * 1024,
-          );
-        }
+    const files = pack.challenges.flatMap(trialFiles);
+    expect(files.length).toBeGreaterThan(0);
+    for (const media of files) {
+      const path = join(process.cwd(), "public", media.url);
+      expect(existsSync(path), media.url).toBe(true);
+      expect(statSync(path).size, media.url).toBeLessThanOrEqual(
+        (media.type === "image" ? 150 : 120) * 1024,
+      );
     }
+  });
+
+  it("keeps the opponent as near the colour as before, picture or drawing", () => {
+    const gaps = part(games1, "colour").items.flatMap((item) =>
+      [item, item.alternate!].map((look) =>
+        hueDistance(look.hue, look.opponentHue),
+      ),
+    );
+    expect(gaps).toEqual([20, 20, 50, 50, 7, 7]);
   });
 
   it("games-1 holds the approved shape", () => {
     expect(games1).toMatchObject({
       id: "games-1",
-      version: 1,
+      version: 2,
       opponent: { name: "مقمق" },
     });
     expect(games1.challenges.map((challenge) => challenge.kind)).toEqual([
@@ -166,6 +185,26 @@ describe("validateTrialPack", () => {
     [
       "an opponent hue off the wheel",
       (pack) => (part(pack, "colour").items[0]!.opponentHue = -1),
+    ],
+    [
+      "a colour picture without a drawing to fall back on",
+      (pack) => delete part(pack, "colour").items[0]!.alternate,
+    ],
+    [
+      "a colour with nothing to look at",
+      (pack) => delete part(pack, "colour").items[0]!.alternate!.drawing,
+    ],
+    [
+      "a fallback that needs a picture itself",
+      (pack) => {
+        const item = part(pack, "colour").items[0]!;
+        item.alternate!.picture = { ...item.picture! };
+        delete item.alternate!.drawing;
+      },
+    ],
+    [
+      "a fallback hue off the wheel",
+      (pack) => (part(pack, "colour").items[0]!.alternate!.hue = 400),
     ],
     [
       "every race answer in the same position",

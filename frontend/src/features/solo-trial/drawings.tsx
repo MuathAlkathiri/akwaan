@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import type { ColourItem } from "./pack";
+import type { TrialDrawingName } from "./pack";
 
 /**
- * The three drawings whose colour is remembered. Our own, in the game's style
+ * Three drawings whose colour is remembered when a picture will not load. Our own, in the game's style
  * (navy outline, hard shadow): no make, no kit and no console is copied.
  */
 
@@ -186,7 +186,7 @@ function Controller({ fill }: { fill: string }) {
 }
 
 const DRAWINGS: Record<
-  ColourItem["drawing"],
+  TrialDrawingName,
   (props: { fill: string }) => ReactNode
 > = { car: Car, boot: Boot, controller: Controller };
 
@@ -195,7 +195,7 @@ export function TrialDrawing({
   fill,
   className,
 }: {
-  drawing: ColourItem["drawing"];
+  drawing: TrialDrawingName;
   fill: string;
   className?: string;
 }) {
