@@ -612,3 +612,19 @@ describe("the board keeps the approved layout", () => {
     expect(x("team-alpha")).toBeGreaterThan(x("team-beta"));
   });
 });
+
+describe("a board of another size", () => {
+  it("leaves the Match's own board exactly as it was", () => {
+    const { container } = render(
+      <MarhalaBoard
+        teams={TEAMS}
+        positions={{ "team-alpha": 6, "team-beta": 18 }}
+        activeTeamId="team-alpha"
+        candidates={[8, 9, 10]}
+        trail={[4, 5, 6]}
+        route={{ from: 6, to: 11 }}
+      />,
+    );
+    expect(container.innerHTML).toMatchSnapshot();
+  });
+});
