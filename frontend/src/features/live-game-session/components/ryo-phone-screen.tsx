@@ -46,14 +46,21 @@ export function RyoPhoneCount({ startAt }: { startAt: number }) {
 function PhoneTimer({
   seconds,
   fraction,
+  urgentFrom,
 }: {
   seconds?: number;
   fraction: number;
+  urgentFrom?: number;
 }) {
   if (seconds === undefined) return null;
   return (
     <div className="flex shrink-0 justify-center pt-1">
-      <RingTimer size="phone" seconds={seconds} fraction={fraction} />
+      <RingTimer
+        size="phone"
+        seconds={seconds}
+        fraction={fraction}
+        {...(urgentFrom !== undefined ? { urgentFrom } : {})}
+      />
     </div>
   );
 }
@@ -95,6 +102,7 @@ export function RyoPhoneChoose({
   setNumber,
   onSendNumber,
   replay,
+  urgentFrom,
 }: {
   item: RyoItem;
   seconds?: number;
@@ -109,12 +117,18 @@ export function RyoPhoneChoose({
   setNumber: (value: string) => void;
   onSendNumber: () => void;
   replay?: ReactNode;
+  /** The seconds from which the ring turns red, on a shorter clock. */
+  urgentFrom?: number;
 }) {
   const options = item.options ?? [];
   const numericValid = number.trim().length > 0 && Number.isFinite(Number(number));
   return (
     <PhoneFrameBody>
-      <PhoneTimer {...(seconds !== undefined ? { seconds } : {})} fraction={fraction} />
+      <PhoneTimer
+        {...(seconds !== undefined ? { seconds } : {})}
+        {...(urgentFrom !== undefined ? { urgentFrom } : {})}
+        fraction={fraction}
+      />
       <main
         data-testid="ryo-phone-choose"
         className="box-border flex min-h-0 flex-1 flex-col justify-between gap-[clamp(10px,2.2dvh,18px)] px-[18px] pb-[clamp(14px,3dvh,26px)] pt-[clamp(10px,2.2dvh,18px)]"
@@ -217,6 +231,9 @@ export function RyoPhoneRead({
   sending,
   onDecide,
   replay,
+  copy,
+  line,
+  urgentFrom,
 }: {
   item: RyoItem;
   seconds?: number;
@@ -228,10 +245,25 @@ export function RyoPhoneRead({
   sending: boolean;
   onDecide: (decision: "trust" | "steal") => void;
   replay?: ReactNode;
+  /** The Match speaks to a team; the solo trial passes its own words. */
+  copy?: {
+    title: ReactNode;
+    decisions: Record<
+      "trust" | "steal",
+      { label: string; line: ReactNode }
+    >;
+  };
+  /** What the one being read said, under the title. */
+  line?: ReactNode;
+  urgentFrom?: number;
 }) {
   return (
     <PhoneFrameBody>
-      <PhoneTimer {...(seconds !== undefined ? { seconds } : {})} fraction={fraction} />
+      <PhoneTimer
+        {...(seconds !== undefined ? { seconds } : {})}
+        {...(urgentFrom !== undefined ? { urgentFrom } : {})}
+        fraction={fraction}
+      />
       <main
         data-testid="ryo-phone-read"
         className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-[clamp(10px,2.2dvh,18px)]"
@@ -248,8 +280,13 @@ export function RyoPhoneRead({
             <TeamMascot slot={answeringSlot} className="size-full" />
           </span>
           <strong className="text-center font-play text-[clamp(20px,3.4dvh,26px)] font-bold leading-9">
-            <bdi>{answeringName}</bdi> بيعرفها؟
+            {copy?.title ?? (
+              <>
+                <bdi>{answeringName}</bdi> بيعرفها؟
+              </>
+            )}
           </strong>
+          {line}
         </div>
         {!canAct && holderName && (
           <div className="mb-3">
@@ -269,9 +306,14 @@ export function RyoPhoneRead({
             const face = (
               <>
                 <strong className="block text-[clamp(22px,3.6dvh,28px)] leading-10">
-                  {label}
+                  {copy?.decisions[decision].label ?? label}
                 </strong>
-                {win} <bdi dir="ltr">+1</bdi> لكم، {lose} <bdi dir="ltr">−1</bdi>
+                {copy?.decisions[decision].line ?? (
+                  <>
+                    {win} <bdi dir="ltr">+1</bdi> لكم، {lose}{" "}
+                    <bdi dir="ltr">−1</bdi>
+                  </>
+                )}
               </>
             );
             const shape =
