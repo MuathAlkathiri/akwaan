@@ -550,7 +550,7 @@ export function EkshifniGameplayPanel({
                       </span>
                       <span className="text-small font-bold">
                         {team.id === view.answerPenaltyTeamId
-                          ? "موقوفين لين حركة الخصم"
+                          ? "موقوفين لين يلعبون الخصم"
                           : "يقدرون يجاوبون"}
                       </span>
                     </div>

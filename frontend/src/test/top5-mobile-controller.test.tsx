@@ -314,7 +314,7 @@ describe("the room's screen is display only", () => {
   it("names the decider and asks the room the question", () => {
     renderHost();
     expect(screen.getByTestId("top5-panel")).toHaveTextContent(
-      "الدور على مُعاذ",
+      "القرار عند مُعاذ",
     );
     expect(screen.getByTestId("top5-panel")).toHaveTextContent(
       "يحتفظون فيها، ولا يدسّونها؟",
