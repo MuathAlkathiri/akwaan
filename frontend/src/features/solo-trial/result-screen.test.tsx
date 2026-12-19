@@ -38,6 +38,11 @@ const start = (result: TrialResult, shared = result) => {
       pack={games1}
       result={result}
       shared={shared}
+      rounds={[
+        { name: "تذكّر اللون", winner: "player" },
+        { name: "اقرأ خصمك", winner: "opponent" },
+        { name: "المرحلة", winner: null },
+      ]}
       onReplay={onReplay}
       onEvent={onEvent}
     />,
@@ -112,22 +117,32 @@ describe("the trial's result", () => {
     );
   });
 
-  it("takes the game to friends through a small step", async () => {
-    const send = vi.spyOn(share, "shareOrCopy").mockResolvedValue("shared");
+  it("goes straight to the site, counted on the way", () => {
     const { onEvent } = start(win);
-    fireEvent.click(button("العبها مع أصحابك"));
-    expect(onEvent).toHaveBeenCalledWith("with-friends");
+    const link = screen.getByRole("link", { name: "العب أكوان مع أصحابك" });
+    expect(link).toHaveAttribute("href", "/");
     expect(
-      screen.getByText("تحتاجون شاشة كبيرة وجوالاتكم"),
+      screen.getByText("عوالم وتحديات أكثر، على شاشة كبيرة وجوالاتكم"),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "ابدأ الحين" })).toHaveAttribute(
-      "href",
-      "/",
-    );
-    fireEvent.click(button("أرسلها للقروب"));
-    expect(send).toHaveBeenCalledWith(
-      expect.objectContaining({ url: "https://playakwaan.com" }),
-    );
+    // Nothing but the browser handles the click after the count.
+    link.addEventListener("click", (event) => event.preventDefault());
+    fireEvent.click(link);
+    expect(onEvent).toHaveBeenCalledWith("with-friends");
+    expect(screen.queryByText("أرسلها للقروب")).toBeNull();
+  });
+
+  it("links the logo home too", () => {
+    start(win);
+    expect(
+      screen.getByRole("link", { name: "أكوان، الصفحة الرئيسية" }),
+    ).toHaveAttribute("href", "/");
+  });
+
+  it("says who took each challenge", () => {
+    start(loss);
+    expect(
+      screen.getAllByRole("listitem").map((item) => item.textContent),
+    ).toEqual(["تذكّر اللون: لك", "اقرأ خصمك: لمقمق", "المرحلة: تعادل"]);
   });
 
   it("plays again", () => {

@@ -122,6 +122,9 @@ describe("the solo trial page", () => {
     play("race");
     expect(screen.getByRole("heading")).toHaveTextContent("غلبت مقمق 3-0");
     expect(screen.getByTestId("trial-score-total")).toHaveTextContent("100");
+    expect(
+      screen.getAllByRole("listitem").map((item) => item.textContent),
+    ).toEqual(["تذكّر اللون: لك", "اقرأ خصمك: لك", "المرحلة: لك"]);
     expect(events()).toEqual([
       "open",
       "start",
