@@ -11,63 +11,66 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-// The identity sets headings in 800 and 900. The file is a variable font, so
-// the range is what decides whether a `font-weight: 800` lands on a real 800
-// or is quietly clamped to 700 — which looks like nothing is wrong, only
-// lighter than the design everywhere at once.
-const displayFont = localFont({
-  src: "./fonts/NotoKufiArabic/NotoKufiArabic-Variable.ttf",
-  weight: "600 900",
-  variable: "--font-display",
-  display: "swap",
-});
+// Two faces for everything a player or visitor sees (owner, 2026-12-19):
+// Lalezar everywhere, Noto Kufi Arabic for the question alone. Which face each
+// `font-*` utility means is decided in `globals.css`.
 
-const bodyFont = localFont({
-  src: "./fonts/ReadexPro/ReadexPro-Variable.ttf",
-  weight: "400 700",
-  variable: "--font-body",
-  display: "swap",
-});
-
-// Lalezar at its own size: the challenge setup screen's challenge name
-// and its «كيف تنلعب» cards only, through `font-lalezar`. Bundled, so the
-// build fetches nothing.
-const lobbyDisplayFont = localFont({
+// Lalezar has one drawing. Declaring the whole weight range for it stops the
+// browser from smearing a fake bold over it wherever a class asks for 700+.
+//
+// The declarations repeat in both calls because Next reads them at build time
+// and takes literals only. Lalezar is smaller and narrower than the faces it
+// replaced (its alef is 0.57em, Google Sans's is 0.80em): `size-adjust` scales
+// it back, so a size written as 17px still reads as 17px and fills the width it
+// was given. The ascent and descent put letters and digits in the middle of
+// their line; the file's own leave them riding high in buttons and timers.
+const lalezarFont = localFont({
   src: "./fonts/Lalezar/Lalezar-Regular.ttf",
-  weight: "400",
+  weight: "100 900",
   variable: "--font-lalezar",
   display: "swap",
+  declarations: [
+    { prop: "size-adjust", value: "115%" },
+    { prop: "ascent-override", value: "92%" },
+    { prop: "descent-override", value: "38%" },
+    { prop: "line-gap-override", value: "0%" },
+  ],
+});
+// The same ten digits on one shared width, so a countdown does not shuffle
+// sideways. Made by `scripts/make-tabular-digits.py`.
+const lalezarDigitsFont = localFont({
+  src: "./fonts/Lalezar/Lalezar-TabularDigits.woff2",
+  weight: "100 900",
+  variable: "--font-lalezar-digits",
+  display: "swap",
+  // No metric fallback: it would put an Arial that has every letter between
+  // these digits and Lalezar.
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "size-adjust", value: "115%" },
+    { prop: "ascent-override", value: "92%" },
+    { prop: "descent-override", value: "38%" },
+    { prop: "line-gap-override", value: "0%" },
+  ],
 });
 
-// Google Sans, the play face: the question, the phone and the result screens
-// (`font-play`). Two files per weight, Latin and Arabic, loaded as two faces;
-// `--font-play` in `globals.css` lists Latin first so digits and English names
-// come from the Latin cut and every Arabic letter falls through to the Arabic.
-const playLatinFont = localFont({
-  src: [
-    { path: "./fonts/GoogleSans/gs-latin-400.woff2", weight: "400" },
-    { path: "./fonts/GoogleSans/gs-latin-500.woff2", weight: "500" },
-    { path: "./fonts/GoogleSans/gs-latin-700.woff2", weight: "700" },
-  ],
-  variable: "--font-play-latin",
+// The question's own text and its choices (`font-question`), and the admin's
+// headings. A variable font, so the range is what decides whether an 800 lands
+// on a real 800 or is quietly clamped to 700.
+const questionFont = localFont({
+  src: "./fonts/NotoKufiArabic/NotoKufiArabic-Variable.ttf",
+  weight: "600 900",
+  variable: "--font-kufi",
   display: "swap",
-  // No metric fallback: Next would put an adjusted Arial between the two
-  // cuts, and Arial has Arabic glyphs, so Arabic would never reach the
-  // Arabic cut.
-  adjustFontFallback: false,
 });
-const playArabicFont = localFont({
-  src: [
-    { path: "./fonts/GoogleSans/gs-arabic-400.woff2", weight: "400" },
-    { path: "./fonts/GoogleSans/gs-arabic-500.woff2", weight: "500" },
-    { path: "./fonts/GoogleSans/gs-arabic-700.woff2", weight: "700" },
-  ],
-  variable: "--font-play-arabic",
+
+// The admin's reading face and nothing else's, so no public page preloads it.
+const adminFont = localFont({
+  src: "./fonts/ReadexPro/ReadexPro-Variable.ttf",
+  weight: "400 700",
+  variable: "--font-readex",
   display: "swap",
-  // No metric fallback: Next would put an adjusted Arial between the two
-  // cuts, and Arial has Arabic glyphs, so Arabic would never reach the
-  // Arabic cut.
-  adjustFontFallback: false,
+  preload: false,
 });
 
 const siteUrl = SITE_URL;
@@ -148,7 +151,7 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${displayFont.variable} ${bodyFont.variable} ${lobbyDisplayFont.variable} ${playLatinFont.variable} ${playArabicFont.variable}`}
+      className={`${lalezarFont.variable} ${lalezarDigitsFont.variable} ${questionFont.variable} ${adminFont.variable}`}
     >
       {/* The boot script writes the host zoom onto <body> before React does. */}
       <body suppressHydrationWarning>

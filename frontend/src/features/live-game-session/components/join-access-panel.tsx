@@ -107,7 +107,7 @@ export function JoinAccessPanel({
                 <p className="text-small text-muted-foreground">
                   Scan the QR code or enter this code:
                 </p>
-                <p className="font-mono text-h2 font-bold tracking-[0.2em]">
+                <p className="text-h2 font-bold tracking-[0.2em]">
                   {access.data.joinCode}
                 </p>
                 <Button

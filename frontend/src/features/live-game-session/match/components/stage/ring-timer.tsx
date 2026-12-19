@@ -86,7 +86,7 @@ export function RingTimer({
       >
         <strong
           className={cn(
-            "akwaan-numeral font-play font-bold leading-none text-[hsl(var(--brand-navy))]",
+            "akwaan-numeral font-bold leading-none text-[hsl(var(--brand-navy))]",
             spec.digits,
           )}
         >

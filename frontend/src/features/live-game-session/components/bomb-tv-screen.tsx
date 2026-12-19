@@ -181,6 +181,7 @@ export function BombTvScreen({
         challengeName="القنبلة"
         {...(progress ? { progress } : {})}
         title={title}
+        question={title === prompt}
         titleSize={title.length > 48 ? "sm" : "lg"}
         sideWidth={250}
         end={

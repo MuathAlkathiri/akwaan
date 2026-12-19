@@ -45,6 +45,7 @@ const TEAM_FILL: Record<TeamSlot, string> = {
 export function OddTvScreen({
   scope,
   title,
+  question = false,
   subtitle,
   titleSize = "xl",
   end,
@@ -55,6 +56,8 @@ export function OddTvScreen({
 }: {
   scope?: string;
   title: ReactNode;
+  /** The title is the question itself, so it wears the question face. */
+  question?: boolean;
   subtitle?: ReactNode;
   titleSize?: "xl" | "lg" | "md";
   end?: ReactNode;
@@ -73,6 +76,7 @@ export function OddTvScreen({
         {...(scope ? { scope } : {})}
         challengeName={ODD_PIECE_CHALLENGE_NAME}
         title={title}
+        question={question}
         titleSize={titleSize}
         {...(subtitle ? { subtitle } : {})}
         sideWidth={210}

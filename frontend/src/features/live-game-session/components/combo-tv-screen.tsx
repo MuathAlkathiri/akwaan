@@ -188,7 +188,7 @@ export function ComboStake({
       <strong
         data-testid="combo-streak-points"
         className={cn(
-          "akwaan-numeral box-border min-w-[118px] rounded-3xl border-[3.5px] border-[hsl(var(--brand-navy))] px-5 pb-1 font-play text-[72px] font-bold leading-[96px] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+          "akwaan-numeral box-border min-w-[118px] rounded-3xl border-[3.5px] border-[hsl(var(--brand-navy))] px-5 pb-1 text-[72px] font-bold leading-[96px] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
           tone === "mint" ? "bg-brand-mint" : "bg-[hsl(var(--brand-gold))]",
         )}
       >
@@ -557,6 +557,7 @@ export function ComboTvPlay({
             title
           )
         }
+        question={kind === "question"}
         titleSize={
           kind === "question" ? (title.length > 60 ? "sm" : "md") : "xl"
         }

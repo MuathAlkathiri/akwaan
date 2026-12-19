@@ -318,6 +318,8 @@ export function MovingXoScreen({
 
   let title: ReactNode;
   let titleSize: "xl" | "lg" | "md" | "sm" = "xl";
+  // The title is the puzzle itself, so it wears the question face.
+  let asking = false;
   let subtitle: ReactNode | undefined;
   let end: ReactNode | undefined;
   let center: ReactNode;
@@ -328,6 +330,7 @@ export function MovingXoScreen({
       const question = view.question!;
       const prompt = authoredText(question.prompt, "اللغز جاهز");
       title = prompt;
+      asking = true;
       titleSize = prompt.length > 70 ? "sm" : "md";
       end = timer;
       center = (
@@ -349,7 +352,7 @@ export function MovingXoScreen({
         subtitle = (
           <span
             data-testid="moving-xo-public-options"
-            className="flex flex-wrap justify-center gap-x-5 gap-y-1"
+            className="flex flex-wrap justify-center gap-x-5 gap-y-1 font-question"
           >
             {labels.map((label, index) => (
               <span key={question.options[index]!.id}>
@@ -571,6 +574,7 @@ export function MovingXoScreen({
         {...(scope ? { scope } : {})}
         challengeName={MOVING_XO_CHALLENGE_NAME}
         title={title}
+        question={asking}
         titleSize={titleSize}
         {...(subtitle ? { subtitle } : {})}
         sideWidth={210}

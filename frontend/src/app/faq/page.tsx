@@ -147,7 +147,7 @@ export default function FaqPage() {
           <a
             href="mailto:support@playakwaan.com"
             dir="ltr"
-            className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full border-[3px] border-brand-navy bg-brand-gold px-4 text-body font-bold text-brand-navy no-underline"
+            className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full border-[3px] border-brand-navy bg-brand-gold px-3 text-small font-bold text-brand-navy no-underline"
           >
             support@playakwaan.com
           </a>

@@ -31,6 +31,7 @@ export function PlayTopRow({
   challengeName,
   progress,
   title,
+  question = false,
   titleSize = "lg",
   subtitle,
   end,
@@ -41,6 +42,8 @@ export function PlayTopRow({
   /** «السؤال 2 من 3»: which question, of how many. */
   progress?: { current: number; total: number };
   title: ReactNode;
+  /** The title is the question itself, so it wears the question face. */
+  question?: boolean;
   /** `lg` while a question is asked (46px), `md` on a reveal (40px), `sm` for a long one; `xl` (50px) for a short headline over a subtitle. */
   titleSize?: "xl" | "lg" | "md" | "sm";
   /** A line under the title: «الفيلم 2 من 3». */
@@ -95,7 +98,8 @@ export function PlayTopRow({
         <h1
           data-testid="play-title"
           className={cn(
-            "m-0 text-center font-play font-bold text-[hsl(var(--brand-navy))] [overflow-wrap:anywhere] [text-wrap:balance]",
+            "m-0 text-center font-bold text-[hsl(var(--brand-navy))] [overflow-wrap:anywhere] [text-wrap:balance]",
+            question ? "font-question" : "font-play",
             titleSize === "xl"
               ? "text-[50px] leading-[71px]"
               : titleSize === "lg"

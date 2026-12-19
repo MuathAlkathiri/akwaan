@@ -69,7 +69,7 @@ export function LaunchAllowance({ className }: { className?: string }) {
           {perWeek > 0 ? (
             <>
               أول شهر ببلاش:{" "}
-              <b className="font-bold">{spokenMatches(perWeek)}</b> كل أسبوع لكل
+              <b className="text-lobby-card-2">{spokenMatches(perWeek)}</b> كل أسبوع لكل
               حساب.
             </>
           ) : (
@@ -113,14 +113,14 @@ export function LaunchAllowance({ className }: { className?: string }) {
               {/* The code is already in: say what it left them with instead. */}
               {codeUsed && balance > 0 ? (
                 <>
-                  وعندك <b className="font-bold">{spokenMatches(balance)}</b> في
+                  وعندك <b className="text-lobby-card-2">{spokenMatches(balance)}</b> في
                   رصيدك.
                 </>
               ) : null}
             </>
           ) : balance > 0 ? (
             <>
-              باقي لك <b className="font-bold">{spokenMatches(balance)}</b>{" "}
+              باقي لك <b className="text-lobby-card-2">{spokenMatches(balance)}</b>{" "}
             </>
           ) : (
             <>خلصت مبارياتك </>
@@ -250,7 +250,7 @@ function WeeklyStrip({
     return (
       <Strip state="has" className={className}>
         <p className="inline">
-          باقي لك <b className="font-bold">{spokenMatches(weekly.remaining)}</b>{" "}
+          باقي لك <b className="text-lobby-card-2">{spokenMatches(weekly.remaining)}</b>{" "}
           هالأسبوع.
         </p>
       </Strip>
@@ -266,7 +266,7 @@ function WeeklyStrip({
         {account.balance > 0 ? (
           <>
             {" "}
-            وعندك <b className="font-bold">
+            وعندك <b className="text-lobby-card-2">
               {spokenMatches(account.balance)}
             </b>{" "}
             في رصيدك.
@@ -304,7 +304,7 @@ function InviteOnlyStrip({
         </p>
       ) : state === "has" ? (
         <p className="inline">
-          عندك <b className="font-bold">{spokenMatches(balance)}</b> في رصيدك.
+          عندك <b className="text-lobby-card-2">{spokenMatches(balance)}</b> في رصيدك.
         </p>
       ) : (
         <>

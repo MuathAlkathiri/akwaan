@@ -118,7 +118,7 @@ export function FirstNoteClueChip({
           <BidiText>{label}</BidiText>
         </span>
       )}
-      <span className="min-w-0 truncate">
+      <span className="min-w-0 truncate font-question">
         <BidiText>{clue}</BidiText>
       </span>
     </div>
@@ -310,7 +310,7 @@ export function FirstNoteRevealCenter({
         {title}
       </FirstNoteStamp>
       {clue && (
-        <span className="text-[26px] font-medium leading-[38px]">
+        <span className="font-question text-[26px] font-medium leading-[38px]">
           <BidiText>{clue}</BidiText>
         </span>
       )}

@@ -253,7 +253,7 @@ export function MovingXoPhonePanel({
                       disabled={!live || Boolean(sending)}
                       onClick={() => submitOption(option.id)}
                       className={cn(
-                        "box-border h-[clamp(48px,10.8dvh,84px)] min-w-0 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-2 font-play font-bold leading-tight text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:opacity-60",
+                        "box-border h-[clamp(48px,10.8dvh,84px)] min-w-0 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-2 font-question font-bold leading-tight text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))] disabled:opacity-60",
                         label.length <= 3
                           ? "text-[36px]"
                           : label.length <= 14
@@ -448,7 +448,7 @@ function XoPhoneAnswer({
         )}
         <h1
           data-testid="moving-xo-prompt"
-          className="my-auto py-[min(1dvh,8px)] text-center font-play text-[22px] font-bold leading-[34px] [text-wrap:balance]"
+          className="my-auto py-[min(1dvh,8px)] text-center font-question text-[22px] font-bold leading-[34px] [text-wrap:balance]"
         >
           <BidiText>{authoredText(question.prompt, "اللغز جاهز")}</BidiText>
         </h1>

@@ -137,7 +137,7 @@ export function LatPhoneTop({
         <strong
           data-testid="la-tahriqha-phone-dish"
           className={cn(
-            "block break-words font-bold",
+            "block break-words font-question font-bold",
             compact ? "text-[20px] leading-[30px]" : "text-[24px] leading-[35px]",
           )}
         >
@@ -613,7 +613,7 @@ export function LatPhoneCards({
           {cards.map((card) => {
             const on = chosen.has(card.localId);
             const className = cn(
-              "box-border flex h-[clamp(40px,7.4dvh,58px)] w-full items-center justify-center rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2 text-center font-play text-[18px] font-bold leading-6 text-[hsl(var(--brand-navy))]",
+              "box-border flex h-[clamp(40px,7.4dvh,58px)] w-full items-center justify-center rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2 text-center font-question text-[18px] font-bold leading-6 text-[hsl(var(--brand-navy))]",
               on
                 ? "bg-[hsl(var(--brand-gold))] shadow-[3px_4px_0_hsl(var(--brand-navy))]"
                 : "bg-white",

@@ -242,7 +242,7 @@ export function RyoTvQuestion({
             <h1
               data-testid="ryo-tv-prompt"
               className={cn(
-                "m-0 font-play font-bold text-[hsl(var(--brand-navy))] [text-wrap:balance]",
+                "m-0 font-question font-bold text-[hsl(var(--brand-navy))] [text-wrap:balance]",
                 longPrompt ? "text-[32px] leading-[46px]" : "text-[38px] leading-[56px]",
               )}
             >
@@ -281,7 +281,7 @@ export function RyoTvQuestion({
             <h1
               data-testid="ryo-tv-prompt"
               className={cn(
-                "m-0 text-center font-play font-bold text-[hsl(var(--brand-navy))] [text-wrap:balance]",
+                "m-0 text-center font-question font-bold text-[hsl(var(--brand-navy))] [text-wrap:balance]",
                 longPrompt ? "text-[36px] leading-[50px]" : "text-[44px] leading-[60px]",
               )}
             >
@@ -345,7 +345,7 @@ function OptionsList({
         <li
           key={option.id}
           className={cn(
-            "box-border flex min-w-0 items-center rounded-2xl border-[2.5px] border-lobby-line bg-brand-lavender py-1.5 font-play font-bold text-[hsl(var(--brand-navy))]",
+            "box-border flex min-w-0 items-center rounded-2xl border-[2.5px] border-lobby-line bg-brand-lavender py-1.5 font-question font-bold text-[hsl(var(--brand-navy))]",
             size === "lg"
               ? "min-h-[68px] gap-4 pe-3 ps-5"
               : "min-h-[62px] gap-3.5 pe-3 ps-[18px]",
@@ -440,7 +440,7 @@ export function RyoTvAfter({
       <RyoTopRow {...(scope ? { scope } : {})} itemNumber={Math.min(3, itemIndex + 1)} />
       <div className="mx-auto box-border flex w-full max-w-[1180px] flex-1 flex-col items-center justify-center gap-3.5 px-8 pb-[18px] pt-1.5">
         {item && (
-          <p className="m-0 line-clamp-2 text-center font-play text-[22px] font-medium leading-[34px] text-brand-slate">
+          <p className="m-0 line-clamp-2 text-center font-question text-[22px] font-medium leading-[34px] text-brand-slate">
             <BidiText>{authoredText(item.prompt)}</BidiText>
           </p>
         )}

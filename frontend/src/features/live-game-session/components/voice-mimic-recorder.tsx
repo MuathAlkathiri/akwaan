@@ -627,7 +627,7 @@ export function VoiceMimicRecorder({
             <p className="text-xs font-bold text-brand-slate">
               الجملة المطلوبة
             </p>
-            <p className="font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+            <p className="font-question text-body font-extrabold text-[hsl(var(--brand-navy))]">
               «<bdi>{targetTranscript}</bdi>»
             </p>
           </div>

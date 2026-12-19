@@ -138,7 +138,7 @@ export function StateCard({
         </div>
       )}
       {detail && (
-        <p dir="ltr" className="font-mono text-small text-brand-slate/80">
+        <p dir="ltr" className="text-small text-brand-slate/80">
           {detail}
         </p>
       )}

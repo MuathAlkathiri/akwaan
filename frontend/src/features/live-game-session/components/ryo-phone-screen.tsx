@@ -119,7 +119,7 @@ export function RyoPhoneChoose({
         data-testid="ryo-phone-choose"
         className="box-border flex min-h-0 flex-1 flex-col justify-between gap-[clamp(10px,2.2dvh,18px)] px-[18px] pb-[clamp(14px,3dvh,26px)] pt-[clamp(10px,2.2dvh,18px)]"
       >
-        <h1 className="m-auto font-play text-[clamp(20px,3.4dvh,26px)] font-bold leading-[1.5] [text-wrap:balance] text-center">
+        <h1 className="m-auto font-question text-[clamp(20px,3.4dvh,26px)] font-bold leading-[1.5] [text-wrap:balance] text-center">
           <BidiText>{authoredText(item.prompt)}</BidiText>
         </h1>
         {replay}
@@ -178,7 +178,7 @@ export function RyoPhoneChoose({
                 </>
               );
               const shape =
-                "box-border flex min-h-[clamp(54px,9.6dvh,78px)] w-full items-center py-1 gap-4 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-lobby-panel px-4 font-play text-[clamp(20px,3.2dvh,25px)] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]";
+                "box-border flex min-h-[clamp(54px,9.6dvh,78px)] w-full items-center py-1 gap-4 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-lobby-panel px-4 font-question text-[clamp(20px,3.2dvh,25px)] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]";
               return canAct ? (
                 <button
                   key={option.id}
@@ -236,7 +236,7 @@ export function RyoPhoneRead({
         data-testid="ryo-phone-read"
         className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-[clamp(10px,2.2dvh,18px)]"
       >
-        <h1 className="m-0 text-center font-play text-[clamp(18px,3dvh,23px)] font-bold leading-[1.55] [text-wrap:balance]">
+        <h1 className="m-0 text-center font-question text-[clamp(18px,3dvh,23px)] font-bold leading-[1.55] [text-wrap:balance]">
           <BidiText>{authoredText(item.prompt)}</BidiText>
         </h1>
         {replay && <div className="mt-2">{replay}</div>}
