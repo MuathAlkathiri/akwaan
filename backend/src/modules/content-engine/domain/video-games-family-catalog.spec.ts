@@ -17,7 +17,7 @@ const COUNTS: Record<string, number> = {
   gta: 20,
   overwatch: 11,
   fifa: 11,
-  'god-of-war': 10,
+  'god-of-war': 13,
   'resident-evil': 10,
 };
 const SHARED = [
@@ -189,7 +189,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 110 scoped families', () => {
+  it('registers exactly the nine approved scopes and 113 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -325,7 +325,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(110);
+    expect(total).toBe(113);
     expect(sharedUses).toBe(28);
   });
 
@@ -758,7 +758,8 @@ describe('approved Video Games family catalogs', () => {
       // collectible-counts: the owner's bank family (2026-12-12), one shared
       // slider, no templates.
       gta: ['gameplay-numbers', 'collectible-counts'],
-      'god-of-war': ['gameplay-numbers'],
+      // remembered-numbers: the owner's bank family (2026-12-19).
+      'god-of-war': ['gameplay-numbers', 'remembered-numbers'],
       // marvel-rivals and valorant gameplay-numbers are paused: no sourced
       // dataset (Scope closes 2026-12-05).
       minecraft: ['gameplay-numbers', 'enchantment-effects'],
@@ -2963,6 +2964,189 @@ describe('approved Video Games family catalogs', () => {
           });
           expect(unplanned).toEqual([]);
           expect(plans.size).toBe(planned);
+        }
+      });
+    });
+
+    describe('God of War endings, finds and numbers (owner, 2026-12-19)', () => {
+      type Row = {
+        key: string;
+        template: string;
+        verdict: string;
+        bank: boolean;
+        game: string;
+        prompt: string;
+        options?: string[];
+        reasons?: string[];
+        wrongOptions?: { option: string; basis: string; source?: Source }[];
+        value?: number;
+        unit?: string;
+        sources: Source[];
+      };
+      type Dataset = {
+        sliders?: Record<string, { min: number; max: number; step: number }>;
+        rows: Row[];
+        withheld: { what: string; reason: string }[];
+      };
+      const FAMILIES: [string, string][] = [
+        ['famous-ends', 'read-your-opponent'],
+        ['journey-finds', 'read-your-opponent'],
+        ['remembered-numbers', 'closest'],
+      ];
+      const allocate = (
+        mechanicKey: string,
+        count: number,
+        seed: string,
+        families = load('god-of-war').families,
+      ) =>
+        allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: 'god-of-war',
+          mechanicKey,
+          count,
+          difficultyQuotas: { medium: count },
+          catalog: {
+            ...load('god-of-war'),
+            families,
+            digest: computeFamilyCatalogDigest(families),
+          },
+          seed,
+        }).slots;
+
+      it.each(FAMILIES)(
+        '%s is its dataset word for word, for %s only',
+        (key, mechanicKey) => {
+          const set = data<Dataset>(`god-of-war/${key}.json`);
+          const rows = set.rows.filter(
+            (row) => row.verdict === 'verified' && row.bank,
+          );
+          const f = family('god-of-war', key);
+          const bank = f.bank!;
+          expect(f.status).toBe('active');
+          expect(f.evidenceType).toBe('none');
+          for (const mechanic of MECHANICS)
+            expect(f.mechanicFit?.[mechanic]).toBe(
+              mechanic === mechanicKey ? 'EXCELLENT' : 'DO_NOT_FORCE',
+            );
+          expect(
+            bank.map((e) => [e.key, e.variant, e.prompt, e.options ?? null]),
+          ).toEqual(
+            rows.map((row) => [
+              row.key,
+              row.template,
+              row.prompt,
+              row.options ?? null,
+            ]),
+          );
+          // Every template counts its own entries and can be paused alone.
+          for (const variant of f.variants!)
+            expect(variant.capacity).toBe(
+              bank.filter((e) => e.variant === variant.key).length,
+            );
+          expect(set.withheld.length).toBeGreaterThan(0);
+          for (const held of set.withheld) expect(held.reason).toBeTruthy();
+          for (const entry of bank) {
+            const row = rows.find((r) => r.key === entry.key)!;
+            expect(entry.prompt).toContain(row.game);
+            expect(entry.prompt).not.toMatch(/[٠-٩]/);
+            expect(entry.readings).toEqual(row.sources);
+            expect(
+              new Set(row.sources.map((reading) => reading.source)).size,
+            ).toBeGreaterThanOrEqual(2);
+            for (const reading of row.sources)
+              expect(reading.url).toMatch(/^https:/);
+          }
+        },
+      );
+
+      it('asks no question twice, here or in the other God of War banks', () => {
+        const prompts = load('god-of-war').families.flatMap((f) =>
+          (f.bank ?? []).map((entry) => entry.prompt),
+        );
+        expect(new Set(prompts).size).toBe(prompts.length);
+      });
+
+      it.each(['famous-ends', 'journey-finds'])(
+        '%s gives four options and says why each wrong one is wrong',
+        (key) => {
+          for (const row of data<Dataset>(`god-of-war/${key}.json`).rows) {
+            expect(new Set(row.options).size).toBe(4);
+            expect(row.reasons).toHaveLength(3);
+            // The question never spells its own answer.
+            expect(row.prompt).not.toContain(row.options![0]);
+            expect(row.wrongOptions?.map((wrong) => wrong.option)).toEqual(
+              row.options!.slice(1),
+            );
+            for (const wrong of row.wrongOptions!)
+              if (wrong.basis === 'evidence')
+                expect(wrong.source?.url).toMatch(/^https:/);
+              else expect(wrong.basis).toBeTruthy();
+          }
+        },
+      );
+
+      it('keeps one slider per template, with every answer inside its ends', () => {
+        const set = data<Dataset>('god-of-war/remembered-numbers.json');
+        for (const entry of family('god-of-war', 'remembered-numbers').bank!) {
+          const row = set.rows.find((r) => r.key === entry.key)!;
+          const { min, max, step } = set.sliders![row.template];
+          expect(entry.slider).toEqual({ min, max, step, unit: row.unit });
+          expect(entry.correctValue).toBe(row.value);
+          expect(entry.correctValue).toBeGreaterThan(min);
+          expect(entry.correctValue).toBeLessThan(max);
+        }
+      });
+
+      it('holds the capped templates to their share of a batch', () => {
+        const only = load('god-of-war').families.filter((f) =>
+          ['famous-ends', 'journey-finds'].includes(f.familyKey),
+        );
+        const caps = { 'optional-boss-place': 1, 'after-the-gods': 1 };
+        for (let i = 0; i < 12; i += 1) {
+          const slots = allocate('read-your-opponent', 10, `cap-${i}`, only);
+          expect(slots).toHaveLength(10);
+          for (const [key, cap] of Object.entries(caps))
+            expect(
+              slots.filter((slot) => slot.variantKey === key).length,
+            ).toBeLessThanOrEqual(cap);
+          expect(
+            slots.filter((slot) => slot.variantKey === 'godly-possession')
+              .length,
+          ).toBeLessThanOrEqual(2);
+          const { plans, unplanned } = planFamilyBank({
+            families: only,
+            slots,
+            seed: `cap-${i}`,
+            mechanicKey: 'read-your-opponent',
+          });
+          expect(unplanned).toEqual([]);
+          expect(plans.size).toBe(10);
+        }
+      });
+
+      it('leaves the families that generate today in the draw', () => {
+        expect(
+          family('god-of-war', 'gameplay-numbers').bank ?? [],
+        ).toHaveLength(0);
+        for (const [mechanicKey, before, added] of [
+          ['closest', 'gameplay-numbers', ['remembered-numbers']],
+          [
+            'read-your-opponent',
+            'required-weapon',
+            ['famous-ends', 'journey-finds'],
+          ],
+        ] as const) {
+          const slots = allocate(mechanicKey, 20, `gow-${mechanicKey}`);
+          const keys = new Set(slots.map((slot) => slot.familyKey));
+          expect(keys).toContain(before);
+          for (const key of added) expect(keys).toContain(key);
+          const { unplanned } = planFamilyBank({
+            families: load('god-of-war').families,
+            slots,
+            seed: `gow-${mechanicKey}`,
+            mechanicKey,
+          });
+          expect(unplanned).toEqual([]);
         }
       });
     });

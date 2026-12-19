@@ -1,0 +1,2034 @@
+{
+  "dataset": "famous-ends",
+  "scope": "video-games/god-of-war",
+  "generated": "2026-12-19",
+  "note": "Bank for «نهايات ما تنسى» (famous-ends), اقرأ خصمك. options[0] is the right answer. wrongOptions says for each wrong one where it really belongs, or that both sources name only the right answer. Table rows from the wiki's list of deaths are quoted by their cause or note cell. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "fell-hydra",
+      "template": "how-they-fell",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War (2005)",
+      "fact": "In God of War (2005) Kratos finishes the main Hydra head with a ship's mast.",
+      "subject": [
+        "Hydra"
+      ],
+      "prompt": "في God of War (2005)، بإيش قضى Kratos على راس الـHydra الكبير؟",
+      "options": [
+        "سارية السفينة",
+        "مرساة السفينة",
+        "قاذف سهام عملاق",
+        "باب حديد"
+      ],
+      "reasons": [
+        "القتال كله فوق سفينة، فالمرساة أول بديل يخطر",
+        "هذا اللي قضى على Pandora's Guardian في نفس الجزء",
+        "الباب نهاية Theseus في الجزء الثاني"
+      ],
+      "wrongOptions": [
+        {
+          "option": "مرساة السفينة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "قاذف سهام عملاق",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Impaled with a ballista."
+          }
+        },
+        {
+          "option": "باب حديد",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Head smashed in Horse Keeper Key door."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Kratos killed the beast by driving a ship's mast through its main head."
+        },
+        {
+          "source": "Den of Geek",
+          "url": "https://www.denofgeek.com/games/most-brutal-god-of-war-moments-kills/",
+          "quote": "Kratos using his blades to stab the hydra through the damn mouth with the ship’s mast became an iconic visual that drew millions into the GoW universe and launched a franchise that, 17 years later, is as strong as ever."
+        }
+      ]
+    },
+    {
+      "key": "fell-midas",
+      "template": "how-they-fell",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War: Ghost of Sparta",
+      "fact": "In Ghost of Sparta Kratos throws King Midas into the lava so he can cross.",
+      "subject": [
+        "Midas"
+      ],
+      "prompt": "في God of War: Ghost of Sparta، أي شخصية رماها Kratos في الحمم عشان يقدر يعبر؟",
+      "options": [
+        "Midas",
+        "Deimos",
+        "Erinys",
+        "Callisto"
+      ],
+      "reasons": [
+        "شخصية أساسية في نفس الجزء، بس نهايته على يد Thanatos",
+        "زعيمة من نفس الجزء، ونهايتها بـBlades of Athena",
+        "زعيمة من نفس الجزء، وKratos أنهاها في قتال"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Deimos",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Crushed against the side of a cliff."
+          }
+        },
+        {
+          "option": "Erinys",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Backstabbed with the Blades of Athena."
+          }
+        },
+        {
+          "option": "Callisto",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Transformed into a monster by Zeus. Put down by Kratos."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "He is later encountered crying in a cavern before Kratos beats him unconscious and throws him into the lava to turn it to gold so he can cross."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Kratos",
+          "quote": "Dealing with King Midas, the King who has the ability to turn everything he touches into gold, Kratos used him as a bridge for him to cross the lava; until finally reaching the ocean where a huge whirlpool had formed as a result for the destruction of Atlantis."
+        }
+      ]
+    },
+    {
+      "key": "fell-theseus",
+      "template": "how-they-fell",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War II",
+      "fact": "In God of War II Kratos ends the Theseus fight by smashing him with a door.",
+      "subject": [
+        "Theseus"
+      ],
+      "prompt": "في God of War II، وش استخدم Kratos عشان ينهي Theseus آخر القتال؟",
+      "options": [
+        "باب",
+        "مطرقة",
+        "خطّاف",
+        "جسر"
+      ],
+      "reasons": [
+        "المطرقة نهاية Barbarian King في نفس الجزء",
+        "الخطّاف نهاية Perseus في نفس الجزء",
+        "الجسر نهاية Kraken في نفس الجزء"
+      ],
+      "wrongOptions": [
+        {
+          "option": "مطرقة",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Head crushed in with his Barbarian Hammer."
+          }
+        },
+        {
+          "option": "خطّاف",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Stabbed with his own sword, then impaled by a hook."
+          }
+        },
+        {
+          "option": "جسر",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Impaled in the mouth with the extendable bridge."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Den of Geek",
+          "url": "https://www.denofgeek.com/games/most-brutal-god-of-war-moments-kills/",
+          "quote": "He soon gets his comeuppance for sitting on the sidelines, though, when, at the end of the battle, Kratos impales Theseus with his own double-bladed sword and then slams his skull in the aforementioned giant doorway until it turns to mush."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+          "quote": "After an extended battle, Kratos uses Theseus' own spear against him by impaling him to the door, using the key to open the door, then repeatedly smashing the door on his head until he dies."
+        }
+      ]
+    },
+    {
+      "key": "fell-perseus",
+      "template": "how-they-fell",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War II",
+      "fact": "In God of War II Kratos throws Perseus onto a big hook.",
+      "subject": [
+        "Perseus"
+      ],
+      "prompt": "في God of War II، Kratos رمى Perseus آخر القتال. على إيش علق؟",
+      "options": [
+        "خطّاف",
+        "سارية سفينة",
+        "رمح تمثال",
+        "ترس كبير"
+      ],
+      "reasons": [
+        "السارية نهاية Hydra في الجزء الأول",
+        "المكان فيه زخارف وتماثيل، فالرمح يبان منطقي",
+        "أجزاء السلسلة مليانة تروس وآلات"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سارية سفينة",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Kratos killed the beast by driving a ship's mast through its main head."
+          }
+        },
+        {
+          "option": "رمح تمثال",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ترس كبير",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+          "quote": "throws him through a wall into a hook, killing him instantly"
+        },
+        {
+          "source": "WatchMojo",
+          "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+          "quote": "After slamming his head against the wall and holding him underwater, Kratos sticks a Blade of Chaos in his chest and hurls him into a giant hook."
+        }
+      ]
+    },
+    {
+      "key": "fell-kraken",
+      "template": "how-they-fell",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War II",
+      "fact": "In God of War II a bridge goes through the Kraken's mouth.",
+      "subject": [
+        "Kraken"
+      ],
+      "prompt": "في God of War II، وش اللي دخل في فم الـKraken وقضى عليه؟",
+      "options": [
+        "جسر",
+        "سارية سفينة",
+        "خطّاف",
+        "رمح"
+      ],
+      "reasons": [
+        "السارية نهاية Hydra، وحش البحر حق الجزء الأول",
+        "الخطّاف نهاية Perseus في نفس الجزء",
+        "الرمح نهاية Dark Rider في نفس الجزء"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سارية سفينة",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Kratos killed the beast by driving a ship's mast through its main head."
+          }
+        },
+        {
+          "option": "خطّاف",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Stabbed with his own sword, then impaled by a hook."
+          }
+        },
+        {
+          "option": "رمح",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Stabbed with the Spear of Destiny."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "WhatCulture",
+          "url": "https://whatculture.com/gaming/god-of-war-ranking-the-10-best-boss-battles?page=10",
+          "quote": "This entry narrowly knocked a lot of strong contenders away due to the combination of the battle coming with a puzzle that begins the fight, and more importantly, an insanely gruesome kill when Kratos launches a bridge through the Kraken's open mouth, impaling it for the finish."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+          "quote": "After a few rounds of battling the Beast, Kratos stabs its tentacles, knocking it off balance, and uses a lever to extend a bridge, sending the bridge straight through the Kraken's mouth, killing it."
+        }
+      ]
+    },
+    {
+      "key": "fell-clotho",
+      "template": "how-they-fell",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War II",
+      "fact": "In God of War II Clotho, one of the Sisters of Fate, is killed by a giant swinging blade.",
+      "subject": [
+        "Clotho"
+      ],
+      "prompt": "في God of War II، بإيش قضى Kratos على Clotho من الـSisters of Fate؟",
+      "options": [
+        "شفرة عملاقة",
+        "باب حديد",
+        "مطرقة ثقيلة",
+        "خطّاف كبير"
+      ],
+      "reasons": [
+        "الباب نهاية Theseus في نفس الجزء",
+        "المطرقة نهاية Barbarian King في نفس الجزء",
+        "الخطّاف نهاية Perseus في نفس الجزء"
+      ],
+      "wrongOptions": [
+        {
+          "option": "باب حديد",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Head smashed in Horse Keeper Key door."
+          }
+        },
+        {
+          "option": "مطرقة ثقيلة",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Head crushed in with his Barbarian Hammer."
+          }
+        },
+        {
+          "option": "خطّاف كبير",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Stabbed with his own sword, then impaled by a hook."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+          "quote": "Kratos manages to impale her skull with a giant swinging blade-like pendulum, killing her"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar2/the-loom-chamber-part-1/zbb4e",
+          "quote": "Use the lever in the middle to bring about a giant blade."
+        }
+      ]
+    },
+    {
+      "key": "fell-athena",
+      "template": "how-they-fell",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War II",
+      "fact": "At the end of God of War II Athena takes the blow Kratos aimed at Zeus.",
+      "subject": [
+        "Athena"
+      ],
+      "prompt": "في نهاية God of War II، مين تلقّى ضربة Kratos بدال Zeus؟",
+      "options": [
+        "Athena",
+        "Gaia",
+        "Hera",
+        "Hermes"
+      ],
+      "reasons": [
+        "حاضرة في القصة كلها، بس هي في صف Kratos وقتها",
+        "زوجة Zeus، ونهايتها في الجزء الثالث",
+        "من آلهة Olympus، ونهايته في الجزء الثالث"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Gaia",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Heart pierced with the Blade of Olympus."
+          }
+        },
+        {
+          "option": "Hera",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Death caused all plant life to wither and die."
+          }
+        },
+        {
+          "option": "Hermes",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Legs cut off with the Blades of Exile."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+          "quote": "to save Zeus by stepping in the way of Kratos' killing blow"
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "However, when Kratos attempts to deliver the final blow to Zeus, she intervenes causing her to take the killing blow instead."
+        }
+      ]
+    },
+    {
+      "key": "fell-poseidon",
+      "template": "how-they-fell",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War III",
+      "fact": "In God of War III Poseidon's death is shown from his own point of view.",
+      "subject": [
+        "Olympian gods in God of War III",
+        "Poseidon"
+      ],
+      "prompt": "في God of War III، أي إله تعرض الكاميرا نهايته من منظوره هو؟",
+      "options": [
+        "Poseidon",
+        "Helios",
+        "Hades",
+        "Hermes"
+      ],
+      "reasons": [
+        "مشهد Helios مشهور، بس الكاميرا برا",
+        "قتاله كبير في نفس الجزء، بس الكاميرا برا",
+        "مشهده مشهور في نفس الجزء، بس الكاميرا برا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Helios",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Hades",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Hermes",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "WatchMojo",
+          "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+          "quote": "every blow is shown from Poseidon’s point of view"
+        },
+        {
+          "source": "Den of Geek",
+          "url": "https://www.denofgeek.com/games/most-brutal-god-of-war-moments-kills/",
+          "quote": "the camera switches to a first-person view from Poseidon’s perspective"
+        }
+      ]
+    },
+    {
+      "key": "fell-peirithous",
+      "template": "how-they-fell",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War III",
+      "fact": "In God of War III Kratos burns Peirithous with a Cerberus.",
+      "subject": [
+        "Peirithous"
+      ],
+      "prompt": "في God of War III، كيف أنهى Kratos السجين Peirithous؟",
+      "options": [
+        "بنار Cerberus",
+        "بسهام Bow of Apollo",
+        "بـClaws of Hades",
+        "رماه في River Styx"
+      ],
+      "reasons": [
+        "القوس أخذه Kratos من Peirithous بعد ما انتهى، مو قبل",
+        "سلاح من نفس المنطقة، أخذه من Hades بعدها",
+        "النهر قريب في نفس العالم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "بسهام Bow of Apollo",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Kratos collected the Bow of Apollo."
+          }
+        },
+        {
+          "option": "بـClaws of Hades",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Soul ripped with the Claws of Hades."
+          }
+        },
+        {
+          "option": "رماه في River Styx",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Burned alive by Cerberus."
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "Instead, Kratos returns with a Cerberus Mongrel, burns him to death, and takes the bow for himself."
+        }
+      ]
+    },
+    {
+      "key": "fell-hermes",
+      "template": "how-they-fell",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War III",
+      "fact": "In God of War III Kratos cuts off the legs of Hermes.",
+      "subject": [
+        "Olympian gods in God of War III",
+        "Hermes"
+      ],
+      "prompt": "في God of War III، أي إله انقطعت رجوله وهو يقاتل Kratos؟",
+      "options": [
+        "Hermes",
+        "Helios",
+        "Hades",
+        "Poseidon"
+      ],
+      "reasons": [
+        "Helios خسر راسه مو رجوله",
+        "Hades انسحبت روحه بسلاحه",
+        "Poseidon نهايته كانت بكسر الرقبة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Helios",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Head ripped off."
+          }
+        },
+        {
+          "option": "Hades",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Soul ripped with the Claws of Hades."
+          }
+        },
+        {
+          "option": "Poseidon",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Eyes gouged out and neck snapped."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Legs cut off with the Blades of Exile."
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "It finally ends in an area where the two battle openly with Kratos emerging victorious after ripping off Hermes’s legs."
+        }
+      ]
+    },
+    {
+      "key": "fell-hercules",
+      "template": "how-they-fell",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War III",
+      "fact": "In God of War III Kratos beats Hercules with the Nemean Cestus.",
+      "subject": [
+        "Hercules"
+      ],
+      "prompt": "في God of War III، بأي سلاح وجّه Kratos الضربات الأخيرة لـHercules؟",
+      "options": [
+        "Nemean Cestus",
+        "Blades of Exile",
+        "Claws of Hades",
+        "Blade of Olympus"
+      ],
+      "reasons": [
+        "سلاح Kratos الأساسي في الجزء، وفيه قطع رجول Hermes",
+        "معه وقتها، بس استخدمه على Hades",
+        "سلاح نهايات مشهورة مثل Perses، مو Hercules"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Blades of Exile",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Legs cut off with the Blades of Exile."
+          }
+        },
+        {
+          "option": "Claws of Hades",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Soul ripped with the Claws of Hades."
+          }
+        },
+        {
+          "option": "Blade of Olympus",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Stabbed with the Blade of Olympus."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Face bashed until mutilated with his Nemean Cestus."
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "Though possessing enormous strength, Hercules is eventually overpowered and beaten to death by Kratos with his own gauntlets."
+        }
+      ]
+    },
+    {
+      "key": "fell-hera",
+      "template": "how-they-fell",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War III",
+      "fact": "In God of War III Kratos kills Hera after she insults Pandora.",
+      "subject": [
+        "Hera"
+      ],
+      "prompt": "في God of War III، Hera غلطت على مين قبل ما يقتلها Kratos؟",
+      "options": [
+        "Pandora",
+        "Calliope",
+        "Athena",
+        "Aphrodite"
+      ],
+      "reasons": [
+        "بنت Kratos، فطبيعي يعصّب عشانها",
+        "قريبة من Kratos طول السلسلة",
+        "من شخصيات نفس الجزء، قابلها Kratos في غرفتها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Calliope",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Athena",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Aphrodite",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+            "quote": "Aphrodite - The Goddess of Sex, who purposely takes no role in the war Kratos has unleashed"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+          "quote": "breaks Hera's neck after she insults Pandora"
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "Weakened but angry, Hera yells at Kratos for his actions and when he tries to leave the garden, she insults Pandora — which provokes Kratos into snapping her neck."
+        }
+      ]
+    },
+    {
+      "key": "fell-pandora",
+      "template": "how-they-fell",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War III",
+      "fact": "In God of War III Pandora sacrifices herself in the Flame of Olympus.",
+      "subject": [
+        "Pandora"
+      ],
+      "prompt": "في God of War III، وين ضحّت Pandora بنفسها؟",
+      "options": [
+        "Flame of Olympus",
+        "River Styx",
+        "Labyrinth",
+        "Hera's Gardens"
+      ],
+      "reasons": [
+        "نهر العالم السفلي، وKratos نفسه طاح فيه",
+        "المكان اللي كانت محبوسة فيه قبلها",
+        "مكان نهاية Hera في نفس الجزء"
+      ],
+      "wrongOptions": [
+        {
+          "option": "River Styx",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Fell from Gaia's back into the River Styx."
+          }
+        },
+        {
+          "option": "Labyrinth",
+          "basis": "evidence",
+          "source": {
+            "source": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Characters_of_God_of_War",
+            "quote": "Pandora was imprisoned in the labyrinth by Zeus"
+          }
+        },
+        {
+          "option": "Hera's Gardens",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+            "quote": "She is killed in her own garden by Kratos when she insulted Pandora"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Sacrificed herself into the Flame of Olympus."
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "When they reach the Box, Pandora attempts to throw herself into the flames despite Kratos’s protests."
+        }
+      ]
+    },
+    {
+      "key": "fell-inside-gaia",
+      "template": "how-they-fell",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War III",
+      "fact": "Near the end of God of War III Kratos fights Zeus beside Gaia's heart, inside her body.",
+      "subject": [
+        "Gaia"
+      ],
+      "prompt": "في God of War III، جزء من قتال Zeus الأخير يصير داخل جسم مين؟",
+      "options": [
+        "Gaia",
+        "Cronos",
+        "Atlas",
+        "Perses"
+      ],
+      "reasons": [
+        "Kratos دخل جوفه في نفس الجزء، بس مو في قتال Zeus",
+        "تايتن تمشي على جسمه في الجزء الثاني",
+        "تايتن من نفس الجزء، انتهى قبلها بـBlade of Olympus"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Cronos",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Kratos",
+            "quote": "Cronos grabbed Kratos and ate him"
+          }
+        },
+        {
+          "option": "Atlas",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Perses",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Stabbed with the Blade of Olympus."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+          "quote": "finally, Gaia is killed when Kratos impales Zeus against her heart"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar3/zeus/zf247b",
+          "quote": "Pay attention to Gaia's heart during the fight"
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "Kratos impales Zeus against Gaia’s heart with the Blade of Olympus and then escapes."
+        }
+      ]
+    },
+    {
+      "key": "fell-zeus",
+      "template": "how-they-fell",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War III",
+      "fact": "At the very end of God of War III Kratos beats Zeus to death with his bare hands.",
+      "subject": [
+        "Zeus"
+      ],
+      "prompt": "في نهاية God of War III، بإيش وجّه Kratos آخر ضرباته لـZeus؟",
+      "options": [
+        "يدينه",
+        "Blade of Olympus",
+        "Blades of Exile",
+        "Nemean Cestus"
+      ],
+      "reasons": [
+        "طعنه فيها قبل، بس Zeus رجع بعدها",
+        "سلاح Kratos الأساسي في الجزء",
+        "سلاح لكم، بس هذي نهاية Hercules"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Blade of Olympus",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+            "quote": "Kratos finds Zeus' body impaled on a rock, and extracts the Blade of Olympus"
+          }
+        },
+        {
+          "option": "Blades of Exile",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Legs cut off with the Blades of Exile."
+          }
+        },
+        {
+          "option": "Nemean Cestus",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Face bashed until mutilated with his Nemean Cestus."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "ConsolePulse",
+          "url": "https://consolepulse.com/playstation/god-of-war/guides/god-of-war-3-ending-explained",
+          "quote": "Kratos then returns to the ruined world and kills Zeus with his bare hands."
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "After being lead out by the spiritual guidance of Pandora and his family, Kratos breaks free and beats Zeus to death."
+        }
+      ]
+    },
+    {
+      "key": "fell-orkos",
+      "template": "how-they-fell",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War: Ascension",
+      "fact": "In Ascension Orkos asks Kratos to kill him to break the oath to Ares.",
+      "subject": [
+        "Orkos"
+      ],
+      "prompt": "في God of War: Ascension، مين طلب من Kratos يقتله عشان ينكسر القسم مع Ares؟",
+      "options": [
+        "Orkos",
+        "Aletheia",
+        "Castor",
+        "Aegaeon"
+      ],
+      "reasons": [
+        "ساعدت Kratos في نفس الجزء، بس ماتت من إصابتها",
+        "خصم في نفس الجزء، وKratos طيّحه في القتال",
+        "كسر قسمه هو وتعاقب عليه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Aletheia",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Succumbed to injuries from the fight between Kratos and Castor and Pollux."
+          }
+        },
+        {
+          "option": "Castor",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Kratos causes Castor to fall to his death."
+          }
+        },
+        {
+          "option": "Aegaeon",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Punished for breaking his oath, freed from torment upon death."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Allowed Kratos to kill him by stabbing him in the stomach."
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "After Kratos defeats them, Orkos asks Kratos to kill him since his life is still proof of his oath to Ares."
+        }
+      ]
+    },
+    {
+      "key": "fell-baldur",
+      "template": "how-they-fell",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War (2018)",
+      "fact": "At the end of God of War (2018) Kratos kills Baldur to save Freya.",
+      "subject": [
+        "Baldur"
+      ],
+      "prompt": "في نهاية God of War (2018)، Kratos قتل Baldur عشان ينقذ مين؟",
+      "options": [
+        "Freya",
+        "Atreus",
+        "Mimir",
+        "Sindri"
+      ],
+      "reasons": [
+        "ولد Kratos ومعه في القتال، بس الخطر وقتها مو عليه",
+        "معهم طول الرحلة، بس الخطر وقتها مو عليه",
+        "من أصحاب Kratos، بس مو موجود في المشهد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Atreus",
+          "basis": "evidence",
+          "source": {
+            "source": "Wikiquote, dialogue from the game",
+            "url": "https://en.wikiquote.org/wiki/God_of_War_(2018_video_game)",
+            "quote": "[he walks up to Freya and starts throttling her]"
+          }
+        },
+        {
+          "option": "Mimir",
+          "basis": "evidence",
+          "source": {
+            "source": "Wikiquote, dialogue from the game",
+            "url": "https://en.wikiquote.org/wiki/God_of_War_(2018_video_game)",
+            "quote": "[he walks up to Freya and starts throttling her]"
+          }
+        },
+        {
+          "option": "Sindri",
+          "basis": "evidence",
+          "source": {
+            "source": "Wikiquote, dialogue from the game",
+            "url": "https://en.wikiquote.org/wiki/God_of_War_(2018_video_game)",
+            "quote": "[he walks up to Freya and starts throttling her]"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_(2018)",
+          "quote": "he attempts to strangle Freya, forcing Kratos to kill him"
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "She allows him to do this while expressing love, but Kratos steps in and breaks his neck in order to save her."
+        }
+      ]
+    },
+    {
+      "key": "fell-mimir",
+      "template": "how-they-fell",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) Mimir asks Kratos to cut off his head.",
+      "subject": [
+        "Mimir"
+      ],
+      "prompt": "في God of War (2018)، مين طلب من Kratos يقطع راسه؟",
+      "options": [
+        "Mimir",
+        "Baldur",
+        "Brok",
+        "Sindri"
+      ],
+      "reasons": [
+        "خصم Kratos في نفس الجزء، ونهايته بكسر الرقبة",
+        "حداد يساعد Kratos، ونهايته في Ragnarök",
+        "حداد يساعد Kratos، وعايش لين Ragnarök"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Baldur",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Neck snapped."
+          }
+        },
+        {
+          "option": "Brok",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Impaled in the chest by an impostor Tyr after revealing himself as Odin."
+          }
+        },
+        {
+          "option": "Sindri",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Soul transferred by Atreus to a spiritual stone, which is destroyed by Sindri."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Mimir Kratos Beheaded. Brought back to life as a head by the Vanir goddess Freya just hours after his death."
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "As per Mimir's instructions, Kratos cleanly chops off his head which effectively kills him."
+        }
+      ]
+    },
+    {
+      "key": "fell-bridge-keeper",
+      "template": "how-they-fell",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) Kratos needs the Helheim Bridge Keeper's heart to heal Atreus.",
+      "subject": [
+        "Bridge Keeper"
+      ],
+      "prompt": "في God of War (2018)، وش لازم ياخذ Kratos من حارس جسر Helheim عشان يعالج Atreus؟",
+      "options": [
+        "قلبه",
+        "عينه",
+        "دمه",
+        "قرنه"
+      ],
+      "reasons": [
+        "Kratos يطعنه في عيونه بالقتال، بس مو هي العلاج",
+        "الدم علاج معروف في القصص",
+        "وحش ضخم، والقرون من غنايم السلسلة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عينه",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Stabbed in the eyes with the Blades of Chaos."
+          }
+        },
+        {
+          "option": "دمه",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "قرنه",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_(2018)",
+          "quote": "Freya instructs Kratos to retrieve the heart of a particular troll in Helheim"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/the-sickness/zbad4b",
+          "quote": "Kill the foe, jump on his corpse and rip his heart from his chest."
+        }
+      ]
+    },
+    {
+      "key": "fell-hraezlyr",
+      "template": "how-they-fell",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) the dragon Hræzlyr is pinned with a crane at the end of the fight.",
+      "subject": [
+        "Hræzlyr"
+      ],
+      "prompt": "في God of War (2018)، بإيش ثبّتوا التنين Hræzlyr آخر القتال؟",
+      "options": [
+        "رافعة",
+        "عمود",
+        "جسر",
+        "مرساة"
+      ],
+      "reasons": [
+        "القتال في مبنى على الجبل، فالعمود يبان منطقي",
+        "الجسر نهاية Kraken في الجزء الثاني",
+        "ثقيلة وتنفع للتثبيت، بس القتال في جبل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عمود",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "جسر",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Impaled in the mouth with the extendable bridge."
+          }
+        },
+        {
+          "option": "مرساة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "WatchMojo",
+          "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+          "quote": "With a little help from Atreus, Kratos pins the beast in place with a crane before pulling it into a spike of highly explosive World Tree sap."
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/dragon-from-inside-the-mountain-stage/zb101ed",
+          "quote": "In the final part of the duel there will be an opportunity to use the crane to kill the beast."
+        }
+      ]
+    },
+    {
+      "key": "fell-alva",
+      "template": "how-they-fell",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War Ragnarök",
+      "fact": "In Ragnarök Kratos ends the Alva fight with her own sword.",
+      "subject": [
+        "Alva"
+      ],
+      "prompt": "في God of War Ragnarök، Kratos أنهى Alva بسلاحها هي. وش كان؟",
+      "options": [
+        "سيف",
+        "رمح",
+        "قوس",
+        "منجل"
+      ],
+      "reasons": [
+        "سلاح شائع عند الـElves في اللعبة",
+        "القوس سلاح The Huntress في نفس الجزء",
+        "المنجل سلاح Fiske في نفس الجزء"
+      ],
+      "wrongOptions": [
+        {
+          "option": "رمح",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "قوس",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Impaled by her own bow,"
+          }
+        },
+        {
+          "option": "منجل",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Impaled through the head by his own scythe."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Impaled by her own sword."
+        },
+        {
+          "source": "Distractify",
+          "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+          "quote": "Kratos uses Alva's sword to kill her at the end of their fight."
+        }
+      ]
+    },
+    {
+      "key": "fell-nidhogg",
+      "template": "how-they-fell",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War Ragnarök",
+      "fact": "In Ragnarök Nidhogg dies when a realm rift closes on its neck.",
+      "subject": [
+        "Nidhogg"
+      ],
+      "prompt": "في God of War Ragnarök، كيف انتهى قتال Nidhogg؟",
+      "options": [
+        "تسكّر عليه شق بين العوالم",
+        "طاحت عليه شجرة",
+        "انضرب بمطرقة Thor",
+        "غرق في البحيرة"
+      ],
+      "reasons": [
+        "القتال عند جذور الشجرة، فيبان منطقي",
+        "Thor موجود في الجزء، بس مو في هذا القتال",
+        "وحش ضخم مثل وحوش البحر في السلسلة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "طاحت عليه شجرة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "انضرب بمطرقة Thor",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "The mythical dragon that protects the roots of Yggdrasil."
+          }
+        },
+        {
+          "option": "غرق في البحيرة",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Beheaded by slicing his head off with the closing of a rift."
+        },
+        {
+          "source": "Distractify",
+          "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+          "quote": "During a face off against Kratos and Freya, the protector of the Yggdrasil meets its end when it's beheaded as a rift closes."
+        }
+      ]
+    },
+    {
+      "key": "fell-fenrir",
+      "template": "how-they-fell",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "death-method",
+      "game": "God of War Ragnarök",
+      "fact": "Fenrir dies of illness at the start of Ragnarök.",
+      "subject": [
+        "Fenrir"
+      ],
+      "prompt": "في بداية God of War Ragnarök، وش سبب موت الذيب Fenrir؟",
+      "options": [
+        "المرض",
+        "هجوم دب",
+        "ضربة من Thor",
+        "سهم صياد"
+      ],
+      "reasons": [
+        "فيه قتال دب في بداية اللعبة",
+        "Thor يجي لبيت Kratos في البداية",
+        "فيه صيادين وغزاة في الغابة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "هجوم دب",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ضربة من Thor",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "سهم صياد",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "The pet wolf of Atreus, whose soul is accidentally transferred to his knife."
+        },
+        {
+          "source": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+          "quote": "dies at the beginning of the game due to an unexplained sickness"
+        },
+        {
+          "source": "Distractify",
+          "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+          "quote": "Fenrir dies early on in the game from illness, and its soul is then imbued into one of Atreus's knives."
+        }
+      ]
+    },
+    {
+      "key": "who-odin-marble",
+      "template": "who-did-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "killer",
+      "game": "God of War Ragnarök",
+      "fact": "At the end of Ragnarök Sindri smashes the marble that holds Odin's soul.",
+      "subject": [
+        "Odin marble"
+      ],
+      "prompt": "في نهاية God of War Ragnarök، مين كسر الكرة اللي فيها روح Odin؟",
+      "options": [
+        "Sindri",
+        "Kratos",
+        "Atreus",
+        "Freya"
+      ],
+      "reasons": [
+        "هو اللي قاتله، بس الكرة كسرها غيره",
+        "هو اللي نقل الروح للكرة",
+        "وصلتها الكرة وكان عندها سبب تنتقم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Kratos",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Atreus",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Soul transferred by Atreus to a spiritual stone, which is destroyed by Sindri."
+          }
+        },
+        {
+          "option": "Freya",
+          "basis": "evidence",
+          "source": {
+            "source": "Sportskeeda",
+            "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+            "quote": "He then gives it to Freya, who has lost her desire for vengeance"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Distractify",
+          "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+          "quote": "Thankfully, Odin finally meets his match when Sindri, Brok's brother and our other beloved blacksmith, destroys the stone that held Odin's soul following the final boss battle."
+        },
+        {
+          "source": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+          "quote": "He then gives it to Freya, who has lost her desire for vengeance, but Sindiri appears, steals the stone, and smashes it, killing Odin."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Odin",
+          "quote": "The three debated on what to do with Odin's soul until Sindri arrives to take the marble from Atreus. Sindri places the marble and smashes it, destroying it and Odin's soul to pieces and fades away."
+        }
+      ]
+    },
+    {
+      "key": "who-brok-disguise",
+      "template": "who-did-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "killer",
+      "game": "God of War Ragnarök",
+      "fact": "In Ragnarök Odin was disguised as Tyr when he killed Brok.",
+      "subject": [
+        "Brok"
+      ],
+      "prompt": "في God of War Ragnarök، Odin كان متنكر بشكل مين لما قتل Brok؟",
+      "options": [
+        "Tyr",
+        "Freyr",
+        "Surtr",
+        "Thor"
+      ],
+      "reasons": [
+        "حليف جديد في نفس الجزء، بس هو نفسه للنهاية",
+        "عملاق ساعدهم في النهاية",
+        "ولد Odin، بس ما كان ساكن مع Kratos"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Freyr",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War_Ragnar%C3%B6k",
+            "quote": "Freyr sacrifices himself"
+          }
+        },
+        {
+          "option": "Surtr",
+          "basis": "evidence",
+          "source": {
+            "source": "Den of Geek",
+            "url": "https://www.denofgeek.com/games/god-of-war-ragnarok-ending-explained-summary-secrets/",
+            "quote": "They meet Surtr who recognizes that Odin must be stopped"
+          }
+        },
+        {
+          "option": "Thor",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Den of Geek",
+          "url": "https://www.denofgeek.com/games/god-of-war-ragnarok-ending-explained-summary-secrets/",
+          "quote": "Brok is shockingly stabbed by Tyr. We then learn that Tyr has actually been Odin in disguise the entire time."
+        },
+        {
+          "source": "Distractify",
+          "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+          "quote": "Brok, one of the two helpful blacksmiths who have aided our characters throughout the series, dies at the hand of Odin."
+        },
+        {
+          "source": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+          "quote": "Odin kills him after revealing that he was impersonating Tyr the entire time and stabs Brok after the dwarf questioned Tyr's motives."
+        }
+      ]
+    },
+    {
+      "key": "who-thor",
+      "template": "who-did-it",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "killer",
+      "game": "God of War Ragnarök",
+      "fact": "In Ragnarök Odin kills Thor.",
+      "subject": [
+        "Thor"
+      ],
+      "prompt": "في God of War Ragnarök، على يد مين مات Thor؟",
+      "options": [
+        "Odin",
+        "Kratos",
+        "Surtr",
+        "Sindri"
+      ],
+      "reasons": [
+        "خصمه في القتال الأخير، بس وقف قبل ما يقتله",
+        "دمّر Asgard في نفس المعركة",
+        "كان يبي ينتقم، بس من Odin"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Kratos",
+          "basis": "evidence",
+          "source": {
+            "source": "Sportskeeda",
+            "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+            "quote": "Odin is not pleased, especially after Thor refuses to kill Kratos"
+          }
+        },
+        {
+          "option": "Surtr",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Destroyed himself as he destroyed Asgard."
+          }
+        },
+        {
+          "option": "Sindri",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Soul transferred by Atreus to a spiritual stone, which is destroyed by Sindri."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Distractify",
+          "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+          "quote": "Odin is also responsible for the death of his own son Thor, after the God of Thunder attempts to disobey him toward the game's conclusion."
+        },
+        {
+          "source": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+          "quote": "Odin is not pleased, especially after Thor refuses to kill Kratos, and executes him by impaling his spear into his son's chest."
+        }
+      ]
+    },
+    {
+      "key": "who-garm-fenrir",
+      "template": "who-did-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "killer",
+      "game": "God of War Ragnarök",
+      "fact": "In Ragnarök Atreus puts Fenrir's soul into Garm's body.",
+      "subject": [
+        "Garm"
+      ],
+      "prompt": "في God of War Ragnarök، مين نقل روح Fenrir لجسم Garm؟",
+      "options": [
+        "Atreus",
+        "Kratos",
+        "Angrboda",
+        "Freya"
+      ],
+      "reasons": [
+        "كان معه في القتال، بس النقل مو منه",
+        "تعرف سحر الأرواح في نفس الجزء",
+        "أقوى ساحرة معهم في القصة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Kratos",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Angrboda",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Freya",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Den of Geek",
+          "url": "https://www.denofgeek.com/games/god-of-war-ragnarok-ending-explained-summary-secrets/",
+          "quote": "he’s able to transfer the soul of his beloved pet Fenrir into Garm’s body"
+        },
+        {
+          "source": "Distractify",
+          "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+          "quote": "Killed by Atreus when he's stabbed with the knife holding Fenrir's soul."
+        }
+      ]
+    },
+    {
+      "key": "who-gna",
+      "template": "who-did-it",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "killer",
+      "game": "God of War Ragnarök",
+      "fact": "In Ragnarök Freya gives Gná, the Valkyrie Queen, the final blow.",
+      "subject": [
+        "Gná"
+      ],
+      "prompt": "في God of War Ragnarök، مين وجّه الضربة الأخيرة لـGná ملكة الـValkyries؟",
+      "options": [
+        "Freya",
+        "Kratos",
+        "Atreus",
+        "Sigrún"
+      ],
+      "reasons": [
+        "قاتلها هو وFreya، بس الضربة الأخيرة مو منه",
+        "يقاتل مع Kratos كثير، بس مو في هذا القتال",
+        "ملكة الـValkyries اللي قبلها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Kratos",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Defeated in battle by Kratos and Freya in Muspelheim."
+          }
+        },
+        {
+          "option": "Atreus",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Defeated in battle by Kratos and Freya in Muspelheim."
+          }
+        },
+        {
+          "option": "Sigrún",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "The Queen of Valkyries after Freya and Sigrun."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Valkyries",
+          "quote": "Freya obliged and beheaded Gná"
+        },
+        {
+          "source": "Sportskeeda",
+          "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+          "quote": "She accepted, and Gná let her former friend behead her."
+        }
+      ]
+    },
+    {
+      "key": "who-modi",
+      "template": "who-did-it",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "killer",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) Atreus kills Modi.",
+      "subject": [
+        "Modi"
+      ],
+      "prompt": "في God of War (2018)، مين قتل Modi ولد Thor؟",
+      "options": [
+        "Atreus",
+        "Kratos",
+        "Baldur",
+        "Freya"
+      ],
+      "reasons": [
+        "قتل أخوه Magni، ومنع قتل Modi",
+        "كان معهم في نفس الصف",
+        "من الآلهة اللي في نفس الجزء، بس ما واجهت Modi"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Kratos",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War_(2018)",
+            "quote": "he murders a weakened Modi, despite Kratos ordering him not to"
+          }
+        },
+        {
+          "option": "Baldur",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Freya",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Modi Atreus Stabbed and pushed down into a chasm."
+        },
+        {
+          "source": "WatchMojo",
+          "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+          "quote": "Believing he can do whatever he wants because of his divinity, Atreus stabs Modi before kicking him off a cliff."
+        }
+      ]
+    },
+    {
+      "key": "who-deimos",
+      "template": "who-did-it",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "killer",
+      "game": "God of War: Ghost of Sparta",
+      "fact": "In Ghost of Sparta Thanatos kills Deimos, Kratos' brother.",
+      "subject": [
+        "Deimos"
+      ],
+      "prompt": "في God of War: Ghost of Sparta، مين قتل Deimos أخو Kratos؟",
+      "options": [
+        "Thanatos",
+        "Ares",
+        "Erinys",
+        "Zeus"
+      ],
+      "reasons": [
+        "هو اللي خطفه وهو صغير، بس ما قتله",
+        "بنت Thanatos، وماتت قبله",
+        "خاف من النبوءة مع Ares، بس ما قتله"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Ares",
+          "basis": "evidence",
+          "source": {
+            "source": "Screen Rant",
+            "url": "https://screenrant.com/god-war-all-greek-gods-kratos-meets-kills/",
+            "quote": "Ares captured Kratos' brother, Deimos, and imprisoned him"
+          }
+        },
+        {
+          "option": "Erinys",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Backstabbed with the Blades of Athena."
+          }
+        },
+        {
+          "option": "Zeus",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War:_Ghost_of_Sparta",
+            "quote": "The Olympian Gods Zeus and Ares believed this warrior to be Deimos"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Deimos Thanatos Crushed against the side of a cliff."
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "He kills Deimos in retribution for his daughter which drives Kratos to murder the god in a fit of rage."
+        }
+      ]
+    },
+    {
+      "key": "after-hermes",
+      "template": "after-the-gods",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "aftermath",
+      "game": "God of War III",
+      "fact": "In God of War III the death of Hermes spreads a plague over Greece.",
+      "subject": [
+        "Plagues after the gods",
+        "Hermes"
+      ],
+      "prompt": "في God of War III، موت Hermes وش سبّب لليونان؟",
+      "options": [
+        "انتشر المرض",
+        "ثارت البراكين",
+        "تجمدت البحار",
+        "انشقت الأرض"
+      ],
+      "reasons": [
+        "كل إله يموت تصير كارثة، والبراكين تبان منها",
+        "الجو يتغير بعد كل إله، فالتجمد يبان منطقي",
+        "الزلازل تبان من كوارث حرب الـTitans"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ثارت البراكين",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "تجمدت البحار",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "انشقت الأرض",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ConsolePulse",
+          "url": "https://consolepulse.com/playstation/god-of-war/guides/god-of-war-3-ending-explained",
+          "quote": "Hermes's death spreads plague"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Plagues",
+          "quote": "Hermes: Insects carrying bacteria swarm across all of Greece, unleashing outbreaks of deadly pestilence."
+        }
+      ]
+    },
+    {
+      "key": "after-hera",
+      "template": "after-the-gods",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "aftermath",
+      "game": "God of War III",
+      "fact": "In God of War III the death of Hera kills the plants of Greece.",
+      "subject": [
+        "Plagues after the gods",
+        "Hera"
+      ],
+      "prompt": "في God of War III، وش اختفى من اليونان بسبب موت Hera؟",
+      "options": [
+        "النباتات",
+        "الشمس",
+        "النار",
+        "الطيور"
+      ],
+      "reasons": [
+        "الشمس اختفت بسبب موت Helios مو Hera",
+        "النار مرتبطة بـOlympus في نفس الجزء",
+        "من الطبيعة مثل النباتات، فتبان منطقية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الشمس",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Plagues",
+            "quote": "Helios' death depriving Greece of the sun"
+          }
+        },
+        {
+          "option": "النار",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "الطيور",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Mythlok",
+          "url": "https://mythlok.com/games/god-of-war-3/",
+          "quote": "Hera’s death causes nature itself to wither"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+          "quote": "Death caused all plant life to wither and die."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Helios (III): head torn off",
+      "reason": "«Head of Helios» is a famous item, in an existing question and in a trophy question here, so its name gives the answer away. Helios stays as a wrong option."
+    },
+    {
+      "what": "Icarus (God of War II): how he died",
+      "reason": "The name gives it away: the myth is about his wings and his fall."
+    },
+    {
+      "what": "Hades (III): soul pulled out with the Claws of Hades",
+      "reason": "The weapon carries his name."
+    },
+    {
+      "what": "Poseidon's Princess (III)",
+      "reason": "A captive killed as a tool: wrong tone for a party game. The trophy for it was removed from the Remastered version."
+    },
+    {
+      "what": "Three Judges (III): the Onyx smashed",
+      "reason": "Same knowledge as the Onyx question already in required-weapon (D-007), and the second source does not name a tool."
+    },
+    {
+      "what": "Castor and Pollux (Ascension)",
+      "reason": "Only a gory detail separates the options."
+    },
+    {
+      "what": "The Huntress (Ragnarök): her own bow",
+      "reason": "The name gives the weapon away."
+    },
+    {
+      "what": "Fiske (Ragnarök): his own scythe",
+      "reason": "Little-known captain (D-019), and Oluf Nautson also dies by his own scythe in the same game, so a reversed question has two answers."
+    },
+    {
+      "what": "Magni (2018): killed by Kratos",
+      "reason": "Kratos is the default guess, and at that point the Leviathan Axe is the only main weapon."
+    },
+    {
+      "what": "Brok (Ragnarök): killed by Odin",
+      "reason": "Asked as «disguised as who?» instead: Tyr, whose shape Odin wore, would be a defensible second answer."
+    },
+    {
+      "what": "Poseidon, Hades and Helios: what their deaths did to Greece",
+      "reason": "Each god's domain gives the answer away. They are not used as wrong options for Hera or Hermes either, because elimination solved the question."
+    },
+    {
+      "what": "Odin, Thor, Garm, Gná, Modi and Magni: how they died",
+      "reason": "Same event as the «who did it» question."
+    }
+  ]
+}

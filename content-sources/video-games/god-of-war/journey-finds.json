@@ -1,0 +1,2337 @@
+{
+  "dataset": "journey-finds",
+  "scope": "video-games/god-of-war",
+  "generated": "2026-12-19",
+  "note": "Bank for «غنايم الرحلة» (journey-finds), اقرأ خصمك: where an item came from, what a Godly Possession does, and where an optional boss is. options[0] is the right answer. Every Godly Possession effect used as a wrong option is the real effect of another one. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "loot-nemesis-whip",
+      "template": "loot-source",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "loot-source",
+      "game": "God of War III",
+      "fact": "In God of War III Hephaestus forges the Nemesis Whip for Kratos.",
+      "subject": [
+        "Nemesis Whip"
+      ],
+      "prompt": "في God of War III، مين صنع الـNemesis Whip لـKratos؟",
+      "options": [
+        "Hephaestus",
+        "Daedalus",
+        "Athena",
+        "Aphrodite"
+      ],
+      "reasons": [
+        "مخترع مشهور في نفس الجزء، وهو اللي بنى الـLabyrinth",
+        "عطت Kratos الـBlades of Exile في نفس الجزء",
+        "مرتبطة بـHephaestus، بس ما تصنع أسلحة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Daedalus",
+          "basis": "evidence",
+          "source": {
+            "source": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Characters_of_God_of_War",
+            "quote": "he was a brilliant architect who constructed the labyrinth"
+          }
+        },
+        {
+          "option": "Athena",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Kratos",
+            "quote": "she transforms the damaged Blades of Athena into the Blades of Exile"
+          }
+        },
+        {
+          "option": "Aphrodite",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+            "quote": "Aphrodite - The Goddess of Sex, who purposely takes no role in the war Kratos has unleashed"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Gamepressure",
+          "url": "https://gamepressure.com/godofwar3/the-forge-and-hephaestus/z12474",
+          "quote": "A cutscene will play and Hephaestus will forge a new weapon for you - the Nemesis Whip."
+        },
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "After giving Kratos the Nemesis Whip, Hephaestus tries to kill him which drives Kratos to take his life."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Kratos",
+          "quote": "Kratos than took out the Omphalos Stone which Hephaestus later forged into a new weapon, the Nemesis Whip, as a reward."
+        }
+      ]
+    },
+    {
+      "key": "loot-boreas-icestorm",
+      "template": "loot-source",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "loot-source",
+      "game": "God of War III",
+      "fact": "In God of War III the Boreas Icestorm comes from beating Skorpius, the giant scorpion.",
+      "subject": [
+        "Boreas Icestorm"
+      ],
+      "prompt": "في God of War III، هزيمة مين تعطي Kratos الـBoreas Icestorm؟",
+      "options": [
+        "Skorpius",
+        "Cronos",
+        "Hercules",
+        "Hermes"
+      ],
+      "reasons": [
+        "قتاله كبير في نفس الجزء، واللي طلع منه Omphalos Stone",
+        "اللي تاخذه منه Nemean Cestus",
+        "اللي تاخذه منه Boots of Hermes"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Cronos",
+          "basis": "evidence",
+          "source": {
+            "source": "WatchMojo",
+            "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+            "quote": "Kratos is only there to retrieve the Omphalos Stone from Cronos’ stomach"
+          }
+        },
+        {
+          "option": "Hercules",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Face bashed until mutilated with his Nemean Cestus."
+          }
+        },
+        {
+          "option": "Hermes",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Boots taken and used by Kratos."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PlayStation LifeStyle",
+          "url": "https://www.playstationlifestyle.net/2010/03/16/god-of-war-iii-trophy-guide/2/",
+          "quote": "-Defeat the Giant Scorpion to acquire the Boreas Ice Storm; cannot be missed."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+          "quote": "Boreas' Icestorm: Acquired after defeating Skorpius."
+        }
+      ]
+    },
+    {
+      "key": "loot-bow-of-apollo",
+      "template": "loot-source",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "loot-source",
+      "game": "God of War III",
+      "fact": "In God of War III Kratos takes the Bow of Apollo from Peirithous.",
+      "subject": [
+        "Peirithous",
+        "Bow of Apollo"
+      ],
+      "prompt": "في God of War III، من مين أخذ Kratos الـBow of Apollo؟",
+      "options": [
+        "Peirithous",
+        "Helios",
+        "Hermes",
+        "Hades"
+      ],
+      "reasons": [
+        "إله الشمس مثل Apollo، بس اللي انأخذ منه راسه",
+        "اللي انأخذ منه Boots of Hermes",
+        "في نفس العالم السفلي، بس اللي انأخذ منه Claws of Hades"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Helios",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Head used by Kratos for light and to stun enemies."
+          }
+        },
+        {
+          "option": "Hermes",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Boots taken and used by Kratos."
+          }
+        },
+        {
+          "option": "Hades",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Soul ripped with the Claws of Hades."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+          "quote": "Instead, Kratos returns with a Cerberus Mongrel, burns him to death, and takes the bow for himself."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Characters_of_God_of_War",
+          "quote": "He offered his bow to Kratos in exchange for freedom, but the uncaring Spartan ignored the offer, killed Peirithous, and took the bow anyway."
+        }
+      ]
+    },
+    {
+      "key": "loot-omphalos-stone",
+      "template": "loot-source",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "loot-source",
+      "game": "God of War III",
+      "fact": "In God of War III the Omphalos Stone is inside Cronos' stomach.",
+      "subject": [
+        "Omphalos Stone"
+      ],
+      "prompt": "في God of War III، وين لقى Kratos الـOmphalos Stone؟",
+      "options": [
+        "في بطن Cronos",
+        "في قلب Gaia",
+        "في قصر Hades",
+        "في متاهة Daedalus"
+      ],
+      "reasons": [
+        "مكان تدخله في نفس الجزء، وفيه Zeus' Eagle",
+        "من عالم الأموات نفسه اللي فيه Hephaestus",
+        "المتاهة كانت فيها Pandora"
+      ],
+      "wrongOptions": [
+        {
+          "option": "في قلب Gaia",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Found in the Heart of Gaia"
+          }
+        },
+        {
+          "option": "في قصر Hades",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "في متاهة Daedalus",
+          "basis": "evidence",
+          "source": {
+            "source": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Characters_of_God_of_War",
+            "quote": "Pandora was imprisoned in the labyrinth by Zeus"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "WatchMojo",
+          "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+          "quote": "But Kratos is only there to retrieve the Omphalos Stone from Cronos’ stomach so Hephaestus can make him a weapon."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Kratos",
+          "quote": "Unexpectedly, the Omphalos Stone that Kratos was looking for was apparently in Cronos' stomach because the stone was given by Rhea to Cronos to replace the baby Zeus that was about to be eaten by Cronos."
+        }
+      ]
+    },
+    {
+      "key": "loot-medusas-gaze",
+      "template": "loot-source",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "loot-source",
+      "game": "God of War (2005)",
+      "fact": "In God of War (2005) Aphrodite gives Kratos the power to use Medusa's head.",
+      "subject": [
+        "Medusa's Gaze"
+      ],
+      "prompt": "في God of War (2005)، مين من الآلهة خلّى Kratos يستخدم راس Medusa كسلاح؟",
+      "options": [
+        "Aphrodite",
+        "Athena",
+        "Artemis",
+        "Hades"
+      ],
+      "reasons": [
+        "في الأساطير Medusa مرتبطة فيها، وهي دليل Kratos في اللعبة",
+        "عطته سيف Blade of Artemis في نفس الجزء",
+        "عطاه Army of Hades في نفس الجزء"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Athena",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Artemis",
+          "basis": "evidence",
+          "source": {
+            "source": "Screen Rant",
+            "url": "https://screenrant.com/god-war-all-greek-gods-kratos-meets-kills/",
+            "quote": "She gives Kratos the Blade of Artemis in God of War"
+          }
+        },
+        {
+          "option": "Hades",
+          "basis": "evidence",
+          "source": {
+            "source": "Screen Rant",
+            "url": "https://screenrant.com/god-war-all-greek-gods-kratos-meets-kills/",
+            "quote": "aids Kratos in Pandora's Temple by giving him the Army of Hades ability"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Screen Rant",
+          "url": "https://screenrant.com/god-war-all-greek-gods-kratos-meets-kills/",
+          "quote": "In the first God of War, Aphrodite gives Kratos the power to use Medusa's head as a weapon."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_(2005)",
+          "quote": "Medusa's Gaze - Upon killing Medusa for Aphrodite, Kratos takes her head and can use it to turn his enemies to stone."
+        }
+      ]
+    },
+    {
+      "key": "loot-stone-head",
+      "template": "loot-source",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "loot-source",
+      "game": "God of War II",
+      "fact": "In God of War II the head that turns enemies to stone is Euryale's.",
+      "subject": [
+        "Head of Euryale"
+      ],
+      "prompt": "في God of War II، السلاح اللي يحجّر الأعداء هو راس مين؟",
+      "options": [
+        "Euryale",
+        "Medusa",
+        "Stheno",
+        "Clotho"
+      ],
+      "reasons": [
+        "راسها سلاح الجزء الأول مو الثاني",
+        "أختهم الثالثة، وظهرت في Ascension",
+        "زعيمة في نفس الجزء، بس مو Gorgon"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Medusa",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War_(2005)",
+            "quote": "Upon killing Medusa for Aphrodite, Kratos takes her head"
+          }
+        },
+        {
+          "option": "Stheno",
+          "basis": "evidence",
+          "source": {
+            "source": "Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Characters_of_God_of_War",
+            "quote": "multiplayer map in Ascension"
+          }
+        },
+        {
+          "option": "Clotho",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+            "quote": "who operates and defends the Loom of Fate"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar2/temple-of-euryale-part-2/z8b42",
+          "quote": "When you defeat Euryale, you will collect her head."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+          "quote": "The severed head of Euryale, which can be used to turn enemies to stone"
+        }
+      ]
+    },
+    {
+      "key": "loot-draupnir-target",
+      "template": "loot-source",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "loot-source",
+      "game": "God of War Ragnarök",
+      "fact": "In Ragnarök the Draupnir Spear is made to kill Heimdall.",
+      "subject": [
+        "Draupnir Spear"
+      ],
+      "prompt": "في God of War Ragnarök، الـDraupnir Spear انصنع خصيصًا لمواجهة مين؟",
+      "options": [
+        "Heimdall",
+        "Thor",
+        "Odin",
+        "Garm"
+      ],
+      "reasons": [
+        "أقوى مقاتل عندهم، بس الرمح مو عشانه",
+        "الخصم الأساسي في اللعبة، بس الرمح مو عشانه",
+        "خصم ضخم في نفس الجزء، وانحلّ بسكين Atreus"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Thor",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Odin",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "Garm",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+            "quote": "Impaled with the soul of Fenrir which took over Garm's body."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Den of Geek",
+          "url": "https://www.denofgeek.com/games/god-of-war-ragnarok-ending-explained-summary-secrets/",
+          "quote": "Kratos returns to Brok and Sindri to ask for a weapon capable of killing Heimdall"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Draupnir_Spear",
+          "quote": "Kratos created his spear for the sole purpose of protecting his son from Heimdall"
+        }
+      ]
+    },
+    {
+      "key": "loot-blades-of-chaos",
+      "template": "loot-source",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "loot-source",
+      "game": "God of War (2005)",
+      "fact": "In the story of God of War (2005) Ares gives Kratos the Blades of Chaos.",
+      "subject": [
+        "Blades of Chaos"
+      ],
+      "prompt": "في قصة God of War (2005)، مين عطى Kratos الـBlades of Chaos؟",
+      "options": [
+        "Ares",
+        "Athena",
+        "Zeus",
+        "Hephaestus"
+      ],
+      "reasons": [
+        "عطته Blades of Athena في نهاية الجزء",
+        "عطاه Zeus' Fury في نفس الجزء",
+        "حداد الآلهة، وصنع له Nemesis Whip في الجزء الثالث"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Athena",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+            "quote": "The Blades given to Kratos by Athena at the end of God of War (2005)"
+          }
+        },
+        {
+          "option": "Zeus",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/God_of_War_(2005)",
+            "quote": "Zeus' Fury - A power given to Kratos by Zeus."
+          }
+        },
+        {
+          "option": "Hephaestus",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://gamepressure.com/godofwar3/the-forge-and-hephaestus/z12474",
+            "quote": "Hephaestus will forge a new weapon for you - the Nemesis Whip"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Screen Rant",
+          "url": "https://screenrant.com/god-war-all-greek-gods-kratos-meets-kills/",
+          "quote": "granted Kratos God of War's iconic Blades of Chaos"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_(2005)",
+          "quote": "Facing death, but refusing to surrender in the face of this defeat, Kratos called on the God of War, Ares, whom he promised to serve if the God would spare his men and provide the power to destroy their enemies. Ares agreed and bonded the Blades of Chaos, a pair of chained blades forged in the depths of Tartarus, to his new servant."
+        }
+      ]
+    },
+    {
+      "key": "possession-eagle",
+      "template": "godly-possession",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "possession-effect",
+      "game": "God of War III",
+      "fact": "In God of War III Zeus' Eagle gives infinite Rage of Sparta.",
+      "subject": [
+        "Godly Possession",
+        "Zeus' Eagle"
+      ],
+      "prompt": "في God of War III، وش يعطيك Zeus' Eagle؟",
+      "options": [
+        "Rage of Sparta ما تخلص",
+        "سحر ما يخلص",
+        "Red Orbs مضروبة في 10",
+        "ضربات الكومبو تنحسب بـ3"
+      ],
+      "reasons": [
+        "هذي ميزة Poseidon's Conch Shell",
+        "هذي ميزة Hermes' Coin",
+        "هذي ميزة Helios' Shield"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سحر ما يخلص",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Grants infinite Magic power."
+          }
+        },
+        {
+          "option": "Red Orbs مضروبة في 10",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Multiplies the value of any Red Orbs earned by 10."
+          }
+        },
+        {
+          "option": "ضربات الكومبو تنحسب بـ3",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Triples the Hit counter during a combo."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "GamesRadar+",
+          "url": "https://www.gamesradar.com/god-of-war-iii-guide-eyes-feathers-horns-and-godly-possessions/",
+          "quote": "Once you’ve beaten the game, you can use it to grant yourself infinite Rage of Sparta, which is to say it’ll almost make you invincible."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+          "quote": "Grants infinite Rage of Sparta."
+        }
+      ]
+    },
+    {
+      "key": "possession-helm",
+      "template": "godly-possession",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "possession-effect",
+      "game": "God of War III",
+      "fact": "In God of War III Hades' Helm maxes out the health, magic and item meters.",
+      "subject": [
+        "Godly Possession",
+        "Hades' Helm"
+      ],
+      "prompt": "الـHades' Helm في God of War III، وش يسوي لك؟",
+      "options": [
+        "يكبّر الدم والسحر والـItem",
+        "يعطيك Rage of Sparta ما تخلص",
+        "يحل الـQTE لحاله",
+        "يخفف عليك الضرر"
+      ],
+      "reasons": [
+        "هذي ميزة Zeus' Eagle",
+        "هذي ميزة Hephaestus' Ring",
+        "هذي ميزة Hercules' Shoulder Guard"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يعطيك Rage of Sparta ما تخلص",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Grants infinite Rage of Sparta."
+          }
+        },
+        {
+          "option": "يحل الـQTE لحاله",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Automatically completes most context-sensitive attacks in the game."
+          }
+        },
+        {
+          "option": "يخفف عليك الضرر",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Decreases damage taken by 1/3."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "GIGA (German)",
+          "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+          "quote": "Wirkung: Gesundheits-, Magie- und Item-Leiste werden maximiert."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+          "quote": "Maxes out Health, Magic & Item meters."
+        }
+      ]
+    },
+    {
+      "key": "possession-shield",
+      "template": "godly-possession",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "possession-effect",
+      "game": "God of War III",
+      "fact": "In God of War III Helios' Shield triples the hit counter.",
+      "subject": [
+        "Godly Possession",
+        "Helios' Shield"
+      ],
+      "prompt": "وش تأثير Helios' Shield في God of War III؟",
+      "options": [
+        "ضربات الكومبو تنحسب بـ3",
+        "الضرر عليك يخف",
+        "السحر ما يخلص",
+        "Red Orbs مضروبة في 10"
+      ],
+      "reasons": [
+        "هذي ميزة Hercules' Shoulder Guard، واسم الدرع يلخبط",
+        "هذي ميزة Poseidon's Conch Shell",
+        "هذي ميزة Hermes' Coin"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الضرر عليك يخف",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Decreases damage taken by 1/3."
+          }
+        },
+        {
+          "option": "السحر ما يخلص",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Grants infinite Magic power."
+          }
+        },
+        {
+          "option": "Red Orbs مضروبة في 10",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Multiplies the value of any Red Orbs earned by 10."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "GIGA (German)",
+          "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+          "quote": "Wirkung: Jeder Treffer zählt für den Kombo-Zähler x3."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+          "quote": "Triples the Hit counter during a combo."
+        }
+      ]
+    },
+    {
+      "key": "possession-conch",
+      "template": "godly-possession",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "possession-effect",
+      "game": "God of War III",
+      "fact": "In God of War III Poseidon's Conch Shell gives infinite magic.",
+      "subject": [
+        "Godly Possession",
+        "Poseidon's Conch Shell"
+      ],
+      "prompt": "في God of War III، أي Godly Possession تخلي السحر ما يخلص؟",
+      "options": [
+        "Poseidon's Conch Shell",
+        "Zeus' Eagle",
+        "Hephaestus' Ring",
+        "Hermes' Coin"
+      ],
+      "reasons": [
+        "تعطي Rage of Sparta ما تخلص، مو سحر",
+        "يحل الـQTE لحاله",
+        "تضاعف الـRed Orbs"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Zeus' Eagle",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Grants infinite Rage of Sparta."
+          }
+        },
+        {
+          "option": "Hephaestus' Ring",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Automatically completes most context-sensitive attacks in the game."
+          }
+        },
+        {
+          "option": "Hermes' Coin",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Multiplies the value of any Red Orbs earned by 10."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "GIGA (German)",
+          "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+          "quote": "Wirkung: Unendlich Magie"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+          "quote": "Grants infinite Magic power."
+        }
+      ]
+    },
+    {
+      "key": "possession-garter",
+      "template": "godly-possession",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "possession-effect",
+      "game": "God of War III",
+      "fact": "In God of War III Aphrodite's Garter lets Kratos use the Blades of Athena throughout the game.",
+      "subject": [
+        "Godly Possession",
+        "Aphrodite's Garter"
+      ],
+      "prompt": "أي Godly Possession تخلي الـBlades of Athena متاحة طول God of War III؟",
+      "options": [
+        "Aphrodite's Garter",
+        "Zeus' Eagle",
+        "Hera's Chalice",
+        "Hephaestus' Ring"
+      ],
+      "reasons": [
+        "تعطي Rage of Sparta ما تخلص",
+        "تنقص الدم شوي شوي",
+        "يحل الـQTE لحاله"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Zeus' Eagle",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Grants infinite Rage of Sparta."
+          }
+        },
+        {
+          "option": "Hera's Chalice",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Causes the Health meter to slowly drain over time"
+          }
+        },
+        {
+          "option": "Hephaestus' Ring",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Automatically completes most context-sensitive attacks in the game."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "GIGA (German)",
+          "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+          "quote": "Wirkung: Ihr könnt Athenes Klingen weiterhin benutzen."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+          "quote": "Allows Kratos to use Athena's Blades throughout the game, the Combat Grapple being replaced with the Rampage of the Furies and replacing the Army of Sparta magic with Divine Reckoning."
+        }
+      ]
+    },
+    {
+      "key": "possession-ring",
+      "template": "godly-possession",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "possession-effect",
+      "game": "God of War III",
+      "fact": "In God of War III Hephaestus' Ring completes most quick-time prompts by itself.",
+      "subject": [
+        "Godly Possession",
+        "Hephaestus' Ring"
+      ],
+      "prompt": "الـHephaestus' Ring في God of War III، وش فايدته؟",
+      "options": [
+        "يحل أغلب الـQTE لحاله",
+        "يخلي الـItems ما تخلص",
+        "يضاعف الـRed Orbs",
+        "يخفف عليك الضرر"
+      ],
+      "reasons": [
+        "هذي ميزة Daedalus' Schematics",
+        "هذي ميزة Hermes' Coin",
+        "هذي ميزة Hercules' Shoulder Guard"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يخلي الـItems ما تخلص",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Gives Kratos infinite Item energy."
+          }
+        },
+        {
+          "option": "يضاعف الـRed Orbs",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Multiplies the value of any Red Orbs earned by 10."
+          }
+        },
+        {
+          "option": "يخفف عليك الضرر",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Decreases damage taken by 1/3."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "GIGA (German)",
+          "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+          "quote": "Wirkung: Quicktime-Events werden automatisch gewonnen."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+          "quote": "Automatically completes most context-sensitive attacks in the game."
+        }
+      ]
+    },
+    {
+      "key": "possession-plans",
+      "template": "godly-possession",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "possession-effect",
+      "game": "God of War III",
+      "fact": "In God of War III Daedalus' Schematics give infinite item energy.",
+      "subject": [
+        "Godly Possession",
+        "Daedalus' Schematics"
+      ],
+      "prompt": "في God of War III، أي Godly Possession تخلي طاقة الـItems ما تخلص؟",
+      "options": [
+        "Daedalus' Schematics",
+        "Hephaestus' Ring",
+        "Hermes' Coin",
+        "Helios' Shield"
+      ],
+      "reasons": [
+        "يحل الـQTE لحاله",
+        "تضاعف الـRed Orbs",
+        "يضرب عداد الكومبو في 3"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Hephaestus' Ring",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Automatically completes most context-sensitive attacks in the game."
+          }
+        },
+        {
+          "option": "Hermes' Coin",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Multiplies the value of any Red Orbs earned by 10."
+          }
+        },
+        {
+          "option": "Helios' Shield",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Triples the Hit counter during a combo."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "GIGA (German)",
+          "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+          "quote": "Wirkung: Gegenstände können unendlich oft genutzt werden."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+          "quote": "Gives Kratos infinite Item energy."
+        }
+      ]
+    },
+    {
+      "key": "possession-chalice",
+      "template": "godly-possession",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "possession-effect",
+      "game": "God of War III",
+      "fact": "In God of War III Hera's Chalice slowly drains the health bar.",
+      "subject": [
+        "Godly Possession",
+        "Hera's Chalice"
+      ],
+      "prompt": "أي Godly Possession في God of War III تنقص دمك بدل ما تساعدك؟",
+      "options": [
+        "Hera's Chalice",
+        "Aphrodite's Garter",
+        "Poseidon's Conch Shell",
+        "Daedalus' Schematics"
+      ],
+      "reasons": [
+        "يخليك تستخدم Blades of Athena",
+        "يعطي سحر ما يخلص",
+        "تخلي الـItems ما تخلص"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Aphrodite's Garter",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Allows Kratos to use Athena's Blades throughout the game"
+          }
+        },
+        {
+          "option": "Poseidon's Conch Shell",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Grants infinite Magic power."
+          }
+        },
+        {
+          "option": "Daedalus' Schematics",
+          "basis": "evidence",
+          "source": {
+            "source": "God of War Wiki (Fandom)",
+            "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+            "quote": "Gives Kratos infinite Item energy."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "GIGA (German)",
+          "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+          "quote": "Wirkung: Gesundheit sinkt stetig, aber nie komplett"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+          "quote": "Causes the Health meter to slowly drain over time, never completely emptying it."
+        }
+      ]
+    },
+    {
+      "key": "place-valkyrie-olrun",
+      "template": "optional-boss-place",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) the Valkyrie Olrun is fought at Alfheim.",
+      "subject": [
+        "Optional boss",
+        "Olrun"
+      ],
+      "prompt": "في God of War (2018)، في أي عالم قتال الـValkyrie اللي اسمها Olrun؟",
+      "options": [
+        "Alfheim",
+        "Helheim",
+        "Niflheim",
+        "Muspelheim"
+      ],
+      "reasons": [
+        "فيه Valkyrie ثانية، اسمها Róta",
+        "فيه Valkyrie ثانية، اسمها Hildr",
+        "فيه Valkyrie ثانية، اسمها Göndul"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Helheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Rota - Helheim"
+          }
+        },
+        {
+          "option": "Niflheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Hildr - Niflheim"
+          }
+        },
+        {
+          "option": "Muspelheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Gondul - Muspelheim"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Newsweek",
+          "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+          "quote": "Olrun - Alfheim Light Elf Shore (Hidden Chamber of Odin) Olrun is an Evader-type Valkyrie and far faster than the others."
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+          "quote": "Valkyrie Olrun - Alfheim"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Valkyries",
+          "quote": "Olrun, the Valkyrie Historian is located in Alfheim, within a Hidden Chamber of Odin on the Light Elf Shore."
+        }
+      ]
+    },
+    {
+      "key": "place-valkyrie-rota",
+      "template": "optional-boss-place",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) the Valkyrie Róta is fought at Helheim.",
+      "subject": [
+        "Optional boss",
+        "Róta"
+      ],
+      "prompt": "الـValkyrie اللي اسمها Róta في God of War (2018)، أي عالم مكانها؟",
+      "options": [
+        "Helheim",
+        "Alfheim",
+        "Niflheim",
+        "Muspelheim"
+      ],
+      "reasons": [
+        "فيه Valkyrie ثانية، اسمها Olrun",
+        "فيه Valkyrie ثانية، اسمها Hildr",
+        "فيه Valkyrie ثانية، اسمها Göndul"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Alfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Olrun - Alfheim"
+          }
+        },
+        {
+          "option": "Niflheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Hildr - Niflheim"
+          }
+        },
+        {
+          "option": "Muspelheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Gondul - Muspelheim"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Newsweek",
+          "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+          "quote": "Rota - Helheim (Hidden Chamber of Odin)"
+        },
+        {
+          "source": "Shacknews",
+          "url": "https://www.shacknews.com/article/104634/all-hidden-chamber-locations-in-god-of-war",
+          "quote": "This hidden chamber is located in Helheim and can be found by continuing down the main path, through the large double doors, and onto the main bridge."
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+          "quote": "Valkyrie Rota - Helheim"
+        }
+      ]
+    },
+    {
+      "key": "place-valkyrie-gondul",
+      "template": "optional-boss-place",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) the Valkyrie Göndul is fought at Muspelheim.",
+      "subject": [
+        "Optional boss",
+        "Göndul"
+      ],
+      "prompt": "في God of War (2018)، أي عالم فيه قتال الـValkyrie اللي اسمها Göndul؟",
+      "options": [
+        "Muspelheim",
+        "Niflheim",
+        "Alfheim",
+        "Helheim"
+      ],
+      "reasons": [
+        "فيه Valkyrie ثانية، اسمها Hildr",
+        "فيه Valkyrie ثانية، اسمها Olrun",
+        "فيه Valkyrie ثانية، اسمها Róta"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Niflheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Hildr - Niflheim"
+          }
+        },
+        {
+          "option": "Alfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Olrun - Alfheim"
+          }
+        },
+        {
+          "option": "Helheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Rota - Helheim"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Newsweek",
+          "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+          "quote": "Gondul - Muspelheim Trial VI Gondul is a Fire-type Valkyrie, so you'll have an advantage using the Leviathan Axe."
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+          "quote": "Valkyrie Gondul - Muspelheim"
+        }
+      ]
+    },
+    {
+      "key": "place-valkyrie-hildr",
+      "template": "optional-boss-place",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) the Valkyrie Hildr is fought at Niflheim.",
+      "subject": [
+        "Optional boss",
+        "Hildr"
+      ],
+      "prompt": "قتال الـValkyrie اللي اسمها Hildr في God of War (2018)، في أي عالم؟",
+      "options": [
+        "Niflheim",
+        "Muspelheim",
+        "Alfheim",
+        "Helheim"
+      ],
+      "reasons": [
+        "فيه Valkyrie ثانية، اسمها Göndul",
+        "فيه Valkyrie ثانية، اسمها Olrun",
+        "فيه Valkyrie ثانية، اسمها Róta"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Muspelheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Gondul - Muspelheim"
+          }
+        },
+        {
+          "option": "Alfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Olrun - Alfheim"
+          }
+        },
+        {
+          "option": "Helheim",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Rota - Helheim"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Newsweek",
+          "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+          "quote": "Hildr - Niflheim Hildri is an Ice-type Valkyrie: use your Blades of Chaos to take her down. She will have plenty of the usual Valkyrie attacks like the wing combos and scythe attacks. She's basically an ice version of Gondul. Her first specialty attack is Hail Projectiles, which launch from her midsection. They will track you, but you can block until the final projectile, which is unblockable. A red flash will appear before she launches this, so ready a quick side-step and you'll be ok. Sigrun - Council of Valkyries The Valkyrie Queen, Sigrun, has every move the other eight warriors did, except for the summoning ability. Though this will be familiar by now, she is still a worthy opponent. Th"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+          "quote": "Valkyrie Hildr - Niflheim"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Valkyries",
+          "quote": "Hildr, Mistress of Battle, is located within Ivaldi's Workshop in Niflheim."
+        }
+      ]
+    },
+    {
+      "key": "place-valkyrie-gunnr",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) the Valkyrie Gunnr is fought at Thamur's Corpse.",
+      "subject": [
+        "Optional boss",
+        "Gunnr"
+      ],
+      "prompt": "في God of War (2018)، الـValkyrie اللي اسمها Gunnr في أي منطقة من Midgard؟",
+      "options": [
+        "Thamur's Corpse",
+        "The Foothills",
+        "The Mountain",
+        "The River Pass"
+      ],
+      "reasons": [
+        "فيه Valkyrie ثانية، اسمها Geirdriful",
+        "فيه Valkyrie ثانية، اسمها Eir",
+        "فيه Valkyrie ثانية، اسمها Kara"
+      ],
+      "wrongOptions": [
+        {
+          "option": "The Foothills",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Geirdriful - The Foothills"
+          }
+        },
+        {
+          "option": "The Mountain",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Eir - Mountain"
+          }
+        },
+        {
+          "option": "The River Pass",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Kara - River Pass"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PC Gamer",
+          "url": "https://pcgamer.com/god-of-war-valkyrie-locations-hidden-chamber-of-odin",
+          "quote": "Thamur's Corpse, Midgard: Gunnr"
+        },
+        {
+          "source": "Shacknews",
+          "url": "https://www.shacknews.com/article/104634/all-hidden-chamber-locations-in-god-of-war",
+          "quote": "A hidden chamber is located in the Thamur’s Corpse region in Midgard and is easily accessed after completing the main story quest, The Magic Chisel."
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+          "quote": "Valkyrie Gunnr - Thamur's corpse"
+        }
+      ]
+    },
+    {
+      "key": "place-valkyrie-geirdriful",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) the Valkyrie Geirdriful is fought at The Foothills.",
+      "subject": [
+        "Optional boss",
+        "Geirdriful"
+      ],
+      "prompt": "الـValkyrie اللي اسمها Geirdriful في God of War (2018)، وين غرفتها في Midgard؟",
+      "options": [
+        "The Foothills",
+        "Thamur's Corpse",
+        "The Mountain",
+        "The River Pass"
+      ],
+      "reasons": [
+        "فيه Valkyrie ثانية، اسمها Gunnr",
+        "فيه Valkyrie ثانية، اسمها Eir",
+        "فيه Valkyrie ثانية، اسمها Kara"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Thamur's Corpse",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Gunnr - Thamur's corpse"
+          }
+        },
+        {
+          "option": "The Mountain",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Eir - Mountain"
+          }
+        },
+        {
+          "option": "The River Pass",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Kara - River Pass"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Newsweek",
+          "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+          "quote": "Geirdriful - Foothills (Hidden Chamber of Odin) Geirdriful is a Shooter type, which means you can expect a lot of projectile attacks."
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+          "quote": "Valkyrie Geirdriful - The Foothills"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Valkyries",
+          "quote": "Geirdriful, Master of Arms is located in a Hidden Chamber of Odin at The Foothills in Midgard."
+        }
+      ]
+    },
+    {
+      "key": "place-valkyrie-eir",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) the Valkyrie Eir is fought at The Mountain.",
+      "subject": [
+        "Optional boss",
+        "Eir"
+      ],
+      "prompt": "في God of War (2018)، أي منطقة من Midgard فيها الـValkyrie اللي اسمها Eir؟",
+      "options": [
+        "The Mountain",
+        "The Foothills",
+        "Thamur's Corpse",
+        "The River Pass"
+      ],
+      "reasons": [
+        "فيه Valkyrie ثانية، اسمها Geirdriful",
+        "فيه Valkyrie ثانية، اسمها Gunnr",
+        "فيه Valkyrie ثانية، اسمها Kara"
+      ],
+      "wrongOptions": [
+        {
+          "option": "The Foothills",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Geirdriful - The Foothills"
+          }
+        },
+        {
+          "option": "Thamur's Corpse",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Gunnr - Thamur's corpse"
+          }
+        },
+        {
+          "option": "The River Pass",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Kara - River Pass"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Newsweek",
+          "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+          "quote": "Eir - The Mountain (Hidden Chamber of Odin) Eir is a Defender-type Valkyrie who uses a shield to block your attacks, even after her own moves to avoid being hit."
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+          "quote": "Valkyrie Eir - Mountain"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Valkyries",
+          "quote": "Eir, the Healer, is located in a Hidden Chamber in Midgard's Heart of the Mountain."
+        }
+      ]
+    },
+    {
+      "key": "place-valkyrie-sigrun",
+      "template": "optional-boss-place",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) Sigrún can be fought only after the other eight Valkyries.",
+      "subject": [
+        "Optional boss",
+        "Sigrún"
+      ],
+      "prompt": "في God of War (2018)، أي Valkyrie ما ينفتح قتالها إلا بعد هزيمة الثمان الباقيات؟",
+      "options": [
+        "Sigrún",
+        "Gunnr",
+        "Hildr",
+        "Göndul"
+      ],
+      "reasons": [
+        "من الثمان، في Thamur's Corpse",
+        "من الثمان، في Niflheim",
+        "من الثمان، في Muspelheim"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Gunnr",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Gunnr - Thamur's corpse"
+          }
+        },
+        {
+          "option": "Hildr",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Hildr - Niflheim"
+          }
+        },
+        {
+          "option": "Göndul",
+          "basis": "evidence",
+          "source": {
+            "source": "Gamepressure",
+            "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+            "quote": "Valkyrie Gondul - Muspelheim"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Valkyries",
+          "quote": "once all eight of the other Valkyries have been defeated"
+        },
+        {
+          "source": "Newsweek",
+          "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+          "quote": "The ninth Valkyrie location can only be accessed once you've defeated the other eight and take their helmets to the Council of Valkyries, on the north side of Lake of Nine."
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+          "quote": "After collecting the eight helmets, you have to get to the Council of Valkyrias and place all the helmets on the thrones."
+        }
+      ]
+    },
+    {
+      "key": "place-berserker-fraekni",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War Ragnarök",
+      "fact": "In God of War Ragnarök Fraekni the Zealous is fought in Midgard.",
+      "subject": [
+        "Optional boss",
+        "Fraekni the Zealous"
+      ],
+      "prompt": "في God of War Ragnarök، في أي عالم قبر Fraekni the Zealous من الـBerserkers؟",
+      "options": [
+        "Midgard",
+        "Svartalfheim",
+        "Vanaheim",
+        "Alfheim"
+      ],
+      "reasons": [
+        "فيه قبر Berserker ثاني، لـBeigadr the Feared",
+        "فيه قبر Berserker ثاني، لـHaklangr the Bearded",
+        "فيه قبر Berserker ثاني، لـHjalti the Stolid"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Svartalfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#5 – Svartalfheim, Alberich Island: Beigadr the Feared"
+          }
+        },
+        {
+          "option": "Vanaheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#11 – Vanaheim, The Sinkholes: Haklangr the Bearded"
+          }
+        },
+        {
+          "option": "Alfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#9 – Alfheim, The Forbidden Sands: Hjalti the Stolid"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war-ragnarok/list-of-all-bosses/ze105fb",
+          "quote": "Fraekni the Zealous - She is a berserker from the Lake of Nine region in Midgard."
+        },
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+          "quote": "#1 – Midgard, Lake of Nine: Fraekni the Zealous"
+        }
+      ]
+    },
+    {
+      "key": "place-berserker-bodvar",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War Ragnarök",
+      "fact": "In God of War Ragnarök Bodvar the Fierce is fought in Svartalfheim.",
+      "subject": [
+        "Optional boss",
+        "Bodvar the Fierce"
+      ],
+      "prompt": "Bodvar وStarolfr من الـBerserkers يقاتلون سوا. في أي عالم من God of War Ragnarök؟",
+      "options": [
+        "Svartalfheim",
+        "Midgard",
+        "Niflheim",
+        "Vanaheim"
+      ],
+      "reasons": [
+        "فيه قبر Berserker ثاني، لـFraekni the Zealous",
+        "فيه قبر Berserker ثاني، لـSkjothendi the Unerring",
+        "فيه قبر Berserker ثاني، لـHaklangr the Bearded"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Midgard",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#1 – Midgard, Lake of Nine: Fraekni the Zealous"
+          }
+        },
+        {
+          "option": "Niflheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#12 – Niflheim, Mist Fields: Skjothendi the Unerring"
+          }
+        },
+        {
+          "option": "Vanaheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#11 – Vanaheim, The Sinkholes: Haklangr the Bearded"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+          "quote": "#2 & #3 – Svartalfheim, Jarnsmida Pitmines: Bodvar the Fierce and Starolfr the Troublesome"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war-ragnarok/bodvar-and-starolfr/z0106a8",
+          "quote": "Bodvar the Fierce and StarStarolfr the Troublesome are a pair of berserk optional bosses from the God of War Ragnarok game. From this guide page, you will learn how to reach the Berserkers Gravestone in the Jarnsmid mine in Svartalfheim and how to avoid the attacks of the 2 berserk souls."
+        }
+      ]
+    },
+    {
+      "key": "place-berserker-hardrefill",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War Ragnarök",
+      "fact": "In God of War Ragnarök Hardrefill the Callous is fought in Svartalfheim.",
+      "subject": [
+        "Optional boss",
+        "Hardrefill the Callous"
+      ],
+      "prompt": "في God of War Ragnarök، أي عالم فيه قتال Hardrefill the Callous من الـBerserkers؟",
+      "options": [
+        "Svartalfheim",
+        "Alfheim",
+        "Midgard",
+        "Niflheim"
+      ],
+      "reasons": [
+        "فيه قبر Berserker ثاني، لـHjalti the Stolid",
+        "فيه قبر Berserker ثاني، لـFraekni the Zealous",
+        "فيه قبر Berserker ثاني، لـSkjothendi the Unerring"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Alfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#9 – Alfheim, The Forbidden Sands: Hjalti the Stolid"
+          }
+        },
+        {
+          "option": "Midgard",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#1 – Midgard, Lake of Nine: Fraekni the Zealous"
+          }
+        },
+        {
+          "option": "Niflheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#12 – Niflheim, Mist Fields: Skjothendi the Unerring"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+          "quote": "#4 – Svartalfheim, Nidavellir: Hardrefill the Callous"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war-ragnarok/hardrefill-the-callous/z0105c7",
+          "quote": "Hardrefill the Callous is a berserker - an optional boss in God of War Ragnarok. This guide page explains where the Berserker Gravestone is in Nidavellir in the Svartalfheim realm, how to avoid Hardrefill's attacks and how to defeat the boss."
+        }
+      ]
+    },
+    {
+      "key": "place-berserker-beigadr",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War Ragnarök",
+      "fact": "In God of War Ragnarök Beigadr the Feared is fought in Svartalfheim.",
+      "subject": [
+        "Optional boss",
+        "Beigadr the Feared"
+      ],
+      "prompt": "Beigadr the Feared من الـBerserkers، في أي عالم من God of War Ragnarök؟",
+      "options": [
+        "Svartalfheim",
+        "Vanaheim",
+        "Alfheim",
+        "Midgard"
+      ],
+      "reasons": [
+        "فيه قبر Berserker ثاني، لـHaklangr the Bearded",
+        "فيه قبر Berserker ثاني، لـHjalti the Stolid",
+        "فيه قبر Berserker ثاني، لـFraekni the Zealous"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Vanaheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#11 – Vanaheim, The Sinkholes: Haklangr the Bearded"
+          }
+        },
+        {
+          "option": "Alfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#9 – Alfheim, The Forbidden Sands: Hjalti the Stolid"
+          }
+        },
+        {
+          "option": "Midgard",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#1 – Midgard, Lake of Nine: Fraekni the Zealous"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+          "quote": "#5 – Svartalfheim, Alberich Island: Beigadr the Feared"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war-ragnarok/beigadr-the-feared/z0105df",
+          "quote": "Beigadr the Feared is one of the berserkers - optional bosses in God of War Ragnarok. On this page of the guide, you will find information on where the Berserker Gravestone is located in Svartalfheim, how to avoid Beigadr's attacks and how to defeat the boss."
+        }
+      ]
+    },
+    {
+      "key": "place-berserker-svipdagr",
+      "template": "optional-boss-place",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War Ragnarök",
+      "fact": "In God of War Ragnarök Svipdagr the Cold is fought in Alfheim.",
+      "subject": [
+        "Optional boss",
+        "Svipdagr the Cold"
+      ],
+      "prompt": "في God of War Ragnarök، في أي عالم قتال Svipdagr والـSisters of Illska مع بعض؟",
+      "options": [
+        "Alfheim",
+        "Vanaheim",
+        "Niflheim",
+        "Midgard"
+      ],
+      "reasons": [
+        "فيه قبر Berserker ثاني، لـHaklangr the Bearded",
+        "فيه قبر Berserker ثاني، لـSkjothendi the Unerring",
+        "فيه قبر Berserker ثاني، لـFraekni the Zealous"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Vanaheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#11 – Vanaheim, The Sinkholes: Haklangr the Bearded"
+          }
+        },
+        {
+          "option": "Niflheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#12 – Niflheim, Mist Fields: Skjothendi the Unerring"
+          }
+        },
+        {
+          "option": "Midgard",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#1 – Midgard, Lake of Nine: Fraekni the Zealous"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+          "quote": "#6 & #7 & #8 – Alfheim, The Barrens: Svipdagr the Cold and Sisters of Illska"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war-ragnarok/svipdagr-and-sisters-of-illska/zc106a4",
+          "quote": "On this page of the guide you will find information on how to defeat 3 female Berserkers - Svipdagr the Cold and Sisters of Illska. This is one of the most difficult fights in God of War Ragnarok. You will learn where to find the Berserker Gravestone in Alfheim, how to act during the battle and in what order to eliminate the bosses."
+        }
+      ]
+    },
+    {
+      "key": "place-berserker-hjalti",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War Ragnarök",
+      "fact": "In God of War Ragnarök Hjalti the Stolid is fought in Alfheim.",
+      "subject": [
+        "Optional boss",
+        "Hjalti the Stolid"
+      ],
+      "prompt": "قتال Hjalti the Stolid من الـBerserkers، في أي عالم من God of War Ragnarök؟",
+      "options": [
+        "Alfheim",
+        "Svartalfheim",
+        "Vanaheim",
+        "Niflheim"
+      ],
+      "reasons": [
+        "فيه قبر Berserker ثاني، لـBeigadr the Feared",
+        "فيه قبر Berserker ثاني، لـHaklangr the Bearded",
+        "فيه قبر Berserker ثاني، لـSkjothendi the Unerring"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Svartalfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#5 – Svartalfheim, Alberich Island: Beigadr the Feared"
+          }
+        },
+        {
+          "option": "Vanaheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#11 – Vanaheim, The Sinkholes: Haklangr the Bearded"
+          }
+        },
+        {
+          "option": "Niflheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#12 – Niflheim, Mist Fields: Skjothendi the Unerring"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+          "quote": "#9 – Alfheim, The Forbidden Sands: Hjalti the Stolid"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war-ragnarok/hjalti-the-stolid/zb106a3",
+          "quote": "Hjalti the Stolid is one of the berserk souls - an optional boss of God of War Ragnarok. On this page of the guide, we explain how to unlock the Berserks Gravestone in the Forbidden Sands in Alfheim, what Hjalti's main attacks are, and how to defeat the boss."
+        }
+      ]
+    },
+    {
+      "key": "place-berserker-hvitserkr",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War Ragnarök",
+      "fact": "In God of War Ragnarök Hvitserkr the Bold is fought in Vanaheim.",
+      "subject": [
+        "Optional boss",
+        "Hvitserkr the Bold"
+      ],
+      "prompt": "في God of War Ragnarök، قبر Hvitserkr the Bold من الـBerserkers موجود في أي عالم؟",
+      "options": [
+        "Vanaheim",
+        "Midgard",
+        "Alfheim",
+        "Svartalfheim"
+      ],
+      "reasons": [
+        "فيه قبر Berserker ثاني، لـFraekni the Zealous",
+        "فيه قبر Berserker ثاني، لـHjalti the Stolid",
+        "فيه قبر Berserker ثاني، لـBeigadr the Feared"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Midgard",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#1 – Midgard, Lake of Nine: Fraekni the Zealous"
+          }
+        },
+        {
+          "option": "Alfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#9 – Alfheim, The Forbidden Sands: Hjalti the Stolid"
+          }
+        },
+        {
+          "option": "Svartalfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#5 – Svartalfheim, Alberich Island: Beigadr the Feared"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+          "quote": "#10 – Vanaheim, Pilgrim’s Landing: Hvitserkr the Bold"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war-ragnarok/hvitserkr-the-bold/z21069b",
+          "quote": "Hvitserkr the Bold is one of the beserkers - optional bosses in God of War Ragnarok. On this page of the guide we explain where to find the soul of the berserk in Vanaheim, what main attacks Hvitserkr has and how to defeat the boss."
+        }
+      ]
+    },
+    {
+      "key": "place-berserker-haklangr",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War Ragnarök",
+      "fact": "In God of War Ragnarök Haklangr the Bearded is fought in Vanaheim.",
+      "subject": [
+        "Optional boss",
+        "Haklangr the Bearded"
+      ],
+      "prompt": "في أي عالم قبر Haklangr the Bearded من الـBerserkers في God of War Ragnarök؟",
+      "options": [
+        "Vanaheim",
+        "Niflheim",
+        "Svartalfheim",
+        "Alfheim"
+      ],
+      "reasons": [
+        "فيه قبر Berserker ثاني، لـSkjothendi the Unerring",
+        "فيه قبر Berserker ثاني، لـBeigadr the Feared",
+        "فيه قبر Berserker ثاني، لـHjalti the Stolid"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Niflheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#12 – Niflheim, Mist Fields: Skjothendi the Unerring"
+          }
+        },
+        {
+          "option": "Svartalfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#5 – Svartalfheim, Alberich Island: Beigadr the Feared"
+          }
+        },
+        {
+          "option": "Alfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#9 – Alfheim, The Forbidden Sands: Hjalti the Stolid"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+          "quote": "#11 – Vanaheim, The Sinkholes: Haklangr the Bearded"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war-ragnarok/haklangr-the-bearded/z910699",
+          "quote": "Haklangr the Bearded is one of the beserkers - optional bosses in God of War Ragnarok. On this page of the guide we explain where to meet the soul of the berserker in Vanaheim, what Haklangr's most important attacks are and how to defeat the boss."
+        }
+      ]
+    },
+    {
+      "key": "place-berserker-skjothendi",
+      "template": "optional-boss-place",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War Ragnarök",
+      "fact": "In God of War Ragnarök Skjothendi the Unerring is fought in Niflheim.",
+      "subject": [
+        "Optional boss",
+        "Skjothendi the Unerring"
+      ],
+      "prompt": "في God of War Ragnarök، أي عالم فيه Skjothendi the Unerring من الـBerserkers؟",
+      "options": [
+        "Niflheim",
+        "Alfheim",
+        "Vanaheim",
+        "Svartalfheim"
+      ],
+      "reasons": [
+        "فيه قبر Berserker ثاني، لـHjalti the Stolid",
+        "فيه قبر Berserker ثاني، لـHaklangr the Bearded",
+        "فيه قبر Berserker ثاني، لـBeigadr the Feared"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Alfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#9 – Alfheim, The Forbidden Sands: Hjalti the Stolid"
+          }
+        },
+        {
+          "option": "Vanaheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#11 – Vanaheim, The Sinkholes: Haklangr the Bearded"
+          }
+        },
+        {
+          "option": "Svartalfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#5 – Svartalfheim, Alberich Island: Beigadr the Feared"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+          "quote": "#12 – Niflheim, Mist Fields: Skjothendi the Unerring"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war-ragnarok/skjothendi-the-unerring/za106a2",
+          "quote": "Skjothendi the Infallible is one of the berserks - optional bosses in the game God of War Ragnarok. On this page of the guide you will learn how to reach the Berserker Gravesone in Niflheim, what Skjothendi's main attacks are and how to defeat the boss."
+        }
+      ]
+    },
+    {
+      "key": "place-berserker-hrolf",
+      "template": "optional-boss-place",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "fight-place",
+      "game": "God of War Ragnarök",
+      "fact": "In God of War Ragnarök King Hrolf is fought in Midgard.",
+      "subject": [
+        "Optional boss",
+        "King Hrolf"
+      ],
+      "prompt": "في God of War Ragnarök، في أي عالم قبر King Hrolf ملك الـBerserkers؟",
+      "options": [
+        "Midgard",
+        "Niflheim",
+        "Svartalfheim",
+        "Vanaheim"
+      ],
+      "reasons": [
+        "فيه قبر Berserker ثاني، لـSkjothendi the Unerring",
+        "فيه قبر Berserker ثاني، لـBeigadr the Feared",
+        "فيه قبر Berserker ثاني، لـHaklangr the Bearded"
+      ],
+      "wrongOptions": [
+        {
+          "option": "Niflheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#12 – Niflheim, Mist Fields: Skjothendi the Unerring"
+          }
+        },
+        {
+          "option": "Svartalfheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#5 – Svartalfheim, Alberich Island: Beigadr the Feared"
+          }
+        },
+        {
+          "option": "Vanaheim",
+          "basis": "evidence",
+          "source": {
+            "source": "PowerPyx",
+            "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+            "quote": "#11 – Vanaheim, The Sinkholes: Haklangr the Bearded"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+          "quote": "#13 – Midgard, King’s Grave: King Hrolf"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war-ragnarok/king-hrolf-kraki/ze106af",
+          "quote": "King Hrolf Kraki is the most powerful berserk - optional bosses of the game God of War Ragnarok. This page of the guide contains a description of the confrontation with King Hrolf in the region of the King's Grave in Midgard. You will learn how to prepare for the clash with the boss and how to react to the berserk's attacks."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Light of Dawn (Chains of Olympus) from Eos",
+      "reason": "Eos is the goddess of dawn, so the name gives it away; the wiki also ties it to the Primordial Fire."
+    },
+    {
+      "what": "Who forged the Draupnir Spear",
+      "reason": "«The Lady of the Forge» answers itself, and Brok, who commissions and blesses it, is close to a second answer. Asked as «made to face whom?» instead."
+    },
+    {
+      "what": "Claws of Hades, Boots of Hermes, Head of Helios, Icarus Wings, Atlas Quake, Blade of Artemis, Army of Hades, Barbarian Hammer",
+      "reason": "The item's name holds its owner."
+    },
+    {
+      "what": "Nemean Cestus from Hercules",
+      "reason": "Already the answer of the Hercules question in famous-ends."
+    },
+    {
+      "what": "Rage of the Titans, Spear of Destiny",
+      "reason": "The sources disagree on where they come from."
+    },
+    {
+      "what": "Hercules' Shoulder Guard: less damage",
+      "reason": "A guard that guards: the name gives it away. Its effect stays as a wrong option."
+    },
+    {
+      "what": "Hermes' Coin: Red Orbs x10",
+      "reason": "A coin that multiplies currency: the name gives it away. Its effect stays as a wrong option."
+    },
+    {
+      "what": "Valkyrie Kara",
+      "reason": "The sources name her place differently: Witch's Cave (Fandom, Shacknews) and River Pass (Gamepressure)."
+    },
+    {
+      "what": "Sigrún: where is she?",
+      "reason": "«Council of Valkyries» answers itself. Asked as «who comes after the other eight?» instead."
+    }
+  ]
+}
