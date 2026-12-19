@@ -25,7 +25,9 @@ export const PERSON_PHRASES = {
   writing: "الكتابة عند",
   /** Moving the room on to the next question. */
   moving: "الانتقال عند",
-  /** Starting a challenge, or a round of it. */
+  /** Playing the first turn of a challenge. */
+  opening: "أول دور على",
+  /** Pressing start: a challenge, or a round of it. */
   start: "البداية عند",
   /** Caught the clue first. */
   grab: "اللقطة عند",

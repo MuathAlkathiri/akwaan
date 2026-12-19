@@ -304,7 +304,7 @@ function LobbyTitle({
               starting! % 2 === 0 ? "bg-team-a" : "bg-team-b",
             )}
           />
-          {personPhrase("start", startingTeam.teamName)}
+          {personPhrase("opening", startingTeam.teamName)}
         </span>
       )}
     </div>

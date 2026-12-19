@@ -71,7 +71,7 @@ export function MatchShell({
     ? teamIdentityOf(activeTeamId, teams)
     : undefined;
   const availableActions = match?.availableActions ?? [];
-  // The preflight card carries its own compact "البداية عند {team}" chip, so the Match-wide
+  // The preflight card carries its own compact "أول دور على {team}" chip, so the Match-wide
   // active-team band would only repeat it there. The band (and the manual-turn
   // control it hosts) stays for every other stage — its logic is untouched.
   // Nothing has a turn before the session starts, so the band would be

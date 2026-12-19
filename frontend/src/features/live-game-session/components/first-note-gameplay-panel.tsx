@@ -765,7 +765,7 @@ export function FirstNoteGameplayPanel({
             : navName
               ? {
                   kind: "line",
-                  text: `${personPhrase("moving", navName)}…`,
+                  text: personPhrase("moving", navName),
                   slot: slotOf(navigator?.teamId),
                   ...(navPerson?.avatarKey
                     ? { avatarKey: navPerson.avatarKey }

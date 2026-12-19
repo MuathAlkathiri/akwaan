@@ -103,7 +103,7 @@ export function Top5TvScreen({
       status: active ? (
         team.decider ? (
           <FieldTurnStatus
-            kind="turn"
+            kind="decision"
             name={team.decider.name}
             avatarKey={team.decider.avatarKey}
             slot={team.slot}

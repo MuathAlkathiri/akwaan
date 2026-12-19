@@ -90,9 +90,9 @@ export function closestVoiceTurnTitle(teamName: string): string {
   return `دور ${teamName} يقلّدون!`;
 }
 
-/** «بعد المقطع، البداية عند معذه». */
+/** «بعد المقطع، أول دور على معذه». */
 export function closestVoiceStartsLine(teamName: string): string {
-  return `بعد المقطع، ${personPhrase("start", teamName)}`;
+  return `بعد المقطع، ${personPhrase("opening", teamName)}`;
 }
 
 /** «معذه أقرب للمقطع!». */

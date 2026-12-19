@@ -158,7 +158,7 @@ export function ChallengePreflight({
                     ).dot,
                   )}
                 />
-                {personPhrase("start", preflight.teams[starting]!.teamName)}
+                {personPhrase("opening", preflight.teams[starting]!.teamName)}
               </span>
             )}
           </div>
