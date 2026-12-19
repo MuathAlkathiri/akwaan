@@ -276,16 +276,29 @@ export function RyoPhoneRead({
           data-testid="ryo-phone-read-panel"
           className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5"
         >
-          <span className="block h-[clamp(48px,14dvh,112px)] w-[clamp(44px,13dvh,104px)]">
-            <TeamMascot slot={answeringSlot} className="size-full" />
-          </span>
-          <strong className="text-center font-play text-[clamp(20px,3.4dvh,26px)] font-bold leading-9">
-            {copy?.title ?? (
-              <>
-                <bdi>{answeringName}</bdi> بيعرفها؟
-              </>
+          <div
+            className={cn(
+              "flex flex-col items-center gap-1.5",
+              // What they said needs the room on a short phone.
+              line && "[@media(max-height:720px)]:flex-row",
             )}
-          </strong>
+          >
+            <span
+              className={cn(
+                "block h-[clamp(48px,14dvh,112px)] w-[clamp(44px,13dvh,104px)]",
+                line && "h-[clamp(44px,calc(14dvh-40px),104px)]",
+              )}
+            >
+              <TeamMascot slot={answeringSlot} className="size-full" />
+            </span>
+            <strong className="text-center font-play text-[clamp(20px,3.4dvh,26px)] font-bold leading-9">
+              {copy?.title ?? (
+                <>
+                  <bdi>{answeringName}</bdi> بيعرفها؟
+                </>
+              )}
+            </strong>
+          </div>
           {line}
         </div>
         {!canAct && holderName && (

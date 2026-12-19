@@ -1,0 +1,173 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { games1 } from "./packs/games-1";
+import type { ChallengeResult } from "./rules";
+import { trackTrial } from "./track";
+import { TrialPage } from "./trial-page";
+
+vi.mock("./track", async (original) => ({
+  ...(await original<typeof import("./track")>()),
+  trackTrial: vi.fn(),
+}));
+vi.mock("./trial-card-image", async (original) => ({
+  ...(await original<typeof import("./trial-card-image")>()),
+  renderTrialCardPng: () => Promise.resolve(null),
+}));
+
+// Each challenge is one button here; what it reports is set by the test.
+const outcome: { current: ChallengeResult } = {
+  current: { winner: "player", points: 30, max: 30 },
+};
+function fake(name: string) {
+  return function Fake({
+    onFinish,
+  }: {
+    onFinish: (result: ChallengeResult) => void;
+  }) {
+    return (
+      <button
+        onClick={() => {
+          onFinish(outcome.current);
+          onFinish(outcome.current);
+        }}
+      >
+        {name}
+      </button>
+    );
+  };
+}
+vi.mock("./challenges/colour-challenge", () => ({
+  ColourChallenge: fake("colour"),
+}));
+vi.mock("./challenges/ryo-challenge", () => ({ RyoChallenge: fake("ryo") }));
+vi.mock("./challenges/race-challenge", () => ({
+  RaceChallenge: fake("race"),
+}));
+
+const events = () => vi.mocked(trackTrial).mock.calls.map((call) => call[2]);
+const tap = (name: string | RegExp) =>
+  fireEvent.click(screen.getByRole("button", { name }));
+
+const results: Record<string, ChallengeResult> = {
+  colour: { winner: "player", points: 30, max: 30 },
+  ryo: { winner: "player", points: 40, max: 40 },
+  race: { winner: "player", points: 30, max: 30 },
+};
+function play(name: string, result = results[name]) {
+  tap("يلا");
+  outcome.current = result;
+  tap(name);
+}
+async function open() {
+  render(<TrialPage pack={games1} />);
+  await act(async () => undefined);
+}
+
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+  window.localStorage.clear();
+  window.history.replaceState(null, "", "/try?from=snap");
+  vi.mocked(trackTrial).mockClear();
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe("the solo trial page", () => {
+  it("opens on the dare, with no game picture in sight", async () => {
+    await open();
+    expect(
+      screen.getByRole("heading", { name: "تقدر على معذه؟" }),
+    ).toBeVisible();
+    expect(screen.getByText("3 تحديات، بدون تسجيل")).toBeVisible();
+    expect(
+      screen.getByText("معذه خصم تجريبي، وحركاته نفسها للكل"),
+    ).toBeVisible();
+    expect(screen.getByRole("button", { name: "ابدأ" })).toBeVisible();
+    // Akwaan's own logo is the only picture.
+    expect([...document.querySelectorAll("img")].map((img) => img.alt)).toEqual(
+      ["أكوان"],
+    );
+  });
+
+  it("plays the three challenges to a result and counts each step once", async () => {
+    await open();
+    tap("ابدأ");
+    expect(screen.getByText("التحدي 1 من 3")).toBeVisible();
+    play("colour");
+    expect(screen.getByText("التحدي 2 من 3")).toBeVisible();
+    play("ryo");
+    play("race");
+    expect(screen.getByRole("heading")).toHaveTextContent("غلبت معذه 3-0");
+    expect(screen.getByTestId("trial-score-total")).toHaveTextContent("100");
+    expect(events()).toEqual([
+      "open",
+      "start",
+      "finish-1",
+      "finish-2",
+      "finish-3",
+      "complete",
+    ]);
+    expect(vi.mocked(trackTrial).mock.calls[0]).toEqual([
+      games1,
+      "snap",
+      "open",
+    ]);
+  });
+
+  it("picks up where the player left off, without counting a second start", async () => {
+    await open();
+    tap("ابدأ");
+    play("colour");
+    document.body.innerHTML = "";
+    vi.mocked(trackTrial).mockClear();
+    await open();
+    expect(screen.getByRole("button", { name: "من البداية" })).toBeVisible();
+    tap("كمّل");
+    expect(screen.getByText("التحدي 2 من 3")).toBeVisible();
+    expect(events()).toEqual(["open"]);
+  });
+
+  it("forgets the old run when the player starts over", async () => {
+    await open();
+    tap("ابدأ");
+    play("colour");
+    document.body.innerHTML = "";
+    await open();
+    tap("من البداية");
+    expect(screen.getByText("التحدي 1 من 3")).toBeVisible();
+    document.body.innerHTML = "";
+    await open();
+    expect(screen.queryByRole("button", { name: "كمّل" })).toBeNull();
+  });
+
+  it("shares the first result after a replay, even when storage is blocked", async () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
+    await open();
+    tap("ابدأ");
+    const lost = { winner: "opponent" as const, points: 10 };
+    play("colour", { ...lost, max: 30 });
+    play("ryo", { ...lost, max: 40 });
+    play("race", { ...lost, max: 30 });
+    expect(screen.getByTestId("trial-score-total")).toHaveTextContent("30");
+    tap("العب مرة ثانية");
+    play("colour");
+    play("ryo");
+    play("race");
+    expect(screen.getByTestId("trial-score-total")).toHaveTextContent("100");
+    expect(screen.getByText(/تنشر أول نتيجة لك: 30 من 100/)).toBeVisible();
+    // The second run is a run of its own.
+    expect(events().filter((event) => event === "complete")).toHaveLength(2);
+    expect(events().filter((event) => event === "open")).toHaveLength(1);
+  });
+});

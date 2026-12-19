@@ -35,9 +35,22 @@ function question(
   };
 }
 
+/**
+ * An English name that ends in a mark or brackets, held together inside Arabic:
+ * «Quick Step+» would otherwise show as «+Quick Step».
+ */
+const ltr = (name: string) => `\u2066${name}\u2069`;
+
 const file = (name: string) => `/try/games-1/${name}`;
 
-export const games1: TrialPack = {
+/**
+ * The files in `public/try/games-1/`. A question whose picture or clip is not
+ * listed here asks its text alternate from the start, so one file can be pulled
+ * by deleting its line. Empty until the owner approves fetching them.
+ */
+const PUBLISHED_FILES: readonly string[] = [];
+
+const games1Draft: TrialPack = {
   id: "games-1",
   version: 1,
   title: "الألعاب",
@@ -102,7 +115,7 @@ export const games1: TrialPack = {
           question: question(
             "ryo-cod-hive",
             COD,
-            "مين سلاحه H.I.V.E. في Black Ops 3؟",
+            `مين سلاحه ${ltr("H.I.V.E.")} في Black Ops 3؟`,
             ["Seraph", ["Nomad"], "Spectre", "Battery"],
           ),
         },
@@ -164,9 +177,9 @@ export const games1: TrialPack = {
               "صوت المعلق هذا من أي جزء؟",
               [
                 "Call of Duty 4",
-                "Modern Warfare 3 (2011)",
+                ltr("Modern Warfare 3 (2011)"),
                 "Black Ops",
-                ["Modern Warfare 2 (2009)"],
+                [ltr("Modern Warfare 2 (2009)")],
               ],
               {
                 media: {
@@ -289,12 +302,12 @@ export const games1: TrialPack = {
             hard: question(
               "race-fifa-mendes",
               FIFA,
-              "بطاقة نونو مينديز TOTY في FC 26 فيها Quick Step+ وJockey+، وش الثالث؟",
+              `بطاقة نونو مينديز TOTY في FC 26 فيها ${ltr("Quick Step+")} و${ltr("Jockey+")}، وش الثالث؟`,
               [
-                ["Pinged Pass+"],
-                "Long Ball Pass+",
-                "Incisive Pass+",
-                "Tiki Taka+",
+                [ltr("Pinged Pass+")],
+                ltr("Long Ball Pass+"),
+                ltr("Incisive Pass+"),
+                ltr("Tiki Taka+"),
               ],
               {
                 media: {
@@ -316,3 +329,44 @@ export const games1: TrialPack = {
     },
   ],
 };
+
+/** The pack as it plays when only `files` are there to be shown. */
+export function games1With(files: readonly string[]): TrialPack {
+  const asked = (entry: TrialQuestion): TrialQuestion =>
+    entry.media &&
+    entry.alternate &&
+    !files.some((name) => file(name) === entry.media?.url)
+      ? entry.alternate
+      : entry;
+  return {
+    ...games1Draft,
+    challenges: games1Draft.challenges.map((challenge) =>
+      challenge.kind === "race"
+        ? {
+            ...challenge,
+            turns: challenge.turns.map((turn) => ({
+              ...turn,
+              questions: {
+                easy: asked(turn.questions.easy),
+                medium: asked(turn.questions.medium),
+                hard: asked(turn.questions.hard),
+              },
+            })),
+          }
+        : challenge,
+    ),
+  };
+}
+
+/** Every file the pack was written for. */
+export const GAMES_1_FILES: readonly string[] = [
+  "cod-map.webp",
+  "cod-weapon.webp",
+  "cod-announcer.mp3",
+  "fifa-neuer.webp",
+  "fifa-mendes.webp",
+  "gta-cal.webp",
+  "gta-boobie.webp",
+];
+
+export const games1: TrialPack = games1With(PUBLISHED_FILES);

@@ -270,7 +270,13 @@ export function MarhalaPhoneAnswer({
                 <span className="size-[min(5.6dvh,44px)] flex-none rounded-xl bg-[#57429F] text-center text-[25px] leading-[min(5.4dvh,42px)] text-white">
                   {OPTION_LETTERS[index]}
                 </span>
-                <span className="line-clamp-2 min-w-0 text-[clamp(18px,3dvh,25px)] leading-tight">
+                <span
+                  className={cn(
+                    "line-clamp-2 min-w-0 text-[clamp(18px,3dvh,25px)] leading-tight",
+                    // Two lines at full size would touch a lower button's edge.
+                    compact && option.label.length > 18 && "text-[18px]",
+                  )}
+                >
                   <BidiText>{option.label}</BidiText>
                 </span>
               </button>

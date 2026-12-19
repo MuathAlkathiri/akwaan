@@ -1,3 +1,5 @@
+import { existsSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   validateTrialPack,
@@ -6,7 +8,10 @@ import {
   type TrialQuestion,
 } from "./pack";
 import { ALL_TRIAL_PACKS, CURRENT_TRIAL_PACK, trialPackById } from "./packs";
-import { games1 } from "./packs/games-1";
+import { GAMES_1_FILES, games1, games1With } from "./packs/games-1";
+
+/** The pack as written, every picture and clip in place. */
+const withMedia = games1With(GAMES_1_FILES);
 
 type Of<K extends TrialChallenge["kind"]> = Extract<
   TrialChallenge,
@@ -14,7 +19,7 @@ type Of<K extends TrialChallenge["kind"]> = Extract<
 >;
 
 function broken(change: (pack: TrialPack) => void): string[] {
-  const pack = structuredClone(games1);
+  const pack = structuredClone(withMedia);
   change(pack);
   return validateTrialPack(pack);
 }
@@ -27,6 +32,40 @@ describe("the solo trial packs", () => {
   it.each(ALL_TRIAL_PACKS)("$id is valid", (pack) =>
     expect(validateTrialPack(pack)).toEqual([]),
   );
+
+  it("games-1 is valid with every picture and clip in place", () => {
+    expect(validateTrialPack(withMedia)).toEqual([]);
+  });
+
+  it("asks the text alternate of any file that is not published", () => {
+    const hard = (files: string[]) =>
+      part(games1With(files), "race").turns.map((turn) => turn.questions.hard);
+    expect(hard([]).map((question) => question.id)).toEqual([
+      "race-cod-announcer-alt",
+      "race-gta-boobie-alt",
+      "race-fifa-mendes-alt",
+    ]);
+    expect(hard(["gta-boobie.webp"]).map((question) => question.id)).toEqual([
+      "race-cod-announcer-alt",
+      "race-gta-boobie",
+      "race-fifa-mendes-alt",
+    ]);
+  });
+
+  it.each(ALL_TRIAL_PACKS)("$id ships every file it shows, small", (pack) => {
+    for (const challenge of pack.challenges) {
+      if (challenge.kind !== "race") continue;
+      for (const turn of challenge.turns)
+        for (const { media } of Object.values(turn.questions)) {
+          if (!media) continue;
+          const path = join(process.cwd(), "public", media.url);
+          expect(existsSync(path), media.url).toBe(true);
+          expect(statSync(path).size, media.url).toBeLessThanOrEqual(
+            (media.type === "image" ? 150 : 120) * 1024,
+          );
+        }
+    }
+  });
 
   it("games-1 holds the approved shape", () => {
     expect(games1).toMatchObject({
@@ -47,7 +86,7 @@ describe("the solo trial packs", () => {
   });
 
   it("asks each game once per difficulty", () => {
-    const race = part(games1, "race");
+    const race = part(withMedia, "race");
     for (const level of ["easy", "medium", "hard"] as const) {
       const games = race.turns.map((turn) => turn.questions[level].game);
       expect(new Set(games).size).toBe(3);

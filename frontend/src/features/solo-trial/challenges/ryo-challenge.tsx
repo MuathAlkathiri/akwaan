@@ -148,11 +148,11 @@ function RyoRound({
       sending={false}
       onDecide={onChoose}
       replay={
-        <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0">
+        <ul className="m-0 flex list-none flex-wrap justify-center gap-1.5 p-0">
           {turn.question.options.map((option) => (
             <li
               key={option.id}
-              className="rounded-xl border-2 border-brand-navy bg-white px-3 font-question text-[17px] font-bold leading-[30px]"
+              className="rounded-xl border-2 border-brand-navy bg-white px-2.5 font-question text-[16px] font-bold leading-[30px]"
             >
               <BidiText>{option.label}</BidiText>
             </li>

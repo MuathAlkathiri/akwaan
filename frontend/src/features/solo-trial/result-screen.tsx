@@ -115,7 +115,14 @@ export function ResultScreen({
     <main className="relative isolate flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(10px,2dvh,18px)] pt-4 text-center font-play text-brand-navy">
       <WorldRays color="#EAE4FA" centerY="30%" className="-z-10" />
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[1.2dvh]">
-        <div className="flex items-end justify-center gap-5" aria-hidden>
+        {/* The card, once on screen, says all of this itself. */}
+        <div
+          className={cn(
+            "flex items-end justify-center gap-5",
+            cardUrl && "hidden",
+          )}
+          aria-hidden
+        >
           <TeamMascot
             slot="1"
             className={cn("w-auto", lost ? "h-[9dvh]" : "h-[14dvh]")}
@@ -137,7 +144,10 @@ export function ResultScreen({
         </h1>
         <p
           data-testid="trial-score-total"
-          className="m-0 rounded-3xl border-[3px] border-brand-navy bg-white px-7 text-[24px] font-bold leading-none shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+          className={cn(
+            "m-0 rounded-3xl border-[3px] border-brand-navy bg-white px-7 text-[24px] font-bold leading-none shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+            cardUrl && "hidden",
+          )}
         >
           <strong className="akwaan-numeral text-[clamp(52px,10dvh,76px)] leading-[1.35]">
             {result.score}
@@ -180,7 +190,7 @@ export function ResultScreen({
           <img
             src={cardUrl}
             alt="بطاقة نتيجتك"
-            className="h-[38dvh] rounded-2xl border-[3px] border-brand-navy"
+            className="h-[56dvh] rounded-2xl border-[3px] border-brand-navy"
           />
           <p className="m-0 text-[17px] leading-7 text-brand-slate">
             إذا ما انحفظت، اضغط على الصورة مطوّل واحفظها

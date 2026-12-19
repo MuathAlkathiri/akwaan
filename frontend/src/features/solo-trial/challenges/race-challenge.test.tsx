@@ -1,10 +1,11 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { TrialChallengeOf, TrialLevel } from "../pack";
-import { games1 } from "../packs/games-1";
+import { GAMES_1_FILES, games1With } from "../packs/games-1";
 import { RaceChallenge } from "./race-challenge";
 
-const challenge = games1.challenges[2] as TrialChallengeOf<"race">;
+const challenge = games1With(GAMES_1_FILES)
+  .challenges[2] as TrialChallengeOf<"race">;
 const pass = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
 /** Let every beat of a narrated move run out. */
 const settle = () => {
