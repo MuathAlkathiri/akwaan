@@ -1,0 +1,474 @@
+{
+  "dataset": "legend-nicknames",
+  "scope": "football/football-legends",
+  "generated": "2026-12-19",
+  "note": "Bank for «ألقاب النجوم» (legend-nicknames), اقرأ خصمك. Every row rests on two independent sites, each quoted in its own words. difficulty is a judgement. A wrong option with basis \"evidence\" also carries a page that places it elsewhere.",
+  "rows": [
+    {
+      "key": "nk-waiter",
+      "template": "who-nicknamed",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Toni Kroos is nicknamed the Waiter.",
+      "subject": [
+        "Toni Kroos"
+      ],
+      "prompt": "أي لاعب لقبوه «الجرسون» لأنه يوصّل الكرات على الصينية؟",
+      "options": [
+        "توني كروس",
+        "مسعود أوزيل",
+        "لوكا مودريتش",
+        "تشابي ألونسو"
+      ],
+      "reasons": [
+        "صانع لعب ألماني من نفس الجيل",
+        "زميله في نفس خط الوسط",
+        "ملك التمريرات الطويلة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "مسعود أوزيل",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "لوكا مودريتش",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "تشابي ألونسو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "90min",
+          "url": "https://www.90min.com/posts/toni-kroos-the-german-passing-master-who-conquered-europe",
+          "quote": "Such is the prowess of his pin-point passing, Kroos has been labelled 'Garçom' (Portuguese for waiter) by some of his teammates, as he seemingly always delivers the goods on a plate."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/footballers-with-great-nicknames",
+          "quote": "Renowned for his supremely pinpoint passing ability, German great Toni Kroos earned the nickname ‘The Waiter’."
+        }
+      ]
+    },
+    {
+      "key": "nk-wardrobe",
+      "template": "who-nicknamed",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Papa Bouba Diop was nicknamed the Wardrobe.",
+      "subject": [
+        "Papa Bouba Diop"
+      ],
+      "prompt": "مين اللاعب الضخم اللي سمّوه «الدولاب» في فولهام؟",
+      "options": [
+        "بوبا ديوب",
+        "باتريك فييرا",
+        "كريستوفر سامبا",
+        "أليو سيسيه"
+      ],
+      "reasons": [
+        "لاعب وسط طويل من أصل سنغالي",
+        "مدافع ضخم من نفس الفترة",
+        "زميله في منتخب السنغال"
+      ],
+      "wrongOptions": [
+        {
+          "option": "باتريك فييرا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "كريستوفر سامبا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "أليو سيسيه",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Bleacher Report",
+          "url": "https://bleacherreport.com/articles/2018519-ranking-the-20-best-nicknames-in-world-football",
+          "quote": "Papa Bouba Diop was given the nickname \"The Wardrobe\" while at Fulham for similar reasons."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/gallery/revealed-stories-behind-20-strangest-player-nicknames-football",
+          "quote": "Standing 6ft 5in tall and almost as wide, Bouba Diop became known as \"The Wardrobe\" during his three years with Fulham in the mid-2000s."
+        },
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/2019/08/14/footballers-nicknames-15-weirdest-most-wonderful-monikers-beautiful-game",
+          "quote": "Diop was a solid midfielder and a dominant presence in the changing rooms, and the Wardrobe had no fears in giving his teammates a severe dressing-down."
+        }
+      ]
+    },
+    {
+      "key": "nk-aeroplane",
+      "template": "who-nicknamed",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Vincenzo Montella was nicknamed the Little Aeroplane.",
+      "subject": [
+        "Vincenzo Montella"
+      ],
+      "prompt": "مين المهاجم اللي سمّوه «الطيارة الصغيرة» من احتفاله؟",
+      "options": [
+        "مونتيلا",
+        "فيليبو إنزاغي",
+        "ديل فيكيو",
+        "كريستيان فييري"
+      ],
+      "reasons": [
+        "مهاجم إيطالي من نفس الجيل",
+        "زميله في هجوم روما",
+        "مهاجم إيطالي من نفس الجيل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "فيليبو إنزاغي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ديل فيكيو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "كريستيان فييري",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/2019/08/14/footballers-nicknames-15-weirdest-most-wonderful-monikers-beautiful-game",
+          "quote": "Vincenzo Montella was a diminutive Italian winger who nailed a celebration early in his career, out-stretching his arms and running around miming an aeroplane."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/gallery/revealed-stories-behind-20-strangest-player-nicknames-football",
+          "quote": "Montella scored plenty of goals for Sampdoria and Roma (less so during a later loan spell at Fulham), so his aeroplane-mimicking celebration became a familiar sight to Serie A fans throughout the 1990s."
+        }
+      ]
+    },
+    {
+      "key": "nk-assassin",
+      "template": "who-nicknamed",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ole Gunnar Solskjær was the Baby-faced Assassin.",
+      "subject": [
+        "Ole Gunnar Solskjær"
+      ],
+      "prompt": "مين لقبه «القاتل أبو وجه طفولي»؟",
+      "options": [
+        "سولشاير",
+        "مايكل أوين",
+        "تيدي شيرينغهام",
+        "روبي فاولر"
+      ],
+      "reasons": [
+        "مهاجم صغير الوجه من نفس الفترة",
+        "زميله في يونايتد، وسجل معه في نهائي 1999",
+        "هداف ليفربول في نفس الفترة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "مايكل أوين",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "تيدي شيرينغهام",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "روبي فاولر",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "RTÉ",
+          "url": "https://www.rte.ie/sport/soccer/2018/1219/1018054-profile-baby-faced-assassin-to-plot-united-revival",
+          "quote": "Known as the 'baby-faced assassin', Solskjaer once climbed off the bench and scored four times in an 8-1 win over Nottingham Forest."
+        },
+        {
+          "source": "ESPN",
+          "url": "https://global.espn.com/football/story/_/id/37619445/25-things-old-trafford-manager",
+          "quote": "Solskjaer definitely wasn't the first sportsperson to be billed as the \"Baby-faced Assassin\" (many boxers have shared the moniker over the years), but he's the only top footballer to have it stick."
+        },
+        {
+          "source": "Premier League",
+          "url": "https://premierleague.com/news/705584",
+          "quote": "Also known as the “baby-faced assassin” for his youthful looks and ruthless eye for goal, Solskjaer came off the bench to score four goals in 12 minutes in United’s 8-1 victory over Nottingham Forest in February 1999."
+        }
+      ]
+    },
+    {
+      "key": "nk-pitbull",
+      "template": "who-nicknamed",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Edgar Davids was nicknamed the Pitbull.",
+      "subject": [
+        "Edgar Davids"
+      ],
+      "prompt": "مين لاعب الوسط الهولندي اللي لقبوه «البيتبول»؟",
+      "options": [
+        "إدغار دافيدز",
+        "كلارنس سيدورف",
+        "فيليب كوكو",
+        "آرون فينتر"
+      ],
+      "reasons": [
+        "هولندي من نفس الجيل ولاعب وسط",
+        "هولندي من نفس الجيل ولاعب وسط",
+        "هولندي من نفس الجيل ولاعب وسط"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كلارنس سيدورف",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "فيليب كوكو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "آرون فينتر",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/gallery/revealed-stories-behind-20-strangest-player-nicknames-football",
+          "quote": "An all-action, energetic midfielder who routinely covered every blade of grass, Davids revealed to FFT that he was christened \"The Pitbull\" by Louis van Gaal during his time at Ajax."
+        },
+        {
+          "source": "VICE",
+          "url": "https://www.vice.com/en/article/the-cult-edgar-davids",
+          "quote": "Quite rightly dubbed ‘The Pitbull’ by his then manager Louis van Gaal, Davids was a key member of the famous Ajax side which won the 1995 Champions League against holders AC Milan, and lost the following season’s final to another of Davids’ future opponents, Juventus."
+        }
+      ]
+    },
+    {
+      "key": "nk-tractor",
+      "template": "who-nicknamed",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Javier Zanetti was nicknamed the Tractor.",
+      "subject": [
+        "Javier Zanetti"
+      ],
+      "prompt": "مين نجم إنتر اللي لقبوه «التراكتور» لأنه ما يتعب؟",
+      "options": [
+        "خافيير زانيتي",
+        "إستيبان كامبياسو",
+        "ماركو ماتيرازي",
+        "مايكون"
+      ],
+      "reasons": [
+        "زميله الأرجنتيني في إنتر",
+        "زميله في إنتر",
+        "ظهير إنتر في نفس الفترة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "إستيبان كامبياسو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "ماركو ماتيرازي",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "مايكون",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/gallery/revealed-stories-behind-20-strangest-player-nicknames-football",
+          "quote": "A tireless midfield runner who got up and down the pitch for 90 minutes, Zanetti was first christened \"The Tractor\" during his early years in Argentina."
+        },
+        {
+          "source": "Football365",
+          "url": "https://www.football365.com/news/portrait-of-an-icon-javier-zanetti",
+          "quote": "Nicknamed El Tractor in reference to his stamina and strength, that moniker fails to represent Zanetti’s poise, range of passing, vision and anticipation."
+        }
+      ]
+    },
+    {
+      "key": "nk-adriano",
+      "template": "who-nicknamed",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Adriano was nicknamed L'Imperatore, the Emperor.",
+      "subject": [
+        "Adriano"
+      ],
+      "prompt": "مين «الإمبراطور» في إنتر؟",
+      "options": [
+        "أدريانو",
+        "رونالدو",
+        "كريسبو",
+        "أوبافيمي مارتينز"
+      ],
+      "reasons": [
+        "برازيلي لقبه «الظاهرة»",
+        "مهاجم إنتر في نفس الفترة",
+        "مهاجم إنتر في نفس الفترة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "رونالدو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "كريسبو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "أوبافيمي مارتينز",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated",
+          "url": "https://www.si.com/soccer/2019/08/14/footballers-nicknames-15-weirdest-most-wonderful-monikers-beautiful-game",
+          "quote": "Cristiano Ronaldo is CR7, Adriano is L'imperatore, Ronaldo de Assis Moreira will forever be Ronaldinho."
+        },
+        {
+          "source": "Inter",
+          "url": "https://www.inter.it/en/news/2022-04-19-adriano-back-at-san-siro",
+          "quote": "The Emperor, who left a monumental mark on Inter fans during his spell at the club, was back at San Siro for the Coppa Italia semi-final."
+        }
+      ]
+    },
+    {
+      "key": "nk-ponytail",
+      "template": "who-nicknamed",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Roberto Baggio was the Divine Ponytail.",
+      "subject": [
+        "Roberto Baggio"
+      ],
+      "prompt": "مين «صاحب ذيل الحصان الإلهي»؟",
+      "options": [
+        "روبرتو باجيو",
+        "باولو مالديني",
+        "غابرييل باتيستوتا",
+        "كلاوديو كانيجيا"
+      ],
+      "reasons": [
+        "نجم إيطالي من نفس الجيل",
+        "مهاجم شعره طويل من نفس الجيل",
+        "نجم شعره طويل من نفس الجيل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "باولو مالديني",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "غابرييل باتيستوتا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "كلاوديو كانيجيا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FOX Sports",
+          "url": "https://www.foxsports.com/stories/soccer/world-cup-100-best-moments-messi-maradona-ronaldo-pele-mbappe-usa",
+          "quote": "Roberto Baggio remains one of Italy's most iconic players ever, but a costly lapse by \"The Divine Ponytail\" would see his team lose in a heartbreaking fashion to Brazil in the 1994 final at the Rose Bowl."
+        },
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/footballers-with-great-nicknames",
+          "quote": "One of the very best players in the world during the 90s, Italian icon Roberto Baggio was dubbed ‘Il Divin Codino’ (‘The Divine Ponytail’)."
+        },
+        {
+          "source": "90min",
+          "url": "https://www.90min.com/posts/greatest-nicknames-in-football",
+          "quote": "Roberto Baggio (“The Divine Ponytail”)"
+        }
+      ]
+    },
+    {
+      "key": "nk-flea",
+      "template": "who-nicknamed",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lionel Messi is nicknamed La Pulga, the Flea.",
+      "subject": [
+        "Lionel Messi"
+      ],
+      "prompt": "مين لقبه «البرغوث» من صغره في الأرجنتين؟",
+      "options": [
+        "ميسي",
+        "سيرجيو أغويرو",
+        "كارلوس تيفيز",
+        "خافيير سافيولا"
+      ],
+      "reasons": [
+        "أرجنتيني لقبه «الكون»",
+        "أرجنتيني لقبه «الأباتشي»",
+        "أرجنتيني لقبه «الأرنب»"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سيرجيو أغويرو",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "كارلوس تيفيز",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        },
+        {
+          "option": "خافيير سافيولا",
+          "basis": "Both sources give the right answer by name and neither gives this one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FourFourTwo",
+          "url": "https://www.fourfourtwo.com/features/footballers-with-great-nicknames",
+          "quote": "You might well refer to him as the GOAT, but Lionel Messi’s nickname is ‘La Pulga’ (Spanish for ‘The Flea’)."
+        },
+        {
+          "source": "Bleacher Report",
+          "url": "https://bleacherreport.com/articles/1882240-20-best-nicknames-in-world-football",
+          "quote": "6: Lionel Messi (La Pulga)"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Philipp Lahm, the Magic Dwarf",
+      "reason": "Only English lists of nicknames give it; no German source was found."
+    },
+    {
+      "what": "Bergkamp, the Non-Flying Dutchman",
+      "reason": "Same fact as the question about what he refused to do at Arsenal."
+    }
+  ]
+}

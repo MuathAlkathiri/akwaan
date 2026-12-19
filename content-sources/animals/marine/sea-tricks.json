@@ -1,0 +1,1259 @@
+{
+  "dataset": "sea-tricks",
+  "scope": "animals/marine",
+  "generated": "2026-12-19",
+  "note": "Bank for «حيل البحر» (sea-tricks), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "puffer-swallows-water",
+      "template": "scared-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Pufferfish inflate by quickly swallowing a lot of water into an elastic stomach.",
+      "subject": [
+        "السمكة المنفوخة",
+        "pufferfish"
+      ],
+      "prompt": "السمكة المنفوخة إذا خافت تصير كورة. بإيش تنفخ نفسها؟",
+      "options": [
+        "ماي تبلعه بسرعة",
+        "غاز يطلع من دمها",
+        "عضلات تتمدد تحت جلدها",
+        "دهون مخزّنة في بطنها"
+      ],
+      "reasons": [
+        "شكلها كأنها بالونة غاز",
+        "الانتفاخ يذكّر بنفخ العضلات",
+        "بطنها هو اللي يكبر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "غاز يطلع من دمها",
+          "basis": "The sources say she ingests water into the stomach, not gas from blood."
+        },
+        {
+          "option": "عضلات تتمدد تحت جلدها",
+          "basis": "The stomach stretches; muscles do not swell."
+        },
+        {
+          "option": "دهون مخزّنة في بطنها",
+          "basis": "Inflation is immediate from swallowed water, not stored fat."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/fish/facts/pufferfish",
+          "quote": "the ability to quickly ingest huge amounts of water"
+        },
+        {
+          "source": "practicalfishkeeping.co.uk",
+          "url": "https://www.practicalfishkeeping.co.uk/fishkeeping-answers/how-do-pufferfish-inflate/",
+          "quote": "Pufferfish inflate by rapidly pumping water into their stomach."
+        }
+      ]
+    },
+    {
+      "key": "sea-cucumber-ejects-organs",
+      "template": "scared-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A threatened sea cucumber can eject some of its internal organs.",
+      "subject": [
+        "خيار البحر",
+        "sea cucumber"
+      ],
+      "prompt": "خيار البحر شكله ما يقدر يدافع عن نفسه. وش ممكن يسوي إذا هجموا عليه؟",
+      "options": [
+        "يرمي شي من أعضاء بطنه",
+        "يطلع صوت عالي يخرّع",
+        "ينطّ لين سطح الماي",
+        "يكهرب اللي يلمسه"
+      ],
+      "reasons": [
+        "التخويف بالصوت حركة معروفة عند الحيوانات",
+        "الهروب لفوق منطقي",
+        "فيه حيوانات بحر تكهرب فعلًا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يطلع صوت عالي يخرّع",
+          "basis": "No source gives sea cucumbers a voice or sound organ."
+        },
+        {
+          "option": "ينطّ لين سطح الماي",
+          "basis": "They crawl on tube feet and cannot leap."
+        },
+        {
+          "option": "يكهرب اللي يلمسه",
+          "basis": "Electric organs belong to some fish, not sea cucumbers."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers",
+          "quote": "jettison some of their internal organs"
+        },
+        {
+          "source": "UT Marine Science Institute",
+          "url": "https://utmsi.utexas.edu/science-and-the-sea/print-article/this-cool-cucumber-regrows-itself/",
+          "quote": "when they have to protect themselves, they turn themselves inside out and eject their intestines"
+        }
+      ]
+    },
+    {
+      "key": "lobster-escapes-backward",
+      "template": "scared-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A lobster escapes by swimming backward with its tail.",
+      "subject": [
+        "الاستاكوزا",
+        "lobster"
+      ],
+      "prompt": "الاستاكوزا تمشي قدّام على مهلها. إذا انخرعت كيف تهرب؟",
+      "options": [
+        "تسبح على ورا بضربات ذيلها",
+        "تركض على جنبها مثل السلطعون",
+        "تتكوّر وتتدحرج على القاع",
+        "تطفو فوق بدون حركة"
+      ],
+      "reasons": [
+        "السلطعون قريبها ويركض على جنبه",
+        "درعها يخليك تتخيلها تتكوّر",
+        "تشتيت المفترس بالتظاهر بالموت فكرة معقولة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تركض على جنبها مثل السلطعون",
+          "basis": "Its leg arrangement makes it walk forward; the escape move is a backward tail swim."
+        },
+        {
+          "option": "تتكوّر وتتدحرج على القاع",
+          "basis": "Lobsters curl the tail to swim, they do not roll."
+        },
+        {
+          "option": "تطفو فوق بدون حركة",
+          "basis": "It is a heavy bottom animal and sinks."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Mental Floss",
+          "url": "https://www.mentalfloss.com/article/57241/25-delicious-facts-about-lobsters",
+          "quote": "they propel themselves backward by pumping their tails"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lobster",
+          "quote": "they swim backward quickly when they flee by curling and uncurling their abdomens"
+        }
+      ]
+    },
+    {
+      "key": "octopus-ink-smell",
+      "template": "scared-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Octopus ink also interferes with a predator’s sense of smell.",
+      "subject": [
+        "أخطبوط",
+        "الأخطبوط",
+        "octopus"
+      ],
+      "prompt": "حبر الأخطبوط يغطي على نظر المفترس. وش بعد يخرّب عليه؟",
+      "options": [
+        "حاسة الشم",
+        "السمع",
+        "التوازن",
+        "الإحساس بالحرارة"
+      ],
+      "reasons": [
+        "السمع مهم للصيد في البحر",
+        "الدوخة تبان نتيجة منطقية",
+        "فيه مفترسات تحس بأشياء غير النظر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "السمع",
+          "basis": "Sources name smell only."
+        },
+        {
+          "option": "التوازن",
+          "basis": "Sources name smell only; no effect on balance is described."
+        },
+        {
+          "option": "الإحساس بالحرارة",
+          "basis": "Sources name smell only."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus",
+          "quote": "contains a substance that dulls a predator's sense of smell"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Octopus",
+          "quote": "to interfere with the attacker's sense of smell"
+        }
+      ]
+    },
+    {
+      "key": "mimic-octopus-sea-snake",
+      "template": "scared-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The mimic octopus hides in a hole and shows two banded arms like a sea snake.",
+      "subject": [
+        "أخطبوط",
+        "الأخطبوط",
+        "octopus"
+      ],
+      "prompt": "الأخطبوط المقلّد يدخل في حفرة ويطلّع ذراعين مخططة بس، كل وحدة في جهة. مين يقلّد؟",
+      "options": [
+        "ثعبان البحر",
+        "نجم البحر",
+        "السلطعون",
+        "حصان البحر"
+      ],
+      "reasons": [
+        "أذرعه طالعة من نص واحد",
+        "يطلّع أطرافه من الحفرة فعلًا",
+        "ذيله رفيع ومخطط"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نجم البحر",
+          "basis": "The source names the sea snake for this two-arm pose."
+        },
+        {
+          "option": "السلطعون",
+          "basis": "The source names the sea snake for this two-arm pose."
+        },
+        {
+          "option": "حصان البحر",
+          "basis": "The source names the sea snake for this two-arm pose."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/mimic-octopus",
+          "quote": "To mimic the sea snake, for example, the octopus tucks into a hole, sticking just two arms out"
+        },
+        {
+          "source": "UT Marine Science Institute",
+          "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/mimic-octopus/",
+          "quote": "extends the other two to resemble a venomous sea snake"
+        }
+      ]
+    },
+    {
+      "key": "walrus-tusks-haul",
+      "template": "body-use",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A walrus uses its tusks to haul itself out onto ice.",
+      "subject": [
+        "الفظ",
+        "walrus"
+      ],
+      "prompt": "الفظ ما يستعمل أنيابه للتهديد بس. وش بعد يسوي فيها؟",
+      "options": [
+        "يغرزها في الجليد ويسحب جسمه فوق",
+        "ينبش فيها القاع عن المحار",
+        "يطعن فيها السمك ويشيله",
+        "يدفّي فيها جسمه من الشمس"
+      ],
+      "reasons": [
+        "شكلها كأنها مجرفة وكانوا يحسبونها كذا",
+        "شكلها مثل الحربة",
+        "فيه طيور تستعمل مناقيرها للحرارة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ينبش فيها القاع عن المحار",
+          "basis": "evidence",
+          "source": {
+            "source": "seaworld.org",
+            "url": "https://seaworld.org/animals/facts/mammals/walrus/",
+            "quote": "but are not used to dig up prey"
+          }
+        },
+        {
+          "option": "يطعن فيها السمك ويشيله",
+          "basis": "It eats mostly clams, not speared fish."
+        },
+        {
+          "option": "يدفّي فيها جسمه من الشمس",
+          "basis": "Tusks are teeth; warmth comes from blubber."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/mammals/facts/walrus",
+          "quote": "They use them to haul their enormous bodies out of frigid waters"
+        },
+        {
+          "source": "SeaWorld",
+          "url": "https://seaworld.org/animals/all-about/walrus/characteristics/",
+          "quote": "The primary functions of the tusks are establishing social dominance and hauling out onto ice or rocky shores."
+        }
+      ]
+    },
+    {
+      "key": "hammerhead-head-use",
+      "template": "body-use",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The wide head spreads the hammerhead’s sensors and helps it find prey.",
+      "subject": [
+        "قرش المطرقة",
+        "hammerhead shark"
+      ],
+      "prompt": "راس قرش المطرقة ليش عريض؟ وش أكثر شي يفيده؟",
+      "options": [
+        "يوزّع حسّاساته فيلقى الفريسة أسهل",
+        "يخزّن فيه دهون للشتا",
+        "يطرق فيه الصخور لين تتكسر",
+        "يسمّع فيه باقي القروش صوته"
+      ],
+      "reasons": [
+        "راسه كبير كأنه مخزن",
+        "اسمه مطرقة فتحسبه يطرق",
+        "الأشكال العريضة تذكّر بالسماعة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يخزّن فيه دهون للشتا",
+          "basis": "Sources describe sensory organs across the head, no fat store."
+        },
+        {
+          "option": "يطرق فيه الصخور لين تتكسر",
+          "basis": "It may pin prey to the sea floor, but no source has it breaking rocks."
+        },
+        {
+          "option": "يسمّع فيه باقي القروش صوته",
+          "basis": "Sharks have no voice organs."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/fish/facts/hammerhead-sharks",
+          "quote": "spreading their highly specialized sensory organs over their wide, mallet-shaped head"
+        },
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/great-hammerhead-shark/",
+          "quote": "enhances the shark's ability to detect prey through specialized sensory organs"
+        }
+      ]
+    },
+    {
+      "key": "remora-disc-origin",
+      "template": "body-use",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A remora’s suction disc is a modified dorsal fin.",
+      "subject": [
+        "الريمورا",
+        "remora"
+      ],
+      "prompt": "الريمورا هي السمكة اللي تلزق في القرش بلزّاقة فوق راسها. هاللزّاقة وش أصلها؟",
+      "options": [
+        "زعنفة الظهر وتغيّر شكلها",
+        "شفايفها لفّت لفوق",
+        "قشور كبيرة تجمّعت",
+        "لسان طالع من جمجمتها"
+      ],
+      "reasons": [
+        "اللزق بالفم هو اللي يجي في البال",
+        "شكلها مخطط مثل القشور",
+        "فيه سمك ألسنته غريبة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "شفايفها لفّت لفوق",
+          "basis": "evidence",
+          "source": {
+            "source": "eurekalert.org",
+            "url": "https://www.eurekalert.org/news-releases/626198",
+            "quote": "proving that the disc is actually a greatly modified dorsal fin"
+          }
+        },
+        {
+          "option": "قشور كبيرة تجمّعت",
+          "basis": "evidence",
+          "source": {
+            "source": "eurekalert.org",
+            "url": "https://www.eurekalert.org/news-releases/626198",
+            "quote": "proving that the disc is actually a greatly modified dorsal fin"
+          }
+        },
+        {
+          "option": "لسان طالع من جمجمتها",
+          "basis": "evidence",
+          "source": {
+            "source": "eurekalert.org",
+            "url": "https://www.eurekalert.org/news-releases/626198",
+            "quote": "proving that the disc is actually a greatly modified dorsal fin"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "BBC Discover Wildlife",
+          "url": "https://www.discoverwildlife.com/fish/how-do-remoras-stick-to-their-hosts",
+          "quote": "which is actually a modified dorsal fin"
+        },
+        {
+          "source": "UT Marine Science Institute",
+          "url": "https://utmsi.utexas.edu/science-and-the-sea/print-article/hitching-a-ride-on-a-shark/",
+          "quote": "The suction disc is actually a highly modified fin"
+        }
+      ]
+    },
+    {
+      "key": "otter-armpit-pocket",
+      "template": "body-use",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sea otters keep food and a rock in loose skin pouches under the forelegs.",
+      "subject": [
+        "ثعلب البحر",
+        "sea otter"
+      ],
+      "prompt": "ثعلب البحر عنده جيب من جلده تحت إبطه. وش يحط فيه؟",
+      "options": [
+        "أكله وحجر يكسر فيه الصدف",
+        "صغيره إذا تعب من السباحة",
+        "هوا احتياطي للغوص",
+        "زيت يدهن فيه فروه"
+      ],
+      "reasons": [
+        "الكنغر يشيل صغيره في جيبه",
+        "يغوص كثير فيحتاج هوا",
+        "فروه يحتاج عناية طول اليوم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "صغيره إذا تعب من السباحة",
+          "basis": "The pup rides on the mother’s chest; the pouch is a fold of skin for food."
+        },
+        {
+          "option": "هوا احتياطي للغوص",
+          "basis": "It breathes with lungs; no air store there."
+        },
+        {
+          "option": "زيت يدهن فيه فروه",
+          "basis": "The sources list food and a rock only."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sea_otter",
+          "quote": "sometimes a rock that is used to break open shellfish and clams"
+        },
+        {
+          "source": "ifaw.org",
+          "url": "https://www.ifaw.org/uk/animals/sea-otters",
+          "quote": "store them in their underarm pockets"
+        }
+      ]
+    },
+    {
+      "key": "leatherback-throat-spines",
+      "template": "body-use",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Backward-pointing spines in the leatherback’s throat stop jellyfish slipping out.",
+      "subject": [
+        "سلحفاة",
+        "السلحفاة البحرية",
+        "sea turtle"
+      ],
+      "prompt": "افتح فم السلحفاة الجلدية تلقى حلقها كله أشواك. وش فايدتها؟",
+      "options": [
+        "تمسك قنديل البحر لا ينزلق برا",
+        "تطحن قشور السلطعون",
+        "تخرّع القرش إذا قرّب",
+        "تنظّف أسنانها من الطحالب"
+      ],
+      "reasons": [
+        "الأشواك تبان للطحن",
+        "منظرها مرعب فعلًا",
+        "فيه حيوانات لها طرق غريبة للتنظيف"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تطحن قشور السلطعون",
+          "basis": "It eats soft gelatinous prey; spines point backward to hold, not grind."
+        },
+        {
+          "option": "تخرّع القرش إذا قرّب",
+          "basis": "They are inside the throat and serve feeding."
+        },
+        {
+          "option": "تنظّف أسنانها من الطحالب",
+          "basis": "Turtles have no teeth."
+        }
+      ],
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/leatherback-turtle",
+          "quote": "backward-pointing spines that help retain gelatinous prey"
+        },
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/leatherback-turtle/",
+          "quote": "backwards-pointing spines to help keep their soft-bodied prey down"
+        }
+      ]
+    },
+    {
+      "key": "narwhal-tusk-is-tooth",
+      "template": "body-use",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The narwhal’s “horn” is a long tooth.",
+      "subject": [
+        "النروال",
+        "narwhal"
+      ],
+      "prompt": "النروال يسمونه يونيكورن البحر. القرن اللي في وجهه وش هو في الحقيقة؟",
+      "options": [
+        "سن طال لين طلع برا",
+        "عظم نابت من جمجمته",
+        "شعر متلاصق مثل قرن الكركدن",
+        "زعنفة تصلّبت مع العمر"
+      ],
+      "reasons": [
+        "قرون الغزلان من عظم",
+        "قرن الكركدن فعلًا كذا",
+        "شكله بعيد عن الأسنان"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عظم نابت من جمجمته",
+          "basis": "Sources say it is a tooth, not skull bone."
+        },
+        {
+          "option": "شعر متلاصق مثل قرن الكركدن",
+          "basis": "That is the rhino horn; the tusk is a tooth."
+        },
+        {
+          "option": "زعنفة تصلّبت مع العمر",
+          "basis": "Sources say it is a tooth."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/narwhal/",
+          "quote": "is actually a long, spiraled tooth!"
+        },
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/narwhal",
+          "quote": "Male narwhals have a tooth that grows into a long"
+        }
+      ]
+    },
+    {
+      "key": "swordfish-bill-slash",
+      "template": "body-use",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A swordfish slashes prey with its bill from side to side.",
+      "subject": [
+        "أبو سيف",
+        "swordfish"
+      ],
+      "prompt": "أبو سيف كيف يستعمل سيفه مع السمك اللي يصيده؟",
+      "options": [
+        "يضرب فيه يمين ويسار",
+        "يشكّ السمكة ويرفعها",
+        "يحفر فيه الرمل عنها",
+        "يشفط فيه مثل المصّاصة"
+      ],
+      "reasons": [
+        "الكرتون دايم يرسمه يشكّ",
+        "فيه سمك يدوّر أكله في الرمل",
+        "حصان البحر يشفط بخشمه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يشكّ السمكة ويرفعها",
+          "basis": "Sources describe slashing, not spearing and lifting."
+        },
+        {
+          "option": "يحفر فيه الرمل عنها",
+          "basis": "It hunts in open water."
+        },
+        {
+          "option": "يشفط فيه مثل المصّاصة",
+          "basis": "The bill is solid; the mouth is below it."
+        }
+      ],
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/north-atlantic-swordfish",
+          "quote": "They capture prey by slashing their bill back and forth"
+        },
+        {
+          "source": "Woods Hole (WHOI)",
+          "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/swordfish/",
+          "quote": "the swordfish slashes larger prey with its distinctive, swordlike bill"
+        }
+      ]
+    },
+    {
+      "key": "clownfish-mucus",
+      "template": "body-use",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A mucus coat protects clownfish from the anemone’s sting.",
+      "subject": [
+        "سمكة المهرج",
+        "clownfish"
+      ],
+      "prompt": "شقائق البحر تلسع السمك، بس سمكة المهرج (نيمو) ساكنة داخلها. وش اللي يحميها؟",
+      "options": [
+        "طبقة مخاط على جلدها",
+        "قشور سميكة مثل الدرع",
+        "سم أقوى من سمها",
+        "سرعتها بين الأذرع"
+      ],
+      "reasons": [
+        "القشور دفاع معروف",
+        "السم بالسم فكرة تعجب",
+        "حركتها فعلًا سريعة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قشور سميكة مثل الدرع",
+          "basis": "Sources credit the mucus, not scale thickness."
+        },
+        {
+          "option": "سم أقوى من سمها",
+          "basis": "Clownfish are not described as venomous to anemones."
+        },
+        {
+          "option": "سرعتها بين الأذرع",
+          "basis": "It lives touching the tentacles."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/fish/facts/clownfish",
+          "quote": "A layer of mucus on the clownfish's skin makes it immune"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Amphiprioninae",
+          "quote": "The ability of clownfish to avoid being stung is attributed to their mucus coating."
+        }
+      ]
+    },
+    {
+      "key": "decorator-crab-velcro",
+      "template": "body-use",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Decorator crabs attach seaweed and sponges to hooked hairs on the shell.",
+      "subject": [
+        "السلطعون",
+        "crab"
+      ],
+      "prompt": "فيه سلطعون يزيّن ظهره بأعشاب وإسفنج عشان يتخبّى. كيف يثبّتها عليه؟",
+      "options": [
+        "شعيرات معقوفة على ظهره",
+        "صمغ يطلع من فمه",
+        "رمل مبلول يكبسه",
+        "خيوط يربطها بمقصّه"
+      ],
+      "reasons": [
+        "كائنات بحر كثيرة تطلّع مادة لزجة",
+        "الرمل حوله وأسهل شي",
+        "المقص يعرف يمسك ويلفّ"
+      ],
+      "wrongOptions": [
+        {
+          "option": "صمغ يطلع من فمه",
+          "basis": "evidence",
+          "source": {
+            "source": "kqed.org",
+            "url": "https://www.kqed.org/science/1602625/decorator-crabs-make-high-fashion-at-low-tide",
+            "quote": "It’s not a glue or anything; they have these hooked hairs all over their shells"
+          }
+        },
+        {
+          "option": "رمل مبلول يكبسه",
+          "basis": "Sources describe hooked bristles on the shell."
+        },
+        {
+          "option": "خيوط يربطها بمقصّه",
+          "basis": "Sources describe hooked bristles; nothing is tied."
+        }
+      ],
+      "sources": [
+        {
+          "source": "kqed.org",
+          "url": "https://www.kqed.org/science/1602625/decorator-crabs-make-high-fashion-at-low-tide",
+          "quote": "they have these hooked hairs all over their shells"
+        },
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/decorator-crab/",
+          "quote": "fasten them to hooked bristles, called setae, on the back of its shell"
+        }
+      ]
+    },
+    {
+      "key": "anglerfish-light-source",
+      "template": "body-use",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The anglerfish’s lure is lit by glowing bacteria living in it.",
+      "subject": [
+        "سمكة الصنارة",
+        "anglerfish"
+      ],
+      "prompt": "سمكة الأعماق اللي قدّام وجهها لمبة، وطلعت في فيلم نيمو. الضو من وين يجي؟",
+      "options": [
+        "بكتيريا مضيئة ساكنة فيها",
+        "كهربا تطلع من عضلاتها",
+        "انعكاس ضو الشمس",
+        "أكل مضيء تخزّنه في اللمبة"
+      ],
+      "reasons": [
+        "فيه سمك يكهرب فعلًا",
+        "فيه عيون حيوانات تلمع من الانعكاس",
+        "تاكل كائنات تضوي فعلًا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كهربا تطلع من عضلاتها",
+          "basis": "The source of light is bacteria, not electricity."
+        },
+        {
+          "option": "انعكاس ضو الشمس",
+          "basis": "She lives in the dark deep sea and her lure makes its own light."
+        },
+        {
+          "option": "أكل مضيء تخزّنه في اللمبة",
+          "basis": "The light is from living bacteria housed in the lure."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Woods Hole (WHOI)",
+          "url": "https://www.whoi.edu/anglerfish/",
+          "quote": "are bioluminescent bacteria"
+        },
+        {
+          "source": "news.cornell.edu",
+          "url": "https://news.cornell.edu/node/302036",
+          "quote": "basically a pole with a light bulb on its end, where bioluminescent bacteria live"
+        }
+      ]
+    },
+    {
+      "key": "thresher-tail-whip",
+      "template": "body-use",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Thresher sharks whip their long tail to stun fish.",
+      "subject": [
+        "القرش الدرّاس",
+        "thresher shark"
+      ],
+      "prompt": "فيه قرش ذيله طويل قريب من نص طوله. وش يسوي فيه إذا لقى سمك؟",
+      "options": [
+        "يجلده فيه مثل السوط",
+        "يلفّه عليه مثل الحبل",
+        "يلوّح فيه كأنه طُعم",
+        "يحفر فيه الرمل عنه"
+      ],
+      "reasons": [
+        "طوله يسمح له يلفّ",
+        "فيه سمك يصيد بالطُعم",
+        "فيه قروش تدوّر أكلها في القاع"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يلفّه عليه مثل الحبل",
+          "basis": "Sources describe stunning with a whip-like slap."
+        },
+        {
+          "option": "يلوّح فيه كأنه طُعم",
+          "basis": "Sources describe stunning with a slap, not luring."
+        },
+        {
+          "option": "يحفر فيه الرمل عنه",
+          "basis": "It hunts schooling fish in open water."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/sharks-whip-their-tail-stun-prey/",
+          "quote": "Sharks Whip Their Tails to Stun Prey"
+        },
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/38086-sharks-stun-prey-with-tail-slaps.html",
+          "quote": "Thresher sharks use their long tails to smack and stun fish"
+        }
+      ]
+    },
+    {
+      "key": "otter-kelp-anchor",
+      "template": "odd-life",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sea otters wrap themselves in kelp to stay put while resting.",
+      "subject": [
+        "ثعلب البحر",
+        "sea otter"
+      ],
+      "prompt": "ثعلب البحر ينام وهو طافي على ظهره. كيف يضمن إن الموج ما ياخذه؟",
+      "options": [
+        "يلفّ على نفسه أعشاب البحر",
+        "يحط حجر ثقيل على بطنه",
+        "يمسك الصخر بأسنانه",
+        "ينفخ فروه لين يثبت"
+      ],
+      "reasons": [
+        "الحجر معه فعلًا بس للأكل",
+        "الأسنان قوية وتمسك",
+        "الهوا في فروه حقيقي لكنه للدفا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يحط حجر ثقيل على بطنه",
+          "basis": "The chest rock is a tool for opening shells."
+        },
+        {
+          "option": "يمسك الصخر بأسنانه",
+          "basis": "Sources describe kelp wrapping."
+        },
+        {
+          "option": "ينفخ فروه لين يثبت",
+          "basis": "Trapped air insulates and floats; it does not hold it in place."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ifaw.org",
+          "url": "https://www.ifaw.org/uk/animals/sea-otters",
+          "quote": "they wrap themselves in kelp to stay anchored while sleeping"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/mammals/facts/sea-otter",
+          "quote": "in which they entangle themselves to provide anchorage"
+        }
+      ]
+    },
+    {
+      "key": "parrotfish-cocoon",
+      "template": "odd-life",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Some parrotfish sleep inside a mucus cocoon they make each night.",
+      "subject": [
+        "سمكة الببغاء",
+        "parrotfish"
+      ],
+      "prompt": "فيه أنواع من سمكة الببغاء قبل النوم تجهّز لها فراش كل ليلة. وش هو؟",
+      "options": [
+        "كيس مخاط تلفّه على نفسها",
+        "حفرة رمل على قدّها",
+        "كومة صدف فاضي",
+        "ورقة نبات كبيرة تغطّيها"
+      ],
+      "reasons": [
+        "الدفن في الرمل عادة عند سمك كثير",
+        "البيت من الصدف منطقي",
+        "التغطية بالنبات تبان ذكية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حفرة رمل على قدّها",
+          "basis": "Sources say cocoon of mucus or a hiding place in coral."
+        },
+        {
+          "option": "كومة صدف فاضي",
+          "basis": "Sources say cocoon of mucus."
+        },
+        {
+          "option": "ورقة نبات كبيرة تغطّيها",
+          "basis": "Sources say cocoon of mucus."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/fish/facts/parrotfish",
+          "quote": "envelope themselves in a transparent cocoon made of mucous"
+        },
+        {
+          "source": "nature.org",
+          "url": "https://www.nature.org/en-us/get-involved/how-to-help/animals-we-protect/parrotfish/",
+          "quote": "wrapping themselves in a safety cocoon made of mucus"
+        }
+      ]
+    },
+    {
+      "key": "salmon-smell-home",
+      "template": "odd-life",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Salmon find their birth stream by smell.",
+      "subject": [
+        "السلمون",
+        "salmon"
+      ],
+      "prompt": "السلمون يرجع من البحر لنفس النهر اللي انولد فيه. وش أكثر شي يدلّه إذا قرّب؟",
+      "options": [
+        "ريحة ماي النهر",
+        "صوت الشلالات",
+        "لون القاع",
+        "صغار السلمون اللي تستقبله"
+      ],
+      "reasons": [
+        "الصوت ينتقل بعيد في الماي",
+        "العين أول شي نفكر فيه",
+        "السمك يمشي مع بعض"
+      ],
+      "wrongOptions": [
+        {
+          "option": "صوت الشلالات",
+          "basis": "Sources name smell memory."
+        },
+        {
+          "option": "لون القاع",
+          "basis": "Sources name smell memory."
+        },
+        {
+          "option": "صغار السلمون اللي تستقبله",
+          "basis": "Adults return before their young exist."
+        }
+      ],
+      "sources": [
+        {
+          "source": "usgs.gov",
+          "url": "https://www.usgs.gov/faqs/how-do-salmon-know-where-their-home-when-they-return-ocean",
+          "quote": "they start using smell to find their way back to their home stream"
+        },
+        {
+          "source": "gi.alaska.edu",
+          "url": "https://www.gi.alaska.edu/alaska-science-forum/salmon-sense-smell",
+          "quote": "through their acute sense of smell"
+        }
+      ]
+    },
+    {
+      "key": "hermit-crab-queue",
+      "template": "odd-life",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hermit crabs line up by size to swap shells.",
+      "subject": [
+        "السلطعون الناسك",
+        "hermit crab"
+      ],
+      "prompt": "السلطعون الناسك يسكن صدف غيره. إذا لقت شلّة منهم صدفة كبيرة فاضية، وش ممكن يسوون؟",
+      "options": [
+        "يصفّون بالحجم ويتبادلون",
+        "يكسرونها ويتقاسمون القطع",
+        "يسكنون فيها كلهم مع بعض",
+        "يدفنونها لين يكبر واحد منهم"
+      ],
+      "reasons": [
+        "التقاسم يبان عادل",
+        "الزحمة في بيت واحد تنفع للشتا",
+        "التخزين فكرة ذكية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يكسرونها ويتقاسمون القطع",
+          "basis": "evidence",
+          "source": {
+            "source": "scientificamerican.com",
+            "url": "https://scientificamerican.com/article/life-shell-game-hermit-crabs-exchange-shells",
+            "quote": "crabs must wait for shells to become vacant before they move in"
+          }
+        },
+        {
+          "option": "يسكنون فيها كلهم مع بعض",
+          "basis": "evidence",
+          "source": {
+            "source": "scientificamerican.com",
+            "url": "https://scientificamerican.com/article/life-shell-game-hermit-crabs-exchange-shells",
+            "quote": "only one crab at a time occupies a shell"
+          }
+        },
+        {
+          "option": "يدفنونها لين يكبر واحد منهم",
+          "basis": "evidence",
+          "source": {
+            "source": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Hermit_crab",
+            "quote": "waits by the vacant shell for up to 8 hours"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "Scientific American",
+          "url": "https://scientificamerican.com/article/life-shell-game-hermit-crabs-exchange-shells",
+          "quote": "the animals queue up by size in descending order"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/hermit-crabs",
+          "quote": "hermit crabs will form a line, biggest to smallest"
+        }
+      ]
+    },
+    {
+      "key": "dolphin-name-whistle",
+      "template": "odd-life",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Each bottlenose dolphin has its own signature whistle, like a name.",
+      "subject": [
+        "دلفين",
+        "الدلفين",
+        "dolphin"
+      ],
+      "prompt": "الدلفين كيف يعرّف بنفسه لباقي الدلافين؟",
+      "options": [
+        "بصفّارة خاصة فيه مثل الاسم",
+        "بقفزة لها عدد معيّن",
+        "بخطوط يرسمها بالفقاعات",
+        "بضربة ذيل على الماي"
+      ],
+      "reasons": [
+        "القفز أكثر شي نشوفه",
+        "الفقاعات فعلًا يلعبون فيها",
+        "ضرب الذيل إشارة عندهم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "بقفزة لها عدد معيّن",
+          "basis": "Identity is carried by the whistle."
+        },
+        {
+          "option": "بخطوط يرسمها بالفقاعات",
+          "basis": "Identity is carried by the whistle."
+        },
+        {
+          "option": "بضربة ذيل على الماي",
+          "basis": "Tail slaps are general signals, not individual names."
+        }
+      ],
+      "sources": [
+        {
+          "source": "ifaw.org",
+          "url": "https://www.ifaw.org/ca-en/animals/bottlenose-dolphins",
+          "quote": "Each dolphin has a unique whistle used to identify itself"
+        },
+        {
+          "source": "news.st-andrews.ac.uk",
+          "url": "https://news.st-andrews.ac.uk/archive/dolphins-respond-to-individual-names/",
+          "quote": "signature whistles as a way of addressing or labelling animals on an individual basis"
+        }
+      ]
+    },
+    {
+      "key": "humpback-singers",
+      "template": "odd-life",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "It is the male humpbacks that sing the long songs.",
+      "subject": [
+        "حوت أحدب",
+        "الحوت الأحدب",
+        "humpback whale"
+      ],
+      "prompt": "الحوت الأحدب مشهور بأغانيه الطويلة. مين اللي يغني؟",
+      "options": [
+        "الذكور",
+        "الإناث لصغارها",
+        "الصغار ينادون أمهاتهم",
+        "القطيع كله سوا مثل الكورال"
+      ],
+      "reasons": [
+        "الأم تغني لصغيرها فكرة حلوة",
+        "الصغار دايم ينادون",
+        "يعيشون ويصيدون مع بعض أحيانًا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الإناث لصغارها",
+          "basis": "The sources assign song to males in the breeding season."
+        },
+        {
+          "option": "الصغار ينادون أمهاتهم",
+          "basis": "The sources assign song to males."
+        },
+        {
+          "option": "القطيع كله سوا مثل الكورال",
+          "basis": "The sources assign song to males."
+        }
+      ],
+      "sources": [
+        {
+          "source": "US National Park Service",
+          "url": "https://www.nps.gov/kefj/learn/nature/humpback-whale.htm",
+          "quote": "Male humpback whales sing songs in their winter breeding grounds."
+        },
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/humpback-whale/",
+          "quote": "males will compose intricate songs"
+        }
+      ]
+    },
+    {
+      "key": "immortal-jelly",
+      "template": "odd-life",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The immortal jellyfish can turn back into a polyp and start its life again.",
+      "subject": [
+        "قنديل البحر",
+        "jellyfish"
+      ],
+      "prompt": "فيه قنديل بحر صغير يسمونه الخالد. وش يسوي إذا تعب أو كبر؟",
+      "options": [
+        "يرجع لمرحلة طفولته ويبدأ من جديد",
+        "ينام في الجليد مئات السنين",
+        "ينقسم قطع كل وحدة تصير قنديل",
+        "يبدّل جلده كل سنة مثل الحية"
+      ],
+      "reasons": [
+        "فكرة التجميد مشهورة في الأفلام",
+        "الانقسام معروف عند كائنات ثانية",
+        "تبديل الجلد يوحي بالتجدد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ينام في الجليد مئات السنين",
+          "basis": "The trick is reverting to the polyp stage, not freezing."
+        },
+        {
+          "option": "ينقسم قطع كل وحدة تصير قنديل",
+          "basis": "It becomes a polyp first rather than splitting into adults."
+        },
+        {
+          "option": "يبدّل جلده كل سنة مثل الحية",
+          "basis": "Jellyfish do not shed skin like snakes."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Natural History Museum",
+          "url": "https://nhm.ac.uk/discover/immortal-jellyfish-secret-to-cheating-death.html",
+          "quote": "can actually reverse its life cycle"
+        },
+        {
+          "source": "aqua.org",
+          "url": "https://aqua.org/stories/2017-12-06-j-is-for-jellies",
+          "quote": "The immortal jelly can regress from a medusa back into a polyp, restarting its lifecycle from the beginning."
+        }
+      ]
+    },
+    {
+      "key": "parrotfish-sand",
+      "template": "odd-life",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Much white reef sand is coral ground up and excreted by parrotfish.",
+      "subject": [
+        "سمكة الببغاء",
+        "parrotfish"
+      ],
+      "prompt": "رمل أبيض ناعم على شواطئ الجزر، جزء كبير منه يجي من سمكة الببغاء. كيف؟",
+      "options": [
+        "تاكل المرجان ويطلع منها رمل",
+        "تحتّ قشورها على الصخور",
+        "تحفر القاع وترميه للشاطئ",
+        "أسنانها تطيح وتنطحن"
+      ],
+      "reasons": [
+        "القشور تبان بيضا وناعمة",
+        "حفر القاع يطلّع رمل فعلًا",
+        "أسنانها كثيرة ومعروفة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تحتّ قشورها على الصخور",
+          "basis": "The sand is undigested coral."
+        },
+        {
+          "option": "تحفر القاع وترميه للشاطئ",
+          "basis": "The sand is undigested coral, not dug seabed."
+        },
+        {
+          "option": "أسنانها تطيح وتنطحن",
+          "basis": "The sand is undigested coral, not teeth."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/fish/facts/parrotfish",
+          "quote": "is actually the ground-up, undigested coral they excrete"
+        },
+        {
+          "source": "nature.org",
+          "url": "https://www.nature.org/en-us/get-involved/how-to-help/animals-we-protect/parrotfish/",
+          "quote": "parrotfish create the very sand on our beaches"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in sea-body-numbers.json"
+    }
+  ]
+}

@@ -1,0 +1,649 @@
+{
+  "dataset": "birds-numbers-close",
+  "scope": "animals/birds",
+  "generated": "2026-12-19",
+  "note": "Bank for «أرقام الطيور» (birds-numbers-close), مين أقرب. One slider per template. difficulty and reasons are judgements.",
+  "sliders": {
+    "birds-small-counts": {
+      "min": 0,
+      "max": 60,
+      "step": 1
+    },
+    "birds-up-to-140": {
+      "min": 0,
+      "max": 140,
+      "step": 1
+    },
+    "birds-hundreds": {
+      "min": 0,
+      "max": 3000,
+      "step": 10
+    }
+  },
+  "rows": [
+    {
+      "key": "ostrich-egg-in-chicken-eggs",
+      "template": "birds-small-counts",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "One ostrich egg weighs about as much as 24 chicken eggs.",
+      "subject": [
+        "نعامة",
+        "النعامة",
+        "Ostrich"
+      ],
+      "prompt": "حط بيضة نعامة بكفّة ميزان، كم بيضة دجاج تقريبًا تحتاج بالكفّة الثانية عشان تتعادل؟",
+      "value": 24,
+      "unit": "بيضة",
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/ostrich",
+          "quote": "One ostrich egg is equivalent to the weight of about 24 chicken eggs."
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/birds/facts/ostrich",
+          "quote": "each one of which weighs as much as two dozen chicken eggs"
+        }
+      ]
+    },
+    {
+      "key": "gentoo-swim-speed",
+      "template": "birds-small-counts",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The gentoo, the fastest-swimming penguin, can reach about 36 km/h.",
+      "subject": [
+        "بطريق",
+        "البطريق",
+        "Penguin"
+      ],
+      "prompt": "بطريق الجنتو أسرع البطاريق بالسباحة، سرعته تحت الماي توصل لين كم كيلو بالساعة تقريبًا؟",
+      "value": 36,
+      "unit": "كم/س",
+      "sources": [
+        {
+          "source": "belfastcity.gov.uk",
+          "url": "https://www.belfastcity.gov.uk/zoo/our-animals/birds/gentoo-penguin",
+          "quote": "This penguin can reach speeds of up to 22.4 miles per hour."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Penguin",
+          "quote": "They are capable of reaching speeds up to 36 km (about 22 miles) per hour"
+        }
+      ]
+    },
+    {
+      "key": "eggshell-hours",
+      "template": "birds-small-counts",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The shell of a hen egg takes about 20 hours to form.",
+      "subject": [
+        "ديك",
+        "الدجاجة",
+        "Chicken"
+      ],
+      "prompt": "البيضة وهي تتكوّن داخل الدجاجة، القشرة لحالها تاخذ كم ساعة تقريبًا؟",
+      "value": 20,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "almanac.com",
+          "url": "https://www.almanac.com/how-many-eggs-does-chicken-lay-each-day",
+          "quote": "The next 20 hours are spent in shell formation."
+        },
+        {
+          "source": "australianeggs.org.au",
+          "url": "https://australianeggs.org.au/farming/how-chickens-make-eggs",
+          "quote": "the egg enters the shell gland where the shell forms over about 20 hours"
+        }
+      ]
+    },
+    {
+      "key": "pelican-bill-litres",
+      "template": "birds-small-counts",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "An American white pelican bill can hold about 3 gallons (11 liters) of water.",
+      "subject": [
+        "البجع",
+        "Pelican"
+      ],
+      "prompt": "البجع الأبيض الأمريكي لو عبّيت جيب منقاره ماي، ياخذ لين كم لتر تقريبًا؟",
+      "value": 11,
+      "unit": "لتر",
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/pelican",
+          "quote": "The lower half of a pelican's bill can hold up to 3 gallons (11 liters) of water"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/birds/facts/pelicans",
+          "quote": "The American white pelican can hold some 3 gallons of water in its bill."
+        }
+      ]
+    },
+    {
+      "key": "emu-sprint",
+      "template": "birds-small-counts",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "An emu can sprint at about 48 km/h.",
+      "subject": [
+        "الإيمو",
+        "Emu"
+      ],
+      "prompt": "الإيمو ما يطير بس رجوله تعوّضه، إذا انطلق ركض يوصل لين كم كيلو بالساعة تقريبًا؟",
+      "value": 48,
+      "unit": "كم/س",
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/emu",
+          "quote": "can sprint at 30 miles (48 kilometers) per hour for quite a distance"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Emu",
+          "quote": "when necessary can sprint at 48 km/h (30 mph)"
+        }
+      ]
+    },
+    {
+      "key": "hummingbird-wingbeats",
+      "template": "birds-small-counts",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The ruby-throated hummingbird beats its wings about 53 times per second.",
+      "subject": [
+        "الطنّان",
+        "Hummingbird"
+      ],
+      "prompt": "الطنّان ياقوتي الحلق وهو واقف بالهوا قدام الوردة، كم مرة يرفرف تقريبًا بالثانية؟",
+      "value": 53,
+      "unit": "رفّة",
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/birds/facts/ruby-throated-hummingbird",
+          "quote": "these speedy little birds can beat their wings 53 times a second"
+        },
+        {
+          "source": "tn.gov",
+          "url": "https://tn.gov/twra/wildlife/birds/forest-birds/ruby-throated-hummingbird.html",
+          "quote": "The Ruby-throated Hummingbird beats its wings an average of 53 times per second."
+        }
+      ]
+    },
+    {
+      "key": "flamingo-neck-bones",
+      "template": "birds-small-counts",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A flamingo has 19 neck vertebrae.",
+      "subject": [
+        "فلامنجو",
+        "الفلامنجو",
+        "Flamingo"
+      ],
+      "prompt": "رقبتنا فيها 7 فقرات بس، ورقبة الفلامنجو الملتوية كم فقرة فيها؟",
+      "value": 19,
+      "unit": "فقرة",
+      "sources": [
+        {
+          "source": "sicb.org",
+          "url": "https://sicb.org/?p=10090",
+          "quote": "the long-legged flamingos have only 19 cervical vertebrae"
+        },
+        {
+          "source": "SeaWorld",
+          "url": "https://seaworld.org/animals/all-about/flamingos/characteristics/",
+          "quote": "A flamingo has 19 elongated cervical (neck) vertebrae"
+        }
+      ]
+    },
+    {
+      "key": "turkey-flight-speed",
+      "template": "birds-up-to-140",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Wild turkeys can fly at up to about 88 km/h.",
+      "subject": [
+        "الديك الرومي",
+        "Turkey"
+      ],
+      "prompt": "الديك الرومي البرّي ثقيل بس يطير مسافات قصيرة بسرعة، يوصل لين كم كيلو بالساعة تقريبًا؟",
+      "value": 88,
+      "unit": "كم/س",
+      "sources": [
+        {
+          "source": "Smithsonian's National Zoo",
+          "url": "https://nationalzoo.si.edu/animals/wild-turkey",
+          "quote": "they can fly quickly – up to 54 miles per hour (88.5 kilometers per hour)"
+        },
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+          "quote": "Turkeys have been recorded flying at 88.5 km/h."
+        }
+      ]
+    },
+    {
+      "key": "emu-dad-fast",
+      "template": "birds-up-to-140",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The male emu sits on the eggs about 56 days without eating or drinking.",
+      "subject": [
+        "الإيمو",
+        "Emu"
+      ],
+      "prompt": "أبو الإيمو يجلس على البيض لين يفقس، بدون أكل ولا شرب. كم يوم تقريبًا؟",
+      "value": 56,
+      "unit": "يوم",
+      "sources": [
+        {
+          "source": "Smithsonian's National Zoo",
+          "url": "https://nationalzoo.si.edu/animals/emu",
+          "quote": "During incubation, which lasts 56 days, the male doesn't eat, drink or defecate."
+        },
+        {
+          "source": "australian.museum",
+          "url": "https://australian.museum/learn/animals/birds/emu/",
+          "quote": "leaves the male to incubate them for about eight weeks"
+        }
+      ]
+    },
+    {
+      "key": "cuckoo-nest-visits",
+      "template": "birds-up-to-140",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A female cuckoo may visit up to 50 nests in one breeding season.",
+      "subject": [
+        "الوقواق",
+        "Cuckoo"
+      ],
+      "prompt": "أنثى الوقواق تدور على أعشاش غيرها عشان تدسّ بيضها، بالموسم الواحد ممكن تزور لين كم عش؟",
+      "value": 50,
+      "unit": "عش",
+      "sources": [
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Cuculus_canorus/",
+          "quote": "the females visit up to fifty nests"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Common_cuckoo",
+          "quote": "A female may visit up to 50 nests during a breeding season."
+        }
+      ]
+    },
+    {
+      "key": "ostrich-chick-growth",
+      "template": "birds-up-to-140",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ostrich chicks grow about 30 cm taller each month at first.",
+      "subject": [
+        "نعامة",
+        "النعامة",
+        "Ostrich"
+      ],
+      "prompt": "فرخ النعامة يطوّل بسرعة تخوّف، كم سنتي تقريبًا يزيد طوله كل شهر وهو صغير؟",
+      "value": 30,
+      "unit": "سم",
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/ostrich",
+          "quote": "they grow at a rate of 1 foot (30 centimeters) per month"
+        },
+        {
+          "source": "Columbus Zoo",
+          "url": "https://columbuszoo.org/animals/common-ostrich",
+          "quote": "These chicks grow quickly—about one foot each month"
+        }
+      ]
+    },
+    {
+      "key": "lyrebird-mimicry",
+      "template": "birds-up-to-140",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "About 80% of the song of the superb lyrebird is mimicry.",
+      "subject": [
+        "طائر القيثارة",
+        "Lyrebird"
+      ],
+      "prompt": "طائر القيثارة الأسترالي يقلّد كل شي يسمعه، حتى المنشار ومحرّك السيارة. كم بالمية تقريبًا من غناه تقليد؟",
+      "value": 80,
+      "unit": "%",
+      "sources": [
+        {
+          "source": "birdlife.org.au",
+          "url": "https://birdlife.org.au/bird-profiles/superb-lyrebird",
+          "quote": "About 80% of the Superb Lyrebird’s song consists of expert mimicry"
+        },
+        {
+          "source": "PBS",
+          "url": "https://www.pbs.org/wnet/nature/blog/superb-lyrebird-fact-sheet",
+          "quote": "About 80% of the song consists of expert mimicry"
+        }
+      ]
+    },
+    {
+      "key": "swallow-feeding-trips",
+      "template": "birds-hundreds",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Barn swallow parents may feed their nestlings up to 400 times a day.",
+      "subject": [
+        "السنونو",
+        "Barn swallow"
+      ],
+      "prompt": "أبو وأم السنونو رايحين جايين يأكّلون فراخهم، باليوم الواحد توصل الوجبات لين كم مرة؟",
+      "value": 400,
+      "unit": "مرة",
+      "sources": [
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Hirundo_rustica/",
+          "quote": "barn swallow parents may feed their nestlings up to 400 times per day"
+        },
+        {
+          "source": "BirdNote",
+          "url": "https://birdnote.org/node/11338",
+          "quote": "Barn Swallows may visit the nest 400 times per day"
+        }
+      ]
+    },
+    {
+      "key": "hummingbird-nonstop",
+      "template": "birds-hundreds",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The ruby-throated hummingbird crosses the Gulf of Mexico non-stop, about 800 km.",
+      "subject": [
+        "الطنّان",
+        "Hummingbird"
+      ],
+      "prompt": "الطنّان بحجم الإصبع ويعبر خليج المكسيك بدون ولا وقفة، كم كيلو تقريبًا؟",
+      "value": 800,
+      "unit": "كم",
+      "sources": [
+        {
+          "source": "tn.gov",
+          "url": "https://tn.gov/twra/wildlife/birds/forest-birds/ruby-throated-hummingbird.html",
+          "quote": "it flies nonstop across the Gulf of Mexico, a distance of nearly 500 miles"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hummingbird",
+          "quote": "can cross 800 km (500 mi) of the Gulf of Mexico on a nonstop flight"
+        }
+      ]
+    },
+    {
+      "key": "flamingo-night-flight",
+      "template": "birds-hundreds",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A flamingo flock can fly up to about 600 km in one night.",
+      "subject": [
+        "فلامنجو",
+        "الفلامنجو",
+        "Flamingo"
+      ],
+      "prompt": "سرب الفلامنجو يحب يسافر بالليل، بالليلة الواحدة يقطع لين كم كيلو تقريبًا؟",
+      "value": 600,
+      "unit": "كم",
+      "sources": [
+        {
+          "source": "sciencefocus.com",
+          "url": "https://www.sciencefocus.com/nature/why-are-flamingos-pink/",
+          "quote": "A flock can travel up to 600km (372 miles) in a single night."
+        },
+        {
+          "source": "SeaWorld",
+          "url": "https://seaworld.org/animals/all-about/flamingos/habitat/",
+          "quote": "They can travel approximately 600 km (373 miles) in one night"
+        }
+      ]
+    },
+    {
+      "key": "emu-boom-distance",
+      "template": "birds-hundreds",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The booming call of an emu can be heard up to 2 km away.",
+      "subject": [
+        "الإيمو",
+        "Emu"
+      ],
+      "prompt": "صوت الإيمو يطلع زي الطبل من كيس هوا برقبته، ينسمع من بُعد يوصل لين كم متر؟",
+      "value": 2000,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "australian.museum",
+          "url": "https://australian.museum/learn/animals/birds/emu/",
+          "quote": "Booming and grunting can be heard up to 2 km away."
+        },
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/emu",
+          "quote": "heard up to 1.2 miles (2 kilometers) away"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "أذن الديك تنسد وهو يصيح",
+      "reason": "دراسة وحدة بس"
+    },
+    {
+      "what": "الديك الأقوى يصيح أول",
+      "reason": "صفحة وحدة صالحة، والثانية رفضت الفتح"
+    },
+    {
+      "what": "فضلات الطيور البيضا حمض يوريك",
+      "reason": "دراسة 2019 تخالفها"
+    },
+    {
+      "what": "الطيور ما تحس بالفلفل الحار",
+      "reason": "مختلف عليها"
+    },
+    {
+      "what": "نقّار الخشب 12,000 نقرة باليوم",
+      "reason": "الأرقام تختلف بين المصادر"
+    },
+    {
+      "what": "الدجاجة تميّز 100 وجه",
+      "reason": "ما فيه مصدرين مستقلين"
+    },
+    {
+      "what": "ضغينة الغربان 17 سنة",
+      "reason": "موقع واحد"
+    },
+    {
+      "what": "أطول طيران دجاجة 13 ثانية",
+      "reason": "مصدر أصلي واحد"
+    },
+    {
+      "what": "كم بيضة تبيض الدجاجة بالسنة",
+      "reason": "مدى يختلف حسب السلالة"
+    },
+    {
+      "what": "مدّة تكوّن البيضة كاملة",
+      "reason": "مدى 24 إلى 26 ساعة"
+    },
+    {
+      "what": "الوقواق يبيض بـ10 ثواني",
+      "reason": "دراسة ثانية تقول 4 إلى 50 ثانية"
+    },
+    {
+      "what": "النورس يتأخر 21 ثانية إذا طالعته",
+      "reason": "الرقم من جامعة إكستر بس"
+    },
+    {
+      "what": "نسبة بيضة الكيوي من وزن الأم",
+      "reason": "15% مقابل 20%"
+    },
+    {
+      "what": "صيام أب بطريق الإمبراطور",
+      "reason": "115 و120 يوم و4 أشهر"
+    },
+    {
+      "what": "عدد عيون ذيل الطاووس",
+      "reason": "يختلف من طاووس لطاووس"
+    },
+    {
+      "what": "شكل فضلات الديك الرومي حسب الجنس",
+      "reason": "المصادر متعاكسة"
+    },
+    {
+      "what": "عدد كلمات الببغاء أليكس",
+      "reason": "100 مقابل 500"
+    },
+    {
+      "what": "سؤال أليكس عن لونه",
+      "reason": "ويكيبيديا بس"
+    },
+    {
+      "what": "أكبر عصفور دوري برّي عمرًا",
+      "reason": "12 سنة مقابل 19"
+    },
+    {
+      "what": "الغربان تستخدم السيارات لكسر الجوز",
+      "reason": "مختلف عليها"
+    },
+    {
+      "what": "مربّين يلبسون زي كركي",
+      "reason": "موقع واحد"
+    },
+    {
+      "what": "الغربان تنادي الذئاب",
+      "reason": "موقع واحد"
+    },
+    {
+      "what": "مسافة فضلات البطريق",
+      "reason": "رقم محسوب مو مقاس"
+    },
+    {
+      "what": "سرعة حمام السباق",
+      "reason": "177 مقابل 160 كم/س"
+    },
+    {
+      "what": "الإوز الكندي 2,400 كم بيوم",
+      "reason": "مصدر واحد بس"
+    },
+    {
+      "what": "البط البرّي على ارتفاع 6,400 متر",
+      "reason": "مصدر واحد مقروء"
+    },
+    {
+      "what": "الإوز العراقي على ارتفاع 8,200 متر",
+      "reason": "المصادر تختلف على الرقم"
+    },
+    {
+      "what": "حمام يفرّق صور الأشعة",
+      "reason": "قريب من الكلام الطبي"
+    },
+    {
+      "what": "ذكر الإيمو يحضن لحاله (اختيارات)",
+      "reason": "جوابه ينكشف من سؤال الـ56 يوم"
+    },
+    {
+      "what": "السمامة والفرقاطة وخطّاف البحر القطبي",
+      "reason": "أسماؤها مو معروفة عندنا"
+    },
+    {
+      "what": "نتوء خشم الشاهين يبطّئ الهوا",
+      "reason": "كلام منتشر بدون دراسة تثبته"
+    },
+    {
+      "what": "كوكاتو سيدني وصل 44 حي",
+      "reason": "صحيح بس تخمينه حظ"
+    },
+    {
+      "what": "حمامة نيو كيم بـ1.6 مليون يورو",
+      "reason": "ما يركب طبيعي على شريط الأرقام"
+    },
+    {
+      "what": "فقرات رقبة الإوز العراقي",
+      "reason": "26 مقابل 25"
+    },
+    {
+      "what": "الكاكابو 17,000 نداء بليلة",
+      "reason": "مصدر واحد"
+    },
+    {
+      "what": "أكبر عش نسر أصلع",
+      "reason": "الأبعاد والوزن يختلفون بين غينيس وويكيبيديا"
+    },
+    {
+      "what": "كم طائر بعش الحبّاك الاجتماعي",
+      "reason": "400 مقابل 500"
+    },
+    {
+      "what": "كم جار يتابع الزرزور بالسرب",
+      "reason": "الدراسة الأصلية تقول 6 إلى 7 مو 7"
+    },
+    {
+      "what": "اللقلق كليبيتان كم كيلو يقطع",
+      "reason": "13,000 مقابل 14,500"
+    },
+    {
+      "what": "حرارة الطنّان وهو نايم",
+      "reason": "18 مقابل 9 مقابل 3 حسب النوع"
+    },
+    {
+      "what": "لحسات الطنّان بالثانية",
+      "reason": "من 13 إلى 23 حسب المصدر"
+    },
+    {
+      "what": "مجال نظر الطيور بالدرجات",
+      "reason": "ما فيه مصدرين مستقلين لرقم واحد"
+    },
+    {
+      "what": "دفا وكثافة تجمّع بطريق الإمبراطور",
+      "reason": "24 مقابل 37 درجة، و10 مقابل 21 بالمتر"
+    },
+    {
+      "what": "كم نقرة يضرب نقّار الخشب بالثانية",
+      "reason": "20 أو 25 أو 30 حسب المصدر والنوع (المراجعة)"
+    },
+    {
+      "what": "طول خطوة النعامة (5 متر)",
+      "reason": "صحيح، بس جوابه في طرف المؤشر الموحّد (المراجعة)"
+    },
+    {
+      "what": "علو الكركي 10,000 متر فوق الهملايا",
+      "reason": "رقم مكرر بدون قياس وراه (المراجعة)"
+    }
+  ]
+}

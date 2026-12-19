@@ -1,0 +1,605 @@
+{
+  "dataset": "birds-stories",
+  "scope": "animals/birds",
+  "generated": "2026-12-19",
+  "note": "Bank for «سوالف الطيور» (birds-stories), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "raven-snow",
+      "template": "birds-strange-stories",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ravens have been seen repeatedly sliding down snow, apparently for fun.",
+      "subject": [
+        "الغراب",
+        "Crow"
+      ],
+      "prompt": "غربان بألاسكا تطلع فوق سطوح مليانة ثلج. وش تسوي هناك وتعيدها كل شوي؟",
+      "options": [
+        "تتزحلق لتحت",
+        "تكوّر الثلج",
+        "تحفر جحور",
+        "تدفّ الثلج على الناس"
+      ],
+      "reasons": [
+        "تبان لعبة تناسب ذكاءها",
+        "يمكن تخبّي أكلها بالثلج",
+        "سمعتها بالمقالب تخليك تصدّق"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تكوّر الثلج",
+          "basis": "Reports describe sliding"
+        },
+        {
+          "option": "تحفر جحور",
+          "basis": "Reports describe sliding"
+        },
+        {
+          "option": "تدفّ الثلج على الناس",
+          "basis": "Reports describe sliding"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Scientific American",
+          "url": "https://www.scientificamerican.com/blog/thoughtful-animal/snowboarding-crows-the-plot-thickens/",
+          "quote": "seeing ravens slide down steep snow covered roofs, only to fly or walk back up and repeat the slide"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Common_raven",
+          "quote": "They have been observed to slide down snowbanks, apparently purely for fun."
+        }
+      ]
+    },
+    {
+      "key": "gosling-first-seen",
+      "template": "birds-strange-stories",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Newly hatched goslings follow the first moving thing they see.",
+      "subject": [
+        "الإوز",
+        "Goose"
+      ],
+      "prompt": "عالم خلّى بيض إوز يفقس قدامه بدون الأم، وصارت الفراخ تمشي وراه بكل مكان. ليش؟",
+      "options": [
+        "لأنه أول شي متحرك شافوه",
+        "لأنه كان يأكّلهم بيده",
+        "لأن ريحته مثل ريحة العش",
+        "لأنه دفّاهم بحضنه"
+      ],
+      "reasons": [
+        "الأكل أقرب تفسير لأي حيوان",
+        "الريحة تدل حيوانات كثيرة على أهلها",
+        "الفرخ يدوّر الدفا أول ما يطلع"
+      ],
+      "wrongOptions": [
+        {
+          "option": "لأنه كان يأكّلهم بيده",
+          "basis": "evidence",
+          "source": {
+            "source": "simplypsychology.org",
+            "url": "https://www.simplypsychology.org/konrad-lorenz.html",
+            "quote": "without needing to be fed"
+          }
+        },
+        {
+          "option": "لأن ريحته مثل ريحة العش",
+          "basis": "Imprinting here is on the first moving thing seen, not a smell."
+        },
+        {
+          "option": "لأنه دفّاهم بحضنه",
+          "basis": "Lorenz attributed it to the first moving object seen"
+        }
+      ],
+      "sources": [
+        {
+          "source": "simplypsychology.org",
+          "url": "https://www.simplypsychology.org/konrad-lorenz.html",
+          "quote": "form a lasting attachment to the first moving object they see after birth"
+        },
+        {
+          "source": "PBS",
+          "url": "https://www.pbs.org/wnet/nature/flight-school-the-man-who-walked-with-geese/2656/",
+          "quote": "if they were the first moving object seen by newborn chicks, the young birds would soon follow them around devotedly"
+        }
+      ]
+    },
+    {
+      "key": "parrot-avocado",
+      "template": "birds-strange-stories",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Avocado is toxic to parrots and other pet birds.",
+      "subject": [
+        "ببغاء",
+        "الببغاء",
+        "Parrot"
+      ],
+      "prompt": "عندك ببغاء وقطّعت له فواكه. أي وحدة لازم تبعدها عنه؟",
+      "options": [
+        "الأفوكادو",
+        "المانجو",
+        "البطيخ",
+        "الموز"
+      ],
+      "reasons": [
+        "فاكهة ثقيلة وحلوة مرة",
+        "ماي كثير وتحسبه يضرّ بطنه",
+        "لزج وتحسبه يسدّ حلقه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "المانجو",
+          "basis": "Mango flesh is commonly fed to parrots"
+        },
+        {
+          "option": "البطيخ",
+          "basis": "Watermelon is commonly fed to parrots"
+        },
+        {
+          "option": "الموز",
+          "basis": "Banana is commonly fed to parrots"
+        }
+      ],
+      "sources": [
+        {
+          "source": "vetmed.illinois.edu",
+          "url": "https://vetmed.illinois.edu/?p=5307",
+          "quote": "Three common household toxins—TeflonTM, avocado, and heavy metals—present deadly dangers to your feathered friends"
+        },
+        {
+          "source": "msdvetmanual.com",
+          "url": "https://www.msdvetmanual.com/toxicology/food-hazards/avocado",
+          "quote": "Caged birds seem more susceptible to the effects of avocado"
+        }
+      ]
+    },
+    {
+      "key": "touched-chick",
+      "template": "birds-everyone-thinks",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Most parent birds do not abandon a chick because a person touched it.",
+      "subject": [
+        "الطيور",
+        "Wild birds"
+      ],
+      "prompt": "لقيت فرخ طايح من عشه ورجّعته بيدك، وش غالبًا بيسوي أهله؟",
+      "options": [
+        "يكمّلون تربيته عادي",
+        "يتركون العش كله",
+        "يرمونه مرة ثانية",
+        "يوقفون أكله بس"
+      ],
+      "reasons": [
+        "هذي اللي كلنا سمعناها من صغرنا",
+        "كأنه صار غريب عليهم",
+        "حل وسط يبان معقول"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يتركون العش كله",
+          "basis": "evidence",
+          "source": {
+            "source": "popsci.com",
+            "url": "https://www.popsci.com/environment/backyard-birds-myths/",
+            "quote": "Birds won’t abandon a baby if you touch it."
+          }
+        },
+        {
+          "option": "يرمونه مرة ثانية",
+          "basis": "Sources: parents do not reject a chick over human touch"
+        },
+        {
+          "option": "يوقفون أكله بس",
+          "basis": "Sources: parents do not reject a chick over human touch"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/fact-or-fiction-birds-abandon-young-at-human-touch/",
+          "quote": "they do not readily abandon their young, especially not in response to human touch"
+        },
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/33620-baby-bird-touch-mother-abandon.html",
+          "quote": "most bird parents are unlikely to abandon their chicks over a little human fiddling"
+        }
+      ]
+    },
+    {
+      "key": "peacock-blue",
+      "template": "birds-everyone-thinks",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Peacock colours come from the microscopic structure of the feathers, not from coloured pigment.",
+      "subject": [
+        "طاووس",
+        "الطاووس",
+        "Peacock"
+      ],
+      "prompt": "ريش الطاووس الأزرق والأخضر، وش اللي يطلّع لونه فعلًا؟",
+      "options": [
+        "تركيب الريشة مع الضوء",
+        "صبغة زرقا بالريش",
+        "أكل فيه توت وأعشاب",
+        "زيت يدهن فيه ريشه"
+      ],
+      "reasons": [
+        "أي لون نتوقع وراه صبغة",
+        "الفلامنجو لونه من أكله",
+        "الطيور فعلًا تدهن ريشها والطاووس يلمع"
+      ],
+      "wrongOptions": [
+        {
+          "option": "صبغة زرقا بالريش",
+          "basis": "evidence",
+          "source": {
+            "source": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Indian_peafowl",
+            "quote": "The feathers of the train do not have colored pigments"
+          }
+        },
+        {
+          "option": "أكل فيه توت وأعشاب",
+          "basis": "Diet colours flamingos; peacock colour is structural"
+        },
+        {
+          "option": "زيت يدهن فيه ريشه",
+          "basis": "Peacock colour is structural, not from oil"
+        }
+      ],
+      "sources": [
+        {
+          "source": "hyperphysics.gsu.edu",
+          "url": "https://hyperphysics.gsu.edu/hbase/vision/peacock.html",
+          "quote": "Irridescence in the colored regions is taken as evidence of color which is structural in its origin, as opposed to pigment color."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Indian_peafowl",
+          "quote": "the colorization is a result of the micro-structure of the feathers"
+        }
+      ]
+    },
+    {
+      "key": "mallard-quack",
+      "template": "birds-everyone-thinks",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Among mallards only the female makes the classic quack.",
+      "subject": [
+        "البطة",
+        "Duck"
+      ],
+      "prompt": "صوت «كواك كواك» المشهور عند البط البرّي، مين اللي يطلّعه؟",
+      "options": [
+        "الأنثى بس",
+        "الذكر بس",
+        "الفراخ بس",
+        "الكل بدون فرق"
+      ],
+      "reasons": [
+        "الديك هو اللي يصيح فتقيس عليه",
+        "الصغار هم الأزعج عادة",
+        "ما عمر أحد فرّق بينهم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الذكر بس",
+          "basis": "Males have a quieter raspy call"
+        },
+        {
+          "option": "الفراخ بس",
+          "basis": "Ducklings peep; the quack is the adult female"
+        },
+        {
+          "option": "الكل بدون فرق",
+          "basis": "evidence",
+          "source": {
+            "source": "reconnectwithnature.org",
+            "url": "https://www.reconnectwithnature.org/headlines/news/five-facts-about-mallard-ducks",
+            "quote": "Among mallards, it's only the females that quack."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "extension.illinois.edu",
+          "url": "https://extension.illinois.edu/podcasts/voice-wild/episode-128-mallard-voice-wild",
+          "quote": "they and only they give the mallard’s quintessential “quack.”"
+        },
+        {
+          "source": "reconnectwithnature.org",
+          "url": "https://www.reconnectwithnature.org/headlines/news/five-facts-about-mallard-ducks",
+          "quote": "Among mallards, it's only the females that quack."
+        }
+      ]
+    },
+    {
+      "key": "pelican-pouch",
+      "template": "birds-everyone-thinks",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Pelicans do not store fish in the pouch; they use it as a net and swallow at once.",
+      "subject": [
+        "البجع",
+        "Pelican"
+      ],
+      "prompt": "الكيس اللي تحت منقار البجع، وش يستخدمه له وهو يصيد؟",
+      "options": [
+        "شبكة يغرف فيها السمك",
+        "مخزن أكل لبعدين",
+        "حوض يعيش فيه السمك",
+        "عوّامة ترفعه بالماي"
+      ],
+      "reasons": [
+        "الكرتون علّمنا إنه شنطة أكل",
+        "فيه ماي فليش ما يخلي السمك حي",
+        "منفوخ وشكله يطفو"
+      ],
+      "wrongOptions": [
+        {
+          "option": "مخزن أكل لبعدين",
+          "basis": "evidence",
+          "source": {
+            "source": "animals.sandiegozoo.org",
+            "url": "https://animals.sandiegozoo.org/animals/pelican",
+            "quote": "Contrary to popular belief, pelicans do not store the catch of the day in their pouch for later consumption."
+          }
+        },
+        {
+          "option": "حوض يعيش فيه السمك",
+          "basis": "The bird swallows the fish whole at once"
+        },
+        {
+          "option": "عوّامة ترفعه بالماي",
+          "basis": "The pouch is used as a net; buoyancy is not its use"
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/pelican",
+          "quote": "Pelicans use their bill pouch like a fishing net to scoop the fish into their bill."
+        },
+        {
+          "source": "Smithsonian's National Zoo",
+          "url": "https://nationalzoo.si.edu/animals/brown-pelican",
+          "quote": "Their pouch, which they use as a dip net"
+        }
+      ]
+    },
+    {
+      "key": "owl-horns",
+      "template": "birds-everyone-thinks",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Owl ear tufts are only feathers and have nothing to do with hearing.",
+      "subject": [
+        "بومة",
+        "البومة",
+        "Owl"
+      ],
+      "prompt": "بعض البوم لها شي زي القرون فوق راسها، وش هي بالضبط؟",
+      "options": [
+        "ريش عادي",
+        "آذانها",
+        "عظم بارز",
+        "جلد قاسي"
+      ],
+      "reasons": [
+        "مكانها بالضبط مكان آذان القطو",
+        "اسمها قرناء فتتخيّل قرن",
+        "تشبه عرف الديك"
+      ],
+      "wrongOptions": [
+        {
+          "option": "آذانها",
+          "basis": "evidence",
+          "source": {
+            "source": "mdc.mo.gov",
+            "url": "https://mdc.mo.gov/wildlife/wildlife-facts/bird-facts/owl-facts",
+            "quote": "have nothing to do with hearing"
+          }
+        },
+        {
+          "option": "عظم بارز",
+          "basis": "Sources: they are merely feather tufts"
+        },
+        {
+          "option": "جلد قاسي",
+          "basis": "Sources: they are merely feather tufts"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Owl",
+          "quote": "This is not the case; they are merely feather tufts."
+        },
+        {
+          "source": "Missouri Department of Conservation",
+          "url": "https://mdc.mo.gov/wildlife/wildlife-facts/bird-facts/owl-facts",
+          "quote": "The ear tufts of some owls, such as the great horned and long-eared owls, have nothing to do with hearing."
+        }
+      ]
+    },
+    {
+      "key": "barn-owl-voice",
+      "template": "birds-everyone-thinks",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Barn owls do not hoot; they make a harsh scream.",
+      "subject": [
+        "بومة",
+        "البومة",
+        "Owl"
+      ],
+      "prompt": "بومة الحظيرة (أم وجه أبيض زي القلب) وش صوتها المعروف بالليل؟",
+      "options": [
+        "صرخة حادّة",
+        "هوو هوو هادية",
+        "صفير طويل",
+        "نقيق متقطّع"
+      ],
+      "reasons": [
+        "هذا صوت البوم بكل فيلم",
+        "الليل والصفير راكبين على بعض",
+        "شكلها يخليك تتوقع صوت غريب"
+      ],
+      "wrongOptions": [
+        {
+          "option": "هوو هوو هادية",
+          "basis": "evidence",
+          "source": {
+            "source": "pages.vassar.edu",
+            "url": "https://pages.vassar.edu/sensoryecology/?p=1180",
+            "quote": "Barn Owls do not hoot"
+          }
+        },
+        {
+          "option": "صفير طويل",
+          "basis": "Its known call is a scream"
+        },
+        {
+          "option": "نقيق متقطّع",
+          "basis": "Its known call is a scream"
+        }
+      ],
+      "sources": [
+        {
+          "source": "American Bird Conservancy",
+          "url": "https://abcbirds.org/news/know-your-nocturnal-neighbors-nine-owl-calls-to-listen-for/",
+          "quote": "Barn Owls emit a bloodcurdling shriek that almost sounds like a classic horror movie scream"
+        },
+        {
+          "source": "pages.vassar.edu",
+          "url": "https://pages.vassar.edu/sensoryecology/?p=1180",
+          "quote": "Barn Owls do not hoot"
+        }
+      ]
+    },
+    {
+      "key": "owl-eyes",
+      "template": "birds-everyone-thinks",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Owls cannot move their eyes in the sockets.",
+      "subject": [
+        "بومة",
+        "البومة",
+        "Owl"
+      ],
+      "prompt": "البومة تلفّ راسها كثير لأن فيه شي ما تقدر تسويه، وش هو؟",
+      "options": [
+        "تحرّك عيونها",
+        "تسكّر جفونها",
+        "تشوف بالنهار",
+        "تسمع من ورا"
+      ],
+      "reasons": [
+        "نظرتها ثابتة كأنها ما ترمش",
+        "مشهور عنها إنها عميا بالنهار",
+        "تحسبها تلفّ عشان تسمع"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تسكّر جفونها",
+          "basis": "Owls have eyelids and close their eyes"
+        },
+        {
+          "option": "تشوف بالنهار",
+          "basis": "Owls can see in daylight"
+        },
+        {
+          "option": "تسمع من ورا",
+          "basis": "Owl hearing covers all directions; the head turn makes up for fixed eyes"
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/owl",
+          "quote": "meaning owls can’t move their eyes"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/birds/facts/owls",
+          "quote": "Although they can’t move their large eyes"
+        }
+      ]
+    },
+    {
+      "key": "peacock-train-yearly",
+      "template": "birds-everyone-thinks",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A peacock sheds its train every year and grows it again.",
+      "subject": [
+        "طاووس",
+        "الطاووس",
+        "Peacock"
+      ],
+      "prompt": "ذيل الطاووس الطويل اللي يتباهى فيه، وش يصير له بعد موسم التزاوج؟",
+      "options": [
+        "يطيح وينبت غيره",
+        "يبهت لونه ويبقى",
+        "يقصر شوي كل سنة",
+        "يطوّل لين يموت"
+      ],
+      "reasons": [
+        "اللون يروح بالشمس فتصدّقها",
+        "تقيسها على الشيب والعمر",
+        "الذيل الأطول يعني أكبر عمر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يبهت لونه ويبقى",
+          "basis": "The feathers are moulted, not faded"
+        },
+        {
+          "option": "يقصر شوي كل سنة",
+          "basis": "The train regrows fully each year"
+        },
+        {
+          "option": "يطوّل لين يموت",
+          "basis": "The train is shed every year"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Indian_peafowl",
+          "quote": "The train feathers of the male Indian peafowl are also moulted every year"
+        },
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Pavo_cristatus/",
+          "quote": "Over one hundred feathers can be collected from a single peacock when it molts"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in birds-numbers-close.json"
+    }
+  ]
+}
