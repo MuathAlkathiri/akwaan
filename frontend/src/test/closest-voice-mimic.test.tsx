@@ -588,7 +588,7 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
       expect(screen.queryByTestId("voice-mimic-recorder")).toBeNull();
       expect(
         screen.getByTestId("closest-voice-wait-turn").textContent,
-      ).toContain("دور الفريق الأول يسجّل الحين");
+      ).toContain("الفريق الأول يسجّلون الحين");
     });
 
     it("shows whose turn it is and stops the clock while a take is judged", () => {
@@ -805,7 +805,7 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
       const recap = screen.getByTestId("closest-challenge-result");
       expect(recap.textContent).toContain("84%");
       expect(recap.textContent).toContain("71%");
-      expect(recap.textContent).toContain("100%");
+      expect(recap.textContent).toContain("الأقرب الفريق الأول");
       expect(
         screen.getByTestId("closest-recap-voice-comments-0").textContent,
       ).toContain("تقليد بطل وواضح!");

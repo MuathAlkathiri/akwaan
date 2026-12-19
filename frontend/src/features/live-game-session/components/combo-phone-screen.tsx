@@ -147,7 +147,7 @@ export function ComboAnswerPicker({
         autoComplete="off"
         value={typed}
         disabled={disabled}
-        placeholder="اكتب أول حرفين واختر"
+        placeholder="أول حرفين تكفي"
         data-testid="combo-answer-input"
         onChange={(event) => type(event.target.value)}
         onKeyDown={(event) => {
@@ -344,7 +344,7 @@ export function ComboPhoneAnswer({
                   aria-label="إجابتك"
                   autoComplete="off"
                   value={textAnswer.value}
-                  placeholder="اكتب الجواب"
+                  placeholder="الجواب هنا"
                   data-testid="combo-answer-input"
                   onChange={(event) => textAnswer.onChange(event.target.value)}
                   onKeyDown={(event) => {

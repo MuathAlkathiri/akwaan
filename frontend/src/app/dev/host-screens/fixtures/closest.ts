@@ -323,4 +323,40 @@ export const closest: MechanicBenchFixture = {
       mechanicTotals: { "team-a": 2, "team-b": 1 },
     },
   },
+  resultVariants: {
+    tie: {
+      winnerTeamId: null,
+      tie: true,
+      details: {
+        items: [
+          { itemIndex: 0, correctValue: 2010, answers: { "team-a": 2008, "team-b": 2014 }, distances: { "team-a": 2, "team-b": 4 }, winnerTeamId: "team-a", tie: false },
+          { itemIndex: 1, correctValue: 120, answers: { "team-a": 90, "team-b": 118 }, distances: { "team-a": 30, "team-b": 2 }, winnerTeamId: "team-b", tie: false },
+          { itemIndex: 2, correctValue: 45, answers: { "team-a": null, "team-b": null }, distances: { "team-a": null, "team-b": null }, winnerTeamId: null, tie: true },
+        ],
+        mechanicTotals: { "team-a": 1, "team-b": 1 },
+      },
+    },
+    hue: {
+      winnerTeamId: "team-b",
+      details: {
+        items: [
+          { itemIndex: 0, sliderMode: "colour-hue", correctValue: 210, answers: { "team-a": 190, "team-b": 208 }, distances: { "team-a": 20, "team-b": 2 }, winnerTeamId: "team-b", tie: false },
+          { itemIndex: 1, sliderMode: "colour-hue", correctValue: 20, answers: { "team-a": 24, "team-b": 60 }, distances: { "team-a": 4, "team-b": 40 }, winnerTeamId: "team-a", tie: false },
+          { itemIndex: 2, sliderMode: "colour-hue", correctValue: 120, answers: { "team-a": 100, "team-b": 140 }, distances: { "team-a": 20, "team-b": 20 }, winnerTeamId: "team-b", tie: false, decidedBy: "first-answer" },
+        ],
+        mechanicTotals: { "team-a": 1, "team-b": 2 },
+      },
+    },
+    voice: {
+      winnerTeamId: "team-a",
+      details: {
+        items: [
+          { itemIndex: 0, sliderMode: "voice-mimic", correctValue: 100, answers: { "team-a": 84, "team-b": 71 }, distances: { "team-a": 16, "team-b": 29 }, winnerTeamId: "team-a", tie: false, voiceComments: { "team-a": "النبرة قريبة جدًا، بس استعجلتوا في آخر كلمة", "team-b": "الكلمات صحيحة، والنبرة هادية أكثر من المقطع" } },
+          { itemIndex: 1, sliderMode: "voice-mimic", correctValue: 100, answers: { "team-a": 62, "team-b": 66 }, distances: { "team-a": 38, "team-b": 34 }, winnerTeamId: "team-b", tie: false, voiceComments: { "team-a": "ضحكتوا في النص وراحت النبرة", "team-b": "حماس زين وسرعة مضبوطة" } },
+          { itemIndex: 2, sliderMode: "voice-mimic", correctValue: 100, answers: { "team-a": 90, "team-b": 40 }, distances: { "team-a": 10, "team-b": 60 }, winnerTeamId: "team-a", tie: false, voiceComments: { "team-a": "نسخة طبق الأصل", "team-b": "ما لحقتوا على نص الجملة" } },
+        ],
+        mechanicTotals: { "team-a": 2, "team-b": 1 },
+      },
+    },
+  },
 };

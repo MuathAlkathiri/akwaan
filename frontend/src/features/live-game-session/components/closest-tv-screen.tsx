@@ -7,6 +7,7 @@ import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { hueColour, HUE_TRACK } from "../closest-colour";
 import { AnswerChip } from "../match/components/stage/bomb-dial";
+import type { Decider } from "../match/components/stage/decider-highlight";
 import { DrawnPhone, SoundBars } from "../match/components/stage/drawn-phone";
 import {
   NavigatorCta,
@@ -300,8 +301,8 @@ export function ClosestTvQuestion({
 /** Where the way on stands after a reveal. */
 export interface ClosestNav {
   label: string;
-  line?: string;
-  lineAvatar?: { avatarKey: string | undefined; slot: TeamSlot };
+  /** Whose phone moves the room on. */
+  person?: Decider;
   onAdvance?: () => void;
   advancing?: boolean;
 }

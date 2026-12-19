@@ -201,9 +201,6 @@ export const FIRST_NOTE_COPY = {
   known: "عرفوها!",
   nobody: "محد عرفها!",
   nobodyPoints: "محد أخذ نقاط",
-  decisionWith: (name: string) => `القرار عند ${name}`,
-  answering: (name: string) => `${name} تجاوب`,
-  navigates: (name: string) => `${name} تنقلنا`,
   said: (answer: string) => `قالوا ${answer}`,
   saidSeconds: (seconds: number) => `قالوا ${firstNoteSecondsLabel(seconds)}`,
   waitingMiss: "ينتظرون غلطتهم",
@@ -223,7 +220,7 @@ export const FIRST_NOTE_COPY = {
   play: "شغّلوا المقطع",
   playLine: (seconds: number) =>
     `${firstNoteSecondsLabel(seconds)}، ويطلع من الشاشة`,
-  answerPlaceholder: "اكتب اسم الأغنية",
+  answerPlaceholder: "اسم الأغنية",
   send: "أرسلوا الجواب",
   listening: (team: string) => `${team} يسمعون`,
   stealChance: (seconds: number) =>

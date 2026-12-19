@@ -20,6 +20,8 @@ import {
   type LaqathaClueView,
 } from "../match/laqatha.presentation";
 import { MarhalaQuestionImage } from "./marhala-screen";
+import { DeciderHighlight } from "../match/components/stage/decider-highlight";
+import { personPhrase, type PersonPhraseKind } from "../match/person-phrases";
 
 /** Every clue a movie has, worth 5 down to 1. */
 const CLUE_COUNT = 5;
@@ -256,28 +258,36 @@ export function LaqathaClueLadder({
   );
 }
 
-/** «<name> تكتب» / «<name> تنقلنا», with the player's character. */
+/** «الكتابة عند سارة», with the player's character. */
 export function LaqathaPlayerStatus({
   avatarKey,
   slot,
-  text,
+  kind,
+  name,
   size = 42,
 }: {
   avatarKey: string | undefined;
   slot: TeamSlot;
-  text: string;
+  kind: PersonPhraseKind;
+  name: string;
   size?: number;
 }) {
   return (
     <span className="flex min-w-0 items-center justify-center gap-2">
       <PlayerAvatar avatarKey={avatarKey} slot={slot} size={size} />
-      <bdi className="line-clamp-2 min-w-0">{text}</bdi>
+      <bdi className="line-clamp-2 min-w-0">{personPhrase(kind, name)}</bdi>
+      <DeciderHighlight
+        kind={kind}
+        name={name}
+        avatarKey={avatarKey}
+        slot={slot}
+      />
     </span>
   );
 }
 
 /**
- * A player has grabbed: their character and «سارة لقطتها!» stamped across the
+ * A player has grabbed: their character and «اللقطة عند سارة» stamped across the
  * middle, and what the grab is worth — the clues are gone from the screen
  * while they type, so the other team gets no extra reading.
  */

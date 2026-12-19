@@ -24,6 +24,7 @@ import {
 import { FitLabel, type LabelSizes } from "./fit-label";
 import { LaTahriqhaFlame } from "./la-tahriqha-tv-screen";
 import styles from "./la-tahriqha.module.css";
+import { personPhrase } from "../match/person-phrases";
 
 const NAVY = "hsl(var(--brand-navy))";
 
@@ -277,8 +278,8 @@ export function LatPhonePick({
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
-            aria-label="اكتب مكوّن"
-            placeholder="اكتب مكوّن"
+            aria-label="اسم المكوّن"
+            placeholder="اسم المكوّن"
             data-testid="la-tahriqha-phone-input"
             value={query}
             onChange={(event) => onQuery(event.target.value)}
@@ -460,7 +461,7 @@ export function LatPhoneReady({
   );
 }
 
-/** «القرار عند نورة، قولوا لها رايكم», with her character. */
+/** «القرار عند نورة، قولوا رايكم», with her character. */
 export function LatDeciderLine({
   name,
   avatarKey,
@@ -476,7 +477,7 @@ export function LatDeciderLine({
       className="flex min-w-0 items-center gap-2"
     >
       <PlayerAvatar avatarKey={avatarKey} slot={slot} size={36} />
-      <bdi className="min-w-0">{`القرار عند ${name}، قولوا لها رايكم`}</bdi>
+      <bdi className="min-w-0">{`${personPhrase("decision", name)}، قولوا رايكم`}</bdi>
     </span>
   );
 }

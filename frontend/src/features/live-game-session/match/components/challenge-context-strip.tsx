@@ -4,6 +4,7 @@ import { occurrenceLabel } from "@/features/match-setup";
 import { cn } from "@/lib/utils";
 import { PlayerCharacterIcon } from "../../components/player-characters";
 import { useLiveSession } from "../../hooks/live-session-context";
+import { PERSON_PHRASES } from "../person-phrases";
 import { actingPlayerOf } from "../phone-turn";
 
 /**
@@ -79,11 +80,11 @@ export function ChallengeContextStrip({
             <PlayerCharacterIcon characterKey={acting.avatarKey} size={40} />
           </span>
           <span className="inline-flex min-w-0">
-            دور&nbsp;
+            {PERSON_PHRASES[acting.choosing ? "decision" : "turn"]}&nbsp;
             <bdi className="max-w-[16ch] truncate text-[hsl(var(--brand-gold))]">
               {acting.name}
             </bdi>
-            &nbsp;— {acting.choosing ? "اختر" : "جاوب"} من جوالك
+            ، من الجوال
           </span>
         </p>
       )}

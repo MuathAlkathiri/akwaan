@@ -128,7 +128,7 @@ export function QassaAtharPhoneGuess({
             value={query}
             onChange={(event) => onQuery(event.target.value)}
             aria-label="ابحث عن حيوان"
-            placeholder="اكتب اسم الحيوان"
+            placeholder="اسم الحيوان"
             autoComplete="off"
             data-testid="qassa-athar-search"
             className="min-w-0 flex-1 border-0 bg-transparent font-play text-[19px] font-medium text-[hsl(var(--brand-navy))] outline-none placeholder:text-brand-slate"

@@ -6,12 +6,11 @@ import { WorldRays } from "@/components/akwaan/world-rays";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useStageRayColor } from "./stage/stage-context";
-import { ChallengeResultActionContext } from "./challenge-result-banner";
+import { ChallengeResultActionContext } from "./challenge-result-action";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
 import {
   CrossIcon,
   NextArrow,
-  PhoneGlyph,
   TickIcon,
 } from "./stage/drawn-phone";
 import { PlayTopRow, TeamDot } from "./stage/play-field";
@@ -20,7 +19,7 @@ import { TeamMascot } from "./stage/team-mascot";
 import stageStyles from "./stage/stage.module.css";
 import { Confetti, Crown } from "./ryo-result-recap";
 import { teamName } from "../presentation";
-import { pickerTvLine, readPicker } from "../next-pick";
+import { NextPickerHighlight } from "./next-picker-highlight";
 import {
   SlippedTag,
   Top5BigCard,
@@ -528,18 +527,6 @@ function Top5ResultPodium({
   const isFinal = board
     ? board.completedPositionCount >= board.totalPositionCount
     : false;
-  const picker = readPicker(match);
-  const pickerPerson = picker
-    ? snapshot.participants.find((person) => person.id === picker.participantId)
-    : undefined;
-  const pickerLine =
-    picker && !isFinal
-      ? pickerTvLine({
-          isCaptain: picker.isCaptain,
-          teamName: teamName(snapshot, picker.teamId),
-          ...(pickerPerson ? { personName: pickerPerson.displayName } : {}),
-        })
-      : undefined;
   const nextLabel = continueAction?.label ?? (isFinal ? "إنهاء المباراة" : "التحدي الجاي");
   const pill =
     "box-border flex h-[72px] items-center gap-3.5 whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-7 font-play text-[28px] font-bold text-[hsl(var(--brand-navy))]";
@@ -717,15 +704,7 @@ function Top5ResultPodium({
                 <NextArrow size={28} />
               </strong>
             )}
-            {pickerLine && picker && (
-              <span
-                data-testid="challenge-result-picker"
-                className="flex items-center gap-[9px] whitespace-nowrap text-[21px] font-bold leading-[30px]"
-              >
-                <PhoneGlyph slot={teamIdentityOf(picker.teamId, snapshot.teams).slot} />
-                <bdi>{pickerLine}</bdi>
-              </span>
-            )}
+            <NextPickerHighlight snapshot={snapshot} />
           </div>
         </section>
       </div>

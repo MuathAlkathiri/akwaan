@@ -12,8 +12,8 @@ const RING: Record<TeamSlot, string> = {
 
 /**
  * A player's character in a circle of their team's colour: drawn beside the
- * player's name wherever a line names them («الدور على …», «… ينقلنا»,
- * «… يختار التحدي الجاي»). A player without a character gets the empty
+ * player's name wherever a line names them («الدور على …», «الانتقال عند …»,
+ * «اختيار التحدي الجاي عند …»). A player without a character gets the empty
  * circle, so the line keeps its shape.
  */
 export function PlayerAvatar({

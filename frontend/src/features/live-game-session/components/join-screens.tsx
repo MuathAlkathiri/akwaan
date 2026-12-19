@@ -175,7 +175,7 @@ export function JoinNameStep({
           value={name}
           aria-invalid={Boolean(nameError)}
           aria-describedby={nameError ? "join-name-error" : undefined}
-          placeholder="اكتب اسمك"
+          placeholder="اسمك هنا"
           onChange={(event) => onName(event.target.value)}
           className="box-border h-[clamp(48px,8.464cqh,66px)] w-full rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-[25px] font-bold text-[hsl(var(--brand-navy))] placeholder:font-medium placeholder:text-[#9C92C4]"
         />

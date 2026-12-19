@@ -44,6 +44,7 @@ import {
   type MovingXoQuestionView,
   type MovingXoView,
 } from "../match/moving-xo.presentation";
+import type { PersonPhraseKind } from "../match/person-phrases";
 import {
   movingXoMoment,
   type MovingXoMoment,
@@ -278,10 +279,11 @@ export function MovingXoScreen({
   const watching = (teamId: string, index: number) => (
     <DrawnPhone slot={slotOf(teamId)} state="watching" tilt={tilt(index)} />
   );
-  const holderStatus = (prefix: string, teamId: string) =>
+  const holderStatus = (kind: PersonPhraseKind, teamId: string) =>
     holder ? (
       <FieldTurnStatus
-        text={`${prefix} ${holder.displayName}`}
+        kind={kind}
+        name={holder.displayName}
         avatarKey={holder.avatarKey}
         slot={slotOf(teamId)}
       />
@@ -361,7 +363,7 @@ export function MovingXoScreen({
       field = fieldTeams((teamId, index) =>
         teamId === view.activeTeamId
           ? {
-              status: holderStatus("الدور على", teamId),
+              status: holderStatus("turn", teamId),
               phone: (
                 <DrawnPhone
                   slot={slotOf(teamId)}
@@ -403,7 +405,7 @@ export function MovingXoScreen({
       field = fieldTeams((teamId, index) =>
         teamId === view.activeTeamId
           ? {
-              status: holderStatus("القرار عند", teamId),
+              status: holderStatus("decision", teamId),
               phone: (
                 <DrawnPhone
                   slot={slotOf(teamId)}

@@ -1,3 +1,5 @@
+import { personPhrase } from "../match/person-phrases";
+
 /**
  * «أفضل 5» as its screens read it: the runtime the server projects, parsed
  * once, and the copy every screen shares. Pure — no React, no clock.
@@ -41,8 +43,7 @@ export const top5CardLine = (current: number, total: number) =>
   `البطاقة ${current} من ${total}`;
 export const top5RevealLine = (current: number, total: number) =>
   `نكشف ${current} من ${total}`;
-export const top5TurnLine = (name: string) => `الدور على ${name}`;
-export const top5DeciderLine = (name: string) => `القرار عند ${name}`;
+export const top5DeciderLine = (name: string) => personPhrase("decision", name);
 export const top5DecidingLine = (teamName: string) => `${teamName} يقررون`;
 
 export interface Top5Card {

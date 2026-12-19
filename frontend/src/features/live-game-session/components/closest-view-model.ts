@@ -8,6 +8,7 @@
 import type { ClosestSlider } from "../closest-value";
 import { CLOSEST_COLOUR_MODE } from "../closest-colour";
 import { CLOSEST_VOICE_MIMIC_MODE } from "../closest-value";
+import { personNameOf, personPhrase } from "../match/person-phrases";
 
 /** The four forms of «مين أقرب». */
 export type ClosestForm = "number" | "hue" | "line" | "voice";
@@ -89,9 +90,9 @@ export function closestVoiceTurnTitle(teamName: string): string {
   return `دور ${teamName} يقلّدون!`;
 }
 
-/** «بعد المقطع يبدأ معذه». */
+/** «بعد المقطع، أول دور على معذه». */
 export function closestVoiceStartsLine(teamName: string): string {
-  return `بعد المقطع يبدأ ${teamName}`;
+  return `بعد المقطع، ${personPhrase("opening", teamName)}`;
 }
 
 /** «معذه أقرب للمقطع!». */
@@ -152,21 +153,14 @@ export function readNavigator(raw: unknown): StageNavigator | null | undefined {
 }
 
 /**
- * How a line names the person: «كابتن معذه» for a captain, the player's own
- * name otherwise.
+ * How a line names the person: the player's own name, or «كابتن معذه» when
+ * this screen does not know it.
  */
 export function navigatorName(
-  navigator: StageNavigator,
+  _navigator: StageNavigator,
   names: { teamName: string; displayName: string | undefined },
 ): string {
-  return navigator.isCaptain
-    ? `كابتن ${names.teamName}`
-    : (names.displayName ?? names.teamName);
-}
-
-/** «كابتن معذه ينقلنا» on the room's screen, «… ينقلنا…» on a phone. */
-export function navigatorLine(name: string, surface: "tv" | "phone"): string {
-  return surface === "tv" ? `${name} ينقلنا` : `${name} ينقلنا…`;
+  return personNameOf(names);
 }
 
 /** One team's pointer on the reveal track. */

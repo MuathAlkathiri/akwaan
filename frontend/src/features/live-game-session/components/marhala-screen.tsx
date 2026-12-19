@@ -457,15 +457,26 @@ function MarhalaScreenBody({
       <MarhalaPlayerStatus
         avatarKey={holder?.avatarKey}
         slot={slotOf(active)}
-        text={`القرار عند ${holderName}`}
+        kind="decision"
+        name={holderName}
       />
     ) : view.phase === "rolling" ? (
-      "يرمون النرد"
+      holder ? (
+        <MarhalaPlayerStatus
+          avatarKey={holder.avatarKey}
+          slot={slotOf(active)}
+          kind="dice"
+          name={holderName}
+        />
+      ) : (
+        "يرمون النرد"
+      )
     ) : (
       <MarhalaPlayerStatus
         avatarKey={holder?.avatarKey}
         slot={slotOf(active)}
-        text={`الدور على ${holderName}`}
+        kind="turn"
+        name={holderName}
       />
     );
   const teams = stageTeamIds.map((teamId, index) => ({

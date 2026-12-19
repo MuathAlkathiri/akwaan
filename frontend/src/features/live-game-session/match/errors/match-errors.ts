@@ -42,7 +42,7 @@ const messages: Record<string, string> = {
   MATCH_SLOT_ALREADY_COMPLETED: "هذا التحدي خلص من قبل.",
   MATCH_CHALLENGE_ALREADY_ACTIVE: "فيه تحدي شغّال الحين.",
   MATCH_OCCURRENCE_NOT_FOUND: "ما فيه محطة عوالم بهذا الرقم في المباراة.",
-  MATCH_WRONG_SELECTION_TURN: "مو دور هذا الفريق يختار التحدي.",
+  MATCH_WRONG_SELECTION_TURN: "مو دور هذا الفريق في اختيار التحدي.",
   MATCH_SELECTION_TURN_INVALID: "الاختيار ما يطابق دور الفريق الحالي.",
 
   // Preparation and preflight.

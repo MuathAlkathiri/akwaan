@@ -1,69 +1,65 @@
-import { cn } from "@/lib/utils";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { teamIdentityOf } from "@/lib/team-identity";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
-import { ChallengeWinnerBanner } from "./challenge-result-banner";
+import {
+  ChallengeResultCanvas,
+  ResultPoints,
+  ResultQuiet,
+} from "./challenge-result-canvas";
 
 interface OneClueDetails {
   mechanicTotals?: Record<string, number>;
   items?: Array<{
     correctAnswer: string;
     clueNumber: number;
-    points: Record<string, number>;
+    points?: Record<string, number>;
   }>;
 }
 
+/** The finished «بدليل واحد»: each answer, the clue it fell on, its points. */
 export function OneClueResultRecap({
   result,
   snapshot,
+  sound,
 }: {
   result: MatchChallengeResult;
   snapshot: LiveSessionSnapshot;
+  sound?: boolean;
 }) {
   const details = result.details as OneClueDetails;
   return (
-    <div className="space-y-5" data-testid="one-clue-challenge-result">
-      <ChallengeWinnerBanner result={result} snapshot={snapshot} />
-      <div className="grid gap-3 sm:grid-cols-2">
-        {snapshot.teams.map((team) => {
-          const identity = teamIdentityOf(team.id, snapshot.teams);
-          const matchPoints =
-            result.matchPoints.find((entry) => entry.teamId === team.id)
-              ?.points ?? 0;
-          return (
-            <div
-              key={team.id}
-              className={cn(
-                "rounded-[var(--radius)] border p-4 text-center",
-                identity.surface,
-                identity.border,
-              )}
-            >
-              <p className={cn("font-black", identity.text)}>{team.name}</p>
-              <p className="akwaan-numeral mt-1 text-h2 font-black">
-                {details.mechanicTotals?.[team.id] ?? 0}
-              </p>
-              <p className="text-small font-bold text-muted-foreground">
-                نقاط داخلية · +{matchPoints} للمباراة
-              </p>
-            </div>
-          );
-        })}
-      </div>
-      <ol className="space-y-2">
-        {details.items?.map((item, index) => (
-          <li
-            key={`${index}:${item.correctAnswer}`}
-            className="flex items-center justify-between rounded-[var(--radius)] border border-border p-3 text-small"
-          >
-            <BidiText className="font-black">{item.correctAnswer}</BidiText>
-            <span className="text-muted-foreground">
-              حُسم عند الدليل {item.clueNumber}
+    <ChallengeResultCanvas
+      result={result}
+      snapshot={snapshot}
+      testId="one-clue-challenge-result"
+      listTitle="مين عرفها؟"
+      {...(details.mechanicTotals ? { totals: details.mechanicTotals } : {})}
+      {...(sound === undefined ? {} : { sound })}
+      rows={(details.items ?? []).map((item, index) => {
+        const scored = Object.entries(item.points ?? {}).filter(
+          ([, points]) => points !== 0,
+        );
+        return {
+          key: `${index}:${item.correctAnswer}`,
+          testId: `one-clue-result-item-${index}`,
+          main: <BidiText>{item.correctAnswer}</BidiText>,
+          sub: `عند الدليل ${item.clueNumber}`,
+          end: scored.length ? (
+            <span className="flex flex-none items-center gap-2">
+              {scored.map(([teamId, points]) => (
+                <ResultPoints
+                  key={teamId}
+                  slot={teamIdentityOf(teamId, snapshot.teams).slot}
+                  points={points}
+                />
+              ))}
             </span>
-          </li>
-        ))}
-      </ol>
-    </div>
+          ) : (
+            <ResultQuiet>محد</ResultQuiet>
+          ),
+        };
+      })}
+    />
   );
 }

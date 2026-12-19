@@ -117,7 +117,7 @@ export function ParticipantWaiting({
                   winnerIdentity?.dot,
                 )}
               />
-              فاز {winnerName}
+              فوز {winnerName}
               {/* Only what the Match actually awarded. A challenge that granted
                   no point says nothing rather than inventing one. */}
               {winnerPoints ? (

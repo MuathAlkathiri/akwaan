@@ -19,6 +19,8 @@ import {
   type OddPiecePoint,
 } from "../match/odd-piece.presentation";
 import styles from "./odd-piece.module.css";
+import { DeciderHighlight } from "../match/components/stage/decider-highlight";
+import { personPhrase, type PersonPhraseKind } from "../match/person-phrases";
 
 /** When the reveal's ring lands on the piece, from the reveal's first frame. */
 export const ODD_REVEAL_RING_MS = 300;
@@ -101,15 +103,17 @@ export function OddTvTimer({
   );
 }
 
-/** «سارة تلمسها», with her character, in a team column's status line. */
+/** «اللمسة عند سارة», with her character, in a team column's status line. */
 export function OddPlayerStatus({
   avatarKey,
   slot,
-  text,
+  kind,
+  name,
 }: {
   avatarKey: string | undefined;
   slot: TeamSlot;
-  text: string;
+  kind: PersonPhraseKind;
+  name: string;
 }) {
   return (
     <span
@@ -117,7 +121,13 @@ export function OddPlayerStatus({
       className="flex min-w-0 items-center justify-center gap-2"
     >
       <PlayerAvatar avatarKey={avatarKey} slot={slot} size={42} />
-      <bdi className="line-clamp-2 min-w-0">{text}</bdi>
+      <bdi className="line-clamp-2 min-w-0">{personPhrase(kind, name)}</bdi>
+      <DeciderHighlight
+        kind={kind}
+        name={name}
+        avatarKey={avatarKey}
+        slot={slot}
+      />
     </span>
   );
 }

@@ -172,7 +172,7 @@ describe("Bomb Multimodal Presentation", () => {
     room.unmount();
 
     renderPhone(runtime);
-    expect(screen.getByPlaceholderText("اكتب الجواب")).toBeDefined();
+    expect(screen.getByPlaceholderText("الجواب هنا")).toBeDefined();
     expect(screen.getByTestId("bomb-phone-skip")).toBeDefined();
   });
 
@@ -238,7 +238,7 @@ describe("Bomb Multimodal Presentation", () => {
 
     renderPhone(runtime);
 
-    const input = screen.getByPlaceholderText("اكتب الجواب");
+    const input = screen.getByPlaceholderText("الجواب هنا");
     fireEvent.change(input, { target: { value: "إجابة صحيحة" } });
     fireEvent.submit(input.closest("form")!);
 

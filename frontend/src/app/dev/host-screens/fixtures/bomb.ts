@@ -139,6 +139,32 @@ const booming = withState({
 
 const HOLDER_ACTIONS = ["mode:submit-answer", "mode:skip"];
 
+/** The questions the bomb stopped on, the last one on a clock that ran out. */
+function bombItems(count: number) {
+  const answers = [
+    "أنفيلد",
+    "أندريس إنييستا",
+    "15 مرة",
+    "ملعب الملك فهد",
+    "زين الدين زيدان",
+    "البرازيل",
+    "ستاد الجوهرة المشعة",
+    "كريستيانو رونالدو",
+  ];
+  return Array.from({ length: count }, (_unused, index) => {
+    const outcome =
+      index === count - 1 ? "timeout" : index % 6 === 4 ? "skipped" : "correct";
+    const correctAnswer = answers[index % answers.length]!;
+    return {
+      teamId: index % 2 === 0 ? "team-a" : "team-b",
+      prompt: `سؤال ${index + 1}`,
+      submittedAnswer: outcome === "correct" ? correctAnswer : null,
+      correctAnswer,
+      outcome,
+    };
+  });
+}
+
 export const bomb: MechanicBenchFixture = {
   modeKey: "bomb",
   challengeKey: "bomb",
@@ -242,5 +268,11 @@ export const bomb: MechanicBenchFixture = {
         },
       ],
     },
+  },
+  resultVariants: {
+    five: { winnerTeamId: "team-b", details: { items: bombItems(5) } },
+    fifteen: { winnerTeamId: "team-b", details: { items: bombItems(15) } },
+    twenty: { winnerTeamId: "team-a", details: { items: bombItems(20) } },
+    tie: { winnerTeamId: null, tie: true, details: { items: bombItems(5) } },
   },
 };

@@ -16,6 +16,7 @@ import type { PreflightTeam, UnifiedPreflight } from "../types";
 import { challengeMotion, useChallengeMotion } from "./challenge-card-motion";
 import { LOBBY_TEAM_CHARACTERS } from "./lobby-team-characters";
 import { PreflightTeamPanel } from "./preflight-team-panel";
+import { personPhrase } from "../person-phrases";
 
 /**
  * The host's challenge lobby: the pre-challenge screen in the retro look,
@@ -303,7 +304,7 @@ function LobbyTitle({
               starting! % 2 === 0 ? "bg-team-a" : "bg-team-b",
             )}
           />
-          {startingTeam.teamName} يبدأ
+          {personPhrase("opening", startingTeam.teamName)}
         </span>
       )}
     </div>

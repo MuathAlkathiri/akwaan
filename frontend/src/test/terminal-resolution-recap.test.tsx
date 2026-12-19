@@ -6,8 +6,8 @@ import type { LiveSessionSnapshot } from "@/features/live-game-session/model";
 import type { MatchChallengeResult } from "@/features/live-game-session/match/types";
 
 const snapshot = {
-  teams: [{ id: "a", name: "الفريق الأول" }],
-} as LiveSessionSnapshot;
+  teams: [{ id: "a", name: "الفريق الأول" }], participants: [],
+} as unknown as LiveSessionSnapshot;
 describe("terminal resolution recaps", () => {
   it("shows Bomb's recorded outcomes without inventing timeout submissions", () => {
     const result = {
@@ -25,12 +25,14 @@ describe("terminal resolution recaps", () => {
       },
     } as unknown as MatchChallengeResult;
     render(<BombResultRecap result={result} snapshot={snapshot} />);
-    expect(screen.getByText("الحقيقة")).toBeTruthy();
-    expect(screen.getByText("ما تم إرسال إجابة")).toBeTruthy();
-    expect(screen.getByText("انتهى الوقت")).toBeTruthy();
+    const row = screen.getByTestId("bomb-result-item-0");
+    expect(row.textContent).toContain("الحقيقة");
+    expect(row.textContent).toContain("خلص الوقت");
+    // Nobody answered it, so it counts for nobody.
+    expect(screen.getByTestId("challenge-total-1").textContent).toBe("0");
     expect(screen.queryByRole("textbox")).toBeNull();
   });
-  it("shows native Rakkibha selections and only the supplied encountered puzzle", () => {
+  it("shows the right Rakkibha piece and only the supplied encountered puzzle", () => {
     const selection = {
       content: "القطعة الصحيحة",
       media: { type: "image", url: "/uploads/piece.webp" },
@@ -54,7 +56,7 @@ describe("terminal resolution recaps", () => {
     expect(screen.getByRole("img").getAttribute("src")).toContain(
       "/uploads/piece.webp",
     );
-    expect(screen.getAllByTestId("resolution-reveal")).toHaveLength(1);
+    expect(screen.getAllByTestId("rakkibha-result-item")).toHaveLength(1);
     expect(screen.queryByRole("button")).toBeNull();
   });
 });

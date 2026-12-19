@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Eye } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { PERSON_PHRASES } from "../match/person-phrases";
 
 /**
  * A teammate's view of the turn their captain (or the rotation's holder) is
@@ -56,7 +57,8 @@ export function WatchOnly({
       >
         <Eye className="size-4 shrink-0" aria-hidden />
         <span>
-          القرار عند <bdi>{holderName || "القائد"}</bdi> · تتابع بس
+          {PERSON_PHRASES.decision} <bdi>{holderName || "القائد"}</bdi>، وأنتم
+          تتابعون
         </span>
       </p>
       <div

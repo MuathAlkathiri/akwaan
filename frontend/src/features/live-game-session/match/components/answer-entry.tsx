@@ -25,7 +25,7 @@ export function AnswerEntry({
   onChange,
   inputRef,
   disabled = false,
-  placeholder = "اكتب إجابتك",
+  placeholder = "إجابتك هنا",
   mic,
   onMic,
   micDisabled = false,

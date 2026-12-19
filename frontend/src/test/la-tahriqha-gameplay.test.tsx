@@ -261,7 +261,7 @@ describe("cards: the shared screen", () => {
       }),
     );
     expect(screen.getByText("ثبّتوا 4 مكونات")).toBeInTheDocument();
-    expect(screen.getByText("خالد تختار")).toBeInTheDocument();
+    expect(screen.getByText("الاختيار عند خالد")).toBeInTheDocument();
   });
 
   it("never draws a dish photo before the reveal", () => {
@@ -381,7 +381,7 @@ describe("typed: the shared screen", () => {
       "data-count",
       "5",
     );
-    expect(screen.getByText("مُعاذ تكتب")).toBeInTheDocument();
+    expect(screen.getByText("الكتابة عند مُعاذ")).toBeInTheDocument();
   });
 
   it("draws as many slots as the dish has core ingredients", () => {

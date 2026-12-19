@@ -78,6 +78,7 @@ import {
   useVisibleViewport,
   type LatChosen,
 } from "./la-tahriqha-phone-screen";
+import { personPhrase } from "../match/person-phrases";
 
 /** The longest the suggestion list grows; the screen shows what fits. */
 const SUGGESTION_LIMIT = 6;
@@ -351,7 +352,7 @@ export function LaTahriqhaGameplayPanel({
           : navName && navigator
             ? {
                 kind: "line" as const,
-                text: `${navName} تنقلنا`,
+                text: personPhrase("moving", navName),
                 slot: slotOf(navigator.teamId),
                 ...(navigatorPerson?.avatarKey
                   ? { avatarKey: navigatorPerson.avatarKey }
@@ -729,8 +730,9 @@ export function LaTahriqhaGameplayPanel({
             label={nextLabel}
             {...(navName && navigator
               ? {
-                  line: `${navName} تنقلنا`,
-                  lineAvatar: {
+                  person: {
+                    kind: "moving" as const,
+                    name: navName,
                     avatarKey: navigatorPerson?.avatarKey,
                     slot: slotOf(navigator.teamId),
                   },
@@ -780,7 +782,8 @@ export function LaTahriqhaGameplayPanel({
       index,
       captain ? (
         <FieldTurnStatus
-          text={`${captain.displayName} ${typed ? "تكتب" : "تختار"}`}
+          kind={typed ? "writing" : "choice"}
+          name={captain.displayName}
           avatarKey={captain.avatarKey}
           slot={slotOf(teamId)}
         />

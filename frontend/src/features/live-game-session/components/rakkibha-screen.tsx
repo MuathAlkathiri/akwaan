@@ -126,7 +126,7 @@ export function RakkibhaScreen({
               <p className="text-h3 font-black text-foreground">
                 {result?.tie
                   ? "تعادل — لا نقطة لأي فريق"
-                  : `فاز ${teams.get(String(result?.winnerTeamId)) ?? ""}`}
+                  : `فوز ${teams.get(String(result?.winnerTeamId)) ?? ""}`}
               </p>
               {!result?.tie && result?.winnerTeamId && (
                 <p className="mt-1 font-bold text-foreground">+1 نقطة مباراة</p>

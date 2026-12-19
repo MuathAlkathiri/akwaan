@@ -12,7 +12,7 @@ import {
   firstNoteReward,
   firstNoteSecondsLabel,
 } from "../first-note.presentation";
-import { ChallengeResultActionContext } from "./challenge-result-banner";
+import { ChallengeResultActionContext } from "./challenge-result-action";
 import { CountdownSurfaceProvider } from "./countdown-presentation";
 import { Confetti, Crown, WinSound } from "./ryo-result-recap";
 import { NextArrow } from "./stage/drawn-phone";

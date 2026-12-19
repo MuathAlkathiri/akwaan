@@ -13,6 +13,8 @@ import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import type { TeamSlot } from "@/lib/team-identity";
 import { MARHALA_CHALLENGE_NAME } from "../match/marhala.presentation";
+import { DeciderHighlight } from "../match/components/stage/decider-highlight";
+import { personPhrase, type PersonPhraseKind } from "../match/person-phrases";
 
 /**
  * «المرحلة» on the room's screen (batch 5): the top row (the Scope, the
@@ -169,16 +171,24 @@ export function MarhalaTimer({
 export function MarhalaPlayerStatus({
   avatarKey,
   slot,
-  text,
+  kind,
+  name,
 }: {
   avatarKey: string | undefined;
   slot: TeamSlot;
-  text: string;
+  kind: PersonPhraseKind;
+  name: string;
 }) {
   return (
     <span className="flex min-w-0 items-center justify-center gap-2">
       <PlayerAvatar avatarKey={avatarKey} slot={slot} size={42} />
-      <bdi className="line-clamp-2 min-w-0">{text}</bdi>
+      <bdi className="line-clamp-2 min-w-0">{personPhrase(kind, name)}</bdi>
+      <DeciderHighlight
+        kind={kind}
+        name={name}
+        avatarKey={avatarKey}
+        slot={slot}
+      />
     </span>
   );
 }
