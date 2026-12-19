@@ -62,6 +62,186 @@ live transfers) change frequently and require a version and date label.
 Translation and regional cover variants differ; prefer official EA material and
 reliable gameplay evidence when needed.
 
+## Text Families from Sourced Banks (owner, 2026-12-19)
+
+ثلاث عوائل مكتوبة بلا صورة، كل وحدة لتحدٍّ واحد (D-114). الأسئلة من `bank` بالحرف، والمصادر والمستبعد في `content-sources/video-games/fifa/DATA.md`.
+
+### before-the-fame «قبل لا يصير نجم» (مين أقرب، 91)
+
+التقييم الأساسي أول ما نزلت اللعبة، والمؤشر من 50 إلى 95 لكل الأسئلة.
+
+| اللاعب | الجزء | التقييم |
+|---|---|---|
+| هالاند | FIFA 18 | 58 |
+| مبابي | FIFA 17 | 71 |
+| محمد صلاح | FIFA 14 | 74 |
+| فان دايك | FIFA 15 | 75 |
+| ساديو ماني | FIFA 15 | 74 |
+| كانتي | FIFA 16 | 76 |
+| إيدرسون | FIFA 17 | 78 |
+| ترينت ألكسندر أرنولد | FIFA 17 | 68 |
+| روبرتسون | FIFA 15 | 69 |
+| ألفونسو ديفيز | FIFA 19 | 72 |
+| بيدري | FIFA 21 | 72 |
+| ساكا | FIFA 20 | 65 |
+| فودين | FIFA 18 | 65 |
+| سانشو | FIFA 19 | 72 |
+| أوسيمين | FIFA 18 | 65 |
+| أراوخو | FIFA 21 | 67 |
+| رودري | FIFA 18 | 70 |
+| روبن دياز | FIFA 19 | 78 |
+| أوديغارد | FIFA 16 | 69 |
+| موسيالا | FIFA 21 | 61 |
+| فيرتز | FIFA 21 | 68 |
+| هافيرتز | FIFA 17 | 57 |
+| كيميش | FIFA 15 | 63 |
+| فالفيردي | FIFA 18 | 70 |
+| رياض محرز | FIFA 15 | 69 |
+| ديبالا | FIFA 15 | 70 |
+| لاوتارو مارتينيز | FIFA 18 | 72 |
+| دوناروما | FIFA 17 | 76 |
+| فرينكي دي يونغ | FIFA 16 | 63 |
+| ثيو هيرنانديز | FIFA 17 | 66 |
+| ساني | FIFA 15 | 60 |
+| غنابري | FIFA 15 | 70 |
+| جيمي فاردي | FIFA 16 | 71 |
+| جواو فيليكس | FIFA 19 | 69 |
+| جوليان ألفاريز | FIFA 20 | 67 |
+| ماك أليستر | FIFA 19 | 68 |
+| ديكلان رايس | FIFA 17 | 56 |
+| جيوكيريس | FIFA 19 | 60 |
+| ديبو مارتينيز | FIFA 15 | 63 |
+| نيكو ويليامز | FIFA 21 | 64 |
+| ياسين بونو | FIFA 15 | 66 |
+| مينيان | FIFA 15 | 56 |
+| كانسيلو | FIFA 15 | 70 |
+| ساليبا | FIFA 19 | 56 |
+| بوليسيتش | FIFA 17 | 69 |
+| ماغواير | FIFA 15 | 66 |
+| باريلا | FIFA 16 | 62 |
+| تشافي سيمونز | FIFA 21 | 65 |
+| خاكبو | FIFA 19 | 63 |
+| إيزاك | FIFA 18 | 68 |
+| أوليسيه | FIFA 20 | 61 |
+| سالم الدوسري | FIFA 15 | 71 |
+| إيفان توني | FIFA 15 | 58 |
+| سافيتش | FIFA 15 | 57 |
+| روبن نيفيز | FIFA 15 | 69 |
+| كيسيه | FIFA 17 | 70 |
+| داروين نونيز | FIFA 21 | 72 |
+| لويس دياز | FIFA 20 | 75 |
+| ماركوس تورام | FIFA 18 | 68 |
+| غريليش | FIFA 16 | 72 |
+| فلاهوفيتش | FIFA 20 | 60 |
+| محمد قدوس | FIFA 20 | 67 |
+| غفارديول | FIFA 22 | 75 |
+| النصيري | FIFA 18 | 69 |
+| عمر مرموش | FIFA 21 | 61 |
+| نونو مينديز | FIFA 22 | 78 |
+| برناردو سيلفا | FIFA 16 | 79 |
+| فينيسيوس | FIFA 19 | 77 |
+| بيلينغهام | FIFA 21 | 69 |
+| كوليبالي | FIFA 15 | 72 |
+| سوبوسلاي | FIFA 19 | 64 |
+| ديمبيلي | FIFA 17 | 77 |
+| رافاييل لياو | FIFA 19 | 72 |
+| أسينسيو | FIFA 16 | 75 |
+| كييزا | FIFA 18 | 75 |
+| محمد العويس | FIFA 22 | 70 |
+| كومان | FIFA 15 | 67 |
+| رودريغو | FIFA 20 | 76 |
+| برونو فيرنانديز | FIFA 16 | 75 |
+| فابينيو | FIFA 15 | 72 |
+| سون | FIFA 15 | 76 |
+| أليسون | FIFA 17 | 80 |
+| دي ليخت | FIFA 17 | 63 |
+| كونديه | FIFA 19 | 73 |
+| ماسون ماونت | FIFA 18 | 65 |
+| ريس جيمس | FIFA 19 | 63 |
+| فيتينيا | FIFA 22 | 67 |
+| تونالي | FIFA 19 | 66 |
+| تشواميني | FIFA 20 | 70 |
+| رافينيا | FIFA 18 | 76 |
+| كوكوريا | FIFA 19 | 69 |
+
+### not-in-toty «مين مو من TOTY؟» (اقرأ خصمك، 43)
+
+اللاعب رقم 12 ما يدخل سؤال جزئه أبدًا، لا جواب ولا خيار.
+
+| الجزء | الخط | الغايب (الجواب) | كانوا في التشكيلة |
+|---|---|---|---|
+| FIFA 12 | الهجوم | ديفيد فيا | ميسي، روني، رونالدو |
+| FIFA 12 | الوسط | بوسكيتس | تشافي، إنييستا، تشابي ألونسو |
+| FIFA 12 | الدفاع | بويول | داني ألفيس، فيديتش، بيكيه |
+| FIFA 13 | الهجوم | دروغبا | ميسي، فالكاو، رونالدو |
+| FIFA 13 | الوسط | بيرلو | تشافي، إنييستا، تشابي ألونسو |
+| FIFA 14 | الهجوم | ليفاندوفسكي | ميسي، إبراهيموفيتش، رونالدو |
+| FIFA 14 | الوسط | شفاينشتايغر | إنييستا، تشافي، ريبيري |
+| FIFA 14 | الدفاع | ألابا | لام، تياغو سيلفا، داني ألفيس |
+| FIFA 15 | الهجوم | مولر | روبن، ميسي، رونالدو |
+| FIFA 15 | الوسط | خاميس رودريغيز | إنييستا، كروس، دي ماريا |
+| FIFA 15 | الدفاع | هوملز | لام، تياغو سيلفا، دافيد لويز |
+| FIFA 16 | الهجوم | سواريز | ميسي، نيمار، رونالدو |
+| FIFA 16 | الوسط | راكيتيتش | إنييستا، مودريتش، بوغبا |
+| FIFA 16 | الدفاع | بيكيه | داني ألفيس، تياغو سيلفا، مارسيلو |
+| FIFA 17 | الهجوم | بيل | ميسي، سواريز، رونالدو |
+| FIFA 17 | الوسط | كانتي | مودريتش، إنييستا، كروس |
+| FIFA 17 | الدفاع | بيبي | داني ألفيس، بيكيه، مارسيلو |
+| FIFA 18 | الهجوم | نيمار | ميسي، هاري كين، رونالدو |
+| FIFA 18 | الوسط | كروس | دي بروين، مودريتش، كانتي |
+| FIFA 18 | الدفاع | فاران | داني ألفيس، بونوتشي، مارسيلو |
+| FIFA 19 | الهجوم | غريزمان | مبابي، ميسي، رونالدو |
+| FIFA 19 | الوسط | بوغبا | مودريتش، كانتي، دي بروين |
+| FIFA 19 | الدفاع | أومتيتي | فان دايك، فاران، مارسيلو |
+| FIFA 20 | الهجوم | محمد صلاح | ميسي، ماني، مبابي |
+| FIFA 20 | الوسط | برناردو سيلفا | كانتي، فرينكي دي يونغ، دي بروين |
+| FIFA 20 | الدفاع | راموس | ترينت ألكسندر أرنولد، دي ليخت، روبرتسون |
+| FIFA 21 | الهجوم | نيمار | رونالدو، مبابي، ليفاندوفسكي |
+| FIFA 21 | الوسط | تياغو ألكانتارا | كيميش، برونو فيرنانديز، دي بروين |
+| FIFA 21 | الدفاع | ألابا | ترينت ألكسندر أرنولد، راموس، ألفونسو ديفيز |
+| FIFA 22 | الهجوم | محمد صلاح | ميسي، ليفاندوفسكي، مبابي |
+| FIFA 22 | الوسط | بيدري | كانتي، جورجينيو، دي بروين |
+| FIFA 22 | الدفاع | فان دايك | كانسيلو، حكيمي، ماركينيوس |
+| FIFA 23 | الهجوم | ليفاندوفسكي | ميسي، بنزيما، مبابي |
+| FIFA 23 | الوسط | كاسيميرو | دي بروين، مودريتش، بيلينغهام |
+| FIFA 23 | الدفاع | ترينت ألكسندر أرنولد | حكيمي، ميليتاو، ثيو هيرنانديز |
+| FC 24 | الوسط | غوندوغان | رودري، بيلينغهام، دي بروين |
+| FC 24 | الدفاع | ستونز | فريمبونغ، روبن دياز، ثيو هيرنانديز |
+| FC 25 | الهجوم | لامين يامال | محمد صلاح، فينيسيوس، مبابي |
+| FC 25 | الوسط | ديكلان رايس | رودري، بيلينغهام، كول بالمر |
+| FC 25 | الدفاع | غابرييل ماغالهايس | كارفاخال، ساليبا، غريمالدو |
+| FC 26 | الهجوم | فينيسيوس | هالاند، ديمبيلي، مبابي |
+| FC 26 | الوسط | بيلينغهام | ديكلان رايس، فيتينيا، بيدري |
+| FC 26 | الدفاع | حكيمي | كونديه، ساليبا، نونو مينديز |
+
+### cover-star «نجم الغلاف» (المرحلة، 23)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| مين كان على غلاف FC 24 العادي؟ | هالاند | مبابي، بيلينغهام، محمد صلاح |
+| مين كان على غلاف FIFA 17؟ | ماركو رويس | هازارد، خاميس رودريغيز، مارسيال |
+| هازارد كان على الغلاف العادي لأي جزء؟ | FIFA 20 | FIFA 19، FIFA 21، FIFA 18 |
+| مين كان على غلاف نسخة Ultimate من FIFA 20؟ | زيدان | رونالدينيو، بيكهام، مارادونا |
+| مين كان على غلاف نسخة Champions من FIFA 20؟ | فان دايك | محمد صلاح، راموس، مبابي |
+| مين كان على غلاف نسخة ICON من FIFA 18؟ | رونالدو البرازيلي | روبرتو كارلوس، دييغو مارادونا، رونالدينيو |
+| مين كان مع كريستيانو رونالدو على غلاف نسخة Champions من FIFA 19 أول ما نزلت؟ | نيمار | مبابي، محمد صلاح، غريزمان |
+| مين كان مع بيلينغهام على غلاف FC 26 العادي؟ | موسيالا | فيرتز، لامين يامال، بيدري |
+| مين كان على غلاف نسخة Ultimate من FC 26؟ | إبراهيموفيتش | رونالدينيو، بيكهام، هنري |
+| مين اللاعبة اللي كانت مع مبابي على غلاف نسخة Ultimate من FIFA 23؟ | سام كير | أليكسيا بوتياس، أليكس مورغان، أدا هيغيربيرغ |
+| أول جزء كان مبابي على غلافه العادي؟ | FIFA 21 | FIFA 20، FIFA 22، FIFA 19 |
+| أول جزء من سلسلة FIFA الأساسية كان ميسي على غلافه العالمي؟ | FIFA 13 | FIFA 14، FIFA 12، FIFA 15 |
+| أول جزء كان كريستيانو رونالدو على غلافه العادي؟ | FIFA 18 | FIFA 19، FIFA 17، FIFA 16 |
+| مين كان مع روني على الغلاف العالمي لـFIFA 08؟ | رونالدينيو | كاكا، كريستيانو رونالدو، هنري |
+| غلاف FIFA 2004 كان فيه هنري ورونالدينيو، ومين ثالثهم؟ | ديل بييرو | توتي، زيدان، راؤول |
+| غلاف FIFA 2003 كان فيه روبرتو كارلوس وغيغز، ومين ثالثهم؟ | دافيدز | فييرا، نيدفيد، سيدورف |
+| غلاف FIFA 2005 كان فيه فييرا وموريانتس، ومين ثالثهم؟ | شيفتشينكو | كاكا، راؤول، فان نستلروي |
+| مين كان مع ميسي على غلاف FIFA 15 في بريطانيا؟ | هازارد | روني، بيل، جيرارد |
+| مين كان على نسخة بريطانيا من غلاف FIFA 14؟ | بيل | روني، لامبارد، سواريز |
+| مين كان مع مبابي على غلاف نسخة Ultimate+ من FC 27؟ | بيلينغهام | فينيسيوس، هالاند، لامين يامال |
+| مين الحارس اللي كان على غلاف نسخة Ultimate من FC 25؟ | بوفون | كاسياس، نوير، تشيك |
+| مين اللاعب السعودي اللي كان مع ميسي على غلاف FIFA 15 في السعودية؟ | يحيى الشهري | سالم الدوسري، ناصر الشمراني، نواف العابد |
+| مين اللاعب السعودي اللي كان مع ميسي على غلاف FIFA 13 في الشرق الأوسط؟ | عبدالعزيز الدوسري | ياسر القحطاني، محمد الشلهوب، ناصر الشمراني |
+
 ## Machine-Readable Family Catalog
 
 العوائل والزوايا اعتمدها معاذ في البوابة 1 (2026-12-04)؛ التفصيل في `docs/content/scopes/video-games/fifa/ANGLES.md`. كل عائلة لتحدٍّ واحد (D-114): `masked-player-card` للمرحلة، `card-secrets` لاقرأ خصمك، `card-ratings` لمين أقرب. والمشاركة الوحيدة زاوية القنبلة «طلع لك في البكج» في `masked-player-card` بسطر `angle`، مفتوحة بعد إضافة ذهبيات FC27 (D-119).
@@ -340,6 +520,4864 @@ reliable gameplay evidence when needed.
       "evidenceType": "image",
       "imageAcquisition": "upload",
       "capacity": 6
+    },
+    {
+      "familyKey": "before-the-fame",
+      "name": "قبل لا يصير نجم",
+      "description": "تقييم نجم كبير في جزء قديم قبل شهرته، أول ما نزلت اللعبة (بدون التحديثات الشتوية)؛ «هالاند في FIFA 18، كم كان تقييمه أول ما نزلت اللعبة؟». السؤال والرقم من bank بالحرف (content-sources/video-games/fifa/launch-ratings.json)، كل رقم من مصدرين متفقين، ومؤشر واحد لكل الأسئلة (50 إلى 95) عشان حدوده ما تكشف الجواب. سؤال واحد لكل لاعب.",
+      "playerSolve": "تتذكر كيف كان اللاعب في ذاك الجزء، أو تقدّر من عمره وناديه وقتها",
+      "modality": "numeric",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "status": "active",
+      "evidenceType": "none",
+      "capacity": 91,
+      "bank": [
+        {
+          "key": "erling-haaland-fifa-18",
+          "difficulty": "easy",
+          "brief": "Erling Haaland's base rating in FIFA 18 when the game was released was 58 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "هالاند",
+            "Erling Haaland"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/239085-erling-haaland/",
+              "quote": "Erling Haaland in FIFA 18 … 58 | ST | HÅLAND … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/239085/erling-haland/180002",
+              "quote": "long_name: Erling Braut Haaland | club_name: Molde FK | overall: 58"
+            }
+          ],
+          "prompt": "هالاند في FIFA 18، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 58,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "kylian-mbappe-fifa-17",
+          "difficulty": "easy",
+          "brief": "Kylian Mbappé's base rating in FIFA 17 when the game was released was 71 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "مبابي",
+            "Kylian Mbappé"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/231747-kylian-mbappe/",
+              "quote": "Kylian Mbappé in FIFA 17 … 71 | LW | LOTTIN … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/231747/kylian-mbappe-lottin/170002",
+              "quote": "long_name: Kylian Mbappé Lottin | club_name: AS Monaco | overall: 71"
+            }
+          ],
+          "prompt": "كم كان تقييم مبابي أول ما نزلت FIFA 17؟",
+          "correctValue": 71,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "mohamed-salah-fifa-14",
+          "difficulty": "easy",
+          "brief": "Mohamed Salah's base rating in FIFA 14 when the game was released was 74 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "محمد صلاح",
+            "Mohamed Salah"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated (FIFA 20: Mohamed Salah's FUT Card Through the Years)",
+              "url": "https://www.si.com/soccer/2019/09/13/fifa-20-mohamed-salahs-fut-card-through-years",
+              "quote": "FIFA 14 | FC Basel/Chelsea | 74 | -"
+            },
+            {
+              "source": "FUT.GG, player page «FIFA History»",
+              "url": "https://www.fut.gg/players/209331-mohamed-salah/",
+              "quote": "Mohamed Salah in FIFA 14 | 1 card | 74 | RM | SALAH … Rare"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 14، كم كان تقييم محمد صلاح؟",
+          "correctValue": 74,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "virgil-van-dijk-fifa-15",
+          "difficulty": "easy",
+          "brief": "Virgil van Dijk's base rating in FIFA 15 when the game was released was 75 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "فان دايك",
+            "Virgil van Dijk"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/203376-virgil-van-dijk/",
+              "quote": "Virgil van Dijk in FIFA 15 … 75 | CB | VAN DIJK … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/203376/virgil-van-dijk/150002",
+              "quote": "long_name: Virgil van Dijk | club_name: Celtic | overall: 75"
+            }
+          ],
+          "prompt": "فان دايك في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 75,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "sadio-mane-fifa-15",
+          "difficulty": "medium",
+          "brief": "Sadio Mané's base rating in FIFA 15 when the game was released was 74 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ساديو ماني",
+            "Sadio Mané"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/208722-sadio-mane/",
+              "quote": "Sadio Mané in FIFA 15 … 74 | LM | MANÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/208722/sadio-mane/150002",
+              "quote": "long_name: Sadio Mané | club_name: Southampton | overall: 74"
+            }
+          ],
+          "prompt": "كم كان تقييم ساديو ماني أول ما نزلت FIFA 15؟",
+          "correctValue": 74,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "ngolo-kante-fifa-16",
+          "difficulty": "medium",
+          "brief": "N'Golo Kanté's base rating in FIFA 16 when the game was released was 76 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "كانتي",
+            "N'Golo Kanté"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/215914-ngolo-kante/",
+              "quote": "N'Golo Kanté in FIFA 16 … 76 | CM | Kanté … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/215914/ngolo-kante/160002",
+              "quote": "long_name: N'Golo Kanté | club_name: Leicester City | overall: 76"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 16، كم كان تقييم كانتي؟",
+          "correctValue": 76,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "ederson-fifa-17",
+          "difficulty": "medium",
+          "brief": "Ederson's base rating in FIFA 17 when the game was released was 78 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "إيدرسون",
+            "Ederson"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/210257-ederson/",
+              "quote": "Ederson in FIFA 17 … 78 | GK | Ederson … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/210257/ederson-santana-de-moraes/170002",
+              "quote": "long_name: Ederson Santana de Moraes | club_name: SL Benfica | overall: 78"
+            }
+          ],
+          "prompt": "إيدرسون في FIFA 17، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 78,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "trent-alexander-arnold-fifa-17",
+          "difficulty": "medium",
+          "brief": "Trent Alexander-Arnold's base rating in FIFA 17 when the game was released was 68 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ترينت ألكسندر أرنولد",
+            "Trent Alexander-Arnold"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/231281-trent-alexander-arnold/",
+              "quote": "Trent Alexander-Arnold in FIFA 17 … 68 | RM | ALEXANDER-ARNOLD … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/231281/trent-alexander-arnold/170002",
+              "quote": "long_name: Trent Alexander-Arnold | club_name: Liverpool | overall: 68"
+            }
+          ],
+          "prompt": "كم كان تقييم ترينت ألكسندر أرنولد أول ما نزلت FIFA 17؟",
+          "correctValue": 68,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "andrew-robertson-fifa-15",
+          "difficulty": "hard",
+          "brief": "Andrew Robertson's base rating in FIFA 15 when the game was released was 69 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "روبرتسون",
+            "Andrew Robertson"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/216267-andrew-robertson/",
+              "quote": "Andrew Robertson in FIFA 15 … 69 | LB | ROBERTSON … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/216267/andrew-robertson/150002",
+              "quote": "long_name: Andrew Robertson | club_name: Hull City | overall: 69"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 15، كم كان تقييم روبرتسون؟",
+          "correctValue": 69,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "alphonso-davies-fifa-19",
+          "difficulty": "medium",
+          "brief": "Alphonso Davies's base rating in FIFA 19 when the game was released was 72 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ألفونسو ديفيز",
+            "Alphonso Davies"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/234396-alphonso-davies/",
+              "quote": "Alphonso Davies in FIFA 19 … 72 | LM | DAVIES … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/234396/alphonso-davies/190002",
+              "quote": "long_name: Alphonso Boyle Davies | club_name: Vancouver Whitecaps FC | overall: 72"
+            }
+          ],
+          "prompt": "ألفونسو ديفيز في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 72,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "pedri-fifa-21",
+          "difficulty": "medium",
+          "brief": "Pedri's base rating in FIFA 21 when the game was released was 72 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "بيدري",
+            "Pedri"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/251854-pedri/",
+              "quote": "Pedri in FIFA 21 … 72 | LM | PEDRI … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/251854/pedro-gonzalez-lopez/210002",
+              "quote": "long_name: Pedro González López | club_name: FC Barcelona | overall: 72"
+            }
+          ],
+          "prompt": "كم كان تقييم بيدري أول ما نزلت FIFA 21؟",
+          "correctValue": 72,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "bukayo-saka-fifa-20",
+          "difficulty": "medium",
+          "brief": "Bukayo Saka's base rating in FIFA 20 when the game was released was 65 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ساكا",
+            "Bukayo Saka"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/246669-bukayo-saka/",
+              "quote": "Bukayo Saka in FIFA 20 … 65 | LM | SAKA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/246669/bukayo-saka/200002",
+              "quote": "long_name: Bukayo Saka | club_name: Arsenal | overall: 65"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 20، كم كان تقييم ساكا؟",
+          "correctValue": 65,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "phil-foden-fifa-18",
+          "difficulty": "medium",
+          "brief": "Phil Foden's base rating in FIFA 18 when the game was released was 65 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "فودين",
+            "Phil Foden"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/237692-phil-foden/",
+              "quote": "Phil Foden in FIFA 18 … 65 | CAM | FODEN … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/237692/phil-foden/180002",
+              "quote": "long_name: Philip Foden | club_name: Manchester City | overall: 65"
+            }
+          ],
+          "prompt": "فودين في FIFA 18، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 65,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "jadon-sancho-fifa-19",
+          "difficulty": "medium",
+          "brief": "Jadon Sancho's base rating in FIFA 19 when the game was released was 72 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "سانشو",
+            "Jadon Sancho"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/233049-jadon-sancho/",
+              "quote": "Jadon Sancho in FIFA 19 … 72 | LM | SANCHO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/233049/jadon-sancho/190002",
+              "quote": "long_name: Jadon Sancho | club_name: Borussia Dortmund | overall: 72"
+            }
+          ],
+          "prompt": "كم كان تقييم سانشو أول ما نزلت FIFA 19؟",
+          "correctValue": 72,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "victor-osimhen-fifa-18",
+          "difficulty": "medium",
+          "brief": "Victor Osimhen's base rating in FIFA 18 when the game was released was 65 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "أوسيمين",
+            "Victor Osimhen"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/232293-victor-osimhen/",
+              "quote": "Victor Osimhen in FIFA 18 … 65 | ST | OSIMHEN … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/232293/victor-osimhen/180002",
+              "quote": "long_name: Victor James Osimhen | club_name: VfL Wolfsburg | overall: 65"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 18، كم كان تقييم أوسيمين؟",
+          "correctValue": 65,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "ronald-araujo-fifa-21",
+          "difficulty": "hard",
+          "brief": "Ronald Araújo's base rating in FIFA 21 when the game was released was 67 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "أراوخو",
+            "Ronald Araújo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/253163-ronald-araujo/",
+              "quote": "Ronald Araujo in FIFA 21 … 67 | CB | ARAUJO … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/253163/ronald-araujo/210002",
+              "quote": "long_name: Ronald Federico Araújo da Silva | club_name: FC Barcelona | overall: 67"
+            }
+          ],
+          "prompt": "أراوخو في FIFA 21، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 67,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "rodri-fifa-18",
+          "difficulty": "medium",
+          "brief": "Rodri's base rating in FIFA 18 when the game was released was 70 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "رودري",
+            "Rodri"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/231866-rodri/",
+              "quote": "Rodri in FIFA 18 … 70 | CM | RODRIGO … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/231866/rodrigo-hernandez-cascante/180002",
+              "quote": "long_name: Rodrigo Hernández Cascante | club_name: Villarreal CF | overall: 70"
+            }
+          ],
+          "prompt": "كم كان تقييم رودري أول ما نزلت FIFA 18؟",
+          "correctValue": 70,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "ruben-dias-fifa-19",
+          "difficulty": "medium",
+          "brief": "Rúben Dias's base rating in FIFA 19 when the game was released was 78 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "روبن دياز",
+            "Rúben Dias"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/239818-ruben-dias/",
+              "quote": "Rúben Dias in FIFA 19 … 78 | CB | RÚBEN DIAS … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/239818/ruben-alves-dias/190002",
+              "quote": "long_name: Rúben dos Santos Gato Alves Dias | club_name: SL Benfica | overall: 78"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 19، كم كان تقييم روبن دياز؟",
+          "correctValue": 78,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "martin-odegaard-fifa-16",
+          "difficulty": "medium",
+          "brief": "Martin Ødegaard's base rating in FIFA 16 when the game was released was 69 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "أوديغارد",
+            "Martin Ødegaard"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/222665-martin-odegaard/",
+              "quote": "Martin Ødegaard in FIFA 16 … 69 | CAM | Ødegaard … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/222665/martin-odegaard/160002",
+              "quote": "long_name: Martin Ødegaard | club_name: Real Madrid CF | overall: 69"
+            }
+          ],
+          "prompt": "أوديغارد في FIFA 16، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 69,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "jamal-musiala-fifa-21",
+          "difficulty": "medium",
+          "brief": "Jamal Musiala's base rating in FIFA 21 when the game was released was 61 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "موسيالا",
+            "Jamal Musiala"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/256790-jamal-musiala/",
+              "quote": "Jamal Musiala in FIFA 21 … 61 | CAM | MUSIALA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/256790/jamal-musiala/210002",
+              "quote": "long_name: Jamal Musiala | club_name: FC Bayern München II | overall: 61"
+            }
+          ],
+          "prompt": "كم كان تقييم موسيالا أول ما نزلت FIFA 21؟",
+          "correctValue": 61,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "florian-wirtz-fifa-21",
+          "difficulty": "medium",
+          "brief": "Florian Wirtz's base rating in FIFA 21 when the game was released was 68 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "فيرتز",
+            "Florian Wirtz"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/256630-florian-wirtz/",
+              "quote": "Florian Wirtz in FIFA 21 … 68 | CAM | WIRTZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/256630/florian-wirtz/210002",
+              "quote": "long_name: Florian Richard Wirtz | club_name: Bayer 04 Leverkusen | overall: 68"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 21، كم كان تقييم فيرتز؟",
+          "correctValue": 68,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "kai-havertz-fifa-17",
+          "difficulty": "medium",
+          "brief": "Kai Havertz's base rating in FIFA 17 when the game was released was 57 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "هافيرتز",
+            "Kai Havertz"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/235790-kai-havertz/",
+              "quote": "Kai Havertz in FIFA 17 … 57 | CAM | HAVERTZ … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/235790/kai-havertz/170002",
+              "quote": "long_name: Kai Lukas Havertz | club_name: Bayer 04 Leverkusen | overall: 57"
+            }
+          ],
+          "prompt": "هافيرتز في FIFA 17، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 57,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "joshua-kimmich-fifa-15",
+          "difficulty": "medium",
+          "brief": "Joshua Kimmich's base rating in FIFA 15 when the game was released was 63 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "كيميش",
+            "Joshua Kimmich"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/212622-joshua-kimmich/",
+              "quote": "Joshua Kimmich in FIFA 15 … 63 | CM | KIMMICH … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/212622/joshua-kimmich/150002",
+              "quote": "long_name: Joshua Walter Kimmich | club_name: RB Leipzig | overall: 63"
+            }
+          ],
+          "prompt": "كم كان تقييم كيميش أول ما نزلت FIFA 15؟",
+          "correctValue": 63,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "federico-valverde-fifa-18",
+          "difficulty": "hard",
+          "brief": "Federico Valverde's base rating in FIFA 18 when the game was released was 70 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "فالفيردي",
+            "Federico Valverde"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/239053-federico-valverde/",
+              "quote": "Federico Valverde in FIFA 18 … 70 | CM | VALVERDE … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/239053/federico-valverde/180002",
+              "quote": "long_name: Federico Santiago Valverde Dipetta | club_name: Deportivo de La Coruña | overall: 70"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 18، كم كان تقييم فالفيردي؟",
+          "correctValue": 70,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "riyad-mahrez-fifa-15",
+          "difficulty": "medium",
+          "brief": "Riyad Mahrez's base rating in FIFA 15 when the game was released was 69 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "رياض محرز",
+            "Riyad Mahrez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/204485-riyad-mahrez/",
+              "quote": "Riyad Mahrez in FIFA 15 … 69 | RM | MAHREZ … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/204485/riyad-mahrez/150002",
+              "quote": "long_name: Riyad Mahrez | club_name: Leicester City | overall: 69"
+            }
+          ],
+          "prompt": "رياض محرز في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 69,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "paulo-dybala-fifa-15",
+          "difficulty": "medium",
+          "brief": "Paulo Dybala's base rating in FIFA 15 when the game was released was 70 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ديبالا",
+            "Paulo Dybala"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/211110-paulo-dybala/",
+              "quote": "Paulo Dybala in FIFA 15 … 70 | CF | DYBALA … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/211110/paulo-dybala/150002",
+              "quote": "long_name: Paulo Bruno Exequiel Dybala | club_name: Palermo | overall: 70"
+            }
+          ],
+          "prompt": "كم كان تقييم ديبالا أول ما نزلت FIFA 15؟",
+          "correctValue": 70,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "lautaro-martinez-fifa-18",
+          "difficulty": "medium",
+          "brief": "Lautaro Martínez's base rating in FIFA 18 when the game was released was 72 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "لاوتارو مارتينيز",
+            "Lautaro Martínez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/231478-lautaro-martinez/",
+              "quote": "Lautaro Martínez in FIFA 18 … 72 | ST | MARTÍNEZ … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/231478/lautaro-martinez/180002",
+              "quote": "long_name: Lautaro Javier Martínez | club_name: Racing Club | overall: 72"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 18، كم كان تقييم لاوتارو مارتينيز؟",
+          "correctValue": 72,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "gianluigi-donnarumma-fifa-17",
+          "difficulty": "medium",
+          "brief": "Gianluigi Donnarumma's base rating in FIFA 17 when the game was released was 76 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "دوناروما",
+            "Gianluigi Donnarumma"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/230621-gianluigi-donnarumma/",
+              "quote": "Gianluigi Donnarumma in FIFA 17 … 76 | GK | Donnarumma … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/230621/gianluigi-donnarumma/170002",
+              "quote": "long_name: Gianluigi Donnarumma | club_name: AC Milan | overall: 76"
+            }
+          ],
+          "prompt": "دوناروما في FIFA 17، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 76,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "frenkie-de-jong-fifa-16",
+          "difficulty": "medium",
+          "brief": "Frenkie de Jong's base rating in FIFA 16 when the game was released was 63 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "فرينكي دي يونغ",
+            "Frenkie de Jong"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/228702-frenkie-de-jong/",
+              "quote": "Frenkie de Jong in FIFA 16 … 63 | CM | de Jong … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/228702/frenkie-de-jong/160002",
+              "quote": "long_name: Frenkie de Jong | club_name: Willem II | overall: 63"
+            }
+          ],
+          "prompt": "كم كان تقييم فرينكي دي يونغ أول ما نزلت FIFA 16؟",
+          "correctValue": 63,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "theo-hernandez-fifa-17",
+          "difficulty": "medium",
+          "brief": "Theo Hernández's base rating in FIFA 17 when the game was released was 66 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ثيو هيرنانديز",
+            "Theo Hernández"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/232656-theo-hernandez/",
+              "quote": "Theo Hernández in FIFA 17 … 66 | LB | HERNÁNDEZ … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/232656/theo-hernandez/170002",
+              "quote": "long_name: Theo Bernard François Hernández | club_name: Deportivo Alavés | overall: 66"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 17، كم كان تقييم ثيو هيرنانديز؟",
+          "correctValue": 66,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "leroy-sane-fifa-15",
+          "difficulty": "medium",
+          "brief": "Leroy Sané's base rating in FIFA 15 when the game was released was 60 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ساني",
+            "Leroy Sané"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/222492-leroy-sane/",
+              "quote": "Leroy Sané in FIFA 15 … 60 | CAM | SANÉ … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/222492/leroy-sane/150002",
+              "quote": "long_name: Leroy Aziz Sané | club_name: FC Schalke 04 | overall: 60"
+            }
+          ],
+          "prompt": "ساني في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 60,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "serge-gnabry-fifa-15",
+          "difficulty": "medium",
+          "brief": "Serge Gnabry's base rating in FIFA 15 when the game was released was 70 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "غنابري",
+            "Serge Gnabry"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/206113-serge-gnabry/",
+              "quote": "Serge Gnabry in FIFA 15 … 70 | RM | GNABRY … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/206113/serge-gnabry/150002",
+              "quote": "long_name: Serge David Gnabry | club_name: Arsenal | overall: 70"
+            }
+          ],
+          "prompt": "كم كان تقييم غنابري أول ما نزلت FIFA 15؟",
+          "correctValue": 70,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "jamie-vardy-fifa-16",
+          "difficulty": "medium",
+          "brief": "Jamie Vardy's base rating in FIFA 16 when the game was released was 71 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "جيمي فاردي",
+            "Jamie Vardy"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/208830-jamie-vardy/",
+              "quote": "Jamie Vardy in FIFA 16 … 71 | ST | Vardy … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/208830/jamie-vardy/160002",
+              "quote": "long_name: Jamie Vardy | club_name: Leicester City | overall: 71"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 16، كم كان تقييم جيمي فاردي؟",
+          "correctValue": 71,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "joao-felix-fifa-19",
+          "difficulty": "medium",
+          "brief": "João Félix's base rating in FIFA 19 when the game was released was 69 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "جواو فيليكس",
+            "João Félix"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/242444-joao-felix/",
+              "quote": "João Félix in FIFA 19 … 69 | LW | JOÃO FÉLIX … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/242444/joao-felix-sequeira/190002",
+              "quote": "long_name: João Félix Sequeira | club_name: SL Benfica | overall: 69"
+            }
+          ],
+          "prompt": "جواو فيليكس في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 69,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "julian-alvarez-fifa-20",
+          "difficulty": "hard",
+          "brief": "Julián Álvarez's base rating in FIFA 20 when the game was released was 67 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "جوليان ألفاريز",
+            "Julián Álvarez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/246191-julian-alvarez/",
+              "quote": "Julián Alvarez in FIFA 20 … 67 | ST | ÁLVAREZ … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/246191/julian-alvarez/200002",
+              "quote": "long_name: Julián Álvarez | club_name: River Plate | overall: 67"
+            }
+          ],
+          "prompt": "كم كان تقييم جوليان ألفاريز أول ما نزلت FIFA 20؟",
+          "correctValue": 67,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "alexis-mac-allister-fifa-19",
+          "difficulty": "hard",
+          "brief": "Alexis Mac Allister's base rating in FIFA 19 when the game was released was 68 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ماك أليستر",
+            "Alexis Mac Allister"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/239837-alexis-mac-allister/",
+              "quote": "Alexis Mac Allister in FIFA 19 … 68 | CM | ALLISTER … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/239837/alexis-mac-allister/190002",
+              "quote": "long_name: Alexis Mac Allister | club_name: Argentinos Juniors | overall: 68"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 19، كم كان تقييم ماك أليستر؟",
+          "correctValue": 68,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "declan-rice-fifa-17",
+          "difficulty": "medium",
+          "brief": "Declan Rice's base rating in FIFA 17 when the game was released was 56 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ديكلان رايس",
+            "Declan Rice"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/234378-declan-rice/",
+              "quote": "Declan Rice in FIFA 17 … 56 | CB | RICE … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/234378/declan-rice/170002",
+              "quote": "long_name: Declan Rice | club_name: West Ham United | overall: 56"
+            }
+          ],
+          "prompt": "ديكلان رايس في FIFA 17، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 56,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "viktor-gyokeres-fifa-19",
+          "difficulty": "hard",
+          "brief": "Viktor Gyökeres's base rating in FIFA 19 when the game was released was 60 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "جيوكيريس",
+            "Viktor Gyökeres"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/241651-viktor-gyokeres/",
+              "quote": "Viktor Gyökeres in FIFA 19 … 60 | ST | GYÖKERES … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/241651/viktor-gyokeres/190002",
+              "quote": "long_name: Viktor Einar Gyökeres | club_name: Brighton & Hove Albion | overall: 60"
+            }
+          ],
+          "prompt": "كم كان تقييم جيوكيريس أول ما نزلت FIFA 19؟",
+          "correctValue": 60,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "emiliano-martinez-fifa-15",
+          "difficulty": "medium",
+          "brief": "Emiliano Martínez's base rating in FIFA 15 when the game was released was 63 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ديبو مارتينيز",
+            "Emiliano Martínez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/202811-emiliano-martinez/",
+              "quote": "Emiliano Martínez in FIFA 15 … 63 | GK | Martinez … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/202811/emiliano-martinez/150002",
+              "quote": "long_name: Damián Emiliano Martínez | club_name: Arsenal | overall: 63"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 15، كم كان تقييم ديبو مارتينيز؟",
+          "correctValue": 63,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "nico-williams-fifa-21",
+          "difficulty": "medium",
+          "brief": "Nico Williams's base rating in FIFA 21 when the game was released was 64 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "نيكو ويليامز",
+            "Nico Williams"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/256516-nico-williams/",
+              "quote": "Nico Williams in FIFA 21 … 64 | LW | WILLIAMS … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/256516/nicholas-williams-arthuer/210002",
+              "quote": "long_name: Nicholas Williams Arthuer | club_name: Athletic Club de Bilbao | overall: 64"
+            }
+          ],
+          "prompt": "نيكو ويليامز في FIFA 21، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 64,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "yassine-bounou-fifa-15",
+          "difficulty": "medium",
+          "brief": "Yassine Bounou's base rating in FIFA 15 when the game was released was 66 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ياسين بونو",
+            "Yassine Bounou"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/209981-yassine-bounou/",
+              "quote": "Yassine Bounou in FIFA 15 … 66 | GK | Bounou … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/209981/yassine-bounou/150002",
+              "quote": "long_name: Yassine Bounou | club_name: Real Zaragoza | overall: 66"
+            }
+          ],
+          "prompt": "كم كان تقييم ياسين بونو أول ما نزلت FIFA 15؟",
+          "correctValue": 66,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "mike-maignan-fifa-15",
+          "difficulty": "hard",
+          "brief": "Mike Maignan's base rating in FIFA 15 when the game was released was 56 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "مينيان",
+            "Mike Maignan"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/215698-mike-maignan/",
+              "quote": "Mike Maignan in FIFA 15 … 56 | GK | Maignan … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/215698/mike-maignan/150002",
+              "quote": "long_name: Mike Maignan | club_name: Paris Saint-Germain | overall: 56"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 15، كم كان تقييم مينيان؟",
+          "correctValue": 56,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "joao-cancelo-fifa-15",
+          "difficulty": "medium",
+          "brief": "João Cancelo's base rating in FIFA 15 when the game was released was 70 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "كانسيلو",
+            "João Cancelo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/210514-joao-cancelo/",
+              "quote": "João Cancelo in FIFA 15 … 70 | RB | CANCELO … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/210514/joao-pedro-cavaco-cancelo/150002",
+              "quote": "long_name: João Pedro Cavaco Cancelo | club_name: Valencia CF | overall: 70"
+            }
+          ],
+          "prompt": "كانسيلو في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 70,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "william-saliba-fifa-19",
+          "difficulty": "hard",
+          "brief": "William Saliba's base rating in FIFA 19 when the game was released was 56 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ساليبا",
+            "William Saliba"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/243715-william-saliba/",
+              "quote": "William Saliba in FIFA 19 … 56 | CB | SALIBA … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/243715/william-saliba/190002",
+              "quote": "long_name: William Alain André Gabriel Saliba | club_name: AS Saint-Étienne | overall: 56"
+            }
+          ],
+          "prompt": "كم كان تقييم ساليبا أول ما نزلت FIFA 19؟",
+          "correctValue": 56,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "christian-pulisic-fifa-17",
+          "difficulty": "medium",
+          "brief": "Christian Pulisic's base rating in FIFA 17 when the game was released was 69 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "بوليسيتش",
+            "Christian Pulisic"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/227796-christian-pulisic/",
+              "quote": "Christian Pulisic in FIFA 17 … 69 | LM | PULISIC … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/227796/christian-pulisic/170002",
+              "quote": "long_name: Christian Mate Pulisic | club_name: Borussia Dortmund | overall: 69"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 17، كم كان تقييم بوليسيتش؟",
+          "correctValue": 69,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "harry-maguire-fifa-15",
+          "difficulty": "medium",
+          "brief": "Harry Maguire's base rating in FIFA 15 when the game was released was 66 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ماغواير",
+            "Harry Maguire"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/203263-harry-maguire/",
+              "quote": "Harry Maguire in FIFA 15 … 66 | CB | MAGUIRE … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/203263/harry-maguire/150002",
+              "quote": "long_name: Harry Maguire | club_name: Hull City | overall: 66"
+            }
+          ],
+          "prompt": "ماغواير في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 66,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "nicolo-barella-fifa-16",
+          "difficulty": "hard",
+          "brief": "Nicolò Barella's base rating in FIFA 16 when the game was released was 62 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "باريلا",
+            "Nicolò Barella"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/224232-nicolo-barella/",
+              "quote": "Nicolò Barella in FIFA 16 … 62 | CM | Barella … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/224232/nicolo-barella/160002",
+              "quote": "long_name: Nicolò Barella | club_name: Cagliari | overall: 62"
+            }
+          ],
+          "prompt": "كم كان تقييم باريلا أول ما نزلت FIFA 16؟",
+          "correctValue": 62,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "xavi-simons-fifa-21",
+          "difficulty": "medium",
+          "brief": "Xavi Simons's base rating in FIFA 21 when the game was released was 65 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "تشافي سيمونز",
+            "Xavi Simons"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/245367-xavi-simons/",
+              "quote": "Xavi Simons in FIFA 21 … 65 | CM | SIMONS … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/245367/xavi-simons/210002",
+              "quote": "long_name: Xavi Simons | club_name: Paris Saint-Germain | overall: 65"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 21، كم كان تقييم تشافي سيمونز؟",
+          "correctValue": 65,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "cody-gakpo-fifa-19",
+          "difficulty": "hard",
+          "brief": "Cody Gakpo's base rating in FIFA 19 when the game was released was 63 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "خاكبو",
+            "Cody Gakpo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/242516-cody-gakpo/",
+              "quote": "Cody Gakpo in FIFA 19 … 63 | LW | GAKPO … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/242516/cody-gakpo/190002",
+              "quote": "long_name: Cody Mathès Gakpo | club_name: PSV | overall: 63"
+            }
+          ],
+          "prompt": "خاكبو في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 63,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "alexander-isak-fifa-18",
+          "difficulty": "medium",
+          "brief": "Alexander Isak's base rating in FIFA 18 when the game was released was 68 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "إيزاك",
+            "Alexander Isak"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/233731-alexander-isak/",
+              "quote": "Alexander Isak in FIFA 18 … 68 | ST | ISAK … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/233731/alexander-isak/180002",
+              "quote": "long_name: Alexander Isak | club_name: Borussia Dortmund | overall: 68"
+            }
+          ],
+          "prompt": "كم كان تقييم إيزاك أول ما نزلت FIFA 18؟",
+          "correctValue": 68,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "michael-olise-fifa-20",
+          "difficulty": "hard",
+          "brief": "Michael Olise's base rating in FIFA 20 when the game was released was 61 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "أوليسيه",
+            "Michael Olise"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/247827-michael-olise/",
+              "quote": "Michael Olise in FIFA 20 … 61 | CAM | OLISE … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/247827/michael-olise/200002",
+              "quote": "long_name: Michael Olise | club_name: Reading | overall: 61"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 20، كم كان تقييم أوليسيه؟",
+          "correctValue": 61,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "salem-al-dawsari-fifa-15",
+          "difficulty": "medium",
+          "brief": "Salem Al-Dawsari's base rating in FIFA 15 when the game was released was 71 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "سالم الدوسري",
+            "Salem Al-Dawsari"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/210602-salem-al-dawsari/",
+              "quote": "Salem Al Dawsari in FIFA 15 … 71 | RM | AL DOSSARI … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/210602/salem-al-dossari/150002",
+              "quote": "long_name: Salem Mohammed Al-Dawsari | club_name: Al Hilal | overall: 71"
+            }
+          ],
+          "prompt": "سالم الدوسري في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 71,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "ivan-toney-fifa-15",
+          "difficulty": "medium",
+          "brief": "Ivan Toney's base rating in FIFA 15 when the game was released was 58 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "إيفان توني",
+            "Ivan Toney"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/212228-ivan-toney/",
+              "quote": "Ivan Toney in FIFA 15 … 58 | ST | TONEY … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/212228/ivan-toney/150002",
+              "quote": "long_name: Ivan Toney | club_name: Northampton Town | overall: 58"
+            }
+          ],
+          "prompt": "كم كان تقييم إيفان توني أول ما نزلت FIFA 15؟",
+          "correctValue": 58,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "sergej-milinkovic-savic-fifa-15",
+          "difficulty": "hard",
+          "brief": "Sergej Milinković-Savić's base rating in FIFA 15 when the game was released was 57 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "سافيتش",
+            "Sergej Milinković-Savić"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/223848-sergej-milinkovic-savic/",
+              "quote": "Sergej Milinković-Savić in FIFA 15 … 57 | CDM | MILINKOVIĆ-SAVIĆ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/223848/sergej-milinkovic-savic/150002",
+              "quote": "long_name: Sergej Milinković-Savić | club_name: KRC Genk | overall: 57"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 15، كم كان تقييم سافيتش؟",
+          "correctValue": 57,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "ruben-neves-fifa-15",
+          "difficulty": "hard",
+          "brief": "Rúben Neves's base rating in FIFA 15 when the game was released was 69 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "روبن نيفيز",
+            "Rúben Neves"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/224293-ruben-neves/",
+              "quote": "Rúben Neves in FIFA 15 … 69 | CM | NEVES … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/224293/ruben-diogo-da-silva-neves/150002",
+              "quote": "long_name: Rúben Diogo da Silva Neves | club_name: FC Porto | overall: 69"
+            }
+          ],
+          "prompt": "روبن نيفيز في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 69,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "franck-kessie-fifa-17",
+          "difficulty": "hard",
+          "brief": "Franck Kessié's base rating in FIFA 17 when the game was released was 70 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "كيسيه",
+            "Franck Kessié"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/230938-franck-yannick-kessie/",
+              "quote": "Franck Yannick Kessié in FIFA 17 … 70 | CM | KESSIÉ … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/230938/franck-yannick-kessie/170002",
+              "quote": "long_name: Franck Yannick Kessié | club_name: Atalanta | overall: 70"
+            }
+          ],
+          "prompt": "كم كان تقييم كيسيه أول ما نزلت FIFA 17؟",
+          "correctValue": 70,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "darwin-nunez-fifa-21",
+          "difficulty": "medium",
+          "brief": "Darwin Núñez's base rating in FIFA 21 when the game was released was 72 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "داروين نونيز",
+            "Darwin Núñez"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/253072-darwin-nunez/",
+              "quote": "Darwin Núñez in FIFA 21 … 72 | ST | NÚÑEZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/253072/darwin-nunez/210002",
+              "quote": "long_name: Darwin Gabriel Núñez Ribeiro | club_name: SL Benfica | overall: 72"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 21، كم كان تقييم داروين نونيز؟",
+          "correctValue": 72,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "luis-diaz-fifa-20",
+          "difficulty": "medium",
+          "brief": "Luis Díaz's base rating in FIFA 20 when the game was released was 75 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "لويس دياز",
+            "Luis Díaz"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/241084-luis-diaz/",
+              "quote": "Luis Díaz in FIFA 20 … 75 | LM | DÍAZ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/241084/luis-diaz/200002",
+              "quote": "long_name: Luis Fernando Díaz Marulanda | club_name: FC Porto | overall: 75"
+            }
+          ],
+          "prompt": "لويس دياز في FIFA 20، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 75,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "marcus-thuram-fifa-18",
+          "difficulty": "hard",
+          "brief": "Marcus Thuram's base rating in FIFA 18 when the game was released was 68 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ماركوس تورام",
+            "Marcus Thuram"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/228093-marcus-thuram/",
+              "quote": "Marcus Thuram in FIFA 18 … 68 | ST | THURAM … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/228093/marcus-thuram/180002",
+              "quote": "long_name: Marcus Lilian Thuram-Ulien | club_name: En Avant de Guingamp | overall: 68"
+            }
+          ],
+          "prompt": "كم كان تقييم ماركوس تورام أول ما نزلت FIFA 18؟",
+          "correctValue": 68,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "jack-grealish-fifa-16",
+          "difficulty": "medium",
+          "brief": "Jack Grealish's base rating in FIFA 16 when the game was released was 72 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "غريليش",
+            "Jack Grealish"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/206517-jack-grealish/",
+              "quote": "Jack Grealish in FIFA 16 … 72 | LM | Grealish … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/206517/jack-grealish/160002",
+              "quote": "long_name: Jack Grealish | club_name: Aston Villa | overall: 72"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 16، كم كان تقييم غريليش؟",
+          "correctValue": 72,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "dusan-vlahovic-fifa-20",
+          "difficulty": "medium",
+          "brief": "Dušan Vlahović's base rating in FIFA 20 when the game was released was 60 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "فلاهوفيتش",
+            "Dušan Vlahović"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/246430-dusan-vlahovic/",
+              "quote": "Dušan Vlahović in FIFA 20 … 60 | ST | VLAHOVIC … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/246430/dusan-vlahovic/200002",
+              "quote": "long_name: Dušan Vlahović | club_name: Fiorentina | overall: 60"
+            }
+          ],
+          "prompt": "فلاهوفيتش في FIFA 20، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 60,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "mohammed-kudus-fifa-20",
+          "difficulty": "hard",
+          "brief": "Mohammed Kudus's base rating in FIFA 20 when the game was released was 67 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "محمد قدوس",
+            "Mohammed Kudus"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/245155-mohammed-kudus/",
+              "quote": "Mohammed Kudus in FIFA 20 … 67 | CM | KUDUS … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/245155/mohammed-kudus/200002",
+              "quote": "long_name: Mohammed Kudus | club_name: FC Nordsjælland | overall: 67"
+            }
+          ],
+          "prompt": "كم كان تقييم محمد قدوس أول ما نزلت FIFA 20؟",
+          "correctValue": 67,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "josko-gvardiol-fifa-22",
+          "difficulty": "hard",
+          "brief": "Joško Gvardiol's base rating in FIFA 22 when the game was released was 75 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "غفارديول",
+            "Joško Gvardiol"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/251517-josko-gvardiol/",
+              "quote": "Joško Gvardiol in FIFA 22 … 75 | CB | Gvardiol … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/251517/josko-gvardiol/220002",
+              "quote": "long_name: Joško Gvardiol | club_name: RB Leipzig | overall: 75"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 22، كم كان تقييم غفارديول؟",
+          "correctValue": 75,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "youssef-en-nesyri-fifa-18",
+          "difficulty": "hard",
+          "brief": "Youssef En-Nesyri's base rating in FIFA 18 when the game was released was 69 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "النصيري",
+            "Youssef En-Nesyri"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/235410-youssef-en-nesyri/",
+              "quote": "Youssef En-Nesyri in FIFA 18 … 69 | ST | EN-NESYRI … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/235410/youssef-en-nesyri/180002",
+              "quote": "long_name: Youssef En-Nesyri | club_name: Málaga CF | overall: 69"
+            }
+          ],
+          "prompt": "النصيري في FIFA 18، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 69,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "omar-marmoush-fifa-21",
+          "difficulty": "medium",
+          "brief": "Omar Marmoush's base rating in FIFA 21 when the game was released was 61 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "عمر مرموش",
+            "Omar Marmoush"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/256675-omar-marmoush/",
+              "quote": "Omar Marmoush in FIFA 21 … 61 | ST | MARMOUSH … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/256675/omar-marmoush/210002",
+              "quote": "long_name: Omar Khaled Mohamed Marmoush | club_name: VfL Wolfsburg | overall: 61"
+            }
+          ],
+          "prompt": "كم كان تقييم عمر مرموش أول ما نزلت FIFA 21؟",
+          "correctValue": 61,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "nuno-mendes-fifa-22",
+          "difficulty": "medium",
+          "brief": "Nuno Mendes's base rating in FIFA 22 when the game was released was 78 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "نونو مينديز",
+            "Nuno Mendes"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/252145-nuno-mendes/",
+              "quote": "Nuno Mendes in FIFA 22 … 78 | LWB | Nuno Mendes … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/252145/nuno-alexandre-tavares-mendes/220002",
+              "quote": "long_name: Nuno Alexandre Tavares Mendes | club_name: Paris Saint-Germain | overall: 78"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 22، كم كان تقييم نونو مينديز؟",
+          "correctValue": 78,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "bernardo-silva-fifa-16",
+          "difficulty": "medium",
+          "brief": "Bernardo Silva's base rating in FIFA 16 when the game was released was 79 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "برناردو سيلفا",
+            "Bernardo Silva"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/218667-bernardo-silva/",
+              "quote": "Bernardo Silva in FIFA 16 … 79 | RM | Bernardo Silva … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/218667/bernardo-mota-carvalho-e-silva/160002",
+              "quote": "long_name: Bernardo Mota Veiga de Carvalho e Silva | club_name: AS Monaco | overall: 79"
+            }
+          ],
+          "prompt": "برناردو سيلفا في FIFA 16، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 79,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "vinicius-junior-fifa-19",
+          "difficulty": "easy",
+          "brief": "Vinícius Júnior's base rating in FIFA 19 when the game was released was 77 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "فينيسيوس",
+            "Vinícius Júnior"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/238794-vinicius-jr/",
+              "quote": "Vini Jr. in FIFA 19 … 77 | LW | JÚNIOR … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/238794/vinicius-jose-de-oliveira-junior/190002",
+              "quote": "long_name: Vinícius José Paixão de Oliveira Júnior | club_name: Real Madrid CF | overall: 77"
+            }
+          ],
+          "prompt": "كم كان تقييم فينيسيوس أول ما نزلت FIFA 19؟",
+          "correctValue": 77,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "jude-bellingham-fifa-21",
+          "difficulty": "easy",
+          "brief": "Jude Bellingham's base rating in FIFA 21 when the game was released was 69 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "بيلينغهام",
+            "Jude Bellingham"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/252371-jude-bellingham/",
+              "quote": "Jude Bellingham in FIFA 21 … 69 | CM | BELLINGHAM … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 21 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/252371/jude-bellingham/210002",
+              "quote": "long_name: Jude Victor William Bellingham | club_name: Borussia Dortmund | overall: 69"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 21، كم كان تقييم بيلينغهام؟",
+          "correctValue": 69,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "kalidou-koulibaly-fifa-15",
+          "difficulty": "medium",
+          "brief": "Kalidou Koulibaly's base rating in FIFA 15 when the game was released was 72 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "كوليبالي",
+            "Kalidou Koulibaly"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/201024-kalidou-koulibaly/",
+              "quote": "Kalidou Koulibaly in FIFA 15 … 72 | CB | KOULIBALY … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/201024/kalidou-koulibaly/150002",
+              "quote": "long_name: Kalidou Koulibaly | club_name: Napoli | overall: 72"
+            }
+          ],
+          "prompt": "كوليبالي في FIFA 15، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 72,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "dominik-szoboszlai-fifa-19",
+          "difficulty": "medium",
+          "brief": "Dominik Szoboszlai's base rating in FIFA 19 when the game was released was 64 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "سوبوسلاي",
+            "Dominik Szoboszlai"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/236772-dominik-szoboszlai/",
+              "quote": "Dominik Szoboszlai in FIFA 19 … 64 | CAM | SZOBOSZLAI … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/236772/dominik-szoboszlai/190002",
+              "quote": "long_name: Dominik Szoboszlai | club_name: FC Red Bull Salzburg | overall: 64"
+            }
+          ],
+          "prompt": "كم كان تقييم سوبوسلاي أول ما نزلت FIFA 19؟",
+          "correctValue": 64,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "ousmane-dembele-fifa-17",
+          "difficulty": "medium",
+          "brief": "Ousmane Dembélé's base rating in FIFA 17 when the game was released was 77 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ديمبيلي",
+            "Ousmane Dembélé"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/231443-ousmane-dembele/",
+              "quote": "Ousmane Dembélé in FIFA 17 … 77 | RM | DEMBÉLÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/231443/ousmane-dembele/170002",
+              "quote": "long_name: Ousmane Dembélé | club_name: Borussia Dortmund | overall: 77"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 17، كم كان تقييم ديمبيلي؟",
+          "correctValue": 77,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "rafael-leao-fifa-19",
+          "difficulty": "medium",
+          "brief": "Rafael Leão's base rating in FIFA 19 when the game was released was 72 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "رافاييل لياو",
+            "Rafael Leão"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/241721-rafael-leao/",
+              "quote": "Rafael Leão in FIFA 19 … 72 | ST | LEÃO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/241721/rafael-da-conceicao-leao/190002",
+              "quote": "long_name: Rafael Alexandre Conceição Leão | club_name: LOSC Lille | overall: 72"
+            }
+          ],
+          "prompt": "رافاييل لياو في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 72,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "marco-asensio-fifa-16",
+          "difficulty": "medium",
+          "brief": "Marco Asensio's base rating in FIFA 16 when the game was released was 75 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "أسينسيو",
+            "Marco Asensio"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/220834-marco-asensio/",
+              "quote": "Marco Asensio in FIFA 16 … 75 | CAM | Marco Asensio … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/220834/marco-asensio-willemsen/160002",
+              "quote": "long_name: Marco Asensio Willemsen | club_name: RCD Espanyol de Barcelona | overall: 75"
+            }
+          ],
+          "prompt": "كم كان تقييم أسينسيو أول ما نزلت FIFA 16؟",
+          "correctValue": 75,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "federico-chiesa-fifa-18",
+          "difficulty": "medium",
+          "brief": "Federico Chiesa's base rating in FIFA 18 when the game was released was 75 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "كييزا",
+            "Federico Chiesa"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/235805-federico-chiesa/",
+              "quote": "Federico Chiesa in FIFA 18 … 75 | RM | CHIESA … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/235805/federico-chiesa/180002",
+              "quote": "long_name: Federico Chiesa | club_name: Fiorentina | overall: 75"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 18، كم كان تقييم كييزا؟",
+          "correctValue": 75,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "mohammed-al-owais-fifa-22",
+          "difficulty": "medium",
+          "brief": "Mohammed Al-Owais's base rating in FIFA 22 when the game was released was 70 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "محمد العويس",
+            "Mohammed Al-Owais"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/210923-mohammed-al-owais/",
+              "quote": "Mohammed Al Owais in FIFA 22 … 70 | GK | Al Owais … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/210923/mohammed-al-owais/220002",
+              "quote": "long_name: Mohammed Al Owais | club_name: Al Ahli | overall: 70"
+            }
+          ],
+          "prompt": "محمد العويس في FIFA 22، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 70,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "kingsley-coman-fifa-15",
+          "difficulty": "medium",
+          "brief": "Kingsley Coman's base rating in FIFA 15 when the game was released was 67 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "كومان",
+            "Kingsley Coman"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/213345-kingsley-coman/",
+              "quote": "Kingsley Coman in FIFA 15 … 67 | ST | COMAN … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/213345/kingsley-coman/150002",
+              "quote": "long_name: Kingsley Junior Coman | club_name: Juventus | overall: 67"
+            }
+          ],
+          "prompt": "كم كان تقييم كومان أول ما نزلت FIFA 15؟",
+          "correctValue": 67,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "rodrygo-fifa-20",
+          "difficulty": "medium",
+          "brief": "Rodrygo's base rating in FIFA 20 when the game was released was 76 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "رودريغو",
+            "Rodrygo"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/243812-rodrygo/",
+              "quote": "Rodrygo in FIFA 20 … 76 | LW | RODRYGO … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/243812/rodrygo-silva-de-goes/200002",
+              "quote": "long_name: Rodrygo Silva de Goes | club_name: Real Madrid CF | overall: 76"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 20، كم كان تقييم رودريغو؟",
+          "correctValue": 76,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "bruno-fernandes-fifa-16",
+          "difficulty": "medium",
+          "brief": "Bruno Fernandes's base rating in FIFA 16 when the game was released was 75 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "برونو فيرنانديز",
+            "Bruno Fernandes"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/212198-bruno-fernandes/",
+              "quote": "Bruno Fernandes in FIFA 16 … 75 | CM | Bruno Fernandes … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 16 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/212198/bruno-miguel-borges-fernandes/160002",
+              "quote": "long_name: Bruno Miguel Borges Fernandes | club_name: Udinese Calcio | overall: 75"
+            }
+          ],
+          "prompt": "برونو فيرنانديز في FIFA 16، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 75,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "fabinho-fifa-15",
+          "difficulty": "medium",
+          "brief": "Fabinho's base rating in FIFA 15 when the game was released was 72 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "فابينيو",
+            "Fabinho"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/209499-fabinho/",
+              "quote": "Fabinho in FIFA 15 … 72 | RB | FABINHO … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/209499/fabio-henrique-tavares/150002",
+              "quote": "long_name: Fábio Henrique Tavares | club_name: AS Monaco | overall: 72"
+            }
+          ],
+          "prompt": "كم كان تقييم فابينيو أول ما نزلت FIFA 15؟",
+          "correctValue": 72,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "son-heung-min-fifa-15",
+          "difficulty": "medium",
+          "brief": "Son Heung-min's base rating in FIFA 15 when the game was released was 76 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "سون",
+            "Son Heung-min"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/200104-heung-min-son/",
+              "quote": "Son Heung Min in FIFA 15 … 76 | LM | SON … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 15 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/200104/heung-min-son/150002",
+              "quote": "long_name: 손흥민 孙兴慜 | club_name: Bayer 04 Leverkusen | overall: 76"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 15، كم كان تقييم سون؟",
+          "correctValue": 76,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "alisson-fifa-17",
+          "difficulty": "medium",
+          "brief": "Alisson's base rating in FIFA 17 when the game was released was 80 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "أليسون",
+            "Alisson"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/212831-alisson/",
+              "quote": "Alisson in FIFA 17 … 80 | GK | Alisson … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/212831/alisson-ramses-becker/170002",
+              "quote": "long_name: Alisson Ramsés Becker | club_name: Roma | overall: 80"
+            }
+          ],
+          "prompt": "أليسون في FIFA 17، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 80,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "matthijs-de-ligt-fifa-17",
+          "difficulty": "medium",
+          "brief": "Matthijs de Ligt's base rating in FIFA 17 when the game was released was 63 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "دي ليخت",
+            "Matthijs de Ligt"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/235243-matthijs-de-ligt/",
+              "quote": "Matthijs de Ligt in FIFA 17 … 63 | CB | DE LIGT … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 17 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/235243/matthijs-de-ligt/170002",
+              "quote": "long_name: Matthijs de Ligt | club_name: Ajax | overall: 63"
+            }
+          ],
+          "prompt": "كم كان تقييم دي ليخت أول ما نزلت FIFA 17؟",
+          "correctValue": 63,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "jules-kounde-fifa-19",
+          "difficulty": "hard",
+          "brief": "Jules Koundé's base rating in FIFA 19 when the game was released was 73 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "كونديه",
+            "Jules Koundé"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/241486-jules-kounde/",
+              "quote": "Jules Koundé in FIFA 19 … 73 | CB | KOUNDÉ … Rare"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/241486/jules-kounde/190002",
+              "quote": "long_name: Jules Koundé | club_name: FC Girondins de Bordeaux | overall: 73"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 19، كم كان تقييم كونديه؟",
+          "correctValue": 73,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "mason-mount-fifa-18",
+          "difficulty": "medium",
+          "brief": "Mason Mount's base rating in FIFA 18 when the game was released was 65 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ماسون ماونت",
+            "Mason Mount"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/233064-mason-mount/",
+              "quote": "Mason Mount in FIFA 18 … 65 | CAM | MOUNT … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/233064/mason-mount/180002",
+              "quote": "long_name: Mason Mount | club_name: Vitesse | overall: 65"
+            }
+          ],
+          "prompt": "ماسون ماونت في FIFA 18، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 65,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "reece-james-fifa-19",
+          "difficulty": "medium",
+          "brief": "Reece James's base rating in FIFA 19 when the game was released was 63 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "ريس جيمس",
+            "Reece James"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/238074-reece-james/",
+              "quote": "Reece James in FIFA 19 … 63 | RB | JAMES … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/238074/reece-james/190002",
+              "quote": "long_name: Reece James | club_name: Wigan Athletic | overall: 63"
+            }
+          ],
+          "prompt": "كم كان تقييم ريس جيمس أول ما نزلت FIFA 19؟",
+          "correctValue": 63,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "vitinha-fifa-22",
+          "difficulty": "hard",
+          "brief": "Vitinha's base rating in FIFA 22 when the game was released was 67 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "فيتينيا",
+            "Vitinha"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/255253-vitinha/",
+              "quote": "Vitinha in FIFA 22 … 67 | CAM | Vitinha … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 22 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/255253/vitor-machado-ferreira/220002",
+              "quote": "long_name: Vítor Machado Ferreira | club_name: FC Porto | overall: 67"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 22، كم كان تقييم فيتينيا؟",
+          "correctValue": 67,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "sandro-tonali-fifa-19",
+          "difficulty": "medium",
+          "brief": "Sandro Tonali's base rating in FIFA 19 when the game was released was 66 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "تونالي",
+            "Sandro Tonali"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/241096-sandro-tonali/",
+              "quote": "Sandro Tonali in FIFA 19 … 66 | CDM | TONALI … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/241096/sandro-tonali/190002",
+              "quote": "long_name: Sandro Tonali | club_name: Brescia | overall: 66"
+            }
+          ],
+          "prompt": "تونالي في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 66,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "aurelien-tchouameni-fifa-20",
+          "difficulty": "hard",
+          "brief": "Aurélien Tchouaméni's base rating in FIFA 20 when the game was released was 70 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "تشواميني",
+            "Aurélien Tchouaméni"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/241637-aurelien-tchouameni/",
+              "quote": "Aurélien Tchouaméni in FIFA 20 … 70 | CM | TCHOUAMÉNI … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 20 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/241637/aurelien-tchouameni/200002",
+              "quote": "long_name: Aurélien Tchouaméni | club_name: FC Girondins de Bordeaux | overall: 70"
+            }
+          ],
+          "prompt": "كم كان تقييم تشواميني أول ما نزلت FIFA 20؟",
+          "correctValue": 70,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "raphinha-fifa-18",
+          "difficulty": "medium",
+          "brief": "Raphinha's base rating in FIFA 18 when the game was released was 76 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "رافينيا",
+            "Raphinha"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/233419-raphinha/",
+              "quote": "Raphinha in FIFA 18 … 76 | LM | RAPHINHA … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 18 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/233419/raphael-dias-belloli/180002",
+              "quote": "long_name: Raphael Dias Belloli | club_name: Vitória de Guimarães | overall: 76"
+            }
+          ],
+          "prompt": "أول ما نزلت FIFA 18، كم كان تقييم رافينيا؟",
+          "correctValue": 76,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        },
+        {
+          "key": "marc-cucurella-fifa-19",
+          "difficulty": "hard",
+          "brief": "Marc Cucurella's base rating in FIFA 19 when the game was released was 69 (two sources, content-sources/video-games/fifa/launch-ratings.json). Not a later winter upgrade. Text question, no picture.",
+          "subject": [
+            "كوكوريا",
+            "Marc Cucurella"
+          ],
+          "readings": [
+            {
+              "source": "FUT.GG, player page «FIFA History», lowest base card",
+              "url": "https://www.fut.gg/players/239231-cucurella/",
+              "quote": "Cucurella in FIFA 19 … 69 | LB | CUCURELLA … Common"
+            },
+            {
+              "source": "SoFIFA, launch roster of FIFA 19 (update 0002), read through the public export",
+              "url": "https://sofifa.com/player/239231/marc-cucurella-saseta/190002",
+              "quote": "long_name: Marc Cucurella Saseta | club_name: FC Barcelona | overall: 69"
+            }
+          ],
+          "prompt": "كوكوريا في FIFA 19، كم كان تقييمه أول ما نزلت اللعبة؟",
+          "correctValue": 69,
+          "slider": {
+            "min": 50,
+            "max": 95,
+            "step": 1,
+            "unit": "تقييم"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "not-in-toty",
+      "name": "مين مو من TOTY؟",
+      "description": "أربع نجوم من نفس الخط، ثلاثة في تشكيلة السنة الأساسية (TOTY) للجزء وواحد ما دخلها، وهو الجواب. السؤال والخيارات من bank بالحرف (content-sources/video-games/fifa/toty-lineups.json)، وكل تشكيلة كاملة من مصدرين. اللاعب رقم 12 لذاك الجزء ما يدخل السؤال أبدًا، لا جواب ولا خيار.",
+      "playerSolve": "تتذكر تشكيلة السنة في الجزء وتطلع الاسم اللي تحلف إنه كان فيها وما كان",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "capacity": 43,
+      "bank": [
+        {
+          "key": "fifa-12-attackers",
+          "difficulty": "hard",
+          "brief": "FIFA 12 men's Team of the Year, starting XI, attackers: Messi, Rooney, Cristiano Ronaldo were in it and David Villa was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 12",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "12 | Team | GK | Iker Casillas | 93 | RB | Dani Alves | 91 | RB | Sérgio Ramos | 91 | CB | Nemanja Vidić | 94 | CB | Piqué | 93 | CM | Xavi | 97 | CM | Xabi Alonso | 91 | CAM | Andrés Iniesta | 96 | LW | Cristiano Ronaldo | 96 | CF | Lionel Messi | 98 | ST | Wayne Rooney | 95"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 12 TOTY | Goalkeeper | Iker Casillas (Real Madrid) | Defenders | Dani Alves (Barcelona) | Nemanja Vidic (Manchester United) | Gerard Pique (Barcelona) | Sergio Ramos (Real Madrid) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Xabi Alonso (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Wayne Rooney (Manchester United) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 12، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "ديفيد فيا",
+            "ميسي",
+            "روني",
+            "رونالدو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-12-midfielders",
+          "difficulty": "hard",
+          "brief": "FIFA 12 men's Team of the Year, starting XI, midfielders: Xavi, Iniesta, Xabi Alonso were in it and Busquets was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 12",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "12 | Team | GK | Iker Casillas | 93 | RB | Dani Alves | 91 | RB | Sérgio Ramos | 91 | CB | Nemanja Vidić | 94 | CB | Piqué | 93 | CM | Xavi | 97 | CM | Xabi Alonso | 91 | CAM | Andrés Iniesta | 96 | LW | Cristiano Ronaldo | 96 | CF | Lionel Messi | 98 | ST | Wayne Rooney | 95"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 12 TOTY | Goalkeeper | Iker Casillas (Real Madrid) | Defenders | Dani Alves (Barcelona) | Nemanja Vidic (Manchester United) | Gerard Pique (Barcelona) | Sergio Ramos (Real Madrid) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Xabi Alonso (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Wayne Rooney (Manchester United) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 12، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "بوسكيتس",
+            "تشافي",
+            "إنييستا",
+            "تشابي ألونسو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-12-defenders",
+          "difficulty": "hard",
+          "brief": "FIFA 12 men's Team of the Year, starting XI, defenders: Dani Alves, Vidic, Pique were in it and Puyol was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 12",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "12 | Team | GK | Iker Casillas | 93 | RB | Dani Alves | 91 | RB | Sérgio Ramos | 91 | CB | Nemanja Vidić | 94 | CB | Piqué | 93 | CM | Xavi | 97 | CM | Xabi Alonso | 91 | CAM | Andrés Iniesta | 96 | LW | Cristiano Ronaldo | 96 | CF | Lionel Messi | 98 | ST | Wayne Rooney | 95"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 12 TOTY | Goalkeeper | Iker Casillas (Real Madrid) | Defenders | Dani Alves (Barcelona) | Nemanja Vidic (Manchester United) | Gerard Pique (Barcelona) | Sergio Ramos (Real Madrid) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Xabi Alonso (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Wayne Rooney (Manchester United) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 12، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "بويول",
+            "داني ألفيس",
+            "فيديتش",
+            "بيكيه"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 12 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-13-attackers",
+          "difficulty": "hard",
+          "brief": "FIFA 13 men's Team of the Year, starting XI, attackers: Messi, Falcao, Cristiano Ronaldo were in it and Drogba was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 13",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "13 | Team | GK | Iker Casillas | 95 | RB | Dani Alves | 90 | CB | Sérgio Ramos | 93 | CB | Piqué | 92 | LB | Marcelo | 89 | CM | Andrés Iniesta | 96 | CM | Xavi | 95 | CM | Xabi Alonso | 93 | LW | Cristiano Ronaldo | 97 | CF | Lionel Messi | 98 | ST | Radamel Falcão | 94"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 13 TOTY | Goalkeeper | Iker Casillas (Real Madrid) | Defenders | Dani Alves (Barcelona) | Sergio Ramos (Real Madrid) | Gerard Pique (Barcelona) | Marcelo (Real Madrid) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Xabi Alonso (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Radamel Falcao (Atletico Madrid) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 13، مين اللي ما دخلها؟",
+          "options": [
+            "دروغبا",
+            "ميسي",
+            "فالكاو",
+            "رونالدو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-13-midfielders",
+          "difficulty": "hard",
+          "brief": "FIFA 13 men's Team of the Year, starting XI, midfielders: Xavi, Iniesta, Xabi Alonso were in it and Pirlo was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 13",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "13 | Team | GK | Iker Casillas | 95 | RB | Dani Alves | 90 | CB | Sérgio Ramos | 93 | CB | Piqué | 92 | LB | Marcelo | 89 | CM | Andrés Iniesta | 96 | CM | Xavi | 95 | CM | Xabi Alonso | 93 | LW | Cristiano Ronaldo | 97 | CF | Lionel Messi | 98 | ST | Radamel Falcão | 94"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 13 TOTY | Goalkeeper | Iker Casillas (Real Madrid) | Defenders | Dani Alves (Barcelona) | Sergio Ramos (Real Madrid) | Gerard Pique (Barcelona) | Marcelo (Real Madrid) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Xabi Alonso (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Radamel Falcao (Atletico Madrid) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 13، مين اللي ما دخلها؟",
+          "options": [
+            "بيرلو",
+            "تشافي",
+            "إنييستا",
+            "تشابي ألونسو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 13 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-14-attackers",
+          "difficulty": "medium",
+          "brief": "FIFA 14 men's Team of the Year, starting XI, attackers: Messi, Ibrahimovic, Cristiano Ronaldo were in it and Lewandowski was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 14",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "14 | Team | GK | Manuel Neuer | 94 | RB | Philipp Lahm | 94 | RB | Dani Alves | 91 | CB | Thiago Silva | 94 | CB | Sérgio Ramos | 93 | CM | Andrés Iniesta | 95 | CM | Xavi | 95 | LM | Franck Ribéry | 96 | LW | Cristiano Ronaldo | 98 | CF | Lionel Messi | 98 | ST | Zlatan Ibrahimović | 96"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 14 TOTY | Goalkeeper | Manuel Neuer (Real Madrid) | Defenders | Dani Alves (Barcelona) | Thiago Silva (PSG) | Sergio Ramos (Real Madrid) | Philipp Lahm (Bayern Munich) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Franck Ribery (Bayern Munich) | Attackers | Lionel Messi (Barcelona) | Zlatan Ibrahimovic (PSG) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 14، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "ليفاندوفسكي",
+            "ميسي",
+            "إبراهيموفيتش",
+            "رونالدو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-14-midfielders",
+          "difficulty": "hard",
+          "brief": "FIFA 14 men's Team of the Year, starting XI, midfielders: Iniesta, Xavi, Ribery were in it and Schweinsteiger was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 14",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "14 | Team | GK | Manuel Neuer | 94 | RB | Philipp Lahm | 94 | RB | Dani Alves | 91 | CB | Thiago Silva | 94 | CB | Sérgio Ramos | 93 | CM | Andrés Iniesta | 95 | CM | Xavi | 95 | LM | Franck Ribéry | 96 | LW | Cristiano Ronaldo | 98 | CF | Lionel Messi | 98 | ST | Zlatan Ibrahimović | 96"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 14 TOTY | Goalkeeper | Manuel Neuer (Real Madrid) | Defenders | Dani Alves (Barcelona) | Thiago Silva (PSG) | Sergio Ramos (Real Madrid) | Philipp Lahm (Bayern Munich) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Franck Ribery (Bayern Munich) | Attackers | Lionel Messi (Barcelona) | Zlatan Ibrahimovic (PSG) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 14، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "شفاينشتايغر",
+            "إنييستا",
+            "تشافي",
+            "ريبيري"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-14-defenders",
+          "difficulty": "hard",
+          "brief": "FIFA 14 men's Team of the Year, starting XI, defenders: Lahm, Thiago Silva, Dani Alves were in it and Alaba was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 14",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "14 | Team | GK | Manuel Neuer | 94 | RB | Philipp Lahm | 94 | RB | Dani Alves | 91 | CB | Thiago Silva | 94 | CB | Sérgio Ramos | 93 | CM | Andrés Iniesta | 95 | CM | Xavi | 95 | LM | Franck Ribéry | 96 | LW | Cristiano Ronaldo | 98 | CF | Lionel Messi | 98 | ST | Zlatan Ibrahimović | 96"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 14 TOTY | Goalkeeper | Manuel Neuer (Real Madrid) | Defenders | Dani Alves (Barcelona) | Thiago Silva (PSG) | Sergio Ramos (Real Madrid) | Philipp Lahm (Bayern Munich) | Midfielders | Xavi (Barcelona) | Andreas Iniesta (Barcelona) | Franck Ribery (Bayern Munich) | Attackers | Lionel Messi (Barcelona) | Zlatan Ibrahimovic (PSG) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 14، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "ألابا",
+            "لام",
+            "تياغو سيلفا",
+            "داني ألفيس"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 14 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-15-attackers",
+          "difficulty": "medium",
+          "brief": "FIFA 15 men's Team of the Year, starting XI, attackers: Robben, Messi, Cristiano Ronaldo were in it and Muller was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 15",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "15 | Team | GK | Manuel Neuer | 96 | RB | Philipp Lahm | 95 | CB | Sérgio Ramos | 94 | CB | Thiago Silva | 93 | CB | David Luiz | 89 | CM | Andrés Iniesta | 95 | CM | Toni Kroos | 93 | CAM | Ángel Di María | 94 | RW | Arjen Robben | 96 | LW | Cristiano Ronaldo | 99 | CF | Lionel Messi | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 15 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Philipp Lahm (Bayern Munich) | Thiago Silva (PSG) | David Luiz (PSG) | Sergio Ramos (Real Madrid) | Midfielders | Angel Di Maria (Manchester United) | Andreas Iniesta (Barcelona) | Toni Kroos (Real Madrid) | Attackers | Arjen Robben (Bayern Munich) | Lionel Messi (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 15، مين اللي ما دخلها؟",
+          "options": [
+            "مولر",
+            "روبن",
+            "ميسي",
+            "رونالدو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-15-midfielders",
+          "difficulty": "medium",
+          "brief": "FIFA 15 men's Team of the Year, starting XI, midfielders: Iniesta, Kroos, Di Maria were in it and James Rodriguez was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 15",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "15 | Team | GK | Manuel Neuer | 96 | RB | Philipp Lahm | 95 | CB | Sérgio Ramos | 94 | CB | Thiago Silva | 93 | CB | David Luiz | 89 | CM | Andrés Iniesta | 95 | CM | Toni Kroos | 93 | CAM | Ángel Di María | 94 | RW | Arjen Robben | 96 | LW | Cristiano Ronaldo | 99 | CF | Lionel Messi | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 15 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Philipp Lahm (Bayern Munich) | Thiago Silva (PSG) | David Luiz (PSG) | Sergio Ramos (Real Madrid) | Midfielders | Angel Di Maria (Manchester United) | Andreas Iniesta (Barcelona) | Toni Kroos (Real Madrid) | Attackers | Arjen Robben (Bayern Munich) | Lionel Messi (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 15، مين اللي ما دخلها؟",
+          "options": [
+            "خاميس رودريغيز",
+            "إنييستا",
+            "كروس",
+            "دي ماريا"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "اسم ما يجي أول شي في بال اللي يتذكر وسط ذيك السنة"
+          ]
+        },
+        {
+          "key": "fifa-15-defenders",
+          "difficulty": "hard",
+          "brief": "FIFA 15 men's Team of the Year, starting XI, defenders: Lahm, Thiago Silva, David Luiz were in it and Hummels was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 15",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "15 | Team | GK | Manuel Neuer | 96 | RB | Philipp Lahm | 95 | CB | Sérgio Ramos | 94 | CB | Thiago Silva | 93 | CB | David Luiz | 89 | CM | Andrés Iniesta | 95 | CM | Toni Kroos | 93 | CAM | Ángel Di María | 94 | RW | Arjen Robben | 96 | LW | Cristiano Ronaldo | 99 | CF | Lionel Messi | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 15 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Philipp Lahm (Bayern Munich) | Thiago Silva (PSG) | David Luiz (PSG) | Sergio Ramos (Real Madrid) | Midfielders | Angel Di Maria (Manchester United) | Andreas Iniesta (Barcelona) | Toni Kroos (Real Madrid) | Attackers | Arjen Robben (Bayern Munich) | Lionel Messi (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 15، مين اللي ما دخلها؟",
+          "options": [
+            "هوملز",
+            "لام",
+            "تياغو سيلفا",
+            "دافيد لويز"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 15 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "اسم ما يتوقعه كثير بين مدافعين السنة"
+          ]
+        },
+        {
+          "key": "fifa-16-attackers",
+          "difficulty": "medium",
+          "brief": "FIFA 16 men's Team of the Year, starting XI, attackers: Messi, Neymar, Cristiano Ronaldo were in it and Suarez was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 16",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "16 | Team | GK | Manuel Neuer | 96 | RB | Dani Alves | 92 | CB | Sérgio Ramos | 94 | CB | Thiago Silva | 94 | LB | Marcelo | 89 | CM | Andrés Iniesta | 95 | CM | Luka Modrić | 93 | CM | Paul Pogba | 93 | RW | Lionel Messi | 99 | LW | Cristiano Ronaldo | 98 | LW | Neymar Jr | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 16 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Dani Alves (Barcelona) | Thiago Silva (PSG) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Paul Pogba (Juventus) | Andreas Iniesta (Barcelona) | Luka Modric (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Neymar Jr. (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 16، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "سواريز",
+            "ميسي",
+            "نيمار",
+            "رونالدو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-16-midfielders",
+          "difficulty": "medium",
+          "brief": "FIFA 16 men's Team of the Year, starting XI, midfielders: Iniesta, Modric, Pogba were in it and Rakitic was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 16",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "16 | Team | GK | Manuel Neuer | 96 | RB | Dani Alves | 92 | CB | Sérgio Ramos | 94 | CB | Thiago Silva | 94 | LB | Marcelo | 89 | CM | Andrés Iniesta | 95 | CM | Luka Modrić | 93 | CM | Paul Pogba | 93 | RW | Lionel Messi | 99 | LW | Cristiano Ronaldo | 98 | LW | Neymar Jr | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 16 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Dani Alves (Barcelona) | Thiago Silva (PSG) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Paul Pogba (Juventus) | Andreas Iniesta (Barcelona) | Luka Modric (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Neymar Jr. (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 16، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "راكيتيتش",
+            "إنييستا",
+            "مودريتش",
+            "بوغبا"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-16-defenders",
+          "difficulty": "medium",
+          "brief": "FIFA 16 men's Team of the Year, starting XI, defenders: Dani Alves, Thiago Silva, Marcelo were in it and Pique was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 16",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "16 | Team | GK | Manuel Neuer | 96 | RB | Dani Alves | 92 | CB | Sérgio Ramos | 94 | CB | Thiago Silva | 94 | LB | Marcelo | 89 | CM | Andrés Iniesta | 95 | CM | Luka Modrić | 93 | CM | Paul Pogba | 93 | RW | Lionel Messi | 99 | LW | Cristiano Ronaldo | 98 | LW | Neymar Jr | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 16 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Dani Alves (Barcelona) | Thiago Silva (PSG) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Paul Pogba (Juventus) | Andreas Iniesta (Barcelona) | Luka Modric (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Neymar Jr. (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 16، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "بيكيه",
+            "داني ألفيس",
+            "تياغو سيلفا",
+            "مارسيلو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 16 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-17-attackers",
+          "difficulty": "medium",
+          "brief": "FIFA 17 men's Team of the Year, starting XI, attackers: Messi, Suarez, Cristiano Ronaldo were in it and Bale was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 17",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "17 | Team | GK | Manuel Neuer | 98 | RB | Dani Alves | 93 | CB | Sérgio Ramos | 96 | CB | Piqué | 95 | LB | Marcelo | 93 | CM | Luka Modrić | 96 | CM | Andrés Iniesta | 95 | CM | Toni Kroos | 95 | RW | Lionel Messi | 98 | LW | Cristiano Ronaldo | 99 | ST | Luís Suárez | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 17 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Dani Alves (Juventus) | Gerard Pique (Barcelona) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Luka Modric (Real Madrid) | Andreas Iniesta (Barcelona) | Toni Kroos (Bayern Munich) | Attackers | Lionel Messi (Barcelona) | Luiz Suarez (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 17، مين اللي ما دخلها؟",
+          "options": [
+            "بيل",
+            "ميسي",
+            "سواريز",
+            "رونالدو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-17-midfielders",
+          "difficulty": "medium",
+          "brief": "FIFA 17 men's Team of the Year, starting XI, midfielders: Modric, Iniesta, Kroos were in it and Kante was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 17",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "17 | Team | GK | Manuel Neuer | 98 | RB | Dani Alves | 93 | CB | Sérgio Ramos | 96 | CB | Piqué | 95 | LB | Marcelo | 93 | CM | Luka Modrić | 96 | CM | Andrés Iniesta | 95 | CM | Toni Kroos | 95 | RW | Lionel Messi | 98 | LW | Cristiano Ronaldo | 99 | ST | Luís Suárez | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 17 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Dani Alves (Juventus) | Gerard Pique (Barcelona) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Luka Modric (Real Madrid) | Andreas Iniesta (Barcelona) | Toni Kroos (Bayern Munich) | Attackers | Lionel Messi (Barcelona) | Luiz Suarez (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 17، مين اللي ما دخلها؟",
+          "options": [
+            "كانتي",
+            "مودريتش",
+            "إنييستا",
+            "كروس"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-17-defenders",
+          "difficulty": "medium",
+          "brief": "FIFA 17 men's Team of the Year, starting XI, defenders: Dani Alves, Pique, Marcelo were in it and Pepe was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 17",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "17 | Team | GK | Manuel Neuer | 98 | RB | Dani Alves | 93 | CB | Sérgio Ramos | 96 | CB | Piqué | 95 | LB | Marcelo | 93 | CM | Luka Modrić | 96 | CM | Andrés Iniesta | 95 | CM | Toni Kroos | 95 | RW | Lionel Messi | 98 | LW | Cristiano Ronaldo | 99 | ST | Luís Suárez | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 17 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Dani Alves (Juventus) | Gerard Pique (Barcelona) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Luka Modric (Real Madrid) | Andreas Iniesta (Barcelona) | Toni Kroos (Bayern Munich) | Attackers | Lionel Messi (Barcelona) | Luiz Suarez (Barcelona) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 17، مين اللي ما دخلها؟",
+          "options": [
+            "بيبي",
+            "داني ألفيس",
+            "بيكيه",
+            "مارسيلو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 17 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-18-attackers",
+          "difficulty": "medium",
+          "brief": "FIFA 18 men's Team of the Year, starting XI, attackers: Messi, Harry Kane, Cristiano Ronaldo were in it and Neymar was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 18",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "18 | Team | GK | De Gea | 97 | RB | Dani Alves | 93 | CB | Sérgio Ramos | 97 | CB | Leonardo Bonucci | 96 | LB | Marcelo | 94 | CM | Kevin De Bruyne | 96 | CM | Luka Modrić | 96 | CM | N’Golo Kanté | 95 | RW | Lionel Messi | 98 | LW | Cristiano Ronaldo | 99 | ST | Harry Kane | 96"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 18 TOTY | Goalkeeper | David De Gea (Manchester United) | Defenders | Dani Alves (PSG) | Leonardo Boncci (AC Milan) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Kevin de Bruyne (Manchester City) | N’Golo Kante (Chelsea) | Luka Modric (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Harry Kane (Spurs) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 18، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "نيمار",
+            "ميسي",
+            "هاري كين",
+            "رونالدو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "الاسم الثالث جنب ميسي ورونالدو، فأول من ينشك فيه",
+            "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-18-midfielders",
+          "difficulty": "medium",
+          "brief": "FIFA 18 men's Team of the Year, starting XI, midfielders: De Bruyne, Modric, Kante were in it and Kroos was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 18",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "18 | Team | GK | De Gea | 97 | RB | Dani Alves | 93 | CB | Sérgio Ramos | 97 | CB | Leonardo Bonucci | 96 | LB | Marcelo | 94 | CM | Kevin De Bruyne | 96 | CM | Luka Modrić | 96 | CM | N’Golo Kanté | 95 | RW | Lionel Messi | 98 | LW | Cristiano Ronaldo | 99 | ST | Harry Kane | 96"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 18 TOTY | Goalkeeper | David De Gea (Manchester United) | Defenders | Dani Alves (PSG) | Leonardo Boncci (AC Milan) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Kevin de Bruyne (Manchester City) | N’Golo Kante (Chelsea) | Luka Modric (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Harry Kane (Spurs) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 18، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "كروس",
+            "دي بروين",
+            "مودريتش",
+            "كانتي"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-18-defenders",
+          "difficulty": "medium",
+          "brief": "FIFA 18 men's Team of the Year, starting XI, defenders: Dani Alves, Leonardo Bonucci, Marcelo were in it and Varane was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 18",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "18 | Team | GK | De Gea | 97 | RB | Dani Alves | 93 | CB | Sérgio Ramos | 97 | CB | Leonardo Bonucci | 96 | LB | Marcelo | 94 | CM | Kevin De Bruyne | 96 | CM | Luka Modrić | 96 | CM | N’Golo Kanté | 95 | RW | Lionel Messi | 98 | LW | Cristiano Ronaldo | 99 | ST | Harry Kane | 96"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 18 TOTY | Goalkeeper | David De Gea (Manchester United) | Defenders | Dani Alves (PSG) | Leonardo Boncci (AC Milan) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Kevin de Bruyne (Manchester City) | N’Golo Kante (Chelsea) | Luka Modric (Real Madrid) | Attackers | Lionel Messi (Barcelona) | Harry Kane (Spurs) | Cristiano Ronaldo (Real Madrid)"
+            }
+          ],
+          "prompt": "في FIFA 18، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "فاران",
+            "داني ألفيس",
+            "بونوتشي",
+            "مارسيلو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "الإيطالي الوحيد في الخط، فيبان هو الغريب",
+            "كان في تشكيلة FIFA 18 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-19-attackers",
+          "difficulty": "medium",
+          "brief": "FIFA 19 men's Team of the Year, starting XI, attackers: Mbappe, Messi, Cristiano Ronaldo were in it and Griezmann was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 19",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "GamesRadar+",
+              "url": "https://www.gamesradar.com/fifa-19-team-of-the-year-announced-and-heres-how-you-can-get-it/",
+              "quote": "GK: David De Gea (Manchester United) | LB: Marcelo (Real Madrid) | CB: Sergio Ramos (Real Madrid) | CB: Virgil van Dijk (Liverpool) | CB: Raphael Varane (Real Madrid) | CAM: Kevin de Bruyne (Manchester City) | CM: Ngolo Kante (Chelsea) | CM: Luka Modric (Real Madrid) | ST: Cristiano Ronaldo (Juventus) | CF: Lionel Messi (Barcelona) | RW: Kylian Mbappe (Paris SG)"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 19 TOTY | Goalkeeper | David De Gea (Manchester United) | Defenders | Virgil van Dijk (Liverpool) | Raphael Varane (Real Madrid) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Luka Modric (Real Madrid) | N’Golo Kante (Chelsea) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Cristiano Ronaldo (Juventus) | Lionel Messi (Barcelona)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 19، مين اللي ما دخلها؟",
+          "options": [
+            "غريزمان",
+            "مبابي",
+            "ميسي",
+            "رونالدو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-19-midfielders",
+          "difficulty": "medium",
+          "brief": "FIFA 19 men's Team of the Year, starting XI, midfielders: Modric, Kante, De Bruyne were in it and Pogba was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 19",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "GamesRadar+",
+              "url": "https://www.gamesradar.com/fifa-19-team-of-the-year-announced-and-heres-how-you-can-get-it/",
+              "quote": "GK: David De Gea (Manchester United) | LB: Marcelo (Real Madrid) | CB: Sergio Ramos (Real Madrid) | CB: Virgil van Dijk (Liverpool) | CB: Raphael Varane (Real Madrid) | CAM: Kevin de Bruyne (Manchester City) | CM: Ngolo Kante (Chelsea) | CM: Luka Modric (Real Madrid) | ST: Cristiano Ronaldo (Juventus) | CF: Lionel Messi (Barcelona) | RW: Kylian Mbappe (Paris SG)"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 19 TOTY | Goalkeeper | David De Gea (Manchester United) | Defenders | Virgil van Dijk (Liverpool) | Raphael Varane (Real Madrid) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Luka Modric (Real Madrid) | N’Golo Kante (Chelsea) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Cristiano Ronaldo (Juventus) | Lionel Messi (Barcelona)"
+            }
+          ],
+          "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 19، مين اللي ما دخلها؟",
+          "options": [
+            "بوغبا",
+            "مودريتش",
+            "كانتي",
+            "دي بروين"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-19-defenders",
+          "difficulty": "medium",
+          "brief": "FIFA 19 men's Team of the Year, starting XI, defenders: Virgil van Dijk, Varane, Marcelo were in it and Umtiti was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 19",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "GamesRadar+",
+              "url": "https://www.gamesradar.com/fifa-19-team-of-the-year-announced-and-heres-how-you-can-get-it/",
+              "quote": "GK: David De Gea (Manchester United) | LB: Marcelo (Real Madrid) | CB: Sergio Ramos (Real Madrid) | CB: Virgil van Dijk (Liverpool) | CB: Raphael Varane (Real Madrid) | CAM: Kevin de Bruyne (Manchester City) | CM: Ngolo Kante (Chelsea) | CM: Luka Modric (Real Madrid) | ST: Cristiano Ronaldo (Juventus) | CF: Lionel Messi (Barcelona) | RW: Kylian Mbappe (Paris SG)"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 19 TOTY | Goalkeeper | David De Gea (Manchester United) | Defenders | Virgil van Dijk (Liverpool) | Raphael Varane (Real Madrid) | Sergio Ramos (Real Madrid) | Marcelo (Real Madrid) | Midfielders | Luka Modric (Real Madrid) | N’Golo Kante (Chelsea) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Cristiano Ronaldo (Juventus) | Lionel Messi (Barcelona)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 19، مين اللي ما دخلها؟",
+          "options": [
+            "أومتيتي",
+            "فان دايك",
+            "فاران",
+            "مارسيلو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 19 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-20-attackers",
+          "difficulty": "medium",
+          "brief": "FIFA 20 men's Team of the Year, starting XI, attackers: Messi, Mane, Mbappe were in it and Salah was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 20",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "20 | Team | GK | Alisson | 97 | RB | Trent Alexander-Arnold | 95 | CB | Virgil van Dijk | 99 | CB | Matthijs de Ligt | 96 | LB | Andrew Robertson | 94 | CDM | N’Golo Kanté | 97 | CM | Frenkie de Jong | 94 | CAM | Kevin De Bruyne | 98 | RW | Lionel Messi | 99 | LW | Sadio Mané | 97 | ST | Kylian Mbappé | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 20 TOTY | Goalkeeper | Alisson (Liverpool) | Defenders | Trent Alexander-Arnold (Liverpool | Virgil van Dijk (Liverpool) | Matthijis de Ligt (Juventus) | Andrew Robertson (Liverpool) | Midfielders | Kevin de Bruyne (Manchester City) | Frenkie De Jong (Barcelona) | N’Golo Kante (Chelsea) | Attackers | Kylian Mbappe (PSG) | Lionel Messi (Barcelona) | Sadio Mane (Liverpool)"
+            }
+          ],
+          "prompt": "في FIFA 20، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "محمد صلاح",
+            "ميسي",
+            "ماني",
+            "مبابي"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "ناس كثير تتذكر ليفربول بصلاح وتنسى ماني",
+            "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-20-midfielders",
+          "difficulty": "medium",
+          "brief": "FIFA 20 men's Team of the Year, starting XI, midfielders: Kante, de Jong, De Bruyne were in it and Bernardo Silva was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 20",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "20 | Team | GK | Alisson | 97 | RB | Trent Alexander-Arnold | 95 | CB | Virgil van Dijk | 99 | CB | Matthijs de Ligt | 96 | LB | Andrew Robertson | 94 | CDM | N’Golo Kanté | 97 | CM | Frenkie de Jong | 94 | CAM | Kevin De Bruyne | 98 | RW | Lionel Messi | 99 | LW | Sadio Mané | 97 | ST | Kylian Mbappé | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 20 TOTY | Goalkeeper | Alisson (Liverpool) | Defenders | Trent Alexander-Arnold (Liverpool | Virgil van Dijk (Liverpool) | Matthijis de Ligt (Juventus) | Andrew Robertson (Liverpool) | Midfielders | Kevin de Bruyne (Manchester City) | Frenkie De Jong (Barcelona) | N’Golo Kante (Chelsea) | Attackers | Kylian Mbappe (PSG) | Lionel Messi (Barcelona) | Sadio Mane (Liverpool)"
+            }
+          ],
+          "prompt": "في FIFA 20، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "برناردو سيلفا",
+            "كانتي",
+            "فرينكي دي يونغ",
+            "دي بروين"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "اسم أهدأ من غيره في الوسط، فينشك فيه",
+            "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-20-defenders",
+          "difficulty": "medium",
+          "brief": "FIFA 20 men's Team of the Year, starting XI, defenders: Alexander-Arnold, de Ligt, Robertson were in it and Ramos was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 20",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "20 | Team | GK | Alisson | 97 | RB | Trent Alexander-Arnold | 95 | CB | Virgil van Dijk | 99 | CB | Matthijs de Ligt | 96 | LB | Andrew Robertson | 94 | CDM | N’Golo Kanté | 97 | CM | Frenkie de Jong | 94 | CAM | Kevin De Bruyne | 98 | RW | Lionel Messi | 99 | LW | Sadio Mané | 97 | ST | Kylian Mbappé | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 20 TOTY | Goalkeeper | Alisson (Liverpool) | Defenders | Trent Alexander-Arnold (Liverpool | Virgil van Dijk (Liverpool) | Matthijis de Ligt (Juventus) | Andrew Robertson (Liverpool) | Midfielders | Kevin de Bruyne (Manchester City) | Frenkie De Jong (Barcelona) | N’Golo Kante (Chelsea) | Attackers | Kylian Mbappe (PSG) | Lionel Messi (Barcelona) | Sadio Mane (Liverpool)"
+            }
+          ],
+          "prompt": "في FIFA 20، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "راموس",
+            "ترينت ألكسندر أرنولد",
+            "دي ليخت",
+            "روبرتسون"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان أصغر اسم في الخط، فينشك فيه",
+            "كان في تشكيلة FIFA 20 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-21-attackers",
+          "difficulty": "medium",
+          "brief": "FIFA 21 men's Team of the Year, starting XI, attackers: Cristiano Ronaldo, Mbappe, Lewandowski were in it and Neymar was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 21",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "21 | Team | GK | Manuel Neuer | 96 | RB | Trent Alexander-Arnold | 94 | CB | Virgil van Dijk | 96 | CB | Sérgio Ramos | 96 | LB | Alphonso Davies | 93 | CDM | Joshua Kimmich | 96 | CM | Bruno Fernandes | 97 | CAM | Kevin De Bruyne | 96 | LW | Cristiano Ronaldo | 98 | ST | Kylian Mbappé | 97 | ST | Robert Lewandowski | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 21 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Trent Alexander-Arnold (Liverpool) | Virgil van Dijk (Liverpool) | Sergio Ramos (Real Madrid) | Alphonso Davies (Bayern Munich) | Midfielders | Joshua Kimmich (Bayern Munich) | Bruno Fernandez (Manchester United) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Robert Lewandowski (Bayern Munich) | Cristiano Ronaldo (Juventus)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 21، مين اللي ما دخلها؟",
+          "options": [
+            "نيمار",
+            "رونالدو",
+            "مبابي",
+            "ليفاندوفسكي"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-21-midfielders",
+          "difficulty": "medium",
+          "brief": "FIFA 21 men's Team of the Year, starting XI, midfielders: Kimmich, Bruno Fernandes, De Bruyne were in it and Thiago Alcantara was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 21",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "21 | Team | GK | Manuel Neuer | 96 | RB | Trent Alexander-Arnold | 94 | CB | Virgil van Dijk | 96 | CB | Sérgio Ramos | 96 | LB | Alphonso Davies | 93 | CDM | Joshua Kimmich | 96 | CM | Bruno Fernandes | 97 | CAM | Kevin De Bruyne | 96 | LW | Cristiano Ronaldo | 98 | ST | Kylian Mbappé | 97 | ST | Robert Lewandowski | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 21 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Trent Alexander-Arnold (Liverpool) | Virgil van Dijk (Liverpool) | Sergio Ramos (Real Madrid) | Alphonso Davies (Bayern Munich) | Midfielders | Joshua Kimmich (Bayern Munich) | Bruno Fernandez (Manchester United) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Robert Lewandowski (Bayern Munich) | Cristiano Ronaldo (Juventus)"
+            }
+          ],
+          "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 21، مين اللي ما دخلها؟",
+          "options": [
+            "تياغو ألكانتارا",
+            "كيميش",
+            "برونو فيرنانديز",
+            "دي بروين"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-21-defenders",
+          "difficulty": "medium",
+          "brief": "FIFA 21 men's Team of the Year, starting XI, defenders: Alexander-Arnold, Ramos, Alphonso Davies were in it and Alaba was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 21",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "21 | Team | GK | Manuel Neuer | 96 | RB | Trent Alexander-Arnold | 94 | CB | Virgil van Dijk | 96 | CB | Sérgio Ramos | 96 | LB | Alphonso Davies | 93 | CDM | Joshua Kimmich | 96 | CM | Bruno Fernandes | 97 | CAM | Kevin De Bruyne | 96 | LW | Cristiano Ronaldo | 98 | ST | Kylian Mbappé | 97 | ST | Robert Lewandowski | 98"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 21 TOTY | Goalkeeper | Manuel Neuer (Bayern Munich) | Defenders | Trent Alexander-Arnold (Liverpool) | Virgil van Dijk (Liverpool) | Sergio Ramos (Real Madrid) | Alphonso Davies (Bayern Munich) | Midfielders | Joshua Kimmich (Bayern Munich) | Bruno Fernandez (Manchester United) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Robert Lewandowski (Bayern Munich) | Cristiano Ronaldo (Juventus)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 21، مين اللي ما دخلها؟",
+          "options": [
+            "ألابا",
+            "ترينت ألكسندر أرنولد",
+            "راموس",
+            "ألفونسو ديفيز"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 21 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-22-attackers",
+          "difficulty": "medium",
+          "brief": "FIFA 22 men's Team of the Year, starting XI, attackers: Messi, Lewandowski, Mbappe were in it and Salah was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 22",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "22 | Team | GK | G Donnarumma | 96 | RB | João Cancelo | 94 | RB | Achraf Hakimi | 93 | CB | Rúben Dias | 97 | CB | Marquinhos | 95 | CDM | N’Golo Kanté | 96 | CAM | Jorginho | 97 | CAM | Kevin De Bruyne | 96 | RW | Lionel Messi | 98 | ST | Robert Lewandowski | 98 | ST | Kylian Mbappé | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 22 TOTY | Goalkeeper | Gianluigi Donnarumma (PSG) | Defenders | Achraf Hakimi (PSG) | Maquinhos (PSG) | Ruben Dias (Manchester City) | Joao Cancelo (Manchester City) | Midfielders | Jorginho (Chelsea) | N’Golo Kante (Chelsea) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Robert Lewandowski (Bayern Munich) | Lionel Messi (PSG)"
+            }
+          ],
+          "prompt": "في FIFA 22، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "محمد صلاح",
+            "ميسي",
+            "ليفاندوفسكي",
+            "مبابي"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-22-midfielders",
+          "difficulty": "medium",
+          "brief": "FIFA 22 men's Team of the Year, starting XI, midfielders: Kante, Jorginho, De Bruyne were in it and Pedri was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 22",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "22 | Team | GK | G Donnarumma | 96 | RB | João Cancelo | 94 | RB | Achraf Hakimi | 93 | CB | Rúben Dias | 97 | CB | Marquinhos | 95 | CDM | N’Golo Kanté | 96 | CAM | Jorginho | 97 | CAM | Kevin De Bruyne | 96 | RW | Lionel Messi | 98 | ST | Robert Lewandowski | 98 | ST | Kylian Mbappé | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 22 TOTY | Goalkeeper | Gianluigi Donnarumma (PSG) | Defenders | Achraf Hakimi (PSG) | Maquinhos (PSG) | Ruben Dias (Manchester City) | Joao Cancelo (Manchester City) | Midfielders | Jorginho (Chelsea) | N’Golo Kante (Chelsea) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Robert Lewandowski (Bayern Munich) | Lionel Messi (PSG)"
+            }
+          ],
+          "prompt": "في FIFA 22، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "بيدري",
+            "كانتي",
+            "جورجينيو",
+            "دي بروين"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "اسم يستغربه كثير من اللاعبين في تشكيلة السنة",
+            "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-22-defenders",
+          "difficulty": "medium",
+          "brief": "FIFA 22 men's Team of the Year, starting XI, defenders: Cancelo, Hakimi, Marquinhos were in it and Virgil van Dijk was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 22",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "22 | Team | GK | G Donnarumma | 96 | RB | João Cancelo | 94 | RB | Achraf Hakimi | 93 | CB | Rúben Dias | 97 | CB | Marquinhos | 95 | CDM | N’Golo Kanté | 96 | CAM | Jorginho | 97 | CAM | Kevin De Bruyne | 96 | RW | Lionel Messi | 98 | ST | Robert Lewandowski | 98 | ST | Kylian Mbappé | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 22 TOTY | Goalkeeper | Gianluigi Donnarumma (PSG) | Defenders | Achraf Hakimi (PSG) | Maquinhos (PSG) | Ruben Dias (Manchester City) | Joao Cancelo (Manchester City) | Midfielders | Jorginho (Chelsea) | N’Golo Kante (Chelsea) | Kevin de Bruyne (Manchester City) | Attackers | Kylian Mbappe (PSG) | Robert Lewandowski (Bayern Munich) | Lionel Messi (PSG)"
+            }
+          ],
+          "prompt": "في FIFA 22، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية؟",
+          "options": [
+            "فان دايك",
+            "كانسيلو",
+            "حكيمي",
+            "ماركينيوس"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 22 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-23-attackers",
+          "difficulty": "medium",
+          "brief": "FIFA 23 men's Team of the Year, starting XI, attackers: Messi, Benzema, Mbappe were in it and Lewandowski was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 23",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "23 | Team | GK | Thibaut Courtois | 96 | RB | Achraf Hakimi | 94 | CB | Virgil van Dijk | 96 | CB | Éder Militão | 94 | LB | Theo Hernández | 94 | CM | Kevin De Bruyne | 97 | CM | Luka Modric | 96 | CM | Jude Bellingham | 95 | RW | Lionel Messi | 98 | CF | Karim Benzema | 97 | ST | Kylian Mbappé | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 23 TOTY | Goalkeeper | Thibaut Courtois (Real Madrid) | Defenders | Achraf Hakimi (PSG) | Virgil Van Dijk (Liverpool) | Eder Militao (Real Madrid) | Theo Hernandez (AC Milan) | Midfielders | Luka Modric (Real Madrid) | Kevin de Bruyne (Manchester City) | Jude Bellingham (Borussia Dortmund) | Attackers | Kylian Mbappe (PSG) | Lionel Messi (PSG) | Karim Benzema (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية في FIFA 23، مين اللي ما دخلها؟",
+          "options": [
+            "ليفاندوفسكي",
+            "ميسي",
+            "بنزيما",
+            "مبابي"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-23-midfielders",
+          "difficulty": "medium",
+          "brief": "FIFA 23 men's Team of the Year, starting XI, midfielders: De Bruyne, Modric, Bellingham were in it and Casemiro was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 23",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "23 | Team | GK | Thibaut Courtois | 96 | RB | Achraf Hakimi | 94 | CB | Virgil van Dijk | 96 | CB | Éder Militão | 94 | LB | Theo Hernández | 94 | CM | Kevin De Bruyne | 97 | CM | Luka Modric | 96 | CM | Jude Bellingham | 95 | RW | Lionel Messi | 98 | CF | Karim Benzema | 97 | ST | Kylian Mbappé | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 23 TOTY | Goalkeeper | Thibaut Courtois (Real Madrid) | Defenders | Achraf Hakimi (PSG) | Virgil Van Dijk (Liverpool) | Eder Militao (Real Madrid) | Theo Hernandez (AC Milan) | Midfielders | Luka Modric (Real Madrid) | Kevin de Bruyne (Manchester City) | Jude Bellingham (Borussia Dortmund) | Attackers | Kylian Mbappe (PSG) | Lionel Messi (PSG) | Karim Benzema (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية في FIFA 23، مين اللي ما دخلها؟",
+          "options": [
+            "كاسيميرو",
+            "دي بروين",
+            "مودريتش",
+            "بيلينغهام"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fifa-23-defenders",
+          "difficulty": "medium",
+          "brief": "FIFA 23 men's Team of the Year, starting XI, defenders: Hakimi, Militao, Theo Hernandez were in it and Alexander-Arnold was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FIFA 23",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "23 | Team | GK | Thibaut Courtois | 96 | RB | Achraf Hakimi | 94 | CB | Virgil van Dijk | 96 | CB | Éder Militão | 94 | LB | Theo Hernández | 94 | CM | Kevin De Bruyne | 97 | CM | Luka Modric | 96 | CM | Jude Bellingham | 95 | RW | Lionel Messi | 98 | CF | Karim Benzema | 97 | ST | Kylian Mbappé | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "FIFA 23 TOTY | Goalkeeper | Thibaut Courtois (Real Madrid) | Defenders | Achraf Hakimi (PSG) | Virgil Van Dijk (Liverpool) | Eder Militao (Real Madrid) | Theo Hernandez (AC Milan) | Midfielders | Luka Modric (Real Madrid) | Kevin de Bruyne (Manchester City) | Jude Bellingham (Borussia Dortmund) | Attackers | Kylian Mbappe (PSG) | Lionel Messi (PSG) | Karim Benzema (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية في FIFA 23، مين اللي ما دخلها؟",
+          "options": [
+            "ترينت ألكسندر أرنولد",
+            "حكيمي",
+            "ميليتاو",
+            "ثيو هيرنانديز"
+          ],
+          "reasons": [
+            "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FIFA 23 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fc-24-midfielders",
+          "difficulty": "medium",
+          "brief": "FC 24 men's Team of the Year, starting XI, midfielders: Rodri, Bellingham, De Bruyne were in it and Gundogan was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FC 24",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "Men’s Team | GK | Alisson | 95 | RB | Jeremie Frimpong | 94 | CB | Virgil van Dijk | 96 | CB | Rúben Dias | 95 | LB | Theo Hernández | 94 | CDM | Rodri | 95 | CM | Jude Bellingham | 96 | CM | Kevin de Bruyne | 96 | CF | Lionel Messi | 97 | ST | Erling Haaland | 97 | ST | Kylian Mbappé | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "EA FC 24 TOTYs | Men’s Goalkeeper | Alisson (Liverpool) | Men’s Defenders | Jeremie Frimpong (Bayer Leverkusen) | Ruben Dias (Manchester City) | Virgil Van Dijk (Liverpool) | Theo Hernandez (AC Milan) | Men’s Midfielders | Rodri (Manchester City) | Jude Bellingham (Real Madrid) | Kevin De Bruyne (Manchester City) | Men’s Attackers | Lionel Messi (Inter Miami) | Kylian Mbappe (PSG) | Erling Haaland (Manchester City)"
+            }
+          ],
+          "prompt": "في FC 24، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية للرجال؟",
+          "options": [
+            "غوندوغان",
+            "رودري",
+            "بيلينغهام",
+            "دي بروين"
+          ],
+          "reasons": [
+            "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fc-24-defenders",
+          "difficulty": "medium",
+          "brief": "FC 24 men's Team of the Year, starting XI, defenders: Frimpong, Dias, Theo Hernandez were in it and Stones was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FC 24",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "Men’s Team | GK | Alisson | 95 | RB | Jeremie Frimpong | 94 | CB | Virgil van Dijk | 96 | CB | Rúben Dias | 95 | LB | Theo Hernández | 94 | CDM | Rodri | 95 | CM | Jude Bellingham | 96 | CM | Kevin de Bruyne | 96 | CF | Lionel Messi | 97 | ST | Erling Haaland | 97 | ST | Kylian Mbappé | 97"
+            },
+            {
+              "source": "Charlie INTEL",
+              "url": "https://www.charlieintel.com/fifa-23/every-fifa-team-of-the-year-toty-in-history-223734/",
+              "quote": "EA FC 24 TOTYs | Men’s Goalkeeper | Alisson (Liverpool) | Men’s Defenders | Jeremie Frimpong (Bayer Leverkusen) | Ruben Dias (Manchester City) | Virgil Van Dijk (Liverpool) | Theo Hernandez (AC Milan) | Men’s Midfielders | Rodri (Manchester City) | Jude Bellingham (Real Madrid) | Kevin De Bruyne (Manchester City) | Men’s Attackers | Lionel Messi (Inter Miami) | Kylian Mbappe (PSG) | Erling Haaland (Manchester City)"
+            }
+          ],
+          "prompt": "في FC 24، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية للرجال؟",
+          "options": [
+            "ستونز",
+            "فريمبونغ",
+            "روبن دياز",
+            "ثيو هيرنانديز"
+          ],
+          "reasons": [
+            "اسم أقل شهرة من باقي الخط، فيبان هو الغريب",
+            "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 24 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fc-25-attackers",
+          "difficulty": "medium",
+          "brief": "FC 25 men's Team of the Year, starting XI, attackers: Salah, Vinicius Junior, Mbappe were in it and Lamine Yamal was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FC 25",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "Men’s Team | GK | Emiliano Martínez | 94 | RB | Carvajal | 95 | CB | Virgil van Dijk | 96 | CB | William Saliba | 95 | LB | Alejandro Grimaldo | 94 | CDM | Rodri | 97 | CM | Jude Bellingham | 97 | RM | Cole Palmer | 95 | RW | Mohamed Salah | 96 | LW | Vinícius Júnior | 97 | ST | Kylian Mbappé | 96"
+            },
+            {
+              "source": "Dexerto",
+              "url": "https://www.dexerto.com/ea-sports-fc/ea-fc-25-team-of-the-year-toty-3022097/",
+              "quote": "EA FC 25 Men’s TOTY | Goalkeeper | Emi Martinez (Aston Villa) | Defenders | Grimaldo (Bayer Leverkusen) | William Saliba (Arsenal) | Virgil van Dijk (Liverpool) | Dani Carvajal (Real Madrid) | Midfielders | Rodri (Manchester City) | Jude Bellingham (Real Madrid) | Cole Palmer (Chelsea) | Attackers | Vinicius Jr (Real Madrid) | Mohamed Salah (Liverpool) | Kylian Mbappe (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمهاجمين كانوا في تشكيلة TOTY الأساسية للرجال في FC 25، مين اللي ما دخلها؟",
+          "options": [
+            "لامين يامال",
+            "محمد صلاح",
+            "فينيسيوس",
+            "مبابي"
+          ],
+          "reasons": [
+            "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fc-25-midfielders",
+          "difficulty": "medium",
+          "brief": "FC 25 men's Team of the Year, starting XI, midfielders: Rodri, Bellingham, Palmer were in it and Rice was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FC 25",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "Men’s Team | GK | Emiliano Martínez | 94 | RB | Carvajal | 95 | CB | Virgil van Dijk | 96 | CB | William Saliba | 95 | LB | Alejandro Grimaldo | 94 | CDM | Rodri | 97 | CM | Jude Bellingham | 97 | RM | Cole Palmer | 95 | RW | Mohamed Salah | 96 | LW | Vinícius Júnior | 97 | ST | Kylian Mbappé | 96"
+            },
+            {
+              "source": "Dexerto",
+              "url": "https://www.dexerto.com/ea-sports-fc/ea-fc-25-team-of-the-year-toty-3022097/",
+              "quote": "EA FC 25 Men’s TOTY | Goalkeeper | Emi Martinez (Aston Villa) | Defenders | Grimaldo (Bayer Leverkusen) | William Saliba (Arsenal) | Virgil van Dijk (Liverpool) | Dani Carvajal (Real Madrid) | Midfielders | Rodri (Manchester City) | Jude Bellingham (Real Madrid) | Cole Palmer (Chelsea) | Attackers | Vinicius Jr (Real Madrid) | Mohamed Salah (Liverpool) | Kylian Mbappe (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من لاعبين الوسط هذول كانوا في تشكيلة TOTY الأساسية للرجال في FC 25، مين اللي ما دخلها؟",
+          "options": [
+            "ديكلان رايس",
+            "رودري",
+            "بيلينغهام",
+            "كول بالمر"
+          ],
+          "reasons": [
+            "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fc-25-defenders",
+          "difficulty": "medium",
+          "brief": "FC 25 men's Team of the Year, starting XI, defenders: Carvajal, Saliba, Grimaldo were in it and Gabriel Magalhaes was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FC 25",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "Men’s Team | GK | Emiliano Martínez | 94 | RB | Carvajal | 95 | CB | Virgil van Dijk | 96 | CB | William Saliba | 95 | LB | Alejandro Grimaldo | 94 | CDM | Rodri | 97 | CM | Jude Bellingham | 97 | RM | Cole Palmer | 95 | RW | Mohamed Salah | 96 | LW | Vinícius Júnior | 97 | ST | Kylian Mbappé | 96"
+            },
+            {
+              "source": "Dexerto",
+              "url": "https://www.dexerto.com/ea-sports-fc/ea-fc-25-team-of-the-year-toty-3022097/",
+              "quote": "EA FC 25 Men’s TOTY | Goalkeeper | Emi Martinez (Aston Villa) | Defenders | Grimaldo (Bayer Leverkusen) | William Saliba (Arsenal) | Virgil van Dijk (Liverpool) | Dani Carvajal (Real Madrid) | Midfielders | Rodri (Manchester City) | Jude Bellingham (Real Madrid) | Cole Palmer (Chelsea) | Attackers | Vinicius Jr (Real Madrid) | Mohamed Salah (Liverpool) | Kylian Mbappe (Real Madrid)"
+            }
+          ],
+          "prompt": "ثلاثة من هالمدافعين كانوا في تشكيلة TOTY الأساسية للرجال في FC 25، مين اللي ما دخلها؟",
+          "options": [
+            "غابرييل ماغالهايس",
+            "كارفاخال",
+            "ساليبا",
+            "غريمالدو"
+          ],
+          "reasons": [
+            "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 25 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "اسم أقل شهرة من باقي الخط، فيبان هو الغريب"
+          ]
+        },
+        {
+          "key": "fc-26-attackers",
+          "difficulty": "medium",
+          "brief": "FC 26 men's Team of the Year, starting XI, attackers: Haaland, Dembele, Mbappe were in it and Vinicius Junior was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FC 26",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "26 | Men’s Team | GK | Gianluigi Donnarumma | 95 | RB | Jules Koundé | 94 | CB | Virgil van Dijk | 95 | CB | William Saliba | 94 | LB | Nuno Mendes | 97 | CDM | Declan Rice | 94 | CM | Vitinha | 95 | CM | Pedri | 95 | ST | Erling Haaland | 96 | ST | Ousmane Dembélé | 97 | ST | Kylian Mbappé | 96"
+            },
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/47610479/kylian-mbappe-erling-haaland-ousmane-dembele-aitana-bonmati-dominates-ea-sports-fc-26-team-year",
+              "quote": "GK: Gianluigi Donnarumma - Manchester City & Italy | DF: Jules Koundé - Barcelona & France | DF: William Saliba - Arsenal & France | DF: Virgil van Dijk - Liverpool & Netherlands | DF: Nuno Mendes - Paris Saint-Germain & Portugal | MF: Pedri - Barcelona & Spain | MF: Declan Rice - Arsenal & England | MF: Vitinha - Paris Saint-Germain & Portugal | FW: Ousmane Dembélé - Paris Saint-Germain & France | FW: Erling Haaland - Manchester City & Norway | FW: Kylian Mbappé - Real Madrid & France"
+            }
+          ],
+          "prompt": "في FC 26، مين من هالمهاجمين ما كان في تشكيلة TOTY الأساسية للرجال؟",
+          "options": [
+            "فينيسيوس",
+            "هالاند",
+            "ديمبيلي",
+            "مبابي"
+          ],
+          "reasons": [
+            "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fc-26-midfielders",
+          "difficulty": "medium",
+          "brief": "FC 26 men's Team of the Year, starting XI, midfielders: Rice, Vitinha, Pedri were in it and Bellingham was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FC 26",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "26 | Men’s Team | GK | Gianluigi Donnarumma | 95 | RB | Jules Koundé | 94 | CB | Virgil van Dijk | 95 | CB | William Saliba | 94 | LB | Nuno Mendes | 97 | CDM | Declan Rice | 94 | CM | Vitinha | 95 | CM | Pedri | 95 | ST | Erling Haaland | 96 | ST | Ousmane Dembélé | 97 | ST | Kylian Mbappé | 96"
+            },
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/47610479/kylian-mbappe-erling-haaland-ousmane-dembele-aitana-bonmati-dominates-ea-sports-fc-26-team-year",
+              "quote": "GK: Gianluigi Donnarumma - Manchester City & Italy | DF: Jules Koundé - Barcelona & France | DF: William Saliba - Arsenal & France | DF: Virgil van Dijk - Liverpool & Netherlands | DF: Nuno Mendes - Paris Saint-Germain & Portugal | MF: Pedri - Barcelona & Spain | MF: Declan Rice - Arsenal & England | MF: Vitinha - Paris Saint-Germain & Portugal | FW: Ousmane Dembélé - Paris Saint-Germain & France | FW: Erling Haaland - Manchester City & Norway | FW: Kylian Mbappé - Real Madrid & France"
+            }
+          ],
+          "prompt": "في FC 26، مين من لاعبين الوسط هذول ما كان في تشكيلة TOTY الأساسية للرجال؟",
+          "options": [
+            "بيلينغهام",
+            "ديكلان رايس",
+            "فيتينيا",
+            "بيدري"
+          ],
+          "reasons": [
+            "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        },
+        {
+          "key": "fc-26-defenders",
+          "difficulty": "medium",
+          "brief": "FC 26 men's Team of the Year, starting XI, defenders: Kounde, Saliba, Nuno Mendes were in it and Hakimi was not (two full lineups, content-sources/video-games/fifa/toty-lineups.json). Text question, no picture. Never mention a 12th man.",
+          "subject": [
+            "FC 26",
+            "TOTY"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-team-of-the-year/",
+              "quote": "26 | Men’s Team | GK | Gianluigi Donnarumma | 95 | RB | Jules Koundé | 94 | CB | Virgil van Dijk | 95 | CB | William Saliba | 94 | LB | Nuno Mendes | 97 | CDM | Declan Rice | 94 | CM | Vitinha | 95 | CM | Pedri | 95 | ST | Erling Haaland | 96 | ST | Ousmane Dembélé | 97 | ST | Kylian Mbappé | 96"
+            },
+            {
+              "source": "ESPN",
+              "url": "https://africa.espn.com/football/story/_/id/47610479/kylian-mbappe-erling-haaland-ousmane-dembele-aitana-bonmati-dominates-ea-sports-fc-26-team-year",
+              "quote": "GK: Gianluigi Donnarumma - Manchester City & Italy | DF: Jules Koundé - Barcelona & France | DF: William Saliba - Arsenal & France | DF: Virgil van Dijk - Liverpool & Netherlands | DF: Nuno Mendes - Paris Saint-Germain & Portugal | MF: Pedri - Barcelona & Spain | MF: Declan Rice - Arsenal & England | MF: Vitinha - Paris Saint-Germain & Portugal | FW: Ousmane Dembélé - Paris Saint-Germain & France | FW: Erling Haaland - Manchester City & Norway | FW: Kylian Mbappé - Real Madrid & France"
+            }
+          ],
+          "prompt": "في FC 26، مين من هالمدافعين ما كان في تشكيلة TOTY الأساسية للرجال؟",
+          "options": [
+            "حكيمي",
+            "كونديه",
+            "ساليبا",
+            "نونو مينديز"
+          ],
+          "reasons": [
+            "اسمه ما يجي أول شي في بال اللي يتذكر مدافعين السنة",
+            "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه",
+            "كان في تشكيلة FC 26 فعلًا، لكن اللي ناسي التشكيلة ممكن يشك فيه"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "cover-star",
+      "name": "نجم الغلاف",
+      "description": "مين كان على غلاف الجزء، أو أي جزء كان غلافه فلان. السؤال والخيارات من bank بالحرف (content-sources/video-games/fifa/cover-stars.json)، كل غلاف من مصدرين، والغلاف مسمّى (العادي، Ultimate، Champions، أو البلد) لما يكون للجزء أكثر من غلاف. FIFA 10 و11 و12 ما تدخل. سؤال مكتوب بلا صورة.",
+      "playerSolve": "تتذكر شكل غلاف الجزء ومين كان عليه",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "capacity": 23,
+      "bank": [
+        {
+          "key": "fc-24-standard-haaland",
+          "difficulty": "easy",
+          "brief": "Erling Haaland is on the FC 24 standard cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "هالاند"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated, Cover History",
+              "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+              "quote": "Cover athletes: Erling Haaland (Manchester City/Norway)"
+            },
+            {
+              "source": "Wikipedia: EA Sports FC 24",
+              "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_24",
+              "quote": "The cover for the Standard Edition of the game features Manchester City striker Erling Haaland."
+            }
+          ],
+          "prompt": "مين كان على غلاف FC 24 العادي؟",
+          "options": [
+            "هالاند",
+            "مبابي",
+            "بيلينغهام",
+            "محمد صلاح"
+          ],
+          "reasons": [
+            "كان نجم أغلفة FIFA اللي قبله",
+            "نجم غلاف FC 25 اللي بعده",
+            "من أكبر نجوم اللعبة، لكنه ما كان على الغلاف العادي"
+          ]
+        },
+        {
+          "key": "fifa-17-reus",
+          "difficulty": "medium",
+          "brief": "Marco Reus won the FIFA 17 cover vote. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "ماركو رويس"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated, Cover History",
+              "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+              "quote": "Cover athletes: Marco Reus (Borussia Dortmund/Germany)"
+            },
+            {
+              "source": "Wikipedia: FIFA (video game series)",
+              "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+              "quote": "Marco Reus (World, chosen by popular vote over Anthony Martial, Eden Hazard and James Rodríguez)"
+            }
+          ],
+          "prompt": "مين كان على غلاف FIFA 17؟",
+          "options": [
+            "ماركو رويس",
+            "هازارد",
+            "خاميس رودريغيز",
+            "مارسيال"
+          ],
+          "reasons": [
+            "كان مرشح في نفس التصويت على الغلاف",
+            "كان مرشح في نفس التصويت على الغلاف",
+            "كان مرشح في نفس التصويت على الغلاف"
+          ]
+        },
+        {
+          "key": "hazard-standard-fifa-20",
+          "difficulty": "medium",
+          "brief": "Eden Hazard is on the FIFA 20 standard cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "FIFA 20"
+          ],
+          "readings": [
+            {
+              "source": "EarlyGame, All FIFA Covers",
+              "url": "https://earlygame.com/all-fifa-covers",
+              "quote": "Eden Hazard was the face for the Standard Edition"
+            },
+            {
+              "source": "Wikipedia: FIFA (video game series)",
+              "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+              "quote": "Eden Hazard (Standard Edition), Virgil van Dijk (Champions Edition), and Zinedine Zidane (Ultimate Edition)"
+            }
+          ],
+          "prompt": "هازارد كان على الغلاف العادي لأي جزء؟",
+          "options": [
+            "FIFA 20",
+            "FIFA 19",
+            "FIFA 21",
+            "FIFA 18"
+          ],
+          "reasons": [
+            "الجزء اللي قبله مباشرة",
+            "الجزء اللي بعده مباشرة",
+            "قريب منه بالسنوات"
+          ]
+        },
+        {
+          "key": "fifa-20-ultimate-zidane",
+          "difficulty": "medium",
+          "brief": "Zinedine Zidane is on the FIFA 20 Ultimate Edition cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "زيدان"
+          ],
+          "readings": [
+            {
+              "source": "EarlyGame, All FIFA Covers",
+              "url": "https://earlygame.com/all-fifa-covers",
+              "quote": "French legend Zinedine Zidane for the Ultimate Edition"
+            },
+            {
+              "source": "Wikipedia: FIFA 20",
+              "url": "https://en.wikipedia.org/wiki/FIFA_20",
+              "quote": "Zinedine Zidane was later named as the cover star for the Ultimate Edition"
+            }
+          ],
+          "prompt": "مين كان على غلاف نسخة Ultimate من FIFA 20؟",
+          "options": [
+            "زيدان",
+            "رونالدينيو",
+            "بيكهام",
+            "مارادونا"
+          ],
+          "reasons": [
+            "أسطورة كان على أغلفة أقدم من السلسلة",
+            "أسطورة من نفس الجيل",
+            "أسطورة يتوقعه كثير على نسخة فخمة"
+          ]
+        },
+        {
+          "key": "fifa-20-champions-van-dijk",
+          "difficulty": "medium",
+          "brief": "Virgil van Dijk is on the FIFA 20 Champions Edition cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "فان دايك"
+          ],
+          "readings": [
+            {
+              "source": "EarlyGame, All FIFA Covers",
+              "url": "https://earlygame.com/all-fifa-covers",
+              "quote": "Virgil van Dijk for the Champions Edition"
+            },
+            {
+              "source": "ran.de",
+              "url": "https://ran.joyn.de/sports/fussball/1994-bis2026-alle-fifa-cover-in-der-geschichte-von-ea-sports-jamal-musiala-ist-seit10-jahren-der-erste-deutsche-spieler-auf-dem-cover-86258",
+              "quote": "Liverpools Abwehrchef Virgil van Dijk wird auf der Ausgabe der Champions Edition zu sehen sein"
+            }
+          ],
+          "prompt": "مين كان على غلاف نسخة Champions من FIFA 20؟",
+          "options": [
+            "فان دايك",
+            "محمد صلاح",
+            "راموس",
+            "مبابي"
+          ],
+          "reasons": [
+            "زميله في ليفربول وأشهر منه",
+            "مدافع نجم يخطر على البال لنسخة Champions",
+            "نجم غلاف الجزء اللي بعده"
+          ]
+        },
+        {
+          "key": "fifa-18-icon-ronaldo-nazario",
+          "difficulty": "medium",
+          "brief": "Ronaldo Nazário is on the FIFA 18 Icon Edition cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "رونالدو البرازيلي"
+          ],
+          "readings": [
+            {
+              "source": "EarlyGame, All FIFA Covers",
+              "url": "https://earlygame.com/all-fifa-covers",
+              "quote": "Brazilian legend Ronaldo graced the Icon edition"
+            },
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fifa-18-cover-official-fifa-18-covers/",
+              "quote": "FIFA 18 Cover Icon Edition – High Resolution | (featuring Ronaldo Nazário)"
+            }
+          ],
+          "prompt": "مين كان على غلاف نسخة ICON من FIFA 18؟",
+          "options": [
+            "رونالدو البرازيلي",
+            "روبرتو كارلوس",
+            "دييغو مارادونا",
+            "رونالدينيو"
+          ],
+          "reasons": [
+            "برازيلي كان على أغلفة أقدم من السلسلة",
+            "أسطورة يتوقعه كثير على نسخة الأيقونات",
+            "برازيلي كان على أغلفة أقدم من السلسلة"
+          ]
+        },
+        {
+          "key": "fifa-19-champions-neymar",
+          "difficulty": "medium",
+          "brief": "Neymar shares the launch FIFA 19 Champions Edition cover with Cristiano Ronaldo. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "نيمار"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia: FIFA (video game series)",
+              "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+              "quote": "Cristiano Ronaldo and Neymar (Champions edition)"
+            },
+            {
+              "source": "ran.de",
+              "url": "https://ran.joyn.de/sports/fussball/1994-bis2026-alle-fifa-cover-in-der-geschichte-von-ea-sports-jamal-musiala-ist-seit10-jahren-der-erste-deutsche-spieler-auf-dem-cover-86258",
+              "quote": "Neymar bekommt in der \"Champions Edition\" im neuen PSG-Trikot seinen Auftritt neben dem Portugiesen"
+            }
+          ],
+          "prompt": "مين كان مع كريستيانو رونالدو على غلاف نسخة Champions من FIFA 19 أول ما نزلت؟",
+          "options": [
+            "نيمار",
+            "مبابي",
+            "محمد صلاح",
+            "غريزمان"
+          ],
+          "reasons": [
+            "زميل نيمار في باريس وقتها",
+            "من أكبر نجوم ذيك السنة",
+            "من أكبر نجوم ذيك السنة"
+          ]
+        },
+        {
+          "key": "fc-26-standard-musiala",
+          "difficulty": "easy",
+          "brief": "Jamal Musiala shares the FC 26 standard cover with Jude Bellingham. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "موسيالا"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated, Cover History",
+              "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+              "quote": "Cover athletes: Jude Bellingham (Real Madrid/England), Jamal Musiala (Bayern Munich/Germany)"
+            },
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-cover-art/",
+              "quote": "Musiala is also featured in the Standard Edition cover."
+            }
+          ],
+          "prompt": "مين كان مع بيلينغهام على غلاف FC 26 العادي؟",
+          "options": [
+            "موسيالا",
+            "فيرتز",
+            "لامين يامال",
+            "بيدري"
+          ],
+          "reasons": [
+            "ألماني من نفس الجيل ونفس المركز تقريبًا",
+            "نجم شاب يتوقعه كثير على الغلاف",
+            "نجم وسط شاب من نفس الجيل"
+          ]
+        },
+        {
+          "key": "fc-26-ultimate-zlatan",
+          "difficulty": "medium",
+          "brief": "Zlatan Ibrahimović is on the FC 26 Ultimate Edition cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "إبراهيموفيتش"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-26-cover-art/",
+              "quote": "The Ultimate Edition features Zlatan Ibrahimović."
+            },
+            {
+              "source": "Wikipedia: EA Sports FC 26",
+              "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_26",
+              "quote": "Zlatan Ibrahimović appears as the cover athlete of the Ultimate Edition"
+            }
+          ],
+          "prompt": "مين كان على غلاف نسخة Ultimate من FC 26؟",
+          "options": [
+            "إبراهيموفيتش",
+            "رونالدينيو",
+            "بيكهام",
+            "هنري"
+          ],
+          "reasons": [
+            "أسطورة كان على أغلفة أقدم من السلسلة",
+            "كان على غلاف Ultimate في الجزء اللي قبله",
+            "أسطورة كان على أغلفة أقدم من السلسلة"
+          ]
+        },
+        {
+          "key": "fifa-23-ultimate-sam-kerr",
+          "difficulty": "medium",
+          "brief": "Sam Kerr shares the FIFA 23 Ultimate Edition cover with Kylian Mbappé. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "سام كير"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fifa-23-cover/",
+              "quote": "This time, Sam Kerr join him on the Ultimate Edition."
+            },
+            {
+              "source": "Wikipedia: FIFA (video game series)",
+              "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+              "quote": "Kylian Mbappé and Sam Kerr (Ultimate Edition)"
+            }
+          ],
+          "prompt": "مين اللاعبة اللي كانت مع مبابي على غلاف نسخة Ultimate من FIFA 23؟",
+          "options": [
+            "سام كير",
+            "أليكسيا بوتياس",
+            "أليكس مورغان",
+            "أدا هيغيربيرغ"
+          ],
+          "reasons": [
+            "من أشهر لاعبات العالم وقتها",
+            "من أشهر لاعبات العالم وقتها",
+            "من أشهر لاعبات العالم وقتها"
+          ]
+        },
+        {
+          "key": "mbappe-first-cover-fifa-21",
+          "difficulty": "medium",
+          "brief": "FIFA 21 is the first FIFA with Kylian Mbappé on the standard cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "FIFA 21"
+          ],
+          "readings": [
+            {
+              "source": "EarlyGame, All FIFA Covers",
+              "url": "https://earlygame.com/all-fifa-covers",
+              "quote": "The fist FIFA cover that has French star Kylian Mbappé's face on all editions."
+            },
+            {
+              "source": "Wikipedia: FIFA (video game series)",
+              "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+              "quote": "Kylian Mbappé (Standard, Champions & Ultimate Editions)"
+            }
+          ],
+          "prompt": "أول جزء كان مبابي على غلافه العادي؟",
+          "options": [
+            "FIFA 21",
+            "FIFA 20",
+            "FIFA 22",
+            "FIFA 19"
+          ],
+          "reasons": [
+            "الجزء اللي قبله مباشرة",
+            "كان على غلافه فعلًا، لكنه ثاني غلاف له",
+            "نزل بعد كأس عالم 2018 اللي اشتهر فيه"
+          ]
+        },
+        {
+          "key": "messi-first-cover-fifa-13",
+          "difficulty": "medium",
+          "brief": "FIFA 13 is the first main-series FIFA with Lionel Messi on the global cover (FIFA Street, a spin-off, came earlier). (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "FIFA 13"
+          ],
+          "readings": [
+            {
+              "source": "EarlyGame, All FIFA Covers",
+              "url": "https://earlygame.com/all-fifa-covers",
+              "quote": "Lionel Messi landed his first of quite a few covers in the year 2012 for FIFA 13."
+            },
+            {
+              "source": "Wikipedia: FIFA 15",
+              "url": "https://en.wikipedia.org/wiki/FIFA_15",
+              "quote": "Messi has starred on the cover of all instalments of the FIFA franchise since FIFA 13, when he replaced Wayne Rooney."
+            }
+          ],
+          "prompt": "أول جزء من سلسلة FIFA الأساسية كان ميسي على غلافه العالمي؟",
+          "options": [
+            "FIFA 13",
+            "FIFA 14",
+            "FIFA 12",
+            "FIFA 15"
+          ],
+          "reasons": [
+            "كان على غلافه فعلًا، لكنه مو الأول",
+            "الجزء اللي قبله مباشرة",
+            "كان على غلافه فعلًا، لكنه مو الأول"
+          ]
+        },
+        {
+          "key": "cristiano-first-cover-fifa-18",
+          "difficulty": "medium",
+          "brief": "FIFA 18 is the first FIFA with Cristiano Ronaldo on the standard cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "FIFA 18"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated, Cover History",
+              "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+              "quote": "Cover athletes: Cristiano Ronaldo (Real Madrid/Portugal)"
+            },
+            {
+              "source": "Wikipedia: FIFA (video game series)",
+              "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+              "quote": "Cristiano Ronaldo (World), Ronaldo (Icon edition)"
+            }
+          ],
+          "prompt": "أول جزء كان كريستيانو رونالدو على غلافه العادي؟",
+          "options": [
+            "FIFA 18",
+            "FIFA 19",
+            "FIFA 17",
+            "FIFA 16"
+          ],
+          "reasons": [
+            "كان على غلافه فعلًا، لكنه مو الأول",
+            "الجزء اللي قبله مباشرة",
+            "قريب منه بالسنوات"
+          ]
+        },
+        {
+          "key": "fifa-08-ronaldinho",
+          "difficulty": "medium",
+          "brief": "Ronaldinho shares the worldwide FIFA 08 cover with Wayne Rooney. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "رونالدينيو"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated, Cover History",
+              "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+              "quote": "FIFA 08 | Wazza and 'Dinho, again. | EA Sports | Release date: Sept. 27, 2007 | Cover athletes: Wayne Rooney (Manchester United/England), Ronaldinho (FC Barcelona/Brazil)"
+            },
+            {
+              "source": "Wikipedia: FIFA (video game series)",
+              "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+              "quote": "Wayne Rooney and Ronaldinho (worldwide); Ronaldinho and Miroslav Klose (Germany)"
+            }
+          ],
+          "prompt": "مين كان مع روني على الغلاف العالمي لـFIFA 08؟",
+          "options": [
+            "رونالدينيو",
+            "كاكا",
+            "كريستيانو رونالدو",
+            "هنري"
+          ],
+          "reasons": [
+            "برازيلي كان على غلاف جزء بعده",
+            "زميل روني في مانشستر يونايتد وقتها",
+            "كان على أغلفة أقدم من السلسلة"
+          ]
+        },
+        {
+          "key": "fifa-2004-del-piero",
+          "difficulty": "hard",
+          "brief": "Alessandro Del Piero is the third player on the FIFA Football 2004 cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "ديل بييرو"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated, Cover History",
+              "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+              "quote": "Cover athletes: Alessandro Del Piero (Juventus/Italy), Thierry Henry (Arsenal/France), Ronaldinho (FC Barcelona/Brazil)"
+            },
+            {
+              "source": "Wikipedia: FIFA (video game series)",
+              "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+              "quote": "Thierry Henry, Alessandro Del Piero and Ronaldinho"
+            }
+          ],
+          "prompt": "غلاف FIFA 2004 كان فيه هنري ورونالدينيو، ومين ثالثهم؟",
+          "options": [
+            "ديل بييرو",
+            "توتي",
+            "زيدان",
+            "راؤول"
+          ],
+          "reasons": [
+            "إيطالي من نفس الجيل ونفس المركز",
+            "نجم من نفس الجيل",
+            "نجم من نفس الجيل"
+          ]
+        },
+        {
+          "key": "fifa-2003-davids",
+          "difficulty": "hard",
+          "brief": "Edgar Davids is the third player on the FIFA Football 2003 cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "دافيدز"
+          ],
+          "readings": [
+            {
+              "source": "Sports Illustrated, Cover History",
+              "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+              "quote": "Cover athletes: Roberto Carlos (Real Madrid/Brazil), Ryan Giggs (Manchester United/Wales), Edgar Davids (Juventus/Netherlands)"
+            },
+            {
+              "source": "EarlyGame, All FIFA Covers",
+              "url": "https://earlygame.com/all-fifa-covers",
+              "quote": "In 2002, EA chose three cover stars: Roberto Carlos, Ryan Giggs, and Edgar Davids."
+            }
+          ],
+          "prompt": "غلاف FIFA 2003 كان فيه روبرتو كارلوس وغيغز، ومين ثالثهم؟",
+          "options": [
+            "دافيدز",
+            "فييرا",
+            "نيدفيد",
+            "سيدورف"
+          ],
+          "reasons": [
+            "كان على غلاف جزء قريب منه",
+            "زميل دافيدز في يوفنتوس وقتها",
+            "لاعب وسط هولندي من نفس الجيل"
+          ]
+        },
+        {
+          "key": "fifa-2005-shevchenko",
+          "difficulty": "hard",
+          "brief": "Andriy Shevchenko is the third player on the international FIFA Football 2005 cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "شيفتشينكو"
+          ],
+          "readings": [
+            {
+              "source": "EarlyGame, All FIFA Covers",
+              "url": "https://earlygame.com/all-fifa-covers",
+              "quote": "Patrick Vieira, Fernando Morientes and Andriy Shevchenko were featured on the international cover"
+            },
+            {
+              "source": "ran.de",
+              "url": "https://ran.joyn.de/sports/fussball/1994-bis2026-alle-fifa-cover-in-der-geschichte-von-ea-sports-jamal-musiala-ist-seit10-jahren-der-erste-deutsche-spieler-auf-dem-cover-86258",
+              "quote": "FIFA 2005 - Cover-Spieler: Patrick Vieira, Fernando Morientes und Andrij Schewtschenko."
+            }
+          ],
+          "prompt": "غلاف FIFA 2005 كان فيه فييرا وموريانتس، ومين ثالثهم؟",
+          "options": [
+            "شيفتشينكو",
+            "كاكا",
+            "راؤول",
+            "فان نستلروي"
+          ],
+          "reasons": [
+            "زميل شيفتشينكو في ميلان وقتها",
+            "نجم من نفس الجيل",
+            "مهاجم من نفس الجيل"
+          ]
+        },
+        {
+          "key": "fifa-15-uk-hazard",
+          "difficulty": "hard",
+          "brief": "Eden Hazard joins Lionel Messi on the UK cover of FIFA 15. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "هازارد"
+          ],
+          "readings": [
+            {
+              "source": "EarlyGame, All FIFA Covers",
+              "url": "https://earlygame.com/all-fifa-covers",
+              "quote": "Lionel Messi was joined by Eden Hazard on this one in the UK"
+            },
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fifa-15-covers/",
+              "quote": "FIFA 15 Cover for UK, Belgium, France and Netherlands featuring Eden Hazard"
+            }
+          ],
+          "prompt": "مين كان مع ميسي على غلاف FIFA 15 في بريطانيا؟",
+          "options": [
+            "هازارد",
+            "روني",
+            "بيل",
+            "جيرارد"
+          ],
+          "reasons": [
+            "كان على أغلفة بريطانيا سنوات قبلها",
+            "كان على غلاف بريطانيا في الجزء اللي قبله",
+            "نجم من الدوري الإنجليزي وقتها"
+          ]
+        },
+        {
+          "key": "fifa-14-uk-bale",
+          "difficulty": "hard",
+          "brief": "Gareth Bale is on the UK cover of FIFA 14. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "بيل"
+          ],
+          "readings": [
+            {
+              "source": "EarlyGame, All FIFA Covers",
+              "url": "https://earlygame.com/all-fifa-covers",
+              "quote": "Gareth Bale for the UK and Ireland edition"
+            },
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fifa-14-covers/",
+              "quote": "FIFA 14 Covers for UK and Middle East featuring Gareth Bale"
+            }
+          ],
+          "prompt": "مين كان على نسخة بريطانيا من غلاف FIFA 14؟",
+          "options": [
+            "بيل",
+            "روني",
+            "لامبارد",
+            "سواريز"
+          ],
+          "reasons": [
+            "كان على أغلفة بريطانيا قبلها",
+            "كان على غلاف بريطانيا في جزء أقدم",
+            "من أكبر نجوم الدوري الإنجليزي وقتها"
+          ]
+        },
+        {
+          "key": "fc-27-ultimate-plus-bellingham",
+          "difficulty": "easy",
+          "brief": "Jude Bellingham shares the FC 27 Ultimate+ Edition cover with Kylian Mbappé. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "بيلينغهام"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fc-27-cover-art/",
+              "quote": "The FC 27 Ultimate+ Edition cover features Kylian Mbappé and Jude Bellingham"
+            },
+            {
+              "source": "Wikipedia: EA Sports FC 27",
+              "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_27",
+              "quote": "the Ultimate Plus Edition cover features both Mbappé and Jude Bellingham"
+            }
+          ],
+          "prompt": "مين كان مع مبابي على غلاف نسخة Ultimate+ من FC 27؟",
+          "options": [
+            "بيلينغهام",
+            "فينيسيوس",
+            "هالاند",
+            "لامين يامال"
+          ],
+          "reasons": [
+            "زميل مبابي في ريال مدريد",
+            "كان نجم غلاف FC 24",
+            "نجم شاب يتوقعه كثير على الغلاف"
+          ]
+        },
+        {
+          "key": "fc-25-ultimate-buffon",
+          "difficulty": "medium",
+          "brief": "Gianluigi Buffon is the goalkeeper on the FC 25 Ultimate Edition cover. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "بوفون"
+          ],
+          "readings": [
+            {
+              "source": "ran.de",
+              "url": "https://ran.joyn.de/sports/fussball/1994-bis2026-alle-fifa-cover-in-der-geschichte-von-ea-sports-jamal-musiala-ist-seit10-jahren-der-erste-deutsche-spieler-auf-dem-cover-86258",
+              "quote": "David Beckham, Zinedine Zidane, Aitana Bonmati und Gianluigi Buffon"
+            },
+            {
+              "source": "Wikipedia: EA Sports FC 25",
+              "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_25",
+              "quote": "The Ultimate Edition cover showcases Bellingham alongside football legends David Beckham, Zinedine Zidane, Gianluigi Buffon, and Aitana Bonmatí."
+            }
+          ],
+          "prompt": "مين الحارس اللي كان على غلاف نسخة Ultimate من FC 25؟",
+          "options": [
+            "بوفون",
+            "كاسياس",
+            "نوير",
+            "تشيك"
+          ],
+          "reasons": [
+            "حارس أسطورة من نفس الجيل",
+            "حارس أسطورة من نفس الجيل",
+            "حارس أسطورة من نفس الجيل"
+          ]
+        },
+        {
+          "key": "fifa-15-saudi-al-shehri",
+          "difficulty": "hard",
+          "brief": "Yahya Al-Shehri is on the Saudi cover of FIFA 15. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "يحيى الشهري"
+          ],
+          "readings": [
+            {
+              "source": "FIFAUTeam",
+              "url": "https://fifauteam.com/fifa-15-covers/",
+              "quote": "FIFA 15 Cover for Saudi Arabia featuring Yahya Al-Shehri"
+            },
+            {
+              "source": "Wikipedia: FIFA (video game series)",
+              "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+              "quote": "Yahya Al-Shehri (Arabian Peninsula)"
+            }
+          ],
+          "prompt": "مين اللاعب السعودي اللي كان مع ميسي على غلاف FIFA 15 في السعودية؟",
+          "options": [
+            "يحيى الشهري",
+            "سالم الدوسري",
+            "ناصر الشمراني",
+            "نواف العابد"
+          ],
+          "reasons": [
+            "نجم سعودي من نفس الفترة",
+            "نجم سعودي من نفس الفترة",
+            "نجم سعودي من نفس الفترة"
+          ]
+        },
+        {
+          "key": "fifa-13-middle-east-al-dosari",
+          "difficulty": "hard",
+          "brief": "Abdulaziz Al-Dosari is on the Middle East cover of FIFA 13. (two sources, content-sources/video-games/fifa/cover-stars.json). Text question, no picture.",
+          "subject": [
+            "عبدالعزيز الدوسري"
+          ],
+          "readings": [
+            {
+              "source": "The National",
+              "url": "https://www.thenationalnews.com/arts/saudi-footballer-al-dosari-stars-alongside-messi-on-fifa-13-cover-1.603263",
+              "quote": "the Saudi player Abdulaziz Al Dosari makes an appearance on the front"
+            },
+            {
+              "source": "Wikipedia: Abdullaziz Al-Dawsari",
+              "url": "https://en.wikipedia.org/wiki/Abdullaziz_Al-Dawsari",
+              "quote": "Al-Dosari was featured on the cover of the Middle Eastern edition of FIFA 13, alongside Lionel Messi and Joe Hart"
+            }
+          ],
+          "prompt": "مين اللاعب السعودي اللي كان مع ميسي على غلاف FIFA 13 في الشرق الأوسط؟",
+          "options": [
+            "عبدالعزيز الدوسري",
+            "ياسر القحطاني",
+            "محمد الشلهوب",
+            "ناصر الشمراني"
+          ],
+          "reasons": [
+            "نجم الهلال الأشهر وقتها",
+            "نجم الهلال من نفس الفترة",
+            "مهاجم سعودي من نفس الفترة"
+          ]
+        }
+      ]
     }
   ]
 }
