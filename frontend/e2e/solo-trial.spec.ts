@@ -125,7 +125,13 @@ async function playRyo(page: Page) {
 async function playRace(page: Page) {
   if (race.kind !== "race") return;
   for (const [index, turn] of race.turns.entries()) {
-    await tap(page, /^(اختر المستوى|دورك)$/);
+    const begin = page.getByRole("button", { name: /^(اختر المستوى|دورك)$/ });
+    await expect(begin).toBeVisible({ timeout: 30_000 });
+    if (index === race.turns.length - 1) {
+      await expect(page.getByText("آخر دور!")).toBeVisible();
+      await look(page, "35-race-last-turn");
+    }
+    await tap(page, begin);
     if (index === 0) await look(page, "31-race-level");
     await tap(page, page.getByTestId("marhala-difficulty-hard"));
 
@@ -152,7 +158,7 @@ async function playRace(page: Page) {
     await tap(page, "ارم النرد");
     if (index === 0) await look(page, "35-race-rolled");
   }
-  const next = page.getByRole("button", { name: "التالي" });
+  const next = page.getByRole("button", { name: "شوف النتيجة" });
   await expect(next).toBeVisible({ timeout: 30_000 });
   await look(page, "36-race-end");
   await next.click();
@@ -269,6 +275,76 @@ test.describe("the solo trial", () => {
     }
   }
 
+  // The turns run out: once ahead, once behind. The second is a replay, whose
+  // result screen has one line more.
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 360, height: 640 },
+    { width: 1440, height: 900 },
+  ]) {
+    for (const ahead of [true, false]) {
+      test(`the stage ends ${ahead ? "ahead" : "behind"} at ${viewport.width}x${viewport.height}`, async ({
+        page,
+      }) => {
+        test.setTimeout(120_000);
+        if (race.kind !== "race") return;
+        const name = ahead ? "ahead" : "behind";
+        await page.setViewportSize(viewport);
+        await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
+        const won = { winner: "player", points: 25, max: 30 };
+        const draw = { winner: null, points: 20, max: 30 };
+        const lost = { winner: "opponent", points: 10, max: 40 };
+        const first = {
+          wins: { player: 2, opponent: 1 },
+          winner: "player",
+          score: 67,
+          max: 100,
+        };
+        await page.goto("/try");
+        await page.evaluate(
+          ([key, value]) => window.localStorage.setItem(key!, value!),
+          [
+            `akwaan:trial:${games1.id}:v${games1.version}`,
+            JSON.stringify({
+              progress: [ahead ? won : draw, lost],
+              first: ahead ? null : first,
+            }),
+          ],
+        );
+        await page.reload();
+        await tap(page, "كمّل");
+        await tap(page, "يلا");
+        await look(page, `80-${name}-first-board`);
+        for (const [index, turn] of race.turns.entries()) {
+          const right = ahead && index < 2;
+          await tap(page, /^(اختر المستوى|دورك)$/);
+          const level = right ? "hard" : "easy";
+          await tap(page, page.getByTestId(`marhala-difficulty-${level}`));
+          const asked = turn.questions[level];
+          const option = asked.options.find(
+            ({ id }) => (id === asked.correctOptionId) === right,
+          )!;
+          const answer = page.getByTestId(`marhala-option-${option.id}`);
+          await expect(answer).toBeEnabled({ timeout: 15_000 });
+          await tap(page, answer);
+          await tap(page, right ? "ارم النرد" : "التالي");
+        }
+        const done = page.getByRole("button", { name: "شوف النتيجة" });
+        await expect(done).toBeVisible({ timeout: 30_000 });
+        await expect(page.getByText("خلصت الأدوار الثلاثة!")).toBeVisible();
+        await look(page, `81-${name}-end`);
+        await done.click();
+        await expect(page.getByTestId("trial-score-total")).toBeVisible();
+        await look(page, `82-${name}-result`);
+        await page.waitForTimeout(400);
+        await page
+          .getByRole("link", { name: "أكوان، الصفحة الرئيسية" })
+          .click();
+        await expect(page).toHaveURL(/:\d+\/$/);
+      });
+    }
+  }
+
   test("a colour picture that will not load gives way to a drawing", async ({
     page,
   }) => {
@@ -340,11 +416,12 @@ test.describe("the solo trial", () => {
       });
       await expect(page.getByTestId("trial-score-total")).toContainText("100");
       await look(page, "40-result");
-      await tap(page, "العبها مع أصحابك");
-      await look(page, "41-result-friends");
-      await tap(page, "رجوع");
       await tap(page, "احفظ الصورة");
       await look(page, "42-result-saved");
+      await tap(page, "رجوع");
+      await page.waitForTimeout(400);
+      await page.getByRole("link", { name: "العب أكوان مع أصحابك" }).click();
+      await expect(page).toHaveURL(/:\d+\/$/);
     });
   }
 });

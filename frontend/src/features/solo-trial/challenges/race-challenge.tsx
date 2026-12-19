@@ -66,6 +66,53 @@ const THROW_COPY = {
   throw: "ارم النرد",
 };
 
+const COUNTED: Record<number, string> = {
+  3: " الثلاثة",
+  4: " الأربعة",
+  5: " الخمسة",
+  6: " الستة",
+};
+
+/** What the board says before a turn: how the race ends, then what is left. */
+function boardCopy(turnIndex: number, turnCount: number, remaining: number) {
+  if (turnIndex === 0)
+    return {
+      title: `${turnCount} أدوار، والأبعد يفوز`,
+      line: "وإذا وصلت النهاية تفوز على طول",
+    };
+  return turnIndex + 1 === turnCount
+    ? {
+        title: "آخر دور!",
+        line: `باقي لك ${remaining} للنهاية، وبعده الأبعد يفوز`,
+      }
+    : { title: "دورك الحين", line: `باقي لك ${remaining} للنهاية` };
+}
+
+/** Why the race stopped, and whose it is. */
+function endCopy(
+  race: TrialChallengeOf<"race">,
+  player: number,
+  opponent: number,
+  opponentName: string,
+) {
+  if (player >= race.board.length)
+    return {
+      title: "وصلت النهاية!",
+      line: `وصلت قبل ${opponentName}، فالمرحلة لك.`,
+    };
+  const title = `خلصت الأدوار${COUNTED[race.turns.length] ?? ""}!`;
+  if (player === opponent)
+    return { title, line: "أنتم على نفس المحطة، فالمرحلة تعادل." };
+  const stand = `أنت على ${player} و${opponentName} على ${opponent}.`;
+  return {
+    title,
+    line:
+      player > opponent
+        ? `${stand} أنت أبعد، فالمرحلة لك.`
+        : `${stand} ${opponentName} أبعد، فالمرحلة له.`,
+  };
+}
+
 /** One moment of a move on the board. */
 interface Beat {
   ms: number;
@@ -203,12 +250,7 @@ export function RaceChallenge({
           {header}
           <RaceStage
             {...boardProps}
-            title={turnIndex === 0 ? "أول واصل للنهاية يفوز" : "دورك الحين"}
-            line={
-              turnIndex === 0
-                ? "السلم يرفعك والزحليقة ترجعك"
-                : `باقي لك ${board.length - player} للنهاية`
-            }
+            {...boardCopy(turnIndex, turns.length, board.length - player)}
             activeId="player"
             action={
               <TrialButton onClick={() => setStage({ step: "level" })}>
@@ -328,19 +370,12 @@ export function RaceChallenge({
           {header}
           <RaceStage
             {...boardProps}
-            title={
-              player >= board.length
-                ? "وصلت!"
-                : result.winner === "player"
-                  ? "وصلت أبعد منه!"
-                  : result.winner === "opponent"
-                    ? `${opponentName} وصل أبعد`
-                    : "نفس المحطة!"
-            }
-            line={`أنت على ${player}، و${opponentName} على ${opponent}`}
+            {...endCopy(challenge, player, opponent, opponentName)}
             {...(result.winner ? { activeId: result.winner } : {})}
             action={
-              <TrialButton onClick={() => finish(result)}>التالي</TrialButton>
+              <TrialButton onClick={() => finish(result)}>
+                شوف النتيجة
+              </TrialButton>
             }
           />
         </>
@@ -381,7 +416,7 @@ function RaceStage({
           <bdi>{title}</bdi>
         </h1>
         {line && (
-          <p className="m-0 text-[19px] leading-[30px] text-brand-slate">
+          <p className="m-0 text-[19px] leading-[30px] text-brand-slate [text-wrap:balance]">
             <bdi>{line}</bdi>
           </p>
         )}

@@ -56,11 +56,11 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const start = () => {
+const start = (played = challenge) => {
   const onFinish = vi.fn();
   render(
     <RaceChallenge
-      challenge={challenge}
+      challenge={played}
       opponentName="مقمق"
       onFinish={onFinish}
     />,
@@ -171,8 +171,9 @@ describe("المرحلة, alone", () => {
       playTurn(turn, "easy", false);
       expect(token("opponent")).toBe(station);
     });
-    expect(shown()).toContain("مقمق وصل أبعد");
-    const next = screen.getByRole("button", { name: "التالي" });
+    expect(shown()).toContain("خلصت الأدوار الثلاثة!");
+    expect(shown()).toContain("أنت على 1 ومقمق على 7. مقمق أبعد، فالمرحلة له.");
+    const next = screen.getByRole("button", { name: "شوف النتيجة" });
     expect(onFinish).not.toHaveBeenCalled();
     fireEvent.click(next);
     fireEvent.click(next);
@@ -192,13 +193,88 @@ describe("المرحلة, alone", () => {
     playTurn(2, "hard", true); // 6 + 4 = 10
     expect(token("player")).toBe(10);
     expect(token("opponent")).toBe(5);
-    expect(shown()).toContain("وصلت!");
-    press("التالي");
+    expect(shown()).toContain("وصلت النهاية!");
+    expect(shown()).toContain("وصلت قبل مقمق، فالمرحلة لك.");
+    press("شوف النتيجة");
     expect(onFinish).toHaveBeenCalledWith({
       winner: "player",
       points: 30,
       max: 30,
     });
+  });
+
+  it("says how it ends on the first board, and that the last turn is the last", () => {
+    start();
+    expect(shown()).toContain("3 أدوار، والأبعد يفوز");
+    expect(shown()).toContain("وإذا وصلت النهاية تفوز على طول");
+    playTurn(0, "medium", true); // on 4
+    expect(shown()).toContain("دورك الحين");
+    expect(shown()).toContain("باقي لك 6 للنهاية");
+    expect(shown()).not.toContain("آخر دور!");
+    playTurn(1, "easy", true); // on 6
+    expect(shown()).toContain("آخر دور!");
+    expect(shown()).toContain("باقي لك 4 للنهاية، وبعده الأبعد يفوز");
+  });
+
+  it("counts its turns from the pack", () => {
+    const { turns } = challenge;
+    start({ ...challenge, turns: [...turns, turns[2]!] });
+    expect(shown()).toContain("4 أدوار، والأبعد يفوز");
+    [0, 1, 2].forEach((turn) => playTurn(turn, "easy", false));
+    expect(shown()).toContain("آخر دور!");
+  });
+
+  it("ends on an earlier turn when the player reaches the finish", () => {
+    const short = {
+      ...challenge,
+      board: { ...challenge.board, length: 8, boosts: {}, traps: {} },
+    };
+    const onFinish = start(short);
+    playTurn(0, "hard", true); // on 4
+    playTurn(1, "hard", true); // past 8
+    expect(token("player")).toBe(8);
+    // The opponent does not move after that.
+    expect(token("opponent")).toBe(1);
+    expect(shown()).toContain("الدور 2 من 3");
+    expect(shown()).toContain("وصلت النهاية!");
+    expect(shown()).toContain("وصلت قبل مقمق، فالمرحلة لك.");
+    press("شوف النتيجة");
+    expect(onFinish).toHaveBeenCalledWith(
+      expect.objectContaining({ winner: "player" }),
+    );
+  });
+
+  it("says who stands further when the turns run out", () => {
+    const onFinish = start();
+    playTurn(0, "hard", true); // on 4
+    playTurn(1, "hard", true); // on 8
+    playTurn(2, "easy", false);
+    expect(shown()).toContain("خلصت الأدوار الثلاثة!");
+    expect(shown()).toContain("أنت على 8 ومقمق على 7. أنت أبعد، فالمرحلة لك.");
+    // The board is still there to be read.
+    expect(token("player")).toBe(8);
+    press("شوف النتيجة");
+    expect(onFinish).toHaveBeenCalledWith(
+      expect.objectContaining({ winner: "player" }),
+    );
+  });
+
+  it("calls the same station a draw", () => {
+    const still = {
+      ...challenge,
+      turns: challenge.turns.map((turn) => ({
+        ...turn,
+        opponent: { ...turn.opponent, correct: false },
+      })),
+    };
+    const onFinish = start(still);
+    [0, 1, 2].forEach((turn) => playTurn(turn, "easy", false));
+    expect(shown()).toContain("خلصت الأدوار الثلاثة!");
+    expect(shown()).toContain("أنتم على نفس المحطة، فالمرحلة تعادل.");
+    press("شوف النتيجة");
+    expect(onFinish).toHaveBeenCalledWith(
+      expect.objectContaining({ winner: null }),
+    );
   });
 
   it("speaks to one person", () => {
