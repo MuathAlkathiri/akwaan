@@ -19,6 +19,7 @@ import { ScoringModule } from './modules/scoring/scoring.module';
 import { MatchModule } from './modules/match/match.module';
 import { AdminOverviewModule } from './modules/admin-overview/admin-overview.module';
 import { AdminAuditModule } from './modules/admin-audit/admin-audit.module';
+import { TrialCounterModule } from './modules/trial-counter/trial-counter.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { AdminAuditModule } from './modules/admin-audit/admin-audit.module';
     MatchModule,
     AdminOverviewModule,
     AdminAuditModule,
+    TrialCounterModule,
   ],
   controllers: [HealthController, ProxyDiagnosticsController],
 })
