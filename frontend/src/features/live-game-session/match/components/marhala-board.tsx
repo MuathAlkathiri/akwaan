@@ -1,16 +1,16 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useMemo, type CSSProperties } from "react";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import {
-  MARHALA_BOARD,
-  MARHALA_FINISH_POSITION,
+  MARHALA_BOARD_SPEC,
   MARHALA_LADDER_MS,
-  MARHALA_ROW_LENGTH,
   MARHALA_SLIDE_MS,
   MARHALA_START_POSITION,
+  marhalaBoardTiles,
   marhalaRoutes,
+  type MarhalaBoardSpec,
   type MarhalaRoute,
 } from "../marhala.presentation";
 import { TeamMascot } from "./stage/team-mascot";
@@ -25,8 +25,6 @@ const SLATE = "#4A5468";
 /** Horizontal distance between two stations, and the rows' height. */
 const STEP_X = 150;
 const ROW_Y = 214;
-const LAST_X = STEP_X * (MARHALA_ROW_LENGTH - 1);
-const BOTTOM_Y = ROW_Y * 2;
 
 /** A hop between stations on the room's screen. */
 export const MARHALA_HOP_MS = 280;
@@ -41,19 +39,31 @@ export interface MarhalaBoardTeam {
  * the right (Arabic reading order), the path snakes up, and the finish is at
  * the top on the left.
  */
-export function marhalaStationPoint(position: number): { x: number; y: number } {
+export function marhalaStationPoint(
+  position: number,
+  spec: MarhalaBoardSpec = MARHALA_BOARD_SPEC,
+): { x: number; y: number } {
   const index =
-    Math.min(Math.max(position, MARHALA_START_POSITION), MARHALA_FINISH_POSITION) -
-    1;
-  const row = Math.floor(index / MARHALA_ROW_LENGTH);
-  const offset = index % MARHALA_ROW_LENGTH;
-  const fromStart = row % 2 === 0 ? offset : MARHALA_ROW_LENGTH - 1 - offset;
-  return { x: LAST_X - STEP_X * fromStart, y: BOTTOM_Y - ROW_Y * row };
+    Math.min(Math.max(position, MARHALA_START_POSITION), spec.length) - 1;
+  const row = Math.floor(index / spec.rowLength);
+  const offset = index % spec.rowLength;
+  const fromStart = row % 2 === 0 ? offset : spec.rowLength - 1 - offset;
+  return {
+    x: STEP_X * (spec.rowLength - 1 - fromStart),
+    y: ROW_Y * (rowCount(spec) - 1 - row),
+  };
 }
 
-function linkEnds(route: Pick<MarhalaRoute, "from" | "to">) {
-  const a = marhalaStationPoint(route.from);
-  const b = marhalaStationPoint(route.to);
+function rowCount(spec: MarhalaBoardSpec): number {
+  return Math.ceil(spec.length / spec.rowLength);
+}
+
+function linkEnds(
+  route: Pick<MarhalaRoute, "from" | "to">,
+  spec: MarhalaBoardSpec,
+) {
+  const a = marhalaStationPoint(route.from, spec);
+  const b = marhalaStationPoint(route.to, spec);
   const sx = Math.sign(b.x - a.x);
   const sy = Math.sign(b.y - a.y);
   const start = { x: a.x + sx * 24, y: a.y + sy * 42 };
@@ -66,26 +76,46 @@ function linkEnds(route: Pick<MarhalaRoute, "from" | "to">) {
   return { start, end, length, angle };
 }
 
-const TRACK = MARHALA_BOARD.map((tile, index) => {
-  const point = marhalaStationPoint(tile.position);
-  return `${index === 0 ? "M" : "L"}${point.x} ${point.y}`;
-}).join("");
+/** Everything about a board that does not change while it is played on. */
+function drawBoard(spec: MarhalaBoardSpec) {
+  const tiles = marhalaBoardTiles(spec);
+  const track = tiles
+    .map((tile, index) => {
+      const point = marhalaStationPoint(tile.position, spec);
+      return `${index === 0 ? "M" : "L"}${point.x} ${point.y}`;
+    })
+    .join("");
+  // The small arrows on the track, half way between two stations.
+  const chevrons = tiles.slice(0, -1).map((tile) => {
+    const a = marhalaStationPoint(tile.position, spec);
+    const b = marhalaStationPoint(tile.position + 1, spec);
+    const mx = (a.x + b.x) / 2;
+    const my = (a.y + b.y) / 2;
+    if (a.y === b.y) {
+      const d = Math.sign(b.x - a.x);
+      return `M${mx - d * 5} ${my + 9}L${mx + d * 6} ${my}L${mx - d * 5} ${my - 9}`;
+    }
+    return `M${mx - 9} ${my + 5}L${mx} ${my - 6}L${mx + 9} ${my + 5}`;
+  });
+  const width = STEP_X * (spec.rowLength - 1) + 150;
+  const height = ROW_Y * (rowCount(spec) - 1) + 198;
+  return {
+    tiles,
+    track,
+    chevrons,
+    routes: marhalaRoutes(tiles),
+    viewBox: `-74 -136 ${width} ${height}`,
+  };
+}
 
-/** The small arrows on the track, half way between two stations. */
-const CHEVRONS = MARHALA_BOARD.slice(0, -1).map((tile) => {
-  const a = marhalaStationPoint(tile.position);
-  const b = marhalaStationPoint(tile.position + 1);
-  const mx = (a.x + b.x) / 2;
-  const my = (a.y + b.y) / 2;
-  if (a.y === b.y) {
-    const d = Math.sign(b.x - a.x);
-    return `M${mx - d * 5} ${my + 9}L${mx + d * 6} ${my}L${mx - d * 5} ${my - 9}`;
-  }
-  return `M${mx - 9} ${my + 5}L${mx} ${my - 6}L${mx + 9} ${my + 5}`;
-});
-
-function Slide({ route }: { route: MarhalaRoute }) {
-  const { start, length: l, angle } = linkEnds(route);
+function Slide({
+  route,
+  spec,
+}: {
+  route: MarhalaRoute;
+  spec: MarhalaBoardSpec;
+}) {
+  const { start, length: l, angle } = linkEnds(route, spec);
   const curve = `M0 0C${Math.round(0.2 * l)} 0 ${Math.round(0.25 * l)} -12 ${Math.round(l / 2)} 0S${Math.round(0.8 * l)} 0 ${l} 0`;
   const count = Math.floor(l / 44) - 1;
   const first = (l - (count - 1) * 44) / 2 - 5;
@@ -112,8 +142,14 @@ function Slide({ route }: { route: MarhalaRoute }) {
   );
 }
 
-function Ladder({ route }: { route: MarhalaRoute }) {
-  const { start, length: l, angle } = linkEnds(route);
+function Ladder({
+  route,
+  spec,
+}: {
+  route: MarhalaRoute;
+  spec: MarhalaBoardSpec;
+}) {
+  const { start, length: l, angle } = linkEnds(route, spec);
   const rails = `M0 -18H${l}M0 18H${l}`;
   const rungs = Array.from(
     { length: Math.max(0, Math.floor((l - 14) / 21) + 1) },
@@ -136,13 +172,15 @@ function Ladder({ route }: { route: MarhalaRoute }) {
 function Station({
   position,
   destination,
+  spec,
 }: {
   position: number;
   destination: number;
+  spec: MarhalaBoardSpec;
 }) {
-  const { x, y } = marhalaStationPoint(position);
+  const { x, y } = marhalaStationPoint(position, spec);
   const label = { direction: "rtl", textAnchor: "middle", fontWeight: 700 } as const;
-  if (position === MARHALA_FINISH_POSITION) {
+  if (position === spec.length) {
     return (
       <g data-station={position} data-kind="finish">
         <rect x={x - 51} y={y - 49} width={112} height={112} rx={26} fill={NAVY} />
@@ -220,6 +258,7 @@ export type MarhalaTokenMotion = "hop" | "ladder" | "slide";
  * position, or the replay's frame of a resolved turn); the board draws it.
  */
 export function MarhalaBoard({
+  spec = MARHALA_BOARD_SPEC,
   teams,
   positions,
   activeTeamId,
@@ -231,6 +270,8 @@ export function MarhalaBoard({
   reducedMotion = false,
   className,
 }: {
+  /** A board of another size; the Match's own without it. */
+  spec?: MarhalaBoardSpec;
   teams: readonly MarhalaBoardTeam[];
   positions: Readonly<Record<string, number>>;
   /** The team in play: its character bounces. */
@@ -246,23 +287,26 @@ export function MarhalaBoard({
   reducedMotion?: boolean;
   className?: string;
 }) {
-  const routes = marhalaRoutes();
+  const { tiles, track, chevrons, routes, viewBox } = useMemo(
+    () => drawBoard(spec),
+    [spec],
+  );
   const slides = routes.filter((entry) => entry.kind === "trap");
   const ladders = routes.filter((entry) => entry.kind === "boost");
-  const lit = route ? linkEnds(route) : undefined;
+  const lit = route ? linkEnds(route, spec) : undefined;
   return (
     <svg
       role="img"
       aria-label="لوحة المرحلة"
       data-testid="marhala-board"
-      viewBox="-74 -136 1050 626"
+      viewBox={viewBox}
       preserveAspectRatio="xMidYMid meet"
       className={cn("absolute inset-0 size-full", className)}
     >
-      <path d={TRACK} transform="translate(5 7)" fill="none" stroke={NAVY} strokeWidth={40} strokeLinejoin="round" />
-      <path d={TRACK} fill="none" stroke={NAVY} strokeWidth={44} strokeLinejoin="round" />
-      <path d={TRACK} fill="none" stroke="#FFFFFF" strokeWidth={34} strokeLinejoin="round" />
-      {CHEVRONS.map((d) => (
+      <path d={track} transform="translate(5 7)" fill="none" stroke={NAVY} strokeWidth={40} strokeLinejoin="round" />
+      <path d={track} fill="none" stroke={NAVY} strokeWidth={44} strokeLinejoin="round" />
+      <path d={track} fill="none" stroke="#FFFFFF" strokeWidth={34} strokeLinejoin="round" />
+      {chevrons.map((d) => (
         <path key={d} d={d} fill="none" stroke={NAVY} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
       ))}
       {lit && (
@@ -276,16 +320,16 @@ export function MarhalaBoard({
         />
       )}
       {slides.map((entry) => (
-        <Slide key={entry.from} route={entry} />
+        <Slide key={entry.from} route={entry} spec={spec} />
       ))}
       {ladders.map((entry) => (
-        <Ladder key={entry.from} route={entry} />
+        <Ladder key={entry.from} route={entry} spec={spec} />
       ))}
-      {MARHALA_BOARD.map((tile) => (
-        <Station key={tile.position} position={tile.position} destination={tile.destination} />
+      {tiles.map((tile) => (
+        <Station key={tile.position} position={tile.position} destination={tile.destination} spec={spec} />
       ))}
       {candidates.map((station) => {
-        const { x, y } = marhalaStationPoint(station);
+        const { x, y } = marhalaStationPoint(station, spec);
         return (
           <rect
             key={`candidate-${station}`}
@@ -304,8 +348,8 @@ export function MarhalaBoard({
       })}
       {trail && trail.length > 1 &&
         trail.slice(1).map((station, index) => {
-          const a = marhalaStationPoint(trail[index]!);
-          const b = marhalaStationPoint(station);
+          const a = marhalaStationPoint(trail[index]!, spec);
+          const b = marhalaStationPoint(station, spec);
           const midX = (a.x + b.x) / 2;
           const top = Math.min(a.y, b.y) - 58;
           return (
@@ -322,7 +366,7 @@ export function MarhalaBoard({
         })}
       {teams.map((team) => {
         const position = positions[team.id] ?? MARHALA_START_POSITION;
-        const { x, y } = marhalaStationPoint(position);
+        const { x, y } = marhalaStationPoint(position, spec);
         const moving = team.id === movingTeamId ? motion : undefined;
         const duration =
           reducedMotion || !moving

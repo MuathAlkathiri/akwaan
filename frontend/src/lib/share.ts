@@ -70,16 +70,43 @@ export function buildWhatsAppUrl(text: string): string {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
+/** Saves a generated file to the device. False where the browser cannot. */
+export function downloadBlob(blob: Blob, filename: string): boolean {
+  if (typeof URL === "undefined" || typeof document === "undefined") {
+    return false;
+  }
+
+  const objectUrl = URL.createObjectURL(blob);
+  try {
+    const link = document.createElement("a");
+    link.href = objectUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    return true;
+  } catch {
+    return false;
+  } finally {
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+  }
+}
+
 /**
  * Shares a generated image file via the native Share Sheet when supported,
  * otherwise triggers a clean browser download of the PNG.
+ *
+ * With a `url`, the link is what matters: it travels on its own line under the
+ * text, and where files cannot be shared the text and link are shared or copied
+ * instead of a picture being downloaded.
  */
 export async function shareImageOrDownload(input: {
   blob: Blob;
   filename: string;
   title: string;
   text: string;
-}): Promise<"shared" | "downloaded" | "cancelled" | "failed"> {
+  url?: string;
+}): Promise<"shared" | "copied" | "downloaded" | "cancelled" | "failed"> {
   if (typeof File !== "undefined" && typeof navigator !== "undefined") {
     const file = new File([input.blob], input.filename, {
       type: input.blob.type || "image/png",
@@ -92,7 +119,7 @@ export async function shareImageOrDownload(input: {
       try {
         await navigator.share({
           title: input.title,
-          text: input.text,
+          text: input.url ? `${input.text}\n${input.url}` : input.text,
           files: [file],
         });
         return "shared";
@@ -104,24 +131,14 @@ export async function shareImageOrDownload(input: {
     }
   }
 
-  if (typeof URL === "undefined" || typeof document === "undefined") {
-    return "failed";
+  if (input.url) {
+    return shareOrCopy({
+      title: input.title,
+      text: input.text,
+      url: input.url,
+    });
   }
-
-  const objectUrl = URL.createObjectURL(input.blob);
-  try {
-    const link = document.createElement("a");
-    link.href = objectUrl;
-    link.download = input.filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    return "downloaded";
-  } catch {
-    return "failed";
-  } finally {
-    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-  }
+  return downloadBlob(input.blob, input.filename) ? "downloaded" : "failed";
 }
 
 /**
