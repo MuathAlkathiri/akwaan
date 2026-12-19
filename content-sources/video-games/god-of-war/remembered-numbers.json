@@ -1,0 +1,437 @@
+{
+  "dataset": "remembered-numbers",
+  "scope": "video-games/god-of-war",
+  "generated": "2026-12-19",
+  "note": "Bank for «أرقام الرحلة» (remembered-numbers), مين أقرب. One slider per template, so the ends never hint at one answer; the unit is the row's own. Trophy and challenge numbers are split by size, not by angle, because 20 and 1000 cannot share a slider. difficulty is a judgement.",
+  "sliders": {
+    "big-goals": {
+      "min": 100,
+      "max": 3000,
+      "step": 100
+    },
+    "small-goals": {
+      "min": 5,
+      "max": 300,
+      "step": 5
+    },
+    "story-numbers": {
+      "min": 1,
+      "max": 150,
+      "step": 1
+    }
+  },
+  "rows": [
+    {
+      "key": "goal-bloody-hell",
+      "template": "big-goals",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "unlock-number",
+      "game": "God of War III",
+      "fact": "The God of War III trophy Bloody Hell needs 500 buckets of blood.",
+      "subject": [
+        "Bloody Hell"
+      ],
+      "prompt": "في God of War III، كم سطل دم يحتاج تروفي Bloody Hell؟",
+      "value": 500,
+      "unit": "سطل",
+      "sources": [
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar3/combat/zc24e1",
+          "quote": "In order to get it you have to spill 500 buckets of enemies' blood."
+        },
+        {
+          "source": "PlayStation LifeStyle",
+          "url": "https://www.playstationlifestyle.net/2013/01/07/god-of-war-iii-trophies-trophy-list/",
+          "quote": "Bloody Hell (Bronze) – Cover Kratos in 500 buckets of blood by killing the enemies."
+        }
+      ]
+    },
+    {
+      "key": "goal-nice-tan",
+      "template": "small-goals",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "unlock-number",
+      "game": "God of War III",
+      "fact": "The God of War III trophy Nice Tan needs 100 enemies blinded with the Head of Helios.",
+      "subject": [
+        "Hundred enemies",
+        "Nice Tan"
+      ],
+      "prompt": "تروفي Nice Tan في God of War III يحتاج إعماء أعداء بالـHead of Helios. كم عدو؟",
+      "value": 100,
+      "unit": "عدو",
+      "sources": [
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar3/combat/zc24e1",
+          "quote": "In order to obtain the trophy you have to blind 100 opponents with the head of Helios (you will get it during the level the City of Olimpia)."
+        },
+        {
+          "source": "PlayStation LifeStyle",
+          "url": "https://www.playstationlifestyle.net/2010/03/16/god-of-war-iii-trophy-guide/2/",
+          "quote": "It’s tedious because this trophy requires you to stun 100 separate enemies with the Head of Helios."
+        }
+      ]
+    },
+    {
+      "key": "goal-burn-enemies",
+      "template": "small-goals",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "unlock-number",
+      "game": "God of War III",
+      "fact": "A God of War III trophy needs 100 enemies burned with the Bow of Apollo.",
+      "subject": [
+        "Hundred enemies",
+        "Bow of Apollo trophy"
+      ],
+      "prompt": "في God of War III فيه تروفي على حرق الأعداء بالـBow of Apollo. كم عدو يحتاج؟",
+      "value": 100,
+      "unit": "عدو",
+      "sources": [
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar3/combat/zc24e1",
+          "quote": "This time you have to burn 100 enemies with the bow of Apollo (you will get it relatively quick)."
+        },
+        {
+          "source": "PlayStation LifeStyle",
+          "url": "https://www.playstationlifestyle.net/2013/01/07/god-of-war-iii-trophies-trophy-list/",
+          "quote": "It’s getting hot in here… (Bronze) – Burn 100 enemies with the Bow of Apollo."
+        }
+      ]
+    },
+    {
+      "key": "goal-hit-man",
+      "template": "big-goals",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "unlock-number",
+      "game": "God of War III",
+      "fact": "The God of War III trophy Hit Man needs a 1000-hit combo.",
+      "subject": [
+        "Thousand goal",
+        "Hit Man"
+      ],
+      "prompt": "كم ضربة في كومبو واحد يحتاج تروفي Hit Man في God of War III؟",
+      "value": 1000,
+      "unit": "ضربة",
+      "sources": [
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar3/combat/zc24e1",
+          "quote": "Description: in order to unlock this trophy you have to perform the combo of 1000 hits."
+        },
+        {
+          "source": "PowerPyx",
+          "url": "https://powerpyx.com/guides/god_of_war_3.html",
+          "quote": "You have to perform a 1000 hit combo for this trophy, the difficulty doesn’t matter."
+        }
+      ]
+    },
+    {
+      "key": "goal-all-will-fall",
+      "template": "big-goals",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "unlock-number",
+      "game": "God of War (2018)",
+      "fact": "The God of War (2018) trophy All Will Fall needs 1,000 kills.",
+      "subject": [
+        "Thousand goal",
+        "All Will Fall"
+      ],
+      "prompt": "في God of War (2018)، كم عدو لازم ينقتل عشان ينفتح تروفي All Will Fall؟",
+      "value": 1000,
+      "unit": "عدو",
+      "sources": [
+        {
+          "source": "PowerPyx",
+          "url": "https://www.powerpyx.com/god-of-war-2018-trophy-guide-roadmap/",
+          "quote": "Kill 1,000 Enemies"
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/god-of-war/other-labours/zf101d9",
+          "quote": "Rewards: Kill 250 enemies: 2,500 XP, Kill 500 enemies: 5,000 XP, Kill 1000 enemies: 10,000 XP."
+        }
+      ]
+    },
+    {
+      "key": "goal-knockout",
+      "template": "big-goals",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "challenge-rule",
+      "game": "God of War III",
+      "fact": "The Knockout challenge in God of War III needs 1000 points in 60 seconds.",
+      "subject": [
+        "Thousand goal",
+        "Knockout"
+      ],
+      "prompt": "تحدي Knockout في God of War III كله رمي أعداء برا الساحة. كم نقطة يحتاج في 60 ثانية؟",
+      "value": 1000,
+      "unit": "نقطة",
+      "sources": [
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar3/challenges/zf24e4",
+          "quote": "You have to get 1000 points on 60 seconds by throwing enemies out of the arena."
+        },
+        {
+          "source": "PlayStation LifeStyle",
+          "url": "https://www.playstationlifestyle.net/2010/03/16/god-of-war-iii-challenges-of-olympus-guide/",
+          "quote": "Score 1000 Points by knocking enemies out of the arena."
+        }
+      ]
+    },
+    {
+      "key": "goal-obedience-school",
+      "template": "small-goals",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "unlock-number",
+      "game": "God of War III",
+      "fact": "The God of War III trophy Obedience School needs 50 kicks to hounds.",
+      "subject": [
+        "Obedience School"
+      ],
+      "prompt": "في God of War III، كم ركلة للكلاب يحتاج تروفي Obedience School؟",
+      "value": 50,
+      "unit": "ركلة",
+      "sources": [
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar3/combat/zc24e1",
+          "quote": "Description: the trophy will be added to unlocked ones after kicking 50 dogs."
+        },
+        {
+          "source": "PlayStation LifeStyle",
+          "url": "https://www.playstationlifestyle.net/2013/01/07/god-of-war-iii-trophies-trophy-list/",
+          "quote": "Obedience School (Bronze) – Deliver 50 kicks to Hounds."
+        }
+      ]
+    },
+    {
+      "key": "goal-cyclops-eyes",
+      "template": "small-goals",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "unlock-number",
+      "game": "God of War II",
+      "fact": "In God of War II 20 Cyclops Eyes unlock the General Kratos costume.",
+      "subject": [
+        "Cyclops Eyes"
+      ],
+      "prompt": "كم عين Cyclops يحتاج زي General Kratos عشان ينفتح في God of War II؟",
+      "value": 20,
+      "unit": "عين",
+      "sources": [
+        {
+          "source": "GamesRadar+",
+          "url": "https://www.gamesradar.com/god-of-war-ii/cheats",
+          "quote": "General Kratos - Collect 20 Cyclops eyes."
+        },
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar2/unlockables/zcb37",
+          "quote": "Gather 20 Cyclops eyes;"
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Cyclops_Eyes",
+          "quote": "After obtaining a total of 20 Cyclopes eyes, the General Kratos costume becomes available."
+        }
+      ]
+    },
+    {
+      "key": "goal-get-stoned",
+      "template": "small-goals",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "challenge-rule",
+      "game": "God of War III",
+      "fact": "The Get Stoned challenge in God of War III needs 10 petrifications without dying.",
+      "subject": [
+        "Get Stoned"
+      ],
+      "prompt": "في تحدي Get Stoned من God of War III، كم مرة لازم Kratos يتحجّر بدون ما يموت؟",
+      "value": 10,
+      "unit": "مرة",
+      "sources": [
+        {
+          "source": "Gamepressure",
+          "url": "https://www.gamepressure.com/godofwar3/challenges/zf24e4",
+          "quote": "In order to complete it, you have to get petrified 10 times. Would be easy, if not for the arena filled with enemies."
+        },
+        {
+          "source": "PlayStation LifeStyle",
+          "url": "https://www.playstationlifestyle.net/2010/03/16/god-of-war-iii-challenges-of-olympus-guide/",
+          "quote": "Allow the Gorgons to turn you to stone 10 times without dying."
+        }
+      ]
+    },
+    {
+      "key": "story-odin-dead",
+      "template": "story-numbers",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "story-number",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) Mimir says Odin spent nine days a dead man.",
+      "subject": [
+        "Odin hanged"
+      ],
+      "prompt": "في God of War (2018)، Mimir حكى إن Odin شنق نفسه عشان المعرفة. كم يوم قعد ميت؟",
+      "value": 9,
+      "unit": "يوم",
+      "sources": [
+        {
+          "source": "Wikiquote, dialogue from the game",
+          "url": "https://en.wikiquote.org/wiki/God_of_War_(2018_video_game)",
+          "quote": "[on why Odin is called the Lord of the Hanged] That refers to a modest example of Odin's thirst for knowledge - the time he spent nine days a dead man."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Odin",
+          "quote": "One time, Odin performed a ritual by impaling himself with his own spear and hanging himself from Yggdrasil's branches, and bleeding down into the Well of Destiny, where he spent nine days as a dead god, he roamed the realm of the dead and plundered the secrets of the World Tree until it hit its limit, sending Odin back to the land of the living, much to his anger and madness."
+        }
+      ]
+    },
+    {
+      "key": "story-years-of-service",
+      "template": "story-numbers",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "story-number",
+      "game": "God of War (2005)",
+      "fact": "When God of War (2005) starts Kratos has served the gods for ten years.",
+      "subject": [
+        "Service to the gods"
+      ],
+      "prompt": "في بداية God of War (2005)، كم سنة صار لـKratos وهو يخدم الآلهة؟",
+      "value": 10,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikiquote, dialogue from the game",
+          "url": "https://en.wikiquote.org/wiki/God_of_War",
+          "quote": "After ten years of suffering, ten years of endless nightmares, it would finally come to an end."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/God_of_War_(2005)",
+          "quote": "When the game starts, Kratos has been serving the Gods for ten years."
+        }
+      ]
+    },
+    {
+      "key": "story-baldur-years",
+      "template": "story-numbers",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "story-number",
+      "game": "God of War (2018)",
+      "fact": "In God of War (2018) Baldur tells Freya he dreamed of the moment for one hundred years.",
+      "subject": [
+        "Baldur and Freya"
+      ],
+      "prompt": "في God of War (2018)، Baldur قال لـFreya إنه يحلم بلحظة المواجهة من كم سنة؟",
+      "value": 100,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikiquote, dialogue from the game",
+          "url": "https://en.wikiquote.org/wiki/God_of_War_(2018_video_game)",
+          "quote": "I've spent the last one hundred years dreaming of this moment."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Baldur",
+          "quote": "I spent the last 100 years dreaming of this moment."
+        }
+      ]
+    },
+    {
+      "key": "story-hercules-labor",
+      "template": "story-numbers",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "angle": "story-number",
+      "game": "God of War III",
+      "fact": "In God of War III Hercules calls killing Kratos his thirteenth labor.",
+      "subject": [
+        "Hercules labor"
+      ],
+      "prompt": "في God of War III، Hercules اعتبر قتل Kratos واحدة من مهامه المشهورة. ترتيبها كم؟",
+      "value": 13,
+      "unit": "في الترتيب",
+      "sources": [
+        {
+          "source": "WhatCulture",
+          "url": "https://whatculture.com/gaming/god-of-war-ranking-the-10-best-boss-battles?page=10",
+          "quote": "Battling in front of their step-mother, Hera, Hercules sees Kratos as his thirteenth and final labour, and believes that by killing Kratos, he will become the new God of War."
+        },
+        {
+          "source": "God of War Wiki (Fandom)",
+          "url": "https://godofwar.fandom.com/wiki/Hercules",
+          "quote": "Being called to Mount Olympus in order to defend it with the Olympian Gods against Kratos and the Titans he brought from the past, Hercules would consider it his thirteenth and final labor to rid Olympus of Kratos once and for all."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Mimir: 109 winters imprisoned (2018)",
+      "reason": "Found only in fan summaries (the Fandom wiki, and Epicdope, which likely follows it). Two more searches on 2026-12-19 found no transcript of the line."
+    },
+    {
+      "what": "Story order: the mission number of 13 events",
+      "reason": "Nothing shows players remember mission numbers."
+    },
+    {
+      "what": "Population Control (III): 50 enemies at most",
+      "reason": "The two guides read the limit differently: 50 allowed (PlayStation LifeStyle) or 50 already a loss (Gamepressure). No page with the in-game text was found."
+    },
+    {
+      "what": "Challenges of Olympus (III): 7",
+      "reason": "Too small for any slider the other goals share: it sits at the end."
+    },
+    {
+      "what": "Three Centaur Generals (III)",
+      "reason": "The story forces all three, and 3 on any useful slider is a floor guess."
+    },
+    {
+      "what": "Fimbulwinter: 3 years",
+      "reason": "One source speaks of the myth, not the game."
+    },
+    {
+      "what": "Mist Echoes for the last axe upgrade: 5000",
+      "reason": "An upgrade price, which KNOWLEDGE.md lists as weak, and close to a published question."
+    },
+    {
+      "what": "Temple of Zeus, Robotos, Ambrosia, Efreet, Bare Hands, Simply Smashing, age of Atreus, all ten Godly Possessions",
+      "reason": "One source each."
+    },
+    {
+      "what": "Height of Cronos, Hades' Kids cyclopes, first challenge of the 2005 game",
+      "reason": "The sources disagree, or one copies the other."
+    }
+  ]
+}
