@@ -5,7 +5,7 @@ const input = {
   blob: new Blob(["x"], { type: "image/png" }),
   filename: "card.png",
   title: "أكوان",
-  text: "غلبت معذه",
+  text: "غلبت مقمق",
 };
 const url = "https://playakwaan.com/try/games-1";
 
@@ -47,7 +47,7 @@ describe("sharing a picture", () => {
     const share = vi.fn().mockResolvedValue(undefined);
     browser({ share, files: true });
     await expect(shareImageOrDownload(input)).resolves.toBe("shared");
-    expect(share.mock.calls[0]![0]).toMatchObject({ text: "غلبت معذه" });
+    expect(share.mock.calls[0]![0]).toMatchObject({ text: "غلبت مقمق" });
   });
 
   it("sends the link on its own line with the picture", async () => {
@@ -56,7 +56,7 @@ describe("sharing a picture", () => {
     await expect(shareImageOrDownload({ ...input, url })).resolves.toBe(
       "shared",
     );
-    expect(share.mock.calls[0]![0].text).toBe(`غلبت معذه\n${url}`);
+    expect(share.mock.calls[0]![0].text).toBe(`غلبت مقمق\n${url}`);
     expect(share.mock.calls[0]![0].files).toHaveLength(1);
   });
 
@@ -69,7 +69,7 @@ describe("sharing a picture", () => {
     );
     expect(share).toHaveBeenCalledWith({
       title: "أكوان",
-      text: "غلبت معذه",
+      text: "غلبت مقمق",
       url,
     });
     expect(click).not.toHaveBeenCalled();
@@ -81,6 +81,6 @@ describe("sharing a picture", () => {
     await expect(shareImageOrDownload({ ...input, url })).resolves.toBe(
       "copied",
     );
-    expect(writeText).toHaveBeenCalledWith(`غلبت معذه\n${url}`);
+    expect(writeText).toHaveBeenCalledWith(`غلبت مقمق\n${url}`);
   });
 });

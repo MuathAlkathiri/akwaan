@@ -24,7 +24,7 @@ const start = () => {
   render(
     <RyoChallenge
       challenge={challenge}
-      opponentName="معذه"
+      opponentName="مقمق"
       onFinish={onFinish}
     />,
   );
@@ -40,7 +40,7 @@ describe("اقرأ خصمك, alone", () => {
     expect(shown()).not.toContain("شاك فيك");
     press(/جيسون/);
     expect(shown()).toContain("صح عليك!");
-    expect(shown()).toContain("معذه كان شاك فيك");
+    expect(shown()).toContain("مقمق كان شاك فيك");
     expect(screen.getByTestId("trial-points-player")).toHaveTextContent("+1");
     expect(screen.getByTestId("trial-points-opponent")).toHaveTextContent("−1");
     expect(score()).toBe("1 : -1");
@@ -56,7 +56,7 @@ describe("اقرأ خصمك, alone", () => {
     next();
 
     press(/Nomad/);
-    expect(shown()).toContain("معذه كان متأكد منك");
+    expect(shown()).toContain("مقمق كان متأكد منك");
     expect(screen.getByTestId("trial-points-player")).toHaveTextContent("0");
     next();
 
@@ -79,7 +79,7 @@ describe("اقرأ خصمك, alone", () => {
     press(/جيسون/);
     next();
     expect(screen.queryByTestId("trial-opponent-answer")).toBeNull();
-    expect(document.body.innerHTML).not.toMatch(/معذه جاوب/);
+    expect(document.body.innerHTML).not.toMatch(/مقمق جاوب/);
     expect(screen.getByRole("button", { name: /متأكد منه/ })).toBeEnabled();
     expect(shown()).not.toMatch(/منهم|فيهم|لكم/);
   });

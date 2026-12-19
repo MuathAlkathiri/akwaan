@@ -28,7 +28,7 @@ const start = () => {
   render(
     <ColourChallenge
       challenge={challenge}
-      opponentName="معذه"
+      opponentName="مقمق"
       onFinish={onFinish}
     />,
   );
@@ -56,7 +56,7 @@ describe("تذكّر اللون, alone", () => {
     expect(screen.getByText("أنت الأقرب!")).toBeInTheDocument();
     const swatch = (name: string) => screen.getByLabelText(name);
     expect(swatch("لونك")).toHaveStyle({ background: hueColour(280) });
-    expect(swatch("لون معذه")).toHaveStyle({ background: hueColour(265) });
+    expect(swatch("لون مقمق")).toHaveStyle({ background: hueColour(265) });
     expect(paint()).toBe(hueColour(285));
     expect(screen.getByTestId("trial-score")).toHaveTextContent("1 : 0");
   });
@@ -107,7 +107,7 @@ describe("تذكّر اللون, alone", () => {
     start();
     pass(3_100);
     pass(15_100);
-    expect(screen.getByText("معذه أقرب")).toBeInTheDocument();
+    expect(screen.getByText("مقمق أقرب")).toBeInTheDocument();
     expect(screen.getByText("ما اخترت لون")).toBeInTheDocument();
   });
 

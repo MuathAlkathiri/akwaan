@@ -71,7 +71,7 @@ describe("the solo trial packs", () => {
     expect(games1).toMatchObject({
       id: "games-1",
       version: 1,
-      opponent: { name: "معذه" },
+      opponent: { name: "مقمق" },
     });
     expect(games1.challenges.map((challenge) => challenge.kind)).toEqual([
       "colour",

@@ -16,11 +16,11 @@ const result = (
 
 describe("the words that go with a result", () => {
   it.each([
-    [result(2, 1, 78), "غلبت معذه 2-1 وجبت 78 من 100. تقدر عليه؟"],
-    [result(1, 2, 54), "معذه غلبني 2-1 وجبت 54 من 100. تقدر عليه؟"],
-    [result(1, 1, 66), "تعادلت مع معذه 1-1 وجبت 66 من 100. تقدر عليه؟"],
+    [result(2, 1, 78), "غلبت مقمق 2-1 وجبت 78 من 100. تقدر عليه؟"],
+    [result(1, 2, 54), "مقمق غلبني 2-1 وجبت 54 من 100. تقدر عليه؟"],
+    [result(1, 1, 66), "تعادلت مع مقمق 1-1 وجبت 66 من 100. تقدر عليه؟"],
   ])("%j", (given, text) => {
-    expect(trialShareText(given, "معذه")).toBe(text);
+    expect(trialShareText(given, "مقمق")).toBe(text);
   });
 });
 
@@ -35,7 +35,7 @@ describe("the share picture", () => {
     await expect(
       renderTrialCardPng({
         result: result(2, 1, 78),
-        opponentName: "معذه",
+        opponentName: "مقمق",
         siteLabel: "playakwaan.com/try",
       }),
     ).resolves.toBeNull();
@@ -78,12 +78,12 @@ describe("the share picture", () => {
     );
     const blob = await renderTrialCardPng({
       result: result(2, 1, 78),
-      opponentName: "معذه",
+      opponentName: "مقمق",
       siteLabel: "playakwaan.com/try",
     });
     expect(blob).toBeInstanceOf(Blob);
     expect(size).toBe("1080x1350");
-    expect(written).toContain("غلبت معذه!");
+    expect(written).toContain("غلبت مقمق!");
     expect(written).toContain("78");
     expect(written).toContain("playakwaan.com/try");
     expect(sources.join()).not.toContain("/try/");

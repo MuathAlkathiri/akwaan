@@ -10,7 +10,7 @@ const IMAGE = {
   url: "/try/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "تقدر على معذه؟ 3 تحديات من أكوان، بدون تسجيل",
+  alt: "تقدر على مقمق؟ 3 تحديات من أكوان، بدون تسجيل",
 };
 
 /** What a shared link says. Names the dare, never a game. */

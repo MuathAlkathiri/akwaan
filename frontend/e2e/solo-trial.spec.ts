@@ -214,7 +214,7 @@ test.describe("the solo trial", () => {
       await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
       await page.goto("/try?from=x");
       await expect(
-        page.getByRole("heading", { name: "تقدر على معذه؟" }),
+        page.getByRole("heading", { name: "تقدر على مقمق؟" }),
       ).toBeVisible();
       await look(page, "00-intro");
 
@@ -238,7 +238,7 @@ test.describe("the solo trial", () => {
       await look(page, "30-race-board");
       await playRace(page);
 
-      await expect(page.getByRole("heading")).toHaveText("غلبت معذه 3-0", {
+      await expect(page.getByRole("heading")).toHaveText("غلبت مقمق 3-0", {
         timeout: 30_000,
       });
       await expect(page.getByTestId("trial-score-total")).toContainText("100");

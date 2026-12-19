@@ -113,7 +113,7 @@ describe("اقرأ خصمك on one person's phone", () => {
     item,
     seconds: 15,
     fraction: 0.75,
-    answeringName: "معذه",
+    answeringName: "مقمق",
     answeringSlot: "2" as const,
     canAct: true,
     sending: false,

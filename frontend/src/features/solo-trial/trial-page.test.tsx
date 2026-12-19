@@ -94,11 +94,11 @@ describe("the solo trial page", () => {
   it("opens on the dare, with no game picture in sight", async () => {
     await open();
     expect(
-      screen.getByRole("heading", { name: "تقدر على معذه؟" }),
+      screen.getByRole("heading", { name: "تقدر على مقمق؟" }),
     ).toBeVisible();
     expect(screen.getByText("3 تحديات، بدون تسجيل")).toBeVisible();
     expect(
-      screen.getByText("معذه خصم تجريبي، وحركاته نفسها للكل"),
+      screen.getByText("مقمق خصم تجريبي، وحركاته نفسها للكل"),
     ).toBeVisible();
     expect(screen.getByRole("button", { name: "ابدأ" })).toBeVisible();
     // Akwaan's own logo is the only picture.
@@ -115,7 +115,7 @@ describe("the solo trial page", () => {
     expect(screen.getByText("التحدي 2 من 3")).toBeVisible();
     play("ryo");
     play("race");
-    expect(screen.getByRole("heading")).toHaveTextContent("غلبت معذه 3-0");
+    expect(screen.getByRole("heading")).toHaveTextContent("غلبت مقمق 3-0");
     expect(screen.getByTestId("trial-score-total")).toHaveTextContent("100");
     expect(events()).toEqual([
       "open",
@@ -165,7 +165,7 @@ describe("the solo trial page", () => {
     );
     await act(async () => undefined);
     expect(
-      screen.getByRole("heading", { name: "تقدر على معذه؟" }),
+      screen.getByRole("heading", { name: "تقدر على مقمق؟" }),
     ).toBeVisible();
   });
 

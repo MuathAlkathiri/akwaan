@@ -62,7 +62,7 @@ const games1Draft: TrialPack = {
   id: "games-1",
   version: 1,
   title: "الألعاب",
-  opponent: { name: "معذه" },
+  opponent: { name: "مقمق" },
   disclaimer: "أسئلة من محبين الألعاب، وما لها علاقة رسمية بالشركات المالكة",
   challenges: [
     {

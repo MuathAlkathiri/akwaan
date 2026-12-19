@@ -49,7 +49,7 @@ describe("the trial's result", () => {
   it("says who won and the score, and that no studio is behind it", () => {
     start(win);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "غلبت معذه 3-0",
+      "غلبت مقمق 3-0",
     );
     expect(screen.getByTestId("trial-score-total")).toHaveTextContent(
       "100 من 100",
@@ -76,7 +76,7 @@ describe("the trial's result", () => {
     expect(send).toHaveBeenCalledWith(
       expect.objectContaining({
         blob,
-        text: "معذه غلبني 2-1 وجبت 54 من 100. تقدر عليه؟",
+        text: "مقمق غلبني 2-1 وجبت 54 من 100. تقدر عليه؟",
         url: "https://playakwaan.com/try/games-1?from=friends",
       }),
     );

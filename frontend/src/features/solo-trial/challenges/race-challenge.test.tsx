@@ -61,7 +61,7 @@ const start = () => {
   render(
     <RaceChallenge
       challenge={challenge}
-      opponentName="معذه"
+      opponentName="مقمق"
       onFinish={onFinish}
     />,
   );
@@ -171,7 +171,7 @@ describe("المرحلة, alone", () => {
       playTurn(turn, "easy", false);
       expect(token("opponent")).toBe(station);
     });
-    expect(shown()).toContain("معذه وصل أبعد");
+    expect(shown()).toContain("مقمق وصل أبعد");
     const next = screen.getByRole("button", { name: "التالي" });
     expect(onFinish).not.toHaveBeenCalled();
     fireEvent.click(next);

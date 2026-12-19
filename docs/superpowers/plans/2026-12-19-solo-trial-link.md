@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A public page, `playakwaan.com/try`, where one person on a phone plays three short challenges against a pre-written opponent called «معذه» and shares the result.
+**Goal:** A public page, `playakwaan.com/try`, where one person on a phone plays three short challenges against a pre-written opponent called «مقمق» and shares the result.
 
 **Architecture:** A new self-contained feature, `frontend/src/features/solo-trial/`. A versioned pack file holds every question and every opponent move; pure functions score it; a reducer runs the session; thin screens reuse the real Match's phone screens and board. Nothing creates a Match. The only backend addition is a small module of anonymous daily counters.
 
@@ -19,7 +19,7 @@
 - No AI, no account, no Match, no balance, no cookies. Answers may be in the page: there are no prizes.
 - Difficulty choices show سهل / متوسط / صعب, the dice range and the reachable stations. **Never the game's name.**
 - Game pictures and sound appear only inside an opened question: not on the intro, link preview, tweet or share card. No game logos.
-- The intro shows «معذه خصم تجريبي، وحركاته نفسها للكل». The result screen shows «أسئلة من محبين الألعاب، وما لها علاقة رسمية بالشركات المالكة».
+- The intro shows «مقمق خصم تجريبي، وحركاته نفسها للكل». The result screen shows «أسئلة من محبين الألعاب، وما لها علاقة رسمية بالشركات المالكة».
 - Clocks: colour shown 3 s, then 15 s to choose; RYO 20 s; level choice 10 s, then متوسط; stage question 15 s.
 - Opponent name, pack title and game names live only in the pack file, never in components or rules.
 - Use `font-play` for UI and `font-question` for questions and choices. Run Prettier and ESLint only on files you changed. `npm run lint` in `backend` rewrites every file: use `npx eslint <files>`.
@@ -92,7 +92,7 @@ In RYO, `trust` is the doubting read and `steal` is the confident one (the repos
 ```ts
 it.each(ALL_TRIAL_PACKS)("$id is valid", (pack) => expect(validateTrialPack(pack)).toEqual([]));
 it("games-1 holds the approved shape", () => {
-  expect(games1).toMatchObject({ id: "games-1", version: 1, opponent: { name: "معذه" } });
+  expect(games1).toMatchObject({ id: "games-1", version: 1, opponent: { name: "مقمق" } });
   expect(games1.challenges.map((c) => c.kind)).toEqual(["colour", "ryo", "race"]);
 });
 ```
@@ -328,9 +328,9 @@ export function ResultScreen(props: { pack: TrialPack; result: TrialResult; shar
 `result` is this run; `shared` is the first run on this device. The card and text always use `shared`. `TrialEvent` is defined in Task 10; create `track.ts` here with the type and a no-op `trackTrial`.
 
 Share text (url on its own line, `https://playakwaan.com/try/<packId>?from=friends`):
-- win: «غلبت معذه 2-1 وجبت 78 من 100. تقدر عليه؟»
-- loss: «معذه غلبني 2-1 وجبت 54 من 100. تقدر عليه؟»
-- tie: «تعادلت مع معذه 1-1 وجبت 66 من 100. تقدر عليه؟»
+- win: «غلبت مقمق 2-1 وجبت 78 من 100. تقدر عليه؟»
+- loss: «مقمق غلبني 2-1 وجبت 54 من 100. تقدر عليه؟»
+- tie: «تعادلت مع مقمق 1-1 وجبت 66 من 100. تقدر عليه؟»
 
 - [ ] **Step 1: Write the failing tests:** the three texts; the share url; a replay with a better score still shares the first result; «احفظ الصورة» downloads; «العبها مع أصحابك» opens a panel with «تحتاجون شاشة كبيرة وجوالاتكم», «ابدأ الحين» linking to `/`, and «أرسلها للقروب»; the disclaimer is shown; existing callers of `shareImageOrDownload` without `url` behave as before.
 - [ ] **Step 2:** Run. Expected: FAIL.
@@ -373,12 +373,12 @@ export function trackTrial(pack: TrialPack, source: TrialSource, event: TrialEve
 **Interfaces — Produces:** `TrialPage({ pack }: { pack: TrialPack })`; `isTrialPath(pathname: string): boolean` (`/try` and `/try/...`, not `/tryout`).
 
 - [ ] **Step 1: Write the failing tests**
-  - Intro shows «تقدر على معذه؟», «3 تحديات، بدون تسجيل», «ابدأ», the scripted-opponent line and no game picture. A full run with mocked challenge modules reaches the result. Saved progress offers «كمّل» and «من البداية». Each event fires once per run.
+  - Intro shows «تقدر على مقمق؟», «3 تحديات، بدون تسجيل», «ابدأ», the scripted-opponent line and no game picture. A full run with mocked challenge modules reaches the result. Saved progress offers «كمّل» and «من البداية». Each event fires once per run.
   - Layout: `/try` renders no site header, footer or background. An unknown pack id is a 404.
 - [ ] **Step 2:** Run. Expected: FAIL.
 - [ ] **Step 3:** Implement. Map `challenge.kind` to its module in one record, so a new kind is one line. Each brief is one sentence plus «يلا». The frame is `100dvh`, at most 430 px wide and centred on a computer. Every screen fits 390×844 and 360×640 without scrolling. Read `?from=` once on mount.
-- [ ] **Step 4:** Metadata: title «تقدر على معذه؟», description «3 تحديات سريعة على جوالك، بدون تسجيل.», canonical `/try/<packId>`. The 1200×630 preview picture uses only Akwaan's mascots, logo and wording. Add `/try` to the sitemap.
-- [ ] **Step 5:** Write the Playwright spec (390×844, backend requests aborted): a full perfect run ends on «غلبت معذه 3-0» and 100; a reload after challenge 1 offers «كمّل». Run both suites, `npm run typecheck` and `npm run build`. Expected: PASS.
+- [ ] **Step 4:** Metadata: title «تقدر على مقمق؟», description «3 تحديات سريعة على جوالك، بدون تسجيل.», canonical `/try/<packId>`. The 1200×630 preview picture uses only Akwaan's mascots, logo and wording. Add `/try` to the sitemap.
+- [ ] **Step 5:** Write the Playwright spec (390×844, backend requests aborted): a full perfect run ends on «غلبت مقمق 3-0» and 100; a reload after challenge 1 offers «كمّل». Run both suites, `npm run typecheck` and `npm run build`. Expected: PASS.
 - [ ] **Step 6:** Commit: `feat(trial): open the solo trial at /try`.
 
 ### Task 12: Pictures and the clip

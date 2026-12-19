@@ -157,7 +157,7 @@ export function TrialButton({
   );
 }
 
-/** «معذه جاوب: 75», one line of a reveal. */
+/** «مقمق جاوب: 75», one line of a reveal. */
 export function RevealLine({
   label,
   value,

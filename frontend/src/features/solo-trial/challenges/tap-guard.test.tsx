@@ -36,7 +36,7 @@ describe("a double tap inside a challenge", () => {
       <TapGuard>
         <RaceChallenge
           challenge={games1.challenges[2] as TrialChallengeOf<"race">}
-          opponentName="معذه"
+          opponentName="مقمق"
           onFinish={vi.fn()}
         />
       </TapGuard>,
@@ -56,7 +56,7 @@ describe("a double tap inside a challenge", () => {
       <TapGuard>
         <RyoChallenge
           challenge={games1.challenges[1] as TrialChallengeOf<"ryo">}
-          opponentName="معذه"
+          opponentName="مقمق"
           onFinish={vi.fn()}
         />
       </TapGuard>,
