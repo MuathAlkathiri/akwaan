@@ -9,7 +9,9 @@ const hide = (hidden: boolean) =>
     document.dispatchEvent(new Event("visibilitychange"));
   });
 
-beforeEach(() => vi.useFakeTimers());
+beforeEach(() => {
+  vi.useFakeTimers();
+});
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();

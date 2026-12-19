@@ -9,8 +9,12 @@ const KEY = "akwaan:trial:games-1:v1";
 const won: ChallengeResult = { winner: "player", points: 24, max: 30 };
 const lost: ChallengeResult = { winner: "opponent", points: 10, max: 30 };
 
-beforeEach(() => localStorage.clear());
-afterEach(() => vi.restoreAllMocks());
+beforeEach(() => {
+  localStorage.clear();
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe("the saved trial", () => {
   it("keeps progress, and forgets it", () => {
