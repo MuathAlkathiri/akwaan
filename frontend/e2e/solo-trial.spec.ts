@@ -162,6 +162,46 @@ test.describe("the solo trial", () => {
     await expect(page.getByText("التحدي 1 من 3")).toBeVisible();
   });
 
+  // The full run plays the hard questions; this one meets every picture.
+  for (const height of [844, 640]) {
+    test(`every picture question fits ${height} high`, async ({ page }) => {
+      test.setTimeout(180_000);
+      if (race.kind !== "race") return;
+      await page.setViewportSize({ width: height > 700 ? 390 : 360, height });
+      await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
+      const done = { winner: "player", points: 25, max: 30 };
+      for (const level of ["easy", "medium", "hard"] as const) {
+        await page.goto("/try");
+        await page.evaluate(
+          ([key, value]) => window.localStorage.setItem(key!, value!),
+          [
+            `akwaan:trial:${games1.id}:v${games1.version}`,
+            JSON.stringify({ progress: [done, done], first: null }),
+          ],
+        );
+        await page.reload();
+        await tap(page, "كمّل");
+        await tap(page, "يلا");
+        for (const [index, turn] of race.turns.entries()) {
+          await tap(page, /^(اختر المستوى|دورك)$/);
+          await tap(page, page.getByTestId(`marhala-difficulty-${level}`));
+          const asked = turn.questions[level];
+          const wrong = asked.options.find(
+            (option) => option.id !== asked.correctOptionId,
+          )!;
+          const answer = page.getByTestId(`marhala-option-${wrong.id}`);
+          await expect(answer).toBeEnabled({ timeout: 15_000 });
+          if (asked.media?.type === "image") {
+            await expect(page.getByAltText(asked.media.alt)).toBeVisible();
+            await look(page, `50-media-${index}-${level}`);
+          }
+          await tap(page, answer);
+          await tap(page, "التالي");
+        }
+      }
+    });
+  }
+
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 360, height: 640 },

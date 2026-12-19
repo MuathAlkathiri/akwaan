@@ -243,7 +243,11 @@ export function MarhalaPhoneAnswer({
         )}
         <h1
           data-testid="marhala-phone-prompt"
-          className="m-0 my-auto text-center font-question text-[25px] font-bold leading-[39px] [text-wrap:balance]"
+          className={cn(
+            "m-0 my-auto text-center font-question text-[25px] font-bold leading-[39px] [text-wrap:balance]",
+            compact &&
+              "[@media(max-height:720px)]:text-[19px] [@media(max-height:720px)]:leading-[28px]",
+          )}
         >
           <BidiText>{prompt}</BidiText>
         </h1>

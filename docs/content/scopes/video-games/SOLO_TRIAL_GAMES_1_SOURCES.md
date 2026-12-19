@@ -40,7 +40,7 @@ Search results were read, not every full page. "Open" marks what one source or n
 | وش اسم هالسلاح؟ | Kilo 141 | [IMFDB](https://www.imfdb.org/wiki/Heckler_%26_Koch_HK433), [Prima](https://primagames.com/tips/call-duty-modern-warfare-kilo-141-everything-you-need-know). Our own question picture |
 | وش اسم هالخريطة؟ | Rust | As above. Our own question picture |
 | وش اسم هالشخصية؟ | كال هامبتون | [Rockstar](https://www.rockstargames.com/VI/cal), [PC Gamer](https://pcgamer.com/games/action/grand-theft-auto/gta6-characters) |
-| الجاكيت والخواتم والفلوس | بوبي آيك | [Rockstar](https://www.rockstargames.com/VI/boobie). Open: needs the picture itself |
-| صوت المعلق | Modern Warfare 2 (2009) | Open: the clip has not been heard, nor compared with the other games |
+| الجاكيت والخواتم والفلوس | بوبي آيك | [Rockstar](https://www.rockstargames.com/VI/boobie). Checked against the picture: `Boobie_Ike_01` on that page |
+| صوت المعلق | Modern Warfare 2 (2009) | Not asked: YouTube refused the download, so the text alternate plays. The clip has still not been heard, nor compared with the other games |
 
 GTA 6 answers rest on what Rockstar published before the game. Check the army question again against the game itself.

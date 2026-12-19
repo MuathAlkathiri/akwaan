@@ -124,7 +124,7 @@ function Picture(props: AttemptProps) {
         onError={props.onFail}
         className={
           loaded
-            ? "max-h-[min(30dvh,270px)] max-w-full rounded-2xl border-[3px] border-brand-navy bg-brand-lavender object-contain"
+            ? "max-h-[min(28dvh,270px)] max-w-full rounded-2xl border-[3px] border-brand-navy bg-brand-lavender object-contain"
             : "absolute size-px opacity-0"
         }
       />

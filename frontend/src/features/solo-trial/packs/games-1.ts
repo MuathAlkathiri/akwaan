@@ -46,9 +46,17 @@ const file = (name: string) => `/try/games-1/${name}`;
 /**
  * The files in `public/try/games-1/`. A question whose picture or clip is not
  * listed here asks its text alternate from the start, so one file can be pulled
- * by deleting its line. Empty until the owner approves fetching them.
+ * by deleting its line. Where each came from: `SOURCES.md` beside them.
+ * `cod-announcer.mp3` is missing: YouTube refused the download.
  */
-const PUBLISHED_FILES: readonly string[] = [];
+const PUBLISHED_FILES: readonly string[] = [
+  "cod-map.webp",
+  "cod-weapon.webp",
+  "fifa-neuer.webp",
+  "fifa-mendes.webp",
+  "gta-cal.webp",
+  "gta-boobie.webp",
+];
 
 const games1Draft: TrialPack = {
   id: "games-1",
