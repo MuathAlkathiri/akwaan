@@ -61,9 +61,136 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
 - Kratos's title: شبح سبارتا (Ghost of Sparta).
 - Weapons: سيوف الفوضى (Blades of Chaos), فأس ليفياثان (Leviathan Axe), رمح دروبنير (Draupnir Spear).
 
+## Researched banks (owner, 2026-12-19)
+
+ثلاث عوائل نصية من حقائق مبحوثة. كل سؤال وخياراته ورقمه من `bank` بالحرف، والمصادر في `content-sources/video-games/god-of-war/` (التفاصيل والمستبعد في `DATA.md`). كل قالب ينوقف لحاله بـ`"status": "paused"`.
+
+### نهايات ما تنسى › كيف انتهى؟ (`famous-ends` › `how-they-fell`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في God of War (2005)، بإيش قضى Kratos على راس الـHydra الكبير؟ | سارية السفينة | مرساة السفينة، قاذف سهام عملاق، باب حديد |
+| في God of War: Ghost of Sparta، أي شخصية رماها Kratos في الحمم عشان يقدر يعبر؟ | Midas | Deimos، Erinys، Callisto |
+| في God of War II، وش استخدم Kratos عشان ينهي Theseus آخر القتال؟ | باب | مطرقة، خطّاف، جسر |
+| في God of War II، Kratos رمى Perseus آخر القتال. على إيش علق؟ | خطّاف | سارية سفينة، رمح تمثال، ترس كبير |
+| في God of War II، وش اللي دخل في فم الـKraken وقضى عليه؟ | جسر | سارية سفينة، خطّاف، رمح |
+| في God of War II، بإيش قضى Kratos على Clotho من الـSisters of Fate؟ | شفرة عملاقة | باب حديد، مطرقة ثقيلة، خطّاف كبير |
+| في نهاية God of War II، مين تلقّى ضربة Kratos بدال Zeus؟ | Athena | Gaia، Hera، Hermes |
+| في God of War III، أي إله تعرض الكاميرا نهايته من منظوره هو؟ | Poseidon | Helios، Hades، Hermes |
+| في God of War III، كيف أنهى Kratos السجين Peirithous؟ | بنار Cerberus | بسهام Bow of Apollo، بـClaws of Hades، رماه في River Styx |
+| في God of War III، أي إله انقطعت رجوله وهو يقاتل Kratos؟ | Hermes | Helios، Hades، Poseidon |
+| في God of War III، بأي سلاح وجّه Kratos الضربات الأخيرة لـHercules؟ | Nemean Cestus | Blades of Exile، Claws of Hades، Blade of Olympus |
+| في God of War III، Hera غلطت على مين قبل ما يقتلها Kratos؟ | Pandora | Calliope، Athena، Aphrodite |
+| في God of War III، وين ضحّت Pandora بنفسها؟ | Flame of Olympus | River Styx، Labyrinth، Hera's Gardens |
+| في God of War III، جزء من قتال Zeus الأخير يصير داخل جسم مين؟ | Gaia | Cronos، Atlas، Perses |
+| في نهاية God of War III، بإيش وجّه Kratos آخر ضرباته لـZeus؟ | يدينه | Blade of Olympus، Blades of Exile، Nemean Cestus |
+| في God of War: Ascension، مين طلب من Kratos يقتله عشان ينكسر القسم مع Ares؟ | Orkos | Aletheia، Castor، Aegaeon |
+| في نهاية God of War (2018)، Kratos قتل Baldur عشان ينقذ مين؟ | Freya | Atreus، Mimir، Sindri |
+| في God of War (2018)، مين طلب من Kratos يقطع راسه؟ | Mimir | Baldur، Brok، Sindri |
+| في God of War (2018)، وش لازم ياخذ Kratos من حارس جسر Helheim عشان يعالج Atreus؟ | قلبه | عينه، دمه، قرنه |
+| في God of War (2018)، بإيش ثبّتوا التنين Hræzlyr آخر القتال؟ | رافعة | عمود، جسر، مرساة |
+| في God of War Ragnarök، Kratos أنهى Alva بسلاحها هي. وش كان؟ | سيف | رمح، قوس، منجل |
+| في God of War Ragnarök، كيف انتهى قتال Nidhogg؟ | تسكّر عليه شق بين العوالم | طاحت عليه شجرة، انضرب بمطرقة Thor، غرق في البحيرة |
+| في بداية God of War Ragnarök، وش سبب موت الذيب Fenrir؟ | المرض | هجوم دب، ضربة من Thor، سهم صياد |
+
+### نهايات ما تنسى › مين سوّاها؟ (`famous-ends` › `who-did-it`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في نهاية God of War Ragnarök، مين كسر الكرة اللي فيها روح Odin؟ | Sindri | Kratos، Atreus، Freya |
+| في God of War Ragnarök، Odin كان متنكر بشكل مين لما قتل Brok؟ | Tyr | Freyr، Surtr، Thor |
+| في God of War Ragnarök، على يد مين مات Thor؟ | Odin | Kratos، Surtr، Sindri |
+| في God of War Ragnarök، مين نقل روح Fenrir لجسم Garm؟ | Atreus | Kratos، Angrboda، Freya |
+| في God of War Ragnarök، مين وجّه الضربة الأخيرة لـGná ملكة الـValkyries؟ | Freya | Kratos، Atreus، Sigrún |
+| في God of War (2018)، مين قتل Modi ولد Thor؟ | Atreus | Kratos، Baldur، Freya |
+| في God of War: Ghost of Sparta، مين قتل Deimos أخو Kratos؟ | Thanatos | Ares، Erinys، Zeus |
+
+### نهايات ما تنسى › وش صار بعده؟ (`famous-ends` › `after-the-gods`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في God of War III، موت Hermes وش سبّب لليونان؟ | انتشر المرض | ثارت البراكين، تجمدت البحار، انشقت الأرض |
+| في God of War III، وش اختفى من اليونان بسبب موت Hera؟ | النباتات | الشمس، النار، الطيور |
+
+### غنايم الرحلة › من وين جا؟ (`journey-finds` › `loot-source`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في God of War III، مين صنع الـNemesis Whip لـKratos؟ | Hephaestus | Daedalus، Athena، Aphrodite |
+| في God of War III، هزيمة مين تعطي Kratos الـBoreas Icestorm؟ | Skorpius | Cronos، Hercules، Hermes |
+| في God of War III، من مين أخذ Kratos الـBow of Apollo؟ | Peirithous | Helios، Hermes، Hades |
+| في God of War III، وين لقى Kratos الـOmphalos Stone؟ | في بطن Cronos | في قلب Gaia، في قصر Hades، في متاهة Daedalus |
+| في God of War (2005)، مين من الآلهة خلّى Kratos يستخدم راس Medusa كسلاح؟ | Aphrodite | Athena، Artemis، Hades |
+| في God of War II، السلاح اللي يحجّر الأعداء هو راس مين؟ | Euryale | Medusa، Stheno، Clotho |
+| في God of War Ragnarök، الـDraupnir Spear انصنع خصيصًا لمواجهة مين؟ | Heimdall | Thor، Odin، Garm |
+| في قصة God of War (2005)، مين عطى Kratos الـBlades of Chaos؟ | Ares | Athena، Zeus، Hephaestus |
+
+### غنايم الرحلة › وش تسوي لك؟ (`journey-finds` › `godly-possession`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في God of War III، وش يعطيك Zeus' Eagle؟ | Rage of Sparta ما تخلص | سحر ما يخلص، Red Orbs مضروبة في 10، ضربات الكومبو تنحسب بـ3 |
+| الـHades' Helm في God of War III، وش يسوي لك؟ | يكبّر الدم والسحر والـItem | يعطيك Rage of Sparta ما تخلص، يحل الـQTE لحاله، يخفف عليك الضرر |
+| وش تأثير Helios' Shield في God of War III؟ | ضربات الكومبو تنحسب بـ3 | الضرر عليك يخف، السحر ما يخلص، Red Orbs مضروبة في 10 |
+| في God of War III، أي Godly Possession تخلي السحر ما يخلص؟ | Poseidon's Conch Shell | Zeus' Eagle، Hephaestus' Ring، Hermes' Coin |
+| أي Godly Possession تخلي الـBlades of Athena متاحة طول God of War III؟ | Aphrodite's Garter | Zeus' Eagle، Hera's Chalice، Hephaestus' Ring |
+| الـHephaestus' Ring في God of War III، وش فايدته؟ | يحل أغلب الـQTE لحاله | يخلي الـItems ما تخلص، يضاعف الـRed Orbs، يخفف عليك الضرر |
+| في God of War III، أي Godly Possession تخلي طاقة الـItems ما تخلص؟ | Daedalus' Schematics | Hephaestus' Ring، Hermes' Coin، Helios' Shield |
+| أي Godly Possession في God of War III تنقص دمك بدل ما تساعدك؟ | Hera's Chalice | Aphrodite's Garter، Poseidon's Conch Shell، Daedalus' Schematics |
+
+### غنايم الرحلة › وين تلقاه؟ (`journey-finds` › `optional-boss-place`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في God of War (2018)، في أي عالم قتال الـValkyrie اللي اسمها Olrun؟ | Alfheim | Helheim، Niflheim، Muspelheim |
+| الـValkyrie اللي اسمها Róta في God of War (2018)، أي عالم مكانها؟ | Helheim | Alfheim، Niflheim، Muspelheim |
+| في God of War (2018)، أي عالم فيه قتال الـValkyrie اللي اسمها Göndul؟ | Muspelheim | Niflheim، Alfheim، Helheim |
+| قتال الـValkyrie اللي اسمها Hildr في God of War (2018)، في أي عالم؟ | Niflheim | Muspelheim، Alfheim، Helheim |
+| في God of War (2018)، الـValkyrie اللي اسمها Gunnr في أي منطقة من Midgard؟ | Thamur's Corpse | The Foothills، The Mountain، The River Pass |
+| الـValkyrie اللي اسمها Geirdriful في God of War (2018)، وين غرفتها في Midgard؟ | The Foothills | Thamur's Corpse، The Mountain، The River Pass |
+| في God of War (2018)، أي منطقة من Midgard فيها الـValkyrie اللي اسمها Eir؟ | The Mountain | The Foothills، Thamur's Corpse، The River Pass |
+| في God of War (2018)، أي Valkyrie ما ينفتح قتالها إلا بعد هزيمة الثمان الباقيات؟ | Sigrún | Gunnr، Hildr، Göndul |
+| في God of War Ragnarök، في أي عالم قبر Fraekni the Zealous من الـBerserkers؟ | Midgard | Svartalfheim، Vanaheim، Alfheim |
+| Bodvar وStarolfr من الـBerserkers يقاتلون سوا. في أي عالم من God of War Ragnarök؟ | Svartalfheim | Midgard، Niflheim، Vanaheim |
+| في God of War Ragnarök، أي عالم فيه قتال Hardrefill the Callous من الـBerserkers؟ | Svartalfheim | Alfheim، Midgard، Niflheim |
+| Beigadr the Feared من الـBerserkers، في أي عالم من God of War Ragnarök؟ | Svartalfheim | Vanaheim، Alfheim، Midgard |
+| في God of War Ragnarök، في أي عالم قتال Svipdagr والـSisters of Illska مع بعض؟ | Alfheim | Vanaheim، Niflheim، Midgard |
+| قتال Hjalti the Stolid من الـBerserkers، في أي عالم من God of War Ragnarök؟ | Alfheim | Svartalfheim، Vanaheim، Niflheim |
+| في God of War Ragnarök، قبر Hvitserkr the Bold من الـBerserkers موجود في أي عالم؟ | Vanaheim | Midgard، Alfheim، Svartalfheim |
+| في أي عالم قبر Haklangr the Bearded من الـBerserkers في God of War Ragnarök؟ | Vanaheim | Niflheim، Svartalfheim، Alfheim |
+| في God of War Ragnarök، أي عالم فيه Skjothendi the Unerring من الـBerserkers؟ | Niflheim | Alfheim، Vanaheim، Svartalfheim |
+| في God of War Ragnarök، في أي عالم قبر King Hrolf ملك الـBerserkers؟ | Midgard | Niflheim، Svartalfheim، Vanaheim |
+
+### أرقام الرحلة › أرقام كبيرة (`remembered-numbers` › `big-goals`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في God of War III، كم سطل دم يحتاج تروفي Bloody Hell؟ | 500 سطل | 100 إلى 3000 |
+| كم ضربة في كومبو واحد يحتاج تروفي Hit Man في God of War III؟ | 1000 ضربة | 100 إلى 3000 |
+| في God of War (2018)، كم عدو لازم ينقتل عشان ينفتح تروفي All Will Fall؟ | 1000 عدو | 100 إلى 3000 |
+| تحدي Knockout في God of War III كله رمي أعداء برا الساحة. كم نقطة يحتاج في 60 ثانية؟ | 1000 نقطة | 100 إلى 3000 |
+
+### أرقام الرحلة › أرقام صغيرة (`remembered-numbers` › `small-goals`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| تروفي Nice Tan في God of War III على تعمية الأعداء بالـHead of Helios. كم عدو يحتاج؟ | 100 عدو | 5 إلى 300 |
+| في God of War III فيه تروفي على حرق الأعداء بالـBow of Apollo. كم عدو يحتاج؟ | 100 عدو | 5 إلى 300 |
+| في God of War III، كم ركلة للكلاب يحتاج تروفي Obedience School؟ | 50 ركلة | 5 إلى 300 |
+| كم عين Cyclops يحتاج زي General Kratos عشان ينفتح في God of War II؟ | 20 عين | 5 إلى 300 |
+
+### أرقام الرحلة › رقم من القصة (`remembered-numbers` › `story-numbers`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في God of War (2018)، Mimir حكى إن Odin شنق نفسه عشان المعرفة. كم يوم قعد ميت؟ | 9 يوم | 1 إلى 150 |
+| في بداية God of War (2005)، كم سنة صار لـKratos وهو يخدم الآلهة؟ | 10 سنة | 1 إلى 150 |
+| في God of War (2018)، Baldur قال لـFreya إنه يحلم بلحظة المواجهة من كم سنة؟ | 100 سنة | 1 إلى 150 |
+| في God of War III، Hercules اعتبر قتل Kratos واحدة من مهامه المشهورة. ترتيبها كم؟ | 13 في الترتيب | 1 إلى 150 |
+
 ## Machine-Readable Family Catalog
 
-هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك معتمدة في هذا التصميم.
+هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. لا توجد عوائل اقرأ خصمك في ذاك التصميم؛ انضافت بعده `required-weapon` و`famous-ends` و`journey-finds`، وكلها من `bank`.
 
 ```akwaan-families
 {
@@ -1982,6 +2109,2769 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
       "evidenceType": "image",
       "imageAcquisition": "upload",
       "capacity": 6
+    },
+    {
+      "familyKey": "famous-ends",
+      "name": "نهايات ما تنسى",
+      "description": "سؤال مكتوب عن نهاية زعيم أو شخصية في جزء مسمّى: كيف انتهى، مين اللي أنهاه، ووش صار لليونان بعده. السؤال والخيارات من bank بالحرف (content-sources/video-games/god-of-war/famous-ends.json). النهايات اللي يكشفها الاسم ما تدخل.",
+      "playerSolve": "تتذكر المشهد نفسه وتختار الأداة أو الشخصية",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "how-they-fell",
+          "name": "كيف انتهى؟",
+          "brief": "نهاية زعيم أو شخصية: الأداة أو الطريقة أو الموقف؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 23
+        },
+        {
+          "key": "who-did-it",
+          "name": "مين سوّاها؟",
+          "brief": "مين اللي كان ورا النهاية، والجواب غالبًا مو Kratos؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 7
+        },
+        {
+          "key": "after-the-gods",
+          "name": "وش صار بعده؟",
+          "brief": "الكارثة اللي صارت لليونان بعد موت إله؛ السؤال والخيارات من bank بالحرف.",
+          "batchShare": 0.1,
+          "evidenceType": "none",
+          "capacity": 2
+        }
+      ],
+      "bank": [
+        {
+          "key": "fell-hydra",
+          "variant": "how-they-fell",
+          "difficulty": "easy",
+          "brief": "In God of War (2005) Kratos finishes the main Hydra head with a ship's mast. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Hydra"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Kratos killed the beast by driving a ship's mast through its main head."
+            },
+            {
+              "source": "Den of Geek",
+              "url": "https://www.denofgeek.com/games/most-brutal-god-of-war-moments-kills/",
+              "quote": "Kratos using his blades to stab the hydra through the damn mouth with the ship’s mast became an iconic visual that drew millions into the GoW universe and launched a franchise that, 17 years later, is as strong as ever."
+            }
+          ],
+          "prompt": "في God of War (2005)، بإيش قضى Kratos على راس الـHydra الكبير؟",
+          "options": [
+            "سارية السفينة",
+            "مرساة السفينة",
+            "قاذف سهام عملاق",
+            "باب حديد"
+          ],
+          "reasons": [
+            "القتال كله فوق سفينة، فالمرساة أول بديل يخطر",
+            "هذا اللي قضى على Pandora's Guardian في نفس الجزء",
+            "الباب نهاية Theseus في الجزء الثاني"
+          ]
+        },
+        {
+          "key": "fell-midas",
+          "variant": "how-they-fell",
+          "difficulty": "hard",
+          "brief": "In Ghost of Sparta Kratos throws King Midas into the lava so he can cross. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Midas"
+          ],
+          "readings": [
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "He is later encountered crying in a cavern before Kratos beats him unconscious and throws him into the lava to turn it to gold so he can cross."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Kratos",
+              "quote": "Dealing with King Midas, the King who has the ability to turn everything he touches into gold, Kratos used him as a bridge for him to cross the lava; until finally reaching the ocean where a huge whirlpool had formed as a result for the destruction of Atlantis."
+            }
+          ],
+          "prompt": "في God of War: Ghost of Sparta، أي شخصية رماها Kratos في الحمم عشان يقدر يعبر؟",
+          "options": [
+            "Midas",
+            "Deimos",
+            "Erinys",
+            "Callisto"
+          ],
+          "reasons": [
+            "شخصية أساسية في نفس الجزء، بس نهايته على يد Thanatos",
+            "زعيمة من نفس الجزء، ونهايتها بـBlades of Athena",
+            "زعيمة من نفس الجزء، وKratos أنهاها في قتال"
+          ]
+        },
+        {
+          "key": "fell-theseus",
+          "variant": "how-they-fell",
+          "difficulty": "medium",
+          "brief": "In God of War II Kratos ends the Theseus fight by smashing him with a door. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Theseus"
+          ],
+          "readings": [
+            {
+              "source": "Den of Geek",
+              "url": "https://www.denofgeek.com/games/most-brutal-god-of-war-moments-kills/",
+              "quote": "He soon gets his comeuppance for sitting on the sidelines, though, when, at the end of the battle, Kratos impales Theseus with his own double-bladed sword and then slams his skull in the aforementioned giant doorway until it turns to mush."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+              "quote": "After an extended battle, Kratos uses Theseus' own spear against him by impaling him to the door, using the key to open the door, then repeatedly smashing the door on his head until he dies."
+            }
+          ],
+          "prompt": "في God of War II، وش استخدم Kratos عشان ينهي Theseus آخر القتال؟",
+          "options": [
+            "باب",
+            "مطرقة",
+            "خطّاف",
+            "جسر"
+          ],
+          "reasons": [
+            "المطرقة نهاية Barbarian King في نفس الجزء",
+            "الخطّاف نهاية Perseus في نفس الجزء",
+            "الجسر نهاية Kraken في نفس الجزء"
+          ]
+        },
+        {
+          "key": "fell-perseus",
+          "variant": "how-they-fell",
+          "difficulty": "medium",
+          "brief": "In God of War II Kratos throws Perseus onto a big hook. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Perseus"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+              "quote": "throws him through a wall into a hook, killing him instantly"
+            },
+            {
+              "source": "WatchMojo",
+              "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+              "quote": "After slamming his head against the wall and holding him underwater, Kratos sticks a Blade of Chaos in his chest and hurls him into a giant hook."
+            }
+          ],
+          "prompt": "في God of War II، Kratos رمى Perseus آخر القتال. على إيش علق؟",
+          "options": [
+            "خطّاف",
+            "سارية سفينة",
+            "رمح تمثال",
+            "ترس كبير"
+          ],
+          "reasons": [
+            "السارية نهاية Hydra في الجزء الأول",
+            "المكان فيه زخارف وتماثيل، فالرمح يبان منطقي",
+            "أجزاء السلسلة مليانة تروس وآلات"
+          ]
+        },
+        {
+          "key": "fell-kraken",
+          "variant": "how-they-fell",
+          "difficulty": "medium",
+          "brief": "In God of War II a bridge goes through the Kraken's mouth. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Kraken"
+          ],
+          "readings": [
+            {
+              "source": "WhatCulture",
+              "url": "https://whatculture.com/gaming/god-of-war-ranking-the-10-best-boss-battles?page=10",
+              "quote": "This entry narrowly knocked a lot of strong contenders away due to the combination of the battle coming with a puzzle that begins the fight, and more importantly, an insanely gruesome kill when Kratos launches a bridge through the Kraken's open mouth, impaling it for the finish."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+              "quote": "After a few rounds of battling the Beast, Kratos stabs its tentacles, knocking it off balance, and uses a lever to extend a bridge, sending the bridge straight through the Kraken's mouth, killing it."
+            }
+          ],
+          "prompt": "في God of War II، وش اللي دخل في فم الـKraken وقضى عليه؟",
+          "options": [
+            "جسر",
+            "سارية سفينة",
+            "خطّاف",
+            "رمح"
+          ],
+          "reasons": [
+            "السارية نهاية Hydra، وحش البحر حق الجزء الأول",
+            "الخطّاف نهاية Perseus في نفس الجزء",
+            "الرمح نهاية Dark Rider في نفس الجزء"
+          ]
+        },
+        {
+          "key": "fell-clotho",
+          "variant": "how-they-fell",
+          "difficulty": "hard",
+          "brief": "In God of War II Clotho, one of the Sisters of Fate, is killed by a giant swinging blade. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Clotho"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+              "quote": "Kratos manages to impale her skull with a giant swinging blade-like pendulum, killing her"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/godofwar2/the-loom-chamber-part-1/zbb4e",
+              "quote": "Use the lever in the middle to bring about a giant blade."
+            }
+          ],
+          "prompt": "في God of War II، بإيش قضى Kratos على Clotho من الـSisters of Fate؟",
+          "options": [
+            "شفرة عملاقة",
+            "باب حديد",
+            "مطرقة ثقيلة",
+            "خطّاف كبير"
+          ],
+          "reasons": [
+            "الباب نهاية Theseus في نفس الجزء",
+            "المطرقة نهاية Barbarian King في نفس الجزء",
+            "الخطّاف نهاية Perseus في نفس الجزء"
+          ]
+        },
+        {
+          "key": "fell-athena",
+          "variant": "how-they-fell",
+          "difficulty": "medium",
+          "brief": "At the end of God of War II Athena takes the blow Kratos aimed at Zeus. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Athena"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+              "quote": "to save Zeus by stepping in the way of Kratos' killing blow"
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "However, when Kratos attempts to deliver the final blow to Zeus, she intervenes causing her to take the killing blow instead."
+            }
+          ],
+          "prompt": "في نهاية God of War II، مين تلقّى ضربة Kratos بدال Zeus؟",
+          "options": [
+            "Athena",
+            "Gaia",
+            "Hera",
+            "Hermes"
+          ],
+          "reasons": [
+            "حاضرة في القصة كلها، بس هي في صف Kratos وقتها",
+            "زوجة Zeus، ونهايتها في الجزء الثالث",
+            "من آلهة Olympus، ونهايته في الجزء الثالث"
+          ]
+        },
+        {
+          "key": "fell-poseidon",
+          "variant": "how-they-fell",
+          "difficulty": "easy",
+          "brief": "In God of War III Poseidon's death is shown from his own point of view. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Olympian gods in God of War III",
+            "Poseidon"
+          ],
+          "readings": [
+            {
+              "source": "WatchMojo",
+              "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+              "quote": "every blow is shown from Poseidon’s point of view"
+            },
+            {
+              "source": "Den of Geek",
+              "url": "https://www.denofgeek.com/games/most-brutal-god-of-war-moments-kills/",
+              "quote": "the camera switches to a first-person view from Poseidon’s perspective"
+            }
+          ],
+          "prompt": "في God of War III، أي إله تعرض الكاميرا نهايته من منظوره هو؟",
+          "options": [
+            "Poseidon",
+            "Helios",
+            "Hades",
+            "Hermes"
+          ],
+          "reasons": [
+            "مشهد Helios مشهور، بس الكاميرا برا",
+            "قتاله كبير في نفس الجزء، بس الكاميرا برا",
+            "مشهده مشهور في نفس الجزء، بس الكاميرا برا"
+          ]
+        },
+        {
+          "key": "fell-peirithous",
+          "variant": "how-they-fell",
+          "difficulty": "hard",
+          "brief": "In God of War III Kratos burns Peirithous with a Cerberus. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Peirithous"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Burned alive by Cerberus."
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "Instead, Kratos returns with a Cerberus Mongrel, burns him to death, and takes the bow for himself."
+            }
+          ],
+          "prompt": "في God of War III، كيف أنهى Kratos السجين Peirithous؟",
+          "options": [
+            "بنار Cerberus",
+            "بسهام Bow of Apollo",
+            "بـClaws of Hades",
+            "رماه في River Styx"
+          ],
+          "reasons": [
+            "القوس أخذه Kratos من Peirithous بعد ما انتهى، مو قبل",
+            "سلاح من نفس المنطقة، أخذه من Hades بعدها",
+            "النهر قريب في نفس العالم"
+          ]
+        },
+        {
+          "key": "fell-hermes",
+          "variant": "how-they-fell",
+          "difficulty": "easy",
+          "brief": "In God of War III Kratos cuts off the legs of Hermes. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Olympian gods in God of War III",
+            "Hermes"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Legs cut off with the Blades of Exile."
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "It finally ends in an area where the two battle openly with Kratos emerging victorious after ripping off Hermes’s legs."
+            }
+          ],
+          "prompt": "في God of War III، أي إله انقطعت رجوله وهو يقاتل Kratos؟",
+          "options": [
+            "Hermes",
+            "Helios",
+            "Hades",
+            "Poseidon"
+          ],
+          "reasons": [
+            "Helios خسر راسه مو رجوله",
+            "Hades انسحبت روحه بسلاحه",
+            "Poseidon نهايته كانت بكسر الرقبة"
+          ]
+        },
+        {
+          "key": "fell-hercules",
+          "variant": "how-they-fell",
+          "difficulty": "easy",
+          "brief": "In God of War III Kratos beats Hercules with the Nemean Cestus. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Hercules"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Face bashed until mutilated with his Nemean Cestus."
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "Though possessing enormous strength, Hercules is eventually overpowered and beaten to death by Kratos with his own gauntlets."
+            }
+          ],
+          "prompt": "في God of War III، بأي سلاح وجّه Kratos الضربات الأخيرة لـHercules؟",
+          "options": [
+            "Nemean Cestus",
+            "Blades of Exile",
+            "Claws of Hades",
+            "Blade of Olympus"
+          ],
+          "reasons": [
+            "سلاح Kratos الأساسي في الجزء، وفيه قطع رجول Hermes",
+            "معه وقتها، بس استخدمه على Hades",
+            "سلاح نهايات مشهورة مثل Perses، مو Hercules"
+          ]
+        },
+        {
+          "key": "fell-hera",
+          "variant": "how-they-fell",
+          "difficulty": "medium",
+          "brief": "In God of War III Kratos kills Hera after she insults Pandora. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Hera"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+              "quote": "breaks Hera's neck after she insults Pandora"
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "Weakened but angry, Hera yells at Kratos for his actions and when he tries to leave the garden, she insults Pandora — which provokes Kratos into snapping her neck."
+            }
+          ],
+          "prompt": "في God of War III، Hera غلطت على مين قبل ما يقتلها Kratos؟",
+          "options": [
+            "Pandora",
+            "Calliope",
+            "Athena",
+            "Aphrodite"
+          ],
+          "reasons": [
+            "بنت Kratos، فطبيعي يعصّب عشانها",
+            "قريبة من Kratos طول السلسلة",
+            "من شخصيات نفس الجزء، قابلها Kratos في غرفتها"
+          ]
+        },
+        {
+          "key": "fell-pandora",
+          "variant": "how-they-fell",
+          "difficulty": "medium",
+          "brief": "In God of War III Pandora sacrifices herself in the Flame of Olympus. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Pandora"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Sacrificed herself into the Flame of Olympus."
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "When they reach the Box, Pandora attempts to throw herself into the flames despite Kratos’s protests."
+            }
+          ],
+          "prompt": "في God of War III، وين ضحّت Pandora بنفسها؟",
+          "options": [
+            "Flame of Olympus",
+            "River Styx",
+            "Labyrinth",
+            "Hera's Gardens"
+          ],
+          "reasons": [
+            "نهر العالم السفلي، وKratos نفسه طاح فيه",
+            "المكان اللي كانت محبوسة فيه قبلها",
+            "مكان نهاية Hera في نفس الجزء"
+          ]
+        },
+        {
+          "key": "fell-inside-gaia",
+          "variant": "how-they-fell",
+          "difficulty": "medium",
+          "brief": "Near the end of God of War III Kratos fights Zeus beside Gaia's heart, inside her body. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Gaia"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+              "quote": "finally, Gaia is killed when Kratos impales Zeus against her heart"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/godofwar3/zeus/zf247b",
+              "quote": "Pay attention to Gaia's heart during the fight"
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "Kratos impales Zeus against Gaia’s heart with the Blade of Olympus and then escapes."
+            }
+          ],
+          "prompt": "في God of War III، جزء من قتال Zeus الأخير يصير داخل جسم مين؟",
+          "options": [
+            "Gaia",
+            "Cronos",
+            "Atlas",
+            "Perses"
+          ],
+          "reasons": [
+            "Kratos دخل جوفه في نفس الجزء، بس مو في قتال Zeus",
+            "تايتن تمشي على جسمه في الجزء الثاني",
+            "تايتن من نفس الجزء، انتهى قبلها بـBlade of Olympus"
+          ]
+        },
+        {
+          "key": "fell-zeus",
+          "variant": "how-they-fell",
+          "difficulty": "medium",
+          "brief": "At the very end of God of War III Kratos beats Zeus to death with his bare hands. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Zeus"
+          ],
+          "readings": [
+            {
+              "source": "ConsolePulse",
+              "url": "https://consolepulse.com/playstation/god-of-war/guides/god-of-war-3-ending-explained",
+              "quote": "Kratos then returns to the ruined world and kills Zeus with his bare hands."
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "After being lead out by the spiritual guidance of Pandora and his family, Kratos breaks free and beats Zeus to death."
+            }
+          ],
+          "prompt": "في نهاية God of War III، بإيش وجّه Kratos آخر ضرباته لـZeus؟",
+          "options": [
+            "يدينه",
+            "Blade of Olympus",
+            "Blades of Exile",
+            "Nemean Cestus"
+          ],
+          "reasons": [
+            "طعنه فيها قبل، بس Zeus رجع بعدها",
+            "سلاح Kratos الأساسي في الجزء",
+            "سلاح لكم، بس هذي نهاية Hercules"
+          ]
+        },
+        {
+          "key": "fell-orkos",
+          "variant": "how-they-fell",
+          "difficulty": "hard",
+          "brief": "In Ascension Orkos asks Kratos to kill him to break the oath to Ares. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Orkos"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Allowed Kratos to kill him by stabbing him in the stomach."
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "After Kratos defeats them, Orkos asks Kratos to kill him since his life is still proof of his oath to Ares."
+            }
+          ],
+          "prompt": "في God of War: Ascension، مين طلب من Kratos يقتله عشان ينكسر القسم مع Ares؟",
+          "options": [
+            "Orkos",
+            "Aletheia",
+            "Castor",
+            "Aegaeon"
+          ],
+          "reasons": [
+            "ساعدت Kratos في نفس الجزء، بس ماتت من إصابتها",
+            "خصم في نفس الجزء، وKratos طيّحه في القتال",
+            "كسر قسمه هو وتعاقب عليه"
+          ]
+        },
+        {
+          "key": "fell-baldur",
+          "variant": "how-they-fell",
+          "difficulty": "easy",
+          "brief": "At the end of God of War (2018) Kratos kills Baldur to save Freya. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Baldur"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_(2018)",
+              "quote": "he attempts to strangle Freya, forcing Kratos to kill him"
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "She allows him to do this while expressing love, but Kratos steps in and breaks his neck in order to save her."
+            }
+          ],
+          "prompt": "في نهاية God of War (2018)، Kratos قتل Baldur عشان ينقذ مين؟",
+          "options": [
+            "Freya",
+            "Atreus",
+            "Mimir",
+            "Sindri"
+          ],
+          "reasons": [
+            "ولد Kratos ومعه في القتال، بس الخطر وقتها مو عليه",
+            "معهم طول الرحلة، بس الخطر وقتها مو عليه",
+            "من أصحاب Kratos، بس مو موجود في المشهد"
+          ]
+        },
+        {
+          "key": "fell-mimir",
+          "variant": "how-they-fell",
+          "difficulty": "easy",
+          "brief": "In God of War (2018) Mimir asks Kratos to cut off his head. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Mimir"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Mimir Kratos Beheaded. Brought back to life as a head by the Vanir goddess Freya just hours after his death."
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "As per Mimir's instructions, Kratos cleanly chops off his head which effectively kills him."
+            }
+          ],
+          "prompt": "في God of War (2018)، مين طلب من Kratos يقطع راسه؟",
+          "options": [
+            "Mimir",
+            "Baldur",
+            "Brok",
+            "Sindri"
+          ],
+          "reasons": [
+            "خصم Kratos في نفس الجزء، ونهايته بكسر الرقبة",
+            "حداد يساعد Kratos، ونهايته في Ragnarök",
+            "حداد يساعد Kratos، وعايش لين Ragnarök"
+          ]
+        },
+        {
+          "key": "fell-bridge-keeper",
+          "variant": "how-they-fell",
+          "difficulty": "medium",
+          "brief": "In God of War (2018) Kratos needs the Helheim Bridge Keeper's heart to heal Atreus. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Bridge Keeper"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_(2018)",
+              "quote": "Freya instructs Kratos to retrieve the heart of a particular troll in Helheim"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/the-sickness/zbad4b",
+              "quote": "Kill the foe, jump on his corpse and rip his heart from his chest."
+            }
+          ],
+          "prompt": "في God of War (2018)، وش لازم ياخذ Kratos من حارس جسر Helheim عشان يعالج Atreus؟",
+          "options": [
+            "قلبه",
+            "عينه",
+            "دمه",
+            "قرنه"
+          ],
+          "reasons": [
+            "Kratos يطعنه في عيونه بالقتال، بس مو هي العلاج",
+            "الدم علاج معروف في القصص",
+            "وحش ضخم، والقرون من غنايم السلسلة"
+          ]
+        },
+        {
+          "key": "fell-hraezlyr",
+          "variant": "how-they-fell",
+          "difficulty": "hard",
+          "brief": "In God of War (2018) the dragon Hræzlyr is pinned with a crane at the end of the fight. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Hræzlyr"
+          ],
+          "readings": [
+            {
+              "source": "WatchMojo",
+              "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+              "quote": "With a little help from Atreus, Kratos pins the beast in place with a crane before pulling it into a spike of highly explosive World Tree sap."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/dragon-from-inside-the-mountain-stage/zb101ed",
+              "quote": "In the final part of the duel there will be an opportunity to use the crane to kill the beast."
+            }
+          ],
+          "prompt": "في God of War (2018)، بإيش ثبّتوا التنين Hræzlyr آخر القتال؟",
+          "options": [
+            "رافعة",
+            "عمود",
+            "جسر",
+            "مرساة"
+          ],
+          "reasons": [
+            "القتال في مبنى على الجبل، فالعمود يبان منطقي",
+            "الجسر نهاية Kraken في الجزء الثاني",
+            "ثقيلة وتنفع للتثبيت، بس القتال في جبل"
+          ]
+        },
+        {
+          "key": "fell-alva",
+          "variant": "how-they-fell",
+          "difficulty": "hard",
+          "brief": "In Ragnarök Kratos ends the Alva fight with her own sword. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Alva"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Impaled by her own sword."
+            },
+            {
+              "source": "Distractify",
+              "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+              "quote": "Kratos uses Alva's sword to kill her at the end of their fight."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، Kratos أنهى Alva بسلاحها هي. وش كان؟",
+          "options": [
+            "سيف",
+            "رمح",
+            "قوس",
+            "منجل"
+          ],
+          "reasons": [
+            "سلاح شائع عند الـElves في اللعبة",
+            "القوس سلاح The Huntress في نفس الجزء",
+            "المنجل سلاح Fiske في نفس الجزء"
+          ]
+        },
+        {
+          "key": "fell-nidhogg",
+          "variant": "how-they-fell",
+          "difficulty": "medium",
+          "brief": "In Ragnarök Nidhogg dies when a realm rift closes on its neck. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Nidhogg"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Beheaded by slicing his head off with the closing of a rift."
+            },
+            {
+              "source": "Distractify",
+              "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+              "quote": "During a face off against Kratos and Freya, the protector of the Yggdrasil meets its end when it's beheaded as a rift closes."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، كيف انتهى قتال Nidhogg؟",
+          "options": [
+            "تسكّر عليه شق بين العوالم",
+            "طاحت عليه شجرة",
+            "انضرب بمطرقة Thor",
+            "غرق في البحيرة"
+          ],
+          "reasons": [
+            "القتال عند جذور الشجرة، فيبان منطقي",
+            "Thor موجود في الجزء، بس مو في هذا القتال",
+            "وحش ضخم مثل وحوش البحر في السلسلة"
+          ]
+        },
+        {
+          "key": "fell-fenrir",
+          "variant": "how-they-fell",
+          "difficulty": "easy",
+          "brief": "Fenrir dies of illness at the start of Ragnarök. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Fenrir"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "The pet wolf of Atreus, whose soul is accidentally transferred to his knife."
+            },
+            {
+              "source": "Sportskeeda",
+              "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+              "quote": "dies at the beginning of the game due to an unexplained sickness"
+            },
+            {
+              "source": "Distractify",
+              "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+              "quote": "Fenrir dies early on in the game from illness, and its soul is then imbued into one of Atreus's knives."
+            }
+          ],
+          "prompt": "في بداية God of War Ragnarök، وش سبب موت الذيب Fenrir؟",
+          "options": [
+            "المرض",
+            "هجوم دب",
+            "ضربة من Thor",
+            "سهم صياد"
+          ],
+          "reasons": [
+            "فيه قتال دب في بداية اللعبة",
+            "Thor يجي لبيت Kratos في البداية",
+            "فيه صيادين وغزاة في الغابة"
+          ]
+        },
+        {
+          "key": "who-odin-marble",
+          "variant": "who-did-it",
+          "difficulty": "medium",
+          "brief": "At the end of Ragnarök Sindri smashes the marble that holds Odin's soul. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Odin marble"
+          ],
+          "readings": [
+            {
+              "source": "Distractify",
+              "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+              "quote": "Thankfully, Odin finally meets his match when Sindri, Brok's brother and our other beloved blacksmith, destroys the stone that held Odin's soul following the final boss battle."
+            },
+            {
+              "source": "Sportskeeda",
+              "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+              "quote": "He then gives it to Freya, who has lost her desire for vengeance, but Sindiri appears, steals the stone, and smashes it, killing Odin."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Odin",
+              "quote": "The three debated on what to do with Odin's soul until Sindri arrives to take the marble from Atreus. Sindri places the marble and smashes it, destroying it and Odin's soul to pieces and fades away."
+            }
+          ],
+          "prompt": "في نهاية God of War Ragnarök، مين كسر الكرة اللي فيها روح Odin؟",
+          "options": [
+            "Sindri",
+            "Kratos",
+            "Atreus",
+            "Freya"
+          ],
+          "reasons": [
+            "هو اللي قاتله، بس الكرة كسرها غيره",
+            "هو اللي نقل الروح للكرة",
+            "وصلتها الكرة وكان عندها سبب تنتقم"
+          ]
+        },
+        {
+          "key": "who-brok-disguise",
+          "variant": "who-did-it",
+          "difficulty": "medium",
+          "brief": "In Ragnarök Odin was disguised as Tyr when he killed Brok. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Brok"
+          ],
+          "readings": [
+            {
+              "source": "Den of Geek",
+              "url": "https://www.denofgeek.com/games/god-of-war-ragnarok-ending-explained-summary-secrets/",
+              "quote": "Brok is shockingly stabbed by Tyr. We then learn that Tyr has actually been Odin in disguise the entire time."
+            },
+            {
+              "source": "Distractify",
+              "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+              "quote": "Brok, one of the two helpful blacksmiths who have aided our characters throughout the series, dies at the hand of Odin."
+            },
+            {
+              "source": "Sportskeeda",
+              "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+              "quote": "Odin kills him after revealing that he was impersonating Tyr the entire time and stabs Brok after the dwarf questioned Tyr's motives."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، Odin كان متنكر بشكل مين لما قتل Brok؟",
+          "options": [
+            "Tyr",
+            "Freyr",
+            "Surtr",
+            "Thor"
+          ],
+          "reasons": [
+            "حليف جديد في نفس الجزء، بس هو نفسه للنهاية",
+            "عملاق ساعدهم في النهاية",
+            "ولد Odin، بس ما كان ساكن مع Kratos"
+          ]
+        },
+        {
+          "key": "who-thor",
+          "variant": "who-did-it",
+          "difficulty": "easy",
+          "brief": "In Ragnarök Odin kills Thor. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Thor"
+          ],
+          "readings": [
+            {
+              "source": "Distractify",
+              "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+              "quote": "Odin is also responsible for the death of his own son Thor, after the God of Thunder attempts to disobey him toward the game's conclusion."
+            },
+            {
+              "source": "Sportskeeda",
+              "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+              "quote": "Odin is not pleased, especially after Thor refuses to kill Kratos, and executes him by impaling his spear into his son's chest."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، على يد مين مات Thor؟",
+          "options": [
+            "Odin",
+            "Kratos",
+            "Surtr",
+            "Sindri"
+          ],
+          "reasons": [
+            "خصمه في القتال الأخير، بس وقف قبل ما يقتله",
+            "دمّر Asgard في نفس المعركة",
+            "كان يبي ينتقم، بس من Odin"
+          ]
+        },
+        {
+          "key": "who-garm-fenrir",
+          "variant": "who-did-it",
+          "difficulty": "medium",
+          "brief": "In Ragnarök Atreus puts Fenrir's soul into Garm's body. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Garm"
+          ],
+          "readings": [
+            {
+              "source": "Den of Geek",
+              "url": "https://www.denofgeek.com/games/god-of-war-ragnarok-ending-explained-summary-secrets/",
+              "quote": "he’s able to transfer the soul of his beloved pet Fenrir into Garm’s body"
+            },
+            {
+              "source": "Distractify",
+              "url": "https://www.distractify.com/p/who-dies-in-god-of-war-ragnarok",
+              "quote": "Killed by Atreus when he's stabbed with the knife holding Fenrir's soul."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، مين نقل روح Fenrir لجسم Garm؟",
+          "options": [
+            "Atreus",
+            "Kratos",
+            "Angrboda",
+            "Freya"
+          ],
+          "reasons": [
+            "كان معه في القتال، بس النقل مو منه",
+            "تعرف سحر الأرواح في نفس الجزء",
+            "أقوى ساحرة معهم في القصة"
+          ]
+        },
+        {
+          "key": "who-gna",
+          "variant": "who-did-it",
+          "difficulty": "hard",
+          "brief": "In Ragnarök Freya gives Gná, the Valkyrie Queen, the final blow. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Gná"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Valkyries",
+              "quote": "Freya obliged and beheaded Gná"
+            },
+            {
+              "source": "Sportskeeda",
+              "url": "https://www.sportskeeda.com/pop-culture/who-dies-in-god-of-war-ragnarok",
+              "quote": "She accepted, and Gná let her former friend behead her."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، مين وجّه الضربة الأخيرة لـGná ملكة الـValkyries؟",
+          "options": [
+            "Freya",
+            "Kratos",
+            "Atreus",
+            "Sigrún"
+          ],
+          "reasons": [
+            "قاتلها هو وFreya، بس الضربة الأخيرة مو منه",
+            "يقاتل مع Kratos كثير، بس مو في هذا القتال",
+            "ملكة الـValkyries اللي قبلها"
+          ]
+        },
+        {
+          "key": "who-modi",
+          "variant": "who-did-it",
+          "difficulty": "easy",
+          "brief": "In God of War (2018) Atreus kills Modi. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Modi"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Modi Atreus Stabbed and pushed down into a chasm."
+            },
+            {
+              "source": "WatchMojo",
+              "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+              "quote": "Believing he can do whatever he wants because of his divinity, Atreus stabs Modi before kicking him off a cliff."
+            }
+          ],
+          "prompt": "في God of War (2018)، مين قتل Modi ولد Thor؟",
+          "options": [
+            "Atreus",
+            "Kratos",
+            "Baldur",
+            "Freya"
+          ],
+          "reasons": [
+            "قتل أخوه Magni، ومنع قتل Modi",
+            "كان معهم في نفس الصف",
+            "من الآلهة اللي في نفس الجزء، بس ما واجهت Modi"
+          ]
+        },
+        {
+          "key": "who-deimos",
+          "variant": "who-did-it",
+          "difficulty": "hard",
+          "brief": "In Ghost of Sparta Thanatos kills Deimos, Kratos' brother. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Deimos"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Deimos Thanatos Crushed against the side of a cliff."
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "He kills Deimos in retribution for his daughter which drives Kratos to murder the god in a fit of rage."
+            }
+          ],
+          "prompt": "في God of War: Ghost of Sparta، مين قتل Deimos أخو Kratos؟",
+          "options": [
+            "Thanatos",
+            "Ares",
+            "Erinys",
+            "Zeus"
+          ],
+          "reasons": [
+            "هو اللي خطفه وهو صغير، بس ما قتله",
+            "بنت Thanatos، وماتت قبله",
+            "خاف من النبوءة مع Ares، بس ما قتله"
+          ]
+        },
+        {
+          "key": "after-hermes",
+          "variant": "after-the-gods",
+          "difficulty": "medium",
+          "brief": "In God of War III the death of Hermes spreads a plague over Greece. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Plagues after the gods",
+            "Hermes"
+          ],
+          "readings": [
+            {
+              "source": "ConsolePulse",
+              "url": "https://consolepulse.com/playstation/god-of-war/guides/god-of-war-3-ending-explained",
+              "quote": "Hermes's death spreads plague"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Plagues",
+              "quote": "Hermes: Insects carrying bacteria swarm across all of Greece, unleashing outbreaks of deadly pestilence."
+            }
+          ],
+          "prompt": "في God of War III، موت Hermes وش سبّب لليونان؟",
+          "options": [
+            "انتشر المرض",
+            "ثارت البراكين",
+            "تجمدت البحار",
+            "انشقت الأرض"
+          ],
+          "reasons": [
+            "كل إله يموت تصير كارثة، والبراكين تبان منها",
+            "الجو يتغير بعد كل إله، فالتجمد يبان منطقي",
+            "الزلازل تبان من كوارث حرب الـTitans"
+          ]
+        },
+        {
+          "key": "after-hera",
+          "variant": "after-the-gods",
+          "difficulty": "medium",
+          "brief": "In God of War III the death of Hera kills the plants of Greece. (sources in content-sources/video-games/god-of-war/famous-ends.json). Text question, no picture.",
+          "subject": [
+            "Plagues after the gods",
+            "Hera"
+          ],
+          "readings": [
+            {
+              "source": "Mythlok",
+              "url": "https://mythlok.com/games/god-of-war-3/",
+              "quote": "Hera’s death causes nature itself to wither"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/List_of_Deaths",
+              "quote": "Death caused all plant life to wither and die."
+            }
+          ],
+          "prompt": "في God of War III، وش اختفى من اليونان بسبب موت Hera؟",
+          "options": [
+            "النباتات",
+            "الشمس",
+            "النار",
+            "الطيور"
+          ],
+          "reasons": [
+            "الشمس اختفت بسبب موت Helios مو Hera",
+            "النار مرتبطة بـOlympus في نفس الجزء",
+            "من الطبيعة مثل النباتات، فتبان منطقية"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "journey-finds",
+      "name": "غنايم الرحلة",
+      "description": "سؤال مكتوب من جزء مسمّى: من وين جا السلاح أو القوة، وش تسوي الـGodly Possession، ووين الزعيم الاختياري. السؤال والخيارات من bank بالحرف (content-sources/video-games/god-of-war/journey-finds.json). الأغراض اللي اسمها يكشف الجواب ما تدخل.",
+      "playerSolve": "تتذكر من وين أخذت الغرض، أو وين علقت قدام الزعيم",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "loot-source",
+          "name": "من وين جا؟",
+          "brief": "سلاح أو قوة مشهورة ومصدرها في القصة؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 8
+        },
+        {
+          "key": "godly-possession",
+          "name": "وش تسوي لك؟",
+          "brief": "ميزة Godly Possession في God of War III؛ السؤال والخيارات من bank بالحرف.",
+          "batchShare": 0.2,
+          "evidenceType": "none",
+          "capacity": 8
+        },
+        {
+          "key": "optional-boss-place",
+          "name": "وين تلقاه؟",
+          "brief": "مكان Valkyrie أو Berserker؛ السؤال والخيارات من bank بالحرف. سؤال واحد بالكثير في دفعة من 10 (`batchShare`)، لأن العوالم قليلة والأسماء متشابهة.",
+          "batchShare": 0.1,
+          "evidenceType": "none",
+          "capacity": 18
+        }
+      ],
+      "bank": [
+        {
+          "key": "loot-nemesis-whip",
+          "variant": "loot-source",
+          "difficulty": "medium",
+          "brief": "In God of War III Hephaestus forges the Nemesis Whip for Kratos. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Nemesis Whip"
+          ],
+          "readings": [
+            {
+              "source": "Gamepressure",
+              "url": "https://gamepressure.com/godofwar3/the-forge-and-hephaestus/z12474",
+              "quote": "A cutscene will play and Hephaestus will forge a new weapon for you - the Nemesis Whip."
+            },
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "After giving Kratos the Nemesis Whip, Hephaestus tries to kill him which drives Kratos to take his life."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Kratos",
+              "quote": "Kratos than took out the Omphalos Stone which Hephaestus later forged into a new weapon, the Nemesis Whip, as a reward."
+            }
+          ],
+          "prompt": "في God of War III، مين صنع الـNemesis Whip لـKratos؟",
+          "options": [
+            "Hephaestus",
+            "Daedalus",
+            "Athena",
+            "Aphrodite"
+          ],
+          "reasons": [
+            "مخترع مشهور في نفس الجزء، وهو اللي بنى الـLabyrinth",
+            "عطت Kratos الـBlades of Exile في نفس الجزء",
+            "مرتبطة بـHephaestus، بس ما تصنع أسلحة"
+          ]
+        },
+        {
+          "key": "loot-boreas-icestorm",
+          "variant": "loot-source",
+          "difficulty": "hard",
+          "brief": "In God of War III the Boreas Icestorm comes from beating Skorpius, the giant scorpion. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Boreas Icestorm"
+          ],
+          "readings": [
+            {
+              "source": "PlayStation LifeStyle",
+              "url": "https://www.playstationlifestyle.net/2010/03/16/god-of-war-iii-trophy-guide/2/",
+              "quote": "-Defeat the Giant Scorpion to acquire the Boreas Ice Storm; cannot be missed."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_III",
+              "quote": "Boreas' Icestorm: Acquired after defeating Skorpius."
+            }
+          ],
+          "prompt": "في God of War III، هزيمة مين تعطي Kratos الـBoreas Icestorm؟",
+          "options": [
+            "Skorpius",
+            "Cronos",
+            "Hercules",
+            "Hermes"
+          ],
+          "reasons": [
+            "قتاله كبير في نفس الجزء، واللي طلع منه Omphalos Stone",
+            "اللي تاخذه منه Nemean Cestus",
+            "اللي تاخذه منه Boots of Hermes"
+          ]
+        },
+        {
+          "key": "loot-bow-of-apollo",
+          "variant": "loot-source",
+          "difficulty": "hard",
+          "brief": "In God of War III Kratos takes the Bow of Apollo from Peirithous. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Peirithous",
+            "Bow of Apollo"
+          ],
+          "readings": [
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/god-of-war-every-god-mortal-kratos-killed/",
+              "quote": "Instead, Kratos returns with a Cerberus Mongrel, burns him to death, and takes the bow for himself."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Characters_of_God_of_War",
+              "quote": "He offered his bow to Kratos in exchange for freedom, but the uncaring Spartan ignored the offer, killed Peirithous, and took the bow anyway."
+            }
+          ],
+          "prompt": "في God of War III، من مين أخذ Kratos الـBow of Apollo؟",
+          "options": [
+            "Peirithous",
+            "Helios",
+            "Hermes",
+            "Hades"
+          ],
+          "reasons": [
+            "إله الشمس مثل Apollo، بس اللي انأخذ منه راسه",
+            "اللي انأخذ منه Boots of Hermes",
+            "في نفس العالم السفلي، بس اللي انأخذ منه Claws of Hades"
+          ]
+        },
+        {
+          "key": "loot-omphalos-stone",
+          "variant": "loot-source",
+          "difficulty": "medium",
+          "brief": "In God of War III the Omphalos Stone is inside Cronos' stomach. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Omphalos Stone"
+          ],
+          "readings": [
+            {
+              "source": "WatchMojo",
+              "url": "https://www.watchmojo.com/articles/15-most-brutal-deaths-in-god-of-war-games",
+              "quote": "But Kratos is only there to retrieve the Omphalos Stone from Cronos’ stomach so Hephaestus can make him a weapon."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Kratos",
+              "quote": "Unexpectedly, the Omphalos Stone that Kratos was looking for was apparently in Cronos' stomach because the stone was given by Rhea to Cronos to replace the baby Zeus that was about to be eaten by Cronos."
+            }
+          ],
+          "prompt": "في God of War III، وين لقى Kratos الـOmphalos Stone؟",
+          "options": [
+            "في بطن Cronos",
+            "في قلب Gaia",
+            "في قصر Hades",
+            "في متاهة Daedalus"
+          ],
+          "reasons": [
+            "مكان تدخله في نفس الجزء، وفيه Zeus' Eagle",
+            "من عالم الأموات نفسه اللي فيه Hephaestus",
+            "المتاهة كانت فيها Pandora"
+          ]
+        },
+        {
+          "key": "loot-medusas-gaze",
+          "variant": "loot-source",
+          "difficulty": "hard",
+          "brief": "In God of War (2005) Aphrodite gives Kratos the power to use Medusa's head. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Medusa's Gaze"
+          ],
+          "readings": [
+            {
+              "source": "Screen Rant",
+              "url": "https://screenrant.com/god-war-all-greek-gods-kratos-meets-kills/",
+              "quote": "In the first God of War, Aphrodite gives Kratos the power to use Medusa's head as a weapon."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_(2005)",
+              "quote": "Medusa's Gaze - Upon killing Medusa for Aphrodite, Kratos takes her head and can use it to turn his enemies to stone."
+            }
+          ],
+          "prompt": "في God of War (2005)، مين من الآلهة خلّى Kratos يستخدم راس Medusa كسلاح؟",
+          "options": [
+            "Aphrodite",
+            "Athena",
+            "Artemis",
+            "Hades"
+          ],
+          "reasons": [
+            "في الأساطير Medusa مرتبطة فيها، وهي دليل Kratos في اللعبة",
+            "عطته سيف Blade of Artemis في نفس الجزء",
+            "عطاه Army of Hades في نفس الجزء"
+          ]
+        },
+        {
+          "key": "loot-stone-head",
+          "variant": "loot-source",
+          "difficulty": "hard",
+          "brief": "In God of War II the head that turns enemies to stone is Euryale's. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Head of Euryale"
+          ],
+          "readings": [
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/godofwar2/temple-of-euryale-part-2/z8b42",
+              "quote": "When you defeat Euryale, you will collect her head."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_II",
+              "quote": "The severed head of Euryale, which can be used to turn enemies to stone"
+            }
+          ],
+          "prompt": "في God of War II، السلاح اللي يحجّر الأعداء هو راس مين؟",
+          "options": [
+            "Euryale",
+            "Medusa",
+            "Stheno",
+            "Clotho"
+          ],
+          "reasons": [
+            "راسها سلاح الجزء الأول مو الثاني",
+            "أختهم الثالثة، وظهرت في Ascension",
+            "زعيمة في نفس الجزء، بس مو Gorgon"
+          ]
+        },
+        {
+          "key": "loot-draupnir-target",
+          "variant": "loot-source",
+          "difficulty": "easy",
+          "brief": "In Ragnarök the Draupnir Spear is made to kill Heimdall. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Draupnir Spear"
+          ],
+          "readings": [
+            {
+              "source": "Den of Geek",
+              "url": "https://www.denofgeek.com/games/god-of-war-ragnarok-ending-explained-summary-secrets/",
+              "quote": "Kratos returns to Brok and Sindri to ask for a weapon capable of killing Heimdall"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Draupnir_Spear",
+              "quote": "Kratos created his spear for the sole purpose of protecting his son from Heimdall"
+            }
+          ],
+          "prompt": "في God of War Ragnarök، الـDraupnir Spear انصنع خصيصًا لمواجهة مين؟",
+          "options": [
+            "Heimdall",
+            "Thor",
+            "Odin",
+            "Garm"
+          ],
+          "reasons": [
+            "أقوى مقاتل عندهم، بس الرمح مو عشانه",
+            "الخصم الأساسي في اللعبة، بس الرمح مو عشانه",
+            "خصم ضخم في نفس الجزء، وانحلّ بسكين Atreus"
+          ]
+        },
+        {
+          "key": "loot-blades-of-chaos",
+          "variant": "loot-source",
+          "difficulty": "easy",
+          "brief": "In the story of God of War (2005) Ares gives Kratos the Blades of Chaos. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Blades of Chaos"
+          ],
+          "readings": [
+            {
+              "source": "Screen Rant",
+              "url": "https://screenrant.com/god-war-all-greek-gods-kratos-meets-kills/",
+              "quote": "granted Kratos God of War's iconic Blades of Chaos"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_(2005)",
+              "quote": "Facing death, but refusing to surrender in the face of this defeat, Kratos called on the God of War, Ares, whom he promised to serve if the God would spare his men and provide the power to destroy their enemies. Ares agreed and bonded the Blades of Chaos, a pair of chained blades forged in the depths of Tartarus, to his new servant."
+            }
+          ],
+          "prompt": "في قصة God of War (2005)، مين عطى Kratos الـBlades of Chaos؟",
+          "options": [
+            "Ares",
+            "Athena",
+            "Zeus",
+            "Hephaestus"
+          ],
+          "reasons": [
+            "عطته Blades of Athena في نهاية الجزء",
+            "عطاه Zeus' Fury في نفس الجزء",
+            "حداد الآلهة، وصنع له Nemesis Whip في الجزء الثالث"
+          ]
+        },
+        {
+          "key": "possession-eagle",
+          "variant": "godly-possession",
+          "difficulty": "medium",
+          "brief": "In God of War III Zeus' Eagle gives infinite Rage of Sparta. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Godly Possession",
+            "Zeus' Eagle"
+          ],
+          "readings": [
+            {
+              "source": "GamesRadar+",
+              "url": "https://www.gamesradar.com/god-of-war-iii-guide-eyes-feathers-horns-and-godly-possessions/",
+              "quote": "Once you’ve beaten the game, you can use it to grant yourself infinite Rage of Sparta, which is to say it’ll almost make you invincible."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+              "quote": "Grants infinite Rage of Sparta."
+            }
+          ],
+          "prompt": "في God of War III، وش يعطيك Zeus' Eagle؟",
+          "options": [
+            "Rage of Sparta ما تخلص",
+            "سحر ما يخلص",
+            "Red Orbs مضروبة في 10",
+            "ضربات الكومبو تنحسب بـ3"
+          ],
+          "reasons": [
+            "هذي ميزة Poseidon's Conch Shell",
+            "هذي ميزة Hermes' Coin",
+            "هذي ميزة Helios' Shield"
+          ]
+        },
+        {
+          "key": "possession-helm",
+          "variant": "godly-possession",
+          "difficulty": "hard",
+          "brief": "In God of War III Hades' Helm maxes out the health, magic and item meters. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Godly Possession",
+            "Hades' Helm"
+          ],
+          "readings": [
+            {
+              "source": "GIGA (German)",
+              "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+              "quote": "Wirkung: Gesundheits-, Magie- und Item-Leiste werden maximiert."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+              "quote": "Maxes out Health, Magic & Item meters."
+            }
+          ],
+          "prompt": "الـHades' Helm في God of War III، وش يسوي لك؟",
+          "options": [
+            "يكبّر الدم والسحر والـItem",
+            "يعطيك Rage of Sparta ما تخلص",
+            "يحل الـQTE لحاله",
+            "يخفف عليك الضرر"
+          ],
+          "reasons": [
+            "هذي ميزة Zeus' Eagle",
+            "هذي ميزة Hephaestus' Ring",
+            "هذي ميزة Hercules' Shoulder Guard"
+          ]
+        },
+        {
+          "key": "possession-shield",
+          "variant": "godly-possession",
+          "difficulty": "hard",
+          "brief": "In God of War III Helios' Shield triples the hit counter. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Godly Possession",
+            "Helios' Shield"
+          ],
+          "readings": [
+            {
+              "source": "GIGA (German)",
+              "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+              "quote": "Wirkung: Jeder Treffer zählt für den Kombo-Zähler x3."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+              "quote": "Triples the Hit counter during a combo."
+            }
+          ],
+          "prompt": "وش تأثير Helios' Shield في God of War III؟",
+          "options": [
+            "ضربات الكومبو تنحسب بـ3",
+            "الضرر عليك يخف",
+            "السحر ما يخلص",
+            "Red Orbs مضروبة في 10"
+          ],
+          "reasons": [
+            "هذي ميزة Hercules' Shoulder Guard، واسم الدرع يلخبط",
+            "هذي ميزة Poseidon's Conch Shell",
+            "هذي ميزة Hermes' Coin"
+          ]
+        },
+        {
+          "key": "possession-conch",
+          "variant": "godly-possession",
+          "difficulty": "medium",
+          "brief": "In God of War III Poseidon's Conch Shell gives infinite magic. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Godly Possession",
+            "Poseidon's Conch Shell"
+          ],
+          "readings": [
+            {
+              "source": "GIGA (German)",
+              "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+              "quote": "Wirkung: Unendlich Magie"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+              "quote": "Grants infinite Magic power."
+            }
+          ],
+          "prompt": "في God of War III، أي Godly Possession تخلي السحر ما يخلص؟",
+          "options": [
+            "Poseidon's Conch Shell",
+            "Zeus' Eagle",
+            "Hephaestus' Ring",
+            "Hermes' Coin"
+          ],
+          "reasons": [
+            "تعطي Rage of Sparta ما تخلص، مو سحر",
+            "يحل الـQTE لحاله",
+            "تضاعف الـRed Orbs"
+          ]
+        },
+        {
+          "key": "possession-garter",
+          "variant": "godly-possession",
+          "difficulty": "medium",
+          "brief": "In God of War III Aphrodite's Garter lets Kratos use the Blades of Athena throughout the game. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Godly Possession",
+            "Aphrodite's Garter"
+          ],
+          "readings": [
+            {
+              "source": "GIGA (German)",
+              "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+              "quote": "Wirkung: Ihr könnt Athenes Klingen weiterhin benutzen."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+              "quote": "Allows Kratos to use Athena's Blades throughout the game, the Combat Grapple being replaced with the Rampage of the Furies and replacing the Army of Sparta magic with Divine Reckoning."
+            }
+          ],
+          "prompt": "أي Godly Possession تخلي الـBlades of Athena متاحة طول God of War III؟",
+          "options": [
+            "Aphrodite's Garter",
+            "Zeus' Eagle",
+            "Hera's Chalice",
+            "Hephaestus' Ring"
+          ],
+          "reasons": [
+            "تعطي Rage of Sparta ما تخلص",
+            "تنقص الدم شوي شوي",
+            "يحل الـQTE لحاله"
+          ]
+        },
+        {
+          "key": "possession-ring",
+          "variant": "godly-possession",
+          "difficulty": "hard",
+          "brief": "In God of War III Hephaestus' Ring completes most quick-time prompts by itself. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Godly Possession",
+            "Hephaestus' Ring"
+          ],
+          "readings": [
+            {
+              "source": "GIGA (German)",
+              "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+              "quote": "Wirkung: Quicktime-Events werden automatisch gewonnen."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+              "quote": "Automatically completes most context-sensitive attacks in the game."
+            }
+          ],
+          "prompt": "الـHephaestus' Ring في God of War III، وش فايدته؟",
+          "options": [
+            "يحل أغلب الـQTE لحاله",
+            "يخلي الـItems ما تخلص",
+            "يضاعف الـRed Orbs",
+            "يخفف عليك الضرر"
+          ],
+          "reasons": [
+            "هذي ميزة Daedalus' Schematics",
+            "هذي ميزة Hermes' Coin",
+            "هذي ميزة Hercules' Shoulder Guard"
+          ]
+        },
+        {
+          "key": "possession-plans",
+          "variant": "godly-possession",
+          "difficulty": "hard",
+          "brief": "In God of War III Daedalus' Schematics give infinite item energy. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Godly Possession",
+            "Daedalus' Schematics"
+          ],
+          "readings": [
+            {
+              "source": "GIGA (German)",
+              "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+              "quote": "Wirkung: Gegenstände können unendlich oft genutzt werden."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+              "quote": "Gives Kratos infinite Item energy."
+            }
+          ],
+          "prompt": "في God of War III، أي Godly Possession تخلي طاقة الـItems ما تخلص؟",
+          "options": [
+            "Daedalus' Schematics",
+            "Hephaestus' Ring",
+            "Hermes' Coin",
+            "Helios' Shield"
+          ],
+          "reasons": [
+            "يحل الـQTE لحاله",
+            "تضاعف الـRed Orbs",
+            "يضرب عداد الكومبو في 3"
+          ]
+        },
+        {
+          "key": "possession-chalice",
+          "variant": "godly-possession",
+          "difficulty": "medium",
+          "brief": "In God of War III Hera's Chalice slowly drains the health bar. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Godly Possession",
+            "Hera's Chalice"
+          ],
+          "readings": [
+            {
+              "source": "GIGA (German)",
+              "url": "https://www.giga.de/spiele/god-of-war-3/tipps/god-of-war-3-remastered-goettliche-besitztuemer-fundorte-und-wirkung/",
+              "quote": "Wirkung: Gesundheit sinkt stetig, aber nie komplett"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Godly_Possessions",
+              "quote": "Causes the Health meter to slowly drain over time, never completely emptying it."
+            }
+          ],
+          "prompt": "أي Godly Possession في God of War III تنقص دمك بدل ما تساعدك؟",
+          "options": [
+            "Hera's Chalice",
+            "Aphrodite's Garter",
+            "Poseidon's Conch Shell",
+            "Daedalus' Schematics"
+          ],
+          "reasons": [
+            "يخليك تستخدم Blades of Athena",
+            "يعطي سحر ما يخلص",
+            "تخلي الـItems ما تخلص"
+          ]
+        },
+        {
+          "key": "place-valkyrie-olrun",
+          "variant": "optional-boss-place",
+          "difficulty": "medium",
+          "brief": "In God of War (2018) the Valkyrie Olrun is fought at Alfheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Olrun"
+          ],
+          "readings": [
+            {
+              "source": "Newsweek",
+              "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+              "quote": "Olrun - Alfheim Light Elf Shore (Hidden Chamber of Odin) Olrun is an Evader-type Valkyrie and far faster than the others."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+              "quote": "Valkyrie Olrun - Alfheim"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Valkyries",
+              "quote": "Olrun, the Valkyrie Historian is located in Alfheim, within a Hidden Chamber of Odin on the Light Elf Shore."
+            }
+          ],
+          "prompt": "في God of War (2018)، في أي عالم قتال الـValkyrie اللي اسمها Olrun؟",
+          "options": [
+            "Alfheim",
+            "Helheim",
+            "Niflheim",
+            "Muspelheim"
+          ],
+          "reasons": [
+            "فيه Valkyrie ثانية، اسمها Róta",
+            "فيه Valkyrie ثانية، اسمها Hildr",
+            "فيه Valkyrie ثانية، اسمها Göndul"
+          ]
+        },
+        {
+          "key": "place-valkyrie-rota",
+          "variant": "optional-boss-place",
+          "difficulty": "medium",
+          "brief": "In God of War (2018) the Valkyrie Róta is fought at Helheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Róta"
+          ],
+          "readings": [
+            {
+              "source": "Newsweek",
+              "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+              "quote": "Rota - Helheim (Hidden Chamber of Odin)"
+            },
+            {
+              "source": "Shacknews",
+              "url": "https://www.shacknews.com/article/104634/all-hidden-chamber-locations-in-god-of-war",
+              "quote": "This hidden chamber is located in Helheim and can be found by continuing down the main path, through the large double doors, and onto the main bridge."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+              "quote": "Valkyrie Rota - Helheim"
+            }
+          ],
+          "prompt": "الـValkyrie اللي اسمها Róta في God of War (2018)، أي عالم مكانها؟",
+          "options": [
+            "Helheim",
+            "Alfheim",
+            "Niflheim",
+            "Muspelheim"
+          ],
+          "reasons": [
+            "فيه Valkyrie ثانية، اسمها Olrun",
+            "فيه Valkyrie ثانية، اسمها Hildr",
+            "فيه Valkyrie ثانية، اسمها Göndul"
+          ]
+        },
+        {
+          "key": "place-valkyrie-gondul",
+          "variant": "optional-boss-place",
+          "difficulty": "medium",
+          "brief": "In God of War (2018) the Valkyrie Göndul is fought at Muspelheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Göndul"
+          ],
+          "readings": [
+            {
+              "source": "Newsweek",
+              "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+              "quote": "Gondul - Muspelheim Trial VI Gondul is a Fire-type Valkyrie, so you'll have an advantage using the Leviathan Axe."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+              "quote": "Valkyrie Gondul - Muspelheim"
+            }
+          ],
+          "prompt": "في God of War (2018)، أي عالم فيه قتال الـValkyrie اللي اسمها Göndul؟",
+          "options": [
+            "Muspelheim",
+            "Niflheim",
+            "Alfheim",
+            "Helheim"
+          ],
+          "reasons": [
+            "فيه Valkyrie ثانية، اسمها Hildr",
+            "فيه Valkyrie ثانية، اسمها Olrun",
+            "فيه Valkyrie ثانية، اسمها Róta"
+          ]
+        },
+        {
+          "key": "place-valkyrie-hildr",
+          "variant": "optional-boss-place",
+          "difficulty": "medium",
+          "brief": "In God of War (2018) the Valkyrie Hildr is fought at Niflheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Hildr"
+          ],
+          "readings": [
+            {
+              "source": "Newsweek",
+              "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+              "quote": "Hildr - Niflheim Hildri is an Ice-type Valkyrie: use your Blades of Chaos to take her down. She will have plenty of the usual Valkyrie attacks like the wing combos and scythe attacks. She's basically an ice version of Gondul. Her first specialty attack is Hail Projectiles, which launch from her midsection. They will track you, but you can block until the final projectile, which is unblockable. A red flash will appear before she launches this, so ready a quick side-step and you'll be ok. Sigrun - Council of Valkyries The Valkyrie Queen, Sigrun, has every move the other eight warriors did, except for the summoning ability. Though this will be familiar by now, she is still a worthy opponent. Th"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+              "quote": "Valkyrie Hildr - Niflheim"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Valkyries",
+              "quote": "Hildr, Mistress of Battle, is located within Ivaldi's Workshop in Niflheim."
+            }
+          ],
+          "prompt": "قتال الـValkyrie اللي اسمها Hildr في God of War (2018)، في أي عالم؟",
+          "options": [
+            "Niflheim",
+            "Muspelheim",
+            "Alfheim",
+            "Helheim"
+          ],
+          "reasons": [
+            "فيه Valkyrie ثانية، اسمها Göndul",
+            "فيه Valkyrie ثانية، اسمها Olrun",
+            "فيه Valkyrie ثانية، اسمها Róta"
+          ]
+        },
+        {
+          "key": "place-valkyrie-gunnr",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War (2018) the Valkyrie Gunnr is fought at Thamur's Corpse. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Gunnr"
+          ],
+          "readings": [
+            {
+              "source": "PC Gamer",
+              "url": "https://pcgamer.com/god-of-war-valkyrie-locations-hidden-chamber-of-odin",
+              "quote": "Thamur's Corpse, Midgard: Gunnr"
+            },
+            {
+              "source": "Shacknews",
+              "url": "https://www.shacknews.com/article/104634/all-hidden-chamber-locations-in-god-of-war",
+              "quote": "A hidden chamber is located in the Thamur’s Corpse region in Midgard and is easily accessed after completing the main story quest, The Magic Chisel."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+              "quote": "Valkyrie Gunnr - Thamur's corpse"
+            }
+          ],
+          "prompt": "في God of War (2018)، الـValkyrie اللي اسمها Gunnr في أي منطقة من Midgard؟",
+          "options": [
+            "Thamur's Corpse",
+            "The Foothills",
+            "The Mountain",
+            "The River Pass"
+          ],
+          "reasons": [
+            "فيه Valkyrie ثانية، اسمها Geirdriful",
+            "فيه Valkyrie ثانية، اسمها Eir",
+            "فيه Valkyrie ثانية، اسمها Kara"
+          ]
+        },
+        {
+          "key": "place-valkyrie-geirdriful",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War (2018) the Valkyrie Geirdriful is fought at The Foothills. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Geirdriful"
+          ],
+          "readings": [
+            {
+              "source": "Newsweek",
+              "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+              "quote": "Geirdriful - Foothills (Hidden Chamber of Odin) Geirdriful is a Shooter type, which means you can expect a lot of projectile attacks."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+              "quote": "Valkyrie Geirdriful - The Foothills"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Valkyries",
+              "quote": "Geirdriful, Master of Arms is located in a Hidden Chamber of Odin at The Foothills in Midgard."
+            }
+          ],
+          "prompt": "الـValkyrie اللي اسمها Geirdriful في God of War (2018)، وين غرفتها في Midgard؟",
+          "options": [
+            "The Foothills",
+            "Thamur's Corpse",
+            "The Mountain",
+            "The River Pass"
+          ],
+          "reasons": [
+            "فيه Valkyrie ثانية، اسمها Gunnr",
+            "فيه Valkyrie ثانية، اسمها Eir",
+            "فيه Valkyrie ثانية، اسمها Kara"
+          ]
+        },
+        {
+          "key": "place-valkyrie-eir",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War (2018) the Valkyrie Eir is fought at The Mountain. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Eir"
+          ],
+          "readings": [
+            {
+              "source": "Newsweek",
+              "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+              "quote": "Eir - The Mountain (Hidden Chamber of Odin) Eir is a Defender-type Valkyrie who uses a shield to block your attacks, even after her own moves to avoid being hit."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+              "quote": "Valkyrie Eir - Mountain"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Valkyries",
+              "quote": "Eir, the Healer, is located in a Hidden Chamber in Midgard's Heart of the Mountain."
+            }
+          ],
+          "prompt": "في God of War (2018)، أي منطقة من Midgard فيها الـValkyrie اللي اسمها Eir؟",
+          "options": [
+            "The Mountain",
+            "The Foothills",
+            "Thamur's Corpse",
+            "The River Pass"
+          ],
+          "reasons": [
+            "فيه Valkyrie ثانية، اسمها Geirdriful",
+            "فيه Valkyrie ثانية، اسمها Gunnr",
+            "فيه Valkyrie ثانية، اسمها Kara"
+          ]
+        },
+        {
+          "key": "place-valkyrie-sigrun",
+          "variant": "optional-boss-place",
+          "difficulty": "easy",
+          "brief": "In God of War (2018) Sigrún can be fought only after the other eight Valkyries. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Sigrún"
+          ],
+          "readings": [
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Valkyries",
+              "quote": "once all eight of the other Valkyries have been defeated"
+            },
+            {
+              "source": "Newsweek",
+              "url": "https://www.newsweek.com/entertainment/video-games/god-war-valkyries-895679",
+              "quote": "The ninth Valkyrie location can only be accessed once you've defeated the other eight and take their helmets to the Council of Valkyries, on the north side of Lake of Nine."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/list-of-all-valkyries/z2ad76",
+              "quote": "After collecting the eight helmets, you have to get to the Council of Valkyrias and place all the helmets on the thrones."
+            }
+          ],
+          "prompt": "في God of War (2018)، أي Valkyrie ما ينفتح قتالها إلا بعد هزيمة الثمان الباقيات؟",
+          "options": [
+            "Sigrún",
+            "Gunnr",
+            "Hildr",
+            "Göndul"
+          ],
+          "reasons": [
+            "من الثمان، في Thamur's Corpse",
+            "من الثمان، في Niflheim",
+            "من الثمان، في Muspelheim"
+          ]
+        },
+        {
+          "key": "place-berserker-fraekni",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War Ragnarök Fraekni the Zealous is fought in Midgard. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Fraekni the Zealous"
+          ],
+          "readings": [
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/list-of-all-bosses/ze105fb",
+              "quote": "Fraekni the Zealous - She is a berserker from the Lake of Nine region in Midgard."
+            },
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+              "quote": "#1 – Midgard, Lake of Nine: Fraekni the Zealous"
+            }
+          ],
+          "prompt": "في God of War Ragnarök، في أي عالم قبر Fraekni the Zealous من الـBerserkers؟",
+          "options": [
+            "Midgard",
+            "Svartalfheim",
+            "Vanaheim",
+            "Alfheim"
+          ],
+          "reasons": [
+            "فيه قبر Berserker ثاني، لـBeigadr the Feared",
+            "فيه قبر Berserker ثاني، لـHaklangr the Bearded",
+            "فيه قبر Berserker ثاني، لـHjalti the Stolid"
+          ]
+        },
+        {
+          "key": "place-berserker-bodvar",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War Ragnarök Bodvar the Fierce is fought in Svartalfheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Bodvar the Fierce"
+          ],
+          "readings": [
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+              "quote": "#2 & #3 – Svartalfheim, Jarnsmida Pitmines: Bodvar the Fierce and Starolfr the Troublesome"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/bodvar-and-starolfr/z0106a8",
+              "quote": "Bodvar the Fierce and StarStarolfr the Troublesome are a pair of berserk optional bosses from the God of War Ragnarok game. From this guide page, you will learn how to reach the Berserkers Gravestone in the Jarnsmid mine in Svartalfheim and how to avoid the attacks of the 2 berserk souls."
+            }
+          ],
+          "prompt": "Bodvar وStarolfr من الـBerserkers يقاتلون سوا. في أي عالم من God of War Ragnarök؟",
+          "options": [
+            "Svartalfheim",
+            "Midgard",
+            "Niflheim",
+            "Vanaheim"
+          ],
+          "reasons": [
+            "فيه قبر Berserker ثاني، لـFraekni the Zealous",
+            "فيه قبر Berserker ثاني، لـSkjothendi the Unerring",
+            "فيه قبر Berserker ثاني، لـHaklangr the Bearded"
+          ]
+        },
+        {
+          "key": "place-berserker-hardrefill",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War Ragnarök Hardrefill the Callous is fought in Svartalfheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Hardrefill the Callous"
+          ],
+          "readings": [
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+              "quote": "#4 – Svartalfheim, Nidavellir: Hardrefill the Callous"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/hardrefill-the-callous/z0105c7",
+              "quote": "Hardrefill the Callous is a berserker - an optional boss in God of War Ragnarok. This guide page explains where the Berserker Gravestone is in Nidavellir in the Svartalfheim realm, how to avoid Hardrefill's attacks and how to defeat the boss."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، أي عالم فيه قتال Hardrefill the Callous من الـBerserkers؟",
+          "options": [
+            "Svartalfheim",
+            "Alfheim",
+            "Midgard",
+            "Niflheim"
+          ],
+          "reasons": [
+            "فيه قبر Berserker ثاني، لـHjalti the Stolid",
+            "فيه قبر Berserker ثاني، لـFraekni the Zealous",
+            "فيه قبر Berserker ثاني، لـSkjothendi the Unerring"
+          ]
+        },
+        {
+          "key": "place-berserker-beigadr",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War Ragnarök Beigadr the Feared is fought in Svartalfheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Beigadr the Feared"
+          ],
+          "readings": [
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+              "quote": "#5 – Svartalfheim, Alberich Island: Beigadr the Feared"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/beigadr-the-feared/z0105df",
+              "quote": "Beigadr the Feared is one of the berserkers - optional bosses in God of War Ragnarok. On this page of the guide, you will find information on where the Berserker Gravestone is located in Svartalfheim, how to avoid Beigadr's attacks and how to defeat the boss."
+            }
+          ],
+          "prompt": "Beigadr the Feared من الـBerserkers، في أي عالم من God of War Ragnarök؟",
+          "options": [
+            "Svartalfheim",
+            "Vanaheim",
+            "Alfheim",
+            "Midgard"
+          ],
+          "reasons": [
+            "فيه قبر Berserker ثاني، لـHaklangr the Bearded",
+            "فيه قبر Berserker ثاني، لـHjalti the Stolid",
+            "فيه قبر Berserker ثاني، لـFraekni the Zealous"
+          ]
+        },
+        {
+          "key": "place-berserker-svipdagr",
+          "variant": "optional-boss-place",
+          "difficulty": "medium",
+          "brief": "In God of War Ragnarök Svipdagr the Cold is fought in Alfheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Svipdagr the Cold"
+          ],
+          "readings": [
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+              "quote": "#6 & #7 & #8 – Alfheim, The Barrens: Svipdagr the Cold and Sisters of Illska"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/svipdagr-and-sisters-of-illska/zc106a4",
+              "quote": "On this page of the guide you will find information on how to defeat 3 female Berserkers - Svipdagr the Cold and Sisters of Illska. This is one of the most difficult fights in God of War Ragnarok. You will learn where to find the Berserker Gravestone in Alfheim, how to act during the battle and in what order to eliminate the bosses."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، في أي عالم قتال Svipdagr والـSisters of Illska مع بعض؟",
+          "options": [
+            "Alfheim",
+            "Vanaheim",
+            "Niflheim",
+            "Midgard"
+          ],
+          "reasons": [
+            "فيه قبر Berserker ثاني، لـHaklangr the Bearded",
+            "فيه قبر Berserker ثاني، لـSkjothendi the Unerring",
+            "فيه قبر Berserker ثاني، لـFraekni the Zealous"
+          ]
+        },
+        {
+          "key": "place-berserker-hjalti",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War Ragnarök Hjalti the Stolid is fought in Alfheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Hjalti the Stolid"
+          ],
+          "readings": [
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+              "quote": "#9 – Alfheim, The Forbidden Sands: Hjalti the Stolid"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/hjalti-the-stolid/zb106a3",
+              "quote": "Hjalti the Stolid is one of the berserk souls - an optional boss of God of War Ragnarok. On this page of the guide, we explain how to unlock the Berserks Gravestone in the Forbidden Sands in Alfheim, what Hjalti's main attacks are, and how to defeat the boss."
+            }
+          ],
+          "prompt": "قتال Hjalti the Stolid من الـBerserkers، في أي عالم من God of War Ragnarök؟",
+          "options": [
+            "Alfheim",
+            "Svartalfheim",
+            "Vanaheim",
+            "Niflheim"
+          ],
+          "reasons": [
+            "فيه قبر Berserker ثاني، لـBeigadr the Feared",
+            "فيه قبر Berserker ثاني، لـHaklangr the Bearded",
+            "فيه قبر Berserker ثاني، لـSkjothendi the Unerring"
+          ]
+        },
+        {
+          "key": "place-berserker-hvitserkr",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War Ragnarök Hvitserkr the Bold is fought in Vanaheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Hvitserkr the Bold"
+          ],
+          "readings": [
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+              "quote": "#10 – Vanaheim, Pilgrim’s Landing: Hvitserkr the Bold"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/hvitserkr-the-bold/z21069b",
+              "quote": "Hvitserkr the Bold is one of the beserkers - optional bosses in God of War Ragnarok. On this page of the guide we explain where to find the soul of the berserk in Vanaheim, what main attacks Hvitserkr has and how to defeat the boss."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، قبر Hvitserkr the Bold من الـBerserkers موجود في أي عالم؟",
+          "options": [
+            "Vanaheim",
+            "Midgard",
+            "Alfheim",
+            "Svartalfheim"
+          ],
+          "reasons": [
+            "فيه قبر Berserker ثاني، لـFraekni the Zealous",
+            "فيه قبر Berserker ثاني، لـHjalti the Stolid",
+            "فيه قبر Berserker ثاني، لـBeigadr the Feared"
+          ]
+        },
+        {
+          "key": "place-berserker-haklangr",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War Ragnarök Haklangr the Bearded is fought in Vanaheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Haklangr the Bearded"
+          ],
+          "readings": [
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+              "quote": "#11 – Vanaheim, The Sinkholes: Haklangr the Bearded"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/haklangr-the-bearded/z910699",
+              "quote": "Haklangr the Bearded is one of the beserkers - optional bosses in God of War Ragnarok. On this page of the guide we explain where to meet the soul of the berserker in Vanaheim, what Haklangr's most important attacks are and how to defeat the boss."
+            }
+          ],
+          "prompt": "في أي عالم قبر Haklangr the Bearded من الـBerserkers في God of War Ragnarök؟",
+          "options": [
+            "Vanaheim",
+            "Niflheim",
+            "Svartalfheim",
+            "Alfheim"
+          ],
+          "reasons": [
+            "فيه قبر Berserker ثاني، لـSkjothendi the Unerring",
+            "فيه قبر Berserker ثاني، لـBeigadr the Feared",
+            "فيه قبر Berserker ثاني، لـHjalti the Stolid"
+          ]
+        },
+        {
+          "key": "place-berserker-skjothendi",
+          "variant": "optional-boss-place",
+          "difficulty": "hard",
+          "brief": "In God of War Ragnarök Skjothendi the Unerring is fought in Niflheim. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "Skjothendi the Unerring"
+          ],
+          "readings": [
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+              "quote": "#12 – Niflheim, Mist Fields: Skjothendi the Unerring"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/skjothendi-the-unerring/za106a2",
+              "quote": "Skjothendi the Infallible is one of the berserks - optional bosses in the game God of War Ragnarok. On this page of the guide you will learn how to reach the Berserker Gravesone in Niflheim, what Skjothendi's main attacks are and how to defeat the boss."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، أي عالم فيه Skjothendi the Unerring من الـBerserkers؟",
+          "options": [
+            "Niflheim",
+            "Alfheim",
+            "Vanaheim",
+            "Svartalfheim"
+          ],
+          "reasons": [
+            "فيه قبر Berserker ثاني، لـHjalti the Stolid",
+            "فيه قبر Berserker ثاني، لـHaklangr the Bearded",
+            "فيه قبر Berserker ثاني، لـBeigadr the Feared"
+          ]
+        },
+        {
+          "key": "place-berserker-hrolf",
+          "variant": "optional-boss-place",
+          "difficulty": "medium",
+          "brief": "In God of War Ragnarök King Hrolf is fought in Midgard. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
+          "subject": [
+            "Optional boss",
+            "King Hrolf"
+          ],
+          "readings": [
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-ragnarok-all-berserker-gravestone-locations/",
+              "quote": "#13 – Midgard, King’s Grave: King Hrolf"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war-ragnarok/king-hrolf-kraki/ze106af",
+              "quote": "King Hrolf Kraki is the most powerful berserk - optional bosses of the game God of War Ragnarok. This page of the guide contains a description of the confrontation with King Hrolf in the region of the King's Grave in Midgard. You will learn how to prepare for the clash with the boss and how to react to the berserk's attacks."
+            }
+          ],
+          "prompt": "في God of War Ragnarök، في أي عالم قبر King Hrolf ملك الـBerserkers؟",
+          "options": [
+            "Midgard",
+            "Niflheim",
+            "Svartalfheim",
+            "Vanaheim"
+          ],
+          "reasons": [
+            "فيه قبر Berserker ثاني، لـSkjothendi the Unerring",
+            "فيه قبر Berserker ثاني، لـBeigadr the Feared",
+            "فيه قبر Berserker ثاني، لـHaklangr the Bearded"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "remembered-numbers",
+      "name": "أرقام الرحلة",
+      "description": "رقم عاشه اللاعب: المطلوب لتروفي أو تحدي، أو رقم انقال في القصة. السؤال والرقم من bank بالحرف (content-sources/video-games/god-of-war/remembered-numbers.json)، ومؤشر واحد لكل قالب.",
+      "playerSolve": "تتذكر الرقم أو تقدّر كم كان متعب",
+      "modality": "numeric",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "big-goals",
+          "name": "أرقام كبيرة",
+          "brief": "الرقم المطلوب لتروفي أو تحدي كبير؛ السؤال والرقم من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "small-goals",
+          "name": "أرقام صغيرة",
+          "brief": "الرقم المطلوب لتروفي أو زي أو تحدي صغير؛ السؤال والرقم من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "story-numbers",
+          "name": "رقم من القصة",
+          "brief": "رقم انقال في القصة؛ السؤال والرقم من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "bank": [
+        {
+          "key": "goal-bloody-hell",
+          "variant": "big-goals",
+          "difficulty": "medium",
+          "brief": "The God of War III trophy Bloody Hell needs 500 buckets of blood. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Bloody Hell"
+          ],
+          "readings": [
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/godofwar3/combat/zc24e1",
+              "quote": "In order to get it you have to spill 500 buckets of enemies' blood."
+            },
+            {
+              "source": "PlayStation LifeStyle",
+              "url": "https://www.playstationlifestyle.net/2013/01/07/god-of-war-iii-trophies-trophy-list/",
+              "quote": "Bloody Hell (Bronze) – Cover Kratos in 500 buckets of blood by killing the enemies."
+            }
+          ],
+          "prompt": "في God of War III، كم سطل دم يحتاج تروفي Bloody Hell؟",
+          "correctValue": 500,
+          "slider": {
+            "min": 100,
+            "max": 3000,
+            "step": 100,
+            "unit": "سطل"
+          }
+        },
+        {
+          "key": "goal-nice-tan",
+          "variant": "small-goals",
+          "difficulty": "hard",
+          "brief": "The God of War III trophy Nice Tan needs 100 enemies blinded with the Head of Helios. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Hundred enemies",
+            "Nice Tan"
+          ],
+          "readings": [
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/godofwar3/combat/zc24e1",
+              "quote": "In order to obtain the trophy you have to blind 100 opponents with the head of Helios (you will get it during the level the City of Olimpia)."
+            },
+            {
+              "source": "PlayStation LifeStyle",
+              "url": "https://www.playstationlifestyle.net/2010/03/16/god-of-war-iii-trophy-guide/2/",
+              "quote": "It’s tedious because this trophy requires you to stun 100 separate enemies with the Head of Helios."
+            }
+          ],
+          "prompt": "تروفي Nice Tan في God of War III على تعمية الأعداء بالـHead of Helios. كم عدو يحتاج؟",
+          "correctValue": 100,
+          "slider": {
+            "min": 5,
+            "max": 300,
+            "step": 5,
+            "unit": "عدو"
+          }
+        },
+        {
+          "key": "goal-burn-enemies",
+          "variant": "small-goals",
+          "difficulty": "hard",
+          "brief": "A God of War III trophy needs 100 enemies burned with the Bow of Apollo. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Hundred enemies",
+            "Bow of Apollo trophy"
+          ],
+          "readings": [
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/godofwar3/combat/zc24e1",
+              "quote": "This time you have to burn 100 enemies with the bow of Apollo (you will get it relatively quick)."
+            },
+            {
+              "source": "PlayStation LifeStyle",
+              "url": "https://www.playstationlifestyle.net/2013/01/07/god-of-war-iii-trophies-trophy-list/",
+              "quote": "It’s getting hot in here… (Bronze) – Burn 100 enemies with the Bow of Apollo."
+            }
+          ],
+          "prompt": "في God of War III فيه تروفي على حرق الأعداء بالـBow of Apollo. كم عدو يحتاج؟",
+          "correctValue": 100,
+          "slider": {
+            "min": 5,
+            "max": 300,
+            "step": 5,
+            "unit": "عدو"
+          }
+        },
+        {
+          "key": "goal-hit-man",
+          "variant": "big-goals",
+          "difficulty": "medium",
+          "brief": "The God of War III trophy Hit Man needs a 1000-hit combo. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Thousand goal",
+            "Hit Man"
+          ],
+          "readings": [
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/godofwar3/combat/zc24e1",
+              "quote": "Description: in order to unlock this trophy you have to perform the combo of 1000 hits."
+            },
+            {
+              "source": "PowerPyx",
+              "url": "https://powerpyx.com/guides/god_of_war_3.html",
+              "quote": "You have to perform a 1000 hit combo for this trophy, the difficulty doesn’t matter."
+            }
+          ],
+          "prompt": "كم ضربة في كومبو واحد يحتاج تروفي Hit Man في God of War III؟",
+          "correctValue": 1000,
+          "slider": {
+            "min": 100,
+            "max": 3000,
+            "step": 100,
+            "unit": "ضربة"
+          }
+        },
+        {
+          "key": "goal-all-will-fall",
+          "variant": "big-goals",
+          "difficulty": "medium",
+          "brief": "The God of War (2018) trophy All Will Fall needs 1,000 kills. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Thousand goal",
+            "All Will Fall"
+          ],
+          "readings": [
+            {
+              "source": "PowerPyx",
+              "url": "https://www.powerpyx.com/god-of-war-2018-trophy-guide-roadmap/",
+              "quote": "Kill 1,000 Enemies"
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/god-of-war/other-labours/zf101d9",
+              "quote": "Rewards: Kill 250 enemies: 2,500 XP, Kill 500 enemies: 5,000 XP, Kill 1000 enemies: 10,000 XP."
+            }
+          ],
+          "prompt": "في God of War (2018)، كم عدو لازم ينقتل عشان ينفتح تروفي All Will Fall؟",
+          "correctValue": 1000,
+          "slider": {
+            "min": 100,
+            "max": 3000,
+            "step": 100,
+            "unit": "عدو"
+          }
+        },
+        {
+          "key": "goal-knockout",
+          "variant": "big-goals",
+          "difficulty": "hard",
+          "brief": "The Knockout challenge in God of War III needs 1000 points in 60 seconds. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Thousand goal",
+            "Knockout"
+          ],
+          "readings": [
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/godofwar3/challenges/zf24e4",
+              "quote": "You have to get 1000 points on 60 seconds by throwing enemies out of the arena."
+            },
+            {
+              "source": "PlayStation LifeStyle",
+              "url": "https://www.playstationlifestyle.net/2010/03/16/god-of-war-iii-challenges-of-olympus-guide/",
+              "quote": "Score 1000 Points by knocking enemies out of the arena."
+            }
+          ],
+          "prompt": "تحدي Knockout في God of War III كله رمي أعداء برا الساحة. كم نقطة يحتاج في 60 ثانية؟",
+          "correctValue": 1000,
+          "slider": {
+            "min": 100,
+            "max": 3000,
+            "step": 100,
+            "unit": "نقطة"
+          }
+        },
+        {
+          "key": "goal-obedience-school",
+          "variant": "small-goals",
+          "difficulty": "medium",
+          "brief": "The God of War III trophy Obedience School needs 50 kicks to hounds. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Obedience School"
+          ],
+          "readings": [
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/godofwar3/combat/zc24e1",
+              "quote": "Description: the trophy will be added to unlocked ones after kicking 50 dogs."
+            },
+            {
+              "source": "PlayStation LifeStyle",
+              "url": "https://www.playstationlifestyle.net/2013/01/07/god-of-war-iii-trophies-trophy-list/",
+              "quote": "Obedience School (Bronze) – Deliver 50 kicks to Hounds."
+            }
+          ],
+          "prompt": "في God of War III، كم ركلة للكلاب يحتاج تروفي Obedience School؟",
+          "correctValue": 50,
+          "slider": {
+            "min": 5,
+            "max": 300,
+            "step": 5,
+            "unit": "ركلة"
+          }
+        },
+        {
+          "key": "goal-cyclops-eyes",
+          "variant": "small-goals",
+          "difficulty": "medium",
+          "brief": "In God of War II 20 Cyclops Eyes unlock the General Kratos costume. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Cyclops Eyes"
+          ],
+          "readings": [
+            {
+              "source": "GamesRadar+",
+              "url": "https://www.gamesradar.com/god-of-war-ii/cheats",
+              "quote": "General Kratos - Collect 20 Cyclops eyes."
+            },
+            {
+              "source": "Gamepressure",
+              "url": "https://www.gamepressure.com/godofwar2/unlockables/zcb37",
+              "quote": "Gather 20 Cyclops eyes;"
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Cyclops_Eyes",
+              "quote": "After obtaining a total of 20 Cyclopes eyes, the General Kratos costume becomes available."
+            }
+          ],
+          "prompt": "كم عين Cyclops يحتاج زي General Kratos عشان ينفتح في God of War II؟",
+          "correctValue": 20,
+          "slider": {
+            "min": 5,
+            "max": 300,
+            "step": 5,
+            "unit": "عين"
+          }
+        },
+        {
+          "key": "story-odin-dead",
+          "variant": "story-numbers",
+          "difficulty": "medium",
+          "brief": "In God of War (2018) Mimir says Odin spent nine days a dead man. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Odin hanged"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote, dialogue from the game",
+              "url": "https://en.wikiquote.org/wiki/God_of_War_(2018_video_game)",
+              "quote": "[on why Odin is called the Lord of the Hanged] That refers to a modest example of Odin's thirst for knowledge - the time he spent nine days a dead man."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Odin",
+              "quote": "One time, Odin performed a ritual by impaling himself with his own spear and hanging himself from Yggdrasil's branches, and bleeding down into the Well of Destiny, where he spent nine days as a dead god, he roamed the realm of the dead and plundered the secrets of the World Tree until it hit its limit, sending Odin back to the land of the living, much to his anger and madness."
+            }
+          ],
+          "prompt": "في God of War (2018)، Mimir حكى إن Odin شنق نفسه عشان المعرفة. كم يوم قعد ميت؟",
+          "correctValue": 9,
+          "slider": {
+            "min": 1,
+            "max": 150,
+            "step": 1,
+            "unit": "يوم"
+          }
+        },
+        {
+          "key": "story-years-of-service",
+          "variant": "story-numbers",
+          "difficulty": "easy",
+          "brief": "When God of War (2005) starts Kratos has served the gods for ten years. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Service to the gods"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote, dialogue from the game",
+              "url": "https://en.wikiquote.org/wiki/God_of_War",
+              "quote": "After ten years of suffering, ten years of endless nightmares, it would finally come to an end."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/God_of_War_(2005)",
+              "quote": "When the game starts, Kratos has been serving the Gods for ten years."
+            }
+          ],
+          "prompt": "في بداية God of War (2005)، كم سنة صار لـKratos وهو يخدم الآلهة؟",
+          "correctValue": 10,
+          "slider": {
+            "min": 1,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "story-baldur-years",
+          "variant": "story-numbers",
+          "difficulty": "medium",
+          "brief": "In God of War (2018) Baldur tells Freya he dreamed of the moment for one hundred years. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Baldur and Freya"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote, dialogue from the game",
+              "url": "https://en.wikiquote.org/wiki/God_of_War_(2018_video_game)",
+              "quote": "I've spent the last one hundred years dreaming of this moment."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Baldur",
+              "quote": "I spent the last 100 years dreaming of this moment."
+            }
+          ],
+          "prompt": "في God of War (2018)، Baldur قال لـFreya إنه يحلم بلحظة المواجهة من كم سنة؟",
+          "correctValue": 100,
+          "slider": {
+            "min": 1,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "story-hercules-labor",
+          "variant": "story-numbers",
+          "difficulty": "hard",
+          "brief": "In God of War III Hercules calls killing Kratos his thirteenth labor. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
+          "subject": [
+            "Hercules labor"
+          ],
+          "readings": [
+            {
+              "source": "WhatCulture",
+              "url": "https://whatculture.com/gaming/god-of-war-ranking-the-10-best-boss-battles?page=10",
+              "quote": "Battling in front of their step-mother, Hera, Hercules sees Kratos as his thirteenth and final labour, and believes that by killing Kratos, he will become the new God of War."
+            },
+            {
+              "source": "God of War Wiki (Fandom)",
+              "url": "https://godofwar.fandom.com/wiki/Hercules",
+              "quote": "Being called to Mount Olympus in order to defend it with the Olympian Gods against Kratos and the Titans he brought from the past, Hercules would consider it his thirteenth and final labor to rid Olympus of Kratos once and for all."
+            }
+          ],
+          "prompt": "في God of War III، Hercules اعتبر قتل Kratos واحدة من مهامه المشهورة. ترتيبها كم؟",
+          "correctValue": 13,
+          "slider": {
+            "min": 1,
+            "max": 150,
+            "step": 1,
+            "unit": "في الترتيب"
+          }
+        }
+      ]
     }
   ]
 }

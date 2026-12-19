@@ -1,6 +1,6 @@
 # God of War — sourced data
 
-Four datasets back the God of War Scope's families. Each row carries the page it was read from and that page's own words.
+Seven datasets back the God of War Scope's families. Each row carries the page it was read from and that page's own words.
 
 | File | Family | What it holds | How the engine uses it |
 |---|---|---|---|
@@ -8,6 +8,9 @@ Four datasets back the God of War Scope's families. Each row carries the page it
 | `required-weapon.json` | required-weapon (اقرأ خصمك) | obstacle or environment → the one weapon/tool that solves it, per game | its 14 verified one-tool rows are the family's `bank` in `KNOWLEDGE.md` (`domain/family-bank.ts`): the engine writes the question and the four options, all from the same game |
 | `boss-fights.json` | hidden-boss › which-game (المرحلة) | Greek-era boss fights, each with the one game Kratos fights it in | its 32 banked rows are the `bank` of `hidden-boss` (template `which-game` only): the engine writes «قتال <الزعيم> في أي جزء؟» and four Greek-era games |
 | `runic-attacks.json` | runic-attacks (القنبلة) | Runic Attack names per game and weapon; Greek-era magic and rage names | nothing yet: the family stays paused (no usable icon) |
+| `famous-ends.json` | famous-ends (اقرأ خصمك) | how a boss or character's story ended, who did it, and what a god's death did to Greece | 32 rows, all of them the family's `bank`, word for word |
+| `journey-finds.json` | journey-finds (اقرأ خصمك) | where an item came from, what a Godly Possession does, where an optional boss is | 34 rows, all of them the family's `bank`, word for word |
+| `remembered-numbers.json` | remembered-numbers (مين أقرب) | trophy and challenge numbers, and numbers said in the story | 12 rows, all of them the family's `bank`, word for word; one slider per template |
 
 ## required-weapon.json (read 2026-12-12)
 
@@ -67,3 +70,30 @@ Four datasets back the God of War Scope's families. Each row carries the page it
 - **Options:** four Greek-era games, written per row with the reason each wrong one tempts. Look-alike pairs share a leading subject so a batch draws one of them: the Furies, the Gorgon sisters (Medusa, Euryale), the human kings (Persian King, Midas), the sea monsters (Hydra, Kraken, Scylla), the Titans (Typhon, Cronos, Aegaeon).
 - **Judgement calls:** Typhon is verified on the wiki and the level's name (the guide says «the Titan»); the Persian King is «a Persian General» in Almar's Guides. `fame` and the Arabic spellings are the Data role's own (transliterations).
 - **Capacity:** 32 on the template (`variants[which-game].capacity`), not on the family, so the bomb's portrait keeps its own.
+
+## famous-ends.json, journey-finds.json, remembered-numbers.json (read 2026-12-19)
+
+- **78 questions: 66 for اقرأ خصمك and 12 for مين أقرب.** The research found 108 facts with two sources. 13 were story-order facts and stayed out; the rest of the gap is in each file's `withheld`, with its reason.
+
+| Family | Template | Rows | Cap in a batch |
+|---|---|---|---|
+| famous-ends | how-they-fell | 23 | none |
+| famous-ends | who-did-it | 7 | none |
+| famous-ends | after-the-gods | 2 | 10% |
+| journey-finds | loot-source | 8 | none |
+| journey-finds | godly-possession | 8 | 20% |
+| journey-finds | optional-boss-place | 18 | 10% |
+| remembered-numbers | big-goals | 4 | none |
+| remembered-numbers | small-goals | 4 | none |
+| remembered-numbers | story-numbers | 4 | none |
+
+- **Caps:** the cap is the catalogue's `batchShare`, so it needs no engine change. A batch of 10 asks for one Valkyrie or Berserker place at most. Once the other templates have no fresh question left, the planner falls back to the open ones and a batch can pass the cap.
+- **Sources:** every row has at least two sites, and every quote was checked against the saved page by the build script. In the wiki's tables, a quote is the row's cells read in order.
+- **Trophy texts** on two sites come from the same official list. That list settles the number, so one origin is enough (owner's rule, 2026-12-02).
+- **Wrong options:** `wrongOptions` gives each one a page that shows where it really belongs, or says that both sources name only the right answer.
+- **Numbers are split by size, not by angle.** Each template needs one slider for all its questions, and 20 and 1000 cannot share one. So trophy and challenge numbers sit together in `big-goals` and `small-goals`; `angle` on each row keeps the original one.
+- **Same god, one batch:** Poseidon and Hermes share a first `subject`, and so do Hera's and Hermes' aftermaths and the three goals of 1000, because one question of the group helps with the next.
+- **Units are singular** («9 يوم») because the unit stands beside every value on the slider; a plural would say the answer is between 3 and 10.
+- **Independent review (2026-12-19):** no answer was refuted. Four questions were dropped, the sliders were widened so 1000 is no longer the middle, and weak options and wording were fixed.
+- **Spoilers:** endings are the point of `famous-ends`, so the game is always named first. The wording stays plain («قضى على», «أنهى»).
+- **To pause one template:** put `"status": "paused"` on its variant in `KNOWLEDGE.md`.
