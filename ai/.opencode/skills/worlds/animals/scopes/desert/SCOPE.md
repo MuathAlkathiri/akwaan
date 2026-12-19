@@ -19,9 +19,22 @@ fact bank in `KNOWLEDGE.md`.
 - Species (coordinator, 2026-12-12): العقرب = *Androctonus crassicauda*;
   الأفعى = *Cerastes cerastes*, horns showing; الأرنب = the wild Cape hare;
   الحصان = the Arabian horse; الجمل = the dromedary.
-- Excluded: الوعل and الجربوع (Gate 1), and every animal outside the eleven.
-  An animal belongs to one Scope only; a lookalike from another Scope may
-  appear as a wrong option, never as the subject.
+- Excluded from pictures: الوعل and الجربوع (Gate 1), and every animal outside
+  the eleven. An animal belongs to one Scope only; a lookalike from another
+  Scope may appear as a wrong option, never as the subject.
+- Text questions (owner, 2026-12-19, D-142): «اقرأ خصمك» and «مين أقرب» may
+  also ask about animals outside the picture list, including الوعل and
+  الجربوع. Each still has one common Arabic name and one Scope. **القنبلة
+  pictures and «خمّن المخفي» keep the approved lists above exactly.** Added
+  for text so far:
+  النحلة، أبو شبث، الجربوع، النيص، الفنك، السلوقي، الحمار، الغرير، الحرباء،
+  العنكبوت، قط الرمال، الوبر، الوزغ، البغل.
+- The split between Scopes: `desert` takes the livestock, riding and
+  hunting-dog animals, and the small mammals, reptiles and insects of the
+  Arabian land. Desert birds (القطا، الرخمة and the hunting birds) are
+  `birds`; predators, venomous headliners and zoo animals already listed in
+  `wild` stay there. No Scope asks about an animal of another one; another
+  Scope's animal may still be a wrong option. `wild` is not widened.
 - `excludedChallengeTypeIds`: []
 - Paused: «الشبيه» (`animal-lookalike`, the only pair, ضب / ورل, failed) and
   «قلّد الحيوان» (`animal-voice-mimic`, coordinator), as in `wild`.

@@ -1,0 +1,693 @@
+{
+  "dataset": "desert-numbers",
+  "scope": "animals/desert",
+  "generated": "2026-12-19",
+  "note": "Bank for «أرقام أهل البادية» (desert-numbers), مين أقرب. One slider per template. difficulty and reasons are judgements.",
+  "sliders": {
+    "body-count": {
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    "top-speed": {
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "big-count": {
+      "min": 0,
+      "max": 1000,
+      "step": 1
+    }
+  },
+  "rows": [
+    {
+      "key": "camel-teeth-34",
+      "template": "body-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "An adult dromedary has 34 teeth.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "افتح فم الجمل البالغ وعدّ أسنانه. كم يطلع عندك؟",
+      "value": 34,
+      "unit": "سن",
+      "sources": [
+        {
+          "source": "Animal Diversity Web (University of Michigan)",
+          "url": "https://animaldiversity.org/accounts/Camelus_dromedarius/",
+          "quote": "Dromedary camels have a total of 34 teeth"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dromedary",
+          "quote": "The dromedary has 22 milk teeth, which are eventually replaced by 34 permanent teeth."
+        }
+      ]
+    },
+    {
+      "key": "stallion-teeth-40",
+      "template": "body-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "An adult male horse has 40 teeth.",
+      "subject": [
+        "حصان",
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "الفحل البالغ من الخيل عنده أسنان أكثر من الفرس. كم سن عنده؟",
+      "value": 40,
+      "unit": "سن",
+      "sources": [
+        {
+          "source": "Horse & Hound",
+          "url": "https://www.horseandhound.co.uk/features/horse-facts-653825",
+          "quote": "Male horses have 40 teeth when they are adults"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Horse",
+          "quote": "Stallions and geldings have four additional teeth just behind the incisors"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Horse",
+          "quote": "there are 12 incisors at the front of the mouth"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Horse",
+          "quote": "There are 24 teeth adapted for chewing"
+        }
+      ]
+    },
+    {
+      "key": "bee-eyes-5",
+      "template": "body-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A honey bee has five eyes: two compound and three simple.",
+      "subject": [
+        "النحلة",
+        "Honey bee"
+      ],
+      "prompt": "النحلة عيونها مو ثنتين وبس. كم عين عندها؟",
+      "value": 5,
+      "unit": "عين",
+      "sources": [
+        {
+          "source": "University of Arizona Extension",
+          "url": "https://extension.arizona.edu/publication/honeybee-series-honeybee-basic-biology",
+          "quote": "The head is all about sensory information with the antennae and five eyes."
+        },
+        {
+          "source": "Kansas DOT Pollinator Partners",
+          "url": "https://pollinatorpartners.ksdot.gov/BusyBee",
+          "quote": "2 compound eyes made up of thousands of tiny lenses (one on each side of the head), 3 simple eyes on the top of the head"
+        }
+      ]
+    },
+    {
+      "key": "scorpion-eyes-12",
+      "template": "body-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Scorpions can have up to 12 eyes.",
+      "subject": [
+        "عقرب",
+        "العقرب",
+        "Scorpion"
+      ],
+      "prompt": "العقرب نظره ضعيف مع إن عيونه كثيرة. أكثر الأنواع عيون، كم عين عنده؟",
+      "value": 12,
+      "unit": "عين",
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/scorpion",
+          "quote": "The prosoma has two eyes on top and two to five lateral eyes along each side (as many as five pairs)."
+        },
+        {
+          "source": "California Academy of Sciences",
+          "url": "https://research.calacademy.org/calwild/2004summer/stories/wildlives.html",
+          "quote": "from six to twelve eyes, depending on the species"
+        }
+      ]
+    },
+    {
+      "key": "camel-spider-legs-8",
+      "template": "body-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Camel spiders look as if they have ten legs but have eight.",
+      "subject": [
+        "أبو شبث",
+        "Camel spider"
+      ],
+      "prompt": "أبو شبث شكله يخدع وتحسب رجوله أكثر من الصدق. كم رجل عنده فعلًا؟",
+      "value": 8,
+      "unit": "رجل",
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/40025-camel-spiders-facts.html",
+          "quote": "though camel spiders appear to have 10 legs, they actually have eight"
+        },
+        {
+          "source": "BBC Wildlife (Discover Wildlife)",
+          "url": "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/camel-spider-facts",
+          "quote": "Camel spiders have eight legs and two pedipalps"
+        }
+      ]
+    },
+    {
+      "key": "camel-toes-8",
+      "template": "body-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A camel has two toes on each of its four feet, eight in all.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "لو عدّينا أصابع الجمل في رجوله الأربع كلها، كم المجموع؟",
+      "value": 8,
+      "unit": "إصبع",
+      "sources": [
+        {
+          "source": "Natural History Museum, London",
+          "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+          "quote": "camels are equipped with wide snowshoe-like feet with two toes"
+        },
+        {
+          "source": "Fact Animal",
+          "url": "https://factanimal.com/camel/",
+          "quote": "camels have fat pads on their two-toed feet"
+        }
+      ]
+    },
+    {
+      "key": "goat-teeth-32",
+      "template": "body-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "An adult goat has 32 teeth.",
+      "subject": [
+        "الماعز",
+        "Goat"
+      ],
+      "prompt": "معزة بالغة قاعدة تمضغ قدامك. كم سن عندها بالمجموع؟",
+      "value": 32,
+      "unit": "سن",
+      "sources": [
+        {
+          "source": "PetMD",
+          "url": "https://petmd.com/blogs/thedailyvet/aobriendvm/2015/february/dental-care-cows-goats-and-surprisingly-vicious-llama-324",
+          "quote": "sheep and goats have 20 deciduous teeth and 32 adult teeth"
+        },
+        {
+          "source": "Mother Earth News",
+          "url": "https://www.motherearthnews.com/homesteading-and-livestock/animal-dentistry-estimating-age-reading-teeth-zmaz73mjzraw/",
+          "quote": "( I 0/4, C 0/0, P 3/3, M 3/3 ) = 32"
+        }
+      ]
+    },
+    {
+      "key": "saluki-teeth-42",
+      "template": "body-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "An adult dog, a Saluki included, has 42 teeth.",
+      "subject": [
+        "السلوقي",
+        "Saluki"
+      ],
+      "prompt": "السلوقي البالغ أسنانه أكثر من أسنان الإنسان. كم سن عنده؟",
+      "value": 42,
+      "unit": "سن",
+      "sources": [
+        {
+          "source": "American Kennel Club",
+          "url": "https://www.akc.org/expert-advice/health/how-many-teeth-do-dogs-have/",
+          "quote": "there will be a total of 42 adult permanent teeth"
+        },
+        {
+          "source": "University of Illinois",
+          "url": "https://cdn.citl.illinois.edu/courses/ANSC207/week2/body_structure/web_data/file17.htm",
+          "quote": "Adult Dog = 42 Permanent Teeth"
+        }
+      ]
+    },
+    {
+      "key": "sheep-record-wool-41kg",
+      "template": "body-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The sheep Chris gave 41.1 kg of wool in one shearing in 2015.",
+      "subject": [
+        "خروف",
+        "الخروف",
+        "Sheep"
+      ],
+      "prompt": "خروف ضاع سنين في أستراليا وما أحد جزّه. لما لقوه سنة 2015، كم كيلو صوف طلع منه تقريبًا؟",
+      "value": 41,
+      "unit": "كيلو",
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/most-wool-sheared-from-a-sheep-single-shearing",
+          "quote": "The most wool sheared from a sheep in a single shearing is 41.10 kg"
+        },
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/52387-overgrown-sheep-breaks-wool-record.html",
+          "quote": "more than 90 lbs. (41 kilograms) of fleece"
+        }
+      ]
+    },
+    {
+      "key": "camel-steady-speed-40",
+      "template": "top-speed",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A camel can hold about 40 km/h for a long run (about an hour).",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "الجمل يقدر يثبت على سرعة وحدة قريب الساعة وهو يركض. كم سرعته تقريبًا؟",
+      "value": 40,
+      "unit": "كم/س",
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/27503-camels.html",
+          "quote": "Camels can run at 25 mph (40 kph) for long periods."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Camel_racing",
+          "quote": "they can maintain a speed of 40 km/h (11 m/s; 25 mph) for an hour"
+        }
+      ]
+    },
+    {
+      "key": "jerboa-speed-24",
+      "template": "top-speed",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A jerboa can reach about 24 km/h.",
+      "subject": [
+        "الجربوع",
+        "Jerboa"
+      ],
+      "prompt": "الجربوع بحجم اليد ويهرب على رجلين. سرعته توصل لين كم تقريبًا؟",
+      "value": 24,
+      "unit": "كم/س",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jerboa",
+          "quote": "jerboas can run at up to 24 km/h (15 mph)"
+        },
+        {
+          "source": "DesertUSA",
+          "url": "https://www.desertusa.com/animals/jerboa.html",
+          "quote": "The jerboa can move 15 to 16 miles per hour."
+        }
+      ]
+    },
+    {
+      "key": "bee-speed-24",
+      "template": "top-speed",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A honey bee flies at about 24 km/h (15 mph).",
+      "subject": [
+        "النحلة",
+        "Honey bee"
+      ],
+      "prompt": "لو سابقت نحلة عسل بالسيكل، هي تطير بسرعة كم تقريبًا؟",
+      "value": 24,
+      "unit": "كم/س",
+      "sources": [
+        {
+          "source": "Kansas DOT Pollinator Partners",
+          "url": "https://pollinatorpartners.ksdot.gov/BusyBee",
+          "quote": "A honey bee can fly for up to six miles, and as fast as 15 miles per hour."
+        },
+        {
+          "source": "University of California ANR",
+          "url": "https://ucanr.edu/blog/bug-squad/article/how-fast-can-honey-bee-fly",
+          "quote": "a bee's flight speed averages about 15 miles per hour"
+        }
+      ]
+    },
+    {
+      "key": "horse-bones-205",
+      "template": "big-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A horse skeleton has about 205 bones.",
+      "subject": [
+        "حصان",
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "هيكل الحصان كامل، كم عظمة فيه تقريبًا؟",
+      "value": 205,
+      "unit": "عظمة",
+      "sources": [
+        {
+          "source": "Horse & Hound",
+          "url": "https://www.horseandhound.co.uk/features/horse-facts-653825",
+          "quote": "Horses have around 205 bones in their skeleton"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Horse",
+          "quote": "The horse skeleton averages 205 bones."
+        }
+      ]
+    },
+    {
+      "key": "bee-wingbeats-230",
+      "template": "big-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A honey bee beats its wings about 230 times a second.",
+      "subject": [
+        "النحلة",
+        "Honey bee"
+      ],
+      "prompt": "طنين النحلة من سرعة جناحها. كم مرة يضرب في الثانية تقريبًا؟",
+      "value": 230,
+      "unit": "ضربة",
+      "sources": [
+        {
+          "source": "Ask A Biologist (Arizona State University)",
+          "url": "https://askabiologist.asu.edu/honey-bee-anatomy",
+          "quote": "help the bee to beat its wings up to 230 times per second"
+        },
+        {
+          "source": "University of California ANR",
+          "url": "https://ucanr.edu/blog/bug-squad/article/and-bee-beat-goes",
+          "quote": "high wingbeat frequency (≈230 Hz)"
+        }
+      ]
+    },
+    {
+      "key": "fennec-panting-690",
+      "template": "big-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "In great heat a fennec fox pants up to 690 times a minute.",
+      "subject": [
+        "الفنك",
+        "Fennec fox"
+      ],
+      "prompt": "الفنك في عز الحر يلهث عشان يبرد. كم نفس ياخذ في الدقيقة لين أقصى حد؟",
+      "value": 690,
+      "unit": "نفس",
+      "sources": [
+        {
+          "source": "Smithsonian's National Zoo",
+          "url": "https://nationalzoo.si.edu/animals/fennec-fox",
+          "quote": "breathing rates climb from 23 breaths per minute to up to 690"
+        },
+        {
+          "source": "Fact Animal",
+          "url": "https://factanimal.com/fennec-fox/",
+          "quote": "to a whopping 690 breaths/minute"
+        }
+      ]
+    },
+    {
+      "key": "scorpion-babies-100",
+      "template": "big-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A scorpion can have up to 100 young in one brood.",
+      "subject": [
+        "عقرب",
+        "العقرب",
+        "Scorpion"
+      ],
+      "prompt": "أنثى العقرب في المرة الوحدة، لين كم يوصل عدد صغارها؟",
+      "value": 100,
+      "unit": "مولود",
+      "sources": [
+        {
+          "source": "Ask A Biologist (Arizona State University)",
+          "url": "https://askabiologist.asu.edu/scorpion-facts",
+          "quote": "A scorpion can have as many as 100 babies in a single brood."
+        },
+        {
+          "source": "Animal Diversity Web (University of Michigan)",
+          "url": "https://animaldiversity.org/accounts/Scorpionidae",
+          "quote": "females can give birth to up to 100 offspring"
+        }
+      ]
+    },
+    {
+      "key": "dearest-sheep-368k",
+      "template": "big-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The ram lamb Double Diamond sold for 367,500 pounds in 2020, a record.",
+      "subject": [
+        "خروف",
+        "الخروف",
+        "Sheep"
+      ],
+      "prompt": "سنة 2020 انباع خروف في اسكتلندا بسعر قياسي عالمي. كم ألف جنيه إسترليني تقريبًا؟",
+      "value": 368,
+      "unit": "ألف جنيه",
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://guinnessworldrecords.com/world-records/most-expensive-sheep",
+          "quote": "which sold for £367,500"
+        },
+        {
+          "source": "Irish Examiner",
+          "url": "https://www.irishexaminer.com/world/arid-40039472.html",
+          "quote": "A sheep said to be the most expensive in the world has sold for £367,500"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Camel and oryx gestation",
+      "reason": "Sources disagree (already in DATA.md); nothing cleaner found."
+    },
+    {
+      "what": "Litres a camel drinks in one go",
+      "reason": "100, 113, 121, 145 and 200 litres are all published. Only the matched pair \"113 litres in 13 minutes\" is used. ADW gives 100 L in 10 minutes, so the question fixes the 113 litres."
+    },
+    {
+      "what": "How many days a camel lasts without water; camel lifespan; hump fat in kg",
+      "reason": "Ranges or one source only."
+    },
+    {
+      "what": "Share of body weight a camel can lose as water",
+      "reason": "25%, 30% and 40% in different good sources."
+    },
+    {
+      "what": "When a newborn camel walks",
+      "reason": "Half an hour (San Diego Zoo) against the end of the first day (ADW)."
+    },
+    {
+      "what": "Empty hump flops over",
+      "reason": "A San Diego Zoo fact sheet says the one-humped camel hump shrinks and does not flop; other pages say it leans."
+    },
+    {
+      "what": "Camel has no gall bladder",
+      "reason": "Only Wikipedia was readable."
+    },
+    {
+      "what": "Scorpion dies by its own sting in a ring of fire",
+      "reason": "One readable source only."
+    },
+    {
+      "what": "Scorpion survives two days under water",
+      "reason": "Only weak pages."
+    },
+    {
+      "what": "Desert hedgehog bites the sting off a scorpion first",
+      "reason": "San Diego Zoo only; the ADW page says it eats scorpions but not how."
+    },
+    {
+      "what": "Ant queen 28 or 29 years",
+      "reason": "Wikipedia reports a miscalculation."
+    },
+    {
+      "what": "Queen bee eggs per day",
+      "reason": "Up to 1,000, 2,000 and 2,500 in different sources."
+    },
+    {
+      "what": "Bees in a hive",
+      "reason": "50,000, 60,000 and 80,000 as maximum."
+    },
+    {
+      "what": "Silver ant heat limit 53.6 C",
+      "reason": "The number is only on Wikipedia; the Nature page that was readable does not state it."
+    },
+    {
+      "what": "Dung beetle pulls 1,141 times its weight",
+      "reason": "One readable page; San Diego Zoo says 50 times."
+    },
+    {
+      "what": "Jerboa lives 6 years in the wild",
+      "reason": "ADW gives 4 years as the oldest wild one and 6 only in captivity."
+    },
+    {
+      "what": "Sand cat barks like a small dog",
+      "reason": "ADW says so; the only other support was a listicle, and Wikipedia calls the sound rasping."
+    },
+    {
+      "what": "Arabian oryx looks like a unicorn from the side",
+      "reason": "One clear page (National Geographic); a zoo says it of another oryx."
+    },
+    {
+      "what": "Longest goat horn spread 146 cm; oldest goat 22 years",
+      "reason": "Only Guinness and pages that copy it."
+    },
+    {
+      "what": "Goats in trees spit out the seeds",
+      "reason": "One study from 2017 in every outlet."
+    },
+    {
+      "what": "Dabb burrow length",
+      "reason": "3 to 4 m in one Saudi paper: a range and one source."
+    },
+    {
+      "what": "Camel red cells swell to 240%",
+      "reason": "Other pages say twice the size."
+    },
+    {
+      "what": "Horse maximum heart rate 240",
+      "reason": "210 to 280 in different sources."
+    },
+    {
+      "what": "1 square km of locusts eats as much as 35,000 people",
+      "reason": "Every page found quotes FAO, so it is one source."
+    },
+    {
+      "what": "Horse ear muscles",
+      "reason": "10 against 16."
+    },
+    {
+      "what": "Horse field of view; horse breathes only through the nose",
+      "reason": "350 or almost 360 degrees; the nose claim had no second page with a clear sentence."
+    },
+    {
+      "what": "Fastest horse ever 88 km/h",
+      "reason": "A breed association claim; the row uses only the Guinness racehorse record and says so."
+    },
+    {
+      "what": "Oldest donkey 54 years",
+      "reason": "Guinness only; ADW gives 47."
+    },
+    {
+      "what": "Fennec jump height",
+      "reason": "60 cm against 1 m."
+    },
+    {
+      "what": "Locust swarm distance in a day; hare top speed; hedgehog spine count and heart rate",
+      "reason": "Wide ranges between sources."
+    },
+    {
+      "what": "Saharan ant running on four legs",
+      "reason": "Only Wikipedia could be read."
+    },
+    {
+      "what": "Tortoise shell is part of the skeleton",
+      "reason": "Already asked in the marine Scope for the sea turtle."
+    },
+    {
+      "what": "Oryx detects rain from far away",
+      "reason": "The only two pages (ADW and Wikipedia) share almost the same sentence, so it is one source."
+    },
+    {
+      "what": "Spider blood is blue",
+      "reason": "Only San Diego Zoo states the colour for spiders."
+    },
+    {
+      "what": "Honey badger burrow length",
+      "reason": "The same San Diego Zoo page gives 9 feet and 3 metres, which are about 9% apart."
+    },
+    {
+      "what": "Some Arabian horses have 17 pairs of ribs",
+      "reason": "True and sourced, but obscure, and the horse share was too high."
+    },
+    {
+      "what": "Fewest legs of a centipede (30)",
+      "reason": "True, but the same source sentence already feeds the row on the most legs."
+    },
+    {
+      "what": "Camel beauty contest and cosmetic injections",
+      "reason": "Touches cruelty and human heritage."
+    },
+    {
+      "what": "عدد أجنحة النحلة",
+      "reason": "معلومة مدرسية وواضحة"
+    },
+    {
+      "what": "سرعة أبو شبث 16 كم/س",
+      "reason": "متحف Burke يقول إن القياسات الفعلية أقل من 1.6 كم/س (المراجعة)"
+    },
+    {
+      "what": "كم شهر يصبر العقرب بدون أكل",
+      "reason": "12 شهر مقابل 13 في دراسة مختبر"
+    },
+    {
+      "what": "طول قرن الوعل النوبي",
+      "reason": "120 مقابل 129 و138 سنتي مسجّلة (المراجعة)"
+    },
+    {
+      "what": "عدد حلمات ضرع الناقة",
+      "reason": "ممل وجوابه متوقع (المراجعة)"
+    },
+    {
+      "what": "الجمل يسكّر خشمه في العاصفة",
+      "reason": "معروف لكل الناس (المراجعة)"
+    },
+    {
+      "what": "سلاح الضب ذيله",
+      "reason": "معروف لكل الناس، ومصدر من الاثنين ضعيف (المراجعة)"
+    },
+    {
+      "what": "صوت الجمل في تشوباكا",
+      "reason": "التغطيات تقول أغلبه دببة والجمل احتمال (المراجعة)"
+    },
+    {
+      "what": "ذكر النحل بدون إبرة",
+      "reason": "الجواب واضح من السؤال (المراجعة)"
+    }
+  ]
+}

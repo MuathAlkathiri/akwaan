@@ -1,0 +1,301 @@
+{
+  "dataset": "sea-limits",
+  "scope": "animals/marine",
+  "generated": "2026-12-19",
+  "note": "Bank for «لين وين يوصل؟» (sea-limits), مين أقرب. One slider per template. difficulty and reasons are judgements.",
+  "sliders": {
+    "top-speed": {
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "max-age": {
+      "min": 0,
+      "max": 250,
+      "step": 1
+    },
+    "how-deep": {
+      "min": 0,
+      "max": 3500,
+      "step": 10
+    }
+  },
+  "rows": [
+    {
+      "key": "walrus-speed",
+      "template": "top-speed",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A walrus can swim in short bursts of up to 35 km/h.",
+      "subject": [
+        "الفظ",
+        "walrus"
+      ],
+      "prompt": "الفظ شكله ثقيل وكسلان. لو شد حيله في السباحة، كم سرعته تقريبًا؟",
+      "value": 35,
+      "unit": "كم/س",
+      "sources": [
+        {
+          "source": "SeaWorld",
+          "url": "https://seaworld.org/animals/all-about/walrus/adaptations/",
+          "quote": "They are capable of short bursts of up to 35 kph (21.7 mph)."
+        },
+        {
+          "source": "BBC Discover Wildlife",
+          "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/walrus-facts",
+          "quote": "with a top speed of up to 35km/h"
+        }
+      ]
+    },
+    {
+      "key": "sea-otter-speed",
+      "template": "top-speed",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A sea otter swims at up to 9 km/h under water.",
+      "subject": [
+        "ثعلب البحر",
+        "sea otter"
+      ],
+      "prompt": "ثعلب البحر وهو غاطس يسبح، كم أقصى سرعته تقريبًا؟",
+      "value": 9,
+      "unit": "كم/س",
+      "sources": [
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Enhydra_lutris/",
+          "quote": "9 km per hour under water"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sea_otter",
+          "quote": "is capable of speeds of up to 9 kilometres per hour"
+        }
+      ]
+    },
+    {
+      "key": "bowhead-age",
+      "template": "max-age",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Bowhead whales may live over 200 years.",
+      "subject": [
+        "الحوت مقوّس الراس",
+        "bowhead whale"
+      ],
+      "prompt": "فيه حوت في القطب الشمالي يعتبرونه أطول الثدييات عمر. العلماء يقولون إنه ممكن يعدّي كم سنة؟",
+      "value": 200,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/bowhead-whale/",
+          "quote": "Bowhead whales may live to be over 200 years old"
+        },
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/bowhead-whale",
+          "quote": "evidence suggests they can live over 200 years"
+        }
+      ]
+    },
+    {
+      "key": "lobster-age",
+      "template": "max-age",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "American lobsters may live to be about 100 years old.",
+      "subject": [
+        "الاستاكوزا",
+        "lobster"
+      ],
+      "prompt": "يتوقعون إن الاستاكوزا الأمريكية ممكن تعمّر لين كم سنة تقريبًا؟",
+      "value": 100,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/american-lobster",
+          "quote": "some American lobsters may live to be 100 years old"
+        },
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/american-lobster/",
+          "quote": "it is believed they may live to be 100 years old"
+        }
+      ]
+    },
+    {
+      "key": "orca-age",
+      "template": "max-age",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Wild female orcas can live up to about 90 years.",
+      "subject": [
+        "الأوركا",
+        "orca"
+      ],
+      "prompt": "جدّة الأوركا تقود العيلة سنين. العلماء يقدّرون إنها ممكن تعيش لين كم سنة تقريبًا؟",
+      "value": 90,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/killer-whale",
+          "quote": "can live up to at least 90 years"
+        },
+        {
+          "source": "Aquarium of the Pacific",
+          "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/killer_whale_orca",
+          "quote": "The maximum lifespan of female orcas in the wild is believed to be 80 to 90 years"
+        }
+      ]
+    },
+    {
+      "key": "dugong-age",
+      "template": "max-age",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Dugongs can live about 70 years.",
+      "subject": [
+        "الأطوم",
+        "dugong"
+      ],
+      "prompt": "الأطوم، بقرة البحر اللي عندنا في البحر الأحمر والخليج، لين كم سنة ممكن يعيش تقريبًا؟",
+      "value": 70,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Dugong_dugon/",
+          "quote": "Dugongs have lifespans of 70 years or more in the wild"
+        },
+        {
+          "source": "carnegiemnh.org",
+          "url": "https://carnegiemnh.org/d-is-for-dugong/",
+          "quote": "dugongs may live up to 70 years"
+        }
+      ]
+    },
+    {
+      "key": "walrus-age",
+      "template": "max-age",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Walruses live up to about 40 years.",
+      "subject": [
+        "الفظ",
+        "walrus"
+      ],
+      "prompt": "الفظ في الطبيعة، يعيش عادة لين كم سنة تقريبًا؟",
+      "value": 40,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+          "quote": "The average lifespan for walruses is between 30 to 40 years in the wild."
+        },
+        {
+          "source": "BBC Discover Wildlife",
+          "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/walrus-facts",
+          "quote": "The average lifespan of a walrus is up to 40 years"
+        }
+      ]
+    },
+    {
+      "key": "bluefin-depth",
+      "template": "how-deep",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Atlantic bluefin tuna dive to about 1,000 m.",
+      "subject": [
+        "التونة",
+        "tuna"
+      ],
+      "prompt": "التونة زرقاء الزعنفة تغوص كثير تدوّر أكلها. لين كم متر توصل غوصاتها العادية تقريبًا؟",
+      "value": 1000,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/western-atlantic-bluefin-tuna",
+          "quote": "frequently dive to depths of 500 to 1,000 meters"
+        },
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Thunnus_thynnus/",
+          "quote": "occupy depths from the surface to 1000 meters"
+        }
+      ]
+    },
+    {
+      "key": "beluga-depth",
+      "template": "how-deep",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Belugas can dive to about 1,000 m.",
+      "subject": [
+        "البيلوغا",
+        "beluga whale"
+      ],
+      "prompt": "البيلوغا، الحوت الأبيض اللي كأنه يبتسم، لين كم متر يقدر ينزل تحت الماي تقريبًا؟",
+      "value": 1000,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/beluga-whale",
+          "quote": "diving to 1,000-meter depths for up to 25 minutes"
+        },
+        {
+          "source": "Georgia Aquarium",
+          "url": "https://www.georgiaaquarium.org/animal/beluga-whale/",
+          "quote": "Belugas can reach depths of 3,300 ft."
+        }
+      ]
+    },
+    {
+      "key": "great-hammerhead-depth",
+      "template": "how-deep",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The great hammerhead is found down to about 300 m.",
+      "subject": [
+        "قرش المطرقة",
+        "hammerhead shark"
+      ],
+      "prompt": "قرش المطرقة الكبير يحب الماي القريب من السطح. أعمق شي ينزل له كم متر تقريبًا؟",
+      "value": 300,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "Georgia Aquarium",
+          "url": "https://www.georgiaaquarium.org/animal/great-hammerhead-shark/",
+          "quote": "may occasionally be found at depths to 984 feet (300 m)"
+        },
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Sphyrna_mokarran/",
+          "quote": "They are found between 1 to 300 meters"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in sea-body-numbers.json"
+    }
+  ]
+}

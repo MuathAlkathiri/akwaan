@@ -1,0 +1,634 @@
+{
+  "dataset": "held-single-origin",
+  "scope": "animals/desert",
+  "generated": "2026-12-19",
+  "note": "NOT in any bank. Both pages of each row rest on one study, one record-keeper or one count (origin), so the fact has one source under the two-independent-sources rule. Otherwise ready: the owner can accept them as they are, or a second origin can be found.",
+  "rows": [
+    {
+      "key": "saluki-record-speed-69",
+      "template": "top-speed",
+      "origin": "Guinness World Records",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Guinness listed a Saluki at 68.8 km/h in 1996.",
+      "subject": [
+        "السلوقي",
+        "Saluki"
+      ],
+      "prompt": "سلوقي دخل موسوعة غينيس سنة 1996 كأسرع كلب. كم كانت سرعته تقريبًا؟",
+      "value": 69,
+      "unit": "كم/س",
+      "slider": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Horse & Hound",
+          "url": "https://www.horseandhound.co.uk/dogs/saluki-dog-breed-profile-848870",
+          "quote": "in 1996, the Guinness Book of Records listed a Saluki as being the fastest dog (42.8 mph)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Saluki",
+          "quote": "capable of reaching a speed of 68.8 km/h (42.8 mph)"
+        }
+      ]
+    },
+    {
+      "key": "racehorse-record-speed-71",
+      "template": "top-speed",
+      "origin": "Guinness World Records",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The Guinness speed record for a racehorse is about 70.8 km/h.",
+      "subject": [
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "الرقم القياسي لسرعة حصان سباق في موسوعة غينيس، كم تقريبًا؟",
+      "value": 71,
+      "unit": "كم/س",
+      "slider": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/50714-horse-facts.html",
+          "quote": "Guinness World Records recognizes 44 mph (70.8 km/h) as being the fastest speed reached by a racehorse."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Horse",
+          "quote": "the world record for a horse galloping over a short, sprint distance is 70.76 kilometres per hour (43.97 mph)"
+        }
+      ]
+    },
+    {
+      "key": "oldest-horse-62",
+      "template": "how-long",
+      "origin": "Historic record kept by Guinness",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The oldest horse on record, Old Billy, lived 62 years.",
+      "subject": [
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "أكبر حصان مسجّل في التاريخ اسمه «أولد بيلي». كم سنة عاش؟",
+      "value": 62,
+      "unit": "سنة",
+      "slider": {
+        "min": 0,
+        "max": 70,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/70449-oldest-horse-ever",
+          "quote": "The greatest age reliably recorded for a horse is 62 years for Old Billy"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Old_Billy",
+          "quote": "was the longest-living horse on record, verified to have lived 62 years"
+        }
+      ]
+    },
+    {
+      "key": "oldest-spider-43",
+      "template": "how-long",
+      "origin": "One long-term field study (Number 16), repeated by Guinness",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The oldest known spider, a trapdoor spider in Australia, reached 43 years.",
+      "subject": [
+        "العنكبوت",
+        "Spider"
+      ],
+      "prompt": "أكبر عنكبوت معروف كانت أنثى في أستراليا وتابعها العلماء طول عمرها. كم سنة عاشت؟",
+      "value": 43,
+      "unit": "سنة",
+      "slider": {
+        "min": 0,
+        "max": 70,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/70987-oldest-spider",
+          "quote": "which would put her minimum age at 43 years old"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Number_16_(spider)",
+          "quote": "She lived an estimated 43 years and became the longest-lived spider on record"
+        }
+      ]
+    },
+    {
+      "key": "smallest-horse-45cm",
+      "template": "how-far",
+      "origin": "Guinness World Records",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Thumbelina, the shortest horse on record, stood 44.5 cm tall.",
+      "subject": [
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "أقصر فرس في موسوعة غينيس اسمها «ثمبلينا». كم كان ارتفاعها تقريبًا؟",
+      "value": 45,
+      "unit": "سم",
+      "slider": {
+        "min": 0,
+        "max": 350,
+        "step": 5
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/news/2019/9/meet-the-smallest-horse-in-the-world-thats-shorter-than-a-greyhound-588674.html",
+          "quote": "measured 44.5 cm (1 ft 5 in) tall"
+        },
+        {
+          "source": "Horse & Hound",
+          "url": "https://www.horseandhound.co.uk/features/worlds-smallest-horses-847601",
+          "quote": "a miniature brown mare who was even smaller than Bombel, measuring 44.5cm or 17.5 inches"
+        }
+      ]
+    },
+    {
+      "key": "horse-jump-record-245cm",
+      "template": "how-far",
+      "origin": "Official record, listed by Guinness",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The official high jump record for a horse and rider is 2.47 m.",
+      "subject": [
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "الرقم القياسي لأعلى حاجز نطّه حصان وفوقه فارس، كم سنتي ارتفاعه تقريبًا؟",
+      "value": 245,
+      "unit": "سم",
+      "slider": {
+        "min": 0,
+        "max": 350,
+        "step": 5
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/highest-jump-by-a-horse",
+          "quote": "record for high jump is 2.47 m (8 ft 1.25 in) by Huaso ex-Faithful"
+        },
+        {
+          "source": "Horse & Hound",
+          "url": "https://www.horseandhound.co.uk/features/olympia-puissance-facts-466897",
+          "quote": "The record for the equestrian high jump stands at 8ft 1in (2.47m)"
+        }
+      ]
+    },
+    {
+      "key": "centipede-max-legs-382",
+      "template": "big-count",
+      "origin": "One taxonomic maximum (191 pairs)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The leggiest centipedes have 191 pairs, i.e. 382 legs.",
+      "subject": [
+        "أم أربع وأربعين",
+        "Centipede"
+      ],
+      "prompt": "اسمها أم أربع وأربعين وهي مظلومة، فيه أنواع منها رجوله أكثر بكثير. أكثر نوع، كم رجل عنده؟",
+      "value": 382,
+      "unit": "رجل",
+      "slider": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Australian Museum",
+          "url": "https://australian.museum/learn/animals/centipedes/",
+          "quote": "the known range is between 15 and 191 pairs"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Centipede",
+          "quote": "the number of pairs of legs is an odd number that ranges from 15 pairs to 191 pairs"
+        }
+      ]
+    },
+    {
+      "key": "oldest-sheep-29",
+      "template": "how-long",
+      "origin": "Guinness World Records",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The oldest sheep on record died one week short of 29 years.",
+      "subject": [
+        "الخروف",
+        "Sheep"
+      ],
+      "prompt": "أكبر نعجة مسجّلة في التاريخ عاشت في ويلز. كم سنة عاشت تقريبًا؟",
+      "value": 29,
+      "unit": "سنة",
+      "slider": {
+        "min": 0,
+        "max": 70,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/70761-oldest-sheep-ever",
+          "quote": "The oldest age recorded for a sheep was 28 years and 51 weeks"
+        },
+        {
+          "source": "BBC Countryfile",
+          "url": "https://www.countryfile.com/farm-animals/how-long-do-sheep-actually-live",
+          "quote": "28 years and 51 weeks - let's call it 29 years"
+        }
+      ]
+    },
+    {
+      "key": "tallest-horse-220cm",
+      "template": "how-far",
+      "origin": "Guinness World Records",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The tallest horse on record, Sampson, stood 2.19 m at the shoulder.",
+      "subject": [
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "أطول حصان في التاريخ اسمه «سامسون». كم سنتي ارتفاعه عند الكتف تقريبًا؟",
+      "value": 220,
+      "unit": "سم",
+      "slider": {
+        "min": 0,
+        "max": 350,
+        "step": 5
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/70453-tallest-horse-ever",
+          "quote": "measured 21.25 hands or 2.19 m (7 ft 2.5 in) in 1850"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sampson_(horse)",
+          "quote": "he was the tallest horse ever recorded, by 1850 measuring 219.7 centimetres"
+        }
+      ]
+    },
+    {
+      "key": "longest-sheep-horn-190cm",
+      "template": "how-far",
+      "origin": "Guinness World Records",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The longest sheep horn on record, of a Marco Polo sheep, measured 191 cm.",
+      "subject": [
+        "الخروف",
+        "Sheep"
+      ],
+      "prompt": "أطول قرن خروف مسجّل كان لخروف بري من جبال أفغانستان. لو فردته، كم سنتي طوله تقريبًا؟",
+      "value": 190,
+      "unit": "سم",
+      "slider": {
+        "min": 0,
+        "max": 350,
+        "step": 5
+      },
+      "sources": [
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/86615-longest-horn-on-a-sheep",
+          "quote": "The longest horn found on a species of sheep measured 191 cm (75 in)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Marco_Polo_sheep",
+          "quote": "the longest individual horn ever recorded measuring 1.9 m (6.2 ft)"
+        }
+      ]
+    },
+    {
+      "key": "goat-flat-pupils",
+      "template": "what-for",
+      "origin": "One UC Berkeley study (2015)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Horizontal pupils give goats a wide view along the ground to spot predators.",
+      "subject": [
+        "الماعز",
+        "Goat"
+      ],
+      "prompt": "بؤبؤ عين المعزة بالعرض مثل فتحة الحصالة. وش يفيدها؟",
+      "options": [
+        "تشوف أوسع حولها",
+        "تشوف أوضح في الظلام",
+        "تشوف ألوان أكثر",
+        "تشوف تحت الماي"
+      ],
+      "reasons": [
+        "عين القطو شكلها غريب وتشوف في الليل",
+        "شكل غريب فتتوقع نظر خارق",
+        "فيه حيوانات عيونها تناسب الماي"
+      ],
+      "sources": [
+        {
+          "source": "UC Berkeley",
+          "url": "https://news.berkeley.edu/2015/08/07/pupil-shape-and-ecological-niche/",
+          "quote": "the horizontal pupils expanded the effective field of view"
+        },
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/sections/health-shots/2015/08/07/430149677/eye-shapes-of-the-animal-world-hint-at-differences-in-our-lifestyles",
+          "quote": "it gives prey animals a panoramic view"
+        }
+      ]
+    },
+    {
+      "key": "clever-hans-horse",
+      "template": "really",
+      "origin": "One historic investigation (1907)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Clever Hans read tiny cues in the face and posture of the questioner.",
+      "subject": [
+        "الحصان",
+        "Horse"
+      ],
+      "prompt": "حصان في ألمانيا اسمه «هانز الذكي» يحل مسائل حساب بضرب رجله. وش كان سره؟",
+      "options": [
+        "يقرا وجه اللي يسأله",
+        "يسمع همس من صاحبه",
+        "حافظ الأجوبة غيب",
+        "يعرف يجمع ويطرح"
+      ],
+      "reasons": [
+        "صاحبه كان معه فتشك فيه",
+        "الخيل ذاكرتها قوية",
+        "الكل صدّقها في وقته"
+      ],
+      "sources": [
+        {
+          "source": "Communicative & Integrative Biology (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3921203",
+          "quote": "the horse was able to give the correct answer by reading the microscopic signals in the face of the questioning person"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Clever_Hans",
+          "quote": "posture and facial expression changed"
+        }
+      ]
+    },
+    {
+      "key": "goat-kids-accent",
+      "template": "really",
+      "origin": "One Queen Mary University study (2012)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Goat kids raised in one group grow to sound alike.",
+      "subject": [
+        "الماعز",
+        "Goat"
+      ],
+      "prompt": "صغار المعز لو كبرت في شلة وحدة، وش يصير يتشابه بينها مع الوقت؟",
+      "options": [
+        "صوتها",
+        "لون شعرها",
+        "شكل قرونها",
+        "ريحة حليبها"
+      ],
+      "reasons": [
+        "عايشة في نفس المكان والشمس",
+        "تتناطح مع بعض",
+        "تاكل نفس الأكل"
+      ],
+      "sources": [
+        {
+          "source": "Queen Mary University of London",
+          "url": "https://www.qmul.ac.uk/news/latest-news/2012/se/goat-kids-develop-accents.html",
+          "quote": "became more similar when they were raised in the same social group together"
+        },
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/sections/thetwo-way/2012/02/16/146989664/study-finds-goats-adjust-their-accents-based-on-social-surroundings",
+          "quote": "when kids joined social groups, their calls started sounding similar"
+        }
+      ]
+    },
+    {
+      "key": "goat-asks-human",
+      "template": "cornered",
+      "origin": "One Queen Mary University study (2016)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Goats that cannot open a box look at the nearby human.",
+      "subject": [
+        "الماعز",
+        "Goat"
+      ],
+      "prompt": "معزة تعلمت تفتح علبة وتاخذ اللي فيها، وفجأة العلبة قفلت. وش الحركة اللي لفتت العلماء؟",
+      "options": [
+        "تطالع في الإنسان اللي جنبها",
+        "تنطح العلبة لين تنكسر",
+        "تروح تنادي معزة ثانية",
+        "تدير ظهرها وتنسدح"
+      ],
+      "reasons": [
+        "المعز مشهورة بالنطح",
+        "تعيش في قطيع فتتوقع تستعين فيه",
+        "يبان إنها زعلت وتركتها"
+      ],
+      "sources": [
+        {
+          "source": "Queen Mary University of London",
+          "url": "https://www.qmul.ac.uk/news/latest-news/2016/se/could-goats-become-mans-best-friend.html",
+          "quote": "goats respond to people by gazing at them when facing a problem they cannot solve alone"
+        },
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/sections/goatsandsoda/2016/07/08/485153844/what-does-it-mean-when-a-goat-gazes-into-your-eyes",
+          "quote": "One thing the study suggests is that goats turn to humans in their environment for help."
+        }
+      ]
+    },
+    {
+      "key": "ant-counts-steps",
+      "template": "what-for",
+      "origin": "One stilts experiment (2006)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Desert ants measure distance by counting their steps.",
+      "subject": [
+        "النمل",
+        "Ant"
+      ],
+      "prompt": "نملة الصحرا تبعد عن بيتها وترجع له بالضبط. كيف تعرف كم مشت؟",
+      "options": [
+        "تعد خطواتها",
+        "تعد دقات قلبها",
+        "تقيس حرارة الرمل",
+        "تترك خيط وراها"
+      ],
+      "reasons": [
+        "تمشي مع طول المشوار",
+        "الرمل يختلف من مكان لمكان",
+        "العنكبوت يسويها فتخلط بينهم"
+      ],
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/871-ants-marching-count-steps.html",
+          "quote": "The ants on stilts took the right number of steps, but because of their increased stride length, marched past their goal."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ant",
+          "quote": "Distances travelled are measured using an internal pedometer that keeps count of the steps taken"
+        }
+      ]
+    },
+    {
+      "key": "dung-beetle-milky-way",
+      "template": "what-for",
+      "origin": "One study (2013)",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "An African dung beetle keeps a straight line at night by the Milky Way.",
+      "subject": [
+        "الجعل",
+        "Dung beetle"
+      ],
+      "prompt": "نوع من الجعل يدحرج كورته في الليل بخط مستقيم. وش يهديه؟",
+      "options": [
+        "ضوء درب التبانة",
+        "ريحة بيته",
+        "صوت باقي الجعلان",
+        "ميلان الأرض"
+      ],
+      "reasons": [
+        "حشرات كثيرة تمشي على الريحة",
+        "لها طنين فتتوقع تتبعه",
+        "الكورة أسهل لو نزلت مع الميلان"
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/dung-beetles-milky-way-navigation",
+          "quote": "a new study shows that dung beetles navigate via the Milky Way"
+        },
+        {
+          "source": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/dung-beetles-follow-the-stars/",
+          "quote": "The excrement-rolling bugs navigate by the light of the Milky Way"
+        }
+      ]
+    },
+    {
+      "key": "hyrax-rests-all-day",
+      "template": "really",
+      "origin": "One 95% figure repeated by both sites",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Adult rock hyraxes spend about 95% of their time resting.",
+      "subject": [
+        "الوبر",
+        "Rock hyrax"
+      ],
+      "prompt": "تشوف الوبر في الجبال وتحسبه مشغول. وش يسوي أغلب وقته؟",
+      "options": [
+        "مرتاح وما يتحرك",
+        "يدوّر أكل",
+        "يحفر ويوسّع جحره",
+        "يتهاوش على مكانه"
+      ],
+      "reasons": [
+        "حيوان صغير وتتوقعه ياكل كثير",
+        "يعيش بين الصخور فتحسبه يحفر",
+        "عنده ذكر يحمي المجموعة"
+      ],
+      "sources": [
+        {
+          "source": "Animal Diversity Web (University of Michigan)",
+          "url": "https://animaldiversity.org/accounts/Procavia_capensis/",
+          "quote": "Adult hyraxes spend 95% of their time resting."
+        },
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/rock-hyrax",
+          "quote": "Adult hyraxes are inactive 95 percent of the time."
+        }
+      ]
+    },
+    {
+      "key": "sheep-knows-photo",
+      "template": "really",
+      "origin": "One Cambridge study (2017)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Trained sheep could pick out celebrities from face photos.",
+      "subject": [
+        "الخروف",
+        "Sheep"
+      ],
+      "prompt": "في جامعة كامبريدج درّبوا خرفان على صور. وش طلعت تقدر تميّز؟",
+      "options": [
+        "وجوه مشاهير",
+        "أعلام دول",
+        "أرقام وحروف",
+        "أنواع سيارات"
+      ],
+      "reasons": [
+        "ألوان الأعلام واضحة",
+        "تجارب كثيرة على الحيوانات فيها أرقام",
+        "الخروف يشوف سيارات كل يوم"
+      ],
+      "sources": [
+        {
+          "source": "University of Cambridge",
+          "url": "https://www.cam.ac.uk/research/news/sheep-are-able-to-recognise-human-faces-from-photographs",
+          "quote": "trained eight sheep to recognise the faces of four celebrities"
+        },
+        {
+          "source": "BBC News",
+          "url": "https://www.bbc.com/news/science-environment-41905652",
+          "quote": "Eight female Welsh Mountain sheep were trained to distinguish the four celebrity faces from pictures of unfamiliar people"
+        }
+      ]
+    }
+  ]
+}

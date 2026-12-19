@@ -1,0 +1,1344 @@
+{
+  "dataset": "birds-tricks",
+  "scope": "animals/birds",
+  "generated": "2026-12-19",
+  "note": "Bank for «حِيَل الطيور» (birds-tricks), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "sandgrouse-water",
+      "template": "birds-how-they-do-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Male sandgrouse carry water to their chicks soaked into their belly feathers.",
+      "subject": [
+        "القطا",
+        "Sandgrouse"
+      ],
+      "prompt": "فراخ القطا بالصحرا ما تقدر تطير للماي، كيف يوصّله لهم أبوهم؟",
+      "options": [
+        "ينقع ريش بطنه ويعصرونه",
+        "يخزّنه بحوصلته ويرجّعه",
+        "يعبّي منقاره ويقطّر لهم",
+        "يبلّل ورق شجر ويجيبه"
+      ],
+      "reasons": [
+        "الحمام يأكّل فراخه من حوصلته فالفكرة قريبة",
+        "أول شي يخطر بالبال هو المنقار",
+        "تحسّه حل ذكي من طائر صحراوي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يخزّنه بحوصلته ويرجّعه",
+          "basis": "The chicks drink from the belly feathers, not from the crop"
+        },
+        {
+          "option": "يعبّي منقاره ويقطّر لهم",
+          "basis": "A bill holds no useful amount over 20 km; sources describe feathers only"
+        },
+        {
+          "option": "يبلّل ورق شجر ويجيبه",
+          "basis": "No source describes sandgrouse carrying leaves"
+        }
+      ],
+      "sources": [
+        {
+          "source": "news.mit.edu",
+          "url": "https://news.mit.edu/2023/scientists-uncover-sandgrouse-hold-water-feathers-0411",
+          "quote": "The structure of the desert birds’ belly feathers enables males to carry water over long distances to their chicks."
+        },
+        {
+          "source": "Audubon",
+          "url": "https://www.audubon.org/magazine/why-would-bird-carry-water-its-feathers",
+          "quote": "“milking” their father’s belly feathers for water they so desperately need"
+        }
+      ]
+    },
+    {
+      "key": "hummingbird-nest-silk",
+      "template": "birds-how-they-do-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hummingbirds bind their nests with spider silk.",
+      "subject": [
+        "الطنّان",
+        "Hummingbird"
+      ],
+      "prompt": "عش الطنّان صغير مرة ومتماسك، بإيش يمسك أجزاءه ببعض؟",
+      "options": [
+        "خيوط عنكبوت",
+        "لعاب لزج",
+        "صمغ شجر",
+        "طين رطب"
+      ],
+      "reasons": [
+        "فيه طيور ثانية فعلًا تبني بلعابها",
+        "الصمغ موجود على كل شجرة",
+        "السنونو يبني بالطين"
+      ],
+      "wrongOptions": [
+        {
+          "option": "لعاب لزج",
+          "basis": "Swifts use saliva; sources name spider web for hummingbirds"
+        },
+        {
+          "option": "صمغ شجر",
+          "basis": "Sources name spider web as the binder"
+        },
+        {
+          "option": "طين رطب",
+          "basis": "Swallows use mud; hummingbird nests are plant down and spider web"
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/hummingbird",
+          "quote": "It is held together and attached to branches using spider webs."
+        },
+        {
+          "source": "tn.gov",
+          "url": "https://tn.gov/twra/wildlife/birds/forest-birds/ruby-throated-hummingbird.html",
+          "quote": "held together with spider web"
+        }
+      ]
+    },
+    {
+      "key": "cuckoo-chick",
+      "template": "birds-how-they-do-it",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A newly hatched cuckoo chick pushes the host eggs out of the nest.",
+      "subject": [
+        "الوقواق",
+        "Cuckoo"
+      ],
+      "prompt": "فرخ الوقواق يفقس بعش طيور غيره، وش أول شي يسويه ببيضهم؟",
+      "options": [
+        "يدفّه برّا العش",
+        "يكسره ويشربه",
+        "يغطّيه بالريش",
+        "يجلس عليه ويدفّيه"
+      ],
+      "reasons": [
+        "تتوقع إنه جوعان ويبي ياكله",
+        "كأنه يخبّيه عن الأم",
+        "فرخ وسط بيض، تحسبه يتدفّى معه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يكسره ويشربه",
+          "basis": "The chick ejects the eggs; it is fed by the hosts"
+        },
+        {
+          "option": "يغطّيه بالريش",
+          "basis": "The chick ejects the eggs rather than hiding them"
+        },
+        {
+          "option": "يجلس عليه ويدفّيه",
+          "basis": "The chick ejects the eggs"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Common_cuckoo",
+          "quote": "Hatched cuckoo chicks push host eggs out of the nest."
+        },
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Cuculus_canorus/",
+          "quote": "the young cuckoo chicks remove the host species’ eggs and nestlings from the nest"
+        }
+      ]
+    },
+    {
+      "key": "hoopoe-chicks-defence",
+      "template": "birds-how-they-do-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hoopoe chicks squirt liquid droppings at intruders.",
+      "subject": [
+        "الهدهد",
+        "Hoopoe"
+      ],
+      "prompt": "لو حيوان قرّب من عش الهدهد، فراخه كيف يدافعون عن نفسهم؟",
+      "options": [
+        "يرشّونه بفضلاتهم",
+        "يرمون عليه الحصى",
+        "يتصنّعون إنهم ميتين",
+        "يقلّدون صوت صقر"
+      ],
+      "reasons": [
+        "فيه طيور تستعمل الحصى فعلًا",
+        "التماوت حيلة مشهورة عند الحيوانات",
+        "التقليد حيلة معروفة عند الطيور"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يرمون عليه الحصى",
+          "basis": "Chicks stay in the nest hole and throw nothing; every source describes squirting, hissing and pecking."
+        },
+        {
+          "option": "يتصنّعون إنهم ميتين",
+          "basis": "No source describes hoopoe chicks playing dead"
+        },
+        {
+          "option": "يقلّدون صوت صقر",
+          "basis": "They hiss like a snake; no hawk mimicry is described"
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/science/article/the-bird-that-paints-its-eggs-with-bacteria",
+          "quote": "Hoopoe nestlings can defend themselves by squirting streams of faeces at intruders"
+        },
+        {
+          "source": "Audubon",
+          "url": "https://www.audubon.org/magazine/hoopoe-emissary-kings-secreter-stink",
+          "quote": "they’ll turn their tails to face their enemy and squirt liquid feces in its general direction"
+        }
+      ]
+    },
+    {
+      "key": "stork-cooling",
+      "template": "birds-how-they-do-it",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "White storks cool down by defecating on their own legs.",
+      "subject": [
+        "اللقلق",
+        "Stork"
+      ],
+      "prompt": "اللقلق بعزّ الحر وما عنده عرق، وش يسوي بأرجوله عشان يبرد؟",
+      "options": [
+        "يطلّع فضلاته عليها",
+        "يدفنها بالرمل",
+        "يدهنها بالطين",
+        "يفركها بالعشب"
+      ],
+      "reasons": [
+        "الرمل تحت بارد عند حيوانات كثير",
+        "الطين يبرّد وحيوانات ثانية تسويها",
+        "العشب رطب وقريب منه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يدفنها بالرمل",
+          "basis": "Documented behaviour is droppings on the legs"
+        },
+        {
+          "option": "يدهنها بالطين",
+          "basis": "Documented behaviour is droppings on the legs"
+        },
+        {
+          "option": "يفركها بالعشب",
+          "basis": "Documented behaviour is droppings on the legs; evaporation cools them"
+        }
+      ],
+      "sources": [
+        {
+          "source": "birdlife.org",
+          "url": "https://birdlife.org/news/2024/03/13/migratory-bird-of-the-month-white-stork",
+          "quote": "they have a rather peculiar method—they poop on their legs!"
+        },
+        {
+          "source": "PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8501033/",
+          "quote": "storks can deliberately excrete onto their legs when exposed to increasing environmental temperatures"
+        }
+      ]
+    },
+    {
+      "key": "ostrich-night-shift",
+      "template": "birds-how-they-do-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The black male ostrich usually sits on the eggs at night and the drab hen by day.",
+      "subject": [
+        "نعامة",
+        "النعامة",
+        "Ostrich"
+      ],
+      "prompt": "بيض النعام بالعش، مين غالبًا يجلس عليه بالليل؟",
+      "options": [
+        "الأب الأسود",
+        "الأم البنيّة",
+        "كل الإناث بالدور",
+        "ولا أحد، الرمل يدفّيه"
+      ],
+      "reasons": [
+        "أغلب الطيور الأم هي اللي تحضن",
+        "أكثر من أنثى تبيض بنفس العش",
+        "الصحرا حارة فتحسب الرمل يكفي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الأم البنيّة",
+          "basis": "evidence",
+          "source": {
+            "source": "marylandzoo.org",
+            "url": "https://www.marylandzoo.org/animal/ostrich",
+            "quote": "The dominant female will incubate the eggs by day"
+          }
+        },
+        {
+          "option": "كل الإناث بالدور",
+          "basis": "Only the dominant female shares incubation, by day"
+        },
+        {
+          "option": "ولا أحد، الرمل يدفّيه",
+          "basis": "The male sits on the eggs at night"
+        }
+      ],
+      "sources": [
+        {
+          "source": "marylandzoo.org",
+          "url": "https://www.marylandzoo.org/animal/ostrich",
+          "quote": "The dominant female will incubate the eggs by day and the male will incubate by night."
+        },
+        {
+          "source": "aucklandzoo.co.nz",
+          "url": "https://www.aucklandzoo.co.nz/animals/common-ostrich",
+          "quote": "Males will predominately sit on the nest at night and the females during the day."
+        }
+      ]
+    },
+    {
+      "key": "wild-turkey-bed",
+      "template": "birds-how-they-do-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Wild turkeys sleep in trees at night.",
+      "subject": [
+        "الديك الرومي",
+        "Turkey"
+      ],
+      "prompt": "الديك الرومي البرّي جسمه ثقيل ويمشي طول النهار، وين ينام بالليل؟",
+      "options": [
+        "فوق الشجر",
+        "وسط الشجيرات",
+        "داخل حفرة",
+        "جنب الماي"
+      ],
+      "reasons": [
+        "طائر أرضي، فتتوقعه يتخبّى بالأرض",
+        "الحفرة تحميه من الهوا",
+        "يمكن يحتمي بالماي من الثعالب"
+      ],
+      "wrongOptions": [
+        {
+          "option": "وسط الشجيرات",
+          "basis": "Sources: it roosts in trees, not at ground level"
+        },
+        {
+          "option": "داخل حفرة",
+          "basis": "Turkeys do not dig burrows"
+        },
+        {
+          "option": "جنب الماي",
+          "basis": "Sources: it roosts in trees"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Meleagris_gallopavo/",
+          "quote": "At night, they roost in trees."
+        },
+        {
+          "source": "Smithsonian's National Zoo",
+          "url": "https://nationalzoo.si.edu/animals/wild-turkey",
+          "quote": "roost in trees to sleep at night"
+        }
+      ]
+    },
+    {
+      "key": "adelie-stones",
+      "template": "birds-how-they-do-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Adélie penguins steal stones from other penguins nests.",
+      "subject": [
+        "بطريق",
+        "البطريق",
+        "Penguin"
+      ],
+      "prompt": "بطريق أديلي يبني عشه من حصى، وإذا ما لقى يكفيه وش يسوي كثير؟",
+      "options": [
+        "يسرق من عش جاره",
+        "يكسّر حصى كبيرة",
+        "يكمّل العش بالثلج",
+        "يبدّل الحصى بسمك"
+      ],
+      "reasons": [
+        "منقاره قوي فتحسبه يكسّر",
+        "الثلج حوله ببلاش",
+        "سمعنا إنه يهدي حصى، فليش ما يقايض"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يكسّر حصى كبيرة",
+          "basis": "Sources describe collecting and stealing, not breaking"
+        },
+        {
+          "option": "يكمّل العش بالثلج",
+          "basis": "The nest exists to lift eggs off frozen ground"
+        },
+        {
+          "option": "يبدّل الحصى بسمك",
+          "basis": "No source reports paying with fish"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Australian Antarctic Program",
+          "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/adelie-penguin/",
+          "quote": "Stealing rocks from other penguins, that's a major thing that they do."
+        },
+        {
+          "source": "BBC Wildlife",
+          "url": "https://www.discoverwildlife.com/animal-facts/birds/why-do-penguins-give-stones-to-each-other",
+          "quote": "will readily steal from their neighbours"
+        }
+      ]
+    },
+    {
+      "key": "eagle-swim",
+      "template": "birds-how-they-do-it",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A bald eagle that cannot lift off swims by rowing with its wings.",
+      "subject": [
+        "نسر",
+        "النسر الأصلع",
+        "Bald eagle"
+      ],
+      "prompt": "النسر الأصلع إذا طاح بالماي مع سمكة ثقيلة وما قدر يطير، كيف يرجع للشاطي؟",
+      "options": [
+        "يجدّف بجناحينه",
+        "يرفس برجوله",
+        "يطفو مع الموج",
+        "يفرد ذيله زي الشراع"
+      ],
+      "reasons": [
+        "البط يسبح كذا فتقيس عليه",
+        "الريش يطفو والموج يسوي الباقي",
+        "ذيله كبير والهوا يدفه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يرفس برجوله",
+          "basis": "Sources describe a wing rowing motion"
+        },
+        {
+          "option": "يطفو مع الموج",
+          "basis": "Sources describe active swimming with the wings"
+        },
+        {
+          "option": "يفرد ذيله زي الشراع",
+          "basis": "Sources describe a wing rowing motion"
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/birds/facts/bald-eagle",
+          "quote": "Bald eagles swim by moving their wings in a rowing motion"
+        },
+        {
+          "source": "NPR",
+          "url": "https://www.npr.org/2019/06/14/732843218/bald-eagle-caught-elegantly-swimming",
+          "quote": "moving through the water using an avian-style butterfly stroke"
+        }
+      ]
+    },
+    {
+      "key": "penguin-huddle",
+      "template": "birds-how-they-do-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Emperor penguins in a huddle keep moving so everyone gets a turn in the warm centre.",
+      "subject": [
+        "بطريق",
+        "البطريق",
+        "Penguin"
+      ],
+      "prompt": "بطاريق الإمبراطور تتلاصق بالبرد، واللي بالطرف ياكل الهوا. كيف يحلّونها؟",
+      "options": [
+        "يتبادلون الأماكن",
+        "يحطّون الصغار بالطرف",
+        "ينامون فوق بعض",
+        "يلفّون ظهورهم بالثلج"
+      ],
+      "reasons": [
+        "يبان إن الكبار ياخذون الدفا",
+        "التكويم يدفّي أكثر بالخيال",
+        "بيوت الثلج تدفّي فتحسبها تنفع"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يحطّون الصغار بالطرف",
+          "basis": "The winter huddle is of adult males with eggs"
+        },
+        {
+          "option": "ينامون فوق بعض",
+          "basis": "They stand upright with the egg on their feet"
+        },
+        {
+          "option": "يلفّون ظهورهم بالثلج",
+          "basis": "Sources describe rotation within the huddle"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Australian Antarctic Program",
+          "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/",
+          "quote": "taking turns to occupy the warmest and coldest positions in the huddle"
+        },
+        {
+          "source": "Audubon",
+          "url": "https://audubon.org/news/not-so-black-and-white-research-reveals-intricacies-penguin-huddles",
+          "quote": "The huddle “looks like one large life form that’s constantly moving,”"
+        }
+      ]
+    },
+    {
+      "key": "gull-salt",
+      "template": "birds-body-wonders",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gulls drink seawater and get rid of the salt through their nostrils.",
+      "subject": [
+        "النورس",
+        "Gull"
+      ],
+      "prompt": "النورس يشرب ماي البحر عادي، وين يطلع الملح الزايد من جسمه؟",
+      "options": [
+        "من فتحات خشمه",
+        "من دموع عيونه",
+        "من جلد رجوله",
+        "من ريش جناحه"
+      ],
+      "reasons": [
+        "الملح والدموع مرتبطين ببالنا، وغدّة الملح فعلًا قريبة من العين",
+        "رجوله بالماي طول الوقت",
+        "يبان إن الملح ينشف على الريش ويطيح"
+      ],
+      "wrongOptions": [
+        {
+          "option": "من دموع عيونه",
+          "basis": "The gland sits above the eyes but the fluid leaves through the nostrils"
+        },
+        {
+          "option": "من جلد رجوله",
+          "basis": "Bird skin has no sweat glands"
+        },
+        {
+          "option": "من ريش جناحه",
+          "basis": "Feathers are dead tissue and excrete nothing"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gull",
+          "quote": "by which salt can be excreted through the nostrils"
+        },
+        {
+          "source": "BBC Wildlife",
+          "url": "https://www.discoverwildlife.com/animal-facts/birds/do-seabirds-drink-saltwater",
+          "quote": "the super salty waste fluid flows down through the nostrils"
+        }
+      ]
+    },
+    {
+      "key": "woodpecker-tongue",
+      "template": "birds-body-wonders",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A woodpecker stores its very long tongue wrapped around its skull.",
+      "subject": [
+        "نقّار الخشب",
+        "Woodpecker"
+      ],
+      "prompt": "لسان نقّار الخشب طويل مرة، وين يروح لما يدخّله؟",
+      "options": [
+        "يلتفّ حول جمجمته",
+        "ينطوي داخل فمه",
+        "ينزل داخل رقبته",
+        "يتكوّر بحوصلته"
+      ],
+      "reasons": [
+        "الطيّ أسهل حل تتخيّله",
+        "الرقبة تبان المكان الطبيعي",
+        "الحوصلة كيس فاضي فتحسّها تكفّيه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ينطوي داخل فمه",
+          "basis": "The tongue apparatus runs over the skull, not folded in the mouth"
+        },
+        {
+          "option": "ينزل داخل رقبته",
+          "basis": "Sources describe it passing over the skull, not down the neck"
+        },
+        {
+          "option": "يتكوّر بحوصلته",
+          "basis": "The crop is part of the gut and does not hold the tongue"
+        }
+      ],
+      "sources": [
+        {
+          "source": "American Bird Conservancy",
+          "url": "https://abcbirds.org/news/woodpecker-tongues/",
+          "quote": "its two arms wrap completely around the woodpecker’s skull"
+        },
+        {
+          "source": "Missouri Department of Conservation",
+          "url": "https://mdc.mo.gov/blogs/discover-nature-notes/woodpecker-superpowers-0",
+          "quote": "When retracted, their tongues will wrap around their skulls."
+        }
+      ]
+    },
+    {
+      "key": "flamingo-parents-fade",
+      "template": "birds-body-wonders",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Flamingo parents lose their pink colour while feeding chicks.",
+      "subject": [
+        "فلامنجو",
+        "الفلامنجو",
+        "Flamingo"
+      ],
+      "prompt": "أبو وأم الفلامنجو وهم يربّون فرخهم، وش يصير لشكلهم؟",
+      "options": [
+        "يبهت لونهم الوردي",
+        "يغمق لون منقارهم",
+        "يطيح ريش رقبتهم",
+        "تنتفخ ركبهم"
+      ],
+      "reasons": [
+        "تغيّر اللون صح بس مو بالمنقار",
+        "تعب التربية يخليك تتخيّل تساقط",
+        "يوقفون كثير على رجولهم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يغمق لون منقارهم",
+          "basis": "Sources report plumage fading, not bill darkening"
+        },
+        {
+          "option": "يطيح ريش رقبتهم",
+          "basis": "Sources report colour loss, not feather loss from the neck"
+        },
+        {
+          "option": "تنتفخ ركبهم",
+          "basis": "No source reports swelling in parents"
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/flamingo",
+          "quote": "they are drained of their color—so much so that their plumage turns a pale pink or white!"
+        },
+        {
+          "source": "SeaWorld",
+          "url": "https://seaworld.org/animals/all-about/flamingos/characteristics/",
+          "quote": "Parents may lose some of their pink coloration while raising young."
+        }
+      ]
+    },
+    {
+      "key": "ostrich-stones",
+      "template": "birds-body-wonders",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ostriches swallow pebbles to grind food in the gizzard.",
+      "subject": [
+        "نعامة",
+        "النعامة",
+        "Ostrich"
+      ],
+      "prompt": "النعامة تبلع حصى وهي تاكل، وش فايدته؟",
+      "options": [
+        "يطحن الأكل ببطنها",
+        "يثقّلها ضد الريح",
+        "يعطيها كالسيوم للبيض",
+        "يبرّد معدتها"
+      ],
+      "reasons": [
+        "حجمها كبير وتركض بصحرا كلها هوا",
+        "بيضها كبير ويحتاج قشرة قوية",
+        "الصحرا حارة والحصى بارد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يثقّلها ضد الريح",
+          "basis": "Sources say the pebbles grind food in the gizzard"
+        },
+        {
+          "option": "يعطيها كالسيوم للبيض",
+          "basis": "Sources say the pebbles grind food in the gizzard"
+        },
+        {
+          "option": "يبرّد معدتها",
+          "basis": "Sources say the pebbles grind food in the gizzard"
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/ostrich",
+          "quote": "They swallow sand, pebbles, and small stones that help grind up food in their gizzard."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+          "quote": "Lacking teeth, they swallow pebbles that act as gastroliths to grind food in the gizzard."
+        }
+      ]
+    },
+    {
+      "key": "ostrich-wings",
+      "template": "birds-body-wonders",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Running ostriches use their wings as rudders to change direction.",
+      "subject": [
+        "نعامة",
+        "النعامة",
+        "Ostrich"
+      ],
+      "prompt": "النعامة ما تطير، ليش تفرد جناحها وهي تركض بسرعة؟",
+      "options": [
+        "عشان تتوازن وهي تلفّ",
+        "عشان تندفع أسرع قدام",
+        "عشان تغطّي بيضها من الشمس",
+        "عشان ترتفع شوي عن الأرض"
+      ],
+      "reasons": [
+        "الجناح والسرعة مرتبطين ببالنا",
+        "فعلًا تظلّل بجناحها بس وهي واقفة عند العش",
+        "الجناح للطيران فتحسبه يخفّف وزنها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عشان تندفع أسرع قدام",
+          "basis": "Sources describe balance and steering, not thrust"
+        },
+        {
+          "option": "عشان تغطّي بيضها من الشمس",
+          "basis": "The nest stays in place while the bird runs"
+        },
+        {
+          "option": "عشان ترتفع شوي عن الأرض",
+          "basis": "Ostriches are flightless; sources describe balance and steering"
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/ostrich",
+          "quote": "ostriches hold their wings out to help them balance when they run, especially if they suddenly change direction"
+        },
+        {
+          "source": "Smithsonian's National Zoo",
+          "url": "https://nationalzoo.si.edu/animals/ostrich",
+          "quote": "creates a rudder-like effect and helps the ostrich change direction at high speed"
+        }
+      ]
+    },
+    {
+      "key": "hummingbird-night",
+      "template": "birds-body-wonders",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "At night hummingbirds enter torpor, a short hibernation-like state.",
+      "subject": [
+        "الطنّان",
+        "Hummingbird"
+      ],
+      "prompt": "الطنّان يحرق طاقته بسرعة وياكل كل شوي، كيف يمشّي الليل بدون أكل؟",
+      "options": [
+        "يدخل سبات لين الصبح",
+        "يخزّن رحيق بمنقاره",
+        "يصحى ياكل كل ساعة",
+        "ينام فوق الورد نفسه"
+      ],
+      "reasons": [
+        "منقاره طويل وتحسّه زي القصبة يخزّن",
+        "نهاره كله أكل فليش يوقف بالليل",
+        "يبان أسهل حل إنه ينام عند الأكل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يخزّن رحيق بمنقاره",
+          "basis": "Sources describe torpor instead of stored nectar in the bill"
+        },
+        {
+          "option": "يصحى ياكل كل ساعة",
+          "basis": "Torpor exists precisely to avoid night feeding"
+        },
+        {
+          "option": "ينام فوق الورد نفسه",
+          "basis": "Sources describe torpor; nothing about sleeping on flowers"
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/hummingbird",
+          "quote": "hummingbirds go into a kind of nocturnal hibernation, lowering their body temperature and heart rate"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/hummingbirds-winter-cold-weather",
+          "quote": "Birds that stay north for the winter experience a nightly \"mini-hibernation,\""
+        }
+      ]
+    },
+    {
+      "key": "albatross-glide",
+      "template": "birds-body-wonders",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Albatrosses ride the wind and can glide for hours without flapping.",
+      "subject": [
+        "القطرس",
+        "Albatross"
+      ],
+      "prompt": "القطرس يقعد ساعات فوق البحر بدون ما يرفرف رفّة وحدة، على إيش معتمد؟",
+      "options": [
+        "هوا البحر القوي",
+        "ريشه المليان هوا",
+        "عظامه الخفيفة",
+        "ذيله العريض"
+      ],
+      "reasons": [
+        "تتخيّله منفوخ زي البالون",
+        "خفّة العظام صفة مشهورة للطيور",
+        "الذيل هو اللي يوجّه فتحسبه يشيله بعد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ريشه المليان هوا",
+          "basis": "Feathers do not provide lift by holding air"
+        },
+        {
+          "option": "عظامه الخفيفة",
+          "basis": "Light bones do not supply energy; the wind does"
+        },
+        {
+          "option": "ذيله العريض",
+          "basis": "The energy comes from the wind; the tail is short and only helps steering"
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/birds/facts/albatrosses",
+          "quote": "Albatrosses use their formidable wingspans to ride the ocean winds"
+        },
+        {
+          "source": "spectrum.ieee.org",
+          "url": "https://spectrum.ieee.org/the-nearly-effortless-flight-of-the-albatross",
+          "quote": "enabling the albatross to fly in any direction, even against the wind, with hardly any effort"
+        }
+      ]
+    },
+    {
+      "key": "hen-egg-colour",
+      "template": "birds-body-wonders",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A hen earlobe colour usually predicts her egg colour.",
+      "subject": [
+        "ديك",
+        "الدجاجة",
+        "Chicken"
+      ],
+      "prompt": "جزء براس الدجاجة لونه يدل غالبًا على لون بيضها، وش هو؟",
+      "options": [
+        "شحمة أذنها",
+        "عرفها",
+        "منقارها",
+        "عيونها"
+      ],
+      "reasons": [
+        "العرف أوضح شي براسها",
+        "لون المنقار يختلف بين الدجاج",
+        "العيون ألوانها تختلف فتحس لها علاقة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عرفها",
+          "basis": "Sources name the earlobe"
+        },
+        {
+          "option": "منقارها",
+          "basis": "Sources name the earlobe"
+        },
+        {
+          "option": "عيونها",
+          "basis": "Sources name the earlobe"
+        }
+      ],
+      "sources": [
+        {
+          "source": "agrilifeextension.tamu.edu",
+          "url": "https://agrilifeextension.tamu.edu/asset-external/chicken-breeds-and-the-colors-of-their-eggs",
+          "quote": "the color of the chicken's earlobe accurately predicts the color of egg the hen will produce"
+        },
+        {
+          "source": "askdruniverse.wsu.edu",
+          "url": "https://askdruniverse.wsu.edu/2016/01/11/can-you-tell-what-color-eggs-a-chicken-will-lay/",
+          "quote": "if a chicken’s earlobes are white, the eggs it lays tend to be white"
+        }
+      ]
+    },
+    {
+      "key": "movie-eagle-voice",
+      "template": "birds-which-one",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The scream given to bald eagles in films is usually a red-tailed hawk.",
+      "subject": [
+        "نسر",
+        "النسر الأصلع",
+        "Bald eagle"
+      ],
+      "prompt": "صرخة النسر الأصلع اللي تسمعها بالأفلام أغلبها مو صوته، حق مين؟",
+      "options": [
+        "الصقر أحمر الذيل",
+        "البومة القرناء",
+        "الغراب الأسود",
+        "النورس الفضي"
+      ],
+      "reasons": [
+        "صرختها ترعب بالليل",
+        "يستخدمونه بالأفلام كثير للأجواء",
+        "صوته عالي وحاد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "البومة القرناء",
+          "basis": "Sources identify the red-tailed hawk"
+        },
+        {
+          "option": "الغراب الأسود",
+          "basis": "Sources identify the red-tailed hawk"
+        },
+        {
+          "option": "النورس الفضي",
+          "basis": "Sources identify the red-tailed hawk"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Audubon",
+          "url": "https://audubon.org/news/birdist-rule-50-learn-live-bird-errors-tv-and-movies",
+          "quote": "On screen, Bald Eagles are routinely given the call of a Red-tailed Hawk."
+        },
+        {
+          "source": "nhpr.org",
+          "url": "https://www.nhpr.org/2025-07-03/bald-eagle-sound-hollywood-red-tailed-hawk",
+          "quote": "That classic screech is actually the sound of another raptor: the red-tailed hawk."
+        }
+      ]
+    },
+    {
+      "key": "general-bird",
+      "template": "birds-which-one",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sir Nils Olav, a king penguin at Edinburgh Zoo, holds the rank of Major General in the Norwegian King Guard.",
+      "subject": [
+        "بطريق",
+        "البطريق",
+        "Penguin"
+      ],
+      "prompt": "طائر بحديقة حيوان إدنبرة عنده رتبة لواء بالحرس الملكي النرويجي، وش نوعه؟",
+      "options": [
+        "بطريق",
+        "نعامة",
+        "ببغاء",
+        "فلامنجو"
+      ],
+      "reasons": [
+        "طائر معروف في حدائق الحيوان",
+        "يقدر يردّ التحية بصوته",
+        "طائر حدائق معروف"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نعامة",
+          "basis": "The bird is Sir Nils Olav, a king penguin."
+        },
+        {
+          "option": "ببغاء",
+          "basis": "Nils Olav is a king penguin"
+        },
+        {
+          "option": "فلامنجو",
+          "basis": "The bird is Sir Nils Olav, a king penguin."
+        }
+      ],
+      "sources": [
+        {
+          "source": "edinburghzoo.org.uk",
+          "url": "https://www.edinburghzoo.org.uk/news/major-general-sir-nils-olav-baron-bouvet-islands",
+          "quote": "Meet the world's highest-ranking animal, Major General Sir Nils Olav!"
+        },
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/103607-highest-ranking-penguin",
+          "quote": "The highest-ranking penguin is Sir Nils Olav III, a male king penguin"
+        }
+      ]
+    },
+    {
+      "key": "cannot-walk",
+      "template": "birds-which-one",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hummingbird legs are so short that they cannot walk properly.",
+      "subject": [
+        "الطنّان",
+        "Hummingbird"
+      ],
+      "prompt": "مين من هالطيور رجوله قصيرة لدرجة إنه ما يعرف يمشي عليها؟",
+      "options": [
+        "الطنّان",
+        "البطريق",
+        "الببغاء",
+        "نقّار الخشب"
+      ],
+      "reasons": [
+        "رجوله قصيرة مرة ومشيته تتمايل",
+        "يتشعلق أكثر مما يمشي",
+        "تشوفه لاصق بالجذع مو على الأرض"
+      ],
+      "wrongOptions": [
+        {
+          "option": "البطريق",
+          "basis": "Penguins walk long distances on land"
+        },
+        {
+          "option": "الببغاء",
+          "basis": "Parrots walk and climb"
+        },
+        {
+          "option": "نقّار الخشب",
+          "basis": "Several woodpeckers hop and feed on the ground"
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/birds/facts/hummingbirds",
+          "quote": "These hummingbirds have extremely short legs, so they cannot walk or even hop with any efficiency."
+        },
+        {
+          "source": "home.nps.gov",
+          "url": "https://home.nps.gov/articles/netn-species-spotlight-ruby-throated-hummingbird.htm",
+          "quote": "very tiny feet which only allow them to kind-of scoot along a perch"
+        }
+      ]
+    },
+    {
+      "key": "bill-tip-nostrils",
+      "template": "birds-which-one",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The kiwi is the only bird with nostrils at the tip of its bill.",
+      "subject": [
+        "الكيوي",
+        "Kiwi"
+      ],
+      "prompt": "طائر خشمه بطرف منقاره، يدخّله بالتراب ويشمّ الأكل. مين؟",
+      "options": [
+        "الكيوي",
+        "الهدهد",
+        "اللقلق",
+        "الطوقان"
+      ],
+      "reasons": [
+        "يدخّل منقاره بالتراب قدامنا كل يوم",
+        "منقاره طويل ويدوّر فيه بالطين",
+        "منقاره أكبر شي فيه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الهدهد",
+          "basis": "evidence",
+          "source": {
+            "source": "animals.sandiegozoo.org",
+            "url": "https://animals.sandiegozoo.org/animals/kiwi",
+            "quote": "The kiwi is the only bird in the world that has nostrils at the tip of its bill."
+          }
+        },
+        {
+          "option": "اللقلق",
+          "basis": "evidence",
+          "source": {
+            "source": "animals.sandiegozoo.org",
+            "url": "https://animals.sandiegozoo.org/animals/kiwi",
+            "quote": "The kiwi is the only bird in the world that has nostrils at the tip of its bill."
+          }
+        },
+        {
+          "option": "الطوقان",
+          "basis": "evidence",
+          "source": {
+            "source": "animals.sandiegozoo.org",
+            "url": "https://animals.sandiegozoo.org/animals/kiwi",
+            "quote": "The kiwi is the only bird in the world that has nostrils at the tip of its bill."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/kiwi",
+          "quote": "The kiwi is the only bird in the world that has nostrils at the tip of its bill."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kiwi_(bird)",
+          "quote": "are the only birds with nostrils at the end of their long beaks"
+        }
+      ]
+    },
+    {
+      "key": "ostrich-egg-breaker",
+      "template": "birds-which-one",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Egyptian vulture breaks ostrich eggs by dropping stones on them.",
+      "subject": [
+        "الرخمة",
+        "Egyptian vulture"
+      ],
+      "prompt": "مين الطائر اللي يكسر بيضة النعامة القاسية بإنه يرمي عليها حجر؟",
+      "options": [
+        "الرخمة",
+        "البومة",
+        "اللقلق",
+        "النورس"
+      ],
+      "reasons": [
+        "صيّادة وذكية بنظر الناس",
+        "منقاره طويل ويقدر يشيل",
+        "يكسر الأصداف بإنه يرميها من فوق"
+      ],
+      "wrongOptions": [
+        {
+          "option": "البومة",
+          "basis": "Owls are not recorded using stones on ostrich eggs"
+        },
+        {
+          "option": "اللقلق",
+          "basis": "Storks are not recorded using stones on ostrich eggs"
+        },
+        {
+          "option": "النورس",
+          "basis": "Gulls drop shellfish, not stones on eggs"
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/vulture",
+          "quote": "The Egyptian vulture breaks open ostrich eggs by dropping stones on them."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Common_ostrich",
+          "quote": "Egyptian vultures have been known to hurl stones at ostrich eggs to crack them open"
+        }
+      ]
+    },
+    {
+      "key": "stick-drummer",
+      "template": "birds-which-one",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The palm cockatoo drums on dead branches with a stick it holds.",
+      "subject": [
+        "الكوكاتو",
+        "Cockatoo"
+      ],
+      "prompt": "مين الطائر اللي يمسك عود ويطبّل فيه على الشجر عشان يوصّل رسالة؟",
+      "options": [
+        "كوكاتو النخيل",
+        "نقّار الخشب",
+        "الغراب الأسود",
+        "الديك الرومي"
+      ],
+      "reasons": [
+        "يدقّ على الشجر بس بمنقاره",
+        "معروف إنه يستخدم الأدوات",
+        "يطلّع صوت زي الطبل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نقّار الخشب",
+          "basis": "Woodpeckers drum with the bill"
+        },
+        {
+          "option": "الغراب الأسود",
+          "basis": "Crows use sticks to reach food, not to drum"
+        },
+        {
+          "option": "الديك الرومي",
+          "basis": "Turkeys make a low body sound, with no stick"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cockatoo",
+          "quote": "palm cockatoos communicate over large distances by drumming on a dead branch with a stick"
+        },
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/cockatoo",
+          "quote": "The drumming sound probably serves as a territory announcement"
+        }
+      ]
+    },
+    {
+      "key": "cuckoo-disguise",
+      "template": "birds-which-one",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Cuckoos resemble a sparrowhawk in looks and the female call, which scares host birds.",
+      "subject": [
+        "الوقواق",
+        "Cuckoo"
+      ],
+      "prompt": "الوقواق يبي أصحاب العش يخافون ويبعدون، فيتشبّه بمين؟",
+      "options": [
+        "الصقر",
+        "البومة",
+        "الغراب",
+        "النورس"
+      ],
+      "reasons": [
+        "الطيور الصغيرة تخاف منها صدق",
+        "يسرق البيض من الأعشاش",
+        "يخطف أي شي قدامه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "البومة",
+          "basis": "Sources name the sparrowhawk"
+        },
+        {
+          "option": "الغراب",
+          "basis": "Sources name the sparrowhawk"
+        },
+        {
+          "option": "النورس",
+          "basis": "Sources name the sparrowhawk"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Common_cuckoo",
+          "quote": "The barred underparts of the common cuckoo resemble those of the Eurasian sparrowhawk"
+        },
+        {
+          "source": "BBC Wildlife",
+          "url": "https://discoverwildlife.com/news/crafty-cuckoo-has-the-last-laugh",
+          "quote": "female cuckoo chuckle calls share several acoustic features with those of sparrowhawks"
+        }
+      ]
+    },
+    {
+      "key": "no-song-clatter",
+      "template": "birds-which-one",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "White storks have almost no voice and communicate by clattering their bills.",
+      "subject": [
+        "اللقلق",
+        "Stork"
+      ],
+      "prompt": "طائر كبير شبه أخرس، يسلّم على شريكه بإنه يطقطق منقاره. مين؟",
+      "options": [
+        "اللقلق",
+        "الفلامنجو",
+        "الكركي",
+        "النعامة"
+      ],
+      "reasons": [
+        "نفس الشكل الطويل ونفس المنقار الغريب",
+        "يلخبط الناس بينه وبينه",
+        "نادر تسمع لها صوت"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الفلامنجو",
+          "basis": "Flamingos are noisy birds that honk"
+        },
+        {
+          "option": "الكركي",
+          "basis": "Cranes are known for loud trumpeting calls"
+        },
+        {
+          "option": "النعامة",
+          "basis": "Male ostriches boom loudly"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/White_stork",
+          "quote": "The adult white stork's main sound is noisy bill-clattering"
+        },
+        {
+          "source": "San Diego Zoo",
+          "url": "https://animals.sandiegozoo.org/animals/stork",
+          "quote": "making birdsong impossible"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in birds-numbers-close.json"
+    }
+  ]
+}

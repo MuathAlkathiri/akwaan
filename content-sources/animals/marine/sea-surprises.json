@@ -1,0 +1,1082 @@
+{
+  "dataset": "sea-surprises",
+  "scope": "animals/marine",
+  "generated": "2026-12-19",
+  "note": "Bank for «ما توقعتها» (sea-surprises), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "lobster-chews-in-stomach",
+      "template": "inside-out",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lobsters grind food with tooth-like structures in the stomach.",
+      "subject": [
+        "الاستاكوزا",
+        "lobster"
+      ],
+      "prompt": "الاستاكوزا وين تمضغ أكلها؟",
+      "options": [
+        "في معدتها",
+        "بأطراف مقصّها",
+        "تحت ذيلها",
+        "ما تمضغ، تبلعه سايل"
+      ],
+      "reasons": [
+        "المقص هو اللي يكسر",
+        "ذيلها قوي وعضلي",
+        "العنكبوت ياكل كذا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "بأطراف مقصّها",
+          "basis": "The claws crush shells, but grinding is in the gastric mill."
+        },
+        {
+          "option": "تحت ذيلها",
+          "basis": "The tail is for swimming."
+        },
+        {
+          "option": "ما تمضغ، تبلعه سايل",
+          "basis": "It eats solid food and grinds it."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Mental Floss",
+          "url": "https://www.mentalfloss.com/article/57241/25-delicious-facts-about-lobsters",
+          "quote": "made up of three teeth-like structures"
+        },
+        {
+          "source": "time.com",
+          "url": "https://time.com/3184569/11-lobster-facts-that-will-leave-you-shell-shocked/",
+          "quote": "They chew with their stomachs."
+        }
+      ]
+    },
+    {
+      "key": "lobster-pees-from-face",
+      "template": "inside-out",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lobsters urinate from the front of the head.",
+      "subject": [
+        "الاستاكوزا",
+        "lobster"
+      ],
+      "prompt": "الاستاكوزا من وين تتبوّل؟",
+      "options": [
+        "من وجهها",
+        "من آخر ذيلها",
+        "من بطن مقصّها",
+        "من مفاصل رجولها"
+      ],
+      "reasons": [
+        "هذا المكان المتوقع",
+        "المقص فيه سوائل",
+        "عندها 10 أرجل ومفاصل كثيرة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "من آخر ذيلها",
+          "basis": "Bladders sit on either side of the head."
+        },
+        {
+          "option": "من بطن مقصّها",
+          "basis": "Bladders sit on either side of the head."
+        },
+        {
+          "option": "من مفاصل رجولها",
+          "basis": "Bladders sit on either side of the head."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Mental Floss",
+          "url": "https://www.mentalfloss.com/article/57241/25-delicious-facts-about-lobsters",
+          "quote": "Lobsters pee out of their faces."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/American_lobster",
+          "quote": "Lobsters have two urinary bladders, located on either side of the head."
+        }
+      ]
+    },
+    {
+      "key": "starfish-eyes-place",
+      "template": "inside-out",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Starfish have simple eyes at the tips of their arms.",
+      "subject": [
+        "نجم البحر",
+        "starfish"
+      ],
+      "prompt": "نجم البحر له عيون بسيطة. وين مكانها؟",
+      "options": [
+        "في أطراف أذرعه",
+        "حول فمه من تحت",
+        "في نص ظهره",
+        "ورا كل مصّاصة"
+      ],
+      "reasons": [
+        "الوجه عندنا فيه الفم والعيون",
+        "النص يبان هو الراس",
+        "المصّاصات كثيرة وصغيرة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حول فمه من تحت",
+          "basis": "Sources place them at arm tips."
+        },
+        {
+          "option": "في نص ظهره",
+          "basis": "Sources place them at arm tips."
+        },
+        {
+          "option": "ورا كل مصّاصة",
+          "basis": "Sources place them at arm tips."
+        }
+      ],
+      "sources": [
+        {
+          "source": "earthsky.org",
+          "url": "https://earthsky.org/science-wire/starfish-have-eyes-at-the-tips-of-their-arms/",
+          "quote": "Starfish have eyes at the tips of their arms"
+        },
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Asteroidea/",
+          "quote": "Red pigmented eye spots are found on the end of each arm."
+        }
+      ]
+    },
+    {
+      "key": "starfish-eats-outside",
+      "template": "inside-out",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A starfish pushes its stomach out of its mouth to digest prey.",
+      "subject": [
+        "نجم البحر",
+        "starfish"
+      ],
+      "prompt": "نجم البحر فمه صغير، بس ياكل محار أكبر من فمه. كيف؟",
+      "options": [
+        "يطلّع معدته برا ويهضم",
+        "يكسره بضربات أذرعه",
+        "ينقر الصدفة بأسنانه",
+        "يستنى غيره يفتحه له"
+      ],
+      "reasons": [
+        "أذرعه قوية فعلًا",
+        "فيه حلزون يثقب الصدف فعلًا",
+        "حيوانات كثيرة تعيش على بقايا غيرها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يكسره بضربات أذرعه",
+          "basis": "It pulls shells open and digests with the everted stomach."
+        },
+        {
+          "option": "ينقر الصدفة بأسنانه",
+          "basis": "Starfish have no teeth; the shell is pulled open by the tube feet."
+        },
+        {
+          "option": "يستنى غيره يفتحه له",
+          "basis": "It pries shells open itself."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/starfish",
+          "quote": "their sack-like cardiac stomach emerges from their mouth"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Starfish",
+          "quote": "eversion of their stomachs"
+        }
+      ]
+    },
+    {
+      "key": "urchin-mouth-place",
+      "template": "inside-out",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A sea urchin’s mouth is on its underside.",
+      "subject": [
+        "قنفذ البحر",
+        "sea urchin"
+      ],
+      "prompt": "قنفذ البحر كورة شوك. وين فمه؟",
+      "options": [
+        "من تحت، لازق بالقاع",
+        "فوق في القمة",
+        "على الجنب بين الشوك",
+        "في راس كل شوكة"
+      ],
+      "reasons": [
+        "فوق فتحة فعلًا بس مو فمه",
+        "الجنب يسهّل الأكل",
+        "الشوك أكثر شي يبان فيه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "فوق في القمة",
+          "basis": "The top opening is the anus."
+        },
+        {
+          "option": "على الجنب بين الشوك",
+          "basis": "The mouth is at the base."
+        },
+        {
+          "option": "في راس كل شوكة",
+          "basis": "Spines are solid defence."
+        }
+      ],
+      "sources": [
+        {
+          "source": "askabiologist.asu.edu",
+          "url": "https://askabiologist.asu.edu/sea-urchin-anatomy",
+          "quote": "the anus is located at the top of the urchin while the mouth is at the bottom"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sea_urchin",
+          "quote": "The mouth is at the base of the animal"
+        }
+      ]
+    },
+    {
+      "key": "pearl-origin",
+      "template": "inside-out",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Natural pearls usually start from an irritant like a parasite, not a grain of sand.",
+      "subject": [
+        "المحار",
+        "oyster"
+      ],
+      "prompt": "اللؤلؤة الطبيعية غالبًا تبدأ من إيش داخل المحارة؟",
+      "options": [
+        "كائن طفيلي دخل عليها",
+        "حبة رمل دخلت بالغلط",
+        "بيضة ما فقست",
+        "قطرة مطر وصلتها"
+      ],
+      "reasons": [
+        "هذي اللي تعلمناها كلنا",
+        "شكلها كروي مثل البيضة",
+        "حكاية قديمة معروفة عند الغواصين"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حبة رمل دخلت بالغلط",
+          "basis": "evidence",
+          "source": {
+            "source": "livescience.com",
+            "url": "https://www.livescience.com/32289-how-do-oysters-make-pearls.html",
+            "quote": "pearls aren't the result of an errant speck of sand"
+          }
+        },
+        {
+          "option": "بيضة ما فقست",
+          "basis": "Sources describe irritants such as parasites, not eggs."
+        },
+        {
+          "option": "قطرة مطر وصلتها",
+          "basis": "An old legend; sources describe irritants such as parasites."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Natural History Museum",
+          "url": "https://nhm.ac.uk/discover/the-fish-thats-also-a-pearl.html",
+          "quote": "typically created around small irritants such as invading parasites"
+        },
+        {
+          "source": "sciencefocus.com",
+          "url": "https://www.sciencefocus.com/nature/why-do-oysters-make-pearls",
+          "quote": "designed to protect the oyster from a parasite or an injury (not just a grain of sand as is commonly believed)"
+        }
+      ]
+    },
+    {
+      "key": "sharks-stop-swimming",
+      "template": "inside-out",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Some sharks, such as nurse sharks, can rest still and pump water over their gills.",
+      "subject": [
+        "قرش",
+        "القرش",
+        "shark"
+      ],
+      "prompt": "يقولون القرش لو وقف عن السباحة يموت. وش الصح؟",
+      "options": [
+        "فيه أنواع ترتاح على القاع عادي",
+        "صح على كل القروش",
+        "يموت بس لو وقف في الليل",
+        "الصغار بس يقدرون يوقفون"
+      ],
+      "reasons": [
+        "المعلومة منتشرة في كل مكان",
+        "النوم يخليك تشك في الليل",
+        "الصغار أخف وزن"
+      ],
+      "wrongOptions": [
+        {
+          "option": "صح على كل القروش",
+          "basis": "Nurse sharks lie still and breathe by mouth pumping."
+        },
+        {
+          "option": "يموت بس لو وقف في الليل",
+          "basis": "Nurse sharks rest on the bottom for long periods at any hour."
+        },
+        {
+          "option": "الصغار بس يقدرون يوقفون",
+          "basis": "The ability depends on species, not age."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/34777-sharks-keep-swimming-or-die.html",
+          "quote": "allowing the sharks to respire while remaining still"
+        },
+        {
+          "source": "BBC Discover Wildlife",
+          "url": "https://www.discoverwildlife.com/fish/sharks-suffocate-stop-swimming",
+          "quote": "an ambush predator that lies on the seabed, use buccal (mouth) pumping"
+        }
+      ]
+    },
+    {
+      "key": "whale-spout",
+      "template": "inside-out",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A whale’s spout is mostly warm breath condensing, not water from inside the whale.",
+      "subject": [
+        "الحوت الأزرق",
+        "blue whale"
+      ],
+      "prompt": "النافورة اللي تطلع من ظهر الحوت الأزرق، وش هي في الأساس؟",
+      "options": [
+        "نفَسه الدافي لا لقى هوا بارد",
+        "ماي بلعه ويرجّعه",
+        "ماي يبرّد فيه مخّه",
+        "ماي يطلّعه من معدته مع الأكل"
+      ],
+      "reasons": [
+        "الكرتون دايم يرسمها نافورة ماي",
+        "الحجم الكبير يحتاج تبريد",
+        "يبلع ماي كثير مع أكله فعلًا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ماي بلعه ويرجّعه",
+          "basis": "evidence",
+          "source": {
+            "source": "nationalgeographic.com",
+            "url": "https://www.nationalgeographic.com/animals/article/whales-dont-spray-water-from-their-blowholes-and-other-myths-debunked",
+            "quote": "they don’t actually spray water from their blowholes"
+          }
+        },
+        {
+          "option": "ماي يبرّد فيه مخّه",
+          "basis": "It is exhaled air, not a cooling jet."
+        },
+        {
+          "option": "ماي يطلّعه من معدته مع الأكل",
+          "basis": "Blowholes connect to the lungs; filtered water leaves by the mouth."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/whales-dont-spray-water-from-their-blowholes-and-other-myths-debunked",
+          "quote": "what we’re actually seeing is the whale’s breath"
+        },
+        {
+          "source": "baleinesendirect.org",
+          "url": "https://baleinesendirect.org/en/discover/life-of-whales/behaviour/spout/",
+          "quote": "condenses upon contact with the colder outside air and forms a cloud"
+        }
+      ]
+    },
+    {
+      "key": "jelly-one-opening",
+      "template": "inside-out",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A jellyfish has one opening for eating and for waste.",
+      "subject": [
+        "قنديل البحر",
+        "jellyfish"
+      ],
+      "prompt": "قنديل البحر بعد ما يهضم أكله، من وين يطلّع الفضلات؟",
+      "options": [
+        "من نفس فمه",
+        "من أطراف أذرعه",
+        "من فتحة فوق راسه",
+        "تذوب وتطلع من جلده"
+      ],
+      "reasons": [
+        "الأذرع طويلة وتوصل بعيد",
+        "القبة فوق شكلها لها فتحة",
+        "جسمه كله شبه ماي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "من أطراف أذرعه",
+          "basis": "There is one opening only."
+        },
+        {
+          "option": "من فتحة فوق راسه",
+          "basis": "There is one opening only."
+        },
+        {
+          "option": "تذوب وتطلع من جلده",
+          "basis": "There is one opening only."
+        }
+      ],
+      "sources": [
+        {
+          "source": "NOAA Ocean Service",
+          "url": "https://oceanservice.noaa.gov/facts/jellyfish.html",
+          "quote": "with one opening for both the mouth and the anus"
+        },
+        {
+          "source": "osc.org",
+          "url": "https://www.osc.org/are-jellyfish-older-than-dinosaurs/",
+          "quote": "a single opening for eating and expelling waste"
+        }
+      ]
+    },
+    {
+      "key": "octopus-squeeze-limit",
+      "template": "inside-out",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "An octopus can squeeze through any hole not smaller than its beak.",
+      "subject": [
+        "أخطبوط",
+        "الأخطبوط",
+        "octopus"
+      ],
+      "prompt": "الأخطبوط يمر من فتحات صغيرة ما تصدقها. وش الشي الوحيد القاسي فيه اللي يحدد له الفتحة؟",
+      "options": [
+        "منقاره",
+        "أضلاعه",
+        "عموده الفقري",
+        "عظام أذرعه"
+      ],
+      "reasons": [
+        "الأضلاع تحدد حيوانات كثيرة",
+        "أغلب الحيوانات لها عمود فقري",
+        "أذرعه قوية فتحسب فيها عظم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أضلاعه",
+          "basis": "An octopus has no ribs or any other bone."
+        },
+        {
+          "option": "عموده الفقري",
+          "basis": "It is an invertebrate."
+        },
+        {
+          "option": "عظام أذرعه",
+          "basis": "It has no bones."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus",
+          "quote": "any hole that's not smaller than its beak, the only hard part of its body"
+        },
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/55478-octopus-facts.html",
+          "quote": "which is the only hard part of their body"
+        }
+      ]
+    },
+    {
+      "key": "cuttlefish-colorblind",
+      "template": "inside-out",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Cuttlefish change colour brilliantly but are colour-blind.",
+      "subject": [
+        "السبيدج",
+        "cuttlefish"
+      ],
+      "prompt": "السبيدج (الحبار أبو عظمة) أستاذ في تغيير ألوانه. وش الغريب في نظره؟",
+      "options": [
+        "ما يميّز الألوان",
+        "ما يشوف إلا في الليل",
+        "يشوف بعين وحدة بس",
+        "ما يشوف إلا الشي المتحرك"
+      ],
+      "reasons": [
+        "كائنات بحر كثيرة تصيد بالليل",
+        "فيه سمك عيونه على جهة وحدة",
+        "الضفدع يقولون عنه كذا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ما يشوف إلا في الليل",
+          "basis": "Sources describe colour-blindness, with a wide field of view."
+        },
+        {
+          "option": "يشوف بعين وحدة بس",
+          "basis": "It has two working eyes."
+        },
+        {
+          "option": "ما يشوف إلا الشي المتحرك",
+          "basis": "It matches still backgrounds, so it sees them."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/cuttlefish",
+          "quote": "Despite being colorblind"
+        },
+        {
+          "source": "Mental Floss",
+          "url": "https://www.mentalfloss.com/animals/invertebrates/10-colorful-facts-about-cuttlefish",
+          "quote": "even though they're colorblind"
+        }
+      ]
+    },
+    {
+      "key": "seahorse-no-stomach",
+      "template": "inside-out",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Seahorses have no stomach, so they eat almost constantly.",
+      "subject": [
+        "حصان البحر",
+        "seahorse"
+      ],
+      "prompt": "حصان البحر ياكل طول اليوم تقريبًا وما يشبع. ليش؟",
+      "options": [
+        "ما عنده معدة تخزّن الأكل",
+        "يطعم صغاره من فمه",
+        "يحرق طاقة كثيرة في السباحة السريعة",
+        "فمه يطيّح نص الأكل"
+      ],
+      "reasons": [
+        "الأب هو اللي يشيل الصغار فعلًا",
+        "السباحة تجوّع",
+        "فمه رفيع مثل الأنبوب"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يطعم صغاره من فمه",
+          "basis": "Young leave at birth and feed themselves."
+        },
+        {
+          "option": "يحرق طاقة كثيرة في السباحة السريعة",
+          "basis": "It is a very slow swimmer."
+        },
+        {
+          "option": "فمه يطيّح نص الأكل",
+          "basis": "It sucks prey in through the snout."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/fish/facts/seahorses",
+          "quote": "Toothless and lacking a stomach for food storage"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Seahorse",
+          "quote": "extremely simple digestive systems that lack a stomach"
+        }
+      ]
+    },
+    {
+      "key": "dugong-elephant-kin",
+      "template": "who-of-four",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The dugong’s closest land relative among these is the elephant.",
+      "subject": [
+        "الأطوم",
+        "dugong"
+      ],
+      "prompt": "الأطوم (بقرة البحر)، مين أقرب قريب له من هالأربعة؟",
+      "options": [
+        "الفيل",
+        "البقرة",
+        "الدلفين",
+        "الفقمة"
+      ],
+      "reasons": [
+        "اسمه بقرة البحر",
+        "يعيش في البحر ويتنفس مثله",
+        "شكلهم قريب من بعض"
+      ],
+      "wrongOptions": [
+        {
+          "option": "البقرة",
+          "basis": "evidence",
+          "source": {
+            "source": "animaldiversity.org",
+            "url": "https://animaldiversity.org/accounts/Dugong_dugon/",
+            "quote": "they are more closely related to elephants than to cows"
+          }
+        },
+        {
+          "option": "الدلفين",
+          "basis": "evidence",
+          "source": {
+            "source": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Dugong",
+            "quote": "not closely related to other marine mammals"
+          }
+        },
+        {
+          "option": "الفقمة",
+          "basis": "evidence",
+          "source": {
+            "source": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Dugong",
+            "quote": "not closely related to other marine mammals"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/mammals/facts/dugong",
+          "quote": "Both are related to the elephant"
+        },
+        {
+          "source": "qm.org.qa",
+          "url": "https://qm.org.qa/en/stories/all-stories/10-things-you-didnt-know-about-dugongs/",
+          "quote": "One of the dugong’s closest land relatives is the elephant."
+        }
+      ]
+    },
+    {
+      "key": "biggest-brain",
+      "template": "who-of-four",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The sperm whale has the largest brain of any animal.",
+      "subject": [
+        "حوت العنبر",
+        "sperm whale"
+      ],
+      "prompt": "مين عنده أكبر مخ من بين كل الحيوانات؟",
+      "options": [
+        "حوت العنبر",
+        "الحوت الأزرق",
+        "الفيل الأفريقي",
+        "الدلفين"
+      ],
+      "reasons": [
+        "أكبر حيوان فتتوقع مخه أكبر",
+        "أكبر حيوان على البر وذكي",
+        "مشهور بالذكاء"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الحوت الأزرق",
+          "basis": "The sperm whale’s brain is the largest of any animal, so the bigger-bodied blue whale’s is smaller."
+        },
+        {
+          "option": "الفيل الأفريقي",
+          "basis": "The sperm whale’s brain is the largest of any animal."
+        },
+        {
+          "option": "الدلفين",
+          "basis": "The sperm whale’s brain is the largest of any animal."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/mammals/facts/sperm-whale",
+          "quote": "They have the largest brain of any creature known to have lived on Earth."
+        },
+        {
+          "source": "Aquarium of the Pacific",
+          "url": "https://aquariumofpacific.org/onlinelearningcenter/species/sperm_whale",
+          "quote": "The skull contains the largest brain of any animal in the world"
+        }
+      ]
+    },
+    {
+      "key": "biggest-eyes",
+      "template": "who-of-four",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Giant squid have the largest eyes in the animal kingdom (with the colossal squid).",
+      "subject": [
+        "الحبار",
+        "squid"
+      ],
+      "prompt": "مين من هالأربعة عيونه أكبر؟",
+      "options": [
+        "الحبار العملاق",
+        "الحوت الأزرق",
+        "الفيل",
+        "قرش الحوت"
+      ],
+      "reasons": [
+        "أكبر جسم فتتوقع أكبر عين",
+        "راسه كبير",
+        "أكبر سمكة في العالم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الحوت الأزرق",
+          "basis": "evidence",
+          "source": {
+            "source": "nationalgeographic.com",
+            "url": "https://www.nationalgeographic.com/science/article/giant-squids-have-huge-eyes-to-see-shiny-charging-whales",
+            "quote": "has measly 11-centimetre-wide eyes"
+          }
+        },
+        {
+          "option": "الفيل",
+          "basis": "evidence",
+          "source": {
+            "source": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Giant_squid",
+            "quote": "It also has the largest eyes of any living creature except perhaps the colossal squid"
+          }
+        },
+        {
+          "option": "قرش الحوت",
+          "basis": "evidence",
+          "source": {
+            "source": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Giant_squid",
+            "quote": "It also has the largest eyes of any living creature except perhaps the colossal squid"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-squid",
+          "quote": "have the largest eyes in the animal kingdom"
+        },
+        {
+          "source": "nbcnews.com",
+          "url": "https://www.nbcnews.com/id/wbna42457524",
+          "quote": "the giant squid has the biggest eye in the animal kingdom"
+        }
+      ]
+    },
+    {
+      "key": "densest-fur",
+      "template": "who-of-four",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The sea otter has the densest fur of any mammal.",
+      "subject": [
+        "ثعلب البحر",
+        "sea otter"
+      ],
+      "prompt": "مين فروه أكثف؟",
+      "options": [
+        "ثعلب البحر",
+        "الدب القطبي",
+        "الثعلب القطبي",
+        "الأرنب"
+      ],
+      "reasons": [
+        "يعيش في أبرد مكان",
+        "فروه أبيض ومنفوش",
+        "ملمسه ناعم وكثيف"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الدب القطبي",
+          "basis": "The sea otter’s fur is the densest of all mammals."
+        },
+        {
+          "option": "الثعلب القطبي",
+          "basis": "The sea otter’s fur is the densest of all mammals."
+        },
+        {
+          "option": "الأرنب",
+          "basis": "The sea otter’s fur is the densest of all mammals."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Georgia Aquarium",
+          "url": "https://www.georgiaaquarium.org/animal/southern-sea-otter/",
+          "quote": "The fur of the sea otter is the densest of all mammals"
+        },
+        {
+          "source": "US National Park Service",
+          "url": "https://www.nps.gov/places/sea-otter.htm",
+          "quote": "Sea otters have the thickest fur of any mammal"
+        }
+      ]
+    },
+    {
+      "key": "loudest-animal",
+      "template": "who-of-four",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The sperm whale makes the loudest sounds of any animal.",
+      "subject": [
+        "حوت العنبر",
+        "sperm whale"
+      ],
+      "prompt": "مين من هالأربعة أقوى صوت مسجّل له بالديسيبل؟",
+      "options": [
+        "حوت العنبر",
+        "الأسد",
+        "الفيل",
+        "الحوت الأزرق"
+      ],
+      "reasons": [
+        "زئيره يوصل كيلوات",
+        "صوته يهز",
+        "أكبر حيوان وصوته مشهور"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الأسد",
+          "basis": "The sperm whale is the loudest animal."
+        },
+        {
+          "option": "الفيل",
+          "basis": "The sperm whale is the loudest animal."
+        },
+        {
+          "option": "الحوت الأزرق",
+          "basis": "The sperm whale is the loudest animal."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/animals/whales/like-a-jail-door-slamming-male-sperm-whales-mysterious-rhythmic-clanging-is-the-loudest-communication-sound-of-any-animal",
+          "quote": "Sperm whales are the loudest animals on Earth."
+        },
+        {
+          "source": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/70669-loudest-animal-sound",
+          "quote": "The loudest sounds made by an animal are unidirectional clicks produced by sperm whales"
+        }
+      ]
+    },
+    {
+      "key": "warm-blooded-fish",
+      "template": "who-of-four",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Bluefin tuna are warm-blooded, unlike nearly all fish.",
+      "subject": [
+        "التونة",
+        "tuna"
+      ],
+      "prompt": "أغلب السمك حرارته من حرارة الماي. مين من هالسمك جسمه يدفّي نفسه؟",
+      "options": [
+        "التونة زرقاء الزعنفة",
+        "الهامور",
+        "سمكة المهرج",
+        "السمكة المنفوخة"
+      ],
+      "reasons": [
+        "ضخم وقوي",
+        "عايش في بحار دافية",
+        "تقدر تتحكم في جسمها وتنفخه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الهامور",
+          "basis": "evidence",
+          "source": {
+            "source": "animaldiversity.org",
+            "url": "https://animaldiversity.org/accounts/Epinephelus_striatus/",
+            "quote": "ectothermic"
+          }
+        },
+        {
+          "option": "سمكة المهرج",
+          "basis": "evidence",
+          "source": {
+            "source": "animaldiversity.org",
+            "url": "https://animaldiversity.org/accounts/Amphiprion_ocellaris/",
+            "quote": "ectothermic"
+          }
+        },
+        {
+          "option": "السمكة المنفوخة",
+          "basis": "evidence",
+          "source": {
+            "source": "animaldiversity.org",
+            "url": "https://animaldiversity.org/accounts/Diodon_hystrix/",
+            "quote": "ectothermic"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/feature-story/fun-facts-about-atlantic-tunas",
+          "quote": "Bluefin tunas are warm blooded."
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/fish/facts/atlantic-bluefin-tuna",
+          "quote": "Atlantic bluefins are warm-blooded, a rare trait among fish"
+        }
+      ]
+    },
+    {
+      "key": "cannot-hide-in-shell",
+      "template": "who-of-four",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sea turtles cannot pull the head into the shell.",
+      "subject": [
+        "سلحفاة",
+        "السلحفاة البحرية",
+        "sea turtle"
+      ],
+      "prompt": "مين من هالأربعة ما يقدر يدخل كله داخل صدفته؟",
+      "options": [
+        "السلحفاة البحرية",
+        "سلحفاة البر",
+        "الحلزون",
+        "السلطعون الناسك"
+      ],
+      "reasons": [
+        "ثقيلة وراسها كبير",
+        "جسمه طويل برا الصدفة",
+        "ساكن صدفة مو له"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سلحفاة البر",
+          "basis": "evidence",
+          "source": {
+            "source": "fisheries.noaa.gov",
+            "url": "https://www.fisheries.noaa.gov/species/loggerhead-turtle",
+            "quote": "Unlike freshwater turtles and tortoises, sea turtles cannot withdraw their head or flippers into their shells."
+          }
+        },
+        {
+          "option": "الحلزون",
+          "basis": "Snails withdraw into their shells."
+        },
+        {
+          "option": "السلطعون الناسك",
+          "basis": "Hermit crabs withdraw into the borrowed shell."
+        }
+      ],
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/loggerhead-turtle",
+          "quote": "sea turtles cannot withdraw their head or flippers into their shells"
+        },
+        {
+          "source": "Aquarium of the Pacific",
+          "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/green_sea_turtle",
+          "quote": "Their flippers, neck, and head are not retractile."
+        }
+      ]
+    },
+    {
+      "key": "horseshoe-crab-kin",
+      "template": "who-of-four",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Horseshoe crabs are closer to spiders and scorpions than to crabs.",
+      "subject": [
+        "سلطعون حدوة الحصان",
+        "horseshoe crab"
+      ],
+      "prompt": "سلطعون حدوة الحصان شكله خوذة تمشي. مين أقرب له من هالأربعة؟",
+      "options": [
+        "العنكبوت",
+        "السلطعون العادي",
+        "الاستاكوزا",
+        "السلحفاة البحرية"
+      ],
+      "reasons": [
+        "اسمه سلطعون",
+        "درع وأرجل كثيرة",
+        "درعه مقبّب مثل صدفتها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "السلطعون العادي",
+          "basis": "evidence",
+          "source": {
+            "source": "oceanservice.noaa.gov",
+            "url": "https://oceanservice.noaa.gov/facts/horseshoe-crab.html",
+            "quote": "more closely related to spiders and scorpions than they are to crabs"
+          }
+        },
+        {
+          "option": "الاستاكوزا",
+          "basis": "Lobsters are crustaceans like crabs; horseshoe crabs are not."
+        },
+        {
+          "option": "السلحفاة البحرية",
+          "basis": "A turtle is a vertebrate."
+        }
+      ],
+      "sources": [
+        {
+          "source": "NOAA Ocean Service",
+          "url": "https://oceanservice.noaa.gov/facts/horseshoe-crab.html",
+          "quote": "are not really crabs (crustaceans), but are more closely related to spiders and scorpions"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/atlantic-horseshoe-crab",
+          "quote": "are closely related to spiders and scorpions"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in sea-body-numbers.json"
+    }
+  ]
+}

@@ -19,8 +19,23 @@ family catalog and fact bank in `KNOWLEDGE.md`.
   photo and the list values (blue-whale facts are asked by naming «الحوت
   الأزرق» in words); الدلفين = bottlenose; القرش = great white; السلحفاة =
   green sea turtle; الفقمة = harbor seal; قنديل البحر = moon jelly.
-- Excluded: الحبار and أبو سيف (Gate 1); clownfish and coral were not added.
-  Every animal outside the list is out. An animal belongs to one Scope only.
+- Excluded from pictures: الحبار and أبو سيف (Gate 1), clownfish and coral,
+  and every other animal outside the list. An animal belongs to one Scope only.
+- Text questions (owner, 2026-12-19, D-142): «اقرأ خصمك» and «مين أقرب» may
+  also ask about animals outside the picture list, including الحبار، أبو سيف،
+  سمكة المهرج and المرجان. Each still has one common Arabic name and one
+  Scope. **القنبلة pictures and «خمّن المخفي» keep the approved lists above
+  exactly.** Added for text so far:
+  الحوت الأزرق، حوت العنبر، الأوركا، النروال، الفظ، السلطعون العنكبوتي
+  الياباني، قرش الحوت، قرش المطرقة، أبو سيف، ثعلب البحر، الحوت مقوّس الراس،
+  الاستاكوزا، الأطوم، التونة، البيلوغا، السمكة المنفوخة، قنفذ البحر، الحبار،
+  فقمة الفيل، سمكة الببغاء، المرجان، خيار البحر، الريمورا، سمكة المهرج،
+  السلمون، السلطعون الناسك، الحوت الأحدب، المحار، السبيدج، سلطعون حدوة
+  الحصان، السلطعون، سمكة الصنارة، القرش الدرّاس.
+- The split between Scopes: `marine` takes every animal that lives in the sea,
+  mammals included. Penguins, gulls and other seabirds are `birds`; the land
+  tortoise is not asked about. No Scope asks about an animal of another one;
+  another Scope's animal may still be a wrong option. `wild` is not widened.
 - `excludedChallengeTypeIds`: []
 - Paused: «الشبيه» (`animal-lookalike`) and «قلّد الحيوان»
   (`animal-voice-mimic`), across the World.

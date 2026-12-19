@@ -1,0 +1,860 @@
+{
+  "dataset": "sea-body-numbers",
+  "scope": "animals/marine",
+  "generated": "2026-12-19",
+  "note": "Bank for «أرقام من حياته» (sea-body-numbers), مين أقرب. One slider per template. difficulty and reasons are judgements.",
+  "sliders": {
+    "how-long": {
+      "min": 0,
+      "max": 10,
+      "step": 0.1
+    },
+    "how-many": {
+      "min": 0,
+      "max": 60,
+      "step": 1
+    },
+    "how-percent": {
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  },
+  "rows": [
+    {
+      "key": "blue-newborn-length",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A blue whale calf is about 7 m long at birth.",
+      "subject": [
+        "الحوت الأزرق",
+        "blue whale"
+      ],
+      "prompt": "صغير الحوت الأزرق يوم ينولد، كم طوله تقريبًا؟",
+      "value": 7.0,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/blue-whale/",
+          "quote": "calves are about 7 meters (23 feet) long"
+        },
+        {
+          "source": "SeaWorld",
+          "url": "https://seaworld.org/animals/facts/mammals/blue-whale/",
+          "quote": "Blue whale calves measure about 7 m (23 ft.) in length."
+        }
+      ]
+    },
+    {
+      "key": "sperm-newborn-length",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A sperm whale calf is about 4 m (13 ft) long at birth.",
+      "subject": [
+        "حوت العنبر",
+        "sperm whale"
+      ],
+      "prompt": "حوت العنبر توّه مولود، كم طوله تقريبًا؟",
+      "value": 4.0,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/sperm-whale",
+          "quote": "a single calf, about 13 feet long, is born"
+        },
+        {
+          "source": "Marine Mammal Center",
+          "url": "https://www.marinemammalcenter.org/animal-care/learn-about-marine-mammals/cetaceans/sperm-whale",
+          "quote": "Newborn calves are 13 feet long and weigh about a ton."
+        }
+      ]
+    },
+    {
+      "key": "orca-newborn-length",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "An orca calf is about 2.4 m long at birth.",
+      "subject": [
+        "الأوركا",
+        "orca"
+      ],
+      "prompt": "كم طول صغير الأوركا أول ما يطلع من بطن أمه تقريبًا؟",
+      "value": 2.4,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "US Fish & Wildlife Service",
+          "url": "https://www.fws.gov/species/orca-orcinus-orca",
+          "quote": "are about 2.4 m long (8 ft)"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Orca",
+          "quote": "are about 2.4 m (7 ft 10 in) long"
+        }
+      ]
+    },
+    {
+      "key": "narwhal-newborn-length",
+      "template": "how-long",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A newborn narwhal is about 1.5 m long.",
+      "subject": [
+        "النروال",
+        "narwhal"
+      ],
+      "prompt": "النروال هو الحوت اللي له ناب طويل قدّامه. المولود منه كم طوله تقريبًا؟",
+      "value": 1.5,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Monodon_monoceros/",
+          "quote": "Newborn narwhals measure about 1.5 m in length"
+        },
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/narwhal",
+          "quote": "Calves are approximately 5 feet in length"
+        }
+      ]
+    },
+    {
+      "key": "orca-dorsal-fin",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A male orca’s dorsal fin can reach about 1.8 m tall.",
+      "subject": [
+        "الأوركا",
+        "orca"
+      ],
+      "prompt": "الزعنفة الواقفة على ظهر ذكر الأوركا، لين كم يوصل ارتفاعها تقريبًا؟",
+      "value": 1.8,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/orca/",
+          "quote": "their dorsal fin can be up to 1.8 meters (6 feet) tall"
+        },
+        {
+          "source": "SeaWorld",
+          "url": "https://seaworld.org/animals/all-about/killer-whale/characteristics/",
+          "quote": "Reaching a height of up to 1.8 m (6 ft.) in a large adult male"
+        }
+      ]
+    },
+    {
+      "key": "narwhal-tusk-length",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A narwhal tusk can grow to about 3 m.",
+      "subject": [
+        "النروال",
+        "narwhal"
+      ],
+      "prompt": "لو قست أطول ناب عند النروال، كم متر يطلع معك تقريبًا؟",
+      "value": 3.0,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "Animal Diversity Web",
+          "url": "https://animaldiversity.org/accounts/Monodon_monoceros/",
+          "quote": "which can grow to 3 m in length"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/mammals/facts/narwhal",
+          "quote": "swordlike, spiral tusk up to 10 feet long"
+        }
+      ]
+    },
+    {
+      "key": "walrus-tusk-length",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Walrus tusks can reach about 1 m in males.",
+      "subject": [
+        "الفظ",
+        "walrus"
+      ],
+      "prompt": "ذكر الفظ أنيابه طويلة بشكل مبالغ فيه. أقصى طول للناب الواحد كم تقريبًا؟",
+      "value": 1.0,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "SeaWorld",
+          "url": "https://seaworld.org/animals/all-about/walrus/characteristics/",
+          "quote": "Tusks can grow to a length of 100 cm (39 in.) in males"
+        },
+        {
+          "source": "BBC Discover Wildlife",
+          "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/walrus-facts",
+          "quote": "which can grow up to 1m long"
+        }
+      ]
+    },
+    {
+      "key": "spider-crab-span",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Japanese spider crab can span about 3.7 m from claw to claw.",
+      "subject": [
+        "السلطعون العنكبوتي الياباني",
+        "Japanese spider crab"
+      ],
+      "prompt": "أكبر سلطعون في العالم لو فرد أرجله، كم متر من طرف لطرف تقريبًا؟",
+      "value": 3.7,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "Georgia Aquarium",
+          "url": "https://www.georgiaaquarium.org/animal/japanese-spider-crab/",
+          "quote": "The species has been known to grow up to 12 feet (3.7 m) across."
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/japanese-spider-crab",
+          "quote": "spanning up to 12.5 feet from the tip of one front claw to the other"
+        }
+      ]
+    },
+    {
+      "key": "whale-shark-mouth",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A whale shark’s mouth can be about 1.5 m wide.",
+      "subject": [
+        "قرش الحوت",
+        "whale shark"
+      ],
+      "prompt": "قرش الحوت يفتح فمه ويصفّي الماي. أعرض فم له كم متر تقريبًا؟",
+      "value": 1.5,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "Aquarium of the Pacific",
+          "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/whale_shark",
+          "quote": "Its large mouth, which can be up to 1.5 m (4.9 ft) wide"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Whale_shark",
+          "quote": "was reported to have a mouth measuring 1.55 m (5 ft 1.0 in) across"
+        }
+      ]
+    },
+    {
+      "key": "great-hammerhead-length",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The great hammerhead can grow to about 6 m (20 ft).",
+      "subject": [
+        "قرش المطرقة",
+        "hammerhead shark"
+      ],
+      "prompt": "قرش المطرقة الكبير، أطول واحد فيهم كم متر تقريبًا؟",
+      "value": 6.0,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/great-hammerhead-shark/",
+          "quote": "capable of growing up to 6 meters (20 feet) long"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/fish/facts/hammerhead-sharks",
+          "quote": "It can grow up to 20 feet in length"
+        }
+      ]
+    },
+    {
+      "key": "swordfish-length",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A swordfish can reach about 4.5 m in length.",
+      "subject": [
+        "أبو سيف",
+        "swordfish"
+      ],
+      "prompt": "لو مدّدت أكبر سمكة أبو سيف مع سيفها، كم طولها تقريبًا؟",
+      "value": 4.5,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "Woods Hole (WHOI)",
+          "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/swordfish/",
+          "quote": "4.5 meters (15 feet) in length"
+        },
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/swordfish/",
+          "quote": "these fish can grow to 4.45 meters (14.6 feet) long"
+        }
+      ]
+    },
+    {
+      "key": "leatherback-length",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The leatherback, the largest turtle, can grow to about 2.1 m (7 ft).",
+      "subject": [
+        "سلحفاة",
+        "السلحفاة البحرية",
+        "sea turtle"
+      ],
+      "prompt": "السلحفاة الجلدية أكبر سلحفاة عايشة. الكبيرة منها في العادة يوصل طولها لين كم تقريبًا؟",
+      "value": 2.1,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "Oceana",
+          "url": "https://oceana.org/marine-life/leatherback-turtle/",
+          "quote": "Leatherbacks can grow up to 2.1 meters (7 feet) long"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/reptiles/facts/leatherback-sea-turtle",
+          "quote": "growing up to seven feet long"
+        }
+      ]
+    },
+    {
+      "key": "box-jelly-tentacles",
+      "template": "how-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A box jellyfish’s tentacles can reach about 3 m.",
+      "subject": [
+        "قنديل البحر",
+        "jellyfish"
+      ],
+      "prompt": "قنديل البحر الصندوقي جسمه قد الراس. أطول خيط من خيوطه اللاسعة كم متر تقريبًا؟",
+      "value": 3.0,
+      "unit": "متر",
+      "sources": [
+        {
+          "source": "BBC Discover Wildlife",
+          "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/box-jellyfish",
+          "quote": "its tentacles grow to a maximum of three metres"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/box-jellyfish",
+          "quote": "can reach 10 feet in length"
+        }
+      ]
+    },
+    {
+      "key": "puffer-teeth",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A pufferfish has four teeth fused into a beak.",
+      "subject": [
+        "السمكة المنفوخة",
+        "pufferfish"
+      ],
+      "prompt": "السمكة المنفوخة لها فم كأنه منقار. هالمنقار مكوّن من كم سن؟",
+      "value": 4,
+      "unit": "سن",
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/fish/facts/pufferfish",
+          "quote": "All have four teeth that are fused together into a beak-like form."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tetraodontidae",
+          "quote": "referring to the four teeth of the type genus"
+        }
+      ]
+    },
+    {
+      "key": "urchin-teeth",
+      "template": "how-many",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A sea urchin has five teeth.",
+      "subject": [
+        "قنفذ البحر",
+        "sea urchin"
+      ],
+      "prompt": "قنفذ البحر كله شوك وما يبان له فم، بس عنده أسنان. كم سن؟",
+      "value": 5,
+      "unit": "سن",
+      "sources": [
+        {
+          "source": "Natural History Museum",
+          "url": "https://www.nhm.ac.uk/discover/sea-urchins-strange-and-spiny-wonders-of-the-ocean.html",
+          "quote": "includes complex jaws and five self-sharpening teeth"
+        },
+        {
+          "source": "askabiologist.asu.edu",
+          "url": "https://askabiologist.asu.edu/sea-urchin-anatomy",
+          "quote": "There are five teeth in most sea urchins"
+        }
+      ]
+    },
+    {
+      "key": "squid-limbs",
+      "template": "how-many",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A squid has 10 limbs: eight arms and two tentacles.",
+      "subject": [
+        "الحبار",
+        "squid"
+      ],
+      "prompt": "الحبار عنده أذرع قصيرة ومعها لوامس طويلة. كم المجموع؟",
+      "value": 10,
+      "unit": "طرف",
+      "sources": [
+        {
+          "source": "BBC Discover Wildlife",
+          "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/squid-vs-octopus",
+          "quote": "has not just eight arms but also two tentacles"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-squid",
+          "quote": "they have eight arms and two longer feeding tentacles"
+        }
+      ]
+    },
+    {
+      "key": "box-jelly-eyes",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A box jellyfish has 24 eyes.",
+      "subject": [
+        "قنديل البحر",
+        "jellyfish"
+      ],
+      "prompt": "قنديل البحر الصندوقي شكله كيس شفاف، بس له عيون! كم عين؟",
+      "value": 24,
+      "unit": "عين",
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/science/article/why-box-jellyfish-always-have-four-eyes-on-the-sky",
+          "quote": "it finds its way around with no fewer than 24 eyes"
+        },
+        {
+          "source": "blogs.ucl.ac.uk",
+          "url": "https://blogs.ucl.ac.uk/researchers-in-museums/2018/05/10/question-of-the-week-why-do-box-jellyfish-have-eyes",
+          "quote": "And not just one or two eyes, but 24 in total."
+        }
+      ]
+    },
+    {
+      "key": "sunflower-star-arms",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The sunflower sea star can have up to 24 arms.",
+      "subject": [
+        "نجم البحر",
+        "starfish"
+      ],
+      "prompt": "نجم البحر المعروف له 5 أذرع. بس فيه نوع اسمه نجم دوّار الشمس، لين كم ذراع يوصل؟",
+      "value": 24,
+      "unit": "ذراع",
+      "sources": [
+        {
+          "source": "aquarium.ucsd.edu",
+          "url": "https://aquarium.ucsd.edu/animals/sunflower-sea-star",
+          "quote": "Sunflower Stars can grow up to 24 arms"
+        },
+        {
+          "source": "Aquarium of the Pacific",
+          "url": "https://aquariumofpacific.org/onlinelearningcenter/species/sunflower_sea_star",
+          "quote": "It has fifteen to twenty-four arms"
+        }
+      ]
+    },
+    {
+      "key": "orca-max-teeth",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "An orca has at most 56 teeth (40–56).",
+      "subject": [
+        "الأوركا",
+        "orca"
+      ],
+      "prompt": "افتح فم الأوركا وعدّ أسنانها. أكثر عدد ممكن تلقاه كم سن؟",
+      "value": 56,
+      "unit": "سن",
+      "sources": [
+        {
+          "source": "Aquarium of the Pacific",
+          "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/killer_whale_orca",
+          "quote": "These dolphins have 40 to 56 conical-shaped teeth"
+        },
+        {
+          "source": "SeaWorld",
+          "url": "https://seaworld.org/animals/all-about/killer-whale/characteristics/",
+          "quote": "(40 to 56 teeth total)"
+        }
+      ]
+    },
+    {
+      "key": "lobster-legs",
+      "template": "how-many",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A lobster has 10 legs, counting the two big claws.",
+      "subject": [
+        "الاستاكوزا",
+        "lobster"
+      ],
+      "prompt": "الاستاكوزا كم رجل لها، لو حسبنا المقصّين الكبار معها؟",
+      "value": 10,
+      "unit": "رجل",
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/american-lobster",
+          "quote": "a large shrimp-like body and 10 legs, two of which are large, strong claws"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lobster",
+          "quote": "Three of their five pairs of legs have claws"
+        }
+      ]
+    },
+    {
+      "key": "elephant-seal-underwater-share",
+      "template": "how-percent",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "At sea, elephant seals spend about 90% of their time underwater.",
+      "subject": [
+        "فقمة الفيل",
+        "elephant seal"
+      ],
+      "prompt": "فقمة الفيل تتنفس هوا مثلنا. وهي في البحر، كم بالمية من وقتها تقضيه تحت الماي تقريبًا؟",
+      "value": 90,
+      "unit": "%",
+      "sources": [
+        {
+          "source": "nwf.org",
+          "url": "https://www.nwf.org/Magazines/National-Wildlife/1999/Testing-the-Depths-of-Life",
+          "quote": "elephant seals spend about 90 percent of their time underwater"
+        },
+        {
+          "source": "US National Park Service",
+          "url": "https://www.nps.gov/pore/learn/nature/elephant_seals.htm",
+          "quote": "90 percent of that time is spent underwater"
+        }
+      ]
+    },
+    {
+      "key": "sharks-lay-eggs-share",
+      "template": "how-percent",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "About 40% of shark species lay eggs; the rest give birth.",
+      "subject": [
+        "قرش",
+        "القرش",
+        "shark"
+      ],
+      "prompt": "فيه قروش تبيض وقروش تولد. كم بالمية من أنواع القرش تبيض تقريبًا؟",
+      "value": 40,
+      "unit": "%",
+      "sources": [
+        {
+          "source": "maralliance.org",
+          "url": "https://maralliance.org/do-all-sharks-lay-eggs/",
+          "quote": "About 40% of shark species, and all species of skates, lay eggs."
+        },
+        {
+          "source": "worldatlas.com",
+          "url": "https://worldatlas.com/articles/do-sharks-lay-eggs.html",
+          "quote": "40% of all shark species lay eggs"
+        }
+      ]
+    },
+    {
+      "key": "sperm-whale-head-share",
+      "template": "how-percent",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A sperm whale’s head is about a third of its body length.",
+      "subject": [
+        "حوت العنبر",
+        "sperm whale"
+      ],
+      "prompt": "حوت العنبر مشهور براسه الضخم. راسه كم بالمية من طول جسمه تقريبًا؟",
+      "value": 33,
+      "unit": "%",
+      "sources": [
+        {
+          "source": "NOAA Fisheries",
+          "url": "https://www.fisheries.noaa.gov/species/sperm-whale",
+          "quote": "accounting for about one-third of their total body length"
+        },
+        {
+          "source": "adfg.alaska.gov",
+          "url": "https://www.adfg.alaska.gov/index.cfm?adfg=spermwhale.printerfriendly",
+          "quote": "is about a third the length of their body"
+        }
+      ]
+    },
+    {
+      "key": "parrotfish-eating-share",
+      "template": "how-percent",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Parrotfish spend about 90% of the day feeding.",
+      "subject": [
+        "سمكة الببغاء",
+        "parrotfish"
+      ],
+      "prompt": "سمكة الببغاء لا صحت بدت تاكل. كم بالمية من يومها رايح في الأكل تقريبًا؟",
+      "value": 90,
+      "unit": "%",
+      "sources": [
+        {
+          "source": "nature.org",
+          "url": "https://www.nature.org/en-us/get-involved/how-to-help/animals-we-protect/parrotfish/",
+          "quote": "spend about 90% of their day eating algae"
+        },
+        {
+          "source": "dan.org",
+          "url": "https://dan.org/alert-diver/article/parrotfish-grazers-of-the-reef/",
+          "quote": "Parrotfish spend 90 percent of their time feeding"
+        }
+      ]
+    },
+    {
+      "key": "reef-life-share",
+      "template": "how-percent",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Coral reefs cover under 1% of the sea floor but support about 25% of marine life.",
+      "subject": [
+        "المرجان",
+        "coral"
+      ],
+      "prompt": "الشعاب المرجانية ما تغطي حتى 1% من قاع البحر. بس كم بالمية من كائنات البحر تعتمد عليها تقريبًا؟",
+      "value": 25,
+      "unit": "%",
+      "sources": [
+        {
+          "source": "epa.gov",
+          "url": "https://www.epa.gov/coral-reefs/basic-information-about-coral-reefs",
+          "quote": "An estimated 25 percent of all marine life"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/corals-1",
+          "quote": "supporting about 25 percent of all marine creatures"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "طول الحوت الأزرق ونبض قلبه",
+      "reason": "أرقام المصادر مختلفة (قرار سابق في DATA.md)"
+    },
+    {
+      "what": "حمل حوت العنبر والأوركا والأطوم",
+      "reason": "المصادر تختلف: الأوركا 14 أو 17 أو 15–18 شهر، والأطوم 12 مقابل 13–15"
+    },
+    {
+      "what": "طول القرش الأبيض وسرعته وعدد بيض السلاحف",
+      "reason": "مدى واسع بلا رقم متفق عليه"
+    },
+    {
+      "what": "عمر القرش الأبيض",
+      "reason": "NOAA وOceana: أكثر من 70 سنة، وADW وAquarium of the Pacific: حوالي 30"
+    },
+    {
+      "what": "كتم النفس عند حوت العنبر",
+      "reason": "45 أو 60 أو 90 أو 117 دقيقة أو ساعتين"
+    },
+    {
+      "what": "سرعة أبو سيف والسمكة الشراعية والماكو",
+      "reason": "أرقام مشهورة متنازع عليها (الشراعية 110 مقابل 48، الماكو 70 مقابل 32)"
+    },
+    {
+      "what": "سرعة الدلفين وقفزته",
+      "reason": "35 كم/س مقابل 29 مقاسة؛ والقفزة 4.9 أو 6 أو 7.9 متر"
+    },
+    {
+      "what": "سرعة السلحفاة الجلدية",
+      "reason": "35 كم/س في غينيس القديم مقابل 10 في القياسات"
+    },
+    {
+      "what": "سرعة سلطعون الشبح",
+      "reason": "16 كم/س مشهورة مقابل 14.4 في غينيس وأقل في المختبر"
+    },
+    {
+      "what": "سرعة الأخطبوط 40 كم/س",
+      "reason": "ما لقينا لها قياس علمي"
+    },
+    {
+      "what": "غوص أسد البحر",
+      "reason": "274 مقابل 536 متر"
+    },
+    {
+      "what": "عمق الاستاكوزا الأمريكية",
+      "reason": "700 متر في NOAA وOceana مقابل 480 في ويكيبيديا"
+    },
+    {
+      "what": "غوص قرش الحوت 1928 متر",
+      "reason": "موقع واحد فقط"
+    },
+    {
+      "what": "عيون سلطعون حدوة الحصان (10)",
+      "reason": "موقع واحد مستقل فقط، ومصدر يقول 9"
+    },
+    {
+      "what": "عمر السلطعون الياباني 100 سنة",
+      "reason": "ما لقينا تأكيد ثاني صريح"
+    },
+    {
+      "what": "عرض المانتا",
+      "reason": "7 أو 7.9 أو 8.8 أو 9 أمتار"
+    },
+    {
+      "what": "ضربات زعنفة حصان البحر",
+      "reason": "35 مقابل 70 في الثانية"
+    },
+    {
+      "what": "رمل سمكة الببغاء بالكيلو",
+      "reason": "أرقام متباعدة جدًا"
+    },
+    {
+      "what": "ثعالب البحر تمسك أيدي بعض وهي نايمة",
+      "reason": "مصدر يقول نادر في الطبيعة"
+    },
+    {
+      "what": "عدد مستشعرات أو أعصاب الأخطبوط في أذرعه",
+      "reason": "ثلثين في مصادر وثلاثة أخماس في بحث"
+    },
+    {
+      "what": "هروب المحار المروحي بالتصفيق",
+      "reason": "موقع واحد فقط يذكره صراحة"
+    },
+    {
+      "what": "نسبة دهون الحوت الأبيض (بيلوغا)",
+      "reason": "40% تقدير، والقياس من 33 إلى 48 حسب الموسم"
+    },
+    {
+      "what": "دسم حليب الفقمة المقنّعة ورضاعتها",
+      "reason": "60% مقابل 60–70%، و4 أيام مقابل 5–12"
+    },
+    {
+      "what": "رضاعة فقمة الفيل",
+      "reason": "28 يوم مقابل 24"
+    },
+    {
+      "what": "تصفية المحار للماي",
+      "reason": "190 لتر رقم مختبر، والطبيعة أقل بكثير"
+    },
+    {
+      "what": "قرش يمشي برا الماي",
+      "reason": "ساعة مقابل ساعتين"
+    },
+    {
+      "what": "غوصة ثعلب البحر",
+      "reason": "4 أو 5 أو 6 دقايق"
+    },
+    {
+      "what": "مدة أغنية الأحدب",
+      "reason": "من 4 إلى 33 دقيقة"
+    },
+    {
+      "what": "حراسة الأخطبوط العملاق لبيضه",
+      "reason": "5 أو 6 أو 7 شهور"
+    },
+    {
+      "what": "ارتفاع سمكة الشمس 4.3 متر",
+      "reason": "أكبر وحدة مقاسة 3.59 متر (المراجعة)"
+    },
+    {
+      "what": "سرعة التونة 70 كم/س",
+      "reason": "رقم مشهور ما لقينا له قياس (المراجعة)"
+    },
+    {
+      "what": "سرعة الحوت الأحدب",
+      "reason": "27 مقابل 18.5 كم/س (المراجعة)"
+    },
+    {
+      "what": "أكبر عمر للدلفين",
+      "reason": "60 قديم؛ برنامج ساراسوتا سجّل 67، وهو المصدر الوحيد للرقم"
+    },
+    {
+      "what": "عمق الأخطبوط العملاق",
+      "reason": "1500 مقابل 1000 و180 متر (المراجعة)"
+    },
+    {
+      "what": "عمر السلحفاة الجلدية",
+      "reason": "50 أو أكثر، و40–45، و90 حسب المصدر (المراجعة)"
+    },
+    {
+      "what": "سمكة المهرج الذكر يتحوّل لأنثى",
+      "reason": "صحيح ومصدره قوي، بس موضوعه حساس لجلسة عائلية؛ القرار للمالك (المراجعة)"
+    },
+    {
+      "what": "مكان قلب الروبيان",
+      "reason": "المصدرين ضعاف، وخيار «الظهر» ينجدل عليه (المراجعة)"
+    },
+    {
+      "what": "الأوركا من عائلة الدلافين",
+      "reason": "سؤال مدرسي وجوابه واضح (المراجعة)"
+    },
+    {
+      "what": "أكبر سمكة في العالم",
+      "reason": "سؤال مدرسي (المراجعة)"
+    }
+  ]
+}

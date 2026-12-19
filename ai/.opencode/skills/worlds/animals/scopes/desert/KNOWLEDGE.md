@@ -13,6 +13,7 @@
 «البادية»: حيوانات البر السعودي والحلال اللي يعرفها أغلب السعوديين من أول نظرة، ولكل
 واحد اسم عربي شائع واحد. الحيوانات 11 بالضبط: الجمل، المها، الضب، القنفذ، العقرب،
 الأفعى، الأرنب، الحصان، الماعز، الخروف، الجراد. الحدود في `SCOPE.md`.
+والعوائل النصية الجديدة (D-142) تسأل عن حيوانات أوسع، وبنوكها في «Researched banks» تحت.
 
 ## Experience-Native Knowledge
 الناس يعرفون هالحيوانات من الكشتة والمزرعة والحلال وسباقات الهجن والأضاحي ومواسم
@@ -23,11 +24,11 @@
   بحلقات الشوك، وجه القنفذ بين الشوك، ذيل العقرب المرفوع، راس الأفعى بقرونها).
 - صورة كاملة لحيوان معروف بوضعية أو حركة تاخذ ثانيتين.
 - خرافة شائعة يصحّحها مصدر، والخرافة نفسها خيار يغري.
-- مدة الحمل وأقصى سرعة، من البنك تحت فقط.
+- مدة الحمل وأقصى سرعة، وأرقام «Researched banks»، من البنوك تحت فقط.
 
 ## Weak / Boring Territories
 - صورة باهتة أو مظلمة أو مقصوصة لين ما تنعرف (D-029): الصعوبة من الجزء أو الوضعية.
-- أي رقم أو حقيقة مو في البنك تحت. والوزن ما ينسأل.
+- أي رقم أو حقيقة مو في البنوك تحت. والوزن ما ينسأل.
 - جزء يحتمل جوابين: أذون الأرنب (فنك)، حافر الحصان وعرفه (حمار)، وجه الماعز (خروف أو
   وعل)، صوف الخروف (وبر)، راس الجراد (صرصور)، وأي حراشف بدون ذيل الضب (ورل).
 
@@ -80,6 +81,114 @@
 5 شهور، حمل الأرنب البري 42 يوم، سرعة الجمل في اندفاعة قصيرة 65 كم/س. السؤال يقول
 «تقريبًا» دايم. سؤال سرعة واحد بالكثير في الدفعة. الوزن ما ينسأل. حمل الماعز (5) بديل للنعجة
 بس، وما يجتمعون.
+
+## Researched banks (owner, 2026-12-19)
+
+عوائل نصية من حقائق مبحوثة، وكل حقيقة لها مصدرين مستقلين. كل سؤال وخياراته ورقمه من `bank` بالحرف، والمصادر والمستبعد في `content-sources/animals/desert/` (`DATA.md`). الحيوانات هنا أوسع من قائمة الصور (D-142)، ومن السؤال النصي بس. كل قالب ينوقف لحاله بـ`"status": "paused"`.
+
+### أرقام أهل البادية › كم عنده؟ (`desert-numbers` › `body-count`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| افتح فم الجمل البالغ وعدّ أسنانه. كم يطلع عندك؟ | 34 سن | 0 إلى 50 |
+| الفحل البالغ من الخيل عنده أسنان أكثر من الفرس. كم سن عنده؟ | 40 سن | 0 إلى 50 |
+| النحلة عيونها مو ثنتين وبس. كم عين عندها؟ | 5 عين | 0 إلى 50 |
+| العقرب نظره ضعيف مع إن عيونه كثيرة. أكثر الأنواع عيون، كم عين عنده؟ | 12 عين | 0 إلى 50 |
+| أبو شبث شكله يخدع وتحسب رجوله أكثر من الصدق. كم رجل عنده فعلًا؟ | 8 رجل | 0 إلى 50 |
+| لو عدّينا أصابع الجمل في رجوله الأربع كلها، كم المجموع؟ | 8 إصبع | 0 إلى 50 |
+| معزة بالغة قاعدة تمضغ قدامك. كم سن عندها بالمجموع؟ | 32 سن | 0 إلى 50 |
+| السلوقي البالغ أسنانه أكثر من أسنان الإنسان. كم سن عنده؟ | 42 سن | 0 إلى 50 |
+| خروف ضاع سنين في أستراليا وما أحد جزّه. لما لقوه سنة 2015، كم كيلو صوف طلع منه تقريبًا؟ | 41 كيلو | 0 إلى 50 |
+
+### أرقام أهل البادية › كم سرعته؟ (`desert-numbers` › `top-speed`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| الجمل يقدر يثبت على سرعة وحدة قريب الساعة وهو يركض. كم سرعته تقريبًا؟ | 40 كم/س | 0 إلى 100 |
+| الجربوع بحجم اليد ويهرب على رجلين. سرعته توصل لين كم تقريبًا؟ | 24 كم/س | 0 إلى 100 |
+| لو سابقت نحلة عسل بالسيكل، هي تطير بسرعة كم تقريبًا؟ | 24 كم/س | 0 إلى 100 |
+
+### أرقام أهل البادية › عدد يفاجئ (`desert-numbers` › `big-count`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| هيكل الحصان كامل، كم عظمة فيه تقريبًا؟ | 205 عظمة | 0 إلى 1000 |
+| طنين النحلة من سرعة جناحها. كم مرة يضرب في الثانية تقريبًا؟ | 230 ضربة | 0 إلى 1000 |
+| الفنك في عز الحر يلهث عشان يبرد. كم نفس ياخذ في الدقيقة لين أقصى حد؟ | 690 نفس | 0 إلى 1000 |
+| أنثى العقرب في المرة الوحدة، لين كم يوصل عدد صغارها؟ | 100 مولود | 0 إلى 1000 |
+| سنة 2020 انباع خروف في اسكتلندا بسعر قياسي عالمي. كم ألف جنيه إسترليني تقريبًا؟ | 368 ألف جنيه | 0 إلى 1000 |
+
+### حدود وأرقام قياسية › كم ياخذ وقت؟ (`desert-limits` › `how-long`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| جمل عطشان حيل قدامه 113 لتر ماي. في كم دقيقة يقدر يخلصها؟ | 13 دقيقة | 0 إلى 70 |
+| الحمل عند بعض العقارب أطول من حمل الناقة. يوصل لين كم شهر؟ | 18 شهر | 0 إلى 70 |
+| ملكة النحل تكبر أسرع من باقي الخلية. من بيضة لين ملكة كاملة، كم يوم؟ | 16 يوم | 0 إلى 70 |
+| خروف في نيوزيلندا هرب من الجزّ وعاش في الكهوف لين صار كورة صوف، وسموه «شريك». كم سنة قعد هارب؟ | 6 سنة | 0 إلى 70 |
+
+### حدود وأرقام قياسية › كم سنتي؟ (`desert-limits` › `how-far`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| أطول شوكة في ظهر النيص توصل لين كم سنتي تقريبًا؟ | 50 سم | 0 إلى 350 |
+| الفنك أصغر ثعلب وحجمه أصغر من القطو. نطّته لقدام توصل لين كم سنتي تقريبًا؟ | 120 سم | 0 إلى 350 |
+| لو خاف الجربوع ونطّ أقوى نطّة عنده، يقطع لين كم سنتي تقريبًا؟ | 300 سم | 0 إلى 350 |
+
+### حركات أهل البادية › وش يسوي لو…؟ (`desert-tricks` › `cornered`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| فيه نوع معز مشهور إنه يطيح لو ارتاع. وش يصير له فعلًا؟ | عضلاته تتيبّس وهو صاحي | يغمى عليه كم ثانية · يمثّل إنه ميت · ياخذ غفوة سريعة |
+| الأرنبة البرية تخلي عيالها في العشب وتروح عنهم. كم مرة ترجع ترضعهم في اليوم؟ | مرة وحدة | 4 مرات · 8 مرات · كل ساعة |
+| النيص هزّ شوكه يحذّر، والعدو ما راح. وش حركته الجاية؟ | يهجم عليه بظهره | يرمي عليه الشوك من بعيد · يتكوّر مثل الكورة · ينسدح كأنه ميت |
+| الحصان لو ارتاع يهج. والحمار غالبًا وش يسوي؟ | يوقف مكانه ويفكر | يهج أسرع من الحصان · ينسدح على الأرض · يلف ويرجع للبيت |
+| وحش مسك غرير العسل من قفا رقبته. كيف يفلت؟ | يلف داخل جلده ويعضه | يترك له جلده ويهرب · ينفخ جسمه لين يفلت · يرخي جسمه كأنه ميت |
+| الأفعى أم قرون تطلع صوت تحذير قبل ما تلدغ. من وين يجي الصوت؟ | من حكّ جسمها ببعضه | من جرس في آخر ذيلها · من قرونها لما تهتز · من ضرب راسها بالأرض |
+| القنفذ شم ريحة جديدة وغريبة عليه. وش الحركة العجيبة اللي يسويها؟ | يغطي شوكه برغوة من فمه | يدفن نفسه في الرمل · يتشقلب فوق مصدر الريحة · يعطس لين تروح الريحة |
+| الجراد لو ازدحم وصار سرب، وش يتغير فيه غير تصرفاته؟ | لون جسمه | عدد رجوله · شكل بيضه · عدد أجنحته |
+| المها تعبانة من الحر وتبي ترتاح. وش تسوي بالأرض؟ | تحفر حفرة بسيطة وتنسدح | تفرش شجر وتنام فوقه · تكوّم رمل وتسند ظهرها · تحفر نفق وتدخل فيه |
+| عناكب كثيرة تبدّل بيتها كل ليلة. وش تسوي بخيوط البيت القديم؟ | تاكلها | تخزنها في جحرها · تلفها على بيضها · تبني فوقها |
+| العنكبوت الصغير يبي ينتقل لمكان بعيد وما عنده أجنحة. كيف يسافر؟ | يطلّع خيط ويشيله الهوا | يتعلق في ريش الطيور · يمشي ورا خط النمل · يركب على ظهر أمه |
+
+### حركات أهل البادية › وش السر؟ (`desert-tricks` › `what-for`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| الجمل ياكل الشوك كأنه بطاطس. لو فتحت فمه، وش تلقى على جوانبه من داخل؟ | نتوءات لحم مثل الأصابع | جلد أملس مثل البلاستيك · طبقة دهن سميكة · صف ثاني من الأسنان |
+| واحد حلق وبر جمله في عز الصيف يبي يريحه. وش يصير للجمل وهو واقف في الشمس؟ | يعرق أكثر | يبرد ويقل عرقه · يوقف عرقه تمامًا · ما يتغير عليه شي |
+| الجمل يوفّر الماي بطريقة ما تخطر على البال مع كل نفس. وش يسوي خشمه؟ | يرجّع الماي اللي في نفَسه | يشرب الندى من الهوا · يصفّي الملح من الماي · يخزن ماي في جيوبه |
+| دم الجمل فيه شي غريب يساعده وقت العطش. وش الغريب في خلاياه الحمرا؟ | شكلها بيضاوي مو مدوّر | لونها أغمق من المعتاد · تخزّن ماي داخلها · تعيش سنة كاملة |
+| قلّد مشية الجمل: أي رجلين تتحرك مع بعض؟ | اللي في نفس الجهة | الأمامية مع الخلفية بالعكس · الثنتين الأمامية سوا · ولا ثنتين، كل وحدة لحالها |
+| أذان الفنك كبيرة على جسمه. غير السمع، بوش تفيده؟ | تبرّد جسمه | تغطي عيونه من الغبار · توازنه لما ينطّ · يخزن فيها دهون |
+| قط الرمال يمشي على رمل حار ولا يهتم. وش السر؟ | شعر كثيف تحت رجوله | جلد سميك مثل الخف · يمشي على أظافره بس · عرق يبرّد رجوله |
+| الوبر يتسلق الصخر الأملس وما يزلق. لو شفت بطن رجله، كيف تلقاه؟ | رطب ومطاطي | خشن مثل المبرد · مغطى بشعر كثيف · كله مخالب صغيرة |
+| الجربوع يعيش في البر وما يشرب ماي. من وين يجيه الماي؟ | من الأكل اللي ياكله | من ندى يلحسه عن الصخر · من رطوبة يمتصها جلده · من ماي يخزنه في ذيله |
+| ضب طلع من جحره ولونه غامق قريب الأسود. وش حالته؟ | بردان | جوعان · خايف · مريض |
+| الوزغ ما يقدر يرمش. كيف ينظف عيونه؟ | يلحسها بلسانه | يمسحها برجله · يحكها في الجدار · يدمّع لين تنظف |
+
+### تظن إنك تعرفه؟ › وش الصدق؟ (`desert-truth` › `really`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| حصان رفع راسه وشفته كأنه يضحك للكاميرا. وش يسوي فعلًا؟ | يركز في ريحة | يهدد اللي قدامه · يبرّد أسنانه · ينادي باقي الخيل |
+| أبو شبث يلحقك في البر وأنت تركض. وش يبي منك؟ | ظلّك | دمّك · ريحة أكلك · يبعدك عن بيضه |
+| وش أكثر شي يغيّر لون الحرباء؟ | مزاجها وحرارة جسمها | لون الشي اللي تحتها · نوع الأكل اللي أكلته · عمرها، كل سنة لون |
+| أرنبين بر واقفين ويتلاكمون مثل حلبة. غالبًا وش السالفة؟ | أنثى تصد ذكر لحوح | ذكرين يتهاوشون على أنثى · أخوان صغار يلعبون · أم تعلّم ولدها الدفاع |
+| الجرادة الوحدة كم تاكل في اليوم من الأخضر تقريبًا؟ | قد وزنها كامل | عُشر وزنها بس · وزن حبة رز · وزنها عشر مرات |
+
+### تظن إنك تعرفه؟ › وش حقيقته؟ (`desert-truth` › `body-truth`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| الوزغ لو راح ذيله طلع له غيره. والحرباء لو راح ذيلها؟ | ما يطلع لها غيره أبد | يطلع لها واحد أقصر · يطلع بلون واحد ثابت · يطلع لو كانت صغيرة بس |
+| البالون الوردي اللي يطلعه فحل الإبل من فمه عشان يستعرض، وش هو فعلًا؟ | جزء من سقف حلقه | طرف لسانه · جزء من معدته · كيس في خده |
+| الجمل لو عصّب وتفل عليك، وش اللي جاك أغلبه؟ | أكل من معدته | ريق صافي · ماي كان مخزّنه · مخاط من خشمه |
+| الحوار أول ما ينولد، وش الشي اللي عند أمه وما تشوفه بارز فيه؟ | السنام | الرموش · الوبر · الأصابع |
+| وش الشي اللي تسويه أنت وما يقدر عليه الحصان أبد؟ | يستفرغ | يعطس · يسبح · يتثاوب |
+| أغلب الخيل اللي تشوفها بيضا، كيف كان لونها يوم انولدت؟ | غامق وفتح مع العمر | أبيض من أول يوم · وردي لين يطلع الشعر · أبيض ومنقّط بالأسود |
+| البغل ولد مين ومين؟ انتبه، الترتيب يفرق. | أبوه حمار وأمه فرس | أبوه حصان وأمه حمارة · أبوه وأمه بغال · أبوه زيبرا وأمه فرس |
+| الحية ما لها أذان برا. وش اللي يلقط الاهتزاز من الأرض ويوصله لأذنها الداخلية؟ | عظم فكها | طرف لسانها · فتحات خشمها · غطا عيونها |
 
 ## Machine-Readable Family Catalog
 
@@ -991,6 +1100,2124 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
         "match"
       ],
       "status": "active"
+    },
+    {
+      "familyKey": "desert-numbers",
+      "name": "أرقام أهل البادية",
+      "description": "عدد أو سرعة من حيوانات البر والحلال. الفريقين يخمّنون على المؤشّر والأقرب يفوز (D-010، D-050). نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/desert-numbers.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يعدّ في باله أو يقارن بسرعة يعرفها ويخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "body-count",
+          "name": "كم عنده؟",
+          "brief": "عدد صغير عند الحيوان: أسنان، عيون، رجول، أو كيلوات صوف؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.25,
+          "evidenceType": "none",
+          "capacity": 9
+        },
+        {
+          "key": "top-speed",
+          "name": "كم سرعته؟",
+          "brief": "سرعة حيوانات البادية بالكيلومتر في الساعة؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.2,
+          "evidenceType": "none",
+          "capacity": 3
+        },
+        {
+          "key": "big-count",
+          "name": "عدد يفاجئ",
+          "brief": "أعداد بالمئات: عظام، أنفاس، مواليد، وسعر قياسي؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.12,
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "bank": [
+        {
+          "key": "camel-teeth-34",
+          "variant": "body-count",
+          "difficulty": "hard",
+          "brief": "An adult dromedary has 34 teeth. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web (University of Michigan)",
+              "url": "https://animaldiversity.org/accounts/Camelus_dromedarius/",
+              "quote": "Dromedary camels have a total of 34 teeth"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dromedary",
+              "quote": "The dromedary has 22 milk teeth, which are eventually replaced by 34 permanent teeth."
+            }
+          ],
+          "prompt": "افتح فم الجمل البالغ وعدّ أسنانه. كم يطلع عندك؟",
+          "correctValue": 34,
+          "slider": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "سن"
+          }
+        },
+        {
+          "key": "stallion-teeth-40",
+          "variant": "body-count",
+          "difficulty": "medium",
+          "brief": "An adult male horse has 40 teeth. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "حصان",
+            "الحصان",
+            "Horse"
+          ],
+          "readings": [
+            {
+              "source": "Horse & Hound",
+              "url": "https://www.horseandhound.co.uk/features/horse-facts-653825",
+              "quote": "Male horses have 40 teeth when they are adults"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Horse",
+              "quote": "Stallions and geldings have four additional teeth just behind the incisors"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Horse",
+              "quote": "there are 12 incisors at the front of the mouth"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Horse",
+              "quote": "There are 24 teeth adapted for chewing"
+            }
+          ],
+          "prompt": "الفحل البالغ من الخيل عنده أسنان أكثر من الفرس. كم سن عنده؟",
+          "correctValue": 40,
+          "slider": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "سن"
+          }
+        },
+        {
+          "key": "bee-eyes-5",
+          "variant": "body-count",
+          "difficulty": "medium",
+          "brief": "A honey bee has five eyes: two compound and three simple. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "النحلة",
+            "Honey bee"
+          ],
+          "readings": [
+            {
+              "source": "University of Arizona Extension",
+              "url": "https://extension.arizona.edu/publication/honeybee-series-honeybee-basic-biology",
+              "quote": "The head is all about sensory information with the antennae and five eyes."
+            },
+            {
+              "source": "Kansas DOT Pollinator Partners",
+              "url": "https://pollinatorpartners.ksdot.gov/BusyBee",
+              "quote": "2 compound eyes made up of thousands of tiny lenses (one on each side of the head), 3 simple eyes on the top of the head"
+            }
+          ],
+          "prompt": "النحلة عيونها مو ثنتين وبس. كم عين عندها؟",
+          "correctValue": 5,
+          "slider": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "عين"
+          }
+        },
+        {
+          "key": "scorpion-eyes-12",
+          "variant": "body-count",
+          "difficulty": "hard",
+          "brief": "Scorpions can have up to 12 eyes. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "عقرب",
+            "العقرب",
+            "Scorpion"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/scorpion",
+              "quote": "The prosoma has two eyes on top and two to five lateral eyes along each side (as many as five pairs)."
+            },
+            {
+              "source": "California Academy of Sciences",
+              "url": "https://research.calacademy.org/calwild/2004summer/stories/wildlives.html",
+              "quote": "from six to twelve eyes, depending on the species"
+            }
+          ],
+          "prompt": "العقرب نظره ضعيف مع إن عيونه كثيرة. أكثر الأنواع عيون، كم عين عنده؟",
+          "correctValue": 12,
+          "slider": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "عين"
+          }
+        },
+        {
+          "key": "camel-spider-legs-8",
+          "variant": "body-count",
+          "difficulty": "medium",
+          "brief": "Camel spiders look as if they have ten legs but have eight. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "أبو شبث",
+            "Camel spider"
+          ],
+          "readings": [
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/40025-camel-spiders-facts.html",
+              "quote": "though camel spiders appear to have 10 legs, they actually have eight"
+            },
+            {
+              "source": "BBC Wildlife (Discover Wildlife)",
+              "url": "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/camel-spider-facts",
+              "quote": "Camel spiders have eight legs and two pedipalps"
+            }
+          ],
+          "prompt": "أبو شبث شكله يخدع وتحسب رجوله أكثر من الصدق. كم رجل عنده فعلًا؟",
+          "correctValue": 8,
+          "slider": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "رجل"
+          }
+        },
+        {
+          "key": "camel-toes-8",
+          "variant": "body-count",
+          "difficulty": "medium",
+          "brief": "A camel has two toes on each of its four feet, eight in all. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "Natural History Museum, London",
+              "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+              "quote": "camels are equipped with wide snowshoe-like feet with two toes"
+            },
+            {
+              "source": "Fact Animal",
+              "url": "https://factanimal.com/camel/",
+              "quote": "camels have fat pads on their two-toed feet"
+            }
+          ],
+          "prompt": "لو عدّينا أصابع الجمل في رجوله الأربع كلها، كم المجموع؟",
+          "correctValue": 8,
+          "slider": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "إصبع"
+          }
+        },
+        {
+          "key": "goat-teeth-32",
+          "variant": "body-count",
+          "difficulty": "medium",
+          "brief": "An adult goat has 32 teeth. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "الماعز",
+            "Goat"
+          ],
+          "readings": [
+            {
+              "source": "PetMD",
+              "url": "https://petmd.com/blogs/thedailyvet/aobriendvm/2015/february/dental-care-cows-goats-and-surprisingly-vicious-llama-324",
+              "quote": "sheep and goats have 20 deciduous teeth and 32 adult teeth"
+            },
+            {
+              "source": "Mother Earth News",
+              "url": "https://www.motherearthnews.com/homesteading-and-livestock/animal-dentistry-estimating-age-reading-teeth-zmaz73mjzraw/",
+              "quote": "( I 0/4, C 0/0, P 3/3, M 3/3 ) = 32"
+            }
+          ],
+          "prompt": "معزة بالغة قاعدة تمضغ قدامك. كم سن عندها بالمجموع؟",
+          "correctValue": 32,
+          "slider": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "سن"
+          }
+        },
+        {
+          "key": "saluki-teeth-42",
+          "variant": "body-count",
+          "difficulty": "hard",
+          "brief": "An adult dog, a Saluki included, has 42 teeth. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "السلوقي",
+            "Saluki"
+          ],
+          "readings": [
+            {
+              "source": "American Kennel Club",
+              "url": "https://www.akc.org/expert-advice/health/how-many-teeth-do-dogs-have/",
+              "quote": "there will be a total of 42 adult permanent teeth"
+            },
+            {
+              "source": "University of Illinois",
+              "url": "https://cdn.citl.illinois.edu/courses/ANSC207/week2/body_structure/web_data/file17.htm",
+              "quote": "Adult Dog = 42 Permanent Teeth"
+            }
+          ],
+          "prompt": "السلوقي البالغ أسنانه أكثر من أسنان الإنسان. كم سن عنده؟",
+          "correctValue": 42,
+          "slider": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "سن"
+          }
+        },
+        {
+          "key": "sheep-record-wool-41kg",
+          "variant": "body-count",
+          "difficulty": "medium",
+          "brief": "The sheep Chris gave 41.1 kg of wool in one shearing in 2015. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "خروف",
+            "الخروف",
+            "Sheep"
+          ],
+          "readings": [
+            {
+              "source": "Guinness World Records",
+              "url": "https://www.guinnessworldrecords.com/world-records/most-wool-sheared-from-a-sheep-single-shearing",
+              "quote": "The most wool sheared from a sheep in a single shearing is 41.10 kg"
+            },
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/52387-overgrown-sheep-breaks-wool-record.html",
+              "quote": "more than 90 lbs. (41 kilograms) of fleece"
+            }
+          ],
+          "prompt": "خروف ضاع سنين في أستراليا وما أحد جزّه. لما لقوه سنة 2015، كم كيلو صوف طلع منه تقريبًا؟",
+          "correctValue": 41,
+          "slider": {
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "كيلو"
+          }
+        },
+        {
+          "key": "camel-steady-speed-40",
+          "variant": "top-speed",
+          "difficulty": "medium",
+          "brief": "A camel can hold about 40 km/h for a long run (about an hour). (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/27503-camels.html",
+              "quote": "Camels can run at 25 mph (40 kph) for long periods."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Camel_racing",
+              "quote": "they can maintain a speed of 40 km/h (11 m/s; 25 mph) for an hour"
+            }
+          ],
+          "prompt": "الجمل يقدر يثبت على سرعة وحدة قريب الساعة وهو يركض. كم سرعته تقريبًا؟",
+          "correctValue": 40,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "كم/س"
+          }
+        },
+        {
+          "key": "jerboa-speed-24",
+          "variant": "top-speed",
+          "difficulty": "hard",
+          "brief": "A jerboa can reach about 24 km/h. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "الجربوع",
+            "Jerboa"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jerboa",
+              "quote": "jerboas can run at up to 24 km/h (15 mph)"
+            },
+            {
+              "source": "DesertUSA",
+              "url": "https://www.desertusa.com/animals/jerboa.html",
+              "quote": "The jerboa can move 15 to 16 miles per hour."
+            }
+          ],
+          "prompt": "الجربوع بحجم اليد ويهرب على رجلين. سرعته توصل لين كم تقريبًا؟",
+          "correctValue": 24,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "كم/س"
+          }
+        },
+        {
+          "key": "bee-speed-24",
+          "variant": "top-speed",
+          "difficulty": "medium",
+          "brief": "A honey bee flies at about 24 km/h (15 mph). (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "النحلة",
+            "Honey bee"
+          ],
+          "readings": [
+            {
+              "source": "Kansas DOT Pollinator Partners",
+              "url": "https://pollinatorpartners.ksdot.gov/BusyBee",
+              "quote": "A honey bee can fly for up to six miles, and as fast as 15 miles per hour."
+            },
+            {
+              "source": "University of California ANR",
+              "url": "https://ucanr.edu/blog/bug-squad/article/how-fast-can-honey-bee-fly",
+              "quote": "a bee's flight speed averages about 15 miles per hour"
+            }
+          ],
+          "prompt": "لو سابقت نحلة عسل بالسيكل، هي تطير بسرعة كم تقريبًا؟",
+          "correctValue": 24,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "كم/س"
+          }
+        },
+        {
+          "key": "horse-bones-205",
+          "variant": "big-count",
+          "difficulty": "medium",
+          "brief": "A horse skeleton has about 205 bones. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "حصان",
+            "الحصان",
+            "Horse"
+          ],
+          "readings": [
+            {
+              "source": "Horse & Hound",
+              "url": "https://www.horseandhound.co.uk/features/horse-facts-653825",
+              "quote": "Horses have around 205 bones in their skeleton"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Horse",
+              "quote": "The horse skeleton averages 205 bones."
+            }
+          ],
+          "prompt": "هيكل الحصان كامل، كم عظمة فيه تقريبًا؟",
+          "correctValue": 205,
+          "slider": {
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "unit": "عظمة"
+          }
+        },
+        {
+          "key": "bee-wingbeats-230",
+          "variant": "big-count",
+          "difficulty": "medium",
+          "brief": "A honey bee beats its wings about 230 times a second. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "النحلة",
+            "Honey bee"
+          ],
+          "readings": [
+            {
+              "source": "Ask A Biologist (Arizona State University)",
+              "url": "https://askabiologist.asu.edu/honey-bee-anatomy",
+              "quote": "help the bee to beat its wings up to 230 times per second"
+            },
+            {
+              "source": "University of California ANR",
+              "url": "https://ucanr.edu/blog/bug-squad/article/and-bee-beat-goes",
+              "quote": "high wingbeat frequency (≈230 Hz)"
+            }
+          ],
+          "prompt": "طنين النحلة من سرعة جناحها. كم مرة يضرب في الثانية تقريبًا؟",
+          "correctValue": 230,
+          "slider": {
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "unit": "ضربة"
+          }
+        },
+        {
+          "key": "fennec-panting-690",
+          "variant": "big-count",
+          "difficulty": "hard",
+          "brief": "In great heat a fennec fox pants up to 690 times a minute. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "الفنك",
+            "Fennec fox"
+          ],
+          "readings": [
+            {
+              "source": "Smithsonian's National Zoo",
+              "url": "https://nationalzoo.si.edu/animals/fennec-fox",
+              "quote": "breathing rates climb from 23 breaths per minute to up to 690"
+            },
+            {
+              "source": "Fact Animal",
+              "url": "https://factanimal.com/fennec-fox/",
+              "quote": "to a whopping 690 breaths/minute"
+            }
+          ],
+          "prompt": "الفنك في عز الحر يلهث عشان يبرد. كم نفس ياخذ في الدقيقة لين أقصى حد؟",
+          "correctValue": 690,
+          "slider": {
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "unit": "نفس"
+          }
+        },
+        {
+          "key": "scorpion-babies-100",
+          "variant": "big-count",
+          "difficulty": "medium",
+          "brief": "A scorpion can have up to 100 young in one brood. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "عقرب",
+            "العقرب",
+            "Scorpion"
+          ],
+          "readings": [
+            {
+              "source": "Ask A Biologist (Arizona State University)",
+              "url": "https://askabiologist.asu.edu/scorpion-facts",
+              "quote": "A scorpion can have as many as 100 babies in a single brood."
+            },
+            {
+              "source": "Animal Diversity Web (University of Michigan)",
+              "url": "https://animaldiversity.org/accounts/Scorpionidae",
+              "quote": "females can give birth to up to 100 offspring"
+            }
+          ],
+          "prompt": "أنثى العقرب في المرة الوحدة، لين كم يوصل عدد صغارها؟",
+          "correctValue": 100,
+          "slider": {
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "unit": "مولود"
+          }
+        },
+        {
+          "key": "dearest-sheep-368k",
+          "variant": "big-count",
+          "difficulty": "hard",
+          "brief": "The ram lamb Double Diamond sold for 367,500 pounds in 2020, a record. (sources in content-sources/animals/desert/desert-numbers.json). Text question, no picture.",
+          "subject": [
+            "خروف",
+            "الخروف",
+            "Sheep"
+          ],
+          "readings": [
+            {
+              "source": "Guinness World Records",
+              "url": "https://guinnessworldrecords.com/world-records/most-expensive-sheep",
+              "quote": "which sold for £367,500"
+            },
+            {
+              "source": "Irish Examiner",
+              "url": "https://www.irishexaminer.com/world/arid-40039472.html",
+              "quote": "A sheep said to be the most expensive in the world has sold for £367,500"
+            }
+          ],
+          "prompt": "سنة 2020 انباع خروف في اسكتلندا بسعر قياسي عالمي. كم ألف جنيه إسترليني تقريبًا؟",
+          "correctValue": 368,
+          "slider": {
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "unit": "ألف جنيه"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "desert-limits",
+      "name": "حدود وأرقام قياسية",
+      "description": "مدد ومسافات وأرقام قياسية لحيوانات البر والحلال. الفريقين يخمّنون على المؤشّر والأقرب يفوز (D-010، D-050). نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/desert-limits.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يقارن بعمر أو طول يعرفه ويخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "how-long",
+          "name": "كم ياخذ وقت؟",
+          "brief": "أعمار ومدد، والوحدة مكتوبة في السؤال: دقايق أو أيام أو شهور أو سنين؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.25,
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "how-far",
+          "name": "كم سنتي؟",
+          "brief": "نطّات وأطوال وارتفاعات بالسنتيمتر؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.25,
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "bank": [
+        {
+          "key": "camel-drink-13-min",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "A very thirsty camel can drink 30 gallons (about 113 litres) in 13 minutes. (sources in content-sources/animals/desert/desert-limits.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/27503-camels.html",
+              "quote": "They can drink 30 gallons (113 liters) of water in just 13 minutes."
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/arabian-camel",
+              "quote": "A very thirsty animal can drink 30 gallons of water in only 13 minutes."
+            }
+          ],
+          "prompt": "جمل عطشان حيل قدامه 113 لتر ماي. في كم دقيقة يقدر يخلصها؟",
+          "correctValue": 13,
+          "slider": {
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "unit": "دقيقة"
+          }
+        },
+        {
+          "key": "scorpion-longest-pregnancy-18",
+          "variant": "how-long",
+          "difficulty": "hard",
+          "brief": "In some scorpions pregnancy lasts up to 18 months. (sources in content-sources/animals/desert/desert-limits.json). Text question, no picture.",
+          "subject": [
+            "عقرب",
+            "العقرب",
+            "Scorpion"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/scorpion",
+              "quote": "female scorpions give birth to live young 2 to 18 months after mating"
+            },
+            {
+              "source": "California Academy of Sciences",
+              "url": "https://research.calacademy.org/calwild/2004summer/stories/wildlives.html",
+              "quote": "gestation period of about 18 months"
+            }
+          ],
+          "prompt": "الحمل عند بعض العقارب أطول من حمل الناقة. يوصل لين كم شهر؟",
+          "correctValue": 18,
+          "slider": {
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "unit": "شهر"
+          }
+        },
+        {
+          "key": "queen-bee-16-days",
+          "variant": "how-long",
+          "difficulty": "hard",
+          "brief": "A queen honey bee becomes an adult 16 days after the egg. (sources in content-sources/animals/desert/desert-limits.json). Text question, no picture.",
+          "subject": [
+            "النحلة",
+            "Honey bee"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web (University of Michigan)",
+              "url": "https://animaldiversity.org/accounts/Apis_mellifera/",
+              "quote": "Queens normally take 16 days to reach maturity"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Honey_bee",
+              "quote": "Typically, it takes a queen 16 days to reach adulthood"
+            }
+          ],
+          "prompt": "ملكة النحل تكبر أسرع من باقي الخلية. من بيضة لين ملكة كاملة، كم يوم؟",
+          "correctValue": 16,
+          "slider": {
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "unit": "يوم"
+          }
+        },
+        {
+          "key": "shrek-sheep-hid-6-years",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "The merino Shrek avoided shearing for six years, hiding in caves. (sources in content-sources/animals/desert/desert-limits.json). Text question, no picture.",
+          "subject": [
+            "خروف",
+            "الخروف",
+            "Sheep"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Shrek_(sheep)",
+              "quote": "he avoided being caught and shorn for six years"
+            },
+            {
+              "source": "NBC News",
+              "url": "https://www.nbcnews.com/id/wbna4852220",
+              "quote": "After dodging the shearer’s blades for six years"
+            }
+          ],
+          "prompt": "خروف في نيوزيلندا هرب من الجزّ وعاش في الكهوف لين صار كورة صوف، وسموه «شريك». كم سنة قعد هارب؟",
+          "correctValue": 6,
+          "slider": {
+            "min": 0,
+            "max": 70,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "porcupine-quill-50cm",
+          "variant": "how-far",
+          "difficulty": "hard",
+          "brief": "The longest quills of crested porcupines reach about 51 cm. (sources in content-sources/animals/desert/desert-limits.json). Text question, no picture.",
+          "subject": [
+            "النيص",
+            "Crested porcupine"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/porcupine",
+              "quote": "Some quills can be up to 20 inches (51 centimeters) long."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Indian_crested_porcupine",
+              "quote": "These quills can grow up to 51 cm (20 in) long"
+            }
+          ],
+          "prompt": "أطول شوكة في ظهر النيص توصل لين كم سنتي تقريبًا؟",
+          "correctValue": 50,
+          "slider": {
+            "min": 0,
+            "max": 350,
+            "step": 5,
+            "unit": "سم"
+          }
+        },
+        {
+          "key": "fennec-leap-120cm",
+          "variant": "how-far",
+          "difficulty": "medium",
+          "brief": "A fennec fox can leap about 1.2 m forward. (sources in content-sources/animals/desert/desert-limits.json). Text question, no picture.",
+          "subject": [
+            "الفنك",
+            "Fennec fox"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic Kids",
+              "url": "https://kids.nationalgeographic.com/animals/mammals/facts/fennec-fox",
+              "quote": "they are able to leap a distance of 4 feet (1.2 meters)"
+            },
+            {
+              "source": "San Diego Zoo Wildlife Alliance Library",
+              "url": "https://ielc.libguides.com/sdzg/factsheets/fennec-fox/behavior",
+              "quote": "Can leap horizontally about 1.2 m (4 ft)"
+            }
+          ],
+          "prompt": "الفنك أصغر ثعلب وحجمه أصغر من القطو. نطّته لقدام توصل لين كم سنتي تقريبًا؟",
+          "correctValue": 120,
+          "slider": {
+            "min": 0,
+            "max": 350,
+            "step": 5,
+            "unit": "سم"
+          }
+        },
+        {
+          "key": "jerboa-leap-300cm",
+          "variant": "how-far",
+          "difficulty": "medium",
+          "brief": "A jerboa can cover about 3 m in one leap. (sources in content-sources/animals/desert/desert-limits.json). Text question, no picture.",
+          "subject": [
+            "الجربوع",
+            "Jerboa"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jerboa",
+              "quote": "the jerboa can jump up to 3 m (10 ft)"
+            },
+            {
+              "source": "DesertUSA",
+              "url": "https://www.desertusa.com/animals/jerboa.html",
+              "quote": "perhaps ten feet in length"
+            }
+          ],
+          "prompt": "لو خاف الجربوع ونطّ أقوى نطّة عنده، يقطع لين كم سنتي تقريبًا؟",
+          "correctValue": 300,
+          "slider": {
+            "min": 0,
+            "max": 350,
+            "step": 5,
+            "unit": "سم"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "desert-tricks",
+      "name": "حركات أهل البادية",
+      "description": "وش يسوي الحيوان لو انزنق، ووش سر الشي الغريب في جسمه. سؤال قصير بأربع خيارات من نفس النوع، كل واحد يغري، وواحد صح. نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/desert-tricks.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يتخيل الموقف في البر ويستبعد الحركة اللي ما تركب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "cornered",
+          "name": "وش يسوي لو…؟",
+          "brief": "تصرّف الحيوان في موقف: خوف، زحمة، تعب، ريحة غريبة؛ السؤال من bank بالحرف.",
+          "batchShare": 0.34,
+          "evidenceType": "none",
+          "capacity": 11
+        },
+        {
+          "key": "what-for",
+          "name": "وش السر؟",
+          "brief": "ليش جسمه كذا وكيف يعيش بهالطريقة؛ السؤال من bank بالحرف.",
+          "batchShare": 0.3,
+          "evidenceType": "none",
+          "capacity": 11
+        }
+      ],
+      "bank": [
+        {
+          "key": "fainting-goats-awake",
+          "variant": "cornered",
+          "difficulty": "medium",
+          "brief": "Fainting goats stiffen when startled but stay conscious. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "الماعز",
+            "Goat"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/article/fainting-goat-fear-response-video",
+              "quote": "causes their muscles to briefly stiffen after they are startled"
+            },
+            {
+              "source": "Live Science",
+              "url": "https://livescience.com/34435-fainting-goats.html",
+              "quote": "The condition makes fainting goats collapse on the ground with their bodies stiff and rigid."
+            }
+          ],
+          "prompt": "فيه نوع معز مشهور إنه يطيح لو ارتاع. وش يصير له فعلًا؟",
+          "options": [
+            "عضلاته تتيبّس وهو صاحي",
+            "يغمى عليه كم ثانية",
+            "يمثّل إنه ميت",
+            "ياخذ غفوة سريعة"
+          ],
+          "reasons": [
+            "اسمه بالإنجليزي «المعز المغمى عليه»",
+            "حيوانات كثيرة تسوي هالحركة",
+            "يقوم بعدها كأنه كان نايم"
+          ]
+        },
+        {
+          "key": "hare-feeds-once-a-day",
+          "variant": "cornered",
+          "difficulty": "medium",
+          "brief": "A brown hare feeds her leverets only once a day, at dusk. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "أرنب",
+            "الأرنب البري",
+            "Hare"
+          ],
+          "readings": [
+            {
+              "source": "Scottish SPCA",
+              "url": "https://www.scottishspca.org/advice/hare/",
+              "quote": "the mother hare feeds them once a day at dusk to avoid being noticed by predators"
+            },
+            {
+              "source": "Mammal Society",
+              "url": "https://www.mammal.org.uk/british-mammals/brown-hare",
+              "quote": "Once a day for the first four weeks of their lives, the leverets gather at sunset to be fed"
+            }
+          ],
+          "prompt": "الأرنبة البرية تخلي عيالها في العشب وتروح عنهم. كم مرة ترجع ترضعهم في اليوم؟",
+          "options": [
+            "مرة وحدة",
+            "4 مرات",
+            "8 مرات",
+            "كل ساعة"
+          ],
+          "reasons": [
+            "مثل وجبات اليوم عندنا",
+            "المواليد تجوع بسرعة",
+            "القطو والكلبة قريبات من عيالهم طول الوقت"
+          ]
+        },
+        {
+          "key": "porcupine-backward-charge",
+          "variant": "cornered",
+          "difficulty": "medium",
+          "brief": "A threatened porcupine rattles its quills, then charges backward into the attacker. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "النيص",
+            "Crested porcupine"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/porcupine",
+              "quote": "If the noise doesn't work, the porcupine may try to charge backward into the predator."
+            },
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/56326-porcupine-facts.html",
+              "quote": "If that doesn't work, they may charge backwards into the predator."
+            }
+          ],
+          "prompt": "النيص هزّ شوكه يحذّر، والعدو ما راح. وش حركته الجاية؟",
+          "options": [
+            "يهجم عليه بظهره",
+            "يرمي عليه الشوك من بعيد",
+            "يتكوّر مثل الكورة",
+            "ينسدح كأنه ميت"
+          ],
+          "reasons": [
+            "أشهر كلام عن النيص إنه يرمي شوكه",
+            "القنفذ يسويها والناس تخلط بينهم",
+            "حركة معروفة عن حيوانات ثانية"
+          ]
+        },
+        {
+          "key": "donkey-freezes",
+          "variant": "cornered",
+          "difficulty": "medium",
+          "brief": "When scared, donkeys tend to stop and freeze while horses flee. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "الحمار",
+            "Donkey"
+          ],
+          "readings": [
+            {
+              "source": "Farm Sanctuary",
+              "url": "https://www.farmsanctuary.org/?p=43842",
+              "quote": "donkeys tend to freeze in the face of a challenge or potential danger"
+            },
+            {
+              "source": "University of Georgia Equine",
+              "url": "https://elevatedequine.uga.edu/2025/09/driving-my-donkey-crazy-3-donkey-brains/",
+              "quote": "Instead of reacting quickly like a flighty horse, a donkey stops to assess a situation before moving forward."
+            }
+          ],
+          "prompt": "الحصان لو ارتاع يهج. والحمار غالبًا وش يسوي؟",
+          "options": [
+            "يوقف مكانه ويفكر",
+            "يهج أسرع من الحصان",
+            "ينسدح على الأرض",
+            "يلف ويرجع للبيت"
+          ],
+          "reasons": [
+            "قريب الحصان فتتوقع نفس الردة",
+            "مشهور بالعناد فتتخيله ينسدح",
+            "معروف إنه يحفظ طريق بيته"
+          ]
+        },
+        {
+          "key": "honey-badger-loose-skin",
+          "variant": "cornered",
+          "difficulty": "medium",
+          "brief": "Its loose skin lets a honey badger twist round and bite whoever is holding it. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "الغرير",
+            "Honey badger"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/honey-badger-ratel",
+              "quote": "the honey badger's skin is tough and loose, allowing it to twist around and bite an opponent that has grabbed it by the back of its neck"
+            },
+            {
+              "source": "BBC Wildlife (Discover Wildlife)",
+              "url": "https://www.discoverwildlife.com/mammals/honey-badger-facts",
+              "quote": "its loose skin enables it to twist round and bite its attacker"
+            }
+          ],
+          "prompt": "وحش مسك غرير العسل من قفا رقبته. كيف يفلت؟",
+          "options": [
+            "يلف داخل جلده ويعضه",
+            "يترك له جلده ويهرب",
+            "ينفخ جسمه لين يفلت",
+            "يرخي جسمه كأنه ميت"
+          ],
+          "reasons": [
+            "جلده واسع فتحسبه ينسلخ",
+            "حيوانات ثانية تنفخ جسمها",
+            "خدعة معروفة عند حيوانات ثانية"
+          ]
+        },
+        {
+          "key": "viper-rubs-scales",
+          "variant": "cornered",
+          "difficulty": "medium",
+          "brief": "The horned viper warns by rubbing its rough coils together. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "حية",
+            "الأفعى",
+            "Horned viper"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web (University of Michigan)",
+              "url": "https://animaldiversity.org/accounts/Cerastes_cerastes/",
+              "quote": "produces a hissing and crackling sound from the shaking and rubbing of its coils"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cerastes_cerastes",
+              "quote": "this rubbing produces a rasping noise"
+            }
+          ],
+          "prompt": "الأفعى أم قرون تطلع صوت تحذير قبل ما تلدغ. من وين يجي الصوت؟",
+          "options": [
+            "من حكّ جسمها ببعضه",
+            "من جرس في آخر ذيلها",
+            "من قرونها لما تهتز",
+            "من ضرب راسها بالأرض"
+          ],
+          "reasons": [
+            "حية الجرس مشهورة بهالطريقة",
+            "القرون أغرب شي فيها",
+            "حركة تخوّف وتطلع صوت"
+          ]
+        },
+        {
+          "key": "hedgehog-self-anoint",
+          "variant": "cornered",
+          "difficulty": "hard",
+          "brief": "On meeting a new smell a hedgehog makes frothy saliva and spreads it on its spines. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "القنفذ",
+            "Hedgehog"
+          ],
+          "readings": [
+            {
+              "source": "Merck Veterinary Manual",
+              "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/hedgehogs/overview-of-hedgehogs",
+              "quote": "creates a frothy saliva, and applies the saliva mixture to its spines with its long tongue"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hedgehog",
+              "quote": "it will lick and bite the source, then form a scented froth in its mouth and paste it on its spines with its tongue"
+            }
+          ],
+          "prompt": "القنفذ شم ريحة جديدة وغريبة عليه. وش الحركة العجيبة اللي يسويها؟",
+          "options": [
+            "يغطي شوكه برغوة من فمه",
+            "يدفن نفسه في الرمل",
+            "يتشقلب فوق مصدر الريحة",
+            "يعطس لين تروح الريحة"
+          ],
+          "reasons": [
+            "حيوانات البر تحب تندفن",
+            "الكلاب تتمرغ في الريحة",
+            "خشمه حساس فتتوقع يعطس"
+          ]
+        },
+        {
+          "key": "locust-crowd-colour",
+          "variant": "cornered",
+          "difficulty": "medium",
+          "brief": "Crowded locusts change colour as well as behaviour. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "الجراد",
+            "Desert locust"
+          ],
+          "readings": [
+            {
+              "source": "FAO",
+              "url": "https://www.fao.org/locust-watch/resources/frequently-asked-questions-(faqs)-about-locusts/en",
+              "quote": "solitary adults are brown whereas gregarious adults are pink (immature) and yellow (mature)"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/locusts",
+              "quote": "Locusts can even change color and body shape when they move into this phase."
+            }
+          ],
+          "prompt": "الجراد لو ازدحم وصار سرب، وش يتغير فيه غير تصرفاته؟",
+          "options": [
+            "لون جسمه",
+            "عدد رجوله",
+            "شكل بيضه",
+            "عدد أجنحته"
+          ],
+          "reasons": [
+            "رجوله قوية فتحس لها دخل",
+            "السرب يبيض كثير فتشك في البيض",
+            "يطير أبعد فتحسب زادت أجنحته"
+          ]
+        },
+        {
+          "key": "oryx-digs-bed",
+          "variant": "cornered",
+          "difficulty": "medium",
+          "brief": "The Arabian oryx digs a shallow hollow in the ground to rest in. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "المها",
+            "Arabian oryx"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/oryx",
+              "quote": "When it gets too hot, and shade is not available, oryx dig shallow holes for resting and cooling down."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Arabian_oryx",
+              "quote": "it digs shallow depressions in the soft ground under shrubs or trees for resting"
+            }
+          ],
+          "prompt": "المها تعبانة من الحر وتبي ترتاح. وش تسوي بالأرض؟",
+          "options": [
+            "تحفر حفرة بسيطة وتنسدح",
+            "تفرش شجر وتنام فوقه",
+            "تكوّم رمل وتسند ظهرها",
+            "تحفر نفق وتدخل فيه"
+          ],
+          "reasons": [
+            "تاكل من الشجر فتحسبها تفرشه",
+            "الرمل حولها في كل مكان",
+            "حيوانات بر كثيرة تختبي في جحور"
+          ]
+        },
+        {
+          "key": "spider-old-web",
+          "variant": "cornered",
+          "difficulty": "hard",
+          "brief": "Many orb-web spiders eat the old web before making a new one. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "العنكبوت",
+            "Spider"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/spider",
+              "quote": "build a new web every day, recycling their silk supply by eating the old web"
+            },
+            {
+              "source": "BBC Wildlife (Discover Wildlife)",
+              "url": "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/facts-about-spiders",
+              "quote": "recycle the amino acids that make up the silk proteins by ingesting the silk"
+            }
+          ],
+          "prompt": "عناكب كثيرة تبدّل بيتها كل ليلة. وش تسوي بخيوط البيت القديم؟",
+          "options": [
+            "تاكلها",
+            "تخزنها في جحرها",
+            "تلفها على بيضها",
+            "تبني فوقها"
+          ],
+          "reasons": [
+            "الخيط تعب وغالي عليها",
+            "فعلًا تلف بيضها بالخيوط",
+            "أسهل من البداية من الصفر"
+          ]
+        },
+        {
+          "key": "spider-flies-on-thread",
+          "variant": "cornered",
+          "difficulty": "medium",
+          "brief": "Young spiders release silk threads and are carried away by the wind. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "العنكبوت",
+            "Spider"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/spider",
+              "quote": "Young spiders can float or ride on the wind to a new area by releasing a long, silken thread for the wind to catch."
+            },
+            {
+              "source": "BBC Wildlife (Discover Wildlife)",
+              "url": "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/facts-about-spiders",
+              "quote": "On warm days with rising air currents, the spiderlings are lifted into the air and carried away."
+            }
+          ],
+          "prompt": "العنكبوت الصغير يبي ينتقل لمكان بعيد وما عنده أجنحة. كيف يسافر؟",
+          "options": [
+            "يطلّع خيط ويشيله الهوا",
+            "يتعلق في ريش الطيور",
+            "يمشي ورا خط النمل",
+            "يركب على ظهر أمه"
+          ],
+          "reasons": [
+            "حشرات صغيرة تنتقل مع الطيور",
+            "النمل يعرف الطرق",
+            "العقرب تشيل عيالها فتخلط بينهم"
+          ]
+        },
+        {
+          "key": "camel-thorn-mouth",
+          "variant": "what-for",
+          "difficulty": "medium",
+          "brief": "Firm cone-shaped papillae line the mouth of a camel and protect it from thorns. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "Natural History Museum, London",
+              "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+              "quote": "they have mouths lined with firm papillae (fleshy protrusions)"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/article/camels-cactus-mouth-papillae-animals",
+              "quote": "mouth is lined with raised, cone-shaped structures called papillae"
+            }
+          ],
+          "prompt": "الجمل ياكل الشوك كأنه بطاطس. لو فتحت فمه، وش تلقى على جوانبه من داخل؟",
+          "options": [
+            "نتوءات لحم مثل الأصابع",
+            "جلد أملس مثل البلاستيك",
+            "طبقة دهن سميكة",
+            "صف ثاني من الأسنان"
+          ],
+          "reasons": [
+            "الأملس ما يمسك فيه الشوك",
+            "السنام دهن فتربط بينهم",
+            "القرش عنده صفوف أسنان"
+          ]
+        },
+        {
+          "key": "camel-shorn-summer",
+          "variant": "what-for",
+          "difficulty": "medium",
+          "brief": "A shorn camel sweats more, because its coat insulates it from the heat. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "Natural History Museum, London",
+              "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+              "quote": "their coats actually serve as insulation, protecting them from the heat. In fact, shorn camels tend to sweat more"
+            },
+            {
+              "source": "Duke University",
+              "url": "https://biology.duke.edu/news/studying-extreme-environments-knut-schmidt-nielsen-reoriented-biology",
+              "quote": "the camel’s thick fur, which provides an insulating layer that slows down the blazing sun’s heating impact"
+            }
+          ],
+          "prompt": "واحد حلق وبر جمله في عز الصيف يبي يريحه. وش يصير للجمل وهو واقف في الشمس؟",
+          "options": [
+            "يعرق أكثر",
+            "يبرد ويقل عرقه",
+            "يوقف عرقه تمامًا",
+            "ما يتغير عليه شي"
+          ],
+          "reasons": [
+            "هذا اللي يصير معنا لو خففنا",
+            "يقولون الجمل ما يعرق",
+            "ممكن تحسب الوبر للشكل بس"
+          ]
+        },
+        {
+          "key": "camel-nose-water",
+          "variant": "what-for",
+          "difficulty": "medium",
+          "brief": "A camel recovers water from its own breath in its nose. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "Natural History Museum, London",
+              "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+              "quote": "it is cooled and the water vapour is removed and reabsorbed into the body"
+            },
+            {
+              "source": "Duke University",
+              "url": "https://biology.duke.edu/news/studying-extreme-environments-knut-schmidt-nielsen-reoriented-biology",
+              "quote": "moisture in its breath condenses in the turbinates and the camel exhales dry air"
+            }
+          ],
+          "prompt": "الجمل يوفّر الماي بطريقة ما تخطر على البال مع كل نفس. وش يسوي خشمه؟",
+          "options": [
+            "يرجّع الماي اللي في نفَسه",
+            "يشرب الندى من الهوا",
+            "يصفّي الملح من الماي",
+            "يخزن ماي في جيوبه"
+          ],
+          "reasons": [
+            "الصحراء فيها ندى الصبح",
+            "فيه حيوانات تطرد الملح من خشمها",
+            "فكرة خزان الماي لاصقة بالجمل"
+          ]
+        },
+        {
+          "key": "camel-oval-blood",
+          "variant": "what-for",
+          "difficulty": "hard",
+          "brief": "Camels have oval red blood cells; most mammals have round ones. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/27503-camels.html",
+              "quote": "Camels have oval-shaped red blood cells that help continue blood flow during times when water is scarce."
+            },
+            {
+              "source": "San Diego Zoo Wildlife Alliance Library",
+              "url": "https://ielc.libguides.com/sdzg/factsheets/extantcamels/characteristics",
+              "quote": "Red blood cells are oval (round in other mammals)"
+            }
+          ],
+          "prompt": "دم الجمل فيه شي غريب يساعده وقت العطش. وش الغريب في خلاياه الحمرا؟",
+          "options": [
+            "شكلها بيضاوي مو مدوّر",
+            "لونها أغمق من المعتاد",
+            "تخزّن ماي داخلها",
+            "تعيش سنة كاملة"
+          ],
+          "reasons": [
+            "اللون أول شي يجي على البال",
+            "كل شي في الجمل ينربط بالماي",
+            "صبر الجمل يخليك تصدقها"
+          ]
+        },
+        {
+          "key": "camel-pacing-legs",
+          "variant": "what-for",
+          "difficulty": "medium",
+          "brief": "A camel walks by moving both legs of one side together. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/camel",
+              "quote": "They have a natural pacing gait, moving both legs from the same side of the body at the same time."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dromedary",
+              "quote": "dromedaries move both legs on one side of the body at the same time"
+            }
+          ],
+          "prompt": "قلّد مشية الجمل: أي رجلين تتحرك مع بعض؟",
+          "options": [
+            "اللي في نفس الجهة",
+            "الأمامية مع الخلفية بالعكس",
+            "الثنتين الأمامية سوا",
+            "ولا ثنتين، كل وحدة لحالها"
+          ],
+          "reasons": [
+            "كذا يهرول الحصان",
+            "كذا ينطّ الأرنب",
+            "يمشي ببطء فتحس كل رجل لحالها"
+          ]
+        },
+        {
+          "key": "fennec-ears-cool",
+          "variant": "what-for",
+          "difficulty": "easy",
+          "brief": "A fennec's big ears also shed body heat. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "الفنك",
+            "Fennec fox"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/fennec-fox",
+              "quote": "also serve to dissipate excess heat of the desert"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Fennec_fox",
+              "quote": "which serve to dissipate heat and listen for underground prey"
+            }
+          ],
+          "prompt": "أذان الفنك كبيرة على جسمه. غير السمع، بوش تفيده؟",
+          "options": [
+            "تبرّد جسمه",
+            "تغطي عيونه من الغبار",
+            "توازنه لما ينطّ",
+            "يخزن فيها دهون"
+          ],
+          "reasons": [
+            "تخيلها تنثني على عيونه",
+            "فكرة تمشي مع نطّاته",
+            "الجمل له سنام فليش لا"
+          ]
+        },
+        {
+          "key": "sandcat-furry-soles",
+          "variant": "what-for",
+          "difficulty": "easy",
+          "brief": "Sand cats have thick hair on their soles that protects them from hot sand. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "قط الرمال",
+            "Sand cat"
+          ],
+          "readings": [
+            {
+              "source": "Smithsonian's National Zoo",
+              "url": "https://nationalzoo.si.edu/animals/sand-cat",
+              "quote": "Sand cats have dense hair and pads on the soles of each foot that protect against the intense heat"
+            },
+            {
+              "source": "Animal Diversity Web (University of Michigan)",
+              "url": "https://animaldiversity.org/accounts/Felis_margarita/",
+              "quote": "protecting them from the desert's hot surfaces"
+            }
+          ],
+          "prompt": "قط الرمال يمشي على رمل حار ولا يهتم. وش السر؟",
+          "options": [
+            "شعر كثيف تحت رجوله",
+            "جلد سميك مثل الخف",
+            "يمشي على أظافره بس",
+            "عرق يبرّد رجوله"
+          ],
+          "reasons": [
+            "خف الجمل هو أول شي يجي على البال",
+            "ممكن تتخيله على أطراف رجوله",
+            "التبريد بالعرق فكرة منطقية"
+          ]
+        },
+        {
+          "key": "hyrax-wet-feet",
+          "variant": "what-for",
+          "difficulty": "medium",
+          "brief": "Moist rubbery soles help the rock hyrax grip smooth rock. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "الوبر",
+            "Rock hyrax"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/rock-hyrax",
+              "quote": "has a moist, rubbery pad that lifts up in the center for a suction-cup effect"
+            },
+            {
+              "source": "Smithsonian's National Zoo",
+              "url": "https://nationalzoo.si.edu/animals/rock-hyrax",
+              "quote": "The soles of their feet are rubber-like and are kept moist by a glandular secretion."
+            }
+          ],
+          "prompt": "الوبر يتسلق الصخر الأملس وما يزلق. لو شفت بطن رجله، كيف تلقاه؟",
+          "options": [
+            "رطب ومطاطي",
+            "خشن مثل المبرد",
+            "مغطى بشعر كثيف",
+            "كله مخالب صغيرة"
+          ],
+          "reasons": [
+            "الخشونة أول شي تفكر فيه للتثبيت",
+            "قط الرمال رجوله كذا",
+            "القطو يتسلق بمخالبه"
+          ]
+        },
+        {
+          "key": "jerboa-never-drinks",
+          "variant": "what-for",
+          "difficulty": "medium",
+          "brief": "Jerboas do not drink; they get their water from food. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "الجربوع",
+            "Jerboa"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jerboa",
+              "quote": "Jerboas do not drink water but instead get their water intake from the food they eat."
+            },
+            {
+              "source": "DesertUSA",
+              "url": "https://www.desertusa.com/animals/jerboa.html",
+              "quote": "depending on its food to meet its need for water. It may never actually drink free water throughout its life."
+            }
+          ],
+          "prompt": "الجربوع يعيش في البر وما يشرب ماي. من وين يجيه الماي؟",
+          "options": [
+            "من الأكل اللي ياكله",
+            "من ندى يلحسه عن الصخر",
+            "من رطوبة يمتصها جلده",
+            "من ماي يخزنه في ذيله"
+          ],
+          "reasons": [
+            "الندى موجود في البر",
+            "جحره تحت الأرض أرطب",
+            "الذيل الطويل يخليك تشك"
+          ]
+        },
+        {
+          "key": "dabb-dark-when-cold",
+          "variant": "what-for",
+          "difficulty": "medium",
+          "brief": "A dabb is dark when cold and turns pale as it warms up. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "الضب",
+            "Spiny-tailed lizard"
+          ],
+          "readings": [
+            {
+              "source": "Environment Agency Abu Dhabi",
+              "url": "https://ead.gov.ae/en/Discover-Our-Biodiversity/Amphibians-and-Reptiles/Egyptian-Spiny-tailed-Lizard",
+              "quote": "turning from black to white or yellow as they warm up"
+            },
+            {
+              "source": "WebMD",
+              "url": "https://www.webmd.com/pets/what-to-know-about-the-egyptian-uromastyx",
+              "quote": "dark gray to nearly black at low temperatures"
+            }
+          ],
+          "prompt": "ضب طلع من جحره ولونه غامق قريب الأسود. وش حالته؟",
+          "options": [
+            "بردان",
+            "جوعان",
+            "خايف",
+            "مريض"
+          ],
+          "reasons": [
+            "تربط اللون بالأكل",
+            "الحرباء يتغير لونها لو خافت",
+            "الغامق يعطي إحساس التعب"
+          ]
+        },
+        {
+          "key": "gecko-licks-eyes",
+          "variant": "what-for",
+          "difficulty": "medium",
+          "brief": "Most geckos cannot blink, so they clean their eyes with the tongue. (sources in content-sources/animals/desert/desert-tricks.json). Text question, no picture.",
+          "subject": [
+            "الوزغ",
+            "Gecko"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gecko",
+              "quote": "species without eyelids generally lick their own brilles when they need to clear them of dust and dirt"
+            },
+            {
+              "source": "National Geographic Kids",
+              "url": "https://kids.nationalgeographic.com/animals/reptiles/facts/gecko",
+              "quote": "which they keep clean by licking it with their tongues"
+            }
+          ],
+          "prompt": "الوزغ ما يقدر يرمش. كيف ينظف عيونه؟",
+          "options": [
+            "يلحسها بلسانه",
+            "يمسحها برجله",
+            "يحكها في الجدار",
+            "يدمّع لين تنظف"
+          ],
+          "reasons": [
+            "القطو يمسح وجهه كذا",
+            "طول وقته لاصق بالجدار",
+            "حنا ندمّع لو دخل شي في عيوننا"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "desert-truth",
+      "name": "تظن إنك تعرفه؟",
+      "description": "أشياء نشوفها كل كشتة ونفهمها غلط، وسوالف صارت فعلًا. سؤال قصير بأربع خيارات من نفس النوع، كل واحد يغري، وواحد صح. نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/desert/desert-truth.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يقرر هل اللي سمعه من زمان صحيح أو خرافة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "really",
+          "name": "وش الصدق؟",
+          "brief": "تصرّف أو سالفة تخالف الكلام المنتشر أو أول شي يجي على البال؛ السؤال من bank بالحرف.",
+          "batchShare": 0.34,
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "body-truth",
+          "name": "وش حقيقته؟",
+          "brief": "شي في جسم الحيوان نشوفه ونفهمه غلط، أو ما نلاحظه؛ السؤال من bank بالحرف.",
+          "batchShare": 0.34,
+          "evidenceType": "none",
+          "capacity": 8
+        }
+      ],
+      "bank": [
+        {
+          "key": "horse-lip-curl",
+          "variant": "really",
+          "difficulty": "medium",
+          "brief": "A horse curling its upper lip is taking in a smell. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "حصان",
+            "الحصان",
+            "Horse"
+          ],
+          "readings": [
+            {
+              "source": "Rutgers University",
+              "url": "https://njaes.rutgers.edu/FS525/",
+              "quote": "The Flehmen response: caused by an intense or unusual smell"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Flehmen_response",
+              "quote": "The behavior facilitates the transfer of pheromones and other scents into the vomeronasal organ"
+            }
+          ],
+          "prompt": "حصان رفع راسه وشفته كأنه يضحك للكاميرا. وش يسوي فعلًا؟",
+          "options": [
+            "يركز في ريحة",
+            "يهدد اللي قدامه",
+            "يبرّد أسنانه",
+            "ينادي باقي الخيل"
+          ],
+          "reasons": [
+            "بيان الأسنان يخوّف عند الكلاب",
+            "فمه مفتوح للهوا",
+            "يشبه وضعية الصهيل"
+          ]
+        },
+        {
+          "key": "camel-spider-wants-shade",
+          "variant": "really",
+          "difficulty": "easy",
+          "brief": "Camel spiders run toward people to stay in their shade. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "أبو شبث",
+            "Camel spider"
+          ],
+          "readings": [
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/40025-camel-spiders-facts.html",
+              "quote": "Camel spiders don’t want you; they want your shade."
+            },
+            {
+              "source": "Burke Museum",
+              "url": "https://www.burkemuseum.org/blog/myth-too-many-camel-spider-tall-tales",
+              "quote": "they are seeking out shade to hide in"
+            }
+          ],
+          "prompt": "أبو شبث يلحقك في البر وأنت تركض. وش يبي منك؟",
+          "options": [
+            "ظلّك",
+            "دمّك",
+            "ريحة أكلك",
+            "يبعدك عن بيضه"
+          ],
+          "reasons": [
+            "شكله يخليك تتوقع الأسوأ",
+            "يطلع حول المخيمات",
+            "أمهات كثيرة تدافع عن بيضها"
+          ]
+        },
+        {
+          "key": "chameleon-colour-reason",
+          "variant": "really",
+          "difficulty": "medium",
+          "brief": "Chameleons change colour mainly with mood and temperature, not to copy the background. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "الحرباء",
+            "Chameleon"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/chameleon",
+              "quote": "It changes under the influence of the lizard's mood, such as fear or anger, the amount of light, and the temperature or humidity."
+            },
+            {
+              "source": "BBC Wildlife (Discover Wildlife)",
+              "url": "https://www.discoverwildlife.com/reptiles/chameleon-facts",
+              "quote": "It is a common misconception that these lizards change colour to match their surroundings."
+            }
+          ],
+          "prompt": "وش أكثر شي يغيّر لون الحرباء؟",
+          "options": [
+            "مزاجها وحرارة جسمها",
+            "لون الشي اللي تحتها",
+            "نوع الأكل اللي أكلته",
+            "عمرها، كل سنة لون"
+          ],
+          "reasons": [
+            "الكل يحسبها تنسخ لون المكان",
+            "طيور يتغير لونها من أكلها",
+            "فيه حيوانات يتغير لونها إذا كبرت"
+          ]
+        },
+        {
+          "key": "hare-boxing-female",
+          "variant": "really",
+          "difficulty": "hard",
+          "brief": "Boxing hares are usually a female fending off a male. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "أرنب",
+            "الأرنب البري",
+            "Hare"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/article/hares-fighting-mating-behavior",
+              "quote": "Jacks normally spar only with female hares, or jills."
+            },
+            {
+              "source": "Woodland Trust",
+              "url": "https://www.woodlandtrust.org.uk/blog/2019/03/why-do-hares-box",
+              "quote": "The boxing usually occurs when a male is being too persistent with a female"
+            }
+          ],
+          "prompt": "أرنبين بر واقفين ويتلاكمون مثل حلبة. غالبًا وش السالفة؟",
+          "options": [
+            "أنثى تصد ذكر لحوح",
+            "ذكرين يتهاوشون على أنثى",
+            "أخوان صغار يلعبون",
+            "أم تعلّم ولدها الدفاع"
+          ],
+          "reasons": [
+            "هذا أول تفسير يجي على البال",
+            "حركتهم تشبه اللعب",
+            "تتوقع الأم تدرّب عيالها"
+          ]
+        },
+        {
+          "key": "locust-eats-own-weight",
+          "variant": "really",
+          "difficulty": "medium",
+          "brief": "A desert locust eats roughly its own weight every day. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "الجراد",
+            "Desert locust"
+          ],
+          "readings": [
+            {
+              "source": "FAO",
+              "url": "https://www.fao.org/locust-watch/resources/frequently-asked-questions-(faqs)-about-locusts/en",
+              "quote": "A Desert Locust adult can consume roughly its own weight in fresh food per day"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/locusts",
+              "quote": "Each locust can eat its weight in plants each day"
+            }
+          ],
+          "prompt": "الجرادة الوحدة كم تاكل في اليوم من الأخضر تقريبًا؟",
+          "options": [
+            "قد وزنها كامل",
+            "عُشر وزنها بس",
+            "وزن حبة رز",
+            "وزنها عشر مرات"
+          ],
+          "reasons": [
+            "يبان أعقل من وزن كامل",
+            "حشرة صغيرة فتقلل",
+            "سمعتها في الخراب تخليك تبالغ"
+          ]
+        },
+        {
+          "key": "chameleon-lost-tail",
+          "variant": "body-truth",
+          "difficulty": "hard",
+          "brief": "Unlike many lizards, a chameleon cannot regrow a lost tail. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "الحرباء",
+            "Chameleon"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/chameleon",
+              "quote": "the chameleon's tail cannot be broken off and regrown like those of many other lizards"
+            },
+            {
+              "source": "Mental Floss",
+              "url": "https://www.mentalfloss.com/animals/reptiles/10-colorful-facts-about-chameleons",
+              "quote": "If a chameleon’s tail is severed, it won’t grow a replacement."
+            }
+          ],
+          "prompt": "الوزغ لو راح ذيله طلع له غيره. والحرباء لو راح ذيلها؟",
+          "options": [
+            "ما يطلع لها غيره أبد",
+            "يطلع لها واحد أقصر",
+            "يطلع بلون واحد ثابت",
+            "يطلع لو كانت صغيرة بس"
+          ],
+          "reasons": [
+            "هذا اللي يصير مع سحالي كثيرة",
+            "لأن لونها يتغير فتحس الجديد غير",
+            "منطقي إن الصغير يتعافى أسرع"
+          ]
+        },
+        {
+          "key": "camel-pink-balloon",
+          "variant": "body-truth",
+          "difficulty": "medium",
+          "brief": "The pink sac a male camel shows is his inflated soft palate. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dromedary",
+              "quote": "which he inflates to produce a deep pink sac"
+            },
+            {
+              "source": "Tetrapod Zoology (ScienceBlogs)",
+              "url": "https://scienceblogs.com/tetrapodzoology/2010/11/22/camel-dhula-gazelle-palatal-sac",
+              "quote": "an inflatable diverticulum on the palate"
+            }
+          ],
+          "prompt": "البالون الوردي اللي يطلعه فحل الإبل من فمه عشان يستعرض، وش هو فعلًا؟",
+          "options": [
+            "جزء من سقف حلقه",
+            "طرف لسانه",
+            "جزء من معدته",
+            "كيس في خده"
+          ],
+          "reasons": [
+            "أغلب الناس يحسبونه لسانه",
+            "الجمل يرجّع أكله فتحسبها المعدة",
+            "يطلع من جنب الفم"
+          ]
+        },
+        {
+          "key": "camel-spit-stomach",
+          "variant": "body-truth",
+          "difficulty": "medium",
+          "brief": "What an angry camel spits is mostly stomach contents with saliva. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "San Diego Zoo Wildlife Alliance",
+              "url": "https://animals.sandiegozoo.org/animals/camel",
+              "quote": "They bring up the contents of their stomach, along with saliva, and project it out."
+            },
+            {
+              "source": "PBS",
+              "url": "https://www.pbs.org/wgbh/nova/nature/defensive-vomiting.html",
+              "quote": "is really a combination of saliva and regurgitated stomach contents"
+            }
+          ],
+          "prompt": "الجمل لو عصّب وتفل عليك، وش اللي جاك أغلبه؟",
+          "options": [
+            "أكل من معدته",
+            "ريق صافي",
+            "ماي كان مخزّنه",
+            "مخاط من خشمه"
+          ],
+          "reasons": [
+            "كلمة «تفل» توحي بالريق",
+            "فكرة الماي المخزّن لاصقة بالجمل",
+            "الجمل راغي وخشمه كبير"
+          ]
+        },
+        {
+          "key": "camel-calf-no-hump",
+          "variant": "body-truth",
+          "difficulty": "easy",
+          "brief": "A camel calf is born without a hump. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "جمل",
+            "الجمل",
+            "Camel"
+          ],
+          "readings": [
+            {
+              "source": "DesertUSA",
+              "url": "https://www.desertusa.com/animals/camel.html",
+              "quote": "Camel calves are born without a hump."
+            },
+            {
+              "source": "Oakland Zoo",
+              "url": "https://www.oaklandzoo.org/animals/dromedary-camel/",
+              "quote": "Newborn calves are born without humps, but smaller peaks hide under tassels of curly hair"
+            }
+          ],
+          "prompt": "الحوار أول ما ينولد، وش الشي اللي عند أمه وما تشوفه بارز فيه؟",
+          "options": [
+            "السنام",
+            "الرموش",
+            "الوبر",
+            "الأصابع"
+          ],
+          "reasons": [
+            "طويلة فتحسبها تطلع بعدين",
+            "مواليد كثيرة تطلع بدون شعر",
+            "تحسب الخف يتكوّن مع المشي"
+          ]
+        },
+        {
+          "key": "horse-cannot-vomit",
+          "variant": "body-truth",
+          "difficulty": "medium",
+          "brief": "Horses cannot vomit. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "حصان",
+            "الحصان",
+            "Horse"
+          ],
+          "readings": [
+            {
+              "source": "Horse & Hound",
+              "url": "https://www.horseandhound.co.uk/features/horse-facts-653825",
+              "quote": "Horses can’t vomit due to them having a strong band of muscles around their oesophagus."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Horse",
+              "quote": "Horses cannot vomit"
+            }
+          ],
+          "prompt": "وش الشي اللي تسويه أنت وما يقدر عليه الحصان أبد؟",
+          "options": [
+            "يستفرغ",
+            "يعطس",
+            "يسبح",
+            "يتثاوب"
+          ],
+          "reasons": [
+            "ما عمرك شفت حصان يعطس",
+            "جسمه ثقيل فتشك في السباحة",
+            "تحسبها حركة ناس وقطاوة"
+          ]
+        },
+        {
+          "key": "white-horse-born-dark",
+          "variant": "body-truth",
+          "difficulty": "medium",
+          "brief": "Most white-looking horses are born a darker colour and turn white with age. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "حصان",
+            "الحصان",
+            "Horse"
+          ],
+          "readings": [
+            {
+              "source": "Horse & Hound",
+              "url": "https://www.horseandhound.co.uk/features/horse-facts-653825",
+              "quote": "Most of the white horses that you see were actually a much darker colour at birth and gradually turn white."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gray_horse",
+              "quote": "Grays are typically born a darker color, but their coat will be completely or almost completely white by 6-12 years of age"
+            }
+          ],
+          "prompt": "أغلب الخيل اللي تشوفها بيضا، كيف كان لونها يوم انولدت؟",
+          "options": [
+            "غامق وفتح مع العمر",
+            "أبيض من أول يوم",
+            "وردي لين يطلع الشعر",
+            "أبيض ومنقّط بالأسود"
+          ],
+          "reasons": [
+            "اللون الأبيض يبان إنه أصلي",
+            "مواليد كثيرة لونها وردي",
+            "فيه خيل منقّطة فعلًا"
+          ]
+        },
+        {
+          "key": "mule-parents",
+          "variant": "body-truth",
+          "difficulty": "easy",
+          "brief": "A mule has a donkey father and a horse mother. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "البغل",
+            "Mule"
+          ],
+          "readings": [
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/54258-donkeys.html",
+              "quote": "A jack that mates with a female horse will produce an animal called a mule"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mule",
+              "quote": "It is the offspring of a male donkey (a jack) and a female horse (a mare)."
+            }
+          ],
+          "prompt": "البغل ولد مين ومين؟ انتبه، الترتيب يفرق.",
+          "options": [
+            "أبوه حمار وأمه فرس",
+            "أبوه حصان وأمه حمارة",
+            "أبوه وأمه بغال",
+            "أبوه زيبرا وأمه فرس"
+          ],
+          "reasons": [
+            "هذا موجود بعد بس له اسم ثاني",
+            "تحسبه نوع لحاله يتكاثر",
+            "مخطط وقريب من الحمار"
+          ]
+        },
+        {
+          "key": "snake-hears-jaw",
+          "variant": "body-truth",
+          "difficulty": "medium",
+          "brief": "Snakes have no outer ears and pick up vibrations through the lower jaw. (sources in content-sources/animals/desert/desert-truth.json). Text question, no picture.",
+          "subject": [
+            "حية",
+            "الأفعى",
+            "Horned viper"
+          ],
+          "readings": [
+            {
+              "source": "BBC Wildlife (Discover Wildlife)",
+              "url": "https://www.discoverwildlife.com/animal-facts/reptiles/snake-facts",
+              "quote": "snakes can detect low-frequency vibrations through their jawbones, which then transmit soundwaves to the inner ears"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/reptiles/facts/snakes-1",
+              "quote": "Bones in their lower jaws pick up vibrations from rodents and other scurrying animals."
+            }
+          ],
+          "prompt": "الحية ما لها أذان برا. وش اللي يلقط الاهتزاز من الأرض ويوصله لأذنها الداخلية؟",
+          "options": [
+            "عظم فكها",
+            "طرف لسانها",
+            "فتحات خشمها",
+            "غطا عيونها"
+          ],
+          "reasons": [
+            "لسانها طول الوقت يطلع ويدخل",
+            "الخشم قريب من الأرض",
+            "عيونها ما ترمش فتحس لها سر"
+          ]
+        }
+      ]
     }
   ]
 }

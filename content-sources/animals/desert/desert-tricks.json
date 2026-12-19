@@ -1,0 +1,1146 @@
+{
+  "dataset": "desert-tricks",
+  "scope": "animals/desert",
+  "generated": "2026-12-19",
+  "note": "Bank for «حركات أهل البادية» (desert-tricks), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "fainting-goats-awake",
+      "template": "cornered",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Fainting goats stiffen when startled but stay conscious.",
+      "subject": [
+        "الماعز",
+        "Goat"
+      ],
+      "prompt": "فيه نوع معز مشهور إنه يطيح لو ارتاع. وش يصير له فعلًا؟",
+      "options": [
+        "عضلاته تتيبّس وهو صاحي",
+        "يغمى عليه كم ثانية",
+        "يمثّل إنه ميت",
+        "ياخذ غفوة سريعة"
+      ],
+      "reasons": [
+        "اسمه بالإنجليزي «المعز المغمى عليه»",
+        "حيوانات كثيرة تسوي هالحركة",
+        "يقوم بعدها كأنه كان نايم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يغمى عليه كم ثانية",
+          "basis": "evidence",
+          "source": {
+            "source": "livescience.com",
+            "url": "https://livescience.com/34435-fainting-goats.html",
+            "quote": "the animals don't actually fall unconscious"
+          }
+        },
+        {
+          "option": "يمثّل إنه ميت",
+          "basis": "It is an inherited muscle condition, not an act."
+        },
+        {
+          "option": "ياخذ غفوة سريعة",
+          "basis": "Sources say the goat stays conscious; the cause is muscle stiffness."
+        }
+      ],
+      "sources": [
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/fainting-goat-fear-response-video",
+          "quote": "causes their muscles to briefly stiffen after they are startled"
+        },
+        {
+          "source": "Live Science",
+          "url": "https://livescience.com/34435-fainting-goats.html",
+          "quote": "The condition makes fainting goats collapse on the ground with their bodies stiff and rigid."
+        }
+      ]
+    },
+    {
+      "key": "hare-feeds-once-a-day",
+      "template": "cornered",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A brown hare feeds her leverets only once a day, at dusk.",
+      "subject": [
+        "أرنب",
+        "الأرنب البري",
+        "Hare"
+      ],
+      "prompt": "الأرنبة البرية تخلي عيالها في العشب وتروح عنهم. كم مرة ترجع ترضعهم في اليوم؟",
+      "options": [
+        "مرة وحدة",
+        "4 مرات",
+        "8 مرات",
+        "كل ساعة"
+      ],
+      "reasons": [
+        "مثل وجبات اليوم عندنا",
+        "المواليد تجوع بسرعة",
+        "القطو والكلبة قريبات من عيالهم طول الوقت"
+      ],
+      "wrongOptions": [
+        {
+          "option": "4 مرات",
+          "basis": "Both sources say once a day."
+        },
+        {
+          "option": "8 مرات",
+          "basis": "Both sources say once a day."
+        },
+        {
+          "option": "كل ساعة",
+          "basis": "Both sources say once a day."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Scottish SPCA",
+          "url": "https://www.scottishspca.org/advice/hare/",
+          "quote": "the mother hare feeds them once a day at dusk to avoid being noticed by predators"
+        },
+        {
+          "source": "Mammal Society",
+          "url": "https://www.mammal.org.uk/british-mammals/brown-hare",
+          "quote": "Once a day for the first four weeks of their lives, the leverets gather at sunset to be fed"
+        }
+      ]
+    },
+    {
+      "key": "porcupine-backward-charge",
+      "template": "cornered",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A threatened porcupine rattles its quills, then charges backward into the attacker.",
+      "subject": [
+        "النيص",
+        "Crested porcupine"
+      ],
+      "prompt": "النيص هزّ شوكه يحذّر، والعدو ما راح. وش حركته الجاية؟",
+      "options": [
+        "يهجم عليه بظهره",
+        "يرمي عليه الشوك من بعيد",
+        "يتكوّر مثل الكورة",
+        "ينسدح كأنه ميت"
+      ],
+      "reasons": [
+        "أشهر كلام عن النيص إنه يرمي شوكه",
+        "القنفذ يسويها والناس تخلط بينهم",
+        "حركة معروفة عن حيوانات ثانية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يرمي عليه الشوك من بعيد",
+          "basis": "evidence",
+          "source": {
+            "source": "animals.sandiegozoo.org",
+            "url": "https://animals.sandiegozoo.org/animals/porcupine",
+            "quote": "Porcupines cannot shoot their quills!"
+          }
+        },
+        {
+          "option": "يتكوّر مثل الكورة",
+          "basis": "Rolling into a ball is the hedgehog defence; the porcupine sources describe rattling and charging backward."
+        },
+        {
+          "option": "ينسدح كأنه ميت",
+          "basis": "No porcupine source describes playing dead; they describe an active backward charge."
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/porcupine",
+          "quote": "If the noise doesn't work, the porcupine may try to charge backward into the predator."
+        },
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/56326-porcupine-facts.html",
+          "quote": "If that doesn't work, they may charge backwards into the predator."
+        }
+      ]
+    },
+    {
+      "key": "donkey-freezes",
+      "template": "cornered",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "When scared, donkeys tend to stop and freeze while horses flee.",
+      "subject": [
+        "الحمار",
+        "Donkey"
+      ],
+      "prompt": "الحصان لو ارتاع يهج. والحمار غالبًا وش يسوي؟",
+      "options": [
+        "يوقف مكانه ويفكر",
+        "يهج أسرع من الحصان",
+        "ينسدح على الأرض",
+        "يلف ويرجع للبيت"
+      ],
+      "reasons": [
+        "قريب الحصان فتتوقع نفس الردة",
+        "مشهور بالعناد فتتخيله ينسدح",
+        "معروف إنه يحفظ طريق بيته"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يهج أسرع من الحصان",
+          "basis": "evidence",
+          "source": {
+            "source": "farmsanctuary.org",
+            "url": "https://www.farmsanctuary.org/?p=43842",
+            "quote": "While many equids—including horses and zebras—flee when startled, donkeys tend to freeze"
+          }
+        },
+        {
+          "option": "ينسدح على الأرض",
+          "basis": "The sources say it stops and assesses; none describes lying down."
+        },
+        {
+          "option": "يلف ويرجع للبيت",
+          "basis": "The sources say it stops and assesses; none describes turning for home."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Farm Sanctuary",
+          "url": "https://www.farmsanctuary.org/?p=43842",
+          "quote": "donkeys tend to freeze in the face of a challenge or potential danger"
+        },
+        {
+          "source": "University of Georgia Equine",
+          "url": "https://elevatedequine.uga.edu/2025/09/driving-my-donkey-crazy-3-donkey-brains/",
+          "quote": "Instead of reacting quickly like a flighty horse, a donkey stops to assess a situation before moving forward."
+        }
+      ]
+    },
+    {
+      "key": "honey-badger-loose-skin",
+      "template": "cornered",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Its loose skin lets a honey badger twist round and bite whoever is holding it.",
+      "subject": [
+        "الغرير",
+        "Honey badger"
+      ],
+      "prompt": "وحش مسك غرير العسل من قفا رقبته. كيف يفلت؟",
+      "options": [
+        "يلف داخل جلده ويعضه",
+        "يترك له جلده ويهرب",
+        "ينفخ جسمه لين يفلت",
+        "يرخي جسمه كأنه ميت"
+      ],
+      "reasons": [
+        "جلده واسع فتحسبه ينسلخ",
+        "حيوانات ثانية تنفخ جسمها",
+        "خدعة معروفة عند حيوانات ثانية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يترك له جلده ويهرب",
+          "basis": "The skin is loose but attached; sources say it turns inside it, never that it sheds it."
+        },
+        {
+          "option": "ينفخ جسمه لين يفلت",
+          "basis": "No source describes the honey badger inflating itself."
+        },
+        {
+          "option": "يرخي جسمه كأنه ميت",
+          "basis": "Sources describe it fighting back, not playing dead."
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/honey-badger-ratel",
+          "quote": "the honey badger's skin is tough and loose, allowing it to twist around and bite an opponent that has grabbed it by the back of its neck"
+        },
+        {
+          "source": "BBC Wildlife (Discover Wildlife)",
+          "url": "https://www.discoverwildlife.com/mammals/honey-badger-facts",
+          "quote": "its loose skin enables it to twist round and bite its attacker"
+        }
+      ]
+    },
+    {
+      "key": "viper-rubs-scales",
+      "template": "cornered",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The horned viper warns by rubbing its rough coils together.",
+      "subject": [
+        "حية",
+        "الأفعى",
+        "Horned viper"
+      ],
+      "prompt": "الأفعى أم قرون تطلع صوت تحذير قبل ما تلدغ. من وين يجي الصوت؟",
+      "options": [
+        "من حكّ جسمها ببعضه",
+        "من جرس في آخر ذيلها",
+        "من قرونها لما تهتز",
+        "من ضرب راسها بالأرض"
+      ],
+      "reasons": [
+        "حية الجرس مشهورة بهالطريقة",
+        "القرون أغرب شي فيها",
+        "حركة تخوّف وتطلع صوت"
+      ],
+      "wrongOptions": [
+        {
+          "option": "من جرس في آخر ذيلها",
+          "basis": "The tail rattle belongs to American rattlesnakes; the horned viper sound comes from its scales."
+        },
+        {
+          "option": "من قرونها لما تهتز",
+          "basis": "The horns are fixed scales above the eyes; sources give the flank scales as the sound source."
+        },
+        {
+          "option": "من ضرب راسها بالأرض",
+          "basis": "No source describes head-banging; they name the rubbing coils."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Animal Diversity Web (University of Michigan)",
+          "url": "https://animaldiversity.org/accounts/Cerastes_cerastes/",
+          "quote": "produces a hissing and crackling sound from the shaking and rubbing of its coils"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cerastes_cerastes",
+          "quote": "this rubbing produces a rasping noise"
+        }
+      ]
+    },
+    {
+      "key": "hedgehog-self-anoint",
+      "template": "cornered",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "On meeting a new smell a hedgehog makes frothy saliva and spreads it on its spines.",
+      "subject": [
+        "القنفذ",
+        "Hedgehog"
+      ],
+      "prompt": "القنفذ شم ريحة جديدة وغريبة عليه. وش الحركة العجيبة اللي يسويها؟",
+      "options": [
+        "يغطي شوكه برغوة من فمه",
+        "يدفن نفسه في الرمل",
+        "يتشقلب فوق مصدر الريحة",
+        "يعطس لين تروح الريحة"
+      ],
+      "reasons": [
+        "حيوانات البر تحب تندفن",
+        "الكلاب تتمرغ في الريحة",
+        "خشمه حساس فتتوقع يعطس"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يدفن نفسه في الرمل",
+          "basis": "Sources describe licking froth on to the spines, not burying."
+        },
+        {
+          "option": "يتشقلب فوق مصدر الريحة",
+          "basis": "Sources describe applying froth with the tongue, not rolling on the source."
+        },
+        {
+          "option": "يعطس لين تروح الريحة",
+          "basis": "No source describes sneezing; the froth behaviour is called self-anointing."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Merck Veterinary Manual",
+          "url": "https://www.merckvetmanual.com/exotic-and-laboratory-animals/hedgehogs/overview-of-hedgehogs",
+          "quote": "creates a frothy saliva, and applies the saliva mixture to its spines with its long tongue"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hedgehog",
+          "quote": "it will lick and bite the source, then form a scented froth in its mouth and paste it on its spines with its tongue"
+        }
+      ]
+    },
+    {
+      "key": "locust-crowd-colour",
+      "template": "cornered",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Crowded locusts change colour as well as behaviour.",
+      "subject": [
+        "الجراد",
+        "Desert locust"
+      ],
+      "prompt": "الجراد لو ازدحم وصار سرب، وش يتغير فيه غير تصرفاته؟",
+      "options": [
+        "لون جسمه",
+        "عدد رجوله",
+        "شكل بيضه",
+        "عدد أجنحته"
+      ],
+      "reasons": [
+        "رجوله قوية فتحس لها دخل",
+        "السرب يبيض كثير فتشك في البيض",
+        "يطير أبعد فتحسب زادت أجنحته"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عدد رجوله",
+          "basis": "Locusts are insects and keep six legs in both phases."
+        },
+        {
+          "option": "شكل بيضه",
+          "basis": "FAO describes a change in egg number, not in egg shape."
+        },
+        {
+          "option": "عدد أجنحته",
+          "basis": "Locusts keep two pairs of wings in both phases."
+        }
+      ],
+      "sources": [
+        {
+          "source": "FAO",
+          "url": "https://www.fao.org/locust-watch/resources/frequently-asked-questions-(faqs)-about-locusts/en",
+          "quote": "solitary adults are brown whereas gregarious adults are pink (immature) and yellow (mature)"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/locusts",
+          "quote": "Locusts can even change color and body shape when they move into this phase."
+        }
+      ]
+    },
+    {
+      "key": "oryx-digs-bed",
+      "template": "cornered",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Arabian oryx digs a shallow hollow in the ground to rest in.",
+      "subject": [
+        "المها",
+        "Arabian oryx"
+      ],
+      "prompt": "المها تعبانة من الحر وتبي ترتاح. وش تسوي بالأرض؟",
+      "options": [
+        "تحفر حفرة بسيطة وتنسدح",
+        "تفرش شجر وتنام فوقه",
+        "تكوّم رمل وتسند ظهرها",
+        "تحفر نفق وتدخل فيه"
+      ],
+      "reasons": [
+        "تاكل من الشجر فتحسبها تفرشه",
+        "الرمل حولها في كل مكان",
+        "حيوانات بر كثيرة تختبي في جحور"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تفرش شجر وتنام فوقه",
+          "basis": "Sources describe digging a shallow depression, not gathering branches."
+        },
+        {
+          "option": "تكوّم رمل وتسند ظهرها",
+          "basis": "Sources describe digging down, not piling sand up."
+        },
+        {
+          "option": "تحفر نفق وتدخل فيه",
+          "basis": "The hollow is shallow; the oryx does not live in tunnels."
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/oryx",
+          "quote": "When it gets too hot, and shade is not available, oryx dig shallow holes for resting and cooling down."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Arabian_oryx",
+          "quote": "it digs shallow depressions in the soft ground under shrubs or trees for resting"
+        }
+      ]
+    },
+    {
+      "key": "spider-old-web",
+      "template": "cornered",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Many orb-web spiders eat the old web before making a new one.",
+      "subject": [
+        "العنكبوت",
+        "Spider"
+      ],
+      "prompt": "عناكب كثيرة تبدّل بيتها كل ليلة. وش تسوي بخيوط البيت القديم؟",
+      "options": [
+        "تاكلها",
+        "تخزنها في جحرها",
+        "تلفها على بيضها",
+        "تبني فوقها"
+      ],
+      "reasons": [
+        "الخيط تعب وغالي عليها",
+        "فعلًا تلف بيضها بالخيوط",
+        "أسهل من البداية من الصفر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تخزنها في جحرها",
+          "basis": "Both sources say the silk is recycled by eating it."
+        },
+        {
+          "option": "تلفها على بيضها",
+          "basis": "Egg sacs are made of fresh silk; the old web is eaten."
+        },
+        {
+          "option": "تبني فوقها",
+          "basis": "Both sources describe a new web after the old one is taken down and eaten."
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/spider",
+          "quote": "build a new web every day, recycling their silk supply by eating the old web"
+        },
+        {
+          "source": "BBC Wildlife (Discover Wildlife)",
+          "url": "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/facts-about-spiders",
+          "quote": "recycle the amino acids that make up the silk proteins by ingesting the silk"
+        }
+      ]
+    },
+    {
+      "key": "spider-flies-on-thread",
+      "template": "cornered",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Young spiders release silk threads and are carried away by the wind.",
+      "subject": [
+        "العنكبوت",
+        "Spider"
+      ],
+      "prompt": "العنكبوت الصغير يبي ينتقل لمكان بعيد وما عنده أجنحة. كيف يسافر؟",
+      "options": [
+        "يطلّع خيط ويشيله الهوا",
+        "يتعلق في ريش الطيور",
+        "يمشي ورا خط النمل",
+        "يركب على ظهر أمه"
+      ],
+      "reasons": [
+        "حشرات صغيرة تنتقل مع الطيور",
+        "النمل يعرف الطرق",
+        "العقرب تشيل عيالها فتخلط بينهم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يتعلق في ريش الطيور",
+          "basis": "The sources name wind and silk as the transport."
+        },
+        {
+          "option": "يمشي ورا خط النمل",
+          "basis": "No source describes spiderlings following ants; they travel by air."
+        },
+        {
+          "option": "يركب على ظهر أمه",
+          "basis": "Mothers of some spiders carry young, but not to distant places; the sources name wind and silk."
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/spider",
+          "quote": "Young spiders can float or ride on the wind to a new area by releasing a long, silken thread for the wind to catch."
+        },
+        {
+          "source": "BBC Wildlife (Discover Wildlife)",
+          "url": "https://www.discoverwildlife.com/animal-facts/insects-invertebrates/facts-about-spiders",
+          "quote": "On warm days with rising air currents, the spiderlings are lifted into the air and carried away."
+        }
+      ]
+    },
+    {
+      "key": "camel-thorn-mouth",
+      "template": "what-for",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Firm cone-shaped papillae line the mouth of a camel and protect it from thorns.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "الجمل ياكل الشوك كأنه بطاطس. لو فتحت فمه، وش تلقى على جوانبه من داخل؟",
+      "options": [
+        "نتوءات لحم مثل الأصابع",
+        "جلد أملس مثل البلاستيك",
+        "طبقة دهن سميكة",
+        "صف ثاني من الأسنان"
+      ],
+      "reasons": [
+        "الأملس ما يمسك فيه الشوك",
+        "السنام دهن فتربط بينهم",
+        "القرش عنده صفوف أسنان"
+      ],
+      "wrongOptions": [
+        {
+          "option": "جلد أملس مثل البلاستيك",
+          "basis": "Sources describe firm raised papillae, not a smooth lining."
+        },
+        {
+          "option": "طبقة دهن سميكة",
+          "basis": "Sources describe papillae, not fat."
+        },
+        {
+          "option": "صف ثاني من الأسنان",
+          "basis": "Camels have one row of teeth in each jaw; the lining is papillae."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Natural History Museum, London",
+          "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+          "quote": "they have mouths lined with firm papillae (fleshy protrusions)"
+        },
+        {
+          "source": "National Geographic",
+          "url": "https://www.nationalgeographic.com/animals/article/camels-cactus-mouth-papillae-animals",
+          "quote": "mouth is lined with raised, cone-shaped structures called papillae"
+        }
+      ]
+    },
+    {
+      "key": "camel-shorn-summer",
+      "template": "what-for",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A shorn camel sweats more, because its coat insulates it from the heat.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "واحد حلق وبر جمله في عز الصيف يبي يريحه. وش يصير للجمل وهو واقف في الشمس؟",
+      "options": [
+        "يعرق أكثر",
+        "يبرد ويقل عرقه",
+        "يوقف عرقه تمامًا",
+        "ما يتغير عليه شي"
+      ],
+      "reasons": [
+        "هذا اللي يصير معنا لو خففنا",
+        "يقولون الجمل ما يعرق",
+        "ممكن تحسب الوبر للشكل بس"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يبرد ويقل عرقه",
+          "basis": "Sources say the opposite: the coat insulates and shorn camels sweat more."
+        },
+        {
+          "option": "يوقف عرقه تمامًا",
+          "basis": "Sources say shorn camels sweat more, not zero."
+        },
+        {
+          "option": "ما يتغير عليه شي",
+          "basis": "Sources state a clear difference after shearing."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Natural History Museum, London",
+          "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+          "quote": "their coats actually serve as insulation, protecting them from the heat. In fact, shorn camels tend to sweat more"
+        },
+        {
+          "source": "Duke University",
+          "url": "https://biology.duke.edu/news/studying-extreme-environments-knut-schmidt-nielsen-reoriented-biology",
+          "quote": "the camel’s thick fur, which provides an insulating layer that slows down the blazing sun’s heating impact"
+        }
+      ]
+    },
+    {
+      "key": "camel-nose-water",
+      "template": "what-for",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A camel recovers water from its own breath in its nose.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "الجمل يوفّر الماي بطريقة ما تخطر على البال مع كل نفس. وش يسوي خشمه؟",
+      "options": [
+        "يرجّع الماي اللي في نفَسه",
+        "يشرب الندى من الهوا",
+        "يصفّي الملح من الماي",
+        "يخزن ماي في جيوبه"
+      ],
+      "reasons": [
+        "الصحراء فيها ندى الصبح",
+        "فيه حيوانات تطرد الملح من خشمها",
+        "فكرة خزان الماي لاصقة بالجمل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يشرب الندى من الهوا",
+          "basis": "Sources describe recovering its own breath moisture, not drinking dew."
+        },
+        {
+          "option": "يصفّي الملح من الماي",
+          "basis": "Salt removal is not what the cited pages describe for the nose."
+        },
+        {
+          "option": "يخزن ماي في جيوبه",
+          "basis": "Sources describe reabsorption into the body, not storage in the nose."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Natural History Museum, London",
+          "url": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html",
+          "quote": "it is cooled and the water vapour is removed and reabsorbed into the body"
+        },
+        {
+          "source": "Duke University",
+          "url": "https://biology.duke.edu/news/studying-extreme-environments-knut-schmidt-nielsen-reoriented-biology",
+          "quote": "moisture in its breath condenses in the turbinates and the camel exhales dry air"
+        }
+      ]
+    },
+    {
+      "key": "camel-oval-blood",
+      "template": "what-for",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Camels have oval red blood cells; most mammals have round ones.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "دم الجمل فيه شي غريب يساعده وقت العطش. وش الغريب في خلاياه الحمرا؟",
+      "options": [
+        "شكلها بيضاوي مو مدوّر",
+        "لونها أغمق من المعتاد",
+        "تخزّن ماي داخلها",
+        "تعيش سنة كاملة"
+      ],
+      "reasons": [
+        "اللون أول شي يجي على البال",
+        "كل شي في الجمل ينربط بالماي",
+        "صبر الجمل يخليك تصدقها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "لونها أغمق من المعتاد",
+          "basis": "Sources single out the shape; none mentions a darker colour."
+        },
+        {
+          "option": "تخزّن ماي داخلها",
+          "basis": "Sources say the shape keeps blood flowing; none says cells store water."
+        },
+        {
+          "option": "تعيش سنة كاملة",
+          "basis": "Sources do not claim a year-long life; the unusual feature they name is shape."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Live Science",
+          "url": "https://www.livescience.com/27503-camels.html",
+          "quote": "Camels have oval-shaped red blood cells that help continue blood flow during times when water is scarce."
+        },
+        {
+          "source": "San Diego Zoo Wildlife Alliance Library",
+          "url": "https://ielc.libguides.com/sdzg/factsheets/extantcamels/characteristics",
+          "quote": "Red blood cells are oval (round in other mammals)"
+        }
+      ]
+    },
+    {
+      "key": "camel-pacing-legs",
+      "template": "what-for",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A camel walks by moving both legs of one side together.",
+      "subject": [
+        "جمل",
+        "الجمل",
+        "Camel"
+      ],
+      "prompt": "قلّد مشية الجمل: أي رجلين تتحرك مع بعض؟",
+      "options": [
+        "اللي في نفس الجهة",
+        "الأمامية مع الخلفية بالعكس",
+        "الثنتين الأمامية سوا",
+        "ولا ثنتين، كل وحدة لحالها"
+      ],
+      "reasons": [
+        "كذا يهرول الحصان",
+        "كذا ينطّ الأرنب",
+        "يمشي ببطء فتحس كل رجل لحالها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الأمامية مع الخلفية بالعكس",
+          "basis": "Diagonal pairs are the trot of a horse; the camel paces."
+        },
+        {
+          "option": "الثنتين الأمامية سوا",
+          "basis": "Front legs together is a bound, not the camel walk described by the sources."
+        },
+        {
+          "option": "ولا ثنتين، كل وحدة لحالها",
+          "basis": "Sources say two legs on one side move at the same time."
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/camel",
+          "quote": "They have a natural pacing gait, moving both legs from the same side of the body at the same time."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dromedary",
+          "quote": "dromedaries move both legs on one side of the body at the same time"
+        }
+      ]
+    },
+    {
+      "key": "fennec-ears-cool",
+      "template": "what-for",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A fennec's big ears also shed body heat.",
+      "subject": [
+        "الفنك",
+        "Fennec fox"
+      ],
+      "prompt": "أذان الفنك كبيرة على جسمه. غير السمع، بوش تفيده؟",
+      "options": [
+        "تبرّد جسمه",
+        "تغطي عيونه من الغبار",
+        "توازنه لما ينطّ",
+        "يخزن فيها دهون"
+      ],
+      "reasons": [
+        "تخيلها تنثني على عيونه",
+        "فكرة تمشي مع نطّاته",
+        "الجمل له سنام فليش لا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تغطي عيونه من الغبار",
+          "basis": "Sources give heat loss as the second job of the ears."
+        },
+        {
+          "option": "توازنه لما ينطّ",
+          "basis": "Balance is not given as a job of the ears in the sources."
+        },
+        {
+          "option": "يخزن فيها دهون",
+          "basis": "No source describes fat stored in the ears."
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/fennec-fox",
+          "quote": "also serve to dissipate excess heat of the desert"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fennec_fox",
+          "quote": "which serve to dissipate heat and listen for underground prey"
+        }
+      ]
+    },
+    {
+      "key": "sandcat-furry-soles",
+      "template": "what-for",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sand cats have thick hair on their soles that protects them from hot sand.",
+      "subject": [
+        "قط الرمال",
+        "Sand cat"
+      ],
+      "prompt": "قط الرمال يمشي على رمل حار ولا يهتم. وش السر؟",
+      "options": [
+        "شعر كثيف تحت رجوله",
+        "جلد سميك مثل الخف",
+        "يمشي على أظافره بس",
+        "عرق يبرّد رجوله"
+      ],
+      "reasons": [
+        "خف الجمل هو أول شي يجي على البال",
+        "ممكن تتخيله على أطراف رجوله",
+        "التبريد بالعرق فكرة منطقية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "جلد سميك مثل الخف",
+          "basis": "Sources name the hair over the pads, not a thick bare pad."
+        },
+        {
+          "option": "يمشي على أظافره بس",
+          "basis": "Sources describe haired pads on the soles, not walking on claws."
+        },
+        {
+          "option": "عرق يبرّد رجوله",
+          "basis": "Sources name the hair as the protection, not sweat."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Smithsonian's National Zoo",
+          "url": "https://nationalzoo.si.edu/animals/sand-cat",
+          "quote": "Sand cats have dense hair and pads on the soles of each foot that protect against the intense heat"
+        },
+        {
+          "source": "Animal Diversity Web (University of Michigan)",
+          "url": "https://animaldiversity.org/accounts/Felis_margarita/",
+          "quote": "protecting them from the desert's hot surfaces"
+        }
+      ]
+    },
+    {
+      "key": "hyrax-wet-feet",
+      "template": "what-for",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Moist rubbery soles help the rock hyrax grip smooth rock.",
+      "subject": [
+        "الوبر",
+        "Rock hyrax"
+      ],
+      "prompt": "الوبر يتسلق الصخر الأملس وما يزلق. لو شفت بطن رجله، كيف تلقاه؟",
+      "options": [
+        "رطب ومطاطي",
+        "خشن مثل المبرد",
+        "مغطى بشعر كثيف",
+        "كله مخالب صغيرة"
+      ],
+      "reasons": [
+        "الخشونة أول شي تفكر فيه للتثبيت",
+        "قط الرمال رجوله كذا",
+        "القطو يتسلق بمخالبه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "خشن مثل المبرد",
+          "basis": "Sources describe a moist rubbery pad, not a rough one."
+        },
+        {
+          "option": "مغطى بشعر كثيف",
+          "basis": "evidence",
+          "source": {
+            "source": "animals.sandiegozoo.org",
+            "url": "https://animals.sandiegozoo.org/animals/rock-hyrax",
+            "quote": "the bottom of each foot is bare"
+          }
+        },
+        {
+          "option": "كله مخالب صغيرة",
+          "basis": "evidence",
+          "source": {
+            "source": "animaldiversity.org",
+            "url": "https://animaldiversity.org/accounts/Procavia_capensis/",
+            "quote": "rounded nails resembling hooves"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "source": "San Diego Zoo Wildlife Alliance",
+          "url": "https://animals.sandiegozoo.org/animals/rock-hyrax",
+          "quote": "has a moist, rubbery pad that lifts up in the center for a suction-cup effect"
+        },
+        {
+          "source": "Smithsonian's National Zoo",
+          "url": "https://nationalzoo.si.edu/animals/rock-hyrax",
+          "quote": "The soles of their feet are rubber-like and are kept moist by a glandular secretion."
+        }
+      ]
+    },
+    {
+      "key": "jerboa-never-drinks",
+      "template": "what-for",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Jerboas do not drink; they get their water from food.",
+      "subject": [
+        "الجربوع",
+        "Jerboa"
+      ],
+      "prompt": "الجربوع يعيش في البر وما يشرب ماي. من وين يجيه الماي؟",
+      "options": [
+        "من الأكل اللي ياكله",
+        "من ندى يلحسه عن الصخر",
+        "من رطوبة يمتصها جلده",
+        "من ماي يخزنه في ذيله"
+      ],
+      "reasons": [
+        "الندى موجود في البر",
+        "جحره تحت الأرض أرطب",
+        "الذيل الطويل يخليك تشك"
+      ],
+      "wrongOptions": [
+        {
+          "option": "من ندى يلحسه عن الصخر",
+          "basis": "Sources say all its water comes from food."
+        },
+        {
+          "option": "من رطوبة يمتصها جلده",
+          "basis": "Sources say all its water comes from food, not the skin."
+        },
+        {
+          "option": "من ماي يخزنه في ذيله",
+          "basis": "Sources describe the tail as a balance, not a water store."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jerboa",
+          "quote": "Jerboas do not drink water but instead get their water intake from the food they eat."
+        },
+        {
+          "source": "DesertUSA",
+          "url": "https://www.desertusa.com/animals/jerboa.html",
+          "quote": "depending on its food to meet its need for water. It may never actually drink free water throughout its life."
+        }
+      ]
+    },
+    {
+      "key": "dabb-dark-when-cold",
+      "template": "what-for",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A dabb is dark when cold and turns pale as it warms up.",
+      "subject": [
+        "الضب",
+        "Spiny-tailed lizard"
+      ],
+      "prompt": "ضب طلع من جحره ولونه غامق قريب الأسود. وش حالته؟",
+      "options": [
+        "بردان",
+        "جوعان",
+        "خايف",
+        "مريض"
+      ],
+      "reasons": [
+        "تربط اللون بالأكل",
+        "الحرباء يتغير لونها لو خافت",
+        "الغامق يعطي إحساس التعب"
+      ],
+      "wrongOptions": [
+        {
+          "option": "جوعان",
+          "basis": "Sources tie the colour to temperature, not hunger."
+        },
+        {
+          "option": "خايف",
+          "basis": "Sources tie the colour to body temperature."
+        },
+        {
+          "option": "مريض",
+          "basis": "The dark colour is normal at low temperature in the sources."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Environment Agency Abu Dhabi",
+          "url": "https://ead.gov.ae/en/Discover-Our-Biodiversity/Amphibians-and-Reptiles/Egyptian-Spiny-tailed-Lizard",
+          "quote": "turning from black to white or yellow as they warm up"
+        },
+        {
+          "source": "WebMD",
+          "url": "https://www.webmd.com/pets/what-to-know-about-the-egyptian-uromastyx",
+          "quote": "dark gray to nearly black at low temperatures"
+        }
+      ]
+    },
+    {
+      "key": "gecko-licks-eyes",
+      "template": "what-for",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Most geckos cannot blink, so they clean their eyes with the tongue.",
+      "subject": [
+        "الوزغ",
+        "Gecko"
+      ],
+      "prompt": "الوزغ ما يقدر يرمش. كيف ينظف عيونه؟",
+      "options": [
+        "يلحسها بلسانه",
+        "يمسحها برجله",
+        "يحكها في الجدار",
+        "يدمّع لين تنظف"
+      ],
+      "reasons": [
+        "القطو يمسح وجهه كذا",
+        "طول وقته لاصق بالجدار",
+        "حنا ندمّع لو دخل شي في عيوننا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يمسحها برجله",
+          "basis": "Sources name the tongue as the cleaning tool."
+        },
+        {
+          "option": "يحكها في الجدار",
+          "basis": "Sources name the tongue as the cleaning tool."
+        },
+        {
+          "option": "يدمّع لين تنظف",
+          "basis": "Sources name the tongue, not tears."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gecko",
+          "quote": "species without eyelids generally lick their own brilles when they need to clear them of dust and dirt"
+        },
+        {
+          "source": "National Geographic Kids",
+          "url": "https://kids.nationalgeographic.com/animals/reptiles/facts/gecko",
+          "quote": "which they keep clean by licking it with their tongues"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in desert-numbers.json"
+    }
+  ]
+}

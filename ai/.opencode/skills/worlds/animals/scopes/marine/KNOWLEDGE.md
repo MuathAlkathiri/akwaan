@@ -15,6 +15,7 @@
 «البحر»: حيوانات البحر اللي يعرفها أغلب السعوديين من أول نظرة، ولكل واحد اسم عربي شائع
 واحد. تسعة أجوبة صورة: الحوت، الدلفين، القرش، الأخطبوط، السلحفاة، حصان البحر، الفقمة، قنديل
 البحر، نجم البحر. والهامور كلمات بس، ما له صورة أبدًا. الحدود في `SCOPE.md`.
+والعوائل النصية الجديدة (D-142) تسأل عن حيوانات أوسع، وبنوكها في «Researched banks» تحت.
 
 ## Experience-Native Knowledge
 الناس يعرفون هالحيوانات من الوثائقيات وأحواض الأكواريوم والغوص في البحر الأحمر والشاطئ،
@@ -25,11 +26,11 @@
   الدلفين من الجنب، راس السلحفاة أو صدفتها، خطم حصان البحر وتاجه، فم القرش الحي).
 - صورة كاملة لحيوان في حركة (حوت يقفز، قرش يسبح من الجنب) أو بوضعية واضحة.
 - خرافة شائعة يصحّحها مصدر، والخرافة نفسها خيار يغري.
-- أرقام البنك تحت فقط: الحمل، فقس البيض، الغوص، الأسنان.
+- أرقام البنوك تحت فقط: الحمل، فقس البيض، الغوص، الأسنان، وبنوك «Researched banks».
 
 ## Weak / Boring Territories
 - صورة باهتة أو مظلمة أو ماي عكر (D-029): الصعوبة من الجزء أو الوضعية.
-- أي رقم أو حقيقة مو في البنك تحت. والأوزان ما تنسأل.
+- أي رقم أو حقيقة مو في البنوك تحت. والأوزان ما تنسأل.
 - جزء يحتمل جوابين: زعنفة ظهرية فوق الماي (قرش أو دلفين)، ظهر رمادي أو نافورة بروحها،
   وجه الفقمة وشواربها (كلب أو قضاعة أو أسد البحر)، لوامس القنديل، ذراع نجم البحر بروحها.
 
@@ -80,6 +81,145 @@
 متر، أسنان القرش الأبيض الكبير حوالي 300. كل قالب له قياس واحد، فما يجي حملين في نفس الدفعة.
 **محجوب:** طول القرش الأبيض، نبض قلب الحوت الأزرق، طول الحوت الأزرق، حمل حوت العنبر، عدد بيض
 السلحفاة، وكل الأوزان.
+
+## Researched banks (owner, 2026-12-19)
+
+عوائل نصية من حقائق مبحوثة، وكل حقيقة لها مصدرين مستقلين. كل سؤال وخياراته ورقمه من `bank` بالحرف، والمصادر والمستبعد في `content-sources/animals/marine/` (`DATA.md`). الحيوانات هنا أوسع من قائمة الصور (D-142)، ومن السؤال النصي بس. كل قالب ينوقف لحاله بـ`"status": "paused"`.
+
+### أرقام من حياته › كم طوله؟ (`sea-body-numbers` › `how-long`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| صغير الحوت الأزرق يوم ينولد، كم طوله تقريبًا؟ | 7.0 متر | 0 إلى 10 |
+| حوت العنبر توّه مولود، كم طوله تقريبًا؟ | 4.0 متر | 0 إلى 10 |
+| كم طول صغير الأوركا أول ما يطلع من بطن أمه تقريبًا؟ | 2.4 متر | 0 إلى 10 |
+| النروال هو الحوت اللي له ناب طويل قدّامه. المولود منه كم طوله تقريبًا؟ | 1.5 متر | 0 إلى 10 |
+| الزعنفة الواقفة على ظهر ذكر الأوركا، لين كم يوصل ارتفاعها تقريبًا؟ | 1.8 متر | 0 إلى 10 |
+| لو قست أطول ناب عند النروال، كم متر يطلع معك تقريبًا؟ | 3.0 متر | 0 إلى 10 |
+| ذكر الفظ أنيابه طويلة بشكل مبالغ فيه. أقصى طول للناب الواحد كم تقريبًا؟ | 1.0 متر | 0 إلى 10 |
+| أكبر سلطعون في العالم لو فرد أرجله، كم متر من طرف لطرف تقريبًا؟ | 3.7 متر | 0 إلى 10 |
+| قرش الحوت يفتح فمه ويصفّي الماي. أعرض فم له كم متر تقريبًا؟ | 1.5 متر | 0 إلى 10 |
+| قرش المطرقة الكبير، أطول واحد فيهم كم متر تقريبًا؟ | 6.0 متر | 0 إلى 10 |
+| لو مدّدت أكبر سمكة أبو سيف مع سيفها، كم طولها تقريبًا؟ | 4.5 متر | 0 إلى 10 |
+| السلحفاة الجلدية أكبر سلحفاة عايشة. الكبيرة منها في العادة يوصل طولها لين كم تقريبًا؟ | 2.1 متر | 0 إلى 10 |
+| قنديل البحر الصندوقي جسمه قد الراس. أطول خيط من خيوطه اللاسعة كم متر تقريبًا؟ | 3.0 متر | 0 إلى 10 |
+
+### أرقام من حياته › كم عددها؟ (`sea-body-numbers` › `how-many`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| السمكة المنفوخة لها فم كأنه منقار. هالمنقار مكوّن من كم سن؟ | 4 سن | 0 إلى 60 |
+| قنفذ البحر كله شوك وما يبان له فم، بس عنده أسنان. كم سن؟ | 5 سن | 0 إلى 60 |
+| الحبار عنده أذرع قصيرة ومعها لوامس طويلة. كم المجموع؟ | 10 طرف | 0 إلى 60 |
+| قنديل البحر الصندوقي شكله كيس شفاف، بس له عيون! كم عين؟ | 24 عين | 0 إلى 60 |
+| نجم البحر المعروف له 5 أذرع. بس فيه نوع اسمه نجم دوّار الشمس، لين كم ذراع يوصل؟ | 24 ذراع | 0 إلى 60 |
+| افتح فم الأوركا وعدّ أسنانها. أكثر عدد ممكن تلقاه كم سن؟ | 56 سن | 0 إلى 60 |
+| الاستاكوزا كم رجل لها، لو حسبنا المقصّين الكبار معها؟ | 10 رجل | 0 إلى 60 |
+
+### أرقام من حياته › كم بالمية؟ (`sea-body-numbers` › `how-percent`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| فقمة الفيل تتنفس هوا مثلنا. وهي في البحر، كم بالمية من وقتها تقضيه تحت الماي تقريبًا؟ | 90 % | 0 إلى 100 |
+| فيه قروش تبيض وقروش تولد. كم بالمية من أنواع القرش تبيض تقريبًا؟ | 40 % | 0 إلى 100 |
+| حوت العنبر مشهور براسه الضخم. راسه كم بالمية من طول جسمه تقريبًا؟ | 33 % | 0 إلى 100 |
+| سمكة الببغاء لا صحت بدت تاكل. كم بالمية من يومها رايح في الأكل تقريبًا؟ | 90 % | 0 إلى 100 |
+| الشعاب المرجانية ما تغطي حتى 1% من قاع البحر. بس كم بالمية من كائنات البحر تعتمد عليها تقريبًا؟ | 25 % | 0 إلى 100 |
+
+### لين وين يوصل؟ › كم سرعته؟ (`sea-limits` › `top-speed`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| الفظ شكله ثقيل وكسلان. لو شد حيله في السباحة، كم سرعته تقريبًا؟ | 35 كم/س | 0 إلى 100 |
+| ثعلب البحر وهو غاطس يسبح، كم أقصى سرعته تقريبًا؟ | 9 كم/س | 0 إلى 100 |
+
+### لين وين يوصل؟ › كم سنة يعيش؟ (`sea-limits` › `max-age`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| فيه حوت في القطب الشمالي يعتبرونه أطول الثدييات عمر. العلماء يقولون إنه ممكن يعدّي كم سنة؟ | 200 سنة | 0 إلى 250 |
+| يتوقعون إن الاستاكوزا الأمريكية ممكن تعمّر لين كم سنة تقريبًا؟ | 100 سنة | 0 إلى 250 |
+| جدّة الأوركا تقود العيلة سنين. العلماء يقدّرون إنها ممكن تعيش لين كم سنة تقريبًا؟ | 90 سنة | 0 إلى 250 |
+| الأطوم، بقرة البحر اللي عندنا في البحر الأحمر والخليج، لين كم سنة ممكن يعيش تقريبًا؟ | 70 سنة | 0 إلى 250 |
+| الفظ في الطبيعة، يعيش عادة لين كم سنة تقريبًا؟ | 40 سنة | 0 إلى 250 |
+
+### لين وين يوصل؟ › كم متر ينزل؟ (`sea-limits` › `how-deep`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| التونة زرقاء الزعنفة تغوص كثير تدوّر أكلها. لين كم متر توصل غوصاتها العادية تقريبًا؟ | 1000 متر | 0 إلى 3500 |
+| البيلوغا، الحوت الأبيض اللي كأنه يبتسم، لين كم متر يقدر ينزل تحت الماي تقريبًا؟ | 1000 متر | 0 إلى 3500 |
+| قرش المطرقة الكبير يحب الماي القريب من السطح. أعمق شي ينزل له كم متر تقريبًا؟ | 300 متر | 0 إلى 3500 |
+
+### حيل البحر › وش يسوي لو خاف؟ (`sea-tricks` › `scared-move`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| السمكة المنفوخة إذا خافت تصير كورة. بإيش تنفخ نفسها؟ | ماي تبلعه بسرعة | غاز يطلع من دمها · عضلات تتمدد تحت جلدها · دهون مخزّنة في بطنها |
+| خيار البحر شكله ما يقدر يدافع عن نفسه. وش ممكن يسوي إذا هجموا عليه؟ | يرمي شي من أعضاء بطنه | يطلع صوت عالي يخرّع · ينطّ لين سطح الماي · يكهرب اللي يلمسه |
+| الاستاكوزا تمشي قدّام على مهلها. إذا انخرعت كيف تهرب؟ | تسبح على ورا بضربات ذيلها | تركض على جنبها مثل السلطعون · تتكوّر وتتدحرج على القاع · تطفو فوق بدون حركة |
+| حبر الأخطبوط يغطي على نظر المفترس. وش بعد يخرّب عليه؟ | حاسة الشم | السمع · التوازن · الإحساس بالحرارة |
+| الأخطبوط المقلّد يدخل في حفرة ويطلّع ذراعين مخططة بس، كل وحدة في جهة. مين يقلّد؟ | ثعبان البحر | نجم البحر · السلطعون · حصان البحر |
+
+### حيل البحر › وش فايدته؟ (`sea-tricks` › `body-use`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| الفظ ما يستعمل أنيابه للتهديد بس. وش بعد يسوي فيها؟ | يغرزها في الجليد ويسحب جسمه فوق | ينبش فيها القاع عن المحار · يطعن فيها السمك ويشيله · يدفّي فيها جسمه من الشمس |
+| راس قرش المطرقة ليش عريض؟ وش أكثر شي يفيده؟ | يوزّع حسّاساته فيلقى الفريسة أسهل | يخزّن فيه دهون للشتا · يطرق فيه الصخور لين تتكسر · يسمّع فيه باقي القروش صوته |
+| الريمورا هي السمكة اللي تلزق في القرش بلزّاقة فوق راسها. هاللزّاقة وش أصلها؟ | زعنفة الظهر وتغيّر شكلها | شفايفها لفّت لفوق · قشور كبيرة تجمّعت · لسان طالع من جمجمتها |
+| ثعلب البحر عنده جيب من جلده تحت إبطه. وش يحط فيه؟ | أكله وحجر يكسر فيه الصدف | صغيره إذا تعب من السباحة · هوا احتياطي للغوص · زيت يدهن فيه فروه |
+| افتح فم السلحفاة الجلدية تلقى حلقها كله أشواك. وش فايدتها؟ | تمسك قنديل البحر لا ينزلق برا | تطحن قشور السلطعون · تخرّع القرش إذا قرّب · تنظّف أسنانها من الطحالب |
+| النروال يسمونه يونيكورن البحر. القرن اللي في وجهه وش هو في الحقيقة؟ | سن طال لين طلع برا | عظم نابت من جمجمته · شعر متلاصق مثل قرن الكركدن · زعنفة تصلّبت مع العمر |
+| أبو سيف كيف يستعمل سيفه مع السمك اللي يصيده؟ | يضرب فيه يمين ويسار | يشكّ السمكة ويرفعها · يحفر فيه الرمل عنها · يشفط فيه مثل المصّاصة |
+| شقائق البحر تلسع السمك، بس سمكة المهرج (نيمو) ساكنة داخلها. وش اللي يحميها؟ | طبقة مخاط على جلدها | قشور سميكة مثل الدرع · سم أقوى من سمها · سرعتها بين الأذرع |
+| فيه سلطعون يزيّن ظهره بأعشاب وإسفنج عشان يتخبّى. كيف يثبّتها عليه؟ | شعيرات معقوفة على ظهره | صمغ يطلع من فمه · رمل مبلول يكبسه · خيوط يربطها بمقصّه |
+| سمكة الأعماق اللي قدّام وجهها لمبة، وطلعت في فيلم نيمو. الضو من وين يجي؟ | بكتيريا مضيئة ساكنة فيها | كهربا تطلع من عضلاتها · انعكاس ضو الشمس · أكل مضيء تخزّنه في اللمبة |
+| فيه قرش ذيله طويل قريب من نص طوله. وش يسوي فيه إذا لقى سمك؟ | يجلده فيه مثل السوط | يلفّه عليه مثل الحبل · يلوّح فيه كأنه طُعم · يحفر فيه الرمل عنه |
+
+### حيل البحر › كيف عايش؟ (`sea-tricks` › `odd-life`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| ثعلب البحر ينام وهو طافي على ظهره. كيف يضمن إن الموج ما ياخذه؟ | يلفّ على نفسه أعشاب البحر | يحط حجر ثقيل على بطنه · يمسك الصخر بأسنانه · ينفخ فروه لين يثبت |
+| فيه أنواع من سمكة الببغاء قبل النوم تجهّز لها فراش كل ليلة. وش هو؟ | كيس مخاط تلفّه على نفسها | حفرة رمل على قدّها · كومة صدف فاضي · ورقة نبات كبيرة تغطّيها |
+| حوت العنبر وهو نايم، كيف وضعية جسمه؟ | واقف بالطول مثل العمود | منبطح على القاع · مقلوب وبطنه فوق · ملفوف مثل الحلقة |
+| السلمون يرجع من البحر لنفس النهر اللي انولد فيه. وش أكثر شي يدلّه إذا قرّب؟ | ريحة ماي النهر | صوت الشلالات · لون القاع · صغار السلمون اللي تستقبله |
+| السلطعون الناسك يسكن صدف غيره. إذا لقت شلّة منهم صدفة كبيرة فاضية، وش ممكن يسوون؟ | يصفّون بالحجم ويتبادلون | يكسرونها ويتقاسمون القطع · يسكنون فيها كلهم مع بعض · يدفنونها لين يكبر واحد منهم |
+| الدلفين كيف يعرّف بنفسه لباقي الدلافين؟ | بصفّارة خاصة فيه مثل الاسم | بقفزة لها عدد معيّن · بخطوط يرسمها بالفقاعات · بضربة ذيل على الماي |
+| الحوت الأحدب مشهور بأغانيه الطويلة. مين اللي يغني؟ | الذكور | الإناث لصغارها · الصغار ينادون أمهاتهم · القطيع كله سوا مثل الكورال |
+| فيه قنديل بحر صغير يسمونه الخالد. وش يسوي إذا تعب أو كبر؟ | يرجع لمرحلة طفولته ويبدأ من جديد | ينام في الجليد مئات السنين · ينقسم قطع كل وحدة تصير قنديل · يبدّل جلده كل سنة مثل الحية |
+| رمل أبيض ناعم على شواطئ الجزر، جزء كبير منه يجي من سمكة الببغاء. كيف؟ | تاكل المرجان ويطلع منها رمل | تحتّ قشورها على الصخور · تحفر القاع وترميه للشاطئ · أسنانها تطيح وتنطحن |
+
+### ما توقعتها › وين مكانه؟ وش حقيقته؟ (`sea-surprises` › `inside-out`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| الاستاكوزا وين تمضغ أكلها؟ | في معدتها | بأطراف مقصّها · تحت ذيلها · ما تمضغ، تبلعه سايل |
+| الاستاكوزا من وين تتبوّل؟ | من وجهها | من آخر ذيلها · من بطن مقصّها · من مفاصل رجولها |
+| نجم البحر له عيون بسيطة. وين مكانها؟ | في أطراف أذرعه | حول فمه من تحت · في نص ظهره · ورا كل مصّاصة |
+| نجم البحر فمه صغير، بس ياكل محار أكبر من فمه. كيف؟ | يطلّع معدته برا ويهضم | يكسره بضربات أذرعه · ينقر الصدفة بأسنانه · يستنى غيره يفتحه له |
+| قنفذ البحر كورة شوك. وين فمه؟ | من تحت، لازق بالقاع | فوق في القمة · على الجنب بين الشوك · في راس كل شوكة |
+| اللؤلؤة الطبيعية غالبًا تبدأ من إيش داخل المحارة؟ | كائن طفيلي دخل عليها | حبة رمل دخلت بالغلط · بيضة ما فقست · قطرة مطر وصلتها |
+| يقولون القرش لو وقف عن السباحة يموت. وش الصح؟ | فيه أنواع ترتاح على القاع عادي | صح على كل القروش · يموت بس لو وقف في الليل · الصغار بس يقدرون يوقفون |
+| النافورة اللي تطلع من ظهر الحوت الأزرق، وش هي في الأساس؟ | نفَسه الدافي لا لقى هوا بارد | ماي بلعه ويرجّعه · ماي يبرّد فيه مخّه · ماي يطلّعه من معدته مع الأكل |
+| قنديل البحر بعد ما يهضم أكله، من وين يطلّع الفضلات؟ | من نفس فمه | من أطراف أذرعه · من فتحة فوق راسه · تذوب وتطلع من جلده |
+| الأخطبوط يمر من فتحات صغيرة ما تصدقها. وش الشي الوحيد القاسي فيه اللي يحدد له الفتحة؟ | منقاره | أضلاعه · عموده الفقري · عظام أذرعه |
+| السبيدج (الحبار أبو عظمة) أستاذ في تغيير ألوانه. وش الغريب في نظره؟ | ما يميّز الألوان | ما يشوف إلا في الليل · يشوف بعين وحدة بس · ما يشوف إلا الشي المتحرك |
+| حصان البحر ياكل طول اليوم تقريبًا وما يشبع. ليش؟ | ما عنده معدة تخزّن الأكل | يطعم صغاره من فمه · يحرق طاقة كثيرة في السباحة السريعة · فمه يطيّح نص الأكل |
+
+### ما توقعتها › مين فيهم؟ (`sea-surprises` › `who-of-four`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| الأطوم (بقرة البحر)، مين أقرب قريب له من هالأربعة؟ | الفيل | البقرة · الدلفين · الفقمة |
+| مين عنده أكبر مخ من بين كل الحيوانات؟ | حوت العنبر | الحوت الأزرق · الفيل الأفريقي · الدلفين |
+| مين من هالأربعة عيونه أكبر؟ | الحبار العملاق | الحوت الأزرق · الفيل · قرش الحوت |
+| مين فروه أكثف؟ | ثعلب البحر | الدب القطبي · الثعلب القطبي · الأرنب |
+| مين من هالأربعة أقوى صوت مسجّل له بالديسيبل؟ | حوت العنبر | الأسد · الفيل · الحوت الأزرق |
+| أغلب السمك حرارته من حرارة الماي. مين من هالسمك جسمه يدفّي نفسه؟ | التونة زرقاء الزعنفة | الهامور · سمكة المهرج · السمكة المنفوخة |
+| مين من هالأربعة ما يقدر يدخل كله داخل صدفته؟ | السلحفاة البحرية | سلحفاة البر · الحلزون · السلطعون الناسك |
+| سلطعون حدوة الحصان شكله خوذة تمشي. مين أقرب له من هالأربعة؟ | العنكبوت | السلطعون العادي · الاستاكوزا · السلحفاة البحرية |
 
 ## Machine-Readable Family Catalog
 
@@ -1169,6 +1309,2784 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
         "match"
       ],
       "status": "active"
+    },
+    {
+      "familyKey": "sea-body-numbers",
+      "name": "أرقام من حياته",
+      "description": "رقم من جسم حيوان بحري أو يومه: طول، عدد، أو كم بالمية. الفريقين يخمّنون على المؤشّر والأقرب يفوز (D-010، D-050). نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/sea-body-numbers.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يتخيل حجم الحيوان أو شكله ويقارنه بشي يعرفه، ثم يخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "how-long",
+          "name": "كم طوله؟",
+          "brief": "طول شي تتخيله بالمتر: مولود، ناب، زعنفة، فم أو الجسم كله؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.34,
+          "evidenceType": "none",
+          "capacity": 13
+        },
+        {
+          "key": "how-many",
+          "name": "كم عددها؟",
+          "brief": "عدد ينعدّ: عيون، أسنان، أذرع، أو أيام وشهور مسجّلة؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.2,
+          "evidenceType": "none",
+          "capacity": 7
+        },
+        {
+          "key": "how-percent",
+          "name": "كم بالمية؟",
+          "brief": "نسبة من جسمه أو يومه أو من كائنات البحر؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.25,
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "bank": [
+        {
+          "key": "blue-newborn-length",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "A blue whale calf is about 7 m long at birth. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "الحوت الأزرق",
+            "blue whale"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/blue-whale/",
+              "quote": "calves are about 7 meters (23 feet) long"
+            },
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/facts/mammals/blue-whale/",
+              "quote": "Blue whale calves measure about 7 m (23 ft.) in length."
+            }
+          ],
+          "prompt": "صغير الحوت الأزرق يوم ينولد، كم طوله تقريبًا؟",
+          "correctValue": 7.0,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "sperm-newborn-length",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "A sperm whale calf is about 4 m (13 ft) long at birth. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "حوت العنبر",
+            "sperm whale"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/sperm-whale",
+              "quote": "a single calf, about 13 feet long, is born"
+            },
+            {
+              "source": "Marine Mammal Center",
+              "url": "https://www.marinemammalcenter.org/animal-care/learn-about-marine-mammals/cetaceans/sperm-whale",
+              "quote": "Newborn calves are 13 feet long and weigh about a ton."
+            }
+          ],
+          "prompt": "حوت العنبر توّه مولود، كم طوله تقريبًا؟",
+          "correctValue": 4.0,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "orca-newborn-length",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "An orca calf is about 2.4 m long at birth. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "الأوركا",
+            "orca"
+          ],
+          "readings": [
+            {
+              "source": "US Fish & Wildlife Service",
+              "url": "https://www.fws.gov/species/orca-orcinus-orca",
+              "quote": "are about 2.4 m long (8 ft)"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Orca",
+              "quote": "are about 2.4 m (7 ft 10 in) long"
+            }
+          ],
+          "prompt": "كم طول صغير الأوركا أول ما يطلع من بطن أمه تقريبًا؟",
+          "correctValue": 2.4,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "narwhal-newborn-length",
+          "variant": "how-long",
+          "difficulty": "hard",
+          "brief": "A newborn narwhal is about 1.5 m long. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "النروال",
+            "narwhal"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Monodon_monoceros/",
+              "quote": "Newborn narwhals measure about 1.5 m in length"
+            },
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/narwhal",
+              "quote": "Calves are approximately 5 feet in length"
+            }
+          ],
+          "prompt": "النروال هو الحوت اللي له ناب طويل قدّامه. المولود منه كم طوله تقريبًا؟",
+          "correctValue": 1.5,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "orca-dorsal-fin",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "A male orca’s dorsal fin can reach about 1.8 m tall. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "الأوركا",
+            "orca"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/orca/",
+              "quote": "their dorsal fin can be up to 1.8 meters (6 feet) tall"
+            },
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/all-about/killer-whale/characteristics/",
+              "quote": "Reaching a height of up to 1.8 m (6 ft.) in a large adult male"
+            }
+          ],
+          "prompt": "الزعنفة الواقفة على ظهر ذكر الأوركا، لين كم يوصل ارتفاعها تقريبًا؟",
+          "correctValue": 1.8,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "narwhal-tusk-length",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "A narwhal tusk can grow to about 3 m. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "النروال",
+            "narwhal"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Monodon_monoceros/",
+              "quote": "which can grow to 3 m in length"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/narwhal",
+              "quote": "swordlike, spiral tusk up to 10 feet long"
+            }
+          ],
+          "prompt": "لو قست أطول ناب عند النروال، كم متر يطلع معك تقريبًا؟",
+          "correctValue": 3.0,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "walrus-tusk-length",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "Walrus tusks can reach about 1 m in males. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "الفظ",
+            "walrus"
+          ],
+          "readings": [
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/all-about/walrus/characteristics/",
+              "quote": "Tusks can grow to a length of 100 cm (39 in.) in males"
+            },
+            {
+              "source": "BBC Discover Wildlife",
+              "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/walrus-facts",
+              "quote": "which can grow up to 1m long"
+            }
+          ],
+          "prompt": "ذكر الفظ أنيابه طويلة بشكل مبالغ فيه. أقصى طول للناب الواحد كم تقريبًا؟",
+          "correctValue": 1.0,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "spider-crab-span",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "The Japanese spider crab can span about 3.7 m from claw to claw. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "السلطعون العنكبوتي الياباني",
+            "Japanese spider crab"
+          ],
+          "readings": [
+            {
+              "source": "Georgia Aquarium",
+              "url": "https://www.georgiaaquarium.org/animal/japanese-spider-crab/",
+              "quote": "The species has been known to grow up to 12 feet (3.7 m) across."
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/japanese-spider-crab",
+              "quote": "spanning up to 12.5 feet from the tip of one front claw to the other"
+            }
+          ],
+          "prompt": "أكبر سلطعون في العالم لو فرد أرجله، كم متر من طرف لطرف تقريبًا؟",
+          "correctValue": 3.7,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "whale-shark-mouth",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "A whale shark’s mouth can be about 1.5 m wide. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "قرش الحوت",
+            "whale shark"
+          ],
+          "readings": [
+            {
+              "source": "Aquarium of the Pacific",
+              "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/whale_shark",
+              "quote": "Its large mouth, which can be up to 1.5 m (4.9 ft) wide"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Whale_shark",
+              "quote": "was reported to have a mouth measuring 1.55 m (5 ft 1.0 in) across"
+            }
+          ],
+          "prompt": "قرش الحوت يفتح فمه ويصفّي الماي. أعرض فم له كم متر تقريبًا؟",
+          "correctValue": 1.5,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "great-hammerhead-length",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "The great hammerhead can grow to about 6 m (20 ft). (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "قرش المطرقة",
+            "hammerhead shark"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/great-hammerhead-shark/",
+              "quote": "capable of growing up to 6 meters (20 feet) long"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/hammerhead-sharks",
+              "quote": "It can grow up to 20 feet in length"
+            }
+          ],
+          "prompt": "قرش المطرقة الكبير، أطول واحد فيهم كم متر تقريبًا؟",
+          "correctValue": 6.0,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "swordfish-length",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "A swordfish can reach about 4.5 m in length. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "أبو سيف",
+            "swordfish"
+          ],
+          "readings": [
+            {
+              "source": "Woods Hole (WHOI)",
+              "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/swordfish/",
+              "quote": "4.5 meters (15 feet) in length"
+            },
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/swordfish/",
+              "quote": "these fish can grow to 4.45 meters (14.6 feet) long"
+            }
+          ],
+          "prompt": "لو مدّدت أكبر سمكة أبو سيف مع سيفها، كم طولها تقريبًا؟",
+          "correctValue": 4.5,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "leatherback-length",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "The leatherback, the largest turtle, can grow to about 2.1 m (7 ft). (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "سلحفاة",
+            "السلحفاة البحرية",
+            "sea turtle"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/leatherback-turtle/",
+              "quote": "Leatherbacks can grow up to 2.1 meters (7 feet) long"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/reptiles/facts/leatherback-sea-turtle",
+              "quote": "growing up to seven feet long"
+            }
+          ],
+          "prompt": "السلحفاة الجلدية أكبر سلحفاة عايشة. الكبيرة منها في العادة يوصل طولها لين كم تقريبًا؟",
+          "correctValue": 2.1,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "box-jelly-tentacles",
+          "variant": "how-long",
+          "difficulty": "medium",
+          "brief": "A box jellyfish’s tentacles can reach about 3 m. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "قنديل البحر",
+            "jellyfish"
+          ],
+          "readings": [
+            {
+              "source": "BBC Discover Wildlife",
+              "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/box-jellyfish",
+              "quote": "its tentacles grow to a maximum of three metres"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/box-jellyfish",
+              "quote": "can reach 10 feet in length"
+            }
+          ],
+          "prompt": "قنديل البحر الصندوقي جسمه قد الراس. أطول خيط من خيوطه اللاسعة كم متر تقريبًا؟",
+          "correctValue": 3.0,
+          "slider": {
+            "min": 0,
+            "max": 10,
+            "step": 0.1,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "puffer-teeth",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "A pufferfish has four teeth fused into a beak. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "السمكة المنفوخة",
+            "pufferfish"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/pufferfish",
+              "quote": "All have four teeth that are fused together into a beak-like form."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Tetraodontidae",
+              "quote": "referring to the four teeth of the type genus"
+            }
+          ],
+          "prompt": "السمكة المنفوخة لها فم كأنه منقار. هالمنقار مكوّن من كم سن؟",
+          "correctValue": 4,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سن"
+          }
+        },
+        {
+          "key": "urchin-teeth",
+          "variant": "how-many",
+          "difficulty": "hard",
+          "brief": "A sea urchin has five teeth. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "قنفذ البحر",
+            "sea urchin"
+          ],
+          "readings": [
+            {
+              "source": "Natural History Museum",
+              "url": "https://www.nhm.ac.uk/discover/sea-urchins-strange-and-spiny-wonders-of-the-ocean.html",
+              "quote": "includes complex jaws and five self-sharpening teeth"
+            },
+            {
+              "source": "askabiologist.asu.edu",
+              "url": "https://askabiologist.asu.edu/sea-urchin-anatomy",
+              "quote": "There are five teeth in most sea urchins"
+            }
+          ],
+          "prompt": "قنفذ البحر كله شوك وما يبان له فم، بس عنده أسنان. كم سن؟",
+          "correctValue": 5,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سن"
+          }
+        },
+        {
+          "key": "squid-limbs",
+          "variant": "how-many",
+          "difficulty": "easy",
+          "brief": "A squid has 10 limbs: eight arms and two tentacles. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "الحبار",
+            "squid"
+          ],
+          "readings": [
+            {
+              "source": "BBC Discover Wildlife",
+              "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/squid-vs-octopus",
+              "quote": "has not just eight arms but also two tentacles"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-squid",
+              "quote": "they have eight arms and two longer feeding tentacles"
+            }
+          ],
+          "prompt": "الحبار عنده أذرع قصيرة ومعها لوامس طويلة. كم المجموع؟",
+          "correctValue": 10,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "طرف"
+          }
+        },
+        {
+          "key": "box-jelly-eyes",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "A box jellyfish has 24 eyes. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "قنديل البحر",
+            "jellyfish"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/science/article/why-box-jellyfish-always-have-four-eyes-on-the-sky",
+              "quote": "it finds its way around with no fewer than 24 eyes"
+            },
+            {
+              "source": "blogs.ucl.ac.uk",
+              "url": "https://blogs.ucl.ac.uk/researchers-in-museums/2018/05/10/question-of-the-week-why-do-box-jellyfish-have-eyes",
+              "quote": "And not just one or two eyes, but 24 in total."
+            }
+          ],
+          "prompt": "قنديل البحر الصندوقي شكله كيس شفاف، بس له عيون! كم عين؟",
+          "correctValue": 24,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "عين"
+          }
+        },
+        {
+          "key": "sunflower-star-arms",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "The sunflower sea star can have up to 24 arms. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "نجم البحر",
+            "starfish"
+          ],
+          "readings": [
+            {
+              "source": "aquarium.ucsd.edu",
+              "url": "https://aquarium.ucsd.edu/animals/sunflower-sea-star",
+              "quote": "Sunflower Stars can grow up to 24 arms"
+            },
+            {
+              "source": "Aquarium of the Pacific",
+              "url": "https://aquariumofpacific.org/onlinelearningcenter/species/sunflower_sea_star",
+              "quote": "It has fifteen to twenty-four arms"
+            }
+          ],
+          "prompt": "نجم البحر المعروف له 5 أذرع. بس فيه نوع اسمه نجم دوّار الشمس، لين كم ذراع يوصل؟",
+          "correctValue": 24,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "ذراع"
+          }
+        },
+        {
+          "key": "orca-max-teeth",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "An orca has at most 56 teeth (40–56). (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "الأوركا",
+            "orca"
+          ],
+          "readings": [
+            {
+              "source": "Aquarium of the Pacific",
+              "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/killer_whale_orca",
+              "quote": "These dolphins have 40 to 56 conical-shaped teeth"
+            },
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/all-about/killer-whale/characteristics/",
+              "quote": "(40 to 56 teeth total)"
+            }
+          ],
+          "prompt": "افتح فم الأوركا وعدّ أسنانها. أكثر عدد ممكن تلقاه كم سن؟",
+          "correctValue": 56,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "سن"
+          }
+        },
+        {
+          "key": "lobster-legs",
+          "variant": "how-many",
+          "difficulty": "easy",
+          "brief": "A lobster has 10 legs, counting the two big claws. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "الاستاكوزا",
+            "lobster"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/american-lobster",
+              "quote": "a large shrimp-like body and 10 legs, two of which are large, strong claws"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lobster",
+              "quote": "Three of their five pairs of legs have claws"
+            }
+          ],
+          "prompt": "الاستاكوزا كم رجل لها، لو حسبنا المقصّين الكبار معها؟",
+          "correctValue": 10,
+          "slider": {
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "رجل"
+          }
+        },
+        {
+          "key": "elephant-seal-underwater-share",
+          "variant": "how-percent",
+          "difficulty": "medium",
+          "brief": "At sea, elephant seals spend about 90% of their time underwater. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "فقمة الفيل",
+            "elephant seal"
+          ],
+          "readings": [
+            {
+              "source": "nwf.org",
+              "url": "https://www.nwf.org/Magazines/National-Wildlife/1999/Testing-the-Depths-of-Life",
+              "quote": "elephant seals spend about 90 percent of their time underwater"
+            },
+            {
+              "source": "US National Park Service",
+              "url": "https://www.nps.gov/pore/learn/nature/elephant_seals.htm",
+              "quote": "90 percent of that time is spent underwater"
+            }
+          ],
+          "prompt": "فقمة الفيل تتنفس هوا مثلنا. وهي في البحر، كم بالمية من وقتها تقضيه تحت الماي تقريبًا؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          }
+        },
+        {
+          "key": "sharks-lay-eggs-share",
+          "variant": "how-percent",
+          "difficulty": "medium",
+          "brief": "About 40% of shark species lay eggs; the rest give birth. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "قرش",
+            "القرش",
+            "shark"
+          ],
+          "readings": [
+            {
+              "source": "maralliance.org",
+              "url": "https://maralliance.org/do-all-sharks-lay-eggs/",
+              "quote": "About 40% of shark species, and all species of skates, lay eggs."
+            },
+            {
+              "source": "worldatlas.com",
+              "url": "https://worldatlas.com/articles/do-sharks-lay-eggs.html",
+              "quote": "40% of all shark species lay eggs"
+            }
+          ],
+          "prompt": "فيه قروش تبيض وقروش تولد. كم بالمية من أنواع القرش تبيض تقريبًا؟",
+          "correctValue": 40,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          }
+        },
+        {
+          "key": "sperm-whale-head-share",
+          "variant": "how-percent",
+          "difficulty": "easy",
+          "brief": "A sperm whale’s head is about a third of its body length. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "حوت العنبر",
+            "sperm whale"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/sperm-whale",
+              "quote": "accounting for about one-third of their total body length"
+            },
+            {
+              "source": "adfg.alaska.gov",
+              "url": "https://www.adfg.alaska.gov/index.cfm?adfg=spermwhale.printerfriendly",
+              "quote": "is about a third the length of their body"
+            }
+          ],
+          "prompt": "حوت العنبر مشهور براسه الضخم. راسه كم بالمية من طول جسمه تقريبًا؟",
+          "correctValue": 33,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          }
+        },
+        {
+          "key": "parrotfish-eating-share",
+          "variant": "how-percent",
+          "difficulty": "medium",
+          "brief": "Parrotfish spend about 90% of the day feeding. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "سمكة الببغاء",
+            "parrotfish"
+          ],
+          "readings": [
+            {
+              "source": "nature.org",
+              "url": "https://www.nature.org/en-us/get-involved/how-to-help/animals-we-protect/parrotfish/",
+              "quote": "spend about 90% of their day eating algae"
+            },
+            {
+              "source": "dan.org",
+              "url": "https://dan.org/alert-diver/article/parrotfish-grazers-of-the-reef/",
+              "quote": "Parrotfish spend 90 percent of their time feeding"
+            }
+          ],
+          "prompt": "سمكة الببغاء لا صحت بدت تاكل. كم بالمية من يومها رايح في الأكل تقريبًا؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          }
+        },
+        {
+          "key": "reef-life-share",
+          "variant": "how-percent",
+          "difficulty": "medium",
+          "brief": "Coral reefs cover under 1% of the sea floor but support about 25% of marine life. (sources in content-sources/animals/marine/sea-body-numbers.json). Text question, no picture.",
+          "subject": [
+            "المرجان",
+            "coral"
+          ],
+          "readings": [
+            {
+              "source": "epa.gov",
+              "url": "https://www.epa.gov/coral-reefs/basic-information-about-coral-reefs",
+              "quote": "An estimated 25 percent of all marine life"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/corals-1",
+              "quote": "supporting about 25 percent of all marine creatures"
+            }
+          ],
+          "prompt": "الشعاب المرجانية ما تغطي حتى 1% من قاع البحر. بس كم بالمية من كائنات البحر تعتمد عليها تقريبًا؟",
+          "correctValue": 25,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "sea-limits",
+      "name": "لين وين يوصل؟",
+      "description": "أقصى ما يوصل له حيوان بحري: سرعة، عمر، عمق. الفريقين يخمّنون على المؤشّر والأقرب يفوز (D-010، D-050). نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/sea-limits.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يقارن بسيارة أو عمر إنسان أو عمق غواص ويخمّن.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "top-speed",
+          "name": "كم سرعته؟",
+          "brief": "أقصى سرعة بالكيلو في الساعة؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.2,
+          "evidenceType": "none",
+          "capacity": 2
+        },
+        {
+          "key": "max-age",
+          "name": "كم سنة يعيش؟",
+          "brief": "أقصى عمر معروف أو متوقع بالسنين؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.2,
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "how-deep",
+          "name": "كم متر ينزل؟",
+          "brief": "أغمق مكان يوصله بالمتر؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "batchShare": 0.2,
+          "evidenceType": "none",
+          "capacity": 3
+        }
+      ],
+      "bank": [
+        {
+          "key": "walrus-speed",
+          "variant": "top-speed",
+          "difficulty": "medium",
+          "brief": "A walrus can swim in short bursts of up to 35 km/h. (sources in content-sources/animals/marine/sea-limits.json). Text question, no picture.",
+          "subject": [
+            "الفظ",
+            "walrus"
+          ],
+          "readings": [
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/all-about/walrus/adaptations/",
+              "quote": "They are capable of short bursts of up to 35 kph (21.7 mph)."
+            },
+            {
+              "source": "BBC Discover Wildlife",
+              "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/walrus-facts",
+              "quote": "with a top speed of up to 35km/h"
+            }
+          ],
+          "prompt": "الفظ شكله ثقيل وكسلان. لو شد حيله في السباحة، كم سرعته تقريبًا؟",
+          "correctValue": 35,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "كم/س"
+          }
+        },
+        {
+          "key": "sea-otter-speed",
+          "variant": "top-speed",
+          "difficulty": "medium",
+          "brief": "A sea otter swims at up to 9 km/h under water. (sources in content-sources/animals/marine/sea-limits.json). Text question, no picture.",
+          "subject": [
+            "ثعلب البحر",
+            "sea otter"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Enhydra_lutris/",
+              "quote": "9 km per hour under water"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sea_otter",
+              "quote": "is capable of speeds of up to 9 kilometres per hour"
+            }
+          ],
+          "prompt": "ثعلب البحر وهو غاطس يسبح، كم أقصى سرعته تقريبًا؟",
+          "correctValue": 9,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "كم/س"
+          }
+        },
+        {
+          "key": "bowhead-age",
+          "variant": "max-age",
+          "difficulty": "medium",
+          "brief": "Bowhead whales may live over 200 years. (sources in content-sources/animals/marine/sea-limits.json). Text question, no picture.",
+          "subject": [
+            "الحوت مقوّس الراس",
+            "bowhead whale"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/bowhead-whale/",
+              "quote": "Bowhead whales may live to be over 200 years old"
+            },
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/bowhead-whale",
+              "quote": "evidence suggests they can live over 200 years"
+            }
+          ],
+          "prompt": "فيه حوت في القطب الشمالي يعتبرونه أطول الثدييات عمر. العلماء يقولون إنه ممكن يعدّي كم سنة؟",
+          "correctValue": 200,
+          "slider": {
+            "min": 0,
+            "max": 250,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "lobster-age",
+          "variant": "max-age",
+          "difficulty": "medium",
+          "brief": "American lobsters may live to be about 100 years old. (sources in content-sources/animals/marine/sea-limits.json). Text question, no picture.",
+          "subject": [
+            "الاستاكوزا",
+            "lobster"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/american-lobster",
+              "quote": "some American lobsters may live to be 100 years old"
+            },
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/american-lobster/",
+              "quote": "it is believed they may live to be 100 years old"
+            }
+          ],
+          "prompt": "يتوقعون إن الاستاكوزا الأمريكية ممكن تعمّر لين كم سنة تقريبًا؟",
+          "correctValue": 100,
+          "slider": {
+            "min": 0,
+            "max": 250,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "orca-age",
+          "variant": "max-age",
+          "difficulty": "medium",
+          "brief": "Wild female orcas can live up to about 90 years. (sources in content-sources/animals/marine/sea-limits.json). Text question, no picture.",
+          "subject": [
+            "الأوركا",
+            "orca"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/killer-whale",
+              "quote": "can live up to at least 90 years"
+            },
+            {
+              "source": "Aquarium of the Pacific",
+              "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/killer_whale_orca",
+              "quote": "The maximum lifespan of female orcas in the wild is believed to be 80 to 90 years"
+            }
+          ],
+          "prompt": "جدّة الأوركا تقود العيلة سنين. العلماء يقدّرون إنها ممكن تعيش لين كم سنة تقريبًا؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 0,
+            "max": 250,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dugong-age",
+          "variant": "max-age",
+          "difficulty": "hard",
+          "brief": "Dugongs can live about 70 years. (sources in content-sources/animals/marine/sea-limits.json). Text question, no picture.",
+          "subject": [
+            "الأطوم",
+            "dugong"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Dugong_dugon/",
+              "quote": "Dugongs have lifespans of 70 years or more in the wild"
+            },
+            {
+              "source": "carnegiemnh.org",
+              "url": "https://carnegiemnh.org/d-is-for-dugong/",
+              "quote": "dugongs may live up to 70 years"
+            }
+          ],
+          "prompt": "الأطوم، بقرة البحر اللي عندنا في البحر الأحمر والخليج، لين كم سنة ممكن يعيش تقريبًا؟",
+          "correctValue": 70,
+          "slider": {
+            "min": 0,
+            "max": 250,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "walrus-age",
+          "variant": "max-age",
+          "difficulty": "medium",
+          "brief": "Walruses live up to about 40 years. (sources in content-sources/animals/marine/sea-limits.json). Text question, no picture.",
+          "subject": [
+            "الفظ",
+            "walrus"
+          ],
+          "readings": [
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Odobenus_rosmarus/",
+              "quote": "The average lifespan for walruses is between 30 to 40 years in the wild."
+            },
+            {
+              "source": "BBC Discover Wildlife",
+              "url": "https://www.discoverwildlife.com/animal-facts/marine-animals/walrus-facts",
+              "quote": "The average lifespan of a walrus is up to 40 years"
+            }
+          ],
+          "prompt": "الفظ في الطبيعة، يعيش عادة لين كم سنة تقريبًا؟",
+          "correctValue": 40,
+          "slider": {
+            "min": 0,
+            "max": 250,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "bluefin-depth",
+          "variant": "how-deep",
+          "difficulty": "medium",
+          "brief": "Atlantic bluefin tuna dive to about 1,000 m. (sources in content-sources/animals/marine/sea-limits.json). Text question, no picture.",
+          "subject": [
+            "التونة",
+            "tuna"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/western-atlantic-bluefin-tuna",
+              "quote": "frequently dive to depths of 500 to 1,000 meters"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Thunnus_thynnus/",
+              "quote": "occupy depths from the surface to 1000 meters"
+            }
+          ],
+          "prompt": "التونة زرقاء الزعنفة تغوص كثير تدوّر أكلها. لين كم متر توصل غوصاتها العادية تقريبًا؟",
+          "correctValue": 1000,
+          "slider": {
+            "min": 0,
+            "max": 3500,
+            "step": 10,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "beluga-depth",
+          "variant": "how-deep",
+          "difficulty": "medium",
+          "brief": "Belugas can dive to about 1,000 m. (sources in content-sources/animals/marine/sea-limits.json). Text question, no picture.",
+          "subject": [
+            "البيلوغا",
+            "beluga whale"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/beluga-whale",
+              "quote": "diving to 1,000-meter depths for up to 25 minutes"
+            },
+            {
+              "source": "Georgia Aquarium",
+              "url": "https://www.georgiaaquarium.org/animal/beluga-whale/",
+              "quote": "Belugas can reach depths of 3,300 ft."
+            }
+          ],
+          "prompt": "البيلوغا، الحوت الأبيض اللي كأنه يبتسم، لين كم متر يقدر ينزل تحت الماي تقريبًا؟",
+          "correctValue": 1000,
+          "slider": {
+            "min": 0,
+            "max": 3500,
+            "step": 10,
+            "unit": "متر"
+          }
+        },
+        {
+          "key": "great-hammerhead-depth",
+          "variant": "how-deep",
+          "difficulty": "hard",
+          "brief": "The great hammerhead is found down to about 300 m. (sources in content-sources/animals/marine/sea-limits.json). Text question, no picture.",
+          "subject": [
+            "قرش المطرقة",
+            "hammerhead shark"
+          ],
+          "readings": [
+            {
+              "source": "Georgia Aquarium",
+              "url": "https://www.georgiaaquarium.org/animal/great-hammerhead-shark/",
+              "quote": "may occasionally be found at depths to 984 feet (300 m)"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Sphyrna_mokarran/",
+              "quote": "They are found between 1 to 300 meters"
+            }
+          ],
+          "prompt": "قرش المطرقة الكبير يحب الماي القريب من السطح. أعمق شي ينزل له كم متر تقريبًا؟",
+          "correctValue": 300,
+          "slider": {
+            "min": 0,
+            "max": 3500,
+            "step": 10,
+            "unit": "متر"
+          }
+        }
+      ]
+    },
+    {
+      "familyKey": "sea-tricks",
+      "name": "حيل البحر",
+      "description": "حيل حيوانات البحر: كيف تهرب، وش فايدة الجزء الغريب، وكيف تعيش يومها. سؤال قصير بأربع خيارات من نفس النوع، كل واحد يغري، وواحد صح. نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/sea-tricks.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يتخيل الموقف ويستبعد الحيلة اللي ما تركب على الحيوان.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "scared-move",
+          "name": "وش يسوي لو خاف؟",
+          "brief": "حركة الحيوان إذا هدّده شي؛ السؤال من bank بالحرف.",
+          "batchShare": 0.2,
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "body-use",
+          "name": "وش فايدته؟",
+          "brief": "عضو غريب ووش شغلته أو أصله الحقيقي؛ السؤال من bank بالحرف.",
+          "batchShare": 0.3,
+          "evidenceType": "none",
+          "capacity": 11
+        },
+        {
+          "key": "odd-life",
+          "name": "كيف عايش؟",
+          "brief": "نومه ورجعته وكلامه وحياته اليومية؛ السؤال من bank بالحرف.",
+          "batchShare": 0.34,
+          "evidenceType": "none",
+          "capacity": 9
+        }
+      ],
+      "bank": [
+        {
+          "key": "puffer-swallows-water",
+          "variant": "scared-move",
+          "difficulty": "medium",
+          "brief": "Pufferfish inflate by quickly swallowing a lot of water into an elastic stomach. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "السمكة المنفوخة",
+            "pufferfish"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/pufferfish",
+              "quote": "the ability to quickly ingest huge amounts of water"
+            },
+            {
+              "source": "practicalfishkeeping.co.uk",
+              "url": "https://www.practicalfishkeeping.co.uk/fishkeeping-answers/how-do-pufferfish-inflate/",
+              "quote": "Pufferfish inflate by rapidly pumping water into their stomach."
+            }
+          ],
+          "prompt": "السمكة المنفوخة إذا خافت تصير كورة. بإيش تنفخ نفسها؟",
+          "options": [
+            "ماي تبلعه بسرعة",
+            "غاز يطلع من دمها",
+            "عضلات تتمدد تحت جلدها",
+            "دهون مخزّنة في بطنها"
+          ],
+          "reasons": [
+            "شكلها كأنها بالونة غاز",
+            "الانتفاخ يذكّر بنفخ العضلات",
+            "بطنها هو اللي يكبر"
+          ]
+        },
+        {
+          "key": "sea-cucumber-ejects-organs",
+          "variant": "scared-move",
+          "difficulty": "medium",
+          "brief": "A threatened sea cucumber can eject some of its internal organs. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "خيار البحر",
+            "sea cucumber"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/sea-cucumbers",
+              "quote": "jettison some of their internal organs"
+            },
+            {
+              "source": "UT Marine Science Institute",
+              "url": "https://utmsi.utexas.edu/science-and-the-sea/print-article/this-cool-cucumber-regrows-itself/",
+              "quote": "when they have to protect themselves, they turn themselves inside out and eject their intestines"
+            }
+          ],
+          "prompt": "خيار البحر شكله ما يقدر يدافع عن نفسه. وش ممكن يسوي إذا هجموا عليه؟",
+          "options": [
+            "يرمي شي من أعضاء بطنه",
+            "يطلع صوت عالي يخرّع",
+            "ينطّ لين سطح الماي",
+            "يكهرب اللي يلمسه"
+          ],
+          "reasons": [
+            "التخويف بالصوت حركة معروفة عند الحيوانات",
+            "الهروب لفوق منطقي",
+            "فيه حيوانات بحر تكهرب فعلًا"
+          ]
+        },
+        {
+          "key": "lobster-escapes-backward",
+          "variant": "scared-move",
+          "difficulty": "medium",
+          "brief": "A lobster escapes by swimming backward with its tail. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "الاستاكوزا",
+            "lobster"
+          ],
+          "readings": [
+            {
+              "source": "Mental Floss",
+              "url": "https://www.mentalfloss.com/article/57241/25-delicious-facts-about-lobsters",
+              "quote": "they propel themselves backward by pumping their tails"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Lobster",
+              "quote": "they swim backward quickly when they flee by curling and uncurling their abdomens"
+            }
+          ],
+          "prompt": "الاستاكوزا تمشي قدّام على مهلها. إذا انخرعت كيف تهرب؟",
+          "options": [
+            "تسبح على ورا بضربات ذيلها",
+            "تركض على جنبها مثل السلطعون",
+            "تتكوّر وتتدحرج على القاع",
+            "تطفو فوق بدون حركة"
+          ],
+          "reasons": [
+            "السلطعون قريبها ويركض على جنبه",
+            "درعها يخليك تتخيلها تتكوّر",
+            "تشتيت المفترس بالتظاهر بالموت فكرة معقولة"
+          ]
+        },
+        {
+          "key": "octopus-ink-smell",
+          "variant": "scared-move",
+          "difficulty": "medium",
+          "brief": "Octopus ink also interferes with a predator’s sense of smell. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "أخطبوط",
+            "الأخطبوط",
+            "octopus"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus",
+              "quote": "contains a substance that dulls a predator's sense of smell"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Octopus",
+              "quote": "to interfere with the attacker's sense of smell"
+            }
+          ],
+          "prompt": "حبر الأخطبوط يغطي على نظر المفترس. وش بعد يخرّب عليه؟",
+          "options": [
+            "حاسة الشم",
+            "السمع",
+            "التوازن",
+            "الإحساس بالحرارة"
+          ],
+          "reasons": [
+            "السمع مهم للصيد في البحر",
+            "الدوخة تبان نتيجة منطقية",
+            "فيه مفترسات تحس بأشياء غير النظر"
+          ]
+        },
+        {
+          "key": "mimic-octopus-sea-snake",
+          "variant": "scared-move",
+          "difficulty": "medium",
+          "brief": "The mimic octopus hides in a hole and shows two banded arms like a sea snake. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "أخطبوط",
+            "الأخطبوط",
+            "octopus"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/mimic-octopus",
+              "quote": "To mimic the sea snake, for example, the octopus tucks into a hole, sticking just two arms out"
+            },
+            {
+              "source": "UT Marine Science Institute",
+              "url": "https://utmsi.utexas.edu/science-and-the-sea/radio-program/mimic-octopus/",
+              "quote": "extends the other two to resemble a venomous sea snake"
+            }
+          ],
+          "prompt": "الأخطبوط المقلّد يدخل في حفرة ويطلّع ذراعين مخططة بس، كل وحدة في جهة. مين يقلّد؟",
+          "options": [
+            "ثعبان البحر",
+            "نجم البحر",
+            "السلطعون",
+            "حصان البحر"
+          ],
+          "reasons": [
+            "أذرعه طالعة من نص واحد",
+            "يطلّع أطرافه من الحفرة فعلًا",
+            "ذيله رفيع ومخطط"
+          ]
+        },
+        {
+          "key": "walrus-tusks-haul",
+          "variant": "body-use",
+          "difficulty": "medium",
+          "brief": "A walrus uses its tusks to haul itself out onto ice. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "الفظ",
+            "walrus"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/walrus",
+              "quote": "They use them to haul their enormous bodies out of frigid waters"
+            },
+            {
+              "source": "SeaWorld",
+              "url": "https://seaworld.org/animals/all-about/walrus/characteristics/",
+              "quote": "The primary functions of the tusks are establishing social dominance and hauling out onto ice or rocky shores."
+            }
+          ],
+          "prompt": "الفظ ما يستعمل أنيابه للتهديد بس. وش بعد يسوي فيها؟",
+          "options": [
+            "يغرزها في الجليد ويسحب جسمه فوق",
+            "ينبش فيها القاع عن المحار",
+            "يطعن فيها السمك ويشيله",
+            "يدفّي فيها جسمه من الشمس"
+          ],
+          "reasons": [
+            "شكلها كأنها مجرفة وكانوا يحسبونها كذا",
+            "شكلها مثل الحربة",
+            "فيه طيور تستعمل مناقيرها للحرارة"
+          ]
+        },
+        {
+          "key": "hammerhead-head-use",
+          "variant": "body-use",
+          "difficulty": "medium",
+          "brief": "The wide head spreads the hammerhead’s sensors and helps it find prey. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "قرش المطرقة",
+            "hammerhead shark"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/hammerhead-sharks",
+              "quote": "spreading their highly specialized sensory organs over their wide, mallet-shaped head"
+            },
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/great-hammerhead-shark/",
+              "quote": "enhances the shark's ability to detect prey through specialized sensory organs"
+            }
+          ],
+          "prompt": "راس قرش المطرقة ليش عريض؟ وش أكثر شي يفيده؟",
+          "options": [
+            "يوزّع حسّاساته فيلقى الفريسة أسهل",
+            "يخزّن فيه دهون للشتا",
+            "يطرق فيه الصخور لين تتكسر",
+            "يسمّع فيه باقي القروش صوته"
+          ],
+          "reasons": [
+            "راسه كبير كأنه مخزن",
+            "اسمه مطرقة فتحسبه يطرق",
+            "الأشكال العريضة تذكّر بالسماعة"
+          ]
+        },
+        {
+          "key": "remora-disc-origin",
+          "variant": "body-use",
+          "difficulty": "hard",
+          "brief": "A remora’s suction disc is a modified dorsal fin. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "الريمورا",
+            "remora"
+          ],
+          "readings": [
+            {
+              "source": "BBC Discover Wildlife",
+              "url": "https://www.discoverwildlife.com/fish/how-do-remoras-stick-to-their-hosts",
+              "quote": "which is actually a modified dorsal fin"
+            },
+            {
+              "source": "UT Marine Science Institute",
+              "url": "https://utmsi.utexas.edu/science-and-the-sea/print-article/hitching-a-ride-on-a-shark/",
+              "quote": "The suction disc is actually a highly modified fin"
+            }
+          ],
+          "prompt": "الريمورا هي السمكة اللي تلزق في القرش بلزّاقة فوق راسها. هاللزّاقة وش أصلها؟",
+          "options": [
+            "زعنفة الظهر وتغيّر شكلها",
+            "شفايفها لفّت لفوق",
+            "قشور كبيرة تجمّعت",
+            "لسان طالع من جمجمتها"
+          ],
+          "reasons": [
+            "اللزق بالفم هو اللي يجي في البال",
+            "شكلها مخطط مثل القشور",
+            "فيه سمك ألسنته غريبة"
+          ]
+        },
+        {
+          "key": "otter-armpit-pocket",
+          "variant": "body-use",
+          "difficulty": "medium",
+          "brief": "Sea otters keep food and a rock in loose skin pouches under the forelegs. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "ثعلب البحر",
+            "sea otter"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sea_otter",
+              "quote": "sometimes a rock that is used to break open shellfish and clams"
+            },
+            {
+              "source": "ifaw.org",
+              "url": "https://www.ifaw.org/uk/animals/sea-otters",
+              "quote": "store them in their underarm pockets"
+            }
+          ],
+          "prompt": "ثعلب البحر عنده جيب من جلده تحت إبطه. وش يحط فيه؟",
+          "options": [
+            "أكله وحجر يكسر فيه الصدف",
+            "صغيره إذا تعب من السباحة",
+            "هوا احتياطي للغوص",
+            "زيت يدهن فيه فروه"
+          ],
+          "reasons": [
+            "الكنغر يشيل صغيره في جيبه",
+            "يغوص كثير فيحتاج هوا",
+            "فروه يحتاج عناية طول اليوم"
+          ]
+        },
+        {
+          "key": "leatherback-throat-spines",
+          "variant": "body-use",
+          "difficulty": "medium",
+          "brief": "Backward-pointing spines in the leatherback’s throat stop jellyfish slipping out. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "سلحفاة",
+            "السلحفاة البحرية",
+            "sea turtle"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/leatherback-turtle",
+              "quote": "backward-pointing spines that help retain gelatinous prey"
+            },
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/leatherback-turtle/",
+              "quote": "backwards-pointing spines to help keep their soft-bodied prey down"
+            }
+          ],
+          "prompt": "افتح فم السلحفاة الجلدية تلقى حلقها كله أشواك. وش فايدتها؟",
+          "options": [
+            "تمسك قنديل البحر لا ينزلق برا",
+            "تطحن قشور السلطعون",
+            "تخرّع القرش إذا قرّب",
+            "تنظّف أسنانها من الطحالب"
+          ],
+          "reasons": [
+            "الأشواك تبان للطحن",
+            "منظرها مرعب فعلًا",
+            "فيه حيوانات لها طرق غريبة للتنظيف"
+          ]
+        },
+        {
+          "key": "narwhal-tusk-is-tooth",
+          "variant": "body-use",
+          "difficulty": "easy",
+          "brief": "The narwhal’s “horn” is a long tooth. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "النروال",
+            "narwhal"
+          ],
+          "readings": [
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/narwhal/",
+              "quote": "is actually a long, spiraled tooth!"
+            },
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/narwhal",
+              "quote": "Male narwhals have a tooth that grows into a long"
+            }
+          ],
+          "prompt": "النروال يسمونه يونيكورن البحر. القرن اللي في وجهه وش هو في الحقيقة؟",
+          "options": [
+            "سن طال لين طلع برا",
+            "عظم نابت من جمجمته",
+            "شعر متلاصق مثل قرن الكركدن",
+            "زعنفة تصلّبت مع العمر"
+          ],
+          "reasons": [
+            "قرون الغزلان من عظم",
+            "قرن الكركدن فعلًا كذا",
+            "شكله بعيد عن الأسنان"
+          ]
+        },
+        {
+          "key": "swordfish-bill-slash",
+          "variant": "body-use",
+          "difficulty": "medium",
+          "brief": "A swordfish slashes prey with its bill from side to side. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "أبو سيف",
+            "swordfish"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/north-atlantic-swordfish",
+              "quote": "They capture prey by slashing their bill back and forth"
+            },
+            {
+              "source": "Woods Hole (WHOI)",
+              "url": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/swordfish/",
+              "quote": "the swordfish slashes larger prey with its distinctive, swordlike bill"
+            }
+          ],
+          "prompt": "أبو سيف كيف يستعمل سيفه مع السمك اللي يصيده؟",
+          "options": [
+            "يضرب فيه يمين ويسار",
+            "يشكّ السمكة ويرفعها",
+            "يحفر فيه الرمل عنها",
+            "يشفط فيه مثل المصّاصة"
+          ],
+          "reasons": [
+            "الكرتون دايم يرسمه يشكّ",
+            "فيه سمك يدوّر أكله في الرمل",
+            "حصان البحر يشفط بخشمه"
+          ]
+        },
+        {
+          "key": "clownfish-mucus",
+          "variant": "body-use",
+          "difficulty": "easy",
+          "brief": "A mucus coat protects clownfish from the anemone’s sting. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "سمكة المهرج",
+            "clownfish"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/clownfish",
+              "quote": "A layer of mucus on the clownfish's skin makes it immune"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Amphiprioninae",
+              "quote": "The ability of clownfish to avoid being stung is attributed to their mucus coating."
+            }
+          ],
+          "prompt": "شقائق البحر تلسع السمك، بس سمكة المهرج (نيمو) ساكنة داخلها. وش اللي يحميها؟",
+          "options": [
+            "طبقة مخاط على جلدها",
+            "قشور سميكة مثل الدرع",
+            "سم أقوى من سمها",
+            "سرعتها بين الأذرع"
+          ],
+          "reasons": [
+            "القشور دفاع معروف",
+            "السم بالسم فكرة تعجب",
+            "حركتها فعلًا سريعة"
+          ]
+        },
+        {
+          "key": "decorator-crab-velcro",
+          "variant": "body-use",
+          "difficulty": "medium",
+          "brief": "Decorator crabs attach seaweed and sponges to hooked hairs on the shell. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "السلطعون",
+            "crab"
+          ],
+          "readings": [
+            {
+              "source": "kqed.org",
+              "url": "https://www.kqed.org/science/1602625/decorator-crabs-make-high-fashion-at-low-tide",
+              "quote": "they have these hooked hairs all over their shells"
+            },
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/decorator-crab/",
+              "quote": "fasten them to hooked bristles, called setae, on the back of its shell"
+            }
+          ],
+          "prompt": "فيه سلطعون يزيّن ظهره بأعشاب وإسفنج عشان يتخبّى. كيف يثبّتها عليه؟",
+          "options": [
+            "شعيرات معقوفة على ظهره",
+            "صمغ يطلع من فمه",
+            "رمل مبلول يكبسه",
+            "خيوط يربطها بمقصّه"
+          ],
+          "reasons": [
+            "كائنات بحر كثيرة تطلّع مادة لزجة",
+            "الرمل حوله وأسهل شي",
+            "المقص يعرف يمسك ويلفّ"
+          ]
+        },
+        {
+          "key": "anglerfish-light-source",
+          "variant": "body-use",
+          "difficulty": "medium",
+          "brief": "The anglerfish’s lure is lit by glowing bacteria living in it. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "سمكة الصنارة",
+            "anglerfish"
+          ],
+          "readings": [
+            {
+              "source": "Woods Hole (WHOI)",
+              "url": "https://www.whoi.edu/anglerfish/",
+              "quote": "are bioluminescent bacteria"
+            },
+            {
+              "source": "news.cornell.edu",
+              "url": "https://news.cornell.edu/node/302036",
+              "quote": "basically a pole with a light bulb on its end, where bioluminescent bacteria live"
+            }
+          ],
+          "prompt": "سمكة الأعماق اللي قدّام وجهها لمبة، وطلعت في فيلم نيمو. الضو من وين يجي؟",
+          "options": [
+            "بكتيريا مضيئة ساكنة فيها",
+            "كهربا تطلع من عضلاتها",
+            "انعكاس ضو الشمس",
+            "أكل مضيء تخزّنه في اللمبة"
+          ],
+          "reasons": [
+            "فيه سمك يكهرب فعلًا",
+            "فيه عيون حيوانات تلمع من الانعكاس",
+            "تاكل كائنات تضوي فعلًا"
+          ]
+        },
+        {
+          "key": "thresher-tail-whip",
+          "variant": "body-use",
+          "difficulty": "medium",
+          "brief": "Thresher sharks whip their long tail to stun fish. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "القرش الدرّاس",
+            "thresher shark"
+          ],
+          "readings": [
+            {
+              "source": "Scientific American",
+              "url": "https://www.scientificamerican.com/article/sharks-whip-their-tail-stun-prey/",
+              "quote": "Sharks Whip Their Tails to Stun Prey"
+            },
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/38086-sharks-stun-prey-with-tail-slaps.html",
+              "quote": "Thresher sharks use their long tails to smack and stun fish"
+            }
+          ],
+          "prompt": "فيه قرش ذيله طويل قريب من نص طوله. وش يسوي فيه إذا لقى سمك؟",
+          "options": [
+            "يجلده فيه مثل السوط",
+            "يلفّه عليه مثل الحبل",
+            "يلوّح فيه كأنه طُعم",
+            "يحفر فيه الرمل عنه"
+          ],
+          "reasons": [
+            "طوله يسمح له يلفّ",
+            "فيه سمك يصيد بالطُعم",
+            "فيه قروش تدوّر أكلها في القاع"
+          ]
+        },
+        {
+          "key": "otter-kelp-anchor",
+          "variant": "odd-life",
+          "difficulty": "medium",
+          "brief": "Sea otters wrap themselves in kelp to stay put while resting. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "ثعلب البحر",
+            "sea otter"
+          ],
+          "readings": [
+            {
+              "source": "ifaw.org",
+              "url": "https://www.ifaw.org/uk/animals/sea-otters",
+              "quote": "they wrap themselves in kelp to stay anchored while sleeping"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/sea-otter",
+              "quote": "in which they entangle themselves to provide anchorage"
+            }
+          ],
+          "prompt": "ثعلب البحر ينام وهو طافي على ظهره. كيف يضمن إن الموج ما ياخذه؟",
+          "options": [
+            "يلفّ على نفسه أعشاب البحر",
+            "يحط حجر ثقيل على بطنه",
+            "يمسك الصخر بأسنانه",
+            "ينفخ فروه لين يثبت"
+          ],
+          "reasons": [
+            "الحجر معه فعلًا بس للأكل",
+            "الأسنان قوية وتمسك",
+            "الهوا في فروه حقيقي لكنه للدفا"
+          ]
+        },
+        {
+          "key": "parrotfish-cocoon",
+          "variant": "odd-life",
+          "difficulty": "medium",
+          "brief": "Some parrotfish sleep inside a mucus cocoon they make each night. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "سمكة الببغاء",
+            "parrotfish"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/parrotfish",
+              "quote": "envelope themselves in a transparent cocoon made of mucous"
+            },
+            {
+              "source": "nature.org",
+              "url": "https://www.nature.org/en-us/get-involved/how-to-help/animals-we-protect/parrotfish/",
+              "quote": "wrapping themselves in a safety cocoon made of mucus"
+            }
+          ],
+          "prompt": "فيه أنواع من سمكة الببغاء قبل النوم تجهّز لها فراش كل ليلة. وش هو؟",
+          "options": [
+            "كيس مخاط تلفّه على نفسها",
+            "حفرة رمل على قدّها",
+            "كومة صدف فاضي",
+            "ورقة نبات كبيرة تغطّيها"
+          ],
+          "reasons": [
+            "الدفن في الرمل عادة عند سمك كثير",
+            "البيت من الصدف منطقي",
+            "التغطية بالنبات تبان ذكية"
+          ]
+        },
+        {
+          "key": "sperm-whale-sleeps-vertical",
+          "variant": "odd-life",
+          "difficulty": "easy",
+          "brief": "Sperm whales nap in a vertical position. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "حوت العنبر",
+            "sperm whale"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/photography/article/sperm-whales-nap-sleeping-photography-spd",
+              "quote": "the whale's vertical sleeping position"
+            },
+            {
+              "source": "news.st-andrews.ac.uk",
+              "url": "https://news.st-andrews.ac.uk/?p=17109",
+              "quote": "sperm whales eerily floating vertically in a motionless manner"
+            }
+          ],
+          "prompt": "حوت العنبر وهو نايم، كيف وضعية جسمه؟",
+          "options": [
+            "واقف بالطول مثل العمود",
+            "منبطح على القاع",
+            "مقلوب وبطنه فوق",
+            "ملفوف مثل الحلقة"
+          ],
+          "reasons": [
+            "القاع يبان مكان راحة",
+            "ثعلب البحر ينام على ظهره",
+            "القطط تنام كذا"
+          ]
+        },
+        {
+          "key": "salmon-smell-home",
+          "variant": "odd-life",
+          "difficulty": "medium",
+          "brief": "Salmon find their birth stream by smell. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "السلمون",
+            "salmon"
+          ],
+          "readings": [
+            {
+              "source": "usgs.gov",
+              "url": "https://www.usgs.gov/faqs/how-do-salmon-know-where-their-home-when-they-return-ocean",
+              "quote": "they start using smell to find their way back to their home stream"
+            },
+            {
+              "source": "gi.alaska.edu",
+              "url": "https://www.gi.alaska.edu/alaska-science-forum/salmon-sense-smell",
+              "quote": "through their acute sense of smell"
+            }
+          ],
+          "prompt": "السلمون يرجع من البحر لنفس النهر اللي انولد فيه. وش أكثر شي يدلّه إذا قرّب؟",
+          "options": [
+            "ريحة ماي النهر",
+            "صوت الشلالات",
+            "لون القاع",
+            "صغار السلمون اللي تستقبله"
+          ],
+          "reasons": [
+            "الصوت ينتقل بعيد في الماي",
+            "العين أول شي نفكر فيه",
+            "السمك يمشي مع بعض"
+          ]
+        },
+        {
+          "key": "hermit-crab-queue",
+          "variant": "odd-life",
+          "difficulty": "hard",
+          "brief": "Hermit crabs line up by size to swap shells. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "السلطعون الناسك",
+            "hermit crab"
+          ],
+          "readings": [
+            {
+              "source": "Scientific American",
+              "url": "https://scientificamerican.com/article/life-shell-game-hermit-crabs-exchange-shells",
+              "quote": "the animals queue up by size in descending order"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/hermit-crabs",
+              "quote": "hermit crabs will form a line, biggest to smallest"
+            }
+          ],
+          "prompt": "السلطعون الناسك يسكن صدف غيره. إذا لقت شلّة منهم صدفة كبيرة فاضية، وش ممكن يسوون؟",
+          "options": [
+            "يصفّون بالحجم ويتبادلون",
+            "يكسرونها ويتقاسمون القطع",
+            "يسكنون فيها كلهم مع بعض",
+            "يدفنونها لين يكبر واحد منهم"
+          ],
+          "reasons": [
+            "التقاسم يبان عادل",
+            "الزحمة في بيت واحد تنفع للشتا",
+            "التخزين فكرة ذكية"
+          ]
+        },
+        {
+          "key": "dolphin-name-whistle",
+          "variant": "odd-life",
+          "difficulty": "medium",
+          "brief": "Each bottlenose dolphin has its own signature whistle, like a name. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "دلفين",
+            "الدلفين",
+            "dolphin"
+          ],
+          "readings": [
+            {
+              "source": "ifaw.org",
+              "url": "https://www.ifaw.org/ca-en/animals/bottlenose-dolphins",
+              "quote": "Each dolphin has a unique whistle used to identify itself"
+            },
+            {
+              "source": "news.st-andrews.ac.uk",
+              "url": "https://news.st-andrews.ac.uk/archive/dolphins-respond-to-individual-names/",
+              "quote": "signature whistles as a way of addressing or labelling animals on an individual basis"
+            }
+          ],
+          "prompt": "الدلفين كيف يعرّف بنفسه لباقي الدلافين؟",
+          "options": [
+            "بصفّارة خاصة فيه مثل الاسم",
+            "بقفزة لها عدد معيّن",
+            "بخطوط يرسمها بالفقاعات",
+            "بضربة ذيل على الماي"
+          ],
+          "reasons": [
+            "القفز أكثر شي نشوفه",
+            "الفقاعات فعلًا يلعبون فيها",
+            "ضرب الذيل إشارة عندهم"
+          ]
+        },
+        {
+          "key": "humpback-singers",
+          "variant": "odd-life",
+          "difficulty": "medium",
+          "brief": "It is the male humpbacks that sing the long songs. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "حوت أحدب",
+            "الحوت الأحدب",
+            "humpback whale"
+          ],
+          "readings": [
+            {
+              "source": "US National Park Service",
+              "url": "https://www.nps.gov/kefj/learn/nature/humpback-whale.htm",
+              "quote": "Male humpback whales sing songs in their winter breeding grounds."
+            },
+            {
+              "source": "Oceana",
+              "url": "https://oceana.org/marine-life/humpback-whale/",
+              "quote": "males will compose intricate songs"
+            }
+          ],
+          "prompt": "الحوت الأحدب مشهور بأغانيه الطويلة. مين اللي يغني؟",
+          "options": [
+            "الذكور",
+            "الإناث لصغارها",
+            "الصغار ينادون أمهاتهم",
+            "القطيع كله سوا مثل الكورال"
+          ],
+          "reasons": [
+            "الأم تغني لصغيرها فكرة حلوة",
+            "الصغار دايم ينادون",
+            "يعيشون ويصيدون مع بعض أحيانًا"
+          ]
+        },
+        {
+          "key": "immortal-jelly",
+          "variant": "odd-life",
+          "difficulty": "medium",
+          "brief": "The immortal jellyfish can turn back into a polyp and start its life again. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "قنديل البحر",
+            "jellyfish"
+          ],
+          "readings": [
+            {
+              "source": "Natural History Museum",
+              "url": "https://nhm.ac.uk/discover/immortal-jellyfish-secret-to-cheating-death.html",
+              "quote": "can actually reverse its life cycle"
+            },
+            {
+              "source": "aqua.org",
+              "url": "https://aqua.org/stories/2017-12-06-j-is-for-jellies",
+              "quote": "The immortal jelly can regress from a medusa back into a polyp, restarting its lifecycle from the beginning."
+            }
+          ],
+          "prompt": "فيه قنديل بحر صغير يسمونه الخالد. وش يسوي إذا تعب أو كبر؟",
+          "options": [
+            "يرجع لمرحلة طفولته ويبدأ من جديد",
+            "ينام في الجليد مئات السنين",
+            "ينقسم قطع كل وحدة تصير قنديل",
+            "يبدّل جلده كل سنة مثل الحية"
+          ],
+          "reasons": [
+            "فكرة التجميد مشهورة في الأفلام",
+            "الانقسام معروف عند كائنات ثانية",
+            "تبديل الجلد يوحي بالتجدد"
+          ]
+        },
+        {
+          "key": "parrotfish-sand",
+          "variant": "odd-life",
+          "difficulty": "medium",
+          "brief": "Much white reef sand is coral ground up and excreted by parrotfish. (sources in content-sources/animals/marine/sea-tricks.json). Text question, no picture.",
+          "subject": [
+            "سمكة الببغاء",
+            "parrotfish"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/parrotfish",
+              "quote": "is actually the ground-up, undigested coral they excrete"
+            },
+            {
+              "source": "nature.org",
+              "url": "https://www.nature.org/en-us/get-involved/how-to-help/animals-we-protect/parrotfish/",
+              "quote": "parrotfish create the very sand on our beaches"
+            }
+          ],
+          "prompt": "رمل أبيض ناعم على شواطئ الجزر، جزء كبير منه يجي من سمكة الببغاء. كيف؟",
+          "options": [
+            "تاكل المرجان ويطلع منها رمل",
+            "تحتّ قشورها على الصخور",
+            "تحفر القاع وترميه للشاطئ",
+            "أسنانها تطيح وتنطحن"
+          ],
+          "reasons": [
+            "القشور تبان بيضا وناعمة",
+            "حفر القاع يطلّع رمل فعلًا",
+            "أسنانها كثيرة ومعروفة"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "sea-surprises",
+      "name": "ما توقعتها",
+      "description": "أشياء في جسم حيوان البحر أو قرابته عكس اللي نتوقعه. سؤال قصير بأربع خيارات من نفس النوع، كل واحد يغري، وواحد صح. نص بس بدون صورة. السؤال وجوابه من bank بالحرف (content-sources/animals/marine/sea-surprises.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "اللاعب يقرر هل الجواب البديهي فخ أو لا.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "inside-out",
+          "name": "وين مكانه؟ وش حقيقته؟",
+          "brief": "عضو في مكان ما تتوقعه، أو معلومة مشهورة غلط؛ السؤال من bank بالحرف.",
+          "batchShare": 0.34,
+          "evidenceType": "none",
+          "capacity": 12
+        },
+        {
+          "key": "who-of-four",
+          "name": "مين فيهم؟",
+          "brief": "واحد من أربعة حيوانات معروفة عنده الصفة؛ السؤال من bank بالحرف.",
+          "batchShare": 0.25,
+          "evidenceType": "none",
+          "capacity": 8
+        }
+      ],
+      "bank": [
+        {
+          "key": "lobster-chews-in-stomach",
+          "variant": "inside-out",
+          "difficulty": "medium",
+          "brief": "Lobsters grind food with tooth-like structures in the stomach. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "الاستاكوزا",
+            "lobster"
+          ],
+          "readings": [
+            {
+              "source": "Mental Floss",
+              "url": "https://www.mentalfloss.com/article/57241/25-delicious-facts-about-lobsters",
+              "quote": "made up of three teeth-like structures"
+            },
+            {
+              "source": "time.com",
+              "url": "https://time.com/3184569/11-lobster-facts-that-will-leave-you-shell-shocked/",
+              "quote": "They chew with their stomachs."
+            }
+          ],
+          "prompt": "الاستاكوزا وين تمضغ أكلها؟",
+          "options": [
+            "في معدتها",
+            "بأطراف مقصّها",
+            "تحت ذيلها",
+            "ما تمضغ، تبلعه سايل"
+          ],
+          "reasons": [
+            "المقص هو اللي يكسر",
+            "ذيلها قوي وعضلي",
+            "العنكبوت ياكل كذا"
+          ]
+        },
+        {
+          "key": "lobster-pees-from-face",
+          "variant": "inside-out",
+          "difficulty": "hard",
+          "brief": "Lobsters urinate from the front of the head. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "الاستاكوزا",
+            "lobster"
+          ],
+          "readings": [
+            {
+              "source": "Mental Floss",
+              "url": "https://www.mentalfloss.com/article/57241/25-delicious-facts-about-lobsters",
+              "quote": "Lobsters pee out of their faces."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/American_lobster",
+              "quote": "Lobsters have two urinary bladders, located on either side of the head."
+            }
+          ],
+          "prompt": "الاستاكوزا من وين تتبوّل؟",
+          "options": [
+            "من وجهها",
+            "من آخر ذيلها",
+            "من بطن مقصّها",
+            "من مفاصل رجولها"
+          ],
+          "reasons": [
+            "هذا المكان المتوقع",
+            "المقص فيه سوائل",
+            "عندها 10 أرجل ومفاصل كثيرة"
+          ]
+        },
+        {
+          "key": "starfish-eyes-place",
+          "variant": "inside-out",
+          "difficulty": "medium",
+          "brief": "Starfish have simple eyes at the tips of their arms. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "نجم البحر",
+            "starfish"
+          ],
+          "readings": [
+            {
+              "source": "earthsky.org",
+              "url": "https://earthsky.org/science-wire/starfish-have-eyes-at-the-tips-of-their-arms/",
+              "quote": "Starfish have eyes at the tips of their arms"
+            },
+            {
+              "source": "Animal Diversity Web",
+              "url": "https://animaldiversity.org/accounts/Asteroidea/",
+              "quote": "Red pigmented eye spots are found on the end of each arm."
+            }
+          ],
+          "prompt": "نجم البحر له عيون بسيطة. وين مكانها؟",
+          "options": [
+            "في أطراف أذرعه",
+            "حول فمه من تحت",
+            "في نص ظهره",
+            "ورا كل مصّاصة"
+          ],
+          "reasons": [
+            "الوجه عندنا فيه الفم والعيون",
+            "النص يبان هو الراس",
+            "المصّاصات كثيرة وصغيرة"
+          ]
+        },
+        {
+          "key": "starfish-eats-outside",
+          "variant": "inside-out",
+          "difficulty": "medium",
+          "brief": "A starfish pushes its stomach out of its mouth to digest prey. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "نجم البحر",
+            "starfish"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/starfish",
+              "quote": "their sack-like cardiac stomach emerges from their mouth"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Starfish",
+              "quote": "eversion of their stomachs"
+            }
+          ],
+          "prompt": "نجم البحر فمه صغير، بس ياكل محار أكبر من فمه. كيف؟",
+          "options": [
+            "يطلّع معدته برا ويهضم",
+            "يكسره بضربات أذرعه",
+            "ينقر الصدفة بأسنانه",
+            "يستنى غيره يفتحه له"
+          ],
+          "reasons": [
+            "أذرعه قوية فعلًا",
+            "فيه حلزون يثقب الصدف فعلًا",
+            "حيوانات كثيرة تعيش على بقايا غيرها"
+          ]
+        },
+        {
+          "key": "urchin-mouth-place",
+          "variant": "inside-out",
+          "difficulty": "medium",
+          "brief": "A sea urchin’s mouth is on its underside. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "قنفذ البحر",
+            "sea urchin"
+          ],
+          "readings": [
+            {
+              "source": "askabiologist.asu.edu",
+              "url": "https://askabiologist.asu.edu/sea-urchin-anatomy",
+              "quote": "the anus is located at the top of the urchin while the mouth is at the bottom"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sea_urchin",
+              "quote": "The mouth is at the base of the animal"
+            }
+          ],
+          "prompt": "قنفذ البحر كورة شوك. وين فمه؟",
+          "options": [
+            "من تحت، لازق بالقاع",
+            "فوق في القمة",
+            "على الجنب بين الشوك",
+            "في راس كل شوكة"
+          ],
+          "reasons": [
+            "فوق فتحة فعلًا بس مو فمه",
+            "الجنب يسهّل الأكل",
+            "الشوك أكثر شي يبان فيه"
+          ]
+        },
+        {
+          "key": "pearl-origin",
+          "variant": "inside-out",
+          "difficulty": "medium",
+          "brief": "Natural pearls usually start from an irritant like a parasite, not a grain of sand. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "المحار",
+            "oyster"
+          ],
+          "readings": [
+            {
+              "source": "Natural History Museum",
+              "url": "https://nhm.ac.uk/discover/the-fish-thats-also-a-pearl.html",
+              "quote": "typically created around small irritants such as invading parasites"
+            },
+            {
+              "source": "sciencefocus.com",
+              "url": "https://www.sciencefocus.com/nature/why-do-oysters-make-pearls",
+              "quote": "designed to protect the oyster from a parasite or an injury (not just a grain of sand as is commonly believed)"
+            }
+          ],
+          "prompt": "اللؤلؤة الطبيعية غالبًا تبدأ من إيش داخل المحارة؟",
+          "options": [
+            "كائن طفيلي دخل عليها",
+            "حبة رمل دخلت بالغلط",
+            "بيضة ما فقست",
+            "قطرة مطر وصلتها"
+          ],
+          "reasons": [
+            "هذي اللي تعلمناها كلنا",
+            "شكلها كروي مثل البيضة",
+            "حكاية قديمة معروفة عند الغواصين"
+          ]
+        },
+        {
+          "key": "sharks-stop-swimming",
+          "variant": "inside-out",
+          "difficulty": "medium",
+          "brief": "Some sharks, such as nurse sharks, can rest still and pump water over their gills. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "قرش",
+            "القرش",
+            "shark"
+          ],
+          "readings": [
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/34777-sharks-keep-swimming-or-die.html",
+              "quote": "allowing the sharks to respire while remaining still"
+            },
+            {
+              "source": "BBC Discover Wildlife",
+              "url": "https://www.discoverwildlife.com/fish/sharks-suffocate-stop-swimming",
+              "quote": "an ambush predator that lies on the seabed, use buccal (mouth) pumping"
+            }
+          ],
+          "prompt": "يقولون القرش لو وقف عن السباحة يموت. وش الصح؟",
+          "options": [
+            "فيه أنواع ترتاح على القاع عادي",
+            "صح على كل القروش",
+            "يموت بس لو وقف في الليل",
+            "الصغار بس يقدرون يوقفون"
+          ],
+          "reasons": [
+            "المعلومة منتشرة في كل مكان",
+            "النوم يخليك تشك في الليل",
+            "الصغار أخف وزن"
+          ]
+        },
+        {
+          "key": "whale-spout",
+          "variant": "inside-out",
+          "difficulty": "medium",
+          "brief": "A whale’s spout is mostly warm breath condensing, not water from inside the whale. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "الحوت الأزرق",
+            "blue whale"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/article/whales-dont-spray-water-from-their-blowholes-and-other-myths-debunked",
+              "quote": "what we’re actually seeing is the whale’s breath"
+            },
+            {
+              "source": "baleinesendirect.org",
+              "url": "https://baleinesendirect.org/en/discover/life-of-whales/behaviour/spout/",
+              "quote": "condenses upon contact with the colder outside air and forms a cloud"
+            }
+          ],
+          "prompt": "النافورة اللي تطلع من ظهر الحوت الأزرق، وش هي في الأساس؟",
+          "options": [
+            "نفَسه الدافي لا لقى هوا بارد",
+            "ماي بلعه ويرجّعه",
+            "ماي يبرّد فيه مخّه",
+            "ماي يطلّعه من معدته مع الأكل"
+          ],
+          "reasons": [
+            "الكرتون دايم يرسمها نافورة ماي",
+            "الحجم الكبير يحتاج تبريد",
+            "يبلع ماي كثير مع أكله فعلًا"
+          ]
+        },
+        {
+          "key": "jelly-one-opening",
+          "variant": "inside-out",
+          "difficulty": "medium",
+          "brief": "A jellyfish has one opening for eating and for waste. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "قنديل البحر",
+            "jellyfish"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Ocean Service",
+              "url": "https://oceanservice.noaa.gov/facts/jellyfish.html",
+              "quote": "with one opening for both the mouth and the anus"
+            },
+            {
+              "source": "osc.org",
+              "url": "https://www.osc.org/are-jellyfish-older-than-dinosaurs/",
+              "quote": "a single opening for eating and expelling waste"
+            }
+          ],
+          "prompt": "قنديل البحر بعد ما يهضم أكله، من وين يطلّع الفضلات؟",
+          "options": [
+            "من نفس فمه",
+            "من أطراف أذرعه",
+            "من فتحة فوق راسه",
+            "تذوب وتطلع من جلده"
+          ],
+          "reasons": [
+            "الأذرع طويلة وتوصل بعيد",
+            "القبة فوق شكلها لها فتحة",
+            "جسمه كله شبه ماي"
+          ]
+        },
+        {
+          "key": "octopus-squeeze-limit",
+          "variant": "inside-out",
+          "difficulty": "medium",
+          "brief": "An octopus can squeeze through any hole not smaller than its beak. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "أخطبوط",
+            "الأخطبوط",
+            "octopus"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/common-octopus",
+              "quote": "any hole that's not smaller than its beak, the only hard part of its body"
+            },
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/55478-octopus-facts.html",
+              "quote": "which is the only hard part of their body"
+            }
+          ],
+          "prompt": "الأخطبوط يمر من فتحات صغيرة ما تصدقها. وش الشي الوحيد القاسي فيه اللي يحدد له الفتحة؟",
+          "options": [
+            "منقاره",
+            "أضلاعه",
+            "عموده الفقري",
+            "عظام أذرعه"
+          ],
+          "reasons": [
+            "الأضلاع تحدد حيوانات كثيرة",
+            "أغلب الحيوانات لها عمود فقري",
+            "أذرعه قوية فتحسب فيها عظم"
+          ]
+        },
+        {
+          "key": "cuttlefish-colorblind",
+          "variant": "inside-out",
+          "difficulty": "hard",
+          "brief": "Cuttlefish change colour brilliantly but are colour-blind. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "السبيدج",
+            "cuttlefish"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/cuttlefish",
+              "quote": "Despite being colorblind"
+            },
+            {
+              "source": "Mental Floss",
+              "url": "https://www.mentalfloss.com/animals/invertebrates/10-colorful-facts-about-cuttlefish",
+              "quote": "even though they're colorblind"
+            }
+          ],
+          "prompt": "السبيدج (الحبار أبو عظمة) أستاذ في تغيير ألوانه. وش الغريب في نظره؟",
+          "options": [
+            "ما يميّز الألوان",
+            "ما يشوف إلا في الليل",
+            "يشوف بعين وحدة بس",
+            "ما يشوف إلا الشي المتحرك"
+          ],
+          "reasons": [
+            "كائنات بحر كثيرة تصيد بالليل",
+            "فيه سمك عيونه على جهة وحدة",
+            "الضفدع يقولون عنه كذا"
+          ]
+        },
+        {
+          "key": "seahorse-no-stomach",
+          "variant": "inside-out",
+          "difficulty": "medium",
+          "brief": "Seahorses have no stomach, so they eat almost constantly. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "حصان البحر",
+            "seahorse"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/seahorses",
+              "quote": "Toothless and lacking a stomach for food storage"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Seahorse",
+              "quote": "extremely simple digestive systems that lack a stomach"
+            }
+          ],
+          "prompt": "حصان البحر ياكل طول اليوم تقريبًا وما يشبع. ليش؟",
+          "options": [
+            "ما عنده معدة تخزّن الأكل",
+            "يطعم صغاره من فمه",
+            "يحرق طاقة كثيرة في السباحة السريعة",
+            "فمه يطيّح نص الأكل"
+          ],
+          "reasons": [
+            "الأب هو اللي يشيل الصغار فعلًا",
+            "السباحة تجوّع",
+            "فمه رفيع مثل الأنبوب"
+          ]
+        },
+        {
+          "key": "dugong-elephant-kin",
+          "variant": "who-of-four",
+          "difficulty": "medium",
+          "brief": "The dugong’s closest land relative among these is the elephant. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "الأطوم",
+            "dugong"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/dugong",
+              "quote": "Both are related to the elephant"
+            },
+            {
+              "source": "qm.org.qa",
+              "url": "https://qm.org.qa/en/stories/all-stories/10-things-you-didnt-know-about-dugongs/",
+              "quote": "One of the dugong’s closest land relatives is the elephant."
+            }
+          ],
+          "prompt": "الأطوم (بقرة البحر)، مين أقرب قريب له من هالأربعة؟",
+          "options": [
+            "الفيل",
+            "البقرة",
+            "الدلفين",
+            "الفقمة"
+          ],
+          "reasons": [
+            "اسمه بقرة البحر",
+            "يعيش في البحر ويتنفس مثله",
+            "شكلهم قريب من بعض"
+          ]
+        },
+        {
+          "key": "biggest-brain",
+          "variant": "who-of-four",
+          "difficulty": "medium",
+          "brief": "The sperm whale has the largest brain of any animal. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "حوت العنبر",
+            "sperm whale"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/mammals/facts/sperm-whale",
+              "quote": "They have the largest brain of any creature known to have lived on Earth."
+            },
+            {
+              "source": "Aquarium of the Pacific",
+              "url": "https://aquariumofpacific.org/onlinelearningcenter/species/sperm_whale",
+              "quote": "The skull contains the largest brain of any animal in the world"
+            }
+          ],
+          "prompt": "مين عنده أكبر مخ من بين كل الحيوانات؟",
+          "options": [
+            "حوت العنبر",
+            "الحوت الأزرق",
+            "الفيل الأفريقي",
+            "الدلفين"
+          ],
+          "reasons": [
+            "أكبر حيوان فتتوقع مخه أكبر",
+            "أكبر حيوان على البر وذكي",
+            "مشهور بالذكاء"
+          ]
+        },
+        {
+          "key": "biggest-eyes",
+          "variant": "who-of-four",
+          "difficulty": "easy",
+          "brief": "Giant squid have the largest eyes in the animal kingdom (with the colossal squid). (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "الحبار",
+            "squid"
+          ],
+          "readings": [
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/giant-squid",
+              "quote": "have the largest eyes in the animal kingdom"
+            },
+            {
+              "source": "nbcnews.com",
+              "url": "https://www.nbcnews.com/id/wbna42457524",
+              "quote": "the giant squid has the biggest eye in the animal kingdom"
+            }
+          ],
+          "prompt": "مين من هالأربعة عيونه أكبر؟",
+          "options": [
+            "الحبار العملاق",
+            "الحوت الأزرق",
+            "الفيل",
+            "قرش الحوت"
+          ],
+          "reasons": [
+            "أكبر جسم فتتوقع أكبر عين",
+            "راسه كبير",
+            "أكبر سمكة في العالم"
+          ]
+        },
+        {
+          "key": "densest-fur",
+          "variant": "who-of-four",
+          "difficulty": "medium",
+          "brief": "The sea otter has the densest fur of any mammal. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "ثعلب البحر",
+            "sea otter"
+          ],
+          "readings": [
+            {
+              "source": "Georgia Aquarium",
+              "url": "https://www.georgiaaquarium.org/animal/southern-sea-otter/",
+              "quote": "The fur of the sea otter is the densest of all mammals"
+            },
+            {
+              "source": "US National Park Service",
+              "url": "https://www.nps.gov/places/sea-otter.htm",
+              "quote": "Sea otters have the thickest fur of any mammal"
+            }
+          ],
+          "prompt": "مين فروه أكثف؟",
+          "options": [
+            "ثعلب البحر",
+            "الدب القطبي",
+            "الثعلب القطبي",
+            "الأرنب"
+          ],
+          "reasons": [
+            "يعيش في أبرد مكان",
+            "فروه أبيض ومنفوش",
+            "ملمسه ناعم وكثيف"
+          ]
+        },
+        {
+          "key": "loudest-animal",
+          "variant": "who-of-four",
+          "difficulty": "medium",
+          "brief": "The sperm whale makes the loudest sounds of any animal. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "حوت العنبر",
+            "sperm whale"
+          ],
+          "readings": [
+            {
+              "source": "Live Science",
+              "url": "https://www.livescience.com/animals/whales/like-a-jail-door-slamming-male-sperm-whales-mysterious-rhythmic-clanging-is-the-loudest-communication-sound-of-any-animal",
+              "quote": "Sperm whales are the loudest animals on Earth."
+            },
+            {
+              "source": "Guinness World Records",
+              "url": "https://www.guinnessworldrecords.com/world-records/70669-loudest-animal-sound",
+              "quote": "The loudest sounds made by an animal are unidirectional clicks produced by sperm whales"
+            }
+          ],
+          "prompt": "مين من هالأربعة أقوى صوت مسجّل له بالديسيبل؟",
+          "options": [
+            "حوت العنبر",
+            "الأسد",
+            "الفيل",
+            "الحوت الأزرق"
+          ],
+          "reasons": [
+            "زئيره يوصل كيلوات",
+            "صوته يهز",
+            "أكبر حيوان وصوته مشهور"
+          ]
+        },
+        {
+          "key": "warm-blooded-fish",
+          "variant": "who-of-four",
+          "difficulty": "hard",
+          "brief": "Bluefin tuna are warm-blooded, unlike nearly all fish. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "التونة",
+            "tuna"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/feature-story/fun-facts-about-atlantic-tunas",
+              "quote": "Bluefin tunas are warm blooded."
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/fish/facts/atlantic-bluefin-tuna",
+              "quote": "Atlantic bluefins are warm-blooded, a rare trait among fish"
+            }
+          ],
+          "prompt": "أغلب السمك حرارته من حرارة الماي. مين من هالسمك جسمه يدفّي نفسه؟",
+          "options": [
+            "التونة زرقاء الزعنفة",
+            "الهامور",
+            "سمكة المهرج",
+            "السمكة المنفوخة"
+          ],
+          "reasons": [
+            "ضخم وقوي",
+            "عايش في بحار دافية",
+            "تقدر تتحكم في جسمها وتنفخه"
+          ]
+        },
+        {
+          "key": "cannot-hide-in-shell",
+          "variant": "who-of-four",
+          "difficulty": "medium",
+          "brief": "Sea turtles cannot pull the head into the shell. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "سلحفاة",
+            "السلحفاة البحرية",
+            "sea turtle"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Fisheries",
+              "url": "https://www.fisheries.noaa.gov/species/loggerhead-turtle",
+              "quote": "sea turtles cannot withdraw their head or flippers into their shells"
+            },
+            {
+              "source": "Aquarium of the Pacific",
+              "url": "https://www.aquariumofpacific.org/onlinelearningcenter/species/green_sea_turtle",
+              "quote": "Their flippers, neck, and head are not retractile."
+            }
+          ],
+          "prompt": "مين من هالأربعة ما يقدر يدخل كله داخل صدفته؟",
+          "options": [
+            "السلحفاة البحرية",
+            "سلحفاة البر",
+            "الحلزون",
+            "السلطعون الناسك"
+          ],
+          "reasons": [
+            "ثقيلة وراسها كبير",
+            "جسمه طويل برا الصدفة",
+            "ساكن صدفة مو له"
+          ]
+        },
+        {
+          "key": "horseshoe-crab-kin",
+          "variant": "who-of-four",
+          "difficulty": "hard",
+          "brief": "Horseshoe crabs are closer to spiders and scorpions than to crabs. (sources in content-sources/animals/marine/sea-surprises.json). Text question, no picture.",
+          "subject": [
+            "سلطعون حدوة الحصان",
+            "horseshoe crab"
+          ],
+          "readings": [
+            {
+              "source": "NOAA Ocean Service",
+              "url": "https://oceanservice.noaa.gov/facts/horseshoe-crab.html",
+              "quote": "are not really crabs (crustaceans), but are more closely related to spiders and scorpions"
+            },
+            {
+              "source": "National Geographic",
+              "url": "https://www.nationalgeographic.com/animals/invertebrates/facts/atlantic-horseshoe-crab",
+              "quote": "are closely related to spiders and scorpions"
+            }
+          ],
+          "prompt": "سلطعون حدوة الحصان شكله خوذة تمشي. مين أقرب له من هالأربعة؟",
+          "options": [
+            "العنكبوت",
+            "السلطعون العادي",
+            "الاستاكوزا",
+            "السلحفاة البحرية"
+          ],
+          "reasons": [
+            "اسمه سلطعون",
+            "درع وأرجل كثيرة",
+            "درعه مقبّب مثل صدفتها"
+          ]
+        }
+      ]
     }
   ]
 }
