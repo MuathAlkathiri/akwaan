@@ -51,26 +51,27 @@ export interface ResultCardInput {
   siteLabel: string;
 }
 
-const WIDTH = 1080;
-const HEIGHT = 1350;
+// The pieces below are shared with the solo trial's card (`trial-card-image.ts`).
+export const WIDTH = 1080;
+export const HEIGHT = 1350;
 
-const NAVY = "#1B173B";
-const GOLD = "#D9B168";
-const SLATE = "#4A5468";
-const PURPLE = "#57429F";
-const PANEL = "#F5F2FD";
-const TEAM: Record<TeamSlot, string> = { "1": "#1F5BFF", "2": "#E00B6E" };
+export const NAVY = "#1B173B";
+export const GOLD = "#D9B168";
+export const SLATE = "#4A5468";
+export const PURPLE = "#57429F";
+export const PANEL = "#F5F2FD";
+export const TEAM: Record<TeamSlot, string> = { "1": "#1F5BFF", "2": "#E00B6E" };
 const RING_TINT: Record<TeamSlot, string> = { "1": "#DDE5FC", "2": "#F9D8E4" };
 
-const ROBOT = `<g stroke="#1B173B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 24V10" fill="none"/><circle cx="60" cy="9" r="6" fill="#1F5BFF"/><rect x="38" y="92" width="44" height="30" rx="12" fill="#1F5BFF"/><rect x="16" y="24" width="88" height="72" rx="32" fill="#1F5BFF"/><rect x="28" y="44" width="64" height="32" rx="16" fill="#DDE3F5"/><path d="M47 57v6M73 57v6" stroke-width="7" fill="none"/></g>`;
-const MONSTER = `<g stroke="#1B173B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 38L26 16M82 38l12-22" fill="none"/><circle cx="25" cy="14" r="7" fill="#E00B6E"/><circle cx="95" cy="14" r="7" fill="#E00B6E"/><path d="M60 28c28 0 42 20 42 46 0 30-18 48-42 48S18 104 18 74c0-26 14-46 42-46z" fill="#E00B6E"/><ellipse cx="60" cy="68" rx="25" ry="21" fill="#FFFFFF"/><circle cx="64" cy="69" r="9" fill="#1B173B"/><path d="M46 101c8 8 20 8 28 0" fill="none"/></g>`;
-const CROWN = `<path d="M8 58L4 16l22 17L46 5l20 28 22-17-4 42z" fill="#D9B168" stroke="#1B173B" stroke-width="5" stroke-linejoin="round"/><circle cx="46" cy="44" r="5" fill="#E00B6E" stroke="#1B173B" stroke-width="3"/>`;
+export const ROBOT = `<g stroke="#1B173B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 24V10" fill="none"/><circle cx="60" cy="9" r="6" fill="#1F5BFF"/><rect x="38" y="92" width="44" height="30" rx="12" fill="#1F5BFF"/><rect x="16" y="24" width="88" height="72" rx="32" fill="#1F5BFF"/><rect x="28" y="44" width="64" height="32" rx="16" fill="#DDE3F5"/><path d="M47 57v6M73 57v6" stroke-width="7" fill="none"/></g>`;
+export const MONSTER = `<g stroke="#1B173B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 38L26 16M82 38l12-22" fill="none"/><circle cx="25" cy="14" r="7" fill="#E00B6E"/><circle cx="95" cy="14" r="7" fill="#E00B6E"/><path d="M60 28c28 0 42 20 42 46 0 30-18 48-42 48S18 104 18 74c0-26 14-46 42-46z" fill="#E00B6E"/><ellipse cx="60" cy="68" rx="25" ry="21" fill="#FFFFFF"/><circle cx="64" cy="69" r="9" fill="#1B173B"/><path d="M46 101c8 8 20 8 28 0" fill="none"/></g>`;
+export const CROWN = `<path d="M8 58L4 16l22 17L46 5l20 28 22-17-4 42z" fill="#D9B168" stroke="#1B173B" stroke-width="5" stroke-linejoin="round"/><circle cx="46" cy="44" r="5" fill="#E00B6E" stroke="#1B173B" stroke-width="3"/>`;
 
-function svgUrl(markup: string): string {
+export function svgUrl(markup: string): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
 }
 
-function loadImage(src: string, crossOrigin = false): Promise<HTMLImageElement | null> {
+export function loadImage(src: string, crossOrigin = false): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const image = new Image();
     if (crossOrigin) image.crossOrigin = "anonymous";
@@ -80,7 +81,7 @@ function loadImage(src: string, crossOrigin = false): Promise<HTMLImageElement |
   });
 }
 
-function roundedRect(
+export function roundedRect(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
@@ -102,7 +103,7 @@ function roundedRect(
   ctx.closePath();
 }
 
-function dot(
+export function dot(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number,
@@ -119,7 +120,7 @@ function dot(
 }
 
 /** The play face, as the page loaded it; a plain sans when it has none. */
-function playFamily(): string {
+export function playFamily(): string {
   if (typeof getComputedStyle !== "function") return "sans-serif";
   const value =
     getComputedStyle(document.documentElement)
@@ -129,7 +130,7 @@ function playFamily(): string {
   return value ? `${value}, sans-serif` : "sans-serif";
 }
 
-function fitFont(
+export function fitFont(
   ctx: CanvasRenderingContext2D,
   text: string,
   weight: number,
@@ -174,7 +175,7 @@ function wrapped(
   );
 }
 
-function drawRays(ctx: CanvasRenderingContext2D, height: number) {
+export function drawRays(ctx: CanvasRenderingContext2D, height: number) {
   ctx.fillStyle = "#3B3278";
   ctx.fillRect(0, 0, WIDTH, height);
   const cx = WIDTH / 2;

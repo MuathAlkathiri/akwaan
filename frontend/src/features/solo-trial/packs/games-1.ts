@@ -42,6 +42,7 @@ export const games1: TrialPack = {
   version: 1,
   title: "الألعاب",
   opponent: { name: "معذه" },
+  disclaimer: "أسئلة من محبين الألعاب، وما لها علاقة رسمية بالشركات المالكة",
   challenges: [
     {
       kind: "colour",

@@ -76,6 +76,8 @@ export interface TrialPack {
   version: number;
   title: string;
   opponent: { name: string };
+  /** Under the result: whose questions these are, and whose they are not. */
+  disclaimer: string;
   challenges: TrialChallenge[];
 }
 

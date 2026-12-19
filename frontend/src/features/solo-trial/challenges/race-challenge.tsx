@@ -199,7 +199,7 @@ export function RaceChallenge({
       return (
         <>
           {header}
-          <BoardScreen
+          <RaceStage
             {...boardProps}
             title={turnIndex === 0 ? "أول واصل للنهاية يفوز" : "دورك الحين"}
             line={
@@ -324,7 +324,7 @@ export function RaceChallenge({
       return (
         <>
           {header}
-          <BoardScreen
+          <RaceStage
             {...boardProps}
             title={
               player >= board.length
@@ -347,7 +347,7 @@ export function RaceChallenge({
   }
 }
 
-function BoardScreen({
+function RaceStage({
   board,
   positions,
   reducedMotion,
@@ -441,7 +441,7 @@ function MovingScreen({
   }, [at, beats]);
   const beat = beats[at]!;
   return (
-    <BoardScreen
+    <RaceStage
       {...board}
       title={beat.title}
       {...(beat.die !== undefined ? { die: beat.die } : {})}

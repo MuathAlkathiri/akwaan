@@ -89,17 +89,18 @@ export function TrialHeader({
 export function TrialButton({
   children,
   onClick,
-  className,
+  disabled = false,
 }: {
   children: ReactNode;
   onClick: () => void;
-  className?: string;
+  disabled?: boolean;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={cn(PHONE_GOLD_BUTTON, className)}
+      disabled={disabled}
+      className={PHONE_GOLD_BUTTON}
     >
       {children}
     </button>
