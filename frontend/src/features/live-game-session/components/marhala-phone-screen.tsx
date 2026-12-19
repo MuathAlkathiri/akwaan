@@ -83,6 +83,19 @@ function UpArrow({ down = false }: { down?: boolean }) {
   );
 }
 
+/** The Match speaks to a team; the solo trial passes its own words. */
+export interface MarhalaPhoneLevelCopy {
+  standing: (position: number) => string;
+  question: string;
+  hint: string;
+}
+
+const TEAM_LEVEL_COPY: MarhalaPhoneLevelCopy = {
+  standing: (position) => `أنتم على ${position}`,
+  question: "وش تختارون؟",
+  hint: "الأرقام هي المحطات اللي ممكن توصلونها",
+};
+
 /**
  * The level choice (MarPhoneLevel): where the team stands, and three buttons —
  * each level with the die it rolls and the stations it could reach.
@@ -95,6 +108,7 @@ export function MarhalaPhoneLevel({
   onChoose,
   disabled,
   holderLine,
+  copy = TEAM_LEVEL_COPY,
 }: {
   timer?: { seconds: number; fraction: number };
   position: number;
@@ -105,12 +119,13 @@ export function MarhalaPhoneLevel({
   disabled: boolean;
   /** «القرار عند سارة», for a teammate. */
   holderLine?: ReactNode;
+  copy?: MarhalaPhoneLevelCopy;
 }) {
   return (
     <PhoneFrameBody>
       <TimerRow
         {...(timer ? { timer } : {})}
-        title={`أنتم على ${position}`}
+        title={copy.standing(position)}
         line={`باقي ${remaining} للنهاية`}
       />
       <main
@@ -119,10 +134,10 @@ export function MarhalaPhoneLevel({
       >
         <div className="my-auto text-center">
           <h1 className="m-0 font-play text-[30px] font-bold leading-[44px]">
-            وش تختارون؟
+            {copy.question}
           </h1>
           <p className="m-0 mt-1 font-play text-[18px] leading-7 text-brand-slate">
-            {holderLine ?? "الأرقام هي المحطات اللي ممكن توصلونها"}
+            {holderLine ?? copy.hint}
           </p>
         </div>
         <div className="flex flex-col gap-[min(2.3dvh,18px)]">
@@ -194,6 +209,7 @@ export function MarhalaPhoneAnswer({
   onPick,
   typed,
   disabled,
+  compact = false,
 }: {
   timer?: { seconds: number; fraction: number };
   levelLabel: string;
@@ -205,6 +221,8 @@ export function MarhalaPhoneAnswer({
   onPick?: (optionId: string) => void;
   typed?: ReactNode;
   disabled: boolean;
+  /** Lower choices, so a picture above them keeps its size on a short phone. */
+  compact?: boolean;
 }) {
   return (
     <PhoneFrameBody>
@@ -225,13 +243,20 @@ export function MarhalaPhoneAnswer({
         )}
         <h1
           data-testid="marhala-phone-prompt"
-          className="m-0 my-auto text-center font-question text-[25px] font-bold leading-[39px] [text-wrap:balance]"
+          className={cn(
+            "m-0 my-auto text-center font-question text-[25px] font-bold leading-[39px] [text-wrap:balance]",
+            compact &&
+              "[@media(max-height:720px)]:text-[19px] [@media(max-height:720px)]:leading-[28px]",
+          )}
         >
           <BidiText>{prompt}</BidiText>
         </h1>
         {options ? (
           <div
-            className="flex flex-col gap-[min(1.9dvh,15px)]"
+            className={cn(
+              "flex flex-col gap-[min(1.9dvh,15px)]",
+              compact && "gap-[min(1.5dvh,12px)]",
+            )}
             data-testid="marhala-options"
           >
             {options.map((option, index) => (
@@ -241,12 +266,21 @@ export function MarhalaPhoneAnswer({
                 data-testid={`marhala-option-${option.id}`}
                 disabled={!onPick || disabled}
                 onClick={onPick ? () => onPick(option.id) : undefined}
-                className="box-border flex h-[clamp(48px,10dvh,78px)] w-full items-center gap-4 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-4 text-right font-question text-[25px] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:cursor-default"
+                className={cn(
+                  "box-border flex h-[clamp(48px,10dvh,78px)] w-full items-center gap-4 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-4 text-right font-question text-[25px] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:cursor-default",
+                  compact && "h-[clamp(46px,7.4dvh,64px)]",
+                )}
               >
                 <span className="size-[min(5.6dvh,44px)] flex-none rounded-xl bg-[#57429F] text-center text-[25px] leading-[min(5.4dvh,42px)] text-white">
                   {OPTION_LETTERS[index]}
                 </span>
-                <span className="line-clamp-2 min-w-0 text-[clamp(18px,3dvh,25px)] leading-tight">
+                <span
+                  className={cn(
+                    "line-clamp-2 min-w-0 text-[clamp(18px,3dvh,25px)] leading-tight",
+                    // Two lines at full size would touch a lower button's edge.
+                    compact && option.label.length > 18 && "text-[18px]",
+                  )}
+                >
                   <BidiText>{option.label}</BidiText>
                 </span>
               </button>
@@ -373,6 +407,20 @@ export function Stamp({
   );
 }
 
+export interface MarhalaPhoneThrowCopy {
+  stamp: string;
+  rolled: (value: number) => string;
+  range: (min: number, max: number) => string;
+  throw: string;
+}
+
+const TEAM_THROW_COPY: MarhalaPhoneThrowCopy = {
+  stamp: "صح عليكم!",
+  rolled: (value) => `طلع لكم ${value}`,
+  range: (min, max) => `يطلع لكم من ${min} إلى ${max}`,
+  throw: "ارموا النرد",
+};
+
 /**
  * A right answer on the team's phones (MarPhoneThrow): «صح عليكم!», the die,
  * what it can show, and — on the turn holder's phone — «ارموا النرد». After
@@ -386,6 +434,7 @@ export function MarhalaPhoneThrow({
   disabled,
   holderLine,
   reducedMotion,
+  copy = TEAM_THROW_COPY,
 }: {
   range: { min: number; max: number };
   /** The number that came up, once thrown. */
@@ -396,6 +445,7 @@ export function MarhalaPhoneThrow({
   /** «سارة ترمي النرد», for a teammate. */
   holderLine?: ReactNode;
   reducedMotion: boolean;
+  copy?: MarhalaPhoneThrowCopy;
 }) {
   return (
     <PhoneFrameBody>
@@ -406,7 +456,7 @@ export function MarhalaPhoneThrow({
       >
         <div className="flex flex-1 flex-col items-center justify-center gap-[min(3.3dvh,26px)] text-center">
           <Stamp tone="green" size={36}>
-            صح عليكم!
+            {copy.stamp}
           </Stamp>
           <span
             className={cn(
@@ -423,8 +473,8 @@ export function MarhalaPhoneThrow({
           </span>
           <p className="m-0 font-play text-[21px] font-medium leading-[33px]">
             {rolled
-              ? `طلع لكم ${rolled}`
-              : `يطلع لكم من ${range.min} إلى ${range.max}`}
+              ? copy.rolled(rolled)
+              : copy.range(range.min, range.max)}
           </p>
         </div>
         {onThrow && !rolled ? (
@@ -435,7 +485,7 @@ export function MarhalaPhoneThrow({
             onClick={onThrow}
             className="box-border h-[clamp(48px,12.8dvh,100px)] w-full flex-none rounded-[26px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[34px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:opacity-70"
           >
-            {sending ? "لحظة…" : "ارموا النرد"}
+            {sending ? "لحظة…" : copy.throw}
           </button>
         ) : holderLine && !rolled ? (
           <p
@@ -502,6 +552,16 @@ export function MarhalaPhoneWait({
   );
 }
 
+type MovedKind = "up" | "down" | "plain" | "miss" | "finish";
+
+const TEAM_STAMPS: Record<MovedKind, string> = {
+  up: "قفزة!",
+  down: "زحلقة!",
+  plain: "صح عليكم!",
+  miss: "غلط!",
+  finish: "وصلتوا!",
+};
+
 /**
  * Where the move left this team (MarPhoneUp / MarPhoneDown, and a plain move
  * or a miss): a stamp, the station it stopped on (and where it came from
@@ -514,13 +574,16 @@ export function MarhalaPhoneMoved({
   title,
   line,
   testId = "marhala-phone-moved",
+  stamps,
 }: {
-  kind: "up" | "down" | "plain" | "miss" | "finish";
+  kind: MovedKind;
   from?: number;
   to?: number;
   title: ReactNode;
   line: ReactNode;
   testId?: string;
+  /** Other words for some of the stamps. */
+  stamps?: Partial<Record<MovedKind, string>>;
 }) {
   const tile = (value: number, tone: "white" | "green" | "coral") => (
     <span
@@ -536,16 +599,7 @@ export function MarhalaPhoneMoved({
       {value}
     </span>
   );
-  const stamp =
-    kind === "up"
-      ? "قفزة!"
-      : kind === "down"
-        ? "زحلقة!"
-        : kind === "miss"
-          ? "غلط!"
-          : kind === "finish"
-            ? "وصلتوا!"
-            : "صح عليكم!";
+  const stamp = stamps?.[kind] ?? TEAM_STAMPS[kind];
   return (
     <PhoneFrameBody>
       <main

@@ -20,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     },
+    // The solo trial: the one page a stranger can play without an account.
+    { path: "/try", changeFrequency: "weekly" as const, priority: 0.8 },
     { path: "/worlds", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/faq", changeFrequency: "monthly" as const, priority: 0.6 },
     // The public price list: what a visitor and a payment provider look for.

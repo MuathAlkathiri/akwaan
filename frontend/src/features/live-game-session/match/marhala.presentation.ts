@@ -83,17 +83,41 @@ export const MARHALA_DIFFICULTY_LABEL: Readonly<
   Record<MarhalaDifficulty, string>
 > = { easy: "سهل", medium: "متوسط", hard: "صعب" };
 
-export function marhalaTileKind(position: number): MarhalaTileKind {
-  if (position >= MARHALA_FINISH_POSITION) return "finish";
-  if (MARHALA_BOOSTS[position] !== undefined) return "boost";
-  if (MARHALA_TRAPS[position] !== undefined) return "trap";
+/**
+ * A serpentine of any size. The Match always plays the default one; the solo
+ * trial draws a shorter one with the same pieces.
+ */
+export interface MarhalaBoardSpec {
+  length: number;
+  rowLength: number;
+  boosts: Readonly<Record<number, number>>;
+  traps: Readonly<Record<number, number>>;
+}
+
+export const MARHALA_BOARD_SPEC: MarhalaBoardSpec = {
+  length: MARHALA_FINISH_POSITION,
+  rowLength: MARHALA_ROW_LENGTH,
+  boosts: MARHALA_BOOSTS,
+  traps: MARHALA_TRAPS,
+};
+
+export function marhalaTileKind(
+  position: number,
+  spec: MarhalaBoardSpec = MARHALA_BOARD_SPEC,
+): MarhalaTileKind {
+  if (position >= spec.length) return "finish";
+  if (spec.boosts[position] !== undefined) return "boost";
+  if (spec.traps[position] !== undefined) return "trap";
   return "normal";
 }
 
 /** Where a tile sends a team, which for most tiles is nowhere. */
-export function marhalaTileDestination(position: number): number {
-  if (position >= MARHALA_FINISH_POSITION) return MARHALA_FINISH_POSITION;
-  return MARHALA_BOOSTS[position] ?? MARHALA_TRAPS[position] ?? position;
+export function marhalaTileDestination(
+  position: number,
+  spec: MarhalaBoardSpec = MARHALA_BOARD_SPEC,
+): number {
+  if (position >= spec.length) return spec.length;
+  return spec.boosts[position] ?? spec.traps[position] ?? position;
 }
 
 export interface MarhalaTile {
@@ -118,21 +142,24 @@ export interface MarhalaTile {
  * across a row end (7 → 8, 14 → 15) is a move straight up rather than a jump
  * across the board.
  */
-export const MARHALA_BOARD: readonly MarhalaTile[] = Array.from(
-  { length: MARHALA_FINISH_POSITION },
-  (_unused, index) => {
+export function marhalaBoardTiles(spec: MarhalaBoardSpec): MarhalaTile[] {
+  return Array.from({ length: spec.length }, (_unused, index) => {
     const position = index + 1;
-    const rowIndex = Math.floor(index / MARHALA_ROW_LENGTH);
-    const offset = index % MARHALA_ROW_LENGTH;
+    const rowIndex = Math.floor(index / spec.rowLength);
+    const offset = index % spec.rowLength;
     return {
       position,
       row: rowIndex + 1,
-      column: rowIndex % 2 === 0 ? offset + 1 : MARHALA_ROW_LENGTH - offset,
-      kind: marhalaTileKind(position),
-      destination: marhalaTileDestination(position),
+      column: rowIndex % 2 === 0 ? offset + 1 : spec.rowLength - offset,
+      kind: marhalaTileKind(position, spec),
+      destination: marhalaTileDestination(position, spec),
     };
-  },
-);
+  });
+}
+
+/** The Match's own board. */
+export const MARHALA_BOARD: readonly MarhalaTile[] =
+  marhalaBoardTiles(MARHALA_BOARD_SPEC);
 
 /** The rows as they are drawn: the finish row first, the start row last. */
 export function marhalaBoardRows(): MarhalaTile[][] {
@@ -191,10 +218,11 @@ export function marhalaTileAt(position: number): MarhalaTile | undefined {
 export function marhalaPossibleLandings(
   from: number,
   range: { min: number; max: number },
+  finish: number = MARHALA_FINISH_POSITION,
 ): number[] {
   const landings = new Set<number>();
   for (let movement = range.min; movement <= range.max; movement += 1) {
-    landings.add(Math.min(from + movement, MARHALA_FINISH_POSITION));
+    landings.add(Math.min(from + movement, finish));
   }
   return [...landings].sort((left, right) => left - right);
 }

@@ -49,6 +49,8 @@ export function ClosestPhonePointer({
   onLock,
   readOnly = false,
   readOnlyLine,
+  lockLabel: ownLockLabel,
+  urgentFrom,
 }: {
   form: Exclude<ClosestForm, "voice">;
   timer?: { seconds: number; fraction: number };
@@ -76,14 +78,19 @@ export function ClosestPhonePointer({
   /** A teammate watching the holder: the same pointer, still. */
   readOnly?: boolean;
   readOnlyLine?: string;
+  /** The gold button's words, when a team is not the one pressing it. */
+  lockLabel?: string;
+  /** The seconds from which the ring turns red, on a shorter clock. */
+  urgentFrom?: number;
 }) {
   const value = Number(slider.value);
   const lockLabel =
-    form === "hue"
+    ownLockLabel ??
+    (form === "hue"
       ? CLOSEST_COPY.lockColour
       : form === "line"
         ? CLOSEST_COPY.lockPlace
-        : CLOSEST_COPY.lockNumber;
+        : CLOSEST_COPY.lockNumber);
   return (
     <PhoneFrameBody>
       <main
@@ -98,6 +105,7 @@ export function ClosestPhonePointer({
             fraction={timer.fraction}
             size="phone"
             className="mt-1 flex-none scale-[0.92]"
+            {...(urgentFrom !== undefined ? { urgentFrom } : {})}
           />
         )}
         <h1 className="m-0 mt-[clamp(6px,1.6dvh,12px)] flex-none font-question text-[24px] font-bold leading-[36px] [overflow-wrap:anywhere] [text-wrap:balance]">
