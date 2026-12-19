@@ -1,0 +1,779 @@
+{
+  "dataset": "cover-stars",
+  "scope": "video-games/fifa",
+  "generated": "2026-12-19",
+  "note": "Bank for «نجم الغلاف» (cover-star), المرحلة. Every row has two sources. A question names the edition of the game it means (العادي, Ultimate, Champions, ICON, a country) whenever a game had more than one cover, and an «أي جزء» question is written only when one option fits. difficulty and reasons are judgements, not sourced facts.",
+  "rows": [
+    {
+      "key": "fc-24-standard-haaland",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Erling Haaland is on the FC 24 standard cover.",
+      "prompt": "مين كان على غلاف FC 24 العادي؟",
+      "options": [
+        "هالاند",
+        "مبابي",
+        "بيلينغهام",
+        "محمد صلاح"
+      ],
+      "reasons": [
+        "كان نجم أغلفة FIFA اللي قبله",
+        "نجم غلاف FC 25 اللي بعده",
+        "من أكبر نجوم اللعبة، لكنه ما كان على الغلاف العادي"
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated, Cover History",
+          "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+          "quote": "Cover athletes: Erling Haaland (Manchester City/Norway)"
+        },
+        {
+          "source": "Wikipedia: EA Sports FC 24",
+          "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_24",
+          "quote": "The cover for the Standard Edition of the game features Manchester City striker Erling Haaland."
+        }
+      ]
+    },
+    {
+      "key": "fifa-17-reus",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Marco Reus won the FIFA 17 cover vote.",
+      "prompt": "مين كان على غلاف FIFA 17؟",
+      "options": [
+        "ماركو رويس",
+        "هازارد",
+        "خاميس رودريغيز",
+        "مارسيال"
+      ],
+      "reasons": [
+        "كان مرشح في نفس التصويت على الغلاف",
+        "كان مرشح في نفس التصويت على الغلاف",
+        "كان مرشح في نفس التصويت على الغلاف"
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated, Cover History",
+          "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+          "quote": "Cover athletes: Marco Reus (Borussia Dortmund/Germany)"
+        },
+        {
+          "source": "Wikipedia: FIFA (video game series)",
+          "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+          "quote": "Marco Reus (World, chosen by popular vote over Anthony Martial, Eden Hazard and James Rodríguez)"
+        }
+      ]
+    },
+    {
+      "key": "hazard-standard-fifa-20",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Eden Hazard is on the FIFA 20 standard cover.",
+      "prompt": "هازارد كان على الغلاف العادي لأي جزء؟",
+      "options": [
+        "FIFA 20",
+        "FIFA 19",
+        "FIFA 21",
+        "FIFA 18"
+      ],
+      "reasons": [
+        "الجزء اللي قبله مباشرة",
+        "الجزء اللي بعده مباشرة",
+        "قريب منه بالسنوات"
+      ],
+      "sources": [
+        {
+          "source": "EarlyGame, All FIFA Covers",
+          "url": "https://earlygame.com/all-fifa-covers",
+          "quote": "Eden Hazard was the face for the Standard Edition"
+        },
+        {
+          "source": "Wikipedia: FIFA (video game series)",
+          "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+          "quote": "Eden Hazard (Standard Edition), Virgil van Dijk (Champions Edition), and Zinedine Zidane (Ultimate Edition)"
+        }
+      ]
+    },
+    {
+      "key": "fifa-20-ultimate-zidane",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Zinedine Zidane is on the FIFA 20 Ultimate Edition cover.",
+      "prompt": "مين كان على غلاف نسخة Ultimate من FIFA 20؟",
+      "options": [
+        "زيدان",
+        "رونالدينيو",
+        "بيكهام",
+        "مارادونا"
+      ],
+      "reasons": [
+        "أسطورة كان على أغلفة أقدم من السلسلة",
+        "أسطورة من نفس الجيل",
+        "أسطورة يتوقعه كثير على نسخة فخمة"
+      ],
+      "sources": [
+        {
+          "source": "EarlyGame, All FIFA Covers",
+          "url": "https://earlygame.com/all-fifa-covers",
+          "quote": "French legend Zinedine Zidane for the Ultimate Edition"
+        },
+        {
+          "source": "Wikipedia: FIFA 20",
+          "url": "https://en.wikipedia.org/wiki/FIFA_20",
+          "quote": "Zinedine Zidane was later named as the cover star for the Ultimate Edition"
+        }
+      ]
+    },
+    {
+      "key": "fifa-20-champions-van-dijk",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Virgil van Dijk is on the FIFA 20 Champions Edition cover.",
+      "prompt": "مين كان على غلاف نسخة Champions من FIFA 20؟",
+      "options": [
+        "فان دايك",
+        "محمد صلاح",
+        "راموس",
+        "مبابي"
+      ],
+      "reasons": [
+        "زميله في ليفربول وأشهر منه",
+        "مدافع نجم يخطر على البال لنسخة Champions",
+        "نجم غلاف الجزء اللي بعده"
+      ],
+      "sources": [
+        {
+          "source": "EarlyGame, All FIFA Covers",
+          "url": "https://earlygame.com/all-fifa-covers",
+          "quote": "Virgil van Dijk for the Champions Edition"
+        },
+        {
+          "source": "ran.de",
+          "url": "https://ran.joyn.de/sports/fussball/1994-bis2026-alle-fifa-cover-in-der-geschichte-von-ea-sports-jamal-musiala-ist-seit10-jahren-der-erste-deutsche-spieler-auf-dem-cover-86258",
+          "quote": "Liverpools Abwehrchef Virgil van Dijk wird auf der Ausgabe der Champions Edition zu sehen sein"
+        }
+      ]
+    },
+    {
+      "key": "fifa-18-icon-ronaldo-nazario",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ronaldo Nazário is on the FIFA 18 Icon Edition cover.",
+      "prompt": "مين كان على غلاف نسخة ICON من FIFA 18؟",
+      "options": [
+        "رونالدو البرازيلي",
+        "روبرتو كارلوس",
+        "دييغو مارادونا",
+        "رونالدينيو"
+      ],
+      "reasons": [
+        "برازيلي كان على أغلفة أقدم من السلسلة",
+        "أسطورة يتوقعه كثير على نسخة الأيقونات",
+        "برازيلي كان على أغلفة أقدم من السلسلة"
+      ],
+      "sources": [
+        {
+          "source": "EarlyGame, All FIFA Covers",
+          "url": "https://earlygame.com/all-fifa-covers",
+          "quote": "Brazilian legend Ronaldo graced the Icon edition"
+        },
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fifa-18-cover-official-fifa-18-covers/",
+          "quote": "FIFA 18 Cover Icon Edition – High Resolution | (featuring Ronaldo Nazário)"
+        }
+      ]
+    },
+    {
+      "key": "fifa-19-champions-neymar",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Neymar shares the launch FIFA 19 Champions Edition cover with Cristiano Ronaldo.",
+      "prompt": "مين كان مع كريستيانو رونالدو على غلاف نسخة Champions من FIFA 19 أول ما نزلت؟",
+      "options": [
+        "نيمار",
+        "مبابي",
+        "محمد صلاح",
+        "غريزمان"
+      ],
+      "reasons": [
+        "زميل نيمار في باريس وقتها",
+        "من أكبر نجوم ذيك السنة",
+        "من أكبر نجوم ذيك السنة"
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia: FIFA (video game series)",
+          "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+          "quote": "Cristiano Ronaldo and Neymar (Champions edition)"
+        },
+        {
+          "source": "ran.de",
+          "url": "https://ran.joyn.de/sports/fussball/1994-bis2026-alle-fifa-cover-in-der-geschichte-von-ea-sports-jamal-musiala-ist-seit10-jahren-der-erste-deutsche-spieler-auf-dem-cover-86258",
+          "quote": "Neymar bekommt in der \"Champions Edition\" im neuen PSG-Trikot seinen Auftritt neben dem Portugiesen"
+        }
+      ]
+    },
+    {
+      "key": "fc-26-standard-musiala",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Jamal Musiala shares the FC 26 standard cover with Jude Bellingham.",
+      "prompt": "مين كان مع بيلينغهام على غلاف FC 26 العادي؟",
+      "options": [
+        "موسيالا",
+        "فيرتز",
+        "لامين يامال",
+        "بيدري"
+      ],
+      "reasons": [
+        "ألماني من نفس الجيل ونفس المركز تقريبًا",
+        "نجم شاب يتوقعه كثير على الغلاف",
+        "نجم وسط شاب من نفس الجيل"
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated, Cover History",
+          "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+          "quote": "Cover athletes: Jude Bellingham (Real Madrid/England), Jamal Musiala (Bayern Munich/Germany)"
+        },
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-cover-art/",
+          "quote": "Musiala is also featured in the Standard Edition cover."
+        }
+      ]
+    },
+    {
+      "key": "fc-26-ultimate-zlatan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Zlatan Ibrahimović is on the FC 26 Ultimate Edition cover.",
+      "prompt": "مين كان على غلاف نسخة Ultimate من FC 26؟",
+      "options": [
+        "إبراهيموفيتش",
+        "رونالدينيو",
+        "بيكهام",
+        "هنري"
+      ],
+      "reasons": [
+        "أسطورة كان على أغلفة أقدم من السلسلة",
+        "كان على غلاف Ultimate في الجزء اللي قبله",
+        "أسطورة كان على أغلفة أقدم من السلسلة"
+      ],
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-26-cover-art/",
+          "quote": "The Ultimate Edition features Zlatan Ibrahimović."
+        },
+        {
+          "source": "Wikipedia: EA Sports FC 26",
+          "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_26",
+          "quote": "Zlatan Ibrahimović appears as the cover athlete of the Ultimate Edition"
+        }
+      ]
+    },
+    {
+      "key": "fifa-23-ultimate-sam-kerr",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sam Kerr shares the FIFA 23 Ultimate Edition cover with Kylian Mbappé.",
+      "prompt": "مين اللاعبة اللي كانت مع مبابي على غلاف نسخة Ultimate من FIFA 23؟",
+      "options": [
+        "سام كير",
+        "أليكسيا بوتياس",
+        "أليكس مورغان",
+        "أدا هيغيربيرغ"
+      ],
+      "reasons": [
+        "من أشهر لاعبات العالم وقتها",
+        "من أشهر لاعبات العالم وقتها",
+        "من أشهر لاعبات العالم وقتها"
+      ],
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fifa-23-cover/",
+          "quote": "This time, Sam Kerr join him on the Ultimate Edition."
+        },
+        {
+          "source": "Wikipedia: FIFA (video game series)",
+          "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+          "quote": "Kylian Mbappé and Sam Kerr (Ultimate Edition)"
+        }
+      ]
+    },
+    {
+      "key": "mbappe-first-cover-fifa-21",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "FIFA 21 is the first FIFA with Kylian Mbappé on the standard cover.",
+      "prompt": "أول جزء كان مبابي على غلافه العادي؟",
+      "options": [
+        "FIFA 21",
+        "FIFA 20",
+        "FIFA 22",
+        "FIFA 19"
+      ],
+      "reasons": [
+        "الجزء اللي قبله مباشرة",
+        "كان على غلافه فعلًا، لكنه ثاني غلاف له",
+        "نزل بعد كأس عالم 2018 اللي اشتهر فيه"
+      ],
+      "sources": [
+        {
+          "source": "EarlyGame, All FIFA Covers",
+          "url": "https://earlygame.com/all-fifa-covers",
+          "quote": "The fist FIFA cover that has French star Kylian Mbappé's face on all editions."
+        },
+        {
+          "source": "Wikipedia: FIFA (video game series)",
+          "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+          "quote": "Kylian Mbappé (Standard, Champions & Ultimate Editions)"
+        }
+      ]
+    },
+    {
+      "key": "messi-first-cover-fifa-13",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "FIFA 13 is the first main-series FIFA with Lionel Messi on the global cover (FIFA Street, a spin-off, came earlier).",
+      "prompt": "أول جزء من سلسلة FIFA الأساسية كان ميسي على غلافه العالمي؟",
+      "options": [
+        "FIFA 13",
+        "FIFA 14",
+        "FIFA 12",
+        "FIFA 15"
+      ],
+      "reasons": [
+        "كان على غلافه فعلًا، لكنه مو الأول",
+        "الجزء اللي قبله مباشرة",
+        "كان على غلافه فعلًا، لكنه مو الأول"
+      ],
+      "sources": [
+        {
+          "source": "EarlyGame, All FIFA Covers",
+          "url": "https://earlygame.com/all-fifa-covers",
+          "quote": "Lionel Messi landed his first of quite a few covers in the year 2012 for FIFA 13."
+        },
+        {
+          "source": "Wikipedia: FIFA 15",
+          "url": "https://en.wikipedia.org/wiki/FIFA_15",
+          "quote": "Messi has starred on the cover of all instalments of the FIFA franchise since FIFA 13, when he replaced Wayne Rooney."
+        }
+      ]
+    },
+    {
+      "key": "cristiano-first-cover-fifa-18",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "FIFA 18 is the first FIFA with Cristiano Ronaldo on the standard cover.",
+      "prompt": "أول جزء كان كريستيانو رونالدو على غلافه العادي؟",
+      "options": [
+        "FIFA 18",
+        "FIFA 19",
+        "FIFA 17",
+        "FIFA 16"
+      ],
+      "reasons": [
+        "كان على غلافه فعلًا، لكنه مو الأول",
+        "الجزء اللي قبله مباشرة",
+        "قريب منه بالسنوات"
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated, Cover History",
+          "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+          "quote": "Cover athletes: Cristiano Ronaldo (Real Madrid/Portugal)"
+        },
+        {
+          "source": "Wikipedia: FIFA (video game series)",
+          "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+          "quote": "Cristiano Ronaldo (World), Ronaldo (Icon edition)"
+        }
+      ]
+    },
+    {
+      "key": "fifa-08-ronaldinho",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ronaldinho shares the worldwide FIFA 08 cover with Wayne Rooney.",
+      "prompt": "مين كان مع روني على الغلاف العالمي لـFIFA 08؟",
+      "options": [
+        "رونالدينيو",
+        "كاكا",
+        "كريستيانو رونالدو",
+        "هنري"
+      ],
+      "reasons": [
+        "برازيلي كان على غلاف جزء بعده",
+        "زميل روني في مانشستر يونايتد وقتها",
+        "كان على أغلفة أقدم من السلسلة"
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated, Cover History",
+          "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+          "quote": "FIFA 08 | Wazza and 'Dinho, again. | EA Sports | Release date: Sept. 27, 2007 | Cover athletes: Wayne Rooney (Manchester United/England), Ronaldinho (FC Barcelona/Brazil)"
+        },
+        {
+          "source": "Wikipedia: FIFA (video game series)",
+          "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+          "quote": "Wayne Rooney and Ronaldinho (worldwide); Ronaldinho and Miroslav Klose (Germany)"
+        }
+      ]
+    },
+    {
+      "key": "fifa-2004-del-piero",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Alessandro Del Piero is the third player on the FIFA Football 2004 cover.",
+      "prompt": "غلاف FIFA 2004 كان فيه هنري ورونالدينيو، ومين ثالثهم؟",
+      "options": [
+        "ديل بييرو",
+        "توتي",
+        "زيدان",
+        "راؤول"
+      ],
+      "reasons": [
+        "إيطالي من نفس الجيل ونفس المركز",
+        "نجم من نفس الجيل",
+        "نجم من نفس الجيل"
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated, Cover History",
+          "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+          "quote": "Cover athletes: Alessandro Del Piero (Juventus/Italy), Thierry Henry (Arsenal/France), Ronaldinho (FC Barcelona/Brazil)"
+        },
+        {
+          "source": "Wikipedia: FIFA (video game series)",
+          "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+          "quote": "Thierry Henry, Alessandro Del Piero and Ronaldinho"
+        }
+      ]
+    },
+    {
+      "key": "fifa-2003-davids",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Edgar Davids is the third player on the FIFA Football 2003 cover.",
+      "prompt": "غلاف FIFA 2003 كان فيه روبرتو كارلوس وغيغز، ومين ثالثهم؟",
+      "options": [
+        "دافيدز",
+        "فييرا",
+        "نيدفيد",
+        "سيدورف"
+      ],
+      "reasons": [
+        "كان على غلاف جزء قريب منه",
+        "زميل دافيدز في يوفنتوس وقتها",
+        "لاعب وسط هولندي من نفس الجيل"
+      ],
+      "sources": [
+        {
+          "source": "Sports Illustrated, Cover History",
+          "url": "https://www.si.com/soccer/ea-fc-fifa-cover-history-all-cover-athletes",
+          "quote": "Cover athletes: Roberto Carlos (Real Madrid/Brazil), Ryan Giggs (Manchester United/Wales), Edgar Davids (Juventus/Netherlands)"
+        },
+        {
+          "source": "EarlyGame, All FIFA Covers",
+          "url": "https://earlygame.com/all-fifa-covers",
+          "quote": "In 2002, EA chose three cover stars: Roberto Carlos, Ryan Giggs, and Edgar Davids."
+        }
+      ]
+    },
+    {
+      "key": "fifa-2005-shevchenko",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Andriy Shevchenko is the third player on the international FIFA Football 2005 cover.",
+      "prompt": "غلاف FIFA 2005 كان فيه فييرا وموريانتس، ومين ثالثهم؟",
+      "options": [
+        "شيفتشينكو",
+        "كاكا",
+        "راؤول",
+        "فان نستلروي"
+      ],
+      "reasons": [
+        "زميل شيفتشينكو في ميلان وقتها",
+        "نجم من نفس الجيل",
+        "مهاجم من نفس الجيل"
+      ],
+      "sources": [
+        {
+          "source": "EarlyGame, All FIFA Covers",
+          "url": "https://earlygame.com/all-fifa-covers",
+          "quote": "Patrick Vieira, Fernando Morientes and Andriy Shevchenko were featured on the international cover"
+        },
+        {
+          "source": "ran.de",
+          "url": "https://ran.joyn.de/sports/fussball/1994-bis2026-alle-fifa-cover-in-der-geschichte-von-ea-sports-jamal-musiala-ist-seit10-jahren-der-erste-deutsche-spieler-auf-dem-cover-86258",
+          "quote": "FIFA 2005 - Cover-Spieler: Patrick Vieira, Fernando Morientes und Andrij Schewtschenko."
+        }
+      ]
+    },
+    {
+      "key": "fifa-15-uk-hazard",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Eden Hazard joins Lionel Messi on the UK cover of FIFA 15.",
+      "prompt": "مين كان مع ميسي على غلاف FIFA 15 في بريطانيا؟",
+      "options": [
+        "هازارد",
+        "روني",
+        "بيل",
+        "جيرارد"
+      ],
+      "reasons": [
+        "كان على أغلفة بريطانيا سنوات قبلها",
+        "كان على غلاف بريطانيا في الجزء اللي قبله",
+        "نجم من الدوري الإنجليزي وقتها"
+      ],
+      "sources": [
+        {
+          "source": "EarlyGame, All FIFA Covers",
+          "url": "https://earlygame.com/all-fifa-covers",
+          "quote": "Lionel Messi was joined by Eden Hazard on this one in the UK"
+        },
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fifa-15-covers/",
+          "quote": "FIFA 15 Cover for UK, Belgium, France and Netherlands featuring Eden Hazard"
+        }
+      ]
+    },
+    {
+      "key": "fifa-14-uk-bale",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gareth Bale is on the UK cover of FIFA 14.",
+      "prompt": "مين كان على نسخة بريطانيا من غلاف FIFA 14؟",
+      "options": [
+        "بيل",
+        "روني",
+        "لامبارد",
+        "سواريز"
+      ],
+      "reasons": [
+        "كان على أغلفة بريطانيا قبلها",
+        "كان على غلاف بريطانيا في جزء أقدم",
+        "من أكبر نجوم الدوري الإنجليزي وقتها"
+      ],
+      "sources": [
+        {
+          "source": "EarlyGame, All FIFA Covers",
+          "url": "https://earlygame.com/all-fifa-covers",
+          "quote": "Gareth Bale for the UK and Ireland edition"
+        },
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fifa-14-covers/",
+          "quote": "FIFA 14 Covers for UK and Middle East featuring Gareth Bale"
+        }
+      ]
+    },
+    {
+      "key": "fifa-16-uk-henderson",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": false,
+      "fact": "Jordan Henderson joins Lionel Messi on the UK cover of FIFA 16.",
+      "prompt": "مين كان مع ميسي على غلاف FIFA 16 في بريطانيا؟",
+      "options": [
+        "هندرسون",
+        "هازارد",
+        "روني",
+        "ستيرلينغ"
+      ],
+      "reasons": [
+        "كان على غلاف بريطانيا في الجزء اللي قبله",
+        "كان على أغلفة بريطانيا قبلها",
+        "نجم إنجليزي شاب وقتها"
+      ],
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fifa-16-cover-official-fifa-16-covers/",
+          "quote": "(featuring Leonel Messi and Liverpool’s Jordan Henderson)"
+        },
+        {
+          "source": "Wikipedia: FIFA (video game series)",
+          "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+          "quote": "Jordan Henderson (UK and Republic of Ireland)"
+        }
+      ],
+      "review": "cut: A UK-only cover few players here saw: a blind guess (D-019)."
+    },
+    {
+      "key": "fc-27-ultimate-plus-bellingham",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Jude Bellingham shares the FC 27 Ultimate+ Edition cover with Kylian Mbappé.",
+      "prompt": "مين كان مع مبابي على غلاف نسخة Ultimate+ من FC 27؟",
+      "options": [
+        "بيلينغهام",
+        "فينيسيوس",
+        "هالاند",
+        "لامين يامال"
+      ],
+      "reasons": [
+        "زميل مبابي في ريال مدريد",
+        "كان نجم غلاف FC 24",
+        "نجم شاب يتوقعه كثير على الغلاف"
+      ],
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fc-27-cover-art/",
+          "quote": "The FC 27 Ultimate+ Edition cover features Kylian Mbappé and Jude Bellingham"
+        },
+        {
+          "source": "Wikipedia: EA Sports FC 27",
+          "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_27",
+          "quote": "the Ultimate Plus Edition cover features both Mbappé and Jude Bellingham"
+        }
+      ]
+    },
+    {
+      "key": "fc-25-ultimate-buffon",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gianluigi Buffon is the goalkeeper on the FC 25 Ultimate Edition cover.",
+      "prompt": "مين الحارس اللي كان على غلاف نسخة Ultimate من FC 25؟",
+      "options": [
+        "بوفون",
+        "كاسياس",
+        "نوير",
+        "تشيك"
+      ],
+      "reasons": [
+        "حارس أسطورة من نفس الجيل",
+        "حارس أسطورة من نفس الجيل",
+        "حارس أسطورة من نفس الجيل"
+      ],
+      "sources": [
+        {
+          "source": "ran.de",
+          "url": "https://ran.joyn.de/sports/fussball/1994-bis2026-alle-fifa-cover-in-der-geschichte-von-ea-sports-jamal-musiala-ist-seit10-jahren-der-erste-deutsche-spieler-auf-dem-cover-86258",
+          "quote": "David Beckham, Zinedine Zidane, Aitana Bonmati und Gianluigi Buffon"
+        },
+        {
+          "source": "Wikipedia: EA Sports FC 25",
+          "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_25",
+          "quote": "The Ultimate Edition cover showcases Bellingham alongside football legends David Beckham, Zinedine Zidane, Gianluigi Buffon, and Aitana Bonmatí."
+        }
+      ]
+    },
+    {
+      "key": "fifa-15-saudi-al-shehri",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Yahya Al-Shehri is on the Saudi cover of FIFA 15.",
+      "prompt": "مين اللاعب السعودي اللي كان مع ميسي على غلاف FIFA 15 في السعودية؟",
+      "options": [
+        "يحيى الشهري",
+        "سالم الدوسري",
+        "ناصر الشمراني",
+        "نواف العابد"
+      ],
+      "reasons": [
+        "نجم سعودي من نفس الفترة",
+        "نجم سعودي من نفس الفترة",
+        "نجم سعودي من نفس الفترة"
+      ],
+      "sources": [
+        {
+          "source": "FIFAUTeam",
+          "url": "https://fifauteam.com/fifa-15-covers/",
+          "quote": "FIFA 15 Cover for Saudi Arabia featuring Yahya Al-Shehri"
+        },
+        {
+          "source": "Wikipedia: FIFA (video game series)",
+          "url": "https://en.wikipedia.org/wiki/FIFA_(video_game_series)",
+          "quote": "Yahya Al-Shehri (Arabian Peninsula)"
+        }
+      ]
+    },
+    {
+      "key": "fifa-13-middle-east-al-dosari",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Abdulaziz Al-Dosari is on the Middle East cover of FIFA 13.",
+      "prompt": "مين اللاعب السعودي اللي كان مع ميسي على غلاف FIFA 13 في الشرق الأوسط؟",
+      "options": [
+        "عبدالعزيز الدوسري",
+        "ياسر القحطاني",
+        "محمد الشلهوب",
+        "ناصر الشمراني"
+      ],
+      "reasons": [
+        "نجم الهلال الأشهر وقتها",
+        "نجم الهلال من نفس الفترة",
+        "مهاجم سعودي من نفس الفترة"
+      ],
+      "sources": [
+        {
+          "source": "The National",
+          "url": "https://www.thenationalnews.com/arts/saudi-footballer-al-dosari-stars-alongside-messi-on-fifa-13-cover-1.603263",
+          "quote": "the Saudi player Abdulaziz Al Dosari makes an appearance on the front"
+        },
+        {
+          "source": "Wikipedia: Abdullaziz Al-Dawsari",
+          "url": "https://en.wikipedia.org/wiki/Abdullaziz_Al-Dawsari",
+          "quote": "Al-Dosari was featured on the cover of the Middle Eastern edition of FIFA 13, alongside Lionel Messi and Joe Hart"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "FIFA 16, Saudi cover",
+      "reason": "Sources disagree: FIFAUTeam names Yasser Al-Shahrani, Wikipedia names Omar Hawsawi."
+    },
+    {
+      "what": "FIFA 14, Middle East cover",
+      "reason": "Sources disagree: FIFAUTeam says Gareth Bale, Wikipedia names Mustafa Al-Bassas."
+    },
+    {
+      "what": "FIFA 2002, Saudi cover (Nawaf Al-Temyat)",
+      "reason": "One source only (Wikipedia)."
+    },
+    {
+      "what": "FIFA 19 after February 2019 (Neymar, De Bruyne, Dybala)",
+      "reason": "Three stars on a replacement cover; the FIFA 19 question says «أول ما نزلت» instead."
+    },
+    {
+      "what": "FIFA 10, FIFA 11 and FIFA 12",
+      "reason": "Several stars and a different cover per country (owner's rule)."
+    },
+    {
+      "what": "FIFA 21, 22 and 23 standard covers (Mbappé), FC 25 standard (Bellingham)",
+      "reason": "Two sources agree, but these repeat an answer the bank already has in a better question."
+    }
+  ]
+}

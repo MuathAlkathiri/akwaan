@@ -4,6 +4,7 @@
 |---|---|---|---|
 | `gameplay-numbers.json` | gameplay-numbers (مين أقرب) | sourced game numbers | see `docs/content/scopes/video-games/call-of-duty/STATUS.md` |
 | `killstreak-costs.json` | killstreak-recognition › `kill-cost` (اقرأ خصمك) | killstreak → kills needed, per entry, and the question rows | its questions marked `"bank": true` are the family's `bank` in `KNOWLEDGE.md` (`domain/family-bank.ts`): the engine writes the question and the four options, all from the same entry |
+| `specialists.json` | specialist-kit «سلاح وقدرة الـSpecialist» (اقرأ خصمك) | Specialist weapons and abilities in Black Ops 3 and Black Ops 4, and who is new in Black Ops 4 | every row is a `bank` entry in `KNOWLEDGE.md`: its question and four Specialists of the same game |
 
 ## killstreak-costs.json (read 2026-12-12)
 
@@ -43,3 +44,21 @@
   - The `kill-cost` template has capacity 26, which is the bank (17 + 8 reversed + the Nuke).
   - The `streak-picture` template (القنبلة, the family's live picture angle) has capacity 60. The family had no templates before, so it was uncapped, and the planner's default of 6 per template would have closed it early. 60 is an estimate of the named killstreaks and scorestreaks across the series.
 - **Owner decisions applied (2026-12-12):** the 8 reversed questions, the Nuke as an easy item, and in-game spelling. The `streak-picture` cap of 60 stays.
+
+## specialists.json (read 2026-12-19)
+
+- **21 rows, all verified and banked:** 8 Black Ops 3 weapons, 7 Black Ops 3 abilities, 4 Black Ops 4 kits, 2 on who is new or returning in Black Ops 4. Approved by the owner on 2026-12-19 (C1 in `docs/content/scopes/video-games/OWNER_IDEAS_COD_FIFA_2026-12-19.md`).
+- **Two sources per row:**
+  - Call of Duty Wiki (callofduty.fandom.com), read through the MediaWiki API.
+  - Game Informer for Black Ops 3, Windows Central for Black Ops 4.
+- **The game is always written**, because kits move: Vision Pulse is Outrider's in Black Ops 3 and Recon's in Black Ops 4.
+- **Judged with `akwaan-content-critic`** by the session that wrote the bank, not by an independent reviewer. Nothing was cut.
+- **Withheld (8):**
+  - Scythe → Reaper (both games): The two names give each other away (owner's rule).
+  - Heat Wave → Firebreak (Black Ops 3): The name gives it away.
+  - Active Camo → Spectre (Black Ops 3): The name gives it away.
+  - Shadow Blade → Spectre, Icepick → Zero, Sparrow → Outrider (Black Ops 4): Specialists added after launch; one source only (Call of Duty Wiki).
+  - Grav Slam → Ruin (Black Ops 4): Too close to the Gravity Spikes question, same answer.
+  - Vision Pulse → Recon (Black Ops 4): The same ability is Outrider's in Black Ops 3, so the two questions would look like one with two answers.
+  - Tempest, War Machine, Annihilator and Purifier in Black Ops 4: Same pair as in Black Ops 3: the same question twice.
+  - Blackjack (Black Ops 3) and Advanced Warfare: Blackjack borrows the others' kits; no source confirms Specialists in Advanced Warfare.

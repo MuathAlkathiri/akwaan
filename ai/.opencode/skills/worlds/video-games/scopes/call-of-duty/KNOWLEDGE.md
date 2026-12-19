@@ -57,6 +57,34 @@ Remakes, reused names, mode variants, seasonal changes, and platform differences
 require title, edition, mode, and date labels. Prefer official game data and
 publisher material, supported by reliable gameplay evidence when needed.
 
+## Specialists (owner, 2026-12-19)
+
+عائلة `specialist-kit` «سلاح وقدرة الـSpecialist» (اقرأ خصمك، 21)، مكتوبة بلا صورة. الأسئلة من `bank` بالحرف، والمصادر والمستبعد في `content-sources/video-games/call-of-duty/DATA.md`.
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في Black Ops 3، سلاح Gravity Spikes لأي Specialist؟ | Ruin | Battery، Reaper، Firebreak |
+| في Black Ops 3، سلاح Sparrow لأي Specialist؟ | Outrider | Spectre، Nomad، Seraph |
+| في Black Ops 3، سلاح Tempest لأي Specialist؟ | Prophet | Reaper، Outrider، Battery |
+| في Black Ops 3، سلاح War Machine لأي Specialist؟ | Battery | Ruin، Firebreak، Reaper |
+| في Black Ops 3، سلاح Annihilator لأي Specialist؟ | Seraph | Outrider، Battery، Prophet |
+| في Black Ops 3، سلاح H.I.V.E. لأي Specialist؟ | Nomad | Seraph، Battery، Spectre |
+| في Black Ops 3، سلاح Ripper لأي Specialist؟ | Spectre | Reaper، Ruin، Outrider |
+| في Black Ops 3، سلاح Purifier لأي Specialist؟ | Firebreak | Battery، Prophet، Nomad |
+| في Black Ops 3، قدرة Overdrive لأي Specialist؟ | Ruin | Spectre، Firebreak، Outrider |
+| في Black Ops 3، قدرة Vision Pulse لأي Specialist؟ | Outrider | Prophet، Seraph، Spectre |
+| في Black Ops 3، قدرة Glitch لأي Specialist؟ | Prophet | Outrider، Reaper، Spectre |
+| في Black Ops 3، قدرة Kinetic Armor لأي Specialist؟ | Battery | Ruin، Firebreak، Reaper |
+| في Black Ops 3، قدرة Combat Focus لأي Specialist؟ | Seraph | Battery، Nomad، Ruin |
+| في Black Ops 3، قدرة Rejack لأي Specialist؟ | Nomad | Reaper، Prophet، Firebreak |
+| في Black Ops 3، قدرة Psychosis لأي Specialist؟ | Reaper | Spectre، Prophet، Nomad |
+| في Black Ops 4، مين الـSpecialist صاحب K9-Unit؟ | Nomad | Recon، Ajax، Battery |
+| في Black Ops 4، مين الـSpecialist صاحب TAK-5؟ | Crash | Recon، Torque، Seraph |
+| في Black Ops 4، مين الـSpecialist صاحب Barricade؟ | Torque | Ajax، Crash، Battery |
+| في Black Ops 4، مين الـSpecialist صاحب Ballistic Shield؟ | Ajax | Torque، Ruin، Crash |
+| مين فيهم أول ظهور له في Black Ops 4؟ | Ajax | Ruin، Nomad، Firebreak |
+| مين فيهم كان موجود من Black Ops 3 ورجع في Black Ops 4؟ | Prophet | Crash، Torque، Recon |
+
 ## Machine-Readable Family Catalog
 
 هذه العوائل والزوايا من تصميم عوائل فيديو قيمز المعتمد بتاريخ 2026-12-02. كل عائلة هنا ملك لهذا السكوب؛ المشتركة مكررة في سكوباتها المقصودة. `status: paused` يعني أن زاوية الوسائط معتمدة تصميميًا وتنتظر أصلًا مرخّصًا ومسار عرض صالحًا، ولا تُعرض للمولد حاليًا. عوائل الأرقام غير المعلّقة مؤهلة لمين أقرب بعد تثبيت الجزء/الإصدار والتوثيق. اقرأ خصمك: `killstreak-recognition` بقالب نصّي ثانٍ `kill-cost` «كم قتلة؟» بلا صورة، من `bank` موثّق (قرار المالك 2026-12-12، D-114)؛ قالب الصورة باقٍ للقنبلة كما هو.
@@ -1367,6 +1395,718 @@ publisher material, supported by reliable gameplay evidence when needed.
         }
       ],
       "capacity": 60
+    },
+    {
+      "familyKey": "specialist-kit",
+      "name": "سلاح وقدرة الـSpecialist",
+      "description": "سلاح أو قدرة من Black Ops 3 أو Black Ops 4 والجزء مكتوب؛ «لأي Specialist؟» والخيارات أربع شخصيات من نفس الجزء، ومعها سؤالين عن مين الجديد ومين الراجع في Black Ops 4. السؤال والخيارات من bank بالحرف (content-sources/video-games/call-of-duty/specialists.json)، كل زوج من مصدرين. الأزواج اللي يدل اسمها على صاحبها (مثل Scythe وReaper) ما تدخل.",
+      "playerSolve": "تتذكر مين كان يستخدم السلاح أو القدرة في المالتي بلاير",
+      "modality": "text",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "capacity": 21,
+      "bank": [
+        {
+          "key": "bo3-weapon-gravity-spikes",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Gravity Spikes belongs to Ruin. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Gravity Spikes",
+            "Ruin"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "Gravity Spikes: Spikes that create an explosive shockwave then slammed into the ground, destroying all enemies within close range. Exclusive to Ruin."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Ruin»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Weapon: Gravity Spikes – Ruin jumps and drives spikes into the ground, sending out a powerful shockwave that takes out enemies in the blast radius."
+            }
+          ],
+          "prompt": "في Black Ops 3، سلاح Gravity Spikes لأي Specialist؟",
+          "options": [
+            "Ruin",
+            "Battery",
+            "Reaper",
+            "Firebreak"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه War Machine؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Scythe؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Purifier؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-weapon-sparrow",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Sparrow belongs to Outrider. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Sparrow",
+            "Outrider"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "Sparrow: Compound bow that fires bolts with increasing range the longer it is drawn. Enemies explode on impact. Exclusive to Outrider."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Outrider»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Weapon: Sparrow – The Sparrow might look like your typical compound bow, but it packs a massive punch."
+            }
+          ],
+          "prompt": "في Black Ops 3، سلاح Sparrow لأي Specialist؟",
+          "options": [
+            "Outrider",
+            "Spectre",
+            "Nomad",
+            "Seraph"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه Ripper؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه H.I.V.E.؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Annihilator؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-weapon-tempest",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Tempest belongs to Prophet. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Tempest",
+            "Prophet"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "Tempest: Charge-shot weapon that fires an arc of electricity, lethally shocking targets and chaining to nearby enemies. Exclusive to Prophet."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Prophet»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Weapon: Tempest – Prophet wields a weapon that charges and blasts electricity in the direction of the target."
+            }
+          ],
+          "prompt": "في Black Ops 3، سلاح Tempest لأي Specialist؟",
+          "options": [
+            "Prophet",
+            "Reaper",
+            "Outrider",
+            "Battery"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه Scythe؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Sparrow؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه War Machine؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-weapon-war-machine",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, War Machine belongs to Battery. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "War Machine",
+            "Battery"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "War Machine: Grenade launcher that fires bouncing grenades which detonate after a short time or by hitting an enemy directly. Exclusive to Battery."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Battery»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Weapon: War Machine – Battery blasts a bouncing grenade at her target that explodes upon impact."
+            }
+          ],
+          "prompt": "في Black Ops 3، سلاح War Machine لأي Specialist؟",
+          "options": [
+            "Battery",
+            "Ruin",
+            "Firebreak",
+            "Reaper"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه Gravity Spikes؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Purifier؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Scythe؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-weapon-annihilator",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Annihilator belongs to Seraph. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Annihilator",
+            "Seraph"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "Annihilator: Massive high-caliber revolver that fires devastating rounds with increased bullet penetration. Exclusive to Seraph."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Seraph»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Weapon: Annihilator – Seraph whips out her high-powered revolver, which is so strong that it kills any enemy in the bullet’s path."
+            }
+          ],
+          "prompt": "في Black Ops 3، سلاح Annihilator لأي Specialist؟",
+          "options": [
+            "Seraph",
+            "Outrider",
+            "Battery",
+            "Prophet"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه Sparrow؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه War Machine؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Tempest؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-weapon-h-i-v-e",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, H.I.V.E. belongs to Nomad. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "H.I.V.E.",
+            "Nomad"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "H.I.V.E.: Deploys trap pods which release a deadly swarm of nano-drones when triggered. Exclusive to Nomad."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Nomad»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Weapon: H.I.V.E. – Nomad deploys pods that activate and release dangerous swarms of nano drones when enemies walk past."
+            }
+          ],
+          "prompt": "في Black Ops 3، سلاح H.I.V.E. لأي Specialist؟",
+          "options": [
+            "Nomad",
+            "Seraph",
+            "Battery",
+            "Spectre"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه Annihilator؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه War Machine؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Ripper؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-weapon-ripper",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Ripper belongs to Spectre. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Ripper",
+            "Spectre"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "Ripper: Arm upgrade that equips a lethal blade for extended melee lunge attacks. While activated, pressing <nowiki><key></nowiki> will melee with Ripper in place of your held weapon. Exclusive to Spectre."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Spectre»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Weapon: Ripper – Spectre wields twin blades with which he or she can slice through enemies with ease."
+            }
+          ],
+          "prompt": "في Black Ops 3، سلاح Ripper لأي Specialist؟",
+          "options": [
+            "Spectre",
+            "Reaper",
+            "Ruin",
+            "Outrider"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه Scythe؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Gravity Spikes؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Sparrow؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-weapon-purifier",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Purifier belongs to Firebreak. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Purifier",
+            "Firebreak"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "Purifier: Flamethrower that fires a steady steam of heat, scorching enemies within close range. Exclusive to Firebreak."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Firebreak»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Weapon: Purifier – This devastating flamethrower enables Firebreak to incinerate anyone or anything in its path."
+            }
+          ],
+          "prompt": "في Black Ops 3، سلاح Purifier لأي Specialist؟",
+          "options": [
+            "Firebreak",
+            "Battery",
+            "Prophet",
+            "Nomad"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه War Machine؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Tempest؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه H.I.V.E.؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-ability-overdrive",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Overdrive belongs to Ruin. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Overdrive",
+            "Ruin"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Ability",
+              "quote": "Overdrive: Cybernetic leg upgrades that enable a temporary burst of speed. Exclusive to Ruin."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Ruin»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Ability: Overdrive – Using his cybernetically enhanced body, Ruin is able to get a temporary yet powerful burst of speed."
+            }
+          ],
+          "prompt": "في Black Ops 3، قدرة Overdrive لأي Specialist؟",
+          "options": [
+            "Ruin",
+            "Spectre",
+            "Firebreak",
+            "Outrider"
+          ],
+          "reasons": [
+            "من نفس الجزء، وقدرته Active Camo؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Heat Wave؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Vision Pulse؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-ability-vision-pulse",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Vision Pulse belongs to Outrider. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Vision Pulse",
+            "Outrider"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Ability",
+              "quote": "Vision Pulse: Pulse the surrounding area to reveal all enemies within range. Exclusive to Outrider."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Outrider»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Ability: Vision Pulse – Thanks to her observation skills, Outrider can send out a pulse that temporarily highlights nearby enemies even if they’re on the opposite side of a wall."
+            }
+          ],
+          "prompt": "في Black Ops 3، قدرة Vision Pulse لأي Specialist؟",
+          "options": [
+            "Outrider",
+            "Prophet",
+            "Seraph",
+            "Spectre"
+          ],
+          "reasons": [
+            "من نفس الجزء، وقدرته Glitch؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Combat Focus؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Active Camo؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-ability-glitch",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Glitch belongs to Prophet. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Glitch",
+            "Prophet"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Ability",
+              "quote": "Glitch: Flash back to a previous position while keeping all other conditions intact. Exclusive to Prophet."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Prophet»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Ability: Glitch – Using his unparalleled technology, Prophet is able to hack the simulation that the multiplayer takes place in to teleport back to where he was seconds before, opening up all kinds of strategic options."
+            }
+          ],
+          "prompt": "في Black Ops 3، قدرة Glitch لأي Specialist؟",
+          "options": [
+            "Prophet",
+            "Outrider",
+            "Reaper",
+            "Spectre"
+          ],
+          "reasons": [
+            "من نفس الجزء، وقدرته Vision Pulse؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Psychosis؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Active Camo؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-ability-kinetic-armor",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Kinetic Armor belongs to Battery. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Kinetic Armor",
+            "Battery"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Ability",
+              "quote": "Kinetic Armor: Reactive armor that deflects enemy bullets away from the body. Still vulnerable to headshots and non-bullet damage while active. Exclusive to Battery."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Battery»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Ability: Kinetic Armor – Using electrically charged reactive armor, Battery’s armor causes bullets that hit her to simply evaporate harmlessly."
+            }
+          ],
+          "prompt": "في Black Ops 3، قدرة Kinetic Armor لأي Specialist؟",
+          "options": [
+            "Battery",
+            "Ruin",
+            "Firebreak",
+            "Reaper"
+          ],
+          "reasons": [
+            "من نفس الجزء، وقدرته Overdrive؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Heat Wave؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Psychosis؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-ability-combat-focus",
+          "difficulty": "hard",
+          "brief": "In Black Ops 3, Combat Focus belongs to Seraph. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Combat Focus",
+            "Seraph"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Ability",
+              "quote": "Combat Focus: While active, all score earned will trigger a bonus multiplier towards Scorestreaks. Exclusive to Seraph."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Seraph»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Ability: Combat Focus – Seraph is known for her unflinching focus, and this ability allows her to add a multiplier to her score, boosting her ability to stack scorestreaks."
+            }
+          ],
+          "prompt": "في Black Ops 3، قدرة Combat Focus لأي Specialist؟",
+          "options": [
+            "Seraph",
+            "Battery",
+            "Nomad",
+            "Ruin"
+          ],
+          "reasons": [
+            "من نفس الجزء، وقدرته Kinetic Armor؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Rejack؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Overdrive؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-ability-rejack",
+          "difficulty": "medium",
+          "brief": "In Black Ops 3, Rejack belongs to Nomad. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Rejack",
+            "Nomad"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Ability",
+              "quote": "Rejack: Recover from the position of your death with an injection of nanoparticle serum. Cannot Rejack when killed by a Specialist Weapon. Exclusive to Nomad."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Nomad»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Ability: Rejack – If Nomad is taken down in battle, he can activate a special nanoparticle serum that injects into his bloodstream and revives him."
+            }
+          ],
+          "prompt": "في Black Ops 3، قدرة Rejack لأي Specialist؟",
+          "options": [
+            "Nomad",
+            "Reaper",
+            "Prophet",
+            "Firebreak"
+          ],
+          "reasons": [
+            "من نفس الجزء، وقدرته Psychosis؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Glitch؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Heat Wave؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo3-ability-psychosis",
+          "difficulty": "hard",
+          "brief": "In Black Ops 3, Psychosis belongs to Reaper. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Psychosis",
+            "Reaper"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Ability",
+              "quote": "Psychosis: Spawn three decoy clones that run forward to distract enemies. Exclusive to Reaper."
+            },
+            {
+              "source": "Game Informer, the nine Black Ops III Specialists (entry «Reaper»)",
+              "url": "https://gameinformer.com/b/features/archive/2015/10/21/here-are-the-nine-multiplayer-specialists-you-can-choose-from-in-call-of-duty-black-ops-iii",
+              "quote": "Ability: Psychosis – Reaper sends out three decoys to distract and confuse enemies."
+            }
+          ],
+          "prompt": "في Black Ops 3، قدرة Psychosis لأي Specialist؟",
+          "options": [
+            "Reaper",
+            "Spectre",
+            "Prophet",
+            "Nomad"
+          ],
+          "reasons": [
+            "من نفس الجزء، وقدرته Active Camo؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Glitch؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم",
+            "من نفس الجزء، وقدرته Rejack؛ اللي ما يتذكر مين صاحب القدرة ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo4-k9-unit",
+          "difficulty": "medium",
+          "brief": "In Black Ops 4, K9-Unit belongs to Nomad. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "K9-Unit",
+            "Nomad"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "K9-Unit: Attack dog that can be commanded to either follow you or patrol a designated location. Exclusive to Nomad."
+            },
+            {
+              "source": "Windows Central",
+              "url": "https://www.windowscentral.com/every-playable-specialist-call-duty-black-ops-4",
+              "quote": "Nomad returns from Black Ops 3, and he can be used by players to command a K9 Unit."
+            }
+          ],
+          "prompt": "في Black Ops 4، مين الـSpecialist صاحب K9-Unit؟",
+          "options": [
+            "Nomad",
+            "Recon",
+            "Ajax",
+            "Battery"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه Vision Pulse؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Ballistic Shield؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه War Machine؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo4-tak-5",
+          "difficulty": "medium",
+          "brief": "In Black Ops 4, TAK-5 belongs to Crash. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "TAK-5",
+            "Crash"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "TAK-5: Heals, boosts max health, and removes Wounds for the user and their team. Exclusive to Crash."
+            },
+            {
+              "source": "Windows Central",
+              "url": "https://www.windowscentral.com/every-playable-specialist-call-duty-black-ops-4",
+              "quote": "His special weapon is the TAK-5, which heals and boosts health for the player and the team."
+            }
+          ],
+          "prompt": "في Black Ops 4، مين الـSpecialist صاحب TAK-5؟",
+          "options": [
+            "Crash",
+            "Recon",
+            "Torque",
+            "Seraph"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه Vision Pulse؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Barricade؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Annihilator؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo4-barricade",
+          "difficulty": "medium",
+          "brief": "In Black Ops 4, Barricade belongs to Torque. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Barricade",
+            "Torque"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "Barricade: Deploy reinforced cover for protection while securing objectives. Built in microwave field slows and damages enemies. Exclusive to Torque."
+            },
+            {
+              "source": "Windows Central",
+              "url": "https://www.windowscentral.com/every-playable-specialist-call-duty-black-ops-4",
+              "quote": "For special weaponry, Torque can deploy the Barricade reinforced cover."
+            }
+          ],
+          "prompt": "في Black Ops 4، مين الـSpecialist صاحب Barricade؟",
+          "options": [
+            "Torque",
+            "Ajax",
+            "Crash",
+            "Battery"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه Ballistic Shield؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه TAK-5؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه War Machine؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo4-ballistic-shield",
+          "difficulty": "medium",
+          "brief": "In Black Ops 4, Ballistic Shield belongs to Ajax. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Ballistic Shield",
+            "Ajax"
+          ],
+          "readings": [
+            {
+              "source": "Call of Duty Wiki (Fandom), read through the MediaWiki API",
+              "url": "https://callofduty.fandom.com/wiki/Specialist_Weapon",
+              "quote": "Ballistic Shield: Durable transforming defensive shield with a built-in machine pistol. Exclusive to Ajax."
+            },
+            {
+              "source": "Windows Central",
+              "url": "https://www.windowscentral.com/every-playable-specialist-call-duty-black-ops-4",
+              "quote": "His special weapon is a Ballistic Shield with a twist"
+            }
+          ],
+          "prompt": "في Black Ops 4، مين الـSpecialist صاحب Ballistic Shield؟",
+          "options": [
+            "Ajax",
+            "Torque",
+            "Ruin",
+            "Crash"
+          ],
+          "reasons": [
+            "من نفس الجزء، وسلاحه Barricade؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه Grav Slam؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم",
+            "من نفس الجزء، وسلاحه TAK-5؛ اللي ما يتذكر مين صاحب السلاح ممكن يخلط بينهم"
+          ]
+        },
+        {
+          "key": "bo4-first-appearance-ajax",
+          "difficulty": "medium",
+          "brief": "Ajax is new in Black Ops 4; Ruin, Nomad and Firebreak came back from Black Ops 3. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Ajax"
+          ],
+          "readings": [
+            {
+              "source": "Windows Central",
+              "url": "https://www.windowscentral.com/every-playable-specialist-call-duty-black-ops-4",
+              "quote": "One of the new specialists is Ajax … Nomad returns from Black Ops 3 … Another returning character is Ruin. … Firebreak is also back"
+            },
+            {
+              "source": "Call of Duty Wiki (Fandom), Specialists: the Black Ops III list",
+              "url": "https://callofduty.fandom.com/wiki/Specialists",
+              "quote": "There are four Specialists available from level 1; Donnie \"Ruin\" Walsh, Alessandra \"Outrider\" Castillo, David \"Prophet\" Wilkes and Erin \"Battery\" Baker. He \"Seraph\" Zhen-Zhen is unlocked at level 22, Tavo \"Nomad\" Rojas at level 28"
+            }
+          ],
+          "prompt": "مين فيهم أول ظهور له في Black Ops 4؟",
+          "options": [
+            "Ajax",
+            "Ruin",
+            "Nomad",
+            "Firebreak"
+          ],
+          "reasons": [
+            "رجع من Black Ops 3، واللي ما لعبه يحسبه جديد",
+            "رجع من Black Ops 3، واللي ما لعبه يحسبه جديد",
+            "رجع من Black Ops 3، واللي ما لعبه يحسبه جديد"
+          ]
+        },
+        {
+          "key": "bo4-returning-prophet",
+          "difficulty": "medium",
+          "brief": "Prophet came back from Black Ops 3; Crash, Torque and Recon are new in Black Ops 4. (two sources, content-sources/video-games/call-of-duty/specialists.json). Text question, no picture.",
+          "subject": [
+            "Prophet"
+          ],
+          "readings": [
+            {
+              "source": "Windows Central",
+              "url": "https://www.windowscentral.com/every-playable-specialist-call-duty-black-ops-4",
+              "quote": "Prophet also comes back from Black Ops 3 … Another newby is Crash … The last new Specialist is Torque."
+            },
+            {
+              "source": "Call of Duty Wiki (Fandom), Specialists: the Black Ops III list",
+              "url": "https://callofduty.fandom.com/wiki/Specialists",
+              "quote": "There are four Specialists available from level 1; Donnie \"Ruin\" Walsh, Alessandra \"Outrider\" Castillo, David \"Prophet\" Wilkes and Erin \"Battery\" Baker. He \"Seraph\" Zhen-Zhen is unlocked at level 22, Tavo \"Nomad\" Rojas at level 28"
+            }
+          ],
+          "prompt": "مين فيهم كان موجود من Black Ops 3 ورجع في Black Ops 4؟",
+          "options": [
+            "Prophet",
+            "Crash",
+            "Torque",
+            "Recon"
+          ],
+          "reasons": [
+            "جديد في Black Ops 4، واللي بدأ من الجزء الرابع يحسبه قديم",
+            "جديد في Black Ops 4، واللي بدأ من الجزء الرابع يحسبه قديم",
+            "جديد في Black Ops 4، واللي بدأ من الجزء الرابع يحسبه قديم"
+          ]
+        }
+      ]
     }
   ]
 }

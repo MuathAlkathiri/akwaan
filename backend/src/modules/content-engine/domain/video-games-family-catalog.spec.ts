@@ -12,11 +12,11 @@ const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
 const COUNTS: Record<string, number> = {
   'marvel-rivals': 12,
   valorant: 11,
-  'call-of-duty': 9,
+  'call-of-duty': 10,
   minecraft: 14,
   gta: 20,
   overwatch: 11,
-  fifa: 8,
+  fifa: 11,
   'god-of-war': 10,
   'resident-evil': 10,
 };
@@ -178,6 +178,9 @@ const CLOSEST_MODES_OPENED = new Set(
   ),
 );
 
+/** FIFA's three text families over sourced banks (owner, 2026-12-19). */
+const FIFA_TEXT_BANKS = new Set(['before-the-fame', 'not-in-toty', 'cover-star']);
+
 describe('approved Video Games family catalogs', () => {
   const manifest = JSON.parse(
     readFileSync(resolve(ROOT, 'ai/.opencode/authoring-manifest.json'), 'utf8'),
@@ -186,7 +189,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 105 scoped families', () => {
+  it('registers exactly the nine approved scopes and 109 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -322,7 +325,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(105);
+    expect(total).toBe(109);
     expect(sharedUses).toBe(28);
   });
 
@@ -1458,11 +1461,16 @@ describe('approved Video Games family catalogs', () => {
           catalog,
           seed: `${scope}-ryo`,
         });
-        expect(slots.map((slot) => slot.familyKey)).toEqual(
-          Array(count).fill(familyKey),
-        );
+        // Call of Duty's specialist-kit (owner, 2026-12-19) shares the
+        // challenge; it is text from a bank too, and has no variant.
+        const ours = slots.filter((slot) => slot.familyKey === familyKey);
+        expect(ours.length).toBeGreaterThan(0);
         for (const slot of slots) {
-          expect(slot.variantKey).toBe(textVariant);
+          if (slot.familyKey !== familyKey)
+            expect(`${scope}/${slot.familyKey}`).toBe(
+              'call-of-duty/specialist-kit',
+            );
+          else expect(slot.variantKey).toBe(textVariant);
           expect(slot.evidenceType).toBe('none');
           expect(slot.imageAcquisition).toBeUndefined();
         }
@@ -1474,9 +1482,12 @@ describe('approved Video Games family catalogs', () => {
         expect(unplanned).toEqual([]);
         expect(plans.size).toBe(count);
         // One question per game or entry while another is left.
-        const firsts = [...plans.values()].map((plan) => plan.entry.subject![0]);
+        const firsts = [...plans.values()]
+          .filter((plan) => bank.includes(plan.entry))
+          .map((plan) => plan.entry.subject![0]);
+        expect(firsts).toHaveLength(ours.length);
         const kinds = new Set(bank.map((entry) => entry.subject![0])).size;
-        expect(new Set(firsts).size).toBe(Math.min(count, kinds));
+        expect(new Set(firsts).size).toBe(Math.min(ours.length, kinds));
       },
     );
 
@@ -1633,9 +1644,12 @@ describe('approved Video Games family catalogs', () => {
         catalog,
         seed: `fc-gate-1-${mechanicKey}`,
       });
-      // مين أقرب also draws the D-134 types; the FC home stays one family.
+      // مين أقرب also draws the D-134 types, and each challenge the owner's
+      // text bank of 2026-12-19; the FC home stays one family.
       const homeSlots = result.slots.filter(
-        (slot) => !CLOSEST_MODES_OPENED.has(`fifa/${slot.familyKey}`),
+        (slot) =>
+          !CLOSEST_MODES_OPENED.has(`fifa/${slot.familyKey}`) &&
+          !FIFA_TEXT_BANKS.has(slot.familyKey),
       );
       expect(new Set(homeSlots.map((slot) => slot.familyKey))).toEqual(
         new Set([home.family]),
@@ -2501,6 +2515,256 @@ describe('approved Video Games family catalogs', () => {
       for (const count of perValue.values())
         expect(count).toBeLessThanOrEqual(Math.ceil(bank.length / 4));
       expect(perValue.size).toBeGreaterThanOrEqual(6);
+    });
+  });
+
+  describe('the four families the owner approved on 2026-12-19', () => {
+    type Source = { source: string; url: string; quote: string };
+    const load = (scope: string) => {
+      const source = `${BASE}/${scope}/KNOWLEDGE.md`;
+      const families = parseFamilyBlock(
+        readFileSync(resolve(ROOT, source), 'utf8'),
+        source,
+        { worldKey: 'video-games', scopeKey: scope },
+      );
+      return {
+        version: 1 as const,
+        worldKey: 'video-games',
+        scopeKey: scope,
+        families,
+        digest: computeFamilyCatalogDigest(families),
+        structuredSources: [source],
+      };
+    };
+    const data = <T>(file: string): T =>
+      JSON.parse(
+        readFileSync(
+          resolve(ROOT, `content-sources/video-games/${file}`),
+          'utf8',
+        ),
+      ) as T;
+    const family = (scope: string, key: string) =>
+      load(scope).families.find((f) => f.familyKey === key)!;
+
+    const HOMES: [string, string, string][] = [
+      ['fifa', 'before-the-fame', 'closest'],
+      ['fifa', 'not-in-toty', 'read-your-opponent'],
+      ['fifa', 'cover-star', 'marhala'],
+      ['call-of-duty', 'specialist-kit', 'read-your-opponent'],
+    ];
+
+    it.each(HOMES)(
+      '%s/%s is open for %s only, and every entry is asked once with two sources',
+      (scope, key, mechanicKey) => {
+        const f = family(scope, key);
+        const bank = f.bank!;
+        expect(f.status).toBe('active');
+        expect(f.evidenceType).toBe('none');
+        expect(f.capacity).toBe(bank.length);
+        for (const mechanic of MECHANICS)
+          expect(f.mechanicFit?.[mechanic]).toBe(
+            mechanic === mechanicKey ? 'EXCELLENT' : 'DO_NOT_FORCE',
+          );
+        // The same question text never appears twice (D-007).
+        expect(new Set(bank.map((e) => e.prompt)).size).toBe(bank.length);
+        for (const entry of bank) {
+          expect(entry.readings).toHaveLength(2);
+          expect(new Set(entry.readings!.map((r) => r.source)).size).toBe(2);
+          for (const reading of entry.readings!)
+            expect(reading.url).toMatch(/^https:/);
+          // Western digits only (D-002).
+          expect(entry.prompt).not.toMatch(/[٠-٩]/);
+          if (mechanicKey === 'closest') continue;
+          expect(entry.options).toHaveLength(4);
+          expect(new Set(entry.options).size).toBe(4);
+          expect(entry.reasons).toHaveLength(3);
+          // The question never spells its own answer.
+          expect(entry.prompt).not.toContain(entry.options![0]);
+        }
+        const slots = allocateCreativeSlots({
+          worldKey: 'video-games',
+          scopeKey: scope,
+          mechanicKey,
+          count: 10,
+          difficultyQuotas: { easy: 3, medium: 4, hard: 3 },
+          catalog: load(scope),
+          seed: `four-families-${key}`,
+        }).slots;
+        expect(slots.map((slot) => slot.familyKey)).toContain(key);
+      },
+    );
+
+    it('builds «قبل لا يصير نجم» on one slider from launch ratings, one question a player', () => {
+      const set = data<{
+        slider: { min: number; max: number; step: number };
+        rows: {
+          key: string;
+          player: string;
+          edition: string;
+          launchBase: number;
+          verdict: string;
+          bank: boolean;
+          prompt: string;
+          sources: Source[];
+        }[];
+        withheld: { player: string; edition: string }[];
+      }>('fifa/launch-ratings.json');
+      const f = family('fifa', 'before-the-fame');
+      expect(f.closestSliderMode).toBe('numeric-range');
+      const banked = set.rows.filter((r) => r.verdict === 'verified' && r.bank);
+      expect(f.bank!.map((e) => e.key)).toEqual(banked.map((r) => r.key));
+      expect(new Set(banked.map((r) => r.player)).size).toBe(banked.length);
+      expect([set.slider.min, set.slider.max, set.slider.step]).toEqual([
+        50, 95, 1,
+      ]);
+      for (const entry of f.bank!) {
+        const row = banked.find((r) => r.key === entry.key)!;
+        const { min, max, step } = set.slider;
+        expect(entry.slider).toEqual(
+          expect.objectContaining({ min, max, step }),
+        );
+        expect(entry.correctValue).toBe(row.launchBase);
+        expect(entry.correctValue).toBeGreaterThan(min);
+        expect(entry.correctValue).toBeLessThan(max);
+        expect(entry.prompt).toBe(row.prompt);
+        expect(entry.prompt).toContain(row.edition);
+        // Launch rating, not a winter upgrade.
+        expect(entry.prompt).toContain('أول ما نزلت');
+        for (const source of row.sources)
+          expect(source.quote).toContain(String(row.launchBase));
+      }
+      // A withheld reading never enters the bank.
+      for (const held of set.withheld)
+        expect(
+          banked.some(
+            (r) => r.player === held.player && r.edition === held.edition,
+          ),
+        ).toBe(false);
+      expect(set.withheld).toContainEqual(
+        expect.objectContaining({
+          player: 'Erling Haaland',
+          edition: 'FIFA 20',
+        }),
+      );
+    });
+
+    it('builds «مين مو من TOTY؟» from whole lineups, and the 12th man is never in his edition', () => {
+      const set = data<{
+        editions: {
+          edition: string;
+          goalkeeper: string;
+          defenders: string[];
+          midfielders: string[];
+          forwards: string[];
+          twelfthMan: string | null;
+          sources: Source[];
+        }[];
+        questions: {
+          key: string;
+          edition: string;
+          line: string;
+          absent: string;
+          present: string[];
+          bank: boolean;
+          prompt: string;
+          options: string[];
+        }[];
+      }>('fifa/toty-lineups.json');
+      const bank = family('fifa', 'not-in-toty').bank!;
+      const banked = set.questions.filter((q) => q.bank);
+      expect(bank.map((e) => e.key)).toEqual(banked.map((q) => q.key));
+      // One Arabic name per player, so an option is who the row says he is.
+      const arabic = new Map<string, string>();
+      for (const q of set.questions)
+        [q.absent, ...q.present].forEach((player, i) => {
+          expect(arabic.get(player) ?? q.options[i]).toBe(q.options[i]);
+          arabic.set(player, q.options[i]);
+        });
+      expect(new Set(arabic.values()).size).toBe(arabic.size);
+      for (const entry of bank) {
+        const q = banked.find((row) => row.key === entry.key)!;
+        const edition = set.editions.find((e) => e.edition === q.edition)!;
+        const line = {
+          attackers: edition.forwards,
+          midfielders: edition.midfielders,
+          defenders: edition.defenders,
+        }[q.line]!;
+        const eleven = [
+          edition.goalkeeper,
+          ...edition.defenders,
+          ...edition.midfielders,
+          ...edition.forwards,
+        ];
+        expect(new Set(eleven).size).toBe(11);
+        expect(edition.sources).toHaveLength(2);
+        for (const player of q.present) expect(line).toContain(player);
+        expect(eleven).not.toContain(q.absent);
+        expect(entry.options).toEqual(q.options);
+        expect(entry.prompt).toContain(q.edition);
+        expect(entry.prompt).toContain('الأساسية');
+        if (edition.twelfthMan) {
+          expect([q.absent, ...q.present]).not.toContain(edition.twelfthMan);
+          const name = arabic.get(edition.twelfthMan);
+          if (name) expect(entry.options).not.toContain(name);
+        }
+      }
+      // The vote began in FIFA 19, and every edition since names its winner.
+      for (const edition of set.editions) {
+        const year = Number(edition.edition.slice(-2));
+        expect(Boolean(edition.twelfthMan)).toBe(year >= 19);
+      }
+    });
+
+    it('builds «نجم الغلاف» from its rows and leaves FIFA 10, 11 and 12 out', () => {
+      const set = data<{
+        rows: {
+          key: string;
+          verdict: string;
+          bank: boolean;
+          prompt: string;
+          options: string[];
+        }[];
+      }>('fifa/cover-stars.json');
+      const bank = family('fifa', 'cover-star').bank!;
+      const banked = set.rows.filter((r) => r.verdict === 'verified' && r.bank);
+      expect(bank.map((e) => [e.key, e.prompt, e.options])).toEqual(
+        banked.map((r) => [r.key, r.prompt, r.options]),
+      );
+      for (const entry of bank)
+        for (const text of [entry.prompt!, entry.options![0]])
+          expect(text).not.toMatch(/FIFA 1[012]\b/);
+    });
+
+    it('builds «سلاح وقدرة الـSpecialist» with the game named and no pair that names its owner', () => {
+      const set = data<{
+        rows: {
+          key: string;
+          verdict: string;
+          bank: boolean;
+          game: string;
+          kind: string;
+          item: string | null;
+          specialist: string;
+          prompt: string;
+          options: string[];
+        }[];
+      }>('call-of-duty/specialists.json');
+      const bank = family('call-of-duty', 'specialist-kit').bank!;
+      const banked = set.rows.filter((r) => r.verdict === 'verified' && r.bank);
+      expect(bank.map((e) => [e.key, e.prompt, e.options])).toEqual(
+        banked.map((r) => [r.key, r.prompt, r.options]),
+      );
+      const owner = new Map<string, string>();
+      for (const row of banked) {
+        expect(row.prompt).toContain(row.game);
+        expect(row.options[0]).toBe(row.specialist);
+        if (!row.item) continue;
+        // One item, one owner, across both games.
+        expect(owner.has(row.item)).toBe(false);
+        owner.set(row.item, row.specialist);
+      }
+      for (const giveaway of ['Scythe', 'Heat Wave', 'Active Camo'])
+        expect(owner.has(giveaway)).toBe(false);
     });
   });
 });

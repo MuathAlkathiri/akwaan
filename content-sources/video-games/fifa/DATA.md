@@ -1,0 +1,50 @@
+# FIFA / EA SPORTS FC — sourced data
+
+| File | Family | What it holds | How the engine uses it |
+|---|---|---|---|
+| `fc27-*.json` | the FC card families | the FC27 card deck | see `docs/content/scopes/video-games/fifa/DATA.md` |
+| `launch-ratings.json` | before-the-fame «قبل لا يصير نجم» (مين أقرب) | a star's base rating in an old edition, the day the game was released | every row with `"bank": true` is a `bank` entry in `KNOWLEDGE.md` (`domain/family-bank.ts`): its prompt, its rating, and the family's one slider (50–95, step 1) |
+| `toty-lineups.json` | not-in-toty «مين مو من TOTY؟» (اقرأ خصمك) | the men's Team of the Year XI of FIFA 12 to FC 26, its 12th man, and the question rows | every question with `"bank": true` is a `bank` entry: three of one line and one player who was not in the XI |
+| `cover-stars.json` | cover-star «نجم الغلاف» (المرحلة) | who was on which cover | every row with `"bank": true` is a `bank` entry |
+
+The three families were approved by the owner on 2026-12-19 (F1, F2 and F4 in `docs/content/scopes/video-games/OWNER_IDEAS_COD_FIFA_2026-12-19.md`). All pages were read on 2026-12-19. In every quote « | » separates the page's own fields and «…» marks text left out. Difficulty, reasons and the Arabic spelling of names are judgements, not sourced facts.
+
+The banks were judged with the `akwaan-content-critic` skill, by the same session that wrote them, not by an independent reviewer. Each cut row keeps its reason in `review`.
+
+## launch-ratings.json
+
+- **91 banked, one question per player.** 4 more rows are verified and cut in review. 24 other editions of the same players are confirmed and kept in `confirmedNotBanked`.
+- **Launch base rating only.** Winter upgrades are never used.
+- **Two sources per row:**
+  - FUT.GG's player page, «FIFA History»: every Ultimate Team card per edition. The launch card is the **lowest** base card (Rare or Common), because a winter upgrade adds a second, higher base card. Sports Illustrated states this directly for Salah in FIFA 17: 81 at release, 82 after the winter upgrades, which are the two base cards FUT.GG lists.
+  - SoFIFA's launch roster (update `0002`). sofifa.com refuses automated reading, so the rows were read through a public export of those rosters (`github.com/eddwebster/football_analytics`, commit `983556d9`, `data/fifa/raw/male_players_YY.csv`). Each row cites the sofifa.com page the export names; that page itself was not opened.
+  - Salah FIFA 14 uses Sports Illustrated in place of SoFIFA.
+- **Both sites carry EA's own numbers**, so they agree by copying the same game, not by measuring twice. They are separate sites read separately. FIFA Index was not used: it belongs to FUT.GG's owner and shows the end-of-season rating.
+- **33 withheld:**
+  - 15 where the sources disagree: Erling Haaland FIFA 20, Harry Kane FIFA 15, Gavi FIFA 22, Rúben Dias FIFA 18, Cole Palmer FIFA 22, Jordan Pickford FIFA 15, Rasmus Højlund FIFA 22, Jack Grealish FIFA 15, Benjamin Šeško FIFA 22, Federico Chiesa FIFA 17, Achraf Hakimi FIFA 18, Joško Gvardiol FIFA 21, Jordan Pickford FIFA 16, Riyad Mahrez FIFA 16, Dayot Upamecano FIFA 17.
+  - 18 with one source or none (no base card on FUT.GG, or the player is not in the roster): Ederson FIFA 15, Achraf Hakimi FIFA 17, Jadon Sancho FIFA 18, Rodri FIFA 17, Christopher Nkunku FIFA 17, Enzo Fernández FIFA 21, Luis Díaz FIFA 18, Marcus Thuram FIFA 16, Alessandro Bastoni FIFA 18, Mohammed Kudus FIFA 19, Joško Gvardiol FIFA 20, Youssef En-Nesyri FIFA 17, Nuno Mendes FIFA 21, Bernardo Silva FIFA 15, Marco Asensio FIFA 15, Mohammed Al-Owais FIFA 17, Cole Palmer FIFA 21, Enzo Fernández FIFA 22.
+- **Haaland in FIFA 20 stays withheld.** Reports say 79 and 80; both sources here say 73 at launch and 79 later.
+- **Slider:** 50–95 for every question (owner). Its middle is 72.5, and 10 answers are 72 or 73, so a team that leaves the slider alone would do well on those. That is a QA signal in `challenge-types/closest/SKILL.md`, not a rejection.
+- **Wording:** three phrasings in turn (D-004).
+
+## toty-lineups.json
+
+- **15 editions, each XI confirmed whole by two sources:** FIFAUTeam for all but FIFA 19, with Charlie INTEL (FIFA 12 to FC 24), Dexerto (FC 25) or ESPN (FC 26). FIFA 19 uses GamesRadar+ and Charlie INTEL, because FIFAUTeam's FIFA 19 list is missing Mbappé.
+- **43 banked**, up to three per edition: forwards, midfielders, defenders. Asking by line keeps each question's text unique (D-007).
+- **The 12th man never appears in his edition**, as the answer or as an option: Neymar (FIFA 19), Cristiano Ronaldo (FIFA 20, FIFA 22, FC 24, FC 25), Messi (FIFA 21), Haaland (FIFA 23), Raphinha (FC 26). The spec enforces it.
+- **Honourable Mentions:** from FIFA 21 on, some players outside the XI got a smaller TOTY card. Only one banked answer has one: Salah in FIFA 22, the owner's own example. Every question says «الأساسية».
+- **Women's TOTY** (from FC 24) is out of this family, so those questions say «للرجال».
+- **Cut in review (2):** fifa-13-defenders: Kompany stands out beside three La Liga defenders: no read for اقرأ خصمك (D-040).; fc-24-attackers: Osimhen stands out beside Messi, Haaland and Mbappé: no read for اقرأ خصمك (D-040).
+
+## cover-stars.json
+
+- **23 banked**, two sources each: Sports Illustrated, EarlyGame, FIFAUTeam, ran.de, The National and Wikipedia.
+- **The cover is named** (العادي, Ultimate, Champions, ICON, a country) when a game had more than one.
+- **Cut in review:** fifa-16-uk-henderson: A UK-only cover few players here saw: a blind guess (D-019).
+- **Withheld (6):**
+  - FIFA 16, Saudi cover: Sources disagree: FIFAUTeam names Yasser Al-Shahrani, Wikipedia names Omar Hawsawi.
+  - FIFA 14, Middle East cover: Sources disagree: FIFAUTeam says Gareth Bale, Wikipedia names Mustafa Al-Bassas.
+  - FIFA 2002, Saudi cover (Nawaf Al-Temyat): One source only (Wikipedia).
+  - FIFA 19 after February 2019 (Neymar, De Bruyne, Dybala): Three stars on a replacement cover; the FIFA 19 question says «أول ما نزلت» instead.
+  - FIFA 10, FIFA 11 and FIFA 12: Several stars and a different cover per country (owner's rule).
+  - FIFA 21, 22 and 23 standard covers (Mbappé), FC 25 standard (Bellingham): Two sources agree, but these repeat an answer the bank already has in a better question.
