@@ -50,6 +50,14 @@ export function isStoryPath(pathname: string) {
   return pathname === "/how-to-play";
 }
 
+/**
+ * The solo trial at `/try`: a small game on one phone that fills the screen, so
+ * it stands without the site's header, footer or backdrop.
+ */
+export function isTrialPath(pathname: string) {
+  return pathname === "/try" || pathname.startsWith("/try/");
+}
+
 /** Development-only fullscreen tutorial preview surface. */
 export function isFullscreenTutorialPreviewPath(pathname: string) {
   return pathname.startsWith("/dev/explainer/");
@@ -69,6 +77,7 @@ export function isFullscreenTutorialPreviewPath(pathname: string) {
 export function hasCosmicBackground(pathname: string) {
   if (
     isPublicPagePath(pathname) ||
+    isTrialPath(pathname) ||
     pathname.startsWith("/admin") ||
     pathname.startsWith("/join/") ||
     pathname.startsWith("/live-sessions/")
@@ -119,6 +128,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const isAuth = isAuthPath(pathname);
   const isFullscreenTutorialPreview = isFullscreenTutorialPreviewPath(pathname);
   const isAdmin = isAdminPath(pathname);
+  const isTrial = isTrialPath(pathname);
   // Host screens are drawn to the size of the room's screen.
   useHostScale(pathname);
   // The retired identity painted a dark purple canvas behind every authenticated
@@ -130,6 +140,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     isMatch ||
     isPublicPage ||
     isAdmin ||
+    isTrial ||
     isStoryPath(pathname);
   const hasBackground = hasCosmicBackground(pathname);
   const hasPageArtwork = hasBackground;
@@ -138,6 +149,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div
       className={cn(
         "relative flex min-h-screen flex-col",
+        // The trial is as tall as the visible screen; 100vh would let a phone's
+        // address bar add a strip to scroll.
+        isTrial && "min-h-[100dvh]",
         hasPageArtwork && "isolate bg-white",
       )}
     >
@@ -145,6 +159,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* The live Match renders its own header HUD from inside the session (so the
           score can reach it); the shell supplies the header everywhere else. */}
       {!isAdmin &&
+        !isTrial &&
         !isPairedMatch &&
         !isHostMatch &&
         !isFullscreenTutorialPreview && <Header merged={hasPageArtwork} />}
@@ -156,6 +171,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           isAdmin
             ? "min-h-screen"
             : !isPairedMatch &&
+                !isTrial &&
                 "min-h-[calc(100vh/var(--host-zoom,1)_-_5.5rem)]",
         )}
       >
@@ -170,6 +186,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           single focused card. */}
       {!isAuth &&
         !isAdmin &&
+        !isTrial &&
         !isPairedMatch &&
         !isHostMatch &&
         !isFullscreenTutorialPreview && <Footer />}

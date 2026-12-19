@@ -612,3 +612,77 @@ describe("the board keeps the approved layout", () => {
     expect(x("team-alpha")).toBeGreaterThan(x("team-beta"));
   });
 });
+
+describe("a board of another size", () => {
+  it("leaves the Match's own board exactly as it was", () => {
+    const { container } = render(
+      <MarhalaBoard
+        teams={TEAMS}
+        positions={{ "team-alpha": 6, "team-beta": 18 }}
+        activeTeamId="team-alpha"
+        candidates={[8, 9, 10]}
+        trail={[4, 5, 6]}
+        route={{ from: 6, to: 11 }}
+      />,
+    );
+    expect(container.innerHTML).toMatchSnapshot();
+  });
+
+  describe("ten stations in two rows", () => {
+    const spec = {
+      length: 10,
+      rowLength: 5,
+      boosts: { 3: 6 },
+      traps: { 9: 4 },
+    };
+    const short = () =>
+      render(
+        <MarhalaBoard
+          spec={spec}
+          teams={TEAMS}
+          positions={{ "team-alpha": 10, "team-beta": 5 }}
+        />,
+      ).container;
+
+    it("draws its own stations, ladder and slide", () => {
+      const board = short();
+      const stations = [...board.querySelectorAll("[data-station]")];
+      expect(stations).toHaveLength(10);
+      expect(stations[9]).toHaveAttribute("data-kind", "finish");
+      expect(
+        stations.filter((node) => node.getAttribute("data-kind") === "finish"),
+      ).toHaveLength(1);
+      expect(
+        [...board.querySelectorAll("[data-route]")].map((node) =>
+          node.getAttribute("data-route"),
+        ),
+      ).toEqual(["trap-9-4", "boost-3-6"]);
+      expect(board.querySelector("svg")).toHaveAttribute(
+        "viewBox",
+        "-74 -136 750 412",
+      );
+    });
+
+    it("turns up at the end of its own row", () => {
+      const end = marhalaStationPoint(5, spec);
+      const above = marhalaStationPoint(6, spec);
+      expect(above.x).toBe(end.x);
+      expect(above.y).toBeLessThan(end.y);
+      expect(marhalaStationPoint(99, spec)).toEqual(
+        marhalaStationPoint(10, spec),
+      );
+      expect(
+        short().querySelector('[data-testid="marhala-token-team-alpha"]'),
+      ).toHaveStyle({
+        transform: `translate(${marhalaStationPoint(10, spec).x - 14}px, ${marhalaStationPoint(10, spec).y - 136}px)`,
+      });
+    });
+
+    it("caps what a level could reach at its own finish", () => {
+      expect(marhalaPossibleLandings(8, { min: 3, max: 4 }, 10)).toEqual([10]);
+      expect(marhalaPossibleLandings(1, { min: 3, max: 4 }, 10)).toEqual([
+        4, 5,
+      ]);
+    });
+  });
+});
