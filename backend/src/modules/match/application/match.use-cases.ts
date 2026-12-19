@@ -1170,10 +1170,15 @@ export class MatchUseCases {
     });
   }
 
-  cancel(command: MatchCommand): Promise<Match> {
-    return this.mutate(command, 'cancelled', (match, now) =>
+  async cancel(command: MatchCommand): Promise<Match> {
+    const match = await this.mutate(command, 'cancelled', (match, now) =>
       match.cancel({ commandId: command.commandId, now }),
     );
+    // A challenge cut off here never reaches reconciliation, so what it drew
+    // but never showed goes back to the account now. Shown items stay spent.
+    // The cancel is already durable: a failed release waits for its expiry.
+    await this.exposureLedger.releaseUnseen(match.id).catch(() => undefined);
+    return match;
   }
 
   async get(input: { sessionId: string; actorId: string }): Promise<Match> {

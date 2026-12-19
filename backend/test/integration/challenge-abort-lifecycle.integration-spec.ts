@@ -105,10 +105,18 @@ describe('challenge abort lifecycle integration', () => {
    * account, so the per-account no-repeat rule would legitimately exhaust the
    * seeded content partway through. That rule has its own suite; this one is about
    * abort and launch-time recovery, so each scenario starts as a first-time
-   * account would.
+   * account would. Tokens likewise: creating a Match spends one, and a new
+   * account holds too few for a whole suite.
    */
   beforeEach(async () => {
     await database.collection('content_exposures').deleteMany({});
+    await database
+      .collection('token_balances')
+      .updateOne(
+        { accountId: controllerId },
+        { $set: { balance: 10 } },
+        { upsert: true },
+      );
   });
 
   afterAll(async () => {
@@ -531,6 +539,75 @@ describe('challenge abort lifecycle integration', () => {
         expect(second.id).not.toBe(first.id);
         expect(second.modeKey).toBe(modeKey);
         expect(['completed', 'cancelled']).not.toContain(second.status);
+      },
+      240_000,
+    );
+  });
+
+  describe('what an abandoned challenge leaves in the account history', () => {
+    it.each([
+      ['مين أقرب', CLOSEST_MODE_KEY, WorldChallengeSlotKey.SLOT_1],
+      ['بدليل واحد', ONE_CLUE_MODE_KEY, WorldChallengeSlotKey.SLOT_3],
+    ])(
+      '%s: the shown item stays spent, the unseen ones go back, and neither repeats',
+      async (_label, modeKey, slotKey) => {
+        const ledger = () =>
+          database
+            .collection('content_exposures')
+            .find({ ownerAccountId: controllerId, challengeTypeKey: modeKey })
+            .toArray();
+        const boundIds = async (sessionId: string) =>
+          (await app
+            .get<MatchRepository>(MATCH_REPOSITORY)
+            .findActiveBySessionId(sessionId))!.serialize().currentChallenge!
+            .contentItemIds;
+
+        const { sessionId } = await startSession();
+        await createUnified(sessionId);
+        await launch(sessionId, slotKey);
+        const drawn = await boundIds(sessionId);
+        // Drawn, and nothing shown yet: three claims, no exposure.
+        expect((await ledger()).map((row) => row.state)).toEqual([
+          'reserved',
+          'reserved',
+          'reserved',
+        ]);
+
+        await present(sessionId);
+        expect(
+          (await ledger())
+            .filter((row) => row.state === 'exposed')
+            .map((row) => row.contentItemId),
+        ).toEqual([drawn[0]]);
+
+        await abort(sessionId, { expected: 201 });
+        const left = await ledger();
+        expect(left).toHaveLength(1);
+        expect(left[0]).toMatchObject({
+          contentItemId: drawn[0],
+          state: 'exposed',
+        });
+
+        // The same position of the same Match, then a new Match of the account.
+        await launch(sessionId, slotKey);
+        expect(await boundIds(sessionId)).not.toContain(drawn[0]);
+        // That relaunch holds three unseen items. Cancelling the whole Match
+        // mid-challenge hands them back too, and keeps the shown one spent.
+        const current = await snapshotOf(sessionId);
+        await bearer(http().post(matchRoute(sessionId, '/cancel')))
+          .send({
+            commandId: uuid(),
+            expectedMatchRevision: current.match.revision,
+          })
+          .expect(201);
+        expect(
+          (await ledger()).map((row) => [row.contentItemId, row.state]),
+        ).toEqual([[drawn[0], 'exposed']]);
+
+        const next = await startSession();
+        await createUnified(next.sessionId);
+        await launch(next.sessionId, slotKey);
+        expect(await boundIds(next.sessionId)).not.toContain(drawn[0]);
       },
       240_000,
     );

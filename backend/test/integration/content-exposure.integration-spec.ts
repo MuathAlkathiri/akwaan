@@ -64,7 +64,10 @@ describe('content exposure ledger', () => {
     ) as unknown as Model<ContentExposureDocument>;
     await model.syncIndexes();
     repository = new ContentExposureRepository(model);
-    exposures = new ContentExposureService(repository);
+    // The home page's count has its own suite; this one is the ledger alone.
+    exposures = new ContentExposureService(repository, {
+      noteExposed: () => Promise.resolve(),
+    } as never);
   }, 180_000);
 
   afterAll(async () => {
