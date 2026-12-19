@@ -151,6 +151,7 @@
       "game": "God of War III",
       "fact": "In God of War III Kratos takes the Bow of Apollo from Peirithous.",
       "subject": [
+        "Peirithous",
         "Bow of Apollo"
       ],
       "prompt": "في God of War III، من مين أخذ Kratos الـBow of Apollo؟",
@@ -341,7 +342,7 @@
       "subject": [
         "Head of Euryale"
       ],
-      "prompt": "في God of War II، راس مين السلاح اللي يحجّر الأعداء؟",
+      "prompt": "في God of War II، السلاح اللي يحجّر الأعداء هو راس مين؟",
       "options": [
         "Euryale",
         "Medusa",
@@ -599,7 +600,7 @@
       ],
       "prompt": "الـHades' Helm في God of War III، وش يسوي لك؟",
       "options": [
-        "يكبّر كل العدّادات للآخر",
+        "يكبّر الدم والسحر والـItem",
         "يعطيك Rage of Sparta ما تخلص",
         "يحل الـQTE لحاله",
         "يخفف عليك الضرر"
@@ -1565,7 +1566,7 @@
         "Optional boss",
         "Sigrún"
       ],
-      "prompt": "في God of War (2018)، أي Valkyrie ما ينفتح قتالها إلا بعد الثمان الباقيات؟",
+      "prompt": "في God of War (2018)، أي Valkyrie ما ينفتح قتالها إلا بعد هزيمة الثمان الباقيات؟",
       "options": [
         "Sigrún",
         "Gunnr",

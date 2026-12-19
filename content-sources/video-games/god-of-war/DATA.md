@@ -10,7 +10,7 @@ Seven datasets back the God of War Scope's families. Each row carries the page i
 | `runic-attacks.json` | runic-attacks (القنبلة) | Runic Attack names per game and weapon; Greek-era magic and rage names | nothing yet: the family stays paused (no usable icon) |
 | `famous-ends.json` | famous-ends (اقرأ خصمك) | how a boss or character's story ended, who did it, and what a god's death did to Greece | 32 rows, all of them the family's `bank`, word for word |
 | `journey-finds.json` | journey-finds (اقرأ خصمك) | where an item came from, what a Godly Possession does, where an optional boss is | 34 rows, all of them the family's `bank`, word for word |
-| `remembered-numbers.json` | remembered-numbers (مين أقرب) | trophy and challenge numbers, and numbers said in the story | 13 rows, all of them the family's `bank`, word for word; one slider per template |
+| `remembered-numbers.json` | remembered-numbers (مين أقرب) | trophy and challenge numbers, and numbers said in the story | 12 rows, all of them the family's `bank`, word for word; one slider per template |
 
 ## required-weapon.json (read 2026-12-12)
 
@@ -73,7 +73,7 @@ Seven datasets back the God of War Scope's families. Each row carries the page i
 
 ## famous-ends.json, journey-finds.json, remembered-numbers.json (read 2026-12-19)
 
-- **79 questions: 66 for اقرأ خصمك and 13 for مين أقرب.** The research found 108 facts with two sources. 13 were story-order facts and stayed out; the rest of the gap is in each file's `withheld`, with its reason.
+- **78 questions: 66 for اقرأ خصمك and 12 for مين أقرب.** The research found 108 facts with two sources. 13 were story-order facts and stayed out; the rest of the gap is in each file's `withheld`, with its reason.
 
 | Family | Template | Rows | Cap in a batch |
 |---|---|---|---|
@@ -84,7 +84,7 @@ Seven datasets back the God of War Scope's families. Each row carries the page i
 | journey-finds | godly-possession | 8 | 20% |
 | journey-finds | optional-boss-place | 18 | 10% |
 | remembered-numbers | big-goals | 4 | none |
-| remembered-numbers | small-goals | 5 | none |
+| remembered-numbers | small-goals | 4 | none |
 | remembered-numbers | story-numbers | 4 | none |
 
 - **Caps:** the cap is the catalogue's `batchShare`, so it needs no engine change. A batch of 10 asks for one Valkyrie or Berserker place at most. Once the other templates have no fresh question left, the planner falls back to the open ones and a batch can pass the cap.
@@ -93,7 +93,7 @@ Seven datasets back the God of War Scope's families. Each row carries the page i
 - **Wrong options:** `wrongOptions` gives each one a page that shows where it really belongs, or says that both sources name only the right answer.
 - **Numbers are split by size, not by angle.** Each template needs one slider for all its questions, and 20 and 1000 cannot share one. So trophy and challenge numbers sit together in `big-goals` and `small-goals`; `angle` on each row keeps the original one.
 - **Same god, one batch:** Poseidon and Hermes share a first `subject`, and so do Hera's and Hermes' aftermaths and the three goals of 1000, because one question of the group helps with the next.
-- **Units are singular** («10 مرة») because the unit stands beside every value on the slider; a plural would say the answer is between 3 and 10.
-- **Independent review (2026-12-19):** no answer was refuted. Three questions were dropped, the sliders were widened so 1000 is no longer the middle, and weak options and wording were fixed.
+- **Units are singular** («9 يوم») because the unit stands beside every value on the slider; a plural would say the answer is between 3 and 10.
+- **Independent review (2026-12-19):** no answer was refuted. Four questions were dropped, the sliders were widened so 1000 is no longer the middle, and weak options and wording were fixed.
 - **Spoilers:** endings are the point of `famous-ends`, so the game is always named first. The wording stays plain («قضى على», «أنهى»).
 - **To pause one template:** put `"status": "paused"` on its variant in `KNOWLEDGE.md`.

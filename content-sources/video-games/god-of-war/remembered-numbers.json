@@ -62,7 +62,7 @@
         "Hundred enemies",
         "Nice Tan"
       ],
-      "prompt": "تروفي Nice Tan في God of War III يحتاج إعماء أعداء بالـHead of Helios. كم عدو؟",
+      "prompt": "تروفي Nice Tan في God of War III على تعمية الأعداء بالـHead of Helios. كم عدو يحتاج؟",
       "value": 100,
       "unit": "عدو",
       "sources": [
@@ -256,34 +256,6 @@
       ]
     },
     {
-      "key": "goal-get-stoned",
-      "template": "small-goals",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "angle": "challenge-rule",
-      "game": "God of War III",
-      "fact": "The Get Stoned challenge in God of War III needs 10 petrifications without dying.",
-      "subject": [
-        "Get Stoned"
-      ],
-      "prompt": "في تحدي Get Stoned من God of War III، كم مرة لازم Kratos يتحجّر بدون ما يموت؟",
-      "value": 10,
-      "unit": "مرة",
-      "sources": [
-        {
-          "source": "Gamepressure",
-          "url": "https://www.gamepressure.com/godofwar3/challenges/zf24e4",
-          "quote": "In order to complete it, you have to get petrified 10 times. Would be easy, if not for the arena filled with enemies."
-        },
-        {
-          "source": "PlayStation LifeStyle",
-          "url": "https://www.playstationlifestyle.net/2010/03/16/god-of-war-iii-challenges-of-olympus-guide/",
-          "quote": "Allow the Gorgons to turn you to stone 10 times without dying."
-        }
-      ]
-    },
-    {
       "key": "story-odin-dead",
       "template": "story-numbers",
       "difficulty": "medium",
@@ -408,6 +380,10 @@
     {
       "what": "Population Control (III): 50 enemies at most",
       "reason": "The two guides read the limit differently: 50 allowed (PlayStation LifeStyle) or 50 already a loss (Gamepressure). No page with the in-game text was found."
+    },
+    {
+      "what": "Get Stoned (III): 10 times",
+      "reason": "The second stop on the slider the other goals share, so it sits at the end."
     },
     {
       "what": "Challenges of Olympus (III): 7",

@@ -121,7 +121,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
 | في God of War III، من مين أخذ Kratos الـBow of Apollo؟ | Peirithous | Helios، Hermes، Hades |
 | في God of War III، وين لقى Kratos الـOmphalos Stone؟ | في بطن Cronos | في قلب Gaia، في قصر Hades، في متاهة Daedalus |
 | في God of War (2005)، مين من الآلهة خلّى Kratos يستخدم راس Medusa كسلاح؟ | Aphrodite | Athena، Artemis، Hades |
-| في God of War II، راس مين السلاح اللي يحجّر الأعداء؟ | Euryale | Medusa، Stheno، Clotho |
+| في God of War II، السلاح اللي يحجّر الأعداء هو راس مين؟ | Euryale | Medusa، Stheno، Clotho |
 | في God of War Ragnarök، الـDraupnir Spear انصنع خصيصًا لمواجهة مين؟ | Heimdall | Thor، Odin، Garm |
 | في قصة God of War (2005)، مين عطى Kratos الـBlades of Chaos؟ | Ares | Athena، Zeus، Hephaestus |
 
@@ -130,7 +130,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
 | السؤال | الجواب | باقي الخيارات |
 |---|---|---|
 | في God of War III، وش يعطيك Zeus' Eagle؟ | Rage of Sparta ما تخلص | سحر ما يخلص، Red Orbs مضروبة في 10، ضربات الكومبو تنحسب بـ3 |
-| الـHades' Helm في God of War III، وش يسوي لك؟ | يكبّر كل العدّادات للآخر | يعطيك Rage of Sparta ما تخلص، يحل الـQTE لحاله، يخفف عليك الضرر |
+| الـHades' Helm في God of War III، وش يسوي لك؟ | يكبّر الدم والسحر والـItem | يعطيك Rage of Sparta ما تخلص، يحل الـQTE لحاله، يخفف عليك الضرر |
 | وش تأثير Helios' Shield في God of War III؟ | ضربات الكومبو تنحسب بـ3 | الضرر عليك يخف، السحر ما يخلص، Red Orbs مضروبة في 10 |
 | في God of War III، أي Godly Possession تخلي السحر ما يخلص؟ | Poseidon's Conch Shell | Zeus' Eagle، Hephaestus' Ring، Hermes' Coin |
 | أي Godly Possession تخلي الـBlades of Athena متاحة طول God of War III؟ | Aphrodite's Garter | Zeus' Eagle، Hera's Chalice، Hephaestus' Ring |
@@ -149,7 +149,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
 | في God of War (2018)، الـValkyrie اللي اسمها Gunnr في أي منطقة من Midgard؟ | Thamur's Corpse | The Foothills، The Mountain، The River Pass |
 | الـValkyrie اللي اسمها Geirdriful في God of War (2018)، وين غرفتها في Midgard؟ | The Foothills | Thamur's Corpse، The Mountain، The River Pass |
 | في God of War (2018)، أي منطقة من Midgard فيها الـValkyrie اللي اسمها Eir؟ | The Mountain | The Foothills، Thamur's Corpse، The River Pass |
-| في God of War (2018)، أي Valkyrie ما ينفتح قتالها إلا بعد الثمان الباقيات؟ | Sigrún | Gunnr، Hildr، Göndul |
+| في God of War (2018)، أي Valkyrie ما ينفتح قتالها إلا بعد هزيمة الثمان الباقيات؟ | Sigrún | Gunnr، Hildr، Göndul |
 | في God of War Ragnarök، في أي عالم قبر Fraekni the Zealous من الـBerserkers؟ | Midgard | Svartalfheim، Vanaheim، Alfheim |
 | Bodvar وStarolfr من الـBerserkers يقاتلون سوا. في أي عالم من God of War Ragnarök؟ | Svartalfheim | Midgard، Niflheim، Vanaheim |
 | في God of War Ragnarök، أي عالم فيه قتال Hardrefill the Callous من الـBerserkers؟ | Svartalfheim | Alfheim، Midgard، Niflheim |
@@ -174,11 +174,10 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| تروفي Nice Tan في God of War III يحتاج إعماء أعداء بالـHead of Helios. كم عدو؟ | 100 عدو | 5 إلى 300 |
+| تروفي Nice Tan في God of War III على تعمية الأعداء بالـHead of Helios. كم عدو يحتاج؟ | 100 عدو | 5 إلى 300 |
 | في God of War III فيه تروفي على حرق الأعداء بالـBow of Apollo. كم عدو يحتاج؟ | 100 عدو | 5 إلى 300 |
 | في God of War III، كم ركلة للكلاب يحتاج تروفي Obedience School؟ | 50 ركلة | 5 إلى 300 |
 | كم عين Cyclops يحتاج زي General Kratos عشان ينفتح في God of War II؟ | 20 عين | 5 إلى 300 |
-| في تحدي Get Stoned من God of War III، كم مرة لازم Kratos يتحجّر بدون ما يموت؟ | 10 مرة | 5 إلى 300 |
 
 ### أرقام الرحلة › رقم من القصة (`remembered-numbers` › `story-numbers`)
 
@@ -3355,6 +3354,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
           "difficulty": "hard",
           "brief": "In God of War III Kratos takes the Bow of Apollo from Peirithous. (sources in content-sources/video-games/god-of-war/journey-finds.json). Text question, no picture.",
           "subject": [
+            "Peirithous",
             "Bow of Apollo"
           ],
           "readings": [
@@ -3468,7 +3468,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
               "quote": "The severed head of Euryale, which can be used to turn enemies to stone"
             }
           ],
-          "prompt": "في God of War II، راس مين السلاح اللي يحجّر الأعداء؟",
+          "prompt": "في God of War II، السلاح اللي يحجّر الأعداء هو راس مين؟",
           "options": [
             "Euryale",
             "Medusa",
@@ -3604,7 +3604,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
           ],
           "prompt": "الـHades' Helm في God of War III، وش يسوي لك؟",
           "options": [
-            "يكبّر كل العدّادات للآخر",
+            "يكبّر الدم والسحر والـItem",
             "يعطيك Rage of Sparta ما تخلص",
             "يحل الـQTE لحاله",
             "يخفف عليك الضرر"
@@ -4113,7 +4113,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
               "quote": "After collecting the eight helmets, you have to get to the Council of Valkyrias and place all the helmets on the thrones."
             }
           ],
-          "prompt": "في God of War (2018)، أي Valkyrie ما ينفتح قتالها إلا بعد الثمان الباقيات؟",
+          "prompt": "في God of War (2018)، أي Valkyrie ما ينفتح قتالها إلا بعد هزيمة الثمان الباقيات؟",
           "options": [
             "Sigrún",
             "Gunnr",
@@ -4501,7 +4501,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
           "brief": "الرقم المطلوب لتروفي أو زي أو تحدي صغير؛ السؤال والرقم من bank بالحرف.",
           "closestSliderMode": "numeric-range",
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 4
         },
         {
           "key": "story-numbers",
@@ -4563,7 +4563,7 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
               "quote": "It’s tedious because this trophy requires you to stun 100 separate enemies with the Head of Helios."
             }
           ],
-          "prompt": "تروفي Nice Tan في God of War III يحتاج إعماء أعداء بالـHead of Helios. كم عدو؟",
+          "prompt": "تروفي Nice Tan في God of War III على تعمية الأعداء بالـHead of Helios. كم عدو يحتاج؟",
           "correctValue": 100,
           "slider": {
             "min": 5,
@@ -4753,35 +4753,6 @@ Sony PlayStation's flagship mythic action-adventure franchise by Santa Monica St
             "max": 300,
             "step": 5,
             "unit": "عين"
-          }
-        },
-        {
-          "key": "goal-get-stoned",
-          "variant": "small-goals",
-          "difficulty": "medium",
-          "brief": "The Get Stoned challenge in God of War III needs 10 petrifications without dying. (sources in content-sources/video-games/god-of-war/remembered-numbers.json). Text question, no picture.",
-          "subject": [
-            "Get Stoned"
-          ],
-          "readings": [
-            {
-              "source": "Gamepressure",
-              "url": "https://www.gamepressure.com/godofwar3/challenges/zf24e4",
-              "quote": "In order to complete it, you have to get petrified 10 times. Would be easy, if not for the arena filled with enemies."
-            },
-            {
-              "source": "PlayStation LifeStyle",
-              "url": "https://www.playstationlifestyle.net/2010/03/16/god-of-war-iii-challenges-of-olympus-guide/",
-              "quote": "Allow the Gorgons to turn you to stone 10 times without dying."
-            }
-          ],
-          "prompt": "في تحدي Get Stoned من God of War III، كم مرة لازم Kratos يتحجّر بدون ما يموت؟",
-          "correctValue": 10,
-          "slider": {
-            "min": 5,
-            "max": 300,
-            "step": 5,
-            "unit": "مرة"
           }
         },
         {
