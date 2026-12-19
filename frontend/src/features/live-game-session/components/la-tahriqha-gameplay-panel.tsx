@@ -800,12 +800,17 @@ export function LaTahriqhaGameplayPanel({
     <LaTahriqhaTvScreen
       testId={typed ? "la-tahriqha-tv-pick" : "la-tahriqha-tv-cards"}
       {...(scope ? { scope } : {})}
+      question
       title={
         <span data-testid="la-tahriqha-dish-name">
           <BidiText>{dish.dishName}</BidiText>
         </span>
       }
-      subtitle={typed ? laTahriqhaQuestion(slotCount) : LA_TAHRIQHA_QUESTION}
+      subtitle={
+        <span className="font-question">
+          {typed ? laTahriqhaQuestion(slotCount) : LA_TAHRIQHA_QUESTION}
+        </span>
+      }
       {...(timer
         ? {
             end: (

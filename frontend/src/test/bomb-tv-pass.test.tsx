@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import {
   BombTvScreen,
@@ -42,6 +42,19 @@ describe("a right answer on the Bomb's screen", () => {
     show(pass);
     const held = screen.getByText("وش اسم هذا الملعب؟").closest("[aria-hidden]");
     expect(held).toHaveClass("invisible");
+  });
+
+  it("measures that space in the question's own face and size", () => {
+    show(pass);
+    const title = screen.getByTestId("play-title");
+    const size = title.className.match(/text-\[\d+px\] leading-\[\d+px\]/)?.[0];
+    expect(size).toBeTruthy();
+    expect(title).toHaveClass("font-play");
+    expect(title.querySelector("[aria-hidden]")).toHaveClass("font-question");
+    cleanup();
+    show({ kind: "play", hurry: false });
+    expect(screen.getByTestId("play-title")).toHaveClass("font-question");
+    expect(screen.getByTestId("play-title").className).toContain(size);
   });
 
   it("flies the bomb behind the picture", () => {

@@ -131,7 +131,7 @@ export function BombDial({
           />
         </svg>
         <strong
-          className="akwaan-numeral absolute -translate-x-1/2 -translate-y-1/2 font-play text-[31cqw] font-bold leading-none text-white"
+          className="akwaan-numeral absolute -translate-x-1/2 -translate-y-1/2 text-[31cqw] font-bold leading-none text-white"
           style={{ left: `${(62 / 120) * 100}%`, top: `${(72 / 120) * 100}%` }}
         >
           {seconds}

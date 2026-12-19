@@ -107,7 +107,7 @@ export function BombTvScreen({
     // Both take the room the next question's own lines will take, so nothing
     // below moves when they change over.
     title = (
-      <Holding space={prompt}>
+      <Holding space={prompt} question>
         <PassTitle answer={moment.answer} />
       </Holding>
     );
@@ -192,6 +192,7 @@ export function BombTvScreen({
         challengeName="القنبلة"
         {...(progress ? { progress } : {})}
         title={title}
+        question={title === prompt}
         titleSize={
           (typeof title === "string" ? title : prompt).length > 48 ? "sm" : "lg"
         }
@@ -240,16 +241,22 @@ export function BombTvScreen({
  */
 function Holding({
   space,
+  question = false,
   align = "center",
   children,
 }: {
   space: string;
+  /** `space` is the question, so it is measured in the question face. */
+  question?: boolean;
   align?: "center" | "end";
   children: ReactNode;
 }) {
   return (
     <span className="relative block">
-      <span aria-hidden className="invisible block">
+      <span
+        aria-hidden
+        className={cn("invisible block", question && "font-question")}
+      >
         <BidiText>{space || "\u00a0"}</BidiText>
       </span>
       <span

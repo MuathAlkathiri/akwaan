@@ -176,9 +176,20 @@
  */
 @layer base {
   :root {
-    /* Google Sans for the play screens: the Latin cut first (digits, English
-       names), the Arabic cut for every Arabic letter. See app/layout.tsx. */
-    --font-play: var(--font-play-latin), var(--font-play-arabic);
+    /* ── Type ──────────────────────────────────────────────────────────── */
+    /* One voice for the whole site, Lalezar, and one exception: the question
+       and its choices are Noto Kufi (`font-question`). `body`, `display` and
+       `play` stay as names for where text sits; all three are Lalezar. The
+       files are loaded in app/layout.tsx. */
+    --font-body: var(--font-lalezar);
+    --font-display: var(--font-lalezar);
+    --font-play: var(--font-lalezar);
+    --font-question: var(--font-kufi);
+    --font-numeral: var(--font-lalezar-digits), var(--font-lalezar);
+    --text-body: 1.0625rem;
+    --text-small: 0.9375rem;
+    --tail-room: 0.15em;
+
     /* ── Brand identity ────────────────────────────────────────────────── */
     --brand-navy: 247 44% 16%;
     --brand-purple: 254 58% 61%;
@@ -342,6 +353,18 @@
     @apply border-border;
   }
 
+  /* The admin is a work tool of dense tables, not a page of the site: it keeps
+     Readex under Kufi headings. Set on the root, because its dialogs and
+     drawers are drawn outside its own wrapper. */
+  :root:has([data-admin-surface]) {
+    --font-body: var(--font-readex);
+    --font-display: var(--font-kufi);
+    --font-numeral: var(--font-readex);
+    --text-body: 1rem;
+    --text-small: 0.875rem;
+    --tail-room: 0em;
+  }
+
   html {
     @apply font-body;
   }
@@ -352,8 +375,6 @@
     @apply min-h-screen bg-background text-foreground antialiased;
   }
 
-  /* Two voices, one hierarchy: Kufi carries identity at display scale while
-     Readex remains the calmer reading and interaction face everywhere else. */
   h1,
   h2,
   h3 {
@@ -636,9 +657,17 @@
     }
   }
 
+  /* Lalezar's and Kufi's tails («ي», «ع», «ج») hang below a tight line, and a
+     label that clips its text cut them off. The clip reaches a little lower;
+     the margin takes the room back, so nothing around it moves. */
+  :where(.truncate:not(.rounded-full), [class*="line-clamp-"]) {
+    padding-bottom: var(--tail-room);
+    margin-bottom: calc(-1 * var(--tail-room));
+  }
+
   /* Tabular, LTR-locked numerals: Arabic UI, Western digits for scores. */
   .akwaan-numeral {
-    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-numeral), ui-sans-serif, system-ui, sans-serif;
     font-variant-numeric: tabular-nums;
     direction: ltr;
     unicode-bidi: isolate;

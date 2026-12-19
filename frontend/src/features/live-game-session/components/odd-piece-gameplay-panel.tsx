@@ -461,7 +461,7 @@ export function OddPieceGameplayPanel({
           <OddPhoneScreen
             testId="odd-piece-phone-look"
             {...(timer ? { timer } : {})}
-            title={view.prompt}
+            title={<span className="font-question">{view.prompt}</span>}
             subtitle={step}
             picture={picture(false)}
             pictureClassName="h-[min(31.5dvh,246px)] flex-none"
@@ -485,7 +485,7 @@ export function OddPieceGameplayPanel({
         <OddPhoneScreen
           testId="odd-piece-phone-mate"
           {...(timer ? { timer } : {})}
-          title={view.prompt}
+          title={<span className="font-question">{view.prompt}</span>}
           subtitle={step}
           picture={picture(false)}
           hint={ZOOM_HINT}
@@ -721,6 +721,7 @@ export function OddPieceGameplayPanel({
       testId="odd-piece-tv-look"
       {...(scope ? { scope } : {})}
       title={view.prompt}
+      question
       subtitle={step}
       {...(timer ? { end: timer } : {})}
       teams={teams}

@@ -944,6 +944,7 @@ export function ClosestGameplayPanel({
             {...(scope ? { scope } : {})}
             progress={progress}
             title={winnerId ? closestVoiceWinnerTitle(teamName(winnerId)) : prompt}
+            question={!winnerId}
             takes={[take(stageTeams[0]!), take(stageTeams[1]!)]}
             nav={nav}
             rayColor={rayColor}
@@ -989,6 +990,7 @@ export function ClosestGameplayPanel({
             progress={progress}
             form={form}
             title={form === "hue" ? CLOSEST_COPY.hueReveal : prompt}
+            question={form !== "hue"}
             teams={stageTeams}
             markers={closestMarkers({ result, teamIds: teams, min, max })}
             {...(ends ? { ends } : {})}
@@ -1121,6 +1123,7 @@ export function ClosestGameplayPanel({
           progress={progress}
           form={form}
           title={title}
+          question={title === prompt}
           teams={[stageTeams[0]!, stageTeams[1]!]}
           doing={[doingOf(stageTeams[0]!.id), doingOf(stageTeams[1]!.id)]}
           {...(timer && !(form === "voice" && (voiceListening || voiceJudging)) ? { timer } : {})}

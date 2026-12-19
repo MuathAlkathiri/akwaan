@@ -42,7 +42,7 @@ export function MovingXoQuestion({
       )}
       <h2
         className={cn(
-          "font-display font-extrabold text-[hsl(var(--brand-navy))] [text-wrap:pretty]",
+          "font-question font-extrabold text-[hsl(var(--brand-navy))] [text-wrap:pretty]",
           compact
             ? "text-center text-h3 leading-prose"
             : asset
@@ -63,7 +63,7 @@ export function MovingXoQuestion({
           {question.options.map((option) => (
             <li
               key={option.id}
-              className="rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 py-3 text-center text-h3 font-bold text-[hsl(var(--brand-navy))]"
+              className="rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 py-3 text-center font-question text-h3 font-bold text-[hsl(var(--brand-navy))]"
             >
               <BidiText>{authoredText(option.label)}</BidiText>
             </li>

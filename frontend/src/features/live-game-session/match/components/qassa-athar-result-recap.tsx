@@ -132,7 +132,7 @@ export function QassaAtharResultRecap({
                     <strong className="block truncate text-[22px] font-bold leading-8">
                       <BidiText>{item.nameAr}</BidiText>
                     </strong>
-                    <span className="flex items-center gap-2 text-[18px] font-medium leading-[26px] text-brand-slate">
+                    <span className="flex items-center gap-2 text-[17px] font-medium leading-[26px] text-brand-slate">
                       {won ? (
                         <>
                           <Dot slot={teamIdentityOf(won, teams).slot} />

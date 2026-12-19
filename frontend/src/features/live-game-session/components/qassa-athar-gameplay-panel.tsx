@@ -527,6 +527,7 @@ export function QassaAtharGameplayPanel({
     <QassaAtharTvScreen
       testId={freshGuess ? "qassa-athar-tv-guess" : "qassa-athar-tv-table"}
       {...(scope ? { scope } : {})}
+      question={!freshGuess}
       title={
         freshGuess ? `خمّنوا ${freshGuess.nameAr}!` : "وش الحيوان المخفي؟"
       }

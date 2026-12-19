@@ -651,6 +651,7 @@ export function LaqathaGameplayPanel({
           ? `غلط! باقي ${teamName(stillIn)}`
           : "وش اسم الفيلم؟"
       }
+      question={!(failedTeam && stillIn)}
       subtitle={
         failedTeam ? `${teamName(failedTeam)} طلعوا من هالفيلم` : subtitle
       }

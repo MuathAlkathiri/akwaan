@@ -339,7 +339,7 @@ export function ChallengePreflight({
                       <bdi
                         dir="ltr"
                         data-testid="preflight-join-code"
-                        className="akwaan-numeral font-mono font-extrabold tracking-[0.12em]"
+                        className="akwaan-numeral font-extrabold tracking-[0.12em]"
                       >
                         {preflight.join.joinCode}
                       </bdi>

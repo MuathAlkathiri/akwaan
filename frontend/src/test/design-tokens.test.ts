@@ -74,34 +74,36 @@ describe("Tailwind can see every file that writes utility classes", () => {
 });
 
 describe("the semantic typography experiment", () => {
-  it("loads one display face and one body face through Next font variables", () => {
+  it("loads Lalezar for the site, Kufi for the question, Readex for the admin", () => {
     const layout = read("src/app/layout.tsx");
-    expect(layout).toContain("NotoKufiArabic-Variable.ttf");
-    // The approved identity sets headings in 800 and 900. The face is a
-    // variable font, so this range is what decides whether `font-weight: 800`
-    // lands on a real 800 or is silently clamped to 700 — which looks like
-    // nothing is broken, only lighter than the design on every screen at once.
-    expect(layout).toContain('weight: "600 900"');
-    // Kufi carries the headings again, at its own size: no `size-adjust`.
-    expect(layout).not.toContain("size-adjust");
-    // Lalezar stays, raw and bundled, for the challenge setup screen only.
     expect(layout).toContain("Lalezar/Lalezar-Regular.ttf");
     expect(layout).toContain('variable: "--font-lalezar"');
+    // One drawing, declared for every weight: without the range the browser
+    // smears a fake bold over it wherever a class asks for 700 or more.
+    expect(layout.match(/weight: "100 900"/g)).toHaveLength(2);
+    // Its digits are not one width, so a countdown has a cut where they are.
+    expect(layout).toContain("Lalezar/Lalezar-TabularDigits.woff2");
+    expect(layout).toContain("NotoKufiArabic-Variable.ttf");
+    // The face is a variable font, so this range is what decides whether
+    // `font-weight: 800` lands on a real 800 or is silently clamped to 700.
+    expect(layout).toContain('weight: "600 900"');
+    // Admin only, so a public page never downloads it up front.
+    expect(layout).toMatch(/ReadexPro-Variable\.ttf[\s\S]*?preload: false/);
     expect(layout).not.toContain("next/font/google");
-    // Google Sans, the play face, bundled in its Latin and Arabic cuts.
-    expect(layout).toContain("GoogleSans/gs-arabic-700.woff2");
-    expect(layout).toContain("GoogleSans/gs-latin-700.woff2");
-    // Three Lalezar spots on the setup screen: the name, «كيف تنلعب», the cards.
-    const lobby = read(
-      "src/features/live-game-session/match/components/challenge-lobby.tsx",
+    expect(layout).not.toContain("GoogleSans");
+  });
+
+  it("means Lalezar by every face but the question's, outside the admin", () => {
+    const css = read("src/app/globals.css");
+    for (const face of ["body", "display", "play"]) {
+      expect(css).toContain(`--font-${face}: var(--font-lalezar);`);
+    }
+    expect(css).toContain("--font-question: var(--font-kufi);");
+    expect(css).toMatch(
+      /:root:has\(\[data-admin-surface\]\) \{\s*--font-body: var\(--font-readex\);\s*--font-display: var\(--font-kufi\);/,
     );
-    expect(lobby.match(/font-lalezar/g)).toHaveLength(3);
-    // The body face is bundled too, so the assertion is the file, same as the
-    // display face above: a Google-font import name would pass while the build
-    // fetches nothing.
-    expect(layout).toContain("ReadexPro-Variable.ttf");
-    expect(layout).toContain('variable: "--font-display"');
-    expect(layout).toContain('variable: "--font-body"');
+    expect(read("src/app/admin/layout.tsx")).toContain("data-admin-surface");
+    expect(read("tailwind.config.ts")).toContain('question: ["var(--font-question)"');
   });
 
   it("maps headings to display and ordinary UI to body without changing scale", () => {
@@ -111,7 +113,7 @@ describe("the semantic typography experiment", () => {
     expect(config).toContain('body: ["var(--font-body)"');
     expect(css).toMatch(/h1,\s*\n\s*h2,\s*\n\s*h3\s*\{\s*\n\s*@apply font-display/);
     expect(css).toContain("@apply font-body");
-    expect(css).toMatch(/\.akwaan-numeral\s*\{\s*\n\s*font-family: var\(--font-body\)/);
+    expect(css).toMatch(/\.akwaan-numeral\s*\{\s*\n\s*font-family: var\(--font-numeral\)/);
   });
 });
 

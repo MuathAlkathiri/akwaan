@@ -191,8 +191,8 @@ export function OneClueGameplayPanel({
         <h2
           className={
             phone
-              ? "text-center text-body font-black leading-heading text-foreground"
-              : "text-center text-display font-black leading-heading text-foreground"
+              ? "text-center font-question text-body font-black leading-heading text-foreground"
+              : "text-center font-question text-display font-black leading-heading text-foreground"
           }
         >
           <BidiText>
@@ -214,8 +214,8 @@ export function OneClueGameplayPanel({
                 key={clue.order}
                 className={
                   phone
-                    ? "akwaan-rise rounded-[var(--radius)] border border-border bg-card px-3 py-2 text-small font-bold"
-                    : "akwaan-rise rounded-[var(--radius)] border border-border bg-card p-4 text-lead font-bold"
+                    ? "akwaan-rise rounded-[var(--radius)] border border-border bg-card px-3 py-2 font-question text-small font-bold"
+                    : "akwaan-rise rounded-[var(--radius)] border border-border bg-card p-4 font-question text-lead font-bold"
                 }
               >
                 {/* The label comes first in reading order, so its gap goes

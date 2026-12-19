@@ -34,6 +34,7 @@ const CORAL_TINT = "#FFE4DF";
 export function LaTahriqhaTvScreen({
   scope,
   title,
+  question = false,
   titleSize = "xl",
   subtitle,
   end,
@@ -44,6 +45,8 @@ export function LaTahriqhaTvScreen({
 }: {
   scope?: string;
   title: ReactNode;
+  /** The title is the question itself, so it wears the question face. */
+  question?: boolean;
   titleSize?: "xl" | "lg" | "md";
   subtitle?: ReactNode;
   end?: ReactNode;
@@ -62,6 +65,7 @@ export function LaTahriqhaTvScreen({
         {...(scope ? { scope } : {})}
         challengeName={LA_TAHRIQHA_CHALLENGE_NAME}
         title={title}
+        question={question}
         titleSize={titleSize}
         {...(subtitle ? { subtitle } : {})}
         sideWidth={210}
@@ -124,7 +128,6 @@ export function DishCover({ compact = false }: { compact?: boolean }) {
         x="194"
         y="126"
         textAnchor="middle"
-        fontFamily="Google Sans"
         fontWeight="700"
         fontSize="62"
         fill={NAVY}
@@ -244,7 +247,7 @@ export function CardBoard({ cards }: { cards: readonly LaTahriqhaCardView[] }) {
         <li
           key={card.localId}
           data-testid={`la-tahriqha-card-${card.localId}`}
-          className="box-border flex h-[78px] items-center justify-center rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-3 text-[24px] font-bold leading-[30px]"
+          className="box-border flex h-[78px] items-center justify-center rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-3 font-question text-[24px] font-bold leading-[30px]"
         >
           <span className="line-clamp-2 break-words">
             <BidiText>{card.label}</BidiText>

@@ -112,7 +112,7 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     challengeAr: "القطعة الدخيلة",
     titleAr: "ستة على ستة",
     descriptionAr: "أكثر قطع دخيلة انكشفت",
-    art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"62\" r=\"25\" fill=\"#FFFFFF\"></circle><circle cx=\"88\" cy=\"62\" r=\"25\" fill=\"#FFFFFF\"></circle><path d=\"M57 58c2-3 4-3 6 0M8 54L2 46M112 54l6-8\" fill=\"none\"></path><text x=\"32\" y=\"76\" text-anchor=\"middle\" font-family=\"Google Sans, sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#1B173B\" stroke=\"none\">6</text><text x=\"88\" y=\"76\" text-anchor=\"middle\" font-family=\"Google Sans, sans-serif\" font-size=\"38\" font-weight=\"700\" fill=\"#1B173B\" stroke=\"none\">6</text></g>",
+    art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"62\" r=\"25\" fill=\"#FFFFFF\"></circle><circle cx=\"88\" cy=\"62\" r=\"25\" fill=\"#FFFFFF\"></circle><path d=\"M57 58c2-3 4-3 6 0M8 54L2 46M112 54l6-8\" fill=\"none\"></path><text x=\"32\" y=\"76\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"700\" fill=\"#1B173B\" stroke=\"none\">6</text><text x=\"88\" y=\"76\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"700\" fill=\"#1B173B\" stroke=\"none\">6</text></g>",
   },
 ];
 

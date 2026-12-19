@@ -25,6 +25,7 @@ import { personPhrase, type PersonPhraseKind } from "../match/person-phrases";
 export function MarhalaTvScreen({
   scope,
   title,
+  question = false,
   titleSize = "lg",
   subtitle,
   end,
@@ -36,6 +37,8 @@ export function MarhalaTvScreen({
 }: {
   scope?: string;
   title: ReactNode;
+  /** The title is the question itself, so it wears the question face. */
+  question?: boolean;
   titleSize?: "xl" | "lg" | "md" | "sm";
   subtitle?: ReactNode;
   end?: ReactNode;
@@ -55,6 +58,7 @@ export function MarhalaTvScreen({
         {...(scope ? { scope } : {})}
         challengeName={MARHALA_CHALLENGE_NAME}
         title={title}
+        question={question}
         titleSize={titleSize}
         {...(subtitle ? { subtitle } : {})}
         sideWidth={210}
@@ -124,7 +128,7 @@ export function MarhalaOptionsRow({
             data-testid={`marhala-option-${option.id}`}
             data-state={right ? "right" : chosen ? "wrong" : "plain"}
             className={cn(
-              "box-border flex h-[58px] min-w-0 items-center gap-3 rounded-2xl border-[2.5px] px-3.5 font-play text-[24px] font-bold",
+              "box-border flex h-[58px] min-w-0 items-center gap-3 rounded-2xl border-[2.5px] px-3.5 font-question text-[24px] font-bold",
               right
                 ? "border-[hsl(var(--brand-navy))] bg-brand-mint"
                 : chosen

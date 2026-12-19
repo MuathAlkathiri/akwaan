@@ -34,6 +34,7 @@ const CLUE_COUNT = 5;
 export function LaqathaTvScreen({
   scope,
   title,
+  question = false,
   subtitle,
   titleSize = "xl",
   end,
@@ -44,6 +45,8 @@ export function LaqathaTvScreen({
 }: {
   scope?: string;
   title: ReactNode;
+  /** The title is the question itself, so it wears the question face. */
+  question?: boolean;
   subtitle?: ReactNode;
   titleSize?: "xl" | "lg" | "md";
   end?: ReactNode;
@@ -62,6 +65,7 @@ export function LaqathaTvScreen({
         {...(scope ? { scope } : {})}
         challengeName={LAQATHA_CHALLENGE_NAME}
         title={title}
+        question={question}
         titleSize={titleSize}
         {...(subtitle ? { subtitle } : {})}
         sideWidth={210}
@@ -153,7 +157,7 @@ function ClueBody({
         {clue.text?.ar && (
           <span
             className={cn(
-              "min-w-0 font-medium",
+              "min-w-0 font-question font-medium",
               current ? "text-[24px] leading-[34px]" : "text-[19px] leading-[26px]",
             )}
           >
@@ -166,7 +170,7 @@ function ClueBody({
   return (
     <span
       className={cn(
-        "min-w-0 flex-1",
+        "min-w-0 flex-1 font-question",
         current
           ? "text-[36px] font-bold leading-[52px] [text-wrap:balance]"
           : "text-[23px] font-medium leading-8",
@@ -321,7 +325,7 @@ export function LaqathaGrabCenter({
       <div className="mt-1.5 flex items-center gap-[22px]">
         <span
           data-testid="laqatha-reward"
-          className="akwaan-numeral box-border h-[150px] min-w-[150px] rounded-[40px] border-4 border-[hsl(var(--brand-navy))] bg-white text-center font-play text-[104px] font-bold leading-[132px] shadow-[7px_8px_0_hsl(var(--brand-navy))]"
+          className="akwaan-numeral box-border h-[150px] min-w-[150px] rounded-[40px] border-4 border-[hsl(var(--brand-navy))] bg-white text-center text-[104px] font-bold leading-[132px] shadow-[7px_8px_0_hsl(var(--brand-navy))]"
         >
           {reward}
         </span>

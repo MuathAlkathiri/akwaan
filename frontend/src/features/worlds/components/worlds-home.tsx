@@ -512,7 +512,7 @@ function AkwaanHero({
             aria-hidden
           />
           <span>
-            أول مرة تلعب؟ <b className="font-bold">شوف كيف تلعب</b>
+            أول مرة تلعب؟ <b className="text-lobby-card-2">شوف كيف تلعب</b>
           </span>
         </Link>
       </div>
@@ -542,7 +542,7 @@ function AkwaanHero({
                   setRawCode(event.target.value);
                   if (codeError) setCodeError(undefined);
                 }}
-                className="h-12 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] text-center font-mono text-lg font-black tracking-[0.18em] uppercase"
+                className="h-12 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] text-center text-lg font-black tracking-[0.18em] uppercase"
               />
               {codeError && (
                 <p role="alert" className="text-small font-bold text-destructive">
@@ -1059,7 +1059,7 @@ function WorldSelectionSidebar({
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3.5 gap-y-2.5 max-sm:hidden lg:flex-nowrap">
         <span className="inline-flex shrink-0 items-baseline gap-2 whitespace-nowrap font-display text-xl font-extrabold leading-10 text-[#1B173B]">
           عوالمك{" "}
-          <span dir="ltr" className="font-body text-[17px] font-bold akwaan-numeral">
+          <span dir="ltr" className="text-[17px] font-bold akwaan-numeral">
             {selectedCount}/{OCCURRENCE_COUNT}
           </span>
         </span>

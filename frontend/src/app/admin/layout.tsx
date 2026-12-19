@@ -6,8 +6,11 @@ import { AdminShell } from "@/components/admin";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <RequireAdmin>
-      <AdminShell>{children}</AdminShell>
-    </RequireAdmin>
+    // `data-admin-surface` keeps the admin's own faces (globals.css).
+    <div data-admin-surface className="contents">
+      <RequireAdmin>
+        <AdminShell>{children}</AdminShell>
+      </RequireAdmin>
+    </div>
   );
 }

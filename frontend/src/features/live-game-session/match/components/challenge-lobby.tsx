@@ -276,7 +276,7 @@ function LobbyTitle({
     starting !== undefined ? preflight.teams[starting] : undefined;
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-white">
-      <h1 className="font-lalezar text-[70px] font-normal leading-[80px] text-lobby-ink [text-shadow:3px_3px_0_hsl(var(--lobby-line)),6px_6px_0_hsl(var(--lobby-shadow-1))]">
+      <h1 className="font-display text-[61px] font-normal leading-[80px] text-lobby-ink [text-shadow:3px_3px_0_hsl(var(--lobby-line)),6px_6px_0_hsl(var(--lobby-shadow-1))]">
         {preflight.challengeName}
       </h1>
       {preflight.worldName && (
@@ -348,7 +348,7 @@ function HowToPlay({ challengeKey }: { challengeKey: string }) {
     >
       <h2
         id="challenge-lobby-how"
-        className="self-start rounded-[10px] border-2 border-lobby-shadow-1 bg-lobby-ink px-[18px] pb-[5px] pt-[3px] font-lalezar text-[23px] leading-[30px] text-white"
+        className="self-start rounded-[10px] border-2 border-lobby-shadow-1 bg-lobby-ink px-[18px] pb-[5px] pt-[3px] font-display text-[20px] leading-[30px] text-white"
       >
         كيف تنلعب
       </h2>
@@ -387,7 +387,7 @@ function HowToPlay({ challengeKey }: { challengeKey: string }) {
             >
               {label}
             </p>
-            <p className="line-clamp-2 h-16 text-balance font-lalezar text-[24px] leading-8">
+            <p className="line-clamp-2 h-16 text-balance font-display text-[21px] leading-8">
               {captions?.[key] ?? copy?.[key]}
             </p>
           </li>

@@ -216,7 +216,7 @@ export function FirstNotePhoneAnswer({
           if (!sendDisabled) onSend();
         }}
       >
-        <h1 className="m-0 mt-1.5 text-[30px] font-bold leading-[44px]">
+        <h1 className="m-0 mt-1.5 font-question text-[30px] font-bold leading-[44px]">
           {FIRST_NOTE_COPY.songTitle}
         </h1>
         <span className="text-[19px] leading-[30px] text-brand-slate">
