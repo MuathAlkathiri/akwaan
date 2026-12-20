@@ -21,7 +21,7 @@ export type MovingXoMoment =
   | { kind: "question" }
   /** «صح عليهم! وين يحطونها؟» (XoPlace). */
   | { kind: "place" }
-  /** «نقلوا علامتهم!» / «حطوا علامتهم!» (XoMove). */
+  /** «نقلوا علامتهم!» / «ثبّتوا علامتهم!» / «حطوا علامتهم!» (XoMove). */
   | { kind: "move"; move: MovingXoLastMove }
   /** «الحسم!» (XoFinal): the move that opened it. */
   | { kind: "final"; move: MovingXoLastMove }

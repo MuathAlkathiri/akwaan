@@ -41,6 +41,7 @@ export function Top5PhoneDecide({
   onDecide,
   decider,
   placesLeft,
+  copy = TOP5_COPY,
 }: {
   title: string;
   label: string;
@@ -55,6 +56,8 @@ export function Top5PhoneDecide({
   decider?: { name: string; avatarKey: string | undefined; slot: TeamSlot };
   /** How many places each team still has; absent without the rule. */
   placesLeft?: { own: number; other: number };
+  /** The two decisions' words, when one person plays and not a team. */
+  copy?: Record<"keep" | "keepLine" | "give" | "giveLine", string>;
 }) {
   return (
     <PhoneFrameBody>
@@ -121,9 +124,9 @@ export function Top5PhoneDecide({
                 className={cn(DECISION, "bg-[hsl(var(--brand-gold))]")}
               >
                 <strong className="block text-[28px] font-bold leading-10">
-                  {TOP5_COPY.keep}
+                  {copy.keep}
                 </strong>
-                {TOP5_COPY.keepLine}
+                {copy.keepLine}
               </button>
               <button
                 type="button"
@@ -133,9 +136,9 @@ export function Top5PhoneDecide({
                 className={cn(DECISION, "bg-[#EAE4FA]")}
               >
                 <strong className="block text-[28px] font-bold leading-10">
-                  {TOP5_COPY.give}
+                  {copy.give}
                 </strong>
-                {TOP5_COPY.giveLine}
+                {copy.giveLine}
               </button>
             </div>
           </MobileActionArea>

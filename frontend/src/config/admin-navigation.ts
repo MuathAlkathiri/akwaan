@@ -10,6 +10,7 @@ import {
   Receipt,
   History,
   Activity,
+  BarChart3,
 } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
@@ -95,6 +96,15 @@ export const adminNavigation: AdminNavigationItem[] = [
     showOnDashboard: true,
     dashboardTitle: "أكواد الخصم",
     dashboardDescription: "سوِّ أكواد خصم وأوقفها، وشوف كم استُخدم كل واحد.",
+  },
+  {
+    label: "أرقام التجربة",
+    href: "/admin/trial-stats",
+    icon: BarChart3,
+    showOnDashboard: true,
+    dashboardTitle: "أرقام التجربة",
+    dashboardDescription:
+      "كم مرة انفتحت التجربة المجانية، ووين يوقفون، وكم مرة انهزم مقمق.",
   },
   {
     label: "سجل العمليات",

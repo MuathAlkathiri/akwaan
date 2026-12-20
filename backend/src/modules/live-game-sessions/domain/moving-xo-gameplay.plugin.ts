@@ -194,8 +194,8 @@ interface MovingXoRuntime {
   decidingParticipantId?: string | null;
   /**
    * The placement that last committed, JSON, public: who placed where, the
-   * cell its oldest mark left (null for a fresh mark), whether it opened
-   * الحسم, and when. The room's screen draws the move from it.
+   * cell its oldest mark left (null for a fresh mark, `cell` itself when the
+   * team kept that mark in place), whether it opened الحسم, and when. The room's screen draws the move from it.
    */
   lastMoveJson?: string | null;
   /**
@@ -796,7 +796,12 @@ function handle(
     }
 
     const cell = Number(command.payload.cell);
-    const issue = placementIssue(runtime.board, runtime.activeTeamId, cell);
+    const issue = placementIssue(
+      runtime.board,
+      runtime.activeTeamId,
+      cell,
+      runtime.decisivePhase,
+    );
     if (issue) {
       fail('MOVING_XO_ILLEGAL_PLACEMENT', `Illegal placement: ${issue}`);
     }
@@ -1191,7 +1196,11 @@ export const MOVING_XO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         runtime.activeTeamId,
         runtime.decisivePhase,
       ),
-      legalCells: legalTargetsFor(runtime.board, runtime.activeTeamId),
+      legalCells: legalTargetsFor(
+        runtime.board,
+        runtime.activeTeamId,
+        runtime.decisivePhase,
+      ),
     } as unknown as GameplayModeState;
   },
 };

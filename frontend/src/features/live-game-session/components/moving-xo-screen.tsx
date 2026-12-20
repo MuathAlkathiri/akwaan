@@ -38,6 +38,7 @@ import {
   MOVING_XO_PLACEMENT_MS,
   MOVING_XO_QUESTION_MS,
   forTeam,
+  keptInPlace,
   movingMarkCell,
   readMovingXoView,
   winningLineOf,
@@ -116,7 +117,7 @@ function useMovingXoTvSounds(input: {
       );
     }
     if (now.moveAt && now.moveAt !== before.moveAt && view.lastMove) {
-      if (view.lastMove.fromCell !== null) {
+      if (view.lastMove.fromCell !== null && !keptInPlace(view.lastMove)) {
         // The old mark lifts off, then lands in its new cell.
         play("pop");
         if (landing.current !== undefined) {
@@ -424,11 +425,18 @@ export function MovingXoScreen({
       break;
     }
     case "move": {
+      const kept = keptInPlace(moment.move);
       const moved = moment.move.fromCell !== null;
-      title = moved ? "نقلوا علامتهم!" : "حطوا علامتهم!";
+      title = kept
+        ? "ثبّتوا علامتهم!"
+        : moved
+          ? "نقلوا علامتهم!"
+          : "حطوا علامتهم!";
       subtitle = view.decisivePhase
         ? "في الحسم العلامات تثبت وما تنتقل"
-        : "كل فريق له 3 علامات بس، والرابعة تنقل أقدم وحدة";
+        : kept
+          ? "بقت مكانها، والمرة الجاية دور العلامة اللي بعدها"
+          : "كل فريق له 3 علامات بس، وبعدها ينقلون أقدم وحدة أو يثبّتونها";
       center = (
         <XoCentre
           board={board({
@@ -454,7 +462,9 @@ export function MovingXoScreen({
     }
     case "final": {
       title = "الحسم!";
-      subtitle = "من الحين العلامات تثبت وما تنتقل";
+      subtitle = keptInPlace(moment.move)
+        ? "ثبّتوا علامتهم، ومن الحين العلامات ما تنتقل"
+        : "من الحين العلامات تثبت وما تنتقل";
       center = <XoCentre board={board()} />;
       field = fieldTeams((teamId, index) => ({
         status: teamId === moment.move.teamId ? "ينتظرون" : "جاهم الدور",

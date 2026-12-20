@@ -63,7 +63,7 @@ export const CHALLENGE_CARD_CAPTIONS: Record<
   },
   "moving-xo": {
     play: "جاوبوا صح وحطّوا علامتكم",
-    answer: "3 علامات بس، والقديمة تنتقل",
+    answer: "الرابعة تنقل القديمة أو تثبّتها",
     win: "ثلاث على خط وفزتوا",
   },
   combo: {
@@ -138,7 +138,7 @@ export const CHALLENGE_CARD_COPY: Record<string, ChallengeCardCopy> = {
   },
   "moving-xo": {
     play: "جاوبوا صح وحطّوا علامتكم على اللوحة",
-    answer: "معكم 3 علامات بس، والقديمة تنتقل",
+    answer: "معكم 3 علامات بس، وبعدها تنقلون القديمة أو تثبّتونها",
     win: "صفّوا ثلاث على خط وفزتوا",
   },
   combo: {

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { TrialDrawingName } from "./pack";
 
 /**
- * Three drawings whose colour is remembered when a picture will not load. Our own, in the game's style
+ * Drawings whose colour is remembered when a picture will not load. Our own, in the game's style
  * (navy outline, hard shadow): no make, no kit and no console is copied.
  */
 
@@ -15,6 +15,8 @@ const BOOT =
   "M54 22C54 16 58 14 64 14H104C112 14 114 20 113 26C112 42 122 52 142 58L196 74C218 80 228 92 228 106C228 114 224 118 216 118H58C48 118 44 112 45 102C48 78 54 52 54 22Z";
 const PAD =
   "M72 30H168C196 30 208 46 214 74L224 112C228 130 206 138 194 124L176 102H64L46 124C34 138 12 130 16 112L26 74C32 46 44 30 72 30Z";
+const SHIRT =
+  "M92 14L52 28C44 31 39 36 36 43L18 78L50 94L64 74V124C64 130 68 134 74 134H170C176 134 180 130 180 124V74L194 94L226 78L208 43C205 36 200 31 192 28L152 14C146 30 98 30 92 14Z";
 
 const line = {
   stroke: NAVY,
@@ -185,10 +187,34 @@ function Controller({ fill }: { fill: string }) {
   );
 }
 
+/** A plain shirt: no badge, no number, nobody's kit. */
+function Shirt({ fill }: { fill: string }) {
+  return (
+    <>
+      <g transform="translate(6 7)" fill={NAVY} {...line}>
+        <path d={SHIRT} />
+      </g>
+      <path d={SHIRT} fill={fill} {...line} data-part="body" />
+      <path
+        d="M92 14C98 42 146 42 152 14"
+        fill="#FFFFFF"
+        {...line}
+        strokeWidth={5}
+      />
+      <path
+        d="M64 74V56M180 74V56"
+        fill="none"
+        {...line}
+        strokeWidth={4.5}
+      />
+    </>
+  );
+}
+
 const DRAWINGS: Record<
   TrialDrawingName,
   (props: { fill: string }) => ReactNode
-> = { car: Car, boot: Boot, controller: Controller };
+> = { car: Car, boot: Boot, controller: Controller, shirt: Shirt };
 
 export function TrialDrawing({
   drawing,

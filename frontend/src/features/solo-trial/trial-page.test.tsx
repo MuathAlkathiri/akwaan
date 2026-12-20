@@ -132,6 +132,7 @@ describe("the solo trial page", () => {
       "finish-2",
       "finish-3",
       "complete",
+      "player-won",
     ]);
     expect(vi.mocked(trackTrial).mock.calls[0]).toEqual([
       games1,
@@ -183,6 +184,19 @@ describe("the solo trial page", () => {
     expect(screen.getByRole("button", { name: "من البداية" })).toBeVisible();
     tap("كمّل");
     expect(screen.getByText("التحدي 2 من 3")).toBeVisible();
+    expect(events()).toEqual(["open"]);
+  });
+
+  it("counts a level game as a draw, and nothing again on the next visit", async () => {
+    await open();
+    tap("ابدأ");
+    play("colour");
+    play("ryo", { winner: "opponent", points: 10, max: 40 });
+    play("race", { winner: null, points: 15, max: 30 });
+    expect(events().slice(-2)).toEqual(["complete", "draw"]);
+    document.body.innerHTML = "";
+    vi.mocked(trackTrial).mockClear();
+    await open();
     expect(events()).toEqual(["open"]);
   });
 
@@ -243,6 +257,11 @@ describe("the solo trial page", () => {
     play("race");
     expect(screen.getByTestId("trial-score-total")).toHaveTextContent("100");
     expect(screen.getByText(/تنشر أول نتيجة لك: 30 من 100/)).toBeVisible();
+    // Who won is counted per run, from the run itself.
+    expect(events().filter((event) => /won|draw/.test(event))).toEqual([
+      "opponent-won",
+      "player-won",
+    ]);
     // The second run is a run of its own.
     expect(events().filter((event) => event === "complete")).toHaveLength(2);
     expect(events().filter((event) => event === "open")).toHaveLength(1);

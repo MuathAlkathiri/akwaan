@@ -112,14 +112,14 @@ const answering = (over: ModeState = {}): ModeState => ({
   ...over,
 });
 
-/** Right: Sarah places, 7 seconds left; cell 0's X moves wherever she taps. */
+/** Right: Sarah places, 7 seconds left; cell 0's X moves where she taps, or stays. */
 const placing = (over: ModeState = {}): ModeState => ({
   ...base,
   phase: "placement",
   pendingMove: true,
   board: FULL,
   deadlineAt: at(7_000),
-  legalCells: [2, 3, 8],
+  legalCells: [0, 2, 3, 8],
   expiringCell: 0,
   lastAnswerRevealJson: JSON.stringify({
     teamId: "team-a",
@@ -152,6 +152,19 @@ const moved = (over: ModeState = {}): ModeState => ({
   }),
   ...over,
 });
+
+/** A second ago team-a kept cell 0's X where it was; team-b's turn opens. */
+const kept = (): ModeState =>
+  moved({
+    board: board(FULL.cells, { "team-a": [4, 7, 0], "team-b": [1, 5, 6] }),
+    lastMoveJson: JSON.stringify({
+      teamId: "team-a",
+      cell: 0,
+      fromCell: 0,
+      decisiveStarted: false,
+      resolvedAt: at(-1_000),
+    }),
+  });
 
 /** A second ago team-a picked «ب»; the answer was «ج». */
 const wrong = (over: ModeState = {}): ModeState => ({
@@ -209,6 +222,7 @@ export const movingXo: MechanicBenchFixture = {
     ),
     place: state(placing()),
     move: state(moved()),
+    kept: state(kept()),
     wrong: state(wrong()),
     timeout: state(wrong(TIMED_OUT)),
     final: state(
@@ -301,6 +315,14 @@ export const movingXo: MechanicBenchFixture = {
       participantId: "p-a1",
       runtime: state(placing(), {
         availableActions: ["mode:place-moving-xo-mark"],
+      }),
+    },
+    // Team-a kept its oldest mark a second ago: its own phone, the other team's.
+    kept: { participantId: "p-a2", runtime: state(kept()) },
+    "kept-other": {
+      participantId: "p-b1",
+      runtime: state({ ...kept(), isAssignedActor: true }, {
+        availableActions: ["mode:submit-moving-xo-answer"],
       }),
     },
     // Team-a missed a second ago: the sender, then the other team, then a

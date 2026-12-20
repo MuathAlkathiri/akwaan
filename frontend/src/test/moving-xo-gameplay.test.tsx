@@ -279,6 +279,7 @@ describe("Moving XO shared screen", () => {
     expect(screen.getByTestId("play-title")).toHaveTextContent(
       "نقلوا علامتهم!",
     );
+    expect(view.container.querySelector("[data-move='flight']")).not.toBeNull();
     expect(screen.getByTestId("moving-xo-cell-5")).toHaveAttribute(
       "data-owner",
       "team-alpha",
@@ -304,6 +305,52 @@ describe("Moving XO shared screen", () => {
     expect(screen.getByTestId("moving-xo-screen")).toHaveAttribute(
       "data-moment",
       "question",
+    );
+  });
+
+  const keptState = (over: Record<string, unknown> = {}) =>
+    baseState({
+      activeTeamId: "team-beta",
+      board: board(
+        ["team-alpha", "team-beta", "team-alpha", null, "team-alpha", null, null, null, null],
+        { "team-alpha": [2, 4, 0], "team-beta": [1] },
+      ),
+      lastMoveJson: JSON.stringify({
+        teamId: "team-alpha",
+        cell: 0,
+        fromCell: 0,
+        decisiveStarted: false,
+        resolvedAt: "2026-10-07T00:00:09.000Z",
+        ...over,
+      }),
+    });
+
+  it("says a mark was kept in place, with nothing flying", () => {
+    const view = render(<MovingXoScreen runtime={runtime(keptState())} />);
+    expect(screen.getByTestId("play-title")).toHaveTextContent(
+      "ثبّتوا علامتهم!",
+    );
+    expect(document.body).not.toHaveTextContent("نقلوا علامتهم!");
+    expect(view.container.querySelector("[data-move='flight']")).toBeNull();
+    expect(view.container.querySelector("[data-move='landing']")).not.toBeNull();
+    expect(screen.getByTestId("moving-xo-cell-0")).toHaveAttribute(
+      "data-owner",
+      "team-alpha",
+    );
+  });
+
+  it("still says a mark was kept when keeping it opened الحسم", () => {
+    render(
+      <MovingXoScreen
+        runtime={runtime({
+          ...keptState({ decisiveStarted: true }),
+          decisivePhase: true,
+        })}
+      />,
+    );
+    expect(screen.getByTestId("play-title")).toHaveTextContent("الحسم!");
+    expect(screen.getByTestId("play-subtitle")).toHaveTextContent(
+      "ثبّتوا علامتهم",
     );
   });
 

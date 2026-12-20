@@ -1,6 +1,7 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import type { TrialQuestion } from "../src/features/solo-trial/pack";
 import { games1 } from "../src/features/solo-trial/packs/games-1";
+import { look, tap } from "./solo-trial-helpers";
 
 /**
  * The solo trial played by hand, start to finish, on the two phone sizes it has
@@ -12,74 +13,6 @@ import { games1 } from "../src/features/solo-trial/packs/games-1";
 const [colour, ryo, race] = games1.challenges;
 if (colour.kind !== "colour" || ryo.kind !== "ryo" || race.kind !== "race")
   throw new Error("games-1 changed its challenges; so must this spec");
-
-/**
- * Everything on screen is inside the screen, nothing covers anything else and
- * nothing needs scrolling.
- */
-async function look(page: Page, name: string) {
-  // Past the stamp's entrance.
-  await page.waitForTimeout(700);
-  const outside = await page.evaluate(() => {
-    const { innerWidth: width, innerHeight: height } = window;
-    const problems: string[] = [];
-    for (const node of document.querySelectorAll<HTMLElement>(
-      "[data-testid=app-main] *",
-    )) {
-      if (node.closest("svg, [aria-hidden=true], .sr-only, audio")) continue;
-      const box = node.getBoundingClientRect();
-      if (box.width < 2 || box.height < 2) continue;
-      const leaf =
-        node.matches("button, a, input, img") ||
-        [...node.childNodes].some(
-          (child) => child.nodeType === 3 && child.textContent?.trim(),
-        );
-      if (
-        leaf &&
-        (box.top < -1 ||
-          box.left < -1 ||
-          box.bottom > height + 1 ||
-          box.right > width + 1)
-      )
-        problems.push(`outside: ${node.textContent?.slice(0, 40)}`);
-      else if (leaf) {
-        for (const y of [box.top + 3, box.bottom - 3]) {
-          const top = document.elementFromPoint(box.left + box.width / 2, y);
-          // Lines of one paragraph may share a pixel or two.
-          const block = node.closest("h1, h2, p, button, li") ?? node;
-          if (top && !top.contains(node) && !block.contains(top))
-            problems.push(`covered: ${node.textContent?.slice(0, 40)}`);
-        }
-      }
-      if (
-        node.scrollHeight > node.clientHeight + 2 &&
-        /auto|scroll/.test(getComputedStyle(node).overflowY)
-      )
-        problems.push(`scrolls: ${node.textContent?.slice(0, 40)}`);
-    }
-    if (document.documentElement.scrollHeight > height + 1)
-      problems.push("the page scrolls");
-    return problems;
-  });
-  if (process.env.TRIAL_SHOTS) {
-    const { width } = page.viewportSize()!;
-    await page.screenshot({
-      path: `${process.env.TRIAL_SHOTS}/${width}-${name}.png`,
-    });
-  }
-  expect.soft(outside, `${name} fits`).toEqual([]);
-}
-
-/** A tap by someone who has seen the screen: the trial drops a double tap. */
-async function tap(page: Page, target: string | RegExp | Locator) {
-  const button =
-    typeof target === "string" || target instanceof RegExp
-      ? page.getByRole("button", { name: target })
-      : target;
-  await expect(button).toBeVisible({ timeout: 30_000 });
-  await page.waitForTimeout(400);
-  await button.click();
-}
 
 const right = (question: TrialQuestion) =>
   question.options.find((entry) => entry.id === question.correctOptionId)!;
@@ -168,7 +101,7 @@ test.describe("the solo trial", () => {
   test("a double tap never reaches the next screen", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
-    await page.goto("/try");
+    await page.goto("/try/games-1");
     const start = page.getByRole("button", { name: "ابدأ" });
     await expect(start).toBeVisible();
     await page.waitForTimeout(1_000);
@@ -186,7 +119,7 @@ test.describe("the solo trial", () => {
       await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
       const done = { winner: "player", points: 25, max: 30 };
       for (const level of ["easy", "medium", "hard"] as const) {
-        await page.goto("/try");
+        await page.goto("/try/games-1");
         await page.evaluate(
           ([key, value]) => window.localStorage.setItem(key!, value!),
           [
@@ -232,7 +165,7 @@ test.describe("the solo trial", () => {
         await page.setViewportSize(viewport);
         await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
         const done = { winner: "player", points: 25, max: 30 };
-        await page.goto("/try");
+        await page.goto("/try/games-1");
         await page.evaluate(
           ([key, value]) => window.localStorage.setItem(key!, value!),
           [
@@ -300,7 +233,7 @@ test.describe("the solo trial", () => {
           score: 67,
           max: 100,
         };
-        await page.goto("/try");
+        await page.goto("/try/games-1");
         await page.evaluate(
           ([key, value]) => window.localStorage.setItem(key!, value!),
           [
@@ -353,7 +286,7 @@ test.describe("the solo trial", () => {
     await page.route(/\/trial-counters|:3000\/|\/colour-/, (route) =>
       route.abort(),
     );
-    await page.goto("/try");
+    await page.goto("/try/games-1");
     await tap(page, "ابدأ");
     await tap(page, "يلا");
     for (const [index, item] of colour.items.entries()) {
@@ -385,7 +318,7 @@ test.describe("the solo trial", () => {
       test.setTimeout(180_000);
       await page.setViewportSize(viewport);
       await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
-      await page.goto("/try?from=x");
+      await page.goto("/try/games-1?from=x");
       await expect(
         page.getByRole("heading", { name: "تقدر على مقمق؟" }),
       ).toBeVisible();

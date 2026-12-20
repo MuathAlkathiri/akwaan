@@ -7,6 +7,7 @@ import {
   RyoPhoneRead,
 } from "@/features/live-game-session/components/ryo-phone-screen";
 import type { RyoItem } from "@/features/live-game-session/components/ryo-view-model";
+import { cn } from "@/lib/utils";
 import { ryoSteps, TrialBrief } from "../brief";
 import type { RyoTurn, TrialChallengeOf, TrialQuestion } from "../pack";
 import { ryoResult, scoreRyoTurn } from "../rules";
@@ -23,6 +24,8 @@ import { RyoWhy } from "./ryo-why";
 
 const ANSWER_MS = 20_000;
 const URGENT_SECONDS = 5;
+/** From here a question takes three lines on a narrow phone. */
+const LONG_PROMPT = 50;
 
 const plus = <bdi dir="ltr">+1</bdi>;
 const minus = <bdi dir="ltr">−1</bdi>;
@@ -157,8 +160,10 @@ function RyoRound({
       />
     );
   }
+  const compact = turn.question.prompt.length > LONG_PROMPT;
   return (
     <RyoPhoneRead
+      compact={compact}
       item={asItem(turn.question)}
       {...clock}
       urgentFrom={URGENT_SECONDS}
@@ -172,7 +177,11 @@ function RyoRound({
           {turn.question.options.map((option) => (
             <li
               key={option.id}
-              className="rounded-xl border-2 border-brand-navy bg-white px-2.5 font-question text-[16px] font-bold leading-[30px]"
+              className={cn(
+                "rounded-xl border-2 border-brand-navy bg-white px-2.5 font-question text-[16px] font-bold leading-[30px]",
+                compact &&
+                  "[@media(max-height:720px)]:text-[15px] [@media(max-height:720px)]:leading-6",
+              )}
             >
               <BidiText>{option.label}</BidiText>
             </li>

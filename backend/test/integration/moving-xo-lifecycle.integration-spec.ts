@@ -597,8 +597,11 @@ describe('moving xo lifecycle integration', () => {
     );
   };
 
-  /** Place on the first cell the mechanic says is legal for the active team. */
-  const place = async (session: Session) => {
+  /**
+   * Place for the active team: on `cell`, or on the first legal cell that is
+   * empty (the mark about to move is legal too, and keeping it goes nowhere).
+   */
+  const place = async (session: Session, cell?: number) => {
     const runtime = (await runtimes().findBySessionId(session.sessionId))!;
     const state = runtime.serialize().runtimeState;
     const activeTeamId = String(state.activeTeamId);
@@ -606,11 +609,16 @@ describe('moving xo lifecycle integration', () => {
       state,
       { teamId: activeTeamId } as never,
     ) as unknown as { legalCells: number[] };
+    const board = await boardOf(session.sessionId);
     return command(
       session.sessionId,
       session.participants[activeTeamId],
       MOVING_XO_COMMANDS.place,
-      { cell: projected.legalCells[0] },
+      {
+        cell:
+          cell ??
+          projected.legalCells.find((target) => board.cells[target] === null)!,
+      },
     );
   };
 
@@ -898,6 +906,26 @@ describe('moving xo lifecycle integration', () => {
       expect(state.phase).toBe('answering');
       expect(await presentedOf(session.sessionId)).toHaveLength(2);
     });
+
+    it('lets a team with three marks keep the oldest where it is', async () => {
+      const session = await running();
+      const mover = String((await stateOf(session.sessionId)).activeTeamId);
+      // Three marks each, no line: mover 0, 4, 7 · opponent 1, 5, 6.
+      for (const cell of [0, 1, 4, 5, 7, 6]) {
+        await answer(session, true);
+        await place(session, cell);
+      }
+      const before = await boardOf(session.sessionId);
+      await answer(session, true);
+      await place(session, 0);
+
+      const state = await stateOf(session.sessionId);
+      const after = await boardOf(session.sessionId);
+      expect(after.cells).toEqual(before.cells);
+      expect(after.markOrder[mover]).toEqual([4, 7, 0]);
+      expect(state.successfulMoveCount).toBe(7);
+      expect(state.activeTeamId).not.toBe(mover);
+    }, 60_000);
 
     it('refuses an illegal cell even when the client ignores the projection', async () => {
       const session = await running();
