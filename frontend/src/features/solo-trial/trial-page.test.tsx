@@ -112,6 +112,25 @@ describe("the solo trial page", () => {
     );
   });
 
+  it("leads home from the opening screen, and never during play", async () => {
+    const home = () => screen.queryByRole("link", { name: "الصفحة الرئيسية" });
+    await open();
+    expect(home()).toHaveAttribute("href", "/");
+    expect(
+      screen.getByRole("link", { name: "أكوان، الصفحة الرئيسية" }),
+    ).toHaveAttribute("href", "/");
+    tap("ابدأ");
+    for (const name of ["colour", "ryo", "race"]) {
+      // The explanation, then the challenge itself.
+      expect(screen.queryAllByRole("link")).toEqual([]);
+      tap("يلا");
+      expect(screen.queryAllByRole("link")).toEqual([]);
+      outcome.current = results[name];
+      tap(name);
+    }
+    expect(home()).toBeNull();
+  });
+
   it("plays the three challenges to a result and counts each step once", async () => {
     await open();
     tap("ابدأ");

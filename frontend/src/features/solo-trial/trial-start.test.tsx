@@ -85,6 +85,15 @@ describe("the start of /try", () => {
     expect(screen.getByText("التحدي 1 من 3")).toBeVisible();
   });
 
+  it("leads home until a trial is chosen", async () => {
+    await open();
+    expect(
+      screen.getByRole("link", { name: "الصفحة الرئيسية" }),
+    ).toHaveAttribute("href", "/");
+    tap("كرة القدم");
+    expect(screen.queryAllByRole("link")).toEqual([]);
+  });
+
   it("goes straight into the chosen trial", async () => {
     await open();
     tap("كرة القدم");

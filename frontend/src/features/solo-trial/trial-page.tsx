@@ -10,6 +10,8 @@ import {
   type ReactNode,
 } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { Home } from "lucide-react";
 import { WorldRays } from "@/components/akwaan/world-rays";
 import { cn } from "@/lib/utils";
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
@@ -246,15 +248,30 @@ export function Intro({
   return (
     <main className="flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-5 text-center font-play text-brand-navy">
       <WorldRays color="#EAE4FA" centerY="42%" className="-z-10" />
-      <Image
-        src="/brand/logo-header.svg"
-        alt="أكوان"
-        width={132}
-        height={62}
-        priority
-        unoptimized
-        className="mx-auto h-[clamp(44px,8dvh,62px)] w-auto flex-none"
-      />
+      <div className="relative flex flex-none justify-center">
+        <Link href="/" aria-label="أكوان، الصفحة الرئيسية">
+          <Image
+            src="/brand/logo-header.svg"
+            alt="أكوان"
+            width={132}
+            height={62}
+            priority
+            unoptimized
+            className="h-[clamp(44px,8dvh,62px)] w-auto"
+          />
+        </Link>
+        {/* Two short lines, so it stays clear of the logo on a narrow phone. */}
+        <Link
+          href="/"
+          className="absolute start-0 top-1/2 flex h-[46px] -translate-y-1/2 items-center gap-1.5 rounded-[14px] border-[2.5px] border-brand-navy bg-white px-2 text-start text-[14px] font-bold leading-[17px] text-brand-navy shadow-[2px_3px_0_hsl(var(--brand-navy))] active:shadow-none"
+        >
+          <Home aria-hidden className="h-5 w-5 flex-none" strokeWidth={2.5} />
+          <span>
+            الصفحة <br />
+            الرئيسية
+          </span>
+        </Link>
+      </div>
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[1.8dvh]">
         <div className="flex items-end justify-center gap-6" aria-hidden>
           <TeamMascot
