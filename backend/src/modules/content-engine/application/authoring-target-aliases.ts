@@ -161,4 +161,12 @@ export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<
   ],
   'top-5': ['top-5', 'أفضل 5', 'افضل 5'],
   first_note: ['first_note', 'first-note', 'من أول نغمة', 'من اول نغمة'],
+  'qassa-athar': [
+    'qassa-athar',
+    'qassa_athar',
+    'خمّن المخفي',
+    'خمن المخفي',
+    'قصّ الأثر',
+    'قص الأثر',
+  ],
 };

@@ -201,7 +201,7 @@ describeIf('Animals World registration', () => {
       'myth-or-fact': 'active',
       'animal-stat-estimate': 'active',
       'animal-lookalike': 'paused',
-      'animal-voice-mimic': 'active',
+      'animal-voice-mimic': 'paused',
       'qassa-athar-animals': 'active',
       'animal-clue-card': 'active',
       'animal-photo-open': 'active',
@@ -214,6 +214,7 @@ describeIf('Animals World registration', () => {
       'natural-records-open': 'active',
       'life-cycle-numbers': 'active',
       'body-counts-open': 'active',
+      'animal-colour-recall': 'active',
     });
     for (const f of wild().families.filter((x) => x.status === 'paused'))
       expect(f.pausedReason).toBeTruthy();
@@ -897,20 +898,20 @@ describeIf('Animals World registration', () => {
       }
     });
 
-    it('draws مين أقرب from the estimate, voice-mimic, and open number families', () => {
+    it('draws مين أقرب from the estimate, colour-hue, and open number families', () => {
       const slots = draw('closest', 8);
       expect(slots).toHaveLength(8);
       for (const slot of slots) {
         expect([
           'animal-stat-estimate',
-          'animal-voice-mimic',
+          'animal-colour-recall',
           'natural-records-open',
           'life-cycle-numbers',
           'body-counts-open',
         ]).toContain(slot.familyKey);
         expect(slot.closestSliderMode).toBe(
-          slot.familyKey === 'animal-voice-mimic'
-            ? 'voice-mimic'
+          slot.familyKey === 'animal-colour-recall'
+            ? 'colour-hue'
             : 'numeric-range',
         );
       }
