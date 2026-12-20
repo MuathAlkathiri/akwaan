@@ -36,6 +36,7 @@ export function periodRange(
 const PACK_LABEL: Record<string, string> = {
   "games-1": "الألعاب",
   "football-1": "كرة القدم",
+  "ahli-nassr-1": "الأهلي والنصر",
 };
 
 export const packLabel = (id: string) => PACK_LABEL[id] ?? id;
