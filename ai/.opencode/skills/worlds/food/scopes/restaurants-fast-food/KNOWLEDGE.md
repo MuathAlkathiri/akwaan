@@ -8,6 +8,7 @@
 ## Strong Content Territories
 - وجبة مميزة تعرّف سلسلة وحدة من صورتها.
 - أول فرع وين؟ للسلاسل المحلية والعالمية (المؤكد بس).
+- أسئلة مطاعم سهلة ويومية لـ«اقرأ خصمك»: الوجبة المشهورة لأي مطعم، تخصص السلسلة، لون الشعار أو العلبة، وفروقات يومية بسيطة بين المطاعم.
 - كم عمر السلسلة أو الوجبة، بين مرساتين.
 - سعر البيق ماك في دولة مقابل سعرنا.
 - لون علبة أو كوب سلسلة معروفة.
@@ -107,6 +108,10 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `dish-ingredients` | لا تحرقها: مكوّنات الطبق | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | la_tahriqha | paused |
 | `food-photo` | من أي مطعم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `chain-history` | أول فرع وين؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `restaurant-signature-item-open` | الوجبة من أي مطعم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `restaurant-specialty-open` | وش تخصص المطعم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `restaurant-brand-look-open` | لون الشعار والعلبة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `restaurant-everyday-pick-open` | مين فيهم؟ (فروقات سهلة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `big-mac-index` | مؤشر البيق ماك | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `order-position` | بين مرجعين | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
@@ -199,6 +204,115 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
         }
       ],
       "capacity": 25
+    },
+    {
+      "familyKey": "restaurant-signature-item-open",
+      "name": "الوجبة من أي مطعم؟",
+      "description": "سؤال سهل ومباشر يربط وجبة أو صنف مشهور جداً بسلسلة المطاعم اللي تشتهر به في السعودية (مثل: الوبر ← برجر كنج، البيق ماك أو ماك فلوري ← ماكدونالدز، زنجر أو تويستر ← كنتاكي، تيمبتس ← تيم هورتنز، كريزي بريد ← ليتل سيزرز، ثومية وبروستد ← البيك). ممنوع العروض المؤقتة أو الأسعار أو السياق السياسي والمقاطعة. الخيارات الأربعة سلاسل معروفة وإجابة واحدة صحيحة بلا خلاف.",
+      "playerSolve": "اربط الوجبة المشهورة بالمطعم اللي تشتهر فيه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "item-to-chain",
+          "name": "الوجبة ← المطعم",
+          "brief": "«وجبة {وجبة مشهورة} تشتهر في أي مطعم؟» (الوبر ← برجر كنج، زنجر ← كنتاكي)"
+        },
+        {
+          "key": "chain-to-item",
+          "name": "المطعم ← الوجبة",
+          "brief": "«أي وجبة من هذولا من منيو {مطعم} المشهور؟»"
+        }
+      ]
+    },
+    {
+      "familyKey": "restaurant-specialty-open",
+      "name": "وش تخصص المطعم؟",
+      "description": "سؤال سهل وبسيط عن التخصص الأساسي أو الشيء اللي تشتهر فيه سلسلة مطاعم أو قهوة معروفة في السعودية (مثل: سينابون ← لفائف القرفة، باسكن روبنز ← آيس كريم، الرومانسية ← أكلات شعبية وكبسة، كرسبي كريم ← دونات، صب واي ← ساندويتشات تختار مكوناتها قدامك). بحياد تام بدون سياسة أو مقاطعة أو أسعار.",
+      "playerSolve": "تذكّر وش يقدّم هالمطعم بشكل أساسي واختر الإجابة الصح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "core-specialty",
+          "name": "تخصص السلسلة",
+          "brief": "«سلسلة {مطعم} تشتهر أساساً بأي نوع أكل أو مشروب؟»"
+        }
+      ]
+    },
+    {
+      "familyKey": "restaurant-brand-look-open",
+      "name": "لون الشعار والعلبة",
+      "description": "سؤال سهل وبصري من الذاكرة اليومية عن لون شعار أو علامة مميّزة واضحة لسلسلة مطاعم معروفة في السعودية (مثل: التاج في شعار برجر كنج، حرف M الذهبي في ماكدونالدز، الرقم 31 في شعار باسكن روبنز، ألوان شعار دانكن البرتقالي والوردي). ممنوع أسئلة شخصيات المطاعم (المسكوت) لأنها محذوفة من التصميم، وبحياد تام بدون مقاطعة أو سياسة.",
+      "playerSolve": "تخيّل لوحة المطعم أو علبته واختر التفاصيل الصح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "logo-and-colors",
+          "name": "الشعار والألوان",
+          "brief": "«وش اللون أو الرمز المشهور في شعار {مطعم}؟» (التاج ← برجر كنج، الرقم 31 ← باسكن روبنز)"
+        }
+      ]
+    },
+    {
+      "familyKey": "restaurant-everyday-pick-open",
+      "name": "مين فيهم؟ (فروقات سهلة)",
+      "description": "مقارنة سهلة وممتعة بين 4 سلاسل مطاعم أو قهوة تعمل في السعودية، وواحدة بس ينطبق عليها الوصف اليومي البسيط (مثل: أي مطعم من هذولا سعودي الأصل؟ ← البيك أو هرفي أو كودو أو الطازج؛ أي سلسلة قهوة كندية الأصل؟ ← تيم هورتنز؛ أي مطعم مشهور بإنك تختار خبزك وإضافاتك بنفسك؟ ← صب واي). ممنوع عدد الفروع أو الأسعار المتغيرة أو أي سياق مقاطعة أو سياسة.",
+      "playerSolve": "فرّق بين السلاسل المعروفة واختر المطعم الوحيد اللي ينطبق عليه الوصف.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-chain",
+          "name": "أي مطعم فيهم؟",
+          "brief": "«أي مطعم من هذولا ينطبق عليه {وصف بسيط ومشهور}؟»"
+        }
+      ]
     },
     {
       "familyKey": "big-mac-index",

@@ -9,6 +9,7 @@
 - صورة طبق من البيت يعرفه الكل من نظرة (مطبق، مندي، هريس، كبسة: كلها اعتُمدت في الدفعات).
 - مكوّنات طبق له وصفة وحدة متفق عليها، لـ«لا تحرقها».
 - الطبق المناطقي المعتمد رسميًا، والاسم الثاني للطبق في بلد ثاني (المؤكد بس).
+- أسئلة سفرة بيت سهلة ويومية لـ«اقرأ خصمك»: المكوّن الأساسي للطبق، طريقة الطبخ والتقديم، وقت الأكلة ومناسبتها، وفروقات يومية بسيطة بين الأطباق والأدوات والبهارات.
 - نصيب الفرد من رز ودجاج وتمر: أرقام تفتح نقاش.
 
 ## Weak / Boring Territories
@@ -63,6 +64,10 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `spice-photo` | وش هالبهار؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | GOOD | match | active |
 | `dish-region` | أكلة أي منطقة؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `dish-alias` | وش يسمونها هناك؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `home-dish-main-ingredient-open` | وش المكوّن الأساسي؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `home-dish-cooking-style-open` | كيف تنطبخ وتتقدّم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `home-dish-occasion-and-meal-open` | متى ناكلها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `home-dish-everyday-pick-open` | مين فيهم؟ (فروقات سفرة البيت) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `food-per-capita` | نصيب الفرد | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 
@@ -235,6 +240,115 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
         }
       ],
       "capacity": 4
+    },
+    {
+      "familyKey": "home-dish-main-ingredient-open",
+      "name": "وش المكوّن الأساسي؟",
+      "description": "سؤال سهل ومباشر عن المكوّن الأساسي المتفق عليه بلا خلاف في أكلة من سفرة البيت السعودي أو الشامي أو المصري المعروف عندنا (مثل: الجريش ← قمح مجروش، المعصوب ← موز وخبز، التبولة ← بقدونس وبرغل، البلاليط ← شعيرية، الكليجا ← دبس التمر، الحمص ← حمص وطحينة). ممنوع المقادير التفصيلية أو الوصفات اللي تختلف من بيت لبيت؛ المطلوب المكوّن الرئيسي اللي يعرفه الكل.",
+      "playerSolve": "تذكّر الأساس اللي تنطبخ منه الأكلة واختر المكوّن الصح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "core-base",
+          "name": "الأساس الرئيسي للأكلة",
+          "brief": "«وش المكوّن الأساسي اللي تُصنع منه أكلة {أكلة}؟» (الجريش ← قمح مجروش، المعصوب ← موز وخبز)"
+        }
+      ]
+    },
+    {
+      "familyKey": "home-dish-cooking-style-open",
+      "name": "كيف تنطبخ وتتقدّم؟",
+      "description": "سؤال سهل وممتع عن طريقة طبخ أو تقديم مشهورة ومميّزة لأكلة من سفرة البيت (مثل: المندي يُطبخ تقليدياً في حفرة/تنور، المظبي يُشوى على الحجر، السليق يُطبخ الرز فيه مع الحليب، التميس يُخبز في التنور، المقلوبة تُقلب من القدر في الصحن عند التقديم). ممنوع الخلافات المناطقية حول أصل الأكلة؛ التركيز على طريقة الطبخ أو التقديم الواضحة والمؤكدة.",
+      "playerSolve": "اربط الأكلة بطريقة طبخها أو تقديمها المشهورة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "cooking-method",
+          "name": "طريقة الطبخ أو التقديم",
+          "brief": "«أكلة {أكلة} وش الشي اللي يميّز طريقة طبخها أو تقديمها؟» (المظبي ← على الحجر، السليق ← بالحليب)"
+        }
+      ]
+    },
+    {
+      "familyKey": "home-dish-occasion-and-meal-open",
+      "name": "متى ناكلها؟",
+      "description": "سؤال سهل وقريب من حياتنا اليومية عن وقت أو مناسبة الأكلة المشهورة على سفرة البيت السعودي (مثل: أشهر أطباق سفرة رمضان مثل السمبوسة وشوربة الحب، أكلات الفطور الشعبي مثل الفول والتميس والشكشوكة والكبدة، أطباق الولائم والمناسبات مثل المفطح). إجابة واحدة واضحة ومميزة عن باقي الخيارات بلا لبس.",
+      "playerSolve": "تخيّل السفرة واختر الأكلة أو المناسبة اللي تناسبها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "meal-or-occasion",
+          "name": "الوجبة أو المناسبة",
+          "brief": "«أي أكلة من هذولا هي الأشهر على سفرة {مناسبة/وجبة}؟»"
+        }
+      ]
+    },
+    {
+      "familyKey": "home-dish-everyday-pick-open",
+      "name": "مين فيهم؟ (فروقات سفرة البيت)",
+      "description": "مقارنة سهلة ومباشرة بين 4 أكلات أو بهارات أو أدوات معروفة في البيت السعودي، وواحد بس ينطبق عليه الوصف اليومي البسيط (مثل: أي أكلة من هذولا حلوة مو مالحة؟ ← المعصوب أو العريكة أو الكليجا؛ وش الفرق الأشهر بين الفتوش والتبولة؟ ← الفتوش فيه خبز محمص؛ أي أداة تُستخدم لصب القهوة السعودية؟ ← الدلة؛ أي بهار لونه أصفر قوي؟ ← الكركم). ممنوع الأسئلة الجدلية عن المنطقة أو الأصل.",
+      "playerSolve": "فرّق بين أكلات وأدوات وبهارات البيت السعودي واختر الإجابة الواضحة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-home-item",
+          "name": "أي واحد فيهم؟",
+          "brief": "«أي واحد من هذولا ينطبق عليه {وصف بسيط ومشهور من سفرة البيت}؟»"
+        },
+        {
+          "key": "simple-dish-diff",
+          "name": "الفرق السهل بين أكلتين",
+          "brief": "«وش الفرق الأشهر بين {أكلة ١} و{أكلة ٢}؟» (الفتوش والتبولة، المندي والمظبي)"
+        }
+      ]
     },
     {
       "familyKey": "food-per-capita",
