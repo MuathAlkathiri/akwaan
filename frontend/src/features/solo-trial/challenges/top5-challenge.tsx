@@ -14,13 +14,17 @@ import type { Top5Card, TrialChallengeOf } from "../pack";
 import type { Side } from "../rules";
 import {
   dealTop5,
+  heldBy,
+  PLACES,
   topFive,
   top5Result,
   type DealtCard,
   type Top5Action,
 } from "../top5-rules";
+import { slippedTaunt } from "../taunts";
 import { useTrialClock } from "../use-trial-clock";
 import {
+  OpponentSays,
   TrialButton,
   TrialHeader,
   useOnce,
@@ -29,21 +33,16 @@ import {
 } from "./shared";
 
 const DECIDE_MS = 15_000;
-const DECISION_POINTS_IN_FIVE = 5;
 
 const slotOf = (side: Side) => (side === "player" ? "1" : "2");
 
 /**
  * What follows a decision, and for how long: the player's card lands, the
- * opponent thinks over the next one, and it lands too.
+ * opponent thinks over the next one, and it lands too. A card that goes by
+ * itself, because one side is full, only lands.
  */
-const BEATS = { mine: 1_400, thinking: 1_700, theirs: 2_100 } as const;
+const BEATS = { mine: 1_400, thinking: 1_700, theirs: 2_100, auto: 1_500 };
 type Beat = keyof typeof BEATS;
-const AFTER: Record<Beat, Beat | null> = {
-  mine: "thinking",
-  thinking: "theirs",
-  theirs: null,
-};
 
 /** The Match's two buttons, said to one person. */
 const copyFor = (opponentName: string) => ({
@@ -65,17 +64,32 @@ export function Top5Challenge({
 }: ChallengeProps<TrialChallengeOf<"top5">>) {
   const { cards, title } = challenge;
   const [choices, setChoices] = useState<(Top5Action | null)[]>([]);
-  /** Absent while the player decides, and once the reveal is on. */
-  const [beat, setBeat] = useState<Beat | null>(null);
+  /** The card on screen, and what is happening to it. */
+  const [{ at, beat }, setMoment] = useState<{
+    at: number;
+    /** `null` while the player decides. */
+    beat: Beat | null;
+  }>({ at: 0, beat: null });
   const finish = useOnce(onFinish);
-  const played = choices.length * 2;
-  const over = played === cards.length && beat === null;
-  useScreen(`${choices.length}-${beat}`);
+  const dealt = dealTop5(cards, choices);
+  const over = at === cards.length;
+  useScreen(`${at}-${beat}`);
 
   const decide = (choice: Top5Action | null) => {
     if (beat !== null) return;
     setChoices([...choices, choice]);
-    setBeat("mine");
+    setMoment({ at, beat: "mine" });
+  };
+  const goOn = () => {
+    if (beat === "thinking") {
+      setMoment({ at, beat: "theirs" });
+      return;
+    }
+    const next = dealt[at + 1];
+    setMoment({
+      at: at + 1,
+      beat: !next ? null : next.auto ? "auto" : "thinking",
+    });
   };
 
   if (over) {
@@ -100,26 +114,76 @@ export function Top5Challenge({
         score={{ player: "؟", opponent: "؟" }}
       />
       {beat === null ? (
-        <DecideScreen
-          key={cards[played]!.id}
-          title={title}
-          card={cards[played]!}
-          cardNumber={played + 1}
-          cardCount={cards.length}
-          opponentName={opponentName}
-          onDecide={decide}
-        />
+        <>
+          <Places dealt={dealt} opponentName={opponentName} />
+          <DecideScreen
+            key={cards[at]!.id}
+            title={title}
+            card={cards[at]!}
+            cardNumber={at + 1}
+            cardCount={cards.length}
+            opponentName={opponentName}
+            onDecide={decide}
+          />
+        </>
       ) : (
         <TableScreen
-          key={`${choices.length}-${beat}`}
+          key={`${at}-${beat}`}
+          at={at}
           beat={beat}
-          dealt={dealTop5(cards, choices)}
+          dealt={dealt}
           cardCount={cards.length}
           opponentName={opponentName}
-          onDone={() => setBeat(AFTER[beat])}
+          onDone={goOn}
         />
       )}
     </>
+  );
+}
+
+/** The five places of each side, filled as far as they are, over a decision. */
+function Places({
+  dealt,
+  opponentName,
+}: {
+  dealt: readonly DealtCard[];
+  opponentName: string;
+}) {
+  return (
+    <div className="flex flex-none justify-between gap-3 px-[18px] pb-1 font-play text-[16px] font-bold leading-7 text-brand-navy">
+      {(["player", "opponent"] as const).map((side) => {
+        const taken = heldBy(dealt, side);
+        return (
+          <p
+            key={side}
+            data-testid={`trial-places-${side}`}
+            className="m-0 flex items-center gap-2"
+          >
+            <span>
+              {side === "player" ? "أماكنك" : `أماكن ${opponentName}`}
+            </span>
+            <span className="sr-only">
+              : {taken} من {PLACES}
+            </span>
+            <span aria-hidden className="flex gap-1">
+              {Array.from({ length: PLACES }, (_, place) => (
+                <span
+                  key={place}
+                  className={cn(
+                    "box-border h-[18px] w-3 rounded-[4px] border-2 border-brand-navy",
+                    place < taken
+                      ? side === "player"
+                        ? "bg-team-1-base"
+                        : "bg-team-2-base"
+                      : "bg-white",
+                  )}
+                />
+              ))}
+            </span>
+          </p>
+        );
+      })}
+    </div>
   );
 }
 
@@ -161,12 +225,14 @@ function DecideScreen({
 
 /** The card just decided, or being decided, over what each side now holds. */
 function TableScreen({
+  at,
   beat,
   dealt,
   cardCount,
   opponentName,
   onDone,
 }: {
+  at: number;
   beat: Beat;
   dealt: readonly DealtCard[];
   cardCount: number;
@@ -174,22 +240,26 @@ function TableScreen({
   onDone: () => void;
 }) {
   useTrialClock({ durationMs: BEATS[beat], running: true, onExpire: onDone });
-  // `dealt` runs to the opponent's move; the beat says how much of it is out.
-  const at = dealt.length - (beat === "mine" ? 2 : 1);
+  // `dealt` runs on to the player's next card; the beat says how much is out.
   const card = dealt[at]!;
   const held = dealt.slice(0, beat === "thinking" ? at : at + 1);
-  const line =
-    beat === "thinking"
-      ? null
-      : beat === "mine"
-        ? card.late
-          ? "خلص الوقت، بقت عندك"
-          : card.action === "keep"
-            ? "احتفظت فيها"
-            : "دسّيتها عليه!"
-        : card.action === "keep"
+  const line = (() => {
+    switch (beat) {
+      case "thinking":
+        return null;
+      case "auto":
+        return card.owner === "opponent"
+          ? `امتلأت أماكنك، راحت ل${opponentName}`
+          : `امتلأت أماكن ${opponentName}، صارت لك`;
+      case "mine":
+        if (card.late) return "خلص الوقت، بقت عندك";
+        return card.action === "keep" ? "احتفظت فيها" : "دسّيتها عليه!";
+      case "theirs":
+        return card.action === "keep"
           ? `${opponentName} احتفظ فيها`
           : "دسّها عليك!";
+    }
+  })();
   return (
     <main className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(12px,2.6dvh,22px)] text-center font-play text-brand-navy">
       <WorldRays color="#EAE4FA" centerY="26%" className="-z-10" />
@@ -201,7 +271,11 @@ function TableScreen({
           label={card.name}
           size="phone"
           testId="top5-current-card"
-          className={beat === "thinking" ? topFiveStyles.cardIn : undefined}
+          className={
+            beat === "thinking" || beat === "auto"
+              ? topFiveStyles.cardIn
+              : undefined
+          }
         />
         <div
           role="status"
@@ -219,10 +293,14 @@ function TableScreen({
             // was right.
             <strong
               className={cn(
-                "whitespace-nowrap rounded-2xl border-[3px] border-brand-navy px-5 text-[25px] font-bold leading-[46px] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                card.action === "keep"
-                  ? "bg-[hsl(var(--brand-gold))]"
-                  : "bg-[#EAE4FA]",
+                "whitespace-nowrap rounded-2xl border-[3px] border-brand-navy font-bold leading-[46px] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+                beat === "auto"
+                  ? "bg-white px-4 text-[19px]"
+                  : "px-5 text-[25px]",
+                beat !== "auto" &&
+                  (card.action === "keep"
+                    ? "bg-[hsl(var(--brand-gold))]"
+                    : "bg-[#EAE4FA]"),
                 topFiveStyles.chipIn,
               )}
             >
@@ -249,7 +327,6 @@ function Held({
   cards: readonly DealtCard[];
 }) {
   const own = cards.filter((card) => card.owner === side);
-  const crowded = own.length > 5;
   return (
     <section
       data-testid={`trial-held-${side}`}
@@ -260,20 +337,27 @@ function Held({
         <bdi>{title}</bdi>
       </h2>
       <ul className="m-0 mt-1 flex min-h-0 flex-1 list-none flex-col gap-[3px] p-0">
-        {own.map((card) => (
-          <li
-            key={card.id}
-            className={cn(
-              "box-border flex max-h-[36px] min-h-0 min-w-0 flex-1 items-center justify-center rounded-[10px] border-2 border-brand-navy px-1.5 font-bold",
-              // The list shares its height out: eight names still fit.
-              crowded ? "text-[14px] leading-[18px]" : "text-[16px]",
-              card.action === "keep" ? "bg-white" : "bg-[#EAE4FA]",
-            )}
-          >
-            <bdi className="min-w-0 truncate">{card.name}</bdi>
-            {card.action === "give" && <span className="sr-only">، مدسوسة</span>}
-          </li>
-        ))}
+        {Array.from({ length: PLACES }, (_, place) => {
+          const card = own[place];
+          const slipped = card?.action === "give" && !card.auto;
+          return (
+            <li
+              key={place}
+              aria-hidden={!card}
+              className={cn(
+                "box-border flex max-h-[40px] min-h-0 min-w-0 flex-1 items-center justify-center rounded-[10px] border-2 px-1.5 text-[16px] font-bold",
+                !card
+                  ? "border-dashed border-brand-dash bg-white"
+                  : slipped
+                    ? "border-brand-navy bg-[#EAE4FA]"
+                    : "border-brand-navy bg-white",
+              )}
+            >
+              {card && <bdi className="min-w-0 truncate">{card.name}</bdi>}
+              {slipped && <span className="sr-only">، مدسوسة</span>}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -305,8 +389,7 @@ function Top5Reveal({
     shown.filter((card) => ownerOf(card) === side).length;
   const done = turned === five.length;
   const result = top5Result(cards, choices);
-  const right =
-    (result.points / result.max) * DECISION_POINTS_IN_FIVE;
+  const taunt = done ? slippedTaunt(result.winner, result.slipped) : null;
   useScreen(`reveal-${done}`);
 
   return (
@@ -323,7 +406,12 @@ function Top5Reveal({
         className="flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play text-brand-navy"
       >
         <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-[1.8dvh]">
-          <div className="flex h-[68px] flex-none items-center">
+          <div
+            className={cn(
+              "flex h-[68px] flex-none items-center",
+              taunt && "[@media(max-height:700px)]:mb-2",
+            )}
+          >
             {done ? (
               <Stamp
                 tone={result.winner === "player" ? "green" : "coral"}
@@ -339,7 +427,13 @@ function Top5Reveal({
               </h1>
             )}
           </div>
-          <p className="m-0 text-[16px] font-medium leading-6 text-brand-slate [text-wrap:balance]">
+          <p
+            className={cn(
+              "m-0 text-[16px] font-medium leading-6 text-brand-slate [text-wrap:balance]",
+              // A short phone has room for it or for what the opponent says.
+              taunt && "[@media(max-height:700px)]:hidden",
+            )}
+          >
             <BidiText>{title}</BidiText>
           </p>
           <ol className="m-0 flex w-full list-none flex-col gap-[min(1dvh,8px)] p-0">
@@ -358,12 +452,15 @@ function Top5Reveal({
             {done && (
               <>
                 <p className="m-0 text-[19px] font-bold leading-[30px]">
-                  قراراتك الصح {right} من {DECISION_POINTS_IN_FIVE}، جبت{" "}
+                  قراراتك الصح {result.right} من {result.turns}، جبت{" "}
                   {result.points} من {result.max}
                 </p>
                 <p className="m-0 text-[15px] leading-6 text-brand-slate [text-wrap:balance]">
                   <Traps cards={cards} five={five} />
                 </p>
+                {taunt && (
+                  <OpponentSays opponentName={opponentName} line={taunt} />
+                )}
               </>
             )}
           </div>

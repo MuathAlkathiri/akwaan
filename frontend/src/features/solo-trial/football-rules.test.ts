@@ -111,67 +111,108 @@ describe("«اقرأ خصمك» of football-1", () => {
   });
 });
 
-/** All 32 ways a player can decide the five cards they are dealt. */
-const EVERY_PLAY: Top5Action[][] = Array.from({ length: 32 }, (_, mask) =>
-  Array.from({ length: 5 }, (_, at) => (mask & (1 << at) ? "give" : "keep")),
-);
-const five = new Set(topFive(top5.cards).map((card) => card.id));
-const PERFECT: Top5Action[] = top5.cards
-  .filter((_, at) => isPlayerCard(at))
-  .map((card) => (five.has(card.id) ? "keep" : "give"));
-const ALWAYS_KEEP: Top5Action[] = Array(5).fill("keep");
+type Play = (Top5Action | null)[];
+const real = new Set(topFive(top5.cards).map((card) => card.id));
+/** Plays to the end: `decide` is asked for each card that is the player's. */
+const playOut = (
+  decide: (card: (typeof top5.cards)[number], turn: number) => Play[number],
+): Play => {
+  const choices: Play = [];
+  for (;;) {
+    const at = dealTop5(top5.cards, choices).length;
+    if (at === top5.cards.length) return choices;
+    choices.push(decide(top5.cards[at]!, choices.length));
+  }
+};
+const right = (id: string): Top5Action => (real.has(id) ? "keep" : "give");
+const PERFECT = playOut((card) => right(card.id));
+const KEEP_ALL = playOut(() => "keep");
+const GIVE_ALL = playOut(() => "give");
+const NEVER_TAPS = playOut(() => null);
+/** Every different way a game can go: an automatic card branches nothing. */
+const EVERY_PLAY: Play[] = [
+  ...new Map(
+    Array.from({ length: 32 }, (_, mask) =>
+      playOut((_card, turn) => (mask & (1 << turn) ? "give" : "keep")),
+    ).map((play) => [play.join(), play]),
+  ).values(),
+];
+const resultOf = (play: Play) => top5Result(top5.cards, play);
 
 describe("«أفضل 5» of football-1", () => {
-  it("hands every card to exactly one side, the player first", () => {
-    const dealt = dealTop5(top5.cards, ALWAYS_KEEP);
-    expect(dealt).toHaveLength(10);
-    expect(dealt.map((card) => card.by)).toEqual(
-      Array.from({ length: 10 }, (_, at) => (at % 2 ? "opponent" : "player")),
-    );
-    for (const card of dealt)
-      expect(card.owner === card.by).toBe(card.action === "keep");
+  it("gives each side five places, whatever is played", () => {
+    for (const play of [...EVERY_PLAY, NEVER_TAPS]) {
+      const dealt = dealTop5(top5.cards, play);
+      expect(dealt.map((card) => card.id)).toEqual(
+        top5.cards.map((card) => card.id),
+      );
+      for (const side of ["player", "opponent"])
+        expect(dealt.filter((card) => card.owner === side)).toHaveLength(5);
+    }
+  });
+  it("hands the rest over by itself once a side is full, and only then", () => {
+    for (const play of EVERY_PLAY) {
+      const dealt = dealTop5(top5.cards, play);
+      dealt.forEach((card, at) => {
+        const held = (side: string) =>
+          dealt.slice(0, at).filter((entry) => entry.owner === side).length;
+        const full = held("player") === 5 || held("opponent") === 5;
+        expect(card.auto).toBe(full);
+        if (full) expect(held(card.owner)).toBeLessThan(5);
+        else expect(card.owner === card.by).toBe(card.action === "keep");
+      });
+    }
   });
   it("deals only as far as it has been played", () => {
     expect(dealTop5(top5.cards, [])).toHaveLength(0);
     // The player's card, then the opponent's answer to it.
     expect(dealTop5(top5.cards, ["give"])).toHaveLength(2);
   });
-  it("keeps a card whose time ran out, as the Match does, for no points", () => {
-    const late = dealTop5(top5.cards, [null]);
-    expect(late[0]).toMatchObject({ owner: "player", action: "keep" });
-    expect(top5Result(top5.cards, [null, null, null, null, null]).points).toBe(
-      0,
-    );
+  it("keeps a card whose time ran out, as the Match does", () => {
+    expect(dealTop5(top5.cards, [null])[0]).toMatchObject({
+      owner: "player",
+      action: "keep",
+      late: true,
+    });
   });
-  it("is won by a perfect player, narrowly", () => {
-    const result = top5Result(top5.cards, PERFECT);
-    expect(result).toEqual({
+  it("puts at least three of the five on the player's own turns", () => {
+    const own = top5.cards.filter((_, at) => isPlayerCard(at));
+    expect(own.filter((card) => real.has(card.id)).length).toBeGreaterThan(2);
+  });
+  it("is won by a perfect player, narrowly, for every point", () => {
+    expect(resultOf(PERFECT)).toMatchObject({
       winner: "player",
       points: 30,
       max: 30,
       owned: { player: 3, opponent: 2 },
     });
   });
-  it("is lost by giving away either real card", () => {
-    const won = EVERY_PLAY.filter(
-      (play) => top5Result(top5.cards, play).winner === "player",
-    );
-    // A quarter: whoever decides by a coin loses three times in four.
-    expect(won).toHaveLength(8);
-    for (const play of won)
-      PERFECT.forEach((action, at) => {
-        if (action === "keep") expect(play[at]).toBe("keep");
-      });
+  it.each([
+    ["keeping everything", KEEP_ALL, 15],
+    ["giving everything", GIVE_ALL, 8],
+    ["never tapping", NEVER_TAPS, 0],
+  ])("is lost by %s", (_name, play, points) => {
+    expect(resultOf(play)).toMatchObject({ winner: "opponent", points });
   });
-  // In the Match a trap costs nothing, so no deck can beat a player who keeps
-  // everything without also beating one who knows every answer. The score is
-  // what tells them apart.
-  it("scores always keeping far below knowing", () => {
-    const keeper = top5Result(top5.cards, ALWAYS_KEEP);
-    const best = Math.max(
-      ...EVERY_PLAY.map((play) => top5Result(top5.cards, play).owned.player),
-    );
-    expect(keeper.owned.player).toBe(best);
-    expect(keeper.points).toBe(12);
+  it("is won by about one way of playing in five", () => {
+    const won = EVERY_PLAY.filter((play) => resultOf(play).winner === "player");
+    expect([won.length, EVERY_PLAY.length]).toEqual([4, 21]);
+  });
+  it("gives all thirty to nobody but a perfect player", () => {
+    const full = EVERY_PLAY.filter((play) => resultOf(play).points === 30);
+    expect(full).toEqual([PERFECT]);
+  });
+  it("pays nothing for a lucky timeout", () => {
+    // One right tap, then the clock: three kept cards are not decisions.
+    const once = playOut((card, turn) => (turn === 0 ? right(card.id) : null));
+    expect(resultOf(once)).toMatchObject({ right: 1, points: 8 });
+  });
+  it("counts the real names the player gave by hand, not the automatic ones", () => {
+    const slip = playOut((_card, turn) => (turn === 0 ? "keep" : "give"));
+    expect(resultOf(slip)).toMatchObject({ winner: "opponent", slipped: 3 });
+    expect(resultOf(GIVE_ALL).slipped).toBe(3);
+    // Full of kept cards: real ones still go over, but by themselves.
+    expect(resultOf(KEEP_ALL).slipped).toBe(0);
+    expect(resultOf(NEVER_TAPS).slipped).toBe(0);
   });
 });

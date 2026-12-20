@@ -40,3 +40,16 @@ export function roundTaunt(
     return winner === "opponent" ? "أعطيك وقت زيادة؟" : "لا تتعود.";
   return null;
 }
+
+/**
+ * Said once the five are all shown, to a player who lost and had handed over
+ * more than two of them by their own decision.
+ */
+export function slippedTaunt(
+  winner: Side | null,
+  slipped: number,
+): string | null {
+  return winner === "opponent" && slipped > 2
+    ? `دسّيت لي ${slipped} صح! أنت معي ولا ضدي؟`
+    : null;
+}

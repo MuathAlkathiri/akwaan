@@ -81,7 +81,7 @@ export function briefSteps(
           text: `تحسه منهم؟ احتفظ فيه. تحسه فخ؟ دسّه على ${opponentName}.`,
           art: "keep-or-give",
         },
-        { text: "الكشف بالنهاية: اللي عنده أكثر من الـ5 يفوز.", art: "more" },
+        { text: "لكل واحد 5 أماكن بس. اللي عنده أكثر من أفضل 5 بالنهاية يفوز.", art: "more" },
       ];
     case "ryo":
       return ryoSteps(challenge.turns[0]?.by ?? "player", opponentName);

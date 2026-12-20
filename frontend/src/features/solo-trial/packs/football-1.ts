@@ -148,19 +148,20 @@ export const football1: TrialPack = {
       title: "أكثر 5 لاعبين تسجيلًا في الدوري الإنجليزي موسم 2021-2022",
       unit: "هدف",
       // The deal. The player decides the first card, the opponent the second.
-      // Two of the real five come to the player and the opponent slips them a
-      // third, so a win takes keeping both.
+      // Four of the real five come on the player's turns; keeping the first
+      // trap leaves them full before the last two. Someone who knows every
+      // name is full after four decisions, and wins 3-2.
       cards: [
         { id: "de-bruyne", name: "دي بروين", value: 15 },
-        { id: "salah", name: "محمد صلاح", value: 23, opponent: "keep" },
-        { id: "mane", name: "ماني", value: 16 },
         { id: "sterling", name: "ستيرلينغ", value: 13, opponent: "give" },
-        { id: "vardy", name: "فاردي", value: 15 },
-        { id: "ronaldo", name: "كريستيانو رونالدو", value: 18, opponent: "give" },
+        { id: "mane", name: "ماني", value: 16 },
+        { id: "salah", name: "محمد صلاح", value: 23, opponent: "keep" },
         { id: "son", name: "سون", value: 23 },
+        { id: "zaha", name: "زاها", value: 14, opponent: "give" },
+        { id: "kane", name: "هاري كين", value: 17 },
         { id: "jota", name: "جوتا", value: 15, opponent: "keep" },
-        { id: "zaha", name: "زاها", value: 14 },
-        { id: "kane", name: "هاري كين", value: 17, opponent: "keep" },
+        { id: "ronaldo", name: "كريستيانو رونالدو", value: 18 },
+        { id: "vardy", name: "فاردي", value: 15, opponent: "keep" },
       ],
     },
   ],

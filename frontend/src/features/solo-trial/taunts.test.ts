@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ALL_TRIAL_PACKS } from "./packs";
 import { football1 } from "./packs/football-1";
 import { trialResult, type Side } from "./rules";
-import { resultTaunt, roundTaunt } from "./taunts";
+import { resultTaunt, roundTaunt, slippedTaunt } from "./taunts";
 
 const after = (...winners: (Side | null)[]) =>
   resultTaunt(
@@ -61,5 +61,17 @@ describe("what the opponent says during play", () => {
       if (pack === football1)
         expect(lines).toEqual(["شكلك متردد.", "صدّقني، أو لا تصدّقني."]);
     }
+  });
+});
+
+describe("what the opponent says about real names slipped to him", () => {
+  it.each([
+    [him, 2, null],
+    [him, 3, "دسّيت لي 3 صح! أنت معي ولا ضدي؟"],
+    [him, 4, "دسّيت لي 4 صح! أنت معي ولا ضدي؟"],
+    [him, 5, "دسّيت لي 5 صح! أنت معي ولا ضدي؟"],
+    [you, 3, null],
+  ] as const)("%s after %i", (winner, slipped, line) => {
+    expect(slippedTaunt(winner, slipped)).toBe(line);
   });
 });

@@ -1,6 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import { football1 } from "../src/features/solo-trial/packs/football-1";
-import { topFive } from "../src/features/solo-trial/top5-rules";
+import {
+  dealTop5,
+  topFive,
+  type Top5Action,
+  type Top5Card,
+} from "../src/features/solo-trial/top5-rules";
 import { look, tap } from "./solo-trial-helpers";
 
 /**
@@ -73,42 +78,72 @@ async function playRyo(page: Page, play: Play) {
   }
 }
 
-async function playTop5(page: Page, play: Play) {
+/** Ways to play «أفضل 5»; `null` lets the time run out. */
+const TOP5_PLAYS: Record<
+  string,
+  (card: Top5Card, turn: number) => Top5Action | null
+> = {
+  win: (card) =>
+    top5.kind === "top5" && topFive(top5.cards).includes(card)
+      ? "keep"
+      : "give",
+  late: () => null,
+  // Full after three cards and the two that were slipped.
+  fill: () => "keep",
+  give: () => "give",
+  // Three real names to the opponent, by hand.
+  slip: (_card, turn) => (turn === 0 ? "keep" : "give"),
+};
+
+async function playTop5(page: Page, play: string) {
   if (top5.kind !== "top5") return;
-  const five = topFive(top5.cards);
-  for (let at = 0; at < top5.cards.length; at += 2) {
-    const card = top5.cards[at]!;
-    await expect(page.getByTestId("top5-current-card")).toHaveText(card.name, {
-      timeout: 15_000,
-    });
+  const { cards } = top5;
+  const shown = page.getByTestId("top5-current-card");
+  const status = page.getByRole("status");
+  const choices: (Top5Action | null)[] = [];
+  const shot = (at: number, what: string) =>
+    look(page, `${play}-3${at}-top5-${what}`);
+  for (;;) {
+    const at = dealTop5(cards, choices).length;
+    if (at === cards.length) break;
+    const card = cards[at]!;
     await expect(page.getByTestId("top5-keep")).toBeVisible(SLOW);
-    if (at < 2 || at === 8) await look(page, `${play}-3${at}-top5-decide`);
-    if (play === "win")
-      await tap(
-        page,
-        page.getByTestId(five.includes(card) ? "top5-keep" : "top5-give"),
-      );
-    const status = page.getByRole("status");
+    await expect(shown).toHaveText(card.name);
+    await shot(at, "decide");
+    const choice = TOP5_PLAYS[play]!(card, choices.length);
+    if (choice) await tap(page, page.getByTestId(`top5-${choice}`));
+    choices.push(choice);
     await expect(status).toBeVisible(SLOW);
-    await look(page, `${play}-3${at}-top5-mine`);
-    await expect(status).toContainText("يفكر");
-    if (at === 0) await look(page, `${play}-30-top5-thinking`);
-    await expect(status).toContainText(/دسّها عليك|احتفظ فيها/);
-    await look(page, `${play}-3${at + 1}-top5-theirs`);
+    await shot(at, "mine");
+    for (const [index, next] of dealTop5(cards, choices).entries()) {
+      if (index <= at) continue;
+      await expect(shown).toHaveText(next.name, SLOW);
+      if (!next.auto) await expect(status).not.toContainText("يفكر", SLOW);
+      await expect(status).toContainText(
+        next.auto ? "امتلأت" : /دسّها عليك|احتفظ فيها/,
+      );
+      await shot(index, next.auto ? "auto" : "theirs");
+    }
   }
-  await expect(page.getByTestId("trial-top5-reveal")).toBeVisible();
+  await expect(page.getByTestId("trial-top5-reveal")).toBeVisible(SLOW);
+  await expect(page.getByTestId("trial-taunt")).toHaveCount(0);
   await page.waitForTimeout(1_800);
   await look(page, `${play}-40-top5-turning`);
   await expect(page.getByText(/قراراتك الصح/)).toBeVisible(SLOW);
+  await expect(page.getByTestId("trial-taunt")).toHaveCount(
+    ["slip", "give"].includes(play) ? 1 : 0,
+  );
   await look(page, `${play}-41-top5-reveal`);
   await tap(page, "التالي");
 }
 
-for (const viewport of [
+const PHONES = [
   { width: 390, height: 844 },
   { width: 360, height: 640 },
   { width: 430, height: 932 },
-]) {
+];
+
+for (const viewport of PHONES) {
   for (const play of ["win", "late"] as const) {
     test(`football, ${play}, at ${viewport.width}x${viewport.height}`, async ({
       page,
@@ -150,17 +185,20 @@ for (const viewport of [
   }
 }
 
-// Every other way a game can end, on the shortest phone: two challenges are
-// already played, and the last one is won by keeping or lost by giving away.
-for (const [name, before, last, words] of [
-  ["lost-3", ["opponent", "opponent"], "give", "كنت ألعب بيد وحدة"],
-  ["lost-1", ["player", "opponent"], "give", "قربت!"],
-  ["draw", ["player", null], "give", "تعادل؟"],
-  ["won-1", ["player", "opponent"], "keep", "حظ."],
-] as const) {
-  test(`football, ${name}, after an earlier result`, async ({ page }) => {
+// Every other way a game can end: two challenges are already played, and the
+// last one is played in each of the ways that go differently.
+for (const [name, before, play, words, phones] of [
+  ["lost-3", ["opponent", "opponent"], "give", "كنت ألعب بيد وحدة", [1]],
+  ["lost-1", ["player", "opponent"], "slip", "قربت!", [0, 1, 2]],
+  ["draw", ["player", null], "fill", "تعادل؟", [0, 1, 2]],
+  ["won-1", ["player", "opponent"], "win", "حظ.", [1]],
+] as const)
+  for (const viewport of phones.map((at) => PHONES[at]!)) {
+  test(`football, ${name}, after an earlier result, at ${viewport.width}`, async ({
+    page,
+  }) => {
     test.setTimeout(300_000);
-    await page.setViewportSize({ width: 360, height: 640 });
+    await page.setViewportSize(viewport);
     await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
     const save = {
       progress: before.map((winner) => ({ winner, points: 20, max: 40 })),
@@ -181,16 +219,7 @@ for (const [name, before, last, words] of [
     await page.goto("/try/football-1");
     await tap(page, "كمّل");
     await tap(page, "يلا");
-    if (top5.kind !== "top5") return;
-    for (let at = 0; at < top5.cards.length; at += 2) {
-      await expect(page.getByTestId("top5-current-card")).toHaveText(
-        top5.cards[at]!.name,
-        { timeout: 15_000 },
-      );
-      await tap(page, page.getByTestId(`top5-${last}`));
-    }
-    await expect(page.getByText(/قراراتك الصح/)).toBeVisible(SLOW);
-    await tap(page, "التالي");
+    await playTop5(page, play);
     await expect(page.getByTestId("trial-taunt")).toContainText(words);
     await expect(page.getByText(/تنشر أول نتيجة لك: 54/)).toBeVisible();
     await look(page, `end-${name}`);
