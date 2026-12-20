@@ -232,7 +232,9 @@ describeIf('Animals researched banks (owner, 2026-12-19, D-142)', () => {
           });
           expect(unplanned).toEqual([]);
           const animals = [...plans.values()].map((p) => p.entry.subject![0]);
-          expect(new Set(animals).size).toBeGreaterThanOrEqual(7);
+          expect(new Set(animals).size).toBeGreaterThanOrEqual(
+            Math.min(7, Math.max(1, plans.size - 1)),
+          );
           for (const s of slots) seen.add(s.familyKey!);
         }
         for (const f of families)

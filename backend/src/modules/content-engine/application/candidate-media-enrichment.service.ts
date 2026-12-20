@@ -1459,6 +1459,64 @@ export class CandidateMediaEnrichmentService {
       suggestions: [],
       failureReason,
     });
+    if (pinned.directAudioUrl) {
+      if (!this.trimmer?.isAvailable() || !this.audioIngestion) {
+        return none('DIRECT_AUDIO_UNAVAILABLE');
+      }
+      let clip: Buffer;
+      try {
+        const res = await fetch(pinned.directAudioUrl, {
+          headers: {
+            'User-Agent': 'AkwaanAudioCurator/1.0 (https://playakwaan.com)',
+          },
+          signal: AbortSignal.timeout(20_000),
+        });
+        if (!res.ok) {
+          this.logger.warn(
+            `pinned direct audio fetch HTTP ${res.status} (${pinned.key})`,
+          );
+          return none('AUDIO_SEARCH_FAILED');
+        }
+        const rawBytes = Buffer.from(await res.arrayBuffer());
+        const mp3 = await this.trimmer.toMp3(rawBytes);
+        clip = await this.trimmer.cutMp3(mp3, {
+          startSeconds: pinned.startSeconds,
+          durationSeconds: pinned.durationSeconds,
+        });
+      } catch (error) {
+        this.logger.warn(
+          `pinned direct audio cut failed (${pinned.key}): ${error instanceof Error ? error.message : String(error)}`,
+        );
+        return none('PINNED_CLIP_CUT_FAILED');
+      }
+      const ingested = await this.audioIngestion.ingestBytes(clip);
+      if (ingested.status !== 'resolved') return none(ingested.failureReason);
+      const next = replaceMediaSlotAsset(
+        { mediaPlan: plan, mediaReviewRevision: revision },
+        {
+          requirement,
+          expectedMediaReviewRevision: revision,
+          asset: ingested.asset,
+          provenance: {
+            ...ingested.provenance,
+            acquisition: 'retrieve',
+            provider: 'open-audio',
+            sourceUrl: pinned.pageUrl ?? pinned.directAudioUrl,
+            licenceNote: `${pinned.licenceNote ?? 'Open licence'} · ${title} · pinned ${pinned.key} · ${pinned.startSeconds}s +${pinned.durationSeconds}s`,
+          },
+          rights: ingested.rights,
+        },
+      );
+      return {
+        suggestions: [],
+        failureReason: '',
+        attached: {
+          mediaPlan: next.mediaPlan,
+          mediaReviewRevision: next.mediaReviewRevision,
+          assetUrl: ingested.asset.url,
+        },
+      };
+    }
     if (
       !pinned.itunesTrackId ||
       !this.songPreviews ||

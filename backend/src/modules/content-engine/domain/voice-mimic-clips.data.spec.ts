@@ -25,10 +25,10 @@ const clip = (
 });
 
 describe('the pinned «تقليد الصوت» registry', () => {
-  it('ships the owner’s lists valid across Music, Anime and Movies Scopes, all from YouTube', () => {
+  it('ships the owner’s lists valid across Music, Anime, Movies and Animals Scopes', () => {
     expect(validatePinnedVoiceMimicClips(VOICE_MIMIC_CLIPS)).toEqual([]);
-    // 31 Music clips, 24 Anime clips, then 18 Movies clips.
-    expect(VOICE_MIMIC_CLIPS).toHaveLength(73);
+    // 31 Music clips, 24 Anime clips, 18 Movies clips, and 28 Animals clips.
+    expect(VOICE_MIMIC_CLIPS).toHaveLength(101);
     const perScope = (scope: string) =>
       pinnedVoiceMimicClipsForScope(scope).length;
     expect({
@@ -53,6 +53,10 @@ describe('the pinned «تقليد الصوت» registry', () => {
       fantasy: perScope('fantasy'),
       'disney-pixar': perScope('disney-pixar'),
       'movies-mix': perScope('movies-mix'),
+      wild: perScope('wild'),
+      marine: perScope('marine'),
+      birds: perScope('birds'),
+      desert: perScope('desert'),
     }).toEqual({
       'saudi-music': 4,
       'gulf-music': 4,
@@ -76,12 +80,22 @@ describe('the pinned «تقليد الصوت» registry', () => {
       fantasy: 4,
       'disney-pixar': 5,
       'movies-mix': 5,
+      wild: 8,
+      marine: 5,
+      birds: 11,
+      desert: 4,
     });
-    for (const clip of VOICE_MIMIC_CLIPS) {
-      expect([clip.key, Object.keys(clip.source)]).toEqual([
-        clip.key,
-        ['youtubeVideoId'],
-      ]);
+    for (const entry of VOICE_MIMIC_CLIPS) {
+      if (['wild', 'marine', 'birds', 'desert'].includes(entry.scopeKey)) {
+        expect(entry.source.directAudioUrl).toMatch(/^https:\/\//);
+        expect(entry.durationSeconds).toBeGreaterThanOrEqual(2);
+        expect(entry.durationSeconds).toBeLessThanOrEqual(4);
+      } else {
+        expect([entry.key, Object.keys(entry.source)]).toEqual([
+          entry.key,
+          ['youtubeVideoId'],
+        ]);
+      }
     }
   });
 
@@ -117,7 +131,7 @@ describe('the pinned «تقليد الصوت» registry', () => {
     [
       'no source id at all',
       { source: {} },
-      'needs a youtubeVideoId or an itunesTrackId',
+      'needs a youtubeVideoId, an itunesTrackId, or a directAudioUrl',
     ],
     [
       'a malformed YouTube id',

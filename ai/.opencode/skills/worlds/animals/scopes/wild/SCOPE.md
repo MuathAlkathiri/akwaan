@@ -1,4 +1,4 @@
-# Scope: Wild (حيوانات البر)
+# Scope: Wild (برّية)
 
 Replaces the savanna Scope (owner, 2026-12-11): most savanna animals are not
 known in Saudi Arabia. Families and worked examples from the Families role,
@@ -9,7 +9,7 @@ animals/savanna/` stays as the historical record.
 
 - `scopeId`: `animals.wild`
 - `worldId`: `animals`
-- Player-facing name: «حيوانات البر».
+- Player-facing name: «برّية».
 - The rule of the Scope (owner): a picture answer is an animal most Saudis
   know at first sight, **with one common Arabic name**.
 - Boundary: the 18 animals of the old «خمّن المخفي» list with `scopeId: "wild"`,

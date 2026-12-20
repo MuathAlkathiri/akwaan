@@ -1,4 +1,4 @@
-# Scope: Marine (البحر)
+# Scope: Marine (بحرية)
 
 Passed Gate 1 on 2026-12-12 (owner). Families and worked examples from the
 Families role, `docs/content/scopes/animals/marine/ANGLES.md` (version 2);
@@ -7,7 +7,7 @@ family catalog and fact bank in `KNOWLEDGE.md`.
 
 - `scopeId`: `animals.marine`
 - `worldId`: `animals`
-- Player-facing name: «البحر».
+- Player-facing name: «بحرية».
 - The rule of the World (owner): a picture answer is an animal most Saudis
   know at first sight, **with one common Arabic name**.
 - Boundary: the nine picture animals the owner approved: الحوت، الدلفين،

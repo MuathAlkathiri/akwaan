@@ -1494,7 +1494,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "animal-voice-mimic",
       "name": "قلّد الحيوان",
-      "description": "مقطع صوت حيوان حقيقي من السكوب، من 3 إلى 8 ثواني، من مصدر مفتوح (Wikimedia Commons أو Freesound، برخصة CC0 أو CC BY أو CC BY-SA، ونكتب اسم صاحب المقطع)، والفريقين يقلّدونه بالتسجيل (D-129). صوت حيوان صافي بدون كلام ولا موسيقى، وvoiceClipKind «sound-effect». المرشّحون لما ترجع: عواء الذئب، زئير الأسد، نفخة الفيل، صياح الشمبانزي، ضحكة الضبع.",
+      "description": "مقطع صوت حيوان حقيقي من السكوب بمدة 2 إلى 4 ثوانٍ كحد أقصى (قرار المالك 2026-12-20)، من مصدر مفتوح الرخصة (Wikimedia Commons أو Freesound: PD / CC0 / CC BY / CC BY-SA)، والفريقان يقلّدونه بالتسجيل في «مين أقرب» (D-129) بنوع `sound-effect` و`maxRecordSeconds: 5`. المقاطع المختارة ومصادرها في `content-sources/animals/voice-mimic-clips.json`: زئير الأسد، عواء الذئب، نفخة الفيل، ضحكة الضبع، زمجرة النمر، زئير الدب، صوت الزرافة، نهيق الحمار الوحشي.",
       "playerSolve": "اسمع النبرة والإيقاع، وقلّدها بأقرب إحساس.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1509,8 +1509,22 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
-      "pausedReason": "موقوفة بقرار المنسّق (ANGLES §4.2): ما فيه مقاطع مسموعة ومؤكدة"
+      "status": "active",
+      "variants": [
+        {
+          "key": "predator-roar",
+          "name": "زئير وزمجرة",
+          "brief": "زئير الأسد أو زمجرة النمر أو الدب (2–4 ثوانٍ، sound-effect)",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "wild-call",
+          "name": "عواء ونداء برّي",
+          "brief": "عواء الذئب أو نفخة الفيل أو ضحكة الضبع أو صوت الزرافة والحمار الوحشي (2–4 ثوانٍ، sound-effect)",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 8
     },
     {
       "familyKey": "qassa-athar-animals",
@@ -1530,6 +1544,362 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
         "match"
       ],
       "status": "active"
+    },
+    {
+      "familyKey": "animal-clue-card",
+      "name": "عرفه من تلميح",
+      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «برّية»: الحيوانات البرّية (السافانا والغابات والجبال والقطب: ثدييات وزواحف كبيرة معروفة). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الحيوانات البحرية، الطيور، وحيوانات البادية/الصحراء العربية الخاصة بسكوب صحراوية. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`).",
+      "playerSolve": "اقرأ التلميح السريع واربط الصفة المميزة بالحيوان الواحد الذي تنطبق عليه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "famous-trait",
+          "name": "صفة ما تخطئها",
+          "brief": "تلميح قصير عن صفة جسدية أو قدرة شهيرة تخص حيوانًا واحدًا في «برّية»؛ الجواب اسم الحيوان العربي الشائع."
+        },
+        {
+          "key": "behavior-clue",
+          "name": "حركة معروفة عنه",
+          "brief": "تلميح قصير عن سلوك أو عادة مميزة يعرفها الناس عن حيوان واحد في «برّية»؛ بدون ذكر اسمه أو جزء من اسمه."
+        },
+        {
+          "key": "nickname-or-title",
+          "name": "لقبه المشهور",
+          "brief": "لقب أو وصف شعبي أو وثائقي شهير لحيوان واحد في «برّية»؛ الجواب اسم الحيوان فقط."
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-photo-open",
+      "name": "صورة مفتوحة من السكوب",
+      "description": "صورة فوتوغرافية حقيقية لحيوان معروف من سكوب «برّية» (الحيوانات البرّية (السافانا والغابات والجبال والقطب: ثدييات وزواحف كبيرة معروفة)) يتوسع بها المحرك خارج القائمة المقفولة بشرط أن يكون للحيوان اسم عربي شائع واحد واضح للجمهور السعودي. صورة فوتوغرافية حقيقية واضحة بضوء النهار من Wikimedia Commons؛ ممنوع أي قط منقّط (فهد، نمر أرقط، جاغوار)، وممنوع النمر الأبيض، وممنوع أي كتابة أو رسم أو توليد ذكاء اصطناعي. ممنوع: الحيوانات البحرية، الطيور، وحيوانات البادية/الصحراء العربية الخاصة بسكوب صحراوية.",
+      "playerSolve": "تعرّف على الحيوان من صورته الحقيقية بسرعة، واكتب اسمه الشائع.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "in-action",
+          "name": "في حركة طبيعية",
+          "brief": "صورة حقيقية لحيوان من «برّية» أثناء الحركة أو السلوك الطبيعي في بيئته بوضوح كامل."
+        },
+        {
+          "key": "clear-pose",
+          "name": "لقطة واضحة بالنهار",
+          "brief": "صورة فوتوغرافية حادة لحيوان معروف من «برّية» يظهر جسمه بوضوح بدون زجاج أو لافتات."
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-arabic-names",
+      "name": "اسم الصغير واللقب",
+      "description": "سؤال سريع في القنبلة عن اسم صغير الحيوان أو كنيته/لقبه العربي المتداول في سكوب «برّية» (مثل: الشبل (الأسد)، الديسم (الدب)، الخرنق، الجرو (الذئب/الثعلب)، الجؤذر/الخشف (الغزال).). نستخدم فقط الأسماء المعروفة فعليًا لدى الجمهور السعودي والخليجي، لا الألفاظ المعجمية المهجورة، ويتحقق المحرك من المعلومة عبر `fact-verify`.",
+      "playerSolve": "اربط اسم الصغير أو اللقب العربي بالحيوان الصحيح فورًا.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "baby-name",
+          "name": "وش يسمّون صغيره؟",
+          "brief": "تُذكر تسمية الصغير المعروفة بالعربي ويسأل اللاعب عن الحيوان (أو العكس بوضوح تام) ضمن «برّية»."
+        },
+        {
+          "key": "group-or-title",
+          "name": "كنيته أو اسمه الثاني",
+          "brief": "كنية أو لقب عربي مشهور لحيوان من «برّية» واللاعب يسمّي الحيوان."
+        }
+      ]
+    },
+    {
+      "familyKey": "survival-and-defense",
+      "name": "حيل البقاء والدفاع",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن حيلة دفاع أو صيد أو هروب حقيقية ومفاجئة لحيوان من سكوب «برّية». الخيارات الغلط الثلاثة معقولة لكنها خاطئة بشكل مؤكد، ويبحث المحرك ويتحقق من الحقيقة عبر `fact-verify` بدون سقف عددي. ممنوع: الحيوانات البحرية، الطيور، وحيوانات البادية/الصحراء العربية الخاصة بسكوب صحراوية.",
+      "playerSolve": "استنتج الحيلة الحقيقية اللي يسويها الحيوان، واقرأ ثقة خصمك في الجواب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "defense-trick",
+          "name": "وش يسوي لو انحشر؟",
+          "brief": "موقف خطر يتعرض له حيوان من «برّية»، والسؤال عن تصرفه الدفاعي الحقيقي الموثّق."
+        },
+        {
+          "key": "hunting-or-foraging",
+          "name": "كيف يصيد أو ياكل؟",
+          "brief": "طريقة صيد أو تغذية ذكية أو غريبة لحيوان من «برّية» مع 3 خيارات قريبة وخطأ مؤكد."
+        }
+      ]
+    },
+    {
+      "familyKey": "body-superpowers",
+      "name": "قدرات جسدية عجيبة",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «برّية». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الحيوانات البحرية، الطيور، وحيوانات البادية/الصحراء العربية الخاصة بسكوب صحراوية.",
+      "playerSolve": "ميّز القدرة الجسدية الحقيقية بين 4 احتمالات منطقية.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "senses-and-organs",
+          "name": "حواس وأعضاء غريبة",
+          "brief": "ميزة حقيقية في حواس أو أعضاء حيوان من «برّية» يتوقع اللاعب غيرها."
+        },
+        {
+          "key": "sleep-and-camouflage",
+          "name": "كيف ينام أو يتخفّى؟",
+          "brief": "طريقة نوم أو تمويه أو تنفس غريبة لحيوان من «برّية» موثّقة علميًا."
+        }
+      ]
+    },
+    {
+      "familyKey": "which-animal-can",
+      "name": "مين فيهم يقدر؟",
+      "description": "سؤال «اقرأ خصمك» يعرض 4 حيوانات متقاربة من سكوب «برّية»، ويسأل أي واحد منها فقط يملك قدرة أو سلوكًا أو رقمًا فريدًا موثّقًا. ممنوع وضع جواب واضح يقتل الشك (اختبار اليقين 40–80%)، ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "قارن بين 4 حيوانات متقاربة وحدّد الوحيد الذي تنطبق عليه المعلومة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "unique-ability",
+          "name": "الوحيد اللي يسويها",
+          "brief": "4 حيوانات متقاربة من «برّية»، واحد فقط منها يملك الصفة أو القدرة المذكورة في السؤال."
+        },
+        {
+          "key": "odd-one-out",
+          "name": "المختلف بينهم",
+          "brief": "4 حيوانات من «برّية» تشترك ثلاثة منها في سمة حقيقية واضحة ويختلف عنها واحد فقط."
+        }
+      ]
+    },
+    {
+      "familyKey": "myth-buster-open",
+      "name": "خرافة وإلا حقيقة (مفتوحة)",
+      "description": "عائلة مفتوحة لتصحيح الخرافات والمعتقدات الشائعة عن حيوانات سكوب «برّية» بلهجة سعودية طبيعية، حيث تكون الخرافة نفسها أحد الخيارات المغرية والباقي خطأ مؤكد، ويتحقق المحرك من الحقيقة عبر `fact-verify` بدون التقيد بحد بنك ثابت.",
+      "playerSolve": "لا تنخدع بالخرافة المنتشرة، واختر الحقيقة العلمية المؤكدة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "common-myth",
+          "name": "الكل يحسبها كذا",
+          "brief": "اعتقاد شائع خاطئ عن حيوان من «برّية» يتم تصحيحه بسؤال مباشر من 4 خيارات."
+        }
+      ]
+    },
+    {
+      "familyKey": "habitat-and-life",
+      "name": "البيئة والحياة اليومية",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات حول التكيّف مع البيئة وحياة الصغار والهجرة والعلاقات بين الكائنات في سكوب «برّية» (التكيّف مع السافانا والبرد القطبي والغابات، وحياة القطيع والسبات الشتوي.). يتحقق المحرك من الحقيقة عبر `fact-verify`.",
+      "playerSolve": "افهم كيف يتكيّف الحيوان مع بيئته أو يربّي صغاره، واختر الجواب الصحيح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "environment-adaptation",
+          "name": "كيف يتحمّل بيئته؟",
+          "brief": "تكيّف طبيعي لحيوان من «برّية» مع بيئته (التكيّف مع السافانا والبرد القطبي والغابات، وحياة القطيع والسبات الشتوي.)."
+        },
+        {
+          "key": "parenting-and-bonds",
+          "name": "الصغار والقطيع",
+          "brief": "سلوك حقيقي في تربية الصغار أو العش أو العلاقة التكافلية بين حيوانات «برّية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "natural-records-open",
+      "name": "أرقام وقدرات طبيعية",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام طبيعية موثّقة لحيوانات سكوب «برّية» (أقصى سرعة جري، طول الجسم أو الرقبة أو القفزة، أقصى عمر في البرية — ممنوع الوزن لأنه ظاهر في خمّن المخفي.). يُصاغ السؤال بـ «تقريبًا» أو «حتى» عند وجود مدى، ويبحث المحرك ويتحقق من الرقم عبر `fact-verify`.",
+      "playerSolve": "قدّر الرقم على المؤشّر قياسًا بمرجع تعرفه من حياتك اليومية.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "top-speed",
+          "name": "كم سرعته؟",
+          "brief": "أقصى سرعة موثّقة (كم/س) لحيوان من «برّية» مع صياغة «تقريبًا» أو «حتى»."
+        },
+        {
+          "key": "length-or-size",
+          "name": "كم طوله أو امتداده؟",
+          "brief": "طول جسم أو عضو أو امتداد جناح/قفزة (بالمتر أو السنتيمتر) لحيوان من «برّية» — بدون أوزان."
+        },
+        {
+          "key": "lifespan-or-range",
+          "name": "كم يعيش أو كم يقطع؟",
+          "brief": "متوسط/أقصى عمر أو عمق غوص أو ارتفاع أو مسافة هجرة لحيوان من «برّية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "life-cycle-numbers",
+      "name": "أرقام دورة الحياة",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «برّية» (مدة الحمل بالشهور أو الأيام، عدد الصغار في البطن، وساعات النوم اليومية.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`.",
+      "playerSolve": "قارن الرقم بمرجع مألوف (مثل حمل الإنسان 9 شهور أو نوم الإنسان 8 ساعات) وقدّر الأقرب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "gestation-or-incubation",
+          "name": "الحمل والحضانة",
+          "brief": "مدة الحمل أو حضانة البيض (بالأيام أو الشهور) لحيوان من «برّية»."
+        },
+        {
+          "key": "offspring-count",
+          "name": "كم صغير أو بيضة؟",
+          "brief": "متوسط عدد الصغار أو البيض في المرة الواحدة لحيوان من «برّية»."
+        },
+        {
+          "key": "daily-sleep",
+          "name": "كم ساعة ينام؟",
+          "brief": "متوسط ساعات النوم أو النشاط اليومية لحيوان من «برّية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "body-counts-open",
+      "name": "أرقام في جسمه",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «برّية» (عدد الأسنان، فقرات الرقبة، الأصابع، أو طول اللسان بالسنتيمتر.). يتحقق المحرك من الرقم عبر `fact-verify`.",
+      "playerSolve": "توقّع العدد التشريحي المفاجئ على المؤشّر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "anatomy-count",
+          "name": "كم عنده في جسمه؟",
+          "brief": "عدد أسنان أو عيون أو أذرع أو فقرات أو أصابع في حيوان من «برّية»."
+        },
+        {
+          "key": "pulse-or-breath",
+          "name": "النبض والتنفس",
+          "brief": "عدد نبضات القلب في الدقيقة أو مدة حبس النفس أو معدل الحركة لحيوان من «برّية»."
+        }
+      ]
     }
   ]
 }
