@@ -7,6 +7,8 @@
 
 ## Strong Content Territories
 - صورة حلا أو مشروب أو أداة قهوة يعرفها الكل من نظرة.
+- أسئلة «اقرأ خصمك» سهلة ويومية عن مشروبات الكافيه وأساس الحلا والفروقات الواضحة بينها.
+- أسئلة «مين أقرب» ممتعة: سعرات الحلا والمشروبات، أرقام الكافيه والقهوة (كافيين، حرارة، استخلاص)، وتذكّر لون الحلا أو المشروب المشبّع.
 
 ## Weak / Boring Territories
 - معنى الاسم وقصته: انحذف.
@@ -15,7 +17,7 @@
 - مشروبات متشابهة في الكوب بدون اللي يفرّقها.
 
 ## Board gaps
-ما فيه عائلة شغّالة لـ: لا تحرقها، اقرأ خصمك، مين أقرب. هالتحدي يطلع «غير متاح» في هالسكوب على اللوحة (roadmap §3.1). لا تخترع عائلة تسدّه؛ الاقتراحات تروح للمالك.
+ما فيه عائلة شغّالة لـ: لا تحرقها. هالتحدي يطلع «غير متاح» في هالسكوب على اللوحة (roadmap §3.1). لا تخترع عائلة تسدّه؛ الاقتراحات تروح للمالك.
 
 ## Items (اختبار الوضوح)
 
@@ -37,9 +39,14 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `date-photo` | وش هالتمر؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `name-story` | الاسم وش قصته؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `coffee-build` | وش في الكوب؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
+| `coffee-drink-easy-open` | وش في مشروب القهوة؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `sweet-main-flavor-open` | وش أساس الحلا؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `sweet-coffee-everyday-pick-open` | مين فيهم؟ (فروقات الكافيه والحلا) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `order-position` | بين مرجعين | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
-| `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `sweet-coffee-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `coffee-caffeine-and-brew-open` | أرقام الكافيه والقهوة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 
 ## Machine-Readable Family Catalog
 
@@ -198,6 +205,84 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "pausedReason": "مو من عائلات تصميم الطعام المعتمد (المالك، 2026-12-18، docs/content/scopes/food/REDESIGN-2026-12-18.md)، فما تنولّد. لا تُقترح من جديد بدون المالك."
     },
     {
+      "familyKey": "coffee-drink-easy-open",
+      "name": "وش في مشروب القهوة؟",
+      "description": "سؤال سهل وبسيط جداً عن المكوّن الواضح اللي يميّز مشروب كافيه مشهور في السعودية (مثل: الموكا فيها شوكولاتة، السبانش لاتيه يتميّز بالحليب المكثف المحلى، الأمريكانو إسبريسو مع ماء، الماتشا أصلاً شاي أخضر ياباني، القهوة السعودية المشهورة بالهيل والزعفران). ممنوع فروقات الباريستا الدقيقة والمعقدة؛ المطلوب معرفة كافيه يومية سهلة يعرفها أغلب اللاعبين.",
+      "playerSolve": "تذكّر منيو الكافيه اليومي واختر المكوّن أو المشروب الصح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "drink-signature-ingredient",
+          "name": "المكوّن المميّز للمشروب",
+          "brief": "«مشروب {مشروب كافيه مشهور} وش المكوّن الأساسي اللي يميّزه؟» (موكا ← شوكولاتة، سبانش لاتيه ← حليب مكثف)"
+        }
+      ]
+    },
+    {
+      "familyKey": "sweet-main-flavor-open",
+      "name": "وش أساس الحلا؟",
+      "description": "سؤال سهل ومباشر عن النكهة أو المكوّن الرئيسي في حلا عربي أو عالمي مشهور في السعودية (مثل: التيراميسو ← قهوة وبسكويت، البراونيز ← شوكولاتة، الكنافة ← جبن أو قشطة، البقلاوة ← فستق أو مكسرات وشيرة، أم علي ← رقائق عجين وحليب ومكسرات، البسبوسة ← سميد). إجابة واحدة صحيحة وواضحة بلا خلاف.",
+      "playerSolve": "تذكّر طعم الحلا ومكوّنه الأساسي واختر الجواب الصح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "sweet-core-base",
+          "name": "أساس الحلا أو نكهته",
+          "brief": "«وش المكوّن أو النكهة الأساسية في حلا {حلا مشهور}؟» (تيراميسو ← قهوة، بسبوسة ← سميد)"
+        }
+      ]
+    },
+    {
+      "familyKey": "sweet-coffee-everyday-pick-open",
+      "name": "مين فيهم؟ (فروقات الكافيه والحلا)",
+      "description": "مقارنة سهلة ومباشرة بين 4 حلويات أو مشروبات قهوة معروفة في السعودية، وواحد بس ينطبق عليه الوصف اليومي البسيط (مثل: أي كيكة مشهورة بلونها الأحمر؟ ← ريد فيلفت؛ أي أداة قهوة مشهورة بالتقطير اليدوي؟ ← V60؛ أي حلا يُقدّم عادةً ساخن ومغمّس بالشيرة أو الدبس؟ ← لقيمات؛ أي حلا مشهور بسطحه المحمّر الكريمي؟ ← سان سباستيان).",
+      "playerSolve": "فرّق بين الحلويات والمشروبات المعروفة واختر الإجابة الواضحة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-sweet-or-drink",
+          "name": "أي واحد فيهم؟",
+          "brief": "«أي حلا أو مشروب من هذولا ينطبق عليه {وصف بسيط ومشهور}؟»"
+        }
+      ]
+    },
+    {
       "familyKey": "order-position",
       "name": "بين مرجعين",
       "description": "موضع تأسيس سلسلة قهوة، أو ظهور حلا أو مشروب، بين حدثين معروفين. بدون أرقام في السؤال؛ السنة والمرساتان من مصدرين يسجلها Data.",
@@ -258,9 +343,65 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "capacity": 5
     },
     {
+      "familyKey": "sweet-coffee-calories-open",
+      "name": "كم سعرة حرارية فيها؟",
+      "description": "تخمين عدد السعرات الحرارية التقريبي في حلا أو مشروب كافيه معروف في السعودية بحصة واضحة ومحددة بدقة في السؤال (مثل: كوب سبانش لاتيه وسط، قطعة كنافة، حبة دونات مزجّجة، قطعة تشيز كيك، حبة لقيمات، قطعة براونيز، كرواسون زبدة). الحصة والوزن أو الحجم يكون واضح في السؤال وموثّق من مصادر غذائية معتمدة.",
+      "playerSolve": "قدّر السعرات الحرارية في الحلا أو المشروب واختر أقرب رقم.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "sweet-drink-calories",
+          "name": "سعرات الحلا والمشروب",
+          "brief": "«كم سعرة حرارية تقريباً في {كوب/قطعة/حبة} من {حلا أو مشروب مشهور}؟»",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
+    },
+    {
+      "familyKey": "coffee-caffeine-and-brew-open",
+      "name": "أرقام الكافيه والقهوة",
+      "description": "تخمين أرقام سهلة وممتعة عن القهوة والكافيه يعرفها أو يتجادل فيها محبّو القهوة (مثل: كم ملغ كافيين تقريباً في شوت إسبريسو واحد أو كوب قهوة سوداء، كم درجة مئوية حرارة الماء المثالية لتحضير قهوة V60، كم ثانية تقريباً يستغرق استخلاص شوت الإسبريسو، كم مل في شوت الإسبريسو القياسي). الوحدة والسياق لازم يكونوا واضحين تماماً في السؤال.",
+      "playerSolve": "قدّر رقم القهوة أو التحضير الأقرب للواقع.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "caffeine-and-brew",
+          "name": "الكافيين والتحضير",
+          "brief": "«كم {ملغ كافيين / درجة مئوية / ثانية / مل} تقريباً في {مشروب أو طريقة تحضير قهوة}؟»",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
+    },
+    {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض صورة حقيقية يجيبها المحرك فيها حلا معروف بالألوان، ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واحدة مسمّاة على دائرة الألوان 0..360°. السؤال يسمّي الشي والقطعة بالضبط («تذكّر لون عجينة الكنافة في هذي الصورة»، «تذكّر لون الفستق على البقلاوة في هذي الصورة»)، والصورة فيها هذا الشي وحده، والقطعة كبيرة وواضحة وبلون واحد مشبّع يملأها. ممنوع الأسود والأبيض والرمادي والبني والبيج والفضي (المحرك يرفضها)، وممنوع ذكر اسم اللون في السؤال أو مكتوب على القطعة. الدرجة الصحيحة يقيسها المحرك من الصورة المجلوبة نفسها، مو من ذاكرة الموديل (D-134، نفس مسار الأنمي والسيارات وكرة القدم): إذا ما قدر يقيس لون القطعة المسمّاة في الصورة، السؤال يسقط. السؤال دائمًا يقول «في هذي الصورة». القطعة جزء واحد بلون مشبّع (كنافة برتقالية، فستق أخضر، توت، ماكرون)؛ القهوة والشوكولاتة والكراميل بنيّة فما تدخل.",
+      "description": "تُعرض صورة حقيقية يجيبها المحرك فيها حلا معروف بالألوان، ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واحدة مسمّاة على دائرة الألوان 0..360°. السؤال يسمّي الشي والقطعة بالضبط («تذكّر لون عجينة الكنافة في هذي الصورة»، «تذكّر لون الفستق على البقلاوة في هذي الصورة»)، والصورة فيها هذا الشي وحده، والقطعة كبيرة وواضحة وبلون واحد مشبّع يملأها. ممنوع الأسود والأبيض والرمادي والبني والبيج والفضي (المحرك يرفضها)، وممنوع ذكر اسم اللون في السؤال أو مكتوب على القطعة. الدرجة الصحيحة يقيسها المحرك من الصورة المجلوبة نفسها، مو من ذاكرة الموديل (D-134، نفس مسار الأنمي والسيارات وكرة القدم): إذا ما قدر يقيس لون القطعة المسمّاة في الصورة، السؤال يسقط. السؤال دائمًا يقول «في هذي الصورة». القطعة جزء واحد بلون مشبّع (كنافة برتقالية، فستق أخضر، ماتشا أخضر، كيكة زعفران صفراء، ريد فيلفت أحمر، توت، ماكرون)؛ القهوة والشوكولاتة والكراميل بنيّة فما تدخل.",
       "playerSolve": "ثبّت لون القطعة المسمّاة في الصورة قبل ما تتحول أبيض وأسود، ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
@@ -275,7 +416,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
+      "status": "active",
       "variants": [
         {
           "key": "sweet-part",
@@ -284,8 +425,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 30,
-      "pausedReason": "مو من عائلات تصميم الطعام المعتمد (المالك، 2026-12-18، docs/content/scopes/food/REDESIGN-2026-12-18.md)، فما تنولّد. لا تُقترح من جديد بدون المالك."
+      "capacity": 30
     }
   ]
 }

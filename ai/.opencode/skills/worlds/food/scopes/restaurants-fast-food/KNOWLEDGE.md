@@ -11,6 +11,7 @@
 - أسئلة مطاعم سهلة ويومية لـ«اقرأ خصمك»: الوجبة المشهورة لأي مطعم، تخصص السلسلة، لون الشعار أو العلبة، وفروقات يومية بسيطة بين المطاعم.
 - كم عمر السلسلة أو الوجبة، بين مرساتين.
 - سعر البيق ماك في دولة مقابل سعرنا.
+- سعرات وجبات المطاعم المشهورة (بيق ماك، زنجر، دونات كرسبي كريم، بطاطس وسط).
 - لون علبة أو كوب سلسلة معروفة.
 
 ## Weak / Boring Territories
@@ -115,6 +116,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `big-mac-index` | مؤشر البيق ماك | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `order-position` | بين مرجعين | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `restaurant-calories-open` | كم سعرة في وجبة المطعم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `character-colour-recall` | لون الغلاف / الكوب | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 
 ## Machine-Readable Family Catalog
@@ -170,8 +172,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "صورة وجبة ثابتة من سنين وشكلها يعرّف سلسلة وحدة (بروستد البيك، الخبزة الثلاثية في البيق ماك)، بدون علبة ولا شعار",
           "prompt": "هالوجبة من أي مطعم؟"
         }
-      ],
-      "capacity": 15
+      ]
     },
     {
       "familyKey": "chain-history",
@@ -401,6 +402,34 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
         }
       ],
       "capacity": 25
+    },
+    {
+      "familyKey": "restaurant-calories-open",
+      "name": "كم سعرة في وجبة المطعم؟",
+      "description": "تخمين عدد السعرات الحرارية التقريبي في وجبة أو ساندويتش أو صنف مشهور جداً من سلاسل المطاعم العاملة في السعودية (مثل: ساندويتش بيق ماك، ساندويتش وبر، ساندويتش زنجر، دونات كرسبي كريم الأصلية، بطاطس وسط من ماكدونالدز، سينابون كلاسيك). الصنف والحجم لازم يكونوا محددين بوضوح في السؤال والأرقام من الجداول الغذائية الرسمية للسلاسل. بحياد تام بدون مقاطعة أو سياسة أو أسعار.",
+      "playerSolve": "قدّر السعرات الحرارية في الوجبة المشهورة واختر أقرب رقم.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "menu-item-calories",
+          "name": "سعرات صنف من المنيو",
+          "brief": "«كم سعرة حرارية تقريباً في {صنف مشهور وحجمه} من {مطعم}؟» (بيق ماك، دونات كرسبي كريم الأصلية)",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
     },
     {
       "familyKey": "character-colour-recall",

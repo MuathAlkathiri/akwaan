@@ -119,9 +119,9 @@ describeIf('Food World registration', () => {
       'closest',
       'bomb',
     ],
-    'world-dishes': ['la-tahriqha', 'bomb'],
+    'world-dishes': ['la-tahriqha', 'read-your-opponent', 'closest', 'bomb'],
     'restaurants-fast-food': ['read-your-opponent', 'closest', 'bomb'],
-    'sweets-coffee': ['bomb'],
+    'sweets-coffee': ['read-your-opponent', 'closest', 'bomb'],
     'snacks-baqala': ['read-your-opponent', 'closest', 'bomb'],
     'arab-cuisine': [],
   };
@@ -189,6 +189,8 @@ describeIf('Food World registration', () => {
     'restaurants-fast-food',
     'snacks-baqala',
     'saudi-gulf-dishes',
+    'world-dishes',
+    'sweets-coffee',
   ];
 
   it('gives البقالة and مطاعمنا colour recall through the existing colour-hue path, and pauses it elsewhere', () => {
