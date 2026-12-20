@@ -185,7 +185,11 @@ describeIf('Food World registration', () => {
    * composer's `colour-recall`), `colour-hue` on the family and every
    * variant, the picture retrieved and its hue measured from that picture.
    */
-  const COLOUR_SCOPES = ['restaurants-fast-food', 'snacks-baqala'];
+  const COLOUR_SCOPES = [
+    'restaurants-fast-food',
+    'snacks-baqala',
+    'saudi-gulf-dishes',
+  ];
 
   it('gives البقالة and مطاعمنا colour recall through the existing colour-hue path, and pauses it elsewhere', () => {
     for (const scopeKey of foodScopes) {
@@ -302,11 +306,11 @@ describeIf('Food World registration', () => {
    */
   it('opens food-per-capita and big-mac-index only where the engine sources their numbers', () => {
     const expected: Record<string, string[]> = {
-      'saudi-gulf-dishes': ['food-per-capita'],
       'restaurants-fast-food': ['big-mac-index'],
     };
     const pausedButSourced: Record<string, string[]> = {
       'arab-cuisine': ['food-per-capita'],
+      'saudi-gulf-dishes': ['food-per-capita'],
       'world-dishes': ['food-per-capita'],
     };
     for (const scopeKey of foodScopes) {
