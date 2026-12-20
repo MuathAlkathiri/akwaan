@@ -66,6 +66,13 @@ describe("the trial's result", () => {
     ).toBeInTheDocument();
   });
 
+  it("has the opponent answer this run, not the one that is shared", () => {
+    start(win, loss);
+    expect(screen.getByTestId("trial-taunt")).toHaveTextContent(
+      "مقمق: «طيب، لا تنشرها. خلها بيننا.»",
+    );
+  });
+
   it("shares the first result, however good the replay was", async () => {
     const send = vi
       .spyOn(share, "shareImageOrDownload")
@@ -81,7 +88,7 @@ describe("the trial's result", () => {
     expect(send).toHaveBeenCalledWith(
       expect.objectContaining({
         blob,
-        text: "مقمق غلبني 2-1 وجبت 54 من 100. تقدر عليه؟",
+        text: "مقمق غلبني 2-1 ويقول محد من أصحابي يقدر عليه. وروه.",
         url: "https://playakwaan.com/try/games-1?from=friends",
       }),
     );

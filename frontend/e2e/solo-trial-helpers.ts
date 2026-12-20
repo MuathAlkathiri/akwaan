@@ -10,6 +10,15 @@ export async function look(page: Page, name: string) {
   const outside = await page.evaluate(() => {
     const { innerWidth: width, innerHeight: height } = window;
     const problems: string[] = [];
+    // What sits on a spot: a drawn box hides what is under it, letters hide
+    // less, since a line has empty space above and below them.
+    const hides = (node: Element): "box" | "letters" | null =>
+      node.matches("button, input, img, svg, svg *") ||
+      getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)"
+        ? "box"
+        : node.textContent?.trim()
+          ? "letters"
+          : null;
     for (const node of document.querySelectorAll<HTMLElement>(
       "[data-testid=app-main] *",
     )) {
@@ -34,14 +43,22 @@ export async function look(page: Page, name: string) {
         const block = node.closest("h1, h2, p, button, li") ?? node;
         // An inline box is as tall as its font, which can pass its paragraph.
         const area = block.getBoundingClientRect();
-        for (const y of [
-          Math.max(box.top, area.top) + 3,
-          Math.min(box.bottom, area.bottom) - 3,
-        ]) {
-          const top = document.elementFromPoint(box.left + box.width / 2, y);
-          if (top && !top.contains(node) && !block.contains(top))
-            problems.push(`covered: ${node.textContent?.slice(0, 40)}`);
-        }
+        const top = Math.max(box.top, area.top);
+        const bottom = Math.min(box.bottom, area.bottom);
+        for (const [inset, by] of [
+          [3, "box"],
+          [8, "letters"],
+        ] as const)
+          for (const y of [top + inset, bottom - inset]) {
+            const over = document.elementFromPoint(box.left + box.width / 2, y);
+            if (
+              over &&
+              !over.contains(node) &&
+              !block.contains(over) &&
+              hides(over) === by
+            )
+              problems.push(`covered: ${node.textContent?.slice(0, 40)}`);
+          }
       }
       if (
         node.scrollHeight > node.clientHeight + 2 &&

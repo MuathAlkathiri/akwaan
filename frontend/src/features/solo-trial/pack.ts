@@ -214,7 +214,7 @@ function top5Problems({ cards }: TrialChallengeOf<"top5">): string[] {
   if (cards.some((card) => card.value === cutoff && !inFive.includes(card)))
     problems.push("top5: the cutoff is shared with a trap");
   cards.forEach((card, at) => {
-    if (/[0-9٠-٩]/.test(card.name))
+    if (/\p{Nd}/u.test(card.name))
       problems.push(`${card.id}: has a number in its name`);
     if (isPlayerCard(at) && card.opponent)
       problems.push(`${card.id}: the opponent moves on the player's card`);

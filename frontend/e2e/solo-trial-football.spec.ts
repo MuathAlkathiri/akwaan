@@ -149,3 +149,55 @@ for (const viewport of [
     });
   }
 }
+
+// Every other way a game can end, on the shortest phone: two challenges are
+// already played, and the last one is won by keeping or lost by giving away.
+for (const [name, before, last, words] of [
+  ["lost-3", ["opponent", "opponent"], "give", "كنت ألعب بيد وحدة"],
+  ["lost-1", ["player", "opponent"], "give", "قربت!"],
+  ["draw", ["player", null], "give", "تعادل؟"],
+  ["won-1", ["player", "opponent"], "keep", "حظ."],
+] as const) {
+  test(`football, ${name}, after an earlier result`, async ({ page }) => {
+    test.setTimeout(300_000);
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.route(/\/trial-counters|:3000\//, (route) => route.abort());
+    const save = {
+      progress: before.map((winner) => ({ winner, points: 20, max: 40 })),
+      first: {
+        wins: { player: 1, opponent: 2 },
+        winner: "opponent",
+        score: 54,
+        max: 110,
+      },
+    };
+    await page.addInitScript(
+      ([key, value]) => window.localStorage.setItem(key!, value!),
+      [
+        `akwaan:trial:${football1.id}:v${football1.version}`,
+        JSON.stringify(save),
+      ],
+    );
+    await page.goto("/try/football-1");
+    await tap(page, "كمّل");
+    await tap(page, "يلا");
+    if (top5.kind !== "top5") return;
+    for (let at = 0; at < top5.cards.length; at += 2) {
+      await expect(page.getByTestId("top5-current-card")).toHaveText(
+        top5.cards[at]!.name,
+        { timeout: 15_000 },
+      );
+      await tap(page, page.getByTestId(`top5-${last}`));
+    }
+    await expect(page.getByText(/قراراتك الصح/)).toBeVisible(SLOW);
+    await tap(page, "التالي");
+    await expect(page.getByTestId("trial-taunt")).toContainText(words);
+    await expect(page.getByText(/تنشر أول نتيجة لك: 54/)).toBeVisible();
+    await look(page, `end-${name}`);
+    const download = page.waitForEvent("download");
+    await tap(page, "احفظ الصورة");
+    const picture = await download;
+    if (process.env.TRIAL_SHOTS)
+      await picture.saveAs(`${process.env.TRIAL_SHOTS}/card-${name}.png`);
+  });
+}

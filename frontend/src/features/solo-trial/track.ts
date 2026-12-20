@@ -12,6 +12,9 @@ export const TRIAL_EVENTS = [
   "finish-2",
   "finish-3",
   "complete",
+  "player-won",
+  "opponent-won",
+  "draw",
   "share",
   "with-friends",
 ] as const;

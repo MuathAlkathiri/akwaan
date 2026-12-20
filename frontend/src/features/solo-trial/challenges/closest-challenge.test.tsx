@@ -89,6 +89,31 @@ describe("مين أقرب, colours and numbers", () => {
   });
 });
 
+describe("the opponent's lines", () => {
+  const said = () => screen.queryByTestId("trial-taunt")?.textContent;
+
+  it("come after the first and the last round", () => {
+    start();
+    look("شعار الهلال");
+    expect(said()).toBeUndefined();
+    choose(230);
+    press("ثبّتها");
+    expect(said()).toBe("مقمق: «خليتها لك.»");
+    press("التالي");
+    expect(said()).toBeUndefined();
+    choose(91);
+    press("ثبّت الرقم");
+    expect(said()).toBeUndefined();
+  });
+
+  it("know a player who let the time run out", () => {
+    start();
+    look("شعار الهلال");
+    pass(15_500);
+    expect(said()).toBe("مقمق: «نمت؟»");
+  });
+});
+
 describe("a number round", () => {
   it("keeps the answer and the opponent's number off the screen until locked", () => {
     start(1);

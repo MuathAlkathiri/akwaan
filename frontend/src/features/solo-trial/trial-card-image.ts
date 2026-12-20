@@ -18,6 +18,7 @@ import {
 } from "@/features/live-game-session/match/result-card-image";
 import { artDocument } from "@/features/live-game-session/match/match-end-titles";
 import type { TrialResult } from "./rules";
+import { resultTaunt } from "./taunts";
 
 /**
  * What a player sends out after the trial: one line, and a picture in the Match
@@ -29,13 +30,11 @@ export function trialShareText(
   opponentName: string,
 ): string {
   const { player, opponent } = result.wins;
-  const outcome =
-    result.winner === "player"
-      ? `غلبت ${opponentName} ${player}-${opponent}`
-      : result.winner === "opponent"
-        ? `${opponentName} غلبني ${opponent}-${player}`
-        : `تعادلت مع ${opponentName} ${player}-${opponent}`;
-  return `${outcome} وجبت ${result.score} من ${result.max}. تقدر عليه؟`;
+  if (result.winner === "player")
+    return `غلبت ${opponentName} ${player}-${opponent} ويقول إنه حظ. وريني حظك أنت.`;
+  if (result.winner === "opponent")
+    return `${opponentName} غلبني ${opponent}-${player} ويقول محد من أصحابي يقدر عليه. وروه.`;
+  return `تعادلت مع ${opponentName} ويقول كان يسخّن. مين يكسره؟`;
 }
 
 /** The card's own panel height, under the two podiums. */
@@ -146,7 +145,8 @@ export async function renderTrialCardPng({
     ctx.fillText(name, left + width / 2, top + 226);
   }
 
-  // The panel: the number friends compare, and where to answer it.
+  // The panel: the number friends compare, what the opponent has to say about
+  // it, and where to answer him.
   ctx.fillStyle = PANEL;
   ctx.fillRect(0, panelTop, WIDTH, PANEL_HEIGHT);
   ctx.fillStyle = NAVY;
@@ -154,15 +154,15 @@ export async function renderTrialCardPng({
 
   const score = String(result.score);
   const outOf = `من ${result.max}`;
-  ctx.font = `700 170px ${family}`;
+  ctx.font = `700 150px ${family}`;
   const scoreWidth = ctx.measureText(score).width;
   ctx.font = `700 64px ${family}`;
   const outOfWidth = ctx.measureText(outOf).width;
   const start = (WIDTH + scoreWidth + 28 + outOfWidth) / 2;
-  const scoreY = panelTop + 126;
+  const scoreY = panelTop + 98;
   ctx.textAlign = "right";
   ctx.fillStyle = NAVY;
-  ctx.font = `700 170px ${family}`;
+  ctx.font = `700 150px ${family}`;
   ctx.fillText(score, start, scoreY);
   ctx.fillStyle = SLATE;
   ctx.font = `700 64px ${family}`;
@@ -170,12 +170,32 @@ export async function renderTrialCardPng({
 
   ctx.textAlign = "center";
   ctx.fillStyle = NAVY;
-  ctx.font = `700 62px ${family}`;
-  ctx.fillText("تقدر عليه؟", WIDTH / 2, panelTop + 262);
+  const taunt = `«${resultTaunt(result)}»`;
+  const faceWidth = 78;
+  fitFont(ctx, taunt, 700, 44, family, 800, 30);
+  const bubbleWidth = ctx.measureText(taunt).width + 64;
+  const bubbleRight = (WIDTH + bubbleWidth - faceWidth - 18) / 2;
+  roundedRect(ctx, bubbleRight - bubbleWidth, panelTop + 178, bubbleWidth, 84, 30);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  ctx.fillStyle = NAVY;
+  ctx.fillText(taunt, bubbleRight - bubbleWidth / 2, panelTop + 221);
+  if (monster)
+    ctx.drawImage(
+      monster,
+      bubbleRight + 18,
+      panelTop + 178,
+      faceWidth,
+      (faceWidth * 130) / 120,
+    );
+  ctx.font = `700 56px ${family}`;
+  ctx.fillText("تقدر عليه؟", WIDTH / 2, panelTop + 312);
   ctx.direction = "ltr";
   ctx.fillStyle = PURPLE;
   ctx.font = `700 48px ${family}`;
-  ctx.fillText(siteLabel, WIDTH / 2, panelTop + 346);
+  ctx.fillText(siteLabel, WIDTH / 2, panelTop + 372);
 
   return new Promise((resolve) => {
     try {

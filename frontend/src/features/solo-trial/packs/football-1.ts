@@ -95,7 +95,7 @@ export const football1: TrialPack = {
       turns: [
         {
           by: "opponent",
-          opponentLine: "بالوتيلي؟ حافظ دولابه قطعة قطعة!",
+          opponentLine: "شكلك متردد.",
           opponentOptionId: "c",
           question: question(
             "ryo-balotelli",
@@ -121,7 +121,7 @@ export const football1: TrialPack = {
         },
         {
           by: "opponent",
-          opponentLine: "2010؟ لا تفتح لي هالموضوع!",
+          opponentLine: "صدّقني، أو لا تصدّقني.",
           opponentOptionId: "d",
           question: question(
             "ryo-ballon-2010",

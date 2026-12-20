@@ -148,6 +148,7 @@ export function TrialPage({
       first.current ??= saveFirstResult(pack, total);
       setFinal({ result: total, shared: first.current });
       count("complete");
+      count(total.winner ? `${total.winner}-won` : "draw");
     }
     dispatch({ type: "finish", index, result });
   };

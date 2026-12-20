@@ -6,9 +6,11 @@ import { ClosestPhonePointer } from "@/features/live-game-session/components/clo
 import { cn } from "@/lib/utils";
 import { closestResult, scoreClosestRound } from "../closest-rules";
 import type { ClosestRound, NumberItem, TrialChallengeOf } from "../pack";
+import { roundTaunt } from "../taunts";
 import { useTrialClock } from "../use-trial-clock";
 import { ColourReveal, ColourRound } from "./colour-challenge";
 import {
+  OpponentSays,
   TrialButton,
   TrialHeader,
   useOnce,
@@ -49,6 +51,13 @@ export function ClosestChallenge({
     (entry, at) => scoreClosestRound(rounds[at]!, entry).winner,
   );
 
+  const taunt = roundTaunt(
+    index,
+    rounds.length,
+    winners[index] ?? null,
+    value === null,
+  );
+
   const lock = (entry: number | null) =>
     setValues((now) => (now.length === index ? [...now, entry] : now));
   const next = () => {
@@ -77,6 +86,7 @@ export function ClosestChallenge({
             address={address}
             hue={value}
             opponentName={opponentName}
+            taunt={taunt}
             onNext={next}
           />
         ) : (
@@ -94,6 +104,7 @@ export function ClosestChallenge({
           round={round}
           value={value}
           opponentName={opponentName}
+          taunt={taunt}
           onNext={next}
         />
       ) : (
@@ -153,11 +164,13 @@ function NumberReveal({
   round,
   value,
   opponentName,
+  taunt,
   onNext,
 }: {
   round: Extract<ClosestRound, { form: "number" }>;
   value: number | null;
   opponentName: string;
+  taunt: string | null;
   onNext: () => void;
 }) {
   const { item } = round;
@@ -232,6 +245,7 @@ function NumberReveal({
         <p className="m-0 text-[19px] leading-[30px] text-brand-slate">
           {value === null ? "ما اخترت رقم" : `جبت ${points} من 10`}
         </p>
+        {taunt && <OpponentSays opponentName={opponentName} line={taunt} />}
       </div>
       <TrialButton onClick={onNext}>التالي</TrialButton>
     </main>
