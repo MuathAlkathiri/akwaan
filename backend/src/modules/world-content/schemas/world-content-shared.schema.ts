@@ -73,6 +73,7 @@ const Top5TutorialOwnershipDefinition = new MongooseSchema(
     actingTeam: { type: String, enum: ['team-a', 'team-b'], required: true },
     ownerTeam: { type: String, enum: ['team-a', 'team-b'], required: true },
     action: { type: String, enum: ['keep', 'give'], required: true },
+    resolutionReason: { type: String, enum: ['auto-placed'] },
   },
   { _id: false },
 );

@@ -7,6 +7,7 @@ import {
   ChallengeAnswerMode,
   ContentItemStatus,
   TOP5_ENTRY_COUNT,
+  TOP5_TEAM_PLACES,
   TOP5_VARIANT,
 } from '../../world-content/domain/world-content.constants';
 import { Top5Payload } from '../../world-content/domain/world-content.types';
@@ -288,6 +289,7 @@ export class StartTop5 {
         ownershipJson: '[]',
         teamActionJson: serializeTeamActionAssignments(opened.state),
         startingTeamId,
+        teamPlaces: TOP5_TEAM_PLACES,
         phase: 'deciding',
       },
     });

@@ -641,6 +641,22 @@ describe('generalized mechanic tutorial policy', () => {
     expect(outcome.reason).toBe('top-5.win');
   });
 
+  it('gives each Top 5 team five places, whatever the saved decisions say', () => {
+    // keep, give, keep, give…: every decision points at team A. It is full
+    // after five, so the last five land with team B without a decision.
+    const outcome = deriveTop5TutorialOutcome(top5());
+    expect(outcome.ownership.map((record) => record.ownerTeam)).toEqual([
+      ...Array<string>(5).fill('team-a'),
+      ...Array<string>(5).fill('team-b'),
+    ]);
+    expect(outcome.ownership[5]).toMatchObject({
+      actingTeam: 'team-b',
+      action: 'keep',
+      resolutionReason: 'auto-placed',
+    });
+    expect(outcome.ownership[4]).not.toHaveProperty('resolutionReason');
+  });
+
   it('rejects malformed Top 5 card and decision contracts', () => {
     const input = top5();
     input.entries = input.entries.slice(0, 9);

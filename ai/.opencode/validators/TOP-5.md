@@ -17,8 +17,9 @@ exactly five ranked entries holding the unique ranks 1–5; exactly five traps
 equal source values affect ordering; near-cutoff trap quality; and no leakage
 of validity, rank, internal score, or shuffled order.
 
-Runtime constants are exactly two teams, ten alternating turns, fifteen
-seconds, `keep`/`give`, host-skip `keep`, a server-owned reveal order, one
+Runtime constants are exactly two teams, five places per team, alternating
+turns until one team is full (the rest then go to the other by themselves),
+fifteen seconds, `keep`/`give`, host-skip `keep`, a server-owned reveal order, one
 point per real card owned, and one Match point for the team owning more of the
 five real entries (no tie event).
 

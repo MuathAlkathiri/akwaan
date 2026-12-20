@@ -105,6 +105,8 @@ interface DealtCard {
   ownerTeamId: string;
   actingTeamId: string;
   given: boolean;
+  /** It came by itself, the other team being full. */
+  autoPlaced: boolean;
 }
 
 /**
@@ -165,6 +167,7 @@ export function Top5ResultReveal({
             actingTeamId,
             // Given, when the team that decided is not the team that holds it.
             given: actingTeamId !== record.ownerTeamId,
+            autoPlaced: record.resolutionReason === "auto-placed",
           },
         ];
       });
@@ -342,6 +345,7 @@ export function Top5ResultReveal({
                     ownerTeamName: teamName(snapshot, turned.ownerTeamId),
                     given: turned.given,
                     inTop5: turned.rank !== null,
+                    autoPlaced: turned.autoPlaced,
                   })}
                 </BidiText>
               </span>

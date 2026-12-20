@@ -374,8 +374,11 @@ export interface GameplayCommandResult {
    * mechanic opted into single-participant team authority. The session layer
    * writes it onto the round, which is what `active-participant` authorisation
    * then reads — so the server, and only the server, decides who may act next.
+   *
+   * `null` says nobody may: the mechanic is moving on by itself («أفضل 5»
+   * placing its last cards), and no phone is to be offered a command.
    */
-  assignment?: { teamId: string; participantId: string };
+  assignment?: { teamId: string; participantId: string } | null;
   /**
    * The command completed a setup that was holding the one-time presentation
    * activation (see `presentationActivationHeld`). The session layer activates

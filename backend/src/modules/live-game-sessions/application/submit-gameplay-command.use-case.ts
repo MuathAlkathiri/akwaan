@@ -445,14 +445,17 @@ export class SubmitGameplayCommand {
         // A mechanic that names its own next decision-maker wins over the
         // "first connected player on the active team" fallback: the fallback
         // exists for mechanics that have no such concept.
+        // One that says nobody decides (`null`) gets nobody.
         activeParticipantId:
-          handled.nextInteraction?.activeParticipantId ??
-          handled.assignment?.participantId ??
-          resolveGameplayCommandRepresentative(
-            session.serialize(),
-            runtime.modeKey,
-            round.activeParticipantId,
-          ),
+          handled.assignment === null
+            ? undefined
+            : (handled.nextInteraction?.activeParticipantId ??
+              handled.assignment?.participantId ??
+              resolveGameplayCommandRepresentative(
+                session.serialize(),
+                runtime.modeKey,
+                round.activeParticipantId,
+              )),
       });
       // A setup that was holding the one-time activation is complete. If the
       // room's surfaces already acknowledged, play starts now, in this same
