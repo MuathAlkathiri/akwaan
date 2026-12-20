@@ -342,6 +342,18 @@ export function LaqathaGrabCenter({
 }
 
 /**
+ * The stamped title's size by its length, so the longest film name («Pirates
+ * of the Caribbean: The Curse of the Black Pearl») stands whole on two lines,
+ * and a longer one on three, inside the height the field has for it.
+ */
+export function revealTitleSize(title: string): string {
+  if (title.length <= 16) return "text-[76px] leading-[112px]";
+  if (title.length <= 28) return "text-[52px] leading-[78px]";
+  if (title.length <= 56) return "text-[42px] leading-[60px]";
+  return "text-[32px] leading-[46px]";
+}
+
+/**
  * The movie, out: its name stamped (gold when a team caught it), who took
  * how much, and the clues nobody needed to see.
  */
@@ -362,8 +374,8 @@ export function LaqathaRevealCenter({
       <strong
         data-testid="laqatha-reveal-title"
         className={cn(
-          "max-w-[640px] -rotate-[4deg] break-words rounded-[28px] border-4 border-[hsl(var(--brand-navy))] px-11 pb-3.5 pt-1 font-play text-[76px] font-bold leading-[112px] shadow-[7px_8px_0_hsl(var(--brand-navy))]",
-          title.length > 16 && "text-[52px] leading-[78px]",
+          "max-w-[640px] -rotate-[4deg] break-words rounded-[28px] border-4 border-[hsl(var(--brand-navy))] px-11 pb-3.5 pt-1 font-play font-bold shadow-[7px_8px_0_hsl(var(--brand-navy))] [text-wrap:balance]",
+          revealTitleSize(title),
           winner ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
           styles.stamp,
         )}

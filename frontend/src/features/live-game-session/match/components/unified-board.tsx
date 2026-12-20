@@ -165,7 +165,7 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
       className={cn(
         pickerNamed && "sr-only",
         "font-display inline-flex min-h-12 -rotate-1 items-center gap-3 text-balance rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-5 text-center text-h2 font-extrabold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] sm:min-h-16 sm:px-7",
-        // The board's big screens: the reference's Lalezar and its two
+        // The board's big screens: the reference's size and its two
         // purple shadows. Phones keep theirs.
         "lg:text-[27px] lg:leading-[46px] lg:shadow-[5px_6px_0_hsl(var(--lobby-shadow-1)),10px_12px_0_hsl(var(--lobby-shadow-2))]",
       )}

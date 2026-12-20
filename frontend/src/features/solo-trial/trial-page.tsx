@@ -255,7 +255,7 @@ export function Intro({
           <TeamMascot slot="1" className="h-[15dvh] w-auto" />
           <TeamMascot slot="2" className="h-[21dvh] w-auto" />
         </div>
-        <h1 className="m-0 text-[42px] font-bold leading-[60px]">
+        <h1 className="akwaan-logo-title m-0 text-[46px] leading-[64px]">
           تقدر على {name}؟
         </h1>
         <p className="m-0 max-w-[330px] text-[21px] font-bold leading-[34px] [text-wrap:balance]">

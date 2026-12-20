@@ -74,36 +74,56 @@ describe("Tailwind can see every file that writes utility classes", () => {
 });
 
 describe("the semantic typography experiment", () => {
-  it("loads Lalezar for the site, Kufi for the question, Readex for the admin", () => {
+  it("loads Estedad for the site and Lalezar for the logo-style titles", () => {
     const layout = read("src/app/layout.tsx");
+    expect(layout).toContain("Estedad/Estedad-Black.woff2");
+    expect(layout).toContain('variable: "--font-estedad"');
+    // The question is the same face, one step lighter.
+    expect(layout).toContain("Estedad/Estedad-ExtraBold.woff2");
+    expect(layout).toContain('variable: "--font-estedad-question"');
     expect(layout).toContain("Lalezar/Lalezar-Regular.ttf");
-    expect(layout).toContain('variable: "--font-lalezar"');
-    // One drawing, declared for every weight: without the range the browser
-    // smears a fake bold over it wherever a class asks for 700 or more.
-    expect(layout.match(/weight: "100 900"/g)).toHaveLength(2);
-    // Its digits are not one width, so a countdown has a cut where they are.
-    expect(layout).toContain("Lalezar/Lalezar-TabularDigits.woff2");
-    expect(layout).toContain("NotoKufiArabic-Variable.ttf");
-    // The face is a variable font, so this range is what decides whether
-    // `font-weight: 800` lands on a real 800 or is silently clamped to 700.
-    expect(layout).toContain('weight: "600 900"');
-    // Admin only, so a public page never downloads it up front.
-    expect(layout).toMatch(/ReadexPro-Variable\.ttf[\s\S]*?preload: false/);
+    // One drawing each, declared for every weight: the weight is the file's,
+    // so `font-medium` cannot turn a line thin and 700 is never a fake bold.
+    expect(layout.match(/weight: "100 900"/g)).toHaveLength(3);
+    // Admin only, so a public page never downloads them up front.
+    expect(layout).toMatch(
+      /NotoKufiArabic-Variable\.ttf[^}]*?preload: false/,
+    );
+    expect(layout).toMatch(/ReadexPro-Variable\.ttf[^}]*?preload: false/);
     expect(layout).not.toContain("next/font/google");
     expect(layout).not.toContain("GoogleSans");
   });
 
-  it("means Lalezar by every face but the question's, outside the admin", () => {
+  it("means Estedad by every face outside the admin", () => {
     const css = read("src/app/globals.css");
-    for (const face of ["body", "display", "play"]) {
-      expect(css).toContain(`--font-${face}: var(--font-lalezar);`);
+    for (const face of ["body", "display", "play", "numeral"]) {
+      expect(css).toContain(`--font-${face}: var(--font-estedad);`);
     }
-    expect(css).toContain("--font-question: var(--font-kufi);");
+    expect(css).toContain("--font-question: var(--font-estedad-question);");
+    // The admin keeps its own faces, the question's included.
     expect(css).toMatch(
-      /:root:has\(\[data-admin-surface\]\) \{\s*--font-body: var\(--font-readex\);\s*--font-display: var\(--font-kufi\);/,
+      /:root:has\(\[data-admin-surface\]\) \{\s*--font-body: var\(--font-readex\);\s*--font-display: var\(--font-kufi\);\s*--font-question: var\(--font-kufi\);/,
     );
     expect(read("src/app/admin/layout.tsx")).toContain("data-admin-surface");
     expect(read("tailwind.config.ts")).toContain('question: ["var(--font-question)"');
+  });
+
+  it("gives Lalezar to the logo-style title and to nothing else", () => {
+    const css = read("src/app/globals.css");
+    expect(css.match(/var\(--font-lalezar\)/g)).toHaveLength(1);
+    expect(css).toMatch(
+      /\.akwaan-logo-title \{[^}]*font-family: var\(--font-lalezar\)/,
+    );
+    // Behind the letters, or the outline eats them.
+    expect(css).toMatch(/-webkit-text-stroke:[^;]*;\s*paint-order: stroke fill;/);
+  });
+
+  it("starts no transition at all under reduced motion", () => {
+    // Even 1ms makes every element transition every property; Chrome then left
+    // the drawn boards' marks outside their cells.
+    const css = read("src/app/globals.css");
+    expect(css).toContain("transition-duration: 0s !important;");
+    expect(css).not.toMatch(/transition-duration: 1ms/);
   });
 
   it("maps headings to display and ordinary UI to body without changing scale", () => {

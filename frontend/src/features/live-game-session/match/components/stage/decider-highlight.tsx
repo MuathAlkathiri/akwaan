@@ -64,7 +64,7 @@ function DeciderPill({ kind, name, slot, avatarKey, team }: Decider): ReactNode 
       data-kind={kind}
       data-team-slot={slot}
       className={cn(
-        "m-0 box-border inline-flex h-[60px] min-w-0 max-w-full items-center gap-3 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white pe-7 ps-[5px] font-play text-[hsl(var(--brand-navy))]",
+        "m-0 box-border inline-flex h-[60px] min-w-0 max-w-full items-center gap-3 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white pe-7 ps-[5px]",
         slot === "1" ? "order-1" : "order-2",
         styles.decider,
       )}
@@ -77,13 +77,12 @@ function DeciderPill({ kind, name, slot, avatarKey, team }: Decider): ReactNode 
       ) : (
         <PlayerAvatar avatarKey={avatarKey} slot={slot} size={50} ring={5} />
       )}
-      <span className="flex min-w-0 items-baseline gap-2.5 whitespace-nowrap">
-        <span className="flex-none text-[24px] font-medium">
-          {PERSON_PHRASES[kind]}{" "}
-        </span>
-        <bdi className="min-w-0 truncate text-[34px] font-bold leading-[50px]">
-          {name}
-        </bdi>
+      {/* The whole line is drawn like the logo. A long name ends in «…»; the
+          side padding keeps that cut clear of the outline, and the margins take
+          it back. The size and the room under the line leave a «ي» and a «أ»
+          inside the plate, outline and all. */}
+      <span className="akwaan-logo-title -mx-1.5 block min-w-0 truncate px-1.5 pb-2 text-[31px] leading-[46px]">
+        {PERSON_PHRASES[kind]} <bdi>{name}</bdi>
       </span>
     </p>
   );
