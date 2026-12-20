@@ -104,6 +104,8 @@ export function markOf(
  * A cell is white with a navy shadow; the mark that moves on the active
  * team's next move sits faded in a dashed lavender cell over «بتنتقل»; a cell
  * that may be played is gold and dashed, breathing; the winning line is gold.
+ * When that same mark may also be kept, its cell is gold like the free ones, the
+ * mark is drawn in full, and it sits over «ثبّتوها».
  * A move draws its dotted flight and the mark flying along it.
  *
  * With `onPlace` the free cells are buttons laid over the drawing; without
@@ -128,7 +130,10 @@ export function MovingXoBoard({
   /** Cells drawn gold and dashed: where the mark may go. */
   goldCells?: readonly number[];
   winningLine?: readonly number[];
-  /** The move just played: the mark flies from `from` (if any) to `to`. */
+  /**
+   * The move just played: the mark flies from `from` (if any) to `to`. From a
+   * cell to itself is a mark kept in place: it lands, nothing flies.
+   */
   move?: { to: number; from: number | null };
   onPlace?: (cell: number) => void;
   disabled?: boolean;
@@ -141,15 +146,16 @@ export function MovingXoBoard({
     cell,
     mark: markOf(owner, teams),
     ghost: cell === ghostCell && Boolean(owner),
-    gold: !owner && goldCells.includes(cell),
+    gold: goldCells.includes(cell) && (!owner || cell === ghostCell),
     winning: winningLine.includes(cell),
   }));
   const flying = move ? cells[move.to] : undefined;
+  const from = move && move.from !== move.to ? move.from : null;
   const path =
-    move && move.from !== null
+    move && from !== null
       ? (() => {
-          const fx = centreX(move.from);
-          const fy = centreY(move.from);
+          const fx = centreX(from);
+          const fy = centreY(from);
           const tx = centreX(move.to);
           const ty = centreY(move.to);
           // A curve bowed off the straight line, as the reference draws it.
@@ -183,7 +189,7 @@ export function MovingXoBoard({
           {cells.map(({ cell, ghost, gold, winning }) => {
             const x = cellX(cell);
             const y = cellY(cell);
-            if (ghost) {
+            if (ghost && !gold) {
               return (
                 <rect
                   key={cell}
@@ -249,14 +255,15 @@ export function MovingXoBoard({
               </g>
             );
           })}
-          {cells.map(({ cell, mark, ghost, winning }) => {
+          {cells.map(({ cell, mark, ghost, gold, winning }) => {
             if (!mark || cell === move?.to) return null;
             if (ghost) {
+              // Leaving whatever they do: faded. Theirs to keep: in full.
               return (
-                <g key={cell} className={styles.gho}>
+                <g key={cell} {...(gold ? {} : { className: styles.gho })}>
                   <g
                     transform={`translate(${centreX(cell)} ${centreY(cell) - 14}) scale(0.82)`}
-                    opacity={0.6}
+                    opacity={gold ? 1 : 0.6}
                   >
                     <MarkStrokes symbol={mark.symbol} slot={mark.slot} />
                   </g>
@@ -276,7 +283,7 @@ export function MovingXoBoard({
               </g>
             );
           })}
-          {cells.map(({ cell, ghost }) =>
+          {cells.map(({ cell, ghost, gold }) =>
             ghost ? (
               <text
                 key={cell}
@@ -289,12 +296,13 @@ export function MovingXoBoard({
                 fill={NAVY}
                 className="font-play"
               >
-                بتنتقل
+                {gold ? "ثبّتوها" : "بتنتقل"}
               </text>
             ) : null,
           )}
           {path && (
             <path
+              data-move="flight"
               d={path}
               fill="none"
               stroke={NAVY}
@@ -306,17 +314,18 @@ export function MovingXoBoard({
           )}
           {move && flying?.mark && (
             <g
+              data-move="landing"
               transform={`translate(${centreX(move.to)} ${centreY(move.to)}) scale(1.08)`}
             >
               <MarkStrokes
                 symbol={flying.mark.symbol}
                 slot={flying.mark.slot}
-                className={move.from !== null ? styles.flyx : styles.boom}
+                className={from !== null ? styles.flyx : styles.boom}
                 style={
-                  move.from !== null
+                  from !== null
                     ? ({
-                        "--a": `${(centreX(move.from) - centreX(move.to)) / 1.08}px`,
-                        "--b": `${(centreY(move.from) - centreY(move.to)) / 1.08}px`,
+                        "--a": `${(centreX(from) - centreX(move.to)) / 1.08}px`,
+                        "--b": `${(centreY(from) - centreY(move.to)) / 1.08}px`,
                       } as CSSProperties)
                     : undefined
                 }
@@ -329,7 +338,13 @@ export function MovingXoBoard({
           const name = mark
             ? `${teams.find((team) => team.id === owner)?.name ?? "فريق"}، ${
                 mark.symbol === "X" ? "إكس" : "أو"
-              }${ghost ? "، بتنتقل في الحركة الجاية" : ""}`
+              }${
+                ghost
+                  ? gold
+                    ? "، تنتقل أو تثبت مكانها"
+                    : "، بتنتقل في الحركة الجاية"
+                  : ""
+              }`
             : gold
               ? "فاضية ومتاحة"
               : "فاضية";

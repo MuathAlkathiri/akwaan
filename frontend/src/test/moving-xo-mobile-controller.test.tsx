@@ -72,7 +72,8 @@ const placementState = (overrides: Record<string, unknown> = {}) => ({
     ],
     { "team-alpha": [0, 2, 4], "team-beta": [1, 3] },
   ),
-  legalCells: [5, 6, 7, 8],
+  // The four empty cells, and the team's oldest mark: it may be kept.
+  legalCells: [0, 5, 6, 7, 8],
   expiringCell: 0,
   ...overrides,
 });
@@ -253,16 +254,11 @@ describe("Moving XO phone placement", () => {
     expect(screen.getByTestId("moving-xo-board")).toBeInTheDocument();
   });
 
-  it("makes only projected legal cells tappable: the mark about to move is shown but cannot be renewed", () => {
+  it("makes only projected legal cells tappable", () => {
     const { gameplayCommand } = renderPhone(placementState(), [
       "mode:place-moving-xo-mark",
     ]);
 
-    expect(screen.getByTestId("moving-xo-cell-0")).toBeDisabled();
-    expect(screen.getByTestId("moving-xo-cell-0")).toHaveAttribute(
-      "data-expiring",
-      "true",
-    );
     expect(screen.getByTestId("moving-xo-cell-2")).toBeDisabled();
     expect(screen.getByTestId("moving-xo-cell-1")).toBeDisabled();
     expect(screen.getByTestId("moving-xo-cell-5")).toBeEnabled();
@@ -281,6 +277,86 @@ describe("Moving XO phone placement", () => {
       "data-owner",
       "team-alpha",
     );
+  });
+
+  it("lets the mark about to move be kept where it is, and says so", () => {
+    const { gameplayCommand } = renderPhone(placementState(), [
+      "mode:place-moving-xo-mark",
+    ]);
+    const oldest = screen.getByTestId("moving-xo-cell-0");
+    expect(oldest).toBeEnabled();
+    expect(oldest).toHaveAttribute("data-legal", "true");
+    expect(oldest).toHaveAccessibleName(/تنتقل أو تثبت مكانها/);
+    const board = screen.getByTestId("moving-xo-board");
+    expect(board).toHaveTextContent("ثبّتوها");
+    expect(board).not.toHaveTextContent("بتنتقل");
+    expect(
+      screen.getByText("حطوها في مربع فاضي، أو ثبّتوها مكانها"),
+    ).toBeInTheDocument();
+
+    fireEvent.click(oldest);
+    expect(gameplayCommand).toHaveBeenCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "place-moving-xo-mark",
+      payload: { cell: 0 },
+    });
+  });
+
+  it("offers no keeping when the server does not", () => {
+    // A server from before the rule: the mark still leaves wherever they tap.
+    renderPhone(placementState({ legalCells: [5, 6, 7, 8] }), [
+      "mode:place-moving-xo-mark",
+    ]);
+    expect(screen.getByTestId("moving-xo-cell-0")).toBeDisabled();
+    expect(screen.getByTestId("moving-xo-board")).toHaveTextContent("بتنتقل");
+    expect(document.body).not.toHaveTextContent("ثبّتوها");
+  });
+
+  it.each([
+    ["team-alpha", "علامتكم ثابتة مكانها!", "الدور على صقور الرياض"],
+    ["team-beta", "ثبّتوا علامتهم!", "جاكم الدور"],
+  ])("tells %s's phone that the mark was kept", (teamId, title, line) => {
+    const kept = answerState({
+      activeTeamId: "team-beta",
+      board: placementState().board,
+      lastMoveJson: JSON.stringify({
+        teamId: "team-alpha",
+        cell: 0,
+        fromCell: 0,
+        decisiveStarted: false,
+        resolvedAt: "2026-10-07T00:00:09.000Z",
+      }),
+    });
+    const actions =
+      teamId === "team-beta" ? ["mode:submit-moving-xo-answer"] : [];
+    const phone = () => (
+      <LiveSessionContext.Provider
+        value={
+          {
+            ...(context(vi.fn()) as object),
+            snapshot: {
+              sessionId: "session-1",
+              revision: 8,
+              serverTimestamp: "2026-10-07T00:00:10.000Z",
+              teams: TEAMS,
+              participants: [{ id: "me", displayName: "نورة", teamId }],
+              availableActions: [],
+            },
+          } as never
+        }
+      >
+        <MobileGameplayShell participantId="me">
+          <MovingXoPhonePanel runtime={runtime(kept, actions)} />
+        </MobileGameplayShell>
+      </LiveSessionContext.Provider>
+    );
+    const view = render(phone());
+    expect(screen.getByTestId("moving-xo-phone-kept")).toHaveTextContent(title);
+    expect(screen.getByTestId("moving-xo-phone-kept")).toHaveTextContent(line);
+
+    clock.elapsedMs = 3_000;
+    view.rerender(phone());
+    expect(screen.queryByTestId("moving-xo-phone-kept")).toBeNull();
   });
 
   it("converges when the turn moves on without keeping stale pending UI", () => {
