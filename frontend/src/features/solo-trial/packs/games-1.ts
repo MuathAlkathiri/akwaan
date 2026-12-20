@@ -1,4 +1,5 @@
 import type { TrialPack, TrialQuestion } from "../pack";
+import { ltr, question } from "./question";
 
 /**
  * The first trial: GTA 6, FIFA, Call of Duty and God of War, as the owner
@@ -11,35 +12,6 @@ import type { TrialPack, TrialQuestion } from "../pack";
 const GTA = "GTA 6";
 const FIFA = "فيفا";
 const COD = "كود";
-
-/** `[right]` marks the right option; the list is the display order. */
-function question(
-  id: string,
-  game: string,
-  prompt: string,
-  labels: (string | [string])[],
-  extra: Pick<TrialQuestion, "media" | "alternate"> = {},
-): TrialQuestion {
-  const options = labels.map((entry, index) => ({
-    id: String.fromCharCode(97 + index),
-    label: typeof entry === "string" ? entry : entry[0],
-  }));
-  const right = labels.findIndex((entry) => typeof entry !== "string");
-  return {
-    id,
-    game,
-    prompt,
-    options,
-    correctOptionId: options[right]?.id ?? "",
-    ...extra,
-  };
-}
-
-/**
- * An English name that ends in a mark or brackets, held together inside Arabic:
- * «Quick Step+» would otherwise show as «+Quick Step».
- */
-const ltr = (name: string) => `\u2066${name}\u2069`;
 
 const file = (name: string) => `/try/games-1/${name}`;
 

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { CURRENT_TRIAL_PACK } from "@/features/solo-trial/packs";
+import { OFFERED_TRIAL_PACKS } from "@/features/solo-trial/packs";
 import { trialMetadata } from "@/features/solo-trial/trial-metadata";
-import { TrialPage } from "@/features/solo-trial/trial-page";
+import { TrialStart } from "@/features/solo-trial/trial-start";
 
-export const metadata: Metadata = trialMetadata(CURRENT_TRIAL_PACK);
+export const metadata: Metadata = trialMetadata(
+  OFFERED_TRIAL_PACKS[0]!,
+  "/try",
+);
 
-/** The link that is posted: always the current pack. */
+/** The link that is posted: the player picks which trial to play. */
 export default function CurrentTrial() {
-  return <TrialPage pack={CURRENT_TRIAL_PACK} />;
+  return <TrialStart packs={OFFERED_TRIAL_PACKS} />;
 }

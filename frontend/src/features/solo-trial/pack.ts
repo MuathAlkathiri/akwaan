@@ -4,6 +4,9 @@
  * opponent's name is written anywhere else, so a new trial is a new file.
  */
 
+import { scoreNumberItem } from "./closest-rules";
+import { isPlayerCard, topFive, type Top5Action } from "./top5-rules";
+
 export type TrialLevel = "easy" | "medium" | "hard";
 export const TRIAL_LEVELS: readonly TrialLevel[] = ["easy", "medium", "hard"];
 
@@ -20,7 +23,7 @@ export interface TrialQuestion {
   alternate?: TrialQuestion;
 }
 
-export type TrialDrawingName = "car" | "boot" | "controller";
+export type TrialDrawingName = "car" | "boot" | "controller" | "shirt";
 
 /** One colour to remember, on a picture or on one of our own drawings. */
 export interface ColourItem {
@@ -33,6 +36,31 @@ export interface ColourItem {
   picture?: { url: string; alt: string };
   /** A drawing with its own colour: played when the picture cannot be. */
   alternate?: ColourItem;
+}
+
+/** One number to guess on a pointer, as «مين أقرب» asks it on a phone. */
+export interface NumberItem {
+  id: string;
+  prompt: string;
+  unit: string;
+  min: number;
+  max: number;
+  answer: number;
+  opponentAnswer: number;
+}
+
+export type ClosestRound =
+  | { form: "colour"; item: ColourItem }
+  | { form: "number"; item: NumberItem };
+
+/** One name of «أفضل 5»; the list they are written in is the deal. */
+export interface Top5Card {
+  id: string;
+  name: string;
+  /** Never on screen before the reveal, and neither is being in the five. */
+  value: number;
+  /** The opponent's move, on the cards that are theirs to decide. */
+  opponent?: Top5Action;
 }
 
 /** `trust` is the doubting read and `steal` the confident one, as in the Match. */
@@ -64,7 +92,15 @@ export interface RaceTurn {
 
 export type TrialChallenge =
   | { kind: "colour"; world: string; items: ColourItem[] }
+  | { kind: "closest"; world: string; rounds: ClosestRound[] }
   | { kind: "ryo"; world: string; turns: RyoTurn[] }
+  | {
+      kind: "top5";
+      world: string;
+      title: string;
+      unit: string;
+      cards: Top5Card[];
+    }
   | {
       kind: "race";
       world: string;
@@ -96,15 +132,25 @@ function questionsOf(challenge: TrialChallenge): TrialQuestion[] {
   return [];
 }
 
+function coloursOf(challenge: TrialChallenge): ColourItem[] {
+  if (challenge.kind === "colour") return challenge.items;
+  if (challenge.kind === "closest")
+    return challenge.rounds.flatMap((round) =>
+      round.form === "colour" ? [round.item] : [],
+    );
+  return [];
+}
+
 /** Every picture and clip a challenge may show. */
 export function trialFiles(
   challenge: TrialChallenge,
 ): NonNullable<TrialQuestion["media"]>[] {
-  return challenge.kind === "colour"
-    ? challenge.items.flatMap(({ picture }) =>
-        picture ? [{ type: "image" as const, ...picture }] : [],
-      )
-    : questionsOf(challenge).flatMap(({ media }) => media ?? []);
+  return [
+    ...coloursOf(challenge).flatMap(({ picture }) =>
+      picture ? [{ type: "image" as const, ...picture }] : [],
+    ),
+    ...questionsOf(challenge).flatMap(({ media }) => media ?? []),
+  ];
 }
 
 function questionProblems(question: TrialQuestion): string[] {
@@ -144,6 +190,40 @@ function colourProblems(item: ColourItem): string[] {
   return problems;
 }
 
+function numberProblems(item: NumberItem): string[] {
+  const problems: string[] = [];
+  const { min, max, answer, opponentAnswer } = item;
+  if ([answer, opponentAnswer].some((value) => !(value > min && value < max)))
+    problems.push(`${item.id}: an answer is outside its range`);
+  if (answer === opponentAnswer)
+    problems.push(`${item.id}: the opponent cannot be beaten`);
+  // The pointer starts in the middle: leaving it there must not be a way to win.
+  if (scoreNumberItem(item, Math.round((min + max) / 2)).winner !== "opponent")
+    problems.push(`${item.id}: the middle of its range is near enough to win`);
+  return problems;
+}
+
+function top5Problems({ cards }: TrialChallengeOf<"top5">): string[] {
+  const problems: string[] = [];
+  if (cards.length !== 10)
+    problems.push(`top5: has ${cards.length} cards, not 10`);
+  if (new Set(cards.map((card) => card.name)).size !== cards.length)
+    problems.push("top5: a name is dealt twice");
+  const inFive = topFive(cards);
+  const cutoff = inFive.at(-1)?.value;
+  if (cards.some((card) => card.value === cutoff && !inFive.includes(card)))
+    problems.push("top5: the cutoff is shared with a trap");
+  cards.forEach((card, at) => {
+    if (/\p{Nd}/u.test(card.name))
+      problems.push(`${card.id}: has a number in its name`);
+    if (isPlayerCard(at) && card.opponent)
+      problems.push(`${card.id}: the opponent moves on the player's card`);
+    if (!isPlayerCard(at) && !card.opponent)
+      problems.push(`${card.id}: the opponent has no move`);
+  });
+  return problems;
+}
+
 /** Everything wrong with a pack, one line each. Empty means it can be played. */
 export function validateTrialPack(pack: TrialPack): string[] {
   const problems: string[] = [];
@@ -159,12 +239,21 @@ export function validateTrialPack(pack: TrialPack): string[] {
       if (question.alternate) claim(question.alternate.id);
       problems.push(...questionProblems(question));
     }
-    if (challenge.kind === "colour") {
-      for (const item of challenge.items) {
-        claim(item.id);
-        if (item.alternate) claim(item.alternate.id);
-        problems.push(...colourProblems(item));
+    for (const item of coloursOf(challenge)) {
+      claim(item.id);
+      if (item.alternate) claim(item.alternate.id);
+      problems.push(...colourProblems(item));
+    }
+    if (challenge.kind === "closest") {
+      for (const round of challenge.rounds) {
+        if (round.form !== "number") continue;
+        claim(round.item.id);
+        problems.push(...numberProblems(round.item));
       }
+    }
+    if (challenge.kind === "top5") {
+      for (const card of challenge.cards) claim(card.id);
+      problems.push(...top5Problems(challenge));
     }
     if (challenge.kind === "ryo") {
       for (const turn of challenge.turns) {
