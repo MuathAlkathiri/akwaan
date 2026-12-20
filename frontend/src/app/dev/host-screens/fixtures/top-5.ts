@@ -95,11 +95,95 @@ const deciding = (
   modeState: {
     title: TITLE,
     phase: "deciding",
+    teamPlaces: 5,
     deadlineAt: at(secondsLeft * 1000),
     ownershipJson: ownershipJson(cardNumber - 1),
   },
   activeRound: cardRound(cardNumber),
 } as unknown as BenchRuntime);
+
+/** A deal where the first team has its five after seven cards. */
+const FULL_EARLY: Array<[string, string, string]> = [
+  ["e2", A, A],
+  ["e7", B, A],
+  ["e1", A, A],
+  ["e6", B, B],
+  ["e4", A, A],
+  ["e5", B, B],
+  ["e9", A, A],
+  ["e10", B, B],
+  ["e3", B, B],
+  ["e8", B, B],
+];
+
+/** Names as long as the cards are allowed to run. */
+const LONG_NAMES: Record<string, string> = {
+  e2: "زلاتان إبراهيموفيتش السويدي",
+  e7: "بيير إيميريك أوباميانغ الغابوني",
+  e1: "كريستيانو رونالدو دوس سانتوس",
+  e6: "رود فان نيستلروي الهولندي",
+  e4: "روبرت ليفاندوفسكي البولندي",
+  e5: "راؤول غونزاليس بلانكو الإسباني",
+  e9: "أندريه شيفتشينكو الأوكراني",
+  e10: "Pierre-Emerick Aubameyang",
+};
+
+/**
+ * One team full after card seven. `cardNumber` is the card placing itself, and
+ * `fromMs` when it comes up: a minute ahead holds «امتلأت أماكن …» still.
+ */
+const placing = (
+  cardNumber: number,
+  fromMs: number,
+  names: Record<string, string> = {},
+): BenchRuntime => {
+  const nameOf = (id: string) => names[id] ?? label(id);
+  const entryId = FULL_EARLY[cardNumber - 1]![0];
+  return {
+    status: "round-active",
+    scope: SCOPE,
+    availableActions: [],
+    modeState: {
+      title: TITLE,
+      phase: "placing",
+      teamPlaces: 5,
+      placingTeamId: B,
+      placingFrom: at(fromMs),
+      deadlineAt: null,
+      ownershipJson: JSON.stringify(
+        FULL_EARLY.slice(0, cardNumber - 1).map(
+          ([id, actingTeamId, ownerTeamId], index) => ({
+            turn: index + 1,
+            entryId: id,
+            label: nameOf(id),
+            actingTeamId,
+            ownerTeamId,
+            action: actingTeamId === ownerTeamId ? "keep" : "give",
+            resolutionReason: index < 7 ? "submitted" : "auto-placed",
+          }),
+        ),
+      ),
+    },
+    activeRound: {
+      id: `round-placing-${cardNumber}`,
+      sequence: cardNumber,
+      status: "active",
+      activeTeamId: B,
+      modeState: {
+        phase: "placing",
+        activeTeamId: B,
+        activeParticipantId: null,
+        cardNumber,
+        cardCount: 10,
+        assignmentSequence: null,
+        currentCardJson: JSON.stringify({ id: entryId, label: nameOf(entryId) }),
+      },
+      transitionRevision: cardNumber,
+      createdAt: "2026-12-15T17:59:40.000Z",
+      startedAt: "2026-12-15T17:59:40.000Z",
+    },
+  } as unknown as BenchRuntime;
+};
 
 /**
  * The 3-2-1 count before the first card: the card opens `opensInMs` from
@@ -156,8 +240,19 @@ export const top5: MechanicBenchFixture = {
     hurry: deciding(6, 4),
     // Card 5 was just slipped to the other team: «دسّوها عليهم!».
     slip: deciding(6, 29),
-    // The last card: both columns nearly full.
-    "last-card": deciding(10, 18),
+    // Card 9, the latest a team can be asked about.
+    "last-decision": deciding(9, 18),
+    // «امتلأت أماكن أسود الشمال!», then the rest place themselves.
+    full: placing(8, 60_000),
+    placing: placing(9, -600),
+    "placing-last": placing(10, -600),
+    "full-long": placing(8, 60_000, LONG_NAMES),
+    "placing-long": placing(9, -600, LONG_NAMES),
+    // A challenge that was running before the five places arrived.
+    "no-places": {
+      ...deciding(6, 22),
+      modeState: { ...deciding(6, 22).modeState, teamPlaces: null },
+    } as unknown as BenchRuntime,
     // Every card dealt, waiting on the reveal.
     completed: {
       status: "round-active",
@@ -178,8 +273,14 @@ export const top5: MechanicBenchFixture = {
     teammate: { participantId: "p-b1", runtime: deciding(6, 22) },
     // Mohammed's team waits, holding its cards.
     waiting: { participantId: "p-a1", runtime: deciding(6, 22) },
-    // Late in the deal: the waiting team holds many cards.
-    "waiting-full": { participantId: "p-a1", runtime: deciding(10, 18) },
+    // The first card: five places each.
+    "first-card": { participantId: "p-a1", runtime: deciding(1, 30, ["mode:decide-card"]) },
+    // Late in the deal: the waiting team has one place left.
+    "waiting-full": { participantId: "p-a1", runtime: deciding(8, 18) },
+    // Both teams' phones while the rest place themselves.
+    "full-own": { participantId: "p-a1", runtime: placing(8, 60_000) },
+    "full-other": { participantId: "p-b2", runtime: placing(9, -600) },
+    "full-own-long": { participantId: "p-a1", runtime: placing(8, 60_000, LONG_NAMES) },
     done: {
       participantId: "p-a1",
       runtime: {
@@ -194,7 +295,7 @@ export const top5: MechanicBenchFixture = {
     },
   },
   resultVariants: {
-    // Nothing caps how many cards one team ends up holding.
+    // Records from before each team had five places: one side may hold more.
     uneven: resultWith([A, A, B, A, A, B, A, A, B, A], A),
     "one-team": resultWith(Array.from({ length: 10 }, () => A), A),
   },
@@ -211,7 +312,8 @@ export const top5: MechanicBenchFixture = {
         actingTeamId,
         turn,
         action: actingTeamId === ownerTeamId ? "keep" : "give",
-        resolutionReason: "submitted",
+        // The first team had its five, so the tenth came by itself.
+        resolutionReason: turn === 9 ? "auto-placed" : "submitted",
       })),
       top5Counts: { [A]: 3, [B]: 2 },
       trapCounts: { [A]: 2, [B]: 3 },

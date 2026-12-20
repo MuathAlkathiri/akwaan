@@ -720,11 +720,23 @@ describe('Mechanic tutorial HTTP integration', () => {
     );
     expect(draft.outcome).toMatchObject({
       top5Counts: { 'team-a': 4, 'team-b': 1 },
-      trapCounts: { 'team-a': 2, 'team-b': 3 },
+      trapCounts: { 'team-a': 1, 'team-b': 4 },
       winnerTeam: 'team-a',
       matchPointDelta: 1,
       reason: 'top-5.win',
     });
+    // Team A is full after the eighth card, so the last two place themselves.
+    expect(
+      draft.outcome.ownership
+        .slice(8)
+        .map((record: { ownerTeam: string; resolutionReason?: string }) => [
+          record.ownerTeam,
+          record.resolutionReason,
+        ]),
+    ).toEqual([
+      ['team-b', 'auto-placed'],
+      ['team-b', 'auto-placed'],
+    ]);
     expect(saved.body.data.draft).toEqual(draft);
 
     const validation = await admin('post', '/validate', 'top-5')

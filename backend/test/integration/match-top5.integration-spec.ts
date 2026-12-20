@@ -586,7 +586,7 @@ describe('Match Top 5 integration', () => {
     ).assignments.find((entry) => entry.action === 'top5.decision')!;
   };
 
-  it('plays all ten cards, stops on its result, and reconciles automatically', async () => {
+  it('plays until a team is full, places the rest by itself, stops on its result, and reconciles automatically', async () => {
     const { sessionId, participants } = await startSession();
     const created = await createUnified(sessionId);
     expect(created.match.setupMode).toBe(MatchSetupMode.UNIFIED_PRECONFIGURED);
@@ -616,11 +616,29 @@ describe('Match Top 5 integration', () => {
       await boundContentItemIds(sessionId, 0, WorldChallengeSlotKey.SLOT_1),
     ).toEqual([contentItemId]);
 
-    // 2. Ten decisions, alternating teams, each from the one authorised phone.
-    const actions: string[] = [];
+    // 1b. The room's screen is up, so the count runs and the server's clock is
+    //     the one that moves the cards on from here.
+    await app.get(PresentationReady).execute({
+      sessionId,
+      actor: { kind: 'user', actorId: controllerId },
+      commandId: uuid(),
+      expectedSessionRevision: await sessionRevision(sessionId),
+      expectedRuntimeRevision: (await runtimeState(sessionId)).revision,
+      connectionId: 'test-shared-screen',
+    });
+    const opensAt = Date.parse(
+      String((await runtimeState(sessionId)).runtimeState.visibleFrom),
+    );
+    await new Promise((resolve) =>
+      setTimeout(resolve, Math.max(0, opensAt - Date.now()) + 50),
+    );
+
+    // 2. Decisions, alternating teams, each from the one authorised phone, until
+    //    the nine that are ever asked have filled a team.
+    const DECISIONS = ['keep', 'give', 'give', 'keep', 'keep', 'give', 'keep'];
     const deciders: string[] = [];
     const decidingTeams: string[] = [];
-    for (let turn = 0; turn < CARD_COUNT; turn += 1) {
+    for (let turn = 0; turn < DECISIONS.length; turn += 1) {
       const assignment = await assignedDecider(sessionId);
       deciders.push(assignment.participantId);
       decidingTeams.push(assignment.teamId);
@@ -656,22 +674,51 @@ describe('Match Top 5 integration', () => {
         ).rejects.toThrow(/moved past/);
       }
 
-      const action = turn % 2 === 0 ? 'keep' : 'give';
+      const action = DECISIONS[turn];
       await modeCommand(sessionId, holder, 'decide-card', {
         action,
         assignmentSequence: assignment.sequence,
       });
-      actions.push(action);
     }
-    expect(actions.filter((action) => action === 'keep')).toHaveLength(5);
-    expect(actions.filter((action) => action === 'give')).toHaveLength(5);
-    // A -> B -> A -> B across the ten cards…
+    // A -> B -> A -> B across the cards…
     expect(decidingTeams[0]).not.toBe(decidingTeams[1]);
     expect(decidingTeams[0]).toBe(decidingTeams[2]);
     // …and inside each team, its two players took turns.
     expect(new Set(deciders).size).toBe(4);
     expect(deciders[0]).not.toBe(deciders[2]);
     expect(deciders[0]).toBe(deciders[4]);
+
+    // 2b. The first team holds five. Nobody is asked again: the server's own
+    //     deadline places the last three names, and no phone may act.
+    const filled = await runtimeState(sessionId);
+    expect(filled.runtimeState.phase).toBe('placing');
+    expect(filled.activeRound!.activeParticipantId).toBeUndefined();
+    const placingTeamId = String(filled.runtimeState.placingTeamId);
+    expect(placingTeamId).not.toBe(decidingTeams[0]);
+    for (const participant of participants) {
+      await expect(
+        modeCommand(sessionId, participant, 'decide-card', { action: 'give' }),
+      ).rejects.toBeInstanceOf(LiveSessionForbiddenError);
+    }
+    // A refresh in the middle reads the same state, and no truth with it.
+    const midway = await snapshotOf(sessionId);
+    const sent = JSON.stringify(midway.gameplay);
+    expect(midway.gameplay!.modeState).toMatchObject({
+      phase: 'placing',
+      teamPlaces: 5,
+      placingTeamId,
+      deadlineAt: null,
+    });
+    expect(sent).not.toMatch(
+      /\\?"rank\\?"|resultJson|revealOrderJson|deckJson|entriesJson/,
+    );
+    const placedBy = Date.now() + 20_000;
+    while (
+      (await runtimeState(sessionId)).runtimeState.phase !== 'completed' &&
+      Date.now() < placedBy
+    ) {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
 
     const terminal = await runtimeState(sessionId);
     expect(terminal.runtimeState.phase).toBe('completed');
@@ -681,6 +728,21 @@ describe('Match Top 5 integration', () => {
     ) as Top5Result;
     const ownership = pluginResult.ownership as Top5Ownership[];
     expect(ownership).toHaveLength(CARD_COUNT);
+    // Five places each, and the last three landed without a decision.
+    for (const teamId of Object.keys(pluginResult.top5Counts)) {
+      expect(
+        ownership.filter((record) => record.ownerTeamId === teamId),
+      ).toHaveLength(5);
+    }
+    expect(
+      ownership
+        .slice(7)
+        .map((record) => [
+          record.ownerTeamId,
+          record.resolutionReason,
+          record.decidedByParticipantId,
+        ]),
+    ).toEqual(Array(3).fill([placingTeamId, 'auto-placed', null]));
     // Exactly one owner per entry, and every entry owned.
     expect(new Set(ownership.map((record) => record.entryId)).size).toBe(
       CARD_COUNT,

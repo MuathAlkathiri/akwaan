@@ -18,6 +18,7 @@ import {
 import {
   TOP5_ENTRY_COUNT,
   TOP5_RANKS,
+  TOP5_TEAM_PLACES,
   TOP5_TRAP_COUNT,
   LA_TAHRIQHA_CORRECT_COUNT,
   LA_TAHRIQHA_DISTRACTOR_COUNT,
@@ -609,6 +610,8 @@ export interface Top5TutorialOwnership {
   actingTeam: 'team-a' | 'team-b';
   ownerTeam: 'team-a' | 'team-b';
   action: 'keep' | 'give';
+  /** Only on a card that placed itself because the other team was full. */
+  resolutionReason?: 'auto-placed';
 }
 
 export interface Top5TutorialOutcome {
@@ -1404,8 +1407,23 @@ export function deriveTop5TutorialOutcome(
   >,
 ): Top5TutorialOutcome {
   const teams: ['team-a', 'team-b'] = ['team-a', 'team-b'];
+  const held = { 'team-a': 0, 'team-b': 0 };
   const ownership: Top5TutorialOwnership[] = input.decisions.map(
     (decision, index) => {
+      // As in the live challenge: once a team is full, the rest go to the other
+      // one and what the scenario says about those cards no longer counts.
+      const fullTeam = teams.find((team) => held[team] >= TOP5_TEAM_PLACES);
+      if (fullTeam) {
+        const placedWith = fullTeam === 'team-a' ? 'team-b' : 'team-a';
+        return {
+          turn: index + 1,
+          entryId: input.entries[index]?.id ?? '',
+          actingTeam: placedWith,
+          ownerTeam: placedWith,
+          action: 'keep',
+          resolutionReason: 'auto-placed',
+        };
+      }
       const actingTeam =
         input.startingTeam === 'team-a'
           ? index % 2 === 0
@@ -1420,6 +1438,7 @@ export function deriveTop5TutorialOutcome(
           : actingTeam === 'team-a'
             ? 'team-b'
             : 'team-a';
+      held[ownerTeam] += 1;
       return {
         turn: index + 1,
         entryId: input.entries[index]?.id ?? '',

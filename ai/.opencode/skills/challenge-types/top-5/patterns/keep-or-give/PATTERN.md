@@ -12,10 +12,12 @@ a delayed staged reveal.
 
 ## Interaction Shape
 
-The server shuffles ten entries once. Exactly two teams alternate for ten
-fifteen-second turns. `keep` assigns to the acting team; `give` assigns to the
-opponent; a host skip means `keep`. Recipient is public, but validity and rank
-are hidden. The server owns the reveal order and withholds it until resolution.
+The server shuffles ten entries once. Exactly two teams alternate in
+fifteen-second turns, each holding at most five cards. `keep` assigns to the
+acting team; `give` assigns to the opponent; a host skip means `keep`. Once one
+team is full, the rest go to the other team by themselves. Recipient is public,
+but validity and rank are hidden. The server owns the reveal order and withholds
+it until resolution.
 
 Players do not rank entries manually.
 
@@ -37,7 +39,7 @@ One continuous ContentItem with:
 ## Interaction Payload Shape
 
 `variant`, title, prompt, ranking basis, source data, ten entries (five ranked,
-five traps), turn count 10, team count 2, turn deadline 15, actions
+five traps), five places per team, team count 2, turn deadline 15, actions
 KEEP/GIVE, and timeout action KEEP. Entry media is optional.
 
 ## Resolution Payload Shape

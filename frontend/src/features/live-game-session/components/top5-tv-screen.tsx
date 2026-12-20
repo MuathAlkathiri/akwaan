@@ -16,6 +16,9 @@ import styles from "./top5.module.css";
 import {
   TOP5_COPY,
   top5CardLine,
+  top5FullLine,
+  top5PlacingLine,
+  top5RestLine,
 } from "./top5-view-model";
 
 /** One side of «أفضل 5» on the room's screen. */
@@ -37,12 +40,20 @@ export interface Top5TvSlip {
   cardNumber: number;
 }
 
+/** One team is full: the rest go to `teamId`, with nobody deciding. */
+export interface Top5TvPlacing {
+  teamId: string;
+  /** «امتلأت أماكن …» is still up; the next name has not come yet. */
+  notice: boolean;
+}
+
 /**
  * «أفضل 5» on the room's screen while the cards are dealt: the topic in the
  * top row with the card count and its clock, each team's cards along the top
  * of its side, the card in the middle, and the two phones — the deciding
  * team's lit with its two buttons, the other's dark with its cards. Right
- * after a give, «دسّوها عليهم!»: the card flies to the other team.
+ * after a give, «دسّوها عليهم!»: the card flies to the other team. Once a team
+ * has its five, «امتلأت أماكن …!», then each name left goes to the other.
  *
  * Display only. Nothing here decides or sends anything.
  */
@@ -55,6 +66,8 @@ export function Top5TvScreen({
   clock,
   teams,
   activeTeamId,
+  places,
+  placing,
   slip,
   rayColor,
 }: {
@@ -66,6 +79,9 @@ export function Top5TvScreen({
   clock?: { seconds: number; fraction: number };
   teams: readonly [Top5TvTeam, Top5TvTeam];
   activeTeamId: string;
+  /** How many places each team has; without it, the cards alone are drawn. */
+  places?: number;
+  placing?: Top5TvPlacing;
   slip?: Top5TvSlip;
   rayColor: string;
 }) {
@@ -76,7 +92,28 @@ export function Top5TvScreen({
     const cards = slip
       ? team.cards.filter((owned) => owned.id !== slip.entryId)
       : team.cards;
-    const top = <OwnedCards teamName={team.name} cards={cards} />;
+    const top = places ? (
+      <TeamPlaces teamName={team.name} cards={cards} places={places} />
+    ) : (
+      <OwnedCards teamName={team.name} cards={cards} />
+    );
+    if (placing) {
+      const takes = team.id === placing.teamId;
+      return {
+        id: team.id,
+        name: team.name,
+        slot: team.slot,
+        status: takes ? TOP5_COPY.takesRest : TOP5_COPY.fullStatus,
+        phone: (
+          <DrawnPhone
+            slot={team.slot}
+            state={takes ? "dealt" : "holding"}
+            tilt={tilt}
+          />
+        ),
+        top,
+      } satisfies FieldTeam;
+    }
     if (slip) {
       const from = team.id === slip.fromTeamId;
       return {
@@ -121,7 +158,8 @@ export function Top5TvScreen({
           tilt={tilt}
         />
       ),
-      ...(active ? { phoneClassName: "-mb-[78px]" } : {}),
+      // Five places take the height the raised phone would stand in.
+      ...(active && !places ? { phoneClassName: "-mb-[78px]" } : {}),
       top,
     } satisfies FieldTeam;
   }) as [FieldTeam, FieldTeam];
@@ -133,11 +171,26 @@ export function Top5TvScreen({
       )
     : 0;
 
+  const taking = placing
+    ? teams.find((team) => team.id === placing.teamId)
+    : undefined;
+  const full = placing
+    ? teams.find((team) => team.id !== placing.teamId)
+    : undefined;
+
   return (
     <section
       dir="rtl"
       data-testid="top5-panel"
-      data-moment={slip ? "slip" : "deciding"}
+      data-moment={
+        placing
+          ? placing.notice
+            ? "full"
+            : "placing"
+          : slip
+            ? "slip"
+            : "deciding"
+      }
       className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
     >
       <span data-testid="top5-card-counter" className="sr-only">
@@ -171,7 +224,9 @@ export function Top5TvScreen({
               </span>
             </span>
           ) : (
-            <span className="flex items-center gap-3.5">
+            // As tall without the ring, so the field does not jump when the
+            // rest start placing themselves and the clock goes.
+            <span className="flex min-h-[76px] items-center gap-3.5">
               <span className="whitespace-nowrap text-[20px] font-bold leading-7">
                 {top5CardLine(shownNumber, cardCount)}
               </span>
@@ -190,7 +245,24 @@ export function Top5TvScreen({
         teams={fieldTeams}
         rayColor={rayColor}
         center={
-          slip ? (
+          placing?.notice && full && taking ? (
+            <div
+              data-testid="top5-full"
+              className="flex size-full flex-col items-center justify-center gap-7 px-5 text-center"
+            >
+              <strong
+                className={cn(
+                  "inline-block max-w-full rounded-2xl border-[3.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-[26px] pb-2 pt-0.5 font-play text-[36px] font-bold leading-[54px] shadow-[4px_5px_0_hsl(var(--brand-navy))] [overflow-wrap:anywhere] [text-wrap:balance]",
+                  styles.fullStamp,
+                )}
+              >
+                <BidiText>{top5FullLine(full.name)}</BidiText>
+              </strong>
+              <span className="text-[25px] font-bold leading-[38px] [text-wrap:balance]">
+                <BidiText>{top5RestLine(taking.name)}</BidiText>
+              </span>
+            </div>
+          ) : slip ? (
             <SlipCenter
               label={slip.label}
               rightToLeft={teams[fromIndex]!.slot === "1"}
@@ -206,15 +278,73 @@ export function Top5TvScreen({
                   testId="top5-current-card"
                   className={styles.cardIn}
                 />
-                <span className="text-center text-[25px] font-bold leading-[38px]">
-                  {TOP5_COPY.ask}
-                </span>
+                {taking ? (
+                  <span
+                    data-testid="top5-placing-line"
+                    className="text-center text-[25px] font-bold leading-[38px] [text-wrap:balance]"
+                  >
+                    <BidiText>{top5PlacingLine(taking.name)}</BidiText>
+                  </span>
+                ) : (
+                  <span className="text-center text-[25px] font-bold leading-[38px]">
+                    {TOP5_COPY.ask}
+                  </span>
+                )}
               </div>
             )
           )
         }
       />
     </section>
+  );
+}
+
+/**
+ * A team's places down the top of its side: all of them from the first card,
+ * each taking the name that lands in it.
+ */
+function TeamPlaces({
+  teamName,
+  cards,
+  places,
+}: {
+  teamName: string;
+  cards: Top5TvTeam["cards"];
+  places: number;
+}) {
+  return (
+    <ul
+      aria-label={`بطاقات ${teamName}`}
+      data-testid="top5-team-cards"
+      className="absolute inset-x-0 top-3.5 z-[1] m-0 grid list-none gap-1.5 p-0"
+    >
+      {Array.from({ length: places }, (_unused, index) => {
+        const owned = cards[index];
+        return (
+          <li
+            key={owned?.id ?? `place-${index}`}
+            data-testid="top5-place"
+            data-filled={owned ? "true" : "false"}
+            className={cn(
+              "box-border flex h-11 min-w-0 items-center gap-2 rounded-[13px] px-3.5",
+              owned
+                ? "border-[2.5px] border-[hsl(var(--brand-navy))] bg-white"
+                : "border-[2.5px] border-dashed border-[hsl(var(--brand-navy)/0.4)] bg-white/50",
+              owned && styles.chipIn,
+            )}
+          >
+            {owned && (
+              <>
+                <bdi className="min-w-0 flex-1 truncate text-[22px] font-bold leading-[38px]">
+                  {owned.label}
+                </bdi>
+                {owned.slipped && <SlippedTag />}
+              </>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

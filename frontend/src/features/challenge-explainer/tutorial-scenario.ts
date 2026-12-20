@@ -159,6 +159,8 @@ export interface Top5TutorialScenario {
       actingTeam: "team-a" | "team-b";
       ownerTeam: "team-a" | "team-b";
       action: "keep" | "give";
+      /** The other team had its five, so nobody decided this one. */
+      resolutionReason?: "auto-placed";
     }>;
     top5Counts: Record<"team-a" | "team-b", number>;
     trapCounts: Record<"team-a" | "team-b", number>;

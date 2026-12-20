@@ -132,6 +132,8 @@ export const TOP5_RANKED_COUNT = 5;
 export const TOP5_RANKS: readonly number[] = [1, 2, 3, 4, 5];
 /** The remaining five score nothing. */
 export const TOP5_TRAP_COUNT = TOP5_ENTRY_COUNT - TOP5_RANKED_COUNT;
+/** The most cards one team may hold; both teams always end with five. */
+export const TOP5_TEAM_PLACES = TOP5_ENTRY_COUNT / 2;
 /** Seconds one team has to decide keep-or-give on the card in front of it. */
 /** Each card waits this long; on expiry it stays with the team deciding it. */
 export const TOP5_TURN_SECONDS = Number(process.env.TOP5_TURN_SECONDS ?? 30);

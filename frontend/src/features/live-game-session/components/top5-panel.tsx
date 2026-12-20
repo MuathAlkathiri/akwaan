@@ -26,6 +26,7 @@ import { Top5TvScreen, type Top5TvTeam } from "./top5-tv-screen";
 import {
   Top5PhoneDecide,
   Top5PhoneDone,
+  Top5PhonePlacing,
   Top5PhoneWait,
 } from "./top5-phone-screen";
 import { useTop5TvSounds } from "./use-top5-tv-sounds";
@@ -71,8 +72,10 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
       ),
     [runtime.modeState, round?.modeState],
   );
-  const canDecide = runtime.availableActions.includes("mode:decide-card");
   const completed = play.phase === "completed";
+  const placing = play.phase === "placing";
+  const canDecide =
+    !placing && runtime.availableActions.includes("mode:decide-card");
 
   const serverAnchorMs = snapshot ? Date.parse(snapshot.serverTimestamp) : NaN;
   const serverNowMs = Number.isFinite(serverAnchorMs)
@@ -84,12 +87,24 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     play.cardNumber === 1 && !completed && serverNowMs !== undefined
       ? challengeCountWindow({ visibleFrom: play.visibleFrom, serverNowMs })
       : undefined;
+  // One team is full: «امتلأت أماكن …» until the server's `placingFrom`, then
+  // the names left, one at a time, to the other team.
+  const placingFromMs = play.placingFrom
+    ? Date.parse(play.placingFrom)
+    : undefined;
+  const fullNotice =
+    placing &&
+    placingFromMs !== undefined &&
+    serverNowMs !== undefined &&
+    serverNowMs < placingFromMs;
   const remainingMs = useInteractionDeadline(play.deadlineAt, completed);
   const clock = play.deadlineAt ? top5Clock(remainingMs) : undefined;
   const slip = top5SlipMoment(play, serverNowMs);
-  const dealtAtMs = play.deadlineAt
-    ? Date.parse(play.deadlineAt) - TOP5_TURN_SECONDS * 1000
-    : undefined;
+  const dealtAtMs = placing
+    ? placingFromMs
+    : play.deadlineAt
+      ? Date.parse(play.deadlineAt) - TOP5_TURN_SECONDS * 1000
+      : undefined;
   const cardFresh =
     dealtAtMs === undefined ||
     serverNowMs === undefined ||
@@ -98,7 +113,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
   const sounds = useTop5TvSounds({
     enabled: countdownSurface === "stage" && !phone,
     cardKey:
-      !completed && !slip && !countWindow && play.card
+      !completed && !slip && !countWindow && !fullNotice && play.card
         ? `${runtime.runtimeId}:${round?.id}:${play.cardNumber}`
         : undefined,
     cardFresh,
@@ -179,6 +194,17 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     const own = personOf(participantId);
     const decidingTeam = allTeams.find((team) => team.id === play.activeTeamId);
     const ownTeamId = own?.teamId;
+    const places = play.teamPlaces;
+    if (placing && play.placingTeamId) {
+      return (
+        <Top5PhonePlacing
+          ownFull={Boolean(ownTeamId) && ownTeamId !== play.placingTeamId}
+          takingSlot={teamIdentityOf(play.placingTeamId, allTeams).slot}
+          cards={ownTeamId ? cardsOf(ownTeamId) : []}
+          {...(places ? { places } : {})}
+        />
+      );
+    }
     if (!canDecide && ownTeamId && ownTeamId !== play.activeTeamId) {
       return (
         <Top5PhoneWait
@@ -187,10 +213,12 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
             slot: teamIdentityOf(play.activeTeamId, allTeams).slot,
           }}
           cards={cardsOf(ownTeamId)}
+          {...(places ? { places } : {})}
         />
       );
     }
     if (!play.card) return <Top5PhoneDone />;
+    const held = cardsOf(play.activeTeamId).length;
     return (
       <Top5PhoneDecide
         title={play.title}
@@ -202,6 +230,14 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         deciding={deciding}
         disabled={connection !== "connected"}
         onDecide={decide}
+        {...(places
+          ? {
+              placesLeft: {
+                own: places - held,
+                other: places - (play.ownership.length - held),
+              },
+            }
+          : {})}
         {...(!canDecide && decider
           ? {
               decider: {
@@ -281,6 +317,10 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
       {...(clock ? { clock } : {})}
       teams={teams}
       activeTeamId={play.activeTeamId}
+      {...(play.teamPlaces ? { places: play.teamPlaces } : {})}
+      {...(placing && play.placingTeamId
+        ? { placing: { teamId: play.placingTeamId, notice: fullNotice } }
+        : {})}
       {...(slip
         ? {
             slip: {
