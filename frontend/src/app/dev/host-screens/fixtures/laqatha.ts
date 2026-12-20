@@ -94,13 +94,21 @@ const wrong = (over: ModeState = {}) =>
 
 const NAVIGATOR = { teamId: "team-a", participantId: "p-a2", isCaptain: false };
 
-const resolved = (winner: boolean, over: ModeState = {}) =>
+/** The longest film name on the books, and one with an apostrophe. */
+const LONGEST_TITLE = "Pirates of the Caribbean: The Curse of the Black Pearl";
+const APOSTROPHE_TITLE = "Schindler's List";
+
+const resolved = (
+  winner: boolean,
+  over: ModeState = {},
+  title = "Interstellar",
+) =>
   base(winner ? 3 : 5, {
     phase: "resolved",
     deadlineAt: at(14_000),
     cluesJson: JSON.stringify(CLUES.slice(0, winner ? 3 : 5)),
     revealJson: JSON.stringify({
-      title: "Interstellar",
+      title,
       resolvedAt: at(-1_000),
       winnerTeamId: winner ? "team-a" : null,
       solvedAtClue: winner ? 3 : null,
@@ -123,9 +131,9 @@ const counting = (over: ModeState = {}) =>
     ...over,
   });
 
-const resolvedFor = (winner: boolean) =>
+const resolvedFor = (winner: boolean, title?: string) =>
   // The reveal of the next-to-last clues: the reference keeps 4 and 5 unread.
-  resolved(winner, winner ? {} : { revealedClueCount: 3 });
+  resolved(winner, winner ? {} : { revealedClueCount: 3 }, title);
 
 export const laqatha: MechanicBenchFixture = {
   modeKey: "laqatha",
@@ -150,6 +158,18 @@ export const laqatha: MechanicBenchFixture = {
       navigator: NAVIGATOR,
     } as Partial<BenchRuntime>),
     none: state(resolvedFor(false), {
+      availableActions: ["mode:advance-laqatha"],
+      navigator: NAVIGATOR,
+    } as Partial<BenchRuntime>),
+    "reveal-long": state(resolvedFor(true, LONGEST_TITLE), {
+      availableActions: ["mode:advance-laqatha"],
+      navigator: NAVIGATOR,
+    } as Partial<BenchRuntime>),
+    "none-long": state(resolvedFor(false, LONGEST_TITLE), {
+      availableActions: ["mode:advance-laqatha"],
+      navigator: NAVIGATOR,
+    } as Partial<BenchRuntime>),
+    "reveal-apostrophe": state(resolvedFor(true, APOSTROPHE_TITLE), {
       availableActions: ["mode:advance-laqatha"],
       navigator: NAVIGATOR,
     } as Partial<BenchRuntime>),

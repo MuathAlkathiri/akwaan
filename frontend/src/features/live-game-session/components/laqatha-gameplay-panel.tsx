@@ -50,6 +50,7 @@ import {
   LaqathaPhoneWait,
   LaqathaPlayerFigure,
 } from "./laqatha-phone-screen";
+import { BidiText } from "@/components/akwaan/bidi-text";
 import { personPhrase } from "../match/person-phrases";
 
 /** The last stretch of the answer window that ticks. */
@@ -337,7 +338,7 @@ export function LaqathaGameplayPanel({
               ? `عرفوه من الدليل ${reveal.solvedAtClue ?? ""}!`
               : "محد عرفه!"
           }
-          line={reveal.title}
+          line={<BidiText>{reveal.title}</BidiText>}
           nav={
             canAdvance
               ? {
