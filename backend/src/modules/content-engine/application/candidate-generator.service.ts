@@ -5380,6 +5380,15 @@ export class CandidateGeneratorService {
                   ...(clip.source.itunesTrackId
                     ? { itunesTrackId: clip.source.itunesTrackId }
                     : {}),
+                  ...(clip.source.directAudioUrl
+                    ? { directAudioUrl: clip.source.directAudioUrl }
+                    : {}),
+                  ...(clip.source.pageUrl
+                    ? { pageUrl: clip.source.pageUrl }
+                    : {}),
+                  ...(clip.source.licenceNote
+                    ? { licenceNote: clip.source.licenceNote }
+                    : {}),
                   startSeconds: clip.startSeconds,
                   durationSeconds: clip.durationSeconds,
                 },

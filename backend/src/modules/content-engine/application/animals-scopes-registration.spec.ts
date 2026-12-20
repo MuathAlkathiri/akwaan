@@ -46,12 +46,27 @@ interface ScopeCase {
   numbers: Array<[string, number]>;
   /** Text families added 2026-12-19 (D-142); `animals-researched-banks.spec.ts` pins them. */
   researched: string[];
+  /** Ceiling-free open families added 2026-12-20 (fact-verified by engine). */
+  openFamilies: string[];
 }
+
+const SHARED_OPEN_FAMILIES = [
+  'animal-clue-card',
+  'animal-photo-open',
+  'survival-and-defense',
+  'body-superpowers',
+  'which-animal-can',
+  'myth-buster-open',
+  'habitat-and-life',
+  'natural-records-open',
+  'life-cycle-numbers',
+  'body-counts-open',
+];
 
 const CASES: ScopeCase[] = [
   {
     scopeKey: 'marine',
-    aliases: ['marine', 'البحر'],
+    aliases: ['marine', 'بحرية', 'البحر'],
     pictures: [
       'الحوت',
       'الدلفين',
@@ -104,10 +119,11 @@ const CASES: ScopeCase[] = [
       'sea-tricks',
       'sea-surprises',
     ],
+    openFamilies: SHARED_OPEN_FAMILIES,
   },
   {
     scopeKey: 'birds',
-    aliases: ['birds', 'الطيور'],
+    aliases: ['birds', 'طيور', 'الطيور'],
     pictures: [
       'الصقر',
       'النسر',
@@ -168,10 +184,11 @@ const CASES: ScopeCase[] = [
       ['emperor-penguin-deepest-recorded-dive', 564],
     ],
     researched: ['birds-numbers-close', 'birds-tricks', 'birds-stories'],
+    openFamilies: [...SHARED_OPEN_FAMILIES, 'animal-arabic-names'],
   },
   {
     scopeKey: 'desert',
-    aliases: ['desert', 'البادية', 'الصحراء'],
+    aliases: ['desert', 'صحراوية', 'البادية', 'الصحراء'],
     pictures: [
       'الجمل',
       'المها',
@@ -215,6 +232,7 @@ const CASES: ScopeCase[] = [
       'desert-tricks',
       'desert-truth',
     ],
+    openFamilies: [...SHARED_OPEN_FAMILIES, 'animal-arabic-names'],
   },
 ];
 
@@ -300,9 +318,10 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
         'myth-or-fact': 'active',
         'animal-stat-estimate': 'active',
         'animal-lookalike': 'paused',
-        'animal-voice-mimic': 'paused',
+        'animal-voice-mimic': 'active',
         'qassa-athar-animals': 'active',
         ...Object.fromEntries(scope.researched.map((key) => [key, 'active'])),
+        ...Object.fromEntries(scope.openFamilies.map((key) => [key, 'active'])),
       });
       for (const f of catalog().families.filter((x) => x.status === 'paused'))
         expect(f.pausedReason).toBeTruthy();
@@ -401,8 +420,12 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
       });
 
       it.each(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'])(
-        'plans a different bank entry for every slot of a three-question batch (seed %s)',
+        'plans a different bank entry for every slot of a three-question bank-backed batch (seed %s)',
         (seed) => {
+          const bankCatalog = {
+            ...catalog(),
+            families: catalog().families.filter((f) => Boolean(f.bank?.length)),
+          };
           for (const mechanicKey of ['closest', 'read-your-opponent']) {
             const slots = allocateCreativeSlots({
               worldKey: 'animals',
@@ -410,7 +433,7 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
               mechanicKey,
               count: 3,
               difficultyQuotas: { medium: 3 },
-              catalog: catalog(),
+              catalog: bankCatalog,
               seed: `animals-${scope.scopeKey}-${mechanicKey}-${seed}`,
             }).slots;
             const { plans, unplanned } = planFamilyBank({

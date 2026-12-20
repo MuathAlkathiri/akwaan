@@ -1,4 +1,4 @@
-# Scope: Desert (البادية)
+# Scope: Desert (صحراوية)
 
 Passed Gate 1 on 2026-12-12 (owner). The slug stays `desert`; players see
 «البادية». Families and worked examples from the Families role,
@@ -8,7 +8,7 @@ fact bank in `KNOWLEDGE.md`.
 
 - `scopeId`: `animals.desert`
 - `worldId`: `animals`
-- Player-facing name: «البادية».
+- Player-facing name: «صحراوية».
 - The rule of the World (owner): a picture answer is an animal most Saudis
   know at first sight, **with one common Arabic name**.
 - Boundary: the 11 picture animals the owner approved: الجمل، المها، الضب،

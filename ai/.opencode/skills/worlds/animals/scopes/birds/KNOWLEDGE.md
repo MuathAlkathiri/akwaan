@@ -1287,7 +1287,7 @@ The two picture families declare `subjectPresentation`.
     {
       "familyKey": "animal-voice-mimic",
       "name": "قلّد الحيوان",
-      "description": "مقطع صوت حيوان حقيقي من السكوب، من 3 إلى 8 ثواني، من مصدر مفتوح (Wikimedia Commons أو Freesound، برخصة CC0 أو CC BY أو CC BY-SA، ونكتب اسم صاحب المقطع)، والفريقين يقلّدونه بالتسجيل (D-129). صوت حيوان صافي بدون كلام ولا موسيقى، وvoiceClipKind «sound-effect».",
+      "description": "مقطع صوت حيوان حقيقي من السكوب بمدة 2 إلى 4 ثوانٍ كحد أقصى (قرار المالك 2026-12-20)، من مصدر مفتوح الرخصة (Wikimedia Commons أو Freesound: PD / CC0 / CC BY / CC BY-SA)، والفريقان يقلّدونه بالتسجيل في «مين أقرب» (D-129) بنوع `sound-effect` و`maxRecordSeconds: 5`. المقاطع المختارة ومصادرها في `content-sources/animals/voice-mimic-clips.json`: صياح الديك، أذان الديك السريع، صرخة النسر، نعيب الغراب، بطبطة البطة، صيحة الطاووس، صياح النورس، نقر نقّار الخشب، نداء البجع، صيحة الببغاء، نعيق البومة.",
       "playerSolve": "اسمع النبرة والإيقاع، وقلّدها بأقرب إحساس.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1302,8 +1302,22 @@ The two picture families declare `subjectPresentation`.
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
-      "pausedReason": "موقوفة بقرار المنسّق مثل wild: ما فيه مقاطع مسموعة ومؤكدة"
+      "status": "active",
+      "variants": [
+        {
+          "key": "classic-bird-call",
+          "name": "صياح ونداء مشهور",
+          "brief": "صياح الديك أو نعيب الغراب أو بطبطة البطة أو نعيق البومة أو صيحة الطاووس (2–4 ثوانٍ، sound-effect)",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "sharp-or-rhythmic",
+          "name": "صرخة أو إيقاع طائر",
+          "brief": "صرخة النسر أو صياح النورس أو صيحة الببغاء أو نداء البجع أو نقر نقّار الخشب (2–4 ثوانٍ، sound-effect)",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 11
     },
     {
       "familyKey": "qassa-athar-animals",
@@ -3210,6 +3224,362 @@ The two picture families declare `subjectPresentation`.
             "تقيسها على الشيب والعمر",
             "الذيل الأطول يعني أكبر عمر"
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-clue-card",
+      "name": "عرفه من تلميح",
+      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «طيور»: الطيور بجميع بيئاتها (الجوارح، الطيور البحرية مثل البطريق والنورس، الطيور الصحراوية، طيور المزارع والزينة والغابات). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الخفاش (ثديي وليس طائرًا) وباقي الحيوانات غير الطائرة. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`).",
+      "playerSolve": "اقرأ التلميح السريع واربط الصفة المميزة بالحيوان الواحد الذي تنطبق عليه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "famous-trait",
+          "name": "صفة ما تخطئها",
+          "brief": "تلميح قصير عن صفة جسدية أو قدرة شهيرة تخص حيوانًا واحدًا في «طيور»؛ الجواب اسم الحيوان العربي الشائع."
+        },
+        {
+          "key": "behavior-clue",
+          "name": "حركة معروفة عنه",
+          "brief": "تلميح قصير عن سلوك أو عادة مميزة يعرفها الناس عن حيوان واحد في «طيور»؛ بدون ذكر اسمه أو جزء من اسمه."
+        },
+        {
+          "key": "nickname-or-title",
+          "name": "لقبه المشهور",
+          "brief": "لقب أو وصف شعبي أو وثائقي شهير لحيوان واحد في «طيور»؛ الجواب اسم الحيوان فقط."
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-photo-open",
+      "name": "صورة مفتوحة من السكوب",
+      "description": "صورة فوتوغرافية حقيقية لحيوان معروف من سكوب «طيور» (الطيور بجميع بيئاتها (الجوارح، الطيور البحرية مثل البطريق والنورس، الطيور الصحراوية، طيور المزارع والزينة والغابات)) يتوسع بها المحرك خارج القائمة المقفولة بشرط أن يكون للحيوان اسم عربي شائع واحد واضح للجمهور السعودي. صورة فوتوغرافية حقيقية واضحة بضوء النهار؛ ممنوع أدوات الصقارة (البرقع والقفاز) أو صيد أو طيور مطبوخة أو رسم أو توليد ذكاء اصطناعي. ممنوع: الخفاش (ثديي وليس طائرًا) وباقي الحيوانات غير الطائرة.",
+      "playerSolve": "تعرّف على الحيوان من صورته الحقيقية بسرعة، واكتب اسمه الشائع.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "in-action",
+          "name": "في حركة طبيعية",
+          "brief": "صورة حقيقية لحيوان من «طيور» أثناء الحركة أو السلوك الطبيعي في بيئته بوضوح كامل."
+        },
+        {
+          "key": "clear-pose",
+          "name": "لقطة واضحة بالنهار",
+          "brief": "صورة فوتوغرافية حادة لحيوان معروف من «طيور» يظهر جسمه بوضوح بدون زجاج أو لافتات."
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-arabic-names",
+      "name": "اسم الصغير واللقب",
+      "description": "سؤال سريع في القنبلة عن اسم صغير الحيوان أو كنيته/لقبه العربي المتداول في سكوب «طيور» (مثل: الفرخ، الكتكوت، الزغلول (الحمام)، الهيثم (النسر/الصقر)، الرأل (النعامة).). نستخدم فقط الأسماء المعروفة فعليًا لدى الجمهور السعودي والخليجي، لا الألفاظ المعجمية المهجورة، ويتحقق المحرك من المعلومة عبر `fact-verify`.",
+      "playerSolve": "اربط اسم الصغير أو اللقب العربي بالحيوان الصحيح فورًا.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "baby-name",
+          "name": "وش يسمّون صغيره؟",
+          "brief": "تُذكر تسمية الصغير المعروفة بالعربي ويسأل اللاعب عن الحيوان (أو العكس بوضوح تام) ضمن «طيور»."
+        },
+        {
+          "key": "group-or-title",
+          "name": "كنيته أو اسمه الثاني",
+          "brief": "كنية أو لقب عربي مشهور لحيوان من «طيور» واللاعب يسمّي الحيوان."
+        }
+      ]
+    },
+    {
+      "familyKey": "survival-and-defense",
+      "name": "حيل البقاء والدفاع",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن حيلة دفاع أو صيد أو هروب حقيقية ومفاجئة لحيوان من سكوب «طيور». الخيارات الغلط الثلاثة معقولة لكنها خاطئة بشكل مؤكد، ويبحث المحرك ويتحقق من الحقيقة عبر `fact-verify` بدون سقف عددي. ممنوع: الخفاش (ثديي وليس طائرًا) وباقي الحيوانات غير الطائرة.",
+      "playerSolve": "استنتج الحيلة الحقيقية اللي يسويها الحيوان، واقرأ ثقة خصمك في الجواب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "defense-trick",
+          "name": "وش يسوي لو انحشر؟",
+          "brief": "موقف خطر يتعرض له حيوان من «طيور»، والسؤال عن تصرفه الدفاعي الحقيقي الموثّق."
+        },
+        {
+          "key": "hunting-or-foraging",
+          "name": "كيف يصيد أو ياكل؟",
+          "brief": "طريقة صيد أو تغذية ذكية أو غريبة لحيوان من «طيور» مع 3 خيارات قريبة وخطأ مؤكد."
+        }
+      ]
+    },
+    {
+      "familyKey": "body-superpowers",
+      "name": "قدرات جسدية عجيبة",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «طيور». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الخفاش (ثديي وليس طائرًا) وباقي الحيوانات غير الطائرة.",
+      "playerSolve": "ميّز القدرة الجسدية الحقيقية بين 4 احتمالات منطقية.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "senses-and-organs",
+          "name": "حواس وأعضاء غريبة",
+          "brief": "ميزة حقيقية في حواس أو أعضاء حيوان من «طيور» يتوقع اللاعب غيرها."
+        },
+        {
+          "key": "sleep-and-camouflage",
+          "name": "كيف ينام أو يتخفّى؟",
+          "brief": "طريقة نوم أو تمويه أو تنفس غريبة لحيوان من «طيور» موثّقة علميًا."
+        }
+      ]
+    },
+    {
+      "familyKey": "which-animal-can",
+      "name": "مين فيهم يقدر؟",
+      "description": "سؤال «اقرأ خصمك» يعرض 4 حيوانات متقاربة من سكوب «طيور»، ويسأل أي واحد منها فقط يملك قدرة أو سلوكًا أو رقمًا فريدًا موثّقًا. ممنوع وضع جواب واضح يقتل الشك (اختبار اليقين 40–80%)، ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "قارن بين 4 حيوانات متقاربة وحدّد الوحيد الذي تنطبق عليه المعلومة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "unique-ability",
+          "name": "الوحيد اللي يسويها",
+          "brief": "4 حيوانات متقاربة من «طيور»، واحد فقط منها يملك الصفة أو القدرة المذكورة في السؤال."
+        },
+        {
+          "key": "odd-one-out",
+          "name": "المختلف بينهم",
+          "brief": "4 حيوانات من «طيور» تشترك ثلاثة منها في سمة حقيقية واضحة ويختلف عنها واحد فقط."
+        }
+      ]
+    },
+    {
+      "familyKey": "myth-buster-open",
+      "name": "خرافة وإلا حقيقة (مفتوحة)",
+      "description": "عائلة مفتوحة لتصحيح الخرافات والمعتقدات الشائعة عن حيوانات سكوب «طيور» بلهجة سعودية طبيعية، حيث تكون الخرافة نفسها أحد الخيارات المغرية والباقي خطأ مؤكد، ويتحقق المحرك من الحقيقة عبر `fact-verify` بدون التقيد بحد بنك ثابت.",
+      "playerSolve": "لا تنخدع بالخرافة المنتشرة، واختر الحقيقة العلمية المؤكدة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "common-myth",
+          "name": "الكل يحسبها كذا",
+          "brief": "اعتقاد شائع خاطئ عن حيوان من «طيور» يتم تصحيحه بسؤال مباشر من 4 خيارات."
+        }
+      ]
+    },
+    {
+      "familyKey": "habitat-and-life",
+      "name": "البيئة والحياة اليومية",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات حول التكيّف مع البيئة وحياة الصغار والهجرة والعلاقات بين الكائنات في سكوب «طيور» (الهجرة الموسمية آلاف الكيلومترات، بناء الأعشاش، التكيّف مع البرد القطبي أو الصحراء، ومغازلة التزاوج.). يتحقق المحرك من الحقيقة عبر `fact-verify`.",
+      "playerSolve": "افهم كيف يتكيّف الحيوان مع بيئته أو يربّي صغاره، واختر الجواب الصحيح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "environment-adaptation",
+          "name": "كيف يتحمّل بيئته؟",
+          "brief": "تكيّف طبيعي لحيوان من «طيور» مع بيئته (الهجرة الموسمية آلاف الكيلومترات، بناء الأعشاش، التكيّف مع البرد القطبي أو الصحراء، ومغازلة التزاوج.)."
+        },
+        {
+          "key": "parenting-and-bonds",
+          "name": "الصغار والقطيع",
+          "brief": "سلوك حقيقي في تربية الصغار أو العش أو العلاقة التكافلية بين حيوانات «طيور»."
+        }
+      ]
+    },
+    {
+      "familyKey": "natural-records-open",
+      "name": "أرقام وقدرات طبيعية",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام طبيعية موثّقة لحيوانات سكوب «طيور» (أقصى سرعة طيران أو انقضاض أو جري، امتداد الجناحين، أقصى ارتفاع طيران، أقصى عمق غوص، وأطول مسافة هجرة — ممنوع الوزن.). يُصاغ السؤال بـ «تقريبًا» أو «حتى» عند وجود مدى، ويبحث المحرك ويتحقق من الرقم عبر `fact-verify`.",
+      "playerSolve": "قدّر الرقم على المؤشّر قياسًا بمرجع تعرفه من حياتك اليومية.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "top-speed",
+          "name": "كم سرعته؟",
+          "brief": "أقصى سرعة موثّقة (كم/س) لحيوان من «طيور» مع صياغة «تقريبًا» أو «حتى»."
+        },
+        {
+          "key": "length-or-size",
+          "name": "كم طوله أو امتداده؟",
+          "brief": "طول جسم أو عضو أو امتداد جناح/قفزة (بالمتر أو السنتيمتر) لحيوان من «طيور» — بدون أوزان."
+        },
+        {
+          "key": "lifespan-or-range",
+          "name": "كم يعيش أو كم يقطع؟",
+          "brief": "متوسط/أقصى عمر أو عمق غوص أو ارتفاع أو مسافة هجرة لحيوان من «طيور»."
+        }
+      ]
+    },
+    {
+      "familyKey": "life-cycle-numbers",
+      "name": "أرقام دورة الحياة",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «طيور» (مدة حضانة البيض بالأيام، عدد البيض في العش، أو عمر الطائر بالسنوات.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`.",
+      "playerSolve": "قارن الرقم بمرجع مألوف (مثل حمل الإنسان 9 شهور أو نوم الإنسان 8 ساعات) وقدّر الأقرب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "gestation-or-incubation",
+          "name": "الحمل والحضانة",
+          "brief": "مدة الحمل أو حضانة البيض (بالأيام أو الشهور) لحيوان من «طيور»."
+        },
+        {
+          "key": "offspring-count",
+          "name": "كم صغير أو بيضة؟",
+          "brief": "متوسط عدد الصغار أو البيض في المرة الواحدة لحيوان من «طيور»."
+        },
+        {
+          "key": "daily-sleep",
+          "name": "كم ساعة ينام؟",
+          "brief": "متوسط ساعات النوم أو النشاط اليومية لحيوان من «طيور»."
+        }
+      ]
+    },
+    {
+      "familyKey": "body-counts-open",
+      "name": "أرقام في جسمه",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «طيور» (عدد فقرات الرقبة، زاوية دوران الرأس، عدد نقرات المنقار في الثانية، أو نبضات القلب في الدقيقة.). يتحقق المحرك من الرقم عبر `fact-verify`.",
+      "playerSolve": "توقّع العدد التشريحي المفاجئ على المؤشّر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "anatomy-count",
+          "name": "كم عنده في جسمه؟",
+          "brief": "عدد أسنان أو عيون أو أذرع أو فقرات أو أصابع في حيوان من «طيور»."
+        },
+        {
+          "key": "pulse-or-breath",
+          "name": "النبض والتنفس",
+          "brief": "عدد نبضات القلب في الدقيقة أو مدة حبس النفس أو معدل الحركة لحيوان من «طيور»."
         }
       ]
     }
