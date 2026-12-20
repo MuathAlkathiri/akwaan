@@ -96,11 +96,21 @@ export interface MovingXoLastAnswer {
 export interface MovingXoLastMove {
   teamId: string;
   cell: number;
-  /** The cell the team's oldest mark left; null for a fresh mark. */
+  /**
+   * The cell the team's oldest mark left; null for a fresh mark, and `cell`
+   * itself when the team kept that mark where it was.
+   */
   fromCell: number | null;
   /** This move opened الحسم. */
   decisiveStarted: boolean;
   resolvedAt: string;
+}
+
+/** The team kept its oldest mark in its own cell: nothing on the board moved. */
+export function keptInPlace(
+  move: Pick<MovingXoLastMove, "cell" | "fromCell">,
+): boolean {
+  return move.fromCell === move.cell;
 }
 
 function parseJson(value: unknown): unknown {

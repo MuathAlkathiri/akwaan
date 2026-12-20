@@ -103,14 +103,16 @@ export function expiringCellFor(
  * Why this placement is illegal, or `undefined` if it is allowed.
  *
  * Returning the reason rather than a boolean so the command layer can answer
- * *why* a placement was refused. Only an empty cell is legal: an opponent's cell
- * and every one of the team's own cells are refused, the mark about to move
- * included. (Renewing that mark in place was dropped on 2026-11-25.)
+ * *why* a placement was refused. An empty cell is always legal. So is the cell of
+ * the mark about to move: the team may keep it where it is (owner decision
+ * 2026-12-20, reversing 2026-11-25). An opponent's cell and the team's other own
+ * cells never are, and in الحسم nothing moves, so no own cell is.
  */
 export function placementIssue(
   board: MovingXoBoard,
   teamId: string,
   cell: number,
+  decisivePhase: boolean,
 ): MovingXoPlacementIssue | undefined {
   if (!Number.isInteger(cell) || cell < 0 || cell >= MOVING_XO_CELL_COUNT) {
     return 'cell-out-of-range';
@@ -118,16 +120,19 @@ export function placementIssue(
   const owner = board.cells[cell];
   if (owner === null) return undefined;
   if (owner !== teamId) return 'cell-occupied-by-opponent';
-  return 'cell-occupied-by-own-live-mark';
+  return cell === expiringCellFor(board, teamId, decisivePhase)
+    ? undefined
+    : 'cell-occupied-by-own-live-mark';
 }
 
 export function legalTargetsFor(
   board: MovingXoBoard,
   teamId: string,
+  decisivePhase: boolean,
 ): readonly number[] {
   const targets: number[] = [];
   for (let cell = 0; cell < MOVING_XO_CELL_COUNT; cell += 1) {
-    if (!placementIssue(board, teamId, cell)) targets.push(cell);
+    if (!placementIssue(board, teamId, cell, decisivePhase)) targets.push(cell);
   }
   return targets;
 }
@@ -139,6 +144,11 @@ export function legalTargetsFor(
  * cell written in the same construction, so nothing observing committed state
  * can catch the board mid-move.
  *
+ * Keeping the oldest mark in place is the same step with one cell playing both
+ * parts: cleared, then written, so every cell ends as it was. The kept mark goes
+ * to the back of the order like any other placement — it becomes the team's
+ * **newest**, and the next oldest is the one that moves next time.
+ *
  * Throws if the placement is illegal — callers check `placementIssue` first.
  */
 export function applyPlacement(
@@ -147,16 +157,13 @@ export function applyPlacement(
   cell: number,
   decisivePhase: boolean,
 ): MovingXoBoard {
-  const issue = placementIssue(board, teamId, cell);
+  const issue = placementIssue(board, teamId, cell, decisivePhase);
   if (issue) {
     throw new Error(`Illegal Moving XO placement (${issue}) on cell ${cell}`);
   }
 
   const marks = marksOf(board, teamId);
-  const evicting =
-    !decisivePhase && marks.length >= MOVING_XO_MAX_LIVE_MARKS
-      ? marks[0]
-      : null;
+  const evicting = expiringCellFor(board, teamId, decisivePhase);
 
   const cells = [...board.cells];
   if (evicting !== null) cells[evicting] = null;

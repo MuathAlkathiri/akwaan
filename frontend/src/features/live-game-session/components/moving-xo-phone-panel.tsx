@@ -24,6 +24,7 @@ import {
   MOVING_XO_CONTENT_EXHAUSTED_COPY,
   MOVING_XO_PLACEMENT_MS,
   MOVING_XO_QUESTION_MS,
+  keptInPlace,
   movingMarkCell,
   readMovingXoView,
   winningLineOf,
@@ -46,12 +47,14 @@ const PLACE_COMMAND = "place-moving-xo-mark";
  *
  * The turn holder (captain, or the rotation) answers — one tap on a choice
  * sends it — and, if right, taps a free cell, which places the mark at once.
+ * With three marks down, the one about to move may be tapped too: it stays.
  * Teammates see the same screen without the buttons and who is acting. The
  * other team watches the board and thinks about its next move.
  *
  * A wrong answer, or a clock that ran out, hands the turn over on the server
  * at once. Both teams' phones say so first, for as long as the room's screen
- * does (`movingXoMoment`), and only then move on.
+ * does (`movingXoMoment`), and only then move on. So do they for a mark kept in
+ * place: the board looks the same after it, so only words can tell it happened.
  */
 export function MovingXoPhonePanel({
   runtime,
@@ -119,8 +122,13 @@ export function MovingXoPhonePanel({
     counting: Boolean(countWindow),
   });
   const missed = moment.kind === "wrong" ? moment.answer : undefined;
+  const kept =
+    (moment.kind === "move" || moment.kind === "final") &&
+    keptInPlace(moment.move)
+      ? moment.move
+      : undefined;
   const typing =
-    mayAnswer && !missed && view.question?.answerMode === "match";
+    mayAnswer && !missed && !kept && view.question?.answerMode === "match";
 
   // Pending feedback is local only. Any authoritative move releases it.
   useEffect(() => {
@@ -268,6 +276,33 @@ export function MovingXoPhonePanel({
     );
   }
 
+  if (kept) {
+    return (
+      <XoPhoneWait
+        testId="moving-xo-phone-kept"
+        title={
+          ownTeamId === kept.teamId
+            ? "علامتكم ثابتة مكانها!"
+            : "ثبّتوا علامتهم!"
+        }
+        line={
+          ownTeamId === view.activeTeamId ? (
+            "جاكم الدور"
+          ) : (
+            <bdi>{personPhrase("turn", nameOf(view.activeTeamId))}</bdi>
+          )
+        }
+        board={
+          <MovingXoBoard
+            board={view.board}
+            teams={teams}
+            move={{ to: kept.cell, from: kept.fromCell }}
+          />
+        }
+      />
+    );
+  }
+
   if (ownActive && phase === "answering" && view.question) {
     return (
       <XoPhoneAnswer
@@ -352,6 +387,8 @@ export function MovingXoPhonePanel({
   }
 
   if (ownActive && phase === "placement") {
+    // The server decides whether the mark about to move may be kept.
+    const mayKeep = ghost !== undefined && view.legalCells.includes(ghost);
     return (
       <PhoneFrameBody>
         <XoPhoneTop timer={timer} title="صح عليكم!" big />
@@ -368,7 +405,11 @@ export function MovingXoPhonePanel({
               teams={teams}
               goldCells={view.legalCells.length ? view.legalCells : openCells(view.board.cells)}
               {...(ghost !== undefined ? { ghostCell: ghost } : {})}
-              label="لوحة إكس أو، اضغط على مكان فاضي"
+              label={
+                mayKeep
+                  ? "لوحة إكس أو، مربع فاضي أو العلامة القديمة مكانها"
+                  : "لوحة إكس أو، اضغط على مكان فاضي"
+              }
               {...(mayPlace
                 ? { onPlace: place, disabled: !live || Boolean(sending) }
                 : {})}
@@ -380,9 +421,11 @@ export function MovingXoPhonePanel({
                 ? <span data-testid="moving-xo-placement-pending">نحط علامتكم…</span>
                 : view.decisivePhase
                   ? "اضغطوا على مكان فاضي، وعلامتكم تثبت فيه"
-                  : ghost !== undefined
-                    ? "اضغطوا على مكان فاضي، وعلامتكم القديمة تنتقل له"
-                    : "اضغطوا على مكان فاضي"}
+                  : mayKeep
+                    ? "حطوها في مربع فاضي، أو ثبّتوها مكانها"
+                    : ghost !== undefined
+                      ? "اضغطوا على مكان فاضي، وعلامتكم القديمة تنتقل له"
+                      : "اضغطوا على مكان فاضي"}
             </p>
           ) : (
             <div
