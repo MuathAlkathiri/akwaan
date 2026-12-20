@@ -8,7 +8,8 @@ description: Global Top 5 mechanic with canonical keep-or-give play across ten c
 ## Experience Goal
 
 Keep both teams continuously engaged through bluffing, tactical give-aways,
-delayed truth, and a social decision on every card.
+delayed truth, and a decision that costs something: each team has five places,
+so a trap kept is a place lost.
 
 ## Social Dynamic
 
@@ -24,13 +25,15 @@ reveal payoff.
 ## Interaction Pattern
 
 One shuffled card appears → active team selects KEEP or GIVE → recipient becomes
-public → truth stays hidden → turn alternates → all ten cards are owned → the
-five real entries reveal in a server-owned order.
+public → truth stays hidden → turn alternates → one team holds five cards → the
+rest go to the other team by themselves, one at a time → all ten cards are
+owned, five each → the five real entries reveal in a server-owned order.
 
 ## Thinking Pattern
 
 Estimate Top 5 membership, judge cutoff plausibility, interpret opponent
-behavior, and decide whether to retain likely value or transfer likely risk.
+behavior, and decide whether a card is worth one of the team's five places or
+should take one of the opponent's.
 
 ## Success Pattern
 
@@ -46,10 +49,16 @@ server-owned truth exposed during assignment invalidate the experience.
 
 ## Input Contract
 
-Exactly two teams take ten alternating turns. The active team submits `keep` or
-`give` within fifteen seconds. `keep` assigns the card to the acting team;
+Exactly two teams take alternating turns, and each team holds at most five
+cards: a kept card and a received card each take a place. The active team
+submits `keep` or `give` within fifteen seconds. `keep` assigns the card to the acting team;
 `give` assigns it to the opposing team; a host skip defaults to `keep`. Players
 never submit ranks. Only the active team may act.
+
+The moment either team holds five cards, nobody decides any more: the server
+gives every remaining card to the other team, showing each name briefly, with no
+deadline to answer. A game has five to nine decisions, the tenth card is always
+placed this way, and both teams always end with five cards.
 
 ## Resolution Contract
 
@@ -125,8 +134,9 @@ they do not alter turns, timing, assignment, reveal, or scoring.
 - visible candidate cards show entity names only
   (`TOP5_VISIBLE_CANDIDATE_NAME_ONLY`);
 - assignment truth, deck order, and unrevealed score never reach clients;
-- ten turns, fifteen-second deadline, host-skip KEEP, server-owned staged
-  reveal, scoring, and winner behavior match this contract exactly.
+- five places per team, automatic placement once a team is full,
+  fifteen-second deadline, host-skip KEEP, server-owned staged reveal, scoring,
+  and winner behavior match this contract exactly.
 
 ## Anti-patterns
 

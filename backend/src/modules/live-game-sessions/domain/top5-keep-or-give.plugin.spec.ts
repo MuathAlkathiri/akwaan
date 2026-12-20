@@ -81,6 +81,7 @@ function initialState(
     ownershipJson: '[]',
     teamActionJson: serializeTeamActionAssignments(opened.state),
     startingTeamId: 'team-a',
+    teamPlaces: 5,
     phase: 'deciding',
     ...overrides,
   };
@@ -114,14 +115,24 @@ function assigned(runtimeState: GameplayModeState): {
   return assignment;
 }
 
-/** Plays the whole deck with a fixed keep/give script. */
-function playDeck(actions: Array<'keep' | 'give'>) {
-  let runtimeState = initialState();
+interface Played {
+  runtimeState: GameplayModeState;
+  roundState: GameplayModeState;
+  decidedBy: string[];
+}
+
+/** Sends a fixed keep/give script, and stops when nobody is asked any more. */
+function decideCards(
+  actions: Array<'keep' | 'give'>,
+  overrides: Partial<GameplayModeState> = {},
+): Played {
+  let runtimeState = initialState(overrides);
   let roundState = TOP5_KEEP_OR_GIVE_PLUGIN.createInitialRoundState(
     context(runtimeState),
   );
   const decidedBy: string[] = [];
   for (const action of actions) {
+    if (roundState.phase !== 'deciding') break;
     const holder = assigned(runtimeState);
     decidedBy.push(holder.participantId);
     const handled = TOP5_KEEP_OR_GIVE_PLUGIN.handleCommand(
@@ -138,6 +149,33 @@ function playDeck(actions: Array<'keep' | 'give'>) {
   }
   return { runtimeState, roundState, decidedBy };
 }
+
+/** One server tick (or a host skip) while the last names place themselves. */
+function placeNext(
+  played: Pick<Played, 'runtimeState' | 'roundState'>,
+  type: 'expire-top5-card' | 'skip-card' = 'expire-top5-card',
+  now = new Date(String(played.runtimeState.deadlineAt)),
+) {
+  return TOP5_KEEP_OR_GIVE_PLUGIN.handleCommand(
+    { ...context(played.runtimeState), now },
+    { type, payload: {}, ...played },
+  );
+}
+
+/** Plays the whole deck: the script, then the names that place themselves. */
+function playDeck(actions: Array<'keep' | 'give'>): Played {
+  const played = decideCards(actions);
+  let { runtimeState, roundState } = played;
+  while (roundState.phase === 'placing') {
+    ({ runtimeState, roundState } = placeNext({ runtimeState, roundState }));
+  }
+  return { runtimeState, roundState, decidedBy: played.decidedBy };
+}
+
+const ownershipOf = (state: GameplayModeState) =>
+  JSON.parse(String(state.ownershipJson)) as Top5Ownership[];
+const heldBy = (state: GameplayModeState, teamId: string) =>
+  ownershipOf(state).filter((record) => record.ownerTeamId === teamId).length;
 
 describe('Top 5 keep-or-give plugin', () => {
   describe('content invariants', () => {
@@ -223,7 +261,7 @@ describe('Top 5 keep-or-give plugin', () => {
     });
 
     it('publishes the result only once every card is decided', () => {
-      const ninth = playDeck(Array<'keep'>(9).fill('keep'));
+      const ninth = decideCards(Array<'keep'>(9).fill('keep'));
       expect(
         TOP5_KEEP_OR_GIVE_PLUGIN.projectRuntimeState(ninth.runtimeState)
           .resultJson,
@@ -250,7 +288,6 @@ describe('Top 5 keep-or-give plugin', () => {
         'a2',
         'b2',
         'a1',
-        'b1',
       ]);
     });
 
@@ -311,6 +348,237 @@ describe('Top 5 keep-or-give plugin', () => {
           },
         ),
       ).toThrow('already been decided');
+    });
+  });
+
+  describe('five places per team', () => {
+    // A keeps, B gives: A is full after five names, the fifth one kept by A.
+    const FILL_A: Array<'keep' | 'give'> = [
+      'keep',
+      'give',
+      'keep',
+      'give',
+      'keep',
+    ];
+
+    it('asks for a decision until a team holds five', () => {
+      const { runtimeState, roundState } = decideCards(FILL_A.slice(0, 4));
+      expect(heldBy(runtimeState, 'team-a')).toBe(4);
+      expect(roundState.phase).toBe('deciding');
+    });
+
+    it('stops asking the moment a team is full, and names who takes the rest', () => {
+      const { runtimeState, roundState } = decideCards(FILL_A);
+      expect(heldBy(runtimeState, 'team-a')).toBe(5);
+      expect(roundState).toMatchObject({
+        phase: 'placing',
+        turnIndex: 5,
+        activeTeamId: null,
+        activeParticipantId: null,
+        assignmentSequence: null,
+      });
+      const projected =
+        TOP5_KEEP_OR_GIVE_PLUGIN.projectRuntimeState(runtimeState);
+      expect(projected).toMatchObject({
+        phase: 'placing',
+        teamPlaces: 5,
+        placingTeamId: 'team-b',
+        // No 15-second style clock: nobody is being waited for.
+        deadlineAt: null,
+      });
+    });
+
+    it('is also filled by a name the other team gives', () => {
+      // A keeps, B gives, A keeps, B gives, A gives, B gives: A fills on B's turn.
+      const { runtimeState, roundState } = decideCards([
+        'keep',
+        'give',
+        'keep',
+        'give',
+        'give',
+        'give',
+      ]);
+      expect(roundState.phase).toBe('placing');
+      expect(heldBy(runtimeState, 'team-a')).toBe(5);
+      expect(heldBy(runtimeState, 'team-b')).toBe(1);
+    });
+
+    it('tells the session nobody holds the decision', () => {
+      const before = decideCards(FILL_A.slice(0, 4));
+      const holder = assigned(before.runtimeState);
+      const handled = TOP5_KEEP_OR_GIVE_PLUGIN.handleCommand(
+        context(before.runtimeState, holder.participantId),
+        {
+          type: 'decide-card',
+          payload: { action: 'keep' },
+          runtimeState: before.runtimeState,
+          roundState: before.roundState,
+        },
+      );
+      expect(handled.assignment).toBeNull();
+      expect(handled.effects).toEqual([
+        {
+          type: 'switch-active-team',
+          teamId: 'team-b',
+          reason: 'top5-next-card',
+        },
+      ]);
+    });
+
+    it('shows the team-is-full notice first, then one name at a time', () => {
+      const played = decideCards(FILL_A);
+      const from = new Date(NOW.getTime() + 2600).toISOString();
+      expect(played.runtimeState.placingFrom).toBe(from);
+      expect(played.runtimeState.deadlineAt).toBe(
+        new Date(NOW.getTime() + 2600 + 2600).toISOString(),
+      );
+      const next = placeNext(played);
+      expect(ownershipOf(next.runtimeState)[5]).toEqual({
+        turn: 6,
+        entryId: 'trap-1',
+        actingTeamId: 'team-b',
+        ownerTeamId: 'team-b',
+        action: 'keep',
+        decidedByParticipantId: null,
+        resolutionReason: 'auto-placed',
+        decidedAt: played.runtimeState.deadlineAt,
+      });
+      expect(next.roundState).toMatchObject({ phase: 'placing', turnIndex: 6 });
+      // The next name is up at once, for its own full moment.
+      expect(next.runtimeState.placingFrom).toBe(
+        played.runtimeState.deadlineAt,
+      );
+      expect(next.effects).toEqual([]);
+      expect(next.assignment).toBeNull();
+    });
+
+    it('refuses to place a name before its moment has passed', () => {
+      const played = decideCards(FILL_A);
+      expect(() =>
+        placeNext(played, 'expire-top5-card', new Date(NOW.getTime() + 5000)),
+      ).toThrow('has not elapsed');
+    });
+
+    it('refuses a decision while the last names place themselves', () => {
+      const played = decideCards(FILL_A);
+      expect(() =>
+        TOP5_KEEP_OR_GIVE_PLUGIN.handleCommand(
+          context(played.runtimeState, 'b1'),
+          { type: 'decide-card', payload: { action: 'give' }, ...played },
+        ),
+      ).toThrow('No Top 5 decision is open');
+    });
+
+    it('lets the host skip move the placing on, never to the full team', () => {
+      const next = placeNext(decideCards(FILL_A), 'skip-card', NOW);
+      expect(ownershipOf(next.runtimeState)[5]).toMatchObject({
+        ownerTeamId: 'team-b',
+        resolutionReason: 'auto-placed',
+      });
+    });
+
+    it('never asks about the tenth name, however the nine went', () => {
+      for (let mask = 0; mask < 2 ** 9; mask += 1) {
+        const actions = Array.from({ length: 9 }, (_, index) =>
+          mask & (1 << index) ? 'give' : 'keep',
+        ) as Array<'keep' | 'give'>;
+        expect(decideCards(actions).roundState.phase).toBe('placing');
+        const { runtimeState } = playDeck(actions);
+        expect(heldBy(runtimeState, 'team-a')).toBe(5);
+        expect(heldBy(runtimeState, 'team-b')).toBe(5);
+        expect(
+          ownershipOf(runtimeState).map((record) => record.entryId),
+        ).toEqual(ALL_IDS);
+      }
+    });
+
+    it('keeps the truth out of everything sent while names are placed', () => {
+      let played: Pick<Played, 'runtimeState' | 'roundState'> =
+        decideCards(FILL_A);
+      while (played.roundState.phase === 'placing') {
+        const sent = JSON.stringify([
+          TOP5_KEEP_OR_GIVE_PLUGIN.projectRuntimeState(played.runtimeState),
+          TOP5_KEEP_OR_GIVE_PLUGIN.projectRoundState(played.roundState),
+        ]);
+        expect(sent).not.toMatch(/"rank\\?"|result|reveal|deck|trapCounts/);
+        // Nothing beyond the name on screen: the next ones stay unsent.
+        const shown = Number(played.roundState.turnIndex);
+        for (const id of ALL_IDS.slice(shown + 1)) {
+          expect(sent).not.toContain(id);
+        }
+        played = placeNext(played);
+      }
+    });
+
+    it('carries on from a reload in the middle of placing', () => {
+      const first = placeNext(decideCards(FILL_A));
+      const reloaded = {
+        runtimeState: TOP5_KEEP_OR_GIVE_PLUGIN.validateRuntimeState(
+          JSON.parse(JSON.stringify(first.runtimeState)) as GameplayModeState,
+        ),
+        roundState: TOP5_KEEP_OR_GIVE_PLUGIN.validateRoundState(
+          JSON.parse(JSON.stringify(first.roundState)) as GameplayModeState,
+        ),
+      };
+      expect(reloaded.runtimeState).toEqual(first.runtimeState);
+      // A server that was away comes back late: the name lands once and the
+      // next one still gets its whole moment.
+      const late = new Date(
+        Date.parse(String(first.runtimeState.deadlineAt)) + 60_000,
+      );
+      const next = placeNext(reloaded, 'expire-top5-card', late);
+      expect(ownershipOf(next.runtimeState)).toHaveLength(7);
+      expect(next.runtimeState.deadlineAt).toBe(
+        new Date(late.getTime() + 2600).toISOString(),
+      );
+    });
+
+    it('is expired by the same server clock in both phases', () => {
+      expect(TOP5_KEEP_OR_GIVE_PLUGIN.deadline).toMatchObject({
+        activePhases: ['deciding', 'placing'],
+        commandType: 'expire-top5-card',
+      });
+    });
+
+    it('finishes a challenge that began before the rule under the old one', () => {
+      // No `teamPlaces` in its state: seven names go to one team, as before.
+      const legacy = decideCards(
+        [
+          'keep',
+          'give',
+          'keep',
+          'give',
+          'keep',
+          'give',
+          'keep',
+          'keep',
+          'give',
+          'keep',
+        ],
+        { teamPlaces: null },
+      );
+      expect(legacy.decidedBy).toHaveLength(10);
+      expect(heldBy(legacy.runtimeState, 'team-a')).toBe(7);
+      expect(legacy.roundState.phase).toBe('completed');
+      expect(top5Result(legacy.runtimeState).winnerTeamId).toBe('team-a');
+      expect(
+        TOP5_KEEP_OR_GIVE_PLUGIN.projectRuntimeState(legacy.runtimeState)
+          .teamPlaces,
+      ).toBeNull();
+    });
+
+    it('refuses a state in which a team holds more than its places', () => {
+      const { runtimeState } = playDeck(Array(9).fill('keep'));
+      const records = ownershipOf(runtimeState).map((record) => ({
+        ...record,
+        ownerTeamId: 'team-a',
+      }));
+      expect(() =>
+        TOP5_KEEP_OR_GIVE_PLUGIN.validateRuntimeState({
+          ...runtimeState,
+          ownershipJson: JSON.stringify(records),
+        }),
+      ).toThrow('places');
     });
   });
 
@@ -518,7 +786,7 @@ describe('Top 5 keep-or-give plugin', () => {
       expect(TOP5_KEEP_OR_GIVE_PLUGIN.deadline).toMatchObject({
         source: 'runtime-state',
         commandType: 'expire-top5-card',
-        activePhases: ['deciding'],
+        activePhases: ['deciding', 'placing'],
       });
     });
 
