@@ -118,6 +118,8 @@ export interface TrialPack {
   id: string;
   version: number;
   title: string;
+  /** The World's planet, on the card that chooses this trial. */
+  picture?: string;
   opponent: { name: string };
   /** Under the result: whose questions these are, and whose they are not. */
   disclaimer: string;

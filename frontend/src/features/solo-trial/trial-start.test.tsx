@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OFFERED_TRIAL_PACKS } from "./packs";
@@ -52,6 +54,44 @@ describe("the start of /try", () => {
       screen.getAllByRole("button").map((button) => button.textContent),
     ).toEqual(["الألعاب", "كرة القدم"]);
     expect(counted()).toEqual([["try", "x", "open"]]);
+  });
+
+  it("puts each trial's own World picture on its card, in space kept for it", async () => {
+    render(<TrialStart packs={[...OFFERED_TRIAL_PACKS].reverse()} />);
+    await act(async () => undefined);
+    for (const [name, file] of [
+      ["كرة القدم", "/try/worlds/football.webp"],
+      ["الألعاب", "/try/worlds/games.webp"],
+    ] as const) {
+      const card = screen.getByRole("button", { name });
+      const picture = card.querySelector("img")!;
+      expect(new URL(picture.src).pathname).toBe(file);
+      expect(picture).toHaveAttribute("alt", "");
+      expect(picture.parentElement).toHaveClass("aspect-[480/506]");
+      expect(existsSync(join(process.cwd(), "public", file))).toBe(true);
+    }
+  });
+
+  it("still opens a trial whose picture is missing or never came", async () => {
+    const { picture: _, ...plain } = football1;
+    render(<TrialStart packs={[games1, plain]} />);
+    await act(async () => undefined);
+    const games = screen.getByRole("button", { name: "الألعاب" });
+    fireEvent.error(games.querySelector("img")!);
+    // No broken-picture sign: the empty place is all that is left.
+    expect(games.querySelector("img")).toBeNull();
+    expect(games).toBeEnabled();
+    tap("كرة القدم");
+    expect(screen.getByText("التحدي 1 من 3")).toBeVisible();
+  });
+
+  it("leads home until a trial is chosen", async () => {
+    await open();
+    expect(
+      screen.getByRole("link", { name: "الصفحة الرئيسية" }),
+    ).toHaveAttribute("href", "/");
+    tap("كرة القدم");
+    expect(screen.queryAllByRole("link")).toEqual([]);
   });
 
   it("goes straight into the chosen trial", async () => {

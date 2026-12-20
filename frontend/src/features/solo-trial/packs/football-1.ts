@@ -16,6 +16,7 @@ export const football1: TrialPack = {
   id: "football-1",
   version: 1,
   title: "كرة القدم",
+  picture: "/try/worlds/football.webp",
   opponent: { name: "مقمق" },
   disclaimer:
     "أسئلة من محبين كرة القدم، وما لها علاقة رسمية بالأندية أو الدوريات",
