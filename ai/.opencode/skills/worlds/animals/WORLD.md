@@ -112,9 +112,12 @@ decisions.
   car in town 40 km/h); imitating a real animal call.
 - Usable: the famous lookalike of a less-known animal (when the distinguishing
   mark is sourced and visible).
+- Colour recall (`colour-hue`, owner 2026-12-20): allowed in مين أقرب ONLY for
+  vivid, saturated colours on real animal photographs (feathers, tropical fish,
+  coral, frogs, bright beaks/eyes/fur like orange tigers or pink flamingos) —
+  strictly never brown, grey, black, white, or washed-out tones.
 - Left out of every Scope unless its own Gate 1 says otherwise: between-anchors
-  and colour recall in مين أقرب (most wild animals are brown or grey, and
-  colour-hue refuses those), counting, Latin names.
+  in مين أقرب, counting, Latin names.
 - Rotate through: recognition · myths · numbers · sound.
 
 ## قاعدة الحقائق

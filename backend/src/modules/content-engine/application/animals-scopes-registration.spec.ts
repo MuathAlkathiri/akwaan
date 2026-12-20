@@ -61,6 +61,7 @@ const SHARED_OPEN_FAMILIES = [
   'natural-records-open',
   'life-cycle-numbers',
   'body-counts-open',
+  'animal-colour-recall',
 ];
 
 const CASES: ScopeCase[] = [
@@ -318,7 +319,7 @@ describeIf('Animals Scopes past Gate 1 (2026-12-12)', () => {
         'myth-or-fact': 'active',
         'animal-stat-estimate': 'active',
         'animal-lookalike': 'paused',
-        'animal-voice-mimic': 'active',
+        'animal-voice-mimic': 'paused',
         'qassa-athar-animals': 'active',
         ...Object.fromEntries(scope.researched.map((key) => [key, 'active'])),
         ...Object.fromEntries(scope.openFamilies.map((key) => [key, 'active'])),

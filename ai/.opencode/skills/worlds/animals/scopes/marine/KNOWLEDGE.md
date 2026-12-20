@@ -1286,7 +1286,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "dolphin-and-seal",
@@ -1301,7 +1301,8 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
           "closestSliderMode": "voice-mimic"
         }
       ],
-      "capacity": 5
+      "capacity": 5,
+      "pausedReason": "موقوفة مؤقتًا بقرار المالك (2026-12-20) لحين اختيار لقطات صوتية بجودة أعلى"
     },
     {
       "familyKey": "qassa-athar-animals",
@@ -4358,6 +4359,36 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
           "key": "pulse-or-breath",
           "name": "النبض والتنفس",
           "brief": "عدد نبضات القلب في الدقيقة أو مدة حبس النفس أو معدل الحركة لحيوان من «بحرية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل سمكة المهرج البرتقالية، أو سمكة التانغ الزرقاء، أو نجم البحر الأحمر أو الأزرق أو البرتقالي، أو سمكة الببغاء التركوازية/الخضراء، أو الشعاب المرجانية الملونة، أو السلطعون الأحمر.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "playerSolve": "ثبّت لون الجزء الملوّن خلال 3 ثوانٍ ثم اختر أقرب درجة له على الدائرة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "vivid-part",
+          "name": "لون جزء مميّز",
+          "brief": "جزء ملوّن بلون مشبّع واضح في صورة حقيقية لحيوان من السكوب (مثل سمكة المهرج البرتقالية، أو سمكة التانغ الزرقاء، أو نجم البحر الأحمر أو الأزرق أو البرتقالي، أو سمكة الببغاء التركوازية/الخضراء، أو الشعاب المرجانية الملونة، أو السلطعون الأحمر.) — بدون بني أو رمادي أو أبيض أو أسود.",
+          "closestSliderMode": "colour-hue"
         }
       ]
     }
