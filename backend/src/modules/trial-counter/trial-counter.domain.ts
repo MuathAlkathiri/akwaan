@@ -10,6 +10,10 @@ export const TRIAL_EVENTS = [
   'complete',
   'share',
   'with-friends',
+  // How the game ended, sent once together with `complete`.
+  'player-won',
+  'opponent-won',
+  'draw',
 ] as const;
 export type TrialEvent = (typeof TRIAL_EVENTS)[number];
 
@@ -23,6 +27,8 @@ export const TRIAL_SOURCES = [
   'other',
 ] as const;
 export type TrialSource = (typeof TRIAL_SOURCES)[number];
+
+export const PACK_ID = /^[a-z0-9-]{1,40}$/;
 
 /** Where the visitor came from, as far as the link says. */
 export function trialSource(value: unknown): TrialSource {

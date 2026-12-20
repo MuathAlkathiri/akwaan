@@ -5,6 +5,7 @@ import { IsIn, IsInt, IsString, Matches, Max, Min } from 'class-validator';
 import type { Request } from 'express';
 import { clientIp } from '../auth/otp/presentation/otp.controller';
 import {
+  PACK_ID,
   TRIAL_EVENTS,
   TRIAL_SOURCES,
   TrialCounterLimiter,
@@ -16,7 +17,7 @@ import { TrialCounterRepository } from './trial-counter.repository';
 export class TrialCounterDto {
   @ApiProperty({ example: 'games-1' })
   @IsString()
-  @Matches(/^[a-z0-9-]{1,40}$/)
+  @Matches(PACK_ID)
   packId!: string;
 
   @ApiProperty({ minimum: 1, maximum: 999 })
