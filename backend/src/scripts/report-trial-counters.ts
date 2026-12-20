@@ -1,9 +1,11 @@
 import 'dotenv/config';
 import { MongoClient } from 'mongodb';
+import { riyadhDay } from '../modules/trial-counter/trial-counter.domain';
 import {
-  TRIAL_EVENTS,
-  riyadhDay,
-} from '../modules/trial-counter/trial-counter.domain';
+  trialSums,
+  trialTotals,
+} from '../modules/trial-counter/trial-counter.report';
+import type { TrialSum } from '../modules/trial-counter/trial-counter.report';
 
 /**
  * How the solo trial at `/try` is doing: one table per pack, one row per
@@ -17,14 +19,6 @@ import {
  * Reads `MONGODB_URI`, or `AUDIT_MONGODB_URI` to point it somewhere other than
  * the database your local .env names.
  */
-
-interface Row {
-  packId: string;
-  version: number;
-  source: string;
-  event: string;
-  count: number;
-}
 
 function daysFrom(argv: string[]): number {
   const at = argv.indexOf('--days');
@@ -46,31 +40,31 @@ async function main(): Promise<void> {
   const client = new MongoClient(uri);
   await client.connect();
   try {
-    const rows = await client
+    const sums = await client
       .db()
-      .collection<Row>('trial_counters')
-      .find({ day: { $gte: since } } as object)
+      .collection('trial_counters')
+      .aggregate<Required<TrialSum>>(
+        trialSums({ from: since }, ['packId', 'version', 'source']),
+      )
       .toArray();
     console.log(`Solo trial since ${since} (${days} days, Riyadh time)`);
-    if (rows.length === 0) console.log('Nothing counted yet.');
+    if (sums.length === 0) console.log('Nothing counted yet.');
 
-    const packs = new Map<string, Map<string, Record<string, number>>>();
-    for (const row of rows) {
-      const name = `${row.packId} v${row.version}`;
-      const table =
-        packs.get(name) ?? new Map<string, Record<string, number>>();
+    const packs = new Map<string, Map<string, TrialSum[]>>();
+    for (const sum of sums) {
+      const name = `${sum.packId} v${sum.version}`;
+      const table = packs.get(name) ?? new Map<string, TrialSum[]>();
       packs.set(name, table);
-      for (const source of [row.source, 'all']) {
-        const line =
-          table.get(source) ??
-          Object.fromEntries(TRIAL_EVENTS.map((event) => [event, 0]));
-        line[row.event] = (line[row.event] ?? 0) + row.count;
-        table.set(source, line);
-      }
+      for (const source of [sum.source, 'all'])
+        table.set(source, [...(table.get(source) ?? []), sum]);
     }
     for (const [name, table] of packs) {
       console.log(`\n${name}`);
-      console.table(Object.fromEntries(table));
+      console.table(
+        Object.fromEntries(
+          [...table].map(([source, lines]) => [source, trialTotals(lines)]),
+        ),
+      );
     }
   } finally {
     await client.close();

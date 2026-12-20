@@ -58,6 +58,15 @@ describe('POST /trial-counters', () => {
     expect(options).toEqual({ upsert: true });
   });
 
+  it.each(['player-won', 'opponent-won', 'draw'])(
+    'counts how a game ended: %s',
+    async (event) => {
+      expect((await post({ ...valid, event })).status).toBe(204);
+      const [filter] = updateOne.mock.calls[0] as [{ event: string }];
+      expect(filter.event).toBe(event);
+    },
+  );
+
   it('stores nothing about who played', async () => {
     await post(valid, { 'x-forwarded-for': '203.0.113.9' });
     const written = JSON.stringify(updateOne.mock.calls);
