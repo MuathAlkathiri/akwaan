@@ -138,7 +138,7 @@ export function ChallengePreflight({
         {/* The title's top is a hamza («اقرأ»), which rises above the line box;
             the band leaves room for it and seats the title a little low. */}
         <div className="relative flex min-h-[112px] flex-col items-start justify-center gap-2.5 px-5 py-4 text-start sm:absolute sm:inset-0 sm:px-8 sm:pb-0 sm:pt-2 md:min-h-0 md:gap-2">
-          <h1 className="font-display text-display font-black leading-tight">
+          <h1 className="akwaan-logo-title text-display leading-tight">
             {preflight.challengeName}
           </h1>
           <div className="flex flex-wrap gap-2">

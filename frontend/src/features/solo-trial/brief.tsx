@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { WorldRays } from "@/components/akwaan/world-rays";
-import { Stamp } from "@/features/live-game-session/components/marhala-phone-screen";
 import { BriefDrawing, type BriefArt } from "./brief-drawings";
 import { TrialButton, useScreen } from "./challenges/shared";
 import type { RyoTurn, TrialChallenge } from "./pack";
@@ -111,10 +110,8 @@ export function TrialBrief({
             {tag}
           </p>
         )}
-        <h1 className="m-0 pb-1">
-          <Stamp tone="green" size={36}>
-            {title}
-          </Stamp>
+        <h1 className="akwaan-logo-title m-0 text-[42px] leading-[58px]">
+          {title}
         </h1>
         {standing && (
           <p
