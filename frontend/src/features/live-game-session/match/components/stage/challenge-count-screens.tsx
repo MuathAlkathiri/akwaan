@@ -42,7 +42,7 @@ export function ChallengeTvCount({
       <div className="absolute end-4 top-4 flex items-center gap-3">
         {abort}
       </div>
-      <h1 className="mt-[26px] font-play text-[34px] font-bold leading-[46px] text-[hsl(var(--brand-navy))]">
+      <h1 className="akwaan-logo-title mt-[18px] text-[56px] leading-[78px]">
         {title}
       </h1>
       <div className="absolute left-1/2 top-[116px] -translate-x-1/2">
@@ -87,7 +87,7 @@ export function ChallengePhoneCount({
         data-testid={testId}
         className="flex flex-1 flex-col items-center justify-center gap-[clamp(20px,5dvh,44px)] overflow-hidden bg-[repeating-conic-gradient(from_0deg_at_50%_46%,hsl(var(--brand-lavender))_0deg_15deg,hsl(var(--lobby-panel))_15deg_30deg)]"
       >
-        <h1 className="m-0 font-play text-[28px] font-bold leading-10">
+        <h1 className="akwaan-logo-title m-0 text-[42px] leading-[58px]">
           {title}
         </h1>
         <ChallengeCount startAt={startAt} size="phone" />
