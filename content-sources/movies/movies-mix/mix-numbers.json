@@ -142,7 +142,7 @@
       ],
       "prompt": "في «The Shawshank Redemption»، كم سنة ظل آندي يرسل خطابات لين جته كتب المكتبة؟",
       "value": 6,
-      "unit": "سنوات",
+      "unit": "سنة",
       "sources": [
         {
           "source": "filmsite.org",

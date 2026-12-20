@@ -199,14 +199,14 @@ unstable claim. Arabic fandom spellings must match established usage.
 | في «Captain America: Civil War»، كم ساعة عطى روس توني عشان يجيب كابتن أمريكا؟ | 36 ساعة | 0 إلى 90 |
 | في «Deadpool & Wolverine»، حسب كلام بارادوكس، كم ساعة باقية قبل ينمحي عالم ويد؟ | 72 ساعة | 0 إلى 90 |
 | في «Spider-Man: No Way Home»، كم ساعة ظل سترينج معلّق فوق الوادي بسبب بيتر؟ | 12 ساعة | 0 إلى 90 |
-| في «Avengers: Endgame»، كم ساعة حس سكوت لانق إنها مرت عليه داخل العالم الكمي؟ | 5 ساعات | 0 إلى 90 |
+| في «Avengers: Endgame»، كم ساعة حس سكوت لانق إنها مرت عليه داخل العالم الكمي؟ | 5 ساعة | 0 إلى 90 |
 
 ### أرقام من الشاشة › كم سنة؟ (`hero-numbers` › `years`)
 
 | السؤال | الجواب | المؤشر |
 |---|---|---|
-| في «Batman Begins»، كم سنة غاب بروس عن قوثام قبل يرجع ويصير باتمان؟ | 7 سنوات | 0 إلى 40 |
-| أول «The Dark Knight Rises»، كم سنة كان بروس معتزل باتمان وحابس نفسه بالقصر؟ | 8 سنوات | 0 إلى 40 |
+| في «Batman Begins»، كم سنة غاب بروس عن قوثام قبل يرجع ويصير باتمان؟ | 7 سنة | 0 إلى 40 |
+| أول «The Dark Knight Rises»، كم سنة كان بروس معتزل باتمان وحابس نفسه بالقصر؟ | 8 سنة | 0 إلى 40 |
 | في «Spider-Man: Into the Spider-Verse»، من كم سنة وبيتر اللي درّب مايلز وهو سبايدرمان؟ | 22 سنة | 0 إلى 40 |
 | في «Superman (2025)»، قبل كم سنة وصل سوبرمان الأرض وهو رضيع؟ | 30 سنة | 0 إلى 40 |
 | في «Man of Steel»، كم سنة ظل زود يدور في الفضاء قبل يلقى الأرض؟ | 33 سنة | 0 إلى 40 |
@@ -3090,7 +3090,7 @@ unstable claim. Arabic fandom spellings must match established usage.
             "min": 0,
             "max": 90,
             "step": 1,
-            "unit": "ساعات"
+            "unit": "ساعة"
           }
         },
         {
@@ -3119,7 +3119,7 @@ unstable claim. Arabic fandom spellings must match established usage.
             "min": 0,
             "max": 40,
             "step": 1,
-            "unit": "سنوات"
+            "unit": "سنة"
           }
         },
         {
@@ -3148,7 +3148,7 @@ unstable claim. Arabic fandom spellings must match established usage.
             "min": 0,
             "max": 40,
             "step": 1,
-            "unit": "سنوات"
+            "unit": "سنة"
           }
         },
         {

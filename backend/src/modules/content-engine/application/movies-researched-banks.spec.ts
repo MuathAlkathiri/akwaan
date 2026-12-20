@@ -80,6 +80,53 @@ const site = (url: string) => {
     if (host.endsWith(one)) return one;
   return host;
 };
+/**
+ * The slider shows its unit before anyone answers. Arabic uses the plural only
+ * from 3 to 10, so «سنوات» on a 0 to 90 slider gives the range away: every unit
+ * stays singular whatever the answer is. A new unit is added here, singular.
+ */
+const SINGULAR_UNITS = new Set([
+  '%',
+  'أخ',
+  'أخ وأخت',
+  'أسير',
+  'بلوك',
+  'بيضة',
+  'تجربة',
+  'ثانية',
+  'جرو',
+  'خصم',
+  'درجة',
+  'دقيقة',
+  'دولار',
+  'دولة',
+  'رجل',
+  'رصاصة',
+  'ساعة',
+  'سجن',
+  'سنة',
+  'سيد',
+  'شخص',
+  'طريقة',
+  'عنكبوت',
+  'فأر',
+  'فارس',
+  'قارورة',
+  'قدم',
+  'قزم',
+  'قطعة',
+  'قيراط',
+  'كلب',
+  'لبس',
+  'لورد',
+  'مرة',
+  'مسمار',
+  'مقاتل',
+  'ميل',
+  'هدية',
+  'يوم',
+]);
+
 const CASES = Object.entries(BANKS).flatMap(([scope, families]) =>
   Object.entries(families).map(
     ([family, [mechanic, count]]) => [scope, family, mechanic, count] as const,
@@ -178,6 +225,26 @@ describeIf('Movies researched banks (2026-12-20)', () => {
         expect(entry.correctValue).toBeGreaterThan(min);
         expect(entry.correctValue).toBeLessThan(max);
       }
+    },
+  );
+
+  it.each(Object.keys(BANKS))(
+    '%s writes every unit in the singular, so it says nothing about the answer',
+    (scope) => {
+      const rows = [...Object.keys(BANKS[scope]), 'held-single-origin'].flatMap(
+        (file) => data(scope, file).rows,
+      );
+      const bank = catalog(scope).families.flatMap((f) =>
+        f.familyKey in BANKS[scope] ? (f.bank ?? []) : [],
+      );
+      const units = [
+        ...rows.map((r) => [r.key, r.unit]),
+        ...bank.map((e) => [e.key, e.slider?.unit]),
+      ].filter(([, unit]) => unit !== undefined);
+      expect(units.length).toBeGreaterThan(0);
+      expect(units.filter(([, unit]) => !SINGULAR_UNITS.has(unit!))).toEqual(
+        [],
+      );
     },
   );
 
