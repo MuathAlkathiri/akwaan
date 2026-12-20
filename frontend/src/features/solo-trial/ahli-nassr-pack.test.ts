@@ -158,7 +158,9 @@ describe("what /try offers on the Super Cup final", () => {
   const at = (riyadh: string) => new Date(`${riyadh}+03:00`);
   it.each([
     ["2026-12-22T23:59:59", [games1, football1]],
-    ["2026-12-23T00:00:00", [games1, ahliNassr1]],
+    ["2026-12-23T00:00:00", [games1, football1]],
+    ["2026-12-23T17:29:59", [games1, football1]],
+    ["2026-12-23T17:30:00", [games1, ahliNassr1]],
     ["2026-12-23T19:00:00", [games1, ahliNassr1]],
     ["2026-12-24T05:59:59", [games1, ahliNassr1]],
     ["2026-12-24T06:00:00", [games1, football1]],
