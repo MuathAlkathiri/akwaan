@@ -56,7 +56,7 @@ export const TOP5_DEMO_STEPS: readonly Top5DemoStep[] = [
     phase: "simulation",
     cardIndex: 2,
     caption:
-      "وتستمر القرارات حتى تكتمل البطاقات العشر… مع بقاء الأدوار والملكية محفوظة.",
+      "وتستمر القرارات حتى تمتلئ أماكن فريق الخمسة، وبعدها تروح البطاقات الباقية للفريق الثاني.",
     holdSeconds: 1.8,
   },
   {
@@ -130,8 +130,25 @@ export const SAMPLE_TOP5_TUTORIAL_SCENARIO: Top5TutorialScenario = {
 
 // Keep the fixture's derived half honest without duplicating the backend policy
 // in the renderer: the preview is completed once here for the static route.
+const TEAM_PLACES = SAMPLE_TOP5_TUTORIAL_SCENARIO.entries.length / 2;
+const held = { "team-a": 0, "team-b": 0 };
 const ownership = SAMPLE_TOP5_TUTORIAL_SCENARIO.decisions.map(
-  (decision, index) => {
+  (decision, index): Top5TutorialScenario["outcome"]["ownership"][number] => {
+    const turn = index + 1;
+    const entryId = SAMPLE_TOP5_TUTORIAL_SCENARIO.entries[index].id;
+    // One team has its five: the rest go to the other, whatever was written.
+    if (held["team-a"] === TEAM_PLACES || held["team-b"] === TEAM_PLACES) {
+      const taking = held["team-a"] === TEAM_PLACES ? "team-b" : "team-a";
+      held[taking] += 1;
+      return {
+        turn,
+        entryId,
+        actingTeam: taking,
+        ownerTeam: taking,
+        action: "keep",
+        resolutionReason: "auto-placed",
+      };
+    }
     const actingTeam = index % 2 === 0 ? "team-a" : "team-b";
     const ownerTeam =
       decision.action === "keep"
@@ -139,13 +156,8 @@ const ownership = SAMPLE_TOP5_TUTORIAL_SCENARIO.decisions.map(
         : actingTeam === "team-a"
           ? "team-b"
           : "team-a";
-    return {
-      turn: index + 1,
-      entryId: SAMPLE_TOP5_TUTORIAL_SCENARIO.entries[index].id,
-      actingTeam,
-      ownerTeam,
-      action: decision.action,
-    } as const;
+    held[ownerTeam] += 1;
+    return { turn, entryId, actingTeam, ownerTeam, action: decision.action };
   },
 );
 const rankById = new Map(

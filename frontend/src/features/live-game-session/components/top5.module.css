@@ -26,6 +26,21 @@
   }
 }
 
+/* «امتلأت أماكن …!» holds the middle, so it lands straight and at once. */
+.fullStamp {
+  animation: fullStamp 350ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes fullStamp {
+  0% {
+    transform: scale(1.5) rotate(-8deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 1;
+  }
+}
+
 .flip {
   animation: flip 500ms ease-out both;
 }
@@ -78,6 +93,7 @@
     animation: none;
     transform: rotate(-5deg);
   }
+  .fullStamp,
   .flip,
   .cardIn {
     animation: none;

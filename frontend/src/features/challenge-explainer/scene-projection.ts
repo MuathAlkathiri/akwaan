@@ -975,6 +975,7 @@ export function sceneProjection(
         ),
         cardNumber: step === 1 ? 2 : 1,
         cardCount: example.entries.length,
+        teamPlaces: example.entries.length / 2,
         ownershipJson: json(
           step && turn
             ? [
