@@ -125,6 +125,7 @@ describe("trial stats numbers", () => {
   it("names the known packs and shows an unknown one by its id", () => {
     expect(packLabel("games-1")).toBe("الألعاب");
     expect(packLabel("football-1")).toBe("كرة القدم");
+    expect(packLabel("ahli-nassr-1")).toBe("الأهلي والنصر");
     expect(packLabel("music-9")).toBe("music-9");
   });
 });
