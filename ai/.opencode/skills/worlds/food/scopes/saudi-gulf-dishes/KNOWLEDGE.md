@@ -10,7 +10,7 @@
 - مكوّنات طبق له وصفة وحدة متفق عليها، لـ«لا تحرقها».
 - الطبق المناطقي المعتمد رسميًا، والاسم الثاني للطبق في بلد ثاني (المؤكد بس).
 - أسئلة سفرة بيت سهلة ويومية لـ«اقرأ خصمك»: المكوّن الأساسي للطبق، طريقة الطبخ والتقديم، وقت الأكلة ومناسبتها، وفروقات يومية بسيطة بين الأطباق والأدوات والبهارات.
-- نصيب الفرد من رز ودجاج وتمر: أرقام تفتح نقاش.
+- أسئلة «مين أقرب» ممتعة وقريبة من البيت: سعرات أكلات السفرة، أوقات الطبخ وحرارة الفرن، نِسب وأرقام يومية مفاجئة في أكلنا، وتذكّر لون الطبق/البهار المشبّع.
 
 ## Weak / Boring Territories
 - أطباق ما يعرفها 7 من 10 سعوديين من صورتها (سلتة، بنت الصحن).
@@ -68,8 +68,11 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `home-dish-cooking-style-open` | كيف تنطبخ وتتقدّم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `home-dish-occasion-and-meal-open` | متى ناكلها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `home-dish-everyday-pick-open` | مين فيهم؟ (فروقات سفرة البيت) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
-| `food-per-capita` | نصيب الفرد | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `food-per-capita` | نصيب الفرد | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `home-dish-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `home-dish-kitchen-time-open` | أرقام المطبخ والطبخ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `home-dish-nutrition-facts-open` | نِسب وأرقام في أكلنا | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 
 ## Machine-Readable Family Catalog
 
@@ -368,7 +371,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "per-capita-kg",
@@ -377,12 +380,109 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "closestSliderMode": "numeric-range"
         }
       ],
-      "capacity": 40
+      "capacity": 40,
+      "pausedReason": "أوقفها المالك (2026-12-21): أسئلة جدول FAOSTAT لاستهلاك الفرد في دول الخليج جافة ومملة في اللعب، واستُبدلت بعوائل سفرة البيت اليومية (السعرات، أوقات الطبخ، النسب الغذائية، وتذكّر اللون)."
+    },
+    {
+      "familyKey": "home-dish-calories-open",
+      "name": "كم سعرة حرارية فيها؟",
+      "description": "تخمين عدد السعرات الحرارية التقريبي في أكلات أو مكوّنات معروفة من سفرة البيت السعودي والعربي بحصة واضحة ومحددة بدقة في السؤال (مثل: حبة سمبوسة لحم مقلية، حبة تمر سكري، حبة فلافل مقلية، ملعقة كبيرة طحينة، كوب شوربة عدس، 100 جرام رز مطبوخ). الحصة والوزن أو العدد لازم يكون واضح في السؤال عشان يكون الرقم موثّقاً وقابلاً للتحقق (USDA / مصادر غذائية معتمدة). أسئلة تفتح نقاش وحماس على السفرة.",
+      "playerSolve": "قدّر السعرات الحرارية في الحصة المحددة واختر أقرب رقم.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "calories-per-serving",
+          "name": "سعرات الحصة أو الحبة",
+          "brief": "«كم سعرة حرارية تقريباً في {حبة/ملعقة/كوب} من {أكلة معروفة}؟» (حبة تمر سكري، حبة فلافل، ملعقة طحينة)",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
+    },
+    {
+      "familyKey": "home-dish-kitchen-time-open",
+      "name": "أرقام المطبخ والطبخ",
+      "description": "تخمين أوقات الطبخ والتسوية أو درجات الحرارة القياسية المعروفة في كل بيت سعودي وعربي (مثل: كم دقيقة يحتاج البيض المسلوق عشان يستوي كامل، كم دقيقة للرز البسمتي على نار هادية، كم دقيقة للدجاج في قدر الضغط، كم درجة مئوية حرارة الفرن القياسية للكيك والمعجنات، كم ساعة يُنقع الحمص اليابس قبل الطبخ). طريقة الطبخ والوحدة (دقيقة/ساعة/درجة مئوية) تكون واضحة تماماً في السؤال، والأرقام من المعايير الطهوية المتفق عليها.",
+      "playerSolve": "استحضر خبرتك في المطبخ وقدّر الوقت أو الدرجة الأقرب.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "cooking-time",
+          "name": "وقت الطبخ والتسوية",
+          "brief": "«كم دقيقة تقريباً يحتاج {مكوّن/أكلة} عشان يستوي بـ{طريقة طبخ واضحة}؟»",
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "cooking-temp",
+          "name": "درجة حرارة الطبخ والفرن",
+          "brief": "«كم درجة مئوية تقريباً حرارة {الفرن/الزيت/الماء} القياسية لـ{عملية طبخ معروفة}؟»",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
+    },
+    {
+      "familyKey": "home-dish-nutrition-facts-open",
+      "name": "نِسب وأرقام في أكلنا",
+      "description": "تخمين نِسب أو أرقام حقيقية ممتعة وسهلة التخمين عن أكلات وفواكه ومكوّنات سفرتنا اليومية (مثل: كم بالمئة نسبة الماء في البطيخ أو الخيار، كم جرام بروتين في 100 جرام صدر دجاج مطبوخ أو في بيضة مسلوقة، كم جرام سكر في 100 جرام تمر، كم عدد أنواع التمور المسجّلة تقريباً في السعودية). الوحدة والمرجع (لكل 100 جرام أو لكل حبة أو نسبة مئوية) لازم تكون واضحة وموثّقة.",
+      "playerSolve": "فكّر في طبيعة الأكلة وقدّر النسبة أو الرقم الأقرب.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "water-or-nutrient-pct",
+          "name": "نسبة أو جرامات في المكوّن",
+          "brief": "«كم {بالمئة / جرام بروتين / جرام سكر} تقريباً في {مكوّن/فاكهة معروفة}؟»",
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "food-scale-number",
+          "name": "أرقام ومفاجآت أكلنا",
+          "brief": "«كم {عدد/وزن/رقم قياسي} معروف عن {أكلة أو تمر أو منتج من سفرتنا}؟»",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
     },
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض صورة حقيقية يجيبها المحرك فيها طبق سعودي أو خليجي معروف بالألوان، ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واحدة مسمّاة على دائرة الألوان 0..360°. السؤال يسمّي الشي والقطعة بالضبط («تذكّر لون رز الكبسة في هذي الصورة»، «تذكّر لون دجاج الكبسة في هذي الصورة»، «تذكّر لون شعيرية البلاليط في هذي الصورة»)، والصورة فيها هذا الشي وحده، والقطعة كبيرة وواضحة وبلون واحد مشبّع يملأها. ممنوع الأسود والأبيض والرمادي والبني والبيج والفضي (المحرك يرفضها)، وممنوع ذكر اسم اللون في السؤال أو مكتوب على القطعة. الدرجة الصحيحة يقيسها المحرك من الصورة المجلوبة نفسها، مو من ذاكرة الموديل (D-134، نفس مسار الأنمي والسيارات وكرة القدم): إذا ما قدر يقيس لون القطعة المسمّاة في الصورة، السؤال يسقط. لون الطبق يختلف من قدر لقدر، فالسؤال دائمًا يقول «في هذي الصورة» والجواب لون هذي الصورة بالذات. القطعة جزء واحد من الطبق (الرز، الدجاج، الصلصة، الشعيرية)، وما تدخل إلا إذا لونها في الصورة مشبّع (أصفر الزعفران، أحمر الطماطم والبهار)؛ الدجاج أو اللحم البني ما يدخل.",
+      "description": "تُعرض صورة حقيقية يجيبها المحرك فيها طبق سعودي أو خليجي معروف بالألوان، ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واحدة مسمّاة على دائرة الألوان 0..360°. السؤال يسمّي الشي والقطعة بالضبط («تذكّر لون رز الكبسة في هذي الصورة»، «تذكّر لون الملوخية في هذي الصورة»، «تذكّر لون شعيرية البلاليط في هذي الصورة»)، والصورة فيها هذا الشي وحده، والقطعة كبيرة وواضحة وبلون واحد مشبّع يملأها. ممنوع الأسود والأبيض والرمادي والبني والبيج والفضي (المحرك يرفضها)، وممنوع ذكر اسم اللون في السؤال أو مكتوب على القطعة. الدرجة الصحيحة يقيسها المحرك من الصورة المجلوبة نفسها، مو من ذاكرة الموديل (D-134، نفس مسار الأنمي والسيارات وكرة القدم): إذا ما قدر يقيس لون القطعة المسمّاة في الصورة، السؤال يسقط. لون الطبق يختلف من قدر لقدر، فالسؤال دائمًا يقول «في هذي الصورة» والجواب لون هذي الصورة بالذات. القطعة جزء واحد من الطبق (الرز، الملوخية، التبولة، الصلصة، الشعيرية، الكركم، الزعفران)، وما تدخل إلا إذا لونها في الصورة مشبّع (أصفر الزعفران، أخضر الملوخية والتبولة، أحمر الطماطم والبهار)؛ الدجاج أو اللحم البني ما يدخل.",
       "playerSolve": "ثبّت لون القطعة المسمّاة في الصورة قبل ما تتحول أبيض وأسود، ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
@@ -397,7 +497,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
+      "status": "active",
       "variants": [
         {
           "key": "dish-part",
@@ -406,8 +506,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 30,
-      "pausedReason": "مو من عائلات تصميم الطعام المعتمد (المالك، 2026-12-18، docs/content/scopes/food/REDESIGN-2026-12-18.md)، فما تنولّد. لا تُقترح من جديد بدون المالك. (لون الطبق ما هو من عائلات مين أقرب في سفرة البيت.)"
+      "capacity": 30
     }
   ]
 }
