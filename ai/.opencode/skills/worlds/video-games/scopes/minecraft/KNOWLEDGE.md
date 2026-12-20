@@ -470,6 +470,215 @@ The world's best-selling sandbox video game by Mojang. Content focuses on durabl
         }
       ],
       "capacity": 80
+    },
+    {
+      "familyKey": "vg-clue-card-open",
+      "name": "عرفه من تلميح",
+      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) في القنبلة عن موب أو بلوك أو أداة أو بوس أو هيكل شهير في Minecraft. التلميح جملة واحدة واضحة بلهجة سعودية بدون ذكر الاسم أو جزء منه، واللاعب يكتب الاسم الصحيح. مفتوحة بلا سقف ويتحقق المحرك من المعلومة عبر `fact-verify`.",
+      "playerSolve": "اقرأ التلميح السريع واربطه بالاسم الصحيح فورًا.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "signature-clue",
+          "name": "صفة ما تخطئها",
+          "brief": "تلميح سريع عن ميزة أو قدرة أو علامة فارقة لـ موب أو بلوك أو أداة أو بوس أو هيكل شهير في Minecraft."
+        },
+        {
+          "key": "iconic-role-or-title",
+          "name": "لقبه أو دوره المشهور",
+          "brief": "لقب أو دور معروف بين اللاعبين يدل على عنصر واحد فقط في ماينكرافت."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-gameplay-mechanics-open",
+      "name": "أسرار وميكانيكيات اللعب",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن وصفات الصنع (Crafting)، الـRedstone، السحر (Enchantments)، الجرعات (Potions)، الـNether والـEnd، وسلوك الموبات. يركّز على تفصيل لعب حقيقي يختبر خبرة اللاعب ويفتح نقاشًا على الطاولة (يقين 40–80%)، مع 3 خيارات غلط قريبة ومؤكدة. مفتوحة بلا سقف ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "اعتمد على خبرتك داخل اللعب وحدّد الميكانيكية الصحيحة بين 4 خيارات قريبة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "how-it-works",
+          "name": "كيف تشتغل؟",
+          "brief": "تفصيل لعب حقيقي حول وصفات الصنع (Crafting)، الـRedstone، السحر (Enchantments)، الجرعات (Potions)، الـNether والـEnd، وسلوك الموبات."
+        },
+        {
+          "key": "in-match-scenario",
+          "name": "موقف داخل القيم",
+          "brief": "سيناريو لعب محدد في ماينكرافت والنتيجة المؤكدة التي تحصل فيه."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-story-and-lore-open",
+      "name": "القصة والشخصيات",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن البوسات (Ender Dragon، Wither، Warden)، الهياكل النادرة (Ancient City، Stronghold، Woodland Mansion)، وتاريخ تحديثات اللعبة. أسئلة ممتعة ومفاجئة يعرفها محبّو اللعبة (ممنوع حرق ألعاب حديثة جدًا أو معلومات ويكيبيديا جافة). مفتوحة بلا سقف ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "تذكّر القصة والعلاقات بين الشخصيات واختر الجواب الصحيح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "character-origin",
+          "name": "قصة وعلاقة شخصية",
+          "brief": "حقيقة قصصية أو علاقة معروفة بين شخصيات في ماينكرافت."
+        },
+        {
+          "key": "iconic-moment",
+          "name": "موقف ما يُنسى",
+          "brief": "حدث أو تفصيل شهير في قصة أو تاريخ ماينكرافت."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-which-one-open",
+      "name": "مين فيهم؟",
+      "description": "سؤال «اقرأ خصمك» يعرض 4 موبات أو بلوكات أو بيئات (Biomes) أو أدوات في Minecraft، وواحد فقط منها تنطبق عليه المعلومة أو السبق أو الاستثناء المذكور في السؤال. الخيارات متقاربة ومقنعة، ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "قارن بين الخيارات الأربعة المتقاربة واصطد الوحيد الذي تنطبق عليه المعلومة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "unique-match",
+          "name": "الوحيد اللي فيه هالميزة",
+          "brief": "4 خيارات من ماينكرافت وواحد فقط تنطبق عليه الصفة أو السبق المذكور."
+        },
+        {
+          "key": "odd-one-out",
+          "name": "المختلف بينهم",
+          "brief": "4 عناصر من ماينكرافت ثلاثة منها تشترك في قاعدة واضحة وواحد فقط يختلف."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-myth-or-fact-open",
+      "name": "خرافة وإلا حقيقة",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات يصحّح معلومة شائعة أو يكشف حقيقة غير متوقعة بين لاعبي ماينكرافت (كواليس تطوير، قاعدة لعب، أو تفصيل مخفي)، ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "لا تنخدع بالمتداول بين اللاعبين واختر الحقيقة المؤكدة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "surprising-truth",
+          "name": "معلومة تصدم اللاعبين",
+          "brief": "حقيقة مفاجئة أو تصحيح اعتقاد شائع في ماينكرافت."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-world-numbers-open",
+      "name": "أرقام من عالم اللعبة",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن عدد البلوكات المطلوبة لبناء بوابة أو وصفة، ارتفاع العالم، قلوب صحة موب ثابت، عدد الخانات، أو مستويات سحر في Minecraft. يُثبَّت الجزء أو الإصدار داخل السؤال لتجنّب تغيّر الأرقام مع التحديثات، ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "قدّر الرقم الأقرب على المؤشّر من خبرتك باللعبة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "count-and-scale",
+          "name": "كم عددها؟",
+          "brief": "عدد ثابت وموثّق في جزء محدد من ماينكرافت (شخصيات، خرائط، مهام، زعماء، أو عناصر)."
+        },
+        {
+          "key": "release-or-milestone",
+          "name": "سنة أو محطة تاريخية",
+          "brief": "سنة إصدار أو مدة تاريخية ثابتة في سلسلة ماينكرافت."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-record-stats-open",
+      "name": "أرقام ومواصفات اللعب",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام لعب ثابتة ومشهورة في ماينكرافت (مثل نقاط أو تكلفة أو وقت أو مستوى أو سعة في جزء/طور محدد بوضوح). يتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "احسبها من تجربتك داخل القيم وحط المؤشّر على أقرب رقم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "in-game-value",
+          "name": "رقم داخل القيم",
+          "brief": "قيمة لعب ثابتة ومعلومة في جزء وإصدار محددين من ماينكرافت."
+        }
+      ]
     }
   ]
 }
