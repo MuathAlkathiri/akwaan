@@ -11,6 +11,7 @@ import {
 } from "react";
 import Image from "next/image";
 import { WorldRays } from "@/components/akwaan/world-rays";
+import { cn } from "@/lib/utils";
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
 import { briefSteps, TrialBrief } from "./brief";
 import { ClosestChallenge } from "./challenges/closest-challenge";
@@ -232,9 +233,12 @@ export function TrialPage({
 /** The dare, above whatever the player may press. */
 export function Intro({
   pack,
+  compact = false,
   children,
 }: {
   pack: TrialPack;
+  /** Smaller characters, where the choices below need the room. */
+  compact?: boolean;
   children: ReactNode;
 }) {
   const { name } = pack.opponent;
@@ -253,8 +257,14 @@ export function Intro({
       />
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[1.8dvh]">
         <div className="flex items-end justify-center gap-6" aria-hidden>
-          <TeamMascot slot="1" className="h-[15dvh] w-auto" />
-          <TeamMascot slot="2" className="h-[21dvh] w-auto" />
+          <TeamMascot
+            slot="1"
+            className={cn("w-auto", compact ? "h-[clamp(40px,calc(18.6dvh-73px),15dvh)]" : "h-[15dvh]")}
+          />
+          <TeamMascot
+            slot="2"
+            className={cn("w-auto", compact ? "h-[clamp(56px,calc(26dvh-102px),21dvh)]" : "h-[21dvh]")}
+          />
         </div>
         <h1 className="akwaan-logo-title m-0 text-[46px] leading-[64px]">
           تقدر على {name}؟

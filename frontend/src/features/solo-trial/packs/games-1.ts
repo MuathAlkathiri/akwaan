@@ -37,6 +37,7 @@ const games1Draft: TrialPack = {
   id: "games-1",
   version: 2,
   title: "الألعاب",
+  picture: "/try/worlds/games.webp",
   opponent: { name: "مقمق" },
   disclaimer: "أسئلة من محبين الألعاب، وما لها علاقة رسمية بالشركات المالكة",
   challenges: [
