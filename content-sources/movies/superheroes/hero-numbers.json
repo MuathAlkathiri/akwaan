@@ -1,0 +1,584 @@
+{
+  "dataset": "hero-numbers",
+  "scope": "movies/superheroes",
+  "generated": "2026-12-20",
+  "note": "Bank for «أرقام من الشاشة» (hero-numbers), مين أقرب. One slider per template. difficulty and reasons are judgements.",
+  "sliders": {
+    "hours": {
+      "min": 0,
+      "max": 90,
+      "step": 1
+    },
+    "years": {
+      "min": 0,
+      "max": 40,
+      "step": 1
+    },
+    "small-count": {
+      "min": 0,
+      "max": 70,
+      "step": 1
+    },
+    "big-count": {
+      "min": 0,
+      "max": 700,
+      "step": 1
+    }
+  },
+  "rows": [
+    {
+      "key": "zod-deadline-hours",
+      "template": "hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Zod gives Superman 24 hours to surrender.",
+      "subject": [
+        "Man of Steel"
+      ],
+      "prompt": "في «Man of Steel»، كم ساعة عطى زود سوبرمان عشان يسلّم نفسه؟",
+      "value": 24,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dcextendeduniverse.fandom.com/wiki/Man_of_Steel",
+          "quote": "He threatens Earth by demanding either the people of Earth hand over Kal-El or Kal-El do it himself within 24 hours or consequences will ensue."
+        },
+        {
+          "source": "savethecat.com",
+          "url": "https://savethecat.com/beat-sheets/man-of-steel-beat-sheet-2",
+          "quote": "if Earth does not turn him over within 24 hours, they will suffer consequences"
+        }
+      ]
+    },
+    {
+      "key": "ross-deadline-hours",
+      "template": "hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ross gives Stark 36 hours to bring in Captain America's side.",
+      "subject": [
+        "Captain America: Civil War"
+      ],
+      "prompt": "في «Captain America: Civil War»، كم ساعة عطى روس توني عشان يجيب كابتن أمريكا؟",
+      "value": 36,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+          "quote": "Stark convinces Ross to give him thirty-six hours to bring his renegade comrades in"
+        },
+        {
+          "source": "Scraps from the Loft (film dialogue)",
+          "url": "https://scrapsfromtheloft.com/movies/captain-america-civil-war-transcript/",
+          "quote": "Ross gave me 36 hours to bring you in."
+        }
+      ]
+    },
+    {
+      "key": "paradox-deadline-hours",
+      "template": "hours",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Paradox plans to wipe out Wade's universe within 72 hours.",
+      "subject": [
+        "Deadpool & Wolverine"
+      ],
+      "prompt": "في «Deadpool & Wolverine»، حسب كلام بارادوكس، كم ساعة باقية قبل ينمحي عالم ويد؟",
+      "value": 72,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "gamesradar.com",
+          "url": "https://www.gamesradar.com/entertainment/superhero-movies/deadpool-and-wolverine-loki-canon-sacred-timeline-explained",
+          "quote": "he plans to use it 72 hours after his meeting with the Regenerating Degenerate"
+        },
+        {
+          "source": "looper.com",
+          "url": "https://looper.com/1630472/deadpool-and-wolverine-biggest-unanswered-questions",
+          "quote": "Paradox creates a machine that will prune the universe in less than 72 hours"
+        }
+      ]
+    },
+    {
+      "key": "strange-grand-canyon-hours",
+      "template": "hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Strange hangs over the Grand Canyon for 12 hours.",
+      "subject": [
+        "Spider-Man: No Way Home"
+      ],
+      "prompt": "في «Spider-Man: No Way Home»، كم ساعة ظل سترينج معلّق فوق الوادي بسبب بيتر؟",
+      "value": 12,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Doctor_Strange",
+          "quote": "After being stuck in the Grand Canyon within the Mirror Dimension for twelve hours, Strange managed to escape"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Spider-Man:_No_Way_Home",
+          "quote": "I've been hanging over the Grand Canyon for TWELVE HOURS!"
+        }
+      ]
+    },
+    {
+      "key": "scott-quantum-hours",
+      "template": "hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "For Scott only five hours passed inside the Quantum Realm.",
+      "subject": [
+        "Avengers: Endgame"
+      ],
+      "prompt": "في «Avengers: Endgame»، كم ساعة حس سكوت لانق إنها مرت عليه داخل العالم الكمي؟",
+      "value": 5,
+      "unit": "ساعات",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+          "quote": "he spent only five hours in the realm"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+          "quote": "he informs Rogers and Romanoff that he experienced only five hours while trapped"
+        }
+      ]
+    },
+    {
+      "key": "bruce-years-away",
+      "template": "years",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Bruce travels the world for seven years before returning to Gotham.",
+      "subject": [
+        "Batman Begins"
+      ],
+      "prompt": "في «Batman Begins»، كم سنة غاب بروس عن قوثام قبل يرجع ويصير باتمان؟",
+      "value": 7,
+      "unit": "سنوات",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://batman.fandom.com/wiki/Batman_Begins",
+          "quote": "stowing away on a cargo ship and traveling the world for nearly seven years"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Batman_Begins",
+          "quote": "Bruce spends the next seven years traveling the world, training in combat, and immersing himself in the criminal underworld"
+        }
+      ]
+    },
+    {
+      "key": "batman-years-retired",
+      "template": "years",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Batman has been retired for eight years when the film begins.",
+      "subject": [
+        "The Dark Knight Rises"
+      ],
+      "prompt": "أول «The Dark Knight Rises»، كم سنة كان بروس معتزل باتمان وحابس نفسه بالقصر؟",
+      "value": 8,
+      "unit": "سنوات",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://batman.fandom.com/wiki/The_Dark_Knight_Rises",
+          "quote": "Bruce Wayne has locked himself inside Wayne Manor for the past eight years since he retired as Batman."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Dark_Knight_Rises",
+          "quote": "Set eight years after the events of The Dark Knight, it follows a retired Wayne being forced to resume his role as Batman"
+        }
+      ]
+    },
+    {
+      "key": "peter-b-years-as-spider-man",
+      "template": "years",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Peter B. Parker has been Spider-Man for 22 years.",
+      "subject": [
+        "Spider-Man: Into the Spider-Verse"
+      ],
+      "prompt": "في «Spider-Man: Into the Spider-Verse»، من كم سنة وبيتر اللي درّب مايلز وهو سبايدرمان؟",
+      "value": 22,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://intothespiderverse.fandom.com/wiki/Peter_B._Parker",
+          "quote": "Peter Parker has worn this suit for the rest of his twenty-two years in his crime fighting career."
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "And for the last 22 years, I thought I was the one and only Spider-Man."
+        }
+      ]
+    },
+    {
+      "key": "superman-years-on-earth",
+      "template": "years",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Superman reached Earth as a baby 30 years before the film.",
+      "subject": [
+        "Superman (2025)",
+        "Superman"
+      ],
+      "prompt": "في «Superman (2025)»، قبل كم سنة وصل سوبرمان الأرض وهو رضيع؟",
+      "value": 30,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dcuniverse.fandom.com/wiki/Superman_(film)",
+          "quote": "evacuated their son, Kal-El, to Earth from the dying planet Krypton three decades ago"
+        },
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/superman/",
+          "quote": "30 years ago, Jonathan and Martha Kent (Pruitt Taylor Vince and Neva Howell) found a baby, Kal-El"
+        }
+      ]
+    },
+    {
+      "key": "zod-years-searching",
+      "template": "years",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Zod and his crew spend 33 years preparing and searching before they find Earth.",
+      "subject": [
+        "Man of Steel"
+      ],
+      "prompt": "في «Man of Steel»، كم سنة ظل زود يدور في الفضاء قبل يلقى الأرض؟",
+      "value": 33,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dcextendeduniverse.fandom.com/wiki/Zod",
+          "quote": "tirelessly led his followers on a 33-year-long search for a planet suitable for terraforming"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Man_of_Steel_(film)",
+          "quote": "For 33 years, we prepared, until finally we detected a distress beacon"
+        }
+      ]
+    },
+    {
+      "key": "strange-pins-in-hands",
+      "template": "small-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Strange has eleven steel pins put in his hands after the crash.",
+      "subject": [
+        "Doctor Strange"
+      ],
+      "prompt": "في «Doctor Strange»، كم مسمار معدني حطوا في يدينه بعد الحادث؟",
+      "value": 11,
+      "unit": "مسمار",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Doctor_Strange",
+          "quote": "eleven stainless steel pins inside of the bones"
+        },
+        {
+          "source": "clip.cafe",
+          "url": "https://clip.cafe/doctor-strange-2016/11-stainless-steel-pins-in-the-bones/",
+          "quote": "Eleven stainless steel pins in the bones."
+        }
+      ]
+    },
+    {
+      "key": "deadpool-bullets-on-bridge",
+      "template": "small-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Deadpool has only 12 bullets in the highway fight.",
+      "subject": [
+        "Deadpool"
+      ],
+      "prompt": "في «Deadpool»، كم رصاصة كانت معه في معركة الجسر أول الفيلم؟",
+      "value": 12,
+      "unit": "رصاصة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://xmenmovies.fandom.com/wiki/Deadpool",
+          "quote": "Having forgotten his ammo bag, and only having 12 bullets in his guns, Wade counts off how many rounds with each thug he kills"
+        },
+        {
+          "source": "shmoop.com",
+          "url": "https://shmoop.com/study-guides/deadpool/scene-1-summary.html",
+          "quote": "He counts up his bullets—he has a dozen—and decides he can make it."
+        }
+      ]
+    },
+    {
+      "key": "rocket-prison-escapes",
+      "template": "small-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Rocket says he has escaped 22 prisons.",
+      "subject": [
+        "Guardians of the Galaxy"
+      ],
+      "prompt": "في «Guardians of the Galaxy»، كم سجن يقول روكيت إنه هرب منه؟",
+      "value": 22,
+      "unit": "سجن",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Rocket_Raccoon",
+          "quote": "Rocket already said he fled from twenty two prisons."
+        },
+        {
+          "source": "clip.cafe",
+          "url": "https://clip.cafe/guardians-of-the-galaxy-2014/ive-escaped-22-prisons/",
+          "quote": "I've escaped 22 prisons.This one's no different."
+        }
+      ]
+    },
+    {
+      "key": "loki-falling-minutes",
+      "template": "small-count",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Loki says he was falling for 30 minutes in Strange's portal.",
+      "subject": [
+        "Thor: Ragnarok"
+      ],
+      "prompt": "في «Thor: Ragnarok»، كم دقيقة ظل لوكي يطيح جوّا بوابة دكتور سترينج؟",
+      "value": 30,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Doctor_Strange",
+          "quote": "a dimension where he was constantly falling, leaving him there for thirty minutes until Thor asked for his release"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Thor:_Ragnarok",
+          "quote": "I have been falling for thirty minutes!"
+        }
+      ]
+    },
+    {
+      "key": "pizza-delivery-blocks",
+      "template": "small-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Peter has to carry the pizzas 42 blocks in under eight minutes.",
+      "subject": [
+        "Spider-Man 2"
+      ],
+      "prompt": "في «Spider-Man 2»، كم بلوك كان لازم بيتر يقطع عشان توصل البيتزا على الوقت؟",
+      "value": 42,
+      "unit": "بلوك",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Spider-Man_2",
+          "quote": "You have to go 42 blocks in 7 1/2 minutes."
+        },
+        {
+          "source": "pluggedin.com",
+          "url": "https://www.pluggedin.com/?p=836",
+          "quote": "Peter finds himself facing the daunting—impossible—task of traversing 42 giant Manhattan blocks in only eight minutes"
+        }
+      ]
+    },
+    {
+      "key": "joker-hospital-deadline",
+      "template": "small-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Joker gives the city 60 minutes to kill Reese before he blows up a hospital.",
+      "subject": [
+        "The Dark Knight"
+      ],
+      "prompt": "في «The Dark Knight»، كم دقيقة مهلة عطاها الجوكر للناس قبل يفجّر مستشفى؟",
+      "value": 60,
+      "unit": "دقيقة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://batman.fandom.com/wiki/Joker_(Heath_Ledger)",
+          "quote": "If Coleman Reese isn't dead in sixty minutes"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/The_Dark_Knight",
+          "quote": "If Coleman Reese isn't dead in sixty minutes"
+        }
+      ]
+    },
+    {
+      "key": "wrestling-pay-dollars",
+      "template": "big-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The promoter pays Peter only 100 dollars.",
+      "subject": [
+        "Spider-Man (2002)",
+        "Spider-Man"
+      ],
+      "prompt": "في «Spider-Man (2002)»، كم دولار استلم بيتر فعلاً بعد ما فاز بالمصارعة؟",
+      "value": 100,
+      "unit": "دولار",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://spiderman-films.fandom.com/wiki/Spider-Man_(film)",
+          "quote": "the promoter cheats him of his earnings, given a single $100 bill"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Spider-Man_(2002_film)",
+          "quote": "For that, I gave you a $100, and you're lucky to get that."
+        }
+      ]
+    },
+    {
+      "key": "sokovia-accords-countries",
+      "template": "big-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "117 countries back the Sokovia Accords.",
+      "subject": [
+        "Captain America: Civil War"
+      ],
+      "prompt": "في «Captain America: Civil War»، كم دولة وافقت على اتفاقية سوكوفيا؟",
+      "value": 117,
+      "unit": "دولة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+          "quote": "the Avengers will sign the Sokovia Accords that is approved by 117 countries"
+        },
+        {
+          "source": "Scraps from the Loft (film dialogue)",
+          "url": "https://scrapsfromtheloft.com/movies/captain-america-civil-war-transcript/",
+          "quote": "117 countries want to sign this."
+        }
+      ]
+    },
+    {
+      "key": "nidavellir-dwarves",
+      "template": "big-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Eitri says 300 dwarves lived on the ring of Nidavellir.",
+      "subject": [
+        "Avengers: Infinity War"
+      ],
+      "prompt": "في «Avengers: Infinity War»، كم قزم كانوا عايشين في المكان اللي يصنعون فيه سلاح ثور؟",
+      "value": 300,
+      "unit": "قزم",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Eitri",
+          "quote": "Three hundred Dwarves lived on this ring."
+        },
+        {
+          "source": "Scraps from the Loft (film dialogue)",
+          "url": "https://scrapsfromtheloft.com/movies/avengers-infinity-war-transcript/",
+          "quote": "300 dwarves lived on this ring."
+        }
+      ]
+    },
+    {
+      "key": "steve-rescued-soldiers",
+      "template": "big-count",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Steve frees about 400 prisoners from the Hydra base.",
+      "subject": [
+        "Captain America: The First Avenger"
+      ],
+      "prompt": "في «Captain America: The First Avenger»، كم أسير تقريباً حرّر ستيف من قاعدة هايدرا لحاله؟",
+      "value": 400,
+      "unit": "أسير",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Steve_Rogers",
+          "quote": "knowing he had saved the lives of over 400 captured soldiers"
+        },
+        {
+          "source": "Westword",
+          "url": "https://www.westword.com/?p=40653598",
+          "quote": "Then, with no apparent combat training but a roadshow-bred sense of showmanship, he mobilizes a rescue mission to liberate his best friend, Bucky (Sebastian Stan), and incidentally frees 400 Allied soldiers for good measure"
+        }
+      ]
+    },
+    {
+      "key": "web-shooter-combinations",
+      "template": "big-count",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Stark suit offers 576 web-shooter combinations.",
+      "subject": [
+        "Spider-Man: Homecoming"
+      ],
+      "prompt": "في «Spider-Man: Homecoming»، كم طريقة لإطلاق الشبكة في بدلة ستارك المتطورة؟",
+      "value": 576,
+      "unit": "طريقة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man",
+          "quote": "You have 576 possible web-shooter combinations."
+        },
+        {
+          "source": "hypebeast.com",
+          "url": "https://hypebeast.com/2017/5/final-spider-man-homecoming-trailer",
+          "quote": "Good evening Peter, you have 576 possible web-shooter combinations"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in hero-why.json"
+    }
+  ]
+}

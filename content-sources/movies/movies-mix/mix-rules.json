@@ -1,0 +1,554 @@
+{
+  "dataset": "mix-rules",
+  "scope": "movies/movies-mix",
+  "generated": "2026-12-20",
+  "note": "Bank for «قانون الفيلم» (mix-rules), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "mix-matrix-dejavu",
+      "template": "world-rule",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Deja vu is a glitch that shows when something in the Matrix has been changed.",
+      "subject": [
+        "The Matrix"
+      ],
+      "prompt": "في «The Matrix»، نيو شاف نفس القطة تمر مرتين. وش يعني هذا عندهم؟",
+      "options": [
+        "المصفوفة تغيّر فيها شي",
+        "أحد يراقبهم من بعيد",
+        "نيو بدأ يصحى",
+        "باقي دقايق ويوصل الوكلاء"
+      ],
+      "reasons": [
+        "الوكلاء يلاحقونهم طول الفيلم",
+        "نيو توه يكتشف قدراته",
+        "الوكلاء جو بعدها فوراً"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أحد يراقبهم من بعيد",
+          "basis": "Trinity says it means something was changed, not that someone is watching."
+        },
+        {
+          "option": "نيو بدأ يصحى",
+          "basis": "It is the world glitching, not Neo waking."
+        },
+        {
+          "option": "باقي دقايق ويوصل الوكلاء",
+          "basis": "Agents do come, but the sign means a change was made."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://matrix.fandom.com/wiki/Cypher",
+          "quote": "déjà vu is a glitch in the Matrix caused when something is changed."
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/matrix3.html",
+          "quote": "Whoa, deja vu!\" - Trinity interpreted it as a \"glitch in the Matrix when they change something.\""
+        }
+      ]
+    },
+    {
+      "key": "mix-wick-hotel",
+      "template": "world-rule",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Continental is neutral ground: no killing business may be done inside it.",
+      "subject": [
+        "John Wick"
+      ],
+      "prompt": "في «John Wick»، وش أهم قانون بفندق الكونتيننتال؟",
+      "options": [
+        "ممنوع أي شغل اغتيال داخله",
+        "ممنوع تدخل بسلاحك",
+        "ممنوع تكشف اسمك الحقيقي",
+        "ممنوع تجلس فيه أكثر من ليلة"
+      ],
+      "reasons": [
+        "فندق محايد بين قتلة",
+        "كلهم مطلوبين ومتخفين",
+        "يشبه الملاجئ السرية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ممنوع تدخل بسلاحك",
+          "basis": "Guests keep their weapons."
+        },
+        {
+          "option": "ممنوع تكشف اسمك الحقيقي",
+          "basis": "John checks in under his own name."
+        },
+        {
+          "option": "ممنوع تجلس فيه أكثر من ليلة",
+          "basis": "No stay limit is stated."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/John_Wick_(film)",
+          "quote": "a luxurious hotel that serves as neutral ground for the underworld and where conducting criminal business is strictly forbidden."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://johnwick.fandom.com/wiki/John_Wick_(film)",
+          "quote": "the Continental Hotel, which caters to the criminal underworld and forbids any \"business\" from being conducted on the premises."
+        }
+      ]
+    },
+    {
+      "key": "mix-terminator-naked",
+      "template": "world-rule",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The time machine only carries living tissue, so travellers arrive with no clothes or weapons.",
+      "subject": [
+        "The Terminator"
+      ],
+      "prompt": "في «The Terminator»، ليش اللي يسافر بالزمن يوصل بدون ملابس ولا سلاح؟",
+      "options": [
+        "الآلة تنقل الأنسجة الحية بس",
+        "الحرارة تحرق أي شي معه",
+        "عشان ما يغيّر الماضي",
+        "الوزن الزايد يعطّل آلة السفر بالزمن"
+      ],
+      "reasons": [
+        "وصولهم معه برق ونار",
+        "قصة الفيلم عن تغيير الماضي",
+        "سبب علمي يبان منطقي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الحرارة تحرق أي شي معه",
+          "basis": "Nothing is said to burn off."
+        },
+        {
+          "option": "عشان ما يغيّر الماضي",
+          "basis": "They are sent exactly to change the past."
+        },
+        {
+          "option": "الوزن الزايد يعطّل آلة السفر بالزمن",
+          "basis": "Weight is never the limit."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://terminator.fandom.com/wiki/The_Terminator",
+          "quote": "the time machine Skynet uses is only capable of sending organic matter (clothes, weapons, etc. can't be sent back), any being using the time machine must travel nude."
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/The_Terminator",
+          "quote": "You go naked. Something about the field generated by a living organism. Nothing dead will go."
+        }
+      ]
+    },
+    {
+      "key": "mix-t2-shapes",
+      "template": "world-rule",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The T-1000 cannot form complex machines: guns and bombs have chemicals and moving parts.",
+      "subject": [
+        "Terminator 2",
+        "Terminator 2: Judgment Day"
+      ],
+      "prompt": "في «Terminator 2»، الروبوت السائل يتشكل بأي شي تقريباً. وش اللي ما يقدر يصيره؟",
+      "options": [
+        "آلة فيها قطع متحركة",
+        "شخص لمسه قبل شوي",
+        "بلاط أرضية المكان",
+        "سكين طويلة بيده"
+      ],
+      "reasons": [
+        "لازم يلمس الشي قبل يقلده",
+        "البلاط جماد وملوّن",
+        "يستخدم يده كسلاح"
+      ],
+      "wrongOptions": [
+        {
+          "option": "شخص لمسه قبل شوي",
+          "basis": "Copying what it touches is exactly how it works."
+        },
+        {
+          "option": "بلاط أرضية المكان",
+          "basis": "He does exactly that in the hospital corridor."
+        },
+        {
+          "option": "سكين طويلة بيده",
+          "basis": "Blades are exactly what he can make."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Terminator_2:_Judgment_Day",
+          "quote": "It can't form complex machines. Guns and explosives have chemicals, moving parts. It doesn't work that way."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://terminator.fandom.com/wiki/T-1000",
+          "quote": "The T-1000 cannot mimic any complex systems, which may have moving parts or chemicals, like guns or explosives."
+        }
+      ]
+    },
+    {
+      "key": "mix-dune-walk",
+      "template": "world-rule",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sandworms are drawn to rhythm, so people cross the sand with irregular steps.",
+      "subject": [
+        "Dune"
+      ],
+      "prompt": "في «Dune»، كيف لازم تمشي بالصحراء عشان ما تجيك الدودة؟",
+      "options": [
+        "بخطوات ما لها إيقاع",
+        "بخطوات سريعة وخفيفة",
+        "حافي على أطراف رجولك",
+        "بخط مستقيم بعيد عن الصخور"
+      ],
+      "reasons": [
+        "الخفة تبان أهدى",
+        "الحافي صوته أقل",
+        "الصخور تبان خطر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "بخطوات سريعة وخفيفة",
+          "basis": "Speed is not the point; regular beats are."
+        },
+        {
+          "option": "حافي على أطراف رجولك",
+          "basis": "They wear boots."
+        },
+        {
+          "option": "بخط مستقيم بعيد عن الصخور",
+          "basis": "Rocks are the safe place to reach."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Dune_(2021_film)",
+          "quote": "To avoid making rhythmic noises, which attract the sandworms, the Fremen cross desert spaces using the sandwalk, a dance-like motion with irregular rhythm"
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Dune-Part-One.html",
+          "quote": "the native tribes of Arrakis, use the sandwalk to avoid worm attacks. Sandworms are drawn to rhythmic noises. The sandwalk is designed to emulate the natural sounds of the desert"
+        }
+      ]
+    },
+    {
+      "key": "mix-museum-sunrise",
+      "template": "world-rule",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Any exhibit that is outside the museum at sunrise turns to dust.",
+      "subject": [
+        "Night at the Museum"
+      ],
+      "prompt": "في «Night at the Museum»، وش يصير للمعروض لو طلعت عليه الشمس وهو برا المتحف؟",
+      "options": [
+        "يتحول لغبار",
+        "يرجع تمثال مكانه",
+        "يصير إنسان للأبد",
+        "ينسى كل اللي صار"
+      ],
+      "reasons": [
+        "داخل المتحف يرجعون جماد",
+        "حلم أغلب المعروضات",
+        "نهاية معروفة بقصص السحر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يرجع تمثال مكانه",
+          "basis": "They freeze only if they are inside."
+        },
+        {
+          "option": "يصير إنسان للأبد",
+          "basis": "None of them becomes human."
+        },
+        {
+          "option": "ينسى كل اللي صار",
+          "basis": "Memory is not affected."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://movies.fandom.com/wiki/Night_at_the_Museum",
+          "quote": "If the exhibits are outside the museum during sunrise, they turn to dust."
+        },
+        {
+          "source": "moriareviews.com",
+          "url": "https://www.moriareviews.com/fantasy/night-at-the-museum-2006.htm",
+          "quote": "leaving him with the warning that if any of the exhibits ever escape into the outside world they will turn to dust."
+        }
+      ]
+    },
+    {
+      "key": "mix-inception-limbo",
+      "template": "world-rule",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Under the strong sedative, dying in the dream does not wake you; it sends you to limbo.",
+      "subject": [
+        "Inception"
+      ],
+      "prompt": "في «Inception»، الموت بالحلم يصحّيك. بس وش يصير لو أنت تحت المخدر القوي؟",
+      "options": [
+        "تنزل لعالم أعمق وتضيع",
+        "تموت بالواقع بعد",
+        "تنتقل لحلم زميلك",
+        "ينعاد الحلم من أوله"
+      ],
+      "reasons": [
+        "قاعدة معروفة بأفلام ثانية",
+        "يتنقلون بين أحلام بعض",
+        "تكرار الحلم يبان منطقي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تموت بالواقع بعد",
+          "basis": "The body is safe; the mind is lost."
+        },
+        {
+          "option": "تنتقل لحلم زميلك",
+          "basis": "You drop down; you do not move to another dreamer."
+        },
+        {
+          "option": "ينعاد الحلم من أوله",
+          "basis": "Nothing restarts."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inception",
+          "quote": "while dying in a dream usually awakens dreamers, Yusuf's sedatives will instead send them into \"Limbo\", a world of raw subconscious and extreme time dilation"
+        },
+        {
+          "source": "Fandom",
+          "url": "https://inception.fandom.com/wiki/Inception",
+          "quote": "due to the strength of Yusuf's sedative, dying in the dream will send them into limbo, a deep subconscious level where they may lose their grip on reality and be trapped indefinitely."
+        }
+      ]
+    },
+    {
+      "key": "mix-raiders-medal",
+      "template": "object-secret",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Nazis copied only one side of the medallion, so their staff was too long and they dug in the wrong place.",
+      "subject": [
+        "Raiders of the Lost Ark"
+      ],
+      "prompt": "في أول فيلم إنديانا جونز، وش الغلط بنسخة الميدالية اللي مع الألمان؟",
+      "options": [
+        "ناقصها كلام الوجه الثاني",
+        "منقوشة بالمقلوب",
+        "أصغر من الأصلية",
+        "حجرها ما يعكس ضوء الشمس"
+      ],
+      "reasons": [
+        "أخذوها من حرق بالكف",
+        "النسخ عادة ما تضبط",
+        "الضوء هو اللي يكشف المكان"
+      ],
+      "wrongOptions": [
+        {
+          "option": "منقوشة بالمقلوب",
+          "basis": "The marks are right but incomplete."
+        },
+        {
+          "option": "أصغر من الأصلية",
+          "basis": "Size is not the problem; the staff length is."
+        },
+        {
+          "option": "حجرها ما يعكس ضوء الشمس",
+          "basis": "The crystal works; the height is wrong."
+        }
+      ],
+      "sources": [
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/raiders-of-the-lost-ark-1981",
+          "quote": "Toht’s burned palm copied only one side, while the other side tells seekers to shorten the staff out of respect for God. So the Nazis built their staff too long. They are digging in the wrong place."
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/raid2.html",
+          "quote": "You said their headpiece only had markings on one side. Are you absolutely sure? (Sallah nods.) Belloq's staff is too long. Sallah and Jones: They're digging in the wrong place!"
+        }
+      ]
+    },
+    {
+      "key": "mix-transformers-glasses",
+      "template": "object-secret",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The glasses of Sam's ancestor carry the imprinted location of the AllSpark.",
+      "subject": [
+        "Transformers"
+      ],
+      "prompt": "في «Transformers»، ليش الروبوتات كلها تبي نظارة جد سام؟",
+      "options": [
+        "انطبع عليها مكان المكعب",
+        "عدستها تكشف المتخفين",
+        "مصنوعة من معدن كوكبهم",
+        "تشغّل قائدهم المتجمد"
+      ],
+      "reasons": [
+        "الروبوتات تتخفى كسيارات",
+        "كل قطعهم من كوكب ثاني",
+        "الجد هو اللي لقى القائد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عدستها تكشف المتخفين",
+          "basis": "The lenses show a map, not disguises."
+        },
+        {
+          "option": "مصنوعة من معدن كوكبهم",
+          "basis": "They are ordinary glasses."
+        },
+        {
+          "option": "تشغّل قائدهم المتجمد",
+          "basis": "The cube gives power, not the glasses."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://transformers.fandom.com/wiki/Transformers_(film)",
+          "quote": "Archibald's eye glasses are imprinted with the coordinates to the AllSpark's location."
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/transformers-2007",
+          "quote": "unknowingly imprinted the location of the AllSpark on his glasses."
+        }
+      ]
+    },
+    {
+      "key": "mix-mi-gum",
+      "template": "object-secret",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The gum Ethan carries is a disguised explosive, and he blows up the restaurant aquarium with it.",
+      "subject": [
+        "Mission: Impossible"
+      ],
+      "prompt": "في أول «Mission: Impossible»، وش سر العلكة اللي مع إيثان هنت؟",
+      "options": [
+        "متفجرات مخفية",
+        "جهاز تنصت صغير",
+        "منوّم سريع",
+        "مفتاح يتشكل بالقفل"
+      ],
+      "reasons": [
+        "الجواسيس يعيشون على التنصت",
+        "يخدر الحراس بلقطة ثانية",
+        "الفكرة الأصلية كانت للأقفال"
+      ],
+      "wrongOptions": [
+        {
+          "option": "جهاز تنصت صغير",
+          "basis": "The listening gear is separate."
+        },
+        {
+          "option": "منوّم سريع",
+          "basis": "It knocks nobody out."
+        },
+        {
+          "option": "مفتاح يتشكل بالقفل",
+          "basis": "It opens locks by blowing them up, not as a key."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_(film)",
+          "quote": "Ethan escapes, using a plastic explosive disguised as chewing gum."
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/mission-impossible-1996",
+          "quote": "confrontation with Kittridge at the aquarium restaurant (complete with exploding gum"
+        }
+      ]
+    },
+    {
+      "key": "mix-dune-stillsuit",
+      "template": "object-secret",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A stillsuit filters the body's own moisture back into drinking water.",
+      "subject": [
+        "Dune"
+      ],
+      "prompt": "في «Dune»، وش أهم وظيفة لبدلة أهل الصحراء؟",
+      "options": [
+        "ترجّع عرقك موية تشربها",
+        "تخفي صوتك عن ديدان الرمل",
+        "تصد ضربات السكاكين",
+        "تكشف لك مكان البهار"
+      ],
+      "reasons": [
+        "الدودة أكبر خطر بالصحراء",
+        "الأبطال عندهم دروع قتال",
+        "البهار هو كنز الصحراء"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تخفي صوتك عن ديدان الرمل",
+          "basis": "Worms follow rhythm; the suit does not hide you."
+        },
+        {
+          "option": "تصد ضربات السكاكين",
+          "basis": "Shields are a separate device."
+        },
+        {
+          "option": "تكشف لك مكان البهار",
+          "basis": "Spotters look for spice from the air; the suit does not detect it."
+        }
+      ],
+      "sources": [
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/dune-2021",
+          "quote": "Dr. Liet-Kynes, who explains the stillsuit, a garment that recycles the body’s water."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://dune.fandom.com/wiki/Stillsuit",
+          "quote": "It consisted of various layers that would absorb the body's moisture through sweating and urination, and then filter the impurities so that drinkable water would be circulated to catchpockets."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in mix-why.json"
+    }
+  ]
+}

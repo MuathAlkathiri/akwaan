@@ -84,10 +84,167 @@ established usage.
     "Ratatouille",
     "Up",
     "Inside Out",
-    "Coco"
+    "Coco",
+    "Big Hero 6",
+    "Cinderella",
+    "Encanto",
+    "Hercules",
+    "Incredibles 2",
+    "Lilo & Stitch",
+    "One Hundred and One Dalmatians",
+    "Sleeping Beauty",
+    "Snow White and the Seven Dwarfs",
+    "The Little Mermaid",
+    "Toy Story 2",
+    "Toy Story 3",
+    "WALL-E",
+    "Wreck-It Ralph"
   ]
 }
 ```
+
+## Researched banks (2026-12-20)
+
+عوائل نصية من حقائق مبحوثة، وكل حقيقة لها مصدرين مستقلين. كل سؤال وخياراته ورقمه من `bank` بالحرف، والمصادر والمستبعد في `content-sources/movies/disney-pixar/` (`DATA.md`). كل سؤال عن شي ينشاف في الفيلم نفسه، وبدون حرق. كل قالب ينوقف لحاله بـ`"status": "paused"`.
+
+### ليش سواها؟ › ليش سواها؟ (`dp-why` › `motive`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «الخارقون»، ليش انفجر بوب على مديره القصير ورماه عبر الجدران؟ | منعه ينقذ رجال ينسرق | كشف سره قدام الموظفين · خصم من راتبه غيابه · رفض تعويض عجوز مسكينة |
+| في «حكاية لعبة 2»، ليش خاطر وودي وطلع لبيع الأغراض المستعملة قدام البيت؟ | ينقذ البطريق ويزي | يرجّع قبعته الضايعة · يصلح ذراعه المقطوعة · يجيب صاحبته بو بيب |
+| في «فوق»، ليش ضرب كارل عامل البناء قدام بيته؟ | خرّب صندوق بريده | هدم سور حديقته · فرقع بالوناته الملونة · سخر من زوجته |
+| في «رابونزل»، ليش وافق فلين ياخذها تشوف الأنوار؟ | خبّت عنه شنطة التاج | هددته تسلمه للحرس · وعدته بجايزة من الملك · أنقذته من الغرق |
+| في «مولان»، الأجداد اختاروا التنين الحجري لمولان، ليش راح موشو بداله؟ | كسر التمثال وهو يصحّيه | التنين رفض يترك المعبد · سبق التنين عشان الشهرة · مولان دعت باسمه |
+| في «الجميلة النائمة»، ليش عصّبت ماليفسنت ولعنت الأميرة الرضيعة؟ | ما عزموها على الحفل | الملك سرق أرضها · رفضوا هديتها للأميرة · غارت من جمال الأميرة |
+| في «شركة المرعبين المحدودة»، ليش كان شلبي لحاله بصالة الرعب بعد الدوام؟ | يخلّص أوراق صاحبه مارد | يتدرب على رقم جديد · يراقب خصمه راندل · يدوّر خوذته الضايعة |
+| في «رالف المدمر»، ليش أخذت فانيلوبي ميدالية رالف؟ | تدفعها عشان تدخل السباق | تشتري فيها محرك جديد · تنتقم من إزعاجه لها · تثبت إنها بطلة اللعبة |
+| في «زوتوبيا»، كان مستر بيج بيرمي جودي بالموية المثلجة، ليش غيّر رأيه؟ | أنقذت بنته قبلها بيوم | نِك سدّد دينه القديم · طلعت تعرف جدته · خاف من انتقام الشرطة |
+| في «الخارقون»، ليش مصممة البدلات إيدنا ترفض أي بدلة فيها عباءة؟ | أبطال راحوا ضحيتها | تبطّئ البطل بالجري · صارت موضة قديمة · تحترق بسرعة |
+
+### ليش سواها؟ › كيف سواها؟ (`dp-why` › `plan`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «حكاية لعبة 2»، كيف قطعت الألعاب الشارع المزدحم؟ | تحت أقماع المرور | على ظهر الكلب · داخل ماسورة كبيرة · تحت شاحنة بيتزا |
+| في «البحث عن نيمو»، وش طلب جيل زعيم الحوض من نيمو عشان يتوسخ الماء؟ | يسد الفلتر بحصاة | يقطع سلك المضخة · يكب علبة الأكل · يكسر مصباح الحوض |
+| في «علاء الدين»، كيف طلع علاء الدين من الكهف بدون ما يخسر أمنية؟ | استفز الجني بكلامه | وعد الجني بالحرية · طار من الفتحة بالبساط · خلّى عبو يفرك المصباح |
+| في «رابونزل»، وش طلبت البطلة من جوثل عشان تبعد عن البرج كم يوم؟ | ألوان رسم جديدة | فستان من المدينة · دواء لمرضها · كتب من السوق |
+| في «زوتوبيا»، كيف أجبرت جودي الثعلب نِك يساعدها بالقضية؟ | سجّلت كلامه بقلمها | صوّرته وهو يسرق · حبست صاحبه الصغير · أخذت مفاتيح سيارته |
+| في «الفأر الطباخ»، كيف كان الفأر يحرك لينجويني وهو يطبخ؟ | يشد شعره | يهمس بأذنه · يدق على راسه · يسحب ياقته |
+| في «مولان»، وش سوّت البطلة بآخر صاروخ عشان توقف جيش الهون؟ | أسقطت عليهم الثلج | صوّبته على قائدهم · فجّرت فيه الجسر · حرقت خيام الجيش |
+| في «الأسد الملك»، كيف ألهى تيمون وبومبا الضباع عشان يمر سيمبا؟ | رقصوا رقصة هاواي | قلّدوا صوت سكار · رموا عليهم حشرات · تظاهروا إنهم أموات |
+
+### وش صار بعدها؟ › وش صار بعدها؟ (`dp-moments` › `next-move`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «حكاية لعبة 3»، حاولوا يصلحون باز، وش صار له؟ | صار يتكلم إسباني | انطفى وما اشتغل · صار صوته بطيء · علق على جملة وحدة |
+| في «حكاية لعبة»، وش شاف باز ببيت سيد وخلّاه يصدق إنه لعبة؟ | إعلان بالتلفزيون | نسخة ثانية منه · كرتونته الأصلية · رسالة من آندي |
+| في «طرزان»، وش صار يوم حاول طرزان الصغير يسحب شعرة فيل؟ | هجّت الفيلة على الغوريلات | طاح بفخ صيادين · رماه الفيل فوق شجرة · طلعت له نمرة جايعة |
+| في «علاء الدين»، وش سوّى القرد عبو وخلّى الكهف ينهار؟ | لمس جوهرة ممنوعة | فرك المصباح بالغلط · كسر باب الكنز · سرق البساط الطاير |
+
+### وش صار بعدها؟ › التفصيلة الغريبة (`dp-moments` › `odd-detail`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «شركة المرعبين المحدودة»، وش كان لاصق بظهر الوحش جورج يوم صرخوا 2319؟ | جورب طفل | لعبة قطن · مصاصة رضيع · شريطة شعر |
+| في «حكاية لعبة 3»، أستاذ بطاطس راح جسمه، وش أول شي ركّب عليه عيونه وأطرافه؟ | خبزة تورتيلا | شريحة بيتزا · كرة مطاط · علبة كرتون |
+| في «قلباً وقالباً»، وش ينزل من عيون بينج بونج إذا بكى؟ | حبات حلوى | فقاعات صابون · قطرات ألوان · حبات لؤلؤ |
+| في «فوق»، وش المضحك بألفا زعيم الكلاب أول ما تكلم؟ | صوته رفيع مرة | يتكلم بالمقلوب · يتلعثم كثير · يكرر آخر كلمة |
+| في «سيارات»، وش سر كشافات برق بنزين (ماكوين) الأمامية؟ | مجرد ملصقات | مكسورة من الحادث · تشتغل بالنهار بس · مسروقة من سيارة |
+| في «سندريلا»، وش صار الحصان بسحر العرابة ليلة الحفلة؟ | سائق العربة | خادم الباب · عازف الحفلة · حارس القصر |
+| في «بياض الثلج»، وش جاب الصياد للملكة عشان يخدعها؟ | قلب خنزير | قلب غزال · قلب ذئب · قلب أرنب |
+| في «حورية البحر»، وش سوّت أرييل بالشوكة على العشاء؟ | مشّطت شعرها | عزفت عليها موسيقى · حكّت ظهر سيباستيان · علّقتها بأذنها |
+| في «WALL-E»، وين حط الروبوت النبتة الصغيرة اللي لقاها؟ | جزمة قديمة | خوذة عامل · علبة معدن · كوب مكسور |
+
+### قانون الفيلم › وش القانون؟ (`dp-rules` › `world-rule`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «البحث عن نيمو»، كيف كان أبو نيمو ودوري يتفادون لسع القناديل؟ | ينطّون على ظهورها | يسبحون من تحتها · يثبتون بدون حركة · يتخبون ورا صدفة |
+| في «كوكو»، وش يصير لميجيل لو طلعت الشمس قبل يرجع؟ | يعلق بعالم الأموات | ينسى أهله كلهم · يضيع صوته للأبد · يرجع رجال عجوز |
+| في «كوكو»، وش يحتاج الميت عشان يقدر يزور أهله؟ | صورته عند أهله | شمعة على قبره · أغنية من حفيده · ورد من بيته |
+| في «رالف المدمر»، وش يصير للشخصية لو ماتت برّا لعبتها؟ | تروح وما ترجع | ترجع لأول مرحلة · تصير شخصية شريرة · تعلق بين الألعاب |
+| في «Big Hero 6»، متى يرضى بيماكس يوقف ويرجع لصندوقه؟ | إذا أعلن المريض رضاه | إذا نام المريض · إذا نزلت حرارة المريض · إذا ضغطوا زر صدره |
+| في «قلباً وقالباً»، متى يوقف قطار الأفكار براس رايلي؟ | وقت نومها | وقت زعلها · وقت المدرسة · وقت اللعب |
+| في «ليلو وستيتش»، وش الشي اللي ستيتش ما يقدر عليه أبداً؟ | الطفو على الماء | تسلق الجدران · رفع الأشياء الثقيلة · الشوف بالظلام |
+
+### قانون الفيلم › وش سر الغرض؟ (`dp-rules` › `object-secret`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «حورية البحر»، وين حبست أورسولا صوت أرييل؟ | صدفة حول رقبتها | قارورة بكهفها · لؤلؤة بتاجها · كرة زجاج بيدها |
+| في «هرقل»، شرب الرضيع جرعة هيدز، ليش ما راحت قوته؟ | ما شرب آخر قطرة | الجرعة كانت قديمة · أبوه زيوس حماه · رجّعها من بطنه |
+| في «إنكانتو»، وش العلاج السحري عند جولييتا أم ميرابيل؟ | أكل من يدها | دموع من عينها · زهور من حديقتها · أغنية بصوتها |
+| في «رابونزل»، وش يصير للشعر السحري إذا انقص؟ | يروح سحره | يطول أسرع · يصير ذهب · يلتصق من جديد |
+
+### أرقام من الشاشة › أرقام كبيرة (`dp-numbers` › `how-big`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في «البحث عن نيمو»، كم بيضة تقريباً كانت عند أبو نيمو وأمه بأول الفيلم؟ | 400 بيضة | 0 إلى 1100 |
+| في «البحث عن نيمو»، كم عمر السلحفاة كراش (كروات) على كلامه؟ | 150 سنة | 0 إلى 1100 |
+| في «زوتوبيا»، كم أخ وأخت عند الأرنبة جودي؟ | 275 أخ وأخت | 0 إلى 1100 |
+| في «زوتوبيا»، كم دولار باليوم يقول الثعلب نِك إنه يكسب؟ | 200 دولار | 0 إلى 1100 |
+| في «WALL-E»، كم سنة مرّت من يوم تركوا البشر الأرض؟ | 700 سنة | 0 إلى 1100 |
+| في «موانا»، كم سنة تقريباً بين سرقة ماوي للقلب واختيار البحر للبطلة؟ | 1000 سنة | 0 إلى 1100 |
+| في «الجميلة والوحش»، كم بيضة ياكل جاستون باليوم بعد ما كبر، حسب أغنيته؟ | 60 بيضة | 0 إلى 1100 |
+
+### أرقام من الشاشة › كم سنة؟ (`dp-numbers` › `how-years`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في «إنكانتو»، كم سنة مرّت على شمعة العائلة السحرية وقت القصة؟ | 50 سنة | 0 إلى 90 |
+| في «رالف المدمر»، كم سنة كمّلت اللعبة يوم سووا لها حفلة وما عزموا رالف؟ | 30 سنة | 0 إلى 90 |
+| في «رابونزل»، كم سنة تقريباً قضتها البطلة محبوسة بالبرج؟ | 18 سنة | 0 إلى 90 |
+| في «الخارقون»، كم سنة مرّت بين منع الأبطال وشغل بوب بالتأمين؟ | 15 سنة | 0 إلى 90 |
+| في «الجميلة النائمة»، اللعنة قالت إن المغزل يصيب الأميرة بعيد ميلادها الكم؟ | 16 سنة | 0 إلى 90 |
+| في «حكاية لعبة 3»، كم عمر آندي وهو يجهز للجامعة؟ | 17 سنة | 0 إلى 90 |
+
+### أرقام من الشاشة › كم العدد؟ (`dp-numbers` › `how-many`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في «فوق»، كم يوم قال كارل إن الهيليوم بيصمد؟ | 3 أيام | 0 إلى 20 |
+| في «سيارات»، كم يوم بين سباق التعادل والسباق الفاصل بكاليفورنيا؟ | 7 أيام | 0 إلى 20 |
+| في «حورية البحر»، كم يوم عطت أورسولا أرييل وهي بشرية؟ | 3 أيام | 0 إلى 20 |
+| في «فروزن»، كم أخ أكبر من الأمير هانز؟ | 12 أخ | 0 إلى 20 |
+| في «سيارات»، كم مرة فاز الملك بالبطولة قبل اعتزاله؟ | 7 مرات | 0 إلى 20 |
+| في «101 كلب دلماسي»، كم جرو ولدت بيرديتا؟ | 15 جرو | 0 إلى 20 |
+
+### أرقام من الشاشة › كم ساعة؟ (`dp-numbers` › `how-hours`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في «زوتوبيا»، كم ساعة عطى بوجو جودي عشان تحل القضية؟ | 48 ساعة | 0 إلى 72 |
+| في «زوتوبيا»، كم ساعة قال نِك للمدير إنها باقية لجودي عشان تحل القضية؟ | 10 ساعات | 0 إلى 72 |
+| في «هرقل»، كم ساعة طلب هيدز من البطل يتنازل عن قوته؟ | 24 ساعة | 0 إلى 72 |
+| في «الخارقون 2»، كم ساعة نام بوب بعد ما ترك الرضيع عند إيدنا المصممة؟ | 17 ساعة | 0 إلى 72 |
+
+## Family matrix
+
+كل عائلة في الكتالوج لها سطر هنا، وفي `SCOPE.md` و`KNOWLEDGE.md` مع بعض؛ إذا نقص سطر السكوب كامل ما يتحمّل (PARITY_DRIFT).
+
+| # | Family | Arabic | القطها | اقرأ خصمك | مين أقرب | القنبلة | Answer Modes |
+|---|---|---|---|---|---|---|---|
+| 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
+| 2 | `iconic-scene-decision` | وش صار في المشهد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 3 | `prop-power-rule` | الأداة والقوة والقاعدة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 5 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 6 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 7 | `movie-timeline` | وين يقع على الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 8 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 9 | `movie-from-image` | وش اسم الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 10 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 11 | `iconic-prop` | وش اسم هالغرض؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 12 | `quote-missing-word` | الكلمة الناقصة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 13 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 14 | `dp-why` | ليش سواها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 15 | `dp-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 16 | `dp-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 17 | `dp-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 
 ## Machine-Readable Family Catalog
 
@@ -927,6 +1084,2288 @@ established usage.
             "توي ستوري"
           ],
           "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "familyKey": "dp-why",
+      "name": "ليش سواها؟",
+      "description": "سؤال من أفلام ديزني وبيكسار عن سبب تصرف شخصية في مشهد يتذكره اللي شاف الفيلم، أو الحيلة اللي طلع فيها من الموقف. الخيارات الغلط أسباب يغري فيها نفس المشهد، وما ينكشف فيها حرق. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/dp-why.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يتذكر المشهد ويختار السبب أو الحيلة الصح بين أربع خيارات كلها تناسب الموقف.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "motive",
+          "name": "ليش سواها؟",
+          "brief": "السبب الحقيقي ورا تصرف مشهور بالفيلم، بين أسباب يغري فيها نفس المشهد؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 10
+        },
+        {
+          "key": "plan",
+          "name": "كيف سواها؟",
+          "brief": "الحيلة اللي استخدمتها الشخصية، بين حيل ثانية تناسب المشهد؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 8
+        }
+      ],
+      "bank": [
+        {
+          "key": "dp-inc-boss",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Bob throws his boss through walls because the boss stopped him from stopping a mugging. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "الخارقون",
+            "The Incredibles"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Incredibles",
+              "quote": "Huph prevents Bob from stopping a mugging; Bob throws Huph through multiple walls in retaliation and is consequently terminated."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Mr._Incredible",
+              "quote": "Huph furiously stops Bob from going to the victim's aid, angrily threatening to fire him, and the mugger escapes."
+            }
+          ],
+          "prompt": "في «الخارقون»، ليش انفجر بوب على مديره القصير ورماه عبر الجدران؟",
+          "options": [
+            "منعه ينقذ رجال ينسرق",
+            "كشف سره قدام الموظفين",
+            "خصم من راتبه غيابه",
+            "رفض تعويض عجوز مسكينة"
+          ],
+          "reasons": [
+            "بوب كان يخبي إنه بطل خارق",
+            "شغل المكتب كله خصومات وحسابات",
+            "بوب ساعد عجوز قبلها بشوي"
+          ]
+        },
+        {
+          "key": "dp-ts2-yard",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Woody goes out to the yard sale to save Wheezy the penguin. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "حكاية لعبة 2",
+            "Toy Story 2"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+              "quote": "After saving Wheezy from being sold at a yard sale, Woody is found and stolen by a greedy toy collector."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Toy_Story_2",
+              "quote": "Woody calls Andy's dog Buster and rides on him to get to the yard sale to save Wheezy."
+            }
+          ],
+          "prompt": "في «حكاية لعبة 2»، ليش خاطر وودي وطلع لبيع الأغراض المستعملة قدام البيت؟",
+          "options": [
+            "ينقذ البطريق ويزي",
+            "يرجّع قبعته الضايعة",
+            "يصلح ذراعه المقطوعة",
+            "يجيب صاحبته بو بيب"
+          ],
+          "reasons": [
+            "وودي كان يدوّر قبعته أول الفيلم",
+            "ذراعه انشقت قبلها بشوي",
+            "بو بيب من ألعاب نفس البيت"
+          ]
+        },
+        {
+          "key": "dp-up-worker",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Carl hits a construction worker because the worker damaged his mailbox. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "فوق",
+            "Up"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+              "quote": "After unintentionally injuring a construction worker who accidentally damaged his mailbox, Carl is ordered by a court to move into an assisted living facility."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Carl_Fredricksen",
+              "quote": "After striking a construction worker with his cane over the accidental damaging of his mailbox, the court labeled Carl as a public menace"
+            }
+          ],
+          "prompt": "في «فوق»، ليش ضرب كارل عامل البناء قدام بيته؟",
+          "options": [
+            "خرّب صندوق بريده",
+            "هدم سور حديقته",
+            "فرقع بالوناته الملونة",
+            "سخر من زوجته"
+          ],
+          "reasons": [
+            "العمال يبنون حول بيته",
+            "البالونات أشهر شي بالفيلم",
+            "زوجته أغلى شي عنده"
+          ]
+        },
+        {
+          "key": "dp-tan-deal",
+          "variant": "motive",
+          "difficulty": "easy",
+          "brief": "Flynn agrees to take Rapunzel to the lanterns because she hid his satchel with the crown. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "رابونزل",
+            "Tangled"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Tangled",
+              "quote": "After hiding Flynn's satchel containing the tiara, Rapunzel strikes a deal with Flynn, promising to return the tiara in exchange for taking her to see the lanterns."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Tangled",
+              "quote": "When he wakes up, Rapunzel makes a deal with Flynn, promising to return the satchel with the crown to him if he escorts her to see the floating lights"
+            }
+          ],
+          "prompt": "في «رابونزل»، ليش وافق فلين ياخذها تشوف الأنوار؟",
+          "options": [
+            "خبّت عنه شنطة التاج",
+            "هددته تسلمه للحرس",
+            "وعدته بجايزة من الملك",
+            "أنقذته من الغرق"
+          ],
+          "reasons": [
+            "الحرس كانوا يطاردونه وقتها",
+            "التاج مسروق وأكيد عليه مكافأة",
+            "تنقذه فعلاً بس بعد الاتفاق"
+          ]
+        },
+        {
+          "key": "dp-mul-mushu",
+          "variant": "motive",
+          "difficulty": "hard",
+          "brief": "Mushu goes himself because he broke the stone dragon he was sent to wake. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "مولان",
+            "Mulan"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mulan_(1998_film)",
+              "quote": "After accidentally destroying the guardian's statue, Mushu decides to redeem himself to the ancestors by personally aiding Mulan."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Mushu",
+              "quote": "After several unsuccessful attempts at waking the dragon, he ends up accidentally destroying the dragon statue."
+            }
+          ],
+          "prompt": "في «مولان»، الأجداد اختاروا التنين الحجري لمولان، ليش راح موشو بداله؟",
+          "options": [
+            "كسر التمثال وهو يصحّيه",
+            "التنين رفض يترك المعبد",
+            "سبق التنين عشان الشهرة",
+            "مولان دعت باسمه"
+          ],
+          "reasons": [
+            "الحارس الكبير ممكن ما يعجبه الطلب",
+            "موشو يحب الشهرة ويبي يرجع مكانته",
+            "مولان كانت بالمعبد تلك الليلة"
+          ]
+        },
+        {
+          "key": "dp-sb-curse",
+          "variant": "motive",
+          "difficulty": "easy",
+          "brief": "Maleficent curses the baby because she was not invited to the christening. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "الجميلة النائمة",
+            "Sleeping Beauty"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)",
+              "quote": "After Flora and Fauna give her beauty and song, the evil fairy Maleficent appears, angry at not being invited."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Flora,_Fauna,_and_Merryweather",
+              "quote": "Insulted by her lack of invitation from the kingdom, Maleficent curses the baby, Aurora"
+            }
+          ],
+          "prompt": "في «الجميلة النائمة»، ليش عصّبت ماليفسنت ولعنت الأميرة الرضيعة؟",
+          "options": [
+            "ما عزموها على الحفل",
+            "الملك سرق أرضها",
+            "رفضوا هديتها للأميرة",
+            "غارت من جمال الأميرة"
+          ],
+          "reasons": [
+            "نسخة «ماليفسنت» الحية فيها خلاف مع الملك",
+            "الجنيات كانوا يقدمون هداياهم وقتها",
+            "الغيرة من الجمال قصة بياض الثلج"
+          ]
+        },
+        {
+          "key": "dp-mi-night",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Sulley goes back to the scare floor after hours for Mike's paperwork. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "شركة المرعبين المحدودة",
+            "Monsters, Inc."
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Monsters,_Inc.",
+              "quote": "\"Sulley\" Sullivan returns to the Scare Floor to retrieve forgotten paperwork for his best friend and assistant Mike Wazowski"
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Monsters,_Inc.",
+              "quote": "In order to allow Mike to take out his girlfriend, Sulley agrees to stay at work late and turn in his paperwork."
+            }
+          ],
+          "prompt": "في «شركة المرعبين المحدودة»، ليش كان شلبي لحاله بصالة الرعب بعد الدوام؟",
+          "options": [
+            "يخلّص أوراق صاحبه مارد",
+            "يتدرب على رقم جديد",
+            "يراقب خصمه راندل",
+            "يدوّر خوذته الضايعة"
+          ],
+          "reasons": [
+            "كان ينافس على الرقم القياسي",
+            "راندل خصمه وتصرفاته مريبة",
+            "العمال بالصالة يلبسون خوذ"
+          ]
+        },
+        {
+          "key": "dp-wr-medal",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Vanellope takes the medal to pay her way into the race. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "رالف المدمر",
+            "Wreck-It Ralph"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Wreck-It_Ralph",
+              "quote": "In Sugar Rush, racer Vanellope von Schweetz steals Ralph's medal and uses it to buy her way into the nightly race"
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+              "quote": "he meets Vanellope von Schweetz, a glitchy character who makes off with the medal, planning to use it to buy entry into an after-hours race."
+            }
+          ],
+          "prompt": "في «رالف المدمر»، ليش أخذت فانيلوبي ميدالية رالف؟",
+          "options": [
+            "تدفعها عشان تدخل السباق",
+            "تشتري فيها محرك جديد",
+            "تنتقم من إزعاجه لها",
+            "تثبت إنها بطلة اللعبة"
+          ],
+          "reasons": [
+            "كانت محتاجة سيارة سباق",
+            "تهاوشوا من أول ما تقابلوا",
+            "كانت تبي الباقين يعترفون فيها"
+          ]
+        },
+        {
+          "key": "dp-zoo-big",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Mr. Big spares Judy because she had saved his daughter. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "زوتوبيا",
+            "Zootopia"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Zootopia",
+              "quote": "Big prepares to drown Judy and Nick, until his daughter Fru Fru reveals Judy saved her life while stopping Weaselton."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Zootopia",
+              "quote": "Big spares their lives after learning that Judy had rescued his daughter Fru Fru from being crushed by a donut sign"
+            }
+          ],
+          "prompt": "في «زوتوبيا»، كان مستر بيج بيرمي جودي بالموية المثلجة، ليش غيّر رأيه؟",
+          "options": [
+            "أنقذت بنته قبلها بيوم",
+            "نِك سدّد دينه القديم",
+            "طلعت تعرف جدته",
+            "خاف من انتقام الشرطة"
+          ],
+          "reasons": [
+            "نِك هو سبب زعله من الأساس",
+            "مستر بيج جاب طاري جدته",
+            "جودي شرطية ووراها مركز كامل"
+          ]
+        },
+        {
+          "key": "dp-inc-capes",
+          "variant": "motive",
+          "difficulty": "easy",
+          "brief": "Edna refuses capes because capes got several heroes killed. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "الخارقون",
+            "The Incredibles"
+          ],
+          "readings": [
+            {
+              "source": "Plugged In",
+              "url": "https://www.pluggedin.com/movie-reviews/incredibles/",
+              "quote": "Several superheroes meet their doom when their capes catch on rockets or get sucked into jet turbines."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Edna_Mode",
+              "quote": "because while capes may look cool, they serve no practical purpose and have proven hazardous in the past."
+            }
+          ],
+          "prompt": "في «الخارقون»، ليش مصممة البدلات إيدنا ترفض أي بدلة فيها عباءة؟",
+          "options": [
+            "أبطال راحوا ضحيتها",
+            "تبطّئ البطل بالجري",
+            "صارت موضة قديمة",
+            "تحترق بسرعة"
+          ],
+          "reasons": [
+            "السرعة مهمة لأي بطل",
+            "إيدنا مصممة وتكره القديم",
+            "إيدنا تجرب بدلاتها على النار"
+          ]
+        },
+        {
+          "key": "dp-ts2-road",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "The toys cross the road hidden under traffic cones. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "حكاية لعبة 2",
+            "Toy Story 2"
+          ],
+          "readings": [
+            {
+              "source": "WhatCulture",
+              "url": "https://whatculture.com/film/10-most-intense-pixar-movie-moments?page=4",
+              "quote": "So, hoping to avoid this scenario, the gang disguise themselves as traffic cones."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Toy_Story_2",
+              "quote": "They cross the road by walking while underneath traffic cones, dropping when cars come near."
+            }
+          ],
+          "prompt": "في «حكاية لعبة 2»، كيف قطعت الألعاب الشارع المزدحم؟",
+          "options": [
+            "تحت أقماع المرور",
+            "على ظهر الكلب",
+            "داخل ماسورة كبيرة",
+            "تحت شاحنة بيتزا"
+          ],
+          "reasons": [
+            "وودي ركب الكلب باستر قبلها",
+            "ماسورة كبيرة تدحرجت بنفس المشهد",
+            "سيارة البيتزا تطلع بنفس الفيلم"
+          ]
+        },
+        {
+          "key": "dp-nemo-filter",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "Gill's plan: Nemo jams the tank filter with a pebble. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "البحث عن نيمو",
+            "Finding Nemo"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Finding_Nemo",
+              "quote": "What we need you to do is take a pebble inside there, and jam the gears."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Gill",
+              "quote": "Learning that because Nemo is a young fish who can fit through small tubes, Gill immediately put together a plan to have him use a pebble to stop the aquarium filter."
+            }
+          ],
+          "prompt": "في «البحث عن نيمو»، وش طلب جيل زعيم الحوض من نيمو عشان يتوسخ الماء؟",
+          "options": [
+            "يسد الفلتر بحصاة",
+            "يقطع سلك المضخة",
+            "يكب علبة الأكل",
+            "يكسر مصباح الحوض"
+          ],
+          "reasons": [
+            "توقيف المضخة يوسخ الحوض بعد",
+            "الأكل الزايد يوسخ أي حوض",
+            "خطط الهروب فيها تكسير"
+          ]
+        },
+        {
+          "key": "dp-al-cave",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "Aladdin goads the Genie into getting them out of the cave, so no wish is spent. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "علاء الدين",
+            "Aladdin"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Aladdin_(1992_Disney_film)",
+              "quote": "I don't know, Abu. He probably can't even get us out of this cave."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Genie",
+              "quote": "To ensure he doesn't waste any wishes, Aladdin tricks Genie into freeing him and Abu from the cave, which Genie, in a fit of prideful rage, falls for"
+            }
+          ],
+          "prompt": "في «علاء الدين»، كيف طلع علاء الدين من الكهف بدون ما يخسر أمنية؟",
+          "options": [
+            "استفز الجني بكلامه",
+            "وعد الجني بالحرية",
+            "طار من الفتحة بالبساط",
+            "خلّى عبو يفرك المصباح"
+          ],
+          "reasons": [
+            "وعده بالحرية فعلاً بس بعدين",
+            "البساط كان معهم بالكهف",
+            "عبو هو اللي رجّع المصباح"
+          ]
+        },
+        {
+          "key": "dp-tan-paint",
+          "variant": "plan",
+          "difficulty": "hard",
+          "brief": "Rapunzel sends Gothel on a three-day trip by asking for new paint. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "رابونزل",
+            "Tangled"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Tangled",
+              "quote": "Rapunzel hatches a new plan and asks Gothel for new paint as a gift, sending her on a three-day journey."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Tangled",
+              "quote": "Rapunzel comes up with a plan to send her \"mother\" away for three days, asking for new paint as a birthday gift instead."
+            }
+          ],
+          "prompt": "في «رابونزل»، وش طلبت البطلة من جوثل عشان تبعد عن البرج كم يوم؟",
+          "options": [
+            "ألوان رسم جديدة",
+            "فستان من المدينة",
+            "دواء لمرضها",
+            "كتب من السوق"
+          ],
+          "reasons": [
+            "الفستان هدية متوقعة لعيد ميلاد",
+            "المرض حجة معروفة تطلّع أي أم من البيت",
+            "كانت تقرا كتب بالبرج"
+          ]
+        },
+        {
+          "key": "dp-zoo-pen",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Judy forces Nick to help by recording him with her carrot pen. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "زوتوبيا",
+            "Zootopia"
+          ],
+          "readings": [
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Zootopia.html",
+              "quote": "Hopps clicks a button on her CARROT PEN, which SPEAKS!"
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Zootopia",
+              "quote": "coerces him to assist her with the investigation lest he be charged with tax evasion, which he openly admitted and Judy recorded with her carrot pen"
+            }
+          ],
+          "prompt": "في «زوتوبيا»، كيف أجبرت جودي الثعلب نِك يساعدها بالقضية؟",
+          "options": [
+            "سجّلت كلامه بقلمها",
+            "صوّرته وهو يسرق",
+            "حبست صاحبه الصغير",
+            "أخذت مفاتيح سيارته"
+          ],
+          "reasons": [
+            "ورّته صورة بس كانت للمفقود",
+            "صاحبه فينيك كان معه وقتها",
+            "حطت كلبشة على عربيته"
+          ]
+        },
+        {
+          "key": "dp-rat-hair",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Remy controls Linguini by pulling his hair under the hat. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "الفأر الطباخ",
+            "Ratatouille"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+              "quote": "Remy discovers that he can control Linguini's movements like a marionette by pulling on his hair while hiding under his toque."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Remy",
+              "quote": "There Remy learns a way to work with Linguini to cook while Remy can remain covertly hidden which is to use Linguini's hair to control Linguini like a puppet."
+            }
+          ],
+          "prompt": "في «الفأر الطباخ»، كيف كان الفأر يحرك لينجويني وهو يطبخ؟",
+          "options": [
+            "يشد شعره",
+            "يهمس بأذنه",
+            "يدق على راسه",
+            "يسحب ياقته"
+          ],
+          "reasons": [
+            "كان قريب من أذنه طول الوقت",
+            "كان جالس فوق راسه",
+            "سحب الملابس نفس الفكرة"
+          ]
+        },
+        {
+          "key": "dp-mul-cannon",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Mulan uses the last cannon to start an avalanche on the Huns. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "مولان",
+            "Mulan"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mulan_(1998_film)",
+              "quote": "Mulan uses a Huolongchushui cannon to trigger an avalanche and bury the Huns, but is badly injured."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Fa_Mulan",
+              "quote": "she was able to quickly think of using the last cannon to cause an avalanche on the entire Hun army"
+            }
+          ],
+          "prompt": "في «مولان»، وش سوّت البطلة بآخر صاروخ عشان توقف جيش الهون؟",
+          "options": [
+            "أسقطت عليهم الثلج",
+            "صوّبته على قائدهم",
+            "فجّرت فيه الجسر",
+            "حرقت خيام الجيش"
+          ],
+          "reasons": [
+            "الجنود كانوا يبونها تصوّب على القائد",
+            "تفجير الجسر حيلة حربية معروفة",
+            "حرق الخيام حيلة حربية معروفة"
+          ]
+        },
+        {
+          "key": "dp-lk-hula",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Timon and Pumbaa distract the hyenas with a hula dance. (sources in content-sources/movies/disney-pixar/dp-why.json). Text question, no picture.",
+          "subject": [
+            "الأسد الملك",
+            "The Lion King"
+          ],
+          "readings": [
+            {
+              "source": "Plugged In",
+              "url": "https://www.pluggedin.com/movie-reviews/lionking/",
+              "quote": "Simba’s meerkat pal Timon dons a skirt of leaves to “dress up in drag” and dance the hula."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Timon",
+              "quote": "At Pride Rock, he and Pumbaa dance the hula to distract the hyenas so that Simba and Nala can get by."
+            }
+          ],
+          "prompt": "في «الأسد الملك»، كيف ألهى تيمون وبومبا الضباع عشان يمر سيمبا؟",
+          "options": [
+            "رقصوا رقصة هاواي",
+            "قلّدوا صوت سكار",
+            "رموا عليهم حشرات",
+            "تظاهروا إنهم أموات"
+          ],
+          "reasons": [
+            "الضباع تسمع كلام سكار",
+            "الحشرات أكل تيمون وبومبا",
+            "التظاهر بالموت حيلة حيوانات معروفة"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "dp-moments",
+      "name": "وش صار بعدها؟",
+      "description": "لحظة من أفلام ديزني وبيكسار ينوصف فيها المشهد بسطر، والسؤال وش صار بعدها أو وش التفصيلة الغريبة اللي كانت فيه. الخيارات الغلط أشياء ممكن تصير في نفس المشهد. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/dp-moments.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يرجّع المشهد في باله ويختار اللي صار فعلاً على الشاشة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "next-move",
+          "name": "وش صار بعدها؟",
+          "brief": "مشهد ينوصف بسطر، والسؤال عن اللي صار بعده مباشرة؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "odd-detail",
+          "name": "التفصيلة الغريبة",
+          "brief": "تفصيلة غريبة شافها الكل على الشاشة ويتذكرونها؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 9
+        }
+      ],
+      "bank": [
+        {
+          "key": "dp-ts3-reset",
+          "variant": "next-move",
+          "difficulty": "easy",
+          "brief": "Trying to fix Buzz, the toys reset him to Spanish mode. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "حكاية لعبة 3",
+            "Toy Story 3"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+              "quote": "That night, the toys initiate an escape plan, accidentally resetting Buzz to Spanish mode in the process."
+            },
+            {
+              "source": "Plugged In",
+              "url": "https://www.pluggedin.com/movie-reviews/toystory3/",
+              "quote": "That attraction intensifies when Buzz’s computer processor is accidentally switched to Spanish."
+            }
+          ],
+          "prompt": "في «حكاية لعبة 3»، حاولوا يصلحون باز، وش صار له؟",
+          "options": [
+            "صار يتكلم إسباني",
+            "انطفى وما اشتغل",
+            "صار صوته بطيء",
+            "علق على جملة وحدة"
+          ],
+          "reasons": [
+            "زر الإعادة ممكن يطفي اللعبة",
+            "الألعاب صوتها يبطى إذا ضعفت بطاريتها",
+            "الألعاب الناطقة تعلق على جملة"
+          ]
+        },
+        {
+          "key": "dp-ts-tv",
+          "variant": "next-move",
+          "difficulty": "medium",
+          "brief": "Buzz realises he is a toy after a TV commercial. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "حكاية لعبة",
+            "Toy Story"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story",
+              "quote": "After evading Sid's dog Scud, Buzz sees a television commercial promoting Buzz Lightyear toys and suffers an existential crisis, finally realizing that he is a toy."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Toy_Story",
+              "quote": "While the duo split up to hide from Scud, Buzz watches a TV commercial for the line of toys of himself"
+            }
+          ],
+          "prompt": "في «حكاية لعبة»، وش شاف باز ببيت سيد وخلّاه يصدق إنه لعبة؟",
+          "options": [
+            "إعلان بالتلفزيون",
+            "نسخة ثانية منه",
+            "كرتونته الأصلية",
+            "رسالة من آندي"
+          ],
+          "reasons": [
+            "رف نسخ باز موجود بالجزء الثاني",
+            "الكرتونة تثبت إنه لعبة بعد",
+            "آندي كاتب اسمه على ألعابه"
+          ]
+        },
+        {
+          "key": "dp-tz-hair",
+          "variant": "next-move",
+          "difficulty": "medium",
+          "brief": "Tarzan tries to pluck an elephant hair and starts a stampede toward the gorillas. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "طرزان",
+            "Tarzan"
+          ],
+          "readings": [
+            {
+              "source": "What's After the Movie",
+              "url": "https://www.whatsafterthemovie.com/summary/tarzan",
+              "quote": "such as attempting to pull a hair from an elephant’s tail, which leads to a stampede that threatens the tribe, inciting the ire of Kerchak."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Tarzan_(film)",
+              "quote": "Eventually, he gets the hair, but his actions cause all the elephants (except Tantor) to stampede right towards the gorillas"
+            }
+          ],
+          "prompt": "في «طرزان»، وش صار يوم حاول طرزان الصغير يسحب شعرة فيل؟",
+          "options": [
+            "هجّت الفيلة على الغوريلات",
+            "طاح بفخ صيادين",
+            "رماه الفيل فوق شجرة",
+            "طلعت له نمرة جايعة"
+          ],
+          "reasons": [
+            "الصيادين يطلعون بعدين بالفيلم",
+            "الفيل يقدر يرميه بخرطومه",
+            "فيه نمرة تهاجمهم بمشهد ثاني"
+          ]
+        },
+        {
+          "key": "dp-al-abu",
+          "variant": "next-move",
+          "difficulty": "easy",
+          "brief": "Abu grabs a forbidden jewel and the cave collapses. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "علاء الدين",
+            "Aladdin"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)",
+              "quote": "Aladdin finds both the lamp and a flying magic carpet inside, but Abu grabs a large jewel and triggers a cave-in."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Aladdin_(character)",
+              "quote": "Abu, overcome with greed, seizes one of the forbidden treasures, causing the cave to shake more in violence"
+            }
+          ],
+          "prompt": "في «علاء الدين»، وش سوّى القرد عبو وخلّى الكهف ينهار؟",
+          "options": [
+            "لمس جوهرة ممنوعة",
+            "فرك المصباح بالغلط",
+            "كسر باب الكنز",
+            "سرق البساط الطاير"
+          ],
+          "reasons": [
+            "المصباح كان بنفس الكهف",
+            "الغرفة كلها كنوز وعبو طماع",
+            "البساط كان بنفس الغرفة"
+          ]
+        },
+        {
+          "key": "dp-mi-sock",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "A child's sock on George's back sets off the 2319 alarm. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "شركة المرعبين المحدودة",
+            "Monsters, Inc."
+          ],
+          "readings": [
+            {
+              "source": "TheGamer",
+              "url": "https://www.thegamer.com/monsters-inc-things-little-known-trivia-unnoticed/",
+              "quote": "In the movie, a code 2319 refers to the white sock stuck on George's back."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/George_Sanderson",
+              "quote": "When he comes out of his doors one day, he has a child's sock on his back"
+            }
+          ],
+          "prompt": "في «شركة المرعبين المحدودة»، وش كان لاصق بظهر الوحش جورج يوم صرخوا 2319؟",
+          "options": [
+            "جورب طفل",
+            "لعبة قطن",
+            "مصاصة رضيع",
+            "شريطة شعر"
+          ],
+          "reasons": [
+            "غرف الأطفال مليانة ألعاب",
+            "المصاصة غرض رضّع معروف",
+            "بو شعرها مربوط"
+          ]
+        },
+        {
+          "key": "dp-ts3-potato",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "Mr. Potato Head uses a tortilla as his body. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "حكاية لعبة 3",
+            "Toy Story 3"
+          ],
+          "readings": [
+            {
+              "source": "Movie Mistakes",
+              "url": "https://moviemistakes.com/film8327",
+              "quote": "When Mr. Potatohead has a tortilla for a body he has his eyebrows with him"
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Mr._Potato_Head",
+              "quote": "After his hand grabs hold of the tortilla, he sticks his parts into it, turning himself into \"Mr. Tortilla Head\"."
+            }
+          ],
+          "prompt": "في «حكاية لعبة 3»، أستاذ بطاطس راح جسمه، وش أول شي ركّب عليه عيونه وأطرافه؟",
+          "options": [
+            "خبزة تورتيلا",
+            "شريحة بيتزا",
+            "كرة مطاط",
+            "علبة كرتون"
+          ],
+          "reasons": [
+            "مطعم البيتزا معروف بهالأفلام",
+            "الروضة مليانة كور",
+            "الروضة مليانة كراتين"
+          ]
+        },
+        {
+          "key": "dp-io-candy",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "Bing Bong cries candy. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "قلباً وقالباً",
+            "Inside Out"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Inside_Out_(2015_film)",
+              "quote": "[as he cries, pieces of candy fall like tears to the ground]"
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Bing_Bong",
+              "quote": "He cried candy when he was sad."
+            }
+          ],
+          "prompt": "في «قلباً وقالباً»، وش ينزل من عيون بينج بونج إذا بكى؟",
+          "options": [
+            "حبات حلوى",
+            "فقاعات صابون",
+            "قطرات ألوان",
+            "حبات لؤلؤ"
+          ],
+          "reasons": [
+            "الفقاعات تناسب خيال الأطفال",
+            "الألوان أساس عالم المشاعر",
+            "دموع اللؤلؤ معروفة بالحكايات"
+          ]
+        },
+        {
+          "key": "dp-up-alpha",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "Alpha, the scary dog, speaks in a squeaky voice because of his collar. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "فوق",
+            "Up"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
+              "quote": "Alpha: [in a squeaky voice] No. Soon enough the bird will be ours yet again."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Up",
+              "quote": "Alpha has a problem with his collar which makes his voice high-pitched (like a chipmunk)."
+            }
+          ],
+          "prompt": "في «فوق»، وش المضحك بألفا زعيم الكلاب أول ما تكلم؟",
+          "options": [
+            "صوته رفيع مرة",
+            "يتكلم بالمقلوب",
+            "يتلعثم كثير",
+            "يكرر آخر كلمة"
+          ],
+          "reasons": [
+            "جهاز خربان ممكن يلخبط الكلام",
+            "التلعثم نكتة معروفة بالكرتون",
+            "الأجهزة الخربانة تعيد الكلام"
+          ]
+        },
+        {
+          "key": "dp-cars-lights",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "McQueen's headlights are only stickers. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "سيارات",
+            "Cars"
+          ],
+          "readings": [
+            {
+              "source": "Scraps from the Loft",
+              "url": "https://scrapsfromtheloft.com/movies/cars-2006-transcript/",
+              "quote": "You saying he doesn’t have headlights? That’s what I’m telling ya. They’re stickers!"
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Lightning_McQueen",
+              "quote": "Until Cars 2, Lightning had no headlights, just stickers in place of them, like most other stock cars."
+            }
+          ],
+          "prompt": "في «سيارات»، وش سر كشافات برق بنزين (ماكوين) الأمامية؟",
+          "options": [
+            "مجرد ملصقات",
+            "مكسورة من الحادث",
+            "تشتغل بالنهار بس",
+            "مسروقة من سيارة"
+          ],
+          "reasons": [
+            "وصل البلدة بعد مطاردة وفوضى",
+            "متعود يتسابق بالنهار",
+            "القطع المسروقة تناسب عالم سيارات"
+          ]
+        },
+        {
+          "key": "dp-cin-horse",
+          "variant": "odd-detail",
+          "difficulty": "hard",
+          "brief": "The fairy godmother turns the horse into the coachman. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "سندريلا",
+            "Cinderella"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cinderella_(1950_film)",
+              "quote": "She transforms a pumpkin into a carriage, Jaq, Gus, and two other mice into horses, Cinderella's horse Major into a coachman"
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Fairy_Godmother",
+              "quote": "She then turns Cinderella's horse, Major, into a coachman, and her dog Bruno into a footman."
+            }
+          ],
+          "prompt": "في «سندريلا»، وش صار الحصان بسحر العرابة ليلة الحفلة؟",
+          "options": [
+            "سائق العربة",
+            "خادم الباب",
+            "عازف الحفلة",
+            "حارس القصر"
+          ],
+          "reasons": [
+            "الخادم طلع بنفس المشهد بس من الكلب",
+            "أي حفلة تحتاج عازفين",
+            "الحراس موجودين بالقصر"
+          ]
+        },
+        {
+          "key": "dp-sw-heart",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "The huntsman brings the queen a pig's heart. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "بياض الثلج",
+            "Snow White and the Seven Dwarfs"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+              "quote": "Enraged that the Huntsman gave her a pig's heart, the Queen uses a potion to disguise herself as an old peddler"
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Snow_White_and_the_Seven_Dwarfs",
+              "quote": "the Huntsman has decieved her by bringing her a pig's heart."
+            }
+          ],
+          "prompt": "في «بياض الثلج»، وش جاب الصياد للملكة عشان يخدعها؟",
+          "options": [
+            "قلب خنزير",
+            "قلب غزال",
+            "قلب ذئب",
+            "قلب أرنب"
+          ],
+          "reasons": [
+            "الغزلان كانت حولها بالغابة",
+            "الذيب حيوان الغابة بالحكايات",
+            "الأرانب من أصحابها بالغابة"
+          ]
+        },
+        {
+          "key": "dp-lm-fork",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "Ariel uses a fork to comb her hair at dinner. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "حورية البحر",
+            "The Little Mermaid"
+          ],
+          "readings": [
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Little-Mermaid,-The.html",
+              "quote": "(Ariel starts combing hair with a fork. They look dumbfounded and she is embarrased."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Ariel",
+              "quote": "At dinner, Ariel notices a fork and uses it to comb her hair, leaving Eric and his servants dumbfounded."
+            }
+          ],
+          "prompt": "في «حورية البحر»، وش سوّت أرييل بالشوكة على العشاء؟",
+          "options": [
+            "مشّطت شعرها",
+            "عزفت عليها موسيقى",
+            "حكّت ظهر سيباستيان",
+            "علّقتها بأذنها"
+          ],
+          "reasons": [
+            "النورس قال لها عن غرض ثاني إنه للموسيقى",
+            "سيباستيان كان بالقصر وقتها",
+            "كانت تجمع أغراض البشر"
+          ]
+        },
+        {
+          "key": "dp-we-plant",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "WALL-E keeps the plant in an old shoe. (sources in content-sources/movies/disney-pixar/dp-moments.json). Text question, no picture.",
+          "subject": [
+            "WALL-E"
+          ],
+          "readings": [
+            {
+              "source": "What's After the Movie",
+              "url": "https://www.whatsafterthemovie.com/summary/wall-e",
+              "quote": "Unsure of its significance, he knows it requires soil and care, so he gently places it inside an old shoe filled with dirt."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/WALL%E2%80%A2E",
+              "quote": "he carefully pots it in an old boot he had collected earlier in the day."
+            }
+          ],
+          "prompt": "في «WALL-E»، وين حط الروبوت النبتة الصغيرة اللي لقاها؟",
+          "options": [
+            "جزمة قديمة",
+            "خوذة عامل",
+            "علبة معدن",
+            "كوب مكسور"
+          ],
+          "reasons": [
+            "الخوذ ترمى مع المخلفات",
+            "الأرض مليانة علب",
+            "الكوب أقرب شي للأصيص"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "dp-rules",
+      "name": "قانون الفيلم",
+      "description": "قانون يقوله الفيلم نفسه عن عالمه، أو سر غرض مشهور فيه، من أفلام ديزني وبيكسار. اللي ما شاف الفيلم يخمّن، واللي شافه يتذكر الشرح. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/dp-rules.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يتذكر كيف شرح الفيلم القانون أو الغرض ويفرّقه عن تفسير يبان منطقي بس ما قاله الفيلم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "world-rule",
+          "name": "وش القانون؟",
+          "brief": "قانون يقوله الفيلم عن عالمه أو شخصياته؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 7
+        },
+        {
+          "key": "object-secret",
+          "name": "وش سر الغرض؟",
+          "brief": "غرض أو قدرة مشهورة بالفيلم، والسؤال وش يسوي أو وش سره؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "bank": [
+        {
+          "key": "dp-nemo-jelly",
+          "variant": "world-rule",
+          "difficulty": "easy",
+          "brief": "The tops of the jellyfish do not sting. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "البحث عن نيمو",
+            "Finding Nemo"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Finding_Nemo",
+              "quote": "The tops don't sting you, that's it!"
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Finding_Nemo",
+              "quote": "Luckily, the tops of the jellyfish don't sting, so they treated it like a game."
+            }
+          ],
+          "prompt": "في «البحث عن نيمو»، كيف كان أبو نيمو ودوري يتفادون لسع القناديل؟",
+          "options": [
+            "ينطّون على ظهورها",
+            "يسبحون من تحتها",
+            "يثبتون بدون حركة",
+            "يتخبون ورا صدفة"
+          ],
+          "reasons": [
+            "تحتها يبان أسلم وهو مكان الخيوط",
+            "الثبات نصيحة معروفة مع حيوانات ثانية",
+            "الاختباء ورا صدفة تصرف سمك"
+          ]
+        },
+        {
+          "key": "dp-coco-sunrise",
+          "variant": "world-rule",
+          "difficulty": "easy",
+          "brief": "If Miguel is not back by sunrise he stays in the Land of the Dead. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "كوكو",
+            "Coco"
+          ],
+          "readings": [
+            {
+              "source": "Plugged In",
+              "url": "https://www.pluggedin.com/movie-reviews/coco/",
+              "quote": "And if he can’t get back by sunrise the next day, he’ll be trapped in the Land of the Dead forever."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+              "quote": "he must receive a family blessing to return to the living world before sunrise or he will remain in the Land of the Dead forever."
+            }
+          ],
+          "prompt": "في «كوكو»، وش يصير لميجيل لو طلعت الشمس قبل يرجع؟",
+          "options": [
+            "يعلق بعالم الأموات",
+            "ينسى أهله كلهم",
+            "يضيع صوته للأبد",
+            "يرجع رجال عجوز"
+          ],
+          "reasons": [
+            "النسيان قانون ثاني بنفس العالم",
+            "أهله مانعين الموسيقى",
+            "الكبر بليلة لعنة معروفة بالحكايات"
+          ]
+        },
+        {
+          "key": "dp-coco-photo",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "The dead can cross over only if their photo is on the family altar. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "كوكو",
+            "Coco"
+          ],
+          "readings": [
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Coco.html",
+              "quote": "We've put their photos on the ofrenda so their spirits can cross over."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+              "quote": "Taking him back with them, they realize Imelda cannot visit since Miguel removed her photo from the ofrenda."
+            }
+          ],
+          "prompt": "في «كوكو»، وش يحتاج الميت عشان يقدر يزور أهله؟",
+          "options": [
+            "صورته عند أهله",
+            "شمعة على قبره",
+            "أغنية من حفيده",
+            "ورد من بيته"
+          ],
+          "reasons": [
+            "المقبرة كلها شموع",
+            "القصة كلها عن الموسيقى",
+            "الجسر من ورد"
+          ]
+        },
+        {
+          "key": "dp-wr-die",
+          "variant": "world-rule",
+          "difficulty": "easy",
+          "brief": "Characters who die outside their own game never come back. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "رالف المدمر",
+            "Wreck-It Ralph"
+          ],
+          "readings": [
+            {
+              "source": "Plugged In",
+              "url": "https://www.pluggedin.com/movie-reviews/wreck-it-ralph/",
+              "quote": "And there’s a rule established that characters will permanently die if they’re obliterated outside their own games"
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+              "quote": "Because video game characters who die outside their own game are unable to ever regenerate"
+            }
+          ],
+          "prompt": "في «رالف المدمر»، وش يصير للشخصية لو ماتت برّا لعبتها؟",
+          "options": [
+            "تروح وما ترجع",
+            "ترجع لأول مرحلة",
+            "تصير شخصية شريرة",
+            "تعلق بين الألعاب"
+          ],
+          "reasons": [
+            "الألعاب ترجعك للبداية إذا مت",
+            "الفيلم كله عن الأشرار",
+            "فيه شخصيات بلا لعبة عايشة بالمحطة"
+          ]
+        },
+        {
+          "key": "dp-bh-off",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "Baymax deactivates only when the patient says they are satisfied with the care. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "Big Hero 6"
+          ],
+          "readings": [
+            {
+              "source": "Plugged In",
+              "url": "https://www.pluggedin.com/movie-reviews/big-hero-6/",
+              "quote": "In fact, Baymax will only power down and stop his relentless quest of healing and protection when he hears the words, “I am satisfied with my care.”"
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Baymax",
+              "quote": "Baymax is instantly summoned by the sound of distress, and can only deactivate once his current patient states"
+            }
+          ],
+          "prompt": "في «Big Hero 6»، متى يرضى بيماكس يوقف ويرجع لصندوقه؟",
+          "options": [
+            "إذا أعلن المريض رضاه",
+            "إذا نام المريض",
+            "إذا نزلت حرارة المريض",
+            "إذا ضغطوا زر صدره"
+          ],
+          "reasons": [
+            "الممرض يطلع إذا نام المريض",
+            "يفحص حرارة الناس وحالتهم",
+            "بصدره مكان للشريحة"
+          ]
+        },
+        {
+          "key": "dp-io-train",
+          "variant": "world-rule",
+          "difficulty": "hard",
+          "brief": "The train of thought stops when Riley sleeps. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "قلباً وقالباً",
+            "Inside Out"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Inside_Out_(2015_film)",
+              "quote": "The trio catches the train, which stops when Riley goes to sleep."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Inside_Out",
+              "quote": "Joy, Sadness, and Bing Bong arrive at the loading dock for the Train of Thought, only to realize the train does not run during nighttime."
+            }
+          ],
+          "prompt": "في «قلباً وقالباً»، متى يوقف قطار الأفكار براس رايلي؟",
+          "options": [
+            "وقت نومها",
+            "وقت زعلها",
+            "وقت المدرسة",
+            "وقت اللعب"
+          ],
+          "reasons": [
+            "زعلها يخرب أشياء ثانية براسها",
+            "مشاكلها بدت بالمدرسة الجديدة",
+            "الهوكي أكثر شي تحبه"
+          ]
+        },
+        {
+          "key": "dp-ls-water",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "Stitch cannot float or swim because he is too dense. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "ليلو وستيتش",
+            "Lilo & Stitch"
+          ],
+          "readings": [
+            {
+              "source": "Screen Rant",
+              "url": "https://screenrant.com/lilo-stitch-is-cyborg-theory-explained/",
+              "quote": "While trying to surf, Stitch nearly drowned due to being too dense to float or even swim."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Stitch",
+              "quote": "Stitch's greatest weakness is his inability to float, let alone swim, in water due to his molecular structure being much denser than the average human or animal."
+            }
+          ],
+          "prompt": "في «ليلو وستيتش»، وش الشي اللي ستيتش ما يقدر عليه أبداً؟",
+          "options": [
+            "الطفو على الماء",
+            "تسلق الجدران",
+            "رفع الأشياء الثقيلة",
+            "الشوف بالظلام"
+          ],
+          "reasons": [
+            "يمشي على الجدران قدامنا، فالخيار فخ",
+            "يرفع أشياء أكبر منه، فالخيار فخ",
+            "عيونه تشوف بالظلام، فالخيار فخ"
+          ]
+        },
+        {
+          "key": "dp-lm-shell",
+          "variant": "object-secret",
+          "difficulty": "easy",
+          "brief": "Ursula keeps Ariel's voice in a nautilus shell. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "حورية البحر",
+            "The Little Mermaid"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+              "quote": "Ursula makes a deal with Ariel to transform her into a human for three days in exchange for Ariel's voice, which Ursula puts in a nautilus shell."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Ariel",
+              "quote": "the spell took Ariel's voice out of her throat and into Ursula's necklace."
+            }
+          ],
+          "prompt": "في «حورية البحر»، وين حبست أورسولا صوت أرييل؟",
+          "options": [
+            "صدفة حول رقبتها",
+            "قارورة بكهفها",
+            "لؤلؤة بتاجها",
+            "كرة زجاج بيدها"
+          ],
+          "reasons": [
+            "مكانها مليان قوارير وخلطات",
+            "اللؤلؤ يناسب عالم البحر",
+            "الساحرات معروفات بالكرة الزجاجية"
+          ]
+        },
+        {
+          "key": "dp-her-potion",
+          "variant": "object-secret",
+          "difficulty": "medium",
+          "brief": "Hercules keeps his strength because he did not drink the last drop. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "هرقل",
+            "Hercules"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hercules_(1997_film)",
+              "quote": "causing the demons to flee before Hercules can drink the very last drop; therefore he is only stripped of immortality but retains his god-like strength."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Hercules_(film)",
+              "quote": "he retains his superhuman strength (for the potion to fully work, Hercules had to drink every last drop, but missed one when they were interrupted"
+            }
+          ],
+          "prompt": "في «هرقل»، شرب الرضيع جرعة هيدز، ليش ما راحت قوته؟",
+          "options": [
+            "ما شرب آخر قطرة",
+            "الجرعة كانت قديمة",
+            "أبوه زيوس حماه",
+            "رجّعها من بطنه"
+          ],
+          "reasons": [
+            "التابعين حقين هيدز خايبين",
+            "زيوس أقوى واحد فوق",
+            "الرضّع يرجّعون اللي يشربونه"
+          ]
+        },
+        {
+          "key": "dp-en-food",
+          "variant": "object-secret",
+          "difficulty": "easy",
+          "brief": "Julieta heals people with her cooking. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "إنكانتو",
+            "Encanto"
+          ],
+          "readings": [
+            {
+              "source": "The Movie Spoiler",
+              "url": "https://themoviespoiler.com/movies/encanto/",
+              "quote": "her mother Julieta (Angie Cepeda) has the power to heal people with her food"
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Julieta_Madrigal",
+              "quote": "A nurturing caretaker, Julieta was gifted with the power to cook healing foods."
+            }
+          ],
+          "prompt": "في «إنكانتو»، وش العلاج السحري عند جولييتا أم ميرابيل؟",
+          "options": [
+            "أكل من يدها",
+            "دموع من عينها",
+            "زهور من حديقتها",
+            "أغنية بصوتها"
+          ],
+          "reasons": [
+            "دموع الشفا معروفة بالحكايات",
+            "الزهور موهبة بنتها إيزابيلا",
+            "الفيلم مليان أغاني"
+          ]
+        },
+        {
+          "key": "dp-tan-hair",
+          "variant": "object-secret",
+          "difficulty": "easy",
+          "brief": "A cut lock of the magic hair loses its power. (sources in content-sources/movies/disney-pixar/dp-rules.json). Text question, no picture.",
+          "subject": [
+            "رابونزل",
+            "Tangled"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Tangled",
+              "quote": "At night, Gothel sneaks into the castle and cuts a lock of her hair, but it turns brown and loses its magic."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Tangled",
+              "quote": "Gothel sneaks into the castle and discovers that Rapunzel's hair has inherited the healing power of the flower, but loses it as soon as it is cut off."
+            }
+          ],
+          "prompt": "في «رابونزل»، وش يصير للشعر السحري إذا انقص؟",
+          "options": [
+            "يروح سحره",
+            "يطول أسرع",
+            "يصير ذهب",
+            "يلتصق من جديد"
+          ],
+          "reasons": [
+            "ناس تقول القص يطوّل الشعر",
+            "الشعر يلمع ذهبي وقت السحر",
+            "شعر يشفي ممكن يصلح نفسه"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "dp-numbers",
+      "name": "أرقام من الشاشة",
+      "description": "رقم انقال أو انشاف على الشاشة من أفلام ديزني وبيكسار: مدة أو عدد أو عمر أو مبلغ. السؤال يقول رقم مين ومتى، والمؤشر ثابت لكل قالب فما يلمّح للجواب. السؤال وجوابه من bank بالحرف (content-sources/movies/disney-pixar/dp-numbers.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يتذكر المشهد ويقدّر الرقم، والأقرب يفوز.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "how-big",
+          "name": "أرقام كبيرة",
+          "brief": "عدد كبير ينقال بالفيلم. المؤشر من 0 إلى 1100؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 7
+        },
+        {
+          "key": "how-years",
+          "name": "كم سنة؟",
+          "brief": "عمر أو سنين تنذكر بالفيلم. المؤشر من 0 إلى 90؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 6
+        },
+        {
+          "key": "how-many",
+          "name": "كم العدد؟",
+          "brief": "عدد صغير أو أيام تنذكر بالفيلم. المؤشر من 0 إلى 20؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 6
+        },
+        {
+          "key": "how-hours",
+          "name": "كم ساعة؟",
+          "brief": "مدة بالساعات تنذكر بالفيلم. المؤشر من 0 إلى 72؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "bank": [
+        {
+          "key": "dp-n-eggs",
+          "variant": "how-big",
+          "difficulty": "medium",
+          "brief": "Marlin and Coral have about 400 eggs at the start. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "البحث عن نيمو",
+            "Finding Nemo"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Finding_Nemo",
+              "quote": "Coral: There's over 400 eggs."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Marlin",
+              "quote": "They are expecting 400 children, which are due to hatch soon."
+            }
+          ],
+          "prompt": "في «البحث عن نيمو»، كم بيضة تقريباً كانت عند أبو نيمو وأمه بأول الفيلم؟",
+          "correctValue": 400,
+          "slider": {
+            "min": 0,
+            "max": 1100,
+            "step": 5,
+            "unit": "بيضة"
+          }
+        },
+        {
+          "key": "dp-n-crush",
+          "variant": "how-big",
+          "difficulty": "easy",
+          "brief": "Crush the turtle says he is 150 years old. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "البحث عن نيمو",
+            "Finding Nemo"
+          ],
+          "readings": [
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Finding-Nemo.html",
+              "quote": "CRUSH Hundred and fifty, dude!"
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Crush",
+              "quote": "The 150-year-old sea turtle is young at heart with a laid-back surfer dude attitude that lets him go with the flow."
+            }
+          ],
+          "prompt": "في «البحث عن نيمو»، كم عمر السلحفاة كراش (كروات) على كلامه؟",
+          "correctValue": 150,
+          "slider": {
+            "min": 0,
+            "max": 1100,
+            "step": 5,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-n-judy",
+          "variant": "how-big",
+          "difficulty": "medium",
+          "brief": "Judy has 275 brothers and sisters. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "زوتوبيا",
+            "Zootopia"
+          ],
+          "readings": [
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Zootopia.html",
+              "quote": "Your dad, me, your 275 brothers and sisters-- we're changing the world."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Judy_Hopps",
+              "quote": "275 unnamed siblings"
+            }
+          ],
+          "prompt": "في «زوتوبيا»، كم أخ وأخت عند الأرنبة جودي؟",
+          "correctValue": 275,
+          "slider": {
+            "min": 0,
+            "max": 1100,
+            "step": 5,
+            "unit": "أخ وأخت"
+          }
+        },
+        {
+          "key": "dp-n-nick",
+          "variant": "how-big",
+          "difficulty": "medium",
+          "brief": "Nick says he makes 200 dollars a day. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "زوتوبيا",
+            "Zootopia"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Zootopia",
+              "quote": "Nick: Heh. I make 200 bucks a day, Fluff."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Nick_Wilde",
+              "quote": "claiming to have made $200 on a daily basis since the age of twelve"
+            }
+          ],
+          "prompt": "في «زوتوبيا»، كم دولار باليوم يقول الثعلب نِك إنه يكسب؟",
+          "correctValue": 200,
+          "slider": {
+            "min": 0,
+            "max": 1100,
+            "step": 5,
+            "unit": "دولار"
+          }
+        },
+        {
+          "key": "dp-n-walle",
+          "variant": "how-big",
+          "difficulty": "medium",
+          "brief": "Humans left Earth 700 years before the story. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "WALL-E"
+          ],
+          "readings": [
+            {
+              "source": "Plugged In",
+              "url": "https://www.pluggedin.com/movie-reviews/walle/",
+              "quote": "Seven hundred years after humankind fled its refuse-strewn planet, one robot remains: WALL-E."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/WALL-E",
+              "quote": "Humanity was evacuated to space by the megacorporation Buy n Large on giant spaceships 700 years earlier"
+            }
+          ],
+          "prompt": "في «WALL-E»، كم سنة مرّت من يوم تركوا البشر الأرض؟",
+          "correctValue": 700,
+          "slider": {
+            "min": 0,
+            "max": 1100,
+            "step": 5,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-n-maui",
+          "variant": "how-big",
+          "difficulty": "medium",
+          "brief": "The ocean chooses Moana a thousand years after Maui stole the heart. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "موانا",
+            "Moana"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Moana_(2016_film)",
+              "quote": "A thousand years later, the ocean chooses Moana, the daughter of Motunui's chief Tui, to return the heart to Te Fiti."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Maui",
+              "quote": "A thousand years after Maui's disappearance, Tala's granddaughter, Moana, was chosen by the ocean"
+            }
+          ],
+          "prompt": "في «موانا»، كم سنة تقريباً بين سرقة ماوي للقلب واختيار البحر للبطلة؟",
+          "correctValue": 1000,
+          "slider": {
+            "min": 0,
+            "max": 1100,
+            "step": 5,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-n-gaston",
+          "variant": "how-big",
+          "difficulty": "hard",
+          "brief": "Grown-up Gaston sings that he eats five dozen eggs, 60. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "الجميلة والوحش",
+            "Beauty and the Beast"
+          ],
+          "readings": [
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Beauty-and-the-Beast.html",
+              "quote": "And now that I'm grown I eat five dozen eggs"
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Gaston",
+              "quote": "Gaston's significant strength is attributed to his daily consumption of five dozen eggs."
+            }
+          ],
+          "prompt": "في «الجميلة والوحش»، كم بيضة ياكل جاستون باليوم بعد ما كبر، حسب أغنيته؟",
+          "correctValue": 60,
+          "slider": {
+            "min": 0,
+            "max": 1100,
+            "step": 5,
+            "unit": "بيضة"
+          }
+        },
+        {
+          "key": "dp-y-candle",
+          "variant": "how-years",
+          "difficulty": "medium",
+          "brief": "The candle was granted 50 years before the story. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "إنكانتو",
+            "Encanto"
+          ],
+          "readings": [
+            {
+              "source": "Plugged In",
+              "url": "https://www.pluggedin.com/movie-reviews/encanto/",
+              "quote": "one that was mysteriously granted to the Madrigals 50 years ago, one that has never gone out since."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Encanto",
+              "quote": "Fifty years later, a new village thrives under the candle's protection"
+            }
+          ],
+          "prompt": "في «إنكانتو»، كم سنة مرّت على شمعة العائلة السحرية وقت القصة؟",
+          "correctValue": 50,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-y-ralph",
+          "variant": "how-years",
+          "difficulty": "easy",
+          "brief": "The game is celebrating its 30th anniversary. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "رالف المدمر",
+            "Wreck-It Ralph"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Wreck-It_Ralph",
+              "quote": "After being ostracized at his game's 30th-anniversary commemoration, Ralph decides to win a medal"
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+              "quote": "Skrillex makes a cameo in Fix-it Felix's penthouse, during the 30th-anniversary party."
+            }
+          ],
+          "prompt": "في «رالف المدمر»، كم سنة كمّلت اللعبة يوم سووا لها حفلة وما عزموا رالف؟",
+          "correctValue": 30,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-y-tower",
+          "variant": "how-years",
+          "difficulty": "easy",
+          "brief": "Rapunzel spent 18 years in the tower. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "رابونزل",
+            "Tangled"
+          ],
+          "readings": [
+            {
+              "source": "Plugged In",
+              "url": "https://www.pluggedin.com/movie-reviews/tangled/",
+              "quote": "Through 18 years of frequent hair brushings and lilting songs of renewal, Mother G stays young."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Rapunzel",
+              "quote": "Rapunzel was abducted by Mother Gothel and locked away in a remote tower for eighteen years"
+            }
+          ],
+          "prompt": "في «رابونزل»، كم سنة تقريباً قضتها البطلة محبوسة بالبرج؟",
+          "correctValue": 18,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-y-supers",
+          "variant": "how-years",
+          "difficulty": "medium",
+          "brief": "The story jumps 15 years after the heroes are banned. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "الخارقون",
+            "The Incredibles"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Incredibles",
+              "quote": "[Title card reading: \"15 Years Later\"."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Incredibles",
+              "quote": "Fifteen years later, Bob lives with Helen and their children, Violet, Dash, and baby Jack-Jack, in a quiet suburb of Metroville."
+            }
+          ],
+          "prompt": "في «الخارقون»، كم سنة مرّت بين منع الأبطال وشغل بوب بالتأمين؟",
+          "correctValue": 15,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-y-aurora",
+          "variant": "how-years",
+          "difficulty": "easy",
+          "brief": "The curse falls before sunset on Aurora's 16th birthday. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "الجميلة النائمة",
+            "Sleeping Beauty"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)",
+              "quote": "predicting that before the sun sets on her sixteenth birthday, Aurora will prick her finger on the spindle of a spinning wheel and die."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Flora,_Fauna,_and_Merryweather",
+              "quote": "to prick her finger on a spinning wheel's spindle before the sun sets on her 16th birthday"
+            }
+          ],
+          "prompt": "في «الجميلة النائمة»، اللعنة قالت إن المغزل يصيب الأميرة بعيد ميلادها الكم؟",
+          "correctValue": 16,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-y-andy",
+          "variant": "how-years",
+          "difficulty": "medium",
+          "brief": "Andy is 17 and leaving for college. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "حكاية لعبة 3",
+            "Toy Story 3"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+              "quote": "Andy Davis is 17 years old and preparing to leave for college."
+            },
+            {
+              "source": "Plugged In",
+              "url": "https://www.pluggedin.com/movie-reviews/toystory3/",
+              "quote": "Alas, however, 17-year-olds like Andy aren’t often in the playing mood."
+            }
+          ],
+          "prompt": "في «حكاية لعبة 3»، كم عمر آندي وهو يجهز للجامعة؟",
+          "correctValue": 17,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dp-d-helium",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Carl says the helium will last three days at best. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "فوق",
+            "Up"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
+              "quote": "We have three days, at best, before the helium leaks out of those balloons."
+            },
+            {
+              "source": "Pixar Wiki",
+              "url": "https://pixar.fandom.com/wiki/Carl_Fredricksen",
+              "quote": "hoping to reach the falls before the balloons deflate in what Carl predicted to be three days."
+            }
+          ],
+          "prompt": "في «فوق»، كم يوم قال كارل إن الهيليوم بيصمد؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "unit": "أيام"
+          }
+        },
+        {
+          "key": "dp-d-final",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "The tiebreaker race is one week after the tie. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيارات",
+            "Cars"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cars_(film)",
+              "quote": "The race ends in a three-way tie between the leaders, setting the stage for a decisive tiebreaker race at the Los Angeles International Speedway in one week."
+            },
+            {
+              "source": "Scraps from the Loft",
+              "url": "https://scrapsfromtheloft.com/movies/cars-2006-transcript/",
+              "quote": "between the three leaders will be held in California in one week."
+            }
+          ],
+          "prompt": "في «سيارات»، كم يوم بين سباق التعادل والسباق الفاصل بكاليفورنيا؟",
+          "correctValue": 7,
+          "slider": {
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "unit": "أيام"
+          }
+        },
+        {
+          "key": "dp-d-ariel",
+          "variant": "how-many",
+          "difficulty": "easy",
+          "brief": "Ursula makes Ariel human for three days. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "حورية البحر",
+            "The Little Mermaid"
+          ],
+          "readings": [
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Little-Mermaid,-The.html",
+              "quote": "I will make you a potion that will turn you into a human for three days."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+              "quote": "Ursula makes a deal with Ariel to transform her into a human for three days in exchange for Ariel's voice"
+            }
+          ],
+          "prompt": "في «حورية البحر»، كم يوم عطت أورسولا أرييل وهي بشرية؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "unit": "أيام"
+          }
+        },
+        {
+          "key": "dp-m-hans",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Hans has twelve older brothers. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "فروزن",
+            "Frozen"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Frozen_(2013_film)",
+              "quote": "Anna: Oh, we could invite all twelve of your brothers to stay with us."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Frozen",
+              "quote": "Hans openly relates to this by mentioning three of his twelve older brothers"
+            }
+          ],
+          "prompt": "في «فروزن»، كم أخ أكبر من الأمير هانز؟",
+          "correctValue": 12,
+          "slider": {
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "unit": "أخ"
+          }
+        },
+        {
+          "key": "dp-m-king",
+          "variant": "how-many",
+          "difficulty": "hard",
+          "brief": "The King has won seven championships. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيارات",
+            "Cars"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Cars_(film)",
+              "quote": "Heading into the event, retiring seven-time champion Strip \"The King\" Weathers"
+            },
+            {
+              "source": "What's After the Movie",
+              "url": "https://whatsafterthemovie.com/summary/cars",
+              "quote": "The King is rumored to be hanging up his tires after this season, having already secured seven Piston Cups to his illustrious name."
+            }
+          ],
+          "prompt": "في «سيارات»، كم مرة فاز الملك بالبطولة قبل اعتزاله؟",
+          "correctValue": 7,
+          "slider": {
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "unit": "مرات"
+          }
+        },
+        {
+          "key": "dp-m-pups",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Pongo and Perdita have 15 puppies of their own. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "101 كلب دلماسي",
+            "One Hundred and One Dalmatians"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians",
+              "quote": "Perdita becomes pregnant with a litter of 15 puppies"
+            },
+            {
+              "source": "DVDizzy",
+              "url": "https://www.dvdizzy.com/101dalmatians.html",
+              "quote": "To add to the happiness Pongo and his mate, Perdita become the proud parents of 15 puppies."
+            }
+          ],
+          "prompt": "في «101 كلب دلماسي»، كم جرو ولدت بيرديتا؟",
+          "correctValue": 15,
+          "slider": {
+            "min": 0,
+            "max": 20,
+            "step": 1,
+            "unit": "جرو"
+          }
+        },
+        {
+          "key": "dp-h-judy",
+          "variant": "how-hours",
+          "difficulty": "medium",
+          "brief": "Chief Bogo gives Judy 48 hours to solve the case. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "زوتوبيا",
+            "Zootopia"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Zootopia",
+              "quote": "an annoyed Bogo warns her she must solve it within 48 hours, or turn in her badge."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Zootopia",
+              "quote": "However, Bogo gets Judy to agree to resign if she cannot solve the case within 48 hours."
+            }
+          ],
+          "prompt": "في «زوتوبيا»، كم ساعة عطى بوجو جودي عشان تحل القضية؟",
+          "correctValue": 48,
+          "slider": {
+            "min": 0,
+            "max": 72,
+            "step": 1,
+            "unit": "ساعة"
+          }
+        },
+        {
+          "key": "dp-h-left",
+          "variant": "how-hours",
+          "difficulty": "hard",
+          "brief": "Nick points out that ten hours are still left. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "زوتوبيا",
+            "Zootopia"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Zootopia",
+              "quote": "You gave her the 48 hours, so technically we still have... [counts and holds out his paws] ten left to find our Mr. Otterton"
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Nick_Wilde",
+              "quote": "noting that she still has ten hours left to solve the case."
+            }
+          ],
+          "prompt": "في «زوتوبيا»، كم ساعة قال نِك للمدير إنها باقية لجودي عشان تحل القضية؟",
+          "correctValue": 10,
+          "slider": {
+            "min": 0,
+            "max": 72,
+            "step": 1,
+            "unit": "ساعات"
+          }
+        },
+        {
+          "key": "dp-h-herc",
+          "variant": "how-hours",
+          "difficulty": "medium",
+          "brief": "Hades asks Hercules to give up his strength for 24 hours. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "هرقل",
+            "Hercules"
+          ],
+          "readings": [
+            {
+              "source": "What's After the Movie",
+              "url": "https://www.whatsafterthemovie.com/summary/hercules-1997",
+              "quote": "sacrifice his divine strength for 24 hours to save Meg."
+            },
+            {
+              "source": "Disney Wiki",
+              "url": "https://disney.fandom.com/wiki/Megara",
+              "quote": "manipulate him to give up his strength for twenty-four hours in return for Meg's safety."
+            }
+          ],
+          "prompt": "في «هرقل»، كم ساعة طلب هيدز من البطل يتنازل عن قوته؟",
+          "correctValue": 24,
+          "slider": {
+            "min": 0,
+            "max": 72,
+            "step": 1,
+            "unit": "ساعة"
+          }
+        },
+        {
+          "key": "dp-h-bob",
+          "variant": "how-hours",
+          "difficulty": "medium",
+          "brief": "Exhausted Bob sleeps 17 hours straight. (sources in content-sources/movies/disney-pixar/dp-numbers.json). Text question, no picture.",
+          "subject": [
+            "الخارقون 2",
+            "Incredibles 2"
+          ],
+          "readings": [
+            {
+              "source": "The Ringer",
+              "url": "https://www.theringer.com/2018/06/15/movies/incredibles-2-mr-incredible-parenting-skills",
+              "quote": "Now Bob can sleep, and he does—for 17 straight hours!"
+            },
+            {
+              "source": "Movie Mistakes",
+              "url": "https://moviemistakes.com/film12345",
+              "quote": "he is woken up and Violet informs him he has slept for 17 hours."
+            }
+          ],
+          "prompt": "في «الخارقون 2»، كم ساعة نام بوب بعد ما ترك الرضيع عند إيدنا المصممة؟",
+          "correctValue": 17,
+          "slider": {
+            "min": 0,
+            "max": 72,
+            "step": 1,
+            "unit": "ساعة"
+          }
         }
       ]
     }

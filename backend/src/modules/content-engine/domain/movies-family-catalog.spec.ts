@@ -50,11 +50,28 @@ const COMMON = [
   'quote-missing-word',
   'quote-to-movie',
 ];
+/** The researched text banks (2026-12-20): the same four per Scope. */
+const RESEARCHED: Record<string, string[]> = Object.fromEntries(
+  [
+    ['superheroes', 'hero'],
+    ['fantasy', 'fan'],
+    ['disney-pixar', 'dp'],
+    ['movies-mix', 'mix'],
+  ].map(([scope, prefix]) => [
+    scope,
+    ['why', 'moments', 'rules', 'numbers'].map((part) => `${prefix}-${part}`),
+  ]),
+);
 const EXPECTED: Record<string, string[]> = {
-  superheroes: [...COMMON, 'secret-identity-alias'],
-  fantasy: [...COMMON, 'secret-identity-alias'],
-  'disney-pixar': COMMON,
-  'movies-mix': [...COMMON, 'secret-identity-alias', 'oscar-count'],
+  superheroes: [...COMMON, 'secret-identity-alias', ...RESEARCHED.superheroes],
+  fantasy: [...COMMON, 'secret-identity-alias', ...RESEARCHED.fantasy],
+  'disney-pixar': [...COMMON, ...RESEARCHED['disney-pixar']],
+  'movies-mix': [
+    ...COMMON,
+    'secret-identity-alias',
+    'oscar-count',
+    ...RESEARCHED['movies-mix'],
+  ],
 };
 const MECHANIC_OF: Record<string, string> = {
   'five-clue-movie-ladder': 'laqatha',
@@ -72,6 +89,14 @@ const MECHANIC_OF: Record<string, string> = {
   'iconic-prop': 'bomb',
   'quote-missing-word': 'bomb',
   'quote-to-movie': 'bomb',
+  ...Object.fromEntries(
+    Object.values(RESEARCHED)
+      .flat()
+      .map((key) => [
+        key,
+        key.endsWith('-numbers') ? 'closest' : 'read-your-opponent',
+      ]),
+  ),
 };
 const ANSWER_MODE_OF: Record<string, string> = {
   laqatha: 'laqatha',
@@ -216,13 +241,18 @@ describe.each(SCOPES)('the Movies Scope %s', (scope) => {
     else expect(alias?.status).toBe('active');
   });
 
-  it('banks only the verified families (2026-12-14): the timeline and the two quote cards', () => {
+  it('banks only the verified families: the timeline, the two quote cards and the researched four', () => {
     const banked = catalog.families
       .filter((f) => f.bank?.length)
       .map((f) => f.familyKey)
       .sort();
     expect(banked).toEqual(
-      ['movie-timeline', 'quote-missing-word', 'quote-to-movie'].sort(),
+      [
+        'movie-timeline',
+        'quote-missing-word',
+        'quote-to-movie',
+        ...RESEARCHED[scope],
+      ].sort(),
     );
     for (const entry of family('movie-timeline').bank!) {
       expect(entry.slider?.mode).toBe('between-anchors');

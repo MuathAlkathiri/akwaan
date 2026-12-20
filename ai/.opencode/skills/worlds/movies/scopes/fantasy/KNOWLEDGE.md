@@ -83,10 +83,168 @@ unstable claim. Arabic fandom spellings must match established usage
     "Pirates of the Caribbean: Dead Man's Chest",
     "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
     "Jumanji",
-    "Jumanji: Welcome to the Jungle"
+    "Jumanji: Welcome to the Jungle",
+    "The Hobbit: The Desolation of Smaug",
+    "Pirates of the Caribbean: At World's End",
+    "Pirates of the Caribbean: On Stranger Tides",
+    "Pirates of the Caribbean: Dead Men Tell No Tales",
+    "The Chronicles of Narnia: Prince Caspian",
+    "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+    "Jumanji: The Next Level"
   ]
 }
 ```
+
+## Researched banks (2026-12-20)
+
+عوائل نصية من حقائق مبحوثة، وكل حقيقة لها مصدرين مستقلين. كل سؤال وخياراته ورقمه من `bank` بالحرف، والمصادر والمستبعد في `content-sources/movies/fantasy/` (`DATA.md`). كل سؤال عن شي ينشاف في الفيلم نفسه، وبدون حرق. كل قالب ينوقف لحاله بـ`"status": "paused"`.
+
+### ليش سواها؟ › ليش سواها؟ (`fan-why` › `motive`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «هاري بوتر وحجرة الأسرار»، ليش سحر دوبي الكرة المجنونة اللي كسرت ذراع هاري؟ | يبيه يترك المدرسة ويرجع | أمره سيده لوسيوس يأذيه · يبي يوقف المباراة لدراكو · يبي يكشف كذب لوكهارت |
+| في «هاري بوتر وجماعة العنقاء»، ليش صار سنيب يعطي هاري دروس خاصة لحاله؟ | يتعلم يقفل عقله عن فولدمورت | يتعلم وصفات تنجحه بالاختبار · يتعلم يبارز أتباع فولدمورت · يتعلم يخبي جيشه عن أمبريدج |
+| في «وحوش مذهلة وأين تجدها»، ليش كان جيكوب في البنك يوم قابل نيوت؟ | يبي قرض يفتح به مخبز | يبي وظيفة حارس هناك · يبي يبيع خاتم جدته · يبي يصرف راتب المصنع |
+| في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، ليش اقتنع باربوسا إن إليزابيث هي اللي يحتاجها لفك اللعنة؟ | قالت إن اسم عائلتها ترنر | عرفت تقرا نقوش القلادة · قالت إنها بنت جاك سبارو · سمعها تغني أغنية القراصنة |
+| في «نارنيا: الأسد والساحرة وخزانة الملابس»، ليش دخل الإخوة الأربعة كلهم الدولاب مع بعض؟ | كسروا نافذة وانحاشوا من المربية | كانوا يلعبون الغميضة بالمطر · سمعوا صوت الطيارات فوقهم · لوسي تحدتهم يدخلون معها |
+| في «نارنيا: الأسد والساحرة وخزانة الملابس»، وش كان قصد تومنوس يوم عزف الناي للوسي في بيته؟ | ينومها ويسلمها للساحرة | ينسيها طريق الرجعة لبيتها · ينادي أصحابه يشوفون البشرية · يخبي صوتها عن الذيابة |
+| في «نارنيا: الأمير كاسبيان»، وش الحدث اللي خلى حياة كاسبيان بخطر وهربه من القصر بالليل؟ | زوجة عمه ولدت ولد | عمه مات فجأة بفراشه · البوق السحري انسرق منه · أهل نارنيا هجموا على القصر |
+| في «نارنيا: الأمير كاسبيان»، جيش ميراز أكبر بكثير، فليش وافق يبارز بيتر لحاله؟ | خاف يطلع جبان قدام رجاله | يبي يوفر جنوده لحرب ثانية · بيتر وعده يسلم له كاسبيان · كان يظن إن بيتر مصاب |
+| في «نارنيا: رحلة جوّاب الفجر»، ليش خطفت المخلوقات المخفية لوسي من المخيم؟ | تقرا لهم تعويذة تظهرهم | تعالج ملكهم بقارورتها السحرية · تدلهم على مكان السيوف · تصير خادمة عند الساحر |
+| في «جومانجي: مرحباً في الأدغال»، ليش تحولت جومانجي من لعبة لوح إلى لعبة فيديو؟ | أليكس ما اهتم بألعاب اللوح | أليكس كسر اللوح بالغلط · أبو أليكس رماها بالبحر · النرد ضاع بين الرمل |
+| في «جومانجي: المرحلة التالية»، ليش رجع سبنسر للعبة بإرادته؟ | اشتاق يحس إنه قوي | نسي جوهرة ثمينة هناك · يبي ينقذ جده المخطوف · تحداه أصحابه يرجع |
+
+### ليش سواها؟ › كيف سواها؟ (`fan-why` › `plan`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «هاري بوتر وحجر الفلاسفة»، كيف غطت هيرميون على هاري ورون قدام الأساتذة بعد هجوم الترول؟ | قالت إنها راحت تدور عليه | قالت إنها ضاعت بالممرات · قالت إن نيفل طلب مساعدتها · قالت إن سنيب أرسلها هناك |
+| في «سيد الخواتم: زمالة الخاتم»، كيف طلب غاندالف النجدة وهو محبوس فوق برج سارومان؟ | همس لفراشة صغيرة | ولع نار فوق البرج · صفر لحصانه الأبيض · رمى عصاه من فوق |
+| في «سيد الخواتم: عودة الملك»، كيف خلى غولوم فرودو يطرد سام؟ | اتهمه إنه أكل خبزهم | خبى الخاتم في شنطته · قال إنه باعهم للأورك · سرق سيف فرودو باسمه |
+| في «الهوبيت: رحلة غير متوقعة»، كيف نجا الأقزام من الترول الثلاثة اللي كانوا بيطبخونهم؟ | بيلبو شغلهم لين طلع الفجر | بيلبو لبس الخاتم وفكهم · ثورين غلبهم بسيفه الجديد · النسور شالتهم من فوق النار |
+| في «قراصنة الكاريبي: نهاية العالم»، كيف طلعت السفينة من عالم ديفي جونز؟ | قلبوها وقت الغروب | نزلوا بها من شلال · حرقوا أشرعتها كلها · جروها وسط الرمل |
+
+### وش صار بعدها؟ › وش صار بعدها؟ (`fan-moments` › `next-move`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «هاري بوتر والأمير الهجين»، وش سوى دراكو يوم كشف هاري يتجسس عليه بالقطار؟ | كسر خشمه وغطاه بالعباءة | سرق عباءته ورماه برا · بلغ سنيب وسلمه له · حبسه بصندوق ملابسه |
+| في «هاري بوتر وكأس النار»، وش سوى مودي بدراكو يوم رفع عصاه على هاري من ورا؟ | حوله إلى نمس صغير | حوله إلى ضفدع كبير · علقه من رجله بالهوا · لصقه على جدار الساحة |
+| في «هاري بوتر وجماعة العنقاء»، كيف ودع التوأم فريد وجورج المدرسة قدام أمبريدج؟ | فجروا ألعاب نارية وقت الاختبار | ملوا مكتبها بالضفادع الحية · خلوا كراسي الصالة تطير · أطلقوا ترول بصالة الطعام |
+| في «سيد الخواتم: زمالة الخاتم»، وش صار يوم ضرب غيملي الخاتم بفأسه؟ | تكسر الفأس والخاتم سليم | انشق الخاتم ورجع التحم · طار الخاتم لين فرودو · وقف الفأس قبل يلمسه |
+| في «سيد الخواتم: زمالة الخاتم»، وش سبب الضجة اللي كشفت مكانهم داخل مناجم موريا؟ | بيبين طيح هيكل عظمي بالبير | غيملي صاح عند قبر قريبه · سام كسر قدوره على الدرج · بورومير دق الباب بدرعه |
+| في «سيد الخواتم: عودة الملك»، وش شاف بيبين يوم لمس كرة سارومان السحرية بالليل؟ | شجرة بيضا وسط النار | قرية الهوبيت وهي تحترق · فرودو مربوط عند البركان · جيش الأموات يطلع من الجبل |
+| في «قراصنة الكاريبي: الموتى لا يروون الحكايات»، وش الغلطة اللي فكت حبس سالازار وطاقمه الأشباح؟ | جاك تنازل عن بوصلته | هنري فتح صندوق جونز · كارينا حلت خريطة النجوم · باربوسا غرق سفينتهم القديمة |
+| في «جومانجي» الأول، ليش تحول بيتر الصغير إلى قرد؟ | حاول يغش بالنرد | أكل من نبتة غريبة · قرود المطبخ عضته · رمى النرد بغير دوره |
+
+### وش صار بعدها؟ › التفصيلة الغريبة (`fan-moments` › `odd-detail`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، ليش أغمي على إليزابيث وطاحت من القلعة بالبحر؟ | مشد فستانها كتم نفسها | شافت سفينة القراصنة تقرب · ما أكلت شي من الصبح · القلادة سحبتها للموية |
+| في «هاري بوتر وحجرة الأسرار»، وش الغلطة اللي خربت تنكر هيرميون بالشراب؟ | الشعرة طلعت شعرة قطة | شربت نصف الكمية بس · الشراب كان منتهي وقديم · حطت شعرتين من شخصين |
+| في «هاري بوتر والأمير الهجين»، على أي هيئة كان سلغهورن متخفي يوم زاره ديمبلدور وهاري؟ | كنبة داخل الصالة | ساعة جدارية كبيرة · قطة نايمة بالزاوية · لوحة فوق المدفأة |
+| في «هاري بوتر والأمير الهجين»، وش سر تألق رون بالمباراة بعد ما شرب كاسه؟ | هاري أوهمه إن فيه جرعة حظ | هاري حط له جرعة حظ · هيرميون سحرت مضربه بالسر · سلغهورن أعطاه جرعة شجاعة |
+| في «هاري بوتر والأمير الهجين»، ليش صار رون فجأة يهذي بحب روميلدا؟ | أكل شوكولاتة جاية لهاري | شم عطر بمحل أخوانه · شرب من كأس لافندر · قرا رسالة حب مسحورة |
+| في «وحوش مذهلة وأين تجدها»، كيف وصلت شنطة وحوش نيوت لبيت جيكوب؟ | تبدلت شنطهم بالغلط | سرقها من البنك · نيوت خباها عنده · لقاها على رصيف الميناء |
+| في «الهوبيت: خراب سموغ»، مين طلع الدب الضخم اللي طارد الأقزام لين البيت؟ | صاحب البيت نفسه | حارس ملك الجان · ساحر صديق غاندالف · وحش أرسله الأورك |
+| في «قراصنة الكاريبي: نهاية العالم»، وش اللي شال سفينة جاك من وسط الصحراء لين البحر؟ | آلاف السلطعونات الصغيرة | نسخ جاك الكثيرة · موجة رمل عملاقة · طاقم من الهياكل العظمية |
+| في «قراصنة الكاريبي: في بحار غريبة»، وش صار في سفينة اللؤلؤة السوداء؟ | انحبست مصغرة داخل قارورة | غرقت قدام شاطئ الحوريات · صارت سفينة ملك بريطانيا · اندفنت تحت رمل جزيرة |
+| في «نارنيا: رحلة جوّاب الفجر»، كيف وصلوا لوسي وإدموند ويوستاس إلى نارنيا؟ | موية طلعت من لوحة | باب انفتح بمحطة القطار · دولاب ببيت خالتهم · بوق نفخه كاسبيان |
+| في «جومانجي: مرحباً في الأدغال»، كم كان أليكس يظن إنه صار له داخل اللعبة؟ | كم شهر بس | كم يوم بس · سنتين تقريباً · عشر سنين تقريباً |
+| في «سيد الخواتم: البرجان»، وش نقطة ضعف قلعة هيلم اللي عرفها سارومان؟ | فتحة تصريف تحت السور | بوابة خشب بلا حراس · نفق قديم للأقزام · برج مهدوم من الخلف |
+
+### قانون الفيلم › وش القانون؟ (`fan-rules` › `world-rule`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «هاري بوتر وحجرة الأسرار»، ليش تجمد ضحايا الوحش بدل ما يموتون؟ | ما طاحت عينهم بعينه مباشرة | كانوا لابسين تمايم حماية · الوحش كان ضعيف وصغير · دوبي خفف السحر عنهم |
+| في «هاري بوتر وجماعة العنقاء»، مين يقدر يشوف الخيول السودا اللي تجر العربات؟ | اللي شاف أحد يموت | اللي عمره فوق سبعطعش · اللي من عائلة سحرة · اللي ما يخاف منها |
+| في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، متى يبان شكل طاقم باربوسا الحقيقي؟ | إذا وقفوا تحت القمر | إذا انجرحوا بالسيف · إذا لمسوا ذهب الصندوق · إذا طلعت عليهم الشمس |
+| في «قراصنة الكاريبي: نهاية العالم»، ليش كان شبه مستحيل إن أسياد القراصنة يختارون ملك لهم؟ | كل واحد يصوت لنفسه | لازم يوافق ديفي جونز · الكتاب القديم ضاع منهم · شرطه يغلب الكل بالسيف |
+| في «سيد الخواتم: عودة الملك»، ليش انلعن جيش الأموات اللي بالجبل؟ | هربوا بعد ما عاهدوا الملك | سرقوا كنز ملوك غوندور · حاربوا مع جيش ساورون · قتلوا ملكهم وهو نايم |
+| في «نارنيا: الأسد والساحرة وخزانة الملابس»، رجعت لوسي بعد ساعات عند تومنوس، كم مر وقت ببيت البروفيسور؟ | لحظات ما تنحسب | ساعات بنفس المدة · ليلة كاملة وصباحها · أسبوع وهم يدورونها |
+| في «جومانجي» الأول، وش كان لازم يصير عشان يطلع ألان من الغابة؟ | النرد يوقف على 5 أو 8 | النرد يوقف على 6 أو 12 · أحد يلعب الدور بداله · القطعة ترجع لأول اللوح |
+| في «جومانجي: مرحباً في الأدغال»، وش من نقاط ضعف فينبار القصير، شخصية كيفن هارت؟ | أكل الكيك | قرصة بعوضة · سم أفعى · ريحة الورد |
+| في «جومانجي: المرحلة التالية»، وش كانت مشكلة مايلو يوم صار هو خبير الحيوانات؟ | يطول لين يقول المعلومة | يخاف من كل الحيوانات · يلخبط بين أسماء الحيوانات · يرفض يساعد صديقه إيدي |
+
+### قانون الفيلم › وش سر الغرض؟ (`fan-rules` › `object-secret`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «هاري بوتر وجماعة العنقاء»، وش سر الريشة اللي عاقبت بها أمبريدج هاري؟ | تحفر الكلام على يده | تصحح كلامه من نفسها · تكتب اعترافه غصب عنه · يختفي حبرها كل سطر |
+| في «هاري بوتر وكأس النار»، وين لازم تنفتح البيضة الذهبية عشان ينفهم لغزها؟ | تحت الموية | فوق النار · بضوء القمر · بغرفة مظلمة |
+| في «هاري بوتر ومقدسات الموت: الجزء الأول»، وش اللي دل رون على مكان هاري وهيرميون بعد ما تركهم؟ | مطفئ أنوار ديمبلدور | خريطة المدرسة القديمة · بومة هاري البيضا · المراية المكسورة |
+| في «قراصنة الكاريبي: صندوق الرجل الميت»، وين تأشر بوصلة جاك سبارو؟ | لأكثر شي يتمناه ماسكها | لأقرب كنز مدفون · لمكان سفينته السودا · لأقرب يابسة حوله |
+| في «قراصنة الكاريبي: صندوق الرجل الميت»، ليش عطت تيا دالما جاك برطمان تراب يشيله معه؟ | جونز ما يقدر يدوس اليابسة | التراب يطفي علامة يده · التراب ينوم وحش البحر · داخله مفتاح الصندوق |
+
+### أرقام من الشاشة › كم سنة؟ (`fan-numbers` › `how-old-long`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| كم صار عمر بيلبو في حفلة ميلاده ببداية «سيد الخواتم: زمالة الخاتم»؟ | 111 سنة | 0 إلى 150 |
+| في «هاري بوتر وحجرة الأسرار»، قبل كم سنة انفتحت الحجرة آخر مرة؟ | 50 سنة | 0 إلى 150 |
+| كم سنة قعد سيريوس بلاك مسجون قبل ما يهرب في «هاري بوتر وسجين أزكابان»؟ | 12 سنة | 0 إلى 150 |
+| كم سنة قعد ألان محبوس داخل اللعبة في «جومانجي» الأول؟ | 26 سنة | 0 إلى 150 |
+| في «قراصنة الكاريبي: صندوق الرجل الميت»، كم سنة عطى ديفي جونز جاك يكون قبطان قبل ما يطالبه بالدين؟ | 13 سنة | 0 إلى 150 |
+| في «قراصنة الكاريبي: صندوق الرجل الميت»، كم سنة خدمة يعرضها ديفي جونز على البحارة بدل الموت؟ | 100 سنة | 0 إلى 150 |
+| في «قراصنة الكاريبي: صندوق الرجل الميت»، كل كم سنة يقدر ديفي جونز ينزل اليابسة مرة وحدة؟ | 10 سنوات | 0 إلى 150 |
+| كم سنة والشتا مخيم على نارنيا لما وصلتها لوسي في «نارنيا: الأسد والساحرة وخزانة الملابس»؟ | 100 سنة | 0 إلى 150 |
+
+### أرقام من الشاشة › كم واحد؟ (`fan-numbers` › `how-many`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| كم هدية جت دادلي بعيد ميلاده وزعل إنها قليلة في «هاري بوتر وحجر الفلاسفة»؟ | 36 هدية | 0 إلى 40 |
+| في «سيد الخواتم: البرجان»، قال غيملي «عندي 2!» بمعركة قلعة هيلم، كم كان عداد ليغولاس وقتها؟ | 17 خصم | 0 إلى 40 |
+| كم واحد من الناس العاديين شاف السيارة الطايرة في «هاري بوتر وحجرة الأسرار» حسب كلام سنيب؟ | 7 أشخاص | 0 إلى 40 |
+| كم سيد من أسياد القراصنة لازم يجتمعون بالمجلس في «قراصنة الكاريبي: نهاية العالم»؟ | 9 أسياد | 0 إلى 40 |
+| كم لورد ضايع طلع كاسبيان يدور عليهم بالبحر في «نارنيا: رحلة جوّاب الفجر»؟ | 7 لوردات | 0 إلى 40 |
+
+### أرقام من الشاشة › كم يوم؟ (`fan-numbers` › `how-days-hours`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في «سيد الخواتم: البرجان»، غاندالف قال لأراغورن ينتظره مع الفجر، فجر اليوم رقم كم؟ | 5 أيام | 0 إلى 14 |
+| بعد ما انطعن فرودو في «سيد الخواتم: زمالة الخاتم»، كم يوم قال سام إن المسافة لين ريفنديل؟ | 6 أيام | 0 إلى 14 |
+| كم يوم قعد جاك فعلاً على الجزيرة المهجورة أول مرة حسب اعترافه في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»؟ | 3 أيام | 0 إلى 14 |
+| في «قراصنة الكاريبي: صندوق الرجل الميت»، كم يوم عطى ديفي جونز جاك يجمع له 100 روح؟ | 3 أيام | 0 إلى 14 |
+
+### أرقام من الشاشة › الرقم الكبير (`fan-numbers` › `how-far-much`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| كم مقاتل تقريباً أرسل سارومان على قلعة هيلم في «سيد الخواتم: البرجان»؟ | 10000 مقاتل | 0 إلى 11000 |
+| كم فارس جمع الملك ثيودن قبل ما يطلع لنجدة غوندور في «سيد الخواتم: عودة الملك»؟ | 6000 فارس | 0 إلى 11000 |
+| كم سنة ضاع الخاتم قبل ما يوصل لغولوم في «سيد الخواتم: زمالة الخاتم»؟ | 2500 سنة | 0 إلى 11000 |
+| كم سنة مرت على نارنيا لما رجع لها الإخوة الأربعة في «نارنيا: الأمير كاسبيان»؟ | 1300 سنة | 0 إلى 11000 |
+| كم قطعة ذهب ملعونة كانت بالصندوق كامل في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»؟ | 882 قطعة | 0 إلى 11000 |
+
+## Family matrix
+
+كل عائلة في الكتالوج لها سطر هنا، وفي `SCOPE.md` و`KNOWLEDGE.md` مع بعض؛ إذا نقص سطر السكوب كامل ما يتحمّل (PARITY_DRIFT).
+
+| # | Family | Arabic | القطها | اقرأ خصمك | مين أقرب | القنبلة | Answer Modes |
+|---|---|---|---|---|---|---|---|
+| 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
+| 2 | `iconic-scene-decision` | وش صار في المشهد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 3 | `prop-power-rule` | الأداة والقوة والقاعدة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 5 | `secret-identity-alias` | الهوية الحقيقية واللقب | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 6 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 7 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 8 | `movie-timeline` | وين يقع على الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 9 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 10 | `movie-from-image` | وش اسم الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 11 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 12 | `iconic-prop` | وش اسم هالغرض؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 13 | `quote-missing-word` | الكلمة الناقصة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 14 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 15 | `fan-why` | ليش سواها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 16 | `fan-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 17 | `fan-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 18 | `fan-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 
 ## Machine-Readable Family Catalog
 
@@ -955,6 +1113,2533 @@ unstable claim. Arabic fandom spellings must match established usage
             "Harry Potter"
           ],
           "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "familyKey": "fan-why",
+      "name": "ليش سواها؟",
+      "description": "سؤال من أفلام الفانتازيا والسحر عن سبب تصرف شخصية في مشهد يتذكره اللي شاف الفيلم، أو الحيلة اللي طلع فيها من الموقف. الخيارات الغلط أسباب يغري فيها نفس المشهد، وما ينكشف فيها حرق. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/fan-why.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يتذكر المشهد ويختار السبب أو الحيلة الصح بين أربع خيارات كلها تناسب الموقف.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "motive",
+          "name": "ليش سواها؟",
+          "brief": "سؤال عن سبب تصرف شخصية في لحظة معروفة من الفيلم، بدون كشف النهاية؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 11
+        },
+        {
+          "key": "plan",
+          "name": "كيف سواها؟",
+          "brief": "سؤال عن الحيلة أو الطريقة اللي طلعت الشخصية من ورطة؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "bank": [
+        {
+          "key": "hp2-dobby-bludger",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Dobby bewitched the Bludger that broke Harry's arm to force him to leave Hogwarts. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وحجرة الأسرار",
+            "Harry Potter and the Chamber of Secrets"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "while recovering, Dobby visits him and reveals he closed the barrier and made the rogue Bludger to force him to leave the school"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "Dobby thought his Bludger would be enough to make Harry Potter see"
+            }
+          ],
+          "prompt": "في «هاري بوتر وحجرة الأسرار»، ليش سحر دوبي الكرة المجنونة اللي كسرت ذراع هاري؟",
+          "options": [
+            "يبيه يترك المدرسة ويرجع",
+            "أمره سيده لوسيوس يأذيه",
+            "يبي يوقف المباراة لدراكو",
+            "يبي يكشف كذب لوكهارت"
+          ],
+          "reasons": [
+            "دوبي يخدم بيت مالفوي",
+            "دراكو كان يلعب ضد هاري بنفس المباراة",
+            "لوكهارت هو اللي خرب ذراعه بعدها"
+          ]
+        },
+        {
+          "key": "hp5-occlumency",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Snape teaches Harry Occlumency to shield his mind from Voldemort. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وجماعة العنقاء",
+            "Harry Potter and the Order of the Phoenix"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+              "quote": "Dumbledore has Severus Snape teach Harry Occlumency to defend his mind from Voldemort's influence."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter5.html",
+              "quote": "Professor Snape was instructed by Dumbledore to give Occlumency lessons to Harry to shield him from the telepathic \"connection between the Dark Lord's mind\" and his own."
+            }
+          ],
+          "prompt": "في «هاري بوتر وجماعة العنقاء»، ليش صار سنيب يعطي هاري دروس خاصة لحاله؟",
+          "options": [
+            "يتعلم يقفل عقله عن فولدمورت",
+            "يتعلم وصفات تنجحه بالاختبار",
+            "يتعلم يبارز أتباع فولدمورت",
+            "يتعلم يخبي جيشه عن أمبريدج"
+          ],
+          "reasons": [
+            "سنيب أستاذ الوصفات أصلاً",
+            "هاري يحتاج يتدرب على القتال",
+            "أمبريدج كانت تطارد تدريباتهم السرية"
+          ]
+        },
+        {
+          "key": "fb-jacob-loan",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Jacob is at the bank trying to get a loan to open a bakery when he meets Newt. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "وحوش مذهلة وأين تجدها",
+            "Fantastic Beasts and Where to Find Them"
+          ],
+          "readings": [
+            {
+              "source": "TheWrap",
+              "url": "https://www.thewrap.com/fantastic-beasts-1-2-recap-before-sequel",
+              "quote": "where Jacob, who dreams of being a baker, is trying to get a loan to start his own bakery."
+            },
+            {
+              "source": "Harry Potter Wiki (Fandom)",
+              "url": "https://harrypotter.fandom.com/wiki/Fantastic_Beasts_and_Where_to_Find_Them_(film)",
+              "quote": "Newt bumps into Jacob Kowalski, a No-Maj who is trying to get a bank loan to open a bakery."
+            }
+          ],
+          "prompt": "في «وحوش مذهلة وأين تجدها»، ليش كان جيكوب في البنك يوم قابل نيوت؟",
+          "options": [
+            "يبي قرض يفتح به مخبز",
+            "يبي وظيفة حارس هناك",
+            "يبي يبيع خاتم جدته",
+            "يبي يصرف راتب المصنع"
+          ],
+          "reasons": [
+            "كان يدور حياة أحسن من المصنع",
+            "جدته لها ذكر في حلمه ووصفاتها",
+            "هو فعلاً عامل مصنع معلبات"
+          ]
+        },
+        {
+          "key": "p1-turner-name",
+          "variant": "motive",
+          "difficulty": "hard",
+          "brief": "Barbossa's crew take Elizabeth because she has the medallion and calls herself Elizabeth Turner. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+            "Pirates of the Caribbean: The Curse of the Black Pearl"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "After Elizabeth indentifies herself as Elizabeth Turner, the pirates take her hostage and bring her before Captain Barbossa."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "No! She had the medallion. She was the proper age! Ragetti: She said her name was Turner."
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، ليش اقتنع باربوسا إن إليزابيث هي اللي يحتاجها لفك اللعنة؟",
+          "options": [
+            "قالت إن اسم عائلتها ترنر",
+            "عرفت تقرا نقوش القلادة",
+            "قالت إنها بنت جاك سبارو",
+            "سمعها تغني أغنية القراصنة"
+          ],
+          "reasons": [
+            "القلادة كانت معها فعلاً",
+            "جاك كان بنفس المدينة ذاك اليوم",
+            "كانت تغنيها وهي صغيرة"
+          ]
+        },
+        {
+          "key": "n1-wardrobe-window",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "The four siblings hide in the wardrobe after breaking a window during cricket. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "نارنيا: الأسد والساحرة وخزانة الملابس",
+            "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+              "quote": "After accidentally breaking a window, the siblings flee the housekeeper through the wardrobe and enter Narnia."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-chroniclesnarnia.html",
+              "quote": "During an outdoor game of cricket, the four siblings accidentally shattered a window, and hid from the angry housekeeper Mrs. Macready (Elizabeth Hawthorne) by entering the wardrobe"
+            }
+          ],
+          "prompt": "في «نارنيا: الأسد والساحرة وخزانة الملابس»، ليش دخل الإخوة الأربعة كلهم الدولاب مع بعض؟",
+          "options": [
+            "كسروا نافذة وانحاشوا من المربية",
+            "كانوا يلعبون الغميضة بالمطر",
+            "سمعوا صوت الطيارات فوقهم",
+            "لوسي تحدتهم يدخلون معها"
+          ],
+          "reasons": [
+            "لوسي اكتشفت الدولاب وهي تلعب الغميضة",
+            "الفيلم يبدأ بقصف لندن",
+            "لوسي كانت تحاول تقنعهم بنارنيا"
+          ]
+        },
+        {
+          "key": "n1-tumnus-flute",
+          "variant": "motive",
+          "difficulty": "easy",
+          "brief": "Tumnus plays his flute to lull Lucy to sleep, planning to hand her to the White Witch. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "نارنيا: الأسد والساحرة وخزانة الملابس",
+            "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+              "quote": "Tumnus lulls Lucy to sleep by playing a flute lullaby. When she wakes up, he explains that he had intended to betray her to the White Witch"
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-chroniclesnarnia.html",
+              "quote": "Playing his flute for her, the \"terrible faun\" hypnotized her and informed her she was being kidnapped."
+            }
+          ],
+          "prompt": "في «نارنيا: الأسد والساحرة وخزانة الملابس»، وش كان قصد تومنوس يوم عزف الناي للوسي في بيته؟",
+          "options": [
+            "ينومها ويسلمها للساحرة",
+            "ينسيها طريق الرجعة لبيتها",
+            "ينادي أصحابه يشوفون البشرية",
+            "يخبي صوتها عن الذيابة"
+          ],
+          "reasons": [
+            "هي فعلاً كانت تبي ترجع لإخوانها",
+            "البشر نادرين جداً في نارنيا",
+            "الذيابة شرطة الساحرة وتتنصت"
+          ]
+        },
+        {
+          "key": "n2-caspian-flees",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Caspian flees the castle because his uncle Miraz now has a newborn son and orders him killed. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "نارنيا: الأمير كاسبيان",
+            "The Chronicles of Narnia: Prince Caspian"
+          ],
+          "readings": [
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-chroniclesnarnia2.html",
+              "quote": "the film opened with the birth of a son for corrupt King Miraz (Sergio Castellitto) by Lady Prunaprismia. The King then ordered his General Glozelle (Pierfrancesco Favino) to eliminate"
+            },
+            {
+              "source": "Narnia Wiki (Fandom)",
+              "url": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_Prince_Caspian_(film)",
+              "quote": "Because his uncle Miraz now has an heir, he can get rid of his nephew."
+            }
+          ],
+          "prompt": "في «نارنيا: الأمير كاسبيان»، وش الحدث اللي خلى حياة كاسبيان بخطر وهربه من القصر بالليل؟",
+          "options": [
+            "زوجة عمه ولدت ولد",
+            "عمه مات فجأة بفراشه",
+            "البوق السحري انسرق منه",
+            "أهل نارنيا هجموا على القصر"
+          ],
+          "reasons": [
+            "عمه هو الحاكم وقتها",
+            "البوق كان معه وهو يهرب",
+            "القصر ينهجم عليه فعلاً بعدين بالفيلم"
+          ]
+        },
+        {
+          "key": "n2-miraz-duel",
+          "variant": "motive",
+          "difficulty": "hard",
+          "brief": "Miraz accepts Peter's duel, despite his bigger army, so as not to look like a coward. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "نارنيا: الأمير كاسبيان",
+            "The Chronicles of Narnia: Prince Caspian"
+          ],
+          "readings": [
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-chroniclesnarnia2.html",
+              "quote": "he was goaded by his officers into accepting the challenge to duel Peter, half his age, to avoid looking like a coward."
+            },
+            {
+              "source": "Narnia Wiki (Fandom)",
+              "url": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_Prince_Caspian_(film)",
+              "quote": "Miraz, who can't afford to look cowardly in the face of his army, accepts the challenge."
+            }
+          ],
+          "prompt": "في «نارنيا: الأمير كاسبيان»، جيش ميراز أكبر بكثير، فليش وافق يبارز بيتر لحاله؟",
+          "options": [
+            "خاف يطلع جبان قدام رجاله",
+            "يبي يوفر جنوده لحرب ثانية",
+            "بيتر وعده يسلم له كاسبيان",
+            "كان يظن إن بيتر مصاب"
+          ],
+          "reasons": [
+            "سبب منطقي لأي قائد",
+            "ميراز كل همه يخلص من كاسبيان",
+            "بيتر أصغر منه وشكله أضعف"
+          ]
+        },
+        {
+          "key": "n3-dufflepuds",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "The invisible Dufflepuds abduct Lucy to make her read a spell that makes them visible. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "نارنيا: رحلة جوّاب الفجر",
+            "The Chronicles of Narnia: The Voyage of the Dawn Treader"
+          ],
+          "readings": [
+            {
+              "source": "Narnia Wiki (Fandom)",
+              "url": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader_(film)",
+              "quote": "Lucy is abducted by invisible Dufflepuds, who force her to enter their oppressor's manor to recite a spell of visibility."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-chroniclesnarnia3.html",
+              "quote": "She had been ordered by the illiterate Dufflepuds to recite a spell of visibility"
+            }
+          ],
+          "prompt": "في «نارنيا: رحلة جوّاب الفجر»، ليش خطفت المخلوقات المخفية لوسي من المخيم؟",
+          "options": [
+            "تقرا لهم تعويذة تظهرهم",
+            "تعالج ملكهم بقارورتها السحرية",
+            "تدلهم على مكان السيوف",
+            "تصير خادمة عند الساحر"
+          ],
+          "reasons": [
+            "لوسي معها قارورة الشفا من أول جزء",
+            "الرحلة كلها تدور سيوف ضايعة",
+            "الجزيرة فيها بيت ساحر فعلاً"
+          ]
+        },
+        {
+          "key": "j2-becomes-video",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Alex shrugs off the board game because he only likes video games, so it turns into a video game cartridge. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "جومانجي: مرحباً في الأدغال",
+            "Jumanji: Welcome to the Jungle"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+              "quote": "in video games, he sets the boardgame aside. Later that night, Alex finds it transformed into a video game cartridge."
+            },
+            {
+              "source": "What's After the Movie",
+              "url": "https://whatsafterthemovie.com/summary/jumanji-welcome-to-the-jungle",
+              "quote": "when Alex rejects the game, it magically morphs into a video game cartridge."
+            }
+          ],
+          "prompt": "في «جومانجي: مرحباً في الأدغال»، ليش تحولت جومانجي من لعبة لوح إلى لعبة فيديو؟",
+          "options": [
+            "أليكس ما اهتم بألعاب اللوح",
+            "أليكس كسر اللوح بالغلط",
+            "أبو أليكس رماها بالبحر",
+            "النرد ضاع بين الرمل"
+          ],
+          "reasons": [
+            "اللعبة تغير شكلها بعد ما رماها على جنب",
+            "أبوه هو اللي لقاها عند الشاطئ",
+            "اللعبة كانت مدفونة بالرمل"
+          ]
+        },
+        {
+          "key": "j3-spencer-returns",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Spencer goes back into Jumanji because he wants to feel like his strong avatar Bravestone again. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "جومانجي: المرحلة التالية",
+            "Jumanji: The Next Level"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
+              "quote": "decides to go back to Jumanji, wanting to feel like his avatar again: the strong, courageous Dr. Smolder Bravestone."
+            },
+            {
+              "source": "What's After the Movie",
+              "url": "https://whatsafterthemovie.com/summary/jumanji-the-next-level",
+              "quote": "his experiences in Jumanji are what truly made him feel alive, prompting him to seek a way back into the game."
+            }
+          ],
+          "prompt": "في «جومانجي: المرحلة التالية»، ليش رجع سبنسر للعبة بإرادته؟",
+          "options": [
+            "اشتاق يحس إنه قوي",
+            "نسي جوهرة ثمينة هناك",
+            "يبي ينقذ جده المخطوف",
+            "تحداه أصحابه يرجع"
+          ],
+          "reasons": [
+            "الجزء الأول كله عن جوهرة",
+            "جده يدخل اللعبة فعلاً بهالجزء",
+            "أصحابه كلهم رجعوا وراه"
+          ]
+        },
+        {
+          "key": "hp1-troll-lie",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "After the troll attack Hermione tells the teachers she went looking for the troll herself. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وحجر الفلاسفة",
+            "Harry Potter and the Philosopher's Stone"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "when the teachers find them, Hermione takes the blame, claiming she went looking for the troll."
+            },
+            {
+              "source": "Film subtitles",
+              "url": "https://gist.githubusercontent.com/pandeybk/6c2aae5794a8052fc6369fa2a26eb220/raw",
+              "quote": "I went looking for the troll. I thought I could handle it."
+            }
+          ],
+          "prompt": "في «هاري بوتر وحجر الفلاسفة»، كيف غطت هيرميون على هاري ورون قدام الأساتذة بعد هجوم الترول؟",
+          "options": [
+            "قالت إنها راحت تدور عليه",
+            "قالت إنها ضاعت بالممرات",
+            "قالت إن نيفل طلب مساعدتها",
+            "قالت إن سنيب أرسلها هناك"
+          ],
+          "reasons": [
+            "عذر منطقي لطالبة في أول سنة",
+            "نيفل دايم في ورطة معهم",
+            "سنيب كان بينهم وكلهم يشكون فيه"
+          ]
+        },
+        {
+          "key": "l1-moth",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "Trapped on top of Orthanc, Gandalf catches a moth and uses it to call for help. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring"
+          ],
+          "readings": [
+            {
+              "source": "LOTR Wiki (Fandom)",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Gandalf communicates with a small moth which alerts Gwaihir."
+            },
+            {
+              "source": "Film transcript (UMass)",
+              "url": "https://people.cs.umass.edu/~brenocon/cs490a_f21/hw1/lotr_script.txt",
+              "quote": "SNATCHES THE MOTH. Gandalf brings his hand close to his face and opens it. The moth sits on the palm of his hand as Gandalf mutter strange words in a foreign tongue."
+            }
+          ],
+          "prompt": "في «سيد الخواتم: زمالة الخاتم»، كيف طلب غاندالف النجدة وهو محبوس فوق برج سارومان؟",
+          "options": [
+            "همس لفراشة صغيرة",
+            "ولع نار فوق البرج",
+            "صفر لحصانه الأبيض",
+            "رمى عصاه من فوق"
+          ],
+          "reasons": [
+            "النيران تستخدم للنجدة بجزء ثاني",
+            "ينادي حصانه بالصفير بالجزء الثاني",
+            "العصا كانت محور قتاله مع سارومان"
+          ]
+        },
+        {
+          "key": "l3-sam-blamed",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "Gollum turns Frodo against Sam by accusing Sam of eating the food. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: عودة الملك",
+            "The Lord of the Rings: The Return of the King"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Gollum frames Sam for eating food supplies and desiring the Ring; Frodo is deceived and orders Sam to go home."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Crumbs on his jacketses! He took it! He took it! I've seen him."
+            }
+          ],
+          "prompt": "في «سيد الخواتم: عودة الملك»، كيف خلى غولوم فرودو يطرد سام؟",
+          "options": [
+            "اتهمه إنه أكل خبزهم",
+            "خبى الخاتم في شنطته",
+            "قال إنه باعهم للأورك",
+            "سرق سيف فرودو باسمه"
+          ],
+          "reasons": [
+            "غولوم كان يقول لفرودو إن سام يبي الخاتم",
+            "الأورك كانوا قريبين من الدرج",
+            "السيف مهم لفرودو بالمشهد اللي بعده"
+          ]
+        },
+        {
+          "key": "h1-trolls",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Bilbo stalls the three trolls until dawn, when sunlight turns them to stone. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "الهوبيت: رحلة غير متوقعة",
+            "The Hobbit: An Unexpected Journey"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "Bilbo delays the Trolls from eating them until dawn, and Gandalf exposes them to sunlight, turning them to stone."
+            },
+            {
+              "source": "LOTR Wiki (Fandom)",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_An_Unexpected_Journey",
+              "quote": "In the book, it was Gandalf that stalled the trolls until they turned into stone. This was done by Bilbo in the film."
+            }
+          ],
+          "prompt": "في «الهوبيت: رحلة غير متوقعة»، كيف نجا الأقزام من الترول الثلاثة اللي كانوا بيطبخونهم؟",
+          "options": [
+            "بيلبو شغلهم لين طلع الفجر",
+            "بيلبو لبس الخاتم وفكهم",
+            "ثورين غلبهم بسيفه الجديد",
+            "النسور شالتهم من فوق النار"
+          ],
+          "reasons": [
+            "الخاتم أشهر شي مع بيلبو",
+            "ثورين ياخذ سيفه من كهف العمالقة",
+            "النسور تنقذهم بآخر الرحلة"
+          ]
+        },
+        {
+          "key": "p3-upside-down",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "The crew escape Davy Jones' Locker by capsizing the Black Pearl at sunset. (sources in content-sources/movies/fantasy/fan-why.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: نهاية العالم",
+            "Pirates of the Caribbean: At World's End"
+          ],
+          "readings": [
+            {
+              "source": "Pirates Wiki (Fandom)",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+              "quote": "He lures the crew into rocking the ship, tipping it upside down in the water just as the sun sets in the Locker."
+            },
+            {
+              "source": "What's After the Movie",
+              "url": "https://whatsafterthemovie.com/summary/pirates-of-the-caribbean-at-worlds-end",
+              "quote": "Jack uncovers a clue that the only way to escape the Locker is to capsize the Black Pearl. As they execute this daring plan at sunset"
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: نهاية العالم»، كيف طلعت السفينة من عالم ديفي جونز؟",
+          "options": [
+            "قلبوها وقت الغروب",
+            "نزلوا بها من شلال",
+            "حرقوا أشرعتها كلها",
+            "جروها وسط الرمل"
+          ],
+          "reasons": [
+            "الشلال هو طريق الدخول",
+            "جاك مشهور بالتضحية بسفنه",
+            "السفينة كانت فوق رمل أول المشهد"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "fan-moments",
+      "name": "وش صار بعدها؟",
+      "description": "لحظة من أفلام الفانتازيا والسحر ينوصف فيها المشهد بسطر، والسؤال وش صار بعدها أو وش التفصيلة الغريبة اللي كانت فيه. الخيارات الغلط أشياء ممكن تصير في نفس المشهد. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/fan-moments.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يرجّع المشهد في باله ويختار اللي صار فعلاً على الشاشة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "next-move",
+          "name": "وش صار بعدها؟",
+          "brief": "سؤال عن اللي صار مباشرة بعد موقف مشهور في الفيلم؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 8
+        },
+        {
+          "key": "odd-detail",
+          "name": "التفصيلة الغريبة",
+          "brief": "تفصيلة غريبة أو مضحكة يتذكرها اللي شاف المشهد؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 12
+        }
+      ],
+      "bank": [
+        {
+          "key": "hp6-nose",
+          "variant": "next-move",
+          "difficulty": "medium",
+          "brief": "Draco petrifies Harry on the train, breaks his nose and hides him under the Invisibility Cloak. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر والأمير الهجين",
+            "Harry Potter and the Half-Blood Prince"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+              "quote": "Kicks Harry in the face, breaking his nose] That's for my father. Enjoy your ride back to London. [Covers Harry with the cloak]"
+            },
+            {
+              "source": "Harry Potter Wiki (Fandom)",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+              "quote": "He pulls off the cloak and stomps on Harry's nose, breaking it."
+            }
+          ],
+          "prompt": "في «هاري بوتر والأمير الهجين»، وش سوى دراكو يوم كشف هاري يتجسس عليه بالقطار؟",
+          "options": [
+            "كسر خشمه وغطاه بالعباءة",
+            "سرق عباءته ورماه برا",
+            "بلغ سنيب وسلمه له",
+            "حبسه بصندوق ملابسه"
+          ],
+          "reasons": [
+            "العباءة هي اللي كان متخبي تحتها",
+            "سنيب يحمي دراكو بهالجزء",
+            "الشنط كانت فوق رف القطار"
+          ]
+        },
+        {
+          "key": "hp4-ferret",
+          "variant": "next-move",
+          "difficulty": "easy",
+          "brief": "Moody turns Draco into a ferret when he tries to curse Harry from behind. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وكأس النار",
+            "Harry Potter and the Goblet of Fire"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "Harry's confrontation with Malfoy, who is later turned into a ferret by Moody"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "transfigures Draco into a ferret] I'll teach you to curse someone when their back is turned!"
+            }
+          ],
+          "prompt": "في «هاري بوتر وكأس النار»، وش سوى مودي بدراكو يوم رفع عصاه على هاري من ورا؟",
+          "options": [
+            "حوله إلى نمس صغير",
+            "حوله إلى ضفدع كبير",
+            "علقه من رجله بالهوا",
+            "لصقه على جدار الساحة"
+          ],
+          "reasons": [
+            "الضفادع أشهر تحويل بالقصص",
+            "التعليق بالهوا يصير لغيره بالسلسلة",
+            "مودي عنيف ويعاقب بسرعة"
+          ]
+        },
+        {
+          "key": "hp5-twins-exit",
+          "variant": "next-move",
+          "difficulty": "easy",
+          "brief": "Fred and George set off fireworks in the Great Hall during an exam and leave the school. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وجماعة العنقاء",
+            "Harry Potter and the Order of the Phoenix"
+          ],
+          "readings": [
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter5.html",
+              "quote": "caused riotous chaos and disruption during Year 5 O.W.L. exams (on \"Theory of Charms\"), by setting off fireworks in the Great Hall."
+            },
+            {
+              "source": "Harry Potter Wiki (Fandom)",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+              "quote": "During an examination, the Weasley twins revolt and set off assorted fireworks in the Great Hall"
+            }
+          ],
+          "prompt": "في «هاري بوتر وجماعة العنقاء»، كيف ودع التوأم فريد وجورج المدرسة قدام أمبريدج؟",
+          "options": [
+            "فجروا ألعاب نارية وقت الاختبار",
+            "ملوا مكتبها بالضفادع الحية",
+            "خلوا كراسي الصالة تطير",
+            "أطلقوا ترول بصالة الطعام"
+          ],
+          "reasons": [
+            "التوأم يبيعون مقالب من هالنوع",
+            "سحر مشاغبين يليق بالتوأم",
+            "الترول صار قبل بجزء ثاني"
+          ]
+        },
+        {
+          "key": "l1-axe",
+          "variant": "next-move",
+          "difficulty": "medium",
+          "brief": "Gimli strikes the Ring with his axe; the axe shatters and the Ring is unharmed. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring"
+          ],
+          "readings": [
+            {
+              "source": "LOTR Wiki (Fandom)",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "tries to destroy the ring with his axe, but fails, with the Ring shattering his axe's blade."
+            },
+            {
+              "source": "Film transcript (UMass)",
+              "url": "https://people.cs.umass.edu/~brenocon/cs490a_f21/hw1/lotr_script.txt",
+              "quote": "He swings his axe down on the ring. The axe shatters with a deafening crack!"
+            }
+          ],
+          "prompt": "في «سيد الخواتم: زمالة الخاتم»، وش صار يوم ضرب غيملي الخاتم بفأسه؟",
+          "options": [
+            "تكسر الفأس والخاتم سليم",
+            "انشق الخاتم ورجع التحم",
+            "طار الخاتم لين فرودو",
+            "وقف الفأس قبل يلمسه"
+          ],
+          "reasons": [
+            "الخاتم له قوة غريبة",
+            "الخاتم دايم يرجع لفرودو",
+            "الخاتم يتحكم بالناس حوله"
+          ]
+        },
+        {
+          "key": "l1-well",
+          "variant": "next-move",
+          "difficulty": "medium",
+          "brief": "In Moria Pippin knocks a skeleton, chain and bucket down a well, making a huge noise. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "he knocks an entire skeleton in (\"Next, the skeleton ... falls down the well, also dragging down a chain and bucket. The noise is incredible.\""
+            },
+            {
+              "source": "Film transcript (UMass)",
+              "url": "https://people.cs.umass.edu/~brenocon/cs490a_f21/hw1/lotr_script.txt",
+              "quote": "The Fellowship freeze in stunned silence as the armored skeleton clatters down the deep well...echoing loudly!"
+            }
+          ],
+          "prompt": "في «سيد الخواتم: زمالة الخاتم»، وش سبب الضجة اللي كشفت مكانهم داخل مناجم موريا؟",
+          "options": [
+            "بيبين طيح هيكل عظمي بالبير",
+            "غيملي صاح عند قبر قريبه",
+            "سام كسر قدوره على الدرج",
+            "بورومير دق الباب بدرعه"
+          ],
+          "reasons": [
+            "غيملي فعلاً انهار عند القبر",
+            "سام يشيل قدور الطبخ على ظهره",
+            "بورومير يقفل الباب وقت الهجوم"
+          ]
+        },
+        {
+          "key": "l3-palantir",
+          "variant": "next-move",
+          "difficulty": "hard",
+          "brief": "Looking into the palantír, Pippin sees a white tree burning. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: عودة الملك",
+            "The Lord of the Rings: The Return of the King"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "Pippin looks into the palantír, seeing Sauron and a burning White Tree."
+            },
+            {
+              "source": "LOTR Wiki (Fandom)",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "he saw a dead, white tree in a courtyard of stone, with the city around it in flames."
+            }
+          ],
+          "prompt": "في «سيد الخواتم: عودة الملك»، وش شاف بيبين يوم لمس كرة سارومان السحرية بالليل؟",
+          "options": [
+            "شجرة بيضا وسط النار",
+            "قرية الهوبيت وهي تحترق",
+            "فرودو مربوط عند البركان",
+            "جيش الأموات يطلع من الجبل"
+          ],
+          "reasons": [
+            "فرودو يشوف القرية محروقة بمرآة الجزء الأول",
+            "غاندالف يخاف يكون انكشف فرودو",
+            "جيش الأموات يظهر بنفس الجزء"
+          ]
+        },
+        {
+          "key": "p5-compass",
+          "variant": "next-move",
+          "difficulty": "medium",
+          "brief": "Jack trades away his compass for a drink, which frees Salazar and his ghost crew. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: الموتى لا يروون الحكايات",
+            "Pirates of the Caribbean: Dead Men Tell No Tales"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+              "quote": "Jack later trades his compass for a drink, an act that destroys the Devil's Triangle and frees Salazar's ghostly crew to seek revenge."
+            },
+            {
+              "source": "What's After the Movie",
+              "url": "https://whatsafterthemovie.com/summary/pirates-of-the-caribbean-dead-men-tell-no-tales",
+              "quote": "he trades his magical compass for a drink, unwittingly causing the Devil’s Triangle barrier to fall, thereby freeing Salazar"
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: الموتى لا يروون الحكايات»، وش الغلطة اللي فكت حبس سالازار وطاقمه الأشباح؟",
+          "options": [
+            "جاك تنازل عن بوصلته",
+            "هنري فتح صندوق جونز",
+            "كارينا حلت خريطة النجوم",
+            "باربوسا غرق سفينتهم القديمة"
+          ],
+          "reasons": [
+            "الصندوق مشهور من جزء قبل",
+            "كارينا تتبع النجوم طول الفيلم",
+            "باربوسا يتفق معهم بالفيلم"
+          ]
+        },
+        {
+          "key": "j1-monkey",
+          "variant": "next-move",
+          "difficulty": "easy",
+          "brief": "Peter tries to cheat with the dice and the game turns him into a monkey. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "جومانجي",
+            "Jumanji"
+          ],
+          "readings": [
+            {
+              "source": "FunTrivia",
+              "url": "https://www.funtrivia.com/en/Movies/Jumanji-7792_3.html",
+              "quote": "Peter tried to cheat so he got turned into a monkey."
+            },
+            {
+              "source": "Jumanji Wiki (Fandom)",
+              "url": "https://jumanji.fandom.com/wiki/Peter_Shepherd",
+              "quote": "Peter often resorts to cheating whilst playing the game, giving \"Jumanji\" reason to pick on him by transforming him into an animal"
+            }
+          ],
+          "prompt": "في «جومانجي» الأول، ليش تحول بيتر الصغير إلى قرد؟",
+          "options": [
+            "حاول يغش بالنرد",
+            "أكل من نبتة غريبة",
+            "قرود المطبخ عضته",
+            "رمى النرد بغير دوره"
+          ],
+          "reasons": [
+            "النباتات الغريبة تملى البيت",
+            "القرود أول شي يطلع لهم",
+            "الدور أهم قاعدة باللعبة"
+          ]
+        },
+        {
+          "key": "p1-elizabeth-faints",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "Elizabeth faints during Norrington's proposal because of her tight corset and falls into the sea. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+            "Pirates of the Caribbean: The Curse of the Black Pearl"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "Norrington proposes to Elizabeth atop a cliff, but she faints and falls into the ocean due to her tight-fitting corset"
+            },
+            {
+              "source": "Pirates Wiki (Fandom)",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "Elizabeth faints—though less through shock at James' words, and more because of the tightness of her corset"
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، ليش أغمي على إليزابيث وطاحت من القلعة بالبحر؟",
+          "options": [
+            "مشد فستانها كتم نفسها",
+            "شافت سفينة القراصنة تقرب",
+            "ما أكلت شي من الصبح",
+            "القلادة سحبتها للموية"
+          ],
+          "reasons": [
+            "القراصنة هاجموا المدينة بنفس اليوم",
+            "الحفل كان طويل ومتعب",
+            "القلادة الذهبية معها وهي تطيح"
+          ]
+        },
+        {
+          "key": "hp2-cat-hair",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "Hermione's Polyjuice Potion goes wrong because the hair she used was a cat's. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وحجرة الأسرار",
+            "Harry Potter and the Chamber of Secrets"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "It was cat hair I plucked off Millicent Bulstrode's robes."
+            },
+            {
+              "source": "Harry Potter Wiki (Fandom)",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "the hair that Hermione took from Millicent Bulstrode's uniform was from a cat"
+            }
+          ],
+          "prompt": "في «هاري بوتر وحجرة الأسرار»، وش الغلطة اللي خربت تنكر هيرميون بالشراب؟",
+          "options": [
+            "الشعرة طلعت شعرة قطة",
+            "شربت نصف الكمية بس",
+            "الشراب كان منتهي وقديم",
+            "حطت شعرتين من شخصين"
+          ],
+          "reasons": [
+            "هاري ورون كرهوا طعم الشراب",
+            "الشراب ياخذ وقت طويل لين يجهز",
+            "كل واحد يحط شعرة اللي بيصير مثله"
+          ]
+        },
+        {
+          "key": "hp6-armchair",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "Dumbledore and Harry find Slughorn disguised as an armchair. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر والأمير الهجين",
+            "Harry Potter and the Half-Blood Prince"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+              "quote": "I must say, you make a very convincing armchair, Horace."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter6.html",
+              "quote": "was hiding out from the Death Eaters in a Muggle home, disguised in an arm chair."
+            }
+          ],
+          "prompt": "في «هاري بوتر والأمير الهجين»، على أي هيئة كان سلغهورن متخفي يوم زاره ديمبلدور وهاري؟",
+          "options": [
+            "كنبة داخل الصالة",
+            "ساعة جدارية كبيرة",
+            "قطة نايمة بالزاوية",
+            "لوحة فوق المدفأة"
+          ],
+          "reasons": [
+            "البيت كان مقلوب وفيه أثاث مكسر",
+            "مكقوناقل تتحول لقطة",
+            "اللوحات تتكلم بهالعالم"
+          ]
+        },
+        {
+          "key": "hp6-felix",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "Harry only pretended to put Felix Felicis in Ron's drink before the Quidditch match. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر والأمير الهجين",
+            "Harry Potter and the Half-Blood Prince"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+              "quote": "before which Harry pretended to put Felix Felicis in Ron's drink]"
+            },
+            {
+              "source": "Harry Potter Wiki (Fandom)",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+              "quote": "Luna Lovegood, rather than Hermione, notices Harry faking to slip Felix Felicis into Ron's drink."
+            }
+          ],
+          "prompt": "في «هاري بوتر والأمير الهجين»، وش سر تألق رون بالمباراة بعد ما شرب كاسه؟",
+          "options": [
+            "هاري أوهمه إن فيه جرعة حظ",
+            "هاري حط له جرعة حظ",
+            "هيرميون سحرت مضربه بالسر",
+            "سلغهورن أعطاه جرعة شجاعة"
+          ],
+          "reasons": [
+            "هذا اللي ظنه رون نفسه",
+            "هيرميون تدخلت بالسحر بتجارب الفريق",
+            "سلغهورن هو مصدر جرعة الحظ"
+          ]
+        },
+        {
+          "key": "hp6-chocolates",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "Ron eats chocolates laced with love potion that were meant for Harry. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر والأمير الهجين",
+            "Harry Potter and the Half-Blood Prince"
+          ],
+          "readings": [
+            {
+              "source": "Harry Potter Wiki (Fandom)",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+              "quote": "When Ron eats the chocolates, which had the love potion and was intended for Harry"
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter6.html",
+              "quote": "Harry found that friend Ron had consumed candy (placed on Harry's bed in a box intended for him) with the love potion Amortentia put in it, by classmate Romilda Vane"
+            }
+          ],
+          "prompt": "في «هاري بوتر والأمير الهجين»، ليش صار رون فجأة يهذي بحب روميلدا؟",
+          "options": [
+            "أكل شوكولاتة جاية لهاري",
+            "شم عطر بمحل أخوانه",
+            "شرب من كأس لافندر",
+            "قرا رسالة حب مسحورة"
+          ],
+          "reasons": [
+            "أخوانه يبيعون وصفات الحب بمحلهم",
+            "لافندر كانت متعلقة فيه بهالجزء",
+            "الرسايل المسحورة موجودة بالعالم"
+          ]
+        },
+        {
+          "key": "fb-case-swap",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "Newt and Jacob accidentally swap suitcases. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "وحوش مذهلة وأين تجدها",
+            "Fantastic Beasts and Where to Find Them"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Fantastic_Beasts_and_Where_to_Find_Them_(film)",
+              "quote": "Newt bumps into No-Maj Jacob Kowalski, an aspiring baker, and unwittingly swaps suitcases."
+            },
+            {
+              "source": "Bustle",
+              "url": "https://www.bustle.com/p/what-happened-in-the-first-fantastic-beasts-brush-up-on-its-twists-turns-before-the-sequel-arrives-13122821",
+              "quote": "When parting ways, Jacob and Newt swap suitcases"
+            }
+          ],
+          "prompt": "في «وحوش مذهلة وأين تجدها»، كيف وصلت شنطة وحوش نيوت لبيت جيكوب؟",
+          "options": [
+            "تبدلت شنطهم بالغلط",
+            "سرقها من البنك",
+            "نيوت خباها عنده",
+            "لقاها على رصيف الميناء"
+          ],
+          "reasons": [
+            "لقاؤهم كان داخل البنك",
+            "نيوت وثق فيه بعدين",
+            "نيوت واصل نيويورك بالباخرة"
+          ]
+        },
+        {
+          "key": "h2-beorn",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "The bear that chases the company is Beorn, the owner of the house they shelter in. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "الهوبيت: خراب سموغ",
+            "The Hobbit: The Desolation of Smaug"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+              "quote": "Gandalf ushers Thorin Oakenshield and his company to the nearby home of Beorn, a skin-changer who can take the form of a bear."
+            },
+            {
+              "source": "LOTR Wiki (Fandom)",
+              "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+              "quote": "Upon their arrival, they are attacked by the bear but manage to repel it by barring the door to the house. Gandalf reveals that it is the home of Beorn"
+            }
+          ],
+          "prompt": "في «الهوبيت: خراب سموغ»، مين طلع الدب الضخم اللي طارد الأقزام لين البيت؟",
+          "options": [
+            "صاحب البيت نفسه",
+            "حارس ملك الجان",
+            "ساحر صديق غاندالف",
+            "وحش أرسله الأورك"
+          ],
+          "reasons": [
+            "مملكة الجان قريبة من طريقهم",
+            "غاندالف له صديق ساحر يحب الحيوانات",
+            "الأورك كانوا يطاردونهم بنفس الوقت"
+          ]
+        },
+        {
+          "key": "p3-crabs",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "In the Locker thousands of crabs carry the Black Pearl across the sand to the sea. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: نهاية العالم",
+            "Pirates of the Caribbean: At World's End"
+          ],
+          "readings": [
+            {
+              "source": "Pirates Wiki (Fandom)",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+              "quote": "Under sheer numbers, the crabs lift the Black Pearl and begin rolling it across the dunes"
+            },
+            {
+              "source": "What's After the Movie",
+              "url": "https://whatsafterthemovie.com/summary/pirates-of-the-caribbean-at-worlds-end",
+              "quote": "Mysterious crab-like creatures, likely sent by Tia Dalma, ferry the Pearl to an ocean shore"
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: نهاية العالم»، وش اللي شال سفينة جاك من وسط الصحراء لين البحر؟",
+          "options": [
+            "آلاف السلطعونات الصغيرة",
+            "نسخ جاك الكثيرة",
+            "موجة رمل عملاقة",
+            "طاقم من الهياكل العظمية"
+          ],
+          "reasons": [
+            "جاك يشوف نسخ من نفسه بنفس المشهد",
+            "المشهد كله رمل ومتحرك",
+            "الهياكل العظمية كانت بالجزء الأول"
+          ]
+        },
+        {
+          "key": "p4-bottle",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "The Black Pearl is kept shrunken in a bottle in Blackbeard's collection. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: في بحار غريبة",
+            "Pirates of the Caribbean: On Stranger Tides"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+              "quote": "Angelica also shows Jack Blackbeard's collection of captured, miniaturized ships in bottles, including the Black Pearl."
+            },
+            {
+              "source": "Pirates Wiki (Fandom)",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+              "quote": "Angelica shows Jack a cabinet filled with ships in a bottle—with the Black Pearl among them"
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: في بحار غريبة»، وش صار في سفينة اللؤلؤة السوداء؟",
+          "options": [
+            "انحبست مصغرة داخل قارورة",
+            "غرقت قدام شاطئ الحوريات",
+            "صارت سفينة ملك بريطانيا",
+            "اندفنت تحت رمل جزيرة"
+          ],
+          "reasons": [
+            "الحوريات يغرقن السفن بهالجزء",
+            "باربوسا صار يشتغل مع الملك",
+            "سفينة ثانية لقوها معلقة على جرف"
+          ]
+        },
+        {
+          "key": "n3-painting",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "Water pours from a painting of a ship and carries the children into Narnia. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "نارنيا: رحلة جوّاب الفجر",
+            "The Chronicles of Narnia: The Voyage of the Dawn Treader"
+          ],
+          "readings": [
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-chroniclesnarnia3.html",
+              "quote": "Suddenly, the water in the picture began to flow into the room"
+            },
+            {
+              "source": "What's After the Movie",
+              "url": "https://whatsafterthemovie.com/summary/the-chronicles-of-narnia-the-voyage-of-the-dawn-treader",
+              "quote": "As they admire it, the scene begins to shift, and water starts to seep into the room."
+            }
+          ],
+          "prompt": "في «نارنيا: رحلة جوّاب الفجر»، كيف وصلوا لوسي وإدموند ويوستاس إلى نارنيا؟",
+          "options": [
+            "موية طلعت من لوحة",
+            "باب انفتح بمحطة القطار",
+            "دولاب ببيت خالتهم",
+            "بوق نفخه كاسبيان"
+          ],
+          "reasons": [
+            "دخلوها من المحطة بالجزء اللي قبله",
+            "الدولاب طريق أول جزء",
+            "البوق ناداهم بالجزء الثاني"
+          ]
+        },
+        {
+          "key": "j2-alex-months",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "Alex thinks he has been in the game only a few months, though two decades have passed. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "جومانجي: مرحباً في الأدغال",
+            "Jumanji: Welcome to the Jungle"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+              "quote": "Alex thinks he has only been stuck in the game for a couple of months"
+            },
+            {
+              "source": "Looper",
+              "url": "https://www.looper.com/185601/the-entire-jumanji-story-explained",
+              "quote": "Alex thinks only four months have passed since he got sucked into the game in 1996."
+            }
+          ],
+          "prompt": "في «جومانجي: مرحباً في الأدغال»، كم كان أليكس يظن إنه صار له داخل اللعبة؟",
+          "options": [
+            "كم شهر بس",
+            "كم يوم بس",
+            "سنتين تقريباً",
+            "عشر سنين تقريباً"
+          ],
+          "reasons": [
+            "الوقت يمر غريب داخل اللعبة",
+            "عنده بيت وعايش مرتاح، فتحسبها سنين",
+            "عاش ببيت بناه ألان من زمان"
+          ]
+        },
+        {
+          "key": "l2-drain",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "Helm's Deep has one weak point: a small drain at the base of the outer wall. (sources in content-sources/movies/fantasy/fan-moments.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: البرجان",
+            "The Lord of the Rings: The Two Towers"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "Helm's Deep has one weakness. Its outer wall is solid rock, but for a small culvert at its base, which is little more than a drain."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-lordoftherings2.html",
+              "quote": "the walls of Helm's Deep were scaled with ladders and then destroyed with explosives in the area of the sewer drain opening."
+            }
+          ],
+          "prompt": "في «سيد الخواتم: البرجان»، وش نقطة ضعف قلعة هيلم اللي عرفها سارومان؟",
+          "options": [
+            "فتحة تصريف تحت السور",
+            "بوابة خشب بلا حراس",
+            "نفق قديم للأقزام",
+            "برج مهدوم من الخلف"
+          ],
+          "reasons": [
+            "البوابة تنكسر بالمعركة فعلاً",
+            "القلعة وراها كهوف كبيرة",
+            "قلعة قديمة ومتروكة من زمان"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "fan-rules",
+      "name": "قانون الفيلم",
+      "description": "قانون يقوله الفيلم نفسه عن عالمه، أو سر غرض مشهور فيه، من أفلام الفانتازيا والسحر. اللي ما شاف الفيلم يخمّن، واللي شافه يتذكر الشرح. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/fan-rules.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يتذكر كيف شرح الفيلم القانون أو الغرض ويفرّقه عن تفسير يبان منطقي بس ما قاله الفيلم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "world-rule",
+          "name": "وش القانون؟",
+          "brief": "قاعدة من قواعد عالم الفيلم مثل ما شرحها الفيلم نفسه؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 9
+        },
+        {
+          "key": "object-secret",
+          "name": "وش سر الغرض؟",
+          "brief": "غرض مشهور من الفيلم والسر اللي يخليه مختلف؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "bank": [
+        {
+          "key": "hp2-petrified",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "The victims are only petrified because none of them looked the monster directly in the eye. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وحجرة الأسرار",
+            "Harry Potter and the Chamber of Secrets"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "a giant serpent that kills people who make direct eye contact; the petrified victims only saw it indirectly."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter2.html",
+              "quote": "causing the petrification (but not death) of three students, because none of them had looked directly into its eye."
+            }
+          ],
+          "prompt": "في «هاري بوتر وحجرة الأسرار»، ليش تجمد ضحايا الوحش بدل ما يموتون؟",
+          "options": [
+            "ما طاحت عينهم بعينه مباشرة",
+            "كانوا لابسين تمايم حماية",
+            "الوحش كان ضعيف وصغير",
+            "دوبي خفف السحر عنهم"
+          ],
+          "reasons": [
+            "الطلاب اشتروا تمايم من الخوف",
+            "قصة عنكبوت هاغريد تلخبط",
+            "دوبي كان يحاول يحمي هاري"
+          ]
+        },
+        {
+          "key": "hp5-thestrals",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "Thestrals can only be seen by people who have seen death. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وجماعة العنقاء",
+            "Harry Potter and the Order of the Phoenix"
+          ],
+          "readings": [
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter5.html",
+              "quote": "They can only be seen by people who've seen death.\" Luna's mother had died - she was an extraordinary witch but one of her spells \"went badly wrong\" when Luna was nine years old."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+              "quote": "They can only be seen by people who've seen death. Harry: So... you've known someone who's died?"
+            }
+          ],
+          "prompt": "في «هاري بوتر وجماعة العنقاء»، مين يقدر يشوف الخيول السودا اللي تجر العربات؟",
+          "options": [
+            "اللي شاف أحد يموت",
+            "اللي عمره فوق سبعطعش",
+            "اللي من عائلة سحرة",
+            "اللي ما يخاف منها"
+          ],
+          "reasons": [
+            "السن شرط بمسابقة كأس النار",
+            "العائلة موضوع متكرر بالسلسلة",
+            "لونا هادية وما تخاف منها"
+          ]
+        },
+        {
+          "key": "p1-moonlight",
+          "variant": "world-rule",
+          "difficulty": "easy",
+          "brief": "Moonlight shows Barbossa's cursed crew as skeletons. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+            "Pirates of the Caribbean: The Curse of the Black Pearl"
+          ],
+          "readings": [
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-piratesofcaribbean.html",
+              "quote": "The moonlight shows us for what we really are. We are not among the living so we cannot die\""
+            },
+            {
+              "source": "Pirates Wiki (Fandom)",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "moonlight reveals this fact, showing the pirates in its glare to be living, rotting skeletons"
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، متى يبان شكل طاقم باربوسا الحقيقي؟",
+          "options": [
+            "إذا وقفوا تحت القمر",
+            "إذا انجرحوا بالسيف",
+            "إذا لمسوا ذهب الصندوق",
+            "إذا طلعت عليهم الشمس"
+          ],
+          "reasons": [
+            "القتال بالسيوف مليان بالفيلم",
+            "الذهب هو سبب اللعنة",
+            "الشمس والقمر يختلطون بالذاكرة"
+          ]
+        },
+        {
+          "key": "p3-votes",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "A Pirate King is hard to elect because each pirate lord votes only for himself. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: نهاية العالم",
+            "Pirates of the Caribbean: At World's End"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+              "quote": "the pirate king is elected by popular vote... Barbossa: ...and each pirate only votes for himself."
+            },
+            {
+              "source": "Pirates Wiki (Fandom)",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+              "quote": "Jack calls for a vote, upon which each Pirate Lord votes for him or herself"
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: نهاية العالم»، ليش كان شبه مستحيل إن أسياد القراصنة يختارون ملك لهم؟",
+          "options": [
+            "كل واحد يصوت لنفسه",
+            "لازم يوافق ديفي جونز",
+            "الكتاب القديم ضاع منهم",
+            "شرطه يغلب الكل بالسيف"
+          ],
+          "reasons": [
+            "جونز سيد البحر بهالجزء",
+            "عندهم كتاب قوانين يرجعون له",
+            "القراصنة يحلون كل شي بالقتال"
+          ]
+        },
+        {
+          "key": "l3-dead-oath",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "The Men of the Mountain were cursed because they swore to fight for Gondor's king and fled. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: عودة الملك",
+            "The Lord of the Rings: The Return of the King"
+          ],
+          "readings": [
+            {
+              "source": "LOTR Wiki (Fandom)",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "the curse Isildur laid upon them for not fighting in the War of the Last Alliance - never to rest until they have fulfilled their pledge to allegiance to Gondor."
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Lord-of-the-Rings-Return-of-the-King.html",
+              "quote": "Long ago the Men of the Mountain swore an oath to the last King of Condor - to come to his aid, to fight, but when the time came, when Condor's need was dire, they fled"
+            }
+          ],
+          "prompt": "في «سيد الخواتم: عودة الملك»، ليش انلعن جيش الأموات اللي بالجبل؟",
+          "options": [
+            "هربوا بعد ما عاهدوا الملك",
+            "سرقوا كنز ملوك غوندور",
+            "حاربوا مع جيش ساورون",
+            "قتلوا ملكهم وهو نايم"
+          ],
+          "reasons": [
+            "الجبل شكله مخبى كنوز",
+            "ساورون عدو الكل بهالقصة",
+            "لهم ملك ميت يكلم أراغورن"
+          ]
+        },
+        {
+          "key": "n1-no-time",
+          "variant": "world-rule",
+          "difficulty": "easy",
+          "brief": "Lucy comes back from hours in Narnia to find almost no time has passed at home. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "نارنيا: الأسد والساحرة وخزانة الملابس",
+            "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+          ],
+          "readings": [
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-chroniclesnarnia.html",
+              "quote": "realizing that no time had elapsed at all, although she thought she had been gone for hours."
+            },
+            {
+              "source": "Narnia Wiki (Fandom)",
+              "url": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+              "quote": "When she returned, hardly any time had passed in the normal world during her stay."
+            }
+          ],
+          "prompt": "في «نارنيا: الأسد والساحرة وخزانة الملابس»، رجعت لوسي بعد ساعات عند تومنوس، كم مر وقت ببيت البروفيسور؟",
+          "options": [
+            "لحظات ما تنحسب",
+            "ساعات بنفس المدة",
+            "ليلة كاملة وصباحها",
+            "أسبوع وهم يدورونها"
+          ],
+          "reasons": [
+            "هي نفسها حست إنها طولت",
+            "دخول إدموند صار بالليل",
+            "إخوانها ما صدقوا قصتها"
+          ]
+        },
+        {
+          "key": "j1-five-eight",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "Alan must wait in the jungle until someone rolls a five or an eight. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "جومانجي",
+            "Jumanji"
+          ],
+          "readings": [
+            {
+              "source": "FunTrivia",
+              "url": "https://www.funtrivia.com/en/Movies/Jumanji-7792_4.html",
+              "quote": "In the jungle you must wait until the dice read _______ or ______?\" Answer: five or eight Peter rolled a five, so Alan came back."
+            },
+            {
+              "source": "Looper",
+              "url": "https://www.looper.com/185601/the-entire-jumanji-story-explained",
+              "quote": "he must wait until a player rolls a five or eight."
+            }
+          ],
+          "prompt": "في «جومانجي» الأول، وش كان لازم يصير عشان يطلع ألان من الغابة؟",
+          "options": [
+            "النرد يوقف على 5 أو 8",
+            "النرد يوقف على 6 أو 12",
+            "أحد يلعب الدور بداله",
+            "القطعة ترجع لأول اللوح"
+          ],
+          "reasons": [
+            "رقمين ثانيين من نفس النرد",
+            "سارة كانت تلعب معه وهربت",
+            "الرجوع لورا عقوبة الغش"
+          ]
+        },
+        {
+          "key": "j2-cake",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "Franklin Finbar's listed weaknesses include cake. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "جومانجي: مرحباً في الأدغال",
+            "Jumanji: Welcome to the Jungle"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+              "quote": "a diminutive zoologist and weapons carrier whose weaknesses include strength, speed, and cake."
+            },
+            {
+              "source": "Jumanji Wiki (Fandom)",
+              "url": "https://jumanji.fandom.com/wiki/Franklin_Finbar",
+              "quote": "Consuming cake causes him to explode."
+            }
+          ],
+          "prompt": "في «جومانجي: مرحباً في الأدغال»، وش من نقاط ضعف فينبار القصير، شخصية كيفن هارت؟",
+          "options": [
+            "أكل الكيك",
+            "قرصة بعوضة",
+            "سم أفعى",
+            "ريحة الورد"
+          ],
+          "reasons": [
+            "البعوض نقطة ضعف الطيار",
+            "السم نقطة ضعف روبي",
+            "الورد نقطة ضعف شخصية بالجزء اللي بعده"
+          ]
+        },
+        {
+          "key": "j3-milo",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "Milo, as the zoologist Finbar, cannot pass on information quickly, which costs the team lives. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "جومانجي: المرحلة التالية",
+            "Jumanji: The Next Level"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
+              "quote": "with Milo not being able to relay information quickly, and Eddie's volatile carelessness costing them several lives."
+            },
+            {
+              "source": "Jumanji Wiki (Fandom)",
+              "url": "https://jumanji.fandom.com/wiki/Milo_Walker",
+              "quote": "his casual attitude kept him from revealing key info in a timely manner, which ended up costing lives during the journey."
+            }
+          ],
+          "prompt": "في «جومانجي: المرحلة التالية»، وش كانت مشكلة مايلو يوم صار هو خبير الحيوانات؟",
+          "options": [
+            "يطول لين يقول المعلومة",
+            "يخاف من كل الحيوانات",
+            "يلخبط بين أسماء الحيوانات",
+            "يرفض يساعد صديقه إيدي"
+          ],
+          "reasons": [
+            "الحيوانات كلها خطيرة عليهم",
+            "هو كبير سن وجديد على الألعاب",
+            "بينه وبين إيدي زعل قديم"
+          ]
+        },
+        {
+          "key": "hp5-quill",
+          "variant": "object-secret",
+          "difficulty": "easy",
+          "brief": "Umbridge's punishment quill carves what Harry writes into his own hand. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وجماعة العنقاء",
+            "Harry Potter and the Order of the Phoenix"
+          ],
+          "readings": [
+            {
+              "source": "Harry Potter Wiki (Fandom)",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+              "quote": "making him write \"I must not tell lies\" repeatedly with a special quill that takes the writing out of his hand, writing it in blood)"
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter5.html",
+              "quote": "using one of her special quills without ink (the phrase painfully appeared in blood on the back of his left hand, creating a scar)"
+            }
+          ],
+          "prompt": "في «هاري بوتر وجماعة العنقاء»، وش سر الريشة اللي عاقبت بها أمبريدج هاري؟",
+          "options": [
+            "تحفر الكلام على يده",
+            "تصحح كلامه من نفسها",
+            "تكتب اعترافه غصب عنه",
+            "يختفي حبرها كل سطر"
+          ],
+          "reasons": [
+            "فيه ريش يكتب لحاله بالسلسلة",
+            "أمبريدج تبيه يعترف إنه كذاب",
+            "ما عطته حبر أصلاً"
+          ]
+        },
+        {
+          "key": "hp4-egg",
+          "variant": "object-secret",
+          "difficulty": "easy",
+          "brief": "The golden egg's clue can only be heard properly when it is opened underwater. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وكأس النار",
+            "Harry Potter and the Goblet of Fire"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+              "quote": "take a bath, and submerge the egg in the water to find the second clue."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter4.html",
+              "quote": "to take the egg to the Prefect's Fifth Floor Bathroom and open the egg underwater while taking a bath, to hear the musical clue"
+            }
+          ],
+          "prompt": "في «هاري بوتر وكأس النار»، وين لازم تنفتح البيضة الذهبية عشان ينفهم لغزها؟",
+          "options": [
+            "تحت الموية",
+            "فوق النار",
+            "بضوء القمر",
+            "بغرفة مظلمة"
+          ],
+          "reasons": [
+            "البيضة جاية من تنين",
+            "القمر يكشف أسرار كثيرة بالأفلام",
+            "صوتها يصرخ إذا انفتحت عادي"
+          ]
+        },
+        {
+          "key": "hp7-deluminator",
+          "variant": "object-secret",
+          "difficulty": "medium",
+          "brief": "The Deluminator leads Ron back to Harry and Hermione. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر ومقدسات الموت: الجزء الأول",
+            "Harry Potter and the Deathly Hallows – Part 1"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_1_(film)",
+              "quote": "the next day he explains the Deluminator led him to their location."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter7.html",
+              "quote": "he heard Hermione's voice emanating from the Deluminator, functioning as a homing device."
+            }
+          ],
+          "prompt": "في «هاري بوتر ومقدسات الموت: الجزء الأول»، وش اللي دل رون على مكان هاري وهيرميون بعد ما تركهم؟",
+          "options": [
+            "مطفئ أنوار ديمبلدور",
+            "خريطة المدرسة القديمة",
+            "بومة هاري البيضا",
+            "المراية المكسورة"
+          ],
+          "reasons": [
+            "الخريطة تكشف أماكن الناس بالمدرسة",
+            "البومة توصل لأي أحد",
+            "المراية تظهر عين غامضة بهالجزء"
+          ]
+        },
+        {
+          "key": "p2-compass",
+          "variant": "object-secret",
+          "difficulty": "easy",
+          "brief": "Jack's compass points to the thing its holder wants most. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: صندوق الرجل الميت",
+            "Pirates of the Caribbean: Dead Man's Chest"
+          ],
+          "readings": [
+            {
+              "source": "Film transcript (Wisconsin)",
+              "url": "https://research.cs.wisc.edu/zhu/space2/TTP/nlp/nltk-0.9.8/data/corpora/webtext/pirates.txt",
+              "quote": "It points to the thing you want most in this world."
+            },
+            {
+              "source": "Pirates Wiki (Fandom)",
+              "url": "https://pirates.fandom.com/wiki/Jack_Sparrow's_compass",
+              "quote": "Jack's compass pointed to what the owner wanted most, rather than mere magnetic north."
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، وين تأشر بوصلة جاك سبارو؟",
+          "options": [
+            "لأكثر شي يتمناه ماسكها",
+            "لأقرب كنز مدفون",
+            "لمكان سفينته السودا",
+            "لأقرب يابسة حوله"
+          ],
+          "reasons": [
+            "جاك يستخدمها يدور الكنوز",
+            "السفينة أغلى شي عنده",
+            "البوصلة عادة تنقذ البحارة"
+          ]
+        },
+        {
+          "key": "p2-jar",
+          "variant": "object-secret",
+          "difficulty": "medium",
+          "brief": "Tia Dalma gives Jack a jar of dirt because Davy Jones cannot step on land. (sources in content-sources/movies/fantasy/fan-rules.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: صندوق الرجل الميت",
+            "Pirates of the Caribbean: Dead Man's Chest"
+          ],
+          "readings": [
+            {
+              "source": "Pirates Wiki (Fandom)",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "offers him a jar of dirt, explaining that, as Jones is unable to set foot on land for another decade, Jack should keep land about him for protection."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "Davy Jones cannot make port. Cannot step on land but once every ten years. Land is where you are safe, Jack Sparrow, and so you will carry land with you."
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، ليش عطت تيا دالما جاك برطمان تراب يشيله معه؟",
+          "options": [
+            "جونز ما يقدر يدوس اليابسة",
+            "التراب يطفي علامة يده",
+            "التراب ينوم وحش البحر",
+            "داخله مفتاح الصندوق"
+          ],
+          "reasons": [
+            "يده كان فيها العلامة السودا",
+            "وحش البحر كان يطارده",
+            "كلهم يدورون المفتاح بهالجزء"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "fan-numbers",
+      "name": "أرقام من الشاشة",
+      "description": "رقم انقال أو انشاف على الشاشة من أفلام الفانتازيا والسحر: مدة أو عدد أو عمر أو مبلغ. السؤال يقول رقم مين ومتى، والمؤشر ثابت لكل قالب فما يلمّح للجواب. السؤال وجوابه من bank بالحرف (content-sources/movies/fantasy/fan-numbers.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يتذكر المشهد ويقدّر الرقم، والأقرب يفوز.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "how-old-long",
+          "name": "كم سنة؟",
+          "brief": "أعمار ومدد بالسنين انقالت في الفيلم؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 8
+        },
+        {
+          "key": "how-many",
+          "name": "كم واحد؟",
+          "brief": "أعداد صغيرة انقالت أو انعدت في الفيلم؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "how-days-hours",
+          "name": "كم يوم؟",
+          "brief": "مدد بالأيام انقالت في الفيلم؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "how-far-much",
+          "name": "الرقم الكبير",
+          "brief": "جيوش وسنين وكنوز بأرقام كبيرة انقالت في الفيلم؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "bank": [
+        {
+          "key": "bilbo-birthday",
+          "variant": "how-old-long",
+          "difficulty": "easy",
+          "brief": "Bilbo celebrates his 111th birthday at the start of the film. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "Bilbo celebrates his 111th birthday in the Shire with his old wizard friend Gandalf."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-lordoftherings.html",
+              "quote": "Bilbo was celebrating his \"eleventy-first\" (111th) birthday."
+            }
+          ],
+          "prompt": "كم صار عمر بيلبو في حفلة ميلاده ببداية «سيد الخواتم: زمالة الخاتم»؟",
+          "correctValue": 111,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "chamber-opened",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "The Chamber of Secrets was last opened 50 years before the film's events. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وحجرة الأسرار",
+            "Harry Potter and the Chamber of Secrets"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "a Muggle-born girl died when the Chamber was last opened 50 years ago."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter2.html",
+              "quote": "were told about how the Chamber of Secrets was opened 50 years earlier, and a Mudblood died."
+            }
+          ],
+          "prompt": "في «هاري بوتر وحجرة الأسرار»، قبل كم سنة انفتحت الحجرة آخر مرة؟",
+          "correctValue": 50,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "sirius-azkaban",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "Sirius Black spent twelve years in Azkaban. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وسجين أزكابان",
+            "Harry Potter and the Prisoner of Azkaban"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "I DID MY WAITING! TWELVE YEARS OF IT! IN AZKABAN!"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+              "quote": "who escapes from the Wizarding prison Azkaban after serving twelve years there"
+            }
+          ],
+          "prompt": "كم سنة قعد سيريوس بلاك مسجون قبل ما يهرب في «هاري بوتر وسجين أزكابان»؟",
+          "correctValue": 12,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "alan-jungle",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "Alan Parrish was trapped in the game for 26 years. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "جومانجي",
+            "Jumanji"
+          ],
+          "readings": [
+            {
+              "source": "FunTrivia",
+              "url": "https://www.funtrivia.com/en/Movies/Jumanji-7792_3.html",
+              "quote": "who sells Aunt Nora the \"Parrish\" home 26 years after Alan was sucked into the board game."
+            },
+            {
+              "source": "Jumanji Wiki (Fandom)",
+              "url": "https://jumanji.fandom.com/wiki/Jumanji_(film)",
+              "quote": "the four continue to play the game that the adults previously started 26 years ago"
+            }
+          ],
+          "prompt": "كم سنة قعد ألان محبوس داخل اللعبة في «جومانجي» الأول؟",
+          "correctValue": 26,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "jack-captain",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "Davy Jones' deal gave Jack thirteen years as captain of the Black Pearl. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: صندوق الرجل الميت",
+            "Pirates of the Caribbean: Dead Man's Chest"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "Jack made a deal with Jones to raise the Pearl from the depths and 13 years as captain"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "Captain of the Black Pearl fer thirteen years. That was our agreement!"
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، كم سنة عطى ديفي جونز جاك يكون قبطان قبل ما يطالبه بالدين؟",
+          "correctValue": 13,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "jones-service",
+          "variant": "how-old-long",
+          "difficulty": "hard",
+          "brief": "Davy Jones offers dying sailors one hundred years of service on his ship. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: صندوق الرجل الميت",
+            "Pirates of the Caribbean: Dead Man's Chest"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "collects the souls of dead or dying sailors to serve aboard his ship for one hundred years."
+            },
+            {
+              "source": "Film transcript (Wisconsin)",
+              "url": "https://research.cs.wisc.edu/zhu/space2/TTP/nlp/nltk-0.9.8/data/corpora/webtext/pirates.txt",
+              "quote": "Join my crew, and postpone the judgment. One hundred years before the mast."
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، كم سنة خدمة يعرضها ديفي جونز على البحارة بدل الموت؟",
+          "correctValue": 100,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "jones-land",
+          "variant": "how-old-long",
+          "difficulty": "hard",
+          "brief": "Davy Jones can step on land only once every ten years. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: صندوق الرجل الميت",
+            "Pirates of the Caribbean: Dead Man's Chest"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "Davy Jones cannot make port. Cannot step on land but once every ten years."
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+              "quote": "charged Davy Jones with guiding the souls of those who died at sea to the next world; every ten years he could come ashore to be with the woman he loved"
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، كل كم سنة يقدر ديفي جونز ينزل اليابسة مرة وحدة؟",
+          "correctValue": 10,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنوات"
+          }
+        },
+        {
+          "key": "narnia-winter",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "Narnia has been in winter without Christmas for 100 years when Lucy arrives. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "نارنيا: الأسد والساحرة وخزانة الملابس",
+            "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+          ],
+          "readings": [
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-chroniclesnarnia.html",
+              "quote": "Tumnus explained how Narnia hadn't experienced Christmas for 100 years (\"Always winter, never Christmas\")"
+            },
+            {
+              "source": "Narnia Wiki (Fandom)",
+              "url": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+              "quote": "who explained that the White Witch cursed Narnia, and it had been winter for a century."
+            }
+          ],
+          "prompt": "كم سنة والشتا مخيم على نارنيا لما وصلتها لوسي في «نارنيا: الأسد والساحرة وخزانة الملابس»؟",
+          "correctValue": 100,
+          "slider": {
+            "min": 0,
+            "max": 150,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "dudley-presents",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Dudley counts 36 birthday presents and is angry because last year he had 37. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وحجر الفلاسفة",
+            "Harry Potter and the Philosopher's Stone"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "How many are there? Uncle Vernon: 36, counted them myself."
+            },
+            {
+              "source": "Harry Potter Wiki (Fandom)",
+              "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+              "quote": "the count remains at 36, Dudley had 37 presents last year"
+            }
+          ],
+          "prompt": "كم هدية جت دادلي بعيد ميلاده وزعل إنها قليلة في «هاري بوتر وحجر الفلاسفة»؟",
+          "correctValue": 36,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "هدية"
+          }
+        },
+        {
+          "key": "legolas-kills",
+          "variant": "how-many",
+          "difficulty": "hard",
+          "brief": "At Helm's Deep Gimli boasts of two kills and Legolas says he is on seventeen. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: البرجان",
+            "The Lord of the Rings: The Two Towers"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "Gimli: Legolas! Two already! Legolas: I'm on seventeen!"
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Lord-of-the-Rings-The-Two-Towers.html",
+              "quote": "Legolas, two already! [Holding up two fingers] LEGOLAS I�m on seventeen!"
+            }
+          ],
+          "prompt": "في «سيد الخواتم: البرجان»، قال غيملي «عندي 2!» بمعركة قلعة هيلم، كم كان عداد ليغولاس وقتها؟",
+          "correctValue": 17,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "خصم"
+          }
+        },
+        {
+          "key": "car-witnesses",
+          "variant": "how-many",
+          "difficulty": "hard",
+          "brief": "Seven Muggles saw the flying car. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "هاري بوتر وحجرة الأسرار",
+            "Harry Potter and the Chamber of Secrets"
+          ],
+          "readings": [
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-harrypotter2.html",
+              "quote": "for being seen by seven Muggles (non-magical folk) during their car misadventure"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+              "quote": "You were seen! By no less than seven Muggles!"
+            }
+          ],
+          "prompt": "كم واحد من الناس العاديين شاف السيارة الطايرة في «هاري بوتر وحجرة الأسرار» حسب كلام سنيب؟",
+          "correctValue": 7,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "أشخاص"
+          }
+        },
+        {
+          "key": "pirate-lords",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "There are nine Pirate Lords in the Brethren Court. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: نهاية العالم",
+            "Pirates of the Caribbean: At World's End"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+              "quote": "to compel nine Pirate Lords from around the world to convene at Shipwreck Cove to hold the Brethren Court"
+            },
+            {
+              "source": "What's After the Movie",
+              "url": "https://whatsafterthemovie.com/summary/pirates-of-the-caribbean-at-worlds-end",
+              "quote": "the nine pirate lords present their nine pieces of eight"
+            }
+          ],
+          "prompt": "كم سيد من أسياد القراصنة لازم يجتمعون بالمجلس في «قراصنة الكاريبي: نهاية العالم»؟",
+          "correctValue": 9,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "أسياد"
+          }
+        },
+        {
+          "key": "lost-lords",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Caspian is looking for seven lost lords. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "نارنيا: رحلة جوّاب الفجر",
+            "The Chronicles of Narnia: The Voyage of the Dawn Treader"
+          ],
+          "readings": [
+            {
+              "source": "Narnia Wiki (Fandom)",
+              "url": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader_(film)",
+              "quote": "he is on a voyage to find the seven lost lords of Telmar, good men and friends of his late father"
+            },
+            {
+              "source": "What's After the Movie",
+              "url": "https://whatsafterthemovie.com/summary/the-chronicles-of-narnia-the-voyage-of-the-dawn-treader",
+              "quote": "who reveals his mission to rescue the Seven Lost Lords of Narnia."
+            }
+          ],
+          "prompt": "كم لورد ضايع طلع كاسبيان يدور عليهم بالبحر في «نارنيا: رحلة جوّاب الفجر»؟",
+          "correctValue": 7,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "لوردات"
+          }
+        },
+        {
+          "key": "gandalf-return",
+          "variant": "how-days-hours",
+          "difficulty": "medium",
+          "brief": "Gandalf tells Aragorn to look for him at first light on the fifth day. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: البرجان",
+            "The Lord of the Rings: The Two Towers"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "Look to my coming at first light on the fifth day. At dawn, look to the East."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-lordoftherings2.html",
+              "quote": "and promised to return within 5 days."
+            }
+          ],
+          "prompt": "في «سيد الخواتم: البرجان»، غاندالف قال لأراغورن ينتظره مع الفجر، فجر اليوم رقم كم؟",
+          "correctValue": 5,
+          "slider": {
+            "min": 0,
+            "max": 14,
+            "step": 1,
+            "unit": "أيام"
+          }
+        },
+        {
+          "key": "rivendell-days",
+          "variant": "how-days-hours",
+          "difficulty": "hard",
+          "brief": "After Frodo is stabbed, Sam says they are six days from Rivendell. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring"
+          ],
+          "readings": [
+            {
+              "source": "Film transcript (UMass)",
+              "url": "https://people.cs.umass.edu/~brenocon/cs490a_f21/hw1/lotr_script.txt",
+              "quote": "We are six days from Rivendell."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-lordoftherings.html",
+              "quote": "proceeded to Rivendell, where after a six days journey"
+            }
+          ],
+          "prompt": "بعد ما انطعن فرودو في «سيد الخواتم: زمالة الخاتم»، كم يوم قال سام إن المسافة لين ريفنديل؟",
+          "correctValue": 6,
+          "slider": {
+            "min": 0,
+            "max": 14,
+            "step": 1,
+            "unit": "أيام"
+          }
+        },
+        {
+          "key": "jack-island",
+          "variant": "how-days-hours",
+          "difficulty": "medium",
+          "brief": "Jack was really stuck on the island for only three days before rum-runners picked him up. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+            "Pirates of the Caribbean: The Curse of the Black Pearl"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "Jack reveals that the island was used as a smuggling cache for rum runners, who rescued him after only three days."
+            },
+            {
+              "source": "IMSDb",
+              "url": "https://imsdb.com/scripts/Pirates-of-the-Caribbean.html",
+              "quote": "Last time, I was here a grand total of three days."
+            }
+          ],
+          "prompt": "كم يوم قعد جاك فعلاً على الجزيرة المهجورة أول مرة حسب اعترافه في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 14,
+            "step": 1,
+            "unit": "أيام"
+          }
+        },
+        {
+          "key": "jones-deadline",
+          "variant": "how-days-hours",
+          "difficulty": "medium",
+          "brief": "Davy Jones gives Jack three days to bring one hundred souls. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: صندوق الرجل الميت",
+            "Pirates of the Caribbean: Dead Man's Chest"
+          ],
+          "readings": [
+            {
+              "source": "Pirates Wiki (Fandom)",
+              "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "Jack negotiates with Davy Jones, and is given three days to find one hundred souls to serve Jones"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+              "quote": "Davy Jones: One hundred souls, three days."
+            }
+          ],
+          "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، كم يوم عطى ديفي جونز جاك يجمع له 100 روح؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 0,
+            "max": 14,
+            "step": 1,
+            "unit": "أيام"
+          }
+        },
+        {
+          "key": "uruk-army",
+          "variant": "how-far-much",
+          "difficulty": "medium",
+          "brief": "Saruman sends an army of 10,000 Uruk-hai to Helm's Deep. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: البرجان",
+            "The Lord of the Rings: The Two Towers"
+          ],
+          "readings": [
+            {
+              "source": "LOTR Wiki (Fandom)",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "which Saruman and his army of 10,000 Uruk-hai plan to exploit."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+              "quote": "Three hundred... against ten thousand?"
+            }
+          ],
+          "prompt": "كم مقاتل تقريباً أرسل سارومان على قلعة هيلم في «سيد الخواتم: البرجان»؟",
+          "correctValue": 10000,
+          "slider": {
+            "min": 0,
+            "max": 11000,
+            "step": 2,
+            "unit": "مقاتل"
+          }
+        },
+        {
+          "key": "rohan-spears",
+          "variant": "how-far-much",
+          "difficulty": "hard",
+          "brief": "Théoden musters six thousand riders at Dunharrow. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: عودة الملك",
+            "The Lord of the Rings: The Return of the King"
+          ],
+          "readings": [
+            {
+              "source": "LOTR Wiki (Fandom)",
+              "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+              "quote": "the Rohan army of six thousand horsemen all gallop out of Dunharrow and away to war with Mordor."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-lordoftherings3.html",
+              "quote": "by gathering their Rohirrim horse-warriors and others (6,000 strong) within two days at Dunharrow."
+            }
+          ],
+          "prompt": "كم فارس جمع الملك ثيودن قبل ما يطلع لنجدة غوندور في «سيد الخواتم: عودة الملك»؟",
+          "correctValue": 6000,
+          "slider": {
+            "min": 0,
+            "max": 11000,
+            "step": 2,
+            "unit": "فارس"
+          }
+        },
+        {
+          "key": "ring-lost",
+          "variant": "how-far-much",
+          "difficulty": "hard",
+          "brief": "The Ring was lost for 2,500 years before Gollum found it. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "سيد الخواتم: زمالة الخاتم",
+            "The Lord of the Rings: The Fellowship of the Ring"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+              "quote": "The Ring is lost in a river for 2,500 years until Gollum finds it"
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-lordoftherings.html",
+              "quote": "For 2,500 years, \"the ring passed out of all knowledge\" until acquired by the creature Gollum"
+            }
+          ],
+          "prompt": "كم سنة ضاع الخاتم قبل ما يوصل لغولوم في «سيد الخواتم: زمالة الخاتم»؟",
+          "correctValue": 2500,
+          "slider": {
+            "min": 0,
+            "max": 11000,
+            "step": 2,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "narnia-return",
+          "variant": "how-far-much",
+          "difficulty": "medium",
+          "brief": "1,300 Narnian years have passed when the Pevensies return. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "نارنيا: الأمير كاسبيان",
+            "The Chronicles of Narnia: Prince Caspian"
+          ],
+          "readings": [
+            {
+              "source": "Empire",
+              "url": "https://empireonline.com/movies/reviews/chronicles-narnia-prince-caspian-review",
+              "quote": "1,300 years have passed in Narnia and a race of men called the Telmarines now rule."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-chroniclesnarnia2.html",
+              "quote": "They found themselves on the beach below the ruins of the castle Cair Paravel, where they had ruled 1,300 years (Narnia time) earlier."
+            }
+          ],
+          "prompt": "كم سنة مرت على نارنيا لما رجع لها الإخوة الأربعة في «نارنيا: الأمير كاسبيان»؟",
+          "correctValue": 1300,
+          "slider": {
+            "min": 0,
+            "max": 11000,
+            "step": 2,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "aztec-gold",
+          "variant": "how-far-much",
+          "difficulty": "hard",
+          "brief": "The cursed Aztec treasure has 882 identical gold pieces. (sources in content-sources/movies/fantasy/fan-numbers.json). Text question, no picture.",
+          "subject": [
+            "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+            "Pirates of the Caribbean: The Curse of the Black Pearl"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+              "quote": "He reveals that the medallion is one of the 882 cursed gold pieces originally used to bribe Hernán Cortés to end his slaughter of the Aztecs."
+            },
+            {
+              "source": "Filmsite",
+              "url": "https://www.filmsite.org/series-piratesofcaribbean.html",
+              "quote": "Aztec gold, one of 882 identical pieces they delivered in a stone chest to Cortes himself."
+            }
+          ],
+          "prompt": "كم قطعة ذهب ملعونة كانت بالصندوق كامل في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»؟",
+          "correctValue": 882,
+          "slider": {
+            "min": 0,
+            "max": 11000,
+            "step": 2,
+            "unit": "قطعة"
+          }
         }
       ]
     }

@@ -107,10 +107,172 @@ claim.
     "300",
     "The Terminator",
     "Scarface",
-    "Taken"
+    "Taken",
+    "The Truman Show",
+    "Cast Away",
+    "Catch Me If You Can",
+    "Men in Black",
+    "The Martian",
+    "Night at the Museum",
+    "The Terminal",
+    "Transformers",
+    "Terminator 2: Judgment Day",
+    "The Empire Strikes Back",
+    "Raiders of the Lost Ark",
+    "A Quiet Place",
+    "World War Z"
   ]
 }
 ```
+
+## Researched banks (2026-12-20)
+
+عوائل نصية من حقائق مبحوثة، وكل حقيقة لها مصدرين مستقلين. كل سؤال وخياراته ورقمه من `bank` بالحرف، والمصادر والمستبعد في `content-sources/movies/movies-mix/` (`DATA.md`). كل سؤال عن شي ينشاف في الفيلم نفسه، وبدون حرق. كل قالب ينوقف لحاله بـ`"status": "paused"`.
+
+### ليش سواها؟ › ليش سواها؟ (`mix-why` › `motive`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «Home Alone»، ليش العايلة قامت متأخرة يوم السفر؟ | انقطعت الكهرباء بالليل | ضبطوا المنبه على وقت غلط · كيفن طفّى المنبه · سهروا يجهزون الشنط |
+| في «أفاتار»، وش اللي خلّى نيتيري تاخذ جيك لقبيلتها بدل ما تتركه بالغابة؟ | بذور الشجرة المقدسة نزلت عليه | عرفت إنه يتكلم لغة قبيلتها · أبوها طالب أسير من البشر · أنقذها من وحوش الغابة بالليل |
+| في «300»، ليش ليونايدس رفض يضم الأحدب إفيالتس لجيشه؟ | ما يقدر يرفع درعه | أكبر من العمر المسموح · أبوه هرب من سبارتا · ما تدرب مع الجيش |
+| في «Men in Black»، ليش ويل سميث أطلق على مجسّم البنت الصغيرة وترك الوحوش؟ | كتبها أكبر من عمرها | عيونها ما كانت ترمش · كانت تخبي سلاح وراها · ظلها كان ظل وحش |
+| في «The Truman Show»، ليش المخرج رتّب مشهد غرق أبو ترومان بالبحر؟ | عشان ترومان يخاف من البحر | عشان ترتفع نسبة المشاهدة · عشان الممثل طلب يترك الدور · عشان ترومان يتعلق بأمه |
+| في أول «Star Wars»، عم لوك اختار روبوت أحمر. وش خلّاه يغيّره وياخذ R2-D2؟ | الأحمر خرب وهم ماشين | سعر الأحمر طلع أغلى · لوك شاف الرسالة السرية · البايع رفض يبيع الأحمر |
+| في «Top Gun: Maverick»، وش اللي سواه مافريك وخلّى روستر شايل عليه من سنين؟ | وقف أوراق قبوله بالأكاديمية | طرده من أول تدريب معه · ما حضر عزاء أبوه · أعطى مكانه بالمهمة لطيار ثاني |
+| في «Night at the Museum»، ليش هيكل الديناصور كان يلاحق الحارس لاري؟ | يبيه يرمي له العظمة | يبي يطلع من باب المتحف · يحسبه سرق بيضته · يدور اللوح الذهبي |
+| في «Dune»، وش كان يقصد زعيم الصحراء ستيلجار يوم تفل قدام الدوق؟ | يحترمه ويهديه من مويته | يتحداه لقتال بالسكاكين · يرفض وجوده بأرضه · يحذره من موية مسمومة |
+| في «The Martian»، وش خلّى الطاقم يقلع ويترك مارك على المريخ؟ | جهاز بدلته وقف يعطي نبضه | طلب منهم يقلعون بدونه · الصاروخ ما يكفي الكل · ناسا أمرتهم يتركونه ويرجعون |
+| في «Oppenheimer»، وزير الحرب شال مدينة كيوتو من القائمة. وش السبب الشخصي اللي قاله؟ | قضى فيها شهر العسل | ولده يدرس فيها · اشتغل سفير فيها سنتين · زوجته مولودة فيها |
+
+### ليش سواها؟ › كيف سواها؟ (`mix-why` › `plan`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «Cast Away»، بوش خلع تشاك ضرسه اللي يوجعه؟ | شفرة حذاء تزلج وحجر | خيط مربوط بصخرة طايحة · صدفة حادة وعصا خشب · سلك شريط فيديو وغصن |
+| في «Cast Away»، من وين جاب تشاك الشراع يوم بنى الطوف؟ | قطعة من حمام متنقل | باب الطيارة الطايحة · مظلة نجاة من الطيارة · أكياس الطرود المخيطة |
+| في «Catch Me If You Can»، المحقق هانراتي دخل على فرانك بالفندق. كيف فرانك طلع منها؟ | قال إنه عميل حكومي مثله | قال إنه موظف صيانة بالفندق · نط من شباك الغرفة · طلع بلبس طيار |
+| في «إي تي»، كيف إليوت أقنع أمه إنه مريض عشان يغيب عن المدرسة؟ | سخّن ميزان الحرارة باللمبة | حط ميزان الحرارة بكوب شاي · رسم حبوب حمرا على وجهه · شرب موية مالحة |
+| في «إي تي»، كيف الأخوان طلّعوا إي تي من البيت قدام أمهم؟ | غطوه بشرشف كأنه أختهم | خبوه بسلة الدراجة · حطوه بعربة الحلوى · لبسوه بدلة رائد فضاء |
+| في «Parasite»، كيف عائلة كيم خلّت الأم تطرد مدبرة المنزل؟ | استغلوا حساسيتها من الخوخ | خبوا ساعة مسروقة داخل شنطتها · كسروا تحفة واتهموها · زوروا رسالة بخطها |
+| في «Terminator 2»، كيف المدمّر كشف على التلفون إن أم جون البديلة مزيفة؟ | سأل عن الكلب باسم غلط | سألها عن عيد ميلاد جون · طلب منها كلمة السر · سمع صوت معدن بالخلفية |
+| في «Back to the Future»، كيف مارتي أجبر أبوه الشاب جورج يعزم لورين للحفلة؟ | زاره بالليل كأنه كائن فضائي | زوّر رسالة حب باسم لورين الشابة · قال له إنه ولده · هدده يقول لبيف |
+| في «Jurassic Park»، وين نيدري خبّى أجنة الديناصورات عشان يهربها؟ | علبة رغوة حلاقة | ترمس قهوة معدني · علبة مشروب غازي · كشاف يد كبير |
+| في «The Truman Show»، كيف ترومان كان يحاول يرجّع شكل وجه سيلفيا؟ | يجمع قصاصات من المجلات | يرسمها على ورق شغله · يدور صورتها بألبوم الجامعة · يوصفها لرسام بالشارع |
+| في «The Terminal»، كيف فيكتور جمع أول فلوس ياكل فيها بالمطار؟ | يرجّع عربات الشنط | يغسل صحون المطعم · يترجم للمسافرين · يلمّع أحذية المسافرين |
+| في «The Terminal»، كيف فيكتور علّم نفسه الإنجليزي؟ | قارن دليل سياحي بلغتين | ردد إعلانات المطار · حفظ لوحات المحلات · تعلم من عامل النظافة العجوز |
+| في «The Empire Strikes Back»، كيف هان سولو انسحب من أسطول الإمبراطورية وهو لاصق بسفينتهم؟ | طفا مع نفاياتهم المرمية | لبس هو وليا بدل جنودهم · أرسل لهم إشارة استسلام مزيفة · عطّل الرادار وطار عكسهم |
+| في «Forrest Gump»، من وين جاب فورست فلوس قارب الجمبري؟ | إعلان لمضارب بنق بونق | مكافأة وسام الشجاعة بالحرب · ورث من عايلة بوبا · راتبه من فريق الكرة |
+| في «Home Alone»، كيف كيفن أوهم الحرامية إن البيت فيه حفلة؟ | حرّك مجسمات ورا الشبابيك | عزم عيال الحارة كلهم عنده · شغّل تلفزيون بكل غرفة · وقف سيارات قدام البيت |
+| في «Inception»، كيف سايتو ضمن للفريق مقصورة الطيارة مع فيشر؟ | اشترى شركة الطيران | حجز كل المقاعد · رشى طاقم الطيارة · جاب لهم طيارته الخاصة |
+
+### وش صار بعدها؟ › وش صار بعدها؟ (`mix-moments` › `next-move`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في أول فيلم إنديانا جونز، رجال استعرض بسيفه قدامه بالسوق. وش سوى إندي؟ | طلّع مسدسه وأطلق | سحب السيف بالكرباج · أخذ سيف من البسطة · رمى عليه سلة فواكه |
+| في «The Empire Strikes Back»، هان سولو خبّى مركبته بكهف داخل كويكب. وش طلع الكهف؟ | جوف دودة عملاقة | قاعدة سرية للإمبراطورية · فوهة بركان نشط · مقبرة سفن قديمة |
+| في «The Empire Strikes Back»، لوك كان بيموت من البرد بالثلج. وش سوى هان سولو؟ | دخّله ببطن حيوان ميت | حفر له حفرة بالثلج · ولّع نار بسيف الليزر · غطاه بجناح مركبة |
+| في «The Shawshank Redemption»، آندي لقى أسطوانات مع كتب المكتبة. وش سوى؟ | شغّل أوبرا للسجن كله | خبّاها عن الحراس · باعها لواحد من المساجين · أهداها للمساجين القدام |
+| في «Jaws»، الناس هربوا من زعنفة قرش بعيد الاستقلال الأمريكي. وش طلعت؟ | زعنفة مزيفة مع ولدين | دلفين صغير ضايع · لوح تزلج مقلوب · غواص من الشرطة |
+
+### وش صار بعدها؟ › التفصيلة الغريبة (`mix-moments` › `odd-detail`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «Titanic»، من وين جاب جاك بدلة عشاء الدرجة الأولى؟ | مولي جابتها لولدها وسلّفته | روز أخذتها من دولاب كال · خيّطها خياط السفينة · استعارها من نادل السفينة |
+| في «Titanic»، وش العذر اللي قالته روز عن وقفتها عند سور السفينة؟ | كانت تبي تشوف المراوح | كانت تبي تشوف الدلافين · طاح عقدها وحاولت تلحقه · داخت من هزة السفينة |
+| في «The Matrix»، كيف وصل لنيو الجوال اللي كلّمه منه مورفيوس بالدوام؟ | بظرف مع مندوب توصيل | لقاه بدرج مكتبه · أعطته ترينيتي بالمصعد · كان داخل كتاب مجوف |
+| في «The Truman Show»، وش كان غريب بالمطر اللي خلّى ترومان يشك؟ | ينزل عليه هو بس | ينزل بنفس الساعة يومياً · طعمه مالح مثل البحر · يوقف إذا رفع راسه |
+| في «Men in Black»، الحشرة لبست جلد المزارع إدغار ودخلت البيت. وش طلبت من زوجته؟ | موية مليانة سكر | لحم ني من الثلاجة · حليب دافي بعسل · بيض بقشره |
+| في «Forrest Gump»، فورست الصغير هو السبب بحركة مشهورة لإلفيس. وش كان أصلها؟ | رقصه بدعامات رجوله | ركضه من المتنمرين · جلسته على الكرسي · طريقته بلعب البنق بونق |
+| في «Back to the Future»، ليش لورين الشابة كانت تنادي مارتي «كالفن كلاين»؟ | قرته على ملابسه الداخلية | قال لها إنه اسمه · يشبه عارض مشهور · لقته مكتوب ببطاقة محفظته |
+
+### قانون الفيلم › وش القانون؟ (`mix-rules` › `world-rule`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في «The Matrix»، نيو شاف نفس القطة تمر مرتين. وش يعني هذا عندهم؟ | المصفوفة تغيّر فيها شي | أحد يراقبهم من بعيد · نيو بدأ يصحى · باقي دقايق ويوصل الوكلاء |
+| في «John Wick»، وش أهم قانون بفندق الكونتيننتال؟ | ممنوع أي شغل اغتيال داخله | ممنوع تدخل بسلاحك · ممنوع تكشف اسمك الحقيقي · ممنوع تجلس فيه أكثر من ليلة |
+| في «The Terminator»، ليش اللي يسافر بالزمن يوصل بدون ملابس ولا سلاح؟ | الآلة تنقل الأنسجة الحية بس | الحرارة تحرق أي شي معه · عشان ما يغيّر الماضي · الوزن الزايد يعطّل آلة السفر بالزمن |
+| في «Terminator 2»، الروبوت السائل يتشكل بأي شي تقريباً. وش اللي ما يقدر يصيره؟ | آلة فيها قطع متحركة | شخص لمسه قبل شوي · بلاط أرضية المكان · سكين طويلة بيده |
+| في «Dune»، كيف لازم تمشي بالصحراء عشان ما تجيك الدودة؟ | بخطوات ما لها إيقاع | بخطوات سريعة وخفيفة · حافي على أطراف رجولك · بخط مستقيم بعيد عن الصخور |
+| في «Night at the Museum»، وش يصير للمعروض لو طلعت عليه الشمس وهو برا المتحف؟ | يتحول لغبار | يرجع تمثال مكانه · يصير إنسان للأبد · ينسى كل اللي صار |
+| في «Inception»، الموت بالحلم يصحّيك. بس وش يصير لو أنت تحت المخدر القوي؟ | تنزل لعالم أعمق وتضيع | تموت بالواقع بعد · تنتقل لحلم زميلك · ينعاد الحلم من أوله |
+
+### قانون الفيلم › وش سر الغرض؟ (`mix-rules` › `object-secret`)
+
+| السؤال | الجواب | باقي الخيارات |
+|---|---|---|
+| في أول فيلم إنديانا جونز، وش الغلط بنسخة الميدالية اللي مع الألمان؟ | ناقصها كلام الوجه الثاني | منقوشة بالمقلوب · أصغر من الأصلية · حجرها ما يعكس ضوء الشمس |
+| في «Transformers»، ليش الروبوتات كلها تبي نظارة جد سام؟ | انطبع عليها مكان المكعب | عدستها تكشف المتخفين · مصنوعة من معدن كوكبهم · تشغّل قائدهم المتجمد |
+| في أول «Mission: Impossible»، وش سر العلكة اللي مع إيثان هنت؟ | متفجرات مخفية | جهاز تنصت صغير · منوّم سريع · مفتاح يتشكل بالقفل |
+| في «Dune»، وش أهم وظيفة لبدلة أهل الصحراء؟ | ترجّع عرقك موية تشربها | تخفي صوتك عن ديدان الرمل · تصد ضربات السكاكين · تكشف لك مكان البهار |
+
+### أرقام من الشاشة › كم العدد؟ (`mix-numbers` › `how-many`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في «Forrest Gump»، كم قارورة «دكتور بيبر» شرب فورست قبل ما يقابل الرئيس؟ | 15 قارورة | 0 إلى 40 |
+| في «Home Alone»، كم شخص كان بالبيت ليلة السفر على كلام الأم؟ | 15 شخص | 0 إلى 40 |
+| في «Dune»، الدودة قربت من الحصّادة والدوق يبي ينقذ طاقمها. كم واحد كانوا؟ | 21 شخص | 0 إلى 40 |
+| في «Jaws»، كم قدم قدّر الصياد كوينت طول القرش أول ما طلع جنب القارب؟ | 25 قدم | 0 إلى 40 |
+
+### أرقام من الشاشة › كم سنة؟ (`mix-numbers` › `how-old-long`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في «The Shawshank Redemption»، كم سنة ظل آندي يرسل خطابات لين جته كتب المكتبة؟ | 6 سنوات | 0 إلى 90 |
+| في «Interstellar»، نزلوا كوكب الموج فترة قصيرة. كم سنة مرت على زميلهم بالمركبة؟ | 23 سنة | 0 إلى 90 |
+| في «The Truman Show»، كم سنة لهم يصورون ترومان بدون ما يدري؟ | 30 سنة | 0 إلى 90 |
+| في «The Shawshank Redemption»، كم سنة لأمين المكتبة العجوز بروكس بالسجن على كلام ريد؟ | 50 سنة | 0 إلى 90 |
+| في «Titanic»، كم سنة مرت على الغرق لما روز العجوز حكت القصة؟ | 84 سنة | 0 إلى 90 |
+
+### أرقام من الشاشة › كم الوقت؟ (`mix-numbers` › `how-days-hours`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في «World War Z»، جيري عدّ بأول الفيلم كم ياخذ المعضوض لين يتحول. كم ثانية؟ | 12 ثانية | 0 إلى 160 |
+| في «The Martian»، كم يوم كان مخطط للمهمة على سطح المريخ قبل العاصفة؟ | 31 يوم | 0 إلى 160 |
+| في «Jurassic Park»، كم ساعة تقدر حافظة نيدري تبرّد الأجنة المسروقة؟ | 36 ساعة | 0 إلى 160 |
+| في «A Quiet Place»، أول مشهد بالبقالة المهجورة كان باليوم كم من الكارثة؟ | 89 يوم | 0 إلى 160 |
+| في «Taken»، كم ساعة قالوا لبراين إن قدامه عشان يلقى بنته؟ | 96 ساعة | 0 إلى 160 |
+| في «Gladiator»، كم يوم ألعاب أمر فيها الإمبراطور الجديد كومودوس بروما؟ | 150 يوم | 0 إلى 160 |
+
+### أرقام من الشاشة › كم بالضبط؟ (`mix-numbers` › `how-far-much`)
+
+| السؤال | الجواب | المؤشر |
+|---|---|---|
+| في «Titanic»، كم دولار كان كال بيعطي جاك أول شي لأنه أنقذ روز؟ | 20 دولار | 0 إلى 100 |
+| في «Titanic»، كم قيراط كانت الألماسة الزرقاء اللي أهداها كال لروز؟ | 56 قيراط | 0 إلى 100 |
+| في «Forrest Gump»، كم كانت درجة ذكاء فورست يوم أمه سجلته بالمدرسة؟ | 75 درجة | 0 إلى 100 |
+| في «Interstellar»، كوبر سأل الروبوت تارس أول مرة عن نسبة صراحته. كم بالمية قال؟ | 90 % | 0 إلى 100 |
+
+## Family matrix
+
+كل عائلة في الكتالوج لها سطر هنا، وفي `SCOPE.md` و`KNOWLEDGE.md` مع بعض؛ إذا نقص سطر السكوب كامل ما يتحمّل (PARITY_DRIFT).
+
+| # | Family | Arabic | القطها | اقرأ خصمك | مين أقرب | القنبلة | Answer Modes |
+|---|---|---|---|---|---|---|---|
+| 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
+| 2 | `iconic-scene-decision` | وش صار في المشهد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 3 | `prop-power-rule` | الأداة والقوة والقاعدة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 5 | `secret-identity-alias` | الهوية الحقيقية واللقب | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 6 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 7 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 8 | `movie-timeline` | وين يقع على الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 9 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 10 | `oscar-count` | كم أوسكار؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 11 | `movie-from-image` | وش اسم الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 12 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 13 | `iconic-prop` | وش اسم هالغرض؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 14 | `quote-missing-word` | الكلمة الناقصة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 15 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 16 | `mix-why` | ليش سواها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 17 | `mix-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 18 | `mix-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 19 | `mix-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
 
 ## Machine-Readable Family Catalog
 
@@ -1010,6 +1172,2379 @@ claim.
             "السرعة والغضب"
           ],
           "difficulty": "easy"
+        }
+      ]
+    },
+    {
+      "familyKey": "mix-why",
+      "name": "ليش سواها؟",
+      "description": "سؤال من أفلام عالمية مشهورة عن سبب تصرف شخصية في مشهد يتذكره اللي شاف الفيلم، أو الحيلة اللي طلع فيها من الموقف. الخيارات الغلط أسباب يغري فيها نفس المشهد، وما ينكشف فيها حرق. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/mix-why.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يتذكر المشهد ويختار السبب أو الحيلة الصح بين أربع خيارات كلها تناسب الموقف.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "motive",
+          "name": "ليش سواها؟",
+          "brief": "Why a character did a remembered thing in a well-known film; the real reason against reasons the same scene makes tempting؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 11
+        },
+        {
+          "key": "plan",
+          "name": "كيف سواها؟",
+          "brief": "The trick a character used to get out, get in or get something; the real trick against other tricks that would fit the scene؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 16
+        }
+      ],
+      "bank": [
+        {
+          "key": "mix-home-overslept",
+          "variant": "motive",
+          "difficulty": "easy",
+          "brief": "The night before the trip the power fails, so the alarm clock resets and the McCallisters oversleep. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Home Alone"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://homealone.fandom.com/wiki/Home_Alone",
+              "quote": "land on an electricity wire, resulting in a power failure. The next morning, when Kate taps the alarm clock, which is flashing 12:00, she picks up her watch to check the time, realizing that they've slept in"
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/homealone.html",
+              "quote": "there was a confused and frantic rush to leave due to an overnight power outage, high winds, downed phone lines, and a late wake-up alarm on a clock radio (causing them to sleep-in)"
+            }
+          ],
+          "prompt": "في «Home Alone»، ليش العايلة قامت متأخرة يوم السفر؟",
+          "options": [
+            "انقطعت الكهرباء بالليل",
+            "ضبطوا المنبه على وقت غلط",
+            "كيفن طفّى المنبه",
+            "سهروا يجهزون الشنط"
+          ],
+          "reasons": [
+            "البيت كله فوضى والغلط وارد",
+            "كيفن كان زعلان منهم",
+            "عندهم سفر وشنط كثيرة"
+          ]
+        },
+        {
+          "key": "mix-avatar-seeds",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Sacred seeds settle on Jake and Neytiri takes it as a sign, so she brings him to her clan. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Avatar",
+            "أفاتار"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://james-camerons-avatar.fandom.com/wiki/Avatar_(film)",
+              "quote": "jellyfish-like creatures known as woodsprites briefly float on Jake, amazing Neytiri who explains that they are the seeds of Eywa, a spiritual and also physical biological entity that the Na'vi revere. Neytiri takes it as a sign"
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Avatar_(2009_film)",
+              "quote": "[As sacred seeds gather around him, and land on him] What are they? Neytiri: Seeds of the sacred tree – very pure spirits."
+            }
+          ],
+          "prompt": "في «أفاتار»، وش اللي خلّى نيتيري تاخذ جيك لقبيلتها بدل ما تتركه بالغابة؟",
+          "options": [
+            "بذور الشجرة المقدسة نزلت عليه",
+            "عرفت إنه يتكلم لغة قبيلتها",
+            "أبوها طالب أسير من البشر",
+            "أنقذها من وحوش الغابة بالليل"
+          ],
+          "reasons": [
+            "فريقه يدرس لغة القبيلة",
+            "القبيلة تبي تفهم البشر",
+            "الغابة مليانة وحوش تلك الليلة"
+          ]
+        },
+        {
+          "key": "mix-300-ephialtes",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Leonidas turns Ephialtes down because he cannot raise his shield high enough to hold the phalanx. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "300"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://300.fandom.com/wiki/Ephialtes",
+              "quote": "he volunteered to Leonidas to join the army, but Ephialtes was too weak to raise his shield high enough so Leonidas rejected him."
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/300-2006",
+              "quote": "Ephialtes cannot raise his shield high enough to maintain the integrity of the phalanx wall, and one gap kills everyone."
+            }
+          ],
+          "prompt": "في «300»، ليش ليونايدس رفض يضم الأحدب إفيالتس لجيشه؟",
+          "options": [
+            "ما يقدر يرفع درعه",
+            "أكبر من العمر المسموح",
+            "أبوه هرب من سبارتا",
+            "ما تدرب مع الجيش"
+          ],
+          "reasons": [
+            "ليونايدس اختار رجاله بشروط",
+            "أهله فعلاً هربوا من سبارتا",
+            "الإسبرطي يتدرب من صغره"
+          ]
+        },
+        {
+          "key": "mix-mib-girl",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "In the shooting test Edwards fires at the cut-out of a little girl because she carries advanced quantum physics books. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Men in Black"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://meninblack.fandom.com/wiki/Men_in_Black_(film)",
+              "quote": "the target Edwards shot was an eight-year old girl reading quantum physics books."
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Men-in-Black.html",
+              "quote": "the girl's books were way too advanced for an eight-year-old's."
+            }
+          ],
+          "prompt": "في «Men in Black»، ليش ويل سميث أطلق على مجسّم البنت الصغيرة وترك الوحوش؟",
+          "options": [
+            "كتبها أكبر من عمرها",
+            "عيونها ما كانت ترمش",
+            "كانت تخبي سلاح وراها",
+            "ظلها كان ظل وحش"
+          ],
+          "reasons": [
+            "علامة معروفة للمخلوقات المتخفية",
+            "هذا المتوقع باختبار رماية",
+            "الفيلم كله عن وحوش متنكرة"
+          ]
+        },
+        {
+          "key": "mix-truman-father",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "The show staged the drowning of Truman's father so that Truman would fear the water and never leave. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "The Truman Show"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://hero.fandom.com/wiki/Truman_Burbank",
+              "quote": "Christof engineered the \"death\" of Truman's father, Kirk in the sea in order to give Truman aquaphobia."
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/the-truman-show-1998",
+              "quote": "A manufactured fear of water, implanted after the staged drowning death of his “father” in childhood, keeps him from sailing away."
+            }
+          ],
+          "prompt": "في «The Truman Show»، ليش المخرج رتّب مشهد غرق أبو ترومان بالبحر؟",
+          "options": [
+            "عشان ترومان يخاف من البحر",
+            "عشان ترتفع نسبة المشاهدة",
+            "عشان الممثل طلب يترك الدور",
+            "عشان ترومان يتعلق بأمه"
+          ],
+          "reasons": [
+            "البرنامج عايش على المشاهدين",
+            "الأب فعلاً اختفى من البرنامج",
+            "الأم جزء من الخطة بعد"
+          ]
+        },
+        {
+          "key": "mix-sw-r2",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Owen first picks a red droid, but it blows its motivator, so he takes R2-D2 instead. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Star Wars"
+          ],
+          "readings": [
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/starw.html",
+              "quote": "Uncle Owen chooses a different, smaller red droid along with C-3PO. To R2's delight, the droid short-circuits as it is led away, a faulty unit with a \"bad motivator.\""
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Star-Wars-A-New-Hope.html",
+              "quote": "a plate pops off the head of the red astro-droid's head plate and it sparks wildly. LUKE Uncle Owen... OWEN Yeah? LUKE This R2 unit has a bad motivator."
+            }
+          ],
+          "prompt": "في أول «Star Wars»، عم لوك اختار روبوت أحمر. وش خلّاه يغيّره وياخذ R2-D2؟",
+          "options": [
+            "الأحمر خرب وهم ماشين",
+            "سعر الأحمر طلع أغلى",
+            "لوك شاف الرسالة السرية",
+            "البايع رفض يبيع الأحمر"
+          ],
+          "reasons": [
+            "كانوا يفاصلون على السعر",
+            "الرسالة فعلاً داخل الأزرق",
+            "البياعين شكلهم ما ينوثق فيهم"
+          ]
+        },
+        {
+          "key": "mix-maverick-rooster",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Rooster resents Maverick for blocking his application to the Naval Academy. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Top Gun: Maverick"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Top_Gun:_Maverick",
+              "quote": "Why'd you pull my papers at the Academy? Why did you stand in my way?"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Top_Gun:_Maverick",
+              "quote": "Rooster, unaware of this, resents Maverick for blocking his Naval Academy application"
+            }
+          ],
+          "prompt": "في «Top Gun: Maverick»، وش اللي سواه مافريك وخلّى روستر شايل عليه من سنين؟",
+          "options": [
+            "وقف أوراق قبوله بالأكاديمية",
+            "طرده من أول تدريب معه",
+            "ما حضر عزاء أبوه",
+            "أعطى مكانه بالمهمة لطيار ثاني"
+          ],
+          "reasons": [
+            "مافريك مدربه وممكن يطرده",
+            "أبوه صديق مافريك القديم",
+            "المنافسة بين الطيارين قوية"
+          ]
+        },
+        {
+          "key": "mix-museum-rexy",
+          "variant": "motive",
+          "difficulty": "easy",
+          "brief": "The T. rex skeleton chases Larry because it wants him to throw a bone, like a dog. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Night at the Museum"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://natm.fandom.com/wiki/Rexy",
+              "quote": "Rexy chases Larry around the museum in an attempt to get him throw him a bone (one of his ribs)."
+            },
+            {
+              "source": "moriareviews.com",
+              "url": "https://www.moriareviews.com/fantasy/night-at-the-museum-2006.htm",
+              "quote": "a very well animated dinosaur skeleton chasing one of its own bones around the halls like a dog"
+            }
+          ],
+          "prompt": "في «Night at the Museum»، ليش هيكل الديناصور كان يلاحق الحارس لاري؟",
+          "options": [
+            "يبيه يرمي له العظمة",
+            "يبي يطلع من باب المتحف",
+            "يحسبه سرق بيضته",
+            "يدور اللوح الذهبي"
+          ],
+          "reasons": [
+            "كل المعروضات تبي تطلع",
+            "الديناصورات تحمي بيضها",
+            "اللوح هو سر المتحف"
+          ]
+        },
+        {
+          "key": "mix-dune-spit",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Stilgar spits in front of Duke Leto: giving up body water is a Fremen sign of respect. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Dune"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://dune.fandom.com/wiki/Dune_(2021_film)",
+              "quote": "When Stilgar spits toward the Duke, tension in the room runs high until Duncan again explains that it is a gesture of high respect"
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/dune-2021",
+              "quote": "The Fremen leader Stilgar visits the palace, spits on the table as a gift of water"
+            }
+          ],
+          "prompt": "في «Dune»، وش كان يقصد زعيم الصحراء ستيلجار يوم تفل قدام الدوق؟",
+          "options": [
+            "يحترمه ويهديه من مويته",
+            "يتحداه لقتال بالسكاكين",
+            "يرفض وجوده بأرضه",
+            "يحذره من موية مسمومة"
+          ],
+          "reasons": [
+            "الفريمن مشهورين بالسكاكين",
+            "الدوق غريب على أرضهم",
+            "القصر مليان محاولات اغتيال"
+          ]
+        },
+        {
+          "key": "mix-martian-left",
+          "variant": "motive",
+          "difficulty": "medium",
+          "brief": "Debris broke Watney's suit monitor, so the crew got no life signs and left believing he was dead. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "The Martian"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://hero.fandom.com/wiki/Mark_Watney",
+              "quote": "He removes a piece of antenna from his stomach and suit's biomonitor, which caused the erroneous life-sign readings"
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/the-martian-2015",
+              "quote": "a flying antenna strikes Watney and hurls him into the dark. His suit’s biomonitor goes offline. Lewis searches as long as she can, but with the MAV about to topple, she makes the agonizing call to launch."
+            }
+          ],
+          "prompt": "في «The Martian»، وش خلّى الطاقم يقلع ويترك مارك على المريخ؟",
+          "options": [
+            "جهاز بدلته وقف يعطي نبضه",
+            "طلب منهم يقلعون بدونه",
+            "الصاروخ ما يكفي الكل",
+            "ناسا أمرتهم يتركونه ويرجعون"
+          ],
+          "reasons": [
+            "ممكن يضحي عشان الفريق",
+            "الصاروخ كان بيطيح من العاصفة",
+            "ناسا هي اللي تقرر عادة"
+          ]
+        },
+        {
+          "key": "mix-opp-kyoto",
+          "variant": "motive",
+          "difficulty": "hard",
+          "brief": "Choosing targets, Secretary of War Stimson removes Kyoto and adds that he and his wife honeymooned there. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Oppenheimer"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Oppenheimer_(film)",
+              "quote": "I've taken Kyoto off the list due to its cultural significance to the Japanese people. Also, [chuckles] my wife and I honeymooned there."
+            },
+            {
+              "source": "slashfilm.com",
+              "url": "https://www.slashfilm.com/1351827/oppenheimer-stomach-turning-moment-added-by-actor",
+              "quote": "Henry Stimson, suggests the US not bomb Kyoto because he and his wife honeymooned there."
+            }
+          ],
+          "prompt": "في «Oppenheimer»، وزير الحرب شال مدينة كيوتو من القائمة. وش السبب الشخصي اللي قاله؟",
+          "options": [
+            "قضى فيها شهر العسل",
+            "ولده يدرس فيها",
+            "اشتغل سفير فيها سنتين",
+            "زوجته مولودة فيها"
+          ],
+          "reasons": [
+            "سبب شخصي يخلي الأب يتردد",
+            "كثير وزراء كانوا سفراء",
+            "الزوجة فعلاً لها علاقة"
+          ]
+        },
+        {
+          "key": "mix-castaway-tooth",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Alone on the island, Chuck knocks out his bad tooth with an ice skate blade and a rock. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Cast Away"
+          ],
+          "readings": [
+            {
+              "source": "slashfilm.com",
+              "url": "https://www.slashfilm.com/651074/cast-away-ending-explained-time-stops-for-no-one",
+              "quote": "At one point he extracts an infected tooth with a rock and an ice skating blade as a means of survival."
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/cast-away-2000",
+              "quote": "Chuck presses the blade of an ice skate against the tooth and strikes it with a rock."
+            }
+          ],
+          "prompt": "في «Cast Away»، بوش خلع تشاك ضرسه اللي يوجعه؟",
+          "options": [
+            "شفرة حذاء تزلج وحجر",
+            "خيط مربوط بصخرة طايحة",
+            "صدفة حادة وعصا خشب",
+            "سلك شريط فيديو وغصن"
+          ],
+          "reasons": [
+            "طريقة الخيط معروفة بالأفلام",
+            "الصدف متوفر بالجزيرة",
+            "الأشرطة وصلته بالطرود"
+          ]
+        },
+        {
+          "key": "mix-castaway-sail",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "A piece of a plastic portable toilet washes up and Chuck uses it as the sail of his raft. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Cast Away"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://20thcenturystudios.fandom.com/wiki/Cast_Away",
+              "quote": "After a large section from a portable toilet enclosure washes up on the island, he builds a raft, using the plastic as a sail."
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/cast-away-2000",
+              "quote": "half of a plastic portable toilet. Chuck recognizes it as a sail."
+            }
+          ],
+          "prompt": "في «Cast Away»، من وين جاب تشاك الشراع يوم بنى الطوف؟",
+          "options": [
+            "قطعة من حمام متنقل",
+            "باب الطيارة الطايحة",
+            "مظلة نجاة من الطيارة",
+            "أكياس الطرود المخيطة"
+          ],
+          "reasons": [
+            "الطيارة طاحت جنبه",
+            "المظلات موجودة بالطيارات",
+            "الطرود أنقذته بكل شي"
+          ]
+        },
+        {
+          "key": "mix-catchme-hotel",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Cornered in a hotel room, Frank tells Hanratty that he is a Secret Service agent and walks out. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Catch Me If You Can"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://movies.fandom.com/wiki/Catch_Me_If_You_Can",
+              "quote": "Carl finds him at a hotel, but Frank tricks Carl into believing he is a Secret Service agent named Barry Allen."
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/catch-me-if-you-can-2002",
+              "quote": "Their first confrontation happens in a Florida hotel room, and Frank talks his way out of it by pretending to be a Secret Service agent."
+            }
+          ],
+          "prompt": "في «Catch Me If You Can»، المحقق هانراتي دخل على فرانك بالفندق. كيف فرانك طلع منها؟",
+          "options": [
+            "قال إنه عميل حكومي مثله",
+            "قال إنه موظف صيانة بالفندق",
+            "نط من شباك الغرفة",
+            "طلع بلبس طيار"
+          ],
+          "reasons": [
+            "سهل يتنكر بأي وظيفة",
+            "يهرب من الشباك بمشهد ثاني",
+            "بدلة الطيار أشهر تنكر له"
+          ]
+        },
+        {
+          "key": "mix-et-thermometer",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "Elliott fakes a fever by heating the thermometer under a lamp so that he can stay home with E.T. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "إي تي",
+            "E.T. the Extra-Terrestrial"
+          ],
+          "readings": [
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/etth.html",
+              "quote": "Elliott feigns illness (with the old boyhood tricks of heating up the thermometer under a lamp and putting a blue heating pad over his face) to remain home from school"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+              "quote": "Elliott fakes illness by holding a thermometer to the bulb in his lamp while covering his face with a heating pad"
+            }
+          ],
+          "prompt": "في «إي تي»، كيف إليوت أقنع أمه إنه مريض عشان يغيب عن المدرسة؟",
+          "options": [
+            "سخّن ميزان الحرارة باللمبة",
+            "حط ميزان الحرارة بكوب شاي",
+            "رسم حبوب حمرا على وجهه",
+            "شرب موية مالحة"
+          ],
+          "reasons": [
+            "حيلة مشهورة بعد",
+            "حيلة تنفع مع الأمهات",
+            "يطلع شكله تعبان فعلاً"
+          ]
+        },
+        {
+          "key": "mix-et-halloween",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "On Halloween the boys put a sheet over E.T. and pass him off as their sister Gertie dressed as a ghost. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "إي تي",
+            "E.T. the Extra-Terrestrial"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://universalstudios.fandom.com/wiki/E.T._the_Extra-Terrestrial",
+              "quote": "On Halloween, Elliot and Michael dress E.T. up in a sheet, pretending to their Mother that it is Gertie dressed up as a ghost."
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/etth2.html",
+              "quote": "E.T. is draped with a white sheet and wears oversized clown shoes over his three-toed feet, pretending to be Gertie dressed as a goblin."
+            }
+          ],
+          "prompt": "في «إي تي»، كيف الأخوان طلّعوا إي تي من البيت قدام أمهم؟",
+          "options": [
+            "غطوه بشرشف كأنه أختهم",
+            "خبوه بسلة الدراجة",
+            "حطوه بعربة الحلوى",
+            "لبسوه بدلة رائد فضاء"
+          ],
+          "reasons": [
+            "مشهد السلة هو أشهر مشهد",
+            "كانت ليلة الهالوين والحلوى",
+            "الليلة كلها أزياء تنكرية"
+          ]
+        },
+        {
+          "key": "mix-parasite-housekeeper",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "The Kims use the housekeeper's peach allergy to make her look like she has tuberculosis. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Parasite"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+              "quote": "The Kims exploit the peach allergy of the Parks' longtime housekeeper, Moon-gwang, to convince Mrs Park that Moon-gwang has tuberculosis"
+            },
+            {
+              "source": "thisisbarry.com",
+              "url": "https://www.thisisbarry.com/film/parasite-ending-explained-2019-korean-film-gisaengchung/",
+              "quote": "They identify her allergy to peaches and use that to seem like she has tuberculosis."
+            }
+          ],
+          "prompt": "في «Parasite»، كيف عائلة كيم خلّت الأم تطرد مدبرة المنزل؟",
+          "options": [
+            "استغلوا حساسيتها من الخوخ",
+            "خبوا ساعة مسروقة داخل شنطتها",
+            "كسروا تحفة واتهموها",
+            "زوروا رسالة بخطها"
+          ],
+          "reasons": [
+            "تهمة السرقة أسهل خطة",
+            "البيت مليان تحف غالية",
+            "البنت أصلاً شاطرة بالتزوير"
+          ]
+        },
+        {
+          "key": "mix-t2-wolfie",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "On the phone the Terminator asks about the dog using a wrong name, and the fake mother does not notice. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Terminator 2",
+            "Terminator 2: Judgment Day"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://terminator.fandom.com/wiki/Max",
+              "quote": "After learning the dog's real name Max from John, he asked \"Janelle\" why Wolfie was barking. \"Janelle\" failed to recognize that the name was incorrect, assuring that \"Wolfie\" was just fine."
+            },
+            {
+              "source": "whatculture.com",
+              "url": "https://whatculture.com/amp/film/10-smartest-decisions-in-sci-fi-movie-history?page=5",
+              "quote": "mimicking John's voice as he asks his mother what's wrong with \"Wolfie\". John's mother, having been assimilated by the T-1000 (Robert Patrick), doesn't know the dog's real name is Max"
+            }
+          ],
+          "prompt": "في «Terminator 2»، كيف المدمّر كشف على التلفون إن أم جون البديلة مزيفة؟",
+          "options": [
+            "سأل عن الكلب باسم غلط",
+            "سألها عن عيد ميلاد جون",
+            "طلب منها كلمة السر",
+            "سمع صوت معدن بالخلفية"
+          ],
+          "reasons": [
+            "سؤال شخصي ما يعرفه غريب",
+            "كلمات السر عادة العملاء",
+            "العدو مصنوع من معدن سائل"
+          ]
+        },
+        {
+          "key": "mix-bttf-vader",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Marty puts on his radiation suit and scares the sleeping George by claiming to be Darth Vader from planet Vulcan. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Back to the Future"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://backtothefuture.fandom.com/wiki/Back_to_the_Future",
+              "quote": "Marty dresses up in his radioactive suit and rudely awakes George while sleeping. Marty claims to be \"Darth Vader\" from the planet \"Vulcan.\" The next morning, George finds Marty because he is now convinced that he must woo Lorraine."
+            },
+            {
+              "source": "geeksofdoom.com",
+              "url": "https://geeksofdoom.com/2010/10/25/revisiting-a-classic-13-moments-from-back-to-the-future-that-still-get-a-reaction",
+              "quote": "“I am Darth Vader from the planet Vulcan,” Marty exclaims while holding up a gloved hand in the Vulcan salute."
+            }
+          ],
+          "prompt": "في «Back to the Future»، كيف مارتي أجبر أبوه الشاب جورج يعزم لورين للحفلة؟",
+          "options": [
+            "زاره بالليل كأنه كائن فضائي",
+            "زوّر رسالة حب باسم لورين الشابة",
+            "قال له إنه ولده",
+            "هدده يقول لبيف"
+          ],
+          "reasons": [
+            "رسايل الحب حيلة معروفة",
+            "هي الحقيقة فعلاً",
+            "بيف مخوّف جورج طول الفيلم"
+          ]
+        },
+        {
+          "key": "mix-jp-can",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Nedry is given a fake shaving cream can to smuggle the dinosaur embryos out. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Jurassic Park"
+          ],
+          "readings": [
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/jurassicpark.html",
+              "quote": "Nedry was instructed to hide the valuable frozen, fertilized and viable dinosaur embryos in a disguised shaving cream can of Barbasol to avoid detection by customs"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+              "quote": "In the film, Dodgson gives Nedry a container, disguised as a can of shaving cream, which is used to transport the stolen dinosaur embryos."
+            }
+          ],
+          "prompt": "في «Jurassic Park»، وين نيدري خبّى أجنة الديناصورات عشان يهربها؟",
+          "options": [
+            "علبة رغوة حلاقة",
+            "ترمس قهوة معدني",
+            "علبة مشروب غازي",
+            "كشاف يد كبير"
+          ],
+          "reasons": [
+            "يحفظ البرودة فعلاً",
+            "نيدري دايم ياكل ويشرب",
+            "كان معه كشاف بالمطر"
+          ]
+        },
+        {
+          "key": "mix-truman-face",
+          "variant": "plan",
+          "difficulty": "hard",
+          "brief": "Truman cuts features out of women's magazines to rebuild Sylvia's face. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "The Truman Show"
+          ],
+          "readings": [
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/the-truman-show-1998",
+              "quote": "He collects magazine clippings and assembles her face from fragments."
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Truman-Show,-The.html",
+              "quote": "from photographs of YOUNG WOMEN in the magazine's advertisements, Truman has been able to improvise a composite picture of Sylvia."
+            }
+          ],
+          "prompt": "في «The Truman Show»، كيف ترومان كان يحاول يرجّع شكل وجه سيلفيا؟",
+          "options": [
+            "يجمع قصاصات من المجلات",
+            "يرسمها على ورق شغله",
+            "يدور صورتها بألبوم الجامعة",
+            "يوصفها لرسام بالشارع"
+          ],
+          "reasons": [
+            "الرسم أول شي يجي بالبال",
+            "تعارفوا أيام الدراسة",
+            "رسامين الشوارع بكل مدينة"
+          ]
+        },
+        {
+          "key": "mix-terminal-quarters",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Viktor earns quarters for food by returning luggage carts. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "The Terminal"
+          ],
+          "readings": [
+            {
+              "source": "popmatters.com",
+              "url": "https://www.popmatters.com/terminal-2004-2496250916.html",
+              "quote": "collects luggage carts to retrieve quarters, spent at Burger King"
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/the-terminal-2004",
+              "quote": "He discovers how to earn quarters for food by returning luggage carts."
+            }
+          ],
+          "prompt": "في «The Terminal»، كيف فيكتور جمع أول فلوس ياكل فيها بالمطار؟",
+          "options": [
+            "يرجّع عربات الشنط",
+            "يغسل صحون المطعم",
+            "يترجم للمسافرين",
+            "يلمّع أحذية المسافرين"
+          ],
+          "reasons": [
+            "المطار مليان مطاعم",
+            "يترجم مرة بمشهد مشهور",
+            "شغلة قديمة بالمطارات"
+          ]
+        },
+        {
+          "key": "mix-terminal-english",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "Viktor learns English by comparing the same guidebook in two languages. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "The Terminal"
+          ],
+          "readings": [
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/the-terminal-2004",
+              "quote": "By comparing his Krakozhian-language Fodor’s guide with the English version in a bookshop, he even teaches himself the language."
+            },
+            {
+              "source": "Fandom",
+              "url": "https://movies.fandom.com/wiki/The_Terminal",
+              "quote": "Viktor begins reading an English version of his New York guidebook, which is in his own language, so that he can learn English."
+            }
+          ],
+          "prompt": "في «The Terminal»، كيف فيكتور علّم نفسه الإنجليزي؟",
+          "options": [
+            "قارن دليل سياحي بلغتين",
+            "ردد إعلانات المطار",
+            "حفظ لوحات المحلات",
+            "تعلم من عامل النظافة العجوز"
+          ],
+          "reasons": [
+            "الإعلانات ما توقف طول اليوم",
+            "عايش بين المحلات",
+            "عامل النظافة يصير صاحبه"
+          ]
+        },
+        {
+          "key": "mix-esb-garbage",
+          "variant": "plan",
+          "difficulty": "hard",
+          "brief": "Hidden on the Star Destroyer, the Falcon detaches and drifts away with the fleet's dumped garbage. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "The Empire Strikes Back"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_V_The_Empire_Strikes_Back",
+              "quote": "the Rebels wait for the ship to do its standard dump of refuse before jumping, then detach to float away with it."
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/empi3.html",
+              "quote": "Han rightfully guesses that the Imperial fleet will dump its garbage before entering light-speed, and they will be detached among other debris."
+            }
+          ],
+          "prompt": "في «The Empire Strikes Back»، كيف هان سولو انسحب من أسطول الإمبراطورية وهو لاصق بسفينتهم؟",
+          "options": [
+            "طفا مع نفاياتهم المرمية",
+            "لبس هو وليا بدل جنودهم",
+            "أرسل لهم إشارة استسلام مزيفة",
+            "عطّل الرادار وطار عكسهم"
+          ],
+          "reasons": [
+            "سووها بالفيلم الأول",
+            "الاستسلام كان اقتراح الروبوت",
+            "الرادار هو أكبر خوفه"
+          ]
+        },
+        {
+          "key": "mix-gump-boat",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "Forrest pays for his shrimping boat with the money from endorsing ping-pong paddles. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Forrest Gump"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Forrest_Gump",
+              "quote": "endorses a ping-pong paddle manufacturer, using the earnings to buy a shrimping boat in Bayou La Batre"
+            },
+            {
+              "source": "Shmoop",
+              "url": "https://www.shmoop.com/study-guides/forrest-gump/tom-hanks-timeline.html",
+              "quote": "makes a boatload of money by endorsing a certain type of ping-pong paddle—and he uses the dough to buy an actual shrimping boat"
+            }
+          ],
+          "prompt": "في «Forrest Gump»، من وين جاب فورست فلوس قارب الجمبري؟",
+          "options": [
+            "إعلان لمضارب بنق بونق",
+            "مكافأة وسام الشجاعة بالحرب",
+            "ورث من عايلة بوبا",
+            "راتبه من فريق الكرة"
+          ],
+          "reasons": [
+            "فعلاً أخذ وسام من الرئيس",
+            "القارب كان حلم بوبا",
+            "لعب كرة أيام الجامعة"
+          ]
+        },
+        {
+          "key": "mix-home-party",
+          "variant": "plan",
+          "difficulty": "easy",
+          "brief": "Kevin fools the burglars with moving mannequins and a cardboard figure behind the windows. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Home Alone"
+          ],
+          "readings": [
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/homealone.html",
+              "quote": "life-sized cardboard cut-out (and mannequin) in the windows to make it appear that there were silhouettes of people attending a party that evening"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://homealone.fandom.com/wiki/Home_Alone",
+              "quote": "Kevin had previously cut the poster out to make him look like a person at the party the previous night and had him going around on a train."
+            }
+          ],
+          "prompt": "في «Home Alone»، كيف كيفن أوهم الحرامية إن البيت فيه حفلة؟",
+          "options": [
+            "حرّك مجسمات ورا الشبابيك",
+            "عزم عيال الحارة كلهم عنده",
+            "شغّل تلفزيون بكل غرفة",
+            "وقف سيارات قدام البيت"
+          ],
+          "reasons": [
+            "حفلة لازم لها ناس",
+            "استخدم صوت الفيلم مرة ثانية",
+            "السيارات علامة ضيوف"
+          ]
+        },
+        {
+          "key": "mix-inception-airline",
+          "variant": "plan",
+          "difficulty": "medium",
+          "brief": "To give the team the cabin alone with Fischer, Saito buys the whole airline. (sources in content-sources/movies/movies-mix/mix-why.json). Text question, no picture.",
+          "subject": [
+            "Inception"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Inception",
+              "quote": "Saito buys the airline for Robert's commercial flight to America."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Inception",
+              "quote": "I bought the airline."
+            }
+          ],
+          "prompt": "في «Inception»، كيف سايتو ضمن للفريق مقصورة الطيارة مع فيشر؟",
+          "options": [
+            "اشترى شركة الطيران",
+            "حجز كل المقاعد",
+            "رشى طاقم الطيارة",
+            "جاب لهم طيارته الخاصة"
+          ],
+          "reasons": [
+            "الحل الأسهل لرجل غني",
+            "المضيفة فعلاً كانت معهم",
+            "سايتو عنده طيارة خاصة"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "mix-moments",
+      "name": "وش صار بعدها؟",
+      "description": "لحظة من أفلام عالمية مشهورة ينوصف فيها المشهد بسطر، والسؤال وش صار بعدها أو وش التفصيلة الغريبة اللي كانت فيه. الخيارات الغلط أشياء ممكن تصير في نفس المشهد. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/mix-moments.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يرجّع المشهد في باله ويختار اللي صار فعلاً على الشاشة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "next-move",
+          "name": "وش صار بعدها؟",
+          "brief": "A scene is set up in one line; what came next on screen؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "odd-detail",
+          "name": "التفصيلة الغريبة",
+          "brief": "A small odd thing seen on screen that viewers remember؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "bank": [
+        {
+          "key": "mix-raiders-sword",
+          "variant": "next-move",
+          "difficulty": "easy",
+          "brief": "A swordsman shows off with his blade and Indy simply pulls a gun and shoots him. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "Raiders of the Lost Ark"
+          ],
+          "readings": [
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/raiders-of-the-lost-ark-1981",
+              "quote": "A robed swordsman blocks Indy’s path, twirls his blade with great ceremony, and Indy simply shoots him."
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/raid2.html",
+              "quote": "Without hesitation or the slightest bit of fair play, and without bothering to reach for his whip, Indy reaches for his gun and shoots his opponent down."
+            }
+          ],
+          "prompt": "في أول فيلم إنديانا جونز، رجال استعرض بسيفه قدامه بالسوق. وش سوى إندي؟",
+          "options": [
+            "طلّع مسدسه وأطلق",
+            "سحب السيف بالكرباج",
+            "أخذ سيف من البسطة",
+            "رمى عليه سلة فواكه"
+          ],
+          "reasons": [
+            "الكرباج سلاحه المعروف",
+            "متوقع قتال سيوف طويل",
+            "السوق مليان بسطات"
+          ]
+        },
+        {
+          "key": "mix-esb-cave",
+          "variant": "next-move",
+          "difficulty": "easy",
+          "brief": "The asteroid cave where the Falcon hides turns out to be the inside of a giant space worm. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "The Empire Strikes Back"
+          ],
+          "readings": [
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/empi3.html",
+              "quote": "it becomes clear that the cave is a creature - they are in the gullet of a giant space worm with enormous teeth!"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_V_The_Empire_Strikes_Back",
+              "quote": "Solo and his companions are forced to escape what turns out not to be a cavern, but the inside of a titanic Exogorth"
+            }
+          ],
+          "prompt": "في «The Empire Strikes Back»، هان سولو خبّى مركبته بكهف داخل كويكب. وش طلع الكهف؟",
+          "options": [
+            "جوف دودة عملاقة",
+            "قاعدة سرية للإمبراطورية",
+            "فوهة بركان نشط",
+            "مقبرة سفن قديمة"
+          ],
+          "reasons": [
+            "الإمبراطورية كانت تلاحقه",
+            "الأرض كانت تهتز",
+            "مكان مناسب لسفن ضايعة"
+          ]
+        },
+        {
+          "key": "mix-esb-tauntaun",
+          "variant": "next-move",
+          "difficulty": "easy",
+          "brief": "Han cuts open his dead tauntaun and puts Luke inside to keep him from freezing. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "The Empire Strikes Back"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+              "quote": "Han Solo discovers Luke and insulates him against the weather inside a tauntaun carcass"
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/empi2.html",
+              "quote": "Solo drags the delusionary Luke to the beast's side, cuts open its belly"
+            }
+          ],
+          "prompt": "في «The Empire Strikes Back»، لوك كان بيموت من البرد بالثلج. وش سوى هان سولو؟",
+          "options": [
+            "دخّله ببطن حيوان ميت",
+            "حفر له حفرة بالثلج",
+            "ولّع نار بسيف الليزر",
+            "غطاه بجناح مركبة"
+          ],
+          "reasons": [
+            "طريقة معروفة بالثلوج",
+            "السيف كان بيده فعلاً",
+            "متوقع يلقى حطام حوله"
+          ]
+        },
+        {
+          "key": "mix-shawshank-record",
+          "variant": "next-move",
+          "difficulty": "medium",
+          "brief": "When the library donation arrives, Andy locks himself in and plays an opera record to the whole prison. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "The Shawshank Redemption"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
+              "quote": "the legislature sends a library donation that includes a recording of The Marriage of Figaro; Andy plays an excerpt over the public address system"
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/shaw2.html",
+              "quote": "he places the record Duettino: Sull'Aria on a phonograph player in the office, locks the doors and broadcasts the opera on the P.A. system"
+            }
+          ],
+          "prompt": "في «The Shawshank Redemption»، آندي لقى أسطوانات مع كتب المكتبة. وش سوى؟",
+          "options": [
+            "شغّل أوبرا للسجن كله",
+            "خبّاها عن الحراس",
+            "باعها لواحد من المساجين",
+            "أهداها للمساجين القدام"
+          ],
+          "reasons": [
+            "الحراس يصادرون أي شي",
+            "المساجين يبيعون ويشترون بينهم",
+            "آندي كريم مع المساجين"
+          ]
+        },
+        {
+          "key": "mix-jaws-fin",
+          "variant": "next-move",
+          "difficulty": "medium",
+          "brief": "The crowd panics at a fin on the Fourth of July, but it is a prank by boys with a fake fin. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "Jaws"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://jaws.fandom.com/wiki/Jaws",
+              "quote": "a dorsal fin is sighted, causing mass panic, only for it to come on land and be discovered to be made of plastic — it was a prank orchestrated by local teenagers."
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/jaws3.html",
+              "quote": "But the \"shark\" is only a fake - a large cardboard fin propelled in the water as a hoax by boys wearing half-wetsuits and snorkeling masks."
+            }
+          ],
+          "prompt": "في «Jaws»، الناس هربوا من زعنفة قرش بعيد الاستقلال الأمريكي. وش طلعت؟",
+          "options": [
+            "زعنفة مزيفة مع ولدين",
+            "دلفين صغير ضايع",
+            "لوح تزلج مقلوب",
+            "غواص من الشرطة"
+          ],
+          "reasons": [
+            "زعنفة الدلفين تشبه القرش",
+            "الشاطئ مليان ألواح",
+            "الشرطة كانت تراقب البحر"
+          ]
+        },
+        {
+          "key": "mix-titanic-suit",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "Molly Brown lends Jack the evening suit she had bought for her son. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "Titanic"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+              "quote": "She is friendly to Jack and lends him a suit of evening clothes (bought for her son) when he is invited to dinner in the first-class dining saloon."
+            },
+            {
+              "source": "Fandom",
+              "url": "https://jamescameronstitanic.fandom.com/wiki/Jack_Dawson",
+              "quote": "Molly Brown, a feisty and kind-hearted passenger, took Jack under her wing and lent him a tuxedo originally intended for her son."
+            }
+          ],
+          "prompt": "في «Titanic»، من وين جاب جاك بدلة عشاء الدرجة الأولى؟",
+          "options": [
+            "مولي جابتها لولدها وسلّفته",
+            "روز أخذتها من دولاب كال",
+            "خيّطها خياط السفينة",
+            "استعارها من نادل السفينة"
+          ],
+          "reasons": [
+            "روز تبيه يحضر العشاء",
+            "أغنياء السفينة عندهم خياطين",
+            "النادل يلبس بدلة رسمية"
+          ]
+        },
+        {
+          "key": "mix-titanic-excuse",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "To cover for the rescue, Rose says she slipped while leaning over to see the propellers. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "Titanic"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://jamescameronstitanic.fandom.com/wiki/Rose_DeWitt_Bukater",
+              "quote": "remarking she had slipped while she had been trying to view the propellers and Jack had saved her."
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Titanic.html",
+              "quote": "I was leaning way over, to see the... ah... propellers. And I slipped and I would have gone overboard"
+            }
+          ],
+          "prompt": "في «Titanic»، وش العذر اللي قالته روز عن وقفتها عند سور السفينة؟",
+          "options": [
+            "كانت تبي تشوف المراوح",
+            "كانت تبي تشوف الدلافين",
+            "طاح عقدها وحاولت تلحقه",
+            "داخت من هزة السفينة"
+          ],
+          "reasons": [
+            "الدلافين تطلع بمشهد ثاني",
+            "العقد أهم غرض بالفيلم",
+            "كثير ناس يدوخون بالسفن"
+          ]
+        },
+        {
+          "key": "mix-matrix-phone",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "Neo gets Morpheus' phone at his desk in a delivery envelope; it rings as soon as he opens it. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "The Matrix"
+          ],
+          "readings": [
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/matrix.html",
+              "quote": "In his bare greenish-tinged cubicle, Neo received a FedEx envelope - inside was a ringing Nokia cellphone with Morpheus on the line"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Matrix,-The.html",
+              "quote": "the Fedex guy hands him the softpak. FEDEX Have a nice day. He opens the bag. Inside is a CELLULAR PHONE."
+            }
+          ],
+          "prompt": "في «The Matrix»، كيف وصل لنيو الجوال اللي كلّمه منه مورفيوس بالدوام؟",
+          "options": [
+            "بظرف مع مندوب توصيل",
+            "لقاه بدرج مكتبه",
+            "أعطته ترينيتي بالمصعد",
+            "كان داخل كتاب مجوف"
+          ],
+          "reasons": [
+            "كأن أحد دخل قبله",
+            "ترينيتي هي اللي وصلت له",
+            "عنده كتاب يخبي فيه"
+          ]
+        },
+        {
+          "key": "mix-truman-rain",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "The rain machine misses: it rains on Truman alone. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "The Truman Show"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://movies.fandom.com/wiki/The_Truman_Show",
+              "quote": "Truman starts to notice strange occurs, like a spotlight falling from a clear sky, rain showering only on him"
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/the-truman-show-1998",
+              "quote": "Rain falls only on him, briefly, before the weather team corrects its targeting."
+            }
+          ],
+          "prompt": "في «The Truman Show»، وش كان غريب بالمطر اللي خلّى ترومان يشك؟",
+          "options": [
+            "ينزل عليه هو بس",
+            "ينزل بنفس الساعة يومياً",
+            "طعمه مالح مثل البحر",
+            "يوقف إذا رفع راسه"
+          ],
+          "reasons": [
+            "البرنامج كله بجدول",
+            "القبة جنب البحر",
+            "المخرج يشوفه ويتحكم"
+          ]
+        },
+        {
+          "key": "mix-mib-sugar",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "The bug wearing Edgar's skin walks in and asks his wife for sugar in water. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "Men in Black"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://meninblack.fandom.com/wiki/Men_in_Black_(film)",
+              "quote": "He asks for sugar water, and then freaks Beatrice out so he can get away."
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Men-in-Black.html",
+              "quote": "(CONT'D) In water. Frightened, she takes a glass of water from the table. She dumps some of the sugar into it. EDGAR (CONT'D) More. She puts more, till the glass is brimming."
+            }
+          ],
+          "prompt": "في «Men in Black»، الحشرة لبست جلد المزارع إدغار ودخلت البيت. وش طلبت من زوجته؟",
+          "options": [
+            "موية مليانة سكر",
+            "لحم ني من الثلاجة",
+            "حليب دافي بعسل",
+            "بيض بقشره"
+          ],
+          "reasons": [
+            "وحش ومتوقع ياكل لحم",
+            "شي حلو يناسب الحشرات",
+            "أكل غريب يناسب المشهد"
+          ]
+        },
+        {
+          "key": "mix-gump-elvis",
+          "variant": "odd-detail",
+          "difficulty": "easy",
+          "brief": "Elvis, a guest at the Gump house, copies the way Forrest dances in his leg braces. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "Forrest Gump"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Forrest_Gump",
+              "quote": "Among their tenants is Elvis Presley, who incorporates Forrest's jerky dance movements into his performances."
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/forrestgump.html",
+              "quote": "while growing up with the restrictive leg braces, Forrest danced with hip gyrations for a guitar-playing housemate (Peter Dobson) - who later became famed RnR singer Elvis Presley with the same dance moves"
+            }
+          ],
+          "prompt": "في «Forrest Gump»، فورست الصغير هو السبب بحركة مشهورة لإلفيس. وش كان أصلها؟",
+          "options": [
+            "رقصه بدعامات رجوله",
+            "ركضه من المتنمرين",
+            "جلسته على الكرسي",
+            "طريقته بلعب البنق بونق"
+          ],
+          "reasons": [
+            "الركض أشهر شي فيه",
+            "الكرسي صورة الفيلم",
+            "حركاته باللعب سريعة"
+          ]
+        },
+        {
+          "key": "mix-bttf-calvin",
+          "variant": "odd-detail",
+          "difficulty": "medium",
+          "brief": "Young Lorraine calls Marty Calvin Klein because she read it on his underwear. (sources in content-sources/movies/movies-mix/mix-moments.json). Text question, no picture.",
+          "subject": [
+            "Back to the Future"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://backtothefuture.fandom.com/wiki/Back_to_the_Future",
+              "quote": "she likes the stranger, who she calls \"Calvin Klein\" because she sees the name on his underwear."
+            },
+            {
+              "source": "syfy.com",
+              "url": "https://www.syfy.com/syfy-wire/back-to-the-future-best-time-travel-jokes",
+              "quote": "“It’s all over your underwear,” the future Mrs. Lorraine McFly (Lea Thompson) points out, referring to the Calvin Klein brand underwear he’s sporting."
+            }
+          ],
+          "prompt": "في «Back to the Future»، ليش لورين الشابة كانت تنادي مارتي «كالفن كلاين»؟",
+          "options": [
+            "قرته على ملابسه الداخلية",
+            "قال لها إنه اسمه",
+            "يشبه عارض مشهور",
+            "لقته مكتوب ببطاقة محفظته"
+          ],
+          "reasons": [
+            "مارتي يخبي اسمه الحقيقي",
+            "الاسم ماركة أزياء",
+            "طبيعي تدور هويته وهو نايم"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "mix-rules",
+      "name": "قانون الفيلم",
+      "description": "قانون يقوله الفيلم نفسه عن عالمه، أو سر غرض مشهور فيه، من أفلام عالمية مشهورة. اللي ما شاف الفيلم يخمّن، واللي شافه يتذكر الشرح. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/mix-rules.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يتذكر كيف شرح الفيلم القانون أو الغرض ويفرّقه عن تفسير يبان منطقي بس ما قاله الفيلم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "world-rule",
+          "name": "وش القانون؟",
+          "brief": "A rule the film itself states for its world؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 7
+        },
+        {
+          "key": "object-secret",
+          "name": "وش سر الغرض؟",
+          "brief": "What a remembered object or code word really is, does or hides؛ السؤال من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "bank": [
+        {
+          "key": "mix-matrix-dejavu",
+          "variant": "world-rule",
+          "difficulty": "easy",
+          "brief": "Deja vu is a glitch that shows when something in the Matrix has been changed. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "The Matrix"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://matrix.fandom.com/wiki/Cypher",
+              "quote": "déjà vu is a glitch in the Matrix caused when something is changed."
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/matrix3.html",
+              "quote": "Whoa, deja vu!\" - Trinity interpreted it as a \"glitch in the Matrix when they change something.\""
+            }
+          ],
+          "prompt": "في «The Matrix»، نيو شاف نفس القطة تمر مرتين. وش يعني هذا عندهم؟",
+          "options": [
+            "المصفوفة تغيّر فيها شي",
+            "أحد يراقبهم من بعيد",
+            "نيو بدأ يصحى",
+            "باقي دقايق ويوصل الوكلاء"
+          ],
+          "reasons": [
+            "الوكلاء يلاحقونهم طول الفيلم",
+            "نيو توه يكتشف قدراته",
+            "الوكلاء جو بعدها فوراً"
+          ]
+        },
+        {
+          "key": "mix-wick-hotel",
+          "variant": "world-rule",
+          "difficulty": "easy",
+          "brief": "The Continental is neutral ground: no killing business may be done inside it. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "John Wick"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/John_Wick_(film)",
+              "quote": "a luxurious hotel that serves as neutral ground for the underworld and where conducting criminal business is strictly forbidden."
+            },
+            {
+              "source": "Fandom",
+              "url": "https://johnwick.fandom.com/wiki/John_Wick_(film)",
+              "quote": "the Continental Hotel, which caters to the criminal underworld and forbids any \"business\" from being conducted on the premises."
+            }
+          ],
+          "prompt": "في «John Wick»، وش أهم قانون بفندق الكونتيننتال؟",
+          "options": [
+            "ممنوع أي شغل اغتيال داخله",
+            "ممنوع تدخل بسلاحك",
+            "ممنوع تكشف اسمك الحقيقي",
+            "ممنوع تجلس فيه أكثر من ليلة"
+          ],
+          "reasons": [
+            "فندق محايد بين قتلة",
+            "كلهم مطلوبين ومتخفين",
+            "يشبه الملاجئ السرية"
+          ]
+        },
+        {
+          "key": "mix-terminator-naked",
+          "variant": "world-rule",
+          "difficulty": "easy",
+          "brief": "The time machine only carries living tissue, so travellers arrive with no clothes or weapons. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "The Terminator"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://terminator.fandom.com/wiki/The_Terminator",
+              "quote": "the time machine Skynet uses is only capable of sending organic matter (clothes, weapons, etc. can't be sent back), any being using the time machine must travel nude."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/The_Terminator",
+              "quote": "You go naked. Something about the field generated by a living organism. Nothing dead will go."
+            }
+          ],
+          "prompt": "في «The Terminator»، ليش اللي يسافر بالزمن يوصل بدون ملابس ولا سلاح؟",
+          "options": [
+            "الآلة تنقل الأنسجة الحية بس",
+            "الحرارة تحرق أي شي معه",
+            "عشان ما يغيّر الماضي",
+            "الوزن الزايد يعطّل آلة السفر بالزمن"
+          ],
+          "reasons": [
+            "وصولهم معه برق ونار",
+            "قصة الفيلم عن تغيير الماضي",
+            "سبب علمي يبان منطقي"
+          ]
+        },
+        {
+          "key": "mix-t2-shapes",
+          "variant": "world-rule",
+          "difficulty": "hard",
+          "brief": "The T-1000 cannot form complex machines: guns and bombs have chemicals and moving parts. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "Terminator 2",
+            "Terminator 2: Judgment Day"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Terminator_2:_Judgment_Day",
+              "quote": "It can't form complex machines. Guns and explosives have chemicals, moving parts. It doesn't work that way."
+            },
+            {
+              "source": "Fandom",
+              "url": "https://terminator.fandom.com/wiki/T-1000",
+              "quote": "The T-1000 cannot mimic any complex systems, which may have moving parts or chemicals, like guns or explosives."
+            }
+          ],
+          "prompt": "في «Terminator 2»، الروبوت السائل يتشكل بأي شي تقريباً. وش اللي ما يقدر يصيره؟",
+          "options": [
+            "آلة فيها قطع متحركة",
+            "شخص لمسه قبل شوي",
+            "بلاط أرضية المكان",
+            "سكين طويلة بيده"
+          ],
+          "reasons": [
+            "لازم يلمس الشي قبل يقلده",
+            "البلاط جماد وملوّن",
+            "يستخدم يده كسلاح"
+          ]
+        },
+        {
+          "key": "mix-dune-walk",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "Sandworms are drawn to rhythm, so people cross the sand with irregular steps. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "Dune"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Dune_(2021_film)",
+              "quote": "To avoid making rhythmic noises, which attract the sandworms, the Fremen cross desert spaces using the sandwalk, a dance-like motion with irregular rhythm"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Dune-Part-One.html",
+              "quote": "the native tribes of Arrakis, use the sandwalk to avoid worm attacks. Sandworms are drawn to rhythmic noises. The sandwalk is designed to emulate the natural sounds of the desert"
+            }
+          ],
+          "prompt": "في «Dune»، كيف لازم تمشي بالصحراء عشان ما تجيك الدودة؟",
+          "options": [
+            "بخطوات ما لها إيقاع",
+            "بخطوات سريعة وخفيفة",
+            "حافي على أطراف رجولك",
+            "بخط مستقيم بعيد عن الصخور"
+          ],
+          "reasons": [
+            "الخفة تبان أهدى",
+            "الحافي صوته أقل",
+            "الصخور تبان خطر"
+          ]
+        },
+        {
+          "key": "mix-museum-sunrise",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "Any exhibit that is outside the museum at sunrise turns to dust. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "Night at the Museum"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://movies.fandom.com/wiki/Night_at_the_Museum",
+              "quote": "If the exhibits are outside the museum during sunrise, they turn to dust."
+            },
+            {
+              "source": "moriareviews.com",
+              "url": "https://www.moriareviews.com/fantasy/night-at-the-museum-2006.htm",
+              "quote": "leaving him with the warning that if any of the exhibits ever escape into the outside world they will turn to dust."
+            }
+          ],
+          "prompt": "في «Night at the Museum»، وش يصير للمعروض لو طلعت عليه الشمس وهو برا المتحف؟",
+          "options": [
+            "يتحول لغبار",
+            "يرجع تمثال مكانه",
+            "يصير إنسان للأبد",
+            "ينسى كل اللي صار"
+          ],
+          "reasons": [
+            "داخل المتحف يرجعون جماد",
+            "حلم أغلب المعروضات",
+            "نهاية معروفة بقصص السحر"
+          ]
+        },
+        {
+          "key": "mix-inception-limbo",
+          "variant": "world-rule",
+          "difficulty": "medium",
+          "brief": "Under the strong sedative, dying in the dream does not wake you; it sends you to limbo. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "Inception"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Inception",
+              "quote": "while dying in a dream usually awakens dreamers, Yusuf's sedatives will instead send them into \"Limbo\", a world of raw subconscious and extreme time dilation"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://inception.fandom.com/wiki/Inception",
+              "quote": "due to the strength of Yusuf's sedative, dying in the dream will send them into limbo, a deep subconscious level where they may lose their grip on reality and be trapped indefinitely."
+            }
+          ],
+          "prompt": "في «Inception»، الموت بالحلم يصحّيك. بس وش يصير لو أنت تحت المخدر القوي؟",
+          "options": [
+            "تنزل لعالم أعمق وتضيع",
+            "تموت بالواقع بعد",
+            "تنتقل لحلم زميلك",
+            "ينعاد الحلم من أوله"
+          ],
+          "reasons": [
+            "قاعدة معروفة بأفلام ثانية",
+            "يتنقلون بين أحلام بعض",
+            "تكرار الحلم يبان منطقي"
+          ]
+        },
+        {
+          "key": "mix-raiders-medal",
+          "variant": "object-secret",
+          "difficulty": "hard",
+          "brief": "The Nazis copied only one side of the medallion, so their staff was too long and they dug in the wrong place. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "Raiders of the Lost Ark"
+          ],
+          "readings": [
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/raiders-of-the-lost-ark-1981",
+              "quote": "Toht’s burned palm copied only one side, while the other side tells seekers to shorten the staff out of respect for God. So the Nazis built their staff too long. They are digging in the wrong place."
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/raid2.html",
+              "quote": "You said their headpiece only had markings on one side. Are you absolutely sure? (Sallah nods.) Belloq's staff is too long. Sallah and Jones: They're digging in the wrong place!"
+            }
+          ],
+          "prompt": "في أول فيلم إنديانا جونز، وش الغلط بنسخة الميدالية اللي مع الألمان؟",
+          "options": [
+            "ناقصها كلام الوجه الثاني",
+            "منقوشة بالمقلوب",
+            "أصغر من الأصلية",
+            "حجرها ما يعكس ضوء الشمس"
+          ],
+          "reasons": [
+            "أخذوها من حرق بالكف",
+            "النسخ عادة ما تضبط",
+            "الضوء هو اللي يكشف المكان"
+          ]
+        },
+        {
+          "key": "mix-transformers-glasses",
+          "variant": "object-secret",
+          "difficulty": "medium",
+          "brief": "The glasses of Sam's ancestor carry the imprinted location of the AllSpark. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "Transformers"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://transformers.fandom.com/wiki/Transformers_(film)",
+              "quote": "Archibald's eye glasses are imprinted with the coordinates to the AllSpark's location."
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/transformers-2007",
+              "quote": "unknowingly imprinted the location of the AllSpark on his glasses."
+            }
+          ],
+          "prompt": "في «Transformers»، ليش الروبوتات كلها تبي نظارة جد سام؟",
+          "options": [
+            "انطبع عليها مكان المكعب",
+            "عدستها تكشف المتخفين",
+            "مصنوعة من معدن كوكبهم",
+            "تشغّل قائدهم المتجمد"
+          ],
+          "reasons": [
+            "الروبوتات تتخفى كسيارات",
+            "كل قطعهم من كوكب ثاني",
+            "الجد هو اللي لقى القائد"
+          ]
+        },
+        {
+          "key": "mix-mi-gum",
+          "variant": "object-secret",
+          "difficulty": "medium",
+          "brief": "The gum Ethan carries is a disguised explosive, and he blows up the restaurant aquarium with it. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "Mission: Impossible"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Mission:_Impossible_(film)",
+              "quote": "Ethan escapes, using a plastic explosive disguised as chewing gum."
+            },
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/mission-impossible-1996",
+              "quote": "confrontation with Kittridge at the aquarium restaurant (complete with exploding gum"
+            }
+          ],
+          "prompt": "في أول «Mission: Impossible»، وش سر العلكة اللي مع إيثان هنت؟",
+          "options": [
+            "متفجرات مخفية",
+            "جهاز تنصت صغير",
+            "منوّم سريع",
+            "مفتاح يتشكل بالقفل"
+          ],
+          "reasons": [
+            "الجواسيس يعيشون على التنصت",
+            "يخدر الحراس بلقطة ثانية",
+            "الفكرة الأصلية كانت للأقفال"
+          ]
+        },
+        {
+          "key": "mix-dune-stillsuit",
+          "variant": "object-secret",
+          "difficulty": "easy",
+          "brief": "A stillsuit filters the body's own moisture back into drinking water. (sources in content-sources/movies/movies-mix/mix-rules.json). Text question, no picture.",
+          "subject": [
+            "Dune"
+          ],
+          "readings": [
+            {
+              "source": "spoilertown.com",
+              "url": "https://spoilertown.com/dune-2021",
+              "quote": "Dr. Liet-Kynes, who explains the stillsuit, a garment that recycles the body’s water."
+            },
+            {
+              "source": "Fandom",
+              "url": "https://dune.fandom.com/wiki/Stillsuit",
+              "quote": "It consisted of various layers that would absorb the body's moisture through sweating and urination, and then filter the impurities so that drinkable water would be circulated to catchpockets."
+            }
+          ],
+          "prompt": "في «Dune»، وش أهم وظيفة لبدلة أهل الصحراء؟",
+          "options": [
+            "ترجّع عرقك موية تشربها",
+            "تخفي صوتك عن ديدان الرمل",
+            "تصد ضربات السكاكين",
+            "تكشف لك مكان البهار"
+          ],
+          "reasons": [
+            "الدودة أكبر خطر بالصحراء",
+            "الأبطال عندهم دروع قتال",
+            "البهار هو كنز الصحراء"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "mix-numbers",
+      "name": "أرقام من الشاشة",
+      "description": "رقم انقال أو انشاف على الشاشة من أفلام عالمية مشهورة: مدة أو عدد أو عمر أو مبلغ. السؤال يقول رقم مين ومتى، والمؤشر ثابت لكل قالب فما يلمّح للجواب. السؤال وجوابه من bank بالحرف (content-sources/movies/movies-mix/mix-numbers.json)، وممنوع أي حقيقة برا البنك.",
+      "playerSolve": "يتذكر المشهد ويقدّر الرقم، والأقرب يفوز.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "LOW",
+      "mechanicFit": {
+        "laqatha": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "how-many",
+          "name": "كم العدد؟",
+          "brief": "A count said or shown on screen. Slider 0 to 40؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        },
+        {
+          "key": "how-old-long",
+          "name": "كم سنة؟",
+          "brief": "A span of years said in the film. Slider 0 to 90؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "how-days-hours",
+          "name": "كم الوقت؟",
+          "brief": "A span of seconds, minutes, hours or days said in the film. Slider 0 to 160؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 6
+        },
+        {
+          "key": "how-far-much",
+          "name": "كم بالضبط؟",
+          "brief": "Money, weight, a score or a percentage said on screen. Slider 0 to 100؛ السؤال من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 4
+        }
+      ],
+      "bank": [
+        {
+          "key": "mix-gump-sodas",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Before meeting President Kennedy, Forrest drinks about fifteen Dr Peppers. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Forrest Gump"
+          ],
+          "readings": [
+            {
+              "source": "Heroes Wiki",
+              "url": "https://hero.fandom.com/wiki/Forrest_Gump",
+              "quote": "Forrest (having drank fifteen bottles of Dr Pepper) gave an honest answer"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Forrest-Gump.html",
+              "quote": "they was free, I musta drank me about fifteen Dr. Peppers."
+            }
+          ],
+          "prompt": "في «Forrest Gump»، كم قارورة «دكتور بيبر» شرب فورست قبل ما يقابل الرئيس؟",
+          "correctValue": 15,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "قارورة"
+          }
+        },
+        {
+          "key": "mix-home-people",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Kate tells Kevin there are 15 people in the house the night before the trip. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Home Alone"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://homealone.fandom.com/wiki/Home_Alone",
+              "quote": "they had fifteen people trying to make an international flight."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Home_Alone",
+              "quote": "There are 15 people in this house. You're the only one who has to make trouble."
+            }
+          ],
+          "prompt": "في «Home Alone»، كم شخص كان بالبيت ليلة السفر على كلام الأم؟",
+          "correctValue": 15,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "شخص"
+          }
+        },
+        {
+          "key": "mix-dune-crew",
+          "variant": "how-many",
+          "difficulty": "hard",
+          "brief": "The harvester that Leto rescues from the worm carries a crew of 21. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Dune"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://dune.fandom.com/wiki/Dune_(2021_film)",
+              "quote": "Leto orders that the crew of 21 aboard be evacuated by transferring to Leto's small squadron of ornithopters."
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Dune-Part-One.html",
+              "quote": "How many men on that crawler? KYNES Crew of twenty-one."
+            }
+          ],
+          "prompt": "في «Dune»، الدودة قربت من الحصّادة والدوق يبي ينقذ طاقمها. كم واحد كانوا؟",
+          "correctValue": 21,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "شخص"
+          }
+        },
+        {
+          "key": "mix-jaws-length",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Seeing the shark beside the boat, Quint estimates it at 25 feet. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Jaws"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Jaws_(film)",
+              "quote": "Quint, estimating it is 25 feet (7.6 m) long and weighs 3 tonnes"
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/jaws3.html",
+              "quote": "Quint estimates it is 25 feet long: \"Three tons of him.\""
+            }
+          ],
+          "prompt": "في «Jaws»، كم قدم قدّر الصياد كوينت طول القرش أول ما طلع جنب القارب؟",
+          "correctValue": 25,
+          "slider": {
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "قدم"
+          }
+        },
+        {
+          "key": "mix-shawshank-letters",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "Andy writes to the state for six years before the library gets its first books and money. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "The Shawshank Redemption"
+          ],
+          "readings": [
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/shaw2.html",
+              "quote": "after six years of request letters, boxes of books (\"a charitable donation\") are delivered"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Shawshank-Redemption,-The.html",
+              "quote": "ANDY Only took six years. (beat) From now on, I send two letters a week instead of one."
+            }
+          ],
+          "prompt": "في «The Shawshank Redemption»، كم سنة ظل آندي يرسل خطابات لين جته كتب المكتبة؟",
+          "correctValue": 6,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنوات"
+          }
+        },
+        {
+          "key": "mix-interstellar-ship",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "The trip down to the water planet costs the crew 23 years on the ship above. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Interstellar"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+              "quote": "By the time they leave the planet, Cooper and Brand discover that 23 years have elapsed on the Endurance."
+            },
+            {
+              "source": "Fandom",
+              "url": "https://interstellarfilm.fandom.com/wiki/TARS",
+              "quote": "TARS spent 23 years maintaining the Endurance along with Romilly."
+            }
+          ],
+          "prompt": "في «Interstellar»، نزلوا كوكب الموج فترة قصيرة. كم سنة مرت على زميلهم بالمركبة؟",
+          "correctValue": 23,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "mix-truman-years",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "The show about Truman has been running for about 30 years. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "The Truman Show"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://hero.fandom.com/wiki/Truman_Burbank",
+              "quote": "After 30 years of the show's success, Truman started to experience clues about the nature of his reality"
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/trumanshow.html",
+              "quote": "filmed for his entire life 24 hours a day without his knowledge over a period of 30 years"
+            }
+          ],
+          "prompt": "في «The Truman Show»، كم سنة لهم يصورون ترومان بدون ما يدري؟",
+          "correctValue": 30,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "mix-shawshank-brooks",
+          "variant": "how-old-long",
+          "difficulty": "medium",
+          "brief": "Brooks, the old librarian, has been inside for fifty years when he is released. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "The Shawshank Redemption"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
+              "quote": "Brooks is paroled in 1954 after serving 50 years, but cannot adjust to the outside world"
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/shaw2.html",
+              "quote": "The man's been in here fifty years, Heywood, fifty years. This is all he knows."
+            }
+          ],
+          "prompt": "في «The Shawshank Redemption»، كم سنة لأمين المكتبة العجوز بروكس بالسجن على كلام ريد؟",
+          "correctValue": 50,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "mix-titanic-years",
+          "variant": "how-old-long",
+          "difficulty": "easy",
+          "brief": "Old Rose tells her story 84 years after the sinking. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Titanic"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Titanic_(1997_film)",
+              "quote": "It's been 84 years, and I can still smell the fresh paint."
+            },
+            {
+              "source": "Fandom",
+              "url": "https://jamescameronstitanic.fandom.com/wiki/Rose_DeWitt_Bukater",
+              "quote": "In 1996, 84 years after the sinking, treasure hunters led by the famed Brock Lovett are searching for a rare diamond called the Heart of the Ocean"
+            }
+          ],
+          "prompt": "في «Titanic»، كم سنة مرت على الغرق لما روز العجوز حكت القصة؟",
+          "correctValue": 84,
+          "slider": {
+            "min": 0,
+            "max": 90,
+            "step": 1,
+            "unit": "سنة"
+          }
+        },
+        {
+          "key": "mix-wwz-turn",
+          "variant": "how-days-hours",
+          "difficulty": "medium",
+          "brief": "Gerry counts twelve seconds from the bite until the man turns. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "World War Z"
+          ],
+          "readings": [
+            {
+              "source": "WhatCulture",
+              "url": "https://whatculture.com/film/8-smartest-decisions-in-zombie-movie-history?page=4",
+              "quote": "Gerry immediately runs to the edge of the building as he counts to 12. Why 12? That's because it takes 12 seconds for somebody to become infected"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://jhmovie.fandom.com/wiki/World_War_Z_(film)",
+              "quote": "Gerry discovers it takes 12 seconds for an infection to complete."
+            }
+          ],
+          "prompt": "في «World War Z»، جيري عدّ بأول الفيلم كم ياخذ المعضوض لين يتحول. كم ثانية؟",
+          "correctValue": 12,
+          "slider": {
+            "min": 0,
+            "max": 160,
+            "step": 1,
+            "unit": "ثانية"
+          }
+        },
+        {
+          "key": "mix-martian-days",
+          "variant": "how-days-hours",
+          "difficulty": "hard",
+          "brief": "The Ares III mission and its habitat were planned for 31 days on Mars. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "The Martian"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://hero.fandom.com/wiki/Mark_Watney",
+              "quote": "the crew of the Ares III manned mission to Mars is exploring the Acidalia Planitia on Martian solar day (sol) 18 of their 31-sol expedition."
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Martian,-The.html",
+              "quote": "And I'm in a Hab designed to last thirty-one days."
+            }
+          ],
+          "prompt": "في «The Martian»، كم يوم كان مخطط للمهمة على سطح المريخ قبل العاصفة؟",
+          "correctValue": 31,
+          "slider": {
+            "min": 0,
+            "max": 160,
+            "step": 1,
+            "unit": "يوم"
+          }
+        },
+        {
+          "key": "mix-jp-coolant",
+          "variant": "how-days-hours",
+          "difficulty": "hard",
+          "brief": "The smuggling container keeps the embryos alive for 36 hours. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Jurassic Park"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Jurassic_Park_(film)",
+              "quote": "There's enough coolant inside for thirty-six hours."
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/jurassicpark.html",
+              "quote": "he was to deliver the embryos within 36 hours"
+            }
+          ],
+          "prompt": "في «Jurassic Park»، كم ساعة تقدر حافظة نيدري تبرّد الأجنة المسروقة؟",
+          "correctValue": 36,
+          "slider": {
+            "min": 0,
+            "max": 160,
+            "step": 1,
+            "unit": "ساعة"
+          }
+        },
+        {
+          "key": "mix-quiet-day",
+          "variant": "how-days-hours",
+          "difficulty": "hard",
+          "brief": "The film opens on Day 89, with the family searching a silent shop. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "A Quiet Place"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://aquietplace.fandom.com/wiki/A_Quiet_Place",
+              "quote": "Day 89[] Most of Earth's human population has been wiped out by sightless extraterrestrial creatures with hypersensitive hearing"
+            },
+            {
+              "source": "whatsafterthemovie.com",
+              "url": "https://www.whatsafterthemovie.com/summary/a-quiet-place",
+              "quote": "Amid the chilling remnants of a ghost town, Day 89 unfurls with a somber tale of survival. A family, discreetly padding barefoot through an abandoned store"
+            }
+          ],
+          "prompt": "في «A Quiet Place»، أول مشهد بالبقالة المهجورة كان باليوم كم من الكارثة؟",
+          "correctValue": 89,
+          "slider": {
+            "min": 0,
+            "max": 160,
+            "step": 1,
+            "unit": "يوم"
+          }
+        },
+        {
+          "key": "mix-taken-window",
+          "variant": "how-days-hours",
+          "difficulty": "medium",
+          "brief": "Bryan is told that he has 96 hours to find his daughter before she is gone for good. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Taken"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Taken_(film)",
+              "quote": "our analyst says you have a 96-hour window from the time she was grabbed."
+            },
+            {
+              "source": "Fandom",
+              "url": "https://taken.fandom.com/wiki/Taken",
+              "quote": "Kim must be found within 96 hours or she will be lost forever."
+            }
+          ],
+          "prompt": "في «Taken»، كم ساعة قالوا لبراين إن قدامه عشان يلقى بنته؟",
+          "correctValue": 96,
+          "slider": {
+            "min": 0,
+            "max": 160,
+            "step": 1,
+            "unit": "ساعة"
+          }
+        },
+        {
+          "key": "mix-gladiator-games",
+          "variant": "how-days-hours",
+          "difficulty": "medium",
+          "brief": "Commodus orders 150 days of games in Rome in honour of his father. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Gladiator"
+          ],
+          "readings": [
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+              "quote": "Commodus organizes 150 days of gladiatorial games to commemorate his father and win the approval of the Roman public."
+            },
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Gladiator_(2000_film)",
+              "quote": "Games. One hundred and fifty days of games."
+            }
+          ],
+          "prompt": "في «Gladiator»، كم يوم ألعاب أمر فيها الإمبراطور الجديد كومودوس بروما؟",
+          "correctValue": 150,
+          "slider": {
+            "min": 0,
+            "max": 160,
+            "step": 1,
+            "unit": "يوم"
+          }
+        },
+        {
+          "key": "mix-titanic-reward",
+          "variant": "how-far-much",
+          "difficulty": "medium",
+          "brief": "Cal first thinks twenty dollars is enough to thank Jack for saving Rose. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Titanic"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://jamescameronstitanic.fandom.com/wiki/Rose_DeWitt_Bukater",
+              "quote": "Cal originally wanted to pay Jack $20 ($550 today) for rescuing Rose"
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Titanic.html",
+              "quote": "perhaps a little something for the boy? CAL Oh, right. Mr. Lovejoy. A twenty should do it."
+            }
+          ],
+          "prompt": "في «Titanic»، كم دولار كان كال بيعطي جاك أول شي لأنه أنقذ روز؟",
+          "correctValue": 20,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "دولار"
+          }
+        },
+        {
+          "key": "mix-titanic-diamond",
+          "variant": "how-far-much",
+          "difficulty": "hard",
+          "brief": "The blue diamond that Cal gives Rose is 56 carats. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Titanic"
+          ],
+          "readings": [
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/titanic.html",
+              "quote": "a safebox with a drawing of a woman wearing a 56-carat blue diamond necklace."
+            },
+            {
+              "source": "imsdb.com",
+              "url": "https://imsdb.com/scripts/Titanic.html",
+              "quote": "Yes it is. 56 carats. He takes the necklace and during the following places it around her throat."
+            }
+          ],
+          "prompt": "في «Titanic»، كم قيراط كانت الألماسة الزرقاء اللي أهداها كال لروز؟",
+          "correctValue": 56,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "قيراط"
+          }
+        },
+        {
+          "key": "mix-gump-iq",
+          "variant": "how-far-much",
+          "difficulty": "medium",
+          "brief": "The school principal says Forrest's IQ is 75. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Forrest Gump"
+          ],
+          "readings": [
+            {
+              "source": "Fandom",
+              "url": "https://hero.fandom.com/wiki/Forrest_Gump",
+              "quote": "He also had a relatively low IQ of 75, which nearly prevented him from being accepted into public school"
+            },
+            {
+              "source": "filmsite.org",
+              "url": "https://www.filmsite.org/forrestgump.html",
+              "quote": "he was diagnosed with an IQ of 75"
+            }
+          ],
+          "prompt": "في «Forrest Gump»، كم كانت درجة ذكاء فورست يوم أمه سجلته بالمدرسة؟",
+          "correctValue": 75,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "درجة"
+          }
+        },
+        {
+          "key": "mix-interstellar-honesty",
+          "variant": "how-far-much",
+          "difficulty": "medium",
+          "brief": "TARS tells Cooper that its honesty setting is ninety percent. (sources in content-sources/movies/movies-mix/mix-numbers.json). Text question, no picture.",
+          "subject": [
+            "Interstellar"
+          ],
+          "readings": [
+            {
+              "source": "Wikiquote",
+              "url": "https://en.wikiquote.org/wiki/Interstellar_(film)",
+              "quote": "Hey TARS, what’s your honesty Parameter? TARS: Ninety percent. Cooper: Ninety percent?"
+            },
+            {
+              "source": "Fandom",
+              "url": "https://interstellarfilm.fandom.com/wiki/TARS",
+              "quote": "In the original script, TARS had a more human-like appearance, but essentially the same personality and lines and is still 90% honest."
+            }
+          ],
+          "prompt": "في «Interstellar»، كوبر سأل الروبوت تارس أول مرة عن نسبة صراحته. كم بالمية قال؟",
+          "correctValue": 90,
+          "slider": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%"
+          }
         }
       ]
     }

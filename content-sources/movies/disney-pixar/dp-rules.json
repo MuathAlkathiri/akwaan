@@ -1,0 +1,563 @@
+{
+  "dataset": "dp-rules",
+  "scope": "movies/disney-pixar",
+  "generated": "2026-12-20",
+  "note": "Bank for «قانون الفيلم» (dp-rules), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "dp-nemo-jelly",
+      "template": "world-rule",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The tops of the jellyfish do not sting.",
+      "subject": [
+        "البحث عن نيمو",
+        "Finding Nemo"
+      ],
+      "prompt": "في «البحث عن نيمو»، كيف كان أبو نيمو ودوري يتفادون لسع القناديل؟",
+      "options": [
+        "ينطّون على ظهورها",
+        "يسبحون من تحتها",
+        "يثبتون بدون حركة",
+        "يتخبون ورا صدفة"
+      ],
+      "reasons": [
+        "تحتها يبان أسلم وهو مكان الخيوط",
+        "الثبات نصيحة معروفة مع حيوانات ثانية",
+        "الاختباء ورا صدفة تصرف سمك"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يسبحون من تحتها",
+          "basis": "The tentacles hang below, and they bounce on top"
+        },
+        {
+          "option": "يثبتون بدون حركة",
+          "basis": "They keep moving the whole way"
+        },
+        {
+          "option": "يتخبون ورا صدفة",
+          "basis": "They do not hide"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Finding_Nemo",
+          "quote": "The tops don't sting you, that's it!"
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Finding_Nemo",
+          "quote": "Luckily, the tops of the jellyfish don't sting, so they treated it like a game."
+        }
+      ]
+    },
+    {
+      "key": "dp-coco-sunrise",
+      "template": "world-rule",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "If Miguel is not back by sunrise he stays in the Land of the Dead.",
+      "subject": [
+        "كوكو",
+        "Coco"
+      ],
+      "prompt": "في «كوكو»، وش يصير لميجيل لو طلعت الشمس قبل يرجع؟",
+      "options": [
+        "يعلق بعالم الأموات",
+        "ينسى أهله كلهم",
+        "يضيع صوته للأبد",
+        "يرجع رجال عجوز"
+      ],
+      "reasons": [
+        "النسيان قانون ثاني بنفس العالم",
+        "أهله مانعين الموسيقى",
+        "الكبر بليلة لعنة معروفة بالحكايات"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ينسى أهله كلهم",
+          "basis": "Forgetting is what makes the dead vanish, another rule"
+        },
+        {
+          "option": "يضيع صوته للأبد",
+          "basis": "No such rule about his voice"
+        },
+        {
+          "option": "يرجع رجال عجوز",
+          "basis": "He does not age"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Plugged In",
+          "url": "https://www.pluggedin.com/movie-reviews/coco/",
+          "quote": "And if he can’t get back by sunrise the next day, he’ll be trapped in the Land of the Dead forever."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+          "quote": "he must receive a family blessing to return to the living world before sunrise or he will remain in the Land of the Dead forever."
+        }
+      ]
+    },
+    {
+      "key": "dp-coco-photo",
+      "template": "world-rule",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The dead can cross over only if their photo is on the family altar.",
+      "subject": [
+        "كوكو",
+        "Coco"
+      ],
+      "prompt": "في «كوكو»، وش يحتاج الميت عشان يقدر يزور أهله؟",
+      "options": [
+        "صورته عند أهله",
+        "شمعة على قبره",
+        "أغنية من حفيده",
+        "ورد من بيته"
+      ],
+      "reasons": [
+        "المقبرة كلها شموع",
+        "القصة كلها عن الموسيقى",
+        "الجسر من ورد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "شمعة على قبره",
+          "basis": "Candles are decoration; the photo is checked at the gate"
+        },
+        {
+          "option": "أغنية من حفيده",
+          "basis": "A song is not needed to cross"
+        },
+        {
+          "option": "ورد من بيته",
+          "basis": "Petals form the bridge but do not give the right to cross"
+        }
+      ],
+      "sources": [
+        {
+          "source": "IMSDb",
+          "url": "https://imsdb.com/scripts/Coco.html",
+          "quote": "We've put their photos on the ofrenda so their spirits can cross over."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+          "quote": "Taking him back with them, they realize Imelda cannot visit since Miguel removed her photo from the ofrenda."
+        }
+      ]
+    },
+    {
+      "key": "dp-wr-die",
+      "template": "world-rule",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Characters who die outside their own game never come back.",
+      "subject": [
+        "رالف المدمر",
+        "Wreck-It Ralph"
+      ],
+      "prompt": "في «رالف المدمر»، وش يصير للشخصية لو ماتت برّا لعبتها؟",
+      "options": [
+        "تروح وما ترجع",
+        "ترجع لأول مرحلة",
+        "تصير شخصية شريرة",
+        "تعلق بين الألعاب"
+      ],
+      "reasons": [
+        "الألعاب ترجعك للبداية إذا مت",
+        "الفيلم كله عن الأشرار",
+        "فيه شخصيات بلا لعبة عايشة بالمحطة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ترجع لأول مرحلة",
+          "basis": "That happens only inside one's own game"
+        },
+        {
+          "option": "تصير شخصية شريرة",
+          "basis": "Dying changes no one's role"
+        },
+        {
+          "option": "تعلق بين الألعاب",
+          "basis": "The homeless characters lost their game, they did not die"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Plugged In",
+          "url": "https://www.pluggedin.com/movie-reviews/wreck-it-ralph/",
+          "quote": "And there’s a rule established that characters will permanently die if they’re obliterated outside their own games"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+          "quote": "Because video game characters who die outside their own game are unable to ever regenerate"
+        }
+      ]
+    },
+    {
+      "key": "dp-bh-off",
+      "template": "world-rule",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Baymax deactivates only when the patient says they are satisfied with the care.",
+      "subject": [
+        "Big Hero 6"
+      ],
+      "prompt": "في «Big Hero 6»، متى يرضى بيماكس يوقف ويرجع لصندوقه؟",
+      "options": [
+        "إذا أعلن المريض رضاه",
+        "إذا نام المريض",
+        "إذا نزلت حرارة المريض",
+        "إذا ضغطوا زر صدره"
+      ],
+      "reasons": [
+        "الممرض يطلع إذا نام المريض",
+        "يفحص حرارة الناس وحالتهم",
+        "بصدره مكان للشريحة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "إذا نام المريض",
+          "basis": "Sleep does not end his care"
+        },
+        {
+          "option": "إذا نزلت حرارة المريض",
+          "basis": "He waits for the words, not a temperature"
+        },
+        {
+          "option": "إذا ضغطوا زر صدره",
+          "basis": "The chest slot is for his chip, not an off button"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Plugged In",
+          "url": "https://www.pluggedin.com/movie-reviews/big-hero-6/",
+          "quote": "In fact, Baymax will only power down and stop his relentless quest of healing and protection when he hears the words, “I am satisfied with my care.”"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Baymax",
+          "quote": "Baymax is instantly summoned by the sound of distress, and can only deactivate once his current patient states"
+        }
+      ]
+    },
+    {
+      "key": "dp-io-train",
+      "template": "world-rule",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The train of thought stops when Riley sleeps.",
+      "subject": [
+        "قلباً وقالباً",
+        "Inside Out"
+      ],
+      "prompt": "في «قلباً وقالباً»، متى يوقف قطار الأفكار براس رايلي؟",
+      "options": [
+        "وقت نومها",
+        "وقت زعلها",
+        "وقت المدرسة",
+        "وقت اللعب"
+      ],
+      "reasons": [
+        "زعلها يخرب أشياء ثانية براسها",
+        "مشاكلها بدت بالمدرسة الجديدة",
+        "الهوكي أكثر شي تحبه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "وقت زعلها",
+          "basis": "It stops for sleep, not sadness"
+        },
+        {
+          "option": "وقت المدرسة",
+          "basis": "It runs during school"
+        },
+        {
+          "option": "وقت اللعب",
+          "basis": "It runs during play"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inside_Out_(2015_film)",
+          "quote": "The trio catches the train, which stops when Riley goes to sleep."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Inside_Out",
+          "quote": "Joy, Sadness, and Bing Bong arrive at the loading dock for the Train of Thought, only to realize the train does not run during nighttime."
+        }
+      ]
+    },
+    {
+      "key": "dp-ls-water",
+      "template": "world-rule",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Stitch cannot float or swim because he is too dense.",
+      "subject": [
+        "ليلو وستيتش",
+        "Lilo & Stitch"
+      ],
+      "prompt": "في «ليلو وستيتش»، وش الشي اللي ستيتش ما يقدر عليه أبداً؟",
+      "options": [
+        "الطفو على الماء",
+        "تسلق الجدران",
+        "رفع الأشياء الثقيلة",
+        "الشوف بالظلام"
+      ],
+      "reasons": [
+        "يمشي على الجدران قدامنا، فالخيار فخ",
+        "يرفع أشياء أكبر منه، فالخيار فخ",
+        "عيونه تشوف بالظلام، فالخيار فخ"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تسلق الجدران",
+          "basis": "He climbs walls on screen"
+        },
+        {
+          "option": "رفع الأشياء الثقيلة",
+          "basis": "He lifts cars on screen"
+        },
+        {
+          "option": "الشوف بالظلام",
+          "basis": "His eyes see in the dark"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Screen Rant",
+          "url": "https://screenrant.com/lilo-stitch-is-cyborg-theory-explained/",
+          "quote": "While trying to surf, Stitch nearly drowned due to being too dense to float or even swim."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Stitch",
+          "quote": "Stitch's greatest weakness is his inability to float, let alone swim, in water due to his molecular structure being much denser than the average human or animal."
+        }
+      ]
+    },
+    {
+      "key": "dp-lm-shell",
+      "template": "object-secret",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ursula keeps Ariel's voice in a nautilus shell.",
+      "subject": [
+        "حورية البحر",
+        "The Little Mermaid"
+      ],
+      "prompt": "في «حورية البحر»، وين حبست أورسولا صوت أرييل؟",
+      "options": [
+        "صدفة حول رقبتها",
+        "قارورة بكهفها",
+        "لؤلؤة بتاجها",
+        "كرة زجاج بيدها"
+      ],
+      "reasons": [
+        "مكانها مليان قوارير وخلطات",
+        "اللؤلؤ يناسب عالم البحر",
+        "الساحرات معروفات بالكرة الزجاجية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قارورة بكهفها",
+          "basis": "Her bottles hold potions, not the voice"
+        },
+        {
+          "option": "لؤلؤة بتاجها",
+          "basis": "No pearl or crown holds it"
+        },
+        {
+          "option": "كرة زجاج بيدها",
+          "basis": "Her crystal ball only shows images"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+          "quote": "Ursula makes a deal with Ariel to transform her into a human for three days in exchange for Ariel's voice, which Ursula puts in a nautilus shell."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Ariel",
+          "quote": "the spell took Ariel's voice out of her throat and into Ursula's necklace."
+        }
+      ]
+    },
+    {
+      "key": "dp-her-potion",
+      "template": "object-secret",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hercules keeps his strength because he did not drink the last drop.",
+      "subject": [
+        "هرقل",
+        "Hercules"
+      ],
+      "prompt": "في «هرقل»، شرب الرضيع جرعة هيدز، ليش ما راحت قوته؟",
+      "options": [
+        "ما شرب آخر قطرة",
+        "الجرعة كانت قديمة",
+        "أبوه زيوس حماه",
+        "رجّعها من بطنه"
+      ],
+      "reasons": [
+        "التابعين حقين هيدز خايبين",
+        "زيوس أقوى واحد فوق",
+        "الرضّع يرجّعون اللي يشربونه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الجرعة كانت قديمة",
+          "basis": "The potion works; one drop is left"
+        },
+        {
+          "option": "أبوه زيوس حماه",
+          "basis": "Zeus learns of it only later"
+        },
+        {
+          "option": "رجّعها من بطنه",
+          "basis": "He does not bring it up"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hercules_(1997_film)",
+          "quote": "causing the demons to flee before Hercules can drink the very last drop; therefore he is only stripped of immortality but retains his god-like strength."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Hercules_(film)",
+          "quote": "he retains his superhuman strength (for the potion to fully work, Hercules had to drink every last drop, but missed one when they were interrupted"
+        }
+      ]
+    },
+    {
+      "key": "dp-en-food",
+      "template": "object-secret",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Julieta heals people with her cooking.",
+      "subject": [
+        "إنكانتو",
+        "Encanto"
+      ],
+      "prompt": "في «إنكانتو»، وش العلاج السحري عند جولييتا أم ميرابيل؟",
+      "options": [
+        "أكل من يدها",
+        "دموع من عينها",
+        "زهور من حديقتها",
+        "أغنية بصوتها"
+      ],
+      "reasons": [
+        "دموع الشفا معروفة بالحكايات",
+        "الزهور موهبة بنتها إيزابيلا",
+        "الفيلم مليان أغاني"
+      ],
+      "wrongOptions": [
+        {
+          "option": "دموع من عينها",
+          "basis": "Her cooking heals, not tears"
+        },
+        {
+          "option": "زهور من حديقتها",
+          "basis": "Flowers are Isabela's gift"
+        },
+        {
+          "option": "أغنية بصوتها",
+          "basis": "Songs do not heal"
+        }
+      ],
+      "sources": [
+        {
+          "source": "The Movie Spoiler",
+          "url": "https://themoviespoiler.com/movies/encanto/",
+          "quote": "her mother Julieta (Angie Cepeda) has the power to heal people with her food"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Julieta_Madrigal",
+          "quote": "A nurturing caretaker, Julieta was gifted with the power to cook healing foods."
+        }
+      ]
+    },
+    {
+      "key": "dp-tan-hair",
+      "template": "object-secret",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A cut lock of the magic hair loses its power.",
+      "subject": [
+        "رابونزل",
+        "Tangled"
+      ],
+      "prompt": "في «رابونزل»، وش يصير للشعر السحري إذا انقص؟",
+      "options": [
+        "يروح سحره",
+        "يطول أسرع",
+        "يصير ذهب",
+        "يلتصق من جديد"
+      ],
+      "reasons": [
+        "ناس تقول القص يطوّل الشعر",
+        "الشعر يلمع ذهبي وقت السحر",
+        "شعر يشفي ممكن يصلح نفسه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يطول أسرع",
+          "basis": "Cut hair does not grow back longer"
+        },
+        {
+          "option": "يصير ذهب",
+          "basis": "It turns brown, not gold"
+        },
+        {
+          "option": "يلتصق من جديد",
+          "basis": "The cut lock stays cut"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tangled",
+          "quote": "At night, Gothel sneaks into the castle and cuts a lock of her hair, but it turns brown and loses its magic."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Tangled",
+          "quote": "Gothel sneaks into the castle and discovers that Rapunzel's hair has inherited the healing power of the flower, but loses it as soon as it is cut off."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in dp-why.json"
+    }
+  ]
+}

@@ -1,0 +1,896 @@
+{
+  "dataset": "hero-moments",
+  "scope": "movies/superheroes",
+  "generated": "2026-12-20",
+  "note": "Bank for «وش صار بعدها؟» (hero-moments), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "iron-man-first-request-home",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Back from captivity, Tony asks for a cheeseburger before the press conference.",
+      "subject": [
+        "Iron Man"
+      ],
+      "prompt": "في «Iron Man»، وش أول شي طلبه توني بعد ما رجع من الأسر؟",
+      "options": [
+        "برجر بالجبن",
+        "بيتزا كبيرة",
+        "قهوة ودونات",
+        "فحص بالمستشفى"
+      ],
+      "reasons": [
+        "أكل سريع بعد جوع",
+        "ياكل دونات في فيلم ثاني",
+        "بيبر تبي توديه للمستشفى"
+      ],
+      "wrongOptions": [
+        {
+          "option": "بيتزا كبيرة",
+          "basis": "He asks for an American cheeseburger."
+        },
+        {
+          "option": "قهوة ودونات",
+          "basis": "The donut scene is in Iron Man 2."
+        },
+        {
+          "option": "فحص بالمستشفى",
+          "basis": "Pepper suggests the hospital and he refuses."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man",
+          "quote": "Stark still remained insistent, noting that he must get his cheeseburger first"
+        },
+        {
+          "source": "boundingintocomics.com",
+          "url": "https://boundingintocomics.com/2018/01/25/first-thing-tony-stark-upon-returning-u-s/",
+          "quote": "The first is an American cheeseburger and the second one is a press conference."
+        }
+      ]
+    },
+    {
+      "key": "first-avenger-fake-grenade",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "When the colonel throws a dummy grenade, Steve jumps on it to protect the others.",
+      "subject": [
+        "Captain America: The First Avenger"
+      ],
+      "prompt": "في «Captain America: The First Avenger»، وش سوّى ستيف النحيف يوم رمى العقيد قنبلة بين الجنود؟",
+      "options": [
+        "نط فوقها بجسمه",
+        "رماها بعيد عنهم",
+        "غطّاها بخوذة جندي",
+        "صرخ على الجنود يهربون"
+      ],
+      "reasons": [
+        "تصرف بطل متوقع",
+        "الخوذة قريبة منه",
+        "يحب يحمي غيره"
+      ],
+      "wrongOptions": [
+        {
+          "option": "رماها بعيد عنهم",
+          "basis": "He covers the grenade and does not throw it."
+        },
+        {
+          "option": "غطّاها بخوذة جندي",
+          "basis": "He uses his own body."
+        },
+        {
+          "option": "صرخ على الجنود يهربون",
+          "basis": "The others run on their own while he lies on it."
+        }
+      ],
+      "sources": [
+        {
+          "source": "slashfilm.com",
+          "url": "https://www.slashfilm.com/557391/captain-america-the-first-avenger-revisited/",
+          "quote": "Steve Rogers lies atop the grenade, without hesitation."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Steve_Rogers",
+          "quote": "Rogers jumped over the grenade in order to protect his fellow soldiers from the blast that never came"
+        }
+      ]
+    },
+    {
+      "key": "joker-gun-at-hospital",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Arthur's gun falls out of his pocket while he performs at a children's hospital.",
+      "subject": [
+        "Joker"
+      ],
+      "prompt": "في «Joker»، وش طاح من آرثر وهو يرقص للأطفال في المستشفى؟",
+      "options": [
+        "مسدس كان مخبّيه",
+        "علبة حبوبه النفسية",
+        "دفتر النكت حقه",
+        "بطاقة عن مرضه"
+      ],
+      "reasons": [
+        "ياخذ أدوية كثيرة",
+        "الدفتر معه دايم",
+        "يعطيها للناس"
+      ],
+      "wrongOptions": [
+        {
+          "option": "علبة حبوبه النفسية",
+          "basis": "It is the gun that falls out."
+        },
+        {
+          "option": "دفتر النكت حقه",
+          "basis": "The notebook does not fall there."
+        },
+        {
+          "option": "بطاقة عن مرضه",
+          "basis": "He gives the card to a woman on a bus."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://batman.fandom.com/wiki/Arthur_Fleck",
+          "quote": "he was fired from his job as a clown after Randall's gun fell out of Arthur's pocket at a children's hospital"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Joker_(2019_film)",
+          "quote": "Later, while performing at a children's hospital, Arthur's gun accidentally falls out of his pocket, resulting in him getting fired."
+        }
+      ]
+    },
+    {
+      "key": "spider-verse-hand-stuck",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Miles tries his uncle's shoulder move on Gwen and his hand sticks to her hair.",
+      "subject": [
+        "Spider-Man: Into the Spider-Verse"
+      ],
+      "prompt": "في «Spider-Man: Into the Spider-Verse»، وش صار يوم مايلز حط يده على كتف قوين بالمدرسة؟",
+      "options": [
+        "لصقت يده بشعرها",
+        "كهربها بدون قصد",
+        "اختفى من قدامها",
+        "طيّرها على الجدار"
+      ],
+      "reasons": [
+        "عنده قوة الكهرباء",
+        "يختفي إذا خاف",
+        "توّه صار قوي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كهربها بدون قصد",
+          "basis": "The electric power shows up later with Peter."
+        },
+        {
+          "option": "اختفى من قدامها",
+          "basis": "He first turns invisible later."
+        },
+        {
+          "option": "طيّرها على الجدار",
+          "basis": "She is not thrown."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "He tries his uncle's move on her but ends up getting his hand stuck on her hair."
+        },
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/spider-man-into-the-spider-verse/",
+          "quote": "he only gets his hand stuck on Gwen’s shoulder, and then her hair, leading them to have to go to the nurse"
+        }
+      ]
+    },
+    {
+      "key": "deadpool-wolverine-job-interview",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Wade applies to join the Avengers and Happy Hogan turns him down.",
+      "subject": [
+        "Deadpool & Wolverine"
+      ],
+      "prompt": "في «Deadpool & Wolverine»، وش كان ويد يبي من هابي هوقان أول الفيلم؟",
+      "options": [
+        "ينضم لفريق الأفنجرز",
+        "يشتري بدلة من ستارك",
+        "يشتغل حارس عند بيبر",
+        "يقابل سبايدرمان شخصياً"
+      ],
+      "reasons": [
+        "هابي يمثل شركة ستارك",
+        "هابي كان حارس شخصي",
+        "هابي قريب من بيتر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يشتري بدلة من ستارك",
+          "basis": "He is there for a place on the team."
+        },
+        {
+          "option": "يشتغل حارس عند بيبر",
+          "basis": "He never asks for a bodyguard job."
+        },
+        {
+          "option": "يقابل سبايدرمان شخصياً",
+          "basis": "Spider-Man is not why he is there."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Deadpool_%26_Wolverine",
+          "quote": "Wade Wilson meets with Happy Hogan, trying to apply for the Avengers"
+        },
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/deadpool-wolverine/",
+          "quote": "goes for an interview in Earth-616 with Happy Hogan (Jon Favreau) to be an Avenger"
+        }
+      ]
+    },
+    {
+      "key": "endgame-rat-frees-scott",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A rat walking on the van's control panel frees Scott from the Quantum Realm.",
+      "subject": [
+        "Avengers: Endgame"
+      ],
+      "prompt": "في «Avengers: Endgame»، كيف رجع سكوت لانق من العالم الكمي؟",
+      "options": [
+        "فأر داس على الجهاز",
+        "بنته شغّلت الجهاز",
+        "صاعقة ضربت السيارة",
+        "حارس المستودع فتحه"
+      ],
+      "reasons": [
+        "بنته كبرت وتنتظره",
+        "الكهرباء ترجّع الأجهزة",
+        "فيه حارس بالمكان"
+      ],
+      "wrongOptions": [
+        {
+          "option": "بنته شغّلت الجهاز",
+          "basis": "Cassie only meets him after he is back."
+        },
+        {
+          "option": "صاعقة ضربت السيارة",
+          "basis": "There is no storm; the van is in storage."
+        },
+        {
+          "option": "حارس المستودع فتحه",
+          "basis": "The guard finds him already out."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+          "quote": "Scott Lang escapes from the Quantum Realm when a rat activates controls left behind by the van Dyne family before they vanished"
+        },
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/avengers-endgame/",
+          "quote": "a rat runs across a control panel in a warehouse and activates a machine located in a van"
+        }
+      ]
+    },
+    {
+      "key": "ragnarok-quinjet-password",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Quinjet accepts Thor only when he says Stark's nickname for him, Point Break.",
+      "subject": [
+        "Thor: Ragnarok"
+      ],
+      "prompt": "في «Thor: Ragnarok»، طيارة الأفنجرز ما عرفت ثور. وش اللقب اللي قبلته في الأخير؟",
+      "options": [
+        "بوينت بريك",
+        "أقوى منتقم",
+        "ملك أسقارد",
+        "ابن أودين"
+      ],
+      "reasons": [
+        "جربه وهو واثق",
+        "مكانته في بلده",
+        "يعرّف نفسه به دايم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أقوى منتقم",
+          "basis": "He tries Strongest Avenger and it is refused."
+        },
+        {
+          "option": "ملك أسقارد",
+          "basis": "It is not the name Stark stored."
+        },
+        {
+          "option": "ابن أودين",
+          "basis": "He does announce himself this way and access is denied."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor",
+          "quote": "Thor finally cursed Tony Stark as he used the codename Point Break which Stark had previously given him, and was given clearance"
+        },
+        {
+          "source": "comicbook.com",
+          "url": "https://comicbook.com/marvel/news/thor-ragnarok-avengers-1-2-easter-eggs-jokes",
+          "quote": "Thor realizes there can only be one keyword for his access: Point Break"
+        }
+      ]
+    },
+    {
+      "key": "diana-race-shortcut",
+      "template": "next-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Young Diana is stopped from winning the Amazon race because she took a shortcut.",
+      "subject": [
+        "Wonder Woman 1984"
+      ],
+      "prompt": "أول «Wonder Woman 1984»، ليش منعوا ديانا الصغيرة من الفوز بالسباق؟",
+      "options": [
+        "أخذت طريق مختصر",
+        "عمرها أصغر من المسموح",
+        "استعملت حصان غيرها",
+        "دفّت متسابقة قدامها"
+      ],
+      "reasons": [
+        "كانت طفلة بين كبار",
+        "طاحت من حصانها",
+        "السباق فيه مزاحمة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عمرها أصغر من المسموح",
+          "basis": "She is allowed to compete; the shortcut is the problem."
+        },
+        {
+          "option": "استعملت حصان غيرها",
+          "basis": "She catches up with her own horse."
+        },
+        {
+          "option": "دفّت متسابقة قدامها",
+          "basis": "She does not push anyone."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dcextendeduniverse.fandom.com/wiki/Wonder_Woman",
+          "quote": "After falling from her horse due to looking back at her opponents and taking a shortcut, she was disqualified"
+        },
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/wonder-woman/",
+          "quote": "Before she can hurl her spear for the winning shot, Antiope stops her since she cheated."
+        }
+      ]
+    },
+    {
+      "key": "loki-snake-trick",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "As a child Loki turned into a snake because Thor loves snakes, then stabbed him.",
+      "subject": [
+        "Thor: Ragnarok"
+      ],
+      "prompt": "في «Thor: Ragnarok»، بأي شكل تحوّل لوكي وهو صغير عشان يخدع ثور ويطعنه؟",
+      "options": [
+        "ثعبان عادي",
+        "ضفدع صغير",
+        "ذيب ضخم",
+        "غراب أسود"
+      ],
+      "reasons": [
+        "لوكي حوّل ثور لضفدع مرة",
+        "فيه ذيب ضخم بالفيلم",
+        "الغربان رمز أودين"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ضفدع صغير",
+          "basis": "That was a trick on Thor himself."
+        },
+        {
+          "option": "ذيب ضخم",
+          "basis": "The wolf belongs to Hela."
+        },
+        {
+          "option": "غراب أسود",
+          "basis": "Ravens are Odin's, not Loki's trick."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor",
+          "quote": "Upon picking up the snake, Thor was surprised as Loki turned back to himself and stabbed his brother"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Thor:_Ragnarok",
+          "quote": "he transformed himself into a snake, and he knows that I love snakes"
+        }
+      ]
+    },
+    {
+      "key": "mbaku-feed-you-to-children",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "M'Baku threatens to feed Ross to his children, then says they are vegetarians.",
+      "subject": [
+        "Black Panther"
+      ],
+      "prompt": "في «Black Panther»، إمباكو هدد يأكّل روس لعياله. وش قال بعدها؟",
+      "options": [
+        "إنهم نباتيين",
+        "إن لحمه مر",
+        "إن عياله شبعانين",
+        "إنه ما عنده عيال"
+      ],
+      "reasons": [
+        "يكمل التهديد",
+        "رد مضحك متوقع",
+        "يقلب الموضوع مزحة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "إن لحمه مر",
+          "basis": "He drops the threat with a different joke."
+        },
+        {
+          "option": "إن عياله شبعانين",
+          "basis": "His joke is that the family eats no meat."
+        },
+        {
+          "option": "إنه ما عنده عيال",
+          "basis": "He speaks of his children as real."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Everett_Ross",
+          "quote": "M'Baku jokingly stated that he would feed Ross to his children before noting they were vegetarians"
+        },
+        {
+          "source": "refinery29.com",
+          "url": "https://www.refinery29.com/en-gb/2018/02/191176/black-panther-dismisses-food-cliche",
+          "quote": "M’Baku lets him in on the joke: The Jabari tribe is the opposite of cannibals; they're vegetarians."
+        }
+      ]
+    },
+    {
+      "key": "doctor-strange-shamballa-paper",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The paper reading Shamballa that Mordo hands Strange is the Wi-Fi password.",
+      "subject": [
+        "Doctor Strange"
+      ],
+      "prompt": "في «Doctor Strange»، موردو عطاه ورقة مكتوب فيها «شامبالا». وش طلعت؟",
+      "options": [
+        "كلمة سر الواي فاي",
+        "تعويذة أول درس",
+        "اسم غرفته الجديدة",
+        "عنوان مكتبة المعبد"
+      ],
+      "reasons": [
+        "سترينج ظنها شي روحاني",
+        "كان توّه يستلم غرفته",
+        "يقرأ كتب كثيرة بعدين"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تعويذة أول درس",
+          "basis": "Strange guesses a mantra and is wrong."
+        },
+        {
+          "option": "اسم غرفته الجديدة",
+          "basis": "He is in the room, but the word is not its name."
+        },
+        {
+          "option": "عنوان مكتبة المعبد",
+          "basis": "The library comes later with Wong."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Doctor_Strange",
+          "quote": "he questioned if this was now his mantra, to which Mordo explained that it was their Wi-Fi password"
+        },
+        {
+          "source": "bustle.com",
+          "url": "https://www.bustle.com/articles/192644-what-does-shamballa-mean-doctor-strange-fans-will-recognize-the-word",
+          "quote": "Mordo responds, \"It's the wifi password."
+        }
+      ]
+    },
+    {
+      "key": "drax-thinks-he-is-invisible",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Drax believes that standing completely still makes him invisible.",
+      "subject": [
+        "Avengers: Infinity War"
+      ],
+      "prompt": "في «Avengers: Infinity War»، دراكس مقتنع إنه يصير مخفي إذا سوّى وش؟",
+      "options": [
+        "وقف بدون حركة",
+        "حبس نفسه دقيقة",
+        "غمّض عيونه بقوة",
+        "لبس لون الجدار"
+      ],
+      "reasons": [
+        "يشبه تدريب المحاربين",
+        "تفكيره حرفي زي الأطفال",
+        "التمويه فكرة معروفة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حبس نفسه دقيقة",
+          "basis": "He talks about standing still."
+        },
+        {
+          "option": "غمّض عيونه بقوة",
+          "basis": "His eyes are open while he does it."
+        },
+        {
+          "option": "لبس لون الجدار",
+          "basis": "He wears no camouflage."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Drax_the_Destroyer",
+          "quote": "Drax appeared to believe that he could become invisible if he stood completely still"
+        },
+        {
+          "source": "wegotthiscovered.com",
+          "url": "https://wegotthiscovered.com/movies/dave-bautista-addresses-long-drax-can-stay-invisible-avengers-infinity-war/",
+          "quote": "as long as he remains entirely still, he becomes invisible to the naked eye"
+        }
+      ]
+    },
+    {
+      "key": "quill-copies-thor-voice",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Jealous of Thor, Quill deepens his voice to sound like him.",
+      "subject": [
+        "Avengers: Infinity War"
+      ],
+      "prompt": "في «Avengers: Infinity War»، وش سوّى كويل من الغيرة يوم شاف ثور؟",
+      "options": [
+        "خشّن صوته مثله",
+        "لبس عباية تشبهه",
+        "تحداه يرفع أثقال",
+        "طلب مطرقة مثل حقته"
+      ],
+      "reasons": [
+        "عباية ثور تلفت النظر",
+        "كلهم تكلموا عن عضلات ثور",
+        "المطرقة سلاح ثور"
+      ],
+      "wrongOptions": [
+        {
+          "option": "لبس عباية تشبهه",
+          "basis": "He copies the voice, not the clothes."
+        },
+        {
+          "option": "تحداه يرفع أثقال",
+          "basis": "There is no strength contest."
+        },
+        {
+          "option": "طلب مطرقة مثل حقته",
+          "basis": "Thor has no hammer at that point."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Star-Lord",
+          "quote": "Quill deepened his voice and tried to imitate him, much to his team's irritation"
+        },
+        {
+          "source": "Scraps from the Loft (film dialogue)",
+          "url": "https://scrapsfromtheloft.com/movies/avengers-infinity-war-transcript/",
+          "quote": "Uh… Quill, are you making your voice deeper?"
+        }
+      ]
+    },
+    {
+      "key": "thor-pet-shop-request",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Thor walks into a pet shop and asks for a horse.",
+      "subject": [
+        "Thor"
+      ],
+      "prompt": "في «Thor»، وش أول شي طلبه ثور من محل الحيوانات الأليفة؟",
+      "options": [
+        "حصان يركبه",
+        "كلب يحرسه",
+        "صقر يدلّه",
+        "ذيب يقاتل معه"
+      ],
+      "reasons": [
+        "المحل فيه كلاب",
+        "أجواء المحاربين القدامى",
+        "الذيابة من أساطيرهم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كلب يحرسه",
+          "basis": "He wants something to ride."
+        },
+        {
+          "option": "صقر يدلّه",
+          "basis": "He never asks for a bird."
+        },
+        {
+          "option": "ذيب يقاتل معه",
+          "basis": "He never asks for a wolf."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Thor_(film)",
+          "quote": "Thor walks about the town and tries to get a horse in a pet store."
+        },
+        {
+          "source": "trustory.fm",
+          "url": "https://trustory.fm/marvelmovieminute/thor-051/",
+          "quote": "Kyle, the employee, quickly tells Thor that they don’t sell horses."
+        }
+      ]
+    },
+    {
+      "key": "venom-restaurant-lobster-tank",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Eddie climbs into a restaurant's lobster tank to cool off.",
+      "subject": [
+        "Venom"
+      ],
+      "prompt": "في «Venom»، وين نط إيدي في المطعم عشان يبرّد جسمه؟",
+      "options": [
+        "في حوض اللوبستر",
+        "في ثلاجة المطبخ",
+        "في نافورة المدخل",
+        "في مغسلة الحمام"
+      ],
+      "reasons": [
+        "مكان بارد بالمطعم",
+        "مطعم فخم فيه نافورة",
+        "أقرب موية له"
+      ],
+      "wrongOptions": [
+        {
+          "option": "في ثلاجة المطبخ",
+          "basis": "He never enters the kitchen fridge."
+        },
+        {
+          "option": "في نافورة المدخل",
+          "basis": "There is no fountain scene."
+        },
+        {
+          "option": "في مغسلة الحمام",
+          "basis": "He does it in front of all the guests."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvel.fandom.com/wiki/Venom_(film)",
+          "quote": "Eddie climbs into the lobster tank to cool off"
+        },
+        {
+          "source": "looper.com",
+          "url": "https://looper.com/621766/the-iconic-venom-scene-that-almost-never-happened",
+          "quote": "his body temperature begins to rise, and he submerges himself in a fish tank housing live lobsters to cool off"
+        }
+      ]
+    },
+    {
+      "key": "laura-extra-claws",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Laura has claws in her feet as well as her hands.",
+      "subject": [
+        "Logan"
+      ],
+      "prompt": "في «Logan»، وين عند لورا مخالب زيادة ما هي عند لوغان؟",
+      "options": [
+        "في أقدامها",
+        "في أكواعها",
+        "في ركبها",
+        "في أكتافها"
+      ],
+      "reasons": [
+        "الكوع يضرب بقوة",
+        "تنط وتضرب بركبها",
+        "مكان يفاجئ الخصم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "في أكواعها",
+          "basis": "Her claws are in hands and feet only."
+        },
+        {
+          "option": "في ركبها",
+          "basis": "Her claws are in hands and feet only."
+        },
+        {
+          "option": "في أكتافها",
+          "basis": "Her claws are in hands and feet only."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://xmenmovies.fandom.com/wiki/X-23",
+          "quote": "X-23 has two retractable indestructible adamantium claws in both of her hands, and one in each foot"
+        },
+        {
+          "source": "thisisbarry.com",
+          "url": "https://www.thisisbarry.com/film/logan-2017-movie-plot-ending-explained/",
+          "quote": "Laura has been created from Wolverine’s DNA and has Adamantium claws and foot blades."
+        }
+      ]
+    },
+    {
+      "key": "aquaman-sits-on-lasso",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Aquaman pours out his feelings because he is sitting on Wonder Woman's lasso.",
+      "subject": [
+        "Justice League"
+      ],
+      "prompt": "في «Justice League»، أكوامان فجأة اعترف بكل مشاعره. وش السبب؟",
+      "options": [
+        "كان جالس على حبل الحقيقة",
+        "فلاش لمسه بالكهرباء",
+        "سايبورق اخترق عقله",
+        "الصندوق الأم أثّر عليه"
+      ],
+      "reasons": [
+        "فلاش يطلع منه برق",
+        "سايبورق يخترق الأجهزة",
+        "الصناديق لها قوة غريبة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "فلاش لمسه بالكهرباء",
+          "basis": "Flash does nothing to him."
+        },
+        {
+          "option": "سايبورق اخترق عقله",
+          "basis": "Cyborg has nothing to do with it."
+        },
+        {
+          "option": "الصندوق الأم أثّر عليه",
+          "basis": "The Mother Box is not the cause."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Justice_League_(film)",
+          "quote": "who realizes he sat on Wonder Woman's Lasso of Hestia"
+        },
+        {
+          "source": "inverse.com",
+          "url": "https://www.inverse.com/article/39056-justice-league-worst-scene-aquaman-confession-lasso-of-truth",
+          "quote": "when he shifts in his seat to reveal that the Lasso of Truth was behind it all"
+        }
+      ]
+    },
+    {
+      "key": "deadpool-forgets-bag",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Deadpool leaves his bag of guns in Dopinder's taxi before the big fight.",
+      "subject": [
+        "Deadpool"
+      ],
+      "prompt": "في «Deadpool»، وش نسي ديدبول في التاكسي قبل المعركة الكبيرة؟",
+      "options": [
+        "شنطة الأسلحة",
+        "قناع البدلة",
+        "سيوفه الثنتين",
+        "خريطة المكان"
+      ],
+      "reasons": [
+        "بدون القناع ينكشف وجهه",
+        "السيوف سلاحه المفضل",
+        "يدوّر خصمه من زمان"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قناع البدلة",
+          "basis": "He is wearing the mask."
+        },
+        {
+          "option": "سيوفه الثنتين",
+          "basis": "The swords are on his back."
+        },
+        {
+          "option": "خريطة المكان",
+          "basis": "He leaves his guns; no map is involved."
+        }
+      ],
+      "sources": [
+        {
+          "source": "looper.com",
+          "url": "https://looper.com/10007/biggest-plot-holes-deadpool",
+          "quote": "realizing that he left his duffel bag full of guns and ammo in the cab"
+        },
+        {
+          "source": "Fandom",
+          "url": "https://xmenmovies.fandom.com/wiki/Deadpool",
+          "quote": "Deadpool realizes he forgot his bag of weapons and only has 12 rounds in his guns."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in hero-why.json"
+    }
+  ]
+}
