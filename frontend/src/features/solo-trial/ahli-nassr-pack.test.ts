@@ -42,9 +42,13 @@ describe("ahli-nassr-1", () => {
     expect(
       colours(ahliNassr1With(["colour-nassr.webp", "colour-ahli.webp"])),
     ).toEqual([
-      ["وش كان لون الشعار؟", true],
-      ["وش كان لون الشعار؟", true],
+      ["وش اللون ورا الخريطة؟", true],
+      ["وش اللون ورا النخلة؟", true],
     ]);
+    // The owner chose both crests on 2026-12-20.
+    expect(colours(ahliNassr1)).toEqual(
+      colours(ahliNassr1With(["colour-nassr.webp", "colour-ahli.webp"])),
+    );
     expect(colours(ahliNassr1With([]))).toEqual([
       ["وش كان لون الفانيلة؟", false],
       ["وش كان لون الجزمة؟", false],

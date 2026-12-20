@@ -15,9 +15,12 @@ const file = (name: string) => `/try/ahli-nassr-1/${name}`;
 /**
  * The files in `public/try/ahli-nassr-1/`. A crest that is not listed here is
  * not shown: its round asks the colour of one of our drawings instead.
- * Both crests wait on the owner: Wikipedia keeps them as fair use only.
+ * Where they came from: `SOURCES.md` beside them.
  */
-const PUBLISHED_FILES: readonly string[] = [];
+const PUBLISHED_FILES: readonly string[] = [
+  "colour-nassr.webp",
+  "colour-ahli.webp",
+];
 
 const draft: TrialPack = {
   id: "ahli-nassr-1",
@@ -35,11 +38,11 @@ const draft: TrialPack = {
           form: "colour",
           item: {
             id: "colour-nassr",
-            prompt: "وش كان لون الشعار؟",
+            // The ring is navy, so the question names the yellow centre.
+            prompt: "وش اللون ورا الخريطة؟",
             picture: { url: file("colour-nassr.webp"), alt: "شعار النصر" },
-            // The yellow, measured 48 on the crest; its blue is the other colour.
-            hue: 48,
-            opponentHue: 62,
+            hue: 52,
+            opponentHue: 66,
             alternate: {
               id: "colour-shirt-yellow",
               prompt: "وش كان لون الفانيلة؟",
@@ -66,9 +69,10 @@ const draft: TrialPack = {
           form: "colour",
           item: {
             id: "colour-ahli",
-            prompt: "وش كان لون الشعار؟",
+            // The palm is white on the green shield, so the question names
+            // what is behind it, as with the map on Al-Nassr's crest.
+            prompt: "وش اللون ورا النخلة؟",
             picture: { url: file("colour-ahli.webp"), alt: "شعار الأهلي" },
-            // The green, measured 160 on the crest.
             hue: 160,
             opponentHue: 146,
             alternate: {

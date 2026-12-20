@@ -67,8 +67,7 @@ describe("the solo trial packs", () => {
 
   it.each(ALL_TRIAL_PACKS)("$id ships every file it shows, small", (pack) => {
     const files = pack.challenges.flatMap(trialFiles);
-    // Its two crests wait on the owner, so it shows drawings only for now.
-    if (pack.id !== "ahli-nassr-1") expect(files.length).toBeGreaterThan(0);
+    expect(files.length).toBeGreaterThan(0);
     for (const media of files) {
       const path = join(process.cwd(), "public", media.url);
       expect(existsSync(path), media.url).toBe(true);
