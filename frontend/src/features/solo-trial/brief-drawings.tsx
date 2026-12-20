@@ -18,7 +18,11 @@ export type BriefArt =
   | "plus-minus"
   | "levels"
   | "die"
-  | "ladder";
+  | "ladder"
+  | "number"
+  | "deal"
+  | "keep-or-give"
+  | "more";
 
 const line = {
   className: "stroke-brand-navy",
@@ -181,6 +185,96 @@ const DRAWINGS: Record<BriefArt, ReactNode> = {
         strokeWidth={3}
       />
     </Sheet>
+  ),
+  number: (
+    <Sheet>
+      <Mark x={42} y={34} size={32}>
+        75
+      </Mark>
+      <rect
+        x={6}
+        y={48}
+        width={72}
+        height={11}
+        rx={5.5}
+        fill={LAVENDER}
+        {...line}
+        strokeWidth={3}
+      />
+      <circle cx={52} cy={53.5} r={9} fill={GOLD} {...line} />
+    </Sheet>
+  ),
+  deal: (
+    <Sheet>
+      {[-16, 0, 16].map((turn) => (
+        <rect
+          key={turn}
+          x={26}
+          y={12}
+          width={32}
+          height={44}
+          rx={7}
+          fill={turn === 16 ? "#FFFFFF" : "#57429F"}
+          transform={`rotate(${turn} 42 78)`}
+          {...line}
+          strokeWidth={3}
+        />
+      ))}
+      <Mark x={54} y={42} size={24}>
+        ؟
+      </Mark>
+    </Sheet>
+  ),
+  "keep-or-give": (
+    <Sheet>
+      {[
+        { y: 5, fill: GOLD, arrow: "M56 20H28M38 11L28 20L38 29" },
+        { y: 39, fill: LAVENDER, arrow: "M28 54H56M46 45L56 54L46 63" },
+      ].map(({ y, fill, arrow }) => (
+        <g key={y}>
+          <rect
+            x={6}
+            y={y}
+            width={72}
+            height={30}
+            rx={9}
+            fill={fill}
+            {...line}
+            strokeWidth={3}
+          />
+          <path d={arrow} fill="none" {...line} strokeWidth={4} />
+        </g>
+      ))}
+    </Sheet>
+  ),
+  more: (
+    <span className="flex h-full items-end justify-center gap-2">
+      {(
+        [
+          ["1", 3],
+          ["2", 2],
+        ] as const
+      ).map(([slot, count]) => (
+        <span key={slot} className="flex flex-col items-center gap-0.5">
+          <svg viewBox="0 0 30 30" className="h-[28px] w-auto">
+            {Array.from({ length: count }, (_, at) => (
+              <rect
+                key={at}
+                x={2}
+                y={21 - at * 9}
+                width={26}
+                height={7}
+                rx={3}
+                fill={slot === "1" ? MINT : "#FFFFFF"}
+                {...line}
+                strokeWidth={2.5}
+              />
+            ))}
+          </svg>
+          <TeamMascot slot={slot} className="h-[30px] w-auto" />
+        </span>
+      ))}
+    </span>
   ),
   answer: (
     <Sheet>

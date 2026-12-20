@@ -9,7 +9,7 @@ import {
   type TrialPack,
   type TrialQuestion,
 } from "./pack";
-import { ALL_TRIAL_PACKS, CURRENT_TRIAL_PACK, trialPackById } from "./packs";
+import { ALL_TRIAL_PACKS, trialPackById } from "./packs";
 import { GAMES_1_FILES, games1, games1With } from "./packs/games-1";
 
 /** The pack as written, every picture and clip in place. */
@@ -100,7 +100,7 @@ describe("the solo trial packs", () => {
   });
 
   it("finds a pack by its id, and nothing for an unknown one", () => {
-    expect(trialPackById("games-1")).toBe(CURRENT_TRIAL_PACK);
+    expect(trialPackById("games-1")).toBe(games1);
     expect(trialPackById("games-9")).toBeUndefined();
   });
 

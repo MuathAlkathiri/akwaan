@@ -63,6 +63,27 @@ export function briefSteps(
         { text: "يختفي اللون، وأنت ترجّعه بالمؤشر.", art: "pointer" },
         { text: "الأقرب للون الصح ياخذ النقطة.", art: "nearest" },
       ];
+    case "closest":
+      return [
+        {
+          text: `لون: شوف الشعار ${COLOUR_LOOK_SECONDS} ثواني، ثم رجّع لونه.`,
+          art: "look",
+        },
+        { text: "رقم: حط المؤشر على الرقم اللي تتوقعه.", art: "number" },
+        { text: "الأقرب للصح ياخذ النقطة.", art: "nearest" },
+      ];
+    case "top5":
+      return [
+        {
+          text: `${challenge.cards.length} أسماء، 5 منهم بس من أفضل 5. دورك ثم دور ${opponentName}.`,
+          art: "deal",
+        },
+        {
+          text: `تحسه منهم؟ احتفظ فيه. تحسه فخ؟ دسّه على ${opponentName}.`,
+          art: "keep-or-give",
+        },
+        { text: "الكشف بالنهاية: اللي عنده أكثر من الـ5 يفوز.", art: "more" },
+      ];
     case "ryo":
       return ryoSteps(challenge.turns[0]?.by ?? "player", opponentName);
     case "race":

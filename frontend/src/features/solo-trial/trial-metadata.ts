@@ -14,10 +14,12 @@ const IMAGE = {
 };
 
 /** What a shared link says. Names the dare, never a game. */
-export function trialMetadata(pack: TrialPack): Metadata {
+export function trialMetadata(
+  pack: TrialPack,
+  path = `/try/${pack.id}`,
+): Metadata {
   const title = `تقدر على ${pack.opponent.name}؟`;
   const description = `${pack.challenges.length} تحديات سريعة على جوالك، بدون تسجيل.`;
-  const path = `/try/${pack.id}`;
   return {
     title,
     description,

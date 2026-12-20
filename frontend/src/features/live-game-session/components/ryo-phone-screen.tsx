@@ -234,6 +234,7 @@ export function RyoPhoneRead({
   copy,
   line,
   urgentFrom,
+  compact = false,
 }: {
   item: RyoItem;
   seconds?: number;
@@ -256,6 +257,8 @@ export function RyoPhoneRead({
   /** What the one being read said, under the title. */
   line?: ReactNode;
   urgentFrom?: number;
+  /** A long question with its options on a short phone: tighter there. */
+  compact?: boolean;
 }) {
   return (
     <PhoneFrameBody>
@@ -268,7 +271,12 @@ export function RyoPhoneRead({
         data-testid="ryo-phone-read"
         className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-[clamp(10px,2.2dvh,18px)]"
       >
-        <h1 className="m-0 text-center font-question text-[clamp(18px,3dvh,23px)] font-bold leading-[1.55] [text-wrap:balance]">
+        <h1
+          className={cn(
+            "m-0 text-center font-question text-[clamp(18px,3dvh,23px)] font-bold leading-[1.55] [text-wrap:balance]",
+            compact && "[@media(max-height:720px)]:leading-[1.35]",
+          )}
+        >
           <BidiText>{authoredText(item.prompt)}</BidiText>
         </h1>
         {replay && <div className="mt-2">{replay}</div>}
@@ -329,8 +337,11 @@ export function RyoPhoneRead({
                 )}
               </>
             );
-            const shape =
-              "box-border w-full min-h-[clamp(78px,13dvh,104px)] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-lobby-panel px-[18px] py-[clamp(6px,1.5dvh,12px)] text-center font-play text-[17px] font-medium leading-[26px] text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]";
+            const shape = cn(
+              "box-border w-full min-h-[clamp(78px,13dvh,104px)] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-lobby-panel px-[18px] py-[clamp(6px,1.5dvh,12px)] text-center font-play text-[17px] font-medium leading-[26px] text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+              compact &&
+                "[@media(max-height:720px)]:min-h-0 [@media(max-height:720px)]:py-0.5 [@media(max-height:720px)]:leading-[22px] [@media(max-height:720px)]:[&>strong]:leading-8",
+            );
             return canAct ? (
               <button
                 key={decision}

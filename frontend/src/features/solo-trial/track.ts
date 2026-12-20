@@ -36,7 +36,7 @@ export function trialSource(search: string): TrialSource {
 
 /** Counts one step. Never awaited and never heard from: play does not need it. */
 export function trackTrial(
-  pack: TrialPack,
+  pack: Pick<TrialPack, "id" | "version">,
   source: TrialSource,
   event: TrialEvent,
 ): void {

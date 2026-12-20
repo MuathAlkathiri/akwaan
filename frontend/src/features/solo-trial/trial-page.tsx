@@ -7,11 +7,13 @@ import {
   useRef,
   useState,
   type ComponentType,
+  type ReactNode,
 } from "react";
 import Image from "next/image";
 import { WorldRays } from "@/components/akwaan/world-rays";
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
 import { briefSteps, TrialBrief } from "./brief";
+import { ClosestChallenge } from "./challenges/closest-challenge";
 import { ColourChallenge } from "./challenges/colour-challenge";
 import { RaceChallenge } from "./challenges/race-challenge";
 import { RyoChallenge } from "./challenges/ryo-challenge";
@@ -21,6 +23,7 @@ import {
   useScreen,
   type ChallengeProps,
 } from "./challenges/shared";
+import { Top5Challenge } from "./challenges/top5-challenge";
 import type { TrialChallenge, TrialChallengeOf, TrialPack } from "./pack";
 import { ResultScreen } from "./result-screen";
 import { trialResult, type ChallengeResult, type TrialResult } from "./rules";
@@ -45,6 +48,10 @@ const CHALLENGES: {
     name: "تذكّر اللون",
     play: ColourChallenge,
   },
+  closest: {
+    name: "مين أقرب",
+    play: ClosestChallenge,
+  },
   ryo: {
     name: "اقرأ خصمك",
     play: RyoChallenge,
@@ -53,10 +60,14 @@ const CHALLENGES: {
     name: "المرحلة",
     play: RaceChallenge,
   },
+  top5: {
+    name: "أفضل 5",
+    play: Top5Challenge,
+  },
 };
 
 // Below the shortest phone it is drawn for, the page scrolls instead of cutting.
-const FRAME =
+export const TRIAL_FRAME =
   "relative isolate mx-auto flex h-[100dvh] min-h-[600px] w-full max-w-[430px] flex-col overflow-hidden bg-white";
 
 /**
@@ -64,7 +75,14 @@ const FRAME =
  * the browser; the server only hears the anonymous counts, and the game plays
  * the same when it does not.
  */
-export function TrialPage({ pack }: { pack: TrialPack }) {
+export function TrialPage({
+  pack,
+  startAtOnce = false,
+}: {
+  pack: TrialPack;
+  /** Already chosen on the screen before: only a run to go on with asks. */
+  startAtOnce?: boolean;
+}) {
   const [state, dispatch] = useReducer(
     trialReducer(pack.challenges.length),
     INTRO,
@@ -93,9 +111,13 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
 
   useEffect(() => {
     source.current = trialSource(window.location.search);
-    setSaved(readTrialSave(pack).progress);
+    const { progress } = readTrialSave(pack);
+    setSaved(progress);
     count("open");
-  }, [pack, count]);
+    if (!startAtOnce || progress) return;
+    count("start");
+    dispatch({ type: "start" });
+  }, [pack, count, startAtOnce]);
 
   const upcoming =
     state.step === "brief" ? pack.challenges[state.index] : undefined;
@@ -132,23 +154,34 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
 
   if (state.step === "intro") {
     return (
-      <TapGuard className={FRAME}>
-        <Intro
-          pack={pack}
-          onStart={start}
-          onResume={
-            saved
-              ? () => dispatch({ type: "resume", results: saved })
-              : undefined
-          }
-        />
+      <TapGuard className={TRIAL_FRAME}>
+        <Intro pack={pack}>
+          {saved ? (
+            <>
+              <TrialButton
+                onClick={() => dispatch({ type: "resume", results: saved })}
+              >
+                كمّل
+              </TrialButton>
+              <button
+                type="button"
+                onClick={start}
+                className="min-h-[44px] px-3 text-[18px] font-bold text-brand-navy underline decoration-2 underline-offset-[6px]"
+              >
+                من البداية
+              </button>
+            </>
+          ) : (
+            <TrialButton onClick={start}>ابدأ</TrialButton>
+          )}
+        </Intro>
       </TapGuard>
     );
   }
 
   if (state.step === "result") {
     return (
-      <TapGuard className={FRAME}>
+      <TapGuard className={TRIAL_FRAME}>
         {final && (
           <ResultScreen
             pack={pack}
@@ -173,7 +206,7 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
   const Play = play as ComponentType<ChallengeProps<TrialChallenge>>;
 
   return (
-    <TapGuard className={FRAME}>
+    <TapGuard className={TRIAL_FRAME}>
       {state.step === "brief" ? (
         <TrialBrief
           tag={`التحدي ${index + 1} من ${pack.challenges.length}`}
@@ -195,14 +228,13 @@ export function TrialPage({ pack }: { pack: TrialPack }) {
   );
 }
 
-function Intro({
+/** The dare, above whatever the player may press. */
+export function Intro({
   pack,
-  onStart,
-  onResume,
+  children,
 }: {
   pack: TrialPack;
-  onStart: () => void;
-  onResume?: () => void;
+  children: ReactNode;
 }) {
   const { name } = pack.opponent;
   useScreen("intro");
@@ -235,20 +267,7 @@ function Intro({
         </p>
       </div>
       <div className="flex flex-none flex-col items-center gap-2">
-        {onResume ? (
-          <>
-            <TrialButton onClick={onResume}>كمّل</TrialButton>
-            <button
-              type="button"
-              onClick={onStart}
-              className="min-h-[44px] px-3 text-[18px] font-bold text-brand-navy underline decoration-2 underline-offset-[6px]"
-            >
-              من البداية
-            </button>
-          </>
-        ) : (
-          <TrialButton onClick={onStart}>ابدأ</TrialButton>
-        )}
+        {children}
         <p className="m-0 mt-1 text-[16px] leading-6 text-brand-slate">
           {name} خصم تجريبي، وحركاته نفسها للكل
         </p>

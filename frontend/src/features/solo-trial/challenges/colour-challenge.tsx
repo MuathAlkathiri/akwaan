@@ -131,7 +131,7 @@ function ColourSubject({
   );
 }
 
-function ColourRound({
+export function ColourRound({
   item,
   address,
   onShown,
@@ -243,7 +243,7 @@ function Swatch({ label, hue }: { label: string; hue: number | null }) {
   );
 }
 
-function ColourReveal({
+export function ColourReveal({
   item,
   address,
   hue,
