@@ -8,6 +8,7 @@
 ## Strong Content Territories
 - منتج بغلافه واسمه مغطّى: «وش هالمنتج؟».
 - أصله من وين؟ المفاجأة (فيمتو ← بريطانيا).
+- أسئلة بقالة سهلة ويومية لـ«اقرأ خصمك»: النكهة والحشوة، لون الكيس والشكل، الشعار المشهور، وفروقات يومية بسيطة بين المنتجات.
 - كم عمر المنتج، بين مرساتين.
 - لون غلاف منتج معروف.
 
@@ -190,6 +191,10 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `dish-ingredients` | لا تحرقها: مكوّنات الطبق | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | la_tahriqha | paused |
 | `food-photo` | وش هالمنتج؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `product-origin` | أصله من وين؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `snack-flavor-and-filling-open` | النكهة والحشوة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `snack-pack-and-look-open` | لون الكيس والشكل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `snack-slogan-open` | الشعار والجملة المشهورة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `snack-everyday-pick-open` | مين فيهم؟ (فروقات سهلة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `who-makes-it` | مين يصنعها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `order-position` | بين مرجعين | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
@@ -277,6 +282,125 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
         }
       ],
       "capacity": 40
+    },
+    {
+      "familyKey": "snack-flavor-and-filling-open",
+      "name": "النكهة والحشوة",
+      "description": "سؤال سهل ومباشر عن النكهة الأساسية أو الحشوة المعروفة لمنتج بقالة يومي في السعودية والخليج (شوكولاتة، بطاطس، مشروبات، بسكويت). ممنوع التفاصيل العلمية المعقدة أو المكوّنات الفرعية؛ المطلوب النكهة أو الحشوة اللي يعرفها كل من يشتري من البقالة (مثل: باونتي ← جوز هند، سنيكرز ← فول سوداني، ليز الأصفر ← ملح، فيمتو ← توت وعنب). الخيارات الأربعة قريبة ومن نفس الفئة وإجابة واحدة صحيحة بلا خلاف.",
+      "playerSolve": "تذكّر طعم المنتج وحشوته من واقع البقالة اليومي.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "core-filling",
+          "name": "الحشوة أو المكوّن الأساسي",
+          "brief": "«شوكلاتة {منتج} وش الحشوة الأساسية داخلها؟» (باونتي ← جوز هند، سنيكرز ← فول سوداني)"
+        },
+        {
+          "key": "classic-flavor",
+          "name": "النكهة الكلاسيك",
+          "brief": "«كيس {منتج} بلونه المشهور أي نكهة؟» (ليز الأصفر ← ملح، دوريتوس الأحمر ← جبن ناتشو)"
+        }
+      ]
+    },
+    {
+      "familyKey": "snack-pack-and-look-open",
+      "name": "لون الكيس والشكل",
+      "description": "سؤال سهل وبصري من ذاكرة البقالة اليومية عن لون كيس أو علبة منتج مشهور أو شكله المميّز في السوبرماركت السعودي (مثل: إندومي خضار ← أخضر، برينقلز أصلي ← أحمر، توبليرون ← مثلث، سفن أب ← شفاف، شيتوس ← فهد). ممنوع المنتجات النادرة أو الشخصيات الأجنبية غير المعروفة في الخليج. الخيارات الأربعة واضحة ومباشرة وإجابة واحدة صحيحة ومؤكدة.",
+      "playerSolve": "تخيّل الكيس أو العلبة على رف البقالة واختر الشكل أو اللون الصح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "pack-color",
+          "name": "لون الكيس أو العلبة",
+          "brief": "«{منتج} بنكهته الأصلية أي لون كيسه أو علبته؟» (إندومي خضار ← أخضر، برينقلز أصلي ← أحمر)"
+        },
+        {
+          "key": "shape-and-look",
+          "name": "الشكل والمظهر المميّز",
+          "brief": "«وش الشكل أو العلامة المميّزة لـ {منتج}؟» (توبليرون ← مثلث، شيتوس ← فهد، سفن أب ← شفاف)"
+        }
+      ]
+    },
+    {
+      "familyKey": "snack-slogan-open",
+      "name": "الشعار والجملة المشهورة",
+      "description": "سؤال سهل وممتع عن شعار أو جملة إعلانية شهيرة جداً لمنتج بقالة يعرفها الناس في السعودية والخليج (مثل: «إنت مو إنت وإنت جيعان» ← سنيكرز، «خذ لك بريك» ← كيت كات، «يعطيك جوانح» ← ريد بول). ممنوع الشعارات القديمة المنسية أو الإعلانات الأجنبية اللي ما انتشرت هنا؛ فقط الشعارات المشهورة والمؤكدة.",
+      "playerSolve": "اربط الجملة الإعلانية المشهورة بالمنتج الصح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "famous-slogan",
+          "name": "صاحب الشعار",
+          "brief": "«أي منتج بقالة شعاره المشهور «{شعار}»؟» (إنت مو إنت وإنت جيعان ← سنيكرز، خذ لك بريك ← كيت كات)"
+        }
+      ]
+    },
+    {
+      "familyKey": "snack-everyday-pick-open",
+      "name": "مين فيهم؟ (فروقات سهلة)",
+      "description": "مقارنة سهلة ومباشرة بين 4 منتجات بقالة مشهورة في السعودية والخليج، وواحد بس ينطبق عليه الوصف اليومي البسيط (مثل: أي شوكلاتة تجي إصبعين في نفس الكيس؟ ← تويكس؛ أي مشروب معروف بقطع الفواكه داخل العلبة؟ ← راني؛ وش الفرق الأشهر بين سنيكرز ومارس؟). ممنوع أسئلة الشركات المالكة أو تواريخ التأسيس المعقدة؛ المطلوب معرفة يومية سهلة وممتعة لقراءة الخصم.",
+      "playerSolve": "فرّق بين منتجات البقالة اليومية واختر الوحيد اللي ينطبق عليه الوصف.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-product",
+          "name": "أي منتج فيهم؟",
+          "brief": "«أي منتج من هذولا ينطبق عليه {وصف بقالة بسيط ومشهور}؟» (إصبعين في الكيس ← تويكس، قطع فواكه ← راني)"
+        },
+        {
+          "key": "simple-difference",
+          "name": "الفرق السهل بين منتجين",
+          "brief": "«وش الفرق الأشهر بين {منتج ١} و{منتج ٢}؟» (سنيكرز فيه فول سوداني ومارس لا)"
+        }
+      ]
     },
     {
       "familyKey": "who-makes-it",
