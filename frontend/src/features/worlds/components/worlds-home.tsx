@@ -453,13 +453,12 @@ function AkwaanHero({
     // 1.25rem, which is taken off here.
     <section className="relative z-10 mx-auto flex w-full max-w-[75rem] flex-wrap-reverse items-center justify-center gap-[clamp(1.25rem,5vw,4.5rem)] px-2 pb-[clamp(1.5rem,3vw,2.5rem)] pt-[calc(clamp(1.25rem,5vw,4.5rem)_-_1.25rem)] sm:px-0">
       <div className="flex min-w-0 max-w-[35rem] flex-1 basis-[21.25rem] flex-col gap-[clamp(1rem,2vw,1.5rem)]">
-        <h1 className="font-display text-[clamp(2.375rem,4.5vw,3.875rem)] font-black leading-[1.35] text-brand-navy">
-          {/* The numeral is set in the body face on purpose: the display face
-              draws Arabic beautifully and Western digits stiffly, and this
-              digit is the first thing on the page. */}
-          <span className="font-body font-bold">3</span> عوالم مختلفة
+        <h1 className="akwaan-logo-title text-[clamp(2.75rem,4.7vw,4.125rem)] leading-[1.4]">
+          3 عوالم مختلفة
           <br />
-          <span className="text-brand-purple">منافسة واحدة</span>
+          {/* The palette's light purple: the brand's own is too heavy inside
+              the navy outline. */}
+          <span className="text-[hsl(var(--lobby-line))]">منافسة واحدة</span>
         </h1>
 
         {/* The name opens the lead on purpose: it is what ties «أكوان» to

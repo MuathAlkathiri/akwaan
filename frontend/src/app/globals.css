@@ -177,15 +177,16 @@
 @layer base {
   :root {
     /* ── Type ──────────────────────────────────────────────────────────── */
-    /* One voice for the whole site, Lalezar, and one exception: the question
-       and its choices are Noto Kufi (`font-question`). `body`, `display` and
-       `play` stay as names for where text sits; all three are Lalezar. The
+    /* One voice for the whole site, Estedad at 900, and the question with its
+       choices one step lighter at 800 (`font-question`). `body`, `display` and
+       `play` stay as names for where text sits; all three are the same face.
+       Lalezar draws the logo-style titles only (`.akwaan-logo-title`). The
        files are loaded in app/layout.tsx. */
-    --font-body: var(--font-lalezar);
-    --font-display: var(--font-lalezar);
-    --font-play: var(--font-lalezar);
-    --font-question: var(--font-kufi);
-    --font-numeral: var(--font-lalezar-digits), var(--font-lalezar);
+    --font-body: var(--font-estedad);
+    --font-display: var(--font-estedad);
+    --font-play: var(--font-estedad);
+    --font-question: var(--font-estedad-question);
+    --font-numeral: var(--font-estedad);
     --text-body: 1.0625rem;
     --text-small: 0.9375rem;
     --tail-room: 0.15em;
@@ -359,6 +360,7 @@
   :root:has([data-admin-surface]) {
     --font-body: var(--font-readex);
     --font-display: var(--font-kufi);
+    --font-question: var(--font-kufi);
     --font-numeral: var(--font-readex);
     --text-body: 1rem;
     --text-small: 0.875rem;
@@ -657,7 +659,7 @@
     }
   }
 
-  /* Lalezar's and Kufi's tails («ي», «ع», «ج») hang below a tight line, and a
+  /* Estedad's tails («ي», «ع», «ج») hang below a tight line, and a
      label that clips its text cut them off. The clip reaches a little lower;
      the margin takes the room back, so nothing around it moves. */
   :where(.truncate:not(.rounded-full), [class*="line-clamp-"]) {
@@ -671,6 +673,42 @@
     font-variant-numeric: tabular-nums;
     direction: ltr;
     unicode-bidi: isolate;
+  }
+
+  /* A title drawn like the أكوان logo: Lalezar in cream, a thick navy outline
+     behind the letters, a hard navy shadow. For the big moments only — the home
+     headline, a challenge's opening, a win, and whose turn it is on the TV.
+     `--logo-fill` recolours the letters. Leave a line about 1.35 tall: the
+     outline reaches past the letters.
+
+     The shadows are the outline for browsers that draw a text stroke over the
+     letters instead of behind them (Chrome before 123, so many televisions);
+     `light-dark()` arrived in the same Chrome and tells the two apart. */
+  .akwaan-logo-title {
+    --logo-fill: #fbf7ea;
+    --logo-line: hsl(var(--brand-navy));
+    font-family: var(--font-lalezar), ui-sans-serif, system-ui, sans-serif;
+    color: var(--logo-fill);
+    text-shadow:
+      0.09em 0 var(--logo-line),
+      -0.09em 0 var(--logo-line),
+      0 0.09em var(--logo-line),
+      0 -0.09em var(--logo-line),
+      0.064em 0.064em var(--logo-line),
+      -0.064em 0.064em var(--logo-line),
+      0.064em -0.064em var(--logo-line),
+      -0.064em -0.064em var(--logo-line),
+      0.11em 0.15em var(--logo-line),
+      0.02em 0.17em var(--logo-line);
+  }
+  @supports (color: light-dark(red, red)) {
+    .akwaan-logo-title {
+      text-shadow: none;
+      -webkit-text-stroke: 0.18em var(--logo-line);
+      paint-order: stroke fill;
+      stroke-linejoin: round;
+      filter: drop-shadow(0.045em 0.08em 0 var(--logo-line));
+    }
   }
 }
 
@@ -975,10 +1013,14 @@
     transform: none;
   }
 
+  /* Zero, not a token 1ms: with any length at all, every element on the page
+     starts a transition of every property it changes. The drawn boards resize
+     several times while the stage is fitted, and Chrome left their marks where
+     the last of those transitions began, outside their cells. */
   *,
   *::before,
   *::after {
-    transition-duration: 1ms !important;
+    transition-duration: 0s !important;
   }
 
   ::view-transition-group(*),

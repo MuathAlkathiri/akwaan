@@ -188,7 +188,7 @@ export function ResultScreen({
             className={cn("w-auto", won ? "h-[6dvh]" : "h-[10dvh]")}
           />
         </div>
-        <h1 className="m-0 text-[34px] font-bold leading-[48px]">
+        <h1 className="akwaan-logo-title m-0 text-[38px] leading-[54px]">
           {won
             ? `غلبت ${opponentName} `
             : lost

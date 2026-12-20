@@ -21,15 +21,22 @@ import { Fragment } from "react";
 
 /**
  * A run of Latin letters, digits and the punctuation that binds them together
- * (`-`, `/`, `:`, `.`, `,`, `–`, `+`, `%`, `×`), so `2003-04`, `3/4`, `12:30`,
- * `v1.2` and `EPL 2024` each stay one island instead of fragmenting.
+ * (`-`, `/`, `:`, `.`, `,`, `–`, `+`, `%`, `×`, `'`, `’`, `&`), so `2003-04`, `3/4`, `12:30`,
+ * `v1.2`, `Schindler's List` and `EPL 2024` each stay one island instead of fragmenting.
  */
-const LTR_RUN = /[A-Za-z0-9][A-Za-z0-9\s\-/:.,–+%×_]*[A-Za-z0-9%]|[A-Za-z0-9]/g;
+const LTR_RUN = /[A-Za-z0-9][A-Za-z0-9\s\-/:.,–+%×_'’&]*[A-Za-z0-9%]|[A-Za-z0-9]/g;
+
+const ARABIC = /[\u0600-\u06ff]/;
 
 /** The isolated pieces of a string, in order. */
 export function bidiSegments(
   text: string,
 ): Array<{ text: string; ltr: boolean }> {
+  // «Mamma Mia!» has no Arabic to sit inside: it is one island, its closing
+  // mark included, or the mark would land on the wrong side of the name.
+  if (/[A-Za-z]/.test(text) && !ARABIC.test(text)) {
+    return [{ text, ltr: true }];
+  }
   const segments: Array<{ text: string; ltr: boolean }> = [];
   let cursor = 0;
   for (const match of text.matchAll(LTR_RUN)) {

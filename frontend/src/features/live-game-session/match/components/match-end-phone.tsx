@@ -174,7 +174,7 @@ export function MatchEndPhone({
             outcome === "win" && "mt-[min(3.848cqh,30px)]",
           )}
         />
-        <h1 className="m-0 mt-[min(1.028cqh,8px)] text-[36px] font-bold leading-[52px]">
+        <h1 className="akwaan-logo-title m-0 mt-[min(1.028cqh,8px)] text-[40px] leading-[56px]">
           {copy.title}
         </h1>
         <p
