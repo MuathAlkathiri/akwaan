@@ -198,7 +198,13 @@ publisher material, supported by reliable gameplay evidence when needed.
     "unpicturable": [
       {
         "kind": "perk",
-        "terms": ["perk", "perks", "perk-a-cola", "بيرك", "بيركات"],
+        "terms": [
+          "perk",
+          "perks",
+          "perk-a-cola",
+          "بيرك",
+          "بيركات"
+        ],
         "reason": "a Zombies Perk-a-Cola is only ever seen as a machine or can with its name across it, and a multiplayer perk icon exists only as a thumbnail too small to show, so no picture of a perk works.",
         "instead": "a weapon, a wonder weapon, a Zombies power-up (Max Ammo, Insta-Kill, Nuke, Carpenter), a killstreak in action, a piece of equipment in the world, or a map."
       }
@@ -5050,6 +5056,215 @@ publisher material, supported by reliable gameplay evidence when needed.
             "step": 1,
             "unit": "لفل"
           }
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-clue-card-open",
+      "name": "عرفه من تلميح",
+      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) في القنبلة عن شخصية أو سلاح أو خريطة أو بيرك أو Killstreak شهير في Call of Duty. التلميح جملة واحدة واضحة بلهجة سعودية بدون ذكر الاسم أو جزء منه، واللاعب يكتب الاسم الصحيح. مفتوحة بلا سقف ويتحقق المحرك من المعلومة عبر `fact-verify`.",
+      "playerSolve": "اقرأ التلميح السريع واربطه بالاسم الصحيح فورًا.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "signature-clue",
+          "name": "صفة ما تخطئها",
+          "brief": "تلميح سريع عن ميزة أو قدرة أو علامة فارقة لـ شخصية أو سلاح أو خريطة أو بيرك أو Killstreak شهير في Call of Duty."
+        },
+        {
+          "key": "iconic-role-or-title",
+          "name": "لقبه أو دوره المشهور",
+          "brief": "لقب أو دور معروف بين اللاعبين يدل على عنصر واحد فقط في كول أوف ديوتي."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-gameplay-mechanics-open",
+      "name": "أسرار وميكانيكيات اللعب",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن الأسلحة، البيركات، الـKillstreaks، طور Zombies، وخرائط Multiplayer وWarzone (مع تحديد الجزء دائمًا مثل MW2 2009 أو BO2 أو BO3). يركّز على تفصيل لعب حقيقي يختبر خبرة اللاعب ويفتح نقاشًا على الطاولة (يقين 40–80%)، مع 3 خيارات غلط قريبة ومؤكدة. مفتوحة بلا سقف ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "اعتمد على خبرتك داخل اللعب وحدّد الميكانيكية الصحيحة بين 4 خيارات قريبة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "how-it-works",
+          "name": "كيف تشتغل؟",
+          "brief": "تفصيل لعب حقيقي حول الأسلحة، البيركات، الـKillstreaks، طور Zombies، وخرائط Multiplayer وWarzone (مع تحديد الجزء دائمًا مثل MW2 2009 أو BO2 أو BO3)."
+        },
+        {
+          "key": "in-match-scenario",
+          "name": "موقف داخل القيم",
+          "brief": "سيناريو لعب محدد في كول أوف ديوتي والنتيجة المؤكدة التي تحصل فيه."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-story-and-lore-open",
+      "name": "القصة والشخصيات",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن شخصيات القصة (برايس، غوست، سوب، ماكاروف، ميسون، وودز)، مهام الحملة الشهيرة، وقصة الزومبي. أسئلة ممتعة ومفاجئة يعرفها محبّو اللعبة (ممنوع حرق ألعاب حديثة جدًا أو معلومات ويكيبيديا جافة). مفتوحة بلا سقف ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "تذكّر القصة والعلاقات بين الشخصيات واختر الجواب الصحيح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "character-origin",
+          "name": "قصة وعلاقة شخصية",
+          "brief": "حقيقة قصصية أو علاقة معروفة بين شخصيات في كول أوف ديوتي."
+        },
+        {
+          "key": "iconic-moment",
+          "name": "موقف ما يُنسى",
+          "brief": "حدث أو تفصيل شهير في قصة أو تاريخ كول أوف ديوتي."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-which-one-open",
+      "name": "مين فيهم؟",
+      "description": "سؤال «اقرأ خصمك» يعرض 4 أسلحة أو خرائط أو شخصيات أو أجزاء من Call of Duty، وواحد فقط منها تنطبق عليه المعلومة أو السبق أو الاستثناء المذكور في السؤال. الخيارات متقاربة ومقنعة، ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "قارن بين الخيارات الأربعة المتقاربة واصطد الوحيد الذي تنطبق عليه المعلومة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "unique-match",
+          "name": "الوحيد اللي فيه هالميزة",
+          "brief": "4 خيارات من كول أوف ديوتي وواحد فقط تنطبق عليه الصفة أو السبق المذكور."
+        },
+        {
+          "key": "odd-one-out",
+          "name": "المختلف بينهم",
+          "brief": "4 عناصر من كول أوف ديوتي ثلاثة منها تشترك في قاعدة واضحة وواحد فقط يختلف."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-myth-or-fact-open",
+      "name": "خرافة وإلا حقيقة",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات يصحّح معلومة شائعة أو يكشف حقيقة غير متوقعة بين لاعبي كول أوف ديوتي (كواليس تطوير، قاعدة لعب، أو تفصيل مخفي)، ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "لا تنخدع بالمتداول بين اللاعبين واختر الحقيقة المؤكدة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "surprising-truth",
+          "name": "معلومة تصدم اللاعبين",
+          "brief": "حقيقة مفاجئة أو تصحيح اعتقاد شائع في كول أوف ديوتي."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-world-numbers-open",
+      "name": "أرقام من عالم اللعبة",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن عدد الخرائط أو المهام أو الزعماء أو البيركات أو أسعار/نقاط ثابتة في جزء محدد من Call of Duty. يُثبَّت الجزء أو الإصدار داخل السؤال لتجنّب تغيّر الأرقام مع التحديثات، ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "قدّر الرقم الأقرب على المؤشّر من خبرتك باللعبة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "count-and-scale",
+          "name": "كم عددها؟",
+          "brief": "عدد ثابت وموثّق في جزء محدد من كول أوف ديوتي (شخصيات، خرائط، مهام، زعماء، أو عناصر)."
+        },
+        {
+          "key": "release-or-milestone",
+          "name": "سنة أو محطة تاريخية",
+          "brief": "سنة إصدار أو مدة تاريخية ثابتة في سلسلة كول أوف ديوتي."
+        }
+      ]
+    },
+    {
+      "familyKey": "vg-record-stats-open",
+      "name": "أرقام ومواصفات اللعب",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام لعب ثابتة ومشهورة في كول أوف ديوتي (مثل نقاط أو تكلفة أو وقت أو مستوى أو سعة في جزء/طور محدد بوضوح). يتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "احسبها من تجربتك داخل القيم وحط المؤشّر على أقرب رقم.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "marhala": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "in-game-value",
+          "name": "رقم داخل القيم",
+          "brief": "قيمة لعب ثابتة ومعلومة في جزء وإصدار محددين من كول أوف ديوتي."
         }
       ]
     }

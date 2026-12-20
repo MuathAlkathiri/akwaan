@@ -9,16 +9,26 @@ import { isComposedFamily, isComposedVisualFamily } from './composed-visuals';
 
 const ROOT = resolve(__dirname, '../../../../..');
 const BASE = 'ai/.opencode/skills/worlds/video-games/scopes';
+const VG_OPEN_FAMILIES = new Set([
+  'vg-clue-card-open',
+  'vg-gameplay-mechanics-open',
+  'vg-story-and-lore-open',
+  'vg-which-one-open',
+  'vg-myth-or-fact-open',
+  'vg-world-numbers-open',
+  'vg-record-stats-open',
+]);
+
 const COUNTS: Record<string, number> = {
-  'marvel-rivals': 12,
-  valorant: 11,
-  'call-of-duty': 11,
-  minecraft: 14,
-  gta: 20,
-  overwatch: 11,
-  fifa: 11,
-  'god-of-war': 13,
-  'resident-evil': 10,
+  'marvel-rivals': 19,
+  valorant: 18,
+  'call-of-duty': 18,
+  minecraft: 21,
+  gta: 27,
+  overwatch: 18,
+  fifa: 18,
+  'god-of-war': 20,
+  'resident-evil': 17,
 };
 const SHARED = [
   'place-and-map',
@@ -189,7 +199,7 @@ describe('approved Video Games family catalogs', () => {
     scopes: Record<string, unknown>;
   };
 
-  it('registers exactly the nine approved scopes and 113 scoped families', () => {
+  it('registers exactly the nine approved scopes and 176 scoped families', () => {
     expect(manifest.worlds['video-games'].scopes).toEqual(
       Object.keys(COUNTS).sort(),
     );
@@ -325,7 +335,7 @@ describe('approved Video Games family catalogs', () => {
         }
       }
     }
-    expect(total).toBe(113);
+    expect(total).toBe(176);
     expect(sharedUses).toBe(28);
   });
 
@@ -412,7 +422,7 @@ describe('approved Video Games family catalogs', () => {
       new Set(['recognize-sound', 'who-said-it']),
     );
     expect(drawn('bomb')).toEqual(
-      new Set(['place-and-map', 'visual-recognition']),
+      new Set(['place-and-map', 'visual-recognition', 'vg-clue-card-open']),
     );
   });
 
@@ -505,7 +515,9 @@ describe('approved Video Games family catalogs', () => {
         seed: 'd-132',
       }).slots.map((slot) => slot.familyKey),
     );
-    expect([...drawn].sort()).toEqual(['ultimate-owner', 'wrong-role']);
+    expect(
+      [...drawn].filter((k) => !VG_OPEN_FAMILIES.has(k!)).sort(),
+    ).toEqual(['ultimate-owner', 'wrong-role']);
   });
 
   it.each([
@@ -651,7 +663,9 @@ describe('approved Video Games family catalogs', () => {
             expect([world, scope, family.familyKey]).toEqual([
               world,
               scope,
-              'character-colour-recall',
+              world === 'animals'
+                ? 'animal-colour-recall'
+                : 'character-colour-recall',
             ]);
             checked += 1;
           }
@@ -788,9 +802,11 @@ describe('approved Video Games family catalogs', () => {
         },
         seed: `approved-angles-${scope}`,
       });
-      // The D-134 types share مين أقرب; this holds the numeric ones.
+      // The D-134 types and open text families share مين أقرب; this holds the original numeric ones.
       const numericSlots = result.slots.filter(
-        (slot) => !CLOSEST_MODES_OPENED.has(`${scope}/${slot.familyKey}`),
+        (slot) =>
+          !CLOSEST_MODES_OPENED.has(`${scope}/${slot.familyKey}`) &&
+          !VG_OPEN_FAMILIES.has(slot.familyKey!),
       );
       expect(numericSlots.length).toBeGreaterThan(2);
 
@@ -1016,9 +1032,14 @@ describe('approved Video Games family catalogs', () => {
         seed: `re-ryo-${run}`,
       });
       for (const slot of slots) {
-        expect(['missing-symbol', 'where-it-happens']).toContain(
-          slot.familyKey,
-        );
+        expect([
+          'missing-symbol',
+          'where-it-happens',
+          'vg-gameplay-mechanics-open',
+          'vg-story-and-lore-open',
+          'vg-which-one-open',
+          'vg-myth-or-fact-open',
+        ]).toContain(slot.familyKey);
       }
       // Every slot of both families is a bank entry: nothing is invented.
       const { plans, unplanned } = planFamilyBank({
@@ -1027,7 +1048,9 @@ describe('approved Video Games family catalogs', () => {
         seed: `re-ryo-bank-${run}`,
       });
       expect(unplanned).toEqual([]);
-      expect(plans.size).toBe(slots.length);
+      expect(plans.size).toBe(
+        slots.filter((s) => !VG_OPEN_FAMILIES.has(s.familyKey!)).length,
+      );
       const lead = (prefix: string) =>
         [...plans.values()].filter((plan) =>
           plan.entry.subject?.[0].startsWith(prefix),
@@ -1276,7 +1299,14 @@ describe('approved Video Games family catalogs', () => {
     });
     expect(slots).toHaveLength(20);
     for (const slot of slots) {
-      expect(['wrong-role', 'ability-owner']).toContain(slot.familyKey);
+      expect([
+        'wrong-role',
+        'ability-owner',
+        'vg-gameplay-mechanics-open',
+        'vg-story-and-lore-open',
+        'vg-which-one-open',
+        'vg-myth-or-fact-open',
+      ]).toContain(slot.familyKey);
     }
     const { plans, unplanned } = planFamilyBank({
       families,
@@ -1284,7 +1314,9 @@ describe('approved Video Games family catalogs', () => {
       seed: 'val-ryo-bank',
     });
     expect(unplanned).toEqual([]);
-    expect(plans.size).toBe(20);
+    expect(plans.size).toBe(
+      slots.filter((s) => !VG_OPEN_FAMILIES.has(s.familyKey!)).length,
+    );
   });
 
   describe('read-your-opponent second homes in GTA and Call of Duty (D-114, 2026-12-12)', () => {
@@ -1468,12 +1500,13 @@ describe('approved Video Games family catalogs', () => {
         const ours = slots.filter((slot) => slot.familyKey === familyKey);
         expect(ours.length).toBeGreaterThan(0);
         for (const slot of slots) {
-          if (slot.familyKey !== familyKey)
+          if (slot.familyKey !== familyKey && !VG_OPEN_FAMILIES.has(slot.familyKey!))
             expect([
               'call-of-duty/specialist-kit',
               'call-of-duty/zombies-lab',
             ]).toContain(`${scope}/${slot.familyKey}`);
-          else expect(slot.variantKey).toBe(textVariant);
+          else if (slot.familyKey === familyKey)
+            expect(slot.variantKey).toBe(textVariant);
           expect(slot.evidenceType).toBe('none');
           expect(slot.imageAcquisition).toBeUndefined();
         }
@@ -1483,7 +1516,9 @@ describe('approved Video Games family catalogs', () => {
           seed: `${scope}-ryo`,
         });
         expect(unplanned).toEqual([]);
-        expect(plans.size).toBe(count);
+        expect(plans.size).toBe(
+          slots.filter((s) => !VG_OPEN_FAMILIES.has(s.familyKey!)).length,
+        );
         // One question per game or entry while another is left.
         const firsts = [...plans.values()]
           .filter((plan) => bank.includes(plan.entry))
@@ -1642,8 +1677,8 @@ describe('approved Video Games family catalogs', () => {
         worldKey: 'video-games',
         scopeKey: 'fifa',
         mechanicKey,
-        count: 8,
-        difficultyQuotas: { medium: 8 },
+        count: 24,
+        difficultyQuotas: { medium: 24 },
         catalog,
         seed: `fc-gate-1-${mechanicKey}`,
       });
@@ -1652,7 +1687,8 @@ describe('approved Video Games family catalogs', () => {
       const homeSlots = result.slots.filter(
         (slot) =>
           !CLOSEST_MODES_OPENED.has(`fifa/${slot.familyKey}`) &&
-          !FIFA_TEXT_BANKS.has(slot.familyKey),
+          !FIFA_TEXT_BANKS.has(slot.familyKey) &&
+          !VG_OPEN_FAMILIES.has(slot.familyKey!),
       );
       expect(new Set(homeSlots.map((slot) => slot.familyKey))).toEqual(
         new Set([home.family]),
@@ -1672,9 +1708,11 @@ describe('approved Video Games family catalogs', () => {
       seed: 'fc-gate-1-bomb',
     });
     expect(new Set(bomb.slots.map((slot) => slot.familyKey))).toEqual(
-      new Set(['masked-player-card']),
+      new Set(['masked-player-card', 'vg-clue-card-open']),
     );
-    for (const slot of bomb.slots) {
+    for (const slot of bomb.slots.filter(
+      (s) => s.familyKey === 'masked-player-card',
+    )) {
       expect(slot.variantKey).toBe('walkout');
       expect(slot.variantPrompt).toBe('مين هذا اللاعب؟');
     }
@@ -1843,9 +1881,13 @@ describe('approved Video Games family catalogs', () => {
       catalog,
       seed: 'ow-ryo',
     });
-    expect(new Set(slots.map((slot) => slot.familyKey))).toEqual(
-      new Set(['odd-ability', 'wrong-role']),
-    );
+    expect(
+      new Set(
+        slots
+          .map((slot) => slot.familyKey)
+          .filter((k) => !VG_OPEN_FAMILIES.has(k!)),
+      ),
+    ).toEqual(new Set(['odd-ability', 'wrong-role']));
     for (const slot of slots.filter((s) => s.familyKey === 'odd-ability'))
       expect(slot.variantKey).toBe('ability-names');
     const { plans, unplanned } = planFamilyBank({
@@ -1854,7 +1896,9 @@ describe('approved Video Games family catalogs', () => {
       seed: 'ow-ryo',
     });
     expect(unplanned).toEqual([]);
-    expect(plans.size).toBe(20);
+    expect(plans.size).toBe(
+      slots.filter((s) => !VG_OPEN_FAMILIES.has(s.familyKey!)).length,
+    );
     for (const mechanicKey of ['marhala', 'bomb', 'closest']) {
       const drawn = allocateCreativeSlots({
         worldKey: 'video-games',
@@ -1902,9 +1946,12 @@ describe('approved Video Games family catalogs', () => {
     const reBomb = draw('resident-evil', 'bomb').slots;
     expect(reBomb).toHaveLength(6);
     for (const slot of reBomb) {
-      expect(['inventory-items', 'character-picture', 'which-entry']).toContain(
-        slot.familyKey,
-      );
+      expect([
+        'inventory-items',
+        'character-picture',
+        'which-entry',
+        'vg-clue-card-open',
+      ]).toContain(slot.familyKey);
     }
     // God of War's المرحلة opened with YouTube sounds and hidden-boss ›
     // which-game (2026-12-12): see «opens god-of-war hidden-boss › which-game».
@@ -2147,11 +2194,13 @@ describe('approved Video Games family catalogs', () => {
         marhala: ['cheat-codes', ...BANKED.marhala],
         // The screenshot families left القنبلة on 2026-12-13: only the
         // banks remain, so a batch is never ALL_FAMILIES_PAUSED.
-        bomb: [...BANKED.bomb],
+        bomb: [...BANKED.bomb, 'vg-clue-card-open'],
         closest: [
           'gameplay-numbers',
           'order-position',
           'character-colour-recall',
+          'vg-world-numbers-open',
+          'vg-record-stats-open',
           ...BANKED.closest,
         ],
       };
