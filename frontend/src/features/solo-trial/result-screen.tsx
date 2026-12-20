@@ -8,9 +8,10 @@ import { TeamMascot } from "@/features/live-game-session/match/components/stage/
 import { downloadBlob, shareImageOrDownload, shareOrCopy } from "@/lib/share";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { TrialButton, useScreen } from "./challenges/shared";
+import { OpponentSays, TrialButton, useScreen } from "./challenges/shared";
 import type { TrialPack } from "./pack";
 import type { Side, TrialResult } from "./rules";
+import { resultTaunt } from "./taunts";
 import type { TrialEvent } from "./track";
 import { renderTrialCardPng, trialShareText } from "./trial-card-image";
 
@@ -188,7 +189,7 @@ export function ResultScreen({
             className={cn("w-auto", won ? "h-[6dvh]" : "h-[10dvh]")}
           />
         </div>
-        <h1 className="m-0 text-[34px] font-bold leading-[48px]">
+        <h1 className="akwaan-logo-title m-0 text-[38px] leading-[54px]">
           {won
             ? `غلبت ${opponentName} `
             : lost
@@ -224,10 +225,11 @@ export function ResultScreen({
           </strong>{" "}
           من {result.max}
         </p>
-        {shared !== result && (
-          <p className="m-0 text-[17px] leading-7 text-brand-slate">
-            تنشر أول نتيجة لك: {shared.score} من {shared.max}
-          </p>
+        {!cardUrl && (
+          <OpponentSays
+            opponentName={opponentName}
+            line={resultTaunt(result)}
+          />
         )}
       </div>
 
@@ -286,7 +288,9 @@ export function ResultScreen({
         role="status"
         className="m-0 min-h-[24px] text-[16px] leading-6 text-brand-slate"
       >
-        {notice}
+        {notice ||
+          (shared !== result &&
+            `تنشر أول نتيجة لك: ${shared.score} من ${shared.max}`)}
       </p>
       <p className="m-0 text-[15px] leading-[22px] text-brand-slate [text-wrap:balance]">
         {pack.disclaimer}

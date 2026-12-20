@@ -11,20 +11,48 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
-// Two faces for everything a player or visitor sees (owner, 2026-12-19):
-// Lalezar everywhere, Noto Kufi Arabic for the question alone. Which face each
+// One face for everything a player or visitor reads (owner, 2026-12-20):
+// Estedad, at 900 everywhere and at 800 for the question. Which face each
 // `font-*` utility means is decided in `globals.css`.
 
-// Lalezar has one drawing. Declaring the whole weight range for it stops the
-// browser from smearing a fake bold over it wherever a class asks for 700+.
+// Each file is Estedad cut at one weight (`scripts/make-estedad-cuts.py`) and
+// declared for the whole range, so the weight is chosen here and a lighter
+// `font-medium` cannot turn a line thin.
 //
-// The declarations repeat in both calls because Next reads them at build time
-// and takes literals only. Lalezar is smaller and narrower than the faces it
-// replaced (its alef is 0.57em, Google Sans's is 0.80em): `size-adjust` scales
-// it back, so a size written as 17px still reads as 17px and fills the width it
-// was given. The ascent and descent put letters and digits in the middle of
-// their line; the file's own leave them riding high in buttons and timers.
-const lalezarFont = localFont({
+// The declarations repeat because Next reads them at build time and takes
+// literals only. `size-adjust` fits the face to the sizes the screens were
+// written in; the ascent and descent put letters and digits in the middle of
+// their line, so they sit centred in buttons and timers.
+const estedadFont = localFont({
+  src: "./fonts/Estedad/Estedad-Black.woff2",
+  weight: "100 900",
+  variable: "--font-estedad",
+  display: "swap",
+  declarations: [
+    { prop: "size-adjust", value: "92%" },
+    { prop: "ascent-override", value: "117%" },
+    { prop: "descent-override", value: "45%" },
+    { prop: "line-gap-override", value: "0%" },
+  ],
+});
+// The question's own text and its choices (`font-question`).
+const questionFont = localFont({
+  src: "./fonts/Estedad/Estedad-ExtraBold.woff2",
+  weight: "100 900",
+  variable: "--font-estedad-question",
+  display: "swap",
+  declarations: [
+    { prop: "size-adjust", value: "107%" },
+    { prop: "ascent-override", value: "105%" },
+    { prop: "descent-override", value: "35%" },
+    { prop: "line-gap-override", value: "0%" },
+  ],
+});
+
+// The logo's letters, for the few titles drawn like the logo and nothing else
+// (`.akwaan-logo-title` in globals.css). It has one drawing: declaring the
+// whole range stops the browser from smearing a fake bold over it.
+const logoTitleFont = localFont({
   src: "./fonts/Lalezar/Lalezar-Regular.ttf",
   weight: "100 900",
   variable: "--font-lalezar",
@@ -36,35 +64,16 @@ const lalezarFont = localFont({
     { prop: "line-gap-override", value: "0%" },
   ],
 });
-// The same ten digits on one shared width, so a countdown does not shuffle
-// sideways. Made by `scripts/make-tabular-digits.py`.
-const lalezarDigitsFont = localFont({
-  src: "./fonts/Lalezar/Lalezar-TabularDigits.woff2",
-  weight: "100 900",
-  variable: "--font-lalezar-digits",
-  display: "swap",
-  // No metric fallback: it would put an Arial that has every letter between
-  // these digits and Lalezar.
-  adjustFontFallback: false,
-  declarations: [
-    { prop: "size-adjust", value: "115%" },
-    { prop: "ascent-override", value: "92%" },
-    { prop: "descent-override", value: "38%" },
-    { prop: "line-gap-override", value: "0%" },
-  ],
-});
 
-// The question's own text and its choices (`font-question`), and the admin's
-// headings. A variable font, so the range is what decides whether an 800 lands
-// on a real 800 or is quietly clamped to 700.
-const questionFont = localFont({
+// The admin's headings and its reading face, and nothing else's, so no public
+// page preloads them.
+const adminHeadingFont = localFont({
   src: "./fonts/NotoKufiArabic/NotoKufiArabic-Variable.ttf",
   weight: "600 900",
   variable: "--font-kufi",
   display: "swap",
+  preload: false,
 });
-
-// The admin's reading face and nothing else's, so no public page preloads it.
 const adminFont = localFont({
   src: "./fonts/ReadexPro/ReadexPro-Variable.ttf",
   weight: "400 700",
@@ -151,7 +160,7 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${lalezarFont.variable} ${lalezarDigitsFont.variable} ${questionFont.variable} ${adminFont.variable}`}
+      className={`${estedadFont.variable} ${questionFont.variable} ${logoTitleFont.variable} ${adminHeadingFont.variable} ${adminFont.variable}`}
     >
       {/* The boot script writes the host zoom onto <body> before React does. */}
       <body suppressHydrationWarning>

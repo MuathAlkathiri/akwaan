@@ -90,7 +90,7 @@ export function MarhalaResultRecap({
       {winnerId && <Confetti />}
 
       <header className={cn("px-6 pt-[18px] text-center", styles.fadeUp)}>
-        <h1 className="m-0 break-words text-[62px] font-bold leading-[80px]">
+        <h1 className="akwaan-logo-title m-0 break-words text-[62px] leading-[84px]">
           {winnerName ? (
             <>
               كفو يا <bdi>{winnerName}</bdi>!

@@ -126,7 +126,7 @@ export function ChallengeResultCanvas({
       <header className={cn("px-6 pt-[18px] text-center", styles.fadeUp)}>
         <h1
           data-testid="challenge-result-winner"
-          className="m-0 break-words text-[62px] font-bold leading-[80px]"
+          className="akwaan-logo-title m-0 break-words text-[62px] leading-[84px]"
         >
           {winnerName ? (
             <>

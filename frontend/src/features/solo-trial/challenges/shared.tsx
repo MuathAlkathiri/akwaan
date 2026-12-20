@@ -11,6 +11,7 @@ import {
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { PHONE_GOLD_BUTTON } from "@/features/live-game-session/components/bomb-phone-screen";
 import { Stamp } from "@/features/live-game-session/components/marhala-phone-screen";
+import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
 import { cn } from "@/lib/utils";
 import type { TrialChallenge } from "../pack";
 import type { ChallengeResult } from "../rules";
@@ -153,6 +154,30 @@ export function TrialButton({
     >
       {children}
     </button>
+  );
+}
+
+/** One line from the opponent, beside his face. */
+export function OpponentSays({
+  opponentName,
+  line,
+}: {
+  opponentName: string;
+  line: string;
+}) {
+  return (
+    <p
+      data-testid="trial-taunt"
+      className="m-0 flex max-w-full flex-none items-center justify-center gap-2 font-play"
+    >
+      <span aria-hidden className="flex-none">
+        <TeamMascot slot="2" className="block h-9 w-auto" />
+      </span>
+      <span className="sr-only">{opponentName}: </span>
+      <span className="rounded-2xl border-[2.5px] border-brand-navy whitespace-nowrap bg-brand-lavender px-3 text-[clamp(15px,4.15vw,17px)] font-medium leading-8">
+        «{line}»
+      </span>
+    </p>
   );
 }
 

@@ -7,9 +7,11 @@ import { cn } from "@/lib/utils";
 import { TrialDrawing } from "../drawings";
 import type { ColourItem, TrialChallengeOf } from "../pack";
 import { COLOUR_LOOK_SECONDS, colourResult, scoreColourItem } from "../rules";
+import { roundTaunt } from "../taunts";
 import { TrialMedia } from "../trial-media";
 import { useTrialClock } from "../use-trial-clock";
 import {
+  OpponentSays,
   TrialButton,
   TrialHeader,
   useOnce,
@@ -66,6 +68,12 @@ export function ColourChallenge({
           address={address}
           hue={hues[index] ?? null}
           opponentName={opponentName}
+          taunt={roundTaunt(
+            index,
+            items.length,
+            wins[index] ?? null,
+            hues[index] === null,
+          )}
           onNext={() => {
             if (index + 1 === items.length) {
               finish(colourResult(items, hues));
@@ -131,7 +139,7 @@ function ColourSubject({
   );
 }
 
-function ColourRound({
+export function ColourRound({
   item,
   address,
   onShown,
@@ -243,17 +251,20 @@ function Swatch({ label, hue }: { label: string; hue: number | null }) {
   );
 }
 
-function ColourReveal({
+export function ColourReveal({
   item,
   address,
   hue,
   opponentName,
+  taunt,
   onNext,
 }: {
   item: ColourItem;
   address?: string;
   hue: number | null;
   opponentName: string;
+  /** What the opponent says about the round, if anything. */
+  taunt: string | null;
   onNext: () => void;
 }) {
   const { winner, points } = scoreColourItem(item, hue);
@@ -280,6 +291,7 @@ function ColourReveal({
         <p className="m-0 text-[19px] leading-[30px] text-brand-slate">
           {hue === null ? "ما اخترت لون" : `جبت ${points} من 10`}
         </p>
+        {taunt && <OpponentSays opponentName={opponentName} line={taunt} />}
       </div>
       <TrialButton onClick={onNext}>التالي</TrialButton>
     </main>

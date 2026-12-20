@@ -278,6 +278,68 @@ describe('Moving XO plugin — placement authority', () => {
   });
 });
 
+describe('Moving XO plugin — keeping the mark about to move', () => {
+  const held = (over: Record<string, unknown> = {}) =>
+    runtime({
+      phase: 'placement',
+      pendingMove: true,
+      successfulMoveCount: 6,
+      board: {
+        cells: [X, O, null, null, X, O, O, X, null],
+        markOrder: { [X]: [0, 4, 7], [O]: [1, 5, 6] },
+      },
+      ...over,
+    });
+  const legalCells = (from: GameplayModeState) =>
+    (
+      PLUGIN.projectRuntimeStateForActor?.(from, {
+        teamId: X,
+      } as never) as unknown as { legalCells: number[] }
+    ).legalCells;
+
+  it('offers the oldest mark beside the empty cells', () => {
+    expect(legalCells(held())).toEqual([0, 2, 3, 8]);
+  });
+
+  it('spends the move, changes no cell, and passes the turn', () => {
+    const before = held();
+    const next = state(run(MOVING_XO_COMMANDS.place, { cell: 0 }, before));
+    expect(next.board).toEqual({
+      cells: [X, O, null, null, X, O, O, X, null],
+      markOrder: { [X]: [4, 7, 0], [O]: [1, 5, 6] },
+    });
+    expect(next.successfulMoveCount).toBe(7);
+    expect(next.pendingMove).toBe(false);
+    expect(next.activeTeamId).toBe(O);
+    expect(next.phase).toBe('question-pending');
+    expect(JSON.parse(String(next.lastMoveJson))).toMatchObject({
+      teamId: X,
+      cell: 0,
+      fromCell: 0,
+    });
+  });
+
+  it('counts as move #12 and opens الحسم', () => {
+    const next = state(
+      run(
+        MOVING_XO_COMMANDS.place,
+        { cell: 0 },
+        held({ successfulMoveCount: MOVING_XO_DECISIVE_AFTER_MOVES - 1 }),
+      ),
+    );
+    expect(next.successfulMoveCount).toBe(MOVING_XO_DECISIVE_AFTER_MOVES);
+    expect(next.decisivePhase).toBe(true);
+  });
+
+  it('neither offers nor accepts it in الحسم', () => {
+    const decisive = held({ decisivePhase: true, successfulMoveCount: 12 });
+    expect(legalCells(decisive)).toEqual([2, 3, 8]);
+    expect(() => run(MOVING_XO_COMMANDS.place, { cell: 0 }, decisive)).toThrow(
+      /Illegal placement/,
+    );
+  });
+});
+
 describe('Moving XO plugin — deadlines', () => {
   it('declares one owner, armed only in the answering phase', () => {
     expect(PLUGIN.deadline).toMatchObject({

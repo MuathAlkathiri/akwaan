@@ -43,7 +43,7 @@ const config = {
         display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
         play: ["var(--font-play)", "ui-sans-serif", "system-ui", "sans-serif"],
         // The question's own text and its choices, on the TV and the phone.
-        // Nothing else: every other word on the site is Lalezar.
+        // Nothing else: every other word on the site is the heavier Estedad.
         question: ["var(--font-question)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       // The type scale. Like the colours below, sizes are named once here so no
@@ -57,7 +57,7 @@ const config = {
         h2: ["clamp(1.5rem, 1.2rem + 1.3vw, 1.875rem)", { lineHeight: "1.3" }], // 24 → 30
         h3: ["clamp(1.1875rem, 1.05rem + 0.6vw, 1.375rem)", { lineHeight: "1.3" }], // 19 → 22
         lead: ["clamp(1.0625rem, 1rem + 0.4vw, 1.1875rem)", { lineHeight: "1.65" }], // 17 → 19
-        // `body` and `small` are a step larger outside the admin: Lalezar is heavy
+        // `body` and `small` are a step larger outside the admin: the face is heavy
         // and closes up when small (`--text-*` in globals.css).
         body: ["var(--text-body)", { lineHeight: "1.65" }], // 17, admin 16
         small: ["var(--text-small)", { lineHeight: "1.5" }], // 15, admin 14

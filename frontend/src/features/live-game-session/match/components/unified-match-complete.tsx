@@ -288,7 +288,7 @@ function EndResultScreen({
             <h1
               data-testid="match-end-title"
               className={cn(
-                "m-0 whitespace-nowrap font-bold leading-[1.4]",
+                "akwaan-logo-title m-0 whitespace-nowrap leading-[1.4]",
                 !winner || winner.name.length <= 12
                   ? "text-[48px]"
                   : winner.name.length <= 16

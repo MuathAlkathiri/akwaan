@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
+import { revealTitleSize } from "@/features/live-game-session/components/laqatha-tv-screen";
+
 const mocks = vi.hoisted(() => ({
   gameplayCommand: vi.fn(),
   connection: "connected",
@@ -445,5 +447,19 @@ describe("القطها", () => {
       "gameplay-command",
       expect.objectContaining({ commandType: "advance-laqatha" }),
     );
+  });
+});
+
+describe("the revealed film's title", () => {
+  it("gets smaller as it gets longer, so the card never cuts it", () => {
+    const px = (title: string) =>
+      Number(/text-\[(\d+)px\]/.exec(revealTitleSize(title))![1]);
+    const sizes = [
+      "Jurassic Park",
+      "The Shawshank Redemption",
+      "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+    ].map(px);
+    expect(sizes).toEqual([76, 52, 42, 32]);
   });
 });

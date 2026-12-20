@@ -124,7 +124,7 @@ export function LaptopNodeBody({
       </span>
       <span
         className={cn(
-          // Lalezar with a soft white halo, so a name reads on the rays.
+          // A soft white halo, so a name reads on the rays.
           "absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-display text-[18px] font-extrabold leading-[28px] [text-shadow:0_0_4px_#fff,0_0_4px_#fff,0_0_4px_#fff]",
           labelAbove ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+11px)]",
           completed && "text-brand-slate",

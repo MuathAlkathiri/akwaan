@@ -543,7 +543,7 @@ function Top5ResultPodium({
         data-testid="top5-winner"
         className={cn("px-6 pt-[18px] text-center", stageStyles.fadeUp)}
       >
-        <h1 className="m-0 break-words text-[clamp(44px,4.4vw,62px)] font-bold leading-[1.3]">
+        <h1 className="akwaan-logo-title m-0 break-words text-[clamp(44px,4.4vw,62px)] leading-[1.35]">
           {winnerName ? (
             <>
               كفو يا <bdi>{winnerName}</bdi>!

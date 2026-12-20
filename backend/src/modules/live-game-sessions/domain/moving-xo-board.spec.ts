@@ -28,21 +28,21 @@ function board(
 
 describe('Moving XO board — placement legality', () => {
   it('allows any empty cell on an empty board', () => {
-    expect(legalTargetsFor(createMovingXoBoard([X, O]), X)).toEqual([
+    expect(legalTargetsFor(createMovingXoBoard([X, O]), X, false)).toEqual([
       0, 1, 2, 3, 4, 5, 6, 7, 8,
     ]);
   });
 
   it('allows only empty cells while a team holds one or two marks', () => {
     const one = board([[X, 0]]);
-    expect(legalTargetsFor(one, X)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(legalTargetsFor(one, X, false)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     expect(expiringCellFor(one, X, false)).toBeNull();
 
     const two = board([
       [X, 0],
       [X, 1],
     ]);
-    expect(legalTargetsFor(two, X)).toEqual([2, 3, 4, 5, 6, 7, 8]);
+    expect(legalTargetsFor(two, X, false)).toEqual([2, 3, 4, 5, 6, 7, 8]);
     expect(expiringCellFor(two, X, false)).toBeNull();
   });
 
@@ -53,38 +53,47 @@ describe('Moving XO board — placement legality', () => {
       [X, 2],
     ]);
     expect(expiringCellFor(three, X, false)).toBe(0);
-    // Empty cells only: the mark about to move cannot be renewed in place.
-    expect(legalTargetsFor(three, X)).toEqual([3, 4, 5, 6, 7, 8]);
+    // Every empty cell, and the mark about to move: it may be kept in place.
+    expect(legalTargetsFor(three, X, false)).toEqual([0, 3, 4, 5, 6, 7, 8]);
   });
 
   it('refuses an opponent cell', () => {
-    expect(placementIssue(board([[O, 4]]), X, 4)).toBe(
+    expect(placementIssue(board([[O, 4]]), X, 4, false)).toBe(
       'cell-occupied-by-opponent',
     );
   });
 
-  it('refuses every one of the team own marks, the expiring one included', () => {
+  it('refuses the team own marks that are not the oldest', () => {
     const three = board([
       [X, 0],
       [X, 1],
       [X, 2],
     ]);
-    for (const cell of [0, 1, 2]) {
-      expect(placementIssue(three, X, cell)).toBe(
+    for (const cell of [1, 2]) {
+      expect(placementIssue(three, X, cell, false)).toBe(
         'cell-occupied-by-own-live-mark',
       );
     }
   });
 
-  it('refuses an own cell when nothing is expiring yet', () => {
-    expect(placementIssue(board([[X, 0]]), X, 0)).toBe(
-      'cell-occupied-by-own-live-mark',
-    );
+  it('refuses keeping a mark while the team holds fewer than three', () => {
+    for (const held of [
+      board([[X, 0]]),
+      board([
+        [X, 0],
+        [X, 1],
+      ]),
+    ]) {
+      expect(placementIssue(held, X, 0, false)).toBe(
+        'cell-occupied-by-own-live-mark',
+      );
+      expect(() => applyPlacement(held, X, 0, false)).toThrow();
+    }
   });
 
   it.each([-1, 9, 1.5, Number.NaN])('refuses the invalid cell %p', (cell) => {
     expect(
-      placementIssue(createMovingXoBoard([X, O]), X, cell as number),
+      placementIssue(createMovingXoBoard([X, O]), X, cell as number, false),
     ).toBe('cell-out-of-range');
   });
 
@@ -134,16 +143,36 @@ describe('Moving XO board — FIFO', () => {
   });
 });
 
-describe('Moving XO board — no same-cell renewal', () => {
+describe('Moving XO board — keeping the oldest mark', () => {
   const three = board([
     [X, 0],
+    [O, 1],
     [X, 4],
     [X, 8],
   ]);
 
-  it('refuses the expiring cell as a target', () => {
-    expect(placementIssue(three, X, 0)).toBe('cell-occupied-by-own-live-mark');
-    expect(() => applyPlacement(three, X, 0, false)).toThrow();
+  it('leaves every cell as it was', () => {
+    expect(placementIssue(three, X, 0, false)).toBeUndefined();
+    expect(applyPlacement(three, X, 0, false).cells).toEqual(three.cells);
+  });
+
+  it('makes the kept mark the newest, so the next oldest moves next time', () => {
+    const kept = applyPlacement(three, X, 0, false);
+    expect(marksOf(kept, X)).toEqual([4, 8, 0]);
+    expect(marksOf(kept, O)).toEqual([1]);
+    expect(expiringCellFor(kept, X, false)).toBe(4);
+
+    const moved = applyPlacement(kept, X, 2, false);
+    expect(moved.cells[0]).toBe(X);
+    expect(moved.cells[4]).toBeNull();
+    expect(marksOf(moved, X)).toEqual([8, 0, 2]);
+  });
+
+  it('is refused in الحسم', () => {
+    expect(placementIssue(three, X, 0, true)).toBe(
+      'cell-occupied-by-own-live-mark',
+    );
+    expect(() => applyPlacement(three, X, 0, true)).toThrow();
   });
 });
 
@@ -228,8 +257,10 @@ describe('Moving XO board — decisive phase (الحسم)', () => {
       [X, 8],
     ]);
     expect(expiringCellFor(three, X, true)).toBeNull();
-    expect(placementIssue(three, X, 0)).toBe('cell-occupied-by-own-live-mark');
-    expect(legalTargetsFor(three, X)).toEqual([1, 2, 3, 5, 6, 7]);
+    expect(placementIssue(three, X, 0, true)).toBe(
+      'cell-occupied-by-own-live-mark',
+    );
+    expect(legalTargetsFor(three, X, true)).toEqual([1, 2, 3, 5, 6, 7]);
   });
 
   it('lets a team exceed three marks', () => {

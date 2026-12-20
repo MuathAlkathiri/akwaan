@@ -276,7 +276,7 @@ function LobbyTitle({
     starting !== undefined ? preflight.teams[starting] : undefined;
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-white">
-      <h1 className="font-display text-[61px] font-normal leading-[80px] text-lobby-ink [text-shadow:3px_3px_0_hsl(var(--lobby-line)),6px_6px_0_hsl(var(--lobby-shadow-1))]">
+      <h1 className="akwaan-logo-title text-[61px] leading-[80px]">
         {preflight.challengeName}
       </h1>
       {preflight.worldName && (

@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { WorldRays } from "@/components/akwaan/world-rays";
-import { Stamp } from "@/features/live-game-session/components/marhala-phone-screen";
 import { BriefDrawing, type BriefArt } from "./brief-drawings";
 import { TrialButton, useScreen } from "./challenges/shared";
 import type { RyoTurn, TrialChallenge } from "./pack";
@@ -63,6 +62,27 @@ export function briefSteps(
         { text: "يختفي اللون، وأنت ترجّعه بالمؤشر.", art: "pointer" },
         { text: "الأقرب للون الصح ياخذ النقطة.", art: "nearest" },
       ];
+    case "closest":
+      return [
+        {
+          text: `لون: شوف الشعار ${COLOUR_LOOK_SECONDS} ثواني، ثم رجّع لونه.`,
+          art: "look",
+        },
+        { text: "رقم: حط المؤشر على الرقم اللي تتوقعه.", art: "number" },
+        { text: "الأقرب للصح ياخذ النقطة.", art: "nearest" },
+      ];
+    case "top5":
+      return [
+        {
+          text: `${challenge.cards.length} أسماء، 5 منهم بس من أفضل 5. دورك ثم دور ${opponentName}.`,
+          art: "deal",
+        },
+        {
+          text: `تحسه منهم؟ احتفظ فيه. تحسه فخ؟ دسّه على ${opponentName}.`,
+          art: "keep-or-give",
+        },
+        { text: "لكل واحد 5 أماكن بس. اللي عنده أكثر من أفضل 5 بالنهاية يفوز.", art: "more" },
+      ];
     case "ryo":
       return ryoSteps(challenge.turns[0]?.by ?? "player", opponentName);
     case "race":
@@ -111,10 +131,8 @@ export function TrialBrief({
             {tag}
           </p>
         )}
-        <h1 className="m-0 pb-1">
-          <Stamp tone="green" size={36}>
-            {title}
-          </Stamp>
+        <h1 className="akwaan-logo-title m-0 text-[42px] leading-[58px]">
+          {title}
         </h1>
         {standing && (
           <p

@@ -75,3 +75,23 @@ describe("brackets around an English run", () => {
     ]);
   });
 });
+
+describe("English film titles", () => {
+  it("stay one left-to-right island, colon, apostrophe and closing mark included", () => {
+    for (const title of [
+      "Pirates of the Caribbean: The Curse of the Black Pearl",
+      "Schindler's List",
+      "Schindler’s List",
+      "Mamma Mia!",
+    ]) {
+      expect(bidiSegments(title)).toEqual([{ text: title, ltr: true }]);
+    }
+  });
+
+  it("are not split by an apostrophe inside an Arabic sentence", () => {
+    expect(bidiSegments("فيلم Schindler's List من إخراج مين؟")[1]).toEqual({
+      text: "Schindler's List",
+      ltr: true,
+    });
+  });
+});
