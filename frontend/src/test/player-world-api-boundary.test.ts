@@ -179,6 +179,9 @@ describe("player World API boundary", () => {
     );
     expect(routes).toEqual([
       "/live-game-sessions/${sessionId}/match/unified",
+      // «العبوها من جديد» names the finished Match only; the server copies its
+      // board and questions, so no content id travels (owner, 2026-12-21).
+      "/live-game-sessions/${sessionId}/match/unified/replay",
       // Preparing holds a position; launching starts it. Both name a position
       // only — the server chooses the content.
       "/live-game-sessions/${input.sessionId}/match/unified/challenges/prepare",

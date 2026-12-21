@@ -54,6 +54,7 @@ export class BombChallengeLauncher
     // 10–15 pictures. It draws 15 when the account has that many unseen, plays
     // what is left down to 10, and only a pool under 10 counts as spent.
     contentItemCount: BOMB_MIN_ITEMS,
+    replayMinimumItems: 1,
     preferredContentItemCount: BOMB_ITEM_COUNT,
     requiresPhones: true,
     readiness: {
@@ -101,7 +102,10 @@ export class BombChallengeLauncher
 
   async validateLaunch(context: MatchChallengeLaunchContext): Promise<void> {
     const count = context.contentItemIds.length;
-    if (count < BOMB_MIN_ITEMS || count > BOMB_MAX_ITEMS) {
+    // A replay plays only the pictures the original showed, however few
+    // (owner, 2026-12-21: «يوقف عند اللي ظهر»).
+    const minimum = context.replay ? 1 : BOMB_MIN_ITEMS;
+    if (count < minimum || count > BOMB_MAX_ITEMS) {
       throw new MatchDomainError(
         'BOMB_REQUIRES_TEN_TO_FIFTEEN_ITEMS',
         `Bomb needs ${BOMB_MIN_ITEMS}–${BOMB_MAX_ITEMS} ordered items, received ${count}`,

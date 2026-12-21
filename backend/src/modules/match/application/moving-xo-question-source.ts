@@ -28,6 +28,7 @@ import {
   TURNS_PER_SCOPE,
 } from './match-content-selection.service';
 import { MatchDomainError } from '../domain/match.errors';
+import { replayedTurnSequence } from './match-replay-content';
 import {
   isMovingXoPlayableItem,
   MOVING_XO_MAX_DRAW_RECOVERY_ATTEMPTS,
@@ -76,6 +77,7 @@ export class MovingXoQuestionSourceProvider
     const context = await this.context(request.sessionId);
     // No visible binding yet: unknown, never "empty". See MovingXoDrawOutcome.
     if (!context) return { kind: 'unknown' };
+    if (context.replay) return this.drawReplayed(context, request);
 
     // The shared selector picks, seeded by Match and board position — so a retried
     // draw over the same pool re-picks the *same* item rather than burning a
@@ -200,6 +202,42 @@ export class MovingXoQuestionSourceProvider
   }
 
   /**
+   * A replay's turn: the next puzzle the original Match showed, in its order
+   * (owner, 2026-12-21). Nothing is drawn or reserved. A recorded puzzle that
+   * can no longer be played is skipped; when the recording runs out the game
+   * ends as it does when the catalogue is spent.
+   */
+  private async drawReplayed(
+    context: MovingXoDrawContext,
+    request: MovingXoDrawRequest,
+  ): Promise<MovingXoDrawOutcome> {
+    const shown = new Set(request.presentedContentItemIds);
+    for (const id of context.replay ?? []) {
+      if (shown.has(id)) continue;
+      let hydrated: MovingXoRuntimeContentResult;
+      try {
+        hydrated = await this.hydrate(id, context);
+      } catch {
+        continue;
+      }
+      if (!hydrated.ok) continue;
+      this.logger.log({
+        event: 'moving_xo_question_replayed',
+        matchId: context.matchId,
+        turnNumber: request.turnNumber,
+        contentItemId: id,
+      });
+      return { kind: 'question', question: hydrated.question };
+    }
+    this.logger.log({
+      event: 'moving_xo_replay_exhausted',
+      matchId: context.matchId,
+      turnNumber: request.turnNumber,
+    });
+    return { kind: 'exhausted' };
+  }
+
+  /**
    * Reduce a persisted item to what the runtime plays.
    *
    * The answer contract is re-read from the item itself rather than assumed:
@@ -299,6 +337,7 @@ export class MovingXoQuestionSourceProvider
       worldId: occurrence.worldId,
       challengeTypeId: String(configuration.challengeTypeId),
       selectedScopeIds: match.selectedScopeIds(challenge.occurrenceIndex),
+      ...(match.isReplay ? { replay: replayedTurnSequence(match) ?? [] } : {}),
     };
   }
 }
@@ -311,6 +350,8 @@ interface MovingXoDrawContext {
   worldId: string;
   challengeTypeId: string;
   selectedScopeIds: string[];
+  /** Set on a replay: the only puzzles this position may serve, in order. */
+  replay?: string[];
 }
 
 type MovingXoDrawContextSlot = Parameters<

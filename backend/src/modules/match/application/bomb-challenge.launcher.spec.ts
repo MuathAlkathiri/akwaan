@@ -39,3 +39,42 @@ describe('which Bomb items the draw may hand the Bomb', () => {
     expect(playable(item(['ميسي', 'ميسي ']))).toBe(false);
   });
 });
+
+describe('Bomb in a replay (owner, 2026-12-21: «يوقف عند اللي ظهر»)', () => {
+  const launcher = new BombChallengeLauncher(
+    new ChallengeLauncherRegistry(),
+    {} as never,
+    {} as never,
+  );
+  const context = (count: number, replay?: boolean) =>
+    ({
+      sessionId: 's',
+      actorId: 'a',
+      matchId: 'm',
+      occurrenceIndex: 0,
+      worldId: 'w',
+      slotKey: 'slot_1',
+      challengeTypeId: 't',
+      challengeTypeSlug: 'bomb',
+      contentItemIds: Array.from({ length: count }, (_, i) => `item-${i}`),
+      ...(replay ? { replay } : {}),
+    }) as never;
+  const code = (promise: Promise<unknown>) =>
+    promise.then(
+      () => undefined,
+      (error: { getResponse(): { code?: string } }) => error.getResponse().code,
+    );
+
+  it('plays just the pictures the original showed, however few', async () => {
+    expect(launcher.launchRequirements.replayMinimumItems).toBe(1);
+    expect(await code(launcher.validateLaunch(context(2, true)))).toBe(
+      undefined,
+    );
+  });
+
+  it('still needs 10–15 pictures outside a replay', async () => {
+    expect(await code(launcher.validateLaunch(context(2)))).toBe(
+      'BOMB_REQUIRES_TEN_TO_FIFTEEN_ITEMS',
+    );
+  });
+});

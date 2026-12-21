@@ -34,6 +34,22 @@ export async function createUnifiedMatch(
 }
 
 /**
+ * Plays a finished Match again in this session with the same board and the same
+ * questions in every position (owner, 2026-12-21). Free; the server checks the
+ * finished Match belongs to this account.
+ */
+export async function replayFinishedMatch(
+  sessionId: string,
+  sourceMatchId: string,
+): Promise<LiveSessionSnapshot> {
+  const response = await apiClient.post<LiveSessionSnapshot>(
+    `/live-game-sessions/${sessionId}/match/unified/replay`,
+    { sourceMatchId },
+  );
+  return response.data;
+}
+
+/**
  * Holds one board position without starting it.
  *
  * For a phone-required mechanic this is what a tile click does: the server reserves

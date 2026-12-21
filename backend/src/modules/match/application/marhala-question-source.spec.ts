@@ -480,3 +480,121 @@ describe('MarhalaQuestionSourceProvider — multiple-choice options', () => {
     expect(question?.options).toBeUndefined();
   });
 });
+
+/**
+ * A replay serves only what the original showed (owner, 2026-12-21): the
+ * next recorded question at the chosen difficulty, in the original order,
+ * with no draw and no reservation. When none is left the race ends as it
+ * does when the catalogue is empty.
+ */
+describe('MarhalaQuestionSourceProvider — in a replay', () => {
+  const difficulties: Record<string, string> = {
+    'q-easy-1': 'easy',
+    'q-hard-1': 'hard',
+    'q-easy-2': 'easy',
+  };
+  const providerFor = (recorded: string[]) => {
+    const selector = { select: jest.fn() };
+    const exposures = { reserve: jest.fn(), selectable: jest.fn() };
+    const match = {
+      id: 'match-replay',
+      isReplay: true,
+      currentChallenge: {
+        challengeKey: 'marhala',
+        occurrenceIndex: 0,
+        slotKey: 'slot_1',
+        runtimeId: 'runtime-1',
+      },
+      occurrences: [{ index: 0, worldId: 'world-1' }],
+      selectedScopeIds: () => ['scope-1'],
+      unifiedBoard: () => [
+        { occurrenceIndex: 0, slotKey: 'slot_1', challengeTypeId: 'type-m' },
+      ],
+      replayRecordFor: () => ({ presentedContentItemIds: [...recorded] }),
+    };
+    const provider = new (
+      MarhalaQuestionSourceProvider as unknown as new (
+        ...args: unknown[]
+      ) => MarhalaQuestionSourceProvider
+    )(
+      {},
+      { findActiveBySessionId: () => Promise.resolve(match) },
+      { findById: () => Promise.resolve({ controllerActorId: 'account-1' }) },
+      selector,
+      exposures,
+      {
+        findById: (id: string) =>
+          Promise.resolve({
+            _id: id,
+            scopeId: 'scope-1',
+            status: 'ready',
+            prompt: { ar: id },
+            answerPayload: { mode: 'match', acceptedAnswers: [id] },
+            mechanicPayload: { marhalaDifficulty: difficulties[id] },
+          }),
+      },
+      {
+        findByWorldAndSlot: () => Promise.resolve({ challengeTypeId: 'type-m' }),
+      },
+      { now: () => new Date('2026-12-21T00:00:00.000Z') },
+      {},
+      {},
+      { findById: () => Promise.resolve({ name: 'نطاق' }) },
+    );
+    return { provider, selector, exposures };
+  };
+  const draw = (
+    provider: MarhalaQuestionSourceProvider,
+    difficulty: 'easy' | 'medium' | 'hard',
+    played: string[],
+  ) =>
+    provider.draw({
+      sessionId: 'session-1',
+      runtimeId: 'runtime-1',
+      difficulty,
+      turnNumber: played.length + 1,
+      playedContentItemIds: played,
+    });
+
+  it('serves the next recorded question at the chosen difficulty, in order', async () => {
+    const { provider, selector, exposures } = providerFor([
+      'q-easy-1',
+      'q-hard-1',
+      'q-easy-2',
+    ]);
+
+    const outcome = await draw(provider, 'easy', ['q-easy-1']);
+
+    expect(outcome).toMatchObject({
+      kind: 'question',
+      question: { contentItemId: 'q-easy-2', difficulty: 'easy' },
+    });
+    expect(selector.select).not.toHaveBeenCalled();
+    expect(exposures.reserve).not.toHaveBeenCalled();
+    expect(exposures.selectable).not.toHaveBeenCalled();
+  });
+
+  it('offers only the difficulties the recording still holds', async () => {
+    const { provider } = providerFor(['q-easy-1', 'q-hard-1']);
+
+    expect(await draw(provider, 'medium', [])).toEqual({
+      kind: 'unavailable',
+      available: ['easy', 'hard'],
+    });
+    expect(
+      await provider.availability({
+        sessionId: 'session-1',
+        playedContentItemIds: ['q-easy-1'],
+      }),
+    ).toEqual(['hard']);
+  });
+
+  it('ends the race once every recorded question has been played', async () => {
+    const { provider, selector } = providerFor(['q-easy-1', 'q-hard-1']);
+
+    expect(await draw(provider, 'easy', ['q-easy-1', 'q-hard-1'])).toEqual({
+      kind: 'exhausted',
+    });
+    expect(selector.select).not.toHaveBeenCalled();
+  });
+});

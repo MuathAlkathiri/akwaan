@@ -339,3 +339,52 @@ describe('drawing the hidden animals', () => {
     ]);
   });
 });
+
+describe('خمّن المخفي in a replay (owner, 2026-12-21)', () => {
+  const replayLauncher = (recordedItems: string[]) => {
+    const built = launcher();
+    built.matches.findById.mockResolvedValue({
+      selectedScopeIds: jest.fn(() => ['id-wild', 'id-desert']),
+      isReplay: true,
+      replayRecordFor: jest.fn(() => ({
+        presentedContentItemIds: recordedItems,
+      })),
+    });
+    return built;
+  };
+  const recordedAnimals = () => {
+    const catalog = buildQassaAtharDataset(qassaAtharFixtureRecords());
+    const animals = qassaAtharHiddenPool(catalog.dataset, ['wild', 'desert'])
+      .slice(0, 3)
+      .reverse();
+    return {
+      animals,
+      items: animals.map((animal) => catalog.contentItemIdByAnimalId[animal]),
+    };
+  };
+
+  it('hides exactly the original three animals, in round order, and asks no history', async () => {
+    const { animals, items } = recordedAnimals();
+    const { launcher: subject, start, exposures } = replayLauncher(items);
+
+    await subject.launch(context());
+
+    const started = start.execute.mock.calls[0][0] as {
+      secretAnimalIds?: string[];
+      unseenAnimalIds?: string[];
+    };
+    expect(started.secretAnimalIds).toEqual(animals);
+    expect(started.unseenAnimalIds).toBeUndefined();
+    expect(exposures.selectable).not.toHaveBeenCalled();
+  });
+
+  it('refuses a replay that recorded fewer than three hidden animals', async () => {
+    const { items } = recordedAnimals();
+    const { launcher: subject, start } = replayLauncher(items.slice(0, 2));
+
+    expect(await code(() => subject.launch(context()))).toBe(
+      'MATCH_REPLAY_POSITION_UNAVAILABLE',
+    );
+    expect(start.execute).not.toHaveBeenCalled();
+  });
+});

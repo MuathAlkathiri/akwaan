@@ -246,6 +246,24 @@ export class ContentExposureRepository {
   }
 
   /** Every item this account has been shown at least once, anywhere. */
+  /**
+   * Which of these items one Match really showed. A row keeps the Match that
+   * first claimed it, and an unshown claim is deleted when that Match ends,
+   * so an `exposed` row under this Match id was shown in it. Served by the
+   * `(matchId, state)` index.
+   */
+  async exposedInMatch(
+    matchId: string,
+    contentItemIds: readonly string[],
+  ): Promise<string[]> {
+    if (!contentItemIds.length) return [];
+    return this.model.distinct('contentItemId', {
+      matchId,
+      state: 'exposed' as ContentExposureState,
+      contentItemId: { $in: [...contentItemIds] },
+    }) as unknown as Promise<string[]>;
+  }
+
   async exposedContentItemIds(ownerAccountId: string): Promise<string[]> {
     return this.model.distinct('contentItemId', {
       ownerAccountId,

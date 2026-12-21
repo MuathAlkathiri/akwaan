@@ -30,6 +30,8 @@ function harness(
     releaseFails?: boolean;
     lostByReservation?: string[][];
     boundToMovingXo?: boolean;
+    /** Makes the Match a replay whose position showed these, in order. */
+    replay?: string[];
   } = {},
 ): Harness {
   const reserved: string[][] = [];
@@ -52,6 +54,18 @@ function harness(
           currentChallenge: challenge,
           occurrences: [{ index: 0, worldId: 'world-1' }],
           selectedScopeIds: () => ['scope-1'],
+          isReplay: options.replay !== undefined,
+          unifiedBoard: () => [
+            {
+              occurrenceIndex: 0,
+              slotKey: 'slot_1',
+              challengeTypeId: 'challenge-type-1',
+            },
+          ],
+          replayRecordFor: () =>
+            options.replay
+              ? { presentedContentItemIds: [...options.replay] }
+              : undefined,
         }),
     } as never,
     {
@@ -295,5 +309,49 @@ describe('MovingXoQuestionSourceProvider', () => {
     expect(await provider.draw(request)).toEqual({ kind: 'exhausted' });
     expect(reserved).toHaveLength(24);
     expect(released).toHaveLength(24);
+  });
+
+  describe('in a replay (owner, 2026-12-21)', () => {
+    it('serves the next puzzle the original showed, in order, with no draw or reservation', async () => {
+      const { provider, reserved, selected } = harness({
+        replay: ['item-a', 'item-b', 'item-c', 'item-d'],
+      });
+
+      const outcome = await provider.draw(request);
+
+      expect(outcome).toMatchObject({
+        kind: 'question',
+        question: { contentItemId: 'item-c' },
+      });
+      expect(selected).toEqual([]);
+      expect(reserved).toEqual([]);
+    });
+
+    it('skips a recorded puzzle that can no longer be played, and never draws another', async () => {
+      const { provider, selected } = harness({
+        replay: ['item-a', 'item-b', 'item-c', 'item-d'],
+        items: { 'item-c': null },
+      });
+
+      const outcome = await provider.draw(request);
+
+      expect(outcome).toMatchObject({
+        kind: 'question',
+        question: { contentItemId: 'item-d' },
+      });
+      expect(selected).toEqual([]);
+    });
+
+    it('ends the game as a spent catalogue does once the recording runs out', async () => {
+      const { provider, selected, reserved } = harness({
+        replay: ['item-a', 'item-b'],
+      });
+
+      const outcome = await provider.draw(request);
+
+      expect(outcome).toEqual({ kind: 'exhausted' });
+      expect(selected).toEqual([]);
+      expect(reserved).toEqual([]);
+    });
   });
 });

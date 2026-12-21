@@ -90,6 +90,12 @@ export interface MatchChallengeLaunchRequirements {
    */
   typicalContentItemCount?: number;
   /**
+   * For an on-demand mechanic: how many recorded questions a replay needs to
+   * play this position at all. Below it the position is «غير متاح» in the
+   * replay. Absent means one (owner, 2026-12-21).
+   */
+  replayMinimumItems?: number;
+  /**
    * True when the mechanic cannot resolve without private input from connected
    * player phones. Every currently implemented mechanic is phone-required.
    */
@@ -190,6 +196,11 @@ export interface MatchChallengeLaunchContext {
    * holder) counts from it, so each new challenge moves to the next player.
    */
   playedBefore?: number;
+  /**
+   * Set when this launch replays a finished Match: the deck is what the
+   * original showed and may be shorter than a fresh one (owner, 2026-12-21).
+   */
+  replay?: boolean;
 }
 
 export interface MatchChallengeCompletionSummary {

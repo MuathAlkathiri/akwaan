@@ -1,4 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
+import {
+  MATCH_REPOSITORY,
+  MatchRepository,
+} from '../persistence/match.repository';
 import { ContentItemRepository } from '../../world-content/persistence/content-item.repository';
 import { MatchBoardPositionKey } from '../domain/match-board-position-key';
 import {
@@ -40,11 +44,41 @@ type PoolInput = {
  */
 @Injectable()
 export class MatchContentSelector {
+  /** Whether a Match is a replay. Fixed at creation, so safe to remember. */
+  private readonly replayMatches = new Map<string, boolean>();
+
   constructor(
     private readonly items: ContentItemRepository,
     private readonly exposures: ContentExposureService,
     private readonly scopes: ScopeRepository,
+    @Optional()
+    @Inject(MATCH_REPOSITORY)
+    private readonly matches?: MatchRepository,
   ) {}
+
+  /**
+   * The server-side guard of the replay rule (owner, 2026-12-21): a replay
+   * Match plays only what its source played, so nothing may ever be drawn
+   * for it. Every caller already avoids this; refusing here makes a missed
+   * caller a loud failure rather than a new question on screen.
+   */
+  private async assertNotReplay(matchId: string): Promise<void> {
+    if (!this.matches) return;
+    let replay = this.replayMatches.get(matchId);
+    if (replay === undefined) {
+      const match = await this.matches.findById(matchId);
+      if (!match) return;
+      replay = match.isReplay;
+      if (this.replayMatches.size >= 2000) this.replayMatches.clear();
+      this.replayMatches.set(matchId, replay);
+    }
+    if (replay) {
+      throw new MatchDomainError(
+        'MATCH_REPLAY_DRAW_REFUSED',
+        'A replay plays only the questions of its original match; nothing is drawn for it',
+      );
+    }
+  }
 
   async select(input: {
     matchId: string;
@@ -75,6 +109,7 @@ export class MatchContentSelector {
      */
     scopeTurn?: ScopeTurn;
   }): Promise<string[]> {
+    await this.assertNotReplay(input.matchId);
     const required = input.requirements.contentItemCount;
     const { eligible, seen } = await this.pool(input);
     // Kept separate from `eligible` so a shortage can say *why*: a catalog that

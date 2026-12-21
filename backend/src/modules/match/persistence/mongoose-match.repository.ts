@@ -233,6 +233,7 @@ export class MongooseMatchRepository implements MatchRepository {
       scoreEvents: state.scoreEvents.map((event) => ({ ...event })),
       challengeResults: state.challengeResults.map((result) => ({ ...result })),
       pendingResultId: state.pendingResultId,
+      ...(state.replay ? { replay: state.replay } : {}),
       createdAt: state.createdAt,
       startedAt: state.startedAt,
       completedAt: state.completedAt,
@@ -355,6 +356,7 @@ export class MongooseMatchRepository implements MatchRepository {
         completedAt: new Date(result.completedAt as string),
       })),
       pendingResultId: document.pendingResultId,
+      ...(document.replay ? { replay: document.replay } : {}),
       createdAt: new Date(document.createdAt),
       startedAt: document.startedAt ? new Date(document.startedAt) : undefined,
       completedAt: document.completedAt

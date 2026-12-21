@@ -192,6 +192,13 @@ export interface MatchChallengeResult {
   challengeName?: string;
   runtimeId: string;
   contentItemIds: string[];
+  /**
+   * What players were actually shown, in the order they saw it. For a
+   * per-turn mechanic (المرحلة, XO, قصّ الأثر) this is the only record of its
+   * questions, and what a replay serves (owner, 2026-12-21). Absent on a
+   * result stored before it existed.
+   */
+  presentedContentItemIds?: string[];
   /** Decided by the mechanic, server side. Null when the challenge tied. */
   winnerTeamId: string | null;
   /** True when the mechanic declared no winner. Then no Match point exists. */
@@ -226,6 +233,35 @@ export interface MatchChallengeResult {
   details: Record<string, unknown>;
   startedAt: Date;
   completedAt: Date;
+}
+
+/**
+ * The questions one board position played in the Match being replayed.
+ *
+ * Kept per position with the mechanic it was played under, so a World whose
+ * board has changed since can never be handed another mechanic's questions.
+ */
+export interface MatchReplayPosition {
+  occurrenceIndex: number;
+  slotKey: WorldChallengeSlotKey;
+  challengeTypeId: string;
+  /** The deck the position was launched with (fixed-deck mechanics). */
+  contentItemIds: string[];
+  /** What was shown, in order (what a per-turn mechanic replays). */
+  presentedContentItemIds: string[];
+}
+
+/**
+ * A Match created from «مبارياتي» to play a finished Match again with the same
+ * questions (owner, 2026-12-21). The Match belongs to whoever bought it and
+ * can be replayed freely, so a replay must never show a question the finished
+ * Match did not: nothing is ever drawn for it, and a position with nothing
+ * recorded is «غير متاح». Its content is not filtered by, nor recorded in, the
+ * account's no-repeat history.
+ */
+export interface MatchReplaySource {
+  sourceMatchId: string;
+  positions: MatchReplayPosition[];
 }
 
 /** One stage the Match entered, and when. */
@@ -287,6 +323,8 @@ export interface MatchState {
    * is `challenge_result`, and cleared by the continue command.
    */
   pendingResultId?: string;
+  /** Set only on a Match that replays a finished one with its questions. */
+  replay?: MatchReplaySource;
   processedCommandIds: string[];
   revision: number;
   createdAt: Date;
@@ -332,6 +370,7 @@ export class Match {
     boardPositions: readonly MatchBoardPositionConfiguration[];
     coinToss: MatchCoinToss;
     now: Date;
+    replay?: MatchReplaySource;
   }): Match {
     Match.assertTwoTeams(input.teams);
     if (!input.teams.some((team) => team.id === input.coinToss.winnerTeamId)) {
@@ -413,6 +452,18 @@ export class Match {
       selectingTeamId: input.coinToss.winnerTeamId,
       scoreEvents: [],
       challengeResults: [],
+      ...(input.replay
+        ? {
+            replay: {
+              sourceMatchId: input.replay.sourceMatchId,
+              positions: input.replay.positions.map((position) => ({
+                ...position,
+                contentItemIds: [...position.contentItemIds],
+                presentedContentItemIds: [...position.presentedContentItemIds],
+              })),
+            },
+          }
+        : {}),
       processedCommandIds: [],
       revision: 0,
       createdAt: input.now,
@@ -498,6 +549,103 @@ export class Match {
   get occurrences(): readonly MatchWorldOccurrence[] {
     return this.state.occurrences;
   }
+  get replaySource(): MatchReplaySource | undefined {
+    return this.state.replay;
+  }
+
+  get isReplay(): boolean {
+    return this.state.replay !== undefined;
+  }
+
+  /**
+   * What a replayed position recorded the first time, when it was played under
+   * the same mechanic. Undefined means the position has nothing to replay.
+   */
+  replayRecordFor(input: {
+    occurrenceIndex: number;
+    slotKey: WorldChallengeSlotKey;
+    challengeTypeId: string;
+  }): MatchReplayPosition | undefined {
+    const position = this.state.replay?.positions.find(
+      (candidate) =>
+        candidate.occurrenceIndex === input.occurrenceIndex &&
+        candidate.slotKey === input.slotKey &&
+        candidate.challengeTypeId === input.challengeTypeId,
+    );
+    return position
+      ? {
+          ...position,
+          contentItemIds: [...position.contentItemIds],
+          presentedContentItemIds: [
+            ...(position.presentedContentItemIds ?? []),
+          ],
+        }
+      : undefined;
+  }
+
+  /**
+   * The last line of the replay rule: a replay Match binds nothing that its
+   * source position did not play. A position the source never played cannot
+   * be launched at all (owner, 2026-12-21).
+   */
+  private assertReplayContent(input: {
+    occurrenceIndex: number;
+    slotKey: WorldChallengeSlotKey;
+    contentItemIds: readonly string[];
+  }): void {
+    const replay = this.state.replay;
+    if (!replay) return;
+    const recorded = replay.positions.find(
+      (position) =>
+        position.occurrenceIndex === input.occurrenceIndex &&
+        position.slotKey === input.slotKey,
+    );
+    if (!recorded) {
+      throw new MatchDomainError(
+        'MATCH_REPLAY_POSITION_UNAVAILABLE',
+        'This position was not played in the original match, so it cannot be replayed',
+      );
+    }
+    // Only what the original showed: a drawn but unshown item is as new to
+    // the players as one from the catalogue.
+    const allowed = new Set(recorded.presentedContentItemIds);
+    if (input.contentItemIds.some((id) => !allowed.has(id))) {
+      throw new MatchDomainError(
+        'MATCH_REPLAY_CONTENT_OUTSIDE_SOURCE',
+        'A replay can only play the questions of the original match',
+      );
+    }
+  }
+
+  /**
+   * What each position of this finished Match played, ready to be replayed.
+   * Only challenges that finished count; a position never played has nothing.
+   */
+  replayPositions(
+    /**
+     * What a position finished before shown questions were recorded showed,
+     * from the no-repeat history; absent → nothing is known to be shown.
+     */
+    shownBeforeRecording: ReadonlyMap<string, readonly string[]> = new Map(),
+  ): MatchReplayPosition[] {
+    const positions = new Map<string, MatchReplayPosition>();
+    for (const result of this.state.challengeResults) {
+      const presented =
+        result.presentedContentItemIds ??
+        shownBeforeRecording.get(result.positionKey) ??
+        [];
+      if (!result.contentItemIds.length && !presented.length) continue;
+      positions.set(result.positionKey, {
+        occurrenceIndex: result.occurrenceIndex,
+        slotKey: result.slotKey,
+        challengeTypeId: result.challengeTypeId,
+        contentItemIds: [...result.contentItemIds],
+        presentedContentItemIds: [...presented],
+      });
+    }
+    return [...positions.values()];
+  }
+
   get setupMode(): MatchSetupMode {
     return this.state.setupMode;
   }
@@ -920,6 +1068,7 @@ export class Match {
     // A launch may come straight from the board, or from a preflight that has
     // just satisfied its phone requirement.
     this.assertStage([MatchStage.BOARD, MatchStage.PREFLIGHT]);
+    this.assertReplayContent(input);
     if (input.pickedBy && !input.pickedBy.isCaptain) {
       this.state.pickerRotation = {
         ...(this.state.pickerRotation ?? {}),
@@ -1024,6 +1173,8 @@ export class Match {
     challengeKey?: string;
     /** The mechanic's own signed events. Recorded, never scored. */
     mechanicEvents?: Array<Record<string, unknown>>;
+    /** What players were shown, in order, as the mechanic reports it. */
+    presentedContentItemIds?: readonly string[];
   }): { completed: boolean; result?: MatchChallengeResult } {
     if (this.replay(input.commandId)) return { completed: false };
     const binding = this.findBinding(input.runtimeId);
@@ -1067,6 +1218,9 @@ export class Match {
       challengeKey: input.challengeKey ?? slot.challengeKey ?? '',
       mechanicEvents: input.mechanicEvents ?? [],
       doubledTeamIds: this.state.currentChallenge?.doubledTeamIds ?? [],
+      ...(input.presentedContentItemIds
+        ? { presentedContentItemIds: input.presentedContentItemIds }
+        : {}),
     });
     this.state.challengeResults.push(result);
     this.state.pendingResultId = result.id;
@@ -1342,6 +1496,7 @@ export class Match {
     challengeKey: string;
     mechanicEvents: Array<Record<string, unknown>>;
     doubledTeamIds: string[];
+    presentedContentItemIds?: readonly string[];
   }): MatchChallengeResult {
     const positionKey = MatchBoardPositionKey.of(
       input.occurrence.index,
@@ -1368,6 +1523,9 @@ export class Match {
         : {}),
       runtimeId: input.runtimeId,
       contentItemIds: [...(input.slot.contentItemIds ?? [])],
+      ...(input.presentedContentItemIds
+        ? { presentedContentItemIds: [...input.presentedContentItemIds] }
+        : {}),
       winnerTeamId: input.winnerTeamId,
       tie: input.winnerTeamId === null,
       double: {
