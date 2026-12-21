@@ -48,6 +48,20 @@ describe('VoiceMimicClipStore', () => {
     expect(store.get('session-1', clipId)).not.toBeNull();
   });
 
+  it('forgets one clip on request, and only within its own session', () => {
+    const clipId = store.save({
+      sessionId: 'session-1',
+      teamId: 'team-a',
+      buffer: Buffer.from('audio-1'),
+      mimeType: 'audio/webm',
+    });
+
+    store.delete('session-2', clipId);
+    expect(store.get('session-1', clipId)).not.toBeNull();
+    store.delete('session-1', clipId);
+    expect(store.get('session-1', clipId)).toBeNull();
+  });
+
   it('expires clips after the 5-minute TTL', () => {
     const clipId = store.save({
       sessionId: 'session-1',

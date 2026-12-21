@@ -326,11 +326,13 @@ export interface ClosestVoiceMimicSubmitInput {
   skip?: boolean;
 }
 
+/**
+ * The take is in. No score comes back: both appear together at the reveal. (A
+ * server still on the release before this one does send a score here; it must
+ * not be shown.)
+ */
 export interface ClosestVoiceMimicSubmitResponse {
-  score: number;
-  commentAr: string;
-  judgeSource: "ai" | "dsp-fallback";
-  clipId?: string | null;
+  received?: true;
 }
 
 const PARTICIPANT_CREDENTIAL_PREFIXES = [

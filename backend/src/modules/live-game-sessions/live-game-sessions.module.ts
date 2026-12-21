@@ -162,6 +162,7 @@ import { StartEkshifniGameplay } from './application/start-ekshifni-gameplay.use
 import { StartLaTahriqhaGameplay } from './application/start-la-tahriqha-gameplay.use-case';
 import { VoiceMimicClipStore } from './application/voice-mimic-clip.store';
 import { VoiceMimicJudgeService } from './application/voice-mimic-judge.service';
+import { VoiceMimicJudgingService } from './application/voice-mimic-judging.service';
 import { ClosestVoiceMimicController } from './presentation/closest-voice-mimic.controller';
 
 const applicationProviders = [
@@ -240,6 +241,7 @@ const applicationProviders = [
   StartLaTahriqhaGameplay,
   VoiceMimicClipStore,
   VoiceMimicJudgeService,
+  VoiceMimicJudgingService,
 ];
 
 @Module({

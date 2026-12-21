@@ -40,8 +40,8 @@ export type VoiceMimicHeadToHeadWinner = 'first' | 'second';
 
 /**
  * Line the second take's score up with the head-to-head verdict. Only the
- * second score moves: the first team already saw its own number on its
- * phone. A verdict the scores already agree with changes nothing.
+ * second score moves, before anybody has seen either: both appear together at
+ * the reveal. A verdict the scores already agree with changes nothing.
  */
 export function settleHeadToHead(input: {
   firstScore: number;

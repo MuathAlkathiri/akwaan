@@ -213,7 +213,8 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
     mocks.fetchVoiceMimicClipBlobUrl.mockReset();
     mocks.resolveLiveSessionAuthToken.mockReset();
     mocks.resolveLiveSessionAuthToken.mockReturnValue("participant-token-123");
-    mocks.remaining = { [DEADLINE]: 20_000 };
+    // Recording is open: the clip has played.
+    mocks.remaining = { [DEADLINE]: 20_000, "2020-01-01T00:00:00.000Z": 0 };
     mocks.phone = false;
 
     FakeMediaRecorder.instances = [];
@@ -513,6 +514,80 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
       );
     });
 
+    /** The page goes to the background, or comes back. */
+    const setHidden = (hidden: boolean) => {
+      vi.spyOn(document, "visibilityState", "get").mockReturnValue(
+        hidden ? "hidden" : "visible",
+      );
+      act(() => void document.dispatchEvent(new Event("visibilitychange")));
+    };
+    const startRecordingWith = async (
+      onSubmit: (payload: unknown) => void = vi.fn(),
+    ) => {
+      render(<VoiceMimicRecorder clipKind="speech" onSubmit={onSubmit} />);
+      await act(async () => {
+        fireEvent.click(screen.getByTestId("voice-mimic-record-button"));
+      });
+      return FakeMediaRecorder.instances[0]!;
+    };
+
+    it("stops cleanly and keeps the take when the page is hidden mid-recording", async () => {
+      const recorder = await startRecordingWith();
+      setHidden(true);
+      expect(recorder.state).toBe("inactive");
+      expect(trackStopSpy).toHaveBeenCalled();
+      setHidden(false);
+      expect(screen.getByTestId("voice-mimic-preview")).toBeTruthy();
+    });
+
+    it("does not stick on «recording» when the phone never reports the stop", async () => {
+      vi.useFakeTimers();
+      try {
+        const recorder = await startRecordingWith();
+        // A phone that took the microphone away: no data and no stop event.
+        recorder.stop = () => {
+          recorder.state = "inactive";
+        };
+        setHidden(true);
+        act(() => void vi.advanceTimersByTime(1_500));
+        expect(screen.queryByTestId("voice-mimic-recording-active")).toBeNull();
+        // Nothing was heard, so the attempt is not used up.
+        expect(screen.getByTestId("voice-mimic-record-button")).toBeTruthy();
+        expect(
+          screen.getByTestId("voice-mimic-attempt-counter").textContent,
+        ).toContain("محاولة1");
+        expect(screen.getByTestId("voice-mimic-error").textContent).toContain(
+          "انقطع التسجيل",
+        );
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("waits for the audio of a stop that is already under way", async () => {
+      const recorder = await startRecordingWith();
+      const deliver = recorder.stop.bind(recorder);
+      // A real recorder goes inactive at once and hands its audio over later.
+      recorder.stop = () => {
+        recorder.state = "inactive";
+      };
+      fireEvent.click(screen.getByTestId("voice-mimic-stop-button"));
+      setHidden(true);
+      recorder.state = "recording";
+      act(() => deliver());
+      expect(screen.getByTestId("voice-mimic-preview")).toBeTruthy();
+      expect(screen.queryByTestId("voice-mimic-error")).toBeNull();
+    });
+
+    it("says the take is being sent, not judged", () => {
+      render(
+        <VoiceMimicRecorder clipKind="speech" submitting onSubmit={vi.fn()} />,
+      );
+      expect(screen.getByTestId("voice-mimic-submitting").textContent).toBe(
+        "نرسل صوتك…",
+      );
+    });
+
     it("auto-submits a ready take when remainingMs reaches 0", async () => {
       const onSubmit = vi.fn().mockResolvedValue(undefined);
       const { rerender } = render(
@@ -651,6 +726,139 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
             assignmentSequence: 3,
           },
         );
+      });
+    });
+
+    describe("judged behind the play", () => {
+      /** Records and sends a take from the first team's phone. */
+      const sendTake = async (response: unknown) => {
+        mocks.phone = true;
+        mocks.submitClosestVoiceMimic.mockResolvedValueOnce(response);
+        const view = render(<ClosestGameplayPanel runtime={makeRuntime()} />);
+        await act(async () => {
+          fireEvent.click(screen.getByTestId("voice-mimic-record-button"));
+        });
+        fireEvent.click(screen.getByTestId("voice-mimic-stop-button"));
+        fireEvent.click(screen.getByTestId("voice-mimic-submit"));
+        await screen.findByTestId("closest-phone-locked");
+        return view;
+      };
+
+      it("tells the sender the take arrived, and the other team is up", async () => {
+        await sendTake({ received: true });
+        const locked = screen.getByTestId("closest-phone-locked");
+        expect(locked.textContent).toContain("وصل صوتك");
+        expect(locked.textContent).toContain("الفريق الثاني");
+        expect(locked.textContent).toContain("دورهم الحين");
+      });
+
+      it("never shows a score a server still on the old release sends back", async () => {
+        const { container } = await sendTake({
+          score: 83,
+          commentAr: "نبرة ممتازة",
+          judgeSource: "ai",
+        });
+        expect(container.textContent).not.toMatch(/83|نبرة ممتازة/);
+      });
+
+      const awaiting = {
+        voiceTurnTeamId: null,
+        voiceVerdictPending: true,
+        voiceJudgingTeamId: "team-2",
+        recordOpensAt: null,
+        deadlineAt: null,
+        submissionStatusJson: JSON.stringify({
+          "team-1": true,
+          "team-2": true,
+        }),
+      };
+
+      it.each(["team-1", "team-2"])(
+        "shows %s's phones that both voices are being judged",
+        (actorTeamId) => {
+          mocks.phone = true;
+          render(
+            <ClosestGameplayPanel
+              runtime={makeRuntime({
+                ...awaiting,
+                actorTeamId,
+                isAssignedActor: false,
+              })}
+            />,
+          );
+          expect(screen.getByTestId("closest-voice-judging").textContent).toBe(
+            "نحكم بين الصوتين…",
+          );
+        },
+      );
+
+      it("shows the room that both voices are being judged, and is quiet", async () => {
+        const play = vi.mocked(HTMLMediaElement.prototype.play);
+        await act(async () => {
+          render(
+            <ClosestGameplayPanel
+              runtime={makeRuntime({ ...awaiting, isAssignedActor: false })}
+            />,
+          );
+        });
+        const screenText = screen.getByTestId("closest-tv-question").textContent;
+        expect(screenText).toContain("نحكم بين الصوتين…");
+        expect(screenText).not.toContain("ثبّتوا رقمهم");
+        expect(screenText).not.toContain("الحين الفريق");
+        expect(screen.queryByRole("timer")).toBeNull();
+        // The clip belongs to a turn; it must not start over here.
+        expect(play).not.toHaveBeenCalled();
+      });
+
+      const unjudged = {
+        itemIndex: 0,
+        correctValue: 100,
+        sliderMode: "voice-mimic",
+        answers: { "team-1": null, "team-2": null },
+        distances: { "team-1": null, "team-2": null },
+        winnerTeamId: null,
+        tie: false,
+        noScoreReason: "voice-unjudged",
+        resolvedAt: "2026-01-01T00:00:20.000Z",
+        voiceClips: { "team-1": "clip-a", "team-2": null },
+        voiceComments: { "team-1": null, "team-2": null },
+      };
+
+      it.each([true, false])(
+        "says plainly that nobody was scored (phone: %s)",
+        async (phone) => {
+          mocks.phone = phone;
+          mocks.fetchVoiceMimicClipBlobUrl.mockResolvedValue("blob:clip");
+          let view!: ReturnType<typeof render>;
+          await act(async () => {
+            view = render(
+              <ClosestGameplayPanel
+                runtime={makeRuntime({
+                  phase: "revealed",
+                  isAssignedActor: false,
+                  revealedResultJson: JSON.stringify(unjudged),
+                })}
+              />,
+            );
+          });
+          expect(view.container.textContent).toContain(
+            "ما قدرنا نحكم هالمرة، ولا نقطة لأحد",
+          );
+          expect(view.container.textContent).not.toContain("تعادل");
+        },
+      );
+
+      it("makes no reveal moment, so no «correct» sound, of an item nobody scored", () => {
+        expect(
+          closestRevealAdapter(
+            {
+              phase: "revealed",
+              currentItemJson: JSON.stringify(voiceMimicItem),
+              revealedResultJson: JSON.stringify(unjudged),
+            },
+            {},
+          ),
+        ).toBeUndefined();
       });
     });
 
@@ -812,6 +1020,35 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
       expect(
         screen.getByTestId("closest-recap-voice-comments-0").textContent,
       ).toContain("الإيقاع ممتاز بس الصوت خفيف.");
+
+      cleanup();
+      render(
+        <ClosestResultRecap
+          result={{
+            ...result,
+            details: {
+              ...result.details,
+              items: [
+                {
+                  itemIndex: 0,
+                  correctValue: 100,
+                  sliderMode: "voice-mimic",
+                  answers: { "team-1": null, "team-2": null },
+                  distances: { "team-1": null, "team-2": null },
+                  winnerTeamId: null,
+                  tie: false,
+                  noScoreReason: "voice-unjudged",
+                },
+              ],
+            },
+          }}
+          snapshot={snapshot}
+        />,
+      );
+      const unjudged = screen.getByTestId("closest-result-item-0").textContent;
+      expect(unjudged).toContain("ما قدرنا نحكم هالمرة");
+      expect(unjudged).toContain("ولا نقطة لأحد");
+      expect(unjudged).not.toMatch(/تعادل|ما جاوبوا/);
     });
 
     it("adapts voice-mimic reveal moment with percentage score and winner judge comment", () => {
