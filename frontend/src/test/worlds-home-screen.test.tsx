@@ -535,10 +535,10 @@ describe("home is a dashboard of Worlds", () => {
 });
 
 describe("the hero's solo trial link", () => {
-  it("offers a game against مقمق, counted as coming from the home page", () => {
+  it("offers a game against مقمق at plain /try", () => {
     renderHome();
     const link = screen.getByTestId("hero-solo-trial");
-    expect(link).toHaveAttribute("href", "/try?from=home");
+    expect(link).toHaveAttribute("href", "/try");
     expect(link).toHaveTextContent("العب ضد مقمق");
     expect(link).toHaveTextContent("تجربة لحالك، بدون تسجيل");
   });

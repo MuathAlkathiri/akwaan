@@ -38,7 +38,6 @@ const SOURCES = [
   "instagram",
   "whatsapp",
   "friends",
-  "home",
   "other",
 ] as const;
 

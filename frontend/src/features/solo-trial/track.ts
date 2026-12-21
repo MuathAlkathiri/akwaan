@@ -27,7 +27,6 @@ export const TRIAL_SOURCES = [
   "instagram",
   "whatsapp",
   "friends",
-  "home",
   "other",
 ] as const;
 export type TrialSource = (typeof TRIAL_SOURCES)[number];

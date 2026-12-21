@@ -505,7 +505,7 @@ function AkwaanHero({
         {/* The free trial: one player against «مقمق», no account. Smaller than
             the two actions above, which start the real game. */}
         <Link
-          href="/try?from=home"
+          href="/try"
           data-testid="hero-solo-trial"
           className="me-1.5 flex min-h-[3.375rem] items-center justify-center gap-3 rounded-full border-[2.5px] border-brand-navy bg-white px-6 py-2 text-brand-navy shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5"
         >

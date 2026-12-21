@@ -15,7 +15,6 @@ describe('riyadhDay', () => {
 describe('trialSource', () => {
   it('keeps a known source and files anything else under other', () => {
     expect(trialSource('snap')).toBe('snap');
-    expect(trialSource('home')).toBe('home');
     expect(trialSource('utm-junk')).toBe('other');
     expect(trialSource(undefined)).toBe('other');
     expect(trialSource({ $gt: '' })).toBe('other');
