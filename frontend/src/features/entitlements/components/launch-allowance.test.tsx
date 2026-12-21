@@ -65,7 +65,7 @@ describe("the launch month on the home page", () => {
     state.account = weekly(0, "2026-12-09T21:00:00.000Z");
     render(<LaunchAllowance />);
     expect(screen.getByTestId("launch-allowance")).toHaveTextContent(
-      "خلصت مبارياتك، تتجدد يوم الخميس",
+      "خلصت مبارياتكتتجدد يوم الخميس",
     );
     const contact = screen.getByTestId("launch-allowance-contact");
     expect(contact).toHaveTextContent("تبي أكثر؟ كلمنا");
@@ -87,7 +87,7 @@ describe("the launch month on the home page", () => {
     state.account = { ...weekly(0, "2026-12-09T21:00:00.000Z"), balance: 2 };
     render(<LaunchAllowance />);
     expect(screen.getByTestId("launch-allowance")).toHaveTextContent(
-      "وعندك مباراتين في رصيدك",
+      "ومباراتين في رصيدك",
     );
   });
 
@@ -100,7 +100,7 @@ describe("the launch month on the home page", () => {
     state.catalogue = { ...LAUNCH, weeklyFreeMatches: 2 };
     render(<LaunchAllowance />);
     expect(screen.getByTestId("launch-allowance")).toHaveTextContent(
-      "أول شهر ببلاش: مباراتين كل أسبوع",
+      "أول شهر ببلاشمباراتين كل أسبوع لكل حساب",
     );
   });
 
@@ -140,7 +140,7 @@ describe("the launch month on the home page", () => {
 });
 
 describe("the free first Match on the home page", () => {
-  const HINT = "وإذا حطيت كود BETA تاخذ مباراتين زيادة لفترة محدودة";
+  const CODE = "عندك كود؟ حطه هنا";
   const player = (over: object) => ({
     balance: 0,
     campaign: { open: true },
@@ -165,72 +165,89 @@ describe("the free first Match on the home page", () => {
     state.account = undefined;
     state.catalogue = { ...LAUNCH, weeklyFreeMatches: 0 };
     window.sessionStorage.clear();
+    window.history.replaceState(null, "", "/");
   });
 
-  it("offers a visitor the Match and the code, through signing in", () => {
+  it("offers a visitor the Match and the code field, through signing in", () => {
     state.auth = {
       isAdmin: false,
       isAuthenticated: false,
       user: null as never,
     };
     render(<LaunchAllowance />);
-    expect(strip()).toHaveTextContent(`عندك مباراة مجانية — ${HINT}`);
-    const code = screen.getByTestId("launch-allowance-code");
+    expect(strip()).toHaveTextContent("عندك مباراة مجانية");
+    const code = screen.getByRole("link", { name: CODE });
     expect(code).toHaveAttribute("href", "/login");
     code.addEventListener("click", (event) => event.preventDefault());
     fireEvent.click(code);
     expect(window.sessionStorage.getItem("akwaan:post-auth-destination")).toBe(
-      "/",
+      "/?code=1",
     );
   });
 
-  it("offers a new account the same, and opens the code field in place", () => {
+  it("opens the code field by itself for a guest back from signing in, once", () => {
+    window.history.replaceState(null, "", "/?code=1&from=x");
     state.account = player({ firstMatchFree: true });
     render(<LaunchAllowance />);
-    expect(strip()).toHaveTextContent(`عندك مباراة مجانية — ${HINT}`);
+    expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
+    expect(window.location.search).toBe("?from=x");
+  });
+
+  it("opens nothing for a guest who has not signed in yet", () => {
+    window.history.replaceState(null, "", "/?code=1");
+    state.auth = {
+      isAdmin: false,
+      isAuthenticated: false,
+      user: null as never,
+    };
+    render(<LaunchAllowance />);
     expect(screen.queryByTestId("gift-code-form")).toBeNull();
-    fireEvent.click(screen.getByTestId("launch-allowance-code"));
-    expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
+    expect(window.location.search).toBe("?code=1");
   });
 
-  it("stops offering a code already used, and keeps the form that used it", () => {
-    state.account = player({ firstMatchFree: true });
-    const view = render(<LaunchAllowance />);
-    fireEvent.click(screen.getByTestId("launch-allowance-code"));
-    state.account = player({
-      firstMatchFree: true,
-      balance: 2,
-      giftCodesRedeemed: ["BETA"],
-    });
-    view.rerender(<LaunchAllowance />);
-    expect(strip()).toHaveTextContent(
-      "عندك مباراة مجانية وعندك مباراتين في رصيدك.",
-    );
-    expect(strip()).not.toHaveTextContent("BETA");
-    expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
-  });
+  it.each([
+    ["a new account", { firstMatchFree: true }, "عندك مباراة مجانية"],
+    ["a balance", { balance: 4 }, "باقي لك 4 مباريات"],
+    ["nothing left", {}, "خلصت مبارياتك"],
+    [
+      "a free Match and a balance",
+      { firstMatchFree: true, balance: 2 },
+      "عندك مباراة مجانيةومباراتين في رصيدك",
+    ],
+  ])(
+    "gives %s the same code entry, whether or not a code was used before",
+    (_, over, says) => {
+      for (const giftCodesRedeemed of [[], ["BETA"]]) {
+        state.account = player({ ...over, giftCodesRedeemed });
+        const view = render(<LaunchAllowance />);
+        expect(strip()).toHaveTextContent(says);
+        expect(strip()).not.toHaveTextContent("الخميس");
+        fireEvent.click(screen.getByRole("button", { name: CODE }));
+        const dialog = screen.getByRole("dialog", { name: "حط كودك هنا" });
+        expect(dialog).toContainElement(screen.getByTestId("gift-code-form"));
+        // Neither place names a code or says what one gives.
+        expect(document.body).not.toHaveTextContent(/BETA|زيادة|لفترة محدودة/);
+        view.unmount();
+      }
+    },
+  );
 
-  it("counts the balance once the first Match is played", () => {
-    state.account = player({ balance: 2, giftCodesRedeemed: ["BETA"] });
-    const view = render(<LaunchAllowance />);
-    expect(strip()).toHaveTextContent(/^باقي لك مباراتين$/);
-    state.account = player({ balance: 4 });
-    view.rerender(<LaunchAllowance />);
-    expect(strip()).toHaveTextContent(`باقي لك 4 مباريات — ${HINT}`);
-  });
-
-  it("offers the code when nothing is left, and no Thursday", () => {
+  it("keeps the form that redeemed a code open over the new balance", () => {
     state.account = player({});
-    render(<LaunchAllowance />);
-    expect(strip()).toHaveTextContent(`خلصت مبارياتك — ${HINT}`);
-    expect(strip()).not.toHaveTextContent("الخميس");
-    expect(screen.queryByTestId("launch-allowance-contact")).toBeNull();
+    const view = render(<LaunchAllowance />);
+    fireEvent.click(screen.getByTestId("launch-allowance-code"));
+    state.account = player({ balance: 2, giftCodesRedeemed: ["PRIZE"] });
+    view.rerender(<LaunchAllowance />);
+    expect(strip()).toHaveTextContent("باقي لك مباراتين");
+    expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
   });
 
-  it("offers a word with us when the code is spent too", () => {
-    state.account = player({ giftCodesRedeemed: ["BETA"] });
-    render(<LaunchAllowance />);
-    expect(strip()).not.toHaveTextContent("BETA");
+  it("offers a word with us only when nothing is left", () => {
+    state.account = player({ balance: 1 });
+    const view = render(<LaunchAllowance />);
+    expect(screen.queryByTestId("launch-allowance-contact")).toBeNull();
+    state.account = player({});
+    view.rerender(<LaunchAllowance />);
     expect(screen.getByTestId("launch-allowance-contact")).toHaveTextContent(
       "تبي أكثر؟ كلمنا",
     );
@@ -311,5 +328,7 @@ describe("the closed beta on the home page", () => {
     expect(screen.getByTestId("launch-allowance-contact")).toHaveTextContent(
       "تبي كود؟ كلمنا",
     );
+    fireEvent.click(screen.getByTestId("launch-allowance-code"));
+    expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
   });
 });
