@@ -6,11 +6,13 @@ import { ScoringRuleRegistry } from '../../scoring/application/scoring-rule.regi
 import { SCORING_RULE_IDS } from '../../scoring/domain/scoring-rule';
 import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
 import { Match, MatchState } from '../domain/match';
+import { MatchBoardPositionKey } from '../domain/match-board-position-key';
 import {
   MATCH_SLOT_ORDER,
   MatchSlotLaunchability,
   MatchSlotStatus,
   MatchStage,
+  MatchStatus,
 } from '../domain/match.constants';
 import { MatchRepository } from '../persistence/match.repository';
 import { MatchConcurrencyError } from '../persistence/mongoose-match.repository';
@@ -25,6 +27,7 @@ import {
 } from './match-transition.notifier';
 import { RuntimeScoreEventCollector } from './runtime-score-event.collector';
 import { ContentExposureService } from './content-exposure.service';
+import { MatchContentAvailability } from './match-content-availability.service';
 
 const CHALLENGE_KEY = 'read-your-opponent';
 const RUNTIME_ID = 'runtime-1';
@@ -71,7 +74,12 @@ const launcher = (): MatchChallengeLauncher => ({
 describe('MatchReconciliationService', () => {
   const now = new Date('2026-01-01T00:00:00.000Z');
 
-  const inChallenge = () => {
+  const inChallenge = (
+    options: {
+      /** Play every other position first, but leave these ones open. */
+      playOthersExcept?: ReadonlyArray<[number, WorldChallengeSlotKey]>;
+    } = {},
+  ) => {
     const teams = [
       { id: 'team-alpha', name: 'ألفا' },
       { id: 'team-beta', name: 'بيتا' },
@@ -97,6 +105,40 @@ describe('MatchReconciliationService', () => {
       coinToss: { winnerTeamId: 'team-alpha', roll: 0, resolvedAt: now },
       now,
     });
+    if (options.playOthersExcept) {
+      const open = new Set(
+        options.playOthersExcept.map(
+          ([index, slotKey]) => `${index}:${slotKey}`,
+        ),
+      );
+      for (const index of [0, 1, 2]) {
+        for (const slotKey of MATCH_SLOT_ORDER) {
+          if (index === 0 && slotKey === WorldChallengeSlotKey.SLOT_2) continue;
+          if (open.has(`${index}:${slotKey}`)) continue;
+          const runtimeId = `played-${index}-${slotKey}`;
+          match.launchChallenge({
+            commandId: `launch-${runtimeId}`,
+            now,
+            occurrenceIndex: index,
+            slotKey,
+            challengeKey: CHALLENGE_KEY,
+            runtimeId,
+            contentItemIds: [`${runtimeId}-a`],
+            launchability: MatchSlotLaunchability.LAUNCHABLE,
+          });
+          match.completeChallenge({
+            commandId: `complete-${runtimeId}`,
+            now,
+            runtimeId,
+            events: [],
+          });
+          match.continueFromChallengeResult({
+            commandId: `continue-${runtimeId}`,
+            now,
+          });
+        }
+      }
+    }
     match.launchChallenge({
       commandId: 'launch',
       now,
@@ -117,7 +159,12 @@ describe('MatchReconciliationService', () => {
    */
   const setup = (
     initial: Match | null,
-    options: { conflicts?: number; session?: unknown } = {},
+    options: {
+      conflicts?: number;
+      session?: unknown;
+      /** Position keys the content check reports as having nothing to play. */
+      unplayable?: string[];
+    } = {},
   ) => {
     let stored: MatchState | null = initial ? initial.serialize() : null;
     let remainingConflicts = options.conflicts ?? 0;
@@ -136,7 +183,12 @@ describe('MatchReconciliationService', () => {
     const repository: MatchRepository = {
       create: () => Promise.resolve(),
       findById: () => Promise.resolve(load()),
-      findActiveBySessionId: () => Promise.resolve(load()),
+      findActiveBySessionId: () => {
+        const match = load();
+        return Promise.resolve(
+          match?.status === MatchStatus.ACTIVE ? match : null,
+        );
+      },
       findLatestBySessionId: () => Promise.resolve(load()),
       findAwaitingConvergence: () => Promise.resolve([]),
       findListPageBySessionIds: () =>
@@ -177,6 +229,15 @@ describe('MatchReconciliationService', () => {
       // No session lookup needed: the launcher used here reports no presentation,
       // so recording returns before it would be consulted.
       { findById: () => Promise.resolve(options.session ?? null) } as never,
+      options.unplayable
+        ? ({
+            positionContentState: () =>
+              Promise.resolve({
+                spent: new Set(options.unplayable),
+                short: new Set<string>(),
+              }),
+          } as unknown as MatchContentAvailability)
+        : undefined,
     );
     return { service, saves, published, current: load };
   };
@@ -611,6 +672,134 @@ describe('MatchReconciliationService', () => {
       );
 
       expect(recorded).toEqual([['a']]);
+    });
+  });
+  describe('finishing the Match with its last result (owner, 2026-12-21)', () => {
+    it('marks the Match COMPLETED when the last challenge is reconciled', async () => {
+      const { service, published, saves, current } = setup(
+        inChallenge({ playOthersExcept: [] }),
+      );
+
+      const result = await notify(
+        service,
+        runtimeState('completed', [scoreEvent('e1', 3)]),
+      );
+
+      expect(result.outcome).toBe('reconciled');
+      const match = current()!;
+      expect(match.status).toBe(MatchStatus.COMPLETED);
+      expect(match.serialize().completedAt).toEqual(now);
+      // Still on the result, so the room sees the last challenge.
+      expect(match.stage).toBe(MatchStage.CHALLENGE_RESULT);
+      expect(match.pendingResult?.runtimeId).toBe(RUNTIME_ID);
+      expect(match.challengeResults).toHaveLength(12);
+      // One write: the result and the finish land together.
+      expect(saves).toHaveLength(1);
+      expect(published).toHaveLength(1);
+      expect(published[0].payload).toMatchObject({
+        stage: MatchStage.CHALLENGE_RESULT,
+        status: MatchStatus.COMPLETED,
+        reason: 'match-completed',
+      });
+    });
+
+    it('announces the finish once: a repeated terminal state changes nothing', async () => {
+      const { service, published, saves, current } = setup(
+        inChallenge({ playOthersExcept: [] }),
+      );
+      await notify(service, runtimeState('completed', [scoreEvent('e1', 3)]));
+      const revision = current()!.revision;
+
+      await notify(service, runtimeState('completed', [scoreEvent('e1', 3)]));
+
+      expect(current()!.revision).toBe(revision);
+      expect(saves).toHaveLength(1);
+      expect(published).toHaveLength(1);
+    });
+
+    it('keeps the Match ACTIVE while a playable position is left', async () => {
+      const { service, published, current } = setup(
+        inChallenge({ playOthersExcept: [[2, WorldChallengeSlotKey.SLOT_4]] }),
+      );
+
+      await notify(service, runtimeState('completed', [scoreEvent('e1', 3)]));
+
+      const match = current()!;
+      expect(match.status).toBe(MatchStatus.ACTIVE);
+      expect(match.stage).toBe(MatchStage.CHALLENGE_RESULT);
+      expect(published[0].payload.reason).toBe('challenge-completed');
+    });
+
+    it('counts an open position with no questions left as done', async () => {
+      const left: [number, WorldChallengeSlotKey] = [
+        2,
+        WorldChallengeSlotKey.SLOT_4,
+      ];
+      const { service, current } = setup(
+        inChallenge({ playOthersExcept: [left] }),
+        {
+          unplayable: [MatchBoardPositionKey.of(left[0], left[1]).value],
+        },
+      );
+
+      await notify(service, runtimeState('completed', [scoreEvent('e1', 3)]));
+
+      expect(current()!.status).toBe(MatchStatus.COMPLETED);
+      expect(current()!.challengeResults).toHaveLength(11);
+    });
+
+    describe('the sweeper backstop', () => {
+      /** A Match stranded before the server finished Matches itself. */
+      const stranded = () => {
+        const match = inChallenge({ playOthersExcept: [] });
+        match.completeChallenge({
+          commandId: 'complete-last',
+          now,
+          runtimeId: RUNTIME_ID,
+          events: [],
+        });
+        return match;
+      };
+
+      it('finishes an ACTIVE Match left on its last result', async () => {
+        const match = stranded();
+        expect(match.status).toBe(MatchStatus.ACTIVE);
+        const { service, published, current } = setup(match);
+
+        await expect(service.finishIfBoardComplete(match.id)).resolves.toBe(
+          true,
+        );
+
+        expect(current()!.status).toBe(MatchStatus.COMPLETED);
+        expect(current()!.stage).toBe(MatchStage.CHALLENGE_RESULT);
+        expect(published.map((entry) => entry.payload.reason)).toEqual([
+          'match-completed',
+        ]);
+        // Once.
+        await expect(service.finishIfBoardComplete(match.id)).resolves.toBe(
+          false,
+        );
+        expect(published).toHaveLength(1);
+      });
+
+      it('leaves a Match whose board still has a playable position', async () => {
+        const match = inChallenge({
+          playOthersExcept: [[2, WorldChallengeSlotKey.SLOT_4]],
+        });
+        match.completeChallenge({
+          commandId: 'complete-last',
+          now,
+          runtimeId: RUNTIME_ID,
+          events: [],
+        });
+        const { service, saves, current } = setup(match);
+
+        await expect(service.finishIfBoardComplete(match.id)).resolves.toBe(
+          false,
+        );
+        expect(current()!.status).toBe(MatchStatus.ACTIVE);
+        expect(saves).toHaveLength(0);
+      });
     });
   });
 });

@@ -90,7 +90,13 @@ describe('MatchUseCases transitions', () => {
         return Promise.resolve();
       },
       findById: () => Promise.resolve(load()),
-      findActiveBySessionId: () => Promise.resolve(load()),
+      // Like the real query: a finished Match is no longer "active".
+      findActiveBySessionId: () => {
+        const match = load();
+        return Promise.resolve(
+          match?.status === MatchStatus.COMPLETED ? null : match,
+        );
+      },
       findLatestBySessionId: () => Promise.resolve(load()),
       findAwaitingConvergence: () => Promise.resolve([]),
       findListPageBySessionIds: () =>
@@ -413,6 +419,82 @@ describe('MatchUseCases transitions', () => {
       expect(after.stage).toBe(MatchStage.BOARD);
       expect(after.status).toBe(MatchStatus.ACTIVE);
       expect(after.selectingTeamId).not.toBe(first);
+    });
+  });
+
+  describe('the host button after the server finished the Match (owner, 2026-12-21)', () => {
+    /** The last challenge recorded and the Match finished, as reconciliation does. */
+    const finishedOnLastResult = async () => {
+      const others = [0, 1, 2]
+        .flatMap((occurrenceIndex) =>
+          MATCH_SLOT_ORDER.map((slotKey) => `${occurrenceIndex}#${slotKey}`),
+        )
+        .filter((key) => key !== '0#slot_2');
+      const context = setup({
+        contentState: { spent: new Set(), short: new Set(others) },
+      });
+      const created = await createUnified(context);
+      const launched = await launch(context, 'launch', created.revision);
+      const match = context.current()!;
+      match.completeChallenge({
+        commandId: 'complete',
+        now,
+        runtimeId: 'runtime-1',
+        events: [],
+      });
+      match.finishIfBoardComplete({
+        commandId: 'finish',
+        now,
+        unplayablePositionKeys: new Set(others),
+      });
+      await context.matches.save(match, launched.revision);
+      return { context, match: context.current()! };
+    };
+
+    it('only takes the room to the end screen', async () => {
+      const { context, match } = await finishedOnLastResult();
+      expect(match.status).toBe(MatchStatus.COMPLETED);
+      expect(match.stage).toBe(MatchStage.CHALLENGE_RESULT);
+      const completedAt = match.serialize().completedAt;
+
+      const after = await context.useCases.continueFromChallengeResult(
+        command('continue', match.revision),
+      );
+
+      expect(after.stage).toBe(MatchStage.MATCH_COMPLETE);
+      expect(after.status).toBe(MatchStatus.COMPLETED);
+      expect(context.current()!.serialize().completedAt).toEqual(completedAt);
+      expect(reasons(context.published).at(-1)).toBe('match-completed');
+    });
+
+    it('treats a repeated press as a replay, not an error', async () => {
+      const { context, match } = await finishedOnLastResult();
+      await context.useCases.continueFromChallengeResult(
+        command('continue', match.revision),
+      );
+      const stored = context.current()!;
+
+      const again = await context.useCases.continueFromChallengeResult(
+        command('continue', stored.revision),
+      );
+
+      expect(again.stage).toBe(MatchStage.MATCH_COMPLETE);
+      expect(context.current()!.revision).toBe(stored.revision);
+      // A new press on the end screen is still refused.
+      await expect(
+        context.useCases.continueFromChallengeResult(
+          command('continue-2', stored.revision),
+        ),
+      ).rejects.toMatchObject({
+        response: expect.objectContaining({ code: 'MATCH_STAGE_INVALID' }),
+      });
+    });
+
+    it('refuses any other command on the finished Match', async () => {
+      const { context, match } = await finishedOnLastResult();
+      await expect(
+        context.useCases.switchBoardTurn(command('switch', match.revision)),
+      ).rejects.toThrow('This live session has no match in progress');
     });
   });
 

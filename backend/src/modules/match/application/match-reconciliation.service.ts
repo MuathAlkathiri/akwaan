@@ -1,4 +1,10 @@
-import { Inject, Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  Logger,
+  OnModuleInit,
+  Optional,
+} from '@nestjs/common';
 import {
   GameplayObserverRegistry,
   GameplayTerminalObserver,
@@ -7,7 +13,7 @@ import { GameplayRuntimeState } from '../../live-game-sessions/domain/gameplay-r
 import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
 import { Match } from '../domain/match';
 import { MatchBoardPositionKey } from '../domain/match-board-position-key';
-import { MatchStage } from '../domain/match.constants';
+import { MatchStage, MatchStatus } from '../domain/match.constants';
 import {
   MATCH_REPOSITORY,
   MatchRepository,
@@ -21,6 +27,7 @@ import {
   LiveGameSessionRepository,
 } from '../../live-game-sessions/domain/live-game-session.repository';
 import { MATCH_CLOCK, MatchClock } from './match-clock';
+import { MatchContentAvailability } from './match-content-availability.service';
 import { MatchTransitionNotifier } from './match-transition.notifier';
 import { reconciliationCommandId } from './match.use-cases';
 import { RuntimeScoreEventCollector } from './runtime-score-event.collector';
@@ -76,6 +83,9 @@ export class MatchReconciliationService
     private readonly exposures: ContentExposureService,
     @Inject(LIVE_GAME_SESSION_REPOSITORY)
     private readonly sessions: LiveGameSessionRepository,
+    // Always provided by DI; absent only in unit tests that build this by hand,
+    // where a board is complete only when every position was played.
+    @Optional() private readonly contentAvailability?: MatchContentAvailability,
   ) {}
 
   onModuleInit(): void {
@@ -217,6 +227,10 @@ export class MatchReconciliationService
       challengeKey: summary.challengeKey,
     });
     if (!completed) return { outcome: 'already_reconciled', matchId: match.id };
+    // The last result finishes the Match, in the same write that records it:
+    // a host who goes home from this screen must not leave it unrecorded. The
+    // stage stays on the result; «إنهاء المباراة» only moves the room on.
+    await this.finishOnCompleteBoard(match, input.sessionId);
     try {
       await this.matches.save(match, revision);
     } catch (error) {
@@ -257,6 +271,76 @@ export class MatchReconciliationService
       matchId: match.id,
       importedScoreEvents: matchPointEvents.length,
     };
+  }
+
+  /**
+   * Finishes a Match left ACTIVE on its last result — one stuck before the
+   * server finished Matches itself, or whose finishing write lost a race. The
+   * sweeper's backstop; a no-op for any Match whose board still has a
+   * playable position. Returns whether this call finished it.
+   *
+   * The session turn is not touched: it was released when that last result was
+   * recorded, and the session may have moved on since.
+   */
+  async finishIfBoardComplete(matchId: string): Promise<boolean> {
+    const match = await this.matches.findById(matchId);
+    if (
+      !match ||
+      match.status !== MatchStatus.ACTIVE ||
+      match.stage !== MatchStage.CHALLENGE_RESULT ||
+      match.currentChallenge
+    ) {
+      return false;
+    }
+    const revision = match.revision;
+    if (!(await this.finishOnCompleteBoard(match, match.liveSessionId))) {
+      return false;
+    }
+    // A lost race means someone else moved the Match on; the next sweep looks
+    // again. Thrown errors are the sweeper's to log.
+    await this.matches.save(match, revision);
+    this.transitions.publish(match, 'match-completed');
+    this.logger.log({
+      event: 'match_finished_by_sweep',
+      matchId: match.id,
+      sessionId: match.liveSessionId,
+    });
+    return true;
+  }
+
+  /**
+   * Marks the Match COMPLETED when nothing playable is left on its board, with
+   * the same rule the host's continue uses: played positions, and open ones
+   * with no questions left for this account. Mutates the aggregate only; the
+   * caller saves it.
+   */
+  private async finishOnCompleteBoard(
+    match: Match,
+    sessionId: string,
+  ): Promise<boolean> {
+    const now = this.clock.now();
+    // Never fails: a content check that cannot run reports nothing unplayable,
+    // so the worst case is the host's button finishing it, as before.
+    const contentState = this.contentAvailability
+      ? await this.contentAvailability.positionContentState(
+          match,
+          sessionId,
+          now,
+        )
+      : undefined;
+    const { finished } = match.finishIfBoardComplete({
+      commandId: matchFinishCommandId(match.id),
+      now,
+      ...(contentState
+        ? {
+            unplayablePositionKeys: new Set([
+              ...contentState.spent,
+              ...contentState.short,
+            ]),
+          }
+        : {}),
+    });
+    return finished;
   }
 
   /**
@@ -503,6 +587,11 @@ export class MatchReconciliationService
     if (typeof response?.code === 'string') return response.code;
     return error instanceof Error ? error.name : 'UNKNOWN';
   }
+}
+
+/** A Match finishes once, whichever route gets there first. */
+export function matchFinishCommandId(matchId: string): string {
+  return `finish:${matchId}`;
 }
 
 export function abortReconciliationCommandId(runtimeId: string): string {
