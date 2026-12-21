@@ -9,10 +9,13 @@
 - صورة حلا أو مشروب أو أداة قهوة يعرفها الكل من نظرة.
 - «وش هالكافيه؟» لكافيه معروف في السعودية: داخله، أو مشروبه المميز، أو كوبه بدون الاسم، أو واجهته والاسم مخفي (المالك، 2026-12-21). أبداً مو بالشعار لحاله ولا باللافتة.
 - أسئلة «اقرأ خصمك» سهلة ويومية عن مشروبات الكافيه وأساس الحلا والفروقات الواضحة بينها.
+- «من المنيو» (المالك، 2026-12-22): شي طلبه الناس أو شافوه في كافيه وترددوا فيه: وش جواته أو وش هو. اسم الكافيه في السؤال. البنك في `menu-inside.json`.
 - أسئلة «مين أقرب» ممتعة: سعرات الحلا والمشروبات، أرقام الكافيه والقهوة (كافيين، حرارة، استخلاص)، وتذكّر لون الحلا أو المشروب المشبّع.
 
 ## Weak / Boring Territories
 - معنى الاسم وقصته: انحذف.
+- أصل الأكلة ومقاديرها و«وش يصير لو؟»: رفضها المالك (2026-12-22)، «الأكل صار تغليف».
+- كم حبة في علبة الكافيه: ما لقينا إلا سؤال واحد يستاهل، فما لها عائلة.
 - فرق المشروبات في المكوّنات (coffee-build): مو في التصميم.
 - مكوّنات الحلا لـ«لا تحرقها»: مو واضحة ولا متفق عليها.
 - مشروبات متشابهة في الكوب بدون اللي يفرّقها.
@@ -28,6 +31,7 @@
 - `saudi`: لقيمات، كيكة زعفران
 - `western`: سان سباستيان، تشيز كيك، تيراميسو، كيكة الحليب، كيكة العسل، ريد فيلفت، كريم كراميل، براونيز، كوكيز، دونات، كرواسون، بان كيك، وافل، سينامون رول
 - `coffee`: قهوة سعودية، سبانش لاتيه، V60، شاي كرك، كابتشينو، لاتيه، فلات وايت، إسبريسو، موكا، ماتشا لاتيه، هوت شوكلت، دلة، نسكافيه
+- «من المنيو» (المالك، 2026-12-22): الصنف في `menu-inside` يكون من منيو السلسلة الرسمي في السعودية وموجود في بنكه، حتى لو مو في قائمة العناصر هذي.
 
 ## Family Table
 
@@ -48,6 +52,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `sweet-coffee-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `coffee-caffeine-and-brew-open` | أرقام الكافيه والقهوة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `menu-inside` | من المنيو: وش فيه؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 
 ## Machine-Readable Family Catalog
 
@@ -429,6 +434,390 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "name": "لون جزء من الحلا",
           "brief": "جزء واحد مسمّى من حلا معروف، بلون مشبّع في الصورة، «في هذي الصورة»",
           "closestSliderMode": "colour-hue"
+        }
+      ]
+    },
+    {
+      "familyKey": "menu-inside",
+      "name": "من المنيو: وش فيه؟",
+      "description": "شي طلبته أو شفته بنفسك في منيو سلسلة معروفة وتتردد فيه: وش اللي مو في الصنف، وش جواته، أو وش بيجيك لو طلبته. اسم الكافيه مكتوب في السؤال، فما نسأل «من أي منيو؟»؛ ربط الصنف بالسلسلة مكانه العائلات الثانية. ممنوع الأسعار والسعرات والعروض والأصناف الموسمية. السؤال وجوابه من bank بالحرف (content-sources/food/sweets-coffee/menu-inside.json).",
+      "playerSolve": "تتذكر آخر مرة طلبت الصنف وتقرر وش كان فيه",
+      "modality": "text",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "whats-inside",
+          "name": "وش جواته؟",
+          "brief": "المكوّن أو الصوص أو الخبز اللي يجي في صنف مسمّى؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 5
+        },
+        {
+          "key": "what-is-it",
+          "name": "وش هو / وش عندهم؟",
+          "brief": "وش بيجيك لو طلبت الصنف، أو أي صنف تلقاه فعلًا عند السلسلة؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 7
+        }
+      ],
+      "bank": [
+        {
+          "key": "sbux-smallest-cup",
+          "variant": "what-is-it",
+          "difficulty": "medium",
+          "brief": "Short is the smallest Starbucks cup in Saudi Arabia. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Starbucks",
+            "cup sizes"
+          ],
+          "readings": [
+            {
+              "source": "Starbucks Saudi Arabia",
+              "url": "https://www.starbucks.sa/en/article/726/the-7-sar-brew-is-here-to-stay",
+              "quote": "Prices for all sizes: Short 6 SAR, Tall 7 SAR, Grande 9 SAR, Venti 11 SAR"
+            }
+          ],
+          "prompt": "وش اسم أصغر كوب في ستاربكس؟",
+          "options": [
+            "شورت",
+            "تول",
+            "غراندي",
+            "فنتي"
+          ],
+          "reasons": [
+            "أكبر من الأصغر بدرجة",
+            "ثالث حجم",
+            "أكبر واحد فيهم"
+          ]
+        },
+        {
+          "key": "sbux-macchiato-syrup",
+          "variant": "whats-inside",
+          "difficulty": "hard",
+          "brief": "Starbucks' Caramel Macchiato has vanilla-flavoured syrup under the caramel. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Starbucks",
+            "Caramel Macchiato"
+          ],
+          "readings": [
+            {
+              "source": "Starbucks Saudi Arabia",
+              "url": "https://www.starbucks.sa/en/espresso-drinks",
+              "quote": "Freshly steamed milk with vanilla-flavoured syrup, marked with espresso and finished with caramel sauce"
+            }
+          ],
+          "prompt": "كراميل ماكياتو من ستاربكس فيه نكهة ثانية غير الكراميل. وش هي؟",
+          "options": [
+            "فانيلا",
+            "بندق",
+            "قرفة",
+            "جوز هند"
+          ],
+          "reasons": [
+            "مو من مكوناته",
+            "مو من مكوناته",
+            "مو من مكوناته"
+          ]
+        },
+        {
+          "key": "drcafe-biggest-cup",
+          "variant": "what-is-it",
+          "difficulty": "medium",
+          "brief": "Jumbo is the largest dr.CAFE cup. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "dr.CAFE",
+            "cup sizes"
+          ],
+          "readings": [
+            {
+              "source": "dr.CAFE COFFEE Saudi Arabia",
+              "url": "https://drcafe.com/en-sa/menu/168?def=1",
+              "quote": "Size | Short | Tall | Grande | Jumbo"
+            }
+          ],
+          "prompt": "وش اسم أكبر كوب في د. كيف؟",
+          "options": [
+            "جامبو",
+            "فنتي",
+            "غراندي",
+            "تول"
+          ],
+          "reasons": [
+            "هذا اسم الكبير في ستاربكس",
+            "أصغر منه بدرجة",
+            "ثاني أصغر حجم"
+          ]
+        },
+        {
+          "key": "drcafe-cronut-top",
+          "variant": "whats-inside",
+          "difficulty": "hard",
+          "brief": "dr.CAFE's salted caramel cronut is topped with caramel popcorn. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "dr.CAFE",
+            "Salted Caramel Cronut"
+          ],
+          "readings": [
+            {
+              "source": "dr.CAFE COFFEE Saudi Arabia",
+              "url": "https://drcafe.com/en-sa/menu/168?def=1",
+              "quote": "Salted Caramel Cronut | Flaky cronut garnished with caramel popcorn and salted caramel coating"
+            }
+          ],
+          "prompt": "كرونات «مملح بالكراميل» من د. كيف، وش حاطين فوقه؟",
+          "options": [
+            "فشار",
+            "مارشميلو",
+            "بريتزل",
+            "كورن فليكس"
+          ],
+          "reasons": [
+            "مو اللي فوق الكرونات",
+            "مو اللي فوق الكرونات",
+            "مو اللي فوق الكرونات"
+          ]
+        },
+        {
+          "key": "tims-iced-tea",
+          "variant": "what-is-it",
+          "difficulty": "medium",
+          "brief": "Tim Hortons' iced tea in Saudi Arabia comes in peach only. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Tim Hortons",
+            "iced tea"
+          ],
+          "readings": [
+            {
+              "source": "Tim Hortons KSA menu",
+              "url": "https://timhortonsgcc.com/wp-content/uploads/2026/09/KSA-OLD-MENU-QR-MENU-2026_compressed.pdf",
+              "quote": "ICED TEA آيس تي | Peach Iced Tea آيس تي خوخ"
+            }
+          ],
+          "prompt": "الآيس تي في منيو تيم هورتنز السعودية يجي بنكهة وحدة. وش هي؟",
+          "options": [
+            "خوخ",
+            "ليمون",
+            "توت",
+            "رمان"
+          ],
+          "reasons": [
+            "مو نكهة الآيس تي عندهم",
+            "مو نكهة الآيس تي عندهم",
+            "مو نكهة الآيس تي عندهم"
+          ]
+        },
+        {
+          "key": "tims-wrap",
+          "variant": "what-is-it",
+          "difficulty": "medium",
+          "brief": "Tim Hortons in Saudi Arabia sells a falafel wrap. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Tim Hortons",
+            "wraps"
+          ],
+          "readings": [
+            {
+              "source": "Tim Hortons KSA menu",
+              "url": "https://timhortonsgcc.com/wp-content/uploads/2026/09/KSA-OLD-MENU-QR-MENU-2026_compressed.pdf",
+              "quote": "WRAP راب | Halloumi حلوم | Falafel فلافل | Tuna تونا | Chicken Caesar تشيكن سيزر"
+            }
+          ],
+          "prompt": "أي راب من هذي تقدر تطلبه من تيم هورتنز السعودية؟",
+          "options": [
+            "فلافل",
+            "شاورما",
+            "كبدة",
+            "كفتة"
+          ],
+          "reasons": [
+            "مو في منيو تيم هورتنز",
+            "مو في منيو تيم هورتنز",
+            "مو في منيو تيم هورتنز"
+          ]
+        },
+        {
+          "key": "tims-halloumi-mint",
+          "variant": "whats-inside",
+          "difficulty": "hard",
+          "brief": "Tim Hortons' halloumi English muffin comes with mint. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Tim Hortons",
+            "Halloumi English Muffin"
+          ],
+          "readings": [
+            {
+              "source": "Tim Hortons KSA menu",
+              "url": "https://timhortonsgcc.com/wp-content/uploads/2026/09/KSA-OLD-MENU-QR-MENU-2026_compressed.pdf",
+              "quote": "ENGLISH MUFFIN مافن إنجليزي | Halloumi Mint حلوم مع النعناع"
+            }
+          ],
+          "prompt": "مافن الحلوم الإنجليزي من تيم هورتنز، وش الورق اللي له ريحة ويجي مع الحلوم؟",
+          "options": [
+            "نعناع",
+            "ريحان",
+            "كزبرة",
+            "بقدونس"
+          ],
+          "reasons": [
+            "مو اللي مع الحلوم",
+            "مو اللي مع الحلوم",
+            "مو اللي مع الحلوم"
+          ]
+        },
+        {
+          "key": "barns-fettuccine-crepe",
+          "variant": "what-is-it",
+          "difficulty": "medium",
+          "brief": "Barn's Fettuccine Crepe is a crepe filled with chocolate crepe cut into pasta shapes; there is no pasta in it. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Barn's",
+            "Fettuccine Crepe"
+          ],
+          "readings": [
+            {
+              "source": "Barn's",
+              "url": "https://www.barns.com.sa/ar/product/product-details?product_id=397",
+              "quote": "فتوتشيني كريب | كريب رقيق مملوء بكريب الشوكولاتة المقطعة على شكل معكرونة مع صلصة الشوكولاتة البيضاء والداكنة"
+            }
+          ],
+          "prompt": "في منيو بارنز حلا اسمه «فتوتشيني كريب». وش الفتوتشيني اللي فيه؟",
+          "options": [
+            "كريب مقطّع شرايط",
+            "مكرونة بصوص أبيض",
+            "مكرونة محلّاة بالنوتيلا",
+            "بسكوت مطحون"
+          ],
+          "reasons": [
+            "ما فيه مكرونة، الكريب هو اللي مقطّع زيها",
+            "ما فيه مكرونة، الكريب هو اللي مقطّع زيها",
+            "مو من مكوناته"
+          ]
+        },
+        {
+          "key": "barns-pretzel",
+          "variant": "what-is-it",
+          "difficulty": "hard",
+          "brief": "Barn's sells pretzels filled with spinach and cheese, or turkey and cheese. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Barn's",
+            "pretzels"
+          ],
+          "readings": [
+            {
+              "source": "Barn's",
+              "url": "https://www.barns.com.sa/ar/our-menu",
+              "quote": "بريتزل تركي وجبنة | بريتزل سبانخ وجبنة"
+            }
+          ],
+          "prompt": "بارنز عندهم بريتزل بالجبن نوعين: واحد مع تركي، والثاني مع وش؟",
+          "options": [
+            "سبانخ",
+            "زعتر",
+            "زيتون",
+            "هلابينو"
+          ],
+          "reasons": [
+            "مو حشوة البريتزل عندهم",
+            "مو حشوة البريتزل عندهم",
+            "مو حشوة البريتزل عندهم"
+          ]
+        },
+        {
+          "key": "barns-croissant-sticks",
+          "variant": "whats-inside",
+          "difficulty": "medium",
+          "brief": "Barn's croissant sticks are filled with KitKat. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Barn's",
+            "Croissant Sticks"
+          ],
+          "readings": [
+            {
+              "source": "Barn's",
+              "url": "https://www.barns.com.sa/ar/product/product-details?product_id=403",
+              "quote": "اعواد كرواسون | رقائق الكرواسون المقرمشة وحشوة كيت كات"
+            }
+          ],
+          "prompt": "«أعواد كرواسون» من بارنز، وش حشوتها؟",
+          "options": [
+            "كيت كات",
+            "كيندر",
+            "لوتس",
+            "سنيكرز"
+          ],
+          "reasons": [
+            "مو حشوة أعواد الكرواسون",
+            "مو حشوة أعواد الكرواسون",
+            "مو حشوة أعواد الكرواسون"
+          ]
+        },
+        {
+          "key": "barns-bubble-gum",
+          "variant": "what-is-it",
+          "difficulty": "medium",
+          "brief": "Barn's sells a cold sparkling drink that tastes of bubble gum. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Barn's",
+            "Bubble Gum Sparkler"
+          ],
+          "readings": [
+            {
+              "source": "Barn's",
+              "url": "https://www.barns.com.sa/ar/product/product-details?product_id=372",
+              "quote": "بابل جام سباركلر | مشروب منعش يجمع بين طعم العلكة اللذيذ والمشروبات الغازية"
+            }
+          ],
+          "prompt": "أي طعم من هذي تلقاه في مشروب بارد من منيو بارنز؟",
+          "options": [
+            "علكة",
+            "فشار",
+            "معمول",
+            "غزل البنات"
+          ],
+          "reasons": [
+            "مو في مشروبات بارنز",
+            "مو في مشروبات بارنز",
+            "مو في مشروبات بارنز"
+          ]
+        },
+        {
+          "key": "barns-french-coffee",
+          "variant": "whats-inside",
+          "difficulty": "hard",
+          "brief": "Barn's French coffee is flavoured with hazelnut and caramel. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Barn's",
+            "French coffee"
+          ],
+          "readings": [
+            {
+              "source": "Barn's",
+              "url": "https://www.barns.com.sa/ar/product/product-details?product_id=116",
+              "quote": "قهوة فرنسية | قهوة عطريه مع مزيج من القهوة المطحونة ناعماً مع الكراميل ونكهة البندق وماء"
+            }
+          ],
+          "prompt": "القهوة الفرنسية من بارنز، أي مكسرات نكهتها فيها؟",
+          "options": [
+            "بندق",
+            "لوز",
+            "فستق",
+            "بيكان"
+          ],
+          "reasons": [
+            "مو نكهة القهوة الفرنسية عندهم",
+            "مو نكهة القهوة الفرنسية عندهم",
+            "البيكان في مشروب ثاني عندهم: آيس بيكان"
+          ]
         }
       ]
     }
