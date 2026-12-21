@@ -25,6 +25,7 @@ import { familyModalityOf } from './content-engine-review.service';
 import {
   expectsGameplayPicture,
   familyImageAcquisitionOf,
+  isBombTextCard,
   resolveMediaRequirements,
 } from '../domain/media-requirements';
 import {
@@ -35,6 +36,7 @@ import { resolveEngineMediaFlags } from '../domain/engine-media-flags';
 import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
 import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import {
+  BOMB_SLUG,
   ODD_PIECE_SLUG,
   FIRST_NOTE_SLUG,
   QASSA_ATHAR_SLUG,
@@ -1120,6 +1122,13 @@ export class ContentEngineOrchestratorService {
       });
     }
 
+    // A Bomb question without its picture is dropped, so its picture is found
+    // and checked before anything is paid for its facts or its judgement.
+    if (this.findsPicturesFirst(job)) {
+      await this.planMedia(job, { firstOrdinal, beforeFacts: true });
+      if (await this.stopIfCancelled(job)) return false;
+    }
+
     // The judge only advises (135 of the 155 it rejected were approved), so
     // it runs beside the fact check and neither waits for the other.
     rows = await this.rows(job.jobId);
@@ -1159,6 +1168,14 @@ export class ContentEngineOrchestratorService {
     });
     await this.planMedia(job, { firstOrdinal });
     return true;
+  }
+
+  private findsPicturesFirst(job: LeasedJob): boolean {
+    return (
+      job.mechanicKey === BOMB_SLUG &&
+      resolveEngineMediaFlags(this.config).enrichment &&
+      Boolean(this.mediaEnrichment?.isAvailable())
+    );
   }
 
   /** Checks each question's claims. A contradicted one is blocked. */
@@ -1228,6 +1245,17 @@ export class ContentEngineOrchestratorService {
     const judgeOne = async (row: CandidateRow) => {
       if (await this.jobs.isCancellationRequested(job.jobId)) return;
       let evaluation: unknown;
+      // A Bomb question already holds the picture found for it. The judge
+      // reads words: it is asked about the card as it was written.
+      const foundPicture =
+        this.findsPicturesFirst(job) &&
+        draftCarriesImage(row.draft) &&
+        !isBombTextCard({
+          mechanicKey: job.mechanicKey,
+          familyModality: familyModalityOf(row.authoring),
+        });
+      const draft = { ...row.draft };
+      if (foundPicture) delete draft.media;
       if (
         priorReservations.some((reservationId) =>
           reservationId.includes(`:quality:${row.candidateId}:`),
@@ -1240,11 +1268,11 @@ export class ContentEngineOrchestratorService {
             jobId: job.jobId,
             candidateId: row.candidateId,
             attempt: job.attempts,
-            draft: row.draft ?? {},
+            draft,
             context,
             ...(generationSpec ? { generationSpec } : {}),
-            // The judge runs before `planMedia` attaches the picture, so a
-            // picture question reaches it without one. Told so, it judges the
+            // A picture question reaches the judge without its picture, not
+            // yet found or left out above. Told so, it judges the
             // card as it will be played instead of rejecting it as text-only.
             media: {
               picturePlanned:
@@ -1252,7 +1280,8 @@ export class ContentEngineOrchestratorService {
                   mechanicKey: job.mechanicKey,
                   scopeKey: job.scopeKey,
                   familyModality: familyModalityOf(row.authoring),
-                }) && !draftCarriesImage(row.draft),
+                }) &&
+                (foundPicture || !draftCarriesImage(row.draft)),
             },
           });
         } catch (error) {
@@ -1433,13 +1462,22 @@ export class ContentEngineOrchestratorService {
    * gate's "no plan entry" into a sentence that names the next action. When
    * image discovery is switched on, the awaited image slots are then filled
    * with a found image, still awaiting a person's review.
+   *
+   * `beforeFacts` is the Bomb's early pass: only the questions still on their
+   * way to the fact check, and only the picture the engine must retrieve. The
+   * full pass afterwards finds those slots filled and leaves them alone.
    */
   private async planMedia(
     job: LeasedJob,
     {
       enrich = true,
       firstOrdinal = 0,
-    }: { enrich?: boolean; firstOrdinal?: number } = {},
+      beforeFacts = false,
+    }: {
+      enrich?: boolean;
+      firstOrdinal?: number;
+      beforeFacts?: boolean;
+    } = {},
   ): Promise<void> {
     const flags = resolveEngineMediaFlags(this.config);
     // Real-photo picture questions (`photographOnly`) across the batch:
@@ -1459,8 +1497,12 @@ export class ContentEngineOrchestratorService {
         Boolean(this.oddPieceMedia));
     const planRow = async (row: CandidateRow): Promise<void> => {
       // An earlier batch of this job is settled, and only counts: its clips
-      // on their way and its suggestions must not be planned over.
-      if (firstOrdinal > 0 && row.ordinal < firstOrdinal) {
+      // on their way and its suggestions must not be planned over. So does a
+      // question the early pass has nothing to find for.
+      if (
+        row.ordinal < firstOrdinal ||
+        (beforeFacts && !this.awaitsPicture(job, row))
+      ) {
         const earlier = isDropped(row) ? null : realPhotoPictureOf(row.authoring);
         if (!earlier) return;
         const files = attachedFilesOf(
@@ -1477,6 +1519,8 @@ export class ContentEngineOrchestratorService {
       // stopped before this stage (`screened_pass`) is still shown, and still
       // needs its picture once a person overrules the block.
       if (!MEDIA_PLANNABLE_STATUSES.has(String(row.status))) return;
+      if (beforeFacts && (await this.jobs.isCancellationRequested(job.jobId)))
+        return;
       // Discovery costs searches and vision checks, so it stays with the
       // survivors, exactly as before.
       // An item the engine composed has its picture already, or never needs
@@ -1485,7 +1529,9 @@ export class ContentEngineOrchestratorService {
         isEngineComposed(row.authoring) &&
         !(row.authoring as { mediaIntent?: unknown }).mediaIntent;
       const mayEnrich =
-        enrich && row.status === 'awaiting_review' && !composedWhole;
+        enrich &&
+        (beforeFacts || row.status === 'awaiting_review') &&
+        !composedWhole;
       const target = {
         mechanicKey: job.mechanicKey,
         scopeKey: job.scopeKey,
@@ -1569,7 +1615,12 @@ export class ContentEngineOrchestratorService {
       } else if (
         mayEnrich &&
         flags.enrichment &&
-        this.mediaEnrichment?.isAvailable()
+        this.mediaEnrichment?.isAvailable() &&
+        // Found by the early pass: nothing is left to look for.
+        !(
+          this.findsPicturesFirst(job) &&
+          (outcome.mediaPlan ?? stored).every((slot) => slot.asset?.url)
+        )
       ) {
         // A search and a download per candidate is seconds, not milliseconds.
         await this.jobs.renew({
@@ -1704,12 +1755,33 @@ export class ContentEngineOrchestratorService {
       candidateConcurrency(this.config),
     );
     // A plan-only pass is not the media stage, and must not mark it done.
-    if (!enrich) return;
+    if (!enrich || beforeFacts) return;
     await this.jobs.checkpoint({
       jobId: job.jobId,
       leaseEpoch: job.leaseEpoch,
       stage: 'media_enriched',
     });
+  }
+
+  /** Whether this question still needs a picture the engine must retrieve. */
+  private awaitsPicture(job: LeasedJob, row: CandidateRow): boolean {
+    if (row.status !== 'screened_pass' || isEngineComposed(row.authoring))
+      return false;
+    const target = {
+      mechanicKey: job.mechanicKey,
+      scopeKey: job.scopeKey,
+      familyModality: familyModalityOf(row.authoring),
+      imageAcquisition: familyImageAcquisitionOf(row.authoring),
+    };
+    if (isBombTextCard(target)) return false;
+    const plan = (row.mediaPlan ?? []) as unknown as CandidateMediaSlot[];
+    return resolveMediaRequirements(target).some(
+      ({ slotKey, required, mediaType, acquisition }) =>
+        required &&
+        mediaType === 'image' &&
+        acquisition.includes('retrieve') &&
+        !plan.some((slot) => slot.slotKey === slotKey && slot.asset?.url),
+    );
   }
 
   /**

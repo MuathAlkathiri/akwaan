@@ -94,6 +94,9 @@ export function engineRun(options: {
           answerPayload: { mode: 'match', acceptedAnswers: [answer] },
         },
         authoring: {
+          ...(input.generationPlan.slots[index].mediaIntent
+            ? { mediaIntent: input.generationPlan.slots[index].mediaIntent }
+            : {}),
           assignedSlot: {
             ...input.generationPlan.slots[index],
             slotIndex: input.replacement?.slotIndexes[index] ?? index,
