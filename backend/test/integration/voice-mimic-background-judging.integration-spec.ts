@@ -748,13 +748,13 @@ describe('voice-mimic background judging integration', () => {
   /** The owner's switch, as the environment would set it. */
   const saveClipsFrom = (hosts: string) => {
     app.get(ConfigService).set('VOICE_CLIP_SAVING_ENABLED', 'true');
-    app.get(ConfigService).set('VOICE_CLIP_SAVING_HOST_IDS', hosts);
+    app.get(ConfigService).set('VOICE_CLIP_SAVING_HOST_EMAILS', hosts);
   };
   const savedClips = () =>
     database.collection('saved_voice_clips').find().toArray();
 
   it('keeps nothing from the match of a host who is not listed', async () => {
-    saveClipsFrom('someone-else');
+    saveClipsFrom('someone-else@example.com');
     const { sessionId, first, second } = await openVoiceQuestion();
     await record(sessionId, first, 'not-kept-a');
     await record(sessionId, second, 'not-kept-b');
@@ -767,7 +767,7 @@ describe('voice-mimic background judging integration', () => {
   });
 
   it("keeps the takes of a listed host's match, for admins only, until they are deleted", async () => {
-    saveClipsFrom(controllerId);
+    saveClipsFrom(` ${fixtureCredentials.admin.email.toUpperCase()} `);
     const { sessionId, first, second } = await openVoiceQuestion();
     await record(sessionId, first, 'keep-me');
     const skipped = await http()

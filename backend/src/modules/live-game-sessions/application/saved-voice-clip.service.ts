@@ -9,6 +9,7 @@ import {
   LIVE_GAME_SESSION_REPOSITORY,
   LiveGameSessionRepository,
 } from '../domain/live-game-session.repository';
+import { UsersService } from '../../users/users.service';
 import { SavedVoiceClipRepository } from '../infrastructure/saved-voice-clip.repository';
 import { SavedVoiceClip } from '../infrastructure/saved-voice-clip.schema';
 import { LIVE_SESSION_CLOCK, LiveSessionClock } from './live-session-clock';
@@ -17,8 +18,8 @@ import { VoiceMimicClipPayload } from './voice-mimic-clip.store';
 
 /** Off unless it says "true". */
 export const VOICE_CLIP_SAVING_ENABLED = 'VOICE_CLIP_SAVING_ENABLED';
-/** Account ids, comma separated. Empty: nobody's matches are kept. */
-export const VOICE_CLIP_SAVING_HOST_IDS = 'VOICE_CLIP_SAVING_HOST_IDS';
+/** Account emails, comma separated. Empty: nobody's matches are kept. */
+export const VOICE_CLIP_SAVING_HOST_EMAILS = 'VOICE_CLIP_SAVING_HOST_EMAILS';
 
 export interface VoiceClipToKeep {
   sessionId: string;
@@ -47,6 +48,7 @@ export class SavedVoiceClipService {
     private readonly config: ConfigService,
     @Inject(LIVE_GAME_SESSION_REPOSITORY)
     private readonly sessions: LiveGameSessionRepository,
+    private readonly users: UsersService,
     private readonly records: SavedVoiceClipRepository,
     @Inject(MEDIA_OBJECT_STORAGE)
     private readonly storage: MediaObjectStorage,
@@ -95,14 +97,16 @@ export class SavedVoiceClipService {
   private async isWanted(sessionId: string): Promise<boolean> {
     const setting = (name: string) => this.config.get<string>(name) ?? '';
     if (setting(VOICE_CLIP_SAVING_ENABLED).trim() !== 'true') return false;
-    const hosts = setting(VOICE_CLIP_SAVING_HOST_IDS)
+    const hosts = setting(VOICE_CLIP_SAVING_HOST_EMAILS)
       .split(',')
-      .map((id) => id.trim())
+      .map((email) => email.trim().toLowerCase())
       .filter(Boolean);
     if (hosts.length === 0) return false;
-    // From the stored session: nothing a phone sends is asked.
+    // From the stored session and account: nothing a phone sends is asked.
     const session = await this.sessions.findById(sessionId);
-    return Boolean(session && hosts.includes(session.controllerActorId));
+    if (!session) return false;
+    const host = await this.users.findById(session.controllerActorId);
+    return hosts.includes(host.email.trim().toLowerCase());
   }
 
   private async store(input: VoiceClipToKeep): Promise<void> {

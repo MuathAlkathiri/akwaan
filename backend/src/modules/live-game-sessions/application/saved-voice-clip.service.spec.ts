@@ -2,19 +2,20 @@ import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { MediaObjectStorage } from '../../../common/uploads/media-object-storage';
 import { LiveGameSessionRepository } from '../domain/live-game-session.repository';
+import { UsersService } from '../../users/users.service';
 import { SavedVoiceClipRepository } from '../infrastructure/saved-voice-clip.repository';
 import { SavedVoiceClip } from '../infrastructure/saved-voice-clip.schema';
 import { ScopeNamingService } from './scope-naming.service';
 import {
   SavedVoiceClipService,
   VOICE_CLIP_SAVING_ENABLED,
-  VOICE_CLIP_SAVING_HOST_IDS,
+  VOICE_CLIP_SAVING_HOST_EMAILS,
 } from './saved-voice-clip.service';
 
 const NOW = new Date('2026-12-22T10:00:00.000Z');
 const ON = {
   [VOICE_CLIP_SAVING_ENABLED]: 'true',
-  [VOICE_CLIP_SAVING_HOST_IDS]: 'host-1',
+  [VOICE_CLIP_SAVING_HOST_EMAILS]: 'host@example.com',
 };
 const TAKE = {
   sessionId: 'session-1',
@@ -28,7 +29,7 @@ const TAKE = {
 
 function setup(
   env: Record<string, string> = ON,
-  options: { bucket?: boolean; host?: string } = {},
+  options: { bucket?: boolean; hostExists?: boolean } = {},
 ) {
   const files = new Map<string, Buffer>();
   const storage = {
@@ -62,12 +63,21 @@ function setup(
   };
   const sessions = {
     findById: jest.fn(async () => ({
-      controllerActorId: options.host ?? 'host-1',
+      controllerActorId: 'host-1',
     })),
+  };
+  const users = {
+    findById: jest.fn(async (id: string) => {
+      if (id !== 'host-1' || options.hostExists === false) {
+        throw new Error(`User with ID "${id}" not found`);
+      }
+      return { email: 'host@example.com' };
+    }),
   };
   const service = new SavedVoiceClipService(
     { get: (key: string) => env[key] } as unknown as ConfigService,
     sessions as unknown as LiveGameSessionRepository,
+    users as unknown as UsersService,
     repository as unknown as SavedVoiceClipRepository,
     storage as unknown as MediaObjectStorage,
     {
@@ -114,13 +124,19 @@ describe('SavedVoiceClipService', () => {
   it.each([
     ['nothing is set', {}],
     ['the switch is off', { ...ON, [VOICE_CLIP_SAVING_ENABLED]: 'false' }],
-    ['only the hosts are set', { [VOICE_CLIP_SAVING_HOST_IDS]: 'host-1' }],
-    ['no hosts are set', { [VOICE_CLIP_SAVING_ENABLED]: 'true' }],
-    ['the list is empty', { ...ON, [VOICE_CLIP_SAVING_HOST_IDS]: ' , ' }],
-    ['the host is not listed', { ...ON, [VOICE_CLIP_SAVING_HOST_IDS]: 'x' }],
     [
-      'the id only looks alike',
-      { ...ON, [VOICE_CLIP_SAVING_HOST_IDS]: 'host-12' },
+      'only the hosts are set',
+      { [VOICE_CLIP_SAVING_HOST_EMAILS]: 'host@example.com' },
+    ],
+    ['no hosts are set', { [VOICE_CLIP_SAVING_ENABLED]: 'true' }],
+    ['the list is empty', { ...ON, [VOICE_CLIP_SAVING_HOST_EMAILS]: ' , ' }],
+    [
+      'the host is not listed',
+      { ...ON, [VOICE_CLIP_SAVING_HOST_EMAILS]: 'other@example.com' },
+    ],
+    [
+      'the address only looks alike',
+      { ...ON, [VOICE_CLIP_SAVING_HOST_EMAILS]: 'host@example.com.sa' },
     ],
   ])('keeps nothing when %s', async (_case, env) => {
     const { service, files, records } = setup(env as Record<string, string>);
@@ -128,10 +144,17 @@ describe('SavedVoiceClipService', () => {
     expect(files.size + records.size).toBe(0);
   });
 
-  it('keeps nothing for a session that has no host id, whatever the list says', async () => {
-    const { service, files } = setup(ON, { host: '' });
-    await service.keep(TAKE);
+  it('keeps nothing when the host account is gone', async () => {
+    const { service, files } = setup(ON, { hostExists: false });
+    await expect(service.keep(TAKE)).resolves.toBeUndefined();
     expect(files.size).toBe(0);
+  });
+
+  it('never writes a listed address to the log', async () => {
+    const { service, storage } = setup();
+    storage.put.mockRejectedValueOnce(new Error('bucket down'));
+    await service.keep(TAKE);
+    expect(JSON.stringify(warn.mock.calls)).not.toContain('@');
   });
 
   it('does not even look a session up while the switch is off', async () => {
@@ -140,10 +163,10 @@ describe('SavedVoiceClipService', () => {
     expect(sessions.findById).not.toHaveBeenCalled();
   });
 
-  it('reads several hosts, with spaces between them', async () => {
+  it('reads several hosts, whatever the spaces and capitals', async () => {
     const { service, records } = setup({
       ...ON,
-      [VOICE_CLIP_SAVING_HOST_IDS]: 'host-0, host-1 ',
+      [VOICE_CLIP_SAVING_HOST_EMAILS]: 'other@example.com, Host@Example.COM ',
     });
     await service.keep(TAKE);
     expect(records.size).toBe(1);
