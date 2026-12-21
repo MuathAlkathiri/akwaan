@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Providers } from "./providers";
 import { Layout } from "@/components/layout";
@@ -7,6 +7,8 @@ import "./globals.css";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
+  SITE_SHORT_NAME,
+  SITE_THEME_COLOR,
   SITE_TITLE,
   SITE_URL,
 } from "@/lib/site";
@@ -109,6 +111,13 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  // iPhone's «إضافة إلى الشاشة الرئيسية»: the name under the icon, and a
+  // full-screen window with the default status bar.
+  appleWebApp: {
+    capable: true,
+    title: SITE_SHORT_NAME,
+    statusBarStyle: "default",
+  },
   keywords: [
     "لعبة جماعية",
     "ألعاب لمة",
@@ -149,6 +158,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+};
+
+// Next keeps its default width and initial scale. Zoom stays allowed, and no
+// `viewport-fit=cover`: that would change every phone screen's layout.
+export const viewport: Viewport = {
+  themeColor: SITE_THEME_COLOR,
 };
 
 export default function RootLayout({

@@ -2,6 +2,7 @@
 
 import { Pencil } from "lucide-react";
 import Image from "next/image";
+import { StandaloneHomeLogo } from "@/components/install/standalone-home";
 import { useState, type ReactNode } from "react";
 import { STICKER } from "@/components/akwaan/sticker";
 import type { TeamSlot } from "@/lib/team-identity";
@@ -58,16 +59,18 @@ export function JoinPhone({
 function JoinHeader({ step }: { step?: 1 | 2 }) {
   return (
     <header className="flex items-center justify-between px-[18px] pt-3">
-      <span className="relative block h-12 w-[78px]">
-        <Image
-          src="/brand/logo-header.svg"
-          alt="أكوان"
-          fill
-          priority
-          sizes="78px"
-          className="object-contain"
-        />
-      </span>
+      <StandaloneHomeLogo>
+        <span className="relative block h-12 w-[78px]">
+          <Image
+            src="/brand/logo-header.svg"
+            alt="أكوان"
+            fill
+            priority
+            sizes="78px"
+            className="object-contain"
+          />
+        </span>
+      </StandaloneHomeLogo>
       {step && (
         <span
           role="img"

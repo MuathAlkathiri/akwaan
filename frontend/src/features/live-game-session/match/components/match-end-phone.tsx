@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { StandaloneHomeLink } from "@/components/install/standalone-home";
 import { shareImageOrDownload } from "@/lib/share";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
@@ -324,6 +325,9 @@ function PhoneEndFrame({
       >
         خلوا الصفحة مفتوحة، والمباراة الجاية تدخلكم لحالها
       </p>
+      <StandaloneHomeLink
+        className={dark ? "text-white" : "text-[hsl(var(--brand-navy))]"}
+      />
     </section>
   );
 }
