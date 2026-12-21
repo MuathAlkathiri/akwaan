@@ -840,11 +840,15 @@ export class LiveGameSession {
     this.stopActiveClock(now);
   }
 
-  resumeTurn(now: Date): void {
+  /**
+   * `startsAt`, when later than `now`, restarts a clock that had not begun
+   * burning when it was paused (القنبلة's count before the first question).
+   */
+  resumeTurn(now: Date, startsAt?: Date): void {
     this.assertStatus(['active'], now);
     const teamId = this.requireActiveTeam();
     const clock = this.clockFor(teamId);
-    clock.resume(now);
+    clock.resume(startsAt && startsAt > now ? startsAt : now);
     this.requireTeam(teamId).clock = clock.serialize();
     this.state.lastTransitionAt = now;
   }

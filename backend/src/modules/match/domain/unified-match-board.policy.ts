@@ -44,6 +44,8 @@ export interface UnifiedMatchBoardPosition extends MatchBoardPositionConfigurati
   status: MatchSlotStatus;
   runtimeId?: string;
   completedAt?: Date;
+  /** Set while the challenge in this position waits on the board. */
+  pausedAt?: Date;
 }
 
 /** The mechanic identity a World contributes to one board position. */

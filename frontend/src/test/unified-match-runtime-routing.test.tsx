@@ -32,7 +32,7 @@ const SLOTS: MatchSlotKey[] = ["slot_1", "slot_2", "slot_3", "slot_4"];
 const mocks = vi.hoisted(() => ({
   resync: vi.fn(),
   adoptSnapshot: vi.fn(),
-  abortActiveChallenge: vi.fn(),
+  pauseActiveChallenge: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -40,7 +40,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/features/match-setup", () => ({
-  abortActiveChallenge: mocks.abortActiveChallenge,
+  pauseActiveChallenge: mocks.pauseActiveChallenge,
   prepareUnifiedChallenge: vi.fn(),
   launchUnifiedChallenge: vi.fn(),
   cancelUnifiedPreflight: vi.fn(),
@@ -267,7 +267,7 @@ const running = {
 beforeEach(() => {
   mocks.resync.mockReset();
   mocks.adoptSnapshot.mockReset();
-  mocks.abortActiveChallenge.mockReset();
+  mocks.pauseActiveChallenge.mockReset();
 });
 
 describe("a running challenge is routed by its runtime mode key", () => {
@@ -405,10 +405,10 @@ describe("a running challenge is routed by its runtime mode key", () => {
     expect(header.textContent).toContain("اقرأ خصمك 1-1");
   });
 
-  it("returns to the board only after the authoritative abort succeeds", async () => {
+  it("pauses the challenge on the server before returning to the board", async () => {
     const user = userEvent.setup();
     const boardSnapshot = { marker: "authoritative-board" };
-    mocks.abortActiveChallenge.mockResolvedValue(boardSnapshot);
+    mocks.pauseActiveChallenge.mockResolvedValue(boardSnapshot);
     renderRouter(match({ stage: "challenge", currentChallenge: running }), {
       runtimeModeKey: "read-your-opponent",
     });
@@ -424,10 +424,10 @@ describe("a running challenge is routed by its runtime mode key", () => {
 
     await user.click(screen.getByRole("button", { name: "العودة إلى اللوحة" }));
 
-    expect(mocks.abortActiveChallenge).toHaveBeenCalledWith({
+    // A pause, never a cancel: reopening the position continues it.
+    expect(mocks.pauseActiveChallenge).toHaveBeenCalledWith({
       sessionId: "session-1",
-      expectedSessionRevision: 4,
-      expectedRuntimeRevision: 7,
+      expectedMatchRevision: expect.any(Number),
       commandId: expect.any(String),
     });
     expect(mocks.adoptSnapshot).toHaveBeenCalledWith(boardSnapshot);

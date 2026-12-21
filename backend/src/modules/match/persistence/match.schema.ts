@@ -90,6 +90,10 @@ export class MatchDocument {
   @Prop({ type: SchemaTypes.Mixed })
   currentChallenge?: unknown;
 
+  /** The challenge put aside on the board, kept whole until it is resumed. */
+  @Prop({ type: SchemaTypes.Mixed })
+  pausedChallenge?: unknown;
+
   /** Plain persisted score events; restored through ScoringService only. */
   @Prop({ type: SchemaTypes.Mixed, default: [] })
   scoreEvents!: unknown;

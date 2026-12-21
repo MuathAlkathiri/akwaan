@@ -33,6 +33,8 @@ export {
 } from "./api/create-configured-match";
 export {
   abortActiveChallenge,
+  pauseActiveChallenge,
+  resumePausedChallenge,
   adjustUnifiedMatchScore,
   armUnifiedMatchDouble,
   cancelUnifiedPreflight,

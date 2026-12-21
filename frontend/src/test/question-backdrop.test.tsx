@@ -25,7 +25,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/features/match-setup", () => ({
-  abortActiveChallenge: vi.fn(),
+  pauseActiveChallenge: vi.fn(),
   occurrenceLabel: (index: number) =>
     ["العالم الأول", "العالم الثاني", "العالم الثالث"][index],
 }));

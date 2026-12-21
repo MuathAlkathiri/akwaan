@@ -228,6 +228,7 @@ export class MongooseMatchRepository implements MatchRepository {
       pickerRotation: state.pickerRotation,
       pendingChallenge: state.pendingChallenge,
       currentChallenge: state.currentChallenge,
+      pausedChallenge: state.pausedChallenge,
       // Stored plainly; the brand is re-applied on restore by the scoring module.
       scoreEvents: state.scoreEvents.map((event) => ({ ...event })),
       challengeResults: state.challengeResults.map((result) => ({ ...result })),
@@ -316,6 +317,17 @@ export class MongooseMatchRepository implements MatchRepository {
             ),
           }
         : undefined,
+      pausedChallenge: document.pausedChallenge
+        ? {
+            ...(document.pausedChallenge as Record<string, unknown>),
+            startedAt: new Date(
+              (document.pausedChallenge as { startedAt: string }).startedAt,
+            ),
+            pausedAt: new Date(
+              (document.pausedChallenge as { pausedAt: string }).pausedAt,
+            ),
+          }
+        : undefined,
       scoreEvents,
       challengeResults: (
         (document.challengeResults ?? []) as Array<Record<string, unknown>>
@@ -361,6 +373,7 @@ export class MongooseMatchRepository implements MatchRepository {
       completedAt: slot.completedAt
         ? new Date(slot.completedAt as string)
         : undefined,
+      ...(slot.pausedAt ? { pausedAt: new Date(slot.pausedAt as string) } : {}),
     };
   }
 }
