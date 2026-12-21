@@ -7,7 +7,12 @@ import { toast } from "sonner";
 import { RequireAuth } from "@/components/auth/require-auth";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PAGE_PILL, PageBanner } from "@/components/akwaan/page-banner";
-import { MATCH_SETUP_ROUTE, writeStoredDraft } from "@/features/match-setup";
+import {
+  MATCH_SETUP_ROUTE,
+  MatchSetupFailure,
+  matchBoardRoute,
+  writeStoredDraft,
+} from "@/features/match-setup";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import type { PlayableWorld } from "@/features/worlds/types";
 import { discTint } from "@/features/worlds/components/world-disc";
@@ -16,6 +21,7 @@ import { TeamMascot } from "@/features/live-game-session/match/components/stage/
 import { getMediaUrl } from "@/lib/api/media-url";
 import { cn } from "@/lib/utils";
 import { createReplayDraft } from "./replay";
+import { replaySameQuestions } from "./replay-same-questions";
 import { matchNumberOf, matchProblemMailto } from "./report";
 import type { MyMatchSummary } from "./types";
 import { useMyMatches } from "./use-my-matches";
@@ -230,6 +236,24 @@ function MatchCard({
       toast.error("تعذر تجهيز هذه المباراة للعب مرة ثانية.");
     }
   };
+  // «العبوها من جديد»: the same questions again, as a new Match (owner,
+  // 2026-12-21). One press at a time, so a double tap opens one room.
+  const [replaying, setReplaying] = useState(false);
+  const replaySame = async () => {
+    if (replaying) return;
+    setReplaying(true);
+    try {
+      const created = await replaySameQuestions(match);
+      router.push(matchBoardRoute(created.sessionId));
+    } catch (cause) {
+      toast.error(
+        cause instanceof MatchSetupFailure
+          ? cause.detail.message
+          : "تعذر تجهيز نفس الأسئلة. جرّب مرة ثانية.",
+      );
+      setReplaying(false);
+    }
+  };
   const winner = match.result?.winnerTeamId
     ? match.teams.find((team) => team.id === match.result?.winnerTeamId)
     : undefined;
@@ -350,20 +374,33 @@ function MatchCard({
 
       <div className="mt-auto">
         {completed ? (
-          <div className="flex gap-2.5">
-            <button
-              type="button"
-              onClick={replay}
-              className={cn(
-                PAGE_PILL,
-                "h-[52px] min-w-0 flex-1 bg-white px-3 text-lg",
-              )}
-            >
-              نبغى ثأر!
-            </button>
+          <div className="flex flex-col items-center gap-1">
+            <div className="flex w-full gap-2.5">
+              <button
+                type="button"
+                onClick={replay}
+                className={cn(
+                  PAGE_PILL,
+                  "h-[52px] min-w-0 flex-1 bg-white px-3 text-lg",
+                )}
+              >
+                نبغى ثأر!
+              </button>
+              <button
+                type="button"
+                onClick={replaySame}
+                disabled={replaying}
+                className={cn(
+                  PAGE_PILL,
+                  "h-[52px] min-w-0 flex-1 bg-white px-3 text-lg disabled:opacity-60",
+                )}
+              >
+                {replaying ? "نجهّزها…" : "العبوها من جديد"}
+              </button>
+            </div>
             <a
               href={matchProblemMailto(matchNumberOf(match))}
-              className="inline-flex h-[52px] flex-none items-center px-3 text-[15px] text-[#4A5468] underline underline-offset-4"
+              className="inline-flex h-9 items-center px-3 text-[15px] text-[#4A5468] underline underline-offset-4"
             >
               صار خلل؟
             </a>

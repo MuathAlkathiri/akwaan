@@ -9,8 +9,14 @@ import {
 import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
 import { WorldPresentationService } from '../../world-content/application/world-presentation.service';
 import { ConfiguredWorldOccurrence } from '../domain/configured-world-occurrence';
-import { Match, MatchCoinToss, MatchTeam } from '../domain/match';
 import {
+  Match,
+  MatchCoinToss,
+  MatchReplaySource,
+  MatchTeam,
+} from '../domain/match';
+import {
+  MatchSetupMode,
   MatchSlotLaunchability,
   MatchStage,
   MatchStatus,
@@ -133,11 +139,67 @@ export class MatchUseCases {
    *
    * The coin toss is server-owned. No client may supply the starting team.
    */
-  async createUnified(input: {
+  /**
+   * Plays a finished Match again from «مبارياتي» with the same board and the
+   * same questions in every position (owner, 2026-12-21).
+   *
+   * A new Match is made, so the finished one keeps its history and stats. Only
+   * the account that owned the finished Match can replay it, and only once it
+   * is complete. A replay is free: the questions were already paid for and
+   * seen, so it claims no free Match and spends no token. A position that was
+   * never played, or whose World now runs another mechanic there, draws fresh.
+   */
+  async replayFinished(input: {
     sessionId: string;
     actorId: string;
-    occurrences: ConfiguredWorldOccurrence[];
+    sourceMatchId: string;
   }): Promise<Match> {
+    // Someone else's Match reads as missing, so its id reveals nothing.
+    const source = await this.matches.findById(input.sourceMatchId);
+    const sourceSession = source
+      ? await this.sessions.findById(source.liveSessionId)
+      : null;
+    if (
+      !source ||
+      !sourceSession ||
+      sourceSession.controllerActorId !== input.actorId
+    ) {
+      throw new MatchNotFoundError('There is no finished match to replay');
+    }
+    if (
+      source.status !== MatchStatus.COMPLETED ||
+      source.setupMode !== MatchSetupMode.UNIFIED_PRECONFIGURED
+    ) {
+      throw new MatchDomainError(
+        'MATCH_REPLAY_NOT_FINISHED',
+        'Only a finished match can be played again with the same questions',
+      );
+    }
+    return this.createUnified(
+      {
+        sessionId: input.sessionId,
+        actorId: input.actorId,
+        occurrences: source.occurrences.map((occurrence) => ({
+          occurrenceIndex: occurrence.index,
+          worldId: occurrence.worldId,
+          selectedScopeIds: [...occurrence.selectedScopeIds],
+        })),
+      },
+      {
+        sourceMatchId: source.id,
+        positions: source.replayPositions(),
+      },
+    );
+  }
+
+  async createUnified(
+    input: {
+      sessionId: string;
+      actorId: string;
+      occurrences: ConfiguredWorldOccurrence[];
+    },
+    replay?: MatchReplaySource,
+  ): Promise<Match> {
     const session = await this.requireControlledSession(
       input.sessionId,
       input.actorId,
@@ -159,11 +221,15 @@ export class MatchUseCases {
     // before Continue, so a skipped or stale screen cannot get past it (owner,
     // 2026-12-15). A position the catalogue cannot fill for anyone is let
     // through, and the board shows it as «غير متاح» (owner, 2026-12-16).
-    await this.setupContentCheck?.assertOccurrences(
-      session.controllerActorId,
-      setup.occurrences,
-      this.clock.now(),
-    );
+    // A replay's questions are already chosen, so how much of a Scope the
+    // account has seen says nothing about whether it can be played.
+    if (!replay) {
+      await this.setupContentCheck?.assertOccurrences(
+        session.controllerActorId,
+        setup.occurrences,
+        this.clock.now(),
+      );
+    }
     let match!: Match;
     const persist = async (transaction?: ClientSession) => {
       if (transaction) {
@@ -177,6 +243,7 @@ export class MatchUseCases {
         boardPositions: setup.boardPositions,
         coinToss: this.tossCoin(teams, now),
         now,
+        ...(replay ? { replay } : {}),
       });
       // Paying for the Match and creating it happen together or not at all.
       // Inside the fence this shares the Match's transaction, so a setup that
@@ -184,6 +251,12 @@ export class MatchUseCases {
       // not exist — and a token cannot be taken twice for the same Match, since
       // the spend is keyed on its id.
       const owner = session.controllerActorId;
+      // A replay of a finished Match is free (owner, 2026-12-21): it plays
+      // questions this account already paid for, so nothing is claimed or spent.
+      if (replay) {
+        await this.matches.create(match, transaction);
+        return;
+      }
       // A Match is free when the campaign's week still has one left, or when
       // it is the account's first ever. Only otherwise is the balance touched.
       const free = await this.campaign.claimFreeMatch(
@@ -226,6 +299,12 @@ export class MatchUseCases {
       ),
       boardPositionCount: setup.boardPositions.length,
       selectingTeamId: match.selectingTeamId,
+      ...(replay
+        ? {
+            replayOfMatchId: replay.sourceMatchId,
+            replayedPositionCount: replay.positions.length,
+          }
+        : {}),
     });
     return match;
   }
@@ -867,6 +946,15 @@ export class MatchUseCases {
             launcher.launchRequirements.readiness ?? pending.readiness,
         });
       }
+      // A replay plays the questions this position played the first time. They
+      // were already seen, so they skip the no-repeat filter and are not
+      // reserved: the account's history is neither consulted nor spent.
+      const replayed = await this.replayedContent(
+        context,
+        command.slotKey,
+        launcher,
+      );
+      if (replayed) return replayed;
       // Whose history applies. The Match's owner is the account that controls the
       // live session — never a phone participant, so who is holding a phone this
       // evening cannot change what the account has already been shown.
@@ -919,6 +1007,56 @@ export class MatchUseCases {
       }
       return selected;
     });
+  }
+
+  /**
+   * The recorded questions of a replayed position, still checked against this
+   * occurrence's pool: an item since archived, moved or deleted, or a deck the
+   * mechanic now sizes differently, makes the position draw fresh instead.
+   * On-demand mechanics bind no deck, so they always draw per turn as usual.
+   */
+  private async replayedContent(
+    context: {
+      match: Match;
+      occurrence: { index: number; worldId: string };
+      slot: { challengeTypeId: string; challengeTypeSlug: string };
+    },
+    slotKey: WorldChallengeSlotKey,
+    launcher: MatchChallengeLauncher,
+  ): Promise<string[] | undefined> {
+    const required = launcher.launchRequirements.contentItemCount;
+    if (!required) return undefined;
+    const recorded = context.match.replayContentFor({
+      occurrenceIndex: context.occurrence.index,
+      slotKey,
+      challengeTypeId: context.slot.challengeTypeId,
+    });
+    if (!recorded || recorded.length < required) return undefined;
+    try {
+      await this.contentPool.assertPlayableItems({
+        occurrenceIndex: context.occurrence.index,
+        worldId: context.occurrence.worldId,
+        contentItemIds: recorded,
+        selectedScopeIds: context.match.selectedScopeIds(
+          context.occurrence.index,
+        ),
+        challengeTypeId: context.slot.challengeTypeId,
+        usedContentItemIds: context.match.usedContentItemIds(
+          context.occurrence.index,
+        ),
+      });
+    } catch (error) {
+      if (!(error instanceof MatchDomainError)) throw error;
+      this.logger.warn({
+        event: 'match_replay_content_redrawn',
+        matchId: context.match.id,
+        occurrenceIndex: context.occurrence.index,
+        slotKey,
+        reason: (error.getResponse() as { code?: string }).code,
+      });
+      return undefined;
+    }
+    return recorded;
   }
 
   /**

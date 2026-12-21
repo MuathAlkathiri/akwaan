@@ -22,6 +22,7 @@ import {
   ArmBoardDoubleDto,
   CreateUnifiedMatchDto,
   LaunchUnifiedChallengeDto,
+  ReplayFinishedMatchDto,
 } from './unified-match.dto';
 
 /**
@@ -67,6 +68,28 @@ export class UnifiedMatchController {
         worldId: occurrence.worldId,
         selectedScopeIds: occurrence.selectedScopeIds,
       })),
+    });
+    return this.getSession.execute(sessionId, user.id);
+  }
+
+  /**
+   * Plays a finished Match again in this session: the same board and the same
+   * questions in every position, as a new Match. Free, and only for the account
+   * that played the finished one.
+   */
+  @Post('unified/replay')
+  @ApiOperation({
+    summary: 'Replay a finished Match with the same questions',
+  })
+  async replayFinished(
+    @Param('sessionId') sessionId: string,
+    @Body() body: ReplayFinishedMatchDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<LiveGameSessionSnapshot> {
+    await this.matches.replayFinished({
+      sessionId,
+      actorId: user.id,
+      sourceMatchId: body.sourceMatchId,
     });
     return this.getSession.execute(sessionId, user.id);
   }

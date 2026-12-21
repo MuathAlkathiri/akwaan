@@ -41,6 +41,7 @@ export {
   launchUnifiedChallenge,
   markLiveSessionReady,
   prepareUnifiedChallenge,
+  replayFinishedMatch,
   startLiveSession,
   switchUnifiedMatchTurn,
   type ConfiguredOccurrenceRequest,

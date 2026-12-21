@@ -488,6 +488,7 @@ describe('MatchReconciliationService', () => {
     const recording = (
       bound: string[],
       launcherOverride: MatchChallengeLauncher,
+      replayed?: string[],
     ) => {
       const match = inChallenge();
       // Rebind the position with the binding this case is about.
@@ -496,6 +497,19 @@ describe('MatchReconciliationService', () => {
         ...state.currentChallenge!,
         contentItemIds: [...bound],
       };
+      if (replayed) {
+        state.replay = {
+          sourceMatchId: 'finished-match',
+          positions: [
+            {
+              occurrenceIndex: state.currentChallenge.occurrenceIndex,
+              slotKey: state.currentChallenge.slotKey,
+              challengeTypeId: 'type-any',
+              contentItemIds: [...replayed],
+            },
+          ],
+        };
+      }
       const rebound = Match.restore(
         state,
         scoring.restoreEvents(state.scoreEvents),
@@ -549,6 +563,30 @@ describe('MatchReconciliationService', () => {
       // controller-only command — there is nothing else they could be checked
       // against, and not recording them would silently break no-repeat.
       expect(recorded).toEqual([['drawn-1', 'drawn-2']]);
+    });
+
+    it('spends nothing when a replay plays the questions it recorded (owner, 2026-12-21)', async () => {
+      const { service, recorded } = recording(
+        ['a', 'b', 'c'],
+        presenting({ contentItemCount: 3, presented: ['a'] }),
+        ['a', 'b', 'c'],
+      );
+
+      await notify(service, runtimeState('revealing'));
+
+      expect(recorded).toEqual([]);
+    });
+
+    it('still spends what a replay drew fresh for a position it never played', async () => {
+      const { service, recorded } = recording(
+        ['a', 'b', 'c'],
+        presenting({ contentItemCount: 3, presented: ['a'] }),
+        ['x', 'y', 'z'],
+      );
+
+      await notify(service, runtimeState('revealing'));
+
+      expect(recorded).toEqual([['a']]);
     });
 
     it('still refuses anything outside a bound mechanic’s own deck', async () => {

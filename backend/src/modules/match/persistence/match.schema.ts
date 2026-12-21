@@ -106,6 +106,10 @@ export class MatchDocument {
   @Prop()
   pendingResultId?: string;
 
+  /** A replay of a finished Match: its source and each position's questions. */
+  @Prop({ type: SchemaTypes.Mixed })
+  replay?: unknown;
+
   @Prop({ required: true })
   createdAt!: Date;
 

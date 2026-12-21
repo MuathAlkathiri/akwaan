@@ -215,6 +215,29 @@ export interface MatchChallengeResult {
   completedAt: Date;
 }
 
+/**
+ * The questions one board position played in the Match being replayed.
+ *
+ * Kept per position with the mechanic it was played under, so a World whose
+ * board has changed since can never be handed another mechanic's questions.
+ */
+export interface MatchReplayPosition {
+  occurrenceIndex: number;
+  slotKey: WorldChallengeSlotKey;
+  challengeTypeId: string;
+  contentItemIds: string[];
+}
+
+/**
+ * A Match created from «مبارياتي» to play a finished Match again with the same
+ * questions (owner, 2026-12-21). Its content is already known, so it is neither
+ * drawn nor filtered by, nor recorded in, the account's no-repeat history.
+ */
+export interface MatchReplaySource {
+  sourceMatchId: string;
+  positions: MatchReplayPosition[];
+}
+
 /** One stage the Match entered, and when. */
 export interface MatchStageEntry {
   stage: MatchStage;
@@ -272,6 +295,8 @@ export interface MatchState {
    * is `challenge_result`, and cleared by the continue command.
    */
   pendingResultId?: string;
+  /** Set only on a Match that replays a finished one with its questions. */
+  replay?: MatchReplaySource;
   processedCommandIds: string[];
   revision: number;
   createdAt: Date;
@@ -317,6 +342,7 @@ export class Match {
     boardPositions: readonly MatchBoardPositionConfiguration[];
     coinToss: MatchCoinToss;
     now: Date;
+    replay?: MatchReplaySource;
   }): Match {
     Match.assertTwoTeams(input.teams);
     if (!input.teams.some((team) => team.id === input.coinToss.winnerTeamId)) {
@@ -398,6 +424,17 @@ export class Match {
       selectingTeamId: input.coinToss.winnerTeamId,
       scoreEvents: [],
       challengeResults: [],
+      ...(input.replay
+        ? {
+            replay: {
+              sourceMatchId: input.replay.sourceMatchId,
+              positions: input.replay.positions.map((position) => ({
+                ...position,
+                contentItemIds: [...position.contentItemIds],
+              })),
+            },
+          }
+        : {}),
       processedCommandIds: [],
       revision: 0,
       createdAt: input.now,
@@ -473,6 +510,68 @@ export class Match {
   get occurrences(): readonly MatchWorldOccurrence[] {
     return this.state.occurrences;
   }
+  get replaySource(): MatchReplaySource | undefined {
+    return this.state.replay;
+  }
+
+  /**
+   * The questions a replayed position played the first time, or undefined when
+   * this is not a replay or that position was never played (it draws fresh).
+   */
+  replayContentFor(input: {
+    occurrenceIndex: number;
+    slotKey: WorldChallengeSlotKey;
+    challengeTypeId: string;
+  }): string[] | undefined {
+    const position = this.state.replay?.positions.find(
+      (candidate) =>
+        candidate.occurrenceIndex === input.occurrenceIndex &&
+        candidate.slotKey === input.slotKey &&
+        candidate.challengeTypeId === input.challengeTypeId,
+    );
+    return position?.contentItemIds.length
+      ? [...position.contentItemIds]
+      : undefined;
+  }
+
+  /**
+   * True when a challenge is playing exactly the questions its position
+   * recorded for this replay. A position that drew fresh is not replayed.
+   */
+  isReplayedContent(challenge: {
+    occurrenceIndex: number;
+    slotKey: WorldChallengeSlotKey;
+    contentItemIds: readonly string[];
+  }): boolean {
+    if (!challenge.contentItemIds.length) return false;
+    const recorded = this.state.replay?.positions.find(
+      (position) =>
+        position.occurrenceIndex === challenge.occurrenceIndex &&
+        position.slotKey === challenge.slotKey,
+    )?.contentItemIds;
+    return Boolean(
+      recorded && challenge.contentItemIds.every((id) => recorded.includes(id)),
+    );
+  }
+
+  /**
+   * What each position of this finished Match played, ready to be replayed.
+   * Only challenges that finished count; a position never played has nothing.
+   */
+  replayPositions(): MatchReplayPosition[] {
+    const positions = new Map<string, MatchReplayPosition>();
+    for (const result of this.state.challengeResults) {
+      if (!result.contentItemIds.length) continue;
+      positions.set(result.positionKey, {
+        occurrenceIndex: result.occurrenceIndex,
+        slotKey: result.slotKey,
+        challengeTypeId: result.challengeTypeId,
+        contentItemIds: [...result.contentItemIds],
+      });
+    }
+    return [...positions.values()];
+  }
+
   get setupMode(): MatchSetupMode {
     return this.state.setupMode;
   }

@@ -295,6 +295,9 @@ export class MatchReconciliationService
       if (!match || !challenge || challenge.runtimeId !== input.runtimeId)
         return;
       const ordered = challenge.contentItemIds ?? [];
+      // A replay playing its recorded questions shows the account nothing new,
+      // so its history is left as the first playing wrote it (owner, 2026-12-21).
+      if (match.isReplayedContent(challenge)) return;
       const launcher = this.launchers.find({
         challengeTypeSlug: challenge.challengeKey,
       });
