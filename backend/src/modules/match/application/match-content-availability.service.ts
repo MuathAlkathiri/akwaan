@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import {
   LIVE_GAME_SESSION_REPOSITORY,
   LiveGameSessionRepository,
@@ -14,6 +14,8 @@ import { isCatalogueShortage } from '../domain/match.errors';
 import { MatchContentExhaustedError } from './content-exposure.service';
 import { MatchContentSelector } from './match-content-selection.service';
 import { MatchWorldCatalog } from './match-world.catalog';
+import { MatchContentPool } from './match-content-pool.service';
+import { replayRecordOrUndefined } from './match-replay-content';
 
 /** Open positions that cannot be played, by why. No key is in both sets. */
 export interface PositionContentState {
@@ -58,6 +60,7 @@ export class MatchContentAvailability {
     private readonly worlds: MatchWorldCatalog,
     @Inject(LIVE_GAME_SESSION_REPOSITORY)
     private readonly sessions: LiveGameSessionRepository,
+    @Optional() private readonly contentPool?: MatchContentPool,
   ) {}
 
   /** The open positions that cannot be played, as two sets of position keys. */
@@ -120,6 +123,15 @@ export class MatchContentAvailability {
           challengeTypeSlug: position.challengeTypeSlug,
         });
         if (!launcher) return;
+        // A replay plays only what its source Match played and never draws
+        // (owner, 2026-12-21): a position with nothing playable recorded is
+        // «غير متاح», and the catalogue is never asked about it.
+        if (match.isReplay) {
+          if (!(await this.replayPlayable(match, position, launcher))) {
+            short.add(position.positionKey);
+          }
+          return;
+        }
         const draw = {
           matchId: match.id,
           occurrenceIndex: position.occurrenceIndex,
@@ -158,5 +170,34 @@ export class MatchContentAvailability {
       }),
     );
     return { spent, short };
+  }
+
+  private async replayPlayable(
+    match: Match,
+    position: ReturnType<Match['unifiedBoard']>[number],
+    launcher: NonNullable<ReturnType<ChallengeLauncherRegistry['find']>>,
+  ): Promise<boolean> {
+    const record = replayRecordOrUndefined(
+      match,
+      position,
+      launcher.launchRequirements,
+    );
+    if (!record) return false;
+    if (!launcher.launchRequirements.contentItemCount || !this.contentPool) {
+      return true;
+    }
+    try {
+      await this.contentPool.assertPlayableItems({
+        occurrenceIndex: position.occurrenceIndex,
+        worldId: position.worldId,
+        contentItemIds: record.contentItemIds,
+        selectedScopeIds: match.selectedScopeIds(position.occurrenceIndex),
+        challengeTypeId: position.challengeTypeId,
+        usedContentItemIds: match.usedContentItemIds(position.occurrenceIndex),
+      });
+      return true;
+    } catch {
+      return false;
+    }
   }
 }

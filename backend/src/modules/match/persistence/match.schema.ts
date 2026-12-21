@@ -90,6 +90,10 @@ export class MatchDocument {
   @Prop({ type: SchemaTypes.Mixed })
   currentChallenge?: unknown;
 
+  /** The challenge put aside on the board, kept whole until it is resumed. */
+  @Prop({ type: SchemaTypes.Mixed })
+  pausedChallenge?: unknown;
+
   /** Plain persisted score events; restored through ScoringService only. */
   @Prop({ type: SchemaTypes.Mixed, default: [] })
   scoreEvents!: unknown;
@@ -105,6 +109,10 @@ export class MatchDocument {
   /** The result the Match is standing on while its stage is challenge_result. */
   @Prop()
   pendingResultId?: string;
+
+  /** A replay of a finished Match: its source and each position's questions. */
+  @Prop({ type: SchemaTypes.Mixed })
+  replay?: unknown;
 
   @Prop({ required: true })
   createdAt!: Date;

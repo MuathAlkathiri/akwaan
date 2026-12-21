@@ -1431,3 +1431,50 @@ describe('MatchContentSelector — لا تحرقها input mode', () => {
     expect([...off].sort()).toEqual(['c0', 'c1', 'c2']);
   });
 });
+
+describe('MatchContentSelector — the replay guard (owner, 2026-12-21)', () => {
+  const selectorFor = (isReplay: boolean) => {
+    const listed = jest.fn(() => Promise.resolve([]));
+    const findById = jest.fn(() => Promise.resolve({ isReplay }));
+    const selector = new MatchContentSelector(
+      { listPlayableForOccurrence: listed } as unknown as ContentItemRepository,
+      {
+        selectable: (_scope: unknown, ids: string[]) => Promise.resolve(ids),
+      } as never,
+      { findByIds: () => Promise.resolve([]) } as never,
+      { findById } as never,
+    );
+    return { selector, listed, findById };
+  };
+  const draw = (selector: MatchContentSelector) =>
+    selector.select({
+      matchId: 'match-1',
+      occurrenceIndex: 0,
+      worldId: 'world-1',
+      selectedScopeIds: ['s1'],
+      slotKey: 'slot_1' as never,
+      challengeTypeId: 'type-1',
+      requirements: { contentItemCount: 1, requiresPhones: false },
+      usedContentItemIds: [],
+    });
+
+  it('refuses any draw for a replay Match, before reading the catalogue', async () => {
+    const { selector, listed } = selectorFor(true);
+
+    const refused = await draw(selector).catch((error) => error);
+
+    expect(
+      (refused as MatchDomainError).getResponse() as { code: string },
+    ).toMatchObject({ code: 'MATCH_REPLAY_DRAW_REFUSED' });
+    expect(listed).not.toHaveBeenCalled();
+  });
+
+  it('asks once per Match, since a Match never becomes a replay later', async () => {
+    const { selector, findById } = selectorFor(false);
+
+    await draw(selector).catch(() => undefined);
+    await draw(selector).catch(() => undefined);
+
+    expect(findById).toHaveBeenCalledTimes(1);
+  });
+});

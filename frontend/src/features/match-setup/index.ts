@@ -33,6 +33,8 @@ export {
 } from "./api/create-configured-match";
 export {
   abortActiveChallenge,
+  pauseActiveChallenge,
+  resumePausedChallenge,
   adjustUnifiedMatchScore,
   armUnifiedMatchDouble,
   cancelUnifiedPreflight,
@@ -41,6 +43,7 @@ export {
   launchUnifiedChallenge,
   markLiveSessionReady,
   prepareUnifiedChallenge,
+  replayFinishedMatch,
   startLiveSession,
   switchUnifiedMatchTurn,
   type ConfiguredOccurrenceRequest,

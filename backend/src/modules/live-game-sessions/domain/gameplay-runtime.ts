@@ -102,6 +102,14 @@ export interface GameplayRuntimeState {
    */
   presentationActivatedAt?: string | null;
   /**
+   * Set while the Match has put this challenge aside on the board
+   * («العودة إلى اللوحة», owner 2026-12-21). A suspended runtime arms no
+   * deadline and refuses every gameplay mutation; resuming shifts every
+   * still-future instant by the length of the pause, so nobody loses time
+   * they had not yet played.
+   */
+  suspendedAt?: string | null;
+  /**
    * The public Scope name of each content item this runtime plays, by item id.
    *
    * Written once when the runtime is created and never again. The snapshot is
@@ -188,6 +196,60 @@ function isPresentationActivationResult(
 }
 
 const MAX_COMMANDS = 100;
+
+/**
+ * What may still happen to a runtime while it waits on the board: being picked
+ * up again, being cancelled, and a departing connection losing its readiness.
+ * Nothing that plays, scores or moves a clock.
+ */
+const COMMITS_ALLOWED_WHILE_SUSPENDED = new Set([
+  'runtime-suspended',
+  'runtime-resumed',
+  'runtime-cancelled',
+  'presentation-readiness-withdrawn',
+]);
+
+const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+
+/**
+ * Every instant inside `value` later than `after`, moved forward by `shiftMs`.
+ * Walks plain objects and arrays; Dates stay Dates and ISO strings stay ISO
+ * strings, so a mechanic's own state validation sees the shape it wrote.
+ */
+export function shiftFutureInstants<T>(
+  value: T,
+  after: number,
+  shiftMs: number,
+): T {
+  if (value instanceof Date) {
+    return (
+      value.getTime() > after ? new Date(value.getTime() + shiftMs) : value
+    ) as T;
+  }
+  if (typeof value === 'string') {
+    if (!ISO_INSTANT.test(value)) return value;
+    const time = Date.parse(value);
+    return (
+      Number.isFinite(time) && time > after
+        ? new Date(time + shiftMs).toISOString()
+        : value
+    ) as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((entry) =>
+      shiftFutureInstants(entry, after, shiftMs),
+    ) as T;
+  }
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value as Record<string, unknown>).map(([key, entry]) => [
+        key,
+        shiftFutureInstants(entry, after, shiftMs),
+      ]),
+    ) as T;
+  }
+  return value;
+}
 const MAX_TRANSITIONS = 100;
 const MAX_EVENTS = 100;
 const MAX_COMPLETED_ROUNDS = 50;
@@ -329,6 +391,10 @@ export class GameplayRuntime {
     return this.state.status;
   }
   /** Cheap terminality check; `serialize()` rebuilds the whole aggregate. */
+  get isSuspended(): boolean {
+    return Boolean(this.state.suspendedAt);
+  }
+
   get isTerminal(): boolean {
     return isTerminalRuntimeStatus(this.state.status);
   }
@@ -1208,6 +1274,70 @@ export class GameplayRuntime {
     this.commit('runtime-cancelled', commandId, actorId, now);
   }
 
+  /**
+   * Puts the challenge aside without ending it. Its rounds, scores, drawn
+   * content and current question all stay exactly as they are; only time
+   * stops. Idempotent: suspending a suspended runtime changes nothing.
+   */
+  suspend(commandId: string, actorId: string, now: Date): void {
+    if (isTerminalRuntimeStatus(this.state.status)) {
+      throw new LiveSessionDomainError(
+        'GAMEPLAY_RUNTIME_IMMUTABLE',
+        'Terminal gameplay runtime cannot be changed',
+      );
+    }
+    if (this.state.suspendedAt) return;
+    this.state.suspendedAt = now.toISOString();
+    this.commit('runtime-suspended', commandId, actorId, now);
+  }
+
+  /**
+   * Picks the challenge up where it was put down.
+   *
+   * Fair resume, the same for every mechanic: whatever instant still lay ahead
+   * when the challenge was suspended — an answer deadline, a reveal, a clock
+   * that had not started — moves forward by exactly the time spent on the
+   * board, so the remaining time is what it was. Instants already in the past
+   * (when a question opened, when an answer came) are history and stay.
+   * A presentation barrier that was waiting starts its wait again.
+   */
+  resumeFromSuspension(commandId: string, actorId: string, now: Date): void {
+    if (!this.state.suspendedAt) return;
+    const suspendedAt = new Date(this.state.suspendedAt).getTime();
+    const shiftMs = Math.max(0, now.getTime() - suspendedAt);
+    if (shiftMs > 0) {
+      this.state.runtimeState = this.plugin.validateRuntimeState(
+        shiftFutureInstants(this.state.runtimeState, suspendedAt, shiftMs),
+      );
+      const round = this.state.activeRound;
+      if (round) {
+        round.modeState = shiftFutureInstants(
+          round.modeState,
+          suspendedAt,
+          shiftMs,
+        );
+        if (round.interaction) {
+          round.interaction = shiftFutureInstants(
+            round.interaction,
+            suspendedAt,
+            shiftMs,
+          );
+        }
+        // The initial fair-start barrier is timed from round start; one that
+        // was still waiting gets its whole wait back.
+        if (!this.state.presentationActivatedAt && round.startedAt) {
+          round.startedAt = new Date(round.startedAt.getTime() + shiftMs);
+        }
+      }
+      const checkpoint = this.state.currentPresentation;
+      if (checkpoint?.status === 'prepared') {
+        checkpoint.preparedAt = now.toISOString();
+      }
+    }
+    this.state.suspendedAt = null;
+    this.commit('runtime-resumed', commandId, actorId, now);
+  }
+
   serialize(): GameplayRuntimeState {
     return GameplayRuntime.restore(this.state, this.plugin).state;
   }
@@ -1221,6 +1351,12 @@ export class GameplayRuntime {
     payload: GameplayModeState = {},
     sessionRevision?: number,
   ): void {
+    if (this.state.suspendedAt && !COMMITS_ALLOWED_WHILE_SUSPENDED.has(type)) {
+      throw new LiveSessionDomainError(
+        'GAMEPLAY_RUNTIME_SUSPENDED',
+        'This challenge is paused on the board; resume it first',
+      );
+    }
     this.state.revision += 1;
     this.state.processedCommandIds.push(commandId);
     this.state.processedCommandIds =

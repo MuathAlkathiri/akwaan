@@ -179,6 +179,9 @@ describe("player World API boundary", () => {
     );
     expect(routes).toEqual([
       "/live-game-sessions/${sessionId}/match/unified",
+      // «العبوها من جديد» names the finished Match only; the server copies its
+      // board and questions, so no content id travels (owner, 2026-12-21).
+      "/live-game-sessions/${sessionId}/match/unified/replay",
       // Preparing holds a position; launching starts it. Both name a position
       // only — the server chooses the content.
       "/live-game-sessions/${input.sessionId}/match/unified/challenges/prepare",
@@ -189,7 +192,11 @@ describe("player World API boundary", () => {
       // Idle-board recovery controls (Double, ±1 score correction, turn switch)
       // share one authoritative board-command endpoint; the path names the action.
       "/live-game-sessions/${sessionId}/match/unified/${path}",
-      // Back to Board aborts the running challenge authoritatively before any
+      // Back to Board pauses the running challenge; reopening its position
+      // resumes it where it was (owner, 2026-12-21).
+      "/live-game-sessions/${input.sessionId}/match/unified/challenges/pause",
+      "/live-game-sessions/${input.sessionId}/match/unified/challenges/resume",
+      // The real cancel stays for a broken runtime. It aborts the running challenge authoritatively before any
       // navigation happens. Leaving a challenge is a server transition, not a
       // client-side route change.
       "/live-game-sessions/${input.sessionId}/runtime/cancel",

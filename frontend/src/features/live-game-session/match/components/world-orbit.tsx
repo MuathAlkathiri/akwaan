@@ -118,7 +118,7 @@ function OrbitNode({
   laptop: boolean;
   standings: MatchTeamStanding[];
   onSelect: (position: UnifiedBoardPosition) => void;
-  onResume: () => void;
+  onResume: (position: UnifiedBoardPosition) => void;
 }) {
   const completed = position.status === "completed";
   const inProgress = position.status === "in_progress";
@@ -164,7 +164,9 @@ function OrbitNode({
       ? `مكتمل · ${ownerName}${tally ? ` · ${tally}` : ""}`
       : `مكتمل · تعادل${tally ? ` · ${tally}` : ""}`
     : inProgress
-      ? "قيد اللعب"
+      ? position.pausedAt
+        ? "موقّف · اضغطوا تكمّلون"
+        : "قيد اللعب"
       : spent
         ? "خلّصتوها · لعبتوا كل أسئلته"
         : unplayable
@@ -308,7 +310,7 @@ function OrbitNode({
         disabled={pending}
         aria-label={`${position.challengeName} — ${state}`}
         {...(hint ? { title: hint } : {})}
-        onClick={() => (inProgress ? onResume() : onSelect(position))}
+        onClick={() => (inProgress ? onResume(position) : onSelect(position))}
       >
         {body}
       </button>
@@ -352,7 +354,7 @@ export function WorldOrbit({
   laptop?: boolean;
   standings: MatchTeamStanding[];
   onSelect: (position: UnifiedBoardPosition) => void;
-  onResume: () => void;
+  onResume: (position: UnifiedBoardPosition) => void;
 }) {
   const artwork = useMemo(
     () => (artworkUrl ? getMediaUrl(artworkUrl) : undefined),

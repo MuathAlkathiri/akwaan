@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { MyMatchesPageData, MyMatchSummary } from "@/features/my-matches";
 
@@ -6,6 +6,7 @@ const state = vi.hoisted(() => ({
   query: {} as Record<string, unknown>,
   push: vi.fn(),
   writeDraft: vi.fn(),
+  replaySame: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -17,6 +18,9 @@ vi.mock("@/components/auth/require-auth", () => ({
 }));
 vi.mock("@/features/my-matches/use-my-matches", () => ({
   useMyMatches: () => state.query,
+}));
+vi.mock("@/features/my-matches/replay-same-questions", () => ({
+  replaySameQuestions: state.replaySame,
 }));
 vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
   usePlayableWorlds: () => ({
@@ -90,6 +94,7 @@ function data(overrides: Partial<MyMatchesPageData> = {}): MyMatchesPageData {
 beforeEach(() => {
   state.push.mockReset();
   state.writeDraft.mockReset();
+  state.replaySame.mockReset();
   state.query = {
     data: data(),
     isLoading: false,
@@ -188,5 +193,28 @@ describe("My Games page", () => {
     expect(draft).not.toHaveProperty("score");
     expect(draft).not.toHaveProperty("progress");
     expect(state.push).toHaveBeenCalledWith("/matches/new");
+  });
+
+  it("offers the same questions again beside the rematch, and opens the new room (owner, 2026-12-21)", async () => {
+    state.query = {
+      data: data({
+        completed: [completed],
+        pagination: { page: 1, limit: 10, completedTotal: 1, hasMore: false },
+      }),
+      isLoading: false,
+      isError: false,
+    };
+    state.replaySame.mockResolvedValue({ sessionId: "session-replay" });
+    render(<MyMatchesPage />);
+
+    // «نبغى ثأر!» stays the fresh-questions rematch; this is the second button.
+    expect(screen.getByRole("button", { name: /نبغى ثأر!/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "العبوها من جديد" }));
+
+    await waitFor(() =>
+      expect(state.push).toHaveBeenCalledWith("/matches/session-replay"),
+    );
+    expect(state.replaySame).toHaveBeenCalledWith(completed);
+    expect(state.writeDraft).not.toHaveBeenCalled();
   });
 });

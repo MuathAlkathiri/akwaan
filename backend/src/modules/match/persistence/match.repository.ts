@@ -18,6 +18,13 @@ export interface PendingMatchConvergence {
   runtimeId: string;
 }
 
+/** An active Match resting on a result, which may already be finished. */
+export interface PendingMatchFinish {
+  matchId: string;
+  sessionId: string;
+  revision: number;
+}
+
 export interface MatchListRecord {
   matchId: string;
   liveSessionId: string;
@@ -71,6 +78,13 @@ export interface MatchRepository {
    * one per active session.
    */
   findAwaitingConvergence(): Promise<PendingMatchConvergence[]>;
+  /**
+   * Active Matches resting on a challenge result with no challenge open: the
+   * only place a Match whose board is already finished can be left ACTIVE.
+   * Ids and revisions only; whether the board is complete is the aggregate's
+   * call, not the query's. Optional so hand-built test doubles stay small.
+   */
+  findAwaitingFinish?(): Promise<PendingMatchFinish[]>;
   /** Lightweight owner-list projection; never restores Match runtimes. */
   findListPageBySessionIds(input: {
     sessionIds: string[];

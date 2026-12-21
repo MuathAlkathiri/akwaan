@@ -71,6 +71,14 @@ export class CreateUnifiedMatchDto {
   occurrences!: ConfiguredWorldOccurrenceDto[];
 }
 
+/** Playing a finished Match again with the same questions (owner, 2026-12-21). */
+export class ReplayFinishedMatchDto {
+  @ApiProperty({ description: 'The finished Match to play again' })
+  @IsString()
+  @MinLength(1)
+  sourceMatchId!: string;
+}
+
 /**
  * Launching one board position.
  *

@@ -604,6 +604,9 @@ export class MatchSnapshotComposer
       ...(position.completedAt
         ? { completedAt: position.completedAt.toISOString() }
         : {}),
+      ...(position.pausedAt
+        ? { pausedAt: position.pausedAt.toISOString() }
+        : {}),
       ...(eventIds.size
         ? { scoreSummary: this.slotScores(match, eventIds) }
         : {}),
@@ -717,9 +720,25 @@ export class MatchSnapshotComposer
 
   /** What the controller may do next, derived from the stage. */
   private controllerActions(match: Match): string[] {
+    // Finished on the server with its last result, still showing it: the host
+    // may only take the room to the end screen.
+    if (
+      match.status === MatchStatus.COMPLETED &&
+      match.stage === MatchStage.CHALLENGE_RESULT
+    ) {
+      return ['match:continue-from-result'];
+    }
     if (match.status !== MatchStatus.ACTIVE) return [];
     switch (match.stage) {
       case MatchStage.BOARD:
+        if (match.pausedChallenge) {
+          return [
+            'match:resume-challenge',
+            'match:arm-double',
+            'match:adjust-score',
+            'match:cancel',
+          ];
+        }
         return [
           'match:launch-challenge',
           'match:arm-double',
@@ -728,7 +747,7 @@ export class MatchSnapshotComposer
           'match:cancel',
         ];
       case MatchStage.CHALLENGE:
-        return ['match:cancel'];
+        return ['match:pause-challenge', 'match:cancel'];
       case MatchStage.CHALLENGE_RESULT:
         // One action, and it is the only way off this stage.
         return ['match:continue-from-result', 'match:cancel'];

@@ -184,6 +184,8 @@ export function pendingDeadline(
   const round = state?.activeRound;
   if (!state || !round || round.status !== 'active') return undefined;
   if (isTerminalRuntimeStatus(state.status)) return undefined;
+  // A challenge put aside on the board runs no clock of any kind.
+  if (state.suspendedAt) return undefined;
   const identity = `${state.id}|${round.id}`;
 
   // Fair-start: an opted-in mechanic arms no deadline until the runtime has
