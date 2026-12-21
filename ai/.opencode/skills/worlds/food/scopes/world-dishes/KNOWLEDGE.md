@@ -8,6 +8,8 @@
 ## Strong Content Territories
 - صورة طبق عالمي معروف عندنا من نظرة.
 - مكوّنات طبق رئيسي عالمي بنسخة وحدة معروفة (بيتزا مارغريتا، باد تاي، تشكن ألفريدو)، لـ«لا تحرقها». أطباق رئيسية بس: السلطات والصوصات والغموسات والشوربات ما فيها لحظة «طبق» (المالك، 2026-12-19).
+- أسئلة «اقرأ خصمك» سهلة ومباشرة: أكلة أي مطبخ، المكوّن الأساسي، وفروقات سهلة بين الأطباق العالمية.
+- أسئلة «مين أقرب» ممتعة: سعرات الأكلات العالمية، أرقام الطبخ والفرن، وتذكّر لون جزء مشبّع من الطبق.
 
 ## Weak / Boring Territories
 - الأطباق الغريبة عن السفرة السعودية (سيفيتشي، غازباتشو، راتاتوي): انحذفت.
@@ -15,7 +17,7 @@
 - طبق ما يقوم بدون لحم خنزير أو كحول.
 
 ## Board gaps
-ما فيه عائلة شغّالة لـ: اقرأ خصمك، مين أقرب. هالتحدي يطلع «غير متاح» في هالسكوب على اللوحة (roadmap §3.1). لا تخترع عائلة تسدّه؛ الاقتراحات تروح للمالك.
+لا توجد فجوات: كل التحديات الأربعة (لا تحرقها، القنبلة، اقرأ خصمك، مين أقرب) لها عوائل شغّالة.
 
 ## Items (اختبار الوضوح)
 
@@ -39,8 +41,13 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `food-photo` | وش هالأكلة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | match | active |
 | `dish-roots` | أصل الأكلة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `odd-dish-out` | الدخيلة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
+| `world-dish-country-open` | أكلة أي مطبخ؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `world-dish-main-ingredient-open` | وش المكوّن الأساسي؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `world-dish-everyday-pick-open` | مين فيهم؟ (فروقات سهلة) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `food-per-capita` | نصيب الفرد | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
-| `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `world-dish-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `world-dish-kitchen-numbers-open` | أرقام وطبخ الأكلات العالمية | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 
 ## Machine-Readable Family Catalog
 
@@ -159,6 +166,89 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "pausedReason": "حذفها المالك في تصميم الطعام 2026-12-18 («الدخيلة» و«مو من البلد» في قائمة المحذوف، docs/content/scopes/food/REDESIGN-2026-12-18.md). لا تُقترح من جديد باسم ثاني."
     },
     {
+      "familyKey": "world-dish-country-open",
+      "name": "أكلة أي مطبخ؟",
+      "description": "سؤال سهل ومباشر يربط طبقاً عالمياً معروفاً في مطاعم السعودية بالمطبخ أو البلد المشهور به بلا خلاف (مثل: سوشي أو رامن ← اليابان، تاكو أو ناتشوز ← المكسيك، لازانيا أو ريزوتو ← إيطاليا، برياني أو تندوري ← الهند، فيش آند تشيبس ← بريطانيا). ممنوع الأطباق الغريبة أو اللي فيها لحم خنزير أو كحول أو عليها خلاف.",
+      "playerSolve": "اربط الأكلة العالمية بالمطبخ أو البلد المشهور فيها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "dish-to-cuisine",
+          "name": "الأكلة ← المطبخ",
+          "brief": "«أكلة {أكلة عالمية معروفة} تنتمي لأي مطبخ؟» (سوشي ← ياباني، تاكو ← مكسيكي، لازانيا ← إيطالي)"
+        }
+      ]
+    },
+    {
+      "familyKey": "world-dish-main-ingredient-open",
+      "name": "وش المكوّن الأساسي؟",
+      "description": "سؤال سهل ومباشر عن المكوّن الأساسي المتفق عليه في طبق أو صوص عالمي معروف في السعودية (مثل: الجواكامولي ← أفوكادو، البيستو ← ريحان، الريزوتو ← رز، الماك آند تشيز ← مكرونة وجبن، السوشي ← رز وسمك، سلطة السيزر ← خس). ممنوع المقادير التفصيلية أو لحم الخنزير أو الكحول.",
+      "playerSolve": "تذكّر المكوّن الرئيسي للأكلة العالمية واختر الإجابة الصح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "core-ingredient",
+          "name": "المكوّن الأساسي",
+          "brief": "«وش المكوّن الأساسي اللي يُصنع منه {أكلة عالمية}؟» (الجواكامولي ← أفوكادو، البيستو ← ريحان)"
+        }
+      ]
+    },
+    {
+      "familyKey": "world-dish-everyday-pick-open",
+      "name": "مين فيهم؟ (فروقات سهلة)",
+      "description": "مقارنة سهلة ومباشرة بين 4 أكلات عالمية معروفة في السعودية، وواحدة بس ينطبق عليها الوصف البسيط (مثل: وش الفرق الأشهر بين التاكو والبوريتو؟ أي أكلة إيطالية تُصنع طبقات من شرائح مكرونة؟ ← لازانيا؛ أي أكلة من هذولا تُقدّم عادةً كشوربة نودلز؟ ← رامن). بدون أسئلة «الدخيلة» أو «مو من البلد».",
+      "playerSolve": "فرّق بين الأكلات العالمية المعروفة واختر الإجابة الواضحة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-world-dish",
+          "name": "أي أكلة فيهم؟",
+          "brief": "«أي أكلة عالمية من هذولا ينطبق عليها {وصف بسيط ومشهور}؟»"
+        },
+        {
+          "key": "simple-pair-diff",
+          "name": "الفرق السهل بين أكلتين",
+          "brief": "«وش الفرق الأشهر بين {أكلة ١} و{أكلة ٢}؟» (التاكو والبوريتو، اللازانيا والسباغيتي)"
+        }
+      ]
+    },
+    {
       "familyKey": "food-per-capita",
       "name": "نصيب الفرد",
       "description": "كم كيلو من صنف نصيب الفرد في دولة من العالم بالسنة، وسعرنا مرساة أحيانًا. الرقم من FAOSTAT «food available for consumption» (اللحوم والسمك مؤكدة من Our World in Data أيضًا؛ الباقي من FAOSTAT وحده، ومصدر واحد معتبر يكفي في الأكل)، والسنة مكتوبة في السؤال دائمًا (D-005)، وآخر سنة في الملف فقط، والأصناف اللي أقل من 5 كيلو ما تدخل، والصياغة «نصيب الفرد» مو «كم ياكل». المؤشر يبنيه المحرك حول الرقم بخطوة 1 (كيلو)، والرقم ما يجي في النص. لا سؤال عن لحم الخنزير. ما يجتمع سؤالان منها في دفعة وحدة من خمسة.",
@@ -189,6 +279,62 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "pausedReason": "مو من عائلات تصميم الطعام المعتمد (المالك، 2026-12-18، docs/content/scopes/food/REDESIGN-2026-12-18.md)، فما تنولّد. لا تُقترح من جديد بدون المالك. (نصيب الفرد بقي في سفرة البيت بس.)"
     },
     {
+      "familyKey": "world-dish-calories-open",
+      "name": "كم سعرة حرارية فيها؟",
+      "description": "تخمين عدد السعرات الحرارية التقريبي في طبق عالمي معروف في مطاعم السعودية بحصة واضحة ومحددة بدقة في السؤال (مثل: شريحة بيتزا مارغريتا وحدة، حبة سوشي رول كاليفورنيا وحدة، تاكو دجاج واحد، 100 جرام باستا مطبوخة، قطعة لازانيا متوسطة). الحصة لازم تكون واضحة وموثّقة من مصادر غذائية معتمدة (USDA)، وبدون أي أطباق فيها لحم خنزير أو كحول.",
+      "playerSolve": "قدّر السعرات الحرارية في الحصة المحددة واختر أقرب رقم.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "world-calories-serving",
+          "name": "سعرات الحصة أو القطعة",
+          "brief": "«كم سعرة حرارية تقريباً في {شريحة/حبة/قطعة} من {أكلة عالمية معروفة}؟»",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
+    },
+    {
+      "familyKey": "world-dish-kitchen-numbers-open",
+      "name": "أرقام وطبخ الأكلات العالمية",
+      "description": "تخمين أرقام سهلة وممتعة عن طبخ أو حقائق الأكلات العالمية المعروفة (مثل: كم دقيقة تقريباً تنسلق مكرونة السباغيتي لتصير أل دينتي، كم شريحة عادةً في البيتزا العادية/الكبيرة، كم درجة مئوية حرارة فرن البيتزا الإيطالية التقليدية، أو رقم قياسي معروف لأكبر بيتزا). الوحدة والسياق لازم يكونوا واضحين تماماً في السؤال.",
+      "playerSolve": "قدّر الرقم أو الوقت الأقرب للأكلة العالمية.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "world-cooking-number",
+          "name": "أرقام الطبخ والتسوية",
+          "brief": "«كم {دقيقة/درجة/شريحة} تقريباً لـ{أكلة عالمية معروفة}؟»",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
+    },
+    {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
       "description": "تُعرض صورة حقيقية يجيبها المحرك فيها طبق عالمي معروف بالألوان، ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واحدة مسمّاة على دائرة الألوان 0..360°. السؤال يسمّي الشي والقطعة بالضبط («تذكّر لون صلصة الطماطم في هذي البيتزا»، «تذكّر لون السلمون في هذا السوشي»)، والصورة فيها هذا الشي وحده، والقطعة كبيرة وواضحة وبلون واحد مشبّع يملأها. ممنوع الأسود والأبيض والرمادي والبني والبيج والفضي (المحرك يرفضها)، وممنوع ذكر اسم اللون في السؤال أو مكتوب على القطعة. الدرجة الصحيحة يقيسها المحرك من الصورة المجلوبة نفسها، مو من ذاكرة الموديل (D-134، نفس مسار الأنمي والسيارات وكرة القدم): إذا ما قدر يقيس لون القطعة المسمّاة في الصورة، السؤال يسقط. السؤال دائمًا يقول «في هذي الصورة» لأن لون الطبق يختلف من صورة لصورة. القطعة جزء واحد من الطبق بلون مشبّع (صلصة، خضار، سمك، كاري)؛ الخبز والعجين واللحم البني ما تدخل.",
@@ -206,7 +352,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
+      "status": "active",
       "variants": [
         {
           "key": "dish-part",
@@ -215,8 +361,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 30,
-      "pausedReason": "مو من عائلات تصميم الطعام المعتمد (المالك، 2026-12-18، docs/content/scopes/food/REDESIGN-2026-12-18.md)، فما تنولّد. لا تُقترح من جديد بدون المالك."
+      "capacity": 30
     }
   ]
 }

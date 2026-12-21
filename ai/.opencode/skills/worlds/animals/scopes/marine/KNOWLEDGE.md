@@ -1271,7 +1271,7 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
     {
       "familyKey": "animal-voice-mimic",
       "name": "قلّد الحيوان",
-      "description": "مقطع صوت حيوان حقيقي من السكوب، من 3 إلى 8 ثواني، من مصدر مفتوح (Wikimedia Commons أو Freesound، برخصة CC0 أو CC BY أو CC BY-SA، ونكتب اسم صاحب المقطع)، والفريقين يقلّدونه بالتسجيل (D-129). صوت حيوان صافي بدون كلام ولا موسيقى، وvoiceClipKind «sound-effect».",
+      "description": "مقطع صوت حيوان حقيقي من السكوب بمدة 2 إلى 4 ثوانٍ كحد أقصى (قرار المالك 2026-12-20)، من مصدر مفتوح الرخصة (Wikimedia Commons أو Freesound: PD / CC0 / CC BY / CC BY-SA)، والفريقان يقلّدونه بالتسجيل في «مين أقرب» (D-129) بنوع `sound-effect` و`maxRecordSeconds: 5`. المقاطع المختارة ومصادرها في `content-sources/animals/voice-mimic-clips.json`: صفير الدلفين، نداء الدلفين، نباح الفقمة، صوت الحوت الأزرق، غناء الحوت الأحدب.",
       "playerSolve": "اسمع النبرة والإيقاع، وقلّدها بأقرب إحساس.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1287,7 +1287,22 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "موقوفة بقرار المنسّق مثل wild: ما فيه مقاطع مسموعة ومؤكدة"
+      "variants": [
+        {
+          "key": "dolphin-and-seal",
+          "name": "صفير ونباح بحري",
+          "brief": "صفير الدلفين أو نداءه أو نباح الفقمة (2–4 ثوانٍ، sound-effect)",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "whale-song",
+          "name": "غناء الحيتان",
+          "brief": "مقطع قصير (2–4 ثوانٍ) من صوت الحوت الأزرق أو غناء الحوت الأحدب (sound-effect)",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 5,
+      "pausedReason": "موقوفة مؤقتًا بقرار المالك (2026-12-20) لحين اختيار لقطات صوتية بجودة أعلى"
     },
     {
       "familyKey": "qassa-athar-animals",
@@ -4019,6 +4034,361 @@ family `qassa-athar-animals` (last) is for it alone. The two picture families de
             "درع وأرجل كثيرة",
             "درعه مقبّب مثل صدفتها"
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-clue-card",
+      "name": "عرفه من تلميح",
+      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «بحرية»: الكائنات والحيوانات البحرية (ثدييات بحرية، أسماك، قروش، رخويات، قشريات، سلاحف بحرية، شعاب وقناديل). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الطيور البحرية مثل البطريق والنورس (تنتمي لسكوب طيور)، والسلحفاة البرّية. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`).",
+      "playerSolve": "اقرأ التلميح السريع واربط الصفة المميزة بالحيوان الواحد الذي تنطبق عليه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "famous-trait",
+          "name": "صفة ما تخطئها",
+          "brief": "تلميح قصير عن صفة جسدية أو قدرة شهيرة تخص حيوانًا واحدًا في «بحرية»؛ الجواب اسم الحيوان العربي الشائع."
+        },
+        {
+          "key": "behavior-clue",
+          "name": "حركة معروفة عنه",
+          "brief": "تلميح قصير عن سلوك أو عادة مميزة يعرفها الناس عن حيوان واحد في «بحرية»؛ بدون ذكر اسمه أو جزء من اسمه."
+        },
+        {
+          "key": "nickname-or-title",
+          "name": "لقبه المشهور",
+          "brief": "لقب أو وصف شعبي أو وثائقي شهير لحيوان واحد في «بحرية»؛ الجواب اسم الحيوان فقط."
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-photo-open",
+      "name": "صورة مفتوحة من السكوب",
+      "description": "صورة فوتوغرافية حقيقية لحيوان معروف من سكوب «بحرية» (الكائنات والحيوانات البحرية (ثدييات بحرية، أسماك، قروش، رخويات، قشريات، سلاحف بحرية، شعاب وقناديل)) يتوسع بها المحرك خارج القائمة المقفولة بشرط أن يكون للحيوان اسم عربي شائع واحد واضح للجمهور السعودي. صورة فوتوغرافية حقيقية واضحة بضوء طبيعي فوق أو تحت الماء؛ ممنوع أي سمك ميت أو سوق سمك أو قضبان قفص قرش أو زجاج حوض ظاهر أو رسم أو توليد ذكاء اصطناعي. ممنوع: الطيور البحرية مثل البطريق والنورس (تنتمي لسكوب طيور)، والسلحفاة البرّية.",
+      "playerSolve": "تعرّف على الحيوان من صورته الحقيقية بسرعة، واكتب اسمه الشائع.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "in-action",
+          "name": "في حركة طبيعية",
+          "brief": "صورة حقيقية لحيوان من «بحرية» أثناء الحركة أو السلوك الطبيعي في بيئته بوضوح كامل."
+        },
+        {
+          "key": "clear-pose",
+          "name": "لقطة واضحة بالنهار",
+          "brief": "صورة فوتوغرافية حادة لحيوان معروف من «بحرية» يظهر جسمه بوضوح بدون زجاج أو لافتات."
+        }
+      ]
+    },
+    {
+      "familyKey": "survival-and-defense",
+      "name": "حيل البقاء والدفاع",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن حيلة دفاع أو صيد أو هروب حقيقية ومفاجئة لحيوان من سكوب «بحرية». الخيارات الغلط الثلاثة معقولة لكنها خاطئة بشكل مؤكد، ويبحث المحرك ويتحقق من الحقيقة عبر `fact-verify` بدون سقف عددي. ممنوع: الطيور البحرية مثل البطريق والنورس (تنتمي لسكوب طيور)، والسلحفاة البرّية.",
+      "playerSolve": "استنتج الحيلة الحقيقية اللي يسويها الحيوان، واقرأ ثقة خصمك في الجواب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "defense-trick",
+          "name": "وش يسوي لو انحشر؟",
+          "brief": "موقف خطر يتعرض له حيوان من «بحرية»، والسؤال عن تصرفه الدفاعي الحقيقي الموثّق."
+        },
+        {
+          "key": "hunting-or-foraging",
+          "name": "كيف يصيد أو ياكل؟",
+          "brief": "طريقة صيد أو تغذية ذكية أو غريبة لحيوان من «بحرية» مع 3 خيارات قريبة وخطأ مؤكد."
+        }
+      ]
+    },
+    {
+      "familyKey": "body-superpowers",
+      "name": "قدرات جسدية عجيبة",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «بحرية». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الطيور البحرية مثل البطريق والنورس (تنتمي لسكوب طيور)، والسلحفاة البرّية.",
+      "playerSolve": "ميّز القدرة الجسدية الحقيقية بين 4 احتمالات منطقية.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "senses-and-organs",
+          "name": "حواس وأعضاء غريبة",
+          "brief": "ميزة حقيقية في حواس أو أعضاء حيوان من «بحرية» يتوقع اللاعب غيرها."
+        },
+        {
+          "key": "sleep-and-camouflage",
+          "name": "كيف ينام أو يتخفّى؟",
+          "brief": "طريقة نوم أو تمويه أو تنفس غريبة لحيوان من «بحرية» موثّقة علميًا."
+        }
+      ]
+    },
+    {
+      "familyKey": "which-animal-can",
+      "name": "مين فيهم يقدر؟",
+      "description": "سؤال «اقرأ خصمك» يعرض 4 حيوانات متقاربة من سكوب «بحرية»، ويسأل أي واحد منها فقط يملك قدرة أو سلوكًا أو رقمًا فريدًا موثّقًا. ممنوع وضع جواب واضح يقتل الشك (اختبار اليقين 40–80%)، ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "قارن بين 4 حيوانات متقاربة وحدّد الوحيد الذي تنطبق عليه المعلومة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "unique-ability",
+          "name": "الوحيد اللي يسويها",
+          "brief": "4 حيوانات متقاربة من «بحرية»، واحد فقط منها يملك الصفة أو القدرة المذكورة في السؤال."
+        },
+        {
+          "key": "odd-one-out",
+          "name": "المختلف بينهم",
+          "brief": "4 حيوانات من «بحرية» تشترك ثلاثة منها في سمة حقيقية واضحة ويختلف عنها واحد فقط."
+        }
+      ]
+    },
+    {
+      "familyKey": "myth-buster-open",
+      "name": "خرافة وإلا حقيقة (مفتوحة)",
+      "description": "عائلة مفتوحة لتصحيح الخرافات والمعتقدات الشائعة عن حيوانات سكوب «بحرية» بلهجة سعودية طبيعية، حيث تكون الخرافة نفسها أحد الخيارات المغرية والباقي خطأ مؤكد، ويتحقق المحرك من الحقيقة عبر `fact-verify` بدون التقيد بحد بنك ثابت.",
+      "playerSolve": "لا تنخدع بالخرافة المنتشرة، واختر الحقيقة العلمية المؤكدة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "common-myth",
+          "name": "الكل يحسبها كذا",
+          "brief": "اعتقاد شائع خاطئ عن حيوان من «بحرية» يتم تصحيحه بسؤال مباشر من 4 خيارات."
+        }
+      ]
+    },
+    {
+      "familyKey": "habitat-and-life",
+      "name": "البيئة والحياة اليومية",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات حول التكيّف مع البيئة وحياة الصغار والهجرة والعلاقات بين الكائنات في سكوب «بحرية» (تحمّل ضغط الأعماق، حبس النفس تحت الماء، الهجرة عبر المحيطات، والتكافل في الشعاب المرجانية.). يتحقق المحرك من الحقيقة عبر `fact-verify`.",
+      "playerSolve": "افهم كيف يتكيّف الحيوان مع بيئته أو يربّي صغاره، واختر الجواب الصحيح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "environment-adaptation",
+          "name": "كيف يتحمّل بيئته؟",
+          "brief": "تكيّف طبيعي لحيوان من «بحرية» مع بيئته (تحمّل ضغط الأعماق، حبس النفس تحت الماء، الهجرة عبر المحيطات، والتكافل في الشعاب المرجانية.)."
+        },
+        {
+          "key": "parenting-and-bonds",
+          "name": "الصغار والقطيع",
+          "brief": "سلوك حقيقي في تربية الصغار أو العش أو العلاقة التكافلية بين حيوانات «بحرية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "natural-records-open",
+      "name": "أرقام وقدرات طبيعية",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام طبيعية موثّقة لحيوانات سكوب «بحرية» (أقصى عمق غوص بالمتر، أقصى سرعة سباحة، طول الجسم أو الأنياب أو الأذرع، وأقصى عمر — ممنوع الوزن لأنه ظاهر في خمّن المخفي.). يُصاغ السؤال بـ «تقريبًا» أو «حتى» عند وجود مدى، ويبحث المحرك ويتحقق من الرقم عبر `fact-verify`.",
+      "playerSolve": "قدّر الرقم على المؤشّر قياسًا بمرجع تعرفه من حياتك اليومية.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "top-speed",
+          "name": "كم سرعته؟",
+          "brief": "أقصى سرعة موثّقة (كم/س) لحيوان من «بحرية» مع صياغة «تقريبًا» أو «حتى»."
+        },
+        {
+          "key": "length-or-size",
+          "name": "كم طوله أو امتداده؟",
+          "brief": "طول جسم أو عضو أو امتداد جناح/قفزة (بالمتر أو السنتيمتر) لحيوان من «بحرية» — بدون أوزان."
+        },
+        {
+          "key": "lifespan-or-range",
+          "name": "كم يعيش أو كم يقطع؟",
+          "brief": "متوسط/أقصى عمر أو عمق غوص أو ارتفاع أو مسافة هجرة لحيوان من «بحرية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "life-cycle-numbers",
+      "name": "أرقام دورة الحياة",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «بحرية» (مدة الحمل أو فقس البيض، عدد البيض في العش، أو مدة حبس النفس بالدقائق.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`.",
+      "playerSolve": "قارن الرقم بمرجع مألوف (مثل حمل الإنسان 9 شهور أو نوم الإنسان 8 ساعات) وقدّر الأقرب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "gestation-or-incubation",
+          "name": "الحمل والحضانة",
+          "brief": "مدة الحمل أو حضانة البيض (بالأيام أو الشهور) لحيوان من «بحرية»."
+        },
+        {
+          "key": "offspring-count",
+          "name": "كم صغير أو بيضة؟",
+          "brief": "متوسط عدد الصغار أو البيض في المرة الواحدة لحيوان من «بحرية»."
+        },
+        {
+          "key": "daily-sleep",
+          "name": "كم ساعة ينام؟",
+          "brief": "متوسط ساعات النوم أو النشاط اليومية لحيوان من «بحرية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "body-counts-open",
+      "name": "أرقام في جسمه",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «بحرية» (عدد القلوب، الأذرع، العيون، الأسنان، أو الأرجل في الكائن البحري.). يتحقق المحرك من الرقم عبر `fact-verify`.",
+      "playerSolve": "توقّع العدد التشريحي المفاجئ على المؤشّر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "anatomy-count",
+          "name": "كم عنده في جسمه؟",
+          "brief": "عدد أسنان أو عيون أو أذرع أو فقرات أو أصابع في حيوان من «بحرية»."
+        },
+        {
+          "key": "pulse-or-breath",
+          "name": "النبض والتنفس",
+          "brief": "عدد نبضات القلب في الدقيقة أو مدة حبس النفس أو معدل الحركة لحيوان من «بحرية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل سمكة المهرج البرتقالية، أو سمكة التانغ الزرقاء، أو نجم البحر الأحمر أو الأزرق أو البرتقالي، أو سمكة الببغاء التركوازية/الخضراء، أو الشعاب المرجانية الملونة، أو السلطعون الأحمر.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "playerSolve": "ثبّت لون الجزء الملوّن خلال 3 ثوانٍ ثم اختر أقرب درجة له على الدائرة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "vivid-part",
+          "name": "لون جزء مميّز",
+          "brief": "جزء ملوّن بلون مشبّع واضح في صورة حقيقية لحيوان من السكوب (مثل سمكة المهرج البرتقالية، أو سمكة التانغ الزرقاء، أو نجم البحر الأحمر أو الأزرق أو البرتقالي، أو سمكة الببغاء التركوازية/الخضراء، أو الشعاب المرجانية الملونة، أو السلطعون الأحمر.) — بدون بني أو رمادي أو أبيض أو أسود.",
+          "closestSliderMode": "colour-hue"
         }
       ]
     }

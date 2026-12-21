@@ -113,6 +113,8 @@ describeIf('Animals World registration', () => {
     }
     expect(CANONICAL_SCOPE_ALIASES.wild).toEqual([
       'wild',
+      'برّية',
+      'برية',
       'حيوانات البر',
       'البر',
     ]);
@@ -201,6 +203,18 @@ describeIf('Animals World registration', () => {
       'animal-lookalike': 'paused',
       'animal-voice-mimic': 'paused',
       'qassa-athar-animals': 'active',
+      'animal-clue-card': 'active',
+      'animal-photo-open': 'active',
+      'animal-arabic-names': 'active',
+      'survival-and-defense': 'active',
+      'body-superpowers': 'active',
+      'which-animal-can': 'active',
+      'myth-buster-open': 'active',
+      'habitat-and-life': 'active',
+      'natural-records-open': 'active',
+      'life-cycle-numbers': 'active',
+      'body-counts-open': 'active',
+      'animal-colour-recall': 'active',
     });
     for (const f of wild().families.filter((x) => x.status === 'paused'))
       expect(f.pausedReason).toBeTruthy();
@@ -839,53 +853,87 @@ describeIf('Animals World registration', () => {
         seed: `animals-wild-${seed}`,
       }).slots;
 
-    it('draws القنبلة from the two picture families, each with a required picture', () => {
-      const slots = draw('bomb', 4);
-      expect(slots).toHaveLength(4);
+    it('draws القنبلة from the active bomb families with valid media rules', () => {
+      const slots = draw('bomb', 5);
+      expect(slots).toHaveLength(5);
       for (const slot of slots) {
-        expect(['animal-close-up', 'animal-full-photo']).toContain(
-          slot.familyKey,
-        );
-        expect(slot.imageAcquisition).toBe('retrieve');
-        expect(
-          resolveMediaRequirements({
-            mechanicKey: 'bomb',
-            familyModality: familyModalityOf({ assignedSlot: slot }),
-          }).some((r) => r.mediaType === 'image' && r.required),
-        ).toBe(true);
+        expect([
+          'animal-close-up',
+          'animal-full-photo',
+          'animal-photo-open',
+          'animal-clue-card',
+          'animal-arabic-names',
+        ]).toContain(slot.familyKey);
+        if (
+          ['animal-close-up', 'animal-full-photo', 'animal-photo-open'].includes(
+            slot.familyKey,
+          )
+        ) {
+          expect(slot.imageAcquisition).toBe('retrieve');
+          expect(
+            resolveMediaRequirements({
+              mechanicKey: 'bomb',
+              familyModality: familyModalityOf({ assignedSlot: slot }),
+            }).some((r) => r.mediaType === 'image' && r.required),
+          ).toBe(true);
+        }
         expect(['partly-hidden', 'unusual-view']).not.toContain(
           slot.variantKey,
         );
       }
     });
 
-    it('draws اقرأ خصمك from the myths only, at most as many as the bank holds', () => {
-      const slots = draw('read-your-opponent', 9);
-      expect(slots).toHaveLength(9);
-      expect(() => draw('read-your-opponent', 10)).toThrow(
-        'BATCH_EXCEEDS_FAMILY_ROOM',
-      );
+    it('draws اقرأ خصمك beyond the 9-entry myth bank using the open families', () => {
+      const slots = draw('read-your-opponent', 15);
+      expect(slots).toHaveLength(15);
       for (const slot of slots) {
-        expect(slot.familyKey).toBe('myth-or-fact');
-        expect(slot.variantKey).toBe('fix-the-myth');
+        expect([
+          'myth-or-fact',
+          'survival-and-defense',
+          'body-superpowers',
+          'which-animal-can',
+          'myth-buster-open',
+          'habitat-and-life',
+        ]).toContain(slot.familyKey);
       }
     });
 
-    it('draws مين أقرب from the estimate only, on the numeric slider', () => {
-      const slots = draw('closest', 4);
-      expect(slots).toHaveLength(4);
+    it('draws مين أقرب from the estimate, colour-hue, and open number families', () => {
+      const slots = draw('closest', 8);
+      expect(slots).toHaveLength(8);
       for (const slot of slots) {
-        expect(slot.familyKey).toBe('animal-stat-estimate');
-        expect(slot.closestSliderMode).toBe('numeric-range');
+        expect([
+          'animal-stat-estimate',
+          'animal-colour-recall',
+          'natural-records-open',
+          'life-cycle-numbers',
+          'body-counts-open',
+        ]).toContain(slot.familyKey);
+        expect(slot.closestSliderMode).toBe(
+          slot.familyKey === 'animal-colour-recall'
+            ? 'colour-hue'
+            : 'numeric-range',
+        );
       }
     });
 
     it.each(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'])(
-      'draws two gestations and one speed in every three-question مين أقرب batch, never a weight (seed %s)',
+      'draws two gestations and one speed in every three-question animal-stat-estimate batch, never a weight (seed %s)',
       (seed) => {
-        const variants = draw('closest', 3, `closest-${seed}`).map(
-          (s) => s.variantKey,
-        );
+        const variants = allocateCreativeSlots({
+          worldKey: 'animals',
+          scopeKey: 'wild',
+          mechanicKey: 'closest',
+          count: 3,
+          difficultyQuotas: { medium: 3 },
+          catalog: {
+            ...wild(),
+            families: wild().families.filter(
+              (f) => f.familyKey === 'animal-stat-estimate',
+            ),
+          },
+          seed: `animals-wild-closest-${seed}`,
+        }).slots.map((s) => s.variantKey);
         expect([...variants].sort()).toEqual(
           ['gestation', 'gestation', 'top-speed'].sort(),
         );
@@ -917,9 +965,21 @@ describeIf('Animals World registration', () => {
       },
     );
 
-    it('plans a bank entry for every مين أقرب and اقرأ خصمك slot, never twice', () => {
+    it('plans a bank entry for every bank-backed مين أقرب and اقرأ خصمك slot, never twice', () => {
+      const bankCatalog = {
+        ...wild(),
+        families: wild().families.filter((f) => Boolean(f.bank?.length)),
+      };
       for (const mechanicKey of ['closest', 'read-your-opponent']) {
-        const slots = draw(mechanicKey, 3, `bank-${mechanicKey}`);
+        const slots = allocateCreativeSlots({
+          worldKey: 'animals',
+          scopeKey: 'wild',
+          mechanicKey,
+          count: 3,
+          difficultyQuotas: { medium: 3 },
+          catalog: bankCatalog,
+          seed: `animals-wild-bank-${mechanicKey}`,
+        }).slots;
         const { plans, unplanned } = planFamilyBank({
           families: wild().families,
           slots,

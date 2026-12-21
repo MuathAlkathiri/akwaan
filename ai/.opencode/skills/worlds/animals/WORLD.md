@@ -35,7 +35,7 @@ decisions.
 
 ## Natural Evidence Forms
 - صورة حقيقية (لا رسمة ولا كرتون ولا صورة مولّدة) بدون أي كتابة.
-- مقطع صوت حيوان حقيقي من مصدر مفتوح، 3 إلى 8 ثواني، بدون كلام ولا موسيقى.
+- مقطع صوت حيوان حقيقي من مصدر مفتوح، 2 إلى 4 ثوانٍ كحد أقصى، بدون كلام ولا موسيقى.
 - نص للخرافات والأرقام.
 
 ## World vs Scope Responsibility
@@ -54,14 +54,12 @@ decisions.
 - `worldId`: `animals`
 - Identity: wild animals as players know them from documentaries, zoos, trips
   and films, split into six Scopes by where they live or what they are.
-- Scopes (approved by name, owner 2026-12-11; `wild` replaced `savanna` the
-  same day): `wild` (حيوانات البر), `jungle`
-  (الغابة), `marine` (البحر), `birds` (الطيور), `desert` (البادية; owner,
-  2026-12-12), `venomous` (سامّة). Names are shown as they are: «حيوانات البر»
-  carries the word, the others are shown without «حيوانات» before them. Each
-  animal belongs to exactly one Scope: the Scope of its published «خمّن
-  المخفي» Content Item (D-138). A question about an animal belongs to that
-  animal's Scope only.
+- Scopes (approved by name, owner 2026-12-11; updated display names, owner
+  2026-12-20): `wild` (برّية), `marine` (بحرية), `birds` (طيور), `desert`
+  (صحراوية), plus planned `jungle` (غابات) and `venomous` (سامّة). Names are
+  shown as single words without «حيوانات» before them. Each animal belongs to
+  exactly one Scope: the Scope of its published «خمّن المخفي» Content Item
+  (D-138). A question about an animal belongs to that animal's Scope only.
 - Tone: light, visual, surprising, argument-friendly. Saudi/Gulf friends 18–35
   on one TV with phones. Wording in natural Saudi speech.
 - Media anchors: real photographs of the animal or of one distinctive part of
@@ -114,17 +112,23 @@ decisions.
   car in town 40 km/h); imitating a real animal call.
 - Usable: the famous lookalike of a less-known animal (when the distinguishing
   mark is sourced and visible).
+- Colour recall (`colour-hue`, owner 2026-12-20): allowed in مين أقرب ONLY for
+  vivid, saturated colours on real animal photographs (feathers, tropical fish,
+  coral, frogs, bright beaks/eyes/fur like orange tigers or pink flamingos) —
+  strictly never brown, grey, black, white, or washed-out tones.
 - Left out of every Scope unless its own Gate 1 says otherwise: between-anchors
-  and colour recall in مين أقرب (most wild animals are brown or grey, and
-  colour-hue refuses those), counting, Latin names.
+  in مين أقرب, counting, Latin names.
 - Rotate through: recognition · myths · numbers · sound.
 
 ## قاعدة الحقائق
 
 القاعدة في قلب العالم: إذا انكسرت، الفريق اللي خسر عنده حجة.
 
-1. **كل جواب حاسم له مصدر مكتوب في بنك السكوب** (`KNOWLEDGE.md`) أو في عنصر
-   «خمّن المخفي» المنشور (مصدر لكل قيمة، D-138). الموديل ما يجيب رقمًا ولا حقيقة من ذاكرته.
+1. **كل جواب حاسم له مصدر موثّق:** في عوائل البنك (`bank`) يأتي الجواب من بنك السكوب
+   (`KNOWLEDGE.md`) أو عنصر «خمّن المخفي» المنشور (D-138). وفي العوائل المفتوحة
+   (`scalability: HIGH` بدون `bank`، بقرار المالك 2026-12-20)، يقترح المحرك السؤال
+   وادّعاءاته (`factualClaims`) ويتحقق منها تلقائيًا عبر مرحلة البحث (`fact-verify`)
+   قبل المراجعة البشرية، بدون اختراع أرقام بلا مصدر.
 2. **المحجوب ما يدخل أي سؤال:** اللي اختلف فيه المصدر مع نفسه، أو مصدره ما انفتح،
    أو عليه خلاف. ينكتب في البنك تحت «محجوب» عشان ما يرجع.
 3. **الخيار الغلط غلط أكيد** بالمصدر نفسه، مو «غالبًا غلط».

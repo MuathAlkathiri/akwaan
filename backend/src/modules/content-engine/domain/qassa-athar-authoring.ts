@@ -392,10 +392,14 @@ export function qassaAtharScreenProblems(input: {
         message: `«${column.labelAr}» needs the https source it was read from`,
       });
   }
+  const normalizedProposedScope = input.proposedScopeKey
+    ?.trim()
+    .replace(/^animals[./]/i, '')
+    .toLowerCase();
   if (
     input.jobScopeKey &&
-    input.proposedScopeKey &&
-    input.proposedScopeKey !== input.jobScopeKey
+    normalizedProposedScope &&
+    normalizedProposedScope !== input.jobScopeKey.trim().toLowerCase()
   )
     problems.push({
       code: 'QASSA_ATHAR_SCOPE_MISMATCH',

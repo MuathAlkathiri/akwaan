@@ -294,6 +294,9 @@ export interface CandidatePinnedAudioClip {
   key: string;
   youtubeVideoId?: string;
   itunesTrackId?: number;
+  directAudioUrl?: string;
+  pageUrl?: string;
+  licenceNote?: string;
   startSeconds: number;
   durationSeconds: number;
 }
@@ -313,10 +316,23 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     clip.itunesTrackId > 0
       ? clip.itunesTrackId
       : undefined;
+  const directAudioUrl =
+    typeof clip.directAudioUrl === 'string' &&
+    /^https:\/\//i.test(clip.directAudioUrl.trim())
+      ? clip.directAudioUrl.trim()
+      : undefined;
+  const pageUrl =
+    typeof clip.pageUrl === 'string' && /^https:\/\//i.test(clip.pageUrl.trim())
+      ? clip.pageUrl.trim()
+      : undefined;
+  const licenceNote =
+    typeof clip.licenceNote === 'string' && clip.licenceNote.trim()
+      ? clip.licenceNote.trim()
+      : undefined;
   const { startSeconds, durationSeconds } = clip;
   if (
     !key ||
-    (!youtubeVideoId && !itunesTrackId) ||
+    (!youtubeVideoId && !itunesTrackId && !directAudioUrl) ||
     typeof startSeconds !== 'number' ||
     !Number.isFinite(startSeconds) ||
     startSeconds < 0 ||
@@ -330,6 +346,9 @@ function pinnedClipOf(raw: unknown): CandidatePinnedAudioClip | null {
     key,
     ...(youtubeVideoId ? { youtubeVideoId } : {}),
     ...(itunesTrackId ? { itunesTrackId } : {}),
+    ...(directAudioUrl ? { directAudioUrl } : {}),
+    ...(pageUrl ? { pageUrl } : {}),
+    ...(licenceNote ? { licenceNote } : {}),
     startSeconds,
     durationSeconds,
   };

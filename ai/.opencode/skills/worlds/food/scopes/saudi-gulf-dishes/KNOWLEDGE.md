@@ -9,7 +9,8 @@
 - صورة طبق من البيت يعرفه الكل من نظرة (مطبق، مندي، هريس، كبسة: كلها اعتُمدت في الدفعات).
 - مكوّنات طبق له وصفة وحدة متفق عليها، لـ«لا تحرقها».
 - الطبق المناطقي المعتمد رسميًا، والاسم الثاني للطبق في بلد ثاني (المؤكد بس).
-- نصيب الفرد من رز ودجاج وتمر: أرقام تفتح نقاش.
+- أسئلة سفرة بيت سهلة ويومية لـ«اقرأ خصمك»: المكوّن الأساسي للطبق، طريقة الطبخ والتقديم، وقت الأكلة ومناسبتها، وفروقات يومية بسيطة بين الأطباق والأدوات والبهارات.
+- أسئلة «مين أقرب» ممتعة وقريبة من البيت: سعرات أكلات السفرة، أوقات الطبخ وحرارة الفرن، نِسب وأرقام يومية مفاجئة في أكلنا، وتذكّر لون الطبق/البهار المشبّع.
 
 ## Weak / Boring Territories
 - أطباق ما يعرفها 7 من 10 سعوديين من صورتها (سلتة، بنت الصحن).
@@ -63,8 +64,15 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `spice-photo` | وش هالبهار؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | GOOD | match | active |
 | `dish-region` | أكلة أي منطقة؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
 | `dish-alias` | وش يسمونها هناك؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
-| `food-per-capita` | نصيب الفرد | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
-| `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `home-dish-main-ingredient-open` | وش المكوّن الأساسي؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `home-dish-cooking-style-open` | كيف تنطبخ وتتقدّم؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `home-dish-occasion-and-meal-open` | متى ناكلها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `home-dish-everyday-pick-open` | مين فيهم؟ (فروقات سفرة البيت) | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `food-per-capita` | نصيب الفرد | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
+| `home-dish-calories-open` | كم سعرة حرارية فيها؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `home-dish-kitchen-time-open` | أرقام المطبخ والطبخ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `home-dish-nutrition-facts-open` | نِسب وأرقام في أكلنا | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 
 ## Machine-Readable Family Catalog
 
@@ -237,6 +245,115 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "capacity": 4
     },
     {
+      "familyKey": "home-dish-main-ingredient-open",
+      "name": "وش المكوّن الأساسي؟",
+      "description": "سؤال سهل ومباشر عن المكوّن الأساسي المتفق عليه بلا خلاف في أكلة من سفرة البيت السعودي أو الشامي أو المصري المعروف عندنا (مثل: الجريش ← قمح مجروش، المعصوب ← موز وخبز، التبولة ← بقدونس وبرغل، البلاليط ← شعيرية، الكليجا ← دبس التمر، الحمص ← حمص وطحينة). ممنوع المقادير التفصيلية أو الوصفات اللي تختلف من بيت لبيت؛ المطلوب المكوّن الرئيسي اللي يعرفه الكل.",
+      "playerSolve": "تذكّر الأساس اللي تنطبخ منه الأكلة واختر المكوّن الصح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "core-base",
+          "name": "الأساس الرئيسي للأكلة",
+          "brief": "«وش المكوّن الأساسي اللي تُصنع منه أكلة {أكلة}؟» (الجريش ← قمح مجروش، المعصوب ← موز وخبز)"
+        }
+      ]
+    },
+    {
+      "familyKey": "home-dish-cooking-style-open",
+      "name": "كيف تنطبخ وتتقدّم؟",
+      "description": "سؤال سهل وممتع عن طريقة طبخ أو تقديم مشهورة ومميّزة لأكلة من سفرة البيت (مثل: المندي يُطبخ تقليدياً في حفرة/تنور، المظبي يُشوى على الحجر، السليق يُطبخ الرز فيه مع الحليب، التميس يُخبز في التنور، المقلوبة تُقلب من القدر في الصحن عند التقديم). ممنوع الخلافات المناطقية حول أصل الأكلة؛ التركيز على طريقة الطبخ أو التقديم الواضحة والمؤكدة.",
+      "playerSolve": "اربط الأكلة بطريقة طبخها أو تقديمها المشهورة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "cooking-method",
+          "name": "طريقة الطبخ أو التقديم",
+          "brief": "«أكلة {أكلة} وش الشي اللي يميّز طريقة طبخها أو تقديمها؟» (المظبي ← على الحجر، السليق ← بالحليب)"
+        }
+      ]
+    },
+    {
+      "familyKey": "home-dish-occasion-and-meal-open",
+      "name": "متى ناكلها؟",
+      "description": "سؤال سهل وقريب من حياتنا اليومية عن وقت أو مناسبة الأكلة المشهورة على سفرة البيت السعودي (مثل: أشهر أطباق سفرة رمضان مثل السمبوسة وشوربة الحب، أكلات الفطور الشعبي مثل الفول والتميس والشكشوكة والكبدة، أطباق الولائم والمناسبات مثل المفطح). إجابة واحدة واضحة ومميزة عن باقي الخيارات بلا لبس.",
+      "playerSolve": "تخيّل السفرة واختر الأكلة أو المناسبة اللي تناسبها.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "meal-or-occasion",
+          "name": "الوجبة أو المناسبة",
+          "brief": "«أي أكلة من هذولا هي الأشهر على سفرة {مناسبة/وجبة}؟»"
+        }
+      ]
+    },
+    {
+      "familyKey": "home-dish-everyday-pick-open",
+      "name": "مين فيهم؟ (فروقات سفرة البيت)",
+      "description": "مقارنة سهلة ومباشرة بين 4 أكلات أو بهارات أو أدوات معروفة في البيت السعودي، وواحد بس ينطبق عليه الوصف اليومي البسيط (مثل: أي أكلة من هذولا حلوة مو مالحة؟ ← المعصوب أو العريكة أو الكليجا؛ وش الفرق الأشهر بين الفتوش والتبولة؟ ← الفتوش فيه خبز محمص؛ أي أداة تُستخدم لصب القهوة السعودية؟ ← الدلة؛ أي بهار لونه أصفر قوي؟ ← الكركم). ممنوع الأسئلة الجدلية عن المنطقة أو الأصل.",
+      "playerSolve": "فرّق بين أكلات وأدوات وبهارات البيت السعودي واختر الإجابة الواضحة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "which-home-item",
+          "name": "أي واحد فيهم؟",
+          "brief": "«أي واحد من هذولا ينطبق عليه {وصف بسيط ومشهور من سفرة البيت}؟»"
+        },
+        {
+          "key": "simple-dish-diff",
+          "name": "الفرق السهل بين أكلتين",
+          "brief": "«وش الفرق الأشهر بين {أكلة ١} و{أكلة ٢}؟» (الفتوش والتبولة، المندي والمظبي)"
+        }
+      ]
+    },
+    {
       "familyKey": "food-per-capita",
       "name": "نصيب الفرد",
       "description": "كم كيلو رز أو دجاج أو تمر نصيب الفرد في السعودية بالسنة (تصميم 2026-12-18: الأصناف الثلاثة اللي على سفرتنا). الصياغة «نصيب الفرد» مو «كم ياكل»، والسنة في السؤال دائمًا (D-005). الرقم يسحبه المحرك من ملف Data المسجّل له (content-sources/food/saudi-gulf-dishes/numbers-per-capita.json، FAOSTAT)، والموديل ما يكتب الرقم. بيانات الهيئة العامة للإحصاء (facts-per-capita.json) جاهزة لما يتحوّل السجل لها. المؤشر بخطوة كيلو، والرقم ما يجي في النص. ما يجتمع سؤالان منها في دفعة وحدة من خمسة.",
@@ -254,7 +371,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "active",
+      "status": "paused",
       "variants": [
         {
           "key": "per-capita-kg",
@@ -263,12 +380,109 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "closestSliderMode": "numeric-range"
         }
       ],
-      "capacity": 40
+      "capacity": 40,
+      "pausedReason": "أوقفها المالك (2026-12-21): أسئلة جدول FAOSTAT لاستهلاك الفرد في دول الخليج جافة ومملة في اللعب، واستُبدلت بعوائل سفرة البيت اليومية (السعرات، أوقات الطبخ، النسب الغذائية، وتذكّر اللون)."
+    },
+    {
+      "familyKey": "home-dish-calories-open",
+      "name": "كم سعرة حرارية فيها؟",
+      "description": "تخمين عدد السعرات الحرارية التقريبي في أكلات أو مكوّنات معروفة من سفرة البيت السعودي والعربي بحصة واضحة ومحددة بدقة في السؤال (مثل: حبة سمبوسة لحم مقلية، حبة تمر سكري، حبة فلافل مقلية، ملعقة كبيرة طحينة، كوب شوربة عدس، 100 جرام رز مطبوخ). الحصة والوزن أو العدد لازم يكون واضح في السؤال عشان يكون الرقم موثّقاً وقابلاً للتحقق (USDA / مصادر غذائية معتمدة). أسئلة تفتح نقاش وحماس على السفرة.",
+      "playerSolve": "قدّر السعرات الحرارية في الحصة المحددة واختر أقرب رقم.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "calories-per-serving",
+          "name": "سعرات الحصة أو الحبة",
+          "brief": "«كم سعرة حرارية تقريباً في {حبة/ملعقة/كوب} من {أكلة معروفة}؟» (حبة تمر سكري، حبة فلافل، ملعقة طحينة)",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
+    },
+    {
+      "familyKey": "home-dish-kitchen-time-open",
+      "name": "أرقام المطبخ والطبخ",
+      "description": "تخمين أوقات الطبخ والتسوية أو درجات الحرارة القياسية المعروفة في كل بيت سعودي وعربي (مثل: كم دقيقة يحتاج البيض المسلوق عشان يستوي كامل، كم دقيقة للرز البسمتي على نار هادية، كم دقيقة للدجاج في قدر الضغط، كم درجة مئوية حرارة الفرن القياسية للكيك والمعجنات، كم ساعة يُنقع الحمص اليابس قبل الطبخ). طريقة الطبخ والوحدة (دقيقة/ساعة/درجة مئوية) تكون واضحة تماماً في السؤال، والأرقام من المعايير الطهوية المتفق عليها.",
+      "playerSolve": "استحضر خبرتك في المطبخ وقدّر الوقت أو الدرجة الأقرب.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "cooking-time",
+          "name": "وقت الطبخ والتسوية",
+          "brief": "«كم دقيقة تقريباً يحتاج {مكوّن/أكلة} عشان يستوي بـ{طريقة طبخ واضحة}؟»",
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "cooking-temp",
+          "name": "درجة حرارة الطبخ والفرن",
+          "brief": "«كم درجة مئوية تقريباً حرارة {الفرن/الزيت/الماء} القياسية لـ{عملية طبخ معروفة}؟»",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
+    },
+    {
+      "familyKey": "home-dish-nutrition-facts-open",
+      "name": "نِسب وأرقام في أكلنا",
+      "description": "تخمين نِسب أو أرقام حقيقية ممتعة وسهلة التخمين عن أكلات وفواكه ومكوّنات سفرتنا اليومية (مثل: كم بالمئة نسبة الماء في البطيخ أو الخيار، كم جرام بروتين في 100 جرام صدر دجاج مطبوخ أو في بيضة مسلوقة، كم جرام سكر في 100 جرام تمر، كم عدد أنواع التمور المسجّلة تقريباً في السعودية). الوحدة والمرجع (لكل 100 جرام أو لكل حبة أو نسبة مئوية) لازم تكون واضحة وموثّقة.",
+      "playerSolve": "فكّر في طبيعة الأكلة وقدّر النسبة أو الرقم الأقرب.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "water-or-nutrient-pct",
+          "name": "نسبة أو جرامات في المكوّن",
+          "brief": "«كم {بالمئة / جرام بروتين / جرام سكر} تقريباً في {مكوّن/فاكهة معروفة}؟»",
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "food-scale-number",
+          "name": "أرقام ومفاجآت أكلنا",
+          "brief": "«كم {عدد/وزن/رقم قياسي} معروف عن {أكلة أو تمر أو منتج من سفرتنا}؟»",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
     },
     {
       "familyKey": "character-colour-recall",
       "name": "تذكّر اللون",
-      "description": "تُعرض صورة حقيقية يجيبها المحرك فيها طبق سعودي أو خليجي معروف بالألوان، ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واحدة مسمّاة على دائرة الألوان 0..360°. السؤال يسمّي الشي والقطعة بالضبط («تذكّر لون رز الكبسة في هذي الصورة»، «تذكّر لون دجاج الكبسة في هذي الصورة»، «تذكّر لون شعيرية البلاليط في هذي الصورة»)، والصورة فيها هذا الشي وحده، والقطعة كبيرة وواضحة وبلون واحد مشبّع يملأها. ممنوع الأسود والأبيض والرمادي والبني والبيج والفضي (المحرك يرفضها)، وممنوع ذكر اسم اللون في السؤال أو مكتوب على القطعة. الدرجة الصحيحة يقيسها المحرك من الصورة المجلوبة نفسها، مو من ذاكرة الموديل (D-134، نفس مسار الأنمي والسيارات وكرة القدم): إذا ما قدر يقيس لون القطعة المسمّاة في الصورة، السؤال يسقط. لون الطبق يختلف من قدر لقدر، فالسؤال دائمًا يقول «في هذي الصورة» والجواب لون هذي الصورة بالذات. القطعة جزء واحد من الطبق (الرز، الدجاج، الصلصة، الشعيرية)، وما تدخل إلا إذا لونها في الصورة مشبّع (أصفر الزعفران، أحمر الطماطم والبهار)؛ الدجاج أو اللحم البني ما يدخل.",
+      "description": "تُعرض صورة حقيقية يجيبها المحرك فيها طبق سعودي أو خليجي معروف بالألوان، ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون قطعة واحدة مسمّاة على دائرة الألوان 0..360°. السؤال يسمّي الشي والقطعة بالضبط («تذكّر لون رز الكبسة في هذي الصورة»، «تذكّر لون الملوخية في هذي الصورة»، «تذكّر لون شعيرية البلاليط في هذي الصورة»)، والصورة فيها هذا الشي وحده، والقطعة كبيرة وواضحة وبلون واحد مشبّع يملأها. ممنوع الأسود والأبيض والرمادي والبني والبيج والفضي (المحرك يرفضها)، وممنوع ذكر اسم اللون في السؤال أو مكتوب على القطعة. الدرجة الصحيحة يقيسها المحرك من الصورة المجلوبة نفسها، مو من ذاكرة الموديل (D-134، نفس مسار الأنمي والسيارات وكرة القدم): إذا ما قدر يقيس لون القطعة المسمّاة في الصورة، السؤال يسقط. لون الطبق يختلف من قدر لقدر، فالسؤال دائمًا يقول «في هذي الصورة» والجواب لون هذي الصورة بالذات. القطعة جزء واحد من الطبق (الرز، الملوخية، التبولة، الصلصة، الشعيرية، الكركم، الزعفران)، وما تدخل إلا إذا لونها في الصورة مشبّع (أصفر الزعفران، أخضر الملوخية والتبولة، أحمر الطماطم والبهار)؛ الدجاج أو اللحم البني ما يدخل.",
       "playerSolve": "ثبّت لون القطعة المسمّاة في الصورة قبل ما تتحول أبيض وأسود، ثم اختر أقرب درجة لها على دائرة الألوان.",
       "modality": "image",
       "evidenceType": "image",
@@ -283,7 +497,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "answerModes": [
         "closest"
       ],
-      "status": "paused",
+      "status": "active",
       "variants": [
         {
           "key": "dish-part",
@@ -292,8 +506,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "closestSliderMode": "colour-hue"
         }
       ],
-      "capacity": 30,
-      "pausedReason": "مو من عائلات تصميم الطعام المعتمد (المالك، 2026-12-18، docs/content/scopes/food/REDESIGN-2026-12-18.md)، فما تنولّد. لا تُقترح من جديد بدون المالك. (لون الطبق ما هو من عائلات مين أقرب في سفرة البيت.)"
+      "capacity": 30
     }
   ]
 }

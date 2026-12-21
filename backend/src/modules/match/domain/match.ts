@@ -1088,6 +1088,14 @@ export class Match {
     if (this.replay(input.commandId)) return { stage: this.state.stage };
     this.assertStage([MatchStage.CHALLENGE_RESULT]);
     this.state.pendingResultId = undefined;
+    // Already finished on the server when its last result was recorded
+    // (`finishIfBoardComplete`): the press only takes the room to the end
+    // screen. The finish time stays the one the server recorded.
+    if (this.state.status === MatchStatus.COMPLETED) {
+      this.enterStage(MatchStage.MATCH_COMPLETE, input.now);
+      this.commit(input.commandId);
+      return { stage: this.state.stage };
+    }
     if (this.state.selectingTeamId) {
       this.state.selectingTeamId = unifiedMatchBoardPolicy.nextSelectingTeamId(
         this.state.teams.map((team) => team.id),
@@ -1108,6 +1116,42 @@ export class Match {
     }
     this.commit(input.commandId);
     return { stage: this.state.stage };
+  }
+
+  /**
+   * Finishes the Match the moment its last result is recorded.
+   *
+   * A Match is over when its board is, not when the host presses «إنهاء
+   * المباراة»: a host who goes home from the last result screen must not leave
+   * a whole Match unrecorded (owner, 2026-12-21). The status and finish time
+   * are set here; the stage stays on the result so the room still sees the last
+   * challenge, and the host's continue then only moves it to the end screen.
+   *
+   * Uses the same completeness rule as `continueFromChallengeResult`, including
+   * positions that have no questions left to play. Does nothing — and commits
+   * nothing — unless the Match is active, on a result, with a complete board.
+   */
+  finishIfBoardComplete(input: {
+    commandId: string;
+    now: Date;
+    /** Open positions with no questions to play: used up, or never enough. */
+    unplayablePositionKeys?: ReadonlySet<string>;
+  }): { finished: boolean } {
+    if (this.replay(input.commandId)) return { finished: false };
+    if (
+      this.state.status !== MatchStatus.ACTIVE ||
+      this.state.stage !== MatchStage.CHALLENGE_RESULT ||
+      !unifiedMatchBoardPolicy.isComplete(
+        this.unifiedBoard(),
+        input.unplayablePositionKeys,
+      )
+    ) {
+      return { finished: false };
+    }
+    this.state.status = MatchStatus.COMPLETED;
+    this.state.completedAt = input.now;
+    this.commit(input.commandId);
+    return { finished: true };
   }
 
   /**

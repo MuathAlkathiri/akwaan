@@ -57,6 +57,13 @@ export class MatchConvergenceSweeper
    * loud rather than being retried quietly for ever.
    */
   private readonly unresolved = new Map<string, number>();
+  /**
+   * Matches resting on a result whose board was found still playable, by the
+   * revision that was checked. A Match whose host walked away mid-board stays
+   * there for ever; without this every sweep would re-run its content check.
+   * A new revision means something happened, so it is checked again.
+   */
+  private readonly checkedUnfinished = new Map<string, number>();
 
   /**
    * Long enough that a healthy system sweeps almost nothing, short enough that
@@ -98,6 +105,7 @@ export class MatchConvergenceSweeper
     if (this.timer) clearInterval(this.timer);
     this.timer = undefined;
     this.unresolved.clear();
+    this.checkedUnfinished.clear();
   }
 
   /**
@@ -138,6 +146,7 @@ export class MatchConvergenceSweeper
         if (await this.converge(obligation, trigger)) converged += 1;
       }
       this.forgetSettled(pending);
+      await this.finishCompletedBoards(trigger);
       if (converged) {
         this.logger.log({
           event: 'match_convergence_recovered',
@@ -208,6 +217,66 @@ export class MatchConvergenceSweeper
       );
       return false;
     }
+  }
+
+  /**
+   * The backstop for the last challenge: an ACTIVE Match resting on a result
+   * with nothing playable left is finished. Reconciliation already does this in
+   * the write that records the last result; this covers Matches stranded
+   * before it did, and a finishing write that lost a race. Never throws.
+   */
+  private async finishCompletedBoards(trigger: string): Promise<number> {
+    if (!this.matches.findAwaitingFinish) return 0;
+    let finished = 0;
+    try {
+      const candidates = await this.matches.findAwaitingFinish();
+      const seen = new Set<string>();
+      for (const candidate of candidates) {
+        if (this.stopped) break;
+        seen.add(candidate.matchId);
+        if (
+          this.checkedUnfinished.get(candidate.matchId) === candidate.revision
+        ) {
+          continue;
+        }
+        try {
+          if (
+            await this.reconciliation.finishIfBoardComplete(candidate.matchId)
+          ) {
+            finished += 1;
+            this.checkedUnfinished.delete(candidate.matchId);
+          } else {
+            this.checkedUnfinished.set(candidate.matchId, candidate.revision);
+          }
+        } catch (error) {
+          // Left unmemoised, so the next sweep tries again.
+          this.logger.warn({
+            event: 'match_finish_sweep_failed',
+            trigger,
+            matchId: candidate.matchId,
+            message: error instanceof Error ? error.message : String(error),
+          });
+        }
+      }
+      for (const matchId of [...this.checkedUnfinished.keys()]) {
+        if (!seen.has(matchId)) this.checkedUnfinished.delete(matchId);
+      }
+      if (finished) {
+        this.logger.log({
+          event: 'match_finish_recovered',
+          trigger,
+          finished,
+          scanned: candidates.length,
+        });
+      }
+    } catch (error) {
+      this.logger.error({
+        event: 'match_finish_sweep_failed',
+        trigger,
+        message: error instanceof Error ? error.message : String(error),
+      });
+    }
+    return finished;
   }
 
   /**

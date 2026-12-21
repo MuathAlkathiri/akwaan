@@ -55,11 +55,21 @@ export const MOVIES_SCOPE_KEYS = [
 ] as const;
 export type MoviesScopeKey = (typeof MOVIES_SCOPE_KEYS)[number];
 
+/** The Animals Scopes a pinned voice-mimic clip can belong to (2026-12-20). */
+export const ANIMALS_SCOPE_KEYS = [
+  'wild',
+  'marine',
+  'birds',
+  'desert',
+] as const;
+export type AnimalsScopeKey = (typeof ANIMALS_SCOPE_KEYS)[number];
+
 /** Every Scope a pinned clip may name: no key is shared between Worlds. */
 export const PINNED_VOICE_MIMIC_SCOPE_KEYS = [
   ...MUSIC_SCOPE_KEYS,
   ...ANIME_SCOPE_KEYS,
   ...MOVIES_SCOPE_KEYS,
+  ...ANIMALS_SCOPE_KEYS,
 ] as const;
 export type PinnedVoiceMimicScopeKey =
   (typeof PINNED_VOICE_MIMIC_SCOPE_KEYS)[number];
@@ -93,6 +103,12 @@ export interface PinnedVoiceMimicClip {
   source: {
     youtubeVideoId?: string;
     itunesTrackId?: number;
+    /** Direct open-licence audio file URL (Freesound / Wikimedia Commons). */
+    directAudioUrl?: string;
+    /** Human-readable source page URL for attribution. */
+    pageUrl?: string;
+    /** Licence summary recorded into media provenance. */
+    licenceNote?: string;
   };
   /**
    * Where the moment starts, in seconds, inside that recording. For an
@@ -1001,6 +1017,455 @@ export const VOICE_MIMIC_CLIPS: readonly PinnedVoiceMimicClip[] = [
     startSeconds: 0,
     durationSeconds: 3,
   },
+  // Animals World — 28 open-licence 2–4s clips (owner, 2026-12-20)
+  {
+    key: "vm-animal-wild-lion-roar",
+    scopeKey: "wild",
+    promptAr: "اسمع زئير الأسد وقلّده بأقرب نبرة وقوة!",
+    characterOrSource: "زئير الأسد — الأسد",
+    clipKind: 'sound-effect',
+    referenceTranscript: "زئير الأسد",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Lion_raring-sound1TamilNadu178.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg",
+      licenceNote: "Public domain (wikimedia-commons · Public domain (Wikimedia Commons))",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.5,
+  },
+  {
+    key: "vm-animal-wild-wolf-howl",
+    scopeKey: "wild",
+    promptAr: "اسمع عواء الذئب وقلّده بنفس المدّة والنبرة!",
+    characterOrSource: "عواء الذئب — الذئب",
+    clipKind: 'sound-effect',
+    referenceTranscript: "عواء الذئب",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/429/429109_7312716-hq.mp3",
+      pageUrl: "https://freesound.org/people/cazadordoblekatana/sounds/429109",
+      licenceNote: "CC0 1.0 (freesound · cazadordoblekatana)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.4,
+  },
+  {
+    key: "vm-animal-wild-elephant-trumpet",
+    scopeKey: "wild",
+    promptAr: "اسمع نفخة الفيل وقلّدها بأقرب صوت!",
+    characterOrSource: "نفخة الفيل — الفيل",
+    clipKind: 'sound-effect',
+    referenceTranscript: "نفخة الفيل",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/527/527845_11431915-hq.mp3",
+      pageUrl: "https://freesound.org/people/D.jones/sounds/527845",
+      licenceNote: "CC0 1.0 (freesound · D.jones)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2,
+  },
+  {
+    key: "vm-animal-wild-hyena-laugh",
+    scopeKey: "wild",
+    promptAr: "اسمع ضحكة الضبع وقلّد إيقاعها ونبرتها!",
+    characterOrSource: "ضحكة الضبع — الضبع",
+    clipKind: 'sound-effect',
+    referenceTranscript: "ضحكة الضبع",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/680/680843_9938123-hq.mp3",
+      pageUrl: "https://freesound.org/people/sounagix/sounds/680843",
+      licenceNote: "CC0 1.0 (freesound · sounagix)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2.5,
+  },
+  {
+    key: "vm-animal-wild-tiger-roar",
+    scopeKey: "wild",
+    promptAr: "اسمع زمجرة النمر وقلّدها بنفس الحدة والقوة!",
+    characterOrSource: "زمجرة النمر — النمر",
+    clipKind: 'sound-effect',
+    referenceTranscript: "زمجرة النمر",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/559/559270_2632997-hq.mp3",
+      pageUrl: "https://freesound.org/people/KristopherTiberiusHaven/sounds/559270",
+      licenceNote: "CC0 1.0 (freesound · KristopherTiberiusHaven)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2.5,
+  },
+  {
+    key: "vm-animal-wild-bear-growl",
+    scopeKey: "wild",
+    promptAr: "اسمع زئير الدب وقلّد بحّته وعمقه!",
+    characterOrSource: "زئير الدب — الدب",
+    clipKind: 'sound-effect',
+    referenceTranscript: "زئير الدب",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/416/416859_5387364-hq.mp3",
+      pageUrl: "https://freesound.org/people/tbsounddesigns/sounds/416859",
+      licenceNote: "CC BY 4.0 (freesound · tbsounddesigns)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2.7,
+  },
+  {
+    key: "vm-animal-wild-giraffe-grunt",
+    scopeKey: "wild",
+    promptAr: "اسمع صوت الزرافة النادر وقلّده بأقرب نبرة!",
+    characterOrSource: "صوت الزرافة — الزرافة",
+    clipKind: 'sound-effect',
+    referenceTranscript: "صوت الزرافة",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3b/Giraffe_grunt.oga",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Giraffe_grunt.oga",
+      licenceNote: "CC BY-SA 4.0 (wikimedia-commons · Wikimedia Commons contributor)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2,
+  },
+  {
+    key: "vm-animal-wild-zebra-bray",
+    scopeKey: "wild",
+    promptAr: "اسمع صوت الحمار الوحشي وقلّد إيقاعه!",
+    characterOrSource: "نهيق الحمار الوحشي — الحمار الوحشي",
+    clipKind: 'sound-effect',
+    referenceTranscript: "نهيق الحمار الوحشي",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Gr%C3%A9vys_zebra_%28Sound_Effects%29.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Gr%C3%A9vys_zebra_(Sound_Effects).ogg",
+      licenceNote: "CC BY-SA (wikimedia-commons · Wikimedia Commons contributor)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.0,
+  },
+  {
+    key: "vm-animal-marine-dolphin-whistle",
+    scopeKey: "marine",
+    promptAr: "اسمع صفير الدلفين وقلّده بأقرب نغمة!",
+    characterOrSource: "صفير الدلفين — الدلفين",
+    clipKind: 'sound-effect',
+    referenceTranscript: "صفير الدلفين",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/456/456151_9126235-hq.mp3",
+      pageUrl: "https://freesound.org/people/jfournier18/sounds/456151",
+      licenceNote: "CC0 1.0 (freesound · jfournier18)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2.6,
+  },
+  {
+    key: "vm-animal-marine-dolphin-squeak",
+    scopeKey: "marine",
+    promptAr: "اسمع نداء الدلفين السريع وقلّد إيقاعه!",
+    characterOrSource: "نداء الدلفين — الدلفين",
+    clipKind: 'sound-effect',
+    referenceTranscript: "نداء الدلفين",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/382/382021_7110145-hq.mp3",
+      pageUrl: "https://freesound.org/people/nosegrind/sounds/382021",
+      licenceNote: "CC BY (freesound · nosegrind)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2.8,
+  },
+  {
+    key: "vm-animal-marine-seal-bark",
+    scopeKey: "marine",
+    promptAr: "اسمع نباح الفقمة وقلّد نبرته المتقطعة!",
+    characterOrSource: "نباح الفقمة — الفقمة",
+    clipKind: 'sound-effect',
+    referenceTranscript: "نباح الفقمة",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/340/340990_4438873-hq.mp3",
+      pageUrl: "https://freesound.org/people/BuytheField/sounds/340990",
+      licenceNote: "CC0 1.0 (freesound · BuytheField)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.5,
+  },
+  {
+    key: "vm-animal-marine-blue-whale-song",
+    scopeKey: "marine",
+    promptAr: "اسمع صوت الحوت الأزرق العميق وقلّد رنّته!",
+    characterOrSource: "صوت الحوت الأزرق — الحوت الأزرق",
+    clipKind: 'sound-effect',
+    referenceTranscript: "صوت الحوت الأزرق",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Blue_whale_atlantic2.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Blue_whale_atlantic2.ogg",
+      licenceNote: "Public domain (wikimedia-commons · NOAA / Public domain)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.5,
+  },
+  {
+    key: "vm-animal-marine-humpback-whale-song",
+    scopeKey: "marine",
+    promptAr: "اسمع غناء الحوت الأحدب وقلّد تموّج الصوت!",
+    characterOrSource: "غناء الحوت الأحدب — الحوت الأحدب",
+    clipKind: 'sound-effect',
+    referenceTranscript: "غناء الحوت الأحدب",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/171/171945_3206712-hq.mp3",
+      pageUrl: "https://freesound.org/people/RebekahDay/sounds/171945",
+      licenceNote: "CC0 1.0 (freesound · RebekahDay)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.5,
+  },
+  {
+    key: "vm-animal-birds-rooster-crow",
+    scopeKey: "birds",
+    promptAr: "اسمع صياح الديك وقلّده بنفس المدّة والطبقة!",
+    characterOrSource: "صياح الديك — الديك",
+    clipKind: 'sound-effect',
+    referenceTranscript: "صياح الديك",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/43/43382_50975-hq.mp3",
+      pageUrl: "https://freesound.org/people/AGFX/sounds/43382",
+      licenceNote: "CC0 1.0 (freesound · AGFX)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.0,
+  },
+  {
+    key: "vm-animal-birds-rooster-morning",
+    scopeKey: "birds",
+    promptAr: "اسمع صيحة الديك السريعة وقلّدها بأقرب نغمة!",
+    characterOrSource: "أذان الديك السريع — الديك",
+    clipKind: 'sound-effect',
+    referenceTranscript: "أذان الديك السريع",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/476/476158_1661766-hq.mp3",
+      pageUrl: "https://freesound.org/people/felix.blume/sounds/476158",
+      licenceNote: "CC0 1.0 (freesound · felix.blume)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2.1,
+  },
+  {
+    key: "vm-animal-birds-eagle-screech",
+    scopeKey: "birds",
+    promptAr: "اسمع صرخة النسر وقلّد حدّتها!",
+    characterOrSource: "صرخة النسر — النسر",
+    clipKind: 'sound-effect',
+    referenceTranscript: "صرخة النسر",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/5/59/Bald_Eagle_Yellowstone_National_Park.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Bald_Eagle_Yellowstone_National_Park.ogg",
+      licenceNote: "Public domain (wikimedia-commons · National Park Service)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2.5,
+  },
+  {
+    key: "vm-animal-birds-raven-caw",
+    scopeKey: "birds",
+    promptAr: "اسمع نعيب الغراب وقلّد خشونة صوته!",
+    characterOrSource: "نعيب الغراب — الغراب",
+    clipKind: 'sound-effect',
+    referenceTranscript: "نعيب الغراب",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0b/Forest_Raven_Call.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Forest_Raven_Call.ogg",
+      licenceNote: "CC BY-SA 3.0 (wikimedia-commons · Wikimedia Commons contributor)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.7,
+  },
+  {
+    key: "vm-animal-birds-duck-quack",
+    scopeKey: "birds",
+    promptAr: "اسمع بطبطة البطة وقلّد إيقاعها السريع!",
+    characterOrSource: "بطبطة البطة — البطة",
+    clipKind: 'sound-effect',
+    referenceTranscript: "بطبطة البطة",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Anas_platyrhynchos_-_Mallard_-_XC62258.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC62258.ogg",
+      licenceNote: "CC BY-SA 3.0 (wikimedia-commons · Xeno-canto / Wikimedia Commons)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.5,
+  },
+  {
+    key: "vm-animal-birds-peacock-call",
+    scopeKey: "birds",
+    promptAr: "اسمع صيحة الطاووس المميزة وقلّدها بأقرب صوت!",
+    characterOrSource: "صيحة الطاووس — الطاووس",
+    clipKind: 'sound-effect',
+    referenceTranscript: "صيحة الطاووس",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Peacock2.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Peacock2.ogg",
+      licenceNote: "CC BY-SA 3.0 (wikimedia-commons · Wikimedia Commons contributor)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2.8,
+  },
+  {
+    key: "vm-animal-birds-seagull-call",
+    scopeKey: "birds",
+    promptAr: "اسمع صياح النورس على البحر وقلّده!",
+    characterOrSource: "صياح النورس — النورس",
+    clipKind: 'sound-effect',
+    referenceTranscript: "صياح النورس",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/6/62/Larus_marinus.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Larus_marinus.ogg",
+      licenceNote: "CC BY-SA 3.0 (wikimedia-commons · Wikimedia Commons contributor)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.6,
+  },
+  {
+    key: "vm-animal-birds-woodpecker-drum",
+    scopeKey: "birds",
+    promptAr: "اسمع إيقاع نقّار الخشب وقلّد سرعة النقر!",
+    characterOrSource: "نقر نقّار الخشب — نقّار الخشب",
+    clipKind: 'sound-effect',
+    referenceTranscript: "نقر نقّار الخشب",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a2/Picidae_pecking_on_wood.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Picidae_pecking_on_wood.ogg",
+      licenceNote: "CC BY-SA 3.0 (wikimedia-commons · Wikimedia Commons contributor)",
+    },
+    startSeconds: 0,
+    durationSeconds: 2.5,
+  },
+  {
+    key: "vm-animal-birds-swan-call",
+    scopeKey: "birds",
+    promptAr: "اسمع نداء البجع البوقي وقلّد نبرته!",
+    characterOrSource: "نداء البجع — البجع",
+    clipKind: 'sound-effect',
+    referenceTranscript: "نداء البجع",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/5/5c/Cygnus_buccinator_-_Trumpeter_Swan_XC96531.mp3",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Cygnus_buccinator_-_Trumpeter_Swan_XC96531.mp3",
+      licenceNote: "CC BY-SA 3.0 (wikimedia-commons · Xeno-canto / Wikimedia Commons)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.1,
+  },
+  {
+    key: "vm-animal-birds-parrot-scream",
+    scopeKey: "birds",
+    promptAr: "اسمع صيحة الببغاء وقلّد نبرتها العالية!",
+    characterOrSource: "صيحة الببغاء — الببغاء",
+    clipKind: 'sound-effect',
+    referenceTranscript: "صيحة الببغاء",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://cdn.freesound.org/previews/456/456802_9159316-hq.mp3",
+      pageUrl: "https://freesound.org/people/Breviceps/sounds/456802",
+      licenceNote: "CC0 1.0 (freesound · Breviceps)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.5,
+  },
+  {
+    key: "vm-animal-birds-owl-hoot",
+    scopeKey: "birds",
+    promptAr: "اسمع نعيق البومة بالليل وقلّد هديره!",
+    characterOrSource: "نعيق البومة — البومة",
+    clipKind: 'sound-effect',
+    referenceTranscript: "نعيق البومة",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Strix_aluco_male.oga",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga",
+      licenceNote: "CC BY-SA 4.0 (wikimedia-commons · Wikimedia Commons contributor)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.5,
+  },
+  {
+    key: "vm-animal-desert-horse-neigh",
+    scopeKey: "desert",
+    promptAr: "اسمع صهيل الحصان وقلّده بنفس الحماس والمدّة!",
+    characterOrSource: "صهيل الحصان — الحصان",
+    clipKind: 'sound-effect',
+    referenceTranscript: "صهيل الحصان",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/7/7a/Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s004.oga",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s004.oga",
+      licenceNote: "CC BY 4.0 (wikimedia-commons · PLOS ONE / Wikimedia Commons)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.4,
+  },
+  {
+    key: "vm-animal-desert-sheep-bleat",
+    scopeKey: "desert",
+    promptAr: "اسمع ثغاء الخروف وقلّد اهتزاز الصوت!",
+    characterOrSource: "ثغاء الخروف — الخروف",
+    clipKind: 'sound-effect',
+    referenceTranscript: "ثغاء الخروف",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/1/13/Sheep_bleating.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg",
+      licenceNote: "Public domain (wikimedia-commons · Public domain)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.5,
+  },
+  {
+    key: "vm-animal-desert-rattlesnake-rattle",
+    scopeKey: "desert",
+    promptAr: "اسمع صوت تحذير الأفعى وقلّد إيقاعه السريع!",
+    characterOrSource: "خشخشة الأفعى — الأفعى",
+    clipKind: 'sound-effect',
+    referenceTranscript: "خشخشة الأفعى",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/2/22/Rattlesnake.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Rattlesnake.ogg",
+      licenceNote: "Public domain (wikimedia-commons · Public domain)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.0,
+  },
+  {
+    key: "vm-animal-desert-fox-bark",
+    scopeKey: "desert",
+    promptAr: "اسمع نباح الثعلب بالليل وقلّد نبرته الحادة!",
+    characterOrSource: "نباح الثعلب — الثعلب",
+    clipKind: 'sound-effect',
+    referenceTranscript: "نباح الثعلب",
+    maxRecordSeconds: 5,
+    source: {
+      directAudioUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f3/Bellender_Fuchs.ogg",
+      pageUrl: "https://commons.wikimedia.org/wiki/File:Bellender_Fuchs.ogg",
+      licenceNote: "CC BY-SA 3.0 (wikimedia-commons · Wikimedia Commons contributor)",
+    },
+    startSeconds: 0,
+    durationSeconds: 3.0,
+  },
 ];
 
 const KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -1072,8 +1537,11 @@ export function validatePinnedVoiceMimicClips(
     }
     const youtube = clip?.source?.youtubeVideoId;
     const itunes = clip?.source?.itunesTrackId;
-    if (youtube === undefined && itunes === undefined) {
-      errors.push(`${at}: source needs a youtubeVideoId or an itunesTrackId`);
+    const direct = clip?.source?.directAudioUrl;
+    if (youtube === undefined && itunes === undefined && direct === undefined) {
+      errors.push(
+        `${at}: source needs a youtubeVideoId, an itunesTrackId, or a directAudioUrl`,
+      );
     }
     if (youtube !== undefined && !YOUTUBE_VIDEO_ID.test(String(youtube))) {
       errors.push(`${at}: youtubeVideoId is not a YouTube video id`);
@@ -1083,6 +1551,9 @@ export function validatePinnedVoiceMimicClips(
       !(Number.isInteger(itunes) && (itunes as number) > 0)
     ) {
       errors.push(`${at}: itunesTrackId must be a positive integer`);
+    }
+    if (direct !== undefined && !/^https:\/\//i.test(String(direct))) {
+      errors.push(`${at}: directAudioUrl must be an https URL`);
     }
   });
   return errors;
@@ -1140,7 +1611,10 @@ export function planPinnedVoiceMimicClips(input: {
 
 /** Where a pinned clip comes from, as a page a person can open. */
 export function pinnedVoiceMimicSourceUrl(clip: PinnedVoiceMimicClip): string {
-  return clip.source.youtubeVideoId
-    ? `https://www.youtube.com/watch?v=${clip.source.youtubeVideoId}`
-    : `https://music.apple.com/song/${clip.source.itunesTrackId}`;
+  if (clip.source.youtubeVideoId) {
+    return `https://www.youtube.com/watch?v=${clip.source.youtubeVideoId}`;
+  }
+  if (clip.source.pageUrl) return clip.source.pageUrl;
+  if (clip.source.directAudioUrl) return clip.source.directAudioUrl;
+  return `https://music.apple.com/song/${clip.source.itunesTrackId}`;
 }

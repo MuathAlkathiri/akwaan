@@ -1062,7 +1062,7 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
     {
       "familyKey": "animal-voice-mimic",
       "name": "قلّد الحيوان",
-      "description": "مقطع صوت حيوان حقيقي من السكوب، من 3 إلى 8 ثواني، من مصدر مفتوح (Wikimedia Commons أو Freesound، برخصة CC0 أو CC BY أو CC BY-SA، ونكتب اسم صاحب المقطع)، والفريقين يقلّدونه بالتسجيل (D-129). صوت حيوان صافي بدون كلام ولا موسيقى، وvoiceClipKind «sound-effect». المرشّحون لما ترجع: ثغاء الخروف، صوت الماعز، صهيل الحصان، رغاء الجمل، فحيح الأفعى.",
+      "description": "مقطع صوت حيوان حقيقي من السكوب بمدة 2 إلى 4 ثوانٍ كحد أقصى (قرار المالك 2026-12-20)، من مصدر مفتوح الرخصة (Wikimedia Commons أو Freesound: PD / CC0 / CC BY / CC BY-SA)، والفريقان يقلّدونه بالتسجيل في «مين أقرب» (D-129) بنوع `sound-effect` و`maxRecordSeconds: 5`. المقاطع المختارة ومصادرها في `content-sources/animals/voice-mimic-clips.json`: صهيل الحصان، ثغاء الخروف، خشخشة الأفعى، نباح الثعلب.",
       "playerSolve": "اسمع النبرة والإيقاع، وقلّدها بأقرب إحساس.",
       "modality": "audio",
       "evidenceType": "audio",
@@ -1078,7 +1078,22 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
         "closest"
       ],
       "status": "paused",
-      "pausedReason": "موقوفة بقرار المنسّق مثل wild: ما فيه مقاطع مسموعة ومؤكدة"
+      "variants": [
+        {
+          "key": "desert-livestock",
+          "name": "أصوات الخيل والحلال",
+          "brief": "صهيل الحصان أو ثغاء الخروف (2–4 ثوانٍ، sound-effect)",
+          "closestSliderMode": "voice-mimic"
+        },
+        {
+          "key": "desert-wild-call",
+          "name": "أصوات الصحراء",
+          "brief": "نباح الثعلب أو صوت تحذير الأفعى (2–4 ثوانٍ، sound-effect)",
+          "closestSliderMode": "voice-mimic"
+        }
+      ],
+      "capacity": 4,
+      "pausedReason": "موقوفة مؤقتًا بقرار المالك (2026-12-20) لحين اختيار لقطات صوتية بجودة أعلى"
     },
     {
       "familyKey": "qassa-athar-animals",
@@ -3153,6 +3168,392 @@ same animal are two questions, never both in one bomb (owner, 2026-12-11).
             "الخشم قريب من الأرض",
             "عيونها ما ترمش فتحس لها سر"
           ]
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-clue-card",
+      "name": "عرفه من تلميح",
+      "description": "بطاقة تلميح نصية سريعة بدون صورة (D-140) عن حيوان من سكوب «صحراوية»: حيوانات الصحراء والبادية والحلال في الجزيرة العربية وما حولها (الجمل، المها، الوعل، الضب، الجربوع، الفنك، قط الرمال، العقرب، الأفعى، القنفذ، الأرنب البري، الخيل، الماعز، الخروف، السلوقي، الجراد، النحل…). البطاقة تذكر صفة مميزة أو سلوكًا شهيرًا أو لقبًا يدل على حيوان واحد معروف باسم عربي شائع واحد، واللاعب يكتب اسمه. ممنوع استثناءً: الطيور الصحراوية مثل القطا والرخمة والصقر (تنتمي لسكوب طيور)، وحيوانات السافانا/الغابات المحفوظة لسكوب برّية. يتحقق المحرك من الادّعاءات تلقائيًا عبر البحث (`fact-verify`).",
+      "playerSolve": "اقرأ التلميح السريع واربط الصفة المميزة بالحيوان الواحد الذي تنطبق عليه.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "famous-trait",
+          "name": "صفة ما تخطئها",
+          "brief": "تلميح قصير عن صفة جسدية أو قدرة شهيرة تخص حيوانًا واحدًا في «صحراوية»؛ الجواب اسم الحيوان العربي الشائع."
+        },
+        {
+          "key": "behavior-clue",
+          "name": "حركة معروفة عنه",
+          "brief": "تلميح قصير عن سلوك أو عادة مميزة يعرفها الناس عن حيوان واحد في «صحراوية»؛ بدون ذكر اسمه أو جزء من اسمه."
+        },
+        {
+          "key": "nickname-or-title",
+          "name": "لقبه المشهور",
+          "brief": "لقب أو وصف شعبي أو وثائقي شهير لحيوان واحد في «صحراوية»؛ الجواب اسم الحيوان فقط."
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-photo-open",
+      "name": "صورة مفتوحة من السكوب",
+      "description": "صورة فوتوغرافية حقيقية لحيوان معروف من سكوب «صحراوية» (حيوانات الصحراء والبادية والحلال في الجزيرة العربية وما حولها (الجمل، المها، الوعل، الضب، الجربوع، الفنك، قط الرمال، العقرب، الأفعى، القنفذ، الأرنب البري، الخيل، الماعز، الخروف، السلوقي، الجراد، النحل…)) يتوسع بها المحرك خارج القائمة المقفولة بشرط أن يكون للحيوان اسم عربي شائع واحد واضح للجمهور السعودي. صورة فوتوغرافية حقيقية واضحة بضوء النهار؛ ممنوع مشاهد الذبح أو الصيد أو الخيال فوق الحصان أو رسم أو توليد ذكاء اصطناعي. ممنوع: الطيور الصحراوية مثل القطا والرخمة والصقر (تنتمي لسكوب طيور)، وحيوانات السافانا/الغابات المحفوظة لسكوب برّية.",
+      "playerSolve": "تعرّف على الحيوان من صورته الحقيقية بسرعة، واكتب اسمه الشائع.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "in-action",
+          "name": "في حركة طبيعية",
+          "brief": "صورة حقيقية لحيوان من «صحراوية» أثناء الحركة أو السلوك الطبيعي في بيئته بوضوح كامل."
+        },
+        {
+          "key": "clear-pose",
+          "name": "لقطة واضحة بالنهار",
+          "brief": "صورة فوتوغرافية حادة لحيوان معروف من «صحراوية» يظهر جسمه بوضوح بدون زجاج أو لافتات."
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-arabic-names",
+      "name": "اسم الصغير واللقب",
+      "description": "سؤال سريع في القنبلة عن اسم صغير الحيوان أو كنيته/لقبه العربي المتداول في سكوب «صحراوية» (مثل: الحوار (الجمل)، المهر (الحصان)، الجدي (الماعز)، الحمل/الطلي (الخروف)، الخرنق (الأرنب)، الحسل (الضب).). نستخدم فقط الأسماء المعروفة فعليًا لدى الجمهور السعودي والخليجي، لا الألفاظ المعجمية المهجورة، ويتحقق المحرك من المعلومة عبر `fact-verify`.",
+      "playerSolve": "اربط اسم الصغير أو اللقب العربي بالحيوان الصحيح فورًا.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "baby-name",
+          "name": "وش يسمّون صغيره؟",
+          "brief": "تُذكر تسمية الصغير المعروفة بالعربي ويسأل اللاعب عن الحيوان (أو العكس بوضوح تام) ضمن «صحراوية»."
+        },
+        {
+          "key": "group-or-title",
+          "name": "كنيته أو اسمه الثاني",
+          "brief": "كنية أو لقب عربي مشهور لحيوان من «صحراوية» واللاعب يسمّي الحيوان."
+        }
+      ]
+    },
+    {
+      "familyKey": "survival-and-defense",
+      "name": "حيل البقاء والدفاع",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن حيلة دفاع أو صيد أو هروب حقيقية ومفاجئة لحيوان من سكوب «صحراوية». الخيارات الغلط الثلاثة معقولة لكنها خاطئة بشكل مؤكد، ويبحث المحرك ويتحقق من الحقيقة عبر `fact-verify` بدون سقف عددي. ممنوع: الطيور الصحراوية مثل القطا والرخمة والصقر (تنتمي لسكوب طيور)، وحيوانات السافانا/الغابات المحفوظة لسكوب برّية.",
+      "playerSolve": "استنتج الحيلة الحقيقية اللي يسويها الحيوان، واقرأ ثقة خصمك في الجواب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "defense-trick",
+          "name": "وش يسوي لو انحشر؟",
+          "brief": "موقف خطر يتعرض له حيوان من «صحراوية»، والسؤال عن تصرفه الدفاعي الحقيقي الموثّق."
+        },
+        {
+          "key": "hunting-or-foraging",
+          "name": "كيف يصيد أو ياكل؟",
+          "brief": "طريقة صيد أو تغذية ذكية أو غريبة لحيوان من «صحراوية» مع 3 خيارات قريبة وخطأ مؤكد."
+        }
+      ]
+    },
+    {
+      "familyKey": "body-superpowers",
+      "name": "قدرات جسدية عجيبة",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات عن قدرة جسدية أو حسية عجيبة (نوم، تنفس، نظر، سمع، تمويه، أعضاء خاصة) لحيوان من سكوب «صحراوية». المعلومة تصدم وتفتح نقاشًا على الطاولة، ويتحقق منها المحرك عبر `fact-verify`. ممنوع: الطيور الصحراوية مثل القطا والرخمة والصقر (تنتمي لسكوب طيور)، وحيوانات السافانا/الغابات المحفوظة لسكوب برّية.",
+      "playerSolve": "ميّز القدرة الجسدية الحقيقية بين 4 احتمالات منطقية.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "senses-and-organs",
+          "name": "حواس وأعضاء غريبة",
+          "brief": "ميزة حقيقية في حواس أو أعضاء حيوان من «صحراوية» يتوقع اللاعب غيرها."
+        },
+        {
+          "key": "sleep-and-camouflage",
+          "name": "كيف ينام أو يتخفّى؟",
+          "brief": "طريقة نوم أو تمويه أو تنفس غريبة لحيوان من «صحراوية» موثّقة علميًا."
+        }
+      ]
+    },
+    {
+      "familyKey": "which-animal-can",
+      "name": "مين فيهم يقدر؟",
+      "description": "سؤال «اقرأ خصمك» يعرض 4 حيوانات متقاربة من سكوب «صحراوية»، ويسأل أي واحد منها فقط يملك قدرة أو سلوكًا أو رقمًا فريدًا موثّقًا. ممنوع وضع جواب واضح يقتل الشك (اختبار اليقين 40–80%)، ويتحقق المحرك عبر `fact-verify`.",
+      "playerSolve": "قارن بين 4 حيوانات متقاربة وحدّد الوحيد الذي تنطبق عليه المعلومة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "unique-ability",
+          "name": "الوحيد اللي يسويها",
+          "brief": "4 حيوانات متقاربة من «صحراوية»، واحد فقط منها يملك الصفة أو القدرة المذكورة في السؤال."
+        },
+        {
+          "key": "odd-one-out",
+          "name": "المختلف بينهم",
+          "brief": "4 حيوانات من «صحراوية» تشترك ثلاثة منها في سمة حقيقية واضحة ويختلف عنها واحد فقط."
+        }
+      ]
+    },
+    {
+      "familyKey": "myth-buster-open",
+      "name": "خرافة وإلا حقيقة (مفتوحة)",
+      "description": "عائلة مفتوحة لتصحيح الخرافات والمعتقدات الشائعة عن حيوانات سكوب «صحراوية» بلهجة سعودية طبيعية، حيث تكون الخرافة نفسها أحد الخيارات المغرية والباقي خطأ مؤكد، ويتحقق المحرك من الحقيقة عبر `fact-verify` بدون التقيد بحد بنك ثابت.",
+      "playerSolve": "لا تنخدع بالخرافة المنتشرة، واختر الحقيقة العلمية المؤكدة.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "common-myth",
+          "name": "الكل يحسبها كذا",
+          "brief": "اعتقاد شائع خاطئ عن حيوان من «صحراوية» يتم تصحيحه بسؤال مباشر من 4 خيارات."
+        }
+      ]
+    },
+    {
+      "familyKey": "habitat-and-life",
+      "name": "البيئة والحياة اليومية",
+      "description": "سؤال «اقرأ خصمك» من 4 خيارات حول التكيّف مع البيئة وحياة الصغار والهجرة والعلاقات بين الكائنات في سكوب «صحراوية» (تحمّل العطش وحرارة الرمال، التبريد عبر الأذنين، الاختباء في الجحور والنشاط الليلي في الصحراء.). يتحقق المحرك من الحقيقة عبر `fact-verify`.",
+      "playerSolve": "افهم كيف يتكيّف الحيوان مع بيئته أو يربّي صغاره، واختر الجواب الصحيح.",
+      "modality": "text",
+      "evidenceType": "none",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "environment-adaptation",
+          "name": "كيف يتحمّل بيئته؟",
+          "brief": "تكيّف طبيعي لحيوان من «صحراوية» مع بيئته (تحمّل العطش وحرارة الرمال، التبريد عبر الأذنين، الاختباء في الجحور والنشاط الليلي في الصحراء.)."
+        },
+        {
+          "key": "parenting-and-bonds",
+          "name": "الصغار والقطيع",
+          "brief": "سلوك حقيقي في تربية الصغار أو العش أو العلاقة التكافلية بين حيوانات «صحراوية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "natural-records-open",
+      "name": "أرقام وقدرات طبيعية",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام طبيعية موثّقة لحيوانات سكوب «صحراوية» (أقصى سرعة جري أو قفز، مدة تحمّل العطش بالأيام، درجة حرارة يتحمّلها الجسم، طول الذيل أو الأذنين، وأقصى عمر — ممنوع الوزن.). يُصاغ السؤال بـ «تقريبًا» أو «حتى» عند وجود مدى، ويبحث المحرك ويتحقق من الرقم عبر `fact-verify`.",
+      "playerSolve": "قدّر الرقم على المؤشّر قياسًا بمرجع تعرفه من حياتك اليومية.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "top-speed",
+          "name": "كم سرعته؟",
+          "brief": "أقصى سرعة موثّقة (كم/س) لحيوان من «صحراوية» مع صياغة «تقريبًا» أو «حتى»."
+        },
+        {
+          "key": "length-or-size",
+          "name": "كم طوله أو امتداده؟",
+          "brief": "طول جسم أو عضو أو امتداد جناح/قفزة (بالمتر أو السنتيمتر) لحيوان من «صحراوية» — بدون أوزان."
+        },
+        {
+          "key": "lifespan-or-range",
+          "name": "كم يعيش أو كم يقطع؟",
+          "brief": "متوسط/أقصى عمر أو عمق غوص أو ارتفاع أو مسافة هجرة لحيوان من «صحراوية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "life-cycle-numbers",
+      "name": "أرقام دورة الحياة",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أرقام دورة الحياة في سكوب «صحراوية» (مدة الحمل بالشهور أو الأيام، عدد الصغار، أو مدة البيات/الاختباء.). يُذكر «تقريبًا» دائمًا ويتحقق المحرك من الرقم عبر `fact-verify`.",
+      "playerSolve": "قارن الرقم بمرجع مألوف (مثل حمل الإنسان 9 شهور أو نوم الإنسان 8 ساعات) وقدّر الأقرب.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "gestation-or-incubation",
+          "name": "الحمل والحضانة",
+          "brief": "مدة الحمل أو حضانة البيض (بالأيام أو الشهور) لحيوان من «صحراوية»."
+        },
+        {
+          "key": "offspring-count",
+          "name": "كم صغير أو بيضة؟",
+          "brief": "متوسط عدد الصغار أو البيض في المرة الواحدة لحيوان من «صحراوية»."
+        },
+        {
+          "key": "daily-sleep",
+          "name": "كم ساعة ينام؟",
+          "brief": "متوسط ساعات النوم أو النشاط اليومية لحيوان من «صحراوية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "body-counts-open",
+      "name": "أرقام في جسمه",
+      "description": "سؤال «مين أقرب» مفتوح بمؤشّر رقمي عن أعداد مدهشة في تشريح حيوانات سكوب «صحراوية» (عدد الأجفان أو الرموش، عدد الأرجل أو العيون، عدد الأسنان، أو كمية الماء التي يشربها باللتر.). يتحقق المحرك من الرقم عبر `fact-verify`.",
+      "playerSolve": "توقّع العدد التشريحي المفاجئ على المؤشّر.",
+      "modality": "text",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "anatomy-count",
+          "name": "كم عنده في جسمه؟",
+          "brief": "عدد أسنان أو عيون أو أذرع أو فقرات أو أصابع في حيوان من «صحراوية»."
+        },
+        {
+          "key": "pulse-or-breath",
+          "name": "النبض والتنفس",
+          "brief": "عدد نبضات القلب في الدقيقة أو مدة حبس النفس أو معدل الحركة لحيوان من «صحراوية»."
+        }
+      ]
+    },
+    {
+      "familyKey": "animal-colour-recall",
+      "name": "تذكّر اللون",
+      "description": "تُعرض صورة فوتوغرافية حقيقية لحيوان من السكوب بالألوان 3 ثوانٍ ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون الجزء المطلوب على دائرة الألوان 0..360°. الجزء المطلوب لازم يكون ذا لون مشبّع واضح وفاقع (مثل الحرباء الخضراء/الصفراء، أو العظاءة الزرقاء (الحرذون السينائي)، أو الأفعى الخضراء، أو النحل الأصفر، أو الخنافس/الجراد الأخضر أو البرتقالي الواضح، أو عيون الحيوانات الصحراوية الذهبية/الصفراء الساطعة.). ممنوع تمامًا البني والرمادي والأسود والأبيض والألوان الباهتة، وممنوع ذكر اسم اللون في السؤال، والسؤال يسمّي الجزء في الصورة بوضوح. الصورة فوتوغرافية حقيقية يجيبها المحرك (`retrieve`) ويقيس درجة اللون من الصورة المجلوبة (D-134).",
+      "playerSolve": "ثبّت لون الجزء الملوّن خلال 3 ثوانٍ ثم اختر أقرب درجة له على الدائرة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "imageAcquisition": "retrieve",
+      "photographOnly": true,
+      "closestSliderMode": "colour-hue",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "qassa-athar": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "vivid-part",
+          "name": "لون جزء مميّز",
+          "brief": "جزء ملوّن بلون مشبّع واضح في صورة حقيقية لحيوان من السكوب (مثل الحرباء الخضراء/الصفراء، أو العظاءة الزرقاء (الحرذون السينائي)، أو الأفعى الخضراء، أو النحل الأصفر، أو الخنافس/الجراد الأخضر أو البرتقالي الواضح، أو عيون الحيوانات الصحراوية الذهبية/الصفراء الساطعة.) — بدون بني أو رمادي أو أبيض أو أسود.",
+          "closestSliderMode": "colour-hue"
         }
       ]
     }

@@ -132,16 +132,14 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
     'حروف وكلمات',
     'لعب بالحروف',
   ],
-  // Animals — wild, «حيوانات البر», the one Scope past Gate 1. It replaced
-  // savanna (owner, 2026-12-11); the runtime Scope is renamed after merge.
+  // Animals — updated display names (owner, 2026-12-20): برّية · بحرية · طيور · صحراوية
+  // Previous display names kept as aliases for backward compatibility.
   // animals-world-registration.spec.ts fails if this block and the authoring
   // manifest drift apart.
-  wild: ['wild', 'حيوانات البر', 'البر'],
-  // marine «البحر», birds «الطيور» and desert, shown as «البادية», passed
-  // Gate 1 (owner, 2026-12-12).
-  marine: ['marine', 'البحر'],
-  birds: ['birds', 'الطيور'],
-  desert: ['desert', 'البادية', 'الصحراء'],
+  wild: ['wild', 'برّية', 'برية', 'حيوانات البر', 'البر'],
+  marine: ['marine', 'بحرية', 'البحر'],
+  birds: ['birds', 'طيور', 'الطيور'],
+  desert: ['desert', 'صحراوية', 'البادية', 'الصحراء'],
 };
 
 export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<
@@ -163,4 +161,12 @@ export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<
   ],
   'top-5': ['top-5', 'أفضل 5', 'افضل 5'],
   first_note: ['first_note', 'first-note', 'من أول نغمة', 'من اول نغمة'],
+  'qassa-athar': [
+    'qassa-athar',
+    'qassa_athar',
+    'خمّن المخفي',
+    'خمن المخفي',
+    'قصّ الأثر',
+    'قص الأثر',
+  ],
 };

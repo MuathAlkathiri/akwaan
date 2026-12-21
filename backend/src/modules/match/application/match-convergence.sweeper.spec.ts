@@ -393,3 +393,84 @@ describe('match convergence sweeper bounding', () => {
     expect(sweeper.outstandingRuntimeIds()).toEqual([]);
   });
 });
+
+describe('match convergence sweeper: finishing stranded Matches', () => {
+  function finishHarness(options: {
+    candidates: Array<{ matchId: string; sessionId: string; revision: number }>;
+    finishes?: boolean;
+    throws?: boolean;
+  }) {
+    let candidates = options.candidates;
+    const finishIfBoardComplete = jest.fn(() =>
+      options.throws
+        ? Promise.reject(new Error('mongo blip'))
+        : Promise.resolve(options.finishes ?? true),
+    );
+    const matches = {
+      findAwaitingConvergence: jest.fn(() => Promise.resolve([])),
+      findAwaitingFinish: jest.fn(() => Promise.resolve(candidates)),
+    };
+    const runtimes = {
+      findStatusesByIds: jest.fn(() => Promise.resolve(new Map())),
+    };
+    const sweeper = new MatchConvergenceSweeper(
+      matches as never,
+      runtimes as never,
+      {
+        onRuntimeMutated: jest.fn(),
+        finishIfBoardComplete,
+      } as unknown as MatchReconciliationService,
+    );
+    return {
+      sweeper,
+      finishIfBoardComplete,
+      setCandidates: (next: typeof candidates) => (candidates = next),
+    };
+  }
+
+  const STUCK = { matchId: 'match-1', sessionId: 'session-1', revision: 31 };
+
+  it('asks the reconciler to finish every Match resting on a result', async () => {
+    const { sweeper, finishIfBoardComplete } = finishHarness({
+      candidates: [STUCK],
+    });
+
+    await sweeper.sweep('bootstrap');
+
+    expect(finishIfBoardComplete).toHaveBeenCalledWith('match-1');
+  });
+
+  it('checks a still-playable Match once per revision, not every sweep', async () => {
+    const { sweeper, finishIfBoardComplete, setCandidates } = finishHarness({
+      candidates: [STUCK],
+      finishes: false,
+    });
+
+    await sweeper.sweep('interval');
+    await sweeper.sweep('interval');
+    expect(finishIfBoardComplete).toHaveBeenCalledTimes(1);
+
+    // Something happened to it: look again.
+    setCandidates([{ ...STUCK, revision: 32 }]);
+    await sweeper.sweep('interval');
+    expect(finishIfBoardComplete).toHaveBeenCalledTimes(2);
+  });
+
+  it('never throws, and retries a Match whose finish failed', async () => {
+    const { sweeper, finishIfBoardComplete } = finishHarness({
+      candidates: [STUCK],
+      throws: true,
+    });
+    jest
+      .spyOn(
+        (sweeper as unknown as { logger: { warn: (value: unknown) => void } })
+          .logger,
+        'warn',
+      )
+      .mockImplementation(() => undefined);
+
+    await expect(sweeper.sweep('interval')).resolves.toBe(0);
+    await sweeper.sweep('interval');
+    expect(finishIfBoardComplete).toHaveBeenCalledTimes(2);
+  });
+});

@@ -1,4 +1,4 @@
-# Scope: Birds (الطيور)
+# Scope: Birds (طيور)
 
 Passed Gate 1 on 2026-12-12 (owner). Families and worked examples from the
 Families role, `docs/content/scopes/animals/birds/ANGLES.md` (version 2);
@@ -7,7 +7,7 @@ family catalog and fact bank in `KNOWLEDGE.md`.
 
 - `scopeId`: `animals.birds`
 - `worldId`: `animals`
-- Player-facing name: «الطيور».
+- Player-facing name: «طيور».
 - The rule of the World (owner): a picture answer is an animal most Saudis
   know at first sight, **with one common Arabic name**.
 - Boundary: the 15 picture birds the owner approved, which are also the 15
