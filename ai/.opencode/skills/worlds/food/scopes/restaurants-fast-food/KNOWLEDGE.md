@@ -9,6 +9,7 @@
 - القنبلة على نوعين واضحين: (1) «وش هالمطعم؟» أو «وش هالمحل؟» بصورة مميزة للمكان أو أكلته أو منتجه بدون اسم مكتوب، و(2) «وش هالوجبة؟» بصورة أشهر طبق مميز له اسم معروف (بيق ماك، بروستد البيك، زنجر، ماك فلوري). الكافيهات تنسأل في حلا وقهوة (المالك، 2026-12-21).
 - أول فرع وين؟ للسلاسل المحلية والعالمية (المؤكد بس).
 - أسئلة مطاعم سهلة ويومية لـ«اقرأ خصمك»: الوجبة المشهورة لأي مطعم، تخصص السلسلة، لون الشعار أو العلبة، وفروقات يومية بسيطة بين المطاعم.
+- «من المنيو» (المالك، 2026-12-22): شي طلبه الناس أو شافوه وترددوا فيه: كم قطعة، وش اللي مو فيه، وش جواته أو وش هو. اسم السلسلة في السؤال. البنوك في `menu-inside.json` و`menu-count.json`.
 - كم عمر السلسلة أو الوجبة، بين مرساتين.
 - سعر البيق ماك في دولة مقابل سعرنا.
 - سعرات وجبات المطاعم المشهورة (بيق ماك، زنجر، دونات كرسبي كريم، بطاطس وسط).
@@ -18,7 +19,9 @@
 - الأطباق العامة اللي مو لسلسلة وحدة (برقر عادي، بطاطس): انحذفت.
 - شخصيات المطاعم (المسكوت): انحذفت.
 - خط زمني بين مطعمين: انحذف.
-- أسعار المنيو اليوم، عدد الفروع، العروض المؤقتة.
+- أسعار المنيو اليوم، عدد الفروع، العروض المؤقتة والأصناف الموسمية.
+- أصل الأكلة ومقاديرها و«وش يصير لو؟»: رفضها المالك (2026-12-22)، «الأكل صار تغليف».
+- «من أي منيو؟» لاسم عام (ميكاتو، سبانش لاتيه): له أكثر من جواب.
 - أي سياق مقاطعة أو سياسة أو حوادث.
 
 ## Board gaps
@@ -31,6 +34,7 @@
 - `chain-saudi`: البيك، هرفي، كودو، الطازج، شاورمر، ماما نورة، الرومانسية، مايسترو بيتزا، برقرايززر، بارنز، هاف مليون، د. كيف
 - `chain-intl`: ماكدونالدز، كنتاكي، برجر كنج، هارديز، بيتزا هت، دومينوز، بابا جونز، ليتل سيزرز، صب واي، بوبايز، تكساس تشيكن، شيك شاك، فايف قايز، دانكن، كرسبي كريم، ستاربكس، تيم هورتنز، باسكن روبنز، سينابون، أبلبيز، تشيليز
 - `item`: بروستد البيك، ثومية البيك، جمبري البيك، بيق ماك، ماك فلوري، هابي ميل، وبر، زنجر، تويستر، دونات كرسبي كريم الأصلية، شاورما صاروخ، دجاج الطازج المشوي، تيمبتس، كريزي بريد، سينابون كلاسيك
+- «من المنيو» (المالك، 2026-12-22): الصنف في `menu-inside` و`menu-count` يكون من منيو السلسلة الرسمي في السعودية وموجود في بنكه، حتى لو مو في قائمة العناصر هذي.
 
 ## Verified Data (المؤكد بس)
 
@@ -118,6 +122,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `restaurant-calories-open` | كم سعرة في وجبة المطعم؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `character-colour-recall` | لون الغلاف / الكوب | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `menu-inside` | من المنيو: وش فيه؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | active |
+| `menu-count` | من المنيو: كم فيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 
 ## Machine-Readable Family Catalog
 
@@ -468,6 +474,981 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "name": "لون العلبة أو الكوب",
           "brief": "علبة أو كيس أو كوب سلسلة معروفة، والقطعة هي لونه الغالب",
           "closestSliderMode": "colour-hue"
+        }
+      ]
+    },
+    {
+      "familyKey": "menu-inside",
+      "name": "من المنيو: وش فيه؟",
+      "description": "شي طلبته أو شفته بنفسك في منيو سلسلة معروفة وتتردد فيه: وش اللي مو في الصنف، وش جواته، أو وش بيجيك لو طلبته. اسم المطعم مكتوب في السؤال، فما نسأل «من أي منيو؟»؛ ربط الصنف بالسلسلة مكانه العائلات الثانية. ممنوع الأسعار والسعرات والعروض والأصناف الموسمية. السؤال وجوابه من bank بالحرف (content-sources/food/restaurants-fast-food/menu-inside.json).",
+      "playerSolve": "تتذكر آخر مرة طلبت الصنف وتقرر وش كان فيه",
+      "modality": "text",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "not-in-it",
+          "name": "وش اللي مو فيه؟",
+          "brief": "صنف أو منيو سلسلة مسمّاة، ووحدة من الأربع مو موجودة فيه؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 7
+        },
+        {
+          "key": "whats-inside",
+          "name": "وش جواته؟",
+          "brief": "المكوّن أو الصوص أو الخبز اللي يجي في صنف مسمّى؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 7
+        },
+        {
+          "key": "what-is-it",
+          "name": "وش هو / وش عندهم؟",
+          "brief": "وش بيجيك لو طلبت الصنف، أو أي صنف تلقاه فعلًا عند السلسلة؛ السؤال والخيارات من bank بالحرف.",
+          "evidenceType": "none",
+          "capacity": 5
+        }
+      ],
+      "bank": [
+        {
+          "key": "mcd-big-mac-not",
+          "variant": "not-in-it",
+          "difficulty": "medium",
+          "brief": "McDonald's Big Mac in Saudi Arabia has lettuce, onions and pickles but no tomato. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "McDonald's",
+            "Big Mac"
+          ],
+          "readings": [
+            {
+              "source": "McDonald's Saudi Arabia",
+              "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/product/big-mac.html",
+              "quote": "American cheese, shredded lettuce, onions and pickles top it off"
+            }
+          ],
+          "prompt": "أي إضافة من هذي مو موجودة في البيج ماك؟",
+          "options": [
+            "طماطم",
+            "بصل",
+            "مخلل",
+            "خس"
+          ],
+          "reasons": [
+            "البصل من مكوناته",
+            "المخلل من مكوناته",
+            "الخس من مكوناته"
+          ]
+        },
+        {
+          "key": "baik-ice-cream-not",
+          "variant": "not-in-it",
+          "difficulty": "medium",
+          "brief": "ALBAIK sells strawberry, chocolate and vanilla ice cream, and no mango. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "ALBAIK",
+            "ice cream"
+          ],
+          "readings": [
+            {
+              "source": "ALBAIK",
+              "url": "https://www.albaik.com/menu",
+              "quote": "Chocolate Ice Cream | Strawberry Ice Cream | Vanilla Ice Cream"
+            }
+          ],
+          "prompt": "أي نكهة آيس كريم ما تلقاها في البيك؟",
+          "options": [
+            "مانجو",
+            "فراولة",
+            "فانيلا",
+            "شوكولاتة"
+          ],
+          "reasons": [
+            "الفراولة في منيو البيك",
+            "الفانيلا في منيو البيك",
+            "الشوكولاتة في منيو البيك"
+          ]
+        },
+        {
+          "key": "baik-soda-not",
+          "variant": "not-in-it",
+          "difficulty": "medium",
+          "brief": "ALBAIK serves Pepsi, Seven Up, Mirinda and Shani, not Coca-Cola. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "ALBAIK",
+            "soft drinks"
+          ],
+          "readings": [
+            {
+              "source": "ALBAIK",
+              "url": "https://www.albaik.com/menu",
+              "quote": "Pepsi | Pepsi - Diet | Seven Up | Mirinda | Mirinda-Citrus | … | Shani | Seven Up Diet"
+            }
+          ],
+          "prompt": "أي مشروب غازي ما تلقاه في البيك؟",
+          "options": [
+            "كوكاكولا",
+            "سفن أب",
+            "ميرندا",
+            "شاني"
+          ],
+          "reasons": [
+            "السفن أب في منيو البيك",
+            "الميرندا في منيو البيك",
+            "الشاني في منيو البيك"
+          ]
+        },
+        {
+          "key": "baik-sauce-not",
+          "variant": "not-in-it",
+          "difficulty": "medium",
+          "brief": "ALBAIK lists garlic, cocktail, tahina and nugget sauces, and no ranch. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "ALBAIK",
+            "sauces"
+          ],
+          "readings": [
+            {
+              "source": "ALBAIK",
+              "url": "https://www.albaik.com/menu",
+              "quote": "Tahina Sauce | Cocktail Sauce | Nugget Sauce | Garlic Sauce"
+            }
+          ],
+          "prompt": "أي صوص من هذي مو في منيو البيك؟",
+          "options": [
+            "رانش",
+            "كوكتيل",
+            "طحينة",
+            "ثوم"
+          ],
+          "reasons": [
+            "صوص الكوكتيل في منيو البيك",
+            "صوص الطحينة في منيو البيك",
+            "صوص الثوم في منيو البيك"
+          ]
+        },
+        {
+          "key": "pj-garden-not",
+          "variant": "not-in-it",
+          "difficulty": "medium",
+          "brief": "Papa Johns' Garden Special vegetable pizza has tomatoes, mushrooms, olives, peppers and onions, and no corn. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Papa Johns",
+            "Garden Special"
+          ],
+          "readings": [
+            {
+              "source": "Papa Johns Saudi Arabia",
+              "url": "https://www.papajohns.sa/ar/menu",
+              "quote": "الحديقة الخاصة | طماطم طازجة, فطر طازج, زيتون اسود, فلفل اخضر مع بصل و صوص بيتزا"
+            },
+            {
+              "source": "Papa Johns Saudi Arabia",
+              "url": "https://www.papajohns.sa/menu",
+              "quote": "Garden Special | loaded with tomatoes, mushrooms, black olives, green peppers and onions"
+            }
+          ],
+          "prompt": "بيتزا الخضار «الحديقة الخاصة» (جاردن سبيشل) من بابا جونز، وش اللي مو فيها؟",
+          "options": [
+            "ذرة",
+            "فطر",
+            "زيتون",
+            "فلفل أخضر"
+          ],
+          "reasons": [
+            "الفطر من مكوناتها",
+            "الزيتون الأسود من مكوناتها",
+            "الفلفل الأخضر من مكوناتها"
+          ]
+        },
+        {
+          "key": "noura-juice-not",
+          "variant": "not-in-it",
+          "difficulty": "medium",
+          "brief": "Mama Noura's juice list has melon, carrot and kiwi, and no watermelon. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Mama Noura",
+            "juices"
+          ],
+          "readings": [
+            {
+              "source": "Mama Noura",
+              "url": "https://mamanoura.com/menu",
+              "quote": "عصير الكيوي | عصير الأناناس | عصير الجريب فروت | عصير الشمام | عصير الجزر | عصير الموز بالحليب | عصير الأفوكادو"
+            }
+          ],
+          "prompt": "أي عصير ما تلقاه في منيو ماما نورة؟",
+          "options": [
+            "بطيخ",
+            "جزر",
+            "كيوي",
+            "شمام"
+          ],
+          "reasons": [
+            "عصير الجزر في المنيو",
+            "عصير الكيوي في المنيو",
+            "عصير الشمام في المنيو"
+          ]
+        },
+        {
+          "key": "shawarmer-saji-not",
+          "variant": "not-in-it",
+          "difficulty": "medium",
+          "brief": "Shawarmer's Saji has fries, pickles and mutawam sauce, and no lettuce. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Shawarmer",
+            "Saji"
+          ],
+          "readings": [
+            {
+              "source": "Shawarmer",
+              "url": "https://shawarmer.com/en",
+              "quote": "Saji | Chicken shawarma in saji bread with fries, pickles, and mutawam sauce"
+            }
+          ],
+          "prompt": "«صاجي» من شاورمر، وش اللي مو موجود جوا اللفة؟",
+          "options": [
+            "خس",
+            "بطاطس",
+            "مخلل",
+            "صوص ثوم"
+          ],
+          "reasons": [
+            "البطاطس داخل اللفة",
+            "المخلل داخل اللفة",
+            "صوص المتوم داخل اللفة"
+          ]
+        },
+        {
+          "key": "mcd-arabia-sauce",
+          "variant": "whats-inside",
+          "difficulty": "easy",
+          "brief": "McDonald's Chicken McArabia comes with garlic sauce. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "McDonald's",
+            "Chicken McArabia"
+          ],
+          "readings": [
+            {
+              "source": "McDonald's Saudi Arabia",
+              "url": "https://www.mcdonalds.com/sa/en-sa/jeddah/product/mcarabia-chicken.html",
+              "quote": "Two Halal grilled chicken patties with lettuce, tomatoes, onions and flavorful garlic sauce held together by Arabic bread"
+            }
+          ],
+          "prompt": "وش الصوص اللي يجي في «ماك أرابيا تشيكن»؟",
+          "options": [
+            "صوص ثوم",
+            "طحينة",
+            "باربكيو",
+            "هني ماسترد"
+          ],
+          "reasons": [
+            "يجي مع الشاورما، مو مع الماك أرابيا",
+            "صوص تغميس، مو صوص الماك أرابيا",
+            "صوص تغميس، مو صوص الماك أرابيا"
+          ]
+        },
+        {
+          "key": "mcd-filet-cheese",
+          "variant": "whats-inside",
+          "difficulty": "medium",
+          "brief": "McDonald's Filet-O-Fish has cheddar cheese with the fish and tartar sauce. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "McDonald's",
+            "Filet-O-Fish"
+          ],
+          "readings": [
+            {
+              "source": "McDonald's Saudi Arabia",
+              "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/product/filet-o-fish.html",
+              "quote": "topped with processed cheddar cheese and tangy tartar sauce on a fresh bun"
+            }
+          ],
+          "prompt": "فتحت ساندوتش «فيليه أو فيش» من ماكدونالدز. وش بتلقى مع السمك والصوص؟",
+          "options": [
+            "شريحة جبن",
+            "خس",
+            "طماطم",
+            "كول سلو"
+          ],
+          "reasons": [
+            "ما فيه خس",
+            "ما فيه طماطم",
+            "ما فيه كول سلو"
+          ]
+        },
+        {
+          "key": "cinnabon-frosting",
+          "variant": "whats-inside",
+          "difficulty": "medium",
+          "brief": "Cinnabon's white frosting is cream cheese frosting. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Cinnabon",
+            "MiniBon"
+          ],
+          "readings": [
+            {
+              "source": "Cinnabon Saudi Arabia",
+              "url": "https://cinnabon-ksa.com/bakery-menu/",
+              "quote": "oven-fresh with Cinnabon Makara® Cinnamon and signature cream cheese frosting"
+            }
+          ],
+          "prompt": "الكريمة البيضا اللي فوق رول سينابون، وش أساسها؟",
+          "options": [
+            "جبن كريمي",
+            "مارشميلو",
+            "شوكولاتة بيضا",
+            "حليب مكثف"
+          ],
+          "reasons": [
+            "قوامها يشبهه، بس مو منه",
+            "لونها يشبهها، بس مو منها",
+            "حلاوتها تشبهه، بس مو منه"
+          ]
+        },
+        {
+          "key": "pj-hawaiian-meat",
+          "variant": "whats-inside",
+          "difficulty": "medium",
+          "brief": "Papa Johns' Hawaiian pizza in Saudi Arabia is pineapple with smoked turkey. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Papa Johns",
+            "Hawaiian"
+          ],
+          "readings": [
+            {
+              "source": "Papa Johns Saudi Arabia",
+              "url": "https://www.papajohns.sa/ar/menu",
+              "quote": "هاوايان | تركي مدخن مع الاناناس"
+            },
+            {
+              "source": "Papa Johns Saudi Arabia",
+              "url": "https://www.papajohns.sa/menu",
+              "quote": "Hawaiian | Get a taste of the tropics with sweet, juicy pineapple and smoked turkey"
+            }
+          ],
+          "prompt": "بيتزا «هاوايان» من بابا جونز، وش يجي مع الأناناس؟",
+          "options": [
+            "ديك رومي مدخن",
+            "دجاج مشوي",
+            "لحم مفروم",
+            "روبيان"
+          ],
+          "reasons": [
+            "يجي في البيتزا المكسيكية عندهم",
+            "يجي في بيتزا الهوت آند سبايسي عندهم",
+            "إضافة عندهم، بس مو في الهاوايان"
+          ]
+        },
+        {
+          "key": "herfy-crunchy-chips",
+          "variant": "whats-inside",
+          "difficulty": "medium",
+          "brief": "Herfy's Crunchy Tortilla sandwich has crunchy chips inside. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Herfy",
+            "Crunchy Tortilla"
+          ],
+          "readings": [
+            {
+              "source": "Herfy sandwich menu, July 2026",
+              "url": "https://herfy.com/wp-content/uploads/2026/07/SandwichesAr_page_1.jpg",
+              "quote": "تورتيلا كرانشي | شرائح دجاج حارة في خبز تورتيلا دافئ مع خس طازج، رقائق مقرمشة ومايونيز حار مميز"
+            },
+            {
+              "source": "Herfy sandwich menu",
+              "url": "https://herfy.com/wp-content/uploads/2025/02/Herfy-Sandwiches_compressed.pdf",
+              "quote": "Crunchy Tortilla Sandwich | Spicy chicken strips in a tortilla with fresh lettuce, crunchy chips, and our signature spicy Mayo"
+            }
+          ],
+          "prompt": "ساندوتش «تورتيلا كرانشي» من هرفي، وش حاطين مع الدجاج عشان يقرمش؟",
+          "options": [
+            "شيبس",
+            "بصل مقلي",
+            "خبز محمص",
+            "مكسرات"
+          ],
+          "reasons": [
+            "مو من مكوناته",
+            "مو من مكوناته",
+            "مو من مكوناته"
+          ]
+        },
+        {
+          "key": "bizz-meltizzr-bread",
+          "variant": "whats-inside",
+          "difficulty": "medium",
+          "brief": "Burgerizzr's Meltizzr comes in potato bread. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Burgerizzr",
+            "Meltizzr"
+          ],
+          "readings": [
+            {
+              "source": "Burgerizzr",
+              "url": "https://www.burgerizzr.com/menu",
+              "quote": "Meltizzr Beef Burger | Fresh grilled beef burger with delicious and light potato bread"
+            }
+          ],
+          "prompt": "برجر «ميلتايززر» من برقرايززر، وش نوع خبزه؟",
+          "options": [
+            "خبز بطاطس",
+            "بريوش",
+            "تورتيلا",
+            "خبز عربي"
+          ],
+          "reasons": [
+            "هذا خبز الكلاسيك عندهم",
+            "هذا خبز ساندوتش التورتيلا عندهم",
+            "مو خبز الميلتايززر"
+          ]
+        },
+        {
+          "key": "bizz-keto-wrap",
+          "variant": "whats-inside",
+          "difficulty": "easy",
+          "brief": "Burgerizzr's keto burger is wrapped in lettuce instead of bread. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Burgerizzr",
+            "Keto Burger"
+          ],
+          "readings": [
+            {
+              "source": "Burgerizzr",
+              "url": "https://www.burgerizzr.com/menu",
+              "quote": "Classic Beef Keto Burger | Classic Keto burger with fresh and delicious meat wrapped with lettuce"
+            }
+          ],
+          "prompt": "برجر «كيتو» من برقرايززر ما فيه خبز. وش حاطين بداله؟",
+          "options": [
+            "خس",
+            "شرايح جبن",
+            "بيض",
+            "باذنجان"
+          ],
+          "reasons": [
+            "مو اللي بدال الخبز عندهم",
+            "مو اللي بدال الخبز عندهم",
+            "مو اللي بدال الخبز عندهم"
+          ]
+        },
+        {
+          "key": "baik-falafel",
+          "variant": "what-is-it",
+          "difficulty": "medium",
+          "brief": "ALBAIK sells falafel meals, snacks and sandwiches. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "ALBAIK",
+            "falafel"
+          ],
+          "readings": [
+            {
+              "source": "ALBAIK",
+              "url": "https://www.albaik.com/menu",
+              "quote": "Falafel Meal | Falafel Nuggets | Falafel Snacks | Falafel Sandwich"
+            }
+          ],
+          "prompt": "أي وحدة من هذي تقدر تطلبها من البيك؟",
+          "options": [
+            "فلافل",
+            "بيتزا",
+            "كبدة",
+            "مكرونة"
+          ],
+          "reasons": [
+            "مو في منيو البيك",
+            "مو في منيو البيك",
+            "مو في منيو البيك"
+          ]
+        },
+        {
+          "key": "baik-maamoul",
+          "variant": "what-is-it",
+          "difficulty": "medium",
+          "brief": "ALBAIK sells its own maamoul. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "ALBAIK",
+            "maamoul"
+          ],
+          "readings": [
+            {
+              "source": "ALBAIK",
+              "url": "https://www.albaik.com/menu",
+              "quote": "Vanilla Ice Cream | ALBAIK Maamoul | Pepsi"
+            }
+          ],
+          "prompt": "أي حلا من هذي تلقاه في منيو البيك؟",
+          "options": [
+            "معمول",
+            "بسبوسة",
+            "كنافة",
+            "لقيمات"
+          ],
+          "reasons": [
+            "مو في منيو البيك",
+            "مو في منيو البيك",
+            "مو في منيو البيك"
+          ]
+        },
+        {
+          "key": "dunkin-munchkins",
+          "variant": "what-is-it",
+          "difficulty": "easy",
+          "brief": "Dunkin's Munchkins are doughnut holes, small round doughnut balls. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Dunkin'",
+            "Munchkins"
+          ],
+          "readings": [
+            {
+              "source": "Dunkin' Saudi Arabia",
+              "url": "https://www.dunkinksa.com/",
+              "quote": "25pcs Assorted Munchkins | Glazed Cake Munchkins"
+            },
+            {
+              "source": "Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Dunkin%27_Donuts",
+              "quote": "doughnut holes branded as Munchkins"
+            },
+            {
+              "source": "Tasting Table",
+              "url": "https://www.tastingtable.com/1768306/look-back-50-years-dunkin-donuts-munchkins/",
+              "quote": "Munchkins: the company's signature version of donut holes"
+            }
+          ],
+          "prompt": "طلبت علبة «مانشكنز» من دانكن. وش بتلقى فيها؟",
+          "options": [
+            "كور دونات صغيرة",
+            "كوكيز ميني",
+            "براونيز مقطّع",
+            "كرواسون ميني"
+          ],
+          "reasons": [
+            "مو هذي المانشكنز",
+            "مو هذي المانشكنز",
+            "مو هذي المانشكنز"
+          ]
+        },
+        {
+          "key": "pj-calamari",
+          "variant": "what-is-it",
+          "difficulty": "hard",
+          "brief": "Papa Johns Saudi Arabia lists calamari among its pizza toppings. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Papa Johns",
+            "toppings"
+          ],
+          "readings": [
+            {
+              "source": "Papa Johns Saudi Arabia",
+              "url": "https://www.papajohns.sa/ingredients",
+              "quote": "Fish And Seafood | Anchovy filets | Shrimp | Calamari"
+            }
+          ],
+          "prompt": "أي وحدة من هذي إضافة حقيقية للبيتزا عند بابا جونز السعودية؟",
+          "options": [
+            "كاليماري",
+            "كبدة",
+            "بيض",
+            "بطاطس"
+          ],
+          "reasons": [
+            "مو في قائمة إضافاتهم",
+            "مو في قائمة إضافاتهم",
+            "تجي طبق جانبي، مو إضافة"
+          ]
+        },
+        {
+          "key": "dunkin-date-muffin",
+          "variant": "what-is-it",
+          "difficulty": "medium",
+          "brief": "Dunkin' in Saudi Arabia sells a dates muffin. (sources in content-sources/food/restaurants-fast-food/menu-inside.json). Text question, no picture.",
+          "subject": [
+            "Dunkin'",
+            "muffins"
+          ],
+          "readings": [
+            {
+              "source": "Dunkin' Saudi Arabia",
+              "url": "https://www.dunkinksa.com/",
+              "quote": "Apple Muffin | Blueberry Muffin | Chocolate Muffin | Dates Muffin | Vanilla Muffin"
+            }
+          ],
+          "prompt": "أي مافن من هذي تلقاه في دانكن السعودية؟",
+          "options": [
+            "مافن تمر",
+            "مافن هيل",
+            "مافن زعفران",
+            "مافن طحينة"
+          ],
+          "reasons": [
+            "مو في منيو دانكن",
+            "مو في منيو دانكن",
+            "مو في منيو دانكن"
+          ]
+        }
+      ]
+    },
+    {
+      "familyKey": "menu-count",
+      "name": "من المنيو: كم فيه؟",
+      "description": "عدد ثابت في طلب معروف من سلسلة مسمّاة: كم قطعة أو حبة أو حجم. رقم شافه اللاعب قدامه على الطاولة وما عدّه. ممنوع الأسعار والسعرات والعروض والأصناف الموسمية. السؤال والرقم من bank بالحرف (content-sources/food/restaurants-fast-food/menu-count.json).",
+      "playerSolve": "تتخيل العلبة أو الصحن قدامك وتقدّر العدد",
+      "modality": "numeric-estimation",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "closestSliderMode": "numeric-range",
+      "status": "active",
+      "evidenceType": "none",
+      "variants": [
+        {
+          "key": "how-many",
+          "name": "كم العدد؟",
+          "brief": "عدد ثابت في صنف مسمّى من سلسلة مسمّاة؛ السؤال والرقم من bank بالحرف.",
+          "closestSliderMode": "numeric-range",
+          "evidenceType": "none",
+          "capacity": 13
+        }
+      ],
+      "bank": [
+        {
+          "key": "baik-nuggets-small",
+          "variant": "how-many",
+          "difficulty": "easy",
+          "brief": "ALBAIK's small nuggets meal has 7 pieces. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "ALBAIK",
+            "nuggets meal"
+          ],
+          "readings": [
+            {
+              "source": "ALBAIK",
+              "url": "https://www.albaik.com/menu",
+              "quote": "7 Piece Chicken Nuggets Meal | 10 Piece Chicken Nuggets Meal"
+            }
+          ],
+          "prompt": "وجبة المسحب الصغيرة من البيك، كم قطعة فيها؟",
+          "correctValue": 7,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "قطعة"
+          }
+        },
+        {
+          "key": "baik-chicken-big",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "ALBAIK's bigger bone-in chicken meal has 8 pieces. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "ALBAIK",
+            "bone-in chicken meal"
+          ],
+          "readings": [
+            {
+              "source": "ALBAIK",
+              "url": "https://www.albaik.com/menu",
+              "quote": "ALBAIK 8 Piece Chicken Meal | ALBAIK 4 Piece Chicken Meal"
+            }
+          ],
+          "prompt": "وجبة البروستد الكبيرة من البيك، كم قطعة دجاج فيها؟",
+          "correctValue": 8,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "قطعة"
+          }
+        },
+        {
+          "key": "shawarmer-azeima",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Shawarmer's Al Azeima has 30 pieces of shawarma. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "Shawarmer",
+            "Al Azeima"
+          ],
+          "readings": [
+            {
+              "source": "Shawarmer",
+              "url": "https://shawarmer.com/en",
+              "quote": "Al Azeima | 30 Pieces of chicken shawarma with 6 dipping sauces"
+            }
+          ],
+          "prompt": "صحن «العزيمة» من شاورمر، كم قطعة شاورما فيه؟",
+          "correctValue": 30,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "قطعة"
+          }
+        },
+        {
+          "key": "shawarmer-sabbosa",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Shawarmer's Sabbosa comes in 10 pieces. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "Shawarmer",
+            "Sabbosa"
+          ],
+          "readings": [
+            {
+              "source": "Shawarmer",
+              "url": "https://shawarmer.com/en",
+              "quote": "Sabbosa | 10 Pieces of Sabbosa Stuffed with chicken, potato and Mozzarella cheese"
+            }
+          ],
+          "prompt": "طلبت «سببوسة» من شاورمر. كم حبة بتجيك؟",
+          "correctValue": 10,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "حبة"
+          }
+        },
+        {
+          "key": "dunkin-munchkins-25",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Dunkin's assorted Munchkins box in Saudi Arabia has 25 pieces. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "Dunkin'",
+            "Munchkins box"
+          ],
+          "readings": [
+            {
+              "source": "Dunkin' Saudi Arabia",
+              "url": "https://www.dunkinksa.com/",
+              "quote": "25pcs Assorted Munchkins"
+            }
+          ],
+          "prompt": "علبة المانشكنز المشكلة من دانكن السعودية، كم حبة فيها؟",
+          "correctValue": 25,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "حبة"
+          }
+        },
+        {
+          "key": "baskin-family-pack",
+          "variant": "how-many",
+          "difficulty": "hard",
+          "brief": "Baskin-Robbins' Family Pack holds about 30 scoops. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "Baskin-Robbins",
+            "Family Pack"
+          ],
+          "readings": [
+            {
+              "source": "Baskin Robbins Middle East",
+              "url": "https://www.baskinrobbinsmea.com/en/take-me-home/",
+              "quote": "Family Pack – Approx. 30 scoops"
+            }
+          ],
+          "prompt": "العلبة العائلية من باسكن روبنز، كم سكوب تقريبًا تطلع منها؟",
+          "correctValue": 30,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "سكوب"
+          }
+        },
+        {
+          "key": "cinnabon-minibon-box",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Cinnabon's bigger MiniBon box in Saudi Arabia has 15 rolls. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "Cinnabon",
+            "MiniBon box"
+          ],
+          "readings": [
+            {
+              "source": "Cinnabon Saudi Arabia",
+              "url": "https://cinnabon-ksa.com/bakery-menu/",
+              "quote": "4-count and 6-count of Cinnabon Classic Rolls or 9-count and 15-count of Minibon rolls"
+            }
+          ],
+          "prompt": "أكبر علبة ميني بون من سينابون السعودية، كم رول فيها؟",
+          "correctValue": 15,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "رول"
+          }
+        },
+        {
+          "key": "noura-falafel",
+          "variant": "how-many",
+          "difficulty": "easy",
+          "brief": "Mama Noura's falafel order is 6 pieces. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "Mama Noura",
+            "falafel"
+          ],
+          "readings": [
+            {
+              "source": "Mama Noura",
+              "url": "https://mamanoura.com/menu",
+              "quote": "فلافل حب 6 حبات"
+            }
+          ],
+          "prompt": "طلبت «فلافل حب» من ماما نورة. كم حبة بتجيك؟",
+          "correctValue": 6,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "حبة"
+          }
+        },
+        {
+          "key": "bizz-classic-box",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Burgerizzr's Classic Box has 6 burgers. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "Burgerizzr",
+            "Classic Box"
+          ],
+          "readings": [
+            {
+              "source": "Burgerizzr",
+              "url": "https://www.burgerizzr.com/menu",
+              "quote": "Burgerizzr Classic Box | A special box containing 6 classic burgers"
+            }
+          ],
+          "prompt": "«بوكس كلاسيك» من برقرايززر، كم برجر فيه؟",
+          "correctValue": 6,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "برجر"
+          }
+        },
+        {
+          "key": "mcd-nuggets-small",
+          "variant": "how-many",
+          "difficulty": "easy",
+          "brief": "The smallest McNuggets order at McDonald's Saudi Arabia has 4 pieces. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "McDonald's",
+            "McNuggets"
+          ],
+          "readings": [
+            {
+              "source": "McDonald's Saudi Arabia",
+              "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/product/chicken-mcnuggets-4-pieces.html",
+              "quote": "Chicken McNuggets 4 pieces"
+            }
+          ],
+          "prompt": "أصغر طلب ماك ناجتس في ماكدونالدز السعودية، كم حبة فيه؟",
+          "correctValue": 4,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "حبة"
+          }
+        },
+        {
+          "key": "herfy-mozzarella",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "Herfy's Mozzarella Sticks order has 3 pieces. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "Herfy",
+            "Mozzarella Sticks"
+          ],
+          "readings": [
+            {
+              "source": "Herfy side orders menu, July 2026",
+              "url": "https://herfy.com/wp-content/uploads/2026/07/Side-Orders-1-scaled.jpg",
+              "quote": "Mozzarella Sticks 3 pcs | The famous mozzarella cheese sticks with the unique Herfy flavour"
+            }
+          ],
+          "prompt": "طلبت أصابع الموزاريلا من هرفي. كم حبة بتجيك؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "حبة"
+          }
+        },
+        {
+          "key": "mcd-big-tasty-cheese",
+          "variant": "how-many",
+          "difficulty": "medium",
+          "brief": "McDonald's Big Tasty has 3 slices of emmental cheese. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "McDonald's",
+            "Big Tasty"
+          ],
+          "readings": [
+            {
+              "source": "McDonald's Saudi Arabia",
+              "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/product/big-tasty.html",
+              "quote": "smothered in our one of a kind Big Tasty Sauce and 3 slices of emmental cheese"
+            }
+          ],
+          "prompt": "كم شريحة جبن في البيج تيستي من ماكدونالدز؟",
+          "correctValue": 3,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "شريحة"
+          }
+        },
+        {
+          "key": "pj-large-inch",
+          "variant": "how-many",
+          "difficulty": "hard",
+          "brief": "A large Papa Johns pizza in Saudi Arabia is 13 inches. (sources in content-sources/food/restaurants-fast-food/menu-count.json). Text question, no picture.",
+          "subject": [
+            "Papa Johns",
+            "large pizza"
+          ],
+          "readings": [
+            {
+              "source": "Papa Johns Saudi Arabia",
+              "url": "https://www.papajohns.sa/menu",
+              "quote": "Small 8\" / Medium 10\" / Large 13\""
+            }
+          ],
+          "prompt": "البيتزا اللارج من بابا جونز السعودية، كم إنش؟",
+          "correctValue": 13,
+          "slider": {
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "unit": "إنش"
+          }
         }
       ]
     }
