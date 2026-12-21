@@ -9,6 +9,9 @@ import {
   buildBombPictureCandidate,
   planBombPicture,
   readBombPictureFile,
+  readBombPictureSubjects,
+  reviewOpenBombPicture,
+  bombPictureOpenBrief,
   type BombPictureRecord,
 } from './bomb-pictures';
 
@@ -416,5 +419,205 @@ describe('bomb pictures', () => {
       expect(bombPictureAnswers(record)[0]).toBe(record.nameEn);
       expect(record.image.url).toMatch(/^https:\/\/media\.playakwaan\.com\//);
     }
+  });
+
+  describe('open fallback against the list (food prod 2026-12-21)', () => {
+    const file = {
+      families: ['food-photo', 'date-photo'],
+      subjects: [
+        {
+          key: 'albaik',
+          family: 'food-photo',
+          variant: 'which-place',
+          nameAr: 'البيك',
+          nameEn: 'Albaik',
+          aliases: ['ألبيك', 'Al Baik'],
+          item: { nameAr: 'بروستد البيك', nameEn: 'Albaik broasted chicken' },
+          image,
+        },
+        {
+          key: 'herfy',
+          family: 'food-photo',
+          variant: 'which-place',
+          nameAr: 'هرفي',
+          nameEn: 'Herfy',
+          aliases: ['Herfy burger'],
+        },
+        {
+          key: 'burger-king',
+          family: 'food-photo',
+          variant: 'which-place',
+          nameAr: 'برجر كنج',
+          nameEn: 'Burger King',
+          aliases: ['برقر كنق', 'BK'],
+        },
+        {
+          key: 'whopper',
+          family: 'food-photo',
+          variant: 'signature-dish',
+          nameAr: 'وبر',
+          nameEn: 'Whopper',
+          aliases: ['ووبر'],
+          chain: { nameAr: 'برجر كنج', nameEn: 'Burger King' },
+        },
+        {
+          key: 'ajwa',
+          family: 'date-photo',
+          nameAr: 'عجوة',
+          nameEn: 'Ajwa dates',
+          aliases: ['تمر عجوة', 'عجوة المدينة'],
+        },
+        {
+          key: 'sukkari',
+          family: 'date-photo',
+          nameAr: 'سكري',
+          nameEn: 'Sukkari dates',
+          aliases: [],
+        },
+        {
+          key: 'safawi',
+          family: 'date-photo',
+          nameAr: 'صفاوي',
+          nameEn: 'Safawi dates',
+          aliases: ['تمر صفاوي'],
+        },
+      ],
+    };
+    const subjects = readBombPictureSubjects(file);
+    const review = (
+      familyKey: string,
+      acceptedAnswers: string[],
+      pictureSubject: string,
+    ) =>
+      reviewOpenBombPicture({
+        subjects,
+        familyKey,
+        acceptedAnswers,
+        pictureSubjects: [pictureSubject],
+      });
+
+    it('reads every named subject, with or without a picture', () => {
+      expect(subjects.map((subject) => subject.key)).toEqual([
+        'albaik',
+        'herfy',
+        'burger-king',
+        'whopper',
+        'ajwa',
+        'sukkari',
+        'safawi',
+      ]);
+      expect(subjects[3].related).toEqual(['برجر كنج', 'Burger King']);
+    });
+
+    it('refuses «هرفي» on a picture searched as Al Baik (job 6b29657a)', () => {
+      expect(
+        review('food-photo', ['هرفي', 'Herfy'], 'Al Baik Broasted chicken meal')
+          .stamp,
+      ).toEqual({ status: 'conflict', subject: 'هرفي', named: 'البيك' });
+    });
+
+    it('refuses «صفاوي» on «Sukkari dates close-up» (job 6b2961fd)', () => {
+      expect(
+        review('date-photo', ['صفاوي', 'Safawi'], 'Sukkari dates close-up')
+          .stamp.status,
+      ).toBe('conflict');
+    });
+
+    it('takes a Whopper as a picture of Burger King, and of itself', () => {
+      expect(
+        review('food-photo', ['برجر كنج', 'Burger King'], 'Whopper').stamp,
+      ).toEqual({ status: 'matched', subject: 'برجر كنج' });
+      expect(
+        review('food-photo', ['وبر'], 'Burger King Whopper burger').stamp
+          .status,
+      ).toBe('matched');
+    });
+
+    it('takes the chain asked on its own signature item', () => {
+      expect(
+        review('food-photo', ['البيك'], 'Albaik broasted chicken').stamp.status,
+      ).toBe('matched');
+    });
+
+    it('refuses an answer the list does not name (أبلبيز, job 6b2961cc)', () => {
+      expect(
+        review(
+          'food-photo',
+          ['أبلبيز', "Applebee's"],
+          'Popeyes chicken sandwich',
+        ).stamp,
+      ).toEqual({ status: 'unlisted' });
+    });
+
+    it('accepts a listed answer under every name the list gives it', () => {
+      const reviewed = review('date-photo', ['عجوة'], 'Ajwa dates in a bowl');
+      expect(reviewed.stamp.status).toBe('matched');
+      expect(reviewed.acceptedAnswers).toEqual([
+        'عجوة',
+        'Ajwa dates',
+        'تمر عجوة',
+        'عجوة المدينة',
+      ]);
+    });
+
+    it('reads a subject only in its own family', () => {
+      expect(review('food-photo', ['عجوة'], 'Ajwa dates').stamp.status).toBe(
+        'unlisted',
+      );
+    });
+
+    it('does not read a short one-word alias as a picture subject', () => {
+      // «BK» is Burger King's alias: a subject «BK Lounge» names nothing.
+      expect(
+        review('food-photo', ['هرفي'], 'BK style burger').stamp.status,
+      ).toBe('matched');
+    });
+
+    it('lists the slot template’s subjects first in the brief', () => {
+      const brief = bombPictureOpenBrief({
+        subjects,
+        familyKey: 'food-photo',
+        variantKey: 'signature-dish',
+      });
+      expect(brief).toContain('وبر (Whopper)');
+      expect(brief).not.toContain('هرفي');
+      expect(
+        bombPictureOpenBrief({ subjects, familyKey: 'food-photo' }),
+      ).toContain('هرفي (Herfy)');
+    });
+
+    it('draws a subject of the slot’s template first', () => {
+      const records = [
+        record('dish', { variant: 'signature-dish' }),
+        record('place-1', { variant: 'which-place' }),
+        record('place-2', { variant: 'which-place' }),
+      ];
+      for (const jobId of ['a', 'b', 'c', 'd']) {
+        const plan = planBombPicture({
+          worldKey: 'food',
+          scopeKey: 'restaurants-fast-food',
+          records,
+          jobId,
+          taken: new Set(),
+          used: new Set(),
+          variantKey: 'signature-dish',
+        });
+        expect(plan?.record.key).toBe('dish');
+      }
+      const taken = new Set<string>([
+        bombPictureEntityId('food', 'restaurants-fast-food', 'dish'),
+      ]);
+      expect(
+        planBombPicture({
+          worldKey: 'food',
+          scopeKey: 'restaurants-fast-food',
+          records,
+          jobId: 'a',
+          taken,
+          used: new Set(),
+          variantKey: 'signature-dish',
+        })?.record.variant,
+      ).toBe('which-place');
+    });
   });
 });

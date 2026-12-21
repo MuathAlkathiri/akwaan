@@ -86,6 +86,11 @@ import {
   type CatalogAnswerStamp,
 } from '../domain/catalog-answers';
 import {
+  BOMB_PICTURE_ANSWER_NOT_LISTED,
+  BOMB_PICTURE_SUBJECT_CONFLICT,
+  type BombPictureOpenStamp,
+} from '../domain/bomb-pictures';
+import {
   FAMILY_BANK_OFF_SUBJECT,
   nestedOptionPair,
   type FamilyBankSubjectStamp,
@@ -1619,6 +1624,7 @@ export class DeterministicScreenService {
                 )),
       );
       findings.push(...this.screenCatalogAnswer(authoring));
+      findings.push(...this.screenBombPictureOpen(authoring));
       // Until Phase B no typed-answer item was ever compared with the library
       // or the batch: القنبلة repeated a published animal unremarked.
       findings.push(
@@ -1918,6 +1924,33 @@ export class DeterministicScreenService {
    * found. An answer the catalog does not list, or one that names two of its
    * entries, is not written over with the catalog's names, so it stops here.
    */
+  /**
+   * An open item of a family the Scope lists pictured subjects for
+   * (bomb-pictures.ts, `reviewOpenBombPicture`): its answer must be a listed
+   * subject, and its picture must not be searched as another one.
+   */
+  private screenBombPictureOpen(
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const stamp = (
+      authoring as { bombPictureOpen?: BombPictureOpenStamp } | null
+    )?.bombPictureOpen;
+    if (!stamp || stamp.status === 'matched') return [];
+    return stamp.status === 'conflict'
+      ? [
+          blocking(
+            BOMB_PICTURE_SUBJECT_CONFLICT,
+            `the answer is «${stamp.subject}» but the picture was searched as «${stamp.named}»`,
+          ),
+        ]
+      : [
+          blocking(
+            BOMB_PICTURE_ANSWER_NOT_LISTED,
+            "the answer is not one of the subjects this Scope's picture list names for the family",
+          ),
+        ];
+  }
+
   private screenCatalogAnswer(
     authoring?: Record<string, unknown> | null,
   ): ScreenFinding[] {

@@ -86,7 +86,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "knafeh"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "luqaimat",
@@ -138,7 +139,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "sweet"
     },
     {
       "key": "saffron-cake",
@@ -155,7 +157,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/saffron-cake"
+      "unsplashSearch": "https://unsplash.com/s/photos/saffron-cake",
+      "variant": "sweet"
     },
     {
       "key": "basbousa",
@@ -210,7 +213,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "basbousa"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "umm-ali",
@@ -274,7 +278,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "umm-ali"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "baklava",
@@ -337,7 +342,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "baklava"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "qatayef",
@@ -400,7 +406,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "qatayef"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "maamoul",
@@ -442,7 +449,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "sweet"
     },
     {
       "key": "muhallebi",
@@ -497,7 +505,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "muhallabia"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "rice-pudding",
@@ -549,7 +558,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "sweet"
     },
     {
       "key": "san-sebastian",
@@ -606,7 +616,8 @@
       "ownerRejected": true,
       "pickedBy": "owner",
       "pickedAt": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/basque-burnt-cheesecake"
+      "unsplashSearch": "https://unsplash.com/s/photos/basque-burnt-cheesecake",
+      "variant": "sweet"
     },
     {
       "key": "cheesecake",
@@ -660,7 +671,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "cheesecake"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "tiramisu",
@@ -712,7 +724,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "tiramisu"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "tres-leches",
@@ -751,7 +764,8 @@
       "ownerRejected": true,
       "pickedBy": "owner",
       "pickedAt": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/tres-leches"
+      "unsplashSearch": "https://unsplash.com/s/photos/tres-leches",
+      "variant": "sweet"
     },
     {
       "key": "honey-cake",
@@ -807,7 +821,8 @@
       "ownerRejected": true,
       "pickedBy": "owner",
       "pickedAt": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/honey-cake"
+      "unsplashSearch": "https://unsplash.com/s/photos/honey-cake",
+      "variant": "sweet"
     },
     {
       "key": "red-velvet",
@@ -868,7 +883,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "sweet"
     },
     {
       "key": "creme-caramel",
@@ -931,7 +947,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "sweet"
     },
     {
       "key": "brownies",
@@ -976,7 +993,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "brownie"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "cookies",
@@ -1027,7 +1045,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "sweet"
     },
     {
       "key": "donut",
@@ -1073,7 +1092,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "donut"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "croissant",
@@ -1136,7 +1156,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "croissant"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "pancakes",
@@ -1190,7 +1211,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "pancake"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "waffle",
@@ -1235,7 +1257,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "waffle"
-      ]
+      ],
+      "variant": "sweet"
     },
     {
       "key": "cinnamon-roll",
@@ -1295,7 +1318,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "sweet"
     },
     {
       "key": "saudi-coffee",
@@ -1347,7 +1371,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "coffee"
     },
     {
       "key": "spanish-latte",
@@ -1364,7 +1389,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/spanish-latte"
+      "unsplashSearch": "https://unsplash.com/s/photos/spanish-latte",
+      "variant": "coffee"
     },
     {
       "key": "v60",
@@ -1401,7 +1427,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "coffee"
     },
     {
       "key": "karak",
@@ -1444,7 +1471,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "coffee"
     },
     {
       "key": "cappuccino",
@@ -1486,7 +1514,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "coffee"
     },
     {
       "key": "latte",
@@ -1537,7 +1566,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "coffee"
     },
     {
       "key": "flat-white",
@@ -1590,7 +1620,8 @@
       "ownerRejected": true,
       "pickedBy": "owner",
       "pickedAt": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/flat-white"
+      "unsplashSearch": "https://unsplash.com/s/photos/flat-white",
+      "variant": "coffee"
     },
     {
       "key": "espresso",
@@ -1651,7 +1682,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "coffee"
     },
     {
       "key": "mocha",
@@ -1714,7 +1746,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "mocha"
-      ]
+      ],
+      "variant": "coffee"
     },
     {
       "key": "matcha-latte",
@@ -1747,7 +1780,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "coffee"
     },
     {
       "key": "hot-chocolate",
@@ -1808,7 +1842,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "coffee"
     },
     {
       "key": "dallah",
@@ -1860,7 +1895,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "coffee"
     },
     {
       "key": "sukkari",
@@ -1897,7 +1933,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "date"
     },
     {
       "key": "khalas",
@@ -1934,7 +1971,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "date"
     },
     {
       "key": "ajwa",
@@ -1953,7 +1991,8 @@
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/ajwa-dates",
       "candidates": [],
-      "ownerNoPick": "2026-12-18"
+      "ownerNoPick": "2026-12-18",
+      "variant": "date"
     },
     {
       "key": "medjool",
@@ -1990,7 +2029,8 @@
           "note": "Świeży daktyle odmiany MEDJOOL.jpg"
         }
       ],
-      "ownerNoPick": "2026-12-18"
+      "ownerNoPick": "2026-12-18",
+      "variant": "date"
     },
     {
       "key": "segae",
@@ -2008,7 +2048,8 @@
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/segae-dates",
       "candidates": [],
-      "ownerNoPick": "2026-12-18"
+      "ownerNoPick": "2026-12-18",
+      "variant": "date"
     },
     {
       "key": "barhi",
@@ -2055,7 +2096,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "date"
     },
     {
       "key": "safawi",
@@ -2073,7 +2115,8 @@
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/safawi-dates",
       "candidates": [],
-      "ownerNoPick": "2026-12-18"
+      "ownerNoPick": "2026-12-18",
+      "variant": "date"
     },
     {
       "key": "khudri",
@@ -2091,7 +2134,8 @@
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/khudri-dates",
       "candidates": [],
-      "ownerNoPick": "2026-12-18"
+      "ownerNoPick": "2026-12-18",
+      "variant": "date"
     },
     {
       "key": "nabtat-ali",
@@ -2109,7 +2153,8 @@
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/nabtat-ali-dates",
       "candidates": [],
-      "ownerNoPick": "2026-12-18"
+      "ownerNoPick": "2026-12-18",
+      "variant": "date"
     },
     {
       "key": "mabroom",
@@ -2126,7 +2171,8 @@
       "round": 2,
       "unsplashSearch": "https://unsplash.com/s/photos/mabroom-dates",
       "candidates": [],
-      "ownerNoPick": "2026-12-18"
+      "ownerNoPick": "2026-12-18",
+      "variant": "date"
     }
   ]
 }

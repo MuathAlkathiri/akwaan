@@ -6,7 +6,7 @@
   "families": [
     "food-photo"
   ],
-  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. من أي مطعم؟: the chain's signature item without box or logo; the answer is the chain (nameAr/nameEn), the item is in `item`.",
+  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. من أي مطعم؟: the chain's signature item without box or logo; the answer is the chain (nameAr/nameEn), the item is in `item`. 2026-12-21: «من أي مطعم؟» became two templates (#644): `which-place` asks the chain («وش هالمطعم؟», «وش هالكافيه؟» for cafés, «وش هالمحل؟» for doughnut and ice-cream shops) and `signature-dish` asks the item itself («وش هالوجبة؟»), with `chain` naming whose it is. Every chain the Scope names is listed, with or without a picture: when no picked picture is left the engine searches (#641), and the model may then name only a listed subject, which is accepted under the names here; a picture searched as another listed subject is refused.",
   "sources": [
     {
       "name": "Wikimedia Commons",
@@ -28,7 +28,7 @@
         "ألبيك",
         "Al Baik"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "بروستد البيك",
         "nameEn": "Albaik broasted chicken"
@@ -54,7 +54,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "which-place"
     },
     {
       "key": "albaik-garlic",
@@ -66,7 +67,7 @@
         "ألبيك",
         "Al Baik"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "ثومية البيك",
         "nameEn": "Albaik garlic sauce"
@@ -75,7 +76,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/albaik"
+      "unsplashSearch": "https://unsplash.com/s/photos/albaik",
+      "variant": "which-place"
     },
     {
       "key": "albaik-shrimp",
@@ -87,7 +89,7 @@
         "ألبيك",
         "Al Baik"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "جمبري البيك",
         "nameEn": "Albaik shrimp"
@@ -96,7 +98,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/albaik"
+      "unsplashSearch": "https://unsplash.com/s/photos/albaik",
+      "variant": "which-place"
     },
     {
       "key": "big-mac",
@@ -107,9 +110,11 @@
       "aliases": [
         "ماك",
         "ماكدونالد",
-        "McDonalds"
+        "McDonalds",
+        "مكدونالدز",
+        "ماكدونلدز"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "بيق ماك",
         "nameEn": "Big Mac"
@@ -165,7 +170,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "big-mac"
-      ]
+      ],
+      "variant": "which-place"
     },
     {
       "key": "mcflurry",
@@ -176,9 +182,11 @@
       "aliases": [
         "ماك",
         "ماكدونالد",
-        "McDonalds"
+        "McDonalds",
+        "مكدونالدز",
+        "ماكدونلدز"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "ماك فلوري",
         "nameEn": "McFlurry"
@@ -199,7 +207,8 @@
       "ownerRejected": true,
       "pickedBy": "owner",
       "pickedAt": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/mcdonalds"
+      "unsplashSearch": "https://unsplash.com/s/photos/mcdonalds",
+      "variant": "which-place"
     },
     {
       "key": "happy-meal",
@@ -210,9 +219,11 @@
       "aliases": [
         "ماك",
         "ماكدونالد",
-        "McDonalds"
+        "McDonalds",
+        "مكدونالدز",
+        "ماكدونلدز"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "هابي ميل",
         "nameEn": "Happy Meal"
@@ -221,7 +232,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/mcdonalds"
+      "unsplashSearch": "https://unsplash.com/s/photos/mcdonalds",
+      "variant": "which-place"
     },
     {
       "key": "whopper",
@@ -233,9 +245,10 @@
         "برقر كنق",
         "برجر كينج",
         "برقر كينق",
-        "BK"
+        "BK",
+        "برجر كينغ"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "وبر",
         "nameEn": "Whopper"
@@ -283,7 +296,8 @@
       "ownerRejected": true,
       "pickedBy": "owner",
       "pickedAt": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/burger-king"
+      "unsplashSearch": "https://unsplash.com/s/photos/burger-king",
+      "variant": "which-place"
     },
     {
       "key": "zinger",
@@ -292,9 +306,12 @@
       "nameAr": "كنتاكي",
       "nameEn": "KFC",
       "aliases": [
-        "كي اف سي"
+        "كي اف سي",
+        "كي إف سي",
+        "كنتاكي فرايد تشيكن",
+        "Kentucky"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "زنجر",
         "nameEn": "Zinger"
@@ -303,7 +320,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/kfc"
+      "unsplashSearch": "https://unsplash.com/s/photos/kfc",
+      "variant": "which-place"
     },
     {
       "key": "twister",
@@ -312,9 +330,12 @@
       "nameAr": "كنتاكي",
       "nameEn": "KFC",
       "aliases": [
-        "كي اف سي"
+        "كي اف سي",
+        "كي إف سي",
+        "كنتاكي فرايد تشيكن",
+        "Kentucky"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "تويستر",
         "nameEn": "Twister"
@@ -323,7 +344,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/kfc"
+      "unsplashSearch": "https://unsplash.com/s/photos/kfc",
+      "variant": "which-place"
     },
     {
       "key": "krispy-original",
@@ -335,7 +357,7 @@
         "كريسبي كريم",
         "كرسبي"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمحل؟",
       "item": {
         "nameAr": "دونات كرسبي كريم الأصلية",
         "nameEn": "Krispy Kreme Original Glazed"
@@ -344,7 +366,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/krispy-kreme"
+      "unsplashSearch": "https://unsplash.com/s/photos/krispy-kreme",
+      "variant": "which-place"
     },
     {
       "key": "shawarmer-saroukh",
@@ -355,7 +378,7 @@
       "aliases": [
         "شاورمير"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "شاورما صاروخ",
         "nameEn": "Shawarmer rocket shawarma"
@@ -364,7 +387,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/shawarmer"
+      "unsplashSearch": "https://unsplash.com/s/photos/shawarmer",
+      "variant": "which-place"
     },
     {
       "key": "tazaj-chicken",
@@ -376,7 +400,7 @@
         "طازج",
         "Tazaj"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "دجاج الطازج المشوي",
         "nameEn": "Al Tazaj grilled chicken"
@@ -385,7 +409,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/al-tazaj"
+      "unsplashSearch": "https://unsplash.com/s/photos/al-tazaj",
+      "variant": "which-place"
     },
     {
       "key": "timbits",
@@ -395,9 +420,10 @@
       "nameEn": "Tim Hortons",
       "aliases": [
         "تيم هورتن",
-        "تيمز"
+        "تيمز",
+        "تيم هورتونز"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالكافيه؟",
       "item": {
         "nameAr": "تيمبتس",
         "nameEn": "Timbits"
@@ -432,7 +458,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "which-place"
     },
     {
       "key": "crazy-bread",
@@ -441,9 +468,10 @@
       "nameAr": "ليتل سيزرز",
       "nameEn": "Little Caesars",
       "aliases": [
-        "ليتل سيزر"
+        "ليتل سيزر",
+        "ليتل سيزار"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "كريزي بريد",
         "nameEn": "Little Caesars Crazy Bread"
@@ -469,7 +497,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "which-place"
     },
     {
       "key": "cinnabon-classic",
@@ -480,7 +509,7 @@
       "aliases": [
         "سينابن"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمحل؟",
       "item": {
         "nameAr": "سينابون كلاسيك",
         "nameEn": "Cinnabon Classic Roll"
@@ -515,7 +544,1259 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "which-place"
+    },
+    {
+      "key": "herfy",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "هرفي",
+      "nameEn": "Herfy",
+      "aliases": [
+        "Herfy",
+        "هرفى"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/herfy",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Herfy_Meal.jpg/1280px-Herfy_Meal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Herfy_Meal.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "AbdulhadiyoussefQTF",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Herfy_Meal.jpg/1280px-Herfy_Meal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Herfy Meal.jpg"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Herfy food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "kudu",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "كودو",
+      "nameEn": "Kudu",
+      "aliases": [
+        "Kudu"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/kudu",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Kudu food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "mama-noura",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "ماما نورة",
+      "nameEn": "Mama Noura",
+      "aliases": [
+        "ماما نوره",
+        "Mama Noura"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/mama-noura",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Mama Noura food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "al-romansiah",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "الرومانسية",
+      "nameEn": "Al Romansiah",
+      "aliases": [
+        "رومانسية",
+        "الرومانسيه",
+        "Romansiah"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/al-romansiah",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Al Romansiah food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "maestro-pizza",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "مايسترو بيتزا",
+      "nameEn": "Maestro Pizza",
+      "aliases": [
+        "مايسترو",
+        "Maestro"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/maestro-pizza",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Maestro Pizza food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "burgerizzr",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "برقرايززر",
+      "nameEn": "Burgerizzr",
+      "aliases": [
+        "برجرايزر",
+        "برقرايزر",
+        "برجرايززر",
+        "Burgerizzr"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/burgerizzr",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Burgerizzr food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "hardees",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "هارديز",
+      "nameEn": "Hardee's",
+      "aliases": [
+        "هارديس",
+        "Hardees"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/hardee%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://live.staticflickr.com/3734/8917044041_996637d2fd_b.jpg",
+          "pageUrl": "https://www.flickr.com/photos/53301297@N00/8917044041",
+          "licence": "CC BY 2.0",
+          "author": "pasa47",
+          "source": "openverse",
+          "thumb": "https://api.openverse.org/v1/images/62287b7e-0295-4aff-a303-d067cd9fc37b/thumb/",
+          "note": "Hardees Food Truck"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Hardee's food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "pizza-hut",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "بيتزا هت",
+      "nameEn": "Pizza Hut",
+      "aliases": [
+        "بيتزاهت",
+        "بيتزا هوت"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/pizza-hut",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Pizza_Hut_Food-Truck_Deutschland.jpg",
+          "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=79525377",
+          "licence": "CC BY-SA 4.0",
+          "author": "Mainstation2010",
+          "source": "openverse",
+          "thumb": "https://api.openverse.org/v1/images/ae684800-dd72-4ceb-8841-1a986b688c4a/thumb/",
+          "note": "Pizza Hut Food-Truck Deutschland"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/2017-09-27_Pizza_hut%2C_Food_court%2C_Albufeira_Shopping%2C_Albufeira.JPG",
+          "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=63403769",
+          "licence": "CC BY-SA 4.0",
+          "author": "Kolforn (Kolforn)I'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wiki",
+          "source": "openverse",
+          "thumb": "https://api.openverse.org/v1/images/071097fa-f020-4a49-a128-a68e7a3a95e2/thumb/",
+          "note": "2017-09-27 Pizza hut, Food court, Albufeira Shopping, Albufeira"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Tung_Chung_Crescent_Pizza_Hut_food_22-06-2024%285%29.jpg",
+          "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=149619938",
+          "licence": "CC BY-SA 4.0",
+          "author": "LN9267",
+          "source": "openverse",
+          "thumb": "https://api.openverse.org/v1/images/b3541ab2-9f11-4951-9db7-478b97fa1f0b/thumb/",
+          "note": "Tung Chung Crescent Pizza Hut food 22-06-2024(5)"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Tung_Chung_Crescent_Pizza_Hut_food_22-06-2024%284%29.jpg",
+          "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=149619935",
+          "licence": "CC BY-SA 4.0",
+          "author": "LN9267",
+          "source": "openverse",
+          "thumb": "https://api.openverse.org/v1/images/2351f569-8d79-42ab-84e3-ae0e26cf6286/thumb/",
+          "note": "Tung Chung Crescent Pizza Hut food 22-06-2024(4)"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Pizza Hut food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "dominos",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "دومينوز",
+      "nameEn": "Domino's",
+      "aliases": [
+        "دومينوز بيتزا",
+        "Dominos",
+        "Domino's Pizza"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/domino%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://live.staticflickr.com/3374/3572925000_693b458fcb_b.jpg",
+          "pageUrl": "https://www.flickr.com/photos/23909884@N07/3572925000",
+          "licence": "CC BY 2.0",
+          "author": "The Pizza Review",
+          "source": "openverse",
+          "thumb": "https://api.openverse.org/v1/images/0dc5dc4a-9862-46ea-8837-f0a442db4fb1/thumb/",
+          "note": "Domino's Pizza"
+        },
+        {
+          "url": "https://live.staticflickr.com/3020/2872533366_e20be2a08a_b.jpg",
+          "pageUrl": "https://www.flickr.com/photos/26226522@N08/2872533366",
+          "licence": "CC BY-SA 2.0",
+          "author": "[puamelia]",
+          "source": "openverse",
+          "thumb": "https://api.openverse.org/v1/images/6aae1add-a693-49e8-af7d-10f0a61d14f3/thumb/",
+          "note": "domino's pizza / super delux & lazagna pizza"
+        },
+        {
+          "url": "https://live.staticflickr.com/4109/4834860041_a49bcfeba9_b.jpg",
+          "pageUrl": "https://www.flickr.com/photos/41158225@N08/4834860041",
+          "licence": "CC BY-SA 2.0",
+          "author": "Robert W. Howington",
+          "source": "openverse",
+          "thumb": "https://api.openverse.org/v1/images/18015e93-fd49-46ac-8fc4-f0ee7df39a4a/thumb/",
+          "note": "Dominos Medium Pizza"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Domino's food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "papa-johns",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "بابا جونز",
+      "nameEn": "Papa John's",
+      "aliases": [
+        "باباجونز",
+        "Papa Johns"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/papa-john%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://live.staticflickr.com/3013/2573988028_3ff55624ec.jpg",
+          "pageUrl": "https://www.flickr.com/photos/23909884@N07/2573988028",
+          "licence": "CC BY 2.0",
+          "author": "The Pizza Review",
+          "source": "openverse",
+          "thumb": "https://api.openverse.org/v1/images/dfc5e28f-3dea-434a-a7d3-bce600408029/thumb/",
+          "note": "Papa John's Pizza"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Papa John's food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "subway",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "صب واي",
+      "nameEn": "Subway",
+      "aliases": [
+        "صبواي",
+        "سب واي"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/subway",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/6_inch_Subway_turkey_sandwich_-_September_2022_-_Sarah_Stierch.jpg/1280px-6_inch_Subway_turkey_sandwich_-_September_2022_-_Sarah_Stierch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:6_inch_Subway_turkey_sandwich_-_September_2022_-_Sarah_Stierch.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Missvain",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/6_inch_Subway_turkey_sandwich_-_September_2022_-_Sarah_Stierch.jpg/1280px-6_inch_Subway_turkey_sandwich_-_September_2022_-_Sarah_Stierch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:6 inch Subway turkey sandwich - September 2022 - Sarah Stierch.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Chocolate_Chip_Cookies%2C_Subway_Northbridge%2C_2026_%2801%29.jpg/1280px-Chocolate_Chip_Cookies%2C_Subway_Northbridge%2C_2026_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Chocolate_Chip_Cookies,_Subway_Northbridge,_2026_(01).jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Bahnfrend",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Chocolate_Chip_Cookies%2C_Subway_Northbridge%2C_2026_%2801%29.jpg/1280px-Chocolate_Chip_Cookies%2C_Subway_Northbridge%2C_2026_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Chocolate Chip Cookies, Subway Northbridge, 2026 (01).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Footlong_Italian_B.M.T._Sub%2C_Subway_Hay_Street_West%2C_2026_%2802%29.jpg/1280px-Footlong_Italian_B.M.T._Sub%2C_Subway_Hay_Street_West%2C_2026_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Footlong_Italian_B.M.T._Sub,_Subway_Hay_Street_West,_2026_(02).jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Bahnfrend",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Footlong_Italian_B.M.T._Sub%2C_Subway_Hay_Street_West%2C_2026_%2802%29.jpg/1280px-Footlong_Italian_B.M.T._Sub%2C_Subway_Hay_Street_West%2C_2026_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Footlong Italian B.M.T. Sub, Subway Hay Street West, 2026 (02).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Footlong_Italian_Meatball_Sub%2C_Subway_Northbridge%2C_2026_%2802%29.jpg/1280px-Footlong_Italian_Meatball_Sub%2C_Subway_Northbridge%2C_2026_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Footlong_Italian_Meatball_Sub,_Subway_Northbridge,_2026_(02).jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Bahnfrend",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Footlong_Italian_Meatball_Sub%2C_Subway_Northbridge%2C_2026_%2802%29.jpg/1280px-Footlong_Italian_Meatball_Sub%2C_Subway_Northbridge%2C_2026_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Footlong Italian Meatball Sub, Subway Northbridge, 2026 (02).jpg"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Subway food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "popeyes",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "بوبايز",
+      "nameEn": "Popeyes",
+      "aliases": [
+        "بوباي",
+        "Popeyes Louisiana Kitchen"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/popeyes",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Popeyes food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "texas-chicken",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "تكساس تشيكن",
+      "nameEn": "Texas Chicken",
+      "aliases": [
+        "تكساس",
+        "تكساس شكن"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/texas-chicken",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Texas Chicken food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "shake-shack",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "شيك شاك",
+      "nameEn": "Shake Shack",
+      "aliases": [
+        "شيك شاك برجر"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/shake-shack",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Shake_Shack_-_August_2025_-_Sarah_Stierch_11.jpg/1280px-Shake_Shack_-_August_2025_-_Sarah_Stierch_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Shake_Shack_-_August_2025_-_Sarah_Stierch_11.jpg",
+          "licence": "CC0",
+          "author": "Missvain",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Shake_Shack_-_August_2025_-_Sarah_Stierch_11.jpg/1280px-Shake_Shack_-_August_2025_-_Sarah_Stierch_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Shake Shack - August 2025 - Sarah Stierch 11.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Shake_Shack_-_August_2025_-_Sarah_Stierch_13.jpg/1280px-Shake_Shack_-_August_2025_-_Sarah_Stierch_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Shake_Shack_-_August_2025_-_Sarah_Stierch_13.jpg",
+          "licence": "CC0",
+          "author": "Missvain",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Shake_Shack_-_August_2025_-_Sarah_Stierch_13.jpg/1280px-Shake_Shack_-_August_2025_-_Sarah_Stierch_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Shake Shack - August 2025 - Sarah Stierch 13.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Shake_Shack_at_One_Bangkok_%282025%29_-_img_01.jpg/1280px-Shake_Shack_at_One_Bangkok_%282025%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Shake_Shack_at_One_Bangkok_(2025)_-_img_01.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Chainwit.",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Shake_Shack_at_One_Bangkok_%282025%29_-_img_01.jpg/1280px-Shake_Shack_at_One_Bangkok_%282025%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Shake Shack at One Bangkok (2025) - img 01.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Shake_Shack_at_One_Bangkok_%282025%29_-_img_02.jpg/1280px-Shake_Shack_at_One_Bangkok_%282025%29_-_img_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Shake_Shack_at_One_Bangkok_(2025)_-_img_02.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Chainwit.",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Shake_Shack_at_One_Bangkok_%282025%29_-_img_02.jpg/1280px-Shake_Shack_at_One_Bangkok_%282025%29_-_img_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Shake Shack at One Bangkok (2025) - img 02.jpg"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Shake Shack food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "five-guys",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "فايف قايز",
+      "nameEn": "Five Guys",
+      "aliases": [
+        "فايف جايز",
+        "فايف غايز"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/five-guys",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Five Guys food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "applebees",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "أبلبيز",
+      "nameEn": "Applebee's",
+      "aliases": [
+        "ابلبيز",
+        "Applebees"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/applebee%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Applebee%27s%2C_Coral_Springs.jpg/1280px-Applebee%27s%2C_Coral_Springs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Applebee%27s,_Coral_Springs.jpg",
+          "licence": "CC BY-SA 3.0",
+          "author": "Afl2784 (talk)",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Applebee%27s%2C_Coral_Springs.jpg/1280px-Applebee%27s%2C_Coral_Springs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Applebee's, Coral Springs.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Applebee%27s_%28Ukiah%2C_California%29_-_April_2023_-_Sarah_Stierch_03.jpg/1280px-Applebee%27s_%28Ukiah%2C_California%29_-_April_2023_-_Sarah_Stierch_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Applebee%27s_(Ukiah,_California)_-_April_2023_-_Sarah_Stierch_03.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Missvain",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Applebee%27s_%28Ukiah%2C_California%29_-_April_2023_-_Sarah_Stierch_03.jpg/1280px-Applebee%27s_%28Ukiah%2C_California%29_-_April_2023_-_Sarah_Stierch_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Applebee's (Ukiah, California) - April 2023 - Sarah Stierch 03.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Applebee%27s_-_August_2023_-_Sarah_Stierch_02.jpg/1280px-Applebee%27s_-_August_2023_-_Sarah_Stierch_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Applebee%27s_-_August_2023_-_Sarah_Stierch_02.jpg",
+          "licence": "CC BY 4.0",
+          "author": "Missvain",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Applebee%27s_-_August_2023_-_Sarah_Stierch_02.jpg/1280px-Applebee%27s_-_August_2023_-_Sarah_Stierch_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Applebee's - August 2023 - Sarah Stierch 02.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Applebee%27s_-_Fiesta_Lime_Chicken.jpg/1280px-Applebee%27s_-_Fiesta_Lime_Chicken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Applebee%27s_-_Fiesta_Lime_Chicken.jpg",
+          "licence": "CC BY 2.0",
+          "author": "Elsie Hui",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Applebee%27s_-_Fiesta_Lime_Chicken.jpg/1280px-Applebee%27s_-_Fiesta_Lime_Chicken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Applebee's - Fiesta Lime Chicken.jpg"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Applebee's food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "chilis",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "تشيليز",
+      "nameEn": "Chili's",
+      "aliases": [
+        "تشليز",
+        "Chilis"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/chili%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Chili's food",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "starbucks",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "ستاربكس",
+      "nameEn": "Starbucks",
+      "aliases": [
+        "ستار بكس",
+        "ستاربوكس"
+      ],
+      "prompt": "وش هالكافيه؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/starbucks",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hot_Starbucks_Coffee.jpg/1280px-Hot_Starbucks_Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Hot_Starbucks_Coffee.jpg",
+          "licence": "CC BY 2.0",
+          "author": "frankieleon",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hot_Starbucks_Coffee.jpg/1280px-Hot_Starbucks_Coffee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Hot Starbucks Coffee.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Starbucks_Coffee_restaurant.png/1280px-Starbucks_Coffee_restaurant.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Starbucks_Coffee_restaurant.png",
+          "licence": "CC0",
+          "author": "TylerMascola",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Starbucks_Coffee_restaurant.png/1280px-Starbucks_Coffee_restaurant.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Starbucks Coffee restaurant.png"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Starbucks_Eagles_Landing.jpg/1280px-Starbucks_Eagles_Landing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Starbucks_Eagles_Landing.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Andrepoiy",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Starbucks_Eagles_Landing.jpg/1280px-Starbucks_Eagles_Landing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Starbucks Eagles Landing.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Starbucks_Fresno.jpg/1280px-Starbucks_Fresno.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Starbucks_Fresno.jpg",
+          "licence": "CC BY 4.0",
+          "author": "DoulosBen",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Starbucks_Fresno.jpg/1280px-Starbucks_Fresno.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Starbucks Fresno.jpg"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Starbucks",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "barns",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "بارنز",
+      "nameEn": "Barn's",
+      "aliases": [
+        "Barns",
+        "بارنز كافيه"
+      ],
+      "prompt": "وش هالكافيه؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/barn%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Barn's",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "half-million",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "هاف مليون",
+      "nameEn": "Half Million",
+      "aliases": [
+        "هاف ميليون"
+      ],
+      "prompt": "وش هالكافيه؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/half-million",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Half_Million_Alkharj_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Half_Million_Alkharj_Road.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Half Million",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Half_Million_Alkharj_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "File:Half Million Alkharj Road.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Half_Million_Camp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Half_Million_Camp.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Half Million",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Half_Million_Camp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "File:Half Million Camp.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Half_Million_Camp_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Half_Million_Camp_2.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Half Million",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/89/Half_Million_Camp_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "File:Half Million Camp 2.jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Half_Million_Riyadh_Boulevard_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Half_Million_Riyadh_Boulevard_City.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Half Million",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Half_Million_Riyadh_Boulevard_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "File:Half Million Riyadh Boulevard City.jpg"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Half Million",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "dr-cafe",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "د. كيف",
+      "nameEn": "Dr.Cafe",
+      "aliases": [
+        "دكتور كيف",
+        "د كيف",
+        "Dr Cafe",
+        "Dr. Cafe Coffee"
+      ],
+      "prompt": "وش هالكافيه؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/dr.cafe",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Dr.Cafe",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "dunkin",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "دانكن",
+      "nameEn": "Dunkin'",
+      "aliases": [
+        "دنكن",
+        "دانكن دونتس",
+        "Dunkin Donuts",
+        "Dunkin"
+      ],
+      "prompt": "وش هالمحل؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/dunkin%27",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Dunkin'",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "baskin-robbins",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "باسكن روبنز",
+      "nameEn": "Baskin-Robbins",
+      "aliases": [
+        "باسكن",
+        "باسكن روبينز",
+        "Baskin Robbins"
+      ],
+      "prompt": "وش هالمحل؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/baskin-robbins",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Baskin-Robbins",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "big-mac-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "بيق ماك",
+      "nameEn": "Big Mac",
+      "aliases": [
+        "بيج ماك",
+        "بق ماك",
+        "بيغ ماك"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "ماكدونالدز",
+        "nameEn": "McDonald's"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/big-mac",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Big Mac",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "mcflurry-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "ماك فلوري",
+      "nameEn": "McFlurry",
+      "aliases": [
+        "ماكفلوري",
+        "مكفلوري"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "ماكدونالدز",
+        "nameEn": "McDonald's"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/mcflurry",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/McFlurry_%2810910146423%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:McFlurry_(10910146423).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Gloria Maria Tendero Reolid",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/94/McFlurry_%2810910146423%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "File:McFlurry (10910146423).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/McFlurry_%282846387960%29.jpg/1280px-McFlurry_%282846387960%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:McFlurry_(2846387960).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Jason Ippolito from Los Angeles",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/McFlurry_%282846387960%29.jpg/1280px-McFlurry_%282846387960%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:McFlurry (2846387960).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/McFlurry_%28408633788%29.jpg/1280px-McFlurry_%28408633788%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:McFlurry_(408633788).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Ben Aston",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/McFlurry_%28408633788%29.jpg/1280px-McFlurry_%28408633788%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:McFlurry (408633788).jpg"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/McFlurry_%287463586478%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:McFlurry_(7463586478).jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Wilner J",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/0f/McFlurry_%287463586478%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "File:McFlurry (7463586478).jpg"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "McFlurry",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "whopper-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "وبر",
+      "nameEn": "Whopper",
+      "aliases": [
+        "ووبر",
+        "وبر برجر كنج"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "برجر كنج",
+        "nameEn": "Burger King"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/whopper",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/BK_Whopper.JPG/1280px-BK_Whopper.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:BK_Whopper.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "BrokenSphere",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/BK_Whopper.JPG/1280px-BK_Whopper.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:BK Whopper.JPG"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BK_Windows7_Whopper.JPG/1280px-BK_Windows7_Whopper.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:BK_Windows7_Whopper.JPG",
+          "licence": "CC BY-SA 3.0",
+          "author": "Tomomori",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/BK_Windows7_Whopper.JPG/1280px-BK_Windows7_Whopper.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:BK Windows7 Whopper.JPG"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Burger_King_Whopper_Combo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Burger_King_Whopper_Combo.jpg",
+          "licence": "Public domain",
+          "author": "user Siqbal",
+          "source": "commons",
+          "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/91/Burger_King_Whopper_Combo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "note": "File:Burger King Whopper Combo.jpg"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Whopper",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "zinger-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "زنجر",
+      "nameEn": "Zinger",
+      "aliases": [
+        "زينجر",
+        "زنقر",
+        "Zinger burger"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "كنتاكي",
+        "nameEn": "KFC"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/zinger",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/CMC_Zinger_002.jpg/1280px-CMC_Zinger_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:CMC_Zinger_002.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "JustAnotherCarDesigner",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/CMC_Zinger_002.jpg/1280px-CMC_Zinger_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:CMC Zinger 002.jpg"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Zinger",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "twister-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "تويستر",
+      "nameEn": "Twister",
+      "aliases": [
+        "تويستر كنتاكي",
+        "KFC Twister"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "كنتاكي",
+        "nameEn": "KFC"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/twister",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Twister",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "albaik-broast-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "بروستد البيك",
+      "nameEn": "Albaik broasted chicken",
+      "aliases": [
+        "بروستد",
+        "بروست",
+        "دجاج البيك",
+        "Broast"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "البيك",
+        "nameEn": "Albaik"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/albaik-broasted-chicken",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/ALBAIK_%D8%A7%D9%84%D8%A8%D9%8A%D9%83_%285244462567%29.jpg/1280px-ALBAIK_%D8%A7%D9%84%D8%A8%D9%8A%D9%83_%285244462567%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:ALBAIK_%D8%A7%D9%84%D8%A8%D9%8A%D9%83_(5244462567).jpg",
+          "licence": "CC BY 2.0",
+          "author": "Basheer Olakara",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/ALBAIK_%D8%A7%D9%84%D8%A8%D9%8A%D9%83_%285244462567%29.jpg/1280px-ALBAIK_%D8%A7%D9%84%D8%A8%D9%8A%D9%83_%285244462567%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:ALBAIK البيك (5244462567).jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Albaik_enjoyer.jpg/1280px-Albaik_enjoyer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Albaik_enjoyer.jpg",
+          "licence": "CC BY-SA 4.0",
+          "author": "Thesadcactus",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Albaik_enjoyer.jpg/1280px-Albaik_enjoyer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "File:Albaik enjoyer.jpg"
+        }
+      ],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Albaik broasted chicken",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "albaik-masahab-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "مسحب البيك",
+      "nameEn": "Albaik chicken strips",
+      "aliases": [
+        "مسحب",
+        "مسحب دجاج"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "البيك",
+        "nameEn": "Albaik"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/albaik-chicken-strips",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Albaik chicken strips",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "saroukh-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "شاورما صاروخ",
+      "nameEn": "Saroukh shawarma",
+      "aliases": [
+        "صاروخ",
+        "صاروخ شاورمر"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "شاورمر",
+        "nameEn": "Shawarmer"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/saroukh-shawarma",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Saroukh shawarma",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
+    },
+    {
+      "key": "crazy-bread-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "كريزي بريد",
+      "nameEn": "Crazy Bread",
+      "aliases": [
+        "Crazy bread"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "ليتل سيزرز",
+        "nameEn": "Little Caesars"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/crazy-bread",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "candidates": [],
+      "addedAt": "2026-12-21",
+      "candidatesSearched": {
+        "query": "Crazy Bread",
+        "at": "2026-12-21",
+        "sources": [
+          "commons",
+          "openverse"
+        ]
+      }
     }
   ]
 }

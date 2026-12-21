@@ -60,6 +60,12 @@ export interface BombPictureRecord {
   aliases: string[];
   /** The question this subject is asked with. */
   prompt: string;
+  /**
+   * The family template the subject belongs to (`which-place`,
+   * `signature-dish`…). A slot of that template draws it first, and the item
+   * is recorded under it, not under the template the slot was given.
+   */
+  variant?: string;
   image: PinnedMedia;
 }
 
@@ -121,9 +127,11 @@ export function readBombPictureFile(raw: unknown): BombPictureRecord[] {
     seen.add(key);
     const answerFirst = text(row?.answerFirst);
     const kind = text(row?.kind);
+    const variant = text(row?.variant);
     records.push({
       key,
       familyKey,
+      ...(variant ? { variant } : {}),
       answerFirst:
         answerFirst === 'en' || answerFirst === 'ar'
           ? answerFirst
@@ -178,12 +186,23 @@ export function planBombPicture(input: {
   used: ReadonlySet<string>;
   /** The slot's family; `food-photo` when not given. */
   familyKey?: string;
+  /** The slot's template: a subject of that template is drawn first. */
+  variantKey?: string;
 }): BombPicturePlan | null {
   const familyKey = input.familyKey ?? BOMB_PICTURE_FAMILY;
-  const deck = shuffled(
+  const shuffledDeck = shuffled(
     input.records.filter((record) => record.familyKey === familyKey),
     seededRandom(`bomb-pictures:${input.jobId}`),
   );
+  // «وش هالوجبة؟» and «وش هالمطعم؟» are two templates of one family
+  // (restaurants, 2026-12-21): a slot asked for one takes that one's
+  // subjects before it falls back to any other the list still has.
+  const deck = input.variantKey
+    ? [
+        ...shuffledDeck.filter((record) => record.variant === input.variantKey),
+        ...shuffledDeck.filter((record) => record.variant !== input.variantKey),
+      ]
+    : shuffledDeck;
   for (const record of deck) {
     const entityId = bombPictureEntityId(
       input.worldKey,
@@ -266,4 +285,208 @@ export function buildBombPictureCandidate(input: {
       },
     },
   };
+}
+
+/**
+ * Every subject the list names, with or without a picked picture: the names
+ * the Scope accepts for a subject when a slot falls back to an open search
+ * (#641). A subject with no picture is not drawn, but its names are still the
+ * owner's ruling on how players say it.
+ */
+export interface BombPictureSubject {
+  key: string;
+  familyKey: string;
+  variant?: string;
+  nameAr: string;
+  nameEn: string;
+  aliases: string[];
+  /**
+   * Names a picture of this subject may also carry without being another
+   * subject: the chain of a signature item (`chain`), the signature item of
+   * a chain (`item`). A Whopper is a picture of Burger King.
+   */
+  related: string[];
+}
+
+const namesOf = (value: unknown): string[] => {
+  const row = (value ?? {}) as Record<string, unknown>;
+  return [
+    text(row.nameAr),
+    text(row.nameEn),
+    ...(Array.isArray(row.aliases) ? row.aliases.map(text) : []),
+  ].filter(Boolean);
+};
+
+export function readBombPictureSubjects(raw: unknown): BombPictureSubject[] {
+  const file = raw as { subjects?: unknown; families?: unknown } | null;
+  const rows = file?.subjects;
+  if (!Array.isArray(rows)) return [];
+  const served = Array.isArray(file?.families)
+    ? new Set(file.families.map((family) => text(family)))
+    : null;
+  const subjects: BombPictureSubject[] = [];
+  const seen = new Set<string>();
+  for (const row of rows as Array<Record<string, unknown> | null>) {
+    const key = text(row?.key);
+    const nameAr = text(row?.nameAr);
+    const nameEn = text(row?.nameEn);
+    const familyKey = text(row?.family) || BOMB_PICTURE_FAMILY;
+    if (!key || !nameAr || !nameEn || seen.has(key)) continue;
+    if (served && !served.has(familyKey)) continue;
+    seen.add(key);
+    const variant = text(row?.variant);
+    subjects.push({
+      key,
+      familyKey,
+      ...(variant ? { variant } : {}),
+      nameAr,
+      nameEn,
+      aliases: (Array.isArray(row?.aliases) ? row.aliases : [])
+        .map((alias) => text(alias))
+        .filter(Boolean),
+      related: [...namesOf(row?.item), ...namesOf(row?.chain)],
+    });
+  }
+  return subjects;
+}
+
+const fold = (value: string): string[] =>
+  normalizeAnswer(value)
+    .split(' ')
+    .map((word) => normalizeAnswer(word))
+    .filter(Boolean);
+
+/** Whether `name` appears, word for word, in `words`. */
+const namedIn = (name: string, words: readonly string[]): boolean => {
+  const target = fold(name);
+  if (!target.length) return false;
+  for (let at = 0; at + target.length <= words.length; at += 1)
+    if (target.every((word, offset) => words[at + offset] === word))
+      return true;
+  return false;
+};
+
+/**
+ * The names that, written in a picture's subject, say which subject it is.
+ * A one-word alias shorter than five letters («قهوة», «كرك», «ماك», «BK») is
+ * left out: it is a word many subjects' pictures carry.
+ */
+const subjectNames = (subject: BombPictureSubject): string[] => [
+  subject.nameAr,
+  subject.nameEn,
+  ...subject.aliases.filter((alias) => {
+    const words = fold(alias);
+    return words.length > 1 || (words[0] ?? '').length >= 5;
+  }),
+  ...subject.related.filter((name) => {
+    const words = fold(name);
+    return words.length > 1 || (words[0] ?? '').length >= 5;
+  }),
+];
+
+export const BOMB_PICTURE_ANSWER_NOT_LISTED = 'BOMB_PICTURE_ANSWER_NOT_LISTED';
+export const BOMB_PICTURE_SUBJECT_CONFLICT = 'BOMB_PICTURE_SUBJECT_CONFLICT';
+
+/** What the engine records on an open item of a listed family. */
+export type BombPictureOpenStamp =
+  | { status: 'matched'; subject: string }
+  | { status: 'unlisted' }
+  | { status: 'conflict'; subject: string; named: string };
+
+/**
+ * An item of a listed family that no picked picture was left for, so the
+ * model named the subject and the media step searched for it (#641).
+ *
+ * Food prod jobs 6b2961cc and 6b29657a (2026-12-21): «هرفي» was asked on a
+ * picture searched as «Al Baik Broasted chicken meal», «أبلبيز» on a Popeyes
+ * sandwich, «صفاوي» on «Sukkari dates close-up»; «عجوة», «مجدول», «صقعي»
+ * and «كودو» were accepted under one name only. The list already held the
+ * names; nothing read them.
+ *
+ * - The answer must be a subject the list names (`unlisted` otherwise), and
+ *   it is accepted under every name the list gives it.
+ * - The picture's subject must not name another listed subject, unless that
+ *   one belongs to the answer (`related`), or also names the answer.
+ */
+export function reviewOpenBombPicture(input: {
+  subjects: readonly BombPictureSubject[];
+  familyKey: string;
+  acceptedAnswers: readonly unknown[];
+  pictureSubjects: readonly unknown[];
+}): { stamp: BombPictureOpenStamp; acceptedAnswers: string[] } {
+  const family = input.subjects.filter(
+    (subject) => subject.familyKey === input.familyKey,
+  );
+  const given = input.acceptedAnswers.filter(
+    (answer): answer is string => typeof answer === 'string' && !!answer.trim(),
+  );
+  const folded = new Set(given.map(normalizeAnswer).filter(Boolean));
+  const isAnswer = (name: string) => folded.has(normalizeAnswer(name));
+  const own = (subject: BombPictureSubject) =>
+    [subject.nameAr, subject.nameEn, ...subject.aliases].some(isAnswer);
+  const answerSubject = family.find(own);
+  if (!answerSubject)
+    return { stamp: { status: 'unlisted' }, acceptedAnswers: given };
+  const accepted: string[] = [];
+  const seen = new Set<string>();
+  for (const name of [
+    ...given,
+    answerSubject.nameAr,
+    answerSubject.nameEn,
+    ...answerSubject.aliases,
+  ]) {
+    const key = normalizeAnswer(name);
+    if (!key || seen.has(key) || accepted.length === MAX_ACCEPTED) continue;
+    seen.add(key);
+    accepted.push(name);
+  }
+  const words = input.pictureSubjects
+    .filter((value): value is string => typeof value === 'string')
+    .map(fold);
+  const named = family.filter((subject) =>
+    subjectNames(subject).some((name) =>
+      words.some((subjectWords) => namedIn(name, subjectWords)),
+    ),
+  );
+  const belongs = (subject: BombPictureSubject) =>
+    own(subject) || subject.related.some(isAnswer);
+  if (named.length && !named.some(belongs)) {
+    return {
+      stamp: {
+        status: 'conflict',
+        subject: answerSubject.nameAr,
+        named: named[0].nameAr,
+      },
+      acceptedAnswers: accepted,
+    };
+  }
+  return {
+    stamp: { status: 'matched', subject: answerSubject.nameAr },
+    acceptedAnswers: accepted,
+  };
+}
+
+/**
+ * What the model is told about a listed-family slot no picked picture was
+ * left for: name one of the list's subjects, the slot's template first.
+ */
+export function bombPictureOpenBrief(input: {
+  subjects: readonly BombPictureSubject[];
+  familyKey: string;
+  variantKey?: string;
+}): string {
+  const family = input.subjects.filter(
+    (subject) => subject.familyKey === input.familyKey,
+  );
+  const ofVariant = input.variantKey
+    ? family.filter((subject) => subject.variant === input.variantKey)
+    : [];
+  const listed = (ofVariant.length ? ofVariant : family)
+    .map((subject) => `${subject.nameAr} (${subject.nameEn})`)
+    .join('، ');
+  return (
+    `The answer must be one of this Scope's listed subjects: ${listed}. ` +
+    `Write its name exactly as listed, set imageSubject to its English name, ` +
+    `and describe a picture that shows that subject itself — never another listed one, and no name, logo text, menu or sign in view.`
+  );
 }
