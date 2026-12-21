@@ -31,6 +31,7 @@ import {
 import { LiveSessionActor } from '../application/live-session-actor';
 import { ParticipantCredentialService } from '../application/participant-credential.service';
 import { eligibleParticipantsOf } from '../application/start-top5.use-case';
+import { SavedVoiceClipService } from '../application/saved-voice-clip.service';
 import { SubmitGameplayCommand } from '../application/submit-gameplay-command.use-case';
 import {
   VOICE_MIMIC_CLIP_MAX_BYTES,
@@ -102,6 +103,12 @@ export class SubmitVoiceMimicDto {
   @IsOptional()
   @IsBoolean()
   skip?: boolean;
+}
+
+export class VoiceClipConsentDto {
+  /** Which consent wording the player was shown. */
+  @IsString()
+  consentVersion!: string;
 }
 
 function extractReferenceAudioUrl(media: unknown): string | null {
@@ -181,6 +188,7 @@ export class ClosestVoiceMimicController {
     private readonly submitCommand: SubmitGameplayCommand,
     private readonly participantCredentials: ParticipantCredentialService,
     private readonly jwt: JwtService,
+    private readonly savedClips: SavedVoiceClipService,
   ) {}
 
   /**
@@ -308,7 +316,13 @@ export class ClosestVoiceMimicController {
       return { received: true as const, snapshot };
     }
 
-    const clipId = this.clips.save({ sessionId, teamId, ...take });
+    const clipId = this.clips.save({
+      sessionId,
+      teamId,
+      participantId,
+      ...(body.durationMs !== undefined ? { durationMs: body.durationMs } : {}),
+      ...take,
+    });
     let snapshot;
     try {
       snapshot = await this.executeWithRetry({
@@ -339,6 +353,34 @@ export class ClosestVoiceMimicController {
       durationMs: body.durationMs,
     });
     return { received: true as const, snapshot };
+  }
+
+  /**
+   * The player who recorded a take agreed to keep and publish it. Nothing is
+   * sent for a no, or for no answer: the take then expires by itself.
+   */
+  @UseGuards(ParticipantCredentialGuard)
+  @Post('voice-mimic-clips/:clipId/consent')
+  async consentToKeepClip(
+    @Param('sessionId') sessionId: string,
+    @Param('clipId') clipId: string,
+    @Body() body: VoiceClipConsentDto,
+    @CurrentLiveParticipant()
+    participant: { actor: LiveSessionActor },
+  ) {
+    if (
+      participant.actor.kind !== 'participant' ||
+      participant.actor.sessionId !== sessionId
+    ) {
+      throw new LiveSessionForbiddenError();
+    }
+    await this.savedClips.saveWithConsent({
+      sessionId,
+      clipId,
+      participantId: participant.actor.participantId,
+      consentVersion: body.consentVersion,
+    });
+    return { saved: true as const };
   }
 
   @Get('voice-mimic-clips/:clipId')

@@ -1,6 +1,7 @@
 import { ConfigService } from '@nestjs/config';
 import {
   DisabledMediaObjectStorage,
+  R2MediaObjectStorage,
   createMediaObjectStorage,
   normalizeKey,
 } from './media-object-storage';
@@ -79,5 +80,24 @@ describe('DisabledMediaObjectStorage', () => {
     const storage = new DisabledMediaObjectStorage();
     await expect(storage.put()).resolves.toBeUndefined();
     await expect(storage.remove()).resolves.toBeUndefined();
+  });
+});
+
+describe('deleting an object', () => {
+  const failing = () => {
+    const storage = new R2MediaObjectStorage({
+      endpoint: 'https://r2.example',
+      bucket: 'b',
+      accessKeyId: 'k',
+      secretAccessKey: 's',
+    });
+    const client = (storage as unknown as { client: { send: unknown } }).client;
+    client.send = () => Promise.reject(new Error('503'));
+    return storage;
+  };
+
+  it('lets a mirror clean-up fail quietly, and a promised deletion loudly', async () => {
+    await expect(failing().remove('a')).resolves.toBeUndefined();
+    await expect(failing().erase('a')).rejects.toThrow('503');
   });
 });

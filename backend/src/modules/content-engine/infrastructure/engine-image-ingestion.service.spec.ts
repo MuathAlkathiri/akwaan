@@ -78,6 +78,7 @@ describe('EngineImageIngestionService', () => {
         async () => undefined,
       ),
       remove: jest.fn<Promise<void>, [string]>(async () => undefined),
+      erase: jest.fn<Promise<void>, [string]>(async () => undefined),
       get: jest.fn<Promise<StoredObject | null>, [string]>(async () => null),
       publicUrl: jest.fn<string | undefined, [string]>(() => undefined),
     };

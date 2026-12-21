@@ -26,6 +26,7 @@ const mocks = vi.hoisted(() => ({
   submitClosestVoiceMimic: vi.fn(),
   fetchVoiceMimicClipBlobUrl: vi.fn(),
   resolveLiveSessionAuthToken: vi.fn(),
+  consentToKeepVoiceClip: vi.fn(),
 }));
 
 vi.mock("@/features/live-game-session/hooks/live-session-context", () => ({
@@ -69,6 +70,7 @@ vi.mock(
       typeof import("@/features/live-game-session/api/live-session-api")
     >()),
     submitClosestVoiceMimic: mocks.submitClosestVoiceMimic,
+    consentToKeepVoiceClip: mocks.consentToKeepVoiceClip,
     fetchVoiceMimicClipBlobUrl: mocks.fetchVoiceMimicClipBlobUrl,
     resolveLiveSessionAuthToken: mocks.resolveLiveSessionAuthToken,
   }),
@@ -210,6 +212,7 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
     mocks.gameplayCommand.mockReset();
     mocks.resync.mockReset();
     mocks.submitClosestVoiceMimic.mockReset();
+    mocks.consentToKeepVoiceClip.mockReset().mockResolvedValue(undefined);
     mocks.fetchVoiceMimicClipBlobUrl.mockReset();
     mocks.resolveLiveSessionAuthToken.mockReset();
     mocks.resolveLiveSessionAuthToken.mockReturnValue("participant-token-123");
@@ -859,6 +862,95 @@ describe("مين أقرب — تقليد الصوت (voice-mimic)", () => {
             {},
           ),
         ).toBeUndefined();
+      });
+    });
+
+    describe("asking to keep a take", () => {
+      const reveal = (own: Record<string, unknown> = {}) => (
+        <ClosestGameplayPanel
+          runtime={makeRuntime({
+            phase: "revealed",
+            isAssignedActor: false,
+            revealedResultJson: JSON.stringify({
+              itemIndex: 0,
+              correctValue: 100,
+              sliderMode: "voice-mimic",
+              answers: { "team-1": 84, "team-2": 71 },
+              distances: { "team-1": 16, "team-2": 29 },
+              winnerTeamId: "team-1",
+              tie: false,
+              voiceClips: { "team-1": "clip-a", "team-2": "clip-b" },
+              voiceComments: { "team-1": "حلو", "team-2": "زين" },
+            }),
+            ...own,
+          })}
+        />
+      );
+      const own = { ownVoiceClipId: "clip-a" };
+
+      it("asks the player who recorded it, with nothing chosen for them", () => {
+        mocks.phone = true;
+        render(reveal(own));
+        const question = screen.getByTestId("voice-clip-consent");
+        expect(question.textContent).toContain(
+          "نحفظ صوتك وننشره في حسابات أكوان؟",
+        );
+        expect(question.textContent).toContain("18 سنة أو أكثر");
+        expect(question.textContent).toContain("support@playakwaan.com");
+        expect(question.querySelector("input,[aria-pressed='true']")).toBeNull();
+        expect(mocks.consentToKeepVoiceClip).not.toHaveBeenCalled();
+      });
+
+      it("asks nobody else: not another phone, and never the room's screen", async () => {
+        mocks.phone = true;
+        const { unmount } = render(reveal());
+        expect(screen.queryByTestId("voice-clip-consent")).toBeNull();
+        unmount();
+        mocks.phone = false;
+        mocks.fetchVoiceMimicClipBlobUrl.mockResolvedValue("blob:clip");
+        await act(async () => {
+          render(reveal(own));
+        });
+        expect(screen.queryByTestId("voice-clip-consent")).toBeNull();
+      });
+
+      it("sends a yes once, with the wording it was given to", async () => {
+        mocks.phone = true;
+        render(reveal(own));
+        const yes = screen.getByTestId("voice-clip-consent-yes");
+        fireEvent.click(yes);
+        fireEvent.click(yes);
+        await screen.findByText("وصلت موافقتك، وحفظنا صوتك.");
+        expect(mocks.consentToKeepVoiceClip).toHaveBeenCalledTimes(1);
+        expect(mocks.consentToKeepVoiceClip).toHaveBeenCalledWith(
+          "session-1",
+          "participant-token-123",
+          "clip-a",
+          "2026-12-22",
+        );
+      });
+
+      it("sends nothing for a no, and stops asking", () => {
+        mocks.phone = true;
+        const view = render(reveal(own));
+        fireEvent.click(screen.getByTestId("voice-clip-consent-no"));
+        view.rerender(reveal(own));
+        expect(screen.queryByTestId("voice-clip-consent-yes")).toBeNull();
+        expect(view.container.textContent).toContain("ما راح نحفظ صوتك.");
+        expect(mocks.consentToKeepVoiceClip).not.toHaveBeenCalled();
+      });
+
+      it("lets a failed yes be tried again, unless the take is gone", async () => {
+        mocks.phone = true;
+        mocks.consentToKeepVoiceClip
+          .mockRejectedValueOnce(new Error("offline"))
+          .mockRejectedValueOnce({ response: { status: 410 } });
+        render(reveal(own));
+        fireEvent.click(screen.getByTestId("voice-clip-consent-yes"));
+        await screen.findByText("ما قدرنا نحفظه. جرّب مرة ثانية.");
+        fireEvent.click(screen.getByTestId("voice-clip-consent-yes"));
+        await screen.findByText("راح التسجيل قبل ما نحفظه.");
+        expect(screen.queryByTestId("voice-clip-consent-yes")).toBeNull();
       });
     });
 

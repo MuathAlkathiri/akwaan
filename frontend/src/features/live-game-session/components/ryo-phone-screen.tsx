@@ -455,7 +455,10 @@ export function RyoPhoneAfter({
   delta: number;
   title: string;
   line: string;
-  /** «عجبني السؤال» / «فيه غلط؟», as the shell offers them. */
+  /**
+   * «عجبني السؤال» / «فيه غلط؟», as the shell offers them; or the question
+   * about keeping a voice take. Above the way on, never instead of it.
+   */
   verdict?: ReactNode;
   nav:
     | { kind: "button"; label: string; onClick: () => void; busy: boolean }

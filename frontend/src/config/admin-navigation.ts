@@ -6,6 +6,7 @@ import {
   Network,
   Gift,
   MessageSquareIcon,
+  Mic,
   SpellCheck,
   Receipt,
   History,
@@ -55,6 +56,15 @@ export const adminNavigation: AdminNavigationItem[] = [
     showOnDashboard: true,
     dashboardTitle: "ملاحظات اللاعبين",
     dashboardDescription: "الأسئلة اللي بلّغ عنها اللاعبين إن فيها غلط، واللي عجبتهم.",
+  },
+  {
+    label: "أصوات اللاعبين",
+    href: "/admin/voice-clips",
+    icon: Mic,
+    showOnDashboard: true,
+    dashboardTitle: "أصوات اللاعبين",
+    dashboardDescription:
+      "تقليدات وافق أصحابها على حفظها ونشرها: اسمعها، نزّلها، أو احذفها.",
   },
   {
     label: "الإجابات البديلة",

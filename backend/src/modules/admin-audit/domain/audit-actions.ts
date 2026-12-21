@@ -82,6 +82,7 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
     'سحب شرح تحدي من عالم',
   ),
   'AdminMediaRightsController.record': content('سجّل حقوق صورة'),
+  'SavedVoiceClipsAdminController.remove': content('حذف مقطع صوت لاعب'),
 
   // Content engine
   'ContentEngineReviewController.edit': engine('عدّل سؤال من المحرك'),

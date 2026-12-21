@@ -35,6 +35,7 @@ import { useLiveSession } from "../hooks/live-session-context";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { MarhalaQuestionAudio } from "./marhala-screen";
+import { VoiceClipConsent } from "./voice-clip-consent";
 import {
   VoiceMimicRecorder,
   type VoiceMimicSubmissionPayload,
@@ -1010,6 +1011,9 @@ export function ClosestGameplayPanel({
     // The phone: how it went for this team, and the way on.
     const ownTeamId = actorTeamId || ownTeamOfPhone;
     const ownSlot = teamIdentityOf(ownTeamId, allTeams).slot;
+    // Sent only to the phone that recorded the take.
+    const ownVoiceClipId =
+      typeof state.ownVoiceClipId === "string" ? state.ownVoiceClipId : null;
     return (
       <RyoPhoneAfter
         slot={ownSlot}
@@ -1033,6 +1037,17 @@ export function ClosestGameplayPanel({
                 ? result.voiceComments[ownTeamId]!
                 : ""
         }
+        {...(ownVoiceClipId
+          ? {
+              verdict: (
+                <VoiceClipConsent
+                  key={ownVoiceClipId}
+                  sessionId={runtime.sessionId}
+                  clipId={ownVoiceClipId}
+                />
+              ),
+            }
+          : {})}
         nav={
           advanceButton
             ? {

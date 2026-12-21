@@ -10,6 +10,8 @@ export const VOICE_MIMIC_CLIP_MAX_ENTRIES = 200;
 interface StoredVoiceMimicClip {
   sessionId: string;
   teamId: string;
+  participantId?: string;
+  durationMs?: number;
   buffer: Buffer;
   mimeType: string;
   expiresAt: number;
@@ -18,6 +20,9 @@ interface StoredVoiceMimicClip {
 export interface SaveVoiceMimicClipInput {
   sessionId: string;
   teamId: string;
+  /** Who recorded it: the only one who may agree to keep it. */
+  participantId?: string;
+  durationMs?: number;
   buffer: Buffer;
   mimeType: string;
 }
@@ -27,11 +32,17 @@ export interface VoiceMimicClipPayload {
   mimeType: string;
 }
 
+export interface HeldVoiceMimicClip extends VoiceMimicClipPayload {
+  teamId: string;
+  participantId?: string;
+  durationMs?: number;
+}
+
 /**
  * Process-local ephemeral storage for short player voice-mimic takes during a
- * live Closest round. Clips live in memory only (never DB or object storage),
- * expire automatically after 5 minutes, and are strictly bounded by size and
- * total entry count.
+ * live Closest round. Clips live in memory only, expire automatically after 5
+ * minutes, and are strictly bounded by size and total entry count. One leaves
+ * memory only when its player agrees to it (`SavedVoiceClipService`).
  */
 @Injectable()
 export class VoiceMimicClipStore {
@@ -65,6 +76,10 @@ export class VoiceMimicClipStore {
     this.entries.set(clipId, {
       sessionId: input.sessionId,
       teamId: input.teamId,
+      ...(input.participantId ? { participantId: input.participantId } : {}),
+      ...(input.durationMs !== undefined
+        ? { durationMs: input.durationMs }
+        : {}),
       buffer: Buffer.from(input.buffer),
       mimeType,
       expiresAt: now + VOICE_MIMIC_CLIP_TTL_MS,
@@ -72,7 +87,7 @@ export class VoiceMimicClipStore {
     return clipId;
   }
 
-  get(sessionId: string, clipId: string): VoiceMimicClipPayload | null {
+  get(sessionId: string, clipId: string): HeldVoiceMimicClip | null {
     const now = Date.now();
     this.pruneExpired(now);
 
@@ -83,10 +98,7 @@ export class VoiceMimicClipStore {
       this.entries.delete(clipId);
       return null;
     }
-    return {
-      buffer: entry.buffer,
-      mimeType: entry.mimeType,
-    };
+    return entry;
   }
 
   delete(sessionId: string, clipId: string): void {

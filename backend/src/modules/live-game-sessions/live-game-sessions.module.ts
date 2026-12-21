@@ -160,6 +160,13 @@ import { StartLaqathaGameplay } from './application/start-laqatha-gameplay.use-c
 import { StartFirstNoteGameplay } from './application/start-first-note-gameplay.use-case';
 import { StartEkshifniGameplay } from './application/start-ekshifni-gameplay.use-case';
 import { StartLaTahriqhaGameplay } from './application/start-la-tahriqha-gameplay.use-case';
+import { SavedVoiceClipService } from './application/saved-voice-clip.service';
+import { SavedVoiceClipRepository } from './infrastructure/saved-voice-clip.repository';
+import {
+  SavedVoiceClip,
+  SavedVoiceClipSchema,
+} from './infrastructure/saved-voice-clip.schema';
+import { SavedVoiceClipsAdminController } from './presentation/saved-voice-clips-admin.controller';
 import { VoiceMimicClipStore } from './application/voice-mimic-clip.store';
 import { VoiceMimicJudgeService } from './application/voice-mimic-judge.service';
 import { VoiceMimicJudgingService } from './application/voice-mimic-judging.service';
@@ -242,6 +249,8 @@ const applicationProviders = [
   VoiceMimicClipStore,
   VoiceMimicJudgeService,
   VoiceMimicJudgingService,
+  SavedVoiceClipRepository,
+  SavedVoiceClipService,
 ];
 
 @Module({
@@ -271,6 +280,7 @@ const applicationProviders = [
         name: BackendInstanceLeaseDocument.name,
         schema: BackendInstanceLeaseSchema,
       },
+      { name: SavedVoiceClip.name, schema: SavedVoiceClipSchema },
     ]),
   ],
   controllers: [
@@ -281,6 +291,7 @@ const applicationProviders = [
     GameplayInteractionController,
     GameplayParticipantInteractionController,
     ClosestVoiceMimicController,
+    SavedVoiceClipsAdminController,
   ],
   providers: [
     StartMarhalaGameplay,

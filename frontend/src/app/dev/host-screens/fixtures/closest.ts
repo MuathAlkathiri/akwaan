@@ -184,6 +184,44 @@ const voiceTurn = (listening: boolean) =>
     { itemIndex: 2 },
   );
 
+/** Both turns are over and the judge has not finished. */
+const voiceJudging = (actor: Record<string, unknown> = {}) =>
+  state(
+    VOICE_ITEM,
+    {
+      voiceTurnTeamId: null,
+      voiceVerdictPending: true,
+      voiceJudgingTeamId: "team-b",
+      recordOpensAt: null,
+      deadlineAt: null,
+      submissionStatusJson: JSON.stringify({ "team-a": true, "team-b": true }),
+      ...actor,
+    },
+    { itemIndex: 2 },
+  );
+
+const voiceRevealed = (result: object, actor: Record<string, unknown> = {}) => {
+  const runtime = revealed(VOICE_ITEM, JSON.stringify(result));
+  return {
+    ...runtime,
+    modeState: { ...runtime.modeState, currentItemIndex: 2, ...actor },
+  };
+};
+
+/** A take the judge could not score: nobody's item. */
+const VOICE_UNJUDGED = {
+  itemIndex: 2,
+  correctValue: 100,
+  sliderMode: "voice-mimic",
+  answers: { "team-a": null, "team-b": null },
+  distances: { "team-a": null, "team-b": null },
+  winnerTeamId: null,
+  tie: false,
+  noScoreReason: "voice-unjudged",
+  voiceClips: { "team-a": "clip-a", "team-b": "clip-b" },
+  voiceComments: { "team-a": null, "team-b": null },
+};
+
 export const closest: MechanicBenchFixture = {
   modeKey: "closest",
   challengeKey: "closest",
@@ -210,6 +248,8 @@ export const closest: MechanicBenchFixture = {
     "line-reveal-nolabel": revealed(LINE_ITEM, lineResult(false)),
     "voice-hear": voiceTurn(true),
     "voice-turn": voiceTurn(false),
+    "voice-judging": voiceJudging(),
+    "voice-unjudged": voiceRevealed(VOICE_UNJUDGED),
     "count-before": state(NUMBER_ITEM, { visibleFrom: at(3_250) }, { itemIndex: 0 }),
     count: state(NUMBER_ITEM, { visibleFrom: at(1_700) }, { itemIndex: 0 }),
     // Question 2 with a running clock; one team has locked its estimate.
@@ -290,6 +330,36 @@ export const closest: MechanicBenchFixture = {
           modeState: { ...turn.modeState, isAssignedActor: true, actorTeamId: "team-a" },
         } as BenchRuntime;
       })(),
+    },
+    // The first team's take is in; the other team records.
+    "voice-sent": {
+      participantId: "p-a1",
+      runtime: (() => {
+        const turn = voiceTurn(false);
+        return {
+          ...turn,
+          modeState: {
+            ...turn.modeState,
+            voiceTurnTeamId: "team-b",
+            submissionStatusJson: JSON.stringify({ "team-a": true, "team-b": false }),
+            isAssignedActor: true,
+            actorTeamId: "team-a",
+          },
+        } as BenchRuntime;
+      })(),
+    },
+    "voice-judging": {
+      participantId: "p-a1",
+      runtime: voiceJudging({ isAssignedActor: true, actorTeamId: "team-a" }),
+    },
+    "voice-unjudged": {
+      participantId: "p-a1",
+      runtime: voiceRevealed(VOICE_UNJUDGED, { actorTeamId: "team-a" }),
+    },
+    // The phone that recorded the take is asked whether to keep it.
+    "voice-consent": {
+      participantId: "p-a1",
+      runtime: voiceRevealed(items[2]!, { actorTeamId: "team-a", ownVoiceClipId: "clip-a" }),
     },
     // The navigator's phone: the way on is his to press.
     "reveal-navigator": {

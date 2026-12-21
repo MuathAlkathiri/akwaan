@@ -30,7 +30,10 @@ export interface StoredObject {
 export interface MediaObjectStorage {
   readonly enabled: boolean;
   put(key: string, body: Buffer, contentType?: string): Promise<void>;
+  /** Best effort: a failure is logged and swallowed. */
   remove(key: string): Promise<void>;
+  /** For a deletion somebody was promised: throws when it did not happen. */
+  erase(key: string): Promise<void>;
   /**
    * The bytes behind a key, or null when the bucket does not hold it.
    *
@@ -48,6 +51,7 @@ export class DisabledMediaObjectStorage implements MediaObjectStorage {
   readonly enabled = false;
   async put(): Promise<void> {}
   async remove(): Promise<void> {}
+  async erase(): Promise<void> {}
   async get(): Promise<null> {
     return null;
   }
@@ -95,12 +99,7 @@ export class R2MediaObjectStorage implements MediaObjectStorage {
 
   async remove(key: string): Promise<void> {
     try {
-      await this.client.send(
-        new DeleteObjectCommand({
-          Bucket: this.options.bucket,
-          Key: normalizeKey(key),
-        }),
-      );
+      await this.erase(key);
     } catch (error) {
       // A mirror that fails to delete leaves an orphan object, which is
       // cheaper than failing the admin request that owns the record.
@@ -108,6 +107,15 @@ export class R2MediaObjectStorage implements MediaObjectStorage {
         `Failed to delete mirrored object ${key}: ${describe(error)}`,
       );
     }
+  }
+
+  async erase(key: string): Promise<void> {
+    await this.client.send(
+      new DeleteObjectCommand({
+        Bucket: this.options.bucket,
+        Key: normalizeKey(key),
+      }),
+    );
   }
 
   async get(key: string): Promise<StoredObject | null> {

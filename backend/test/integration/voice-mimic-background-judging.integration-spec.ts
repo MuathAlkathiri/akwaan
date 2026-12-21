@@ -1,3 +1,4 @@
+import { MEDIA_OBJECT_STORAGE } from '../../src/common/uploads/media-object-storage';
 import crypto from 'crypto';
 import request from 'supertest';
 import { INestApplication } from '@nestjs/common';
@@ -84,6 +85,18 @@ describe('voice-mimic background judging integration', () => {
     compareTakes: () => Promise.resolve(null),
   };
 
+  /** The media bucket, in memory. */
+  const files = new Map<string, Buffer>();
+  const bucket = {
+    enabled: true,
+    put: async (key: string, body: Buffer) => void files.set(key, body),
+    remove: async (key: string) => void files.delete(key),
+    erase: async (key: string) => void files.delete(key),
+    get: async (key: string) =>
+      files.has(key) ? { bytes: files.get(key)! } : null,
+    publicUrl: () => undefined,
+  };
+
   let app: INestApplication;
   let database: Connection;
   let token: string;
@@ -104,7 +117,11 @@ describe('voice-mimic background judging integration', () => {
     app = await createIntegrationTestApp({
       env: { MONGODB_URI: isolatedTestDatabaseUri('voice-judging') },
       configure: (builder) =>
-        builder.overrideProvider(VoiceMimicJudgeService).useValue(judge),
+        builder
+          .overrideProvider(VoiceMimicJudgeService)
+          .useValue(judge)
+          .overrideProvider(MEDIA_OBJECT_STORAGE)
+          .useValue(bucket),
     });
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = await currentUserId();
@@ -725,4 +742,87 @@ describe('voice-mimic background judging integration', () => {
     await heard('take-one');
     expect(calls).toHaveLength(1);
   }, 120_000);
+
+  it('keeps a take only after its own player says yes, for admins only, until it is deleted', async () => {
+    const { sessionId, first, second } = await openVoiceQuestion();
+    await record(sessionId, first, 'keep-me');
+    await record(sessionId, second, 'not-me');
+    (await heard('keep-me')).answer(88);
+    (await heard('not-me')).answer(61);
+    const result = await resultOf(sessionId);
+    const clipId = (result.voiceClips as Record<string, string>)[first.teamId];
+
+    // Only the phone that recorded it is told which take is its own.
+    const shown = async (phone: Phone) =>
+      JSON.stringify((await phoneState(phone).expect(201)).body);
+    expect(await shown(first)).toContain(`"ownVoiceClipId":"${clipId}"`);
+    expect(await shown(second)).not.toContain(`"ownVoiceClipId":"${clipId}"`);
+
+    const consent = (phone?: Phone) => {
+      const call = http()
+        .post(
+          `/live-game-sessions/${sessionId}/closest/voice-mimic-clips/${clipId}/consent`,
+        )
+        .send({ consentVersion: '2026-12-22' });
+      return phone
+        ? call.set('Authorization', `Bearer ${phone.credential}`)
+        : call;
+    };
+    // Nothing is kept without a yes, and nobody can say it for the player.
+    expect(files.size).toBe(0);
+    await consent().expect(403);
+    await consent(second).expect(403);
+    await bearer(consent()).expect(403);
+    expect(files.size).toBe(0);
+
+    const saved = await consent(first).expect(201);
+    expect(unwrap(saved)).toEqual({ saved: true });
+    await consent(first).expect(201);
+    expect([...files.values()].map(String)).toEqual(['keep-me']);
+    const [record_] = await database
+      .collection('saved_voice_clips')
+      .find()
+      .toArray();
+    expect(record_).toMatchObject({
+      sessionId,
+      score: 88,
+      durationMs: 2100,
+      mimeType: 'audio/wav',
+      consentVersion: '2026-12-22',
+      worldId,
+    });
+    expect(record_.scopeName).toMatch(/^نطاق /);
+    expect(JSON.stringify(record_)).not.toContain(first.participantId);
+
+    // Admins only, and never the file's own address.
+    await http().get('/admin/voice-clips').expect(401);
+    await http().get(`/admin/voice-clips/${clipId}/audio`).expect(401);
+    await http()
+      .get(`/admin/voice-clips/${clipId}/audio`)
+      .set('Authorization', `Bearer ${first.credential}`)
+      .expect(401);
+    const player = await loginForToken(app, fixtureCredentials.user);
+    await http()
+      .delete(`/admin/voice-clips/${clipId}`)
+      .set('Authorization', `Bearer ${player}`)
+      .expect(403);
+    const listed = await bearer(http().get('/admin/voice-clips')).expect(200);
+    expect(unwrap<unknown[]>(listed)).toHaveLength(1);
+    expect(JSON.stringify(listed.body)).not.toContain(record_.objectKey);
+    const audio = await bearer(
+      http().get(`/admin/voice-clips/${clipId}/audio`).buffer(),
+    ).expect(200);
+    expect(Buffer.from(audio.body).toString()).toBe('keep-me');
+
+    await bearer(http().delete(`/admin/voice-clips/${clipId}`)).expect(200);
+    expect(files.size).toBe(0);
+    expect(
+      await database.collection('saved_voice_clips').countDocuments(),
+    ).toBe(0);
+    expect(
+      await database
+        .collection('admin_audit_log')
+        .findOne({ action: 'SavedVoiceClipsAdminController.remove' }),
+    ).toMatchObject({ outcome: 'ok', params: { id: clipId } });
+  });
 });

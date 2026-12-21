@@ -1342,6 +1342,13 @@ function publicState(
     ...(revealed && latest
       ? { revealedResultJson: JSON.stringify(latest) }
       : {}),
+    // Only the phone that recorded the take is asked whether to keep it.
+    ...(valid.phase === CLOSEST_REVEAL_PHASE &&
+    ownTeam &&
+    latest?.voiceClips?.[ownTeam] &&
+    latest.assignedParticipantIds[ownTeam] === actor?.participantId
+      ? { ownVoiceClipId: latest.voiceClips[ownTeam] }
+      : {}),
     resultsJson: JSON.stringify(
       resultsOf(valid).map((result) =>
         revealed || result.itemIndex < Number(valid.currentItemIndex)
