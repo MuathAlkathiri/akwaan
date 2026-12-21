@@ -66,8 +66,43 @@ export interface BombPictureRecord {
    * is recorded under it, not under the template the slot was given.
    */
   variant?: string;
-  image: PinnedMedia;
+  /**
+   * The picture the owner picked. Absent for a family the file lists in
+   * `searchFamilies`: the media step searches for it.
+   */
+  image?: PinnedMedia;
+  /** The English name of the chain a signature item belongs to (`chain`). */
+  chainEn?: string;
+  /** The English name of a chain's signature item (`item`). */
+  itemEn?: string;
 }
+
+/**
+ * The families the owner picks no pictures for (`searchFamilies`; owner,
+ * 2026-12-21: «ماابغى الصور تنضاف للمحرك ، ابغى المحرك يبحث عن الصوره
+ * المناسبه»). Each listed subject of such a family is dealt to a slot as a
+ * picked one is, and the media step searches for its picture; any `image`
+ * on it is ignored.
+ */
+export function bombPictureSearchFamilies(raw: unknown): Set<string> {
+  const listed = (raw as { searchFamilies?: unknown } | null)?.searchFamilies;
+  return new Set(
+    Array.isArray(listed) ? listed.map((family) => text(family)) : [],
+  );
+}
+
+/**
+ * The templates whose question is «which place, which dish?»: a picture of
+ * them is looked at before it is attached, and must show something
+ * distinctive of that place or dish (Food, prod 6b2961cc / 6b29657a,
+ * 2026-12-21: a Papa John's banner attached unseen, a plain scoop for
+ * Baskin-Robbins, a plain doughnut for Krispy Kreme).
+ */
+export const DISTINCTIVE_BOMB_PICTURE_VARIANTS: readonly string[] = [
+  'which-place',
+  'signature-dish',
+  'cafe',
+];
 
 export interface BombPicturePlan {
   worldKey: string;
@@ -114,24 +149,31 @@ export function readBombPictureFile(raw: unknown): BombPictureRecord[] {
     ? new Set(file.families.map((family) => text(family)))
     : null;
   const fileAnswerFirst = text(file?.answerFirst) === 'en' ? 'en' : 'ar';
+  const searchFamilies = bombPictureSearchFamilies(raw);
   const seen = new Set<string>();
   const records: BombPictureRecord[] = [];
   for (const row of rows as Array<Record<string, unknown> | null>) {
     const key = text(row?.key);
     const nameAr = text(row?.nameAr);
     const nameEn = text(row?.nameEn);
-    const image = pinnedMediaOf(row?.image);
     const familyKey = text(row?.family) || BOMB_PICTURE_FAMILY;
-    if (!key || !nameAr || !nameEn || !image || seen.has(key)) continue;
+    const searchOnly = searchFamilies.has(familyKey);
+    const image = searchOnly ? undefined : pinnedMediaOf(row?.image);
+    if (!key || !nameAr || !nameEn || seen.has(key)) continue;
+    if (!image && !searchOnly) continue;
     if (served && !served.has(familyKey)) continue;
     seen.add(key);
     const answerFirst = text(row?.answerFirst);
     const kind = text(row?.kind);
     const variant = text(row?.variant);
+    const chainEn = text((row?.chain as { nameEn?: unknown } | null)?.nameEn);
+    const itemEn = text((row?.item as { nameEn?: unknown } | null)?.nameEn);
     records.push({
       key,
       familyKey,
       ...(variant ? { variant } : {}),
+      ...(chainEn ? { chainEn } : {}),
+      ...(itemEn ? { itemEn } : {}),
       answerFirst:
         answerFirst === 'en' || answerFirst === 'ar'
           ? answerFirst
@@ -145,10 +187,60 @@ export function readBombPictureFile(raw: unknown): BombPictureRecord[] {
         .map((alias) => text(alias))
         .filter(Boolean),
       prompt: text(row?.prompt) || DEFAULT_PROMPT,
-      image,
+      ...(image ? { image } : {}),
     });
   }
   return records;
+}
+
+/**
+ * What the web is asked for a subject with no picked picture, after its own
+ * English name: the template's kind of picture, so a café is searched as its
+ * interior and its cup, never as its logo (2026-12-21).
+ */
+export function bombPictureSearchPhrases(
+  record: Pick<BombPictureRecord, 'nameEn' | 'variant' | 'chainEn' | 'itemEn'>,
+): string[] {
+  const name = record.nameEn;
+  const phrases =
+    record.variant === 'which-place'
+      ? [
+          ...(record.itemEn ? [`${name} ${record.itemEn}`] : []),
+          `${name} restaurant interior`,
+          `${name} food`,
+        ]
+      : record.variant === 'cafe'
+        ? [
+            `${name} cafe interior`,
+            `${name} coffee cup`,
+            ...(record.itemEn ? [`${name} ${record.itemEn}`] : []),
+          ]
+        : record.variant === 'shop'
+          ? [
+              ...(record.itemEn ? [`${name} ${record.itemEn}`] : []),
+              `${name} store interior`,
+            ]
+          : record.variant === 'signature-dish' && record.chainEn
+            ? [`${record.chainEn} ${name}`]
+            : [];
+  const seen = new Set<string>([name.toLowerCase()]);
+  return phrases.filter((phrase) => {
+    const key = phrase.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/** The place or dish a distinctive-template picture must be recognised as. */
+export function bombPictureDistinctiveOf(
+  record: Pick<BombPictureRecord, 'nameEn' | 'nameAr' | 'variant' | 'chainEn'>,
+): string | undefined {
+  if (!DISTINCTIVE_BOMB_PICTURE_VARIANTS.includes(record.variant ?? ''))
+    return undefined;
+  return record.variant === 'signature-dish' && record.chainEn
+    ? `${record.nameEn} (${record.nameAr}) of ${record.chainEn}`
+    : `${record.nameEn} (${record.nameAr})`;
 }
 
 /**
@@ -225,8 +317,23 @@ export function planBombPicture(input: {
 /** What the model is told about a slot whose subject is already drawn. */
 export const bombPictureBrief = (plan: BombPicturePlan): string =>
   `The subject of this item is fixed by the engine: ${plan.record.nameEn} (${plan.record.nameAr}). ` +
-  `Its picture is already chosen. Set imageSubject to exactly "${plan.record.nameEn}", ` +
+  (plan.record.image
+    ? `Its picture is already chosen. `
+    : `The engine searches for its picture: describe one that shows ${bombPictureLook(plan.record)}, with no name, logo text, menu or sign in view. `) +
+  `Set imageSubject to exactly "${plan.record.nameEn}", ` +
   `the prompt to exactly «${plan.record.prompt}», and accept "${plan.record.nameAr}". Name no other subject.`;
+
+/** What a searched picture of the record's template shows. */
+const bombPictureLook = (record: BombPictureRecord): string =>
+  record.variant === 'which-place'
+    ? `its signature food as it serves it, or its interior`
+    : record.variant === 'cafe'
+      ? `its interior, its signature drink or its cup design`
+      : record.variant === 'shop'
+        ? `its signature product as it sells it, or its shop interior`
+        : record.variant === 'signature-dish'
+          ? `the dish itself, plated or in its own wrapping`
+          : `the subject itself, close and clear`;
 
 export interface BombPictureBuilt {
   draft: Record<string, unknown>;
@@ -254,8 +361,14 @@ export function buildBombPictureCandidate(input: {
       ...(Array.isArray(written.mustNotShow) ? written.mustNotShow : []),
       record.nameEn,
       record.nameAr,
+      // A Big Mac in a box that says McDonald's names its own answer's chain.
+      ...(record.image ? [] : record.chainEn ? [record.chainEn] : []),
     ]),
   ];
+  const searchPhrases = record.image ? [] : bombPictureSearchPhrases(record);
+  const distinctiveOf = record.image
+    ? undefined
+    : bombPictureDistinctiveOf(record);
   const mediaIntent: CandidateMediaIntent = {
     slotKey: written.slotKey || 'item-image',
     subject: record.nameEn,
@@ -263,7 +376,9 @@ export function buildBombPictureCandidate(input: {
     kind: record.kind,
     mustNotShow,
     ...(written.altText ? { altText: written.altText } : {}),
-    pinned: record.image,
+    ...(record.image ? { pinned: record.image } : {}),
+    ...(searchPhrases.length ? { searchPhrases } : {}),
+    ...(distinctiveOf ? { distinctiveOf } : {}),
   };
   const metadata = (input.draft?.metadata ?? {}) as Record<string, unknown>;
   return {
@@ -276,12 +391,14 @@ export function buildBombPictureCandidate(input: {
     factualClaims: [`The picture shows ${record.nameEn} (${record.nameAr}).`],
     authoring: {
       ...(input.authoring ?? {}),
-      concept: `${record.nameEn} — picture chosen by the owner`,
+      concept: record.image
+        ? `${record.nameEn} — picture chosen by the owner`
+        : `${record.nameEn} — listed subject, picture searched by the engine`,
       mediaIntent,
       bombPicture: {
         dataset: plan.datasetPath,
         key: record.key,
-        pageUrl: record.image.pageUrl,
+        ...(record.image ? { pageUrl: record.image.pageUrl } : {}),
       },
     },
   };
@@ -306,6 +423,10 @@ export interface BombPictureSubject {
    * a chain (`item`). A Whopper is a picture of Burger King.
    */
   related: string[];
+  chainEn?: string;
+  itemEn?: string;
+  /** Its family is one the owner picks no pictures for (`searchFamilies`). */
+  searched?: boolean;
 }
 
 const namesOf = (value: unknown): string[] => {
@@ -326,6 +447,7 @@ export function readBombPictureSubjects(raw: unknown): BombPictureSubject[] {
     : null;
   const subjects: BombPictureSubject[] = [];
   const seen = new Set<string>();
+  const searchFamilies = bombPictureSearchFamilies(raw);
   for (const row of rows as Array<Record<string, unknown> | null>) {
     const key = text(row?.key);
     const nameAr = text(row?.nameAr);
@@ -335,10 +457,15 @@ export function readBombPictureSubjects(raw: unknown): BombPictureSubject[] {
     if (served && !served.has(familyKey)) continue;
     seen.add(key);
     const variant = text(row?.variant);
+    const chainEn = text((row?.chain as { nameEn?: unknown } | null)?.nameEn);
+    const itemEn = text((row?.item as { nameEn?: unknown } | null)?.nameEn);
     subjects.push({
       key,
       familyKey,
       ...(variant ? { variant } : {}),
+      ...(chainEn ? { chainEn } : {}),
+      ...(itemEn ? { itemEn } : {}),
+      ...(searchFamilies.has(familyKey) ? { searched: true } : {}),
       nameAr,
       nameEn,
       aliases: (Array.isArray(row?.aliases) ? row.aliases : [])
@@ -413,7 +540,11 @@ export function reviewOpenBombPicture(input: {
   familyKey: string;
   acceptedAnswers: readonly unknown[];
   pictureSubjects: readonly unknown[];
-}): { stamp: BombPictureOpenStamp; acceptedAnswers: string[] } {
+}): {
+  stamp: BombPictureOpenStamp;
+  acceptedAnswers: string[];
+  subject?: BombPictureSubject;
+} {
   const family = input.subjects.filter(
     (subject) => subject.familyKey === input.familyKey,
   );
@@ -458,11 +589,13 @@ export function reviewOpenBombPicture(input: {
         named: named[0].nameAr,
       },
       acceptedAnswers: accepted,
+      subject: answerSubject,
     };
   }
   return {
     stamp: { status: 'matched', subject: answerSubject.nameAr },
     acceptedAnswers: accepted,
+    subject: answerSubject,
   };
 }
 

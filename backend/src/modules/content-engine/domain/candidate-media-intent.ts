@@ -112,6 +112,14 @@ export interface CandidateMediaIntent {
    * the vision check confirms: never the model's subject.
    */
   species?: string;
+  /**
+   * A «which place, which dish?» family (Food, مطاعمنا and the cafés of حلا
+   * وقهوة): the listed place or dish, from the Scope's own list, never the
+   * model's. Every picture is looked at before it is attached, and the look
+   * also asks whether it shows something distinctive of this place or dish
+   * rather than a generic item, a bare logo or a name sign.
+   */
+  distinctiveOf?: string;
 }
 
 /** A picture chosen by the owner ahead of time, with where it came from. */
@@ -538,6 +546,9 @@ export function mediaIntentOf(
       : {}),
     ...(typeof intent.species === 'string' && intent.species.trim()
       ? { species: intent.species.trim().slice(0, 120) }
+      : {}),
+    ...(typeof intent.distinctiveOf === 'string' && intent.distinctiveOf.trim()
+      ? { distinctiveOf: intent.distinctiveOf.trim().slice(0, 160) }
       : {}),
   };
 }

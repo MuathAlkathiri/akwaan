@@ -7,7 +7,7 @@
     "food-photo",
     "date-photo"
   ],
-  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟ (sweets and café drinks): no name, menu, cup print or pack. Drinks that look alike in a cup (لاتيه/فلات وايت/كابتشينو) need a picture that shows what tells them apart, or «ولا وحدة». Round 2 (2026-12-18): subjects with `round: 2` were searched again for professional pictures (sharp, good light, clean plate, subject fills the frame, no text) on Wikimedia Commons and Openverse (cc0, pdm, by, by-sa); a subject with no candidate has `unsplashSearch`, a search the owner opens to paste back one Unsplash photo link. `revealOnly` dishes have names that change by region: kept for the «لا تحرقها» reveal (family `la-tahriqha-reveal`), never asked by the Bomb. `families` includes the three Bomb families approved on 2026-12-18 (PR #577): home-tool-photo, spice-photo, date-photo.",
+  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. وش هالأكلة؟ (sweets and café drinks): no name, menu, cup print or pack. Drinks that look alike in a cup (لاتيه/فلات وايت/كابتشينو) need a picture that shows what tells them apart, or «ولا وحدة». Round 2 (2026-12-18): subjects with `round: 2` were searched again for professional pictures (sharp, good light, clean plate, subject fills the frame, no text) on Wikimedia Commons and Openverse (cc0, pdm, by, by-sa); a subject with no candidate has `unsplashSearch`, a search the owner opens to paste back one Unsplash photo link. `revealOnly` dishes have names that change by region: kept for the «لا تحرقها» reveal (family `la-tahriqha-reveal`), never asked by the Bomb. `families` includes the three Bomb families approved on 2026-12-18 (PR #577): home-tool-photo, spice-photo, date-photo. 2026-12-21 (owner: «ماابغى الصور تنضاف للمحرك ، ابغى المحرك يبحث عن الصوره المناسبه»): `searchFamilies` lists the families nobody picks pictures for. Each listed subject of such a family is dealt to a slot as a picked one was, and the engine searches for its picture from the names here and the template (a place's food or interior, a café's interior or cup, a dish plated), looks at every picture before attaching it, and refuses one with the name or logo text in view or one that shows nothing distinctive of the place or dish. Any `image` left on such a subject is ignored. Cafés (`cafe`, «وش هالكافيه؟») moved here from مطاعمنا: the picture is the café's interior, its signature drink or its cup design without the name, or its storefront with the name hidden; never a bare logo or a name sign. `date-photo` is not in `searchFamilies`: it still takes the picked picture first (owner decision on dates pending).",
   "sources": [
     {
       "name": "Wikimedia Commons",
@@ -2173,6 +2173,132 @@
       "candidates": [],
       "ownerNoPick": "2026-12-18",
       "variant": "date"
+    },
+    {
+      "key": "timbits",
+      "family": "food-photo",
+      "group": "cafe",
+      "nameAr": "تيم هورتنز",
+      "nameEn": "Tim Hortons",
+      "aliases": [
+        "تيم هورتن",
+        "تيمز",
+        "تيم هورتونز"
+      ],
+      "prompt": "وش هالكافيه؟",
+      "item": {
+        "nameAr": "تيمبتس",
+        "nameEn": "Timbits"
+      },
+      "kind": "object",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614637231-653fbf079b18.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Timbits2.jpg",
+        "licence": "CC0",
+        "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Timbits2.jpg/1280px-Timbits2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "storedAt": "2026-12-18"
+      },
+      "candidates": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Timbits2.jpg/1280px-Timbits2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Timbits2.jpg",
+          "licence": "CC0",
+          "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Timbits2.jpg/500px-Timbits2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Timbits2.jpg"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Little_Chocolate_Balls_of_Goodness.jpg/1280px-Little_Chocolate_Balls_of_Goodness.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "pageUrl": "https://commons.wikimedia.org/wiki/File:Little_Chocolate_Balls_of_Goodness.jpg",
+          "licence": "CC BY-SA 2.0",
+          "author": "Darren Tse",
+          "source": "commons",
+          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Little_Chocolate_Balls_of_Goodness.jpg/500px-Little_Chocolate_Balls_of_Goodness.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "note": "Little Chocolate Balls of Goodness.jpg"
+        }
+      ],
+      "pickedBy": "owner",
+      "pickedAt": "2026-12-18",
+      "variant": "cafe",
+      "movedFrom": "restaurants-fast-food (2026-12-21)"
+    },
+    {
+      "key": "starbucks",
+      "group": "cafe",
+      "variant": "cafe",
+      "nameAr": "ستاربكس",
+      "nameEn": "Starbucks",
+      "aliases": [
+        "ستار بكس",
+        "ستاربوكس"
+      ],
+      "prompt": "وش هالكافيه؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/starbucks",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21",
+      "movedFrom": "restaurants-fast-food (2026-12-21)"
+    },
+    {
+      "key": "barns",
+      "group": "cafe",
+      "variant": "cafe",
+      "nameAr": "بارنز",
+      "nameEn": "Barn's",
+      "aliases": [
+        "Barns",
+        "بارنز كافيه"
+      ],
+      "prompt": "وش هالكافيه؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/barn%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21",
+      "movedFrom": "restaurants-fast-food (2026-12-21)"
+    },
+    {
+      "key": "half-million",
+      "group": "cafe",
+      "variant": "cafe",
+      "nameAr": "هاف مليون",
+      "nameEn": "Half Million",
+      "aliases": [
+        "هاف ميليون"
+      ],
+      "prompt": "وش هالكافيه؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/half-million",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21",
+      "movedFrom": "restaurants-fast-food (2026-12-21)"
+    },
+    {
+      "key": "dr-cafe",
+      "group": "cafe",
+      "variant": "cafe",
+      "nameAr": "د. كيف",
+      "nameEn": "Dr.Cafe",
+      "aliases": [
+        "دكتور كيف",
+        "د كيف",
+        "Dr Cafe",
+        "Dr. Cafe Coffee"
+      ],
+      "prompt": "وش هالكافيه؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/dr.cafe",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21",
+      "movedFrom": "restaurants-fast-food (2026-12-21)"
     }
+  ],
+  "searchFamilies": [
+    "food-photo"
   ]
 }

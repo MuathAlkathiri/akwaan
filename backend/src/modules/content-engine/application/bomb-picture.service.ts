@@ -5,8 +5,10 @@ import { ConfigService } from '@nestjs/config';
 import {
   BOMB_PICTURE_MECHANIC,
   bombPictureBrief,
+  bombPictureDistinctiveOf,
   bombPictureFamilies,
   bombPictureOpenBrief,
+  bombPictureSearchPhrases,
   bombPicturesPath,
   buildBombPictureCandidate,
   isBombPictureSlot,
@@ -111,6 +113,40 @@ export class BombPictureService {
         : [],
       pictureSubjects: [intent.subject, intent.subjectAr],
     });
+    // A family the owner picks no pictures for: the open item searches as a
+    // dealt one does, from the list's names, and is looked at first.
+    const listed =
+      reviewed.stamp.status === 'matched' && reviewed.subject?.searched
+        ? reviewed.subject
+        : undefined;
+    const written = (input.authoring?.mediaIntent ?? null) as Record<
+      string,
+      unknown
+    > | null;
+    const searchPhrases = listed ? bombPictureSearchPhrases(listed) : [];
+    const distinctiveOf = listed ? bombPictureDistinctiveOf(listed) : undefined;
+    const mediaIntent =
+      listed && written
+        ? {
+            ...written,
+            subject: listed.nameEn,
+            subjectAr: listed.nameAr,
+            mustNotShow: [
+              ...new Set([
+                ...(Array.isArray(written.mustNotShow)
+                  ? (written.mustNotShow as unknown[]).filter(
+                      (entry): entry is string => typeof entry === 'string',
+                    )
+                  : []),
+                listed.nameEn,
+                listed.nameAr,
+                ...(listed.chainEn ? [listed.chainEn] : []),
+              ]),
+            ],
+            ...(searchPhrases.length ? { searchPhrases } : {}),
+            ...(distinctiveOf ? { distinctiveOf } : {}),
+          }
+        : undefined;
     return {
       draft: {
         ...input.draft,
@@ -121,6 +157,7 @@ export class BombPictureService {
       },
       authoring: {
         ...(input.authoring ?? {}),
+        ...(mediaIntent ? { mediaIntent } : {}),
         bombPictureOpen: reviewed.stamp,
       },
       stamp: reviewed.stamp,

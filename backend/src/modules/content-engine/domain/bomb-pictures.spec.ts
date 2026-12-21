@@ -12,6 +12,9 @@ import {
   readBombPictureSubjects,
   reviewOpenBombPicture,
   bombPictureOpenBrief,
+  bombPictureBrief,
+  bombPictureSearchPhrases,
+  bombPictureDistinctiveOf,
   type BombPictureRecord,
 } from './bomb-pictures';
 
@@ -417,7 +420,7 @@ describe('bomb pictures', () => {
     for (const record of records) {
       expect(record.answerFirst).toBe('en');
       expect(bombPictureAnswers(record)[0]).toBe(record.nameEn);
-      expect(record.image.url).toMatch(/^https:\/\/media\.playakwaan\.com\//);
+      expect(record.image?.url).toMatch(/^https:\/\/media\.playakwaan\.com\//);
     }
   });
 
@@ -619,5 +622,176 @@ describe('bomb pictures', () => {
         })?.record.variant,
       ).toBe('which-place');
     });
+  });
+  describe('families nobody picks pictures for (owner, 2026-12-21)', () => {
+    const file = {
+      families: ['food-photo', 'date-photo'],
+      searchFamilies: ['food-photo'],
+      subjects: [
+        {
+          key: 'kudu',
+          family: 'food-photo',
+          variant: 'which-place',
+          nameAr: 'كودو',
+          nameEn: 'Kudu',
+          prompt: 'وش هالمطعم؟',
+        },
+        {
+          key: 'albaik',
+          family: 'food-photo',
+          variant: 'which-place',
+          nameAr: 'البيك',
+          nameEn: 'Albaik',
+          prompt: 'وش هالمطعم؟',
+          item: { nameAr: 'بروستد البيك', nameEn: 'Albaik broasted chicken' },
+          image,
+        },
+        {
+          key: 'big-mac-dish',
+          family: 'food-photo',
+          variant: 'signature-dish',
+          nameAr: 'بيق ماك',
+          nameEn: 'Big Mac',
+          prompt: 'وش هالوجبة؟',
+          chain: { nameAr: 'ماكدونالدز', nameEn: "McDonald's" },
+        },
+        {
+          key: 'sukkari',
+          family: 'date-photo',
+          nameAr: 'سكري',
+          nameEn: 'Sukkari',
+          image,
+        },
+        { key: 'ajwa', family: 'date-photo', nameAr: 'عجوة', nameEn: 'Ajwa' },
+      ],
+    };
+
+    it('deals every listed subject of a search family, and ignores any picked picture', () => {
+      const records = readBombPictureFile(file);
+      expect(records.map((row) => row.key)).toEqual([
+        'kudu',
+        'albaik',
+        'big-mac-dish',
+        'sukkari',
+      ]);
+      for (const row of records.filter((r) => r.familyKey === 'food-photo'))
+        expect(row).not.toHaveProperty('image');
+      // Dates are not a search family: the picked picture still comes first,
+      // and a date with none is still not dealt.
+      expect(records.find((row) => row.key === 'sukkari')?.image).toEqual(
+        image,
+      );
+    });
+
+    it('builds a dealt subject with no pinned picture: a search from its names, looked at first', () => {
+      const [, albaik, bigMac] = readBombPictureFile(file);
+      const plan = (row: BombPictureRecord) => ({
+        worldKey: 'food',
+        scopeKey: 'restaurants-fast-food',
+        record: row,
+        entityId: bombPictureEntityId('food', 'restaurants-fast-food', row.key),
+        datasetPath: 'x',
+      });
+      const built = buildBombPictureCandidate({
+        plan: plan(albaik),
+        authoring: {
+          mediaIntent: {
+            slotKey: 'item-image',
+            altText: 'وجبة بروستد في علبتها',
+            mustNotShow: ['the box print'],
+          },
+        },
+      });
+      const intent = built.authoring.mediaIntent as Record<string, unknown>;
+      expect(intent).not.toHaveProperty('pinned');
+      expect(intent).toMatchObject({
+        subject: 'Albaik',
+        subjectAr: 'البيك',
+        altText: 'وجبة بروستد في علبتها',
+        searchPhrases: [
+          'Albaik Albaik broasted chicken',
+          'Albaik restaurant interior',
+          'Albaik food',
+        ],
+        distinctiveOf: 'Albaik (البيك)',
+      });
+      expect(intent.mustNotShow).toEqual(
+        expect.arrayContaining(['the box print', 'Albaik', 'البيك']),
+      );
+      expect(built.draft.prompt).toEqual({ ar: 'وش هالمطعم؟' });
+      expect(built.authoring.bombPicture).not.toHaveProperty('pageUrl');
+      expect(bombPictureBrief(plan(albaik))).toContain(
+        'The engine searches for its picture',
+      );
+
+      const dish = buildBombPictureCandidate({ plan: plan(bigMac) }).authoring
+        .mediaIntent as Record<string, unknown>;
+      expect(dish).toMatchObject({
+        searchPhrases: ["McDonald's Big Mac"],
+        distinctiveOf: "Big Mac (بيق ماك) of McDonald's",
+      });
+      // A Big Mac in a box that says McDonald's names its answer's chain.
+      expect(dish.mustNotShow).toContain("McDonald's");
+    });
+
+    it('searches a café as its interior and its cup, never its logo', () => {
+      expect(
+        bombPictureSearchPhrases({ nameEn: 'Barns', variant: 'cafe' }),
+      ).toEqual(['Barns cafe interior', 'Barns coffee cup']);
+      expect(
+        bombPictureDistinctiveOf({
+          nameEn: 'Barns',
+          nameAr: 'بارنز',
+          variant: 'cafe',
+        }),
+      ).toBe('Barns (بارنز)');
+    });
+
+    it('asks no distinctiveness of a sweet: a kunafa is the kunafa', () => {
+      expect(
+        bombPictureDistinctiveOf({
+          nameEn: 'Kunafa',
+          nameAr: 'كنافة',
+          variant: 'sweet',
+        }),
+      ).toBeUndefined();
+      expect(
+        bombPictureSearchPhrases({ nameEn: 'Kunafa', variant: 'sweet' }),
+      ).toEqual([]);
+    });
+  });
+
+  it('holds مطاعمنا and حلا وقهوة to the owner’s split (2026-12-21)', () => {
+    const read = (scope: string) =>
+      JSON.parse(
+        readFileSync(
+          join(
+            __dirname,
+            `../../../../../content-sources/food/${scope}/bomb-pictures.json`,
+          ),
+          'utf8',
+        ),
+      ) as { searchFamilies?: string[] };
+    const restaurants = read('restaurants-fast-food');
+    const sweets = read('sweets-coffee');
+    expect(restaurants.searchFamilies).toEqual(['food-photo']);
+    expect(sweets.searchFamilies).toEqual(['food-photo']);
+    const places = readBombPictureFile(restaurants);
+    const cafes = readBombPictureFile(sweets).filter(
+      (row) => row.variant === 'cafe',
+    );
+    // Cafés are asked in حلا وقهوة, never in مطاعمنا.
+    expect(places.filter((row) => row.prompt === 'وش هالكافيه؟')).toEqual([]);
+    expect(cafes.map((row) => row.nameEn).sort()).toEqual(
+      ["Barn's", 'Dr.Cafe', 'Half Million', 'Starbucks', 'Tim Hortons'].sort(),
+    );
+    for (const row of cafes) expect(row.prompt).toBe('وش هالكافيه؟');
+    // One «وش هالمطعم؟» subject per chain.
+    const chains = places
+      .filter((row) => row.variant === 'which-place')
+      .map((row) => row.nameEn);
+    expect(new Set(chains).size).toBe(chains.length);
+    for (const row of places.filter((r) => r.variant === 'shop'))
+      expect(row.prompt).toBe('وش هالمحل؟');
   });
 });
