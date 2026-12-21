@@ -1091,11 +1091,26 @@ function WorldSelectionSidebar({
                       />
                     </button>
                   </span>
-                ) : (
-                  <span className="box-border flex h-[50px] w-full items-center gap-2.5 rounded-xl border-2 border-dashed border-[#1B173B] px-3 text-[#1B173B]">
+                ) : index === selectedCount ? (
+                  // The slot the next pick lands in says so outright.
+                  <span
+                    data-testid="world-slot-next"
+                    className="box-border flex h-[50px] w-full items-center gap-2.5 rounded-xl border-2 border-dashed border-[#1B173B] bg-white/70 px-3 text-[#1B173B]"
+                  >
                     <SlotNumber>{index + 1}</SlotNumber>
+                    <span className="truncate text-base font-bold">
+                      اختر العالم {SLOT_ORDINALS[index] ?? index + 1}
+                    </span>
+                  </span>
+                ) : (
+                  // Later slots name their place, quietly, rather than «فاضي».
+                  <span
+                    data-testid="world-slot-later"
+                    className="box-border flex h-[50px] w-full items-center gap-2.5 rounded-xl border-2 border-dashed border-[#1B173B]/40 px-3 text-[#1B173B]/60"
+                  >
+                    <SlotNumber muted>{index + 1}</SlotNumber>
                     <span className="truncate text-base font-medium">
-                      {index === selectedCount ? "اختر العالم الجاي" : "فاضي"}
+                      العالم {SLOT_ORDINALS[index] ?? index + 1}
                     </span>
                   </span>
                 )}
@@ -1144,9 +1159,25 @@ function WorldSelectionSidebar({
   );
 }
 
-function SlotNumber({ children }: { children: React.ReactNode }) {
+/** «اختر العالم الثاني», «العالم الثالث»: a slot's place in play order. */
+const SLOT_ORDINALS = ["الأول", "الثاني", "الثالث"];
+
+function SlotNumber({
+  children,
+  muted = false,
+}: {
+  children: React.ReactNode;
+  muted?: boolean;
+}) {
   return (
-    <span className="size-[26px] flex-none rounded-full bg-[#D9B168] text-center font-body text-[15px] font-bold leading-[26px] text-[#1B173B]">
+    <span
+      className={cn(
+        "size-[26px] flex-none rounded-full text-center font-body text-[15px] font-bold leading-[26px]",
+        muted
+          ? "bg-[#D9B168]/45 text-[#1B173B]/70"
+          : "bg-[#D9B168] text-[#1B173B]",
+      )}
+    >
       {children}
     </span>
   );

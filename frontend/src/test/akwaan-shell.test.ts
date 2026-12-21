@@ -170,7 +170,9 @@ describe("the cosmic background covers the player-facing Akwaan surfaces", () =>
     expect(header).not.toContain('"fixed top-0');
     expect(header).not.toContain("backdrop-blur");
     expect(header).not.toContain("bg-white/95");
-    expect(layout).toContain('"relative flex min-h-screen flex-col"');
+    expect(layout).toContain(
+      '"relative flex min-h-[calc(100vh/var(--host-zoom,1))] flex-col"',
+    );
     expect(layout).toContain('"relative z-10 flex-1"');
     expect(layout.indexOf("<Header")).toBeLessThan(layout.indexOf("<main"));
     expect(layout).toContain('data-testid="app-main"');
