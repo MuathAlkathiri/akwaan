@@ -1018,3 +1018,150 @@ describe('unified challenge question backdrop', () => {
     expect(match.stage).toBe(MatchStage.CHALLENGE);
   });
 });
+
+describe('finishing a Match with its last result (owner, 2026-12-21)', () => {
+  const LATER = new Date('2026-08-01T19:00:00.000Z');
+  const ALL = (): Array<[number, WorldChallengeSlotKey]> =>
+    [2, 0, 1].flatMap((occurrenceIndex) =>
+      MATCH_SLOT_ORDER.map(
+        (slotKey) =>
+          [occurrenceIndex, slotKey] as [number, WorldChallengeSlotKey],
+      ),
+    );
+
+  /** Plays every position but the last, then leaves the last on its result. */
+  function onLastResult(skip: ReadonlySet<string> = new Set()): {
+    match: Match;
+    runtimeId: string;
+  } {
+    const match = unifiedMatch();
+    const order = ALL().filter(([o, s]) => !skip.has(key(o, s)));
+    const [lastOccurrence, lastSlot] = order.pop()!;
+    for (const [occurrenceIndex, slotKey] of order) {
+      play(match, occurrenceIndex, slotKey);
+    }
+    const runtimeId = `runtime-${key(lastOccurrence, lastSlot)}`;
+    match.launchChallenge({
+      commandId: `launch-${runtimeId}`,
+      now: NOW,
+      occurrenceIndex: lastOccurrence,
+      slotKey: lastSlot,
+      challengeKey: 'read-your-opponent',
+      runtimeId,
+      contentItemIds: [`${runtimeId}-a`],
+      launchability: MatchSlotLaunchability.LAUNCHABLE,
+    });
+    match.completeChallenge({
+      commandId: `complete-${runtimeId}`,
+      now: NOW,
+      runtimeId,
+      events: events(runtimeId, TEAM_A.id, 1),
+    });
+    return { match, runtimeId };
+  }
+
+  it('is COMPLETED as soon as the board is, and stays on the result', () => {
+    const { match } = onLastResult();
+    const revision = match.revision;
+
+    expect(
+      match.finishIfBoardComplete({ commandId: 'finish', now: NOW }),
+    ).toEqual({ finished: true });
+
+    expect(match.status).toBe(MatchStatus.COMPLETED);
+    expect(match.serialize().completedAt).toEqual(NOW);
+    // The room still sees the last challenge's result.
+    expect(match.stage).toBe(MatchStage.CHALLENGE_RESULT);
+    expect(match.pendingResult).toBeDefined();
+    expect(match.revision).toBe(revision + 1);
+  });
+
+  it('finishes once: a second call changes nothing', () => {
+    const { match } = onLastResult();
+    match.finishIfBoardComplete({ commandId: 'finish', now: NOW });
+    const revision = match.revision;
+
+    expect(
+      match.finishIfBoardComplete({ commandId: 'finish-again', now: LATER }),
+    ).toEqual({ finished: false });
+    expect(match.serialize().completedAt).toEqual(NOW);
+    expect(match.revision).toBe(revision);
+  });
+
+  it('does not finish while the board still has a playable position', () => {
+    const match = unifiedMatch();
+    const order = ALL();
+    order.pop();
+    const [lastOccurrence, lastSlot] = order.pop()!;
+    for (const [occurrenceIndex, slotKey] of order) {
+      play(match, occurrenceIndex, slotKey);
+    }
+    const runtimeId = `runtime-${key(lastOccurrence, lastSlot)}`;
+    match.launchChallenge({
+      commandId: `launch-${runtimeId}`,
+      now: NOW,
+      occurrenceIndex: lastOccurrence,
+      slotKey: lastSlot,
+      challengeKey: 'read-your-opponent',
+      runtimeId,
+      contentItemIds: [`${runtimeId}-a`],
+      launchability: MatchSlotLaunchability.LAUNCHABLE,
+    });
+    match.completeChallenge({
+      commandId: `complete-${runtimeId}`,
+      now: NOW,
+      runtimeId,
+      events: events(runtimeId, TEAM_A.id, 1),
+    });
+    const revision = match.revision;
+
+    expect(
+      match.finishIfBoardComplete({ commandId: 'finish', now: NOW }),
+    ).toEqual({ finished: false });
+    expect(match.status).toBe(MatchStatus.ACTIVE);
+    expect(match.stage).toBe(MatchStage.CHALLENGE_RESULT);
+    expect(match.revision).toBe(revision);
+  });
+
+  it('counts open positions with no questions left as done', () => {
+    const SPENT = key(1, WorldChallengeSlotKey.SLOT_2);
+    const { match } = onLastResult(new Set([SPENT]));
+
+    expect(
+      match.finishIfBoardComplete({ commandId: 'no-content', now: NOW }),
+    ).toEqual({ finished: false });
+    expect(
+      match.finishIfBoardComplete({
+        commandId: 'with-content',
+        now: NOW,
+        unplayablePositionKeys: new Set([SPENT]),
+      }),
+    ).toEqual({ finished: true });
+    expect(match.status).toBe(MatchStatus.COMPLETED);
+  });
+
+  it('never finishes a Match away from a result', () => {
+    const match = unifiedMatch();
+    expect(
+      match.finishIfBoardComplete({ commandId: 'finish', now: NOW }),
+    ).toEqual({ finished: false });
+    expect(match.status).toBe(MatchStatus.ACTIVE);
+  });
+
+  it('the host button then only moves the room to the end screen', () => {
+    const { match } = onLastResult();
+    match.finishIfBoardComplete({ commandId: 'finish', now: NOW });
+
+    expect(
+      match.continueFromChallengeResult({ commandId: 'continue', now: LATER }),
+    ).toEqual({ stage: MatchStage.MATCH_COMPLETE });
+    expect(match.status).toBe(MatchStatus.COMPLETED);
+    // The finish time is the one the server recorded, not the press.
+    expect(match.serialize().completedAt).toEqual(NOW);
+    expect(match.pendingResult).toBeUndefined();
+    // A replayed press is a replay, not an error.
+    expect(
+      match.continueFromChallengeResult({ commandId: 'continue', now: LATER }),
+    ).toEqual({ stage: MatchStage.MATCH_COMPLETE });
+  });
+});

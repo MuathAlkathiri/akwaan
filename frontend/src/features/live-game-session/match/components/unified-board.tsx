@@ -3,7 +3,7 @@
 import { STATE_ACTION, StateCard } from "@/components/akwaan/state-card";
 import { createPortal } from "react-dom";
 import { useTurnSlot } from "./turn-slot";
-import { readPicker } from "../next-pick";
+import { PAUSED_POSITION_COPY, readPicker } from "../next-pick";
 import { NextPickerHighlight } from "./next-picker-highlight";
 import { DeciderSlotContext } from "./stage/decider-highlight";
 import {
@@ -20,6 +20,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   occurrenceLabel,
   prepareUnifiedChallenge,
+  resumePausedChallenge,
 } from "@/features/match-setup";
 import { usePlayableWorlds } from "@/features/worlds/hooks/use-player-catalog";
 import { useLiveSession } from "../../hooks/live-session-context";
@@ -130,6 +131,36 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
     [match, pending, resync, snapshot, unified?.selectingTeamId],
   );
 
+  /**
+   * Reopening a paused position picks its challenge up where it was left —
+   * same questions, same round, same scores (owner, 2026-12-21).
+   */
+  const resume = useCallback(
+    async (position: UnifiedBoardPosition) => {
+      if (!snapshot || !match || pending) return;
+      setPending(position.positionKey);
+      setError(undefined);
+      commandId.current ??= crypto.randomUUID();
+      try {
+        await resumePausedChallenge({
+          sessionId: snapshot.sessionId,
+          expectedMatchRevision: match.revision,
+          occurrenceIndex: position.occurrenceIndex,
+          slotKey: position.slotKey,
+          commandId: commandId.current,
+        });
+        commandId.current = undefined;
+        resync?.();
+      } catch (cause) {
+        setError(localizeMatchError(cause).message);
+        resync?.();
+      } finally {
+        setPending(undefined);
+      }
+    },
+    [match, pending, resync, snapshot],
+  );
+
   if (!snapshot || !match || !unified) return null;
   const standings: MatchTeamStanding[] =
     match.standings ??
@@ -142,6 +173,10 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
   // The server's own answer to "may the host start anything right now".
   const selectionOpen = match.availableActions.includes(
     "match:launch-challenge",
+  );
+  // One challenge waits on the board: it is finished before another opens.
+  const somethingPaused = board.positions.some((position) =>
+    Boolean(position.pausedAt),
   );
   const selectingTeamName = unified.selectingTeamId
     ? (standings.find((team) => team.teamId === unified.selectingTeamId)
@@ -177,9 +212,11 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
           activeIdentity?.dot ?? "bg-[hsl(var(--brand-navy))]",
         )}
       />
-      {selectionOpen
-        ? `دور ${selectingTeamName}، اختاروا تحديكم`
-        : `دور ${selectingTeamName} — ما تقدرون تختارون تحدي الحين`}
+      {somethingPaused
+        ? PAUSED_POSITION_COPY.sticker
+        : selectionOpen
+          ? `دور ${selectingTeamName}، اختاروا تحديكم`
+          : `دور ${selectingTeamName} — ما تقدرون تختارون تحدي الحين`}
     </h1>
   ) : null;
 
@@ -298,14 +335,20 @@ export function UnifiedBoard({ actor }: { actor: MatchActor }) {
                       !selectionOpen &&
                       position.status === "available" &&
                       position.launchability === "launchable"
-                        ? "ما تقدرون تختارون تحدي الحين."
+                        ? somethingPaused
+                          ? PAUSED_POSITION_COPY.blocked
+                          : "ما تقدرون تختارون تحدي الحين."
                         : undefined
                     }
                     {...(pending ? { pendingKey: pending } : {})}
                     laptop={laptop}
                     standings={standings}
                     onSelect={(chosen) => void prepare(chosen)}
-                    onResume={() => resync?.()}
+                    onResume={(position) =>
+                      position.pausedAt && isController
+                        ? void resume(position)
+                        : resync?.()
+                    }
                   />
                 </div>
 

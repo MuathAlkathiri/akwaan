@@ -1,5 +1,6 @@
 import apiClient from "@/lib/api/client";
 import type { LiveSessionSnapshot } from "@/features/live-game-session/model";
+import type { MatchSlotKey } from "@/features/live-game-session/match/types";
 
 /**
  * The production unified Match surface.
@@ -166,6 +167,46 @@ export function switchUnifiedMatchTurn(input: {
     commandId: input.commandId ?? crypto.randomUUID(),
     expectedMatchRevision: input.expectedMatchRevision,
   });
+}
+
+/**
+ * «العودة إلى اللوحة»: puts the challenge in play aside, whole. Nothing is
+ * cancelled; reopening its position resumes it — same questions, same round,
+ * same scores.
+ */
+export async function pauseActiveChallenge(input: {
+  sessionId: string;
+  expectedMatchRevision: number;
+  commandId?: string;
+}): Promise<LiveSessionSnapshot> {
+  const response = await apiClient.post<LiveSessionSnapshot>(
+    `/live-game-sessions/${input.sessionId}/match/unified/challenges/pause`,
+    {
+      commandId: input.commandId ?? crypto.randomUUID(),
+      expectedMatchRevision: input.expectedMatchRevision,
+    },
+  );
+  return response.data;
+}
+
+/** Reopens the paused position where it was left. */
+export async function resumePausedChallenge(input: {
+  sessionId: string;
+  expectedMatchRevision: number;
+  occurrenceIndex: number;
+  slotKey: MatchSlotKey;
+  commandId?: string;
+}): Promise<LiveSessionSnapshot> {
+  const response = await apiClient.post<LiveSessionSnapshot>(
+    `/live-game-sessions/${input.sessionId}/match/unified/challenges/resume`,
+    {
+      commandId: input.commandId ?? crypto.randomUUID(),
+      expectedMatchRevision: input.expectedMatchRevision,
+      occurrenceIndex: input.occurrenceIndex,
+      slotKey: input.slotKey,
+    },
+  );
+  return response.data;
 }
 
 /**

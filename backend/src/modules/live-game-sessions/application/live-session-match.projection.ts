@@ -63,6 +63,12 @@ export interface LiveSessionUnifiedBoardPosition {
   contentSpent?: true;
   runtimeId?: string;
   completedAt?: string;
+  /**
+   * Set while this position's challenge waits on the board, put aside with
+   * «العودة إلى اللوحة». Reopening it resumes it; no other position opens
+   * until it is finished.
+   */
+  pausedAt?: string;
   scoreSummary?: LiveSessionMatchTeamScore[];
 }
 

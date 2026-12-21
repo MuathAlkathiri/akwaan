@@ -299,6 +299,43 @@ export class CancelGameplayRuntime {
 }
 
 /**
+ * Puts the challenge aside while the room goes back to the board. Nothing ends:
+ * the Match keeps the position, and {@link ResumeSuspendedGameplayRuntime}
+ * picks it up exactly where it was.
+ */
+@Injectable()
+export class SuspendGameplayRuntime {
+  constructor(private readonly executor: GameplayRuntimeExecutor) {}
+  execute(command: GameplayRuntimeCommand) {
+    return this.executor.execute(
+      'live-session:runtime-suspended',
+      command,
+      (session) => this.executor.assertController(session, command.actor),
+      (_session, runtime, now) =>
+        runtime.suspend(command.commandId, command.actor.actorId, now),
+    );
+  }
+}
+
+@Injectable()
+export class ResumeSuspendedGameplayRuntime {
+  constructor(private readonly executor: GameplayRuntimeExecutor) {}
+  execute(command: GameplayRuntimeCommand) {
+    return this.executor.execute(
+      'live-session:runtime-resumed',
+      command,
+      (session) => this.executor.assertController(session, command.actor),
+      (_session, runtime, now) =>
+        runtime.resumeFromSuspension(
+          command.commandId,
+          command.actor.actorId,
+          now,
+        ),
+    );
+  }
+}
+
+/**
  * Fair-start: a required presentation surface tells the server it has adopted this
  * exact runtime/revision and can present the gameplay. The server then performs the
  * one-time gameplay activation (re-anchoring the mechanic's deadline to *now*), so

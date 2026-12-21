@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { PHONE_GOLD_BUTTON } from "../../components/bomb-phone-screen";
 import {
   NEXT_PICK_COPY,
+  PAUSED_POSITION_COPY,
   isPickable,
   type PickGroup,
 } from "../next-pick";
@@ -38,6 +39,9 @@ export function NextPickPhone({
   onPick: (group: PickGroup, positionKey: string) => void;
 }) {
   const sending = pendingKey !== undefined;
+  const somethingPaused = groups.some((group) =>
+    group.positions.some((position) => Boolean(position.pausedAt)),
+  );
   return (
     <PhoneFrameBody>
       <main
@@ -61,7 +65,10 @@ export function NextPickPhone({
             </h2>
             <div className="grid grid-cols-2 gap-x-3 gap-y-[clamp(6px,1.5dvh,12px)]">
               {group.positions.map((position) => {
-                const open = isPickable(position);
+                // While one waits on the board, it is the only one to pick.
+                const open = somethingPaused
+                  ? Boolean(position.pausedAt)
+                  : isPickable(position);
                 const mine = pendingKey === position.positionKey;
                 return (
                   <button
@@ -89,7 +96,11 @@ export function NextPickPhone({
                         aria-hidden
                       />
                     )}
-                    <span className="truncate">{position.challengeName}</span>
+                    <span className="truncate">
+                      {position.pausedAt
+                        ? `${PAUSED_POSITION_COPY.resume} ${position.challengeName}`
+                        : position.challengeName}
+                    </span>
                   </button>
                 );
               })}

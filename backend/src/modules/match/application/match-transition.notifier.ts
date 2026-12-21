@@ -18,6 +18,8 @@ export type MatchTransitionReason =
   | 'turn-switched'
   | 'challenge-launched'
   | 'challenge-aborted'
+  | 'challenge-paused'
+  | 'challenge-resumed'
   | 'challenge-completed'
   | 'result-acknowledged'
   | 'match-completed'

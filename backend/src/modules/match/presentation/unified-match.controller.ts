@@ -16,12 +16,14 @@ import { GetLiveGameSession } from '../../live-game-sessions/application/get-liv
 import { LiveGameSessionSnapshot } from '../../live-game-sessions/application/live-game-session.snapshot';
 import { LiveSessionHttpExceptionFilter } from '../../live-game-sessions/presentation/live-session-http-exception.filter';
 import { MatchUseCases } from '../application/match.use-cases';
+import { MatchChallengePauseUseCases } from '../application/match-challenge-pause.use-cases';
 import { MatchCommandDto } from './match.dto';
 import {
   AdjustMatchScoreDto,
   ArmBoardDoubleDto,
   CreateUnifiedMatchDto,
   LaunchUnifiedChallengeDto,
+  PickUnifiedChallengeDto,
   ReplayFinishedMatchDto,
 } from './unified-match.dto';
 
@@ -42,7 +44,44 @@ export class UnifiedMatchController {
   constructor(
     private readonly matches: MatchUseCases,
     private readonly getSession: GetLiveGameSession,
+    private readonly pauses: MatchChallengePauseUseCases,
   ) {}
+
+  /**
+   * «العودة إلى اللوحة»: the challenge waits on the board, whole. Nothing is
+   * cancelled, released or scored; reopening its position resumes it.
+   */
+  @Post('unified/challenges/pause')
+  @ApiOperation({
+    summary: 'Pause the challenge in play and return to the board',
+  })
+  async pauseChallenge(
+    @Param('sessionId') sessionId: string,
+    @Body() body: MatchCommandDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<LiveGameSessionSnapshot> {
+    await this.pauses.pause({ sessionId, actorId: user.id, ...body });
+    return this.getSession.execute(sessionId, user.id);
+  }
+
+  /** Reopens the paused position: same questions, same round, same scores. */
+  @Post('unified/challenges/resume')
+  @ApiOperation({ summary: 'Resume the paused challenge from its position' })
+  async resumeChallenge(
+    @Param('sessionId') sessionId: string,
+    @Body() body: PickUnifiedChallengeDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<LiveGameSessionSnapshot> {
+    await this.pauses.resume({
+      sessionId,
+      actorId: user.id,
+      commandId: body.commandId,
+      expectedMatchRevision: body.expectedMatchRevision,
+      occurrenceIndex: body.occurrenceIndex,
+      slotKey: body.slotKey,
+    });
+    return this.getSession.execute(sessionId, user.id);
+  }
 
   /**
    * Creates the Match atomically. Either the whole configuration is valid and one

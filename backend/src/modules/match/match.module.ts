@@ -21,6 +21,7 @@ import { MatchSnapshotComposer } from './application/match-snapshot.composer';
 import { MatchTransitionNotifier } from './application/match-transition.notifier';
 import { MatchWorldCatalog } from './application/match-world.catalog';
 import { MatchUseCases } from './application/match.use-cases';
+import { MatchChallengePauseUseCases } from './application/match-challenge-pause.use-cases';
 import { RakkibhaChallengeLauncher } from './application/rakkibha-challenge.launcher';
 import { RyoChallengeLauncher } from './application/ryo-challenge.launcher';
 import { RuntimeScoreEventCollector } from './application/runtime-score-event.collector';
@@ -161,6 +162,7 @@ import { MatchStatsReader } from './persistence/match-stats.reader';
     { provide: UnifiedMatchBoardPolicy, useValue: unifiedMatchBoardPolicy },
     UnifiedMatchSetupValidator,
     MatchUseCases,
+    MatchChallengePauseUseCases,
     MatchPresentedContentLookup,
     RyoChallengeLauncher,
     Top5ChallengeLauncher,

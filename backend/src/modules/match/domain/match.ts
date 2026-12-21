@@ -63,6 +63,8 @@ export interface MatchSlotProgress {
   contentItemIds?: string[];
   startedAt?: Date;
   completedAt?: Date;
+  /** Set while the challenge waits on the board, put aside mid-play. */
+  pausedAt?: Date;
   /** Ids of the imported events, so a repeated terminal cannot double-count. */
   scoreEventIds?: string[];
   summary?: Record<string, unknown>;
@@ -136,6 +138,17 @@ export interface MatchCurrentChallenge {
    * what a challenge in progress shows must not change under it mid-play.
    */
   questionBackdropUrl?: string;
+}
+
+/**
+ * A challenge put aside on the board («العودة إلى اللوحة», owner 2026-12-21).
+ * Everything the running challenge held is kept, so reopening its position
+ * continues it — same questions, same round, same scores.
+ */
+export interface MatchPausedChallenge extends MatchCurrentChallenge {
+  pausedAt: Date;
+  /** The session team clock the pause stopped (القنبلة), restarted on resume. */
+  sessionClock?: { teamId: string; startsInMs: number };
 }
 
 export interface MatchTeamScore {
@@ -297,6 +310,8 @@ export interface MatchState {
    */
   pendingChallenge?: MatchPendingChallenge;
   currentChallenge?: MatchCurrentChallenge;
+  /** At most one, ever: no other position opens while one is paused. */
+  pausedChallenge?: MatchPausedChallenge;
   scoreEvents: ScoreEvent[];
   /**
    * Every finished challenge, oldest first. Append-only: a new result never
@@ -473,6 +488,12 @@ export class Match {
             doubledTeamIds: state.currentChallenge.doubledTeamIds ?? [],
           }
         : undefined,
+      pausedChallenge: state.pausedChallenge
+        ? {
+            ...state.pausedChallenge,
+            doubledTeamIds: state.pausedChallenge.doubledTeamIds ?? [],
+          }
+        : undefined,
     });
   }
 
@@ -508,6 +529,10 @@ export class Match {
   }
   get currentChallenge(): MatchCurrentChallenge | undefined {
     return this.state.currentChallenge;
+  }
+
+  get pausedChallenge(): MatchPausedChallenge | undefined {
+    return this.state.pausedChallenge;
   }
   get teams(): readonly MatchTeam[] {
     return this.state.teams;
@@ -694,6 +719,7 @@ export class Match {
         status: progress?.status ?? MatchSlotStatus.UNAVAILABLE,
         ...(progress?.runtimeId ? { runtimeId: progress.runtimeId } : {}),
         ...(progress?.completedAt ? { completedAt: progress.completedAt } : {}),
+        ...(progress?.pausedAt ? { pausedAt: progress.pausedAt } : {}),
       };
     });
   }
@@ -725,6 +751,7 @@ export class Match {
     occurrenceIndex: number;
     slotKey: WorldChallengeSlotKey;
   }): void {
+    this.assertNothingPaused();
     const occurrence = this.requireLaunchableOccurrence(input.occurrenceIndex);
     const slot = occurrence.slots[input.slotKey];
     if (!slot) {
@@ -739,6 +766,33 @@ export class Match {
         `The ${input.slotKey} position is ${slot.status}`,
       );
     }
+  }
+
+  /**
+   * One challenge waits on the board at a time, and it is finished before
+   * another starts. The session's runtime is its newest one, so a second
+   * launch would bury the paused challenge rather than sit beside it.
+   */
+  private assertNothingPaused(): void {
+    const paused = this.state.pausedChallenge;
+    if (!paused) return;
+    throw new MatchDomainError(
+      'MATCH_CHALLENGE_PAUSED',
+      `Finish the paused challenge in occurrence ${paused.occurrenceIndex} ${paused.slotKey} first`,
+    );
+  }
+
+  /** Whether this exact position is the one waiting on the board. */
+  isPausedPosition(input: {
+    occurrenceIndex: number;
+    slotKey: WorldChallengeSlotKey;
+  }): boolean {
+    const paused = this.state.pausedChallenge;
+    return Boolean(
+      paused &&
+      paused.occurrenceIndex === input.occurrenceIndex &&
+      paused.slotKey === input.slotKey,
+    );
   }
 
   assertRevision(expected: number): void {
@@ -1021,6 +1075,7 @@ export class Match {
         [input.pickedBy.teamId]: input.pickedBy.participantId,
       };
     }
+    this.assertNothingPaused();
     const occurrence = this.requireLaunchableOccurrence(input.occurrenceIndex);
     this.assertSelectionAuthority(input.selectingTeamId);
     if (occurrence.selectedScopeIds.length !== MATCH_SCOPES_PER_OCCURRENCE) {
@@ -1126,6 +1181,10 @@ export class Match {
     if (!binding) return { completed: false };
     const { occurrence, slotKey, slot } = binding;
     if (slot.status === MatchSlotStatus.COMPLETED) return { completed: false };
+    // A paused challenge's runtime is suspended and cannot finish; should a
+    // terminal ever arrive for it anyway, it is resumed first, never scored
+    // from the board.
+    if (slot.pausedAt) return { completed: false };
 
     const imported = input.events.filter(
       (event) => !this.state.scoreEvents.some((kept) => kept.id === event.id),
@@ -1172,6 +1231,106 @@ export class Match {
   }
 
   /**
+   * Puts the running challenge aside and returns to the board.
+   *
+   * Not an abort: the position keeps its runtime, its drawn content and any
+   * Double it consumed, and no result or score is recorded. The slot stays
+   * `in_progress` with `pausedAt`, so the board shows it unfinished and the
+   * Match cannot be judged complete around it. The runtime is suspended by the
+   * caller before this is saved.
+   */
+  pauseChallenge(input: {
+    commandId: string;
+    now: Date;
+    runtimeId: string;
+    sessionClock?: { teamId: string; startsInMs: number };
+  }): { paused: boolean } {
+    if (this.replay(input.commandId)) return { paused: false };
+    const current = this.state.currentChallenge;
+    if (!current || current.runtimeId !== input.runtimeId) {
+      return { paused: false };
+    }
+    this.assertStage([MatchStage.CHALLENGE]);
+    const { occurrence, slot } = this.requireCurrentBinding(current);
+    occurrence.slots[current.slotKey] = { ...slot, pausedAt: input.now };
+    this.state.pausedChallenge = {
+      ...current,
+      doubledTeamIds: [...current.doubledTeamIds],
+      contentItemIds: [...current.contentItemIds],
+      pausedAt: input.now,
+      ...(input.sessionClock
+        ? { sessionClock: { ...input.sessionClock } }
+        : {}),
+    };
+    this.state.currentChallenge = undefined;
+    this.enterStage(MatchStage.BOARD, input.now);
+    this.commit(input.commandId);
+    return { paused: true };
+  }
+
+  /**
+   * Picks the paused challenge up again from its own position on the board.
+   * The runtime is resumed by the caller once this is saved.
+   */
+  resumeChallenge(input: {
+    commandId: string;
+    now: Date;
+    occurrenceIndex: number;
+    slotKey: WorldChallengeSlotKey;
+  }): MatchPausedChallenge | undefined {
+    if (this.replay(input.commandId)) return undefined;
+    this.assertStage([MatchStage.BOARD]);
+    const paused = this.state.pausedChallenge;
+    if (!paused || !this.isPausedPosition(input)) {
+      throw new MatchDomainError(
+        'MATCH_CHALLENGE_NOT_PAUSED',
+        `The ${input.slotKey} position has no paused challenge`,
+      );
+    }
+    const { occurrence, slot } = this.requireCurrentBinding(paused);
+    const running: MatchSlotProgress = { ...slot };
+    delete running.pausedAt;
+    occurrence.slots[paused.slotKey] = running;
+    this.state.currentChallenge = {
+      occurrenceIndex: paused.occurrenceIndex,
+      slotKey: paused.slotKey,
+      challengeKey: paused.challengeKey,
+      runtimeId: paused.runtimeId,
+      contentItemIds: [...paused.contentItemIds],
+      startedAt: paused.startedAt,
+      doubledTeamIds: [...paused.doubledTeamIds],
+      ...(paused.questionBackdropUrl
+        ? { questionBackdropUrl: paused.questionBackdropUrl }
+        : {}),
+    };
+    this.state.pausedChallenge = undefined;
+    this.enterStage(MatchStage.CHALLENGE, input.now);
+    this.commit(input.commandId);
+    return paused;
+  }
+
+  private requireCurrentBinding(current: MatchCurrentChallenge): {
+    occurrence: MatchWorldOccurrence;
+    slot: MatchSlotProgress;
+  } {
+    const occurrence = this.requireLaunchableOccurrence(
+      current.occurrenceIndex,
+    );
+    const slot = occurrence.slots[current.slotKey];
+    if (
+      !slot ||
+      slot.status !== MatchSlotStatus.IN_PROGRESS ||
+      slot.runtimeId !== current.runtimeId
+    ) {
+      throw new MatchDomainError(
+        'MATCH_CHALLENGE_BINDING_INVALID',
+        'The active challenge binding does not match its board position',
+      );
+    }
+    return { occurrence, slot };
+  }
+
+  /**
    * Releases a legitimately launched challenge without completing it.
    *
    * Runtime cancellation is the durable fact that drives this transition. The
@@ -1184,11 +1343,15 @@ export class Match {
     aborted: boolean;
   } {
     if (this.replay(input.commandId)) return { aborted: false };
-    const current = this.state.currentChallenge;
+    const paused = this.state.pausedChallenge;
+    const fromPause = paused?.runtimeId === input.runtimeId;
+    const current = fromPause ? paused : this.state.currentChallenge;
     if (!current || current.runtimeId !== input.runtimeId) {
       return { aborted: false };
     }
-    this.assertStage([MatchStage.CHALLENGE]);
+    // A paused challenge whose runtime ended (cancelled, broken) is released
+    // from the board it is waiting on; a running one from its own stage.
+    this.assertStage(fromPause ? [MatchStage.BOARD] : [MatchStage.CHALLENGE]);
     const occurrence = this.requireLaunchableOccurrence(
       current.occurrenceIndex,
     );
@@ -1216,9 +1379,13 @@ export class Match {
         ? { teamId: token.teamId, status: 'available' }
         : token,
     );
-    this.state.currentChallenge = undefined;
-    this.state.pendingResultId = undefined;
-    this.enterStage(MatchStage.BOARD, input.now);
+    if (fromPause) {
+      this.state.pausedChallenge = undefined;
+    } else {
+      this.state.currentChallenge = undefined;
+      this.state.pendingResultId = undefined;
+      this.enterStage(MatchStage.BOARD, input.now);
+    }
     this.commit(input.commandId);
     return { aborted: true };
   }
@@ -1242,6 +1409,14 @@ export class Match {
     if (this.replay(input.commandId)) return { stage: this.state.stage };
     this.assertStage([MatchStage.CHALLENGE_RESULT]);
     this.state.pendingResultId = undefined;
+    // Already finished on the server when its last result was recorded
+    // (`finishIfBoardComplete`): the press only takes the room to the end
+    // screen. The finish time stays the one the server recorded.
+    if (this.state.status === MatchStatus.COMPLETED) {
+      this.enterStage(MatchStage.MATCH_COMPLETE, input.now);
+      this.commit(input.commandId);
+      return { stage: this.state.stage };
+    }
     if (this.state.selectingTeamId) {
       this.state.selectingTeamId = unifiedMatchBoardPolicy.nextSelectingTeamId(
         this.state.teams.map((team) => team.id),
@@ -1262,6 +1437,42 @@ export class Match {
     }
     this.commit(input.commandId);
     return { stage: this.state.stage };
+  }
+
+  /**
+   * Finishes the Match the moment its last result is recorded.
+   *
+   * A Match is over when its board is, not when the host presses «إنهاء
+   * المباراة»: a host who goes home from the last result screen must not leave
+   * a whole Match unrecorded (owner, 2026-12-21). The status and finish time
+   * are set here; the stage stays on the result so the room still sees the last
+   * challenge, and the host's continue then only moves it to the end screen.
+   *
+   * Uses the same completeness rule as `continueFromChallengeResult`, including
+   * positions that have no questions left to play. Does nothing — and commits
+   * nothing — unless the Match is active, on a result, with a complete board.
+   */
+  finishIfBoardComplete(input: {
+    commandId: string;
+    now: Date;
+    /** Open positions with no questions to play: used up, or never enough. */
+    unplayablePositionKeys?: ReadonlySet<string>;
+  }): { finished: boolean } {
+    if (this.replay(input.commandId)) return { finished: false };
+    if (
+      this.state.status !== MatchStatus.ACTIVE ||
+      this.state.stage !== MatchStage.CHALLENGE_RESULT ||
+      !unifiedMatchBoardPolicy.isComplete(
+        this.unifiedBoard(),
+        input.unplayablePositionKeys,
+      )
+    ) {
+      return { finished: false };
+    }
+    this.state.status = MatchStatus.COMPLETED;
+    this.state.completedAt = input.now;
+    this.commit(input.commandId);
+    return { finished: true };
   }
 
   /**

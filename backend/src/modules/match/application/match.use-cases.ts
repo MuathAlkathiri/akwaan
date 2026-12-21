@@ -664,7 +664,7 @@ export class MatchUseCases {
   }
 
   /** The participant's session and active Match, at the revision they saw. */
-  private async loadForPicker(input: {
+  async loadForPicker(input: {
     sessionId: string;
     actor: LiveSessionActor;
     expectedMatchRevision: number;
@@ -691,7 +691,7 @@ export class MatchUseCases {
     return { match, session };
   }
 
-  private assertPicker(
+  assertPicker(
     match: Match,
     session: PickerSessionView,
     actor: LiveSessionActor,
@@ -848,6 +848,15 @@ export class MatchUseCases {
       command,
       (match) => this.transitions.continueReason(match),
       async (match, now) => {
+        // Finished on the server with its last result: the press only moves
+        // the room to the end screen, so there is nothing to look up.
+        if (match.status === MatchStatus.COMPLETED) {
+          match.continueFromChallengeResult({
+            commandId: command.commandId,
+            now,
+          });
+          return;
+        }
         // «خلّصتوها ✓» positions cannot be played without a repeat, and «غير
         // متاح» ones have too few questions for anyone, so a board left with
         // only those ends the Match instead of waiting on them.
@@ -871,6 +880,9 @@ export class MatchUseCases {
             : {}),
         });
       },
+      // The Match may already be COMPLETED (finished with its last result)
+      // while the room still shows that result.
+      { allowFinishedOnResult: true },
     );
     await this.releaseSessionTurn(command.sessionId, 'challenge-ended');
     return match;
@@ -1471,8 +1483,9 @@ export class MatchUseCases {
     command: MatchCommand,
     reason: MatchTransitionReason | ((match: Match) => MatchTransitionReason),
     apply: (match: Match, now: Date) => void | Promise<void>,
+    options: { allowFinishedOnResult?: boolean } = {},
   ): Promise<Match> {
-    const match = await this.load(command);
+    const match = await this.load(command, options);
     match.assertRevision(command.expectedMatchRevision);
     if (match.isDuplicate(command.commandId)) return match;
     const revision = match.revision;
@@ -1485,9 +1498,16 @@ export class MatchUseCases {
     return match;
   }
 
-  private async load(command: MatchCommand): Promise<Match> {
+  private async load(
+    command: MatchCommand,
+    options: { allowFinishedOnResult?: boolean } = {},
+  ): Promise<Match> {
     await this.requireControlledSession(command.sessionId, command.actorId);
-    const match = await this.matches.findActiveBySessionId(command.sessionId);
+    const match =
+      (await this.matches.findActiveBySessionId(command.sessionId)) ??
+      (options.allowFinishedOnResult
+        ? await this.finishedOnResult(command.sessionId)
+        : null);
     if (!match) {
       throw new MatchNotFoundError(
         'This live session has no match in progress',
@@ -1497,6 +1517,22 @@ export class MatchUseCases {
       throw new MatchDomainError('MATCH_CANCELLED', 'This match was cancelled');
     }
     return match;
+  }
+
+  /**
+   * The session's latest Match when the server has already finished it — the
+   * one case in which a COMPLETED Match still takes a command: «إنهاء
+   * المباراة» from its last result. Also found on the end screen, so a press
+   * resent after a lost response is a replay rather than "no match"; a new
+   * press there is refused by the stage check.
+   */
+  private async finishedOnResult(sessionId: string): Promise<Match | null> {
+    const latest = await this.matches.findLatestBySessionId(sessionId);
+    return latest?.status === MatchStatus.COMPLETED &&
+      (latest.stage === MatchStage.CHALLENGE_RESULT ||
+        latest.stage === MatchStage.MATCH_COMPLETE)
+      ? latest
+      : null;
   }
 
   /**

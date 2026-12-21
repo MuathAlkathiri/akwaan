@@ -18,6 +18,13 @@ import { matchErrorMessage } from "./errors/match-errors";
 export const PICK_ACTION = "match:pick-challenge";
 export const START_ACTION = "match:start-challenge";
 
+/** A challenge put aside with «العودة إلى اللوحة», waiting to be picked up. */
+export const PAUSED_POSITION_COPY = {
+  resume: "كمّلوا",
+  blocked: "كمّلوا التحدي اللي وقفتوه أول.",
+  sticker: "كمّلوا التحدي اللي وقفتوه",
+} as const;
+
 export const NEXT_PICK_COPY = {
   title: "اختاروا التحدي الجاي",
   keepPhones: "خلوا جوالاتكم بيدكم",
@@ -57,6 +64,8 @@ export function canStartHere(
  * and spent are all drawn dotted and cannot be pressed.
  */
 export function isPickable(position: UnifiedBoardPosition): boolean {
+  // A paused challenge is picked to be resumed.
+  if (position.pausedAt) return true;
   return (
     position.status === "available" &&
     position.launchability === "launchable" &&

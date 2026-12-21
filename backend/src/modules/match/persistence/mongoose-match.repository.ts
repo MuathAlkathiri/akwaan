@@ -3,13 +3,18 @@ import { InjectModel } from '@nestjs/mongoose';
 import { Model, ClientSession } from 'mongoose';
 import { ScoringService } from '../../scoring/application/scoring.service';
 import { Match, MatchState } from '../domain/match';
-import { MatchSetupMode, MatchStatus } from '../domain/match.constants';
+import {
+  MatchSetupMode,
+  MatchStage,
+  MatchStatus,
+} from '../domain/match.constants';
 import { MatchDocument } from './match.schema';
 import {
   MatchListPage,
   MatchListRecord,
   MatchRepository,
   PendingMatchConvergence,
+  PendingMatchFinish,
 } from './match.repository';
 
 export class MatchConcurrencyError extends ConflictException {
@@ -89,6 +94,26 @@ export class MongooseMatchRepository implements MatchRepository {
       runtimeId: String(
         (row.currentChallenge as { runtimeId: string }).runtimeId,
       ),
+    }));
+  }
+
+  /** See `MatchRepository.findAwaitingFinish`. Served by `{status, ...}`. */
+  async findAwaitingFinish(): Promise<PendingMatchFinish[]> {
+    const rows = await this.model
+      .find(
+        {
+          status: { $in: ACTIVE_STATUSES },
+          stage: MatchStage.CHALLENGE_RESULT,
+          'currentChallenge.runtimeId': { $not: { $type: 'string' } },
+        },
+        { matchId: 1, liveSessionId: 1, revision: 1 },
+      )
+      .lean()
+      .exec();
+    return rows.map((row) => ({
+      matchId: row.matchId,
+      sessionId: row.liveSessionId,
+      revision: row.revision,
     }));
   }
 
@@ -203,6 +228,7 @@ export class MongooseMatchRepository implements MatchRepository {
       pickerRotation: state.pickerRotation,
       pendingChallenge: state.pendingChallenge,
       currentChallenge: state.currentChallenge,
+      pausedChallenge: state.pausedChallenge,
       // Stored plainly; the brand is re-applied on restore by the scoring module.
       scoreEvents: state.scoreEvents.map((event) => ({ ...event })),
       challengeResults: state.challengeResults.map((result) => ({ ...result })),
@@ -292,6 +318,17 @@ export class MongooseMatchRepository implements MatchRepository {
             ),
           }
         : undefined,
+      pausedChallenge: document.pausedChallenge
+        ? {
+            ...(document.pausedChallenge as Record<string, unknown>),
+            startedAt: new Date(
+              (document.pausedChallenge as { startedAt: string }).startedAt,
+            ),
+            pausedAt: new Date(
+              (document.pausedChallenge as { pausedAt: string }).pausedAt,
+            ),
+          }
+        : undefined,
       scoreEvents,
       challengeResults: (
         (document.challengeResults ?? []) as Array<Record<string, unknown>>
@@ -338,6 +375,7 @@ export class MongooseMatchRepository implements MatchRepository {
       completedAt: slot.completedAt
         ? new Date(slot.completedAt as string)
         : undefined,
+      ...(slot.pausedAt ? { pausedAt: new Date(slot.pausedAt as string) } : {}),
     };
   }
 }

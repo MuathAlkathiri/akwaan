@@ -129,9 +129,12 @@ export function UnifiedChallengeResultStage({
   }
 
   // The last position of the Match: continuing ends it rather than returning.
+  // The server finishes the Match with its last result, including when the
+  // open positions left have no questions, so its status is the first word.
   const isFinalPosition =
+    match.status === "completed" ||
     match.unified.board.completedPositionCount >=
-    match.unified.board.totalPositionCount;
+      match.unified.board.totalPositionCount;
   const continueLabel = isFinalPosition ? "إنهاء المباراة" : "التحدي الجاي";
   const resultWorld = worlds.data?.find((world) => world.id === result.worldId);
   const continueAction: ChallengeResultContinueAction | null = previewOnly

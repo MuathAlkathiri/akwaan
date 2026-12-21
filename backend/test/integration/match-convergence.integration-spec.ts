@@ -455,4 +455,52 @@ describe('durable match convergence integration', () => {
     const after = await matches.findAwaitingConvergence();
     expect(after.some((entry) => entry.matchId === matchId)).toBe(false);
   }, 120_000);
+  it('finishes a Match stranded ACTIVE on its last result before the server did (owner, 2026-12-21)', async () => {
+    // The shape a Match was left in when the host went home from the last
+    // result: every position played, nothing bound, still ACTIVE.
+    const { matchId, runtimeId } = await strandedChallenge({
+      completedPositions: MATCH_UNIFIED_BOARD_POSITION_COUNT - 1,
+    });
+    const doc = (await storedMatch(matchId))!;
+    const occurrences = doc.occurrences as Array<{
+      slots: Record<string, Record<string, unknown>>;
+    }>;
+    occurrences[0].slots[MATCH_SLOT_ORDER[0]] = {
+      ...occurrences[0].slots[MATCH_SLOT_ORDER[0]],
+      status: MatchSlotStatus.COMPLETED,
+      completedAt: new Date(),
+      scoreEventIds: [],
+    };
+    await database.collection('matches').updateOne(
+      { matchId },
+      {
+        $set: { occurrences, stage: MatchStage.CHALLENGE_RESULT },
+        $unset: { currentChallenge: '' },
+      },
+    );
+    expect(
+      (await matches.findAwaitingConvergence()).some(
+        (entry) => entry.runtimeId === runtimeId,
+      ),
+    ).toBe(false);
+    expect(
+      (await matches.findAwaitingFinish!()).some(
+        (entry) => entry.matchId === matchId,
+      ),
+    ).toBe(true);
+
+    await sweeper.sweep('bootstrap');
+
+    const after = (await storedMatch(matchId))!;
+    expect(after.status).toBe(MatchStatus.COMPLETED);
+    expect(after.completedAt).toBeInstanceOf(Date);
+    // The room still sees the result; the host's button ends it on screen.
+    expect(after.stage).toBe(MatchStage.CHALLENGE_RESULT);
+    expect(published).toContainEqual({ matchId, reason: 'match-completed' });
+    expect(
+      (await matches.findAwaitingFinish!()).some(
+        (entry) => entry.matchId === matchId,
+      ),
+    ).toBe(false);
+  }, 120_000);
 });

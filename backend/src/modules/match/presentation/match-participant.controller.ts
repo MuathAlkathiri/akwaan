@@ -15,6 +15,7 @@ import {
 } from '../../live-game-sessions/presentation/participant-auth';
 import { LiveSessionHttpExceptionFilter } from '../../live-game-sessions/presentation/live-session-http-exception.filter';
 import { MatchUseCases } from '../application/match.use-cases';
+import { MatchChallengePauseUseCases } from '../application/match-challenge-pause.use-cases';
 import { MatchCommandDto, SetMatchDoubleDto } from './match.dto';
 import { PickUnifiedChallengeDto } from './unified-match.dto';
 
@@ -27,6 +28,7 @@ export class MatchParticipantController {
   constructor(
     private readonly matches: MatchUseCases,
     private readonly getSession: GetLiveGameSession,
+    private readonly pauses: MatchChallengePauseUseCases,
   ) {}
 
   @Post('double')
@@ -56,7 +58,17 @@ export class MatchParticipantController {
     @Body() body: PickUnifiedChallengeDto,
     @CurrentLiveParticipant() participant: { actor: LiveSessionActor },
   ) {
-    await this.matches.pickFromPhone({
+    // The paused position is picked up where it was, not prepared again.
+    const resume = await this.pauses.isPausedPosition({
+      sessionId,
+      occurrenceIndex: body.occurrenceIndex,
+      slotKey: body.slotKey,
+    });
+    await (
+      resume
+        ? this.pauses.resumeFromPhone.bind(this.pauses)
+        : this.matches.pickFromPhone.bind(this.matches)
+    )({
       sessionId,
       actor: participant.actor,
       commandId: body.commandId,
