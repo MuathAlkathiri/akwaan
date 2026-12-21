@@ -9,6 +9,7 @@ import {
 } from '../domain/live-game-session.repository';
 import {
   GameplayRuntimeNotFoundError,
+  LiveSessionDomainError,
   LiveSessionForbiddenError,
   LiveSessionNotFoundError,
 } from '../domain/live-session.errors';
@@ -74,6 +75,12 @@ export interface GameplayRuntimeCommand {
   presentationOutcome?: 'ready' | PresentationFailureReason | 'retry';
 }
 
+const EVENTS_ALLOWED_WHILE_SUSPENDED = new Set([
+  'live-session:runtime-suspended',
+  'live-session:runtime-resumed',
+  'live-session:runtime-cancelled',
+]);
+
 @Injectable()
 export class GameplayRuntimeExecutor {
   private readonly logger = new Logger(GameplayRuntimeExecutor.name);
@@ -124,6 +131,14 @@ export class GameplayRuntimeExecutor {
     }
     session.assertRevision(command.expectedSessionRevision);
     runtime.assertRevision(command.expectedRuntimeRevision);
+    // A challenge paused on the board plays nothing until it is resumed. The
+    // runtime refuses too; refusing here first keeps it from being touched.
+    if (runtime.isSuspended && !EVENTS_ALLOWED_WHILE_SUSPENDED.has(event)) {
+      throw new LiveSessionDomainError(
+        'GAMEPLAY_RUNTIME_SUSPENDED',
+        'This challenge is paused on the board; resume it first',
+      );
+    }
     const previousRevision = runtime.revision;
     mutate(session, runtime, now);
     await this.runtimes.save(runtime, previousRevision);

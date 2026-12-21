@@ -3,7 +3,7 @@
 import { Fragment, useCallback, useRef, useState } from "react";
 import { ArrowLeft, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { abortActiveChallenge } from "@/features/match-setup";
+import { pauseActiveChallenge } from "@/features/match-setup";
 import { occurrenceLabel } from "@/features/match-setup";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { MatchGameplayRenderer } from "../match-stage-router";
@@ -70,15 +70,17 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
   const [abortError, setAbortError] = useState<string>();
   const abortCommandId = useRef<string>();
   const abort = useCallback(async () => {
-    if (!snapshot?.gameplay || aborting) return;
+    if (!snapshot?.gameplay || !snapshot.match || aborting) return;
     setAborting(true);
     setAbortError(undefined);
     abortCommandId.current ??= crypto.randomUUID();
     try {
-      const next = await abortActiveChallenge({
+      // A pause, not a cancel (owner, 2026-12-21): the challenge waits on the
+      // board with its questions, round and scores, and reopening its circle
+      // picks it up exactly there.
+      const next = await pauseActiveChallenge({
         sessionId: snapshot.sessionId,
-        expectedSessionRevision: snapshot.revision,
-        expectedRuntimeRevision: snapshot.gameplay.revision,
+        expectedMatchRevision: snapshot.match.revision,
         commandId: abortCommandId.current,
       });
       abortCommandId.current = undefined;
@@ -144,7 +146,7 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
       ) : (
         <ArrowLeft className="size-4" aria-hidden />
       )}
-      {aborting ? "نلغي التحدي…" : "العودة إلى اللوحة"}
+      {aborting ? "نوقّف التحدي…" : "العودة إلى اللوحة"}
     </Button>
   );
 

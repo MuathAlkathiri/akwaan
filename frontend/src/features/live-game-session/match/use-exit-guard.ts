@@ -18,8 +18,8 @@ const MARK = "akwaan:match-exit-guard";
  * costs one tap and loses nothing.
  *
  * Back is never wired to leaving a challenge. «العودة إلى اللوحة» on screen
- * *cancels* the challenge for both teams, and a misread tap on a phone must not
- * be able to do that to everyone.
+ * takes both teams off the challenge (it waits on the board, paused), and a
+ * misread tap on a phone must not be able to do that to everyone.
  */
 export function useExitGuard(active: boolean): {
   asking: boolean;

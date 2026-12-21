@@ -315,11 +315,19 @@ export class MatchDeletionParticipant
           status: MatchStatus.ACTIVE,
           $or: [
             { 'currentChallenge.contentItemIds': entity.id },
+            // A challenge paused on the board plays its items when resumed.
+            { 'pausedChallenge.contentItemIds': entity.id },
             ...(worldId
               ? [
                   {
                     'occurrences.worldId': worldId,
                     'currentChallenge.challengeKey': {
+                      $in: CONTENT_REREADING_MECHANICS,
+                    },
+                  },
+                  {
+                    'occurrences.worldId': worldId,
+                    'pausedChallenge.challengeKey': {
                       $in: CONTENT_REREADING_MECHANICS,
                     },
                   },

@@ -707,4 +707,146 @@ describe('Match aggregate', () => {
       ).toThrow(MatchDomainError);
     });
   });
+
+  describe('pausing a challenge on the board (owner, 2026-12-21)', () => {
+    const LATER = new Date(NOW.getTime() + 90_000);
+
+    function pausedMatch() {
+      const match = newMatch();
+      launch(match, 0, WorldChallengeSlotKey.SLOT_2, 'runtime-p', {
+        contentItemIds: ['q1', 'q2', 'q3'],
+      });
+      expect(
+        match.pauseChallenge({
+          commandId: 'pause-1',
+          now: LATER,
+          runtimeId: 'runtime-p',
+          sessionClock: { teamId: TEAM_A.id, startsInMs: 0 },
+        }),
+      ).toEqual({ paused: true });
+      return match;
+    }
+
+    it('returns to the board keeping the runtime, the drawn content and the slot in progress', () => {
+      const match = pausedMatch();
+      expect(match.stage).toBe(MatchStage.BOARD);
+      expect(match.currentChallenge).toBeUndefined();
+      expect(match.pausedChallenge).toMatchObject({
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_2,
+        runtimeId: 'runtime-p',
+        contentItemIds: ['q1', 'q2', 'q3'],
+        pausedAt: LATER,
+      });
+      const slot = match.occurrences[0].slots[WorldChallengeSlotKey.SLOT_2];
+      expect(slot).toMatchObject({
+        status: MatchSlotStatus.IN_PROGRESS,
+        runtimeId: 'runtime-p',
+        contentItemIds: ['q1', 'q2', 'q3'],
+        pausedAt: LATER,
+      });
+      const position = match
+        .unifiedBoard()
+        .find(
+          (candidate) =>
+            candidate.occurrenceIndex === 0 &&
+            candidate.slotKey === WorldChallengeSlotKey.SLOT_2,
+        );
+      expect(position?.pausedAt).toEqual(LATER);
+      expect(match.challengeResults).toHaveLength(0);
+    });
+
+    it('refuses every other position while one is paused', () => {
+      const match = pausedMatch();
+      expect(() =>
+        match.assertPositionOpen({
+          occurrenceIndex: 1,
+          slotKey: WorldChallengeSlotKey.SLOT_1,
+        }),
+      ).toThrow(
+        expect.objectContaining({
+          response: expect.objectContaining({ code: 'MATCH_CHALLENGE_PAUSED' }),
+        }),
+      );
+      expect(() =>
+        launch(match, 1, WorldChallengeSlotKey.SLOT_1, 'runtime-other'),
+      ).toThrow(MatchDomainError);
+    });
+
+    it('resumes exactly the same challenge: runtime, content, Doubles, start time', () => {
+      const match = pausedMatch();
+      const before = match.pausedChallenge;
+      const paused = match.resumeChallenge({
+        commandId: 'resume-1',
+        now: new Date(LATER.getTime() + 60_000),
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_2,
+      });
+      expect(paused?.sessionClock).toEqual({
+        teamId: TEAM_A.id,
+        startsInMs: 0,
+      });
+      expect(match.stage).toBe(MatchStage.CHALLENGE);
+      expect(match.pausedChallenge).toBeUndefined();
+      expect(match.currentChallenge).toEqual({
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_2,
+        challengeKey: before?.challengeKey,
+        runtimeId: 'runtime-p',
+        contentItemIds: ['q1', 'q2', 'q3'],
+        startedAt: NOW,
+        doubledTeamIds: [],
+      });
+      const slot = match.occurrences[0].slots[WorldChallengeSlotKey.SLOT_2];
+      expect(slot?.pausedAt).toBeUndefined();
+      expect(slot?.status).toBe(MatchSlotStatus.IN_PROGRESS);
+    });
+
+    it('only resumes the paused position', () => {
+      const match = pausedMatch();
+      expect(() =>
+        match.resumeChallenge({
+          commandId: 'resume-wrong',
+          now: LATER,
+          occurrenceIndex: 1,
+          slotKey: WorldChallengeSlotKey.SLOT_1,
+        }),
+      ).toThrow(MatchDomainError);
+    });
+
+    it('a paused challenge whose runtime ended is released from the board', () => {
+      const match = pausedMatch();
+      expect(
+        match.abortChallenge({
+          commandId: 'abort-paused',
+          now: LATER,
+          runtimeId: 'runtime-p',
+        }),
+      ).toEqual({ aborted: true });
+      expect(match.stage).toBe(MatchStage.BOARD);
+      expect(match.pausedChallenge).toBeUndefined();
+      expect(match.occurrences[0].slots[WorldChallengeSlotKey.SLOT_2]).toEqual({
+        status: MatchSlotStatus.AVAILABLE,
+      });
+      expect(() =>
+        match.assertPositionOpen({
+          occurrenceIndex: 1,
+          slotKey: WorldChallengeSlotKey.SLOT_1,
+        }),
+      ).not.toThrow();
+    });
+
+    it('never scores a paused challenge from the board', () => {
+      const match = pausedMatch();
+      expect(
+        match.completeChallenge({
+          commandId: 'complete-paused',
+          now: LATER,
+          runtimeId: 'runtime-p',
+          events: [],
+        }),
+      ).toEqual({ completed: false });
+      expect(match.challengeResults).toHaveLength(0);
+    });
+  });
 });

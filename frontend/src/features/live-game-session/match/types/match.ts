@@ -99,6 +99,12 @@ export interface UnifiedBoardPosition {
   contentSpent?: true;
   runtimeId?: string;
   completedAt?: string;
+  /**
+   * Set while this position's challenge waits on the board, put aside with
+   * «العودة إلى اللوحة». Opening it resumes it where it was; no other
+   * position opens until it is finished.
+   */
+  pausedAt?: string;
   scoreSummary?: MatchTeamScore[];
 }
 

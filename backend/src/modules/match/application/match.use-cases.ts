@@ -538,7 +538,7 @@ export class MatchUseCases {
   }
 
   /** The participant's session and active Match, at the revision they saw. */
-  private async loadForPicker(input: {
+  async loadForPicker(input: {
     sessionId: string;
     actor: LiveSessionActor;
     expectedMatchRevision: number;
@@ -565,7 +565,7 @@ export class MatchUseCases {
     return { match, session };
   }
 
-  private assertPicker(
+  assertPicker(
     match: Match,
     session: PickerSessionView,
     actor: LiveSessionActor,
