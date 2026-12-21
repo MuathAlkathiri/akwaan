@@ -2,8 +2,7 @@ import { spokenMatches } from "@/features/entitlements/spoken-matches";
 import type { ShopCatalogue } from "../api/shop";
 import { riyals } from "./pack-card";
 
-const OPENING =
-  "كل حساب جديد له مباراة مجانية، وإذا حطيت كود BETA تاخذ مباراتين زيادة لفترة محدودة.";
+const OPENING = "كل حساب جديد له مباراة مجانية.";
 const CLOSING =
   "بدون اشتراك ولا تجديد تلقائي. اللي يحتاج مباريات هو المضيف بس، وباقي اللاعبين ينضمون بدون أي رسوم.";
 

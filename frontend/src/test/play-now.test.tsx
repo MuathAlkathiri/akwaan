@@ -315,7 +315,7 @@ describe("«العب الحين»", () => {
     expect(mocks.createMatch).not.toHaveBeenCalled();
   });
 
-  it("offers the code, not a raw error, when there is no Match left", async () => {
+  it("offers the code field, not a raw error, when there is no Match left", async () => {
     refuse("MATCH_TOKEN_REQUIRED");
     renderHome();
     fireEvent.click(playNow());
@@ -323,21 +323,20 @@ describe("«العب الحين»", () => {
     const dialog = await screen.findByTestId("out-of-matches");
     noLayer();
     expect(dialog).toHaveTextContent("خلصت مبارياتك");
-    expect(dialog).toHaveTextContent(
-      "حط كود BETA وتاخذ مباراتين زيادة لفترة محدودة",
-    );
+    expect(dialog).toHaveTextContent("إذا عندك كود حطه هنا.");
+    expect(dialog).not.toHaveTextContent("BETA");
     expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
     expect(mocks.toastError).not.toHaveBeenCalled();
   });
 
-  it("does not offer a code that is already used", async () => {
+  it("says the same to an account that already used a code", async () => {
     mocks.account = { ...mocks.account, giftCodesRedeemed: ["BETA"] };
     refuse("MATCH_TOKEN_REQUIRED");
     renderHome();
     fireEvent.click(playNow());
     fireEvent.click(await gatherPlayers());
     const dialog = await screen.findByTestId("out-of-matches");
-    expect(dialog).not.toHaveTextContent("BETA");
+    expect(dialog).toHaveTextContent("إذا عندك كود حطه هنا.");
     expect(dialog).toHaveTextContent("تبي أكثر؟ كلمنا");
   });
 
