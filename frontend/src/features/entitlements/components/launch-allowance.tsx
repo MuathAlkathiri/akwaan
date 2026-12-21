@@ -1,17 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { Gift } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { useRouter } from "next/navigation";
+import { Gift, X } from "lucide-react";
 import { STICKER } from "@/components/akwaan/sticker";
 import { useAuth } from "@/components/auth/auth-provider";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { rememberPostAuthDestination } from "@/features/auth/navigation/post-auth-destination";
 import {
   useShopCatalogue,
@@ -20,12 +14,12 @@ import {
 import { cn } from "@/lib/utils";
 import { useTokenAccount, type TokenAccount } from "../api/token-balance";
 import { spokenMatches } from "../spoken-matches";
+import { keepPendingGiftCode, takePendingGiftCode } from "../pending-gift-code";
+import { GIFT_CODE_MAX_LENGTH, useGiftCode } from "../use-gift-code";
 import { ContactLink } from "./contact-link";
-import { GiftCodeForm } from "./gift-code-form";
 
-/** Home, with the code field already open: where a guest lands after signing in. */
-const CODE_PARAM = "code";
-const HOME_WITH_CODE = `/?${CODE_PARAM}=1`;
+/** How long «انضافت مباراتين لرصيدك» stays before the ticket shows the balance. */
+const SUCCESS_MS = 4_000;
 
 /** What the ticket says. Every state is these few things and nothing else. */
 interface Allowance {
@@ -55,23 +49,6 @@ export function LaunchAllowance({ className }: { className?: string }) {
   const { isAdmin, isAuthenticated, user } = useAuth();
   const { data: account } = useTokenAccount(isAuthenticated && !isAdmin);
   const { data: catalogue } = useShopCatalogue();
-  const [codeOpen, setCodeOpen] = useState(false);
-
-  // A guest who pressed «عندك كود؟» comes back from signing in to the field
-  // itself, not to a page where they have to find it again.
-  useEffect(() => {
-    if (!isAuthenticated) return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get(CODE_PARAM) !== "1") return;
-    setCodeOpen(true);
-    params.delete(CODE_PARAM);
-    const rest = params.toString();
-    window.history.replaceState(
-      window.history.state,
-      "",
-      `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`,
-    );
-  }, [isAuthenticated]);
 
   if (isAdmin) return null;
   // Signed in but not known yet: say nothing rather than guess a number.
@@ -83,30 +60,12 @@ export function LaunchAllowance({ className }: { className?: string }) {
   if (!allowance) return null;
 
   return (
-    <>
-      <Ticket
-        allowance={allowance}
-        email={user?.email}
-        onCode={isAuthenticated ? () => setCodeOpen(true) : undefined}
-        className={className}
-      />
-      <Dialog open={isAuthenticated && codeOpen} onOpenChange={setCodeOpen}>
-        <DialogContent
-          dir="rtl"
-          className="max-h-[calc(100dvh/var(--host-zoom,1)_-_2rem)] overflow-y-auto sm:max-w-md"
-        >
-          <DialogHeader className="text-right sm:text-right">
-            <DialogTitle className="font-display text-h3 font-extrabold text-brand-navy">
-              حط كودك هنا
-            </DialogTitle>
-            <DialogDescription className="text-body text-brand-slate">
-              اكتبه مثل ما وصلك واضغط «فعّل».
-            </DialogDescription>
-          </DialogHeader>
-          <GiftCodeForm />
-        </DialogContent>
-      </Dialog>
-    </>
+    <Ticket
+      allowance={allowance}
+      email={user?.email}
+      signedIn={isAuthenticated}
+      className={className}
+    />
   );
 }
 
@@ -227,46 +186,116 @@ function Count({ of }: { of: number }) {
   return <b className="text-lobby-card-2">{spokenMatches(of)}</b>;
 }
 
+const FOCUS_RING =
+  "outline-none focus-visible:ring-[3px] focus-visible:ring-brand-purple";
 /**
- * A ticket stuck under the header: what the player holds on the tinted part,
- * and the code entry on the stub beside it, past the tear line.
+ * The small outlined button on the ticket. The outline is drawn on the span
+ * inside, so the ticket stays slim and the button is still a full-size target.
+ */
+const CHIP_TARGET =
+  "group flex min-h-11 shrink-0 items-center px-1.5 outline-none";
+const CHIP =
+  "flex h-9 items-center justify-center whitespace-nowrap rounded-[10px] border-2 border-brand-navy px-3 text-small font-bold leading-none text-brand-navy transition-colors group-focus-visible:ring-[3px] group-focus-visible:ring-brand-purple";
+
+/**
+ * A ticket stuck under the header: what the player holds, and a button that
+ * turns the ticket itself into a code field.
  *
- * Always one row. On a phone a second line goes under the title rather than
- * beside it, and the stub breaks in two to match. The extra room on top there
- * is for `LaunchBadge`, which hangs from the logo. The ticket lies over the
- * hero's edge, as the «اختر عوالمك» tag does at its other end, so the hero
- * starts no lower than it must.
+ * The field, and the good news after it, lie over what the ticket said rather
+ * than replacing it, so the ticket keeps its height and the page stays still.
+ * Only a refusal adds a line, below, and moves the hero down rather than cover
+ * it. A guest can type too: the code waits in this tab while they sign in, and
+ * they press «فعّل» themselves once back.
+ *
+ * On a phone a second line goes under the title rather than beside it. The
+ * extra room on top there is for `LaunchBadge`, which hangs from the logo. The
+ * ticket lies over the hero's edge, as the «اختر عوالمك» tag does at its other
+ * end, so the hero starts no lower than it must.
  */
 function Ticket({
   allowance: { state, title, detail, gift, contact },
   email,
-  onCode,
+  signedIn,
   className,
 }: {
   allowance: Allowance;
   email?: string;
-  /** Opens the code field. Without it (a guest) the stub leads to signing in. */
-  onCode?: () => void;
+  signedIn: boolean;
   className?: string;
 }) {
-  const twoLines = Boolean(detail || contact);
-  const focusRing =
-    "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-brand-purple";
-  const stub = {
-    "data-testid": "launch-allowance-code",
-    className: cn(
-      "flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap border-s-[2.5px] border-dashed border-brand-navy px-3.5 text-center text-small leading-ui transition-colors hover:bg-brand-wash sm:px-5",
-      focusRing,
-    ),
-    children: (
-      <span>
-        عندك كود؟{" "}
-        <b className={cn("text-lobby-card-2", twoLines && "max-sm:block")}>
-          حطه هنا
-        </b>
-      </span>
-    ),
+  const router = useRouter();
+  const { code, typed, edit, submit, isPending, added, error } = useGiftCode();
+  const [open, setOpen] = useState(false);
+  const ticketRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const errorId = useId();
+  const restored = useRef(false);
+  const editRef = useRef(edit);
+  editRef.current = edit;
+
+  const succeeded = added !== undefined;
+  const typing = open && !succeeded;
+
+  // Both moves are flushed so focus lands inside the tap itself: a phone opens
+  // its keyboard for nothing later than that.
+  const openField = () => {
+    flushSync(() => {
+      edit(code);
+      setOpen(true);
+    });
+    inputRef.current?.focus({ preventScroll: true });
   };
+  const closeField = () => {
+    flushSync(() => {
+      edit("");
+      setOpen(false);
+    });
+    openerRef.current?.focus({ preventScroll: true });
+  };
+
+  // Back from signing in with a code typed before it.
+  useEffect(() => {
+    if (!signedIn) return;
+    const kept = takePendingGiftCode();
+    if (!kept) return;
+    restored.current = true;
+    editRef.current(kept);
+    setOpen(true);
+  }, [signedIn]);
+  useEffect(() => {
+    if (!typing || !restored.current) return;
+    restored.current = false;
+    inputRef.current?.focus({ preventScroll: true });
+  }, [typing]);
+
+  // The good news, long enough to read, then the ticket with the new balance.
+  useEffect(() => {
+    if (!succeeded) return;
+    const ticket = ticketRef.current;
+    // The field that had the focus is gone; keep the player's place.
+    if (document.activeElement === document.body) {
+      ticket?.focus({ preventScroll: true });
+    }
+    const timer = window.setTimeout(() => {
+      const hadFocus = document.activeElement === ticket;
+      flushSync(() => {
+        editRef.current("");
+        setOpen(false);
+      });
+      if (hadFocus) openerRef.current?.focus({ preventScroll: true });
+    }, SUCCESS_MS);
+    return () => window.clearTimeout(timer);
+  }, [succeeded]);
+
+  const send = () => {
+    if (signedIn) return submit();
+    if (!typed) return;
+    keepPendingGiftCode(typed);
+    rememberPostAuthDestination("/");
+    router.push("/login");
+  };
+
   return (
     <div
       data-testid="launch-allowance"
@@ -277,46 +306,151 @@ function Ticket({
       )}
     >
       <div
+        ref={ticketRef}
+        tabIndex={-1}
         data-testid="launch-ticket"
         className={cn(
-          "flex max-w-full overflow-hidden rounded-[14px] bg-white text-brand-navy",
+          "max-w-full overflow-hidden rounded-[14px] bg-white text-brand-navy outline-none",
+          typing && "min-w-[min(21rem,100%)]",
           STICKER.small,
         )}
       >
-        <div className="relative flex min-h-11 items-center justify-center gap-2 bg-lobby-panel px-3.5 py-1 sm:px-5">
-          {gift ? <Gift className="size-5 shrink-0" aria-hidden /> : null}
-          <div className="flex flex-col text-small leading-ui sm:flex-row sm:items-baseline sm:gap-x-2.5">
-            <p className="text-base font-bold leading-ui">{title}</p>
-            {detail ? <p>{detail}</p> : null}
-            {contact ? (
-              // The whole tinted part presses it, so a line of text is still a
-              // full-size target.
-              <ContactLink
-                email={email}
+        <div className="grid *:col-start-1 *:row-start-1">
+          <div
+            data-testid="launch-ticket-resting"
+            className={cn(
+              "flex items-center justify-center",
+              (typing || succeeded) && "invisible",
+            )}
+          >
+            <div className="relative flex min-h-11 items-center justify-center gap-2 py-1 pe-2 ps-3.5 sm:pe-3 sm:ps-5">
+              {gift ? <Gift className="size-5 shrink-0" aria-hidden /> : null}
+              <div className="flex flex-col text-small leading-ui sm:flex-row sm:items-baseline sm:gap-x-2.5">
+                <p className="text-base font-bold leading-ui">{title}</p>
+                {detail ? <p>{detail}</p> : null}
+                {contact ? (
+                  // The whole of this part presses it, so a line of text is
+                  // still a full-size target.
+                  <ContactLink
+                    email={email}
+                    className={cn(
+                      "font-bold text-lobby-card-2 underline underline-offset-4 after:absolute after:inset-0 after:rounded-[10px]",
+                      "outline-none focus-visible:after:ring-[3px] focus-visible:after:ring-inset focus-visible:after:ring-brand-purple",
+                    )}
+                  >
+                    {contact}
+                  </ContactLink>
+                ) : null}
+              </div>
+            </div>
+            <button
+              ref={openerRef}
+              type="button"
+              data-testid="launch-allowance-code"
+              onClick={openField}
+              className={CHIP_TARGET}
+            >
+              <span
+                className={cn(CHIP, "bg-lobby-panel group-hover:bg-lobby-line")}
+              >
+                عندك كود؟
+              </span>
+            </button>
+          </div>
+
+          {typing ? (
+            <form
+              data-testid="launch-code-form"
+              aria-busy={isPending}
+              onSubmit={(event) => {
+                event.preventDefault();
+                send();
+              }}
+              onKeyDown={(event) => {
+                if (event.key !== "Escape") return;
+                event.preventDefault();
+                closeField();
+              }}
+              className="flex min-w-0 items-center"
+            >
+              <button
+                type="button"
+                aria-label="إغلاق"
+                data-testid="launch-code-close"
+                onClick={closeField}
                 className={cn(
-                  "font-bold text-lobby-card-2 underline underline-offset-4 after:absolute after:inset-0",
-                  "focus-visible:outline-none focus-visible:after:ring-[3px] focus-visible:after:ring-inset focus-visible:after:ring-brand-purple",
+                  "grid size-11 shrink-0 place-items-center rounded-xl transition-colors hover:bg-brand-wash focus-visible:ring-inset",
+                  FOCUS_RING,
                 )}
               >
-                {contact}
-              </ContactLink>
-            ) : null}
-          </div>
+                <X className="size-5" strokeWidth={2.5} aria-hidden />
+              </button>
+              <label className="flex min-h-11 min-w-0 flex-1 cursor-text items-center">
+                <input
+                  ref={inputRef}
+                  dir="ltr"
+                  aria-label="الكود"
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? errorId : undefined}
+                  data-testid="launch-code-input"
+                  value={code}
+                  onChange={(event) => edit(event.target.value)}
+                  readOnly={isPending}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="go"
+                  maxLength={GIFT_CODE_MAX_LENGTH}
+                  placeholder="اكتب الكود"
+                  className={cn(
+                    "h-9 w-full min-w-0 rounded-[10px] border-2 border-brand-navy bg-white px-2.5 text-right text-base font-bold uppercase tracking-wider placeholder:font-semibold placeholder:tracking-normal placeholder:text-brand-plum",
+                    FOCUS_RING,
+                  )}
+                />
+              </label>
+              <button
+                type="submit"
+                disabled={!typed || isPending}
+                className={CHIP_TARGET}
+              >
+                <span
+                  className={cn(
+                    CHIP,
+                    "min-w-[4.25rem] bg-brand-gold group-disabled:border-brand-dash group-disabled:bg-brand-wash group-disabled:text-brand-plum",
+                  )}
+                >
+                  {isPending ? "لحظة…" : "فعّل"}
+                </span>
+              </button>
+            </form>
+          ) : null}
+
+          {/* Always in the page, so a screen reader is already listening. */}
+          <p
+            role="status"
+            data-testid="launch-code-status"
+            className={
+              succeeded
+                ? "flex items-center justify-center bg-brand-gold px-4 text-center text-base font-bold leading-ui"
+                : "sr-only"
+            }
+          >
+            {succeeded ? `انضافت ${spokenMatches(added)} لرصيدك` : null}
+          </p>
         </div>
-        {onCode ? (
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            onClick={onCode}
-            {...stub}
-          />
-        ) : (
-          <Link
-            href="/login"
-            onClick={() => rememberPostAuthDestination(HOME_WITH_CODE)}
-            {...stub}
-          />
-        )}
+
+        {typing && error ? (
+          // As wide as the ticket and no wider, however long the sentence.
+          <p
+            id={errorId}
+            role="alert"
+            data-testid="launch-code-error"
+            className="w-0 min-w-full border-t-2 border-brand-navy bg-brand-lavender px-3.5 py-2 text-center text-small font-bold leading-ui"
+          >
+            {error}
+          </p>
+        ) : null}
       </div>
     </div>
   );

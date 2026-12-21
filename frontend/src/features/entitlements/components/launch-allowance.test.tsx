@@ -1,10 +1,22 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   auth: { isAdmin: false, isAuthenticated: true, user: { email: "a@b.com" } },
   account: undefined as unknown,
   catalogue: undefined as unknown,
+  push: vi.fn(),
+  redeem: {
+    mutate: vi.fn(),
+    reset: vi.fn(),
+    isPending: false,
+    isError: false,
+    isSuccess: false,
+  } as Record<string, unknown>,
+}));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: state.push }),
 }));
 
 vi.mock("@/components/auth/auth-provider", () => ({
@@ -12,13 +24,7 @@ vi.mock("@/components/auth/auth-provider", () => ({
 }));
 vi.mock("../api/token-balance", () => ({
   useTokenAccount: () => ({ data: state.account }),
-  useRedeemGiftCode: () => ({
-    mutate: vi.fn(),
-    reset: vi.fn(),
-    isPending: false,
-    isError: false,
-    isSuccess: false,
-  }),
+  useRedeemGiftCode: () => state.redeem,
 }));
 vi.mock("@/features/payments/api/shop", () => ({
   useShopCatalogue: () => ({ data: state.catalogue }),
@@ -140,7 +146,7 @@ describe("the launch month on the home page", () => {
 });
 
 describe("the free first Match on the home page", () => {
-  const CODE = "عندك كود؟ حطه هنا";
+  const CODE = "عندك كود؟";
   const player = (over: object) => ({
     balance: 0,
     campaign: { open: true },
@@ -168,43 +174,6 @@ describe("the free first Match on the home page", () => {
     window.history.replaceState(null, "", "/");
   });
 
-  it("offers a visitor the Match and the code field, through signing in", () => {
-    state.auth = {
-      isAdmin: false,
-      isAuthenticated: false,
-      user: null as never,
-    };
-    render(<LaunchAllowance />);
-    expect(strip()).toHaveTextContent("عندك مباراة مجانية");
-    const code = screen.getByRole("link", { name: CODE });
-    expect(code).toHaveAttribute("href", "/login");
-    code.addEventListener("click", (event) => event.preventDefault());
-    fireEvent.click(code);
-    expect(window.sessionStorage.getItem("akwaan:post-auth-destination")).toBe(
-      "/?code=1",
-    );
-  });
-
-  it("opens the code field by itself for a guest back from signing in, once", () => {
-    window.history.replaceState(null, "", "/?code=1&from=x");
-    state.account = player({ firstMatchFree: true });
-    render(<LaunchAllowance />);
-    expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
-    expect(window.location.search).toBe("?from=x");
-  });
-
-  it("opens nothing for a guest who has not signed in yet", () => {
-    window.history.replaceState(null, "", "/?code=1");
-    state.auth = {
-      isAdmin: false,
-      isAuthenticated: false,
-      user: null as never,
-    };
-    render(<LaunchAllowance />);
-    expect(screen.queryByTestId("gift-code-form")).toBeNull();
-    expect(window.location.search).toBe("?code=1");
-  });
-
   it.each([
     ["a new account", { firstMatchFree: true }, "عندك مباراة مجانية"],
     ["a balance", { balance: 4 }, "باقي لك 4 مباريات"],
@@ -223,24 +192,13 @@ describe("the free first Match on the home page", () => {
         expect(strip()).toHaveTextContent(says);
         expect(strip()).not.toHaveTextContent("الخميس");
         fireEvent.click(screen.getByRole("button", { name: CODE }));
-        const dialog = screen.getByRole("dialog", { name: "حط كودك هنا" });
-        expect(dialog).toContainElement(screen.getByTestId("gift-code-form"));
-        // Neither place names a code or says what one gives.
+        expect(screen.getByRole("textbox", { name: "الكود" })).toHaveFocus();
+        // Nothing here names a code or says what one gives.
         expect(document.body).not.toHaveTextContent(/BETA|زيادة|لفترة محدودة/);
         view.unmount();
       }
     },
   );
-
-  it("keeps the form that redeemed a code open over the new balance", () => {
-    state.account = player({});
-    const view = render(<LaunchAllowance />);
-    fireEvent.click(screen.getByTestId("launch-allowance-code"));
-    state.account = player({ balance: 2, giftCodesRedeemed: ["PRIZE"] });
-    view.rerender(<LaunchAllowance />);
-    expect(strip()).toHaveTextContent("باقي لك مباراتين");
-    expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
-  });
 
   it("offers a word with us only when nothing is left", () => {
     state.account = player({ balance: 1 });
@@ -251,6 +209,189 @@ describe("the free first Match on the home page", () => {
     expect(screen.getByTestId("launch-allowance-contact")).toHaveTextContent(
       "تبي أكثر؟ كلمنا",
     );
+  });
+});
+
+describe("typing a code on the ticket itself", () => {
+  const KEPT = "akwaan:pending-gift-code";
+  const idle = () => ({
+    mutate: vi.fn(),
+    reset: vi.fn(() => Object.assign(state.redeem, idleFlags)),
+    ...idleFlags,
+  });
+  const idleFlags = {
+    isPending: false,
+    isError: false,
+    isSuccess: false,
+    data: undefined,
+    error: undefined,
+  };
+  const account = (balance: number) => ({
+    balance,
+    campaign: { open: true },
+    weekly: { limit: 0, used: 0, remaining: 0 },
+    firstMatchFree: false,
+  });
+  const opener = () => screen.getByTestId("launch-allowance-code");
+  const input = () => screen.getByTestId("launch-code-input");
+  const type = (value: string) =>
+    fireEvent.change(input(), { target: { value } });
+  const send = () =>
+    fireEvent.click(screen.getByRole("button", { name: "فعّل" }));
+
+  beforeEach(() => {
+    state.auth = {
+      isAdmin: false,
+      isAuthenticated: true,
+      user: { email: "a@b.com" },
+    };
+    state.account = account(0);
+    state.catalogue = { ...LAUNCH, weeklyFreeMatches: 0 };
+    state.redeem = idle();
+    state.push.mockClear();
+    window.sessionStorage.clear();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+  const signOut = () => {
+    state.auth = {
+      isAdmin: false,
+      isAuthenticated: false,
+      user: null as never,
+    };
+  };
+
+  it("opens over the ticket and closes back to its button, by X or Escape", () => {
+    render(<LaunchAllowance />);
+    for (const close of [
+      () => fireEvent.click(screen.getByRole("button", { name: "إغلاق" })),
+      () => fireEvent.keyDown(input(), { key: "Escape" }),
+    ]) {
+      fireEvent.click(opener());
+      expect(input()).toHaveFocus();
+      expect(input()).toHaveValue("");
+      // What the ticket said keeps its room, so the height does not change.
+      expect(screen.getByTestId("launch-ticket-resting")).toHaveClass(
+        "invisible",
+      );
+      type("ABC");
+      close();
+      expect(screen.queryByTestId("launch-code-input")).toBeNull();
+      expect(opener()).toHaveFocus();
+    }
+  });
+
+  it("sends the code once, trimmed, and nothing when there is nothing typed", () => {
+    const view = render(<LaunchAllowance />);
+    fireEvent.click(opener());
+    expect(screen.getByRole("button", { name: "فعّل" })).toBeDisabled();
+    type("  PRIZE ");
+    send();
+    expect(state.redeem.mutate).toHaveBeenCalledWith(
+      "PRIZE",
+      expect.anything(),
+    );
+    state.redeem.isPending = true;
+    view.rerender(<LaunchAllowance />);
+    expect(screen.getByRole("button", { name: "لحظة…" })).toBeDisabled();
+    fireEvent.submit(screen.getByTestId("launch-code-form"));
+    expect(state.redeem.mutate).toHaveBeenCalledTimes(1);
+  });
+
+  it("says what was added, then rests on the new balance", () => {
+    vi.useFakeTimers();
+    const view = render(<LaunchAllowance />);
+    const status = screen.getByRole("status");
+    expect(status).toBeEmptyDOMElement();
+    fireEvent.click(opener());
+    type("PRIZE");
+    Object.assign(state.redeem, { isSuccess: true, data: { tokens: 2 } });
+    state.account = account(2);
+    view.rerender(<LaunchAllowance />);
+    expect(screen.getByRole("status")).toBe(status);
+    expect(status).toHaveTextContent("انضافت مباراتين لرصيدك");
+    expect(screen.queryByTestId("launch-code-input")).toBeNull();
+    act(() => void vi.advanceTimersByTime(3_900));
+    expect(status).toHaveTextContent("انضافت");
+    act(() => void vi.advanceTimersByTime(200));
+    view.rerender(<LaunchAllowance />);
+    expect(status).toBeEmptyDOMElement();
+    expect(screen.getByTestId("launch-ticket-resting")).not.toHaveClass(
+      "invisible",
+    );
+    expect(screen.getByTestId("launch-allowance")).toHaveTextContent(
+      "باقي لك مباراتين",
+    );
+    expect(opener()).toHaveFocus();
+  });
+
+  it("shows the server's sentence, keeps the code, and clears on editing", () => {
+    const view = render(<LaunchAllowance />);
+    fireEvent.click(opener());
+    type("OLD");
+    Object.assign(state.redeem, {
+      isError: true,
+      error: {
+        isAxiosError: true,
+        response: { data: { message: "الكود خلص" } },
+      },
+    });
+    view.rerender(<LaunchAllowance />);
+    expect(screen.getByRole("alert")).toHaveTextContent("الكود خلص");
+    expect(input()).toHaveValue("OLD");
+    expect(input()).toHaveAccessibleDescription("الكود خلص");
+    expect(input()).toBeInvalid();
+    type("OLD2");
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(input()).toHaveValue("OLD2");
+  });
+
+  it("keeps a guest's code in the tab, not the address, and signs them in", () => {
+    signOut();
+    render(<LaunchAllowance />);
+    fireEvent.click(opener());
+    type(" PRIZE ");
+    send();
+    expect(state.redeem.mutate).not.toHaveBeenCalled();
+    expect(state.push).toHaveBeenCalledWith("/login");
+    expect(window.sessionStorage.getItem(KEPT)).toBe("PRIZE");
+    expect(window.sessionStorage.getItem("akwaan:post-auth-destination")).toBe(
+      "/",
+    );
+  });
+
+  it("hands the code back once signed in, and leaves the sending to them", () => {
+    window.sessionStorage.setItem(KEPT, "PRIZE");
+    signOut();
+    const view = render(<LaunchAllowance />);
+    expect(screen.queryByTestId("launch-code-input")).toBeNull();
+    expect(window.sessionStorage.getItem(KEPT)).toBe("PRIZE");
+    state.auth = { ...state.auth, isAuthenticated: true };
+    view.rerender(<LaunchAllowance />);
+    expect(input()).toHaveValue("PRIZE");
+    expect(input()).toHaveFocus();
+    expect(state.redeem.mutate).not.toHaveBeenCalled();
+    expect(window.sessionStorage.getItem(KEPT)).toBeNull();
+  });
+
+  it("still leads to signing in where the browser refuses storage", () => {
+    const refuse = () => {
+      throw new Error("denied");
+    };
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(refuse);
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(refuse);
+    signOut();
+    const view = render(<LaunchAllowance />);
+    fireEvent.click(opener());
+    type("PRIZE");
+    send();
+    expect(state.push).toHaveBeenCalledWith("/login");
+    view.unmount();
+    state.auth = { ...state.auth, isAuthenticated: true };
+    render(<LaunchAllowance />);
+    expect(opener()).toBeInTheDocument();
   });
 });
 
@@ -329,6 +470,6 @@ describe("the closed beta on the home page", () => {
       "تبي كود؟ كلمنا",
     );
     fireEvent.click(screen.getByTestId("launch-allowance-code"));
-    expect(screen.getByTestId("gift-code-form")).toBeInTheDocument();
+    expect(screen.getByTestId("launch-code-input")).toBeInTheDocument();
   });
 });
