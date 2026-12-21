@@ -9,8 +9,7 @@
 - منتج بغلافه واسمه مغطّى: «وش هالمنتج؟».
 - أصله من وين؟ المفاجأة (فيمتو ← بريطانيا).
 - أسئلة بقالة سهلة ويومية لـ«اقرأ خصمك»: النكهة والحشوة، لون الكيس والشكل، الشعار المشهور، وفروقات يومية بسيطة بين المنتجات.
-- كم عمر المنتج، بين مرساتين.
-- لون غلاف منتج معروف.
+- أسئلة «مين أقرب» سهلة وممتعة: كم سعرة أو جرام سكر في منتجات البقالة، أرقام البقالة اليومية (مل، جرام، عدد الحبات)، كم عمر المنتج، ولون غلاف منتج معروف.
 
 ## Weak / Boring Territories
 - شخصيات المنتجات اللي ما يعرفها أحد هنا (بازوكا، كادبوري، هاريبو): انحذفت.
@@ -198,6 +197,8 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
 | `who-makes-it` | مين يصنعها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | multiple_choice | paused |
 | `order-position` | بين مرجعين | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | paused |
 | `how-old` | كم عمره؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `snack-calories-and-sugar-open` | كم سعرة أو جرام سكر فيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
+| `snack-pack-numbers-open` | أرقام البقالة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 | `character-colour-recall` | لون الغلاف / الكوب | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | closest | active |
 
 ## Machine-Readable Family Catalog
@@ -253,8 +254,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "منتج بقالة واحد بغلافه المعروف (ليز، أبو ولد، فيمتو، تانج، إندومي، جالكسي)، والاسم والشعار مغطّيين",
           "prompt": "وش هالمنتج؟"
         }
-      ],
-      "capacity": 60
+      ]
     },
     {
       "familyKey": "product-origin",
@@ -495,6 +495,68 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "capacity": 40
     },
     {
+      "familyKey": "snack-calories-and-sugar-open",
+      "name": "كم سعرة أو جرام سكر فيه؟",
+      "description": "تخمين عدد السعرات الحرارية أو جرامات السكر التقريبي في منتج بقالة معروف جداً في السعودية والخليج بحجم عبوة قياسي واضح في السؤال (مثل: علبة بيبسي 330 مل، لوح سنيكرز قياسي 50 جم، كيس إندومي 75 جم، حبة أوريو وحدة، علبة ريد بول 250 مل، لوح كيت كات 4 أصابع). حجم العبوة والوحدة (سعرة / جرام سكر) لازم يكونوا محددين بدقة وموثّقين من الملصق الغذائي الرسمي للمنتج.",
+      "playerSolve": "قدّر السعرات أو السكر في منتج البقالة واختر أقرب رقم.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "snack-calories",
+          "name": "سعرات المنتج",
+          "brief": "«كم سعرة حرارية تقريباً في {منتج وحجمه القياسي}؟» (لوح سنيكرز 50 جم، كيس إندومي 75 جم)",
+          "closestSliderMode": "numeric-range"
+        },
+        {
+          "key": "snack-sugar",
+          "name": "جرامات السكر في المنتج",
+          "brief": "«كم جرام سكر تقريباً في {مشروب/شوكولاتة بحجمها القياسي}؟» (علبة بيبسي 330 مل)",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
+    },
+    {
+      "familyKey": "snack-pack-numbers-open",
+      "name": "أرقام البقالة",
+      "description": "تخمين أرقام يومية مألوفة على رفوف البقالة السعودية (مثل: كم مل في علبة البيبسي أو الكوكاكولا العادية؟ ← 330 مل؛ كم مل في علبة الريد بول الصغيرة؟ ← 250 مل؛ كم جرام وزن كيس الإندومي العادي؟ ← 75 جم؛ كم مربع جبنة في علبة كيري العادية؟ ← 6 أو 12 حسب الحجم المذكور؛ كم كافيين بالملغ في علبة ريد بول 250 مل؟ ← 80 ملغ). الحجم أو النسخة لازم تكون محددة بوضوح بلا لبس.",
+      "playerSolve": "تخيّل العبوة على رف البقالة وقدّر الرقم الأقرب.",
+      "modality": "numeric-estimation",
+      "evidenceType": "none",
+      "closestSliderMode": "numeric-range",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "la-tahriqha": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "key": "pack-size-or-count",
+          "name": "حجم أو وزن أو عدد العبوة",
+          "brief": "«كم {مل / جرام / ملغ كافيين} في {منتج بقالة قياسي معروف}؟»",
+          "closestSliderMode": "numeric-range"
+        }
+      ]
+    },
+    {
       "familyKey": "character-colour-recall",
       "name": "لون الغلاف / الكوب",
       "description": "تُعرض صورة حقيقية يجيبها المحرك فيها منتج بقالة معروف بغلافه، ثم تتحول أبيض وأسود، ويختار اللاعبون درجة لون خلفية الغلاف الغالبة على دائرة الألوان 0..360°. السؤال يسمّي المنتج والقطعة بالضبط («تذكّر لون غلاف كيت كات»)، والصورة فيها هذا المنتج وحده. ممنوع الأسود والأبيض والرمادي والبني والبيج والفضي (المحرك يرفضها)، وممنوع ذكر اسم اللون في السؤال. الدرجة الصحيحة يقيسها المحرك من الصورة المجلوبة نفسها، مو من ذاكرة الموديل ولا من ملف ألوان (D-134): إذا ما قدر يقيسها، السؤال يسقط. منتج له غلاف واحد ثابت من سنين ولون خلفيته الغالب واضح؛ الغلاف اللي فيه لونين بنفس الحجم ما يدخل، ونكهة اسمها لون ما تدخل. اسم المنتج على الغلاف ما يضر هنا.",
@@ -520,8 +582,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "منتج بقالة واحد بغلافه الأصلي المعروف، والقطعة هي لون خلفية الغلاف الغالب (مو الشعار ولا الكتابة)",
           "closestSliderMode": "colour-hue"
         }
-      ],
-      "capacity": 40
+      ]
     }
   ]
 }

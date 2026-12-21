@@ -74,7 +74,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
         "la_tahriqha"
       ],
       "status": "active",
-      "capacity": 25
+      "capacity": 27
     },
     {
       "familyKey": "food-photo",
@@ -101,8 +101,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "صورة طبق عالمي من قائمة السكوب (رامن، تاكو، دجاج بالزبدة)",
           "prompt": "وش اسم هالأكلة؟"
         }
-      ],
-      "capacity": 60
+      ]
     },
     {
       "familyKey": "dish-roots",
@@ -360,8 +359,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "جزء واحد مسمّى من طبق عالمي معروف، بلون مشبّع في الصورة، «في هذي الصورة»",
           "closestSliderMode": "colour-hue"
         }
-      ],
-      "capacity": 30
+      ]
     }
   ]
 }

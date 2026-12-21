@@ -77,6 +77,7 @@ const RUN_PROBLEMS: Array<[RegExp, string]> = [
   [/OUTPUT_TOKENS_EXHAUSTED|finish_reason=length/i, "رد النموذج انقطع قبل ما يكتمل — قلّل العدد وحاول مرة ثانية."],
   [/ambiguous|REQUIRES_RECONCILIATION/i, "ما نعرف إذا المزوّد نفّذ الطلب، فوقفنا عشان ما ندفع مرتين — راجع سجل الدفعات قبل ما تعيد."],
   [/timed? ?out|timeout|ETIMEDOUT|ECONNRESET|socket hang up/i, "المزوّد تأخر أو انقطع الاتصال — ابدأ دفعة جديدة."],
+  [/BOMB_PICTURES_EXHAUSTED|bomb-pictures\.json/i, "خلصت الصور الجاهزة في قائمة هذا النطاق — قلّل العدد أو أضف عناصر جديدة."],
   [/parse|schema|JSON/i, "رد النموذج ما جاء بالشكل المطلوب — ابدأ دفعة جديدة."],
   [/\b(429|5\d\d)\b|rate limit|provider/i, "المزوّد رجّع خطأ — انتظر شوي وابدأ دفعة جديدة."],
 ];

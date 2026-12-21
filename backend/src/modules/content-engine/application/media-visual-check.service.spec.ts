@@ -797,6 +797,88 @@ describe('MediaVisualCheckService', () => {
   });
 
   /**
+   * Food prod 6b2961cc / 6b29657a (2026-12-21): a plain scoop passed as
+   * `clear` for Baskin-Robbins and a plain glazed doughnut for Krispy Kreme.
+   * A «which place?» picture must show something distinctive of the place.
+   */
+  describe('a «which place, which dish?» picture (food 2026-12-21)', () => {
+    const passing = {
+      readableText: '',
+      leaks: false,
+      depictsSubject: true,
+      overlaidText: false,
+      claimedFraming: 'unstated',
+      shownFraming: 'whole',
+      showsDistinctive: true,
+      reason: 'the pink-and-brown cup and the store counter',
+    };
+    const baskin = {
+      ...request,
+      question: 'وش هالمحل؟',
+      acceptedAnswers: ['باسكن روبنز', 'Baskin-Robbins'],
+      mustNotShow: ['Baskin-Robbins', 'باسكن روبنز'],
+      subject: {
+        name: 'Baskin-Robbins',
+        nameAr: 'باسكن روبنز',
+        distinctiveOf: 'Baskin-Robbins (باسكن روبنز)',
+      },
+    };
+    const sent = (provider: { generateText: jest.Mock }) =>
+      (
+        provider.generateText.mock.calls[0] as unknown as [
+          { prompt: string; responseSchema: { required: string[] } },
+        ]
+      )[0];
+
+    it('asks, in the same look, whether the picture is distinctive of the place', async () => {
+      const { service, provider } = build({ reply: passing });
+      await expect(service.check(baskin)).resolves.toEqual({
+        status: 'clear',
+      });
+      expect(provider.generateText).toHaveBeenCalledTimes(1);
+      const call = sent(provider);
+      expect(call.responseSchema.required).toContain('showsDistinctive');
+      expect(call.prompt).toContain('Baskin-Robbins (باسكن روبنز)');
+      expect(call.prompt).toContain('a bare logo');
+      // Not the animal questions.
+      expect(call.responseSchema.required).not.toContain('sceneProblems');
+    });
+
+    it('is off-subject for a generic item any shop could serve', async () => {
+      const { service } = build({
+        reply: {
+          ...passing,
+          showsDistinctive: false,
+          reason: 'a plain scoop of vanilla ice cream',
+        },
+      });
+      const verdict = await service.check(baskin);
+      expect(verdict.status).toBe('off-subject');
+      expect(verdict.evidence).toContain('distinctive of Baskin-Robbins');
+    });
+
+    it('is unchecked, never clear, when the question is not answered', async () => {
+      const { service } = build({
+        reply: { ...passing, showsDistinctive: undefined },
+      });
+      await expect(service.check(baskin)).resolves.toEqual({
+        status: 'unchecked',
+      });
+    });
+
+    it('does not ask it of any other subject', async () => {
+      const { service, provider } = build({ reply: passing });
+      await service.check({
+        ...baskin,
+        subject: { name: 'Baskin-Robbins', nameAr: 'باسكن روبنز' },
+      });
+      expect(JSON.stringify(sent(provider).responseSchema)).not.toContain(
+        'showsDistinctive',
+      );
+    });
+  });
+
+  /**
    * Animals prod-1 (2026-12-12): 33 of 48 picture questions rejected, most
    * of them passed as `clear` by this check: zoo fences and cage mesh, a
    * drone, a two-panel composite, a canvas-print mockup, a 1913 book plate, a

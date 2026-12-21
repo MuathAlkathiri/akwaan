@@ -14,12 +14,14 @@ belong to the Food World only; calories are excluded entirely.
 - Boundary: chains operating in Saudi Arabia, local and international, and
   their long-standing signature items.
 - Included: البيك، هرفي، كودو، الطازج، شاورمر، ماما نورة، الرومانسية،
-  مايسترو بيتزا، برقرايززر، بارنز، هاف مليون، د. كيف؛ ماكدونالدز، كنتاكي،
-  برجر كنج، هارديز، بيتزا هت، دومينوز، بابا جونز، ليتل سيزرز، صب واي، بوبايز،
-  تكساس تشيكن، شيك شاك، فايف قايز، دانكن، كرسبي كريم، ستاربكس، تيم هورتنز،
-  باسكن روبنز، سينابون، أبلبيز، تشيليز. Brands under regional boycott
-  campaigns are included (owner, Gate 1).
-- Excluded: generic dishes that point to no single chain (a plain burger,
+  مايسترو بيتزا، برقرايززر؛ ماكدونالدز، كنتاكي، برجر كنج، هارديز، بيتزا هت،
+  دومينوز، بابا جونز، ليتل سيزرز، صب واي، بوبايز، تكساس تشيكن، شيك شاك،
+  فايف قايز، أبلبيز، تشيليز؛ and the doughnut, ice-cream and cinnamon-roll
+  shops: دانكن، كرسبي كريم، باسكن روبنز، سينابون. Brands under regional
+  boycott campaigns are included (owner, Gate 1).
+- Excluded: café chains (ستاربكس، تيم هورتنز، بارنز، هاف مليون، د. كيف) are
+  asked in sweets-coffee (owner, 2026-12-21: «الكافيهات تنسأل في الحلا
+  والقهوه»); generic dishes that point to no single chain (a plain burger,
   fries); mascots; the dish as a cuisine (→ saudi-gulf-dishes or
   world-dishes); packaged products (→ snacks-baqala).
 - Challenges: اقرأ خصمك، مين أقرب، القنبلة. لا تحرقها is not played here
