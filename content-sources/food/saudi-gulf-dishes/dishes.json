@@ -150,7 +150,10 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Balaleet_2019.jpg",
         "licence": "CC BY-SA 4.0",
         "author": "Droodkin"
-      }
+      },
+      "status": "approved",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
     },
     {
       "dishKey": "chicken-kabsa",
@@ -289,7 +292,10 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Machboos_(cropped).JPG",
         "licence": "CC0",
         "author": "Miansari66"
-      }
+      },
+      "status": "approved",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
     },
     {
       "dishKey": "mandi-lahm",
@@ -1450,6 +1456,1028 @@
       "approvedBy": "owner",
       "approvedAt": "2026-12-10",
       "imageSubject": "Qursan Saudi food dish"
+    },
+    {
+      "dishKey": "koshary",
+      "dishName": {
+        "ar": "كشري",
+        "en": "Koshari"
+      },
+      "dishNote": {
+        "ar": "المصري"
+      },
+      "angle": "known-arab-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/egypt-koshari/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "quirkyfoodster.com",
+          "url": "https://quirkyfoodster.com/recipes/koshari/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "cookpad.com",
+          "url": "https://cookpad.com/eng/recipes/25278550",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s4",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Koshary",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "رز",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "عدس",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "معكرونة",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "صلصة طماطم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "ثوم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بصل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "خل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "برغل",
+          "sisterDish": "مجدرة",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "دبس تمر",
+          "sisterDish": "عريكة",
+          "whyWrong": "«دبس تمر» من العريكة والمعصوب، وما يدخل في كشري"
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "الفطائر والبيتزا",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "لبنة",
+          "sisterDish": "المقبلات اللبنانية",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "neverCard": [
+        "حمص حب",
+        "لحم مفروم",
+        "فول",
+        "بيض"
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": "",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614689040-ea3560780131.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Egyptian_Food.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Dina Said"
+      },
+      "status": "approved",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
+    },
+    {
+      "dishKey": "maqluba",
+      "dishName": {
+        "ar": "مقلوبة",
+        "en": "Maqluba"
+      },
+      "dishNote": {
+        "ar": "الشام"
+      },
+      "canonical": [
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "باذنجان"
+        },
+        {
+          "ar": "قرنبيط"
+        },
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "طماطم"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "لومي",
+          "sisterDish": "كبسة",
+          "whyWrong": "«لومي» من كبسة، وما يدخل في مقلوبة"
+        },
+        {
+          "ar": "جميد",
+          "sisterDish": "منسف",
+          "whyWrong": "«جميد» من منسف، وما يدخل في مقلوبة"
+        },
+        {
+          "ar": "زبيب",
+          "sisterDish": "رز بخاري",
+          "whyWrong": "«زبيب» من رز بخاري، وما يدخل في مقلوبة"
+        },
+        {
+          "ar": "شعيرية",
+          "sisterDish": "رز شامي",
+          "whyWrong": "«شعيرية» من رز شامي، وما يدخل في مقلوبة"
+        }
+      ],
+      "neverCard": [
+        "بطاطس",
+        "جزر",
+        "بصل"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | ⚠️ الخضار (باذنجان أو قرنبيط) تختلف من بيت لبيت",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614706350-bccaf0efc1b9.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Makluba.JPG",
+        "licence": "Public domain",
+        "author": "Arafataslan"
+      }
+    },
+    {
+      "dishKey": "mansaf",
+      "dishName": {
+        "ar": "منسف",
+        "en": "Mansaf"
+      },
+      "dishNote": {
+        "ar": "الأردن"
+      },
+      "canonical": [
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "جميد"
+        },
+        {
+          "ar": "لوز"
+        },
+        {
+          "ar": "صنوبر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "لومي",
+          "sisterDish": "كبسة",
+          "whyWrong": "«لومي» من كبسة، وما يدخل في منسف"
+        },
+        {
+          "ar": "باذنجان",
+          "sisterDish": "مقلوبة",
+          "whyWrong": "«باذنجان» من مقلوبة، وما يدخل في منسف"
+        },
+        {
+          "ar": "دبس تمر",
+          "sisterDish": "عريكة",
+          "whyWrong": "«دبس تمر» من العريكة والمعصوب، وما يدخل في منسف"
+        },
+        {
+          "ar": "ماء ورد",
+          "sisterDish": "بلاليط",
+          "whyWrong": "«ماء ورد» من البلاليط والحلا، وما يدخل في منسف"
+        },
+        {
+          "ar": "قرنبيط",
+          "sisterDish": "مقلوبة",
+          "whyWrong": "«قرنبيط» من مقلوبة، وما يدخل في منسف"
+        }
+      ],
+      "neverCard": [
+        "خبز",
+        "بصل",
+        "بهارات"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614704756-aa4b090e3985.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Mansaf_1.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Abdulla aljammal"
+      }
+    },
+    {
+      "dishKey": "warak-enab",
+      "dishName": {
+        "ar": "ورق عنب",
+        "en": "Stuffed grape leaves"
+      },
+      "dishNote": {
+        "ar": "يالنجي (بالزيت)"
+      },
+      "canonical": [
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "نعناع"
+        },
+        {
+          "ar": "بقدونس"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "ملفوف",
+          "sisterDish": "محشي كرنب",
+          "whyWrong": "«ملفوف» من محشي كرنب، وما يدخل في ورق عنب"
+        },
+        {
+          "ar": "كوسا",
+          "sisterDish": "محشي كوسا",
+          "whyWrong": "«كوسا» من محشي كوسا، وما يدخل في ورق عنب"
+        },
+        {
+          "ar": "باذنجان",
+          "sisterDish": "محشي باذنجان",
+          "whyWrong": "«باذنجان» من محشي باذنجان، وما يدخل في ورق عنب"
+        },
+        {
+          "ar": "فلفل رومي",
+          "sisterDish": "محشي فلفل",
+          "whyWrong": "«فلفل رومي» من محشي فلفل، وما يدخل في ورق عنب"
+        }
+      ],
+      "neverCard": [
+        "ليمون",
+        "زيت زيتون",
+        "لحم"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: الطبق صار «يالنجي»، و«لحم» ما يطلع بطاقة وبداله «بقدونس»",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614750857-b893b85d544d.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Dolma_food_jordan_2025_(2).jpg",
+        "licence": "CC BY 4.0",
+        "author": "Justwiki"
+      }
+    },
+    {
+      "dishKey": "kibbeh",
+      "dishName": {
+        "ar": "كبة",
+        "en": "Kibbeh"
+      },
+      "dishNote": {
+        "ar": "الشام والعراق"
+      },
+      "canonical": [
+        {
+          "ar": "برغل"
+        },
+        {
+          "ar": "لحم"
+        },
+        {
+          "ar": "بصل"
+        },
+        {
+          "ar": "صنوبر"
+        },
+        {
+          "ar": "قرفة"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "دبس تمر",
+          "sisterDish": "عريكة",
+          "whyWrong": "«دبس تمر» من العريكة والمعصوب، وما يدخل في كبة"
+        },
+        {
+          "ar": "ماء ورد",
+          "sisterDish": "بلاليط",
+          "whyWrong": "«ماء ورد» من البلاليط والحلا، وما يدخل في كبة"
+        },
+        {
+          "ar": "كوسا",
+          "sisterDish": "محشي كوسا",
+          "whyWrong": "«كوسا» من محشي كوسا، وما يدخل في كبة"
+        },
+        {
+          "ar": "حمص",
+          "sisterDish": "فلافل",
+          "whyWrong": "«حمص» من فلافل، وما يدخل في كبة"
+        },
+        {
+          "ar": "جبن",
+          "sisterDish": "سمبوسة الجبن",
+          "whyWrong": "«جبن» من سمبوسة الجبن، وما يدخل في كبة"
+        }
+      ],
+      "neverCard": [
+        "بقدونس",
+        "جوز",
+        "فلفل",
+        "نعناع"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «نعناع» ما يصير فخ",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614685903-57f384bc1db9.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Kibbeh3.jpg",
+        "licence": "CC BY-SA 3.0",
+        "author": "Bazel"
+      }
+    },
+    {
+      "dishKey": "tabbouleh",
+      "dishName": {
+        "ar": "تبولة",
+        "en": "Tabbouleh"
+      },
+      "angle": "known-arab-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "sbs.com.au",
+          "url": "https://www.sbs.com.au/food/recipes/easy-tabbouleh",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "tasteofhome.com",
+          "url": "https://www.tasteofhome.com/recipes/tabouleh/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/tabbouleh/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s4",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Tabbouleh",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "بقدونس",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "طماطم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "برغل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "نعناع",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "بصل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "ليمون",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "زيت زيتون",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "خبز محمص",
+          "sisterDish": "فتوش",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "فجل",
+          "sisterDish": "فتوش",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "حمص حب",
+          "sisterDish": "حمص",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "جرجير",
+          "sisterDish": "سلطة",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "قشطة",
+          "sisterDish": "معصوب",
+          "whyWrong": "«قشطة» من المعصوب، وما تدخل في تبولة"
+        },
+        {
+          "ar": "ثوم",
+          "sisterDish": "التومية",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "زبادي",
+          "sisterDish": "فتة وتزاتزيكي",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": " | 2026-12-10 مراجعة العدل: «سماق» ما يصير فخ",
+      "neverCard": [
+        "سماق"
+      ],
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614742266-f95ae21d22d4.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tabbouleh.jpg",
+        "licence": "CC BY-SA 2.0",
+        "author": "cyclonebill"
+      },
+      "status": "approved",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
+    },
+    {
+      "dishKey": "fattoush",
+      "dishName": {
+        "ar": "فتوش",
+        "en": "Fattoush"
+      },
+      "angle": "known-arab-dish",
+      "sources": [
+        {
+          "id": "s1",
+          "name": "sbs.com.au",
+          "url": "https://www.sbs.com.au/food/recipes/food-safaris-fattoush",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s2",
+          "name": "196flavors.com",
+          "url": "https://www.196flavors.com/lebanon-fattoush-salad/",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s3",
+          "name": "sbs.com.au",
+          "url": "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/fattoush/m0mghh1lf",
+          "retrieved": "2026-12-10"
+        },
+        {
+          "id": "s4",
+          "name": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Fattoush",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "canonical": [
+        {
+          "ar": "خبز عربي",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "خيار",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "طماطم",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "فجل",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "سماق",
+          "sourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "برغل",
+          "sisterDish": "تبولة",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "قشطة",
+          "sisterDish": "معصوب",
+          "whyWrong": "«قشطة» من المعصوب، وما تدخل في فتوش"
+        },
+        {
+          "ar": "جبن حلوم",
+          "sisterDish": "سلطة",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        },
+        {
+          "ar": "قرنبيط",
+          "sisterDish": "مقلوبة",
+          "whyWrong": "«قرنبيط» من المقلوبة، وما يدخل في فتوش"
+        },
+        {
+          "ar": "أفوكادو",
+          "sisterDish": "الغواكامولي",
+          "whyWrong": "مكوّن معروف لكنه غير مذكور في أي من المصادر لهذا الطبق",
+          "absentFromSourceIds": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ]
+        }
+      ],
+      "neverCard": [
+        "خس",
+        "طحينة",
+        "زيتون",
+        "خبز محمص",
+        "نعناع",
+        "زيت زيتون",
+        "ليمون"
+      ],
+      "confidence": "verified",
+      "verifiedBy": "Data role (scripted presence check + read)",
+      "verifiedAt": "2026-12-10",
+      "notes": "Toasted/fried pita is part of fattoush, so it is never a distractor; the pita card is «خبز عربي». | audit 2026-12-10: mint, olive oil and lemon are not in Wikipedia's definition (pita, radishes, cucumber, tomatoes; sumac usually); demoted to neverCard",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614662405-b9e8d59cbcd2.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Arab_Salad.jpg",
+        "licence": "CC0",
+        "author": "smart mohsin12 from Pixabay"
+      },
+      "status": "approved",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
+    },
+    {
+      "dishKey": "shish-tawook",
+      "dishName": {
+        "ar": "شيش طاووق",
+        "en": "Shish tawook"
+      },
+      "dishNote": {
+        "ar": "الشام"
+      },
+      "canonical": [
+        {
+          "ar": "دجاج"
+        },
+        {
+          "ar": "ثوم"
+        },
+        {
+          "ar": "ليمون"
+        },
+        {
+          "ar": "لبن"
+        },
+        {
+          "ar": "زيت"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "سماق",
+          "sisterDish": "كباب",
+          "whyWrong": "«سماق» من كباب، وما يدخل في شيش طاووق"
+        },
+        {
+          "ar": "بقدونس",
+          "sisterDish": "كباب",
+          "whyWrong": "«بقدونس» من كباب، وما يدخل في شيش طاووق"
+        },
+        {
+          "ar": "نعناع",
+          "sisterDish": "تبولة",
+          "whyWrong": "«نعناع» من تبولة، وما يدخل في شيش طاووق"
+        },
+        {
+          "ar": "طحينة",
+          "sisterDish": "شاورما لحم",
+          "whyWrong": "«طحينة» من شاورما لحم، وما يدخل في شيش طاووق"
+        }
+      ],
+      "neverCard": [
+        "فلفل",
+        "بابريكا",
+        "خردل",
+        "زعتر"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «زعتر» ما يصير فخ (يدخل في بعض التتبيلات)",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21",
+      "image": {
+        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614734763-a3a024fc6138.jpg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Grill_1.jpg",
+        "licence": "CC BY-SA 4.0",
+        "author": "Aseel zm"
+      }
+    },
+    {
+      "dishKey": "madghoot-dajaj",
+      "dishName": {
+        "ar": "مضغوط دجاج",
+        "en": "Chicken madghoot"
+      },
+      "canonical": [
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "معجون طماطم"
+        },
+        {
+          "ar": "هيل"
+        },
+        {
+          "ar": "قرفة"
+        },
+        {
+          "ar": "قرنفل"
+        },
+        {
+          "ar": "ورق غار"
+        },
+        {
+          "ar": "كمون"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "طحينة",
+          "sisterDish": "شاورما",
+          "whyWrong": "«طحينة» من الشاورما والحمص، وما تدخل في مضغوط دجاج"
+        },
+        {
+          "ar": "سمسم",
+          "sisterDish": "فلافل",
+          "whyWrong": "«سمسم» من الفلافل، وما يدخل في مضغوط دجاج"
+        },
+        {
+          "ar": "فجل",
+          "sisterDish": "فتوش",
+          "whyWrong": "«فجل» من الفتوش، وما يدخل في مضغوط دجاج"
+        },
+        {
+          "ar": "جبن شيدر",
+          "sisterDish": "برقر",
+          "whyWrong": "«جبن شيدر» ما يدخل في مضغوط دجاج"
+        }
+      ],
+      "neverCard": [
+        "زبيب",
+        "صنوبر",
+        "فلفل حار"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
+    },
+    {
+      "dishKey": "saloona-chicken",
+      "dishName": {
+        "ar": "صالونة دجاج",
+        "en": "Chicken saloona"
+      },
+      "canonical": [
+        {
+          "ar": "طماطم"
+        },
+        {
+          "ar": "معجون طماطم"
+        },
+        {
+          "ar": "بطاطس"
+        },
+        {
+          "ar": "جزر"
+        },
+        {
+          "ar": "لومي"
+        },
+        {
+          "ar": "كركم"
+        },
+        {
+          "ar": "قرفة"
+        },
+        {
+          "ar": "هيل"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "خبز شراك",
+          "sisterDish": "منسف",
+          "whyWrong": "«خبز شراك» من المنسف، وما يدخل في صالونة دجاج"
+        },
+        {
+          "ar": "دبس رمان",
+          "sisterDish": "فتوش",
+          "whyWrong": "«دبس رمان» من الفتوش، وما يدخل في صالونة دجاج"
+        },
+        {
+          "ar": "زعفران",
+          "sisterDish": "مندي",
+          "whyWrong": "«زعفران» من المندي والبلاليط، وما يدخل في صالونة دجاج"
+        },
+        {
+          "ar": "برغل",
+          "sisterDish": "كبة",
+          "whyWrong": "«برغل» من الكبة والتبولة، وما يدخل في صالونة دجاج"
+        }
+      ],
+      "neverCard": [
+        "كوسا",
+        "بامية",
+        "فلفل حار"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
+    },
+    {
+      "dishKey": "musakhan",
+      "dishName": {
+        "ar": "مسخن دجاج",
+        "en": "Chicken musakhan"
+      },
+      "canonical": [
+        {
+          "ar": "خبز طابون",
+          "aliases": [
+            "خبز عربي"
+          ]
+        },
+        {
+          "ar": "سماق"
+        },
+        {
+          "ar": "صنوبر"
+        },
+        {
+          "ar": "قرفة"
+        },
+        {
+          "ar": "هيل"
+        },
+        {
+          "ar": "كمون"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "معجون طماطم",
+          "sisterDish": "كبسة",
+          "whyWrong": "«معجون طماطم» من الكبسة، وما يدخل في مسخن دجاج"
+        },
+        {
+          "ar": "فجل",
+          "sisterDish": "فتوش",
+          "whyWrong": "«فجل» من الفتوش، وما يدخل في مسخن دجاج"
+        },
+        {
+          "ar": "قرنبيط",
+          "sisterDish": "مقلوبة",
+          "whyWrong": "«قرنبيط» من المقلوبة، وما يدخل في مسخن دجاج"
+        },
+        {
+          "ar": "توت",
+          "sisterDish": "حلا",
+          "whyWrong": "«توت» ما يدخل في مسخن دجاج"
+        }
+      ],
+      "neverCard": [
+        "لوز",
+        "دبس رمان"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
     }
   ],
   "bombOnly": [

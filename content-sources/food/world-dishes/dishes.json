@@ -189,7 +189,10 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Ratatouille.jpg",
         "licence": "CC BY 2.0",
         "author": "Marcus Guimarães"
-      }
+      },
+      "status": "approved",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
     },
     {
       "dishKey": "california-roll",
@@ -319,7 +322,10 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:California_Rolls_(cropped).JPG",
         "licence": "CC BY-SA 3.0",
         "author": "Mk2010"
-      }
+      },
+      "status": "approved",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
     },
     {
       "dishKey": "margherita",
@@ -445,7 +451,10 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg",
         "licence": "CC BY-SA 3.0",
         "author": "Valerio Capello at English Wikipedia"
-      }
+      },
+      "status": "approved",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
     },
     {
       "dishKey": "lasagna",
@@ -1049,72 +1058,6 @@
         "pageUrl": "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg",
         "licence": "CC BY-SA 4.0",
         "author": "Mahi Tatavarty"
-      }
-    },
-    {
-      "dishKey": "stroganoff",
-      "dishName": {
-        "ar": "ستروغانوف",
-        "en": "Beef stroganoff"
-      },
-      "dishNote": {
-        "ar": "لحم بقر"
-      },
-      "canonical": [
-        {
-          "ar": "لحم"
-        },
-        {
-          "ar": "فطر"
-        },
-        {
-          "ar": "كريمة"
-        },
-        {
-          "ar": "بصل"
-        },
-        {
-          "ar": "مخلل"
-        }
-      ],
-      "distractors": [
-        {
-          "ar": "جزر",
-          "sisterDish": "غولاش",
-          "whyWrong": "«جزر» من غولاش، وما يدخل في ستروغانوف"
-        },
-        {
-          "ar": "فلفل رومي",
-          "sisterDish": "غولاش",
-          "whyWrong": "«فلفل رومي» من غولاش، وما يدخل في ستروغانوف"
-        },
-        {
-          "ar": "كرفس",
-          "sisterDish": "بوف بورغينيون",
-          "whyWrong": "«كرفس» من بوف بورغينيون، وما يدخل في ستروغانوف"
-        },
-        {
-          "ar": "بازلاء",
-          "sisterDish": "بوف بورغينيون",
-          "whyWrong": "«بازلاء» من بوف بورغينيون، وما يدخل في ستروغانوف"
-        }
-      ],
-      "neverCard": [
-        "ثوم",
-        "خردل",
-        "زبدة",
-        "بابريكا"
-      ],
-      "status": "approved",
-      "basis": "common-knowledge",
-      "notes": "awaiting owner approval (common knowledge, 2026-12-10) | traps rewritten (twin-dish rule) 2026-12-10 | 2026-12-10 مراجعة العدل: «بابريكا» ما تصير فخ (تدخل في وصفات كثيرة)",
-      "approvedBy": "owner",
-      "approvedAt": "2026-12-10",
-      "image": {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Beef_Stroganoff-02_cropped.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Beef_Stroganoff-02_cropped.jpg",
-        "licence": "CC BY 2.0",
-        "author": "Pittaya Sroilong  (original file) ; cropped and retouched by Off-shell"
       }
     },
     {
@@ -2612,6 +2555,192 @@
       "notes": "main dish (owner list, 2026-12-19); cards approved by the owner 2026-12-19 («تمام، اعتمدها»); picture pick pending | «دجاج» في الاسم فما يطلع بطاقة. ثوم في ٢ من ٣ مصادر (الأصلية بدونه) ومعروف في نسخة المطاعم.",
       "approvedBy": "owner",
       "approvedAt": "2026-12-19"
+    },
+    {
+      "dishKey": "katsu-curry",
+      "dishName": {
+        "ar": "كاتسو كاري دجاج",
+        "en": "Chicken katsu curry"
+      },
+      "canonical": [
+        {
+          "ar": "بقسماط",
+          "aliases": [
+            "بانكو"
+          ]
+        },
+        {
+          "ar": "بيض"
+        },
+        {
+          "ar": "دقيق"
+        },
+        {
+          "ar": "رز"
+        },
+        {
+          "ar": "كاري بودرة",
+          "aliases": [
+            "كاري"
+          ]
+        },
+        {
+          "ar": "جزر"
+        },
+        {
+          "ar": "صويا صوص"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "جبن بارميزان",
+          "sisterDish": "ألفريدو",
+          "whyWrong": "«جبن بارميزان» من الألفريدو، وما يدخل في كاتسو كاري"
+        },
+        {
+          "ar": "أفوكادو",
+          "sisterDish": "رول كاليفورنيا",
+          "whyWrong": "«أفوكادو» من رول كاليفورنيا، وما يدخل في كاتسو كاري"
+        },
+        {
+          "ar": "أوريجانو",
+          "sisterDish": "بيتزا",
+          "whyWrong": "«أوريجانو» من البيتزا، وما يدخل في كاتسو كاري"
+        },
+        {
+          "ar": "تورتيلا",
+          "sisterDish": "بوريتو",
+          "whyWrong": "«تورتيلا» من البوريتو، وما تدخل في كاتسو كاري"
+        }
+      ],
+      "neverCard": [
+        "بطاطس",
+        "سمسم"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
+    },
+    {
+      "dishKey": "tandoori-chicken",
+      "dishName": {
+        "ar": "دجاج تندوري",
+        "en": "Tandoori chicken"
+      },
+      "canonical": [
+        {
+          "ar": "زبادي"
+        },
+        {
+          "ar": "زنجبيل"
+        },
+        {
+          "ar": "جرام ماسالا"
+        },
+        {
+          "ar": "كركم"
+        },
+        {
+          "ar": "كمون"
+        },
+        {
+          "ar": "كزبرة ناشفة"
+        },
+        {
+          "ar": "ليمون"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "معكرونة",
+          "sisterDish": "لازانيا",
+          "whyWrong": "«معكرونة» من اللازانيا، وما تدخل في دجاج تندوري"
+        },
+        {
+          "ar": "ورق نوري",
+          "sisterDish": "سوشي",
+          "whyWrong": "«ورق نوري» من السوشي، وما يدخل في دجاج تندوري"
+        },
+        {
+          "ar": "مايونيز",
+          "sisterDish": "ربيان ديناميت",
+          "whyWrong": "«مايونيز» من ربيان ديناميت، وما يدخل في دجاج تندوري"
+        },
+        {
+          "ar": "جبن موتزاريلا",
+          "sisterDish": "بيتزا مارغريتا",
+          "whyWrong": "«جبن موتزاريلا» من البيتزا، وما يدخل في دجاج تندوري"
+        }
+      ],
+      "neverCard": [
+        "كريمة طبخ",
+        "ملون طعام"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
+    },
+    {
+      "dishKey": "dynamite-shrimp",
+      "dishName": {
+        "ar": "ربيان ديناميت",
+        "en": "Dynamite shrimp"
+      },
+      "canonical": [
+        {
+          "ar": "مايونيز"
+        },
+        {
+          "ar": "صلصة حارة",
+          "aliases": [
+            "سيراتشا"
+          ]
+        },
+        {
+          "ar": "صلصة تشيلي حلوة"
+        },
+        {
+          "ar": "نشا"
+        },
+        {
+          "ar": "بقسماط"
+        },
+        {
+          "ar": "بصل أخضر"
+        }
+      ],
+      "distractors": [
+        {
+          "ar": "عدس",
+          "sisterDish": "دال هندي",
+          "whyWrong": "«عدس» ما يدخل في ربيان ديناميت"
+        },
+        {
+          "ar": "فاصوليا مطبوخة",
+          "sisterDish": "بوريتو",
+          "whyWrong": "«فاصوليا مطبوخة» من البوريتو، وما تدخل في ربيان ديناميت"
+        },
+        {
+          "ar": "ريحان",
+          "sisterDish": "بيتزا مارغريتا",
+          "whyWrong": "«ريحان» من البيتزا، وما يدخل في ربيان ديناميت"
+        },
+        {
+          "ar": "تمر هندي",
+          "sisterDish": "باد تاي",
+          "whyWrong": "«تمر هندي» من الباد تاي، وما يدخل في ربيان ديناميت"
+        }
+      ],
+      "neverCard": [
+        "سمسم",
+        "عسل"
+      ],
+      "status": "approved",
+      "basis": "common-knowledge",
+      "approvedBy": "owner",
+      "approvedAt": "2026-12-21"
     }
   ],
   "bombOnly": [

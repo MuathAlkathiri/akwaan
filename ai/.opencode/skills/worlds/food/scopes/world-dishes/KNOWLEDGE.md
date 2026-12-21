@@ -74,7 +74,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
         "la_tahriqha"
       ],
       "status": "active",
-      "capacity": 25
+      "capacity": 27
     },
     {
       "familyKey": "food-photo",
