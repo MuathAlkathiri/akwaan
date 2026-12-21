@@ -88,6 +88,14 @@ export class ContentExposureService {
     };
   }
 
+  /** Of these items, the ones this Match really showed. */
+  shownInMatch(
+    matchId: string,
+    contentItemIds: readonly string[],
+  ): Promise<string[]> {
+    return this.exposures.exposedInMatch(matchId, contentItemIds);
+  }
+
   /** Spend the items a player was authoritatively shown. Idempotent. */
   async recordPresented(
     scope: ContentExposureScope,

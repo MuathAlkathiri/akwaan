@@ -581,7 +581,9 @@ export class Match {
         'This position was not played in the original match, so it cannot be replayed',
       );
     }
-    const allowed = new Set(recorded.contentItemIds);
+    // Only what the original showed: a drawn but unshown item is as new to
+    // the players as one from the catalogue.
+    const allowed = new Set(recorded.presentedContentItemIds);
     if (input.contentItemIds.some((id) => !allowed.has(id))) {
       throw new MatchDomainError(
         'MATCH_REPLAY_CONTENT_OUTSIDE_SOURCE',
@@ -594,10 +596,19 @@ export class Match {
    * What each position of this finished Match played, ready to be replayed.
    * Only challenges that finished count; a position never played has nothing.
    */
-  replayPositions(): MatchReplayPosition[] {
+  replayPositions(
+    /**
+     * What a position finished before shown questions were recorded showed,
+     * from the no-repeat history; absent → nothing is known to be shown.
+     */
+    shownBeforeRecording: ReadonlyMap<string, readonly string[]> = new Map(),
+  ): MatchReplayPosition[] {
     const positions = new Map<string, MatchReplayPosition>();
     for (const result of this.state.challengeResults) {
-      const presented = result.presentedContentItemIds ?? [];
+      const presented =
+        result.presentedContentItemIds ??
+        shownBeforeRecording.get(result.positionKey) ??
+        [];
       if (!result.contentItemIds.length && !presented.length) continue;
       positions.set(result.positionKey, {
         occurrenceIndex: result.occurrenceIndex,

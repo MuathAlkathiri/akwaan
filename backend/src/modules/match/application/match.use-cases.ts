@@ -188,9 +188,42 @@ export class MatchUseCases {
       },
       {
         sourceMatchId: source.id,
-        positions: source.replayPositions(),
+        positions: source.replayPositions(
+          await this.shownBeforeRecording(source),
+        ),
       },
     );
+  }
+
+  /**
+   * A fixed deck finished before shown questions were recorded: what it
+   * showed is read from the no-repeat history, which keeps each shown item
+   * under the Match that showed it. Nothing found → nothing to replay there.
+   * A per-turn position has no deck to check, so it stays «غير متاح».
+   */
+  private async shownBeforeRecording(
+    source: Match,
+  ): Promise<Map<string, string[]>> {
+    const shown = new Map<string, string[]>();
+    const unrecorded = source.challengeResults.filter(
+      (result) =>
+        result.presentedContentItemIds === undefined &&
+        result.contentItemIds.length > 0,
+    );
+    if (!unrecorded.length) return shown;
+    const exposed = new Set(
+      await this.exposureLedger.shownInMatch(
+        source.id,
+        unrecorded.flatMap((result) => result.contentItemIds),
+      ),
+    );
+    for (const result of unrecorded) {
+      shown.set(
+        result.positionKey,
+        result.contentItemIds.filter((id) => exposed.has(id)),
+      );
+    }
+    return shown;
   }
 
   async createUnified(
@@ -1177,6 +1210,7 @@ export class MatchUseCases {
       challengeTypeId: slot.challengeTypeId,
       challengeTypeSlug: slot.challengeTypeSlug,
       contentItemIds,
+      ...(match.isReplay ? { replay: true } : {}),
       // Who opens this challenge. The team that selected the position is the
       // team that starts it, which is the Match's own semantics and what a
       // mechanic anchored to the selecting team — اكشفني rotates its opening

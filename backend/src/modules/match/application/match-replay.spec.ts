@@ -46,6 +46,28 @@ const scoring = new ScoringService(new ScoringRuleRegistry());
 const now = new Date('2026-12-21T12:00:00.000Z');
 
 const PER_TURN = 'per-turn-mechanic';
+const RANGE = 'range-mechanic';
+
+/** Every launch context a launcher validated, to see what it was handed. */
+const validated: Array<{ contentItemIds: string[]; replay?: boolean }> = [];
+
+/** Like Bomb: a deck of a range, so it can play just the part that was shown. */
+const rangeLauncher = (): MatchChallengeLauncher => ({
+  key: RANGE,
+  launchRequirements: {
+    contentItemCount: 3,
+    replayMinimumItems: 1,
+    requiresPhones: false,
+  },
+  supports: (input) => input.challengeTypeSlug === RANGE,
+  validateLaunch: (context) => {
+    validated.push(context);
+    return Promise.resolve();
+  },
+  launch: () => Promise.resolve({ runtimeId: 'runtime-range' }),
+  detectTerminal: () => false,
+  buildCompletionSummary: () => ({ challengeKey: RANGE, details: {} }),
+});
 
 const ryoLauncher = (): MatchChallengeLauncher => ({
   key: RYO,
@@ -75,11 +97,13 @@ const occurrences = () =>
     selectedScopeIds: ['s1', 's2', 's3', 's4'].map((s) => `${s}-${index}`),
   }));
 
-/** slot_1 runs a per-turn mechanic; the other three run RYO. */
+/** slot_1 per-turn, slot_3 a Bomb-like range deck, slot_2 and slot_4 RYO. */
 const slotMechanic = (slotKey: WorldChallengeSlotKey) =>
   slotKey === WorldChallengeSlotKey.SLOT_1
     ? { challengeTypeId: 'type-per-turn', challengeTypeSlug: PER_TURN }
-    : { challengeTypeId: 'type-ryo', challengeTypeSlug: RYO };
+    : slotKey === WorldChallengeSlotKey.SLOT_3
+      ? { challengeTypeId: 'type-range', challengeTypeSlug: RANGE }
+      : { challengeTypeId: 'type-ryo', challengeTypeSlug: RYO };
 
 const boardPositions = () =>
   occurrences().flatMap((occurrence) =>
@@ -116,8 +140,15 @@ const result = (input: {
  * - slot_2 (RYO) played p1–p3;
  * - slot_3 was never played;
  * - slot_4 was played under a mechanic the World no longer runs there.
- * In occurrence 1, slot_1 (per-turn) finished before shown questions were
- * recorded, so nothing of it can be replayed.
+ * In occurrence 1, every position finished before shown questions were
+ * recorded. The no-repeat history knows what its fixed decks showed:
+ * - slot_1 (per-turn) has no deck, so nothing of it can be replayed;
+ * - slot_2 (RYO) showed o1–o3;
+ * - slot_3 (range) drew q1–q4 but showed only q1.
+ * In occurrence 2:
+ * - slot_2 (RYO) drew p4–p6 and showed only p4, p5;
+ * - slot_3 (range) drew b1–b5 and boomed on b2;
+ * - slot_4 (RYO) finished unrecorded, and the history has none of it.
  */
 const finishedMatch = (
   sessionId: string,
@@ -167,6 +198,38 @@ const finishedMatch = (
         slotKey: WorldChallengeSlotKey.SLOT_1,
         challengeTypeId: 'type-per-turn',
         contentItemIds: [],
+      }),
+      result({
+        occurrenceIndex: 1,
+        slotKey: WorldChallengeSlotKey.SLOT_2,
+        challengeTypeId: 'type-ryo',
+        contentItemIds: ['o1', 'o2', 'o3'],
+      }),
+      result({
+        occurrenceIndex: 1,
+        slotKey: WorldChallengeSlotKey.SLOT_3,
+        challengeTypeId: 'type-range',
+        contentItemIds: ['q1', 'q2', 'q3', 'q4'],
+      }),
+      result({
+        occurrenceIndex: 2,
+        slotKey: WorldChallengeSlotKey.SLOT_2,
+        challengeTypeId: 'type-ryo',
+        contentItemIds: ['p4', 'p5', 'p6'],
+        presentedContentItemIds: ['p4', 'p5'],
+      }),
+      result({
+        occurrenceIndex: 2,
+        slotKey: WorldChallengeSlotKey.SLOT_3,
+        challengeTypeId: 'type-range',
+        contentItemIds: ['b1', 'b2', 'b3', 'b4', 'b5'],
+        presentedContentItemIds: ['b1', 'b2'],
+      }),
+      result({
+        occurrenceIndex: 2,
+        slotKey: WorldChallengeSlotKey.SLOT_4,
+        challengeTypeId: 'type-ryo',
+        contentItemIds: ['z1', 'z2', 'z3'],
       }),
     ],
   };
@@ -243,6 +306,8 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
     const launchers = new ChallengeLauncherRegistry();
     launchers.register(ryoLauncher());
     launchers.register(perTurnLauncher());
+    launchers.register(rangeLauncher());
+    validated.length = 0;
     const calls = {
       select: 0,
       reserve: 0,
@@ -250,6 +315,7 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
       claimFree: 0,
       setupCheck: 0,
       checkedRecorded: [] as string[][],
+      historyAsked: [] as string[],
     };
     const contentPool = {
       assertOccurrencePool: () => Promise.resolve(),
@@ -308,6 +374,12 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
           return Promise.resolve({ claimed: ids, lost: [] });
         },
         recordPresented: () => Promise.resolve(0),
+        // What the no-repeat history holds as shown by the source Match.
+        shownInMatch: (matchId: string, ids: readonly string[]) => {
+          calls.historyAsked.push(matchId);
+          const exposed = new Set(['o1', 'o2', 'o3', 'q1']);
+          return Promise.resolve(ids.filter((id) => exposed.has(id)));
+        },
         releaseUnseen: () => Promise.resolve(0),
       } as unknown as ContentExposureService,
       new MatchChallengeReadinessService(),
@@ -395,10 +467,19 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
       replayed.replaySource?.positions.map(
         (position) => `${position.occurrenceIndex}#${position.slotKey}`,
       ),
-    ).toEqual(['0#slot_1', '0#slot_2', '0#slot_4']);
+    ).toEqual([
+      '0#slot_1',
+      '0#slot_2',
+      '0#slot_4',
+      '1#slot_2',
+      '1#slot_3',
+      '2#slot_2',
+      '2#slot_3',
+      '2#slot_4',
+    ]);
     const source = await context.matches.findById(context.source.id);
     expect(source?.status).toBe(MatchStatus.COMPLETED);
-    expect(source?.challengeResults).toHaveLength(4);
+    expect(source?.challengeResults).toHaveLength(9);
   });
 
   it('is free: claims no free Match, spends no token, and skips the seen-Scopes refusal', async () => {
@@ -431,6 +512,81 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
     expect(context.calls.checkedRecorded).toEqual([['p1', 'p2', 'p3']]);
     expect(context.calls.select).toBe(0);
     expect(context.calls.reserve).toBe(0);
+  });
+
+  it('fixed deck: stops at what was shown, never reaching the drawn but unshown part (owner: «يوقف عند اللي ظهر»)', async () => {
+    const context = setup();
+    const replayed = await replay(context);
+
+    const launched = await launchPosition(
+      context,
+      replayed,
+      WorldChallengeSlotKey.SLOT_3,
+      2,
+    );
+
+    expect(launched.currentChallenge?.contentItemIds).toEqual(['b1', 'b2']);
+    expect(validated.at(-1)).toMatchObject({
+      contentItemIds: ['b1', 'b2'],
+      replay: true,
+    });
+    expect(context.calls.select).toBe(0);
+  });
+
+  it('refuses a deck that needs every item when only part of it was shown', async () => {
+    const context = setup();
+    const replayed = await replay(context);
+
+    const refused = await launchPosition(
+      context,
+      replayed,
+      WorldChallengeSlotKey.SLOT_2,
+      2,
+    ).catch((error) => error);
+
+    expect(codeOf(refused)).toBe('MATCH_REPLAY_POSITION_UNAVAILABLE');
+    expect(context.calls.select).toBe(0);
+  });
+
+  it('an older Match: a fixed deck gets back what the no-repeat history says it showed', async () => {
+    const context = setup();
+    const replayed = await replay(context);
+
+    const ryo = await launchPosition(
+      context,
+      replayed,
+      WorldChallengeSlotKey.SLOT_2,
+      1,
+    );
+    expect(ryo.currentChallenge?.contentItemIds).toEqual(['o1', 'o2', 'o3']);
+    expect(context.calls.historyAsked).toEqual([context.source.id]);
+  });
+
+  it('an older Match: a range deck gets back only its shown part', async () => {
+    const context = setup();
+    const replayed = await replay(context);
+
+    const range = await launchPosition(
+      context,
+      replayed,
+      WorldChallengeSlotKey.SLOT_3,
+      1,
+    );
+    expect(range.currentChallenge?.contentItemIds).toEqual(['q1']);
+  });
+
+  it('an older Match: a fixed deck the history knows nothing of is «غير متاح»', async () => {
+    const context = setup();
+    const replayed = await replay(context);
+
+    const refused = await launchPosition(
+      context,
+      replayed,
+      WorldChallengeSlotKey.SLOT_4,
+      2,
+    ).catch((error) => error);
+
+    expect(codeOf(refused)).toBe('MATCH_REPLAY_POSITION_UNAVAILABLE');
   });
 
   it('per-turn: launches with no deck and no draw; its turns serve the recorded sequence', async () => {
@@ -532,12 +688,9 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
         '0#slot_3',
         '0#slot_4',
         '1#slot_1',
-        '1#slot_2',
-        '1#slot_3',
         '1#slot_4',
         '2#slot_1',
         '2#slot_2',
-        '2#slot_3',
         '2#slot_4',
       ].sort(),
     );
@@ -549,19 +702,29 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
     const context = setup();
     const replayed = await replay(context);
 
-    const bind = (slotKey: WorldChallengeSlotKey, ids: string[]) => () =>
-      replayed.launchChallenge({
-        commandId: `bind-${slotKey}`,
-        now,
-        occurrenceIndex: 0,
-        slotKey,
-        challengeKey: RYO,
-        runtimeId: 'runtime-x',
-        contentItemIds: ids,
-        launchability: MatchSlotLaunchability.LAUNCHABLE,
-      });
+    const bind =
+      (slotKey: WorldChallengeSlotKey, ids: string[], occurrenceIndex = 0) =>
+      () =>
+        replayed.launchChallenge({
+          commandId: `bind-${slotKey}`,
+          now,
+          occurrenceIndex,
+          slotKey,
+          challengeKey: RYO,
+          runtimeId: 'runtime-x',
+          contentItemIds: ids,
+          launchability: MatchSlotLaunchability.LAUNCHABLE,
+        });
 
     expect(bind(WorldChallengeSlotKey.SLOT_2, ['p1', 'p2', 'new-1'])).toThrow(
+      expect.objectContaining({
+        response: expect.objectContaining({
+          code: 'MATCH_REPLAY_CONTENT_OUTSIDE_SOURCE',
+        }),
+      }),
+    );
+    // Drawn for that position but never shown is as new as the catalogue.
+    expect(bind(WorldChallengeSlotKey.SLOT_3, ['b1', 'b2', 'b3'], 2)).toThrow(
       expect.objectContaining({
         response: expect.objectContaining({
           code: 'MATCH_REPLAY_CONTENT_OUTSIDE_SOURCE',

@@ -7,9 +7,10 @@ import { MatchChallengeLaunchRequirements } from './challenge-launcher.registry'
  * What a position of a replay Match may play (owner, 2026-12-21).
  *
  * A replay never shows a question the finished Match did not. A fixed-deck
- * mechanic gets back the deck it was launched with; an on-demand one (المرحلة,
- * XO, قصّ الأثر) gets back what it showed, in order, and draws from nothing
- * else. A position the source never played, played under another mechanic,
+ * mechanic gets back only the part of its deck that was shown, in deck order:
+ * a Bomb that boomed on its 6th picture replays those 6 and stops there
+ * («يوقف عند اللي ظهر»). An on-demand one (المرحلة, XO, قصّ الأثر) gets back
+ * what it showed, in order, and draws from nothing else. A position the source never played, played under another mechanic,
  * or played before per-turn questions were recorded, has nothing to replay:
  * it is «غير متاح», never refilled.
  */
@@ -25,7 +26,10 @@ export function replayRecordOrUndefined(
   const record = match.replayRecordFor(position);
   if (!record) return undefined;
   if (requirements.contentItemCount > 0) {
-    return record.contentItemIds.length >= requirements.contentItemCount
+    // A mechanic that needs an exact deck cannot start on part of one; Bomb
+    // declares how few it can play (`replayMinimumItems`).
+    return replayShownDeck(record).length >=
+      (requirements.replayMinimumItems ?? requirements.contentItemCount)
       ? record
       : undefined;
   }
@@ -33,6 +37,12 @@ export function replayRecordOrUndefined(
     (requirements.replayMinimumItems ?? 1)
     ? record
     : undefined;
+}
+
+/** The launch deck items that were actually shown, in deck order. */
+export function replayShownDeck(record: MatchReplayPosition): string[] {
+  const shown = new Set(record.presentedContentItemIds);
+  return record.contentItemIds.filter((id) => shown.has(id));
 }
 
 /** The launch binding of a replayed position, or a refusal. Never a draw. */
@@ -54,7 +64,7 @@ export function replayLaunchContent(
   }
   // An on-demand mechanic binds no deck; its questions come turn by turn
   // from the recorded sequence, through its own question source.
-  return requirements.contentItemCount > 0 ? record.contentItemIds : [];
+  return requirements.contentItemCount > 0 ? replayShownDeck(record) : [];
 }
 
 /**

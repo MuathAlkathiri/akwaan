@@ -196,6 +196,11 @@ export interface MatchChallengeLaunchContext {
    * holder) counts from it, so each new challenge moves to the next player.
    */
   playedBefore?: number;
+  /**
+   * Set when this launch replays a finished Match: the deck is what the
+   * original showed and may be shorter than a fresh one (owner, 2026-12-21).
+   */
+  replay?: boolean;
 }
 
 export interface MatchChallengeCompletionSummary {

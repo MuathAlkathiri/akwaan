@@ -397,7 +397,7 @@ describe('match replay integration', () => {
 
   const matches = () => app.get<MatchRepository>(MATCH_REPOSITORY);
 
-  it('replays a finished Match in a new room: the played position gets its questions back, the unplayed one stays «غير متاح»', async () => {
+  it('replays an older finished Match: only what the history says was shown comes back, the unplayed position stays «غير متاح»', async () => {
     // The first evening: one position played for real, so its questions are
     // the server's own draw and are already in this account's history.
     const first = await startSession();
@@ -415,8 +415,9 @@ describe('match replay integration', () => {
       )!.challengeTypeId;
 
     // Finishing twelve challenges is other suites' business: the stored Match
-    // is moved to its finished state with that one result, as completion
-    // writes it.
+    // is moved to its finished state with that one result, written as a Match
+    // finished before shown questions were recorded on results — so what it
+    // showed can only come from the no-repeat history.
     const completedAt = new Date();
     await database.collection('matches').updateOne(
       { matchId: played.id },
@@ -448,6 +449,40 @@ describe('match replay integration', () => {
           ],
         },
         $unset: { currentChallenge: '' },
+      },
+    );
+    // Drawn but never shown: the history holds only reservations, so the
+    // replay has nothing it may show there.
+    const unshownRoom = await startSession();
+    expect(
+      (
+        await bearer(
+          http().post(matchRoute(unshownRoom.sessionId, '/unified/replay')),
+        ).send({ sourceMatchId: played.id })
+      ).status,
+    ).toBe(201);
+    const unshown = await snapshotOf(unshownRoom.sessionId);
+    expect(
+      unshown.match.unified.board.positions.find(
+        (position) => position.positionKey === '0#slot_2',
+      )!.status,
+    ).toBe('unavailable');
+    await database
+      .collection('matches')
+      .updateOne(
+        { liveSessionId: unshownRoom.sessionId, status: MatchStatus.ACTIVE },
+        { $set: { status: MatchStatus.CANCELLED } },
+      );
+
+    // The players saw them: the history now says so under the original Match.
+    await database.collection('content_exposures').updateMany(
+      { matchId: played.id },
+      {
+        $set: {
+          state: 'exposed',
+          exposedAt: completedAt,
+          reservationExpiresAt: null,
+        },
       },
     );
     const exposuresBefore = await database
