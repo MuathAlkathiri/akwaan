@@ -460,14 +460,14 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "name": "وش جواته؟",
           "brief": "المكوّن أو الصوص أو الخبز اللي يجي في صنف مسمّى؛ السؤال والخيارات من bank بالحرف.",
           "evidenceType": "none",
-          "capacity": 5
+          "capacity": 3
         },
         {
           "key": "what-is-it",
           "name": "وش هو / وش عندهم؟",
           "brief": "وش بيجيك لو طلبت الصنف، أو أي صنف تلقاه فعلًا عند السلسلة؛ السؤال والخيارات من bank بالحرف.",
           "evidenceType": "none",
-          "capacity": 7
+          "capacity": 4
         }
       ],
       "bank": [
@@ -556,151 +556,6 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
             "هذا اسم الكبير في ستاربكس",
             "أصغر منه بدرجة",
             "ثاني أصغر حجم"
-          ]
-        },
-        {
-          "key": "drcafe-cronut-top",
-          "variant": "whats-inside",
-          "difficulty": "hard",
-          "brief": "dr.CAFE's salted caramel cronut is topped with caramel popcorn. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
-          "subject": [
-            "dr.CAFE",
-            "Salted Caramel Cronut"
-          ],
-          "readings": [
-            {
-              "source": "dr.CAFE COFFEE Saudi Arabia",
-              "url": "https://drcafe.com/en-sa/menu/168?def=1",
-              "quote": "Salted Caramel Cronut | Flaky cronut garnished with caramel popcorn and salted caramel coating"
-            }
-          ],
-          "prompt": "كرونات «مملح بالكراميل» من د. كيف، وش حاطين فوقه؟",
-          "options": [
-            "فشار",
-            "مارشميلو",
-            "بريتزل",
-            "كورن فليكس"
-          ],
-          "reasons": [
-            "مو اللي فوق الكرونات",
-            "مو اللي فوق الكرونات",
-            "مو اللي فوق الكرونات"
-          ]
-        },
-        {
-          "key": "tims-iced-tea",
-          "variant": "what-is-it",
-          "difficulty": "medium",
-          "brief": "Tim Hortons' iced tea in Saudi Arabia comes in peach only. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
-          "subject": [
-            "Tim Hortons",
-            "iced tea"
-          ],
-          "readings": [
-            {
-              "source": "Tim Hortons KSA menu",
-              "url": "https://timhortonsgcc.com/wp-content/uploads/2026/09/KSA-OLD-MENU-QR-MENU-2026_compressed.pdf",
-              "quote": "ICED TEA آيس تي | Peach Iced Tea آيس تي خوخ"
-            }
-          ],
-          "prompt": "الآيس تي في منيو تيم هورتنز السعودية يجي بنكهة وحدة. وش هي؟",
-          "options": [
-            "خوخ",
-            "ليمون",
-            "توت",
-            "رمان"
-          ],
-          "reasons": [
-            "مو نكهة الآيس تي عندهم",
-            "مو نكهة الآيس تي عندهم",
-            "مو نكهة الآيس تي عندهم"
-          ]
-        },
-        {
-          "key": "tims-wrap",
-          "variant": "what-is-it",
-          "difficulty": "medium",
-          "brief": "Tim Hortons in Saudi Arabia sells a falafel wrap. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
-          "subject": [
-            "Tim Hortons",
-            "wraps"
-          ],
-          "readings": [
-            {
-              "source": "Tim Hortons KSA menu",
-              "url": "https://timhortonsgcc.com/wp-content/uploads/2026/09/KSA-OLD-MENU-QR-MENU-2026_compressed.pdf",
-              "quote": "WRAP راب | Halloumi حلوم | Falafel فلافل | Tuna تونا | Chicken Caesar تشيكن سيزر"
-            }
-          ],
-          "prompt": "أي راب من هذي تقدر تطلبه من تيم هورتنز السعودية؟",
-          "options": [
-            "فلافل",
-            "شاورما",
-            "كبدة",
-            "كفتة"
-          ],
-          "reasons": [
-            "مو في منيو تيم هورتنز",
-            "مو في منيو تيم هورتنز",
-            "مو في منيو تيم هورتنز"
-          ]
-        },
-        {
-          "key": "tims-halloumi-mint",
-          "variant": "whats-inside",
-          "difficulty": "hard",
-          "brief": "Tim Hortons' halloumi English muffin comes with mint. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
-          "subject": [
-            "Tim Hortons",
-            "Halloumi English Muffin"
-          ],
-          "readings": [
-            {
-              "source": "Tim Hortons KSA menu",
-              "url": "https://timhortonsgcc.com/wp-content/uploads/2026/09/KSA-OLD-MENU-QR-MENU-2026_compressed.pdf",
-              "quote": "ENGLISH MUFFIN مافن إنجليزي | Halloumi Mint حلوم مع النعناع"
-            }
-          ],
-          "prompt": "مافن الحلوم الإنجليزي من تيم هورتنز، وش الورق اللي له ريحة ويجي مع الحلوم؟",
-          "options": [
-            "نعناع",
-            "ريحان",
-            "كزبرة",
-            "بقدونس"
-          ],
-          "reasons": [
-            "مو اللي مع الحلوم",
-            "مو اللي مع الحلوم",
-            "مو اللي مع الحلوم"
-          ]
-        },
-        {
-          "key": "barns-fettuccine-crepe",
-          "variant": "what-is-it",
-          "difficulty": "medium",
-          "brief": "Barn's Fettuccine Crepe is a crepe filled with chocolate crepe cut into pasta shapes; there is no pasta in it. (sources in content-sources/food/sweets-coffee/menu-inside.json). Text question, no picture.",
-          "subject": [
-            "Barn's",
-            "Fettuccine Crepe"
-          ],
-          "readings": [
-            {
-              "source": "Barn's",
-              "url": "https://www.barns.com.sa/ar/product/product-details?product_id=397",
-              "quote": "فتوتشيني كريب | كريب رقيق مملوء بكريب الشوكولاتة المقطعة على شكل معكرونة مع صلصة الشوكولاتة البيضاء والداكنة"
-            }
-          ],
-          "prompt": "في منيو بارنز حلا اسمه «فتوتشيني كريب». وش الفتوتشيني اللي فيه؟",
-          "options": [
-            "كريب مقطّع شرايط",
-            "مكرونة بصوص أبيض",
-            "مكرونة محلّاة بالنوتيلا",
-            "بسكوت مطحون"
-          ],
-          "reasons": [
-            "ما فيه مكرونة، الكريب هو اللي مقطّع زيها",
-            "ما فيه مكرونة، الكريب هو اللي مقطّع زيها",
-            "مو من مكوناته"
           ]
         },
         {

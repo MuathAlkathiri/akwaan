@@ -101,166 +101,6 @@
       ]
     },
     {
-      "key": "drcafe-cronut-top",
-      "template": "whats-inside",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "checkedOn": "2026-12-22",
-      "fact": "dr.CAFE's salted caramel cronut is topped with caramel popcorn.",
-      "subject": [
-        "dr.CAFE",
-        "Salted Caramel Cronut"
-      ],
-      "prompt": "كرونات «مملح بالكراميل» من د. كيف، وش حاطين فوقه؟",
-      "options": [
-        "فشار",
-        "مارشميلو",
-        "بريتزل",
-        "كورن فليكس"
-      ],
-      "reasons": [
-        "مو اللي فوق الكرونات",
-        "مو اللي فوق الكرونات",
-        "مو اللي فوق الكرونات"
-      ],
-      "sources": [
-        {
-          "source": "dr.CAFE COFFEE Saudi Arabia",
-          "url": "https://drcafe.com/en-sa/menu/168?def=1",
-          "quote": "Salted Caramel Cronut | Flaky cronut garnished with caramel popcorn and salted caramel coating"
-        }
-      ]
-    },
-    {
-      "key": "tims-iced-tea",
-      "template": "what-is-it",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "checkedOn": "2026-12-22",
-      "fact": "Tim Hortons' iced tea in Saudi Arabia comes in peach only.",
-      "subject": [
-        "Tim Hortons",
-        "iced tea"
-      ],
-      "prompt": "الآيس تي في منيو تيم هورتنز السعودية يجي بنكهة وحدة. وش هي؟",
-      "options": [
-        "خوخ",
-        "ليمون",
-        "توت",
-        "رمان"
-      ],
-      "reasons": [
-        "مو نكهة الآيس تي عندهم",
-        "مو نكهة الآيس تي عندهم",
-        "مو نكهة الآيس تي عندهم"
-      ],
-      "sources": [
-        {
-          "source": "Tim Hortons KSA menu",
-          "url": "https://timhortonsgcc.com/wp-content/uploads/2026/09/KSA-OLD-MENU-QR-MENU-2026_compressed.pdf",
-          "quote": "ICED TEA آيس تي | Peach Iced Tea آيس تي خوخ"
-        }
-      ]
-    },
-    {
-      "key": "tims-wrap",
-      "template": "what-is-it",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "checkedOn": "2026-12-22",
-      "fact": "Tim Hortons in Saudi Arabia sells a falafel wrap.",
-      "subject": [
-        "Tim Hortons",
-        "wraps"
-      ],
-      "prompt": "أي راب من هذي تقدر تطلبه من تيم هورتنز السعودية؟",
-      "options": [
-        "فلافل",
-        "شاورما",
-        "كبدة",
-        "كفتة"
-      ],
-      "reasons": [
-        "مو في منيو تيم هورتنز",
-        "مو في منيو تيم هورتنز",
-        "مو في منيو تيم هورتنز"
-      ],
-      "sources": [
-        {
-          "source": "Tim Hortons KSA menu",
-          "url": "https://timhortonsgcc.com/wp-content/uploads/2026/09/KSA-OLD-MENU-QR-MENU-2026_compressed.pdf",
-          "quote": "WRAP راب | Halloumi حلوم | Falafel فلافل | Tuna تونا | Chicken Caesar تشيكن سيزر"
-        }
-      ]
-    },
-    {
-      "key": "tims-halloumi-mint",
-      "template": "whats-inside",
-      "difficulty": "hard",
-      "verdict": "verified",
-      "bank": true,
-      "checkedOn": "2026-12-22",
-      "fact": "Tim Hortons' halloumi English muffin comes with mint.",
-      "subject": [
-        "Tim Hortons",
-        "Halloumi English Muffin"
-      ],
-      "prompt": "مافن الحلوم الإنجليزي من تيم هورتنز، وش الورق اللي له ريحة ويجي مع الحلوم؟",
-      "options": [
-        "نعناع",
-        "ريحان",
-        "كزبرة",
-        "بقدونس"
-      ],
-      "reasons": [
-        "مو اللي مع الحلوم",
-        "مو اللي مع الحلوم",
-        "مو اللي مع الحلوم"
-      ],
-      "sources": [
-        {
-          "source": "Tim Hortons KSA menu",
-          "url": "https://timhortonsgcc.com/wp-content/uploads/2026/09/KSA-OLD-MENU-QR-MENU-2026_compressed.pdf",
-          "quote": "ENGLISH MUFFIN مافن إنجليزي | Halloumi Mint حلوم مع النعناع"
-        }
-      ]
-    },
-    {
-      "key": "barns-fettuccine-crepe",
-      "template": "what-is-it",
-      "difficulty": "medium",
-      "verdict": "verified",
-      "bank": true,
-      "checkedOn": "2026-12-22",
-      "fact": "Barn's Fettuccine Crepe is a crepe filled with chocolate crepe cut into pasta shapes; there is no pasta in it.",
-      "subject": [
-        "Barn's",
-        "Fettuccine Crepe"
-      ],
-      "prompt": "في منيو بارنز حلا اسمه «فتوتشيني كريب». وش الفتوتشيني اللي فيه؟",
-      "options": [
-        "كريب مقطّع شرايط",
-        "مكرونة بصوص أبيض",
-        "مكرونة محلّاة بالنوتيلا",
-        "بسكوت مطحون"
-      ],
-      "reasons": [
-        "ما فيه مكرونة، الكريب هو اللي مقطّع زيها",
-        "ما فيه مكرونة، الكريب هو اللي مقطّع زيها",
-        "مو من مكوناته"
-      ],
-      "sources": [
-        {
-          "source": "Barn's",
-          "url": "https://www.barns.com.sa/ar/product/product-details?product_id=397",
-          "quote": "فتوتشيني كريب | كريب رقيق مملوء بكريب الشوكولاتة المقطعة على شكل معكرونة مع صلصة الشوكولاتة البيضاء والداكنة"
-        }
-      ]
-    },
-    {
       "key": "barns-pretzel",
       "template": "what-is-it",
       "difficulty": "hard",
@@ -413,6 +253,26 @@
     {
       "what": "A مين أقرب family for this Scope",
       "reason": "Five counts were tried and one was worth asking (7 stuffed dates in dr.CAFE's box): the rest were wrong, guessed by everyone, or a package nobody orders. One question is not a family."
+    },
+    {
+      "what": "Iced tea flavour at Tim Hortons",
+      "reason": "Removed by the owner (2026-12-22): the only Saudi menu found is in a file named «OLD MENU»."
+    },
+    {
+      "what": "Which wrap Tim Hortons sells",
+      "reason": "Removed by the owner (2026-12-22): same «OLD MENU» file."
+    },
+    {
+      "what": "The herb in Tim Hortons' halloumi English muffin",
+      "reason": "Removed by the owner (2026-12-22): same «OLD MENU» file."
+    },
+    {
+      "what": "Topping of dr.CAFE's salted caramel cronut",
+      "reason": "Removed by the owner (2026-12-22): marked sold out on the menu."
+    },
+    {
+      "what": "What the fettuccine is in Barn's «فتوتشيني كريب»",
+      "reason": "Removed by the owner (2026-12-22): it reads like a riddle, a style already rejected."
     }
   ]
 }
