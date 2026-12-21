@@ -121,6 +121,12 @@ const RUN_RULES: Rule[] = [
       'ما نعرف إن كان المزوّد نفّذ الطلب أو لا، فتوقف المحرك حتى لا يدفع مرتين.',
   },
   {
+    code: 'BOMB_PICTURES_EXHAUSTED',
+    pattern: /BOMB_PICTURES_EXHAUSTED|bomb-pictures\.json/i,
+    message: 'خلصت الصور الجاهزة في قائمة هذا النطاق.',
+    fix: 'قلّل عدد الأسئلة في الدفعة أو أضف عناصر جديدة للنطاق.',
+  },
+  {
     code: 'CANDIDATE_PARSE_FAILED',
     pattern: /parse|schema|JSON/i,
     message: 'رد النموذج ما جاء بالشكل المطلوب.',

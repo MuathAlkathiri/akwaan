@@ -2730,9 +2730,14 @@ export class CandidateGeneratorService {
         })
       : { plans: new Map(), unplanned: [] };
     if (pictures.unplanned.length) {
-      throw new CandidateParseError(
-        'BOMB_PICTURES_EXHAUSTED',
-        `no unused pictured subject is left for slot(s) ${pictures.unplanned.join(', ')} — every subject in this Scope's bomb-pictures.json is already approved or under review`,
+      this.logger.log(
+        JSON.stringify({
+          event: 'bomb_pictures_open_fallback',
+          world: input.context.worldKey ?? '',
+          scope: input.context.scopeKey,
+          plannedCount: pictures.plans.size,
+          openFallbackSlots: pictures.unplanned.length,
+        }),
       );
     }
     // A family whose catalog carries a bank of fixed items (family-bank.ts):
