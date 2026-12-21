@@ -423,8 +423,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "جزء واحد مسمّى من حلا معروف، بلون مشبّع في الصورة، «في هذي الصورة»",
           "closestSliderMode": "colour-hue"
         }
-      ],
-      "capacity": 30
+      ]
     }
   ]
 }

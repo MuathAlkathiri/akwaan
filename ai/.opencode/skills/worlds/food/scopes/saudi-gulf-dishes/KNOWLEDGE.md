@@ -126,8 +126,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "صورة طبق من سفرة البيت له اسم واحد غالب: سعودي (كبسة، جريش، مطازيز، سليق، معصوب، مرقوق، هريس، قرصان)، أو شامي ومصري معروف عندنا بنفس الاسم (فتوش، كشري)",
           "prompt": "وش اسم هالأكلة؟"
         }
-      ],
-      "capacity": 30
+      ]
     },
     {
       "familyKey": "home-tool-photo",
@@ -136,7 +135,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "playerSolve": "تعرّف على الأداة في ثانيتين وقل اسمها.",
       "modality": "image",
       "evidenceType": "image",
-      "scalability": "MEDIUM",
+      "scalability": "HIGH",
       "mechanicFit": {
         "la-tahriqha": "DO_NOT_FORCE",
         "read-your-opponent": "DO_NOT_FORCE",
@@ -154,8 +153,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "صورة أداة من بيت سعودي: دلة، فنجال، مبخرة، مهباش، محماس، صينية، جدر، قدر ضغط، ترمس، منقلة",
           "prompt": "وش اسم هالأداة؟"
         }
-      ],
-      "capacity": 35
+      ]
     },
     {
       "familyKey": "spice-photo",
@@ -164,7 +162,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
       "playerSolve": "تعرّف على البهار من شكله في ثانيتين وقل اسمه.",
       "modality": "image",
       "evidenceType": "image",
-      "scalability": "MEDIUM",
+      "scalability": "HIGH",
       "mechanicFit": {
         "la-tahriqha": "DO_NOT_FORCE",
         "read-your-opponent": "DO_NOT_FORCE",
@@ -182,8 +180,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "صورة قريبة لبهار أو مكوّن واحد: هيل، زعفران، لومي، قرنفل، حبة سودا، مستكة، زنجبيل",
           "prompt": "وش هالبهار؟"
         }
-      ],
-      "capacity": 25
+      ]
     },
     {
       "familyKey": "dish-region",
@@ -505,8 +502,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "جزء واحد مسمّى من طبق سعودي أو خليجي معروف، بلون مشبّع في الصورة، «في هذي الصورة»",
           "closestSliderMode": "colour-hue"
         }
-      ],
-      "capacity": 30
+      ]
     }
   ]
 }

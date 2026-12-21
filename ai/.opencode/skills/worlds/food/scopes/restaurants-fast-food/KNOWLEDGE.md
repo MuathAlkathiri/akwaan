@@ -457,8 +457,7 @@ Human-readable copy of the catalog below; the engine checks both agree (keys, ra
           "brief": "علبة أو كيس أو كوب سلسلة معروفة، والقطعة هي لونه الغالب",
           "closestSliderMode": "colour-hue"
         }
-      ],
-      "capacity": 25
+      ]
     }
   ]
 }
