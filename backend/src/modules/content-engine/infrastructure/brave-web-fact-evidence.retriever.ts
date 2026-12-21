@@ -2,6 +2,7 @@ import {
   FactEvidenceRetriever,
   RetrievedFactEvidence,
 } from '../domain/fact-verification.types';
+import { noteSearch } from '../domain/search-request-budget';
 import { DiscoveryHttpOptions } from './discovery-http';
 import { BraveRateGate, braveGateFor, braveJson } from './brave-rate-gate';
 
@@ -102,6 +103,7 @@ export class BraveWebFactEvidenceRetriever implements FactEvidenceRetriever {
       ...this.options,
       headers: { 'x-subscription-token': this.apiKey },
     });
+    noteSearch('factSearches');
     const results = (payload as { web?: { results?: unknown } })?.web?.results;
     if (!Array.isArray(results)) return [];
     const retrievedAt = new Date().toISOString();

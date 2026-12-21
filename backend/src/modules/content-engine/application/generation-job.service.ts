@@ -29,6 +29,7 @@ import type {
   JobShortfall,
   ReplacementRound,
 } from '../domain/replacement-rounds';
+import type { SearchUsage } from '../domain/search-request-budget';
 import type { CreditNotice } from '../domain/service-credits';
 import type { GenerationPlan } from './generation-planner.service';
 
@@ -771,6 +772,22 @@ export class GenerationJobService {
             creditNotices: {
               $each: notices.map(({ service, state }) => ({ service, state })),
             },
+          },
+        },
+      )
+      .exec();
+  }
+
+  /** Add searches to the job's count. Never fenced: they were paid for. */
+  async recordSearchUsage(jobId: string, more: SearchUsage): Promise<void> {
+    await this.jobs
+      .updateOne(
+        { _id: jobId },
+        {
+          $inc: {
+            'searchUsage.factSearches': more.factSearches,
+            'searchUsage.pictureSearches': more.pictureSearches,
+            'searchUsage.cacheHits': more.cacheHits,
           },
         },
       )

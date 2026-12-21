@@ -3,6 +3,7 @@ import {
   MediaDiscoveryProvider,
   MediaDiscoverySearchOptions,
 } from '../domain/media-discovery';
+import { noteSearch } from '../domain/search-request-budget';
 import { DiscoveryHttpOptions } from './discovery-http';
 import { BraveRateGate, braveGateFor, braveJson } from './brave-rate-gate';
 
@@ -139,6 +140,7 @@ export class BraveImageSearchDiscoveryProvider implements MediaDiscoveryProvider
       },
       options.signal,
     );
+    noteSearch('pictureSearches');
     const results = (payload as { results?: unknown })?.results;
     if (!Array.isArray(results)) return [];
 

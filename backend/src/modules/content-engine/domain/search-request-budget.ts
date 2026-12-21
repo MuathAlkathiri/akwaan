@@ -15,7 +15,22 @@ export interface SearchRequestBudget {
   readonly max: number;
   /** Paid services that refused this run for lack of credit. */
   spent?: Set<CreditServiceName>;
+  /** Searches made since they were last written to the job. */
+  usage?: SearchUsage;
 }
+
+/** Answered searches of one job: the paid ones by purpose, and the kept ones. */
+export interface SearchUsage {
+  factSearches: number;
+  pictureSearches: number;
+  cacheHits: number;
+}
+
+export const noSearches = (): SearchUsage => ({
+  factSearches: 0,
+  pictureSearches: 0,
+  cacheHits: 0,
+});
 
 export const searchRequestBudget = new AsyncLocalStorage<SearchRequestBudget>();
 
@@ -31,4 +46,10 @@ export const SEARCH_CREDITS_EXHAUSTED = 'SEARCH_CREDITS_EXHAUSTED';
 export function noteCreditsSpent(service: CreditServiceName): void {
   const run = searchRequestBudget.getStore();
   if (run) (run.spent ??= new Set()).add(service);
+}
+
+/** A search of the current run was answered. */
+export function noteSearch(kind: keyof SearchUsage): void {
+  const run = searchRequestBudget.getStore();
+  if (run) (run.usage ??= noSearches())[kind] += 1;
 }

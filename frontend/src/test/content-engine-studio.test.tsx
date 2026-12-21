@@ -860,6 +860,30 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     expect(screen.getByTestId("job-row-second")).toBeInTheDocument();
   });
 
+  it("counts a batch's searches in its technical details, and says so when they were not counted", async () => {
+    const counted = mockJobStatus({
+      jobId: "counted",
+      searchUsage: { factSearches: 31, pictureSearches: 12, cacheHits: 9 },
+    });
+    vi.spyOn(api, "listJobs").mockResolvedValue({ items: [counted], nextCursor: null });
+    const status = vi.spyOn(api, "getJobStatus").mockResolvedValue(counted);
+    const panel = (key: string) => (
+      <WithQueryClient key={key}>
+        <JobsHistoryPanel selectedJobId="counted" onSelectJobId={vi.fn()} onHandoffToReview={vi.fn()} />
+      </WithQueryClient>
+    );
+    const { rerender } = render(panel("a"));
+    const line = await screen.findByTestId("inspector-search-usage");
+    expect(screen.getByTestId("inspector-run-details")).toContainElement(line);
+    expect(line).toHaveTextContent("بحث مدفوع للتحقق: 31 · بحث مدفوع للصور: 12 · من المحفوظ بدون دفع: 9");
+
+    const old = { ...counted, searchUsage: null };
+    vi.spyOn(api, "listJobs").mockResolvedValue({ items: [old], nextCursor: null });
+    status.mockResolvedValue(old);
+    rerender(panel("b"));
+    await waitFor(() => expect(screen.getByTestId("inspector-search-usage")).toHaveTextContent("غير مسجل"));
+  });
+
   it("cancels only the chosen eligible job once and reflects the authoritative completed state", async () => {
     const queued = mockJobStatus({ jobId: "queued" });
     const done = mockJobStatus({ jobId: "done", status: "completed" });

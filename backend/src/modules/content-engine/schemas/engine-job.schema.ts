@@ -3,6 +3,7 @@ import type {
   JobShortfall,
   ReplacementRound,
 } from '../domain/replacement-rounds';
+import type { SearchUsage } from '../domain/search-request-budget';
 import type { CreditNotice } from '../domain/service-credits';
 import { HydratedDocument, SchemaTypes } from 'mongoose';
 import {
@@ -156,6 +157,10 @@ export class EngineJobDocument {
   /** Balances that ran out, or were low, while the job ran; absent if none. */
   @Prop({ type: [Object], default: undefined })
   creditNotices?: CreditNotice[];
+
+  /** Searches the job made; absent on a job from before they were counted. */
+  @Prop({ type: Object, default: undefined })
+  searchUsage?: SearchUsage;
 }
 
 export type EngineJob = HydratedDocument<EngineJobDocument>;

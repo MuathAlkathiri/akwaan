@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { Logger, type Provider } from '@nestjs/common';
 import { getModelToken } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { noteSearch } from '../domain/search-request-budget';
 import { EngineSearchCacheDocument } from '../schemas/engine-search-cache.schema';
 import type { DiscoveryHttpOptions } from './discovery-http';
 import { serperPostJson, type SerperRateGate } from './serper-http';
@@ -179,7 +180,10 @@ export async function serperSearch(
   const { endpoint, query, count } = search;
   const { cache } = serper;
   const kept = await cache?.find(endpoint, query, count);
-  if (kept) return kept;
+  if (kept) {
+    noteSearch('cacheHits');
+    return kept;
+  }
   const payload = await serperPostJson(
     serper.gate,
     ENDPOINTS[endpoint].url,
@@ -188,6 +192,7 @@ export async function serperSearch(
     options,
     signal,
   );
+  noteSearch(endpoint === 'images' ? 'pictureSearches' : 'factSearches');
   const answer = {
     results: resultsOf(endpoint, payload),
     fetchedAt: cache?.time() ?? new Date(),

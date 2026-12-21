@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 
+import type { SearchUsage } from '../domain/search-request-budget';
 import type { CreditNotice } from '../domain/service-credits';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
 import { computeGenerationPlanDigest } from './generation-planner.service';
@@ -167,13 +168,11 @@ export function engineRun(options: {
             known.push(notice);
       },
     ),
-    recordSearchUsage: jest.fn(
-      async (_jobId: string, more: Record<string, number>) => {
-        const usage = (stored.searchUsage ??= {});
-        for (const [key, count] of Object.entries(more))
-          usage[key] = (usage[key] ?? 0) + count;
-      },
-    ),
+    recordSearchUsage: jest.fn(async (_jobId: string, more: SearchUsage) => {
+      const usage = (stored.searchUsage ??= {});
+      for (const [key, count] of Object.entries(more))
+        usage[key] = (usage[key] ?? 0) + count;
+    }),
     awaitReview: jest.fn(async () => undefined),
     releaseForRetry: jest.fn(async () => undefined),
     fail: jest.fn(async () => undefined),

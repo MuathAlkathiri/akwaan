@@ -449,6 +449,8 @@ export interface EngineJobStatus {
   /** How far short of its target the batch ended, and why; null when it did not. */
   shortfall?: EngineJobShortfall | null;
   creditNotices?: EngineCreditNotice[];
+  /** Answered searches: paid by purpose, and reused; null for an older batch. */
+  searchUsage?: { factSearches: number; pictureSearches: number; cacheHits: number } | null;
   lastError: string | null;
   specVersion?: number | null;
   generationSpec?: EngineGenerationSpecification | null;

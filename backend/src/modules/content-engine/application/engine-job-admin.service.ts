@@ -2349,6 +2349,8 @@ export class EngineJobAdminService {
       shortfall: job.shortfall ?? null,
       // Which paid service ran out, or was low, while it ran.
       creditNotices: job.creditNotices ?? [],
+      // Null on a job from before searches were counted.
+      searchUsage: job.searchUsage ?? null,
       lastError: job.lastError ?? null,
       specVersion: job.specVersion ?? job.generationSpec?.specVersion ?? null,
       generationSpec: job.generationSpec

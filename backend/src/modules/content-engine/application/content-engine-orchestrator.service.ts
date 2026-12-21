@@ -94,10 +94,10 @@ import {
   DEFAULT_SEARCH_REQUESTS_PER_QUESTION,
   ENGINE_SEARCH_REQUESTS_PER_QUESTION,
   SEARCH_CREDITS_EXHAUSTED,
+  noSearches,
   noteCreditsSpent,
   searchRequestBudget,
 } from '../domain/search-request-budget';
-import type { CreditNotice } from '../domain/service-credits';
 import { candidateConcurrency, runPool } from '../domain/run-pool';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
 import { serperCreditsExhausted } from '../infrastructure/serper-http';
@@ -339,7 +339,7 @@ export class ContentEngineOrchestratorService {
     try {
       // Every paid web search this run makes counts against its own limit.
       await searchRequestBudget.run(
-        { used: 0, max: this.searchRequestLimit(job) },
+        { used: 0, max: this.searchRequestLimit(job), usage: noSearches() },
         async () => {
           try {
             await this.runPipeline(job);
@@ -353,7 +353,7 @@ export class ContentEngineOrchestratorService {
     }
   }
 
-  /** Ends the job, once what it learned about its balances is on record. */
+  /** Ends the job, once what it searched and ran out of is on record. */
   private async endInReview(
     input: Parameters<GenerationJobService['awaitReview']>[0],
   ): Promise<void> {
@@ -362,30 +362,41 @@ export class ContentEngineOrchestratorService {
   }
 
   /**
-   * Writes down which services refused this run for lack of credit, as soon
-   * as it is known: a run that dies must not take it along.
+   * Writes down the searches made since the last time, and which services
+   * refused this run for lack of credit. Before every stored result, so a run
+   * that dies takes neither along.
    */
   private async recordRunNotes(jobId: string): Promise<void> {
     const run = searchRequestBudget.getStore();
-    if (!run?.spent?.size) return;
-    const spent = [...run.spent];
-    run.spent.clear();
-    await this.recordCreditNotices(
-      jobId,
-      spent.map((service) => ({ service, state: 'spent' })),
-    );
+    if (run?.usage) {
+      const { usage } = run;
+      run.usage = undefined;
+      await this.noteOnJob(jobId, () =>
+        this.jobs.recordSearchUsage(jobId, usage),
+      );
+    }
+    if (run?.spent?.size) {
+      const spent = [...run.spent];
+      run.spent.clear();
+      await this.noteOnJob(jobId, () =>
+        this.jobs.recordCreditNotices(
+          jobId,
+          spent.map((service) => ({ service, state: 'spent' })),
+        ),
+      );
+    }
   }
 
   /** A note for the owner is never worth the batch it is about. */
-  private async recordCreditNotices(
+  private async noteOnJob(
     jobId: string,
-    notices: CreditNotice[],
+    write: () => Promise<void>,
   ): Promise<void> {
     try {
-      await this.jobs.recordCreditNotices(jobId, notices);
+      await write();
     } catch (error) {
       this.logger.warn({
-        event: 'engine_credit_notice_not_recorded',
+        event: 'engine_job_note_not_recorded',
         jobId,
         message: error instanceof Error ? error.message : String(error),
       });
@@ -770,9 +781,11 @@ export class ContentEngineOrchestratorService {
           return;
         }
         if (await this.credits?.cleaningCreditLow(creditBatch)) {
-          await this.recordCreditNotices(job.jobId, [
-            { service: 'openrouter', state: 'low' },
-          ]);
+          await this.noteOnJob(job.jobId, () =>
+            this.jobs.recordCreditNotices(job.jobId, [
+              { service: 'openrouter', state: 'low' },
+            ]),
+          );
         }
         await write({
           count: expectedCount,
