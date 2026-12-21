@@ -4,13 +4,8 @@ import {
 } from '../domain/fact-verification.types';
 import { subjectQuery } from './brave-web-fact-evidence.retriever';
 import { DiscoveryHttpOptions } from './discovery-http';
-import {
-  SerperRateGate,
-  serperGateFor,
-  serperPostJson,
-} from './serper-http';
-
-const API_URL = 'https://google.serper.dev/search';
+import { SerperRateGate, serperGateFor } from './serper-http';
+import { serperSearch, type SerperSearchCache } from './serper-search-cache';
 
 interface SerperOrganicResult {
   link?: unknown;
@@ -47,6 +42,7 @@ export class SerperWebFactEvidenceRetriever implements FactEvidenceRetriever {
     private readonly apiKey: string,
     private readonly options: DiscoveryHttpOptions & {
       gate?: SerperRateGate;
+      cache?: SerperSearchCache;
     } = {},
   ) {
     this.gate = options.gate ?? serperGateFor(apiKey);
@@ -62,15 +58,13 @@ export class SerperWebFactEvidenceRetriever implements FactEvidenceRetriever {
     const q = input.attempt > 1 ? subjectQuery(claim) : claim;
     const num = Math.max(1, Math.min(input.maxResults, 10));
 
-    const payload = await serperPostJson(
-      this.gate,
-      API_URL,
-      this.apiKey,
-      { q, num },
+    const { results, fetchedAt } = await serperSearch(
+      { endpoint: 'search', query: q, count: num },
+      { apiKey: this.apiKey, gate: this.gate, cache: this.options.cache },
       this.options,
     );
 
-    const data = payload as {
+    const data = results as {
       organic?: unknown;
       answerBox?: SerperAnswerBox;
     };
@@ -96,7 +90,8 @@ export class SerperWebFactEvidenceRetriever implements FactEvidenceRetriever {
       rows.push(...(data.organic as SerperOrganicResult[]));
     }
 
-    const retrievedAt = new Date().toISOString();
+    // A kept answer is as old as the day it was fetched, not new today.
+    const retrievedAt = fetchedAt.toISOString();
     const seenUrls = new Set<string>();
     const out: RetrievedFactEvidence[] = [];
     for (const row of rows) {
