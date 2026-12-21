@@ -3,6 +3,7 @@ import type {
   JobShortfall,
   ReplacementRound,
 } from '../domain/replacement-rounds';
+import type { CreditNotice } from '../domain/service-credits';
 import { HydratedDocument, SchemaTypes } from 'mongoose';
 import {
   ENGINE_PIPELINE_STAGES,
@@ -151,6 +152,10 @@ export class EngineJobDocument {
   /** How far short of its target the job ended, and why; null when it did not. */
   @Prop({ type: Object, default: null })
   shortfall?: JobShortfall | null;
+
+  /** Balances that ran out, or were low, while the job ran; absent if none. */
+  @Prop({ type: [Object], default: undefined })
+  creditNotices?: CreditNotice[];
 }
 
 export type EngineJob = HydratedDocument<EngineJobDocument>;

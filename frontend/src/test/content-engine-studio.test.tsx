@@ -1254,6 +1254,16 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     expect(screen.getByTestId("button-submit-job")).toBeDisabled();
   });
 
+  it("warns of a low cleaning balance and still lets the batch start", async () => {
+    vi.spyOn(api, "getAuthoringOptions").mockResolvedValue(mockAuthoringOptions());
+    vi.spyOn(api, "preflightJob").mockResolvedValue(
+      mockPreflightResponse({ creditNotices: [{ service: "openrouter", state: "low" }] }),
+    );
+    render(<WithQueryClient><BatchSubmissionPanel /></WithQueryClient>);
+    expect(await screen.findByTestId("preflight-low-credit")).toHaveTextContent("رصيد OpenRouter قليل");
+    await waitFor(() => expect(screen.getByTestId("button-submit-job")).toBeEnabled());
+  });
+
   it("11 & 12: recovers active job and filters across workspace refresh/tab switches, handles timeout recovery by re-reading job status, and hands off candidates to review", async () => {
     vi.spyOn(api, "getAuthoringOptions").mockResolvedValue(
       mockAuthoringOptions(),

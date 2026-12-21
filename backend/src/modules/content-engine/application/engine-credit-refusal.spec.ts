@@ -1,3 +1,4 @@
+import { noteCreditsSpent } from '../domain/search-request-budget';
 import { engineRun, TEXT_SLOT } from './engine-run.fixture';
 
 const credits = (spent: string | null | Array<string | null>, low = false) => {
@@ -70,5 +71,90 @@ describe('a batch whose search credit is spent', () => {
       produced: 1,
       stoppedBy: 'service_down',
     });
+  });
+});
+
+describe('what a batch says about a balance that ran out', () => {
+  const failedSearch = async () => {
+    noteCreditsSpent('serper');
+    return {
+      state: 'UNRESOLVED',
+      claims: [{ reason: 'RETRIEVAL_FAILED' }],
+    };
+  };
+
+  it('records the service before the batch reads as finished', async () => {
+    const job = engineRun({
+      answers: [['كبسة']],
+      slots: [TEXT_SLOT],
+      credits: credits(null),
+      verify: jest.fn(failedSearch),
+    });
+    let known: unknown;
+    job.jobs.awaitReview.mockImplementationOnce(async () => {
+      known = structuredClone(job.stored.creditNotices);
+      return undefined;
+    });
+    await job.run();
+    expect(known).toEqual([{ service: 'serper', state: 'spent' }]);
+  });
+
+  it('keeps it when the run dies and another one finishes the job', async () => {
+    const job = engineRun({
+      answers: [['كبسة']],
+      slots: [TEXT_SLOT],
+      credits: credits(null),
+    });
+    job.verify.mockImplementationOnce(async () => {
+      const result = await failedSearch();
+      job.loseLease();
+      return result as never;
+    });
+    await expect(job.run(1)).rejects.toThrow();
+    job.regainLease();
+    await job.run(2);
+    expect(job.stored.creditNotices).toEqual([
+      { service: 'serper', state: 'spent' },
+    ]);
+  });
+
+  it('names the balance that stopped the replacement questions', async () => {
+    const job = engineRun({
+      answers: [['كبسة', 'منسف'], ['برجر']],
+      noPicture: ['منسف'],
+      credits: credits([null, 'serper']),
+    });
+    await job.run();
+    expect(job.stored.creditNotices).toEqual([
+      { service: 'serper', state: 'spent' },
+    ]);
+  });
+
+  it('warns of a low OpenRouter balance and runs all the same', async () => {
+    const job = engineRun({
+      answers: [['كبسة']],
+      credits: credits(null, true),
+    });
+    await job.run();
+    expect(job.generate).toHaveBeenCalledTimes(1);
+    expect(job.stored.creditNotices).toEqual([
+      { service: 'openrouter', state: 'low' },
+    ]);
+  });
+
+  it('says nothing when every balance held', async () => {
+    const job = engineRun({ answers: [['كبسة']], credits: credits(null) });
+    await job.run();
+    expect(job.jobs.recordCreditNotices).not.toHaveBeenCalled();
+  });
+
+  it('finishes the batch when the note cannot be written', async () => {
+    const job = engineRun({
+      answers: [['كبسة']],
+      credits: credits(null, true),
+    });
+    job.jobs.recordCreditNotices.mockRejectedValue(new Error('db'));
+    await job.run();
+    expect(job.ended().reason).toBe('PHASE_1C_EVALUATION_COMPLETE');
   });
 });

@@ -2,7 +2,7 @@ import { AlertTriangle } from "lucide-react";
 
 import { AdminMono } from "@/components/admin";
 
-import type { EngineExplanation, EngineJobShortfall } from "./api";
+import type { EngineCreditNotice, EngineExplanation, EngineJobShortfall } from "./api";
 
 /**
  * The engine reports why it cannot generate as a code such as
@@ -42,7 +42,7 @@ const BLOCKER_SENTENCES: Record<string, string> = {
   RYO_DIFFICULTY_TARGETS_INVALID: "توزيع صعوبات «اقرأ خصمك» غير صالح — راجعه في إعدادات المكانيكا.",
   DIFFICULTY_SELECTION_NOT_SUPPORTED: "هذي المكانيكا ما تدعم اختيار الصعوبة — شيل اختيار الصعوبة.",
   FAMILY_KEYS_NOT_IN_SCOPE: "فيه عائلة مختارة مو من هذا النطاق — شيلها من الخيارات.",
-  SEARCH_CREDITS_EXHAUSTED: "رصيد Brave خلص، فالأسئلة بتطلع بدون تحقق ولا صور — اشحن الرصيد من لوحة Brave وانتظر خمس دقايق.",
+  SEARCH_CREDITS_EXHAUSTED: "رصيد خدمة البحث خلص، فالأسئلة بتطلع بدون تحقق ولا صور — اشحن الرصيد وابدأ دفعة جديدة.",
   BATCH_EXCEEDS_FAMILY_ROOM: "العدد أكبر من الأجوبة اللي باقية في عائلات هذي الخانة، فبتتكرّر الأسئلة — قلّل العدد.",
   CANDIDATE_COUNT_EXCEEDS_CAPACITY: "العدد المطلوب أكبر من اللي تتحمله العائلات المختارة — قلّل العدد أو زِد العائلات.",
   JOB_NOT_RUNNABLE: "الدفعة ما تقدر تشتغل بحالتها الحالية — ابدأ دفعة جديدة.",
@@ -52,11 +52,47 @@ const GENERIC_BLOCKER = "المحرك ما يقدر يولّد هذي الدفع
 
 const ARABIC = /[؀-ۿ]/;
 
+const SERVICE_NAMES: Record<EngineCreditNotice["service"], string> = {
+  serper: "Serper",
+  brave: "Brave",
+  openrouter: "OpenRouter",
+};
+
+/** The spent search service, by the name the engine's own reason carries. */
+function searchCreditsSentence(reason: string | null | undefined): string {
+  const name = /serper/i.test(reason ?? "") ? "Serper" : /brave/i.test(reason ?? "") ? "Brave" : null;
+  if (!name) return BLOCKER_SENTENCES.SEARCH_CREDITS_EXHAUSTED;
+  return `رصيد ${name} خلص، فالأسئلة بتطلع بدون تحقق ولا صور — اشحن الرصيد من لوحة ${name} وابدأ دفعة جديدة.`;
+}
+
+/**
+ * Which paid service ran out while a batch ran, and what to do about it; null
+ * when none did. A balance that was only low is worth a line once the batch
+ * lost questions, since cleaning their pictures may have needed it.
+ */
+export function creditNoticeSentence(
+  notices: readonly EngineCreditNotice[] | null | undefined,
+  lostQuestions: boolean,
+): string | null {
+  const spent = [...new Set((notices ?? []).filter(({ state }) => state === "spent").map(({ service }) => service))];
+  if (spent.length) {
+    const names = spent.map((service) => SERVICE_NAMES[service]);
+    return `رصيد ${names.join(" و")} خلص أثناء الدفعة — اشحن الرصيد من لوحة ${names.join(" ولوحة ")} وابدأ دفعة جديدة.`;
+  }
+  const low = lostQuestions ? notices?.find(({ state }) => state === "low") : undefined;
+  return low ? lowCreditSentence(low.service) : null;
+}
+
+/** Before or after a batch: the balance may not cover all it needs. */
+export const lowCreditSentence = (service: EngineCreditNotice["service"]): string =>
+  `رصيد ${SERVICE_NAMES[service]} قليل، فبعض الصور ممكن ما تتنظف من الكتابة وتنحذف أسئلتها — الأفضل تشحنه من لوحة ${SERVICE_NAMES[service]}.`;
+
 /** One Arabic sentence for an engine blocker, never the raw code. */
 export function engineBlockerSentence(
   code: string | null | undefined,
   reason?: string | null,
 ): string {
+  if (code === "SEARCH_CREDITS_EXHAUSTED") return searchCreditsSentence(reason);
   if (code && BLOCKER_SENTENCES[code]) return BLOCKER_SENTENCES[code];
   if (reason && ARABIC.test(reason)) return reason;
   return GENERIC_BLOCKER;
@@ -71,6 +107,7 @@ const NORMAL_HANDOFF_REASON = "PHASE_1C_EVALUATION_COMPLETE";
  */
 const RUN_PROBLEMS: Array<[RegExp, string]> = [
   [/^No configured pricing for /, BLOCKER_SENTENCES.PRICING_NOT_CONFIGURED],
+  [/OpenRouter responded 402/, "رصيد OpenRouter خلص، فما نقدر نكتب الأسئلة — اشحن الرصيد من لوحة OpenRouter وابدأ دفعة جديدة."],
   [/JOB_PROVENANCE_INSUFFICIENT/, "الدفعة قديمة وبياناتها ناقصة — ابدأ دفعة جديدة بدلها."],
   [/attempt limit reached/i, "انقطعت الدفعة أكثر من مرة ووقفت — ابدأ دفعة جديدة."],
   [/^PLANNER_FAILURE/, "المحرك ما قدر يوزّع الدفعة على أنواع الأسئلة — قلّل العدد وحاول مرة ثانية."],
@@ -101,11 +138,20 @@ export function batchProblemSentence(job: {
   if (job.status === "cancelled") return "الدفعة ملغاة.";
   if (job.status !== "failed" && (!raw || raw === NORMAL_HANDOFF_REASON)) return null;
   const code = /^([A-Z][A-Z0-9_]{3,})(?::|\s|$)/.exec(raw)?.[1];
+  if (code === "SEARCH_CREDITS_EXHAUSTED") return searchCreditsSentence(raw);
   if (code && BLOCKER_SENTENCES[code]) return BLOCKER_SENTENCES[code];
   const known = RUN_PROBLEMS.find(([pattern]) => pattern.test(raw));
   if (known) return known[1];
   return ARABIC.test(raw) ? raw : "الدفعة وقفت لسبب تقني — ابدأ دفعة جديدة، والسبب في سجل الدفعات.";
 }
+
+/** What a batch loses questions to when this service's balance is spent. */
+const SEARCH_LOSSES: EngineJobShortfall["reason"][] = ["missing_picture", "failed_check", "service_down"];
+const EXPLAINS_LOSS: Record<EngineCreditNotice["service"], EngineJobShortfall["reason"][]> = {
+  serper: SEARCH_LOSSES,
+  brave: SEARCH_LOSSES,
+  openrouter: ["missing_picture", "service_down", "generation"],
+};
 
 /**
  * «ولّدنا 13 من 15 — صور الطيور ناقصة»: what a batch that ended short made, and
@@ -114,10 +160,14 @@ export function batchProblemSentence(job: {
 export function shortfallSentence(
   shortfall: EngineJobShortfall | null | undefined,
   scopeName: string | null,
+  notices?: readonly EngineCreditNotice[],
 ): string | null {
   if (!shortfall) return null;
+  const spent = (notices ?? []).filter(
+    ({ service, state }) => state === "spent" && EXPLAINS_LOSS[service].includes(shortfall.reason),
+  );
   const of = scopeName ? ` ${scopeName}` : "";
-  const reason = {
+  const dropped = {
     missing_picture: `صور${of} ناقصة`,
     missing_audio: `أصوات${of} ناقصة`,
     duplicate: "الباقي مكرر",
@@ -125,6 +175,10 @@ export function shortfallSentence(
     service_down: "خدمة البحث ما ترد",
     generation: "النموذج ما كمّل الباقي",
   }[shortfall.reason];
+  // Without the balance the batch would have found them: that is the reason.
+  const reason = spent.length
+    ? `رصيد ${spent.map(({ service }) => SERVICE_NAMES[service]).join(" و")} خلص`
+    : dropped;
   const stop = shortfall.stoppedBy === "budget" ? "، والميزانية ما تكفي نعوّضها" : "";
   return `ولّدنا ${shortfall.produced} من ${shortfall.target} — ${reason}${stop}`;
 }

@@ -1,3 +1,6 @@
+import { isDeepStrictEqual } from 'node:util';
+
+import type { CreditNotice } from '../domain/service-credits';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
 import { computeGenerationPlanDigest } from './generation-planner.service';
 
@@ -153,6 +156,14 @@ export function engineRun(options: {
     recordReplacementRounds: jest.fn(async (input: { rounds: unknown[] }) => {
       stored.replacementRounds = structuredClone(input.rounds);
     }),
+    recordCreditNotices: jest.fn(
+      async (_jobId: string, notices: CreditNotice[]) => {
+        const known = (stored.creditNotices ??= []) as CreditNotice[];
+        for (const notice of notices)
+          if (!known.some((one) => isDeepStrictEqual(one, notice)))
+            known.push(notice);
+      },
+    ),
     recordSearchUsage: jest.fn(
       async (_jobId: string, more: Record<string, number>) => {
         const usage = (stored.searchUsage ??= {});

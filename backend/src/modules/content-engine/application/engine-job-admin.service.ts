@@ -2347,6 +2347,8 @@ export class EngineJobAdminService {
       awaitingReviewReason: job.awaitingReviewReason ?? null,
       // «ولّدنا 13 من 15»: how far short the batch ended, and why.
       shortfall: job.shortfall ?? null,
+      // Which paid service ran out, or was low, while it ran.
+      creditNotices: job.creditNotices ?? [],
       lastError: job.lastError ?? null,
       specVersion: job.specVersion ?? job.generationSpec?.specVersion ?? null,
       generationSpec: job.generationSpec

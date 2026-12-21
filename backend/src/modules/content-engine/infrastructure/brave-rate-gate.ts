@@ -1,5 +1,8 @@
 import { MediaDiscoveryError } from '../domain/media-discovery';
-import { searchRequestBudget } from '../domain/search-request-budget';
+import {
+  noteCreditsSpent,
+  searchRequestBudget,
+} from '../domain/search-request-budget';
 import { DiscoveryHttpOptions, discoveryJson } from './discovery-http';
 
 /** The Brave key's plan allows about one request a second. */
@@ -101,6 +104,7 @@ export async function braveJson(
     // Neither refusal costs a request: the balance is known to be spent, or
     // this batch has made every search it may.
     if (gate.creditsExhausted()) {
+      noteCreditsSpent('brave');
       throw new MediaDiscoveryError(
         'DISCOVERY_CREDITS_EXHAUSTED',
         'Brave Search balance is spent (402); top it up in the Brave dashboard',
@@ -120,6 +124,7 @@ export async function braveJson(
     await gate.acquire();
     if (gate.creditsExhausted()) {
       if (budget) budget.used -= 1;
+      noteCreditsSpent('brave');
       throw new MediaDiscoveryError(
         'DISCOVERY_CREDITS_EXHAUSTED',
         'Brave Search balance is spent (402); top it up in the Brave dashboard',
@@ -131,6 +136,7 @@ export async function braveJson(
     } catch (error) {
       if (error instanceof MediaDiscoveryError && error.status === 402) {
         gate.markCreditsExhausted();
+        noteCreditsSpent('brave');
         throw new MediaDiscoveryError(
           'DISCOVERY_CREDITS_EXHAUSTED',
           'Brave Search balance is spent (402); top it up in the Brave dashboard',

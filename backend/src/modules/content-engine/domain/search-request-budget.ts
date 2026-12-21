@@ -1,5 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 
+import type { CreditServiceName } from './service-credits';
+
 /**
  * Paid web searches one batch may make.
  *
@@ -11,6 +13,8 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 export interface SearchRequestBudget {
   used: number;
   readonly max: number;
+  /** Paid services that refused this run for lack of credit. */
+  spent?: Set<CreditServiceName>;
 }
 
 export const searchRequestBudget = new AsyncLocalStorage<SearchRequestBudget>();
@@ -22,3 +26,9 @@ export const ENGINE_SEARCH_REQUESTS_PER_QUESTION =
 
 /** The search provider's balance is spent; no batch starts until it is not. */
 export const SEARCH_CREDITS_EXHAUSTED = 'SEARCH_CREDITS_EXHAUSTED';
+
+/** A paid service refused the current run for lack of credit. */
+export function noteCreditsSpent(service: CreditServiceName): void {
+  const run = searchRequestBudget.getStore();
+  if (run) (run.spent ??= new Set()).add(service);
+}

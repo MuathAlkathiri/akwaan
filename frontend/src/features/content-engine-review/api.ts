@@ -401,6 +401,8 @@ export interface EnginePreflight {
   };
   blockedCode?: string;
   blockedReason?: string;
+  /** Balances too low for what the batch may need; it can still be submitted. */
+  creditNotices?: EngineCreditNotice[];
   ruleConflicts?: Array<{
     field: string;
     message: string;
@@ -415,6 +417,12 @@ export type EngineLifecycleStatus =
   | "completed"
   | "failed"
   | "cancelled";
+
+/** A paid service the batch found spent, or too low for what it may need. */
+export interface EngineCreditNotice {
+  service: "serper" | "brave" | "openrouter";
+  state: "spent" | "low";
+}
 
 export interface EngineJobShortfall {
   target: number;
@@ -440,6 +448,7 @@ export interface EngineJobStatus {
   awaitingReviewReason: string | null;
   /** How far short of its target the batch ended, and why; null when it did not. */
   shortfall?: EngineJobShortfall | null;
+  creditNotices?: EngineCreditNotice[];
   lastError: string | null;
   specVersion?: number | null;
   generationSpec?: EngineGenerationSpecification | null;

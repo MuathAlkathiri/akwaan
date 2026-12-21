@@ -92,8 +92,10 @@ import {
   DEFAULT_SEARCH_REQUESTS_PER_QUESTION,
   ENGINE_SEARCH_REQUESTS_PER_QUESTION,
   SEARCH_CREDITS_EXHAUSTED,
+  noteCreditsSpent,
   searchRequestBudget,
 } from '../domain/search-request-budget';
+import type { CreditNotice } from '../domain/service-credits';
 import { candidateConcurrency, runPool } from '../domain/run-pool';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
 import { serperCreditsExhausted } from '../infrastructure/serper-http';
@@ -336,10 +338,55 @@ export class ContentEngineOrchestratorService {
       // Every paid web search this run makes counts against its own limit.
       await searchRequestBudget.run(
         { used: 0, max: this.searchRequestLimit(job) },
-        () => this.runPipeline(job),
+        async () => {
+          try {
+            await this.runPipeline(job);
+          } finally {
+            await this.recordRunNotes(job.jobId);
+          }
+        },
       );
     } finally {
       stopHeartbeat();
+    }
+  }
+
+  /** Ends the job, once what it learned about its balances is on record. */
+  private async endInReview(
+    input: Parameters<GenerationJobService['awaitReview']>[0],
+  ): Promise<void> {
+    await this.recordRunNotes(input.jobId);
+    await this.jobs.awaitReview(input);
+  }
+
+  /**
+   * Writes down which services refused this run for lack of credit, as soon
+   * as it is known: a run that dies must not take it along.
+   */
+  private async recordRunNotes(jobId: string): Promise<void> {
+    const run = searchRequestBudget.getStore();
+    if (!run?.spent?.size) return;
+    const spent = [...run.spent];
+    run.spent.clear();
+    await this.recordCreditNotices(
+      jobId,
+      spent.map((service) => ({ service, state: 'spent' })),
+    );
+  }
+
+  /** A note for the owner is never worth the batch it is about. */
+  private async recordCreditNotices(
+    jobId: string,
+    notices: CreditNotice[],
+  ): Promise<void> {
+    try {
+      await this.jobs.recordCreditNotices(jobId, notices);
+    } catch (error) {
+      this.logger.warn({
+        event: 'engine_credit_notice_not_recorded',
+        jobId,
+        message: error instanceof Error ? error.message : String(error),
+      });
     }
   }
 
@@ -409,7 +456,7 @@ export class ContentEngineOrchestratorService {
       let rows = await this.rows(job.jobId);
       const provenance = await this.resolveProvenanceSpecification(job);
       if (!provenance.valid && !rows.length) {
-        await this.jobs.awaitReview({
+        await this.endInReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
           reason: provenance.reason!,
@@ -421,7 +468,7 @@ export class ContentEngineOrchestratorService {
         !rows.length &&
         (await this.budget.hasLedgerEntry(job.jobId, 'generation'))
       ) {
-        await this.jobs.awaitReview({
+        await this.endInReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
           reason: 'GENERATION_OUTCOME_REQUIRES_RECONCILIATION',
@@ -518,7 +565,7 @@ export class ContentEngineOrchestratorService {
           complete = false;
         }
         if (!complete) {
-          await this.jobs.awaitReview({
+          await this.endInReview({
             jobId: job.jobId,
             leaseEpoch: job.leaseEpoch,
             reason: 'HISTORICAL_INVENTORY_INCOMPLETE',
@@ -533,7 +580,7 @@ export class ContentEngineOrchestratorService {
         /^[a-f0-9]{64}$/.test(provenance.spec.contextHash)
       ) {
         if (provenance.spec.contextHash !== context.contextHash) {
-          await this.jobs.awaitReview({
+          await this.endInReview({
             jobId: job.jobId,
             leaseEpoch: job.leaseEpoch,
             reason:
@@ -545,7 +592,7 @@ export class ContentEngineOrchestratorService {
           /^[a-f0-9]{64}$/.test(provenance.spec.ruleSetDigest) &&
           provenance.spec.ruleSetDigest !== context.effectiveRules.digest
         ) {
-          await this.jobs.awaitReview({
+          await this.endInReview({
             jobId: job.jobId,
             leaseEpoch: job.leaseEpoch,
             reason:
@@ -596,7 +643,7 @@ export class ContentEngineOrchestratorService {
           expectedSeed,
         );
         if (defect) {
-          await this.jobs.awaitReview({
+          await this.endInReview({
             jobId: job.jobId,
             leaseEpoch: job.leaseEpoch,
             reason: defect,
@@ -713,12 +760,17 @@ export class ContentEngineOrchestratorService {
         // generation rather than after it.
         const spent = await this.spentSearchService(creditBatch);
         if (spent) {
-          await this.jobs.awaitReview({
+          await this.endInReview({
             jobId: job.jobId,
             leaseEpoch: job.leaseEpoch,
             reason: `${SEARCH_CREDITS_EXHAUSTED}: ${spent}`,
           });
           return;
+        }
+        if (await this.credits?.cleaningCreditLow(creditBatch)) {
+          await this.recordCreditNotices(job.jobId, [
+            { service: 'openrouter', state: 'low' },
+          ]);
         }
         await write({
           count: expectedCount,
@@ -758,8 +810,10 @@ export class ContentEngineOrchestratorService {
             rounds.length >= MAX_REPLACEMENT_ROUNDS
           )
             break;
+          const spent = await this.spentSearchService(creditBatch);
+          if (spent) noteCreditsSpent(spent);
           if (
-            (await this.spentSearchService(creditBatch)) ||
+            spent ||
             nothingButServiceFailures(rows, rounds.at(-1)?.firstOrdinal ?? 0)
           ) {
             stoppedBy = 'service_down';
@@ -841,7 +895,7 @@ export class ContentEngineOrchestratorService {
       rows = await this.rows(job.jobId);
       const shortfall = shortfallOf(rows, expectedCount, stoppedBy);
       // Every surviving candidate still requires authoritative human approval.
-      await this.jobs.awaitReview({
+      await this.endInReview({
         jobId: job.jobId,
         leaseEpoch: job.leaseEpoch,
         reason: 'PHASE_1C_EVALUATION_COMPLETE',
@@ -853,7 +907,7 @@ export class ContentEngineOrchestratorService {
         // A configuration conflict will not resolve itself, so retrying only
         // burns attempts. It waits for a human to fix the profile, using the
         // existing await-review convention rather than a new job state.
-        await this.jobs.awaitReview({
+        await this.endInReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
           reason: error.message,
@@ -861,7 +915,7 @@ export class ContentEngineOrchestratorService {
         return;
       }
       if (error instanceof CreativePlannerError) {
-        await this.jobs.awaitReview({
+        await this.endInReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
           reason: `PLANNER_FAILURE: ${error.code} - ${error.message}`,
@@ -904,7 +958,7 @@ export class ContentEngineOrchestratorService {
         const shortfall: JobShortfall | null = replacing
           ? shortfallOf(await this.rows(job.jobId), replacing.target, null)
           : null;
-        await this.jobs.awaitReview({
+        await this.endInReview({
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
           reason: error.message,
@@ -1682,6 +1736,7 @@ export class ContentEngineOrchestratorService {
     id: string,
     changes: Record<string, unknown>,
   ): Promise<void> {
+    await this.recordRunNotes(job.jobId);
     if (!(await this.jobs.holdsLease(job.jobId, job.leaseEpoch))) {
       throw new LeaseLostError(job.jobId, job.leaseEpoch);
     }
