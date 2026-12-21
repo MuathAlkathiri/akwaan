@@ -151,13 +151,17 @@ describe('CandidateGeneratorService — القنبلة from a list of pictured s
     expect(JSON.stringify(request)).toContain(record!.nameEn);
   });
 
-  it('refuses the batch by name when every listed product is used', async () => {
+  it('falls back to open model authoring when every listed product is used', async () => {
     const used = new BombPictureService()
       .records('food', 'snacks-baqala')
       .map((row) => bombPictureEntityId('food', 'snacks-baqala', row.key));
-    await expect(run('snacks-baqala', used)).rejects.toMatchObject({
-      code: 'BOMB_PICTURES_EXHAUSTED',
-    });
+    const { authoring, draft } = await run('snacks-baqala', used);
+    const intent = mediaIntentOf(authoring, 'item-image');
+    expect(intent?.subject).toBe('Chester Cheetah');
+    expect(intent).not.toHaveProperty('pinned');
+    expect(draft.answerPayload.acceptedAnswers).toEqual([
+      'منتج من عند الموديل',
+    ]);
   });
 
   it('leaves a Scope with no list to the model, as before', async () => {
