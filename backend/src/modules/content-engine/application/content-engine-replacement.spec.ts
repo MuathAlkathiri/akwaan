@@ -480,3 +480,24 @@ describe('recording a round', () => {
     );
   });
 });
+
+describe('recording a spent balance', () => {
+  it('adds it once, whichever run found it', async () => {
+    const updateOne = jest.fn(() => ({ exec: async () => ({}) }));
+    const service = new GenerationJobService(
+      { updateOne } as never,
+      { get: () => undefined } as never,
+    );
+    await service.recordCreditNotices('j', [
+      { state: 'spent', service: 'serper' },
+    ]);
+    expect(updateOne).toHaveBeenCalledWith(
+      { _id: 'j' },
+      {
+        $addToSet: {
+          creditNotices: { $each: [{ service: 'serper', state: 'spent' }] },
+        },
+      },
+    );
+  });
+});

@@ -29,6 +29,8 @@ import type {
   JobShortfall,
   ReplacementRound,
 } from '../domain/replacement-rounds';
+import type { SearchUsage } from '../domain/search-request-budget';
+import type { CreditNotice } from '../domain/service-credits';
 import type { GenerationPlan } from './generation-planner.service';
 
 export interface SubmitJobInput {
@@ -752,6 +754,44 @@ export class GenerationJobService {
     if (updated.matchedCount !== 1) {
       throw new LeaseLostError(input.jobId, input.leaseEpoch);
     }
+  }
+
+  /**
+   * Note balances this job found spent or low. A set, never fenced: what one
+   * run learned stays true for the run that takes over from it.
+   */
+  async recordCreditNotices(
+    jobId: string,
+    notices: readonly CreditNotice[],
+  ): Promise<void> {
+    await this.jobs
+      .updateOne(
+        { _id: jobId },
+        {
+          $addToSet: {
+            creditNotices: {
+              $each: notices.map(({ service, state }) => ({ service, state })),
+            },
+          },
+        },
+      )
+      .exec();
+  }
+
+  /** Add searches to the job's count. Never fenced: they were paid for. */
+  async recordSearchUsage(jobId: string, more: SearchUsage): Promise<void> {
+    await this.jobs
+      .updateOne(
+        { _id: jobId },
+        {
+          $inc: {
+            'searchUsage.factSearches': more.factSearches,
+            'searchUsage.pictureSearches': more.pictureSearches,
+            'searchUsage.cacheHits': more.cacheHits,
+          },
+        },
+      )
+      .exec();
   }
 
   /** End the automated slice without claiming approval or ContentItem creation. */

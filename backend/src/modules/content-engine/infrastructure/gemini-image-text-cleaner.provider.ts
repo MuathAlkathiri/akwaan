@@ -4,6 +4,11 @@ import {
   MediaProviderError,
   sanitizeProviderErrorText,
 } from '../domain/media-acquisition.ports';
+import {
+  noteCreditsSpent,
+  searchRequestBudget,
+  type SearchRequestBudget,
+} from '../domain/search-request-budget';
 
 export const GEMINI_IMAGE_CLEAN_PROVIDER = 'gemini-image-clean';
 
@@ -210,6 +215,8 @@ export function buildGeminiTextCleanPrompt(
 @Injectable()
 export class GeminiImageTextCleanerProvider {
   private readonly logger = new Logger(GeminiImageTextCleanerProvider.name);
+  /** Runs this account refused for lack of credit: they ask it no more. */
+  private readonly refusedRuns = new WeakSet<SearchRequestBudget>();
 
   constructor(
     private readonly config: ConfigService,
@@ -273,12 +280,26 @@ export class GeminiImageTextCleanerProvider {
 
   isEnabled(): boolean {
     if (!this.getApiKey()) return false;
+    const run = searchRequestBudget.getStore();
+    if (run && this.refusedRuns.has(run)) return false;
     const rawFlag = this.config
       .get<string>('ENGINE_GEMINI_IMAGE_CLEAN_ENABLED')
       ?.trim()
       .toLowerCase();
     if (rawFlag && DISABLED_FLAG_VALUES.has(rawFlag)) return false;
     return this.maxPerJob > 0;
+  }
+
+  /**
+   * The OpenRouter account that pays for cleaning, for a balance check; null
+   * when cleaning is off, goes to Google, or its URL names no API root.
+   */
+  openRouterAccount(): { apiKey: string; apiRoot: string } | null {
+    if (!this.isEnabled() || this.transport !== 'openrouter') return null;
+    const apiRoot = /^(https:\/\/.+)\/chat\/completions$/.exec(
+      this.getBaseUrl(),
+    )?.[1];
+    return apiRoot ? { apiKey: this.getApiKey(), apiRoot } : null;
   }
 
   async cleanLeakedText(
@@ -413,6 +434,11 @@ export class GeminiImageTextCleanerProvider {
         status: response.status,
         body: sanitizedBody,
       });
+      if (transport === 'openrouter' && response.status === 402) {
+        noteCreditsSpent('openrouter');
+        const run = searchRequestBudget.getStore();
+        if (run) this.refusedRuns.add(run);
+      }
       throw new MediaProviderError(
         'GEMINI_IMAGE_CLEAN_HTTP_ERROR',
         `Gemini image text cleaning responded ${response.status}: ${sanitizedBody}`,

@@ -42,7 +42,7 @@ import {
   writeBatchIntent,
 } from "./batch-intent-storage";
 import { AdminMono } from "@/components/admin";
-import { EngineBlocker, costSuffix, engineBlockerSentence } from "./engine-blockers";
+import { EngineBlocker, costSuffix, engineBlockerSentence, lowCreditSentence } from "./engine-blockers";
 import { MISSING_DISPLAY_NAME } from "./engine-names";
 import {
   cancellationFeedback,
@@ -1087,6 +1087,14 @@ export function BatchSubmissionPanel({
           reason={blocker.reason}
         />
       )}
+
+      {/* It can still run: the owner decides whether to top up first */}
+      {!blocker &&
+        preflight?.creditNotices?.map(({ service }) => (
+          <p key={service} className="text-small font-medium text-brand-bronze" data-testid="preflight-low-credit">
+            {lowCreditSentence(service)}
+          </p>
+        ))}
 
       {/* Choices folded under «تفاصيل تقنية» still shape the batch: say so */}
       {foldedChoices.length > 0 && (

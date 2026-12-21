@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useOptionalAuth } from "@/features/auth/providers/auth-provider";
 import { type EngineJobStatus, cancelJob, getJobStatus, listCandidates, listJobs } from "./api";
 import { BatchQuickReview } from "./batch-quick-review";
-import { batchProblemSentence, shortfallSentence } from "./engine-blockers";
+import { batchProblemSentence, costSuffix, creditNoticeSentence, shortfallSentence } from "./engine-blockers";
 import { type EngineNames, useEngineNames } from "./engine-names";
 import { isTerminalJobStatus, totalCandidatesCount } from "./job-status-helpers";
 import type { RejectMarks } from "./reject-reasons";
@@ -244,7 +244,14 @@ function BatchBlock({
     .join(" · ");
   const problem = phase === "finished" ? batchProblemSentence(job) : null;
   const shortfall =
-    phase === "finished" ? shortfallSentence(job.shortfall, names.scope(job.scopeKey, job.worldKey)) : null;
+    phase === "finished"
+      ? shortfallSentence(job.shortfall, names.scope(job.scopeKey, job.worldKey), job.creditNotices)
+      : null;
+  // A batch that stopped for a balance already says so in `problem`.
+  const credit =
+    phase === "finished" && !problem?.includes("رصيد")
+      ? creditNoticeSentence(job.creditNotices, Boolean(job.shortfall))
+      : null;
   const saving = job.mechanicKey === "odd-piece" ? null : librarySavingLine(rows);
   const state =
     phase === "running"
@@ -292,6 +299,16 @@ function BatchBlock({
         {shortfall && (
           <p data-testid="batch-block-shortfall" className="text-small font-semibold text-brand-navy">
             {shortfall}
+          </p>
+        )}
+        {credit && (
+          <p role="alert" data-testid="batch-block-credit" className="text-small font-semibold text-brand-navy">
+            {credit}
+          </p>
+        )}
+        {phase === "finished" && job.spentSar > 0 && (
+          <p data-testid="batch-block-cost" className="text-small text-brand-slate">
+            تكلفة الذكاء الاصطناعي{costSuffix(job.spentSar)} (رسوم البحث مو محسوبة)
           </p>
         )}
         {phase === "running" && job.queuePosition && (
