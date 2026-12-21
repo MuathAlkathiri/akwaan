@@ -147,6 +147,7 @@ interface PlainSubjectOptIns {
   requiredPart?: string;
   species?: string;
   description?: string;
+  distinctiveOf?: string;
 }
 
 /** Whether the catalog part is asked of this picture. */
@@ -160,7 +161,13 @@ const asksRequiredPart = (subject: PlainSubjectOptIns): boolean =>
 function plainSubjectSchema(
   subject: PlainSubjectOptIns,
 ): Record<string, unknown> {
-  if (!subject.photographOnly && !subject.partFillsFrame && !subject.closeUp)
+  const distinctive = Boolean(subject.distinctiveOf?.trim());
+  if (
+    !subject.photographOnly &&
+    !subject.partFillsFrame &&
+    !subject.closeUp &&
+    !distinctive
+  )
     return PLAIN_SUBJECT_VISION_SCHEMA as unknown as Record<string, unknown>;
   const base = PLAIN_SUBJECT_VISION_SCHEMA;
   // A detail template also says which part it shows (animals/wild round
@@ -185,6 +192,7 @@ function plainSubjectSchema(
       ...base.required.filter((field) => field !== 'reason'),
       ...photoQuestions,
       ...partQuestions,
+      ...(distinctive ? ['showsDistinctive'] : []),
       'reason',
     ],
     properties: {
@@ -211,6 +219,7 @@ function plainSubjectSchema(
             namedPartVisible: { type: 'boolean' },
           }
         : {}),
+      ...(distinctive ? { showsDistinctive: { type: 'boolean' } } : {}),
       ...(asksRequiredPart(subject)
         ? { requiredPartVisible: { type: 'boolean' } }
         : {}),
@@ -493,6 +502,14 @@ export interface MediaVisualCheckInput {
      * viper, a land tortoise for the green sea turtle).
      */
     species?: string;
+    /**
+     * A Scope whose question is «which place, which dish?» (Food, مطاعمنا
+     * and the cafés of حلا وقهوة): the place or item the picture must be
+     * recognisable as without reading anything. A generic scoop of ice cream
+     * passed as `clear` for Baskin-Robbins, a plain glazed doughnut for
+     * Krispy Kreme (prod 6b29657a, 2026-12-21). Asked in the same look.
+     */
+    distinctiveOf?: string;
   };
   /**
    * The found file's own title, shown with `subject.species` as evidence of
@@ -753,6 +770,7 @@ export class MediaVisualCheckService {
         sceneProblems?: unknown;
         showsSpecies?: unknown;
         descriptionMatches?: unknown;
+        showsDistinctive?: unknown;
         reason?: unknown;
       };
       if (typeof verdict.leaks !== 'boolean') return { status: 'unchecked' };
@@ -850,6 +868,7 @@ export class MediaVisualCheckService {
         const photo = input.subject.photographOnly === true;
         const species = photo ? input.subject.species?.trim() : undefined;
         const described = photo && Boolean(input.subject.description?.trim());
+        const distinctiveOf = input.subject.distinctiveOf?.trim();
         // Every entry a known problem; anything else is a look that did not
         // answer the question asked.
         const sceneProblems =
@@ -869,7 +888,8 @@ export class MediaVisualCheckService {
           (strictPart &&
             (typeof verdict.namedPart !== 'string' ||
               typeof verdict.namedPartVisible !== 'boolean')) ||
-          (requiredPart && typeof verdict.requiredPartVisible !== 'boolean')
+          (requiredPart && typeof verdict.requiredPartVisible !== 'boolean') ||
+          (distinctiveOf && typeof verdict.showsDistinctive !== 'boolean')
         ) {
           return { status: 'unchecked' };
         }
@@ -908,6 +928,15 @@ export class MediaVisualCheckService {
         if (species && verdict.showsSpecies !== true) {
           const evidence = evidenceOf([
             `the animal is not ${species}`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // A picture any shop could have taken is not a question about this
+        // place or dish (Food, 2026-12-21).
+        if (distinctiveOf && verdict.showsDistinctive !== true) {
+          const evidence = evidenceOf([
+            `nothing in the picture is distinctive of ${distinctiveOf}`,
             verdict.reason,
           ]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
@@ -1629,6 +1658,11 @@ export class MediaVisualCheckService {
             ...(asksRequiredPart(input.subject)
               ? [
                   `Set "requiredPartVisible" from the picture: true only if it clearly shows ${input.subject.requiredPart?.trim()}. Anything else of the ${input.subject.name} (an eye, skin, its head when the part is elsewhere, the whole animal small in the frame, another part) is false.`,
+                ]
+              : []),
+            ...(input.subject.distinctiveOf?.trim()
+              ? [
+                  `The question asks players to name ${input.subject.distinctiveOf.trim()} from this picture alone, without reading anything. Set "showsDistinctive" to true only if the picture shows something a regular customer would recognise as distinctive of it: its own signature item as it serves it, its packaging or cup design, its interior or its storefront style. A generic item any shop or kitchen could serve (a plain scoop of ice cream, a plain glazed doughnut, plain fried chicken, a plain burger or pizza), a bare logo or emblem on its own, a name sign, or a picture where you cannot tell is false.`,
                 ]
               : []),
             ...(input.subject.photographOnly

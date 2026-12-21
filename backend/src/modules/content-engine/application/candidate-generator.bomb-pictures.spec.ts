@@ -62,12 +62,17 @@ describe('CandidateGeneratorService — القنبلة from a list of pictured s
     variantPrompt: 'هالشخصية لأي منتج؟',
   };
 
-  const run = async (scopeKey: string, existingEntityIds: string[] = []) => {
+  const run = async (
+    scopeKey: string,
+    existingEntityIds: string[] = [],
+    written: Record<string, unknown> = item,
+    slotOf: Record<string, unknown> = slot,
+  ) => {
     const updateOne = jest.fn(() => ({
       exec: async () => ({ matchedCount: 1 }),
     }));
     const generateText = jest.fn(async () => ({
-      text: JSON.stringify({ candidates: [item] }),
+      text: JSON.stringify({ candidates: [written] }),
       usage: { promptTokens: 50, completionTokens: 100 },
     }));
     const generator = new CandidateGeneratorService(
@@ -113,7 +118,7 @@ describe('CandidateGeneratorService — القنبلة from a list of pictured s
           displayArtworkPolicy: 'none',
           allowedAspectRatios: ['16:9'],
         },
-        slots: [slot],
+        slots: [slotOf],
       } as never,
     });
     const [, update] = updateOne.mock.calls[0] as unknown as [
@@ -162,6 +167,145 @@ describe('CandidateGeneratorService — القنبلة from a list of pictured s
     expect(draft.answerPayload.acceptedAnswers).toEqual([
       'منتج من عند الموديل',
     ]);
+    // …and its answer is held to the list: a product it does not name stops
+    // at the screen (food prod 2026-12-21).
+    expect(authoring.bombPictureOpen).toEqual({ status: 'unlisted' });
+  });
+
+  describe('مطاعمنا when no picked picture is left (prod 2026-12-21)', () => {
+    const scope = 'restaurants-fast-food';
+    const allUsed = () =>
+      new BombPictureService()
+        .records('food', scope)
+        .map((row) => bombPictureEntityId('food', scope, row.key));
+    const placeSlot = {
+      ...slot,
+      familyNameAr: 'وش هالمطعم أو الوجبة؟',
+      variantKey: 'which-place',
+      variantPrompt: undefined,
+    };
+    const written = (answers: string[], subject: string) => ({
+      ...item,
+      imageSubject: subject,
+      prompt: 'وش هالمطعم؟',
+      acceptedAnswers: answers,
+    });
+
+    it('refuses «هرفي» on a picture searched as Al Baik (job 6b29657a)', async () => {
+      const { authoring } = await run(
+        scope,
+        allUsed(),
+        written(['هرفي', 'Herfy'], 'Al Baik Broasted chicken meal'),
+        placeSlot,
+      );
+      expect(authoring.bombPictureOpen).toEqual({
+        status: 'conflict',
+        subject: 'هرفي',
+        named: 'البيك',
+      });
+    });
+
+    it('accepts «كودو» under every name the list gives it, and names the list to the model', async () => {
+      const { authoring, draft, generateText } = await run(
+        scope,
+        allUsed(),
+        written(['كودو'], 'Kudu chicken sandwich'),
+        placeSlot,
+      );
+      expect(authoring.bombPictureOpen).toEqual({
+        status: 'matched',
+        subject: 'كودو',
+      });
+      expect(draft.answerPayload.acceptedAnswers).toEqual(['كودو', 'Kudu']);
+      const [request] = generateText.mock.calls[0] as unknown as [unknown];
+      expect(JSON.stringify(request)).toContain('هرفي (Herfy)');
+    });
+
+    it('deals a «وش هالوجبة؟» slot a listed dish, searched for, never a picked picture', async () => {
+      const { authoring, draft, generateText } = await run(scope, [], item, {
+        ...slot,
+        variantKey: 'signature-dish',
+        variantPrompt: 'وش هالوجبة؟',
+      });
+      const intent = mediaIntentOf(authoring, 'item-image');
+      const listed = new BombPictureService()
+        .records('food', scope)
+        .find((row) => row.nameEn === intent?.subject);
+      expect(listed?.variant).toBe('signature-dish');
+      expect(intent).not.toHaveProperty('pinned');
+      expect(intent?.searchPhrases?.[0]).toBe(
+        `${listed!.chainEn} ${listed!.nameEn}`,
+      );
+      expect(intent?.distinctiveOf).toContain(listed!.nameEn);
+      expect(intent?.mustNotShow).toContain(listed!.chainEn);
+      expect(draft.prompt.ar).toBe('وش هالوجبة؟');
+      expect(draft.answerPayload.acceptedAnswers[0]).toBe(listed!.nameAr);
+      expect(draft.metadata.entityId).toBe(
+        bombPictureEntityId('food', scope, listed!.key),
+      );
+      const assigned = authoring.assignedSlot as { variantKey?: string };
+      expect(assigned.variantKey).toBe('signature-dish');
+      const [request] = generateText.mock.calls[0] as unknown as [unknown];
+      expect(JSON.stringify(request)).toContain(
+        'The engine searches for its picture',
+      );
+    });
+
+    it('deals a «وش هالمطعم؟» slot a restaurant, never a café', async () => {
+      const { draft, authoring } = await run(scope, [], item, placeSlot);
+      expect(draft.prompt.ar).toBe('وش هالمطعم؟');
+      expect(mediaIntentOf(authoring, 'item-image')).not.toHaveProperty(
+        'pinned',
+      );
+    });
+
+    it('searches an open item from the list once it matches', async () => {
+      const { authoring } = await run(
+        scope,
+        allUsed(),
+        written(['كودو'], 'Kudu chicken sandwich'),
+        placeSlot,
+      );
+      const intent = mediaIntentOf(authoring, 'item-image');
+      expect(intent).toMatchObject({
+        subject: 'Kudu',
+        subjectAr: 'كودو',
+        distinctiveOf: 'Kudu (كودو)',
+      });
+      expect(intent?.searchPhrases).toContain('Kudu restaurant interior');
+    });
+  });
+
+  describe('حلا وقهوة (owner, 2026-12-21)', () => {
+    it('asks a café «وش هالكافيه؟», searched as its interior and cup', async () => {
+      const { authoring, draft } = await run('sweets-coffee', [], item, {
+        ...slot,
+        familyNameAr: 'وش هالحلا أو الكافيه؟',
+        variantKey: 'cafe',
+        variantPrompt: 'وش هالكافيه؟',
+      });
+      const intent = mediaIntentOf(authoring, 'item-image');
+      expect(draft.prompt.ar).toBe('وش هالكافيه؟');
+      expect(intent).not.toHaveProperty('pinned');
+      expect(intent?.searchPhrases).toEqual(
+        expect.arrayContaining([
+          `${intent!.subject} cafe interior`,
+          `${intent!.subject} coffee cup`,
+        ]),
+      );
+      expect(intent?.distinctiveOf).toBeDefined();
+    });
+
+    it('still takes the picked picture first for dates (owner decision pending)', async () => {
+      const { authoring } = await run('sweets-coffee', [], item, {
+        ...slot,
+        familyKey: 'date-photo',
+        familyNameAr: 'وش هالتمر؟',
+        variantKey: 'date',
+        variantPrompt: 'وش نوع هالتمر؟',
+      });
+      expect(mediaIntentOf(authoring, 'item-image')?.pinned).toBeDefined();
+    });
   });
 
   it('leaves a Scope with no list to the model, as before', async () => {

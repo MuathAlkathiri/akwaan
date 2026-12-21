@@ -930,6 +930,57 @@ describe('CandidateMediaEnrichmentService', () => {
       expect(slot.failureReason).toBe('MEDIA_DISCOVERY_NO_CONFIDENT_MATCH');
     });
 
+    // Food prod 6b2961cc (2026-12-21): a Papa John's banner and a Hardee's
+    // sign were attached unseen because their titles named the chain.
+    describe('a «which place, which dish?» subject (distinctiveOf)', () => {
+      const place = () =>
+        input({
+          authoring: {
+            ...authoring,
+            mediaIntent: {
+              ...authoring.mediaIntent,
+              distinctiveOf: 'Arsène Wenger (أرسين فينغر)',
+            },
+          },
+          check: {
+            jobId: 'job-1',
+            candidateId: 'cand-1',
+            question: 'وش هالمطعم؟',
+            acceptedAnswers: ['أرسين فينغر'],
+          },
+        });
+
+      it('asks the look whether the picture is distinctive of it', async () => {
+        const { service, check } = build({ looks: {} });
+        await service.enrich(place());
+        expect(check.mock.calls[0][0]).toMatchObject({
+          subject: { distinctiveOf: 'Arsène Wenger (أرسين فينغر)' },
+        });
+      });
+
+      it('never attaches a picture nobody found clear, even one titled after it', async () => {
+        const { service, ingestRemote } = build({
+          found: [media('a'), media('b')],
+          looks: { a: 'unchecked', b: 'clear' },
+        });
+        await service.enrich(place());
+        expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+          media('b').downloadUrl,
+        ]);
+      });
+
+      it('unlike a subject without it, as before', async () => {
+        const { service, ingestRemote } = build({
+          found: [media('a'), media('b')],
+          looks: { a: 'unchecked', b: 'clear' },
+        });
+        await service.enrich(checked());
+        expect(ingestRemote.mock.calls.map(([call]) => call.url)).toEqual([
+          media('a').downloadUrl,
+        ]);
+      });
+    });
+
     it("does not put the question to the owner's pinned picture", async () => {
       const { service, check } = build({ looks: {} });
       await service.enrich(

@@ -620,6 +620,9 @@ export class CandidateMediaEnrichmentService {
                     ...(intent.photographOnly && intent.species
                       ? { species: intent.species }
                       : {}),
+                    ...(intent.distinctiveOf
+                      ? { distinctiveOf: intent.distinctiveOf }
+                      : {}),
                   },
                 }),
           ...(!inGame && !ownerChosen && intent.species && sourceTitle
@@ -1072,7 +1075,15 @@ export class CandidateMediaEnrichmentService {
         return false;
       };
 
-      await tryAttach(pool, guessed || strict, () => [...pool, ...others]);
+      // A «which place, which dish?» picture is looked at before it is
+      // attached, even when its title names the place: prod 6b2961cc
+      // attached a Papa John's banner and a Hardee's sign unseen
+      // (Food, 2026-12-21).
+      await tryAttach(
+        pool,
+        guessed || strict || Boolean(intent.distinctiveOf),
+        () => [...pool, ...others],
+      );
       // Every file named after the subject was refused for what it shows. The
       // rest of what was found, then the web, are each looked at, and the
       // first a model found clear is attached, as a guess is (owner,

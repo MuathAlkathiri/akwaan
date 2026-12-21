@@ -3047,6 +3047,7 @@ export class CandidateGeneratorService {
         sourced.plans.size ||
         recipeSlots.plans.size ||
         pictures.plans.size ||
+        pictures.unplanned.length ||
         songLength.plans.size ||
         pinnedVoice.plans.size ||
         bank.plans.size) &&
@@ -3071,6 +3072,21 @@ export class CandidateGeneratorService {
                   ...slot,
                   variantPrompt: picture.record.prompt,
                   creativeAngle: `${slot.creativeAngle}\n    ${this.bombPictures!.brief(picture)}`,
+                };
+              // A listed family's slot no picked picture was left for: the
+              // model names one of the list's subjects (#641 fallback).
+              const openPicture = pictures.unplanned.includes(ordinal)
+                ? this.bombPictures?.openBrief({
+                    worldKey: input.context.worldKey ?? '',
+                    scopeKey: input.context.scopeKey,
+                    familyKey: slot?.familyKey,
+                    variantKey: slot?.variantKey,
+                  })
+                : null;
+              if (openPicture)
+                return {
+                  ...slot,
+                  creativeAngle: `${slot.creativeAngle}\n    ${openPicture}`,
                 };
               const banked = bank.plans.get(ordinal);
               if (banked)
@@ -3524,6 +3540,21 @@ export class CandidateGeneratorService {
         draft = built.draft as typeof draft;
         factualClaims = built.factualClaims;
         authoring = built.authoring as CandidateAuthoring;
+      } else if (this.bombPictures && pictures.unplanned.includes(ordinal)) {
+        // An open item of a listed family: the list's names, and a stamp
+        // the screen refuses a wrong or unlisted subject on.
+        const reviewed = this.bombPictures.reviewOpen({
+          worldKey: input.context.worldKey ?? '',
+          scopeKey: input.context.scopeKey,
+          mechanicKey: input.context.mechanicKey,
+          familyKey: assignedSlot?.familyKey,
+          draft: draft as Record<string, unknown>,
+          authoring: authoring as Record<string, unknown> | undefined,
+        });
+        if (reviewed) {
+          draft = reviewed.draft as typeof draft;
+          authoring = reviewed.authoring as CandidateAuthoring;
+        }
       }
       const lengthPlan = songLength.plans.get(ordinal);
       if (lengthPlan && this.songLengths) {
@@ -3775,8 +3806,12 @@ export class CandidateGeneratorService {
                 cognitiveTask: assignedSlot.cognitiveTask,
                 // The template the slot was written in: what the next
                 // batch reads to choose a different one.
-                ...(assignedSlot.variantKey
-                  ? { variantKey: assignedSlot.variantKey }
+                // A drawn picture subject carries its own template.
+                ...(picturePlan?.record.variant || assignedSlot.variantKey
+                  ? {
+                      variantKey:
+                        picturePlan?.record.variant ?? assignedSlot.variantKey,
+                    }
                   : {}),
                 // The sentence the template fixed, so the screen can tell a
                 // written question from the one it was asked for.

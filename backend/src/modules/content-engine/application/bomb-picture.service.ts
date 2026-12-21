@@ -5,13 +5,20 @@ import { ConfigService } from '@nestjs/config';
 import {
   BOMB_PICTURE_MECHANIC,
   bombPictureBrief,
+  bombPictureDistinctiveOf,
   bombPictureFamilies,
+  bombPictureOpenBrief,
+  bombPictureSearchPhrases,
   bombPicturesPath,
   buildBombPictureCandidate,
   isBombPictureSlot,
   planBombPicture,
   readBombPictureFile,
+  readBombPictureSubjects,
+  reviewOpenBombPicture,
   type BombPictureBuilt,
+  type BombPictureOpenStamp,
+  type BombPictureSubject,
   type BombPicturePlan,
   type BombPictureRecord,
 } from '../domain/bomb-pictures';
@@ -26,7 +33,11 @@ import {
 export class BombPictureService {
   private cache = new Map<
     string,
-    { records: BombPictureRecord[]; families: string[] }
+    {
+      records: BombPictureRecord[];
+      families: string[];
+      subjects: BombPictureSubject[];
+    }
   >();
 
   constructor(@Optional() private readonly config?: ConfigService) {}
@@ -40,10 +51,127 @@ export class BombPictureService {
     return this.load(worldKey, scopeKey).families;
   }
 
+  /**
+   * What the model is told for a slot of a listed family that no picked
+   * picture was left for; `null` when the Scope lists nothing for it.
+   */
+  openBrief(input: {
+    worldKey: string;
+    scopeKey: string;
+    familyKey?: string | null;
+    variantKey?: string | null;
+  }): string | null {
+    const { subjects, families } = this.load(input.worldKey, input.scopeKey);
+    if (!input.familyKey || !families.includes(input.familyKey)) return null;
+    if (!subjects.some((subject) => subject.familyKey === input.familyKey))
+      return null;
+    return bombPictureOpenBrief({
+      subjects,
+      familyKey: input.familyKey,
+      variantKey: input.variantKey ?? undefined,
+    });
+  }
+
+  /**
+   * An open item of a listed family, read against the list: its accepted
+   * names completed, and a stamp the screen refuses it on when the answer is
+   * not listed or its picture is of another listed subject. `null` when the
+   * slot is not a listed family's.
+   */
+  reviewOpen(input: {
+    worldKey: string;
+    scopeKey: string;
+    mechanicKey: string;
+    familyKey?: string | null;
+    draft: Record<string, unknown>;
+    authoring?: Record<string, unknown> | null;
+  }): {
+    draft: Record<string, unknown>;
+    authoring: Record<string, unknown>;
+    stamp: BombPictureOpenStamp;
+  } | null {
+    const { subjects, families } = this.load(input.worldKey, input.scopeKey);
+    if (!isBombPictureSlot(input.mechanicKey, input.familyKey, families))
+      return null;
+    const familyKey = input.familyKey as string;
+    if (!subjects.some((subject) => subject.familyKey === familyKey))
+      return null;
+    const payload = (input.draft.answerPayload ?? {}) as {
+      mode?: unknown;
+      acceptedAnswers?: unknown;
+    };
+    if (payload.mode !== 'match') return null;
+    const intent = (input.authoring?.mediaIntent ?? {}) as {
+      subject?: unknown;
+      subjectAr?: unknown;
+    };
+    const reviewed = reviewOpenBombPicture({
+      subjects,
+      familyKey,
+      acceptedAnswers: Array.isArray(payload.acceptedAnswers)
+        ? payload.acceptedAnswers
+        : [],
+      pictureSubjects: [intent.subject, intent.subjectAr],
+    });
+    // A family the owner picks no pictures for: the open item searches as a
+    // dealt one does, from the list's names, and is looked at first.
+    const listed =
+      reviewed.stamp.status === 'matched' && reviewed.subject?.searched
+        ? reviewed.subject
+        : undefined;
+    const written = (input.authoring?.mediaIntent ?? null) as Record<
+      string,
+      unknown
+    > | null;
+    const searchPhrases = listed ? bombPictureSearchPhrases(listed) : [];
+    const distinctiveOf = listed ? bombPictureDistinctiveOf(listed) : undefined;
+    const mediaIntent =
+      listed && written
+        ? {
+            ...written,
+            subject: listed.nameEn,
+            subjectAr: listed.nameAr,
+            mustNotShow: [
+              ...new Set([
+                ...(Array.isArray(written.mustNotShow)
+                  ? (written.mustNotShow as unknown[]).filter(
+                      (entry): entry is string => typeof entry === 'string',
+                    )
+                  : []),
+                listed.nameEn,
+                listed.nameAr,
+                ...(listed.chainEn ? [listed.chainEn] : []),
+              ]),
+            ],
+            ...(searchPhrases.length ? { searchPhrases } : {}),
+            ...(distinctiveOf ? { distinctiveOf } : {}),
+          }
+        : undefined;
+    return {
+      draft: {
+        ...input.draft,
+        answerPayload: {
+          ...payload,
+          acceptedAnswers: reviewed.acceptedAnswers,
+        },
+      },
+      authoring: {
+        ...(input.authoring ?? {}),
+        ...(mediaIntent ? { mediaIntent } : {}),
+        bombPictureOpen: reviewed.stamp,
+      },
+      stamp: reviewed.stamp,
+    };
+  }
+
   private load(
     worldKey: string,
     scopeKey: string,
-  ): { records: BombPictureRecord[]; families: string[] } {
+  ): {
+    records: BombPictureRecord[];
+    families: string[];
+    subjects: BombPictureSubject[];
+  } {
     const path = bombPicturesPath(worldKey, scopeKey);
     const cached = this.cache.get(path);
     if (cached) return cached;
@@ -51,6 +179,7 @@ export class BombPictureService {
     let loaded = {
       records: [] as BombPictureRecord[],
       families: [] as string[],
+      subjects: [] as BombPictureSubject[],
     };
     if (/^[a-z0-9-]+$/i.test(worldKey + scopeKey) && existsSync(file)) {
       try {
@@ -58,9 +187,10 @@ export class BombPictureService {
         loaded = {
           records: readBombPictureFile(raw),
           families: bombPictureFamilies(raw),
+          subjects: readBombPictureSubjects(raw),
         };
       } catch {
-        loaded = { records: [], families: [] };
+        loaded = { records: [], families: [], subjects: [] };
       }
     }
     this.cache.set(path, loaded);
@@ -79,7 +209,9 @@ export class BombPictureService {
     worldKey: string;
     scopeKey: string;
     mechanicKey: string;
-    slots: ReadonlyArray<{ familyKey?: string | null } | undefined>;
+    slots: ReadonlyArray<
+      { familyKey?: string | null; variantKey?: string | null } | undefined
+    >;
     usedEntityIds?: readonly string[];
   }): { plans: Map<number, BombPicturePlan>; unplanned: number[] } {
     const plans = new Map<number, BombPicturePlan>();
@@ -106,6 +238,7 @@ export class BombPictureService {
         taken,
         used,
         familyKey: input.slots[ordinal]?.familyKey ?? undefined,
+        variantKey: input.slots[ordinal]?.variantKey ?? undefined,
       });
       if (plan) plans.set(ordinal, plan);
       else unplanned.push(ordinal);

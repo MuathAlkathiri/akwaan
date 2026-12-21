@@ -6,7 +6,7 @@
   "families": [
     "food-photo"
   ],
-  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. من أي مطعم؟: the chain's signature item without box or logo; the answer is the chain (nameAr/nameEn), the item is in `item`.",
+  "note": "Subjects the Bomb asks by picture. The owner picks one candidate per subject into `image` (ai/scripts/apply_bomb_picture_picks.py); the picked file is then stored in Akwaan's own media storage (media.playakwaan.com) so production never fetches it from the source site, and `originalUrl` keeps where it came from. A subject with no `image` is not asked, and nothing is searched. من أي مطعم؟: the chain's signature item without box or logo; the answer is the chain (nameAr/nameEn), the item is in `item`. 2026-12-21: «من أي مطعم؟» became two templates (#644): `which-place` asks the chain («وش هالمطعم؟», «وش هالكافيه؟» for cafés, «وش هالمحل؟» for doughnut and ice-cream shops) and `signature-dish` asks the item itself («وش هالوجبة؟»), with `chain` naming whose it is. Every chain the Scope names is listed, with or without a picture: when no picked picture is left the engine searches (#641), and the model may then name only a listed subject, which is accepted under the names here; a picture searched as another listed subject is refused. 2026-12-21 (owner: «ماابغى الصور تنضاف للمحرك ، ابغى المحرك يبحث عن الصوره المناسبه»): `searchFamilies` lists the families nobody picks pictures for. Each listed subject of such a family is dealt to a slot as a picked one was, and the engine searches for its picture from the names here and the template (a place's food or interior, a café's interior or cup, a dish plated), looks at every picture before attaching it, and refuses one with the name or logo text in view or one that shows nothing distinctive of the place or dish. Any `image` left on such a subject is ignored. Cafés moved to حلا وقهوة (owner, 2026-12-21: «الكافيهات تنسأل في الحلا والقهوه»); doughnut, ice-cream and cinnamon-roll shops stay here as `shop` («وش هالمحل؟»). One subject per chain: the extra items of a chain already listed (garlic sauce, shrimp, McFlurry, Happy Meal, Twister) were dropped from `which-place`; the dishes stay under `signature-dish`.",
   "sources": [
     {
       "name": "Wikimedia Commons",
@@ -28,7 +28,7 @@
         "ألبيك",
         "Al Baik"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "بروستد البيك",
         "nameEn": "Albaik broasted chicken"
@@ -54,49 +54,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
-    },
-    {
-      "key": "albaik-garlic",
-      "family": "food-photo",
-      "group": "item",
-      "nameAr": "البيك",
-      "nameEn": "Albaik",
-      "aliases": [
-        "ألبيك",
-        "Al Baik"
-      ],
-      "prompt": "هالوجبة من أي مطعم؟",
-      "item": {
-        "nameAr": "ثومية البيك",
-        "nameEn": "Albaik garlic sauce"
-      },
-      "kind": "object",
-      "image": null,
-      "candidates": [],
-      "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/albaik"
-    },
-    {
-      "key": "albaik-shrimp",
-      "family": "food-photo",
-      "group": "item",
-      "nameAr": "البيك",
-      "nameEn": "Albaik",
-      "aliases": [
-        "ألبيك",
-        "Al Baik"
-      ],
-      "prompt": "هالوجبة من أي مطعم؟",
-      "item": {
-        "nameAr": "جمبري البيك",
-        "nameEn": "Albaik shrimp"
-      },
-      "kind": "object",
-      "image": null,
-      "candidates": [],
-      "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/albaik"
+      "pickedAt": "2026-12-18",
+      "variant": "which-place"
     },
     {
       "key": "big-mac",
@@ -107,9 +66,11 @@
       "aliases": [
         "ماك",
         "ماكدونالد",
-        "McDonalds"
+        "McDonalds",
+        "مكدونالدز",
+        "ماكدونلدز"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "بيق ماك",
         "nameEn": "Big Mac"
@@ -165,63 +126,8 @@
       "pickedAt": "2026-12-18",
       "dishKeys": [
         "big-mac"
-      ]
-    },
-    {
-      "key": "mcflurry",
-      "family": "food-photo",
-      "group": "item",
-      "nameAr": "ماكدونالدز",
-      "nameEn": "McDonald's",
-      "aliases": [
-        "ماك",
-        "ماكدونالد",
-        "McDonalds"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
-      "item": {
-        "nameAr": "ماك فلوري",
-        "nameEn": "McFlurry"
-      },
-      "kind": "object",
-      "image": null,
-      "candidates": [
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Tiramisu_McFlurry_02.jpg/1280px-Tiramisu_McFlurry_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "pageUrl": "https://commons.wikimedia.org/wiki/File:Tiramisu_McFlurry_02.jpg",
-          "licence": "CC BY-SA 3.0",
-          "author": "Stolbovsky",
-          "source": "commons",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Tiramisu_McFlurry_02.jpg/500px-Tiramisu_McFlurry_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "note": "Tiramisu McFlurry 02.jpg"
-        }
-      ],
-      "ownerRejected": true,
-      "pickedBy": "owner",
-      "pickedAt": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/mcdonalds"
-    },
-    {
-      "key": "happy-meal",
-      "family": "food-photo",
-      "group": "item",
-      "nameAr": "ماكدونالدز",
-      "nameEn": "McDonald's",
-      "aliases": [
-        "ماك",
-        "ماكدونالد",
-        "McDonalds"
-      ],
-      "prompt": "هالوجبة من أي مطعم؟",
-      "item": {
-        "nameAr": "هابي ميل",
-        "nameEn": "Happy Meal"
-      },
-      "kind": "object",
-      "image": null,
-      "candidates": [],
-      "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/mcdonalds"
+      "variant": "which-place"
     },
     {
       "key": "whopper",
@@ -233,9 +139,10 @@
         "برقر كنق",
         "برجر كينج",
         "برقر كينق",
-        "BK"
+        "BK",
+        "برجر كينغ"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "وبر",
         "nameEn": "Whopper"
@@ -283,7 +190,8 @@
       "ownerRejected": true,
       "pickedBy": "owner",
       "pickedAt": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/burger-king"
+      "unsplashSearch": "https://unsplash.com/s/photos/burger-king",
+      "variant": "which-place"
     },
     {
       "key": "zinger",
@@ -292,9 +200,12 @@
       "nameAr": "كنتاكي",
       "nameEn": "KFC",
       "aliases": [
-        "كي اف سي"
+        "كي اف سي",
+        "كي إف سي",
+        "كنتاكي فرايد تشيكن",
+        "Kentucky"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "زنجر",
         "nameEn": "Zinger"
@@ -303,27 +214,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/kfc"
-    },
-    {
-      "key": "twister",
-      "family": "food-photo",
-      "group": "item",
-      "nameAr": "كنتاكي",
-      "nameEn": "KFC",
-      "aliases": [
-        "كي اف سي"
-      ],
-      "prompt": "هالوجبة من أي مطعم؟",
-      "item": {
-        "nameAr": "تويستر",
-        "nameEn": "Twister"
-      },
-      "kind": "object",
-      "image": null,
-      "candidates": [],
-      "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/kfc"
+      "unsplashSearch": "https://unsplash.com/s/photos/kfc",
+      "variant": "which-place"
     },
     {
       "key": "krispy-original",
@@ -335,7 +227,7 @@
         "كريسبي كريم",
         "كرسبي"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمحل؟",
       "item": {
         "nameAr": "دونات كرسبي كريم الأصلية",
         "nameEn": "Krispy Kreme Original Glazed"
@@ -344,7 +236,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/krispy-kreme"
+      "unsplashSearch": "https://unsplash.com/s/photos/krispy-kreme",
+      "variant": "shop"
     },
     {
       "key": "shawarmer-saroukh",
@@ -355,7 +248,7 @@
       "aliases": [
         "شاورمير"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "شاورما صاروخ",
         "nameEn": "Shawarmer rocket shawarma"
@@ -364,7 +257,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/shawarmer"
+      "unsplashSearch": "https://unsplash.com/s/photos/shawarmer",
+      "variant": "which-place"
     },
     {
       "key": "tazaj-chicken",
@@ -376,7 +270,7 @@
         "طازج",
         "Tazaj"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "دجاج الطازج المشوي",
         "nameEn": "Al Tazaj grilled chicken"
@@ -385,54 +279,8 @@
       "image": null,
       "candidates": [],
       "ownerNoPick": "2026-12-18",
-      "unsplashSearch": "https://unsplash.com/s/photos/al-tazaj"
-    },
-    {
-      "key": "timbits",
-      "family": "food-photo",
-      "group": "item",
-      "nameAr": "تيم هورتنز",
-      "nameEn": "Tim Hortons",
-      "aliases": [
-        "تيم هورتن",
-        "تيمز"
-      ],
-      "prompt": "هالوجبة من أي مطعم؟",
-      "item": {
-        "nameAr": "تيمبتس",
-        "nameEn": "Timbits"
-      },
-      "kind": "object",
-      "image": {
-        "url": "https://media.playakwaan.com/world-content/content-items/content-item-1797614637231-653fbf079b18.jpg",
-        "pageUrl": "https://commons.wikimedia.org/wiki/File:Timbits2.jpg",
-        "licence": "CC0",
-        "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
-        "originalUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Timbits2.jpg/1280px-Timbits2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "storedAt": "2026-12-18"
-      },
-      "candidates": [
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Timbits2.jpg/1280px-Timbits2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "pageUrl": "https://commons.wikimedia.org/wiki/File:Timbits2.jpg",
-          "licence": "CC0",
-          "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
-          "source": "commons",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Timbits2.jpg/500px-Timbits2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "note": "Timbits2.jpg"
-        },
-        {
-          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Little_Chocolate_Balls_of_Goodness.jpg/1280px-Little_Chocolate_Balls_of_Goodness.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "pageUrl": "https://commons.wikimedia.org/wiki/File:Little_Chocolate_Balls_of_Goodness.jpg",
-          "licence": "CC BY-SA 2.0",
-          "author": "Darren Tse",
-          "source": "commons",
-          "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Little_Chocolate_Balls_of_Goodness.jpg/500px-Little_Chocolate_Balls_of_Goodness.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          "note": "Little Chocolate Balls of Goodness.jpg"
-        }
-      ],
-      "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "unsplashSearch": "https://unsplash.com/s/photos/al-tazaj",
+      "variant": "which-place"
     },
     {
       "key": "crazy-bread",
@@ -441,9 +289,10 @@
       "nameAr": "ليتل سيزرز",
       "nameEn": "Little Caesars",
       "aliases": [
-        "ليتل سيزر"
+        "ليتل سيزر",
+        "ليتل سيزار"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمطعم؟",
       "item": {
         "nameAr": "كريزي بريد",
         "nameEn": "Little Caesars Crazy Bread"
@@ -469,7 +318,8 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "which-place"
     },
     {
       "key": "cinnabon-classic",
@@ -480,7 +330,7 @@
       "aliases": [
         "سينابن"
       ],
-      "prompt": "هالوجبة من أي مطعم؟",
+      "prompt": "وش هالمحل؟",
       "item": {
         "nameAr": "سينابون كلاسيك",
         "nameEn": "Cinnabon Classic Roll"
@@ -515,7 +365,531 @@
         }
       ],
       "pickedBy": "owner",
-      "pickedAt": "2026-12-18"
+      "pickedAt": "2026-12-18",
+      "variant": "shop"
+    },
+    {
+      "key": "herfy",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "هرفي",
+      "nameEn": "Herfy",
+      "aliases": [
+        "Herfy",
+        "هرفى"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/herfy",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "kudu",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "كودو",
+      "nameEn": "Kudu",
+      "aliases": [
+        "Kudu"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/kudu",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "mama-noura",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "ماما نورة",
+      "nameEn": "Mama Noura",
+      "aliases": [
+        "ماما نوره",
+        "Mama Noura"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/mama-noura",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "al-romansiah",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "الرومانسية",
+      "nameEn": "Al Romansiah",
+      "aliases": [
+        "رومانسية",
+        "الرومانسيه",
+        "Romansiah"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/al-romansiah",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "maestro-pizza",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "مايسترو بيتزا",
+      "nameEn": "Maestro Pizza",
+      "aliases": [
+        "مايسترو",
+        "Maestro"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/maestro-pizza",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "burgerizzr",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "برقرايززر",
+      "nameEn": "Burgerizzr",
+      "aliases": [
+        "برجرايزر",
+        "برقرايزر",
+        "برجرايززر",
+        "Burgerizzr"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/burgerizzr",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "hardees",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "هارديز",
+      "nameEn": "Hardee's",
+      "aliases": [
+        "هارديس",
+        "Hardees"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/hardee%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "pizza-hut",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "بيتزا هت",
+      "nameEn": "Pizza Hut",
+      "aliases": [
+        "بيتزاهت",
+        "بيتزا هوت"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/pizza-hut",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "dominos",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "دومينوز",
+      "nameEn": "Domino's",
+      "aliases": [
+        "دومينوز بيتزا",
+        "Dominos",
+        "Domino's Pizza"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/domino%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "papa-johns",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "بابا جونز",
+      "nameEn": "Papa John's",
+      "aliases": [
+        "باباجونز",
+        "Papa Johns"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/papa-john%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "subway",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "صب واي",
+      "nameEn": "Subway",
+      "aliases": [
+        "صبواي",
+        "سب واي"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/subway",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "popeyes",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "بوبايز",
+      "nameEn": "Popeyes",
+      "aliases": [
+        "بوباي",
+        "Popeyes Louisiana Kitchen"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/popeyes",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "texas-chicken",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "تكساس تشيكن",
+      "nameEn": "Texas Chicken",
+      "aliases": [
+        "تكساس",
+        "تكساس شكن"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/texas-chicken",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "shake-shack",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "شيك شاك",
+      "nameEn": "Shake Shack",
+      "aliases": [
+        "شيك شاك برجر"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/shake-shack",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "five-guys",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "فايف قايز",
+      "nameEn": "Five Guys",
+      "aliases": [
+        "فايف جايز",
+        "فايف غايز"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/five-guys",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "applebees",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "أبلبيز",
+      "nameEn": "Applebee's",
+      "aliases": [
+        "ابلبيز",
+        "Applebees"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/applebee%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "chilis",
+      "group": "chain",
+      "variant": "which-place",
+      "nameAr": "تشيليز",
+      "nameEn": "Chili's",
+      "aliases": [
+        "تشليز",
+        "Chilis"
+      ],
+      "prompt": "وش هالمطعم؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/chili%27s",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "dunkin",
+      "group": "chain",
+      "variant": "shop",
+      "nameAr": "دانكن",
+      "nameEn": "Dunkin'",
+      "aliases": [
+        "دنكن",
+        "دانكن دونتس",
+        "Dunkin Donuts",
+        "Dunkin"
+      ],
+      "prompt": "وش هالمحل؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/dunkin%27",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "baskin-robbins",
+      "group": "chain",
+      "variant": "shop",
+      "nameAr": "باسكن روبنز",
+      "nameEn": "Baskin-Robbins",
+      "aliases": [
+        "باسكن",
+        "باسكن روبينز",
+        "Baskin Robbins"
+      ],
+      "prompt": "وش هالمحل؟",
+      "unsplashSearch": "https://unsplash.com/s/photos/baskin-robbins",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "big-mac-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "بيق ماك",
+      "nameEn": "Big Mac",
+      "aliases": [
+        "بيج ماك",
+        "بق ماك",
+        "بيغ ماك"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "ماكدونالدز",
+        "nameEn": "McDonald's"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/big-mac",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "mcflurry-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "ماك فلوري",
+      "nameEn": "McFlurry",
+      "aliases": [
+        "ماكفلوري",
+        "مكفلوري"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "ماكدونالدز",
+        "nameEn": "McDonald's"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/mcflurry",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "whopper-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "وبر",
+      "nameEn": "Whopper",
+      "aliases": [
+        "ووبر",
+        "وبر برجر كنج"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "برجر كنج",
+        "nameEn": "Burger King"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/whopper",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "zinger-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "زنجر",
+      "nameEn": "Zinger",
+      "aliases": [
+        "زينجر",
+        "زنقر",
+        "Zinger burger"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "كنتاكي",
+        "nameEn": "KFC"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/zinger",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "twister-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "تويستر",
+      "nameEn": "Twister",
+      "aliases": [
+        "تويستر كنتاكي",
+        "KFC Twister"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "كنتاكي",
+        "nameEn": "KFC"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/twister",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "albaik-broast-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "بروستد البيك",
+      "nameEn": "Albaik broasted chicken",
+      "aliases": [
+        "بروستد",
+        "بروست",
+        "دجاج البيك",
+        "Broast"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "البيك",
+        "nameEn": "Albaik"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/albaik-broasted-chicken",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "albaik-masahab-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "مسحب البيك",
+      "nameEn": "Albaik chicken strips",
+      "aliases": [
+        "مسحب",
+        "مسحب دجاج"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "البيك",
+        "nameEn": "Albaik"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/albaik-chicken-strips",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "saroukh-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "شاورما صاروخ",
+      "nameEn": "Saroukh shawarma",
+      "aliases": [
+        "صاروخ",
+        "صاروخ شاورمر"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "شاورمر",
+        "nameEn": "Shawarmer"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/saroukh-shawarma",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "key": "crazy-bread-dish",
+      "group": "dish",
+      "variant": "signature-dish",
+      "nameAr": "كريزي بريد",
+      "nameEn": "Crazy Bread",
+      "aliases": [
+        "Crazy bread"
+      ],
+      "prompt": "وش هالوجبة؟",
+      "chain": {
+        "nameAr": "ليتل سيزرز",
+        "nameEn": "Little Caesars"
+      },
+      "unsplashSearch": "https://unsplash.com/s/photos/crazy-bread",
+      "family": "food-photo",
+      "kind": "object",
+      "image": null,
+      "addedAt": "2026-12-21"
     }
+  ],
+  "searchFamilies": [
+    "food-photo"
   ]
 }
