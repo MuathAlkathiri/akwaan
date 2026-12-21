@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { getApiErrorMessage } from "@/lib/utils";
 import { useRedeemGiftCode } from "../api/token-balance";
 import { spokenMatches } from "../spoken-matches";
@@ -24,7 +25,12 @@ export function GiftCodeForm({ className }: { className?: string }) {
         event.preventDefault();
         const typed = code.trim();
         if (!typed || redeem.isPending) return;
-        redeem.mutate(typed, { onSuccess: () => setCode("") });
+        redeem.mutate(typed, {
+          onSuccess: () => {
+            setCode("");
+            trackEvent("gift_code_redeemed");
+          },
+        });
       }}
     >
       <label
