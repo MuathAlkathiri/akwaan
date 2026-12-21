@@ -1,5 +1,8 @@
 import { MediaDiscoveryError } from '../domain/media-discovery';
-import { searchRequestBudget } from '../domain/search-request-budget';
+import {
+  noteCreditsSpent,
+  searchRequestBudget,
+} from '../domain/search-request-budget';
 import {
   DEFAULT_DISCOVERY_USER_AGENT,
   DiscoveryHttpOptions,
@@ -30,6 +33,11 @@ export class SerperRateGate {
 
   markCreditsExhausted(): void {
     this.creditsExhaustedAt = (this.options.now ?? Date.now)();
+  }
+
+  /** The balance was read and holds credit again. */
+  clearCreditsExhausted(): void {
+    this.creditsExhaustedAt = null;
   }
 
   creditsExhausted(): boolean {
@@ -91,6 +99,7 @@ export async function serperPostJson(
 
   for (let retry = 0; ; retry++) {
     if (gate.creditsExhausted()) {
+      noteCreditsSpent('serper');
       throw new MediaDiscoveryError(
         'DISCOVERY_CREDITS_EXHAUSTED',
         'Serper balance is spent; top it up in the Serper dashboard',
@@ -134,6 +143,7 @@ export async function serperPostJson(
         const errorBody = await response.text().catch(() => '');
         if (looksLikeCreditsSpent(response.status, errorBody)) {
           gate.markCreditsExhausted();
+          noteCreditsSpent('serper');
           throw new MediaDiscoveryError(
             'DISCOVERY_CREDITS_EXHAUSTED',
             'Serper balance is spent; top it up in the Serper dashboard',

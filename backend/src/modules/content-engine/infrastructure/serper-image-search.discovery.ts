@@ -5,14 +5,10 @@ import {
 } from '../domain/media-discovery';
 import { isStockPhotoHost } from './brave-image-search.discovery';
 import { DiscoveryHttpOptions } from './discovery-http';
-import {
-  SerperRateGate,
-  serperGateFor,
-  serperPostJson,
-} from './serper-http';
+import { SerperRateGate, serperGateFor } from './serper-http';
+import { serperSearch, type SerperSearchCache } from './serper-search-cache';
 
 export const SERPER_SEARCH_PROVIDER = 'serper-search';
-const API_URL = 'https://google.serper.dev/images';
 
 interface SerperImageResult {
   title?: unknown;
@@ -65,6 +61,7 @@ export class SerperImageSearchDiscoveryProvider
     private readonly apiKey: string,
     private readonly options: DiscoveryHttpOptions & {
       gate?: SerperRateGate;
+      cache?: SerperSearchCache;
     } = {},
   ) {
     this.gate = options.gate ?? serperGateFor(apiKey);
@@ -81,15 +78,13 @@ export class SerperImageSearchDiscoveryProvider
     const q =
       options.kind === 'club-or-brand-mark' ? `${subject} logo` : subject;
 
-    const payload = await serperPostJson(
-      this.gate,
-      API_URL,
-      this.apiKey,
-      { q, num: fetchCount },
+    const { results } = await serperSearch(
+      { endpoint: 'images', query: q, count: fetchCount },
+      { apiKey: this.apiKey, gate: this.gate, cache: this.options.cache },
       this.options,
       options.signal,
     );
-    const images = (payload as { images?: unknown })?.images;
+    const { images } = results;
     if (!Array.isArray(images)) return [];
 
     const found: DiscoveredMedia[] = [];

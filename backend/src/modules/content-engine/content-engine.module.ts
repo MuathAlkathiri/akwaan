@@ -62,6 +62,7 @@ import { EngineImageIngestionService } from './infrastructure/engine-image-inges
 import { WikimediaMediaDiscoveryProvider } from './infrastructure/wikimedia-media-discovery.provider';
 import { CloudPartSegmentationProvider } from './infrastructure/cloud-part-segmentation.provider';
 import { CloudImageEditingProvider } from './infrastructure/cloud-image-editing.provider';
+import { ENGINE_CREDIT_CHECK_PROVIDER } from './application/engine-credit-check.service';
 import { GEMINI_IMAGE_TEXT_CLEANER_PROVIDER } from './infrastructure/gemini-image-text-cleaner.provider';
 import {
   ENGINE_IMAGE_EDITING_PROVIDER,
@@ -123,6 +124,14 @@ import { WikimediaCommonsDiscoveryProvider } from './infrastructure/wikimedia-co
 import { WikidataDiscoveryProvider } from './infrastructure/wikidata.discovery';
 import { BraveImageSearchDiscoveryProvider } from './infrastructure/brave-image-search.discovery';
 import { SerperImageSearchDiscoveryProvider } from './infrastructure/serper-image-search.discovery';
+import {
+  SERPER_SEARCH_CACHE_PROVIDER,
+  SerperSearchCache,
+} from './infrastructure/serper-search-cache';
+import {
+  EngineSearchCacheDocument,
+  EngineSearchCacheSchema,
+} from './schemas/engine-search-cache.schema';
 import { FandomWikiDiscoveryProvider } from './infrastructure/fandom-wiki.discovery';
 import { MyInstantsAudioDiscoveryProvider } from './infrastructure/myinstants-audio.discovery';
 import { ItunesSongPreviewDiscoveryProvider } from './infrastructure/itunes-song-preview.discovery';
@@ -212,6 +221,10 @@ import {
       },
       // FC27 cards and their stored layers, read for FC card questions.
       { name: FcCard.name, schema: FcCardSchema },
+      {
+        name: EngineSearchCacheDocument.name,
+        schema: EngineSearchCacheSchema,
+      },
     ]),
     // Explicit, though global in the app: the engine's media ingestion needs
     // the R2 mirror token even where the module is compiled on its own.
@@ -283,13 +296,15 @@ import {
       // Retrieval is also fail-closed. A production adapter can reuse the
       // existing research/cache stack without enabling it implicitly here.
       provide: FACT_EVIDENCE_RETRIEVER,
-      inject: [ConfigService, WigoloClient],
+      inject: [ConfigService, WigoloClient, SerperSearchCache],
       useFactory: (
         config: ConfigService,
         wigolo: WigoloClient,
+        cache: SerperSearchCache,
       ): FactEvidenceRetriever | undefined =>
-        factEvidenceRetrieverFor(config, wigolo),
+        factEvidenceRetrieverFor(config, wigolo, cache),
     },
+    SERPER_SEARCH_CACHE_PROVIDER,
     WigoloClient,
     EnginePricingService,
     GenerationJobService,
@@ -393,8 +408,11 @@ import {
       // switch down the list is empty, the service reports itself unavailable,
       // and no outbound call can be made on a reviewer's behalf.
       provide: ENGINE_MEDIA_DISCOVERY_PROVIDERS,
-      inject: [ConfigService],
-      useFactory: (config: ConfigService): MediaDiscoveryProvider[] => {
+      inject: [ConfigService, SerperSearchCache],
+      useFactory: (
+        config: ConfigService,
+        cache: SerperSearchCache,
+      ): MediaDiscoveryProvider[] => {
         const options = {
           userAgent:
             config.get<string>(ENGINE_MEDIA_DISCOVERY_USER_AGENT)?.trim() ||
@@ -411,7 +429,12 @@ import {
             ? [new WikimediaCommonsDiscoveryProvider(options)]
             : []),
           ...(serperKey
-            ? [new SerperImageSearchDiscoveryProvider(serperKey, options)]
+            ? [
+                new SerperImageSearchDiscoveryProvider(serperKey, {
+                  ...options,
+                  cache,
+                }),
+              ]
             : []),
           ...(braveKey
             ? [new BraveImageSearchDiscoveryProvider(braveKey, options)]
@@ -521,6 +544,7 @@ import {
     MediaLibraryService,
     CandidateMediaEnrichmentService,
     GEMINI_IMAGE_TEXT_CLEANER_PROVIDER,
+    ENGINE_CREDIT_CHECK_PROVIDER,
   ],
   exports: [
     EnginePricingService,

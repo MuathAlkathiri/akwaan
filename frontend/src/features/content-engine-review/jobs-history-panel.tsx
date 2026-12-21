@@ -746,6 +746,14 @@ export function JobsHistoryPanel({
                         (محاولات: {inspectedJob.attempts})
                       </dd>
                     </div>
+                    <div data-testid="inspector-search-usage">
+                      <dt className="text-slate-500">البحث:</dt>
+                      <dd className="font-medium text-brand-navy">
+                        {inspectedJob.searchUsage
+                          ? `بحث مدفوع للتحقق: ${inspectedJob.searchUsage.factSearches} · بحث مدفوع للصور: ${inspectedJob.searchUsage.pictureSearches} · من المحفوظ بدون دفع: ${inspectedJob.searchUsage.cacheHits}`
+                          : "غير مسجل"}
+                      </dd>
+                    </div>
                   </dl>
                 </details>
               </div>

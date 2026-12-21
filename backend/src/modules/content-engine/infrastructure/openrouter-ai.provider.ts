@@ -7,6 +7,7 @@ import type {
 } from '../../ai-agent/domain/ai-provider.types';
 import type { ProviderCompletionEvidence } from '../domain/content-engine.constants';
 import { promptBlocks, promptCacheControl } from '../domain/prompt-cache';
+import { noteCreditsSpent } from '../domain/search-request-budget';
 
 /**
  * JSON Schema keywords OpenAI's strict structured-output mode accepts.
@@ -520,6 +521,7 @@ export class OpenRouterAiProvider implements AiProvider {
         response.status,
       );
 
+      if (response.status === 402) noteCreditsSpent('openrouter');
       throw new OpenRouterUnavailableError(
         `OpenRouter responded ${response.status}: ${body.slice(0, 600)}`,
         definitelyNotBilled,

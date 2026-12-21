@@ -6,7 +6,12 @@ import { BatchQuickReview } from "@/features/content-engine-review/batch-quick-r
 import { batchPhase } from "@/features/content-engine-review/batch-results";
 import { BatchSubmissionPanel } from "@/features/content-engine-review/batch-submission-panel";
 import { ContentEngineReviewWorkspace } from "@/features/content-engine-review/content-engine-review-workspace";
-import { batchProblemSentence, shortfallSentence } from "@/features/content-engine-review/engine-blockers";
+import {
+  batchProblemSentence,
+  creditNoticeSentence,
+  engineBlockerSentence,
+  shortfallSentence,
+} from "@/features/content-engine-review/engine-blockers";
 import type { ReviewCandidate } from "@/features/content-engine-review/types";
 
 /**
@@ -295,6 +300,57 @@ describe("a finished batch on the generator page", () => {
     );
     expect(shortfallSentence({ ...shortfall, reason: "missing_audio" }, null)).toBe("ولّدنا 13 من 15 — أصوات ناقصة");
     expect(shortfallSentence(null, "الطيور")).toBeNull();
+  });
+
+  it("names the service that ran out and asks for a top-up, not «صور ناقصة»", async () => {
+    const shortfall = { target: 20, produced: 1, reason: "missing_picture", stoppedBy: "service_down" } as const;
+    openPage(
+      [job({ shortfall, creditNotices: [{ service: "serper", state: "spent" }] })],
+      [candidate("c1")],
+    );
+    const line = await screen.findByTestId("batch-block-shortfall");
+    expect(line).toHaveTextContent("ولّدنا 1 من 20 — رصيد Serper خلص");
+    expect(line).not.toHaveTextContent("ناقصة");
+    expect(screen.getByTestId("batch-block-credit")).toHaveTextContent("اشحن الرصيد من لوحة Serper");
+    // Repeats are repeats, whatever ran out beside them.
+    expect(
+      shortfallSentence({ ...shortfall, reason: "duplicate", stoppedBy: null }, null, [
+        { service: "serper", state: "spent" },
+      ]),
+    ).toBe("ولّدنا 1 من 20 — الباقي مكرر");
+  });
+
+  it("says a balance ran out even when the batch is not short", async () => {
+    openPage([job({ creditNotices: [{ service: "openrouter", state: "spent" }] })], [candidate("c1")]);
+    expect(await screen.findByTestId("batch-block-credit")).toHaveTextContent("اشحن الرصيد من لوحة OpenRouter");
+  });
+
+  it("speaks of a low balance only when the batch lost questions", () => {
+    const low = [{ service: "openrouter", state: "low" }] as const;
+    expect(creditNoticeSentence(low, false)).toBeNull();
+    expect(creditNoticeSentence(low, true)).toContain("رصيد OpenRouter قليل");
+    // Spent is worse than low: one line, not two.
+    expect(creditNoticeSentence([...low, { service: "openrouter", state: "spent" }], true)).not.toContain("قليل");
+    expect(creditNoticeSentence(undefined, true)).toBeNull();
+  });
+
+  it("names the real search service when a batch is refused for its balance", () => {
+    const refused = (reason: string) => batchProblemSentence(job({ awaitingReviewReason: reason }));
+    expect(refused("SEARCH_CREDITS_EXHAUSTED: serper")).toContain("Serper");
+    expect(refused("SEARCH_CREDITS_EXHAUSTED: serper")).not.toContain("Brave");
+    expect(refused("SEARCH_CREDITS_EXHAUSTED: brave")).toContain("Brave");
+    expect(refused("SEARCH_CREDITS_EXHAUSTED")).not.toMatch(/Brave|Serper/);
+    expect(
+      engineBlockerSentence("SEARCH_CREDITS_EXHAUSTED", "SEARCH_CREDITS_EXHAUSTED: Serper balance is spent"),
+    ).toContain("Serper");
+    expect(
+      batchProblemSentence(job({ status: "failed", lastError: "OpenRouter responded 402: Insufficient credits" })),
+    ).toContain("اشحن الرصيد من لوحة OpenRouter");
+  });
+
+  it("shows what the batch cost, from the ledger", async () => {
+    openPage([job({ spentSar: 1.7512 })], [candidate("c1")]);
+    expect(await screen.findByTestId("batch-block-cost")).toHaveTextContent("1.75 ر.س");
   });
 
   it("says nothing of a shortfall for a batch that made all it was asked", async () => {

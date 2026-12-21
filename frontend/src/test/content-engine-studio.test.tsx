@@ -860,6 +860,30 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     expect(screen.getByTestId("job-row-second")).toBeInTheDocument();
   });
 
+  it("counts a batch's searches in its technical details, and says so when they were not counted", async () => {
+    const counted = mockJobStatus({
+      jobId: "counted",
+      searchUsage: { factSearches: 31, pictureSearches: 12, cacheHits: 9 },
+    });
+    vi.spyOn(api, "listJobs").mockResolvedValue({ items: [counted], nextCursor: null });
+    const status = vi.spyOn(api, "getJobStatus").mockResolvedValue(counted);
+    const panel = (key: string) => (
+      <WithQueryClient key={key}>
+        <JobsHistoryPanel selectedJobId="counted" onSelectJobId={vi.fn()} onHandoffToReview={vi.fn()} />
+      </WithQueryClient>
+    );
+    const { rerender } = render(panel("a"));
+    const line = await screen.findByTestId("inspector-search-usage");
+    expect(screen.getByTestId("inspector-run-details")).toContainElement(line);
+    expect(line).toHaveTextContent("بحث مدفوع للتحقق: 31 · بحث مدفوع للصور: 12 · من المحفوظ بدون دفع: 9");
+
+    const old = { ...counted, searchUsage: null };
+    vi.spyOn(api, "listJobs").mockResolvedValue({ items: [old], nextCursor: null });
+    status.mockResolvedValue(old);
+    rerender(panel("b"));
+    await waitFor(() => expect(screen.getByTestId("inspector-search-usage")).toHaveTextContent("غير مسجل"));
+  });
+
   it("cancels only the chosen eligible job once and reflects the authoritative completed state", async () => {
     const queued = mockJobStatus({ jobId: "queued" });
     const done = mockJobStatus({ jobId: "done", status: "completed" });
@@ -1252,6 +1276,16 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     render(<WithQueryClient><BatchSubmissionPanel /></WithQueryClient>);
     await screen.findByTestId("preflight-blocking-diagnostic");
     expect(screen.getByTestId("button-submit-job")).toBeDisabled();
+  });
+
+  it("warns of a low cleaning balance and still lets the batch start", async () => {
+    vi.spyOn(api, "getAuthoringOptions").mockResolvedValue(mockAuthoringOptions());
+    vi.spyOn(api, "preflightJob").mockResolvedValue(
+      mockPreflightResponse({ creditNotices: [{ service: "openrouter", state: "low" }] }),
+    );
+    render(<WithQueryClient><BatchSubmissionPanel /></WithQueryClient>);
+    expect(await screen.findByTestId("preflight-low-credit")).toHaveTextContent("رصيد OpenRouter قليل");
+    await waitFor(() => expect(screen.getByTestId("button-submit-job")).toBeEnabled());
   });
 
   it("11 & 12: recovers active job and filters across workspace refresh/tab switches, handles timeout recovery by re-reading job status, and hands off candidates to review", async () => {

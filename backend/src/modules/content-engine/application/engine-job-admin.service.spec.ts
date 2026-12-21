@@ -238,6 +238,41 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
     });
   });
 
+  it('reads the live balances: spent search refuses, low cleaning only warns', async () => {
+    jest.restoreAllMocks();
+    const { service } = build('read-your-opponent');
+    (service as any).historicalScreen = {
+      createSession: () => ({}),
+      loadHistoricalScope: jest.fn().mockResolvedValue({ status: 'COMPLETE' }),
+    };
+    const spentSearchService = jest.fn(async () => 'serper');
+    (service as any).credits = {
+      spentSearchService,
+      cleaningCreditLow: async () => false,
+    };
+    const refused = await service.preflight(request('read-your-opponent'));
+    expect(refused).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'SEARCH_CREDITS_EXHAUSTED',
+      blockedReason: expect.stringContaining('Serper'),
+    });
+    expect(refused).not.toHaveProperty('creditNotices');
+    expect(spentSearchService).toHaveBeenCalledWith(
+      expect.objectContaining({ mechanicKey: 'read-your-opponent' }),
+      { preview: true },
+    );
+
+    (service as any).credits = {
+      spentSearchService: async () => null,
+      cleaningCreditLow: async () => true,
+    };
+    const warned = await service.preflight(request('read-your-opponent'));
+    expect(warned.blockedCode).not.toBe('SEARCH_CREDITS_EXHAUSTED');
+    expect(warned.creditNotices).toEqual([
+      { service: 'openrouter', state: 'low' },
+    ]);
+  });
+
   it('refuses a batch while the Brave balance is known to be spent (when Brave is enabled)', async () => {
     jest.restoreAllMocks();
     braveGateFor('spent-key').markCreditsExhausted();
