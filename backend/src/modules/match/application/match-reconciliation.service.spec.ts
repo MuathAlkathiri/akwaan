@@ -59,6 +59,8 @@ const launcher = (): MatchChallengeLauncher => ({
   validateLaunch: () => Promise.resolve(),
   launch: () => Promise.resolve({ runtimeId: RUNTIME_ID }),
   detectTerminal: (runtime) => runtime.runtimeState.phase === 'completed',
+  // Two of its three questions reached a screen before it ended.
+  presentedContentItemIds: () => ['b', 'a'],
   // A mechanic that finished 3-1 internally. The Match must still move by one.
   buildCompletionSummary: () => ({
     challengeKey: CHALLENGE_KEY,
@@ -244,6 +246,9 @@ describe('MatchReconciliationService', () => {
     ]);
     // The mechanic's own signed events survive on the result for the recap.
     expect(challengeResult.mechanicScoreEvents).toHaveLength(1);
+    // What was shown, in the order it was shown: a later replay serves this
+    // and nothing else (owner, 2026-12-21).
+    expect(challengeResult.presentedContentItemIds).toEqual(['b', 'a']);
     expect(challengeResult.matchPointEventId).toBe(
       `challenge-win:${RUNTIME_ID}:0`,
     );
@@ -506,6 +511,7 @@ describe('MatchReconciliationService', () => {
               slotKey: state.currentChallenge.slotKey,
               challengeTypeId: 'type-any',
               contentItemIds: [...replayed],
+              presentedContentItemIds: [],
             },
           ],
         };
@@ -577,16 +583,16 @@ describe('MatchReconciliationService', () => {
       expect(recorded).toEqual([]);
     });
 
-    it('still spends what a replay drew fresh for a position it never played', async () => {
+    it('spends nothing for a per-turn mechanic in a replay either', async () => {
       const { service, recorded } = recording(
-        ['a', 'b', 'c'],
-        presenting({ contentItemCount: 3, presented: ['a'] }),
-        ['x', 'y', 'z'],
+        [],
+        presenting({ contentItemCount: 0, presented: ['drawn-1'] }),
+        [],
       );
 
-      await notify(service, runtimeState('revealing'));
+      await notify(service, runtimeState('question'));
 
-      expect(recorded).toEqual([['a']]);
+      expect(recorded).toEqual([]);
     });
 
     it('still refuses anything outside a bound mechanic’s own deck', async () => {

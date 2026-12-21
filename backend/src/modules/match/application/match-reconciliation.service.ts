@@ -14,7 +14,10 @@ import {
 } from '../persistence/match.repository';
 import { ScoringService } from '../../scoring/application/scoring.service';
 import { SCORING_RULE_IDS } from '../../scoring/domain/scoring-rule';
-import { ChallengeLauncherRegistry } from './challenge-launcher.registry';
+import {
+  ChallengeLauncherRegistry,
+  MatchChallengeLauncher,
+} from './challenge-launcher.registry';
 import { ContentExposureService } from './content-exposure.service';
 import {
   LIVE_GAME_SESSION_REPOSITORY,
@@ -215,6 +218,13 @@ export class MatchReconciliationService
       },
       winnerTeamId: summary.winnerTeamId ?? null,
       challengeKey: summary.challengeKey,
+      // What was shown, in order: the only record of a per-turn mechanic's
+      // questions, and what a later replay of this Match serves.
+      presentedContentItemIds: this.presentedAtCompletion(
+        launcher,
+        input.runtimeState,
+        current.contentItemIds,
+      ),
     });
     if (!completed) return { outcome: 'already_reconciled', matchId: match.id };
     try {
@@ -276,6 +286,23 @@ export class MatchReconciliationService
    *
    * Never allowed to fail gameplay that already committed.
    */
+  /** Never fails a completion: a mechanic that cannot say records nothing. */
+  private presentedAtCompletion(
+    launcher: MatchChallengeLauncher,
+    runtime: GameplayRuntimeState,
+    ordered: readonly string[],
+  ): string[] {
+    if (!launcher.presentedContentItemIds) return [];
+    try {
+      return launcher.presentedContentItemIds({
+        runtime,
+        orderedContentItemIds: ordered,
+      });
+    } catch {
+      return [];
+    }
+  }
+
   private async recordPresentedContent(input: {
     sessionId: string;
     runtimeId: string;
@@ -295,9 +322,10 @@ export class MatchReconciliationService
       if (!match || !challenge || challenge.runtimeId !== input.runtimeId)
         return;
       const ordered = challenge.contentItemIds ?? [];
-      // A replay playing its recorded questions shows the account nothing new,
-      // so its history is left as the first playing wrote it (owner, 2026-12-21).
-      if (match.isReplayedContent(challenge)) return;
+      // A replay only ever shows questions its source Match already showed, so
+      // the account's history is left as the first playing wrote it (owner,
+      // 2026-12-21).
+      if (match.isReplay) return;
       const launcher = this.launchers.find({
         challengeTypeSlug: challenge.challengeKey,
       });

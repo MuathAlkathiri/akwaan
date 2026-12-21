@@ -397,7 +397,7 @@ describe('match replay integration', () => {
 
   const matches = () => app.get<MatchRepository>(MATCH_REPOSITORY);
 
-  it('replays a finished Match in a new room: same questions in the played position, free of the no-repeat history', async () => {
+  it('replays a finished Match in a new room: the played position gets its questions back, the unplayed one stays «غير متاح»', async () => {
     // The first evening: one position played for real, so its questions are
     // the server's own draw and are already in this account's history.
     const first = await startSession();
@@ -463,6 +463,27 @@ describe('match replay integration', () => {
     const replay = (await matches().findActiveBySessionId(second.sessionId))!;
     expect(replay.id).not.toBe(played.id);
     expect(replay.replaySource?.sourceMatchId).toBe(played.id);
+
+    // A position the original never played is «غير متاح» and cannot be
+    // opened: it is never refilled with a new question.
+    const board = await snapshotOf(second.sessionId);
+    const neverPlayed = board.match.unified.board.positions.find(
+      (position) => position.positionKey === '0#slot_1',
+    )!;
+    expect(neverPlayed.status).toBe('unavailable');
+    const refused = await bearer(
+      http().post(matchRoute(second.sessionId, '/unified/challenges/prepare')),
+    ).send({
+      commandId: uuid(),
+      expectedMatchRevision: board.match.revision,
+      occurrenceIndex: 0,
+      slotKey: WorldChallengeSlotKey.SLOT_1,
+      selectingTeamId: board.match.unified.selectingTeamId,
+    });
+    expect(refused.status).toBe(400);
+    expect(JSON.stringify(refused.body)).toContain(
+      'MATCH_REPLAY_POSITION_UNAVAILABLE',
+    );
 
     await launch(second.sessionId, WorldChallengeSlotKey.SLOT_2);
     const launched = (await matches().findActiveBySessionId(second.sessionId))!;

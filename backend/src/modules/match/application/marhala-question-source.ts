@@ -35,6 +35,7 @@ import {
   validateAliasEntry,
 } from '../../world-content/domain/answer-alias.policy';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { replayedTurnSequence } from './match-replay-content';
 
 /**
  * The longest a draw waits for its guard. Past it the question opens without
@@ -68,6 +69,7 @@ import {
 } from '../../world-content/domain/multiple-choice-payload';
 import {
   ChallengeAnswerMode,
+  ContentItemStatus,
   MARHALA_OPTION_COUNT,
 } from '../../world-content/domain/world-content.constants';
 
@@ -150,6 +152,7 @@ export class MarhalaQuestionSourceProvider
     const context = await this.context(request.sessionId);
     // No visible binding yet: unknown, never "empty". See MarhalaDrawOutcome.
     if (!context) return { kind: 'unknown' };
+    if (context.replay) return this.drawReplayed(context, request);
 
     const pool = await this.eligible(context, request.playedContentItemIds);
     const atDifficulty = pool.get(request.difficulty) ?? [];
@@ -248,10 +251,76 @@ export class MarhalaQuestionSourceProvider
   }): Promise<MarhalaDifficulty[] | undefined> {
     const context = await this.context(input.sessionId);
     if (!context) return undefined;
+    if (context.replay) {
+      const left = await this.replayedRemaining(
+        context.replay,
+        input.playedContentItemIds,
+      );
+      return MARHALA_DIFFICULTIES.filter((difficulty) =>
+        left.some((item) => item.difficulty === difficulty),
+      );
+    }
     const pool = await this.eligible(context, input.playedContentItemIds);
     return MARHALA_DIFFICULTIES.filter(
       (difficulty) => (pool.get(difficulty) ?? []).length > 0,
     );
+  }
+
+  /**
+   * A replay's turn: the next recorded question at the chosen difficulty, in
+   * the order the original Match showed them (owner, 2026-12-21). Nothing is
+   * drawn or reserved. When the recording runs out, the race ends exactly as
+   * it would with an empty catalogue.
+   */
+  private async drawReplayed(
+    context: MarhalaDrawContext,
+    request: MarhalaDrawRequest,
+  ): Promise<MarhalaDrawOutcome> {
+    const left = await this.replayedRemaining(
+      context.replay ?? [],
+      request.playedContentItemIds,
+    );
+    const next = left.find((item) => item.difficulty === request.difficulty);
+    if (!next) {
+      const available = MARHALA_DIFFICULTIES.filter((difficulty) =>
+        left.some((item) => item.difficulty === difficulty),
+      );
+      return available.length
+        ? { kind: 'unavailable', available: [...available] }
+        : { kind: 'exhausted' };
+    }
+    const hydrated = await this.hydrate(
+      next.id,
+      request.difficulty,
+      context.matchId,
+    );
+    if (!hydrated) return { kind: 'unknown' };
+    const question = await this.withAnswerGuard(hydrated, context.worldId);
+    this.logger.log({
+      event: 'marhala_question_replayed',
+      matchId: context.matchId,
+      difficulty: request.difficulty,
+      turnNumber: request.turnNumber,
+      contentItemId: next.id,
+    });
+    return { kind: 'question', question };
+  }
+
+  /** The recorded questions not yet played here that can still be played. */
+  private async replayedRemaining(
+    recorded: readonly string[],
+    played: readonly string[],
+  ): Promise<Array<{ id: string; difficulty: MarhalaDifficulty }>> {
+    const spentHere = new Set(played);
+    const left: Array<{ id: string; difficulty: MarhalaDifficulty }> = [];
+    for (const id of recorded) {
+      if (spentHere.has(id)) continue;
+      const item = await this.items.findById(id);
+      if (!item || item.status !== ContentItemStatus.READY) continue;
+      const difficulty = marhalaDifficultyOf(item.mechanicPayload);
+      if (difficulty) left.push({ id, difficulty });
+    }
+    return left;
   }
 
   /**
@@ -485,6 +554,7 @@ export class MarhalaQuestionSourceProvider
       worldId: occurrence.worldId,
       challengeTypeId: String(configuration.challengeTypeId),
       selectedScopeIds: match.selectedScopeIds(challenge.occurrenceIndex),
+      ...(match.isReplay ? { replay: replayedTurnSequence(match) ?? [] } : {}),
     };
   }
 }
@@ -497,6 +567,8 @@ interface MarhalaDrawContext {
   worldId: string;
   challengeTypeId: string;
   selectedScopeIds: string[];
+  /** Set on a replay: the only questions this position may serve, in order. */
+  replay?: string[];
 }
 
 type MarhalaDrawContextSlot = Parameters<

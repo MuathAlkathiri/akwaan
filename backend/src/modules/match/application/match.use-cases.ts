@@ -58,6 +58,7 @@ import { LaunchCampaignService } from '../../entitlements/application/launch-cam
 import { allocateSessionClocksForLaunch } from './session-clock-allocation';
 import { releaseSessionTurnForBoardReturn } from './session-turn-release';
 import { UnifiedMatchSetupValidator } from './unified-match-setup.validator';
+import { replayLaunchContent } from './match-replay-content';
 import { MatchSetupContentCheck } from './match-setup-content-check.service';
 import {
   assertTeamActionAuthorized,
@@ -392,6 +393,19 @@ export class MatchUseCases {
       challengeTypeSlug: slot.challengeTypeSlug,
     });
     const requirements = launcher.launchRequirements;
+    // A replay position with nothing recorded is «غير متاح»: refused at the
+    // tap, before a preflight gathers phones for it (owner, 2026-12-21).
+    if (match.isReplay) {
+      replayLaunchContent(
+        match,
+        {
+          occurrenceIndex: occurrence.index,
+          slotKey: command.slotKey,
+          challengeTypeId: slot.challengeTypeId,
+        },
+        requirements,
+      );
+    }
     // Only a mechanic that needs phones needs a join code; asking for one otherwise
     // would put a QR on screen for no reason.
     const joinCode = requirements.requiresPhones
@@ -946,15 +960,12 @@ export class MatchUseCases {
             launcher.launchRequirements.readiness ?? pending.readiness,
         });
       }
-      // A replay plays the questions this position played the first time. They
-      // were already seen, so they skip the no-repeat filter and are not
-      // reserved: the account's history is neither consulted nor spent.
-      const replayed = await this.replayedContent(
-        context,
-        command.slotKey,
-        launcher,
-      );
-      if (replayed) return replayed;
+      // A replay plays only what this position played the first time, and
+      // never reaches the selector (owner, 2026-12-21). Those questions were
+      // already seen, so the account's history is neither consulted nor spent.
+      if (context.match.isReplay) {
+        return this.replayedContent(context, command.slotKey, launcher);
+      }
       // Whose history applies. The Match's owner is the account that controls the
       // live session — never a phone participant, so who is holding a phone this
       // evening cannot change what the account has already been shown.
@@ -1010,10 +1021,9 @@ export class MatchUseCases {
   }
 
   /**
-   * The recorded questions of a replayed position, still checked against this
-   * occurrence's pool: an item since archived, moved or deleted, or a deck the
-   * mechanic now sizes differently, makes the position draw fresh instead.
-   * On-demand mechanics bind no deck, so they always draw per turn as usual.
+   * The recorded questions of a replayed position. Still checked against this
+   * occurrence's pool: an item since archived, moved or deleted makes the
+   * position «غير متاح» in the replay — it is never refilled.
    */
   private async replayedContent(
     context: {
@@ -1023,15 +1033,17 @@ export class MatchUseCases {
     },
     slotKey: WorldChallengeSlotKey,
     launcher: MatchChallengeLauncher,
-  ): Promise<string[] | undefined> {
-    const required = launcher.launchRequirements.contentItemCount;
-    if (!required) return undefined;
-    const recorded = context.match.replayContentFor({
-      occurrenceIndex: context.occurrence.index,
-      slotKey,
-      challengeTypeId: context.slot.challengeTypeId,
-    });
-    if (!recorded || recorded.length < required) return undefined;
+  ): Promise<string[]> {
+    const recorded = replayLaunchContent(
+      context.match,
+      {
+        occurrenceIndex: context.occurrence.index,
+        slotKey,
+        challengeTypeId: context.slot.challengeTypeId,
+      },
+      launcher.launchRequirements,
+    );
+    if (!recorded.length) return recorded;
     try {
       await this.contentPool.assertPlayableItems({
         occurrenceIndex: context.occurrence.index,
@@ -1048,13 +1060,16 @@ export class MatchUseCases {
     } catch (error) {
       if (!(error instanceof MatchDomainError)) throw error;
       this.logger.warn({
-        event: 'match_replay_content_redrawn',
+        event: 'match_replay_content_unplayable',
         matchId: context.match.id,
         occurrenceIndex: context.occurrence.index,
         slotKey,
         reason: (error.getResponse() as { code?: string }).code,
       });
-      return undefined;
+      throw new MatchDomainError(
+        'MATCH_REPLAY_POSITION_UNAVAILABLE',
+        'A question from the original match can no longer be played here',
+      );
     }
     return recorded;
   }

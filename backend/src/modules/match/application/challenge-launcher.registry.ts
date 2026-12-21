@@ -90,6 +90,12 @@ export interface MatchChallengeLaunchRequirements {
    */
   typicalContentItemCount?: number;
   /**
+   * For an on-demand mechanic: how many recorded questions a replay needs to
+   * play this position at all. Below it the position is «غير متاح» in the
+   * replay. Absent means one (owner, 2026-12-21).
+   */
+  replayMinimumItems?: number;
+  /**
    * True when the mechanic cannot resolve without private input from connected
    * player phones. Every currently implemented mechanic is phone-required.
    */

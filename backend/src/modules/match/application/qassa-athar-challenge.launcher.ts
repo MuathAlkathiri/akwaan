@@ -59,6 +59,9 @@ export class QassaAtharChallengeLauncher
     contentItemCount: 0,
     // One hidden animal a round is what an account's history spends.
     typicalContentItemCount: QASSA_ATHAR_ROUND_COUNT,
+    // A replay needs all three hidden animals of the original (owner,
+    // 2026-12-21): a fourth could only be a new question.
+    replayMinimumItems: QASSA_ATHAR_ROUND_COUNT,
     // The guess is sent from a phone; the shared screen has no input.
     requiresPhones: true,
     readiness: {
@@ -103,6 +106,40 @@ export class QassaAtharChallengeLauncher
       new Date(),
     );
     return selectable.map((id) => byItem.get(id)!);
+  }
+
+  /**
+   * A replay's hidden animals: the original's, in round order, and never a
+   * draw (owner, 2026-12-21). Undefined when the Match is not a replay.
+   */
+  private async replayedSecrets(
+    context: MatchChallengeLaunchContext,
+    catalog: QassaAtharContentDataset,
+  ): Promise<string[] | undefined> {
+    const match = await this.matches.findById(context.matchId);
+    if (!match?.isReplay) return undefined;
+    const recorded =
+      match.replayRecordFor({
+        occurrenceIndex: context.occurrenceIndex,
+        slotKey: context.slotKey,
+        challengeTypeId: context.challengeTypeId,
+      })?.presentedContentItemIds ?? [];
+    const animalByItem = new Map(
+      Object.entries(catalog.contentItemIdByAnimalId).map(
+        ([animalId, itemId]) => [itemId, animalId],
+      ),
+    );
+    const animals = recorded.map((itemId) => animalByItem.get(itemId));
+    if (
+      animals.length < QASSA_ATHAR_ROUND_COUNT ||
+      animals.some((animal) => !animal)
+    ) {
+      throw new MatchDomainError(
+        'MATCH_REPLAY_POSITION_UNAVAILABLE',
+        'The hidden animals of the original match can no longer be played here',
+      );
+    }
+    return animals.slice(0, QASSA_ATHAR_ROUND_COUNT) as string[];
   }
 
   /** Slugs of the Scopes chosen for this occurrence of the World. */
@@ -166,6 +203,7 @@ export class QassaAtharChallengeLauncher
   ): Promise<{ runtimeId: string }> {
     const catalog = await this.catalog.load({ worldId: context.worldId });
     const hiddenScopeIds = await this.chosenScopeSlugs(context);
+    const replayed = await this.replayedSecrets(context, catalog);
     await this.startQassaAthar.execute({
       sessionId: context.sessionId,
       actorId: context.actorId,
@@ -174,11 +212,15 @@ export class QassaAtharChallengeLauncher
       startingTeamId: context.startingTeamId,
       hiddenScopeIds,
       catalog,
-      unseenAnimalIds: await this.unseenAnimalIds(
-        context,
-        catalog,
-        hiddenScopeIds,
-      ),
+      ...(replayed
+        ? { secretAnimalIds: replayed }
+        : {
+            unseenAnimalIds: await this.unseenAnimalIds(
+              context,
+              catalog,
+              hiddenScopeIds,
+            ),
+          }),
     });
     const runtime = await this.runtimes.findBySessionId(context.sessionId);
     if (!runtime) {

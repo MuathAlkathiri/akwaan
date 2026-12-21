@@ -119,6 +119,11 @@ export class StartQassaAtharGameplay {
     catalog: QassaAtharContentDataset;
     /** Animal ids this account has not been asked yet; preferred as hidden. */
     unseenAnimalIds?: string[];
+    /**
+     * A replay's hidden animals, in round order: exactly these and nothing
+     * drawn (owner, 2026-12-21). Each must be in the chosen Scopes.
+     */
+    secretAnimalIds?: string[];
   }) {
     const dataset = input.catalog.dataset;
     // An unreviewed or empty list is not playable. Refused here, before any
@@ -221,13 +226,27 @@ export class StartQassaAtharGameplay {
       }),
     );
 
-    // Drawn once, here, and never sent to any client.
-    const secretIds = drawQassaAtharSecrets(
-      dataset,
-      input.hiddenScopeIds,
-      randomInt,
-      input.unseenAnimalIds,
-    );
+    // Drawn once, here, and never sent to any client. A replay brings its own.
+    const pool = new Set(qassaAtharHiddenPool(dataset, input.hiddenScopeIds));
+    if (
+      input.secretAnimalIds &&
+      (input.secretAnimalIds.length !== QASSA_ATHAR_ROUND_COUNT ||
+        new Set(input.secretAnimalIds).size !== QASSA_ATHAR_ROUND_COUNT ||
+        input.secretAnimalIds.some((id) => !pool.has(id)))
+    ) {
+      throw new LiveSessionDomainError(
+        'QASSA_ATHAR_REPLAY_SECRETS_INVALID',
+        'The replayed hidden animals are no longer playable here',
+      );
+    }
+    const secretIds = input.secretAnimalIds
+      ? [...input.secretAnimalIds]
+      : drawQassaAtharSecrets(
+          dataset,
+          input.hiddenScopeIds,
+          randomInt,
+          input.unseenAnimalIds,
+        );
     const actor = { kind: 'user' as const, actorId: input.actorId };
     await this.createRuntime.execute({
       sessionId: input.sessionId,

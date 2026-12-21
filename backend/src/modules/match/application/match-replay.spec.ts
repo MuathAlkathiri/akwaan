@@ -25,14 +25,16 @@ import { MatchContentSelector } from './match-content-selection.service';
 import { ContentExposureService } from './content-exposure.service';
 import { MatchWorldCatalog } from './match-world.catalog';
 import { MatchUseCases } from './match.use-cases';
+import { MatchContentAvailability } from './match-content-availability.service';
 import { UnifiedMatchSetupValidator } from './unified-match-setup.validator';
 import { unifiedMatchBoardPolicy } from '../domain/unified-match-board.policy';
 import { unifiedMatchSetupPolicy } from '../domain/unified-match-setup.policy';
 
 /**
  * Playing a finished Match again from «مبارياتي» with the same questions
- * (owner, 2026-12-21): a new Match, free, whose positions play what the
- * finished one played without drawing or touching the no-repeat history.
+ * (owner, 2026-12-21): a new Match, free, that only ever shows what the
+ * finished one showed. Nothing is drawn for it; a position with nothing
+ * recorded is «غير متاح», never refilled.
  */
 const NEW_SESSION = 'session-replay';
 const OLD_SESSION = 'session-finished';
@@ -42,6 +44,8 @@ const WORLD_ID = 'world-1';
 const RYO = 'read-your-opponent';
 const scoring = new ScoringService(new ScoringRuleRegistry());
 const now = new Date('2026-12-21T12:00:00.000Z');
+
+const PER_TURN = 'per-turn-mechanic';
 
 const ryoLauncher = (): MatchChallengeLauncher => ({
   key: RYO,
@@ -53,6 +57,17 @@ const ryoLauncher = (): MatchChallengeLauncher => ({
   buildCompletionSummary: () => ({ challengeKey: RYO, details: {} }),
 });
 
+/** المرحلة / XO / قصّ الأثر: no deck at launch, one question a turn. */
+const perTurnLauncher = (): MatchChallengeLauncher => ({
+  key: PER_TURN,
+  launchRequirements: { contentItemCount: 0, requiresPhones: false },
+  supports: (input) => input.challengeTypeSlug === PER_TURN,
+  validateLaunch: () => Promise.resolve(),
+  launch: () => Promise.resolve({ runtimeId: 'runtime-per-turn' }),
+  detectTerminal: () => false,
+  buildCompletionSummary: () => ({ challengeKey: PER_TURN, details: {} }),
+});
+
 const occurrences = () =>
   [0, 1, 2].map((index) => ({
     occurrenceIndex: index,
@@ -60,19 +75,50 @@ const occurrences = () =>
     selectedScopeIds: ['s1', 's2', 's3', 's4'].map((s) => `${s}-${index}`),
   }));
 
+/** slot_1 runs a per-turn mechanic; the other three run RYO. */
+const slotMechanic = (slotKey: WorldChallengeSlotKey) =>
+  slotKey === WorldChallengeSlotKey.SLOT_1
+    ? { challengeTypeId: 'type-per-turn', challengeTypeSlug: PER_TURN }
+    : { challengeTypeId: 'type-ryo', challengeTypeSlug: RYO };
+
 const boardPositions = () =>
   occurrences().flatMap((occurrence) =>
     MATCH_SLOT_ORDER.map((slotKey) => ({
       occurrenceIndex: occurrence.occurrenceIndex,
       worldId: WORLD_ID,
       slotKey,
-      challengeTypeId: 'type-ryo',
-      challengeTypeSlug: RYO,
+      ...slotMechanic(slotKey),
       displayName: `slot ${slotKey}`,
     })),
   );
 
-/** A finished Match on `sessionId` whose position 0#slot_2 played p1–p3. */
+const result = (input: {
+  occurrenceIndex: number;
+  slotKey: WorldChallengeSlotKey;
+  challengeTypeId: string;
+  contentItemIds: string[];
+  presentedContentItemIds?: string[];
+}): MatchChallengeResult =>
+  ({
+    id: `result-${input.occurrenceIndex}-${input.slotKey}`,
+    positionKey: `${input.occurrenceIndex}#${input.slotKey}`,
+    worldId: WORLD_ID,
+    selectedScopeIds: [],
+    challengeTypeSlug: RYO,
+    challengeKey: RYO,
+    runtimeId: 'runtime-old',
+    ...input,
+  }) as unknown as MatchChallengeResult;
+
+/**
+ * A finished Match on `sessionId`. In occurrence 0:
+ * - slot_1 (per-turn) showed x1 then x2;
+ * - slot_2 (RYO) played p1–p3;
+ * - slot_3 was never played;
+ * - slot_4 was played under a mechanic the World no longer runs there.
+ * In occurrence 1, slot_1 (per-turn) finished before shown questions were
+ * recorded, so nothing of it can be replayed.
+ */
 const finishedMatch = (
   sessionId: string,
   status: MatchStatus = MatchStatus.COMPLETED,
@@ -92,23 +138,37 @@ const finishedMatch = (
     } as never,
     now,
   });
-  const played = {
-    id: 'result-1',
-    positionKey: '0#slot_2',
-    occurrenceIndex: 0,
-    slotKey: WorldChallengeSlotKey.SLOT_2,
-    worldId: WORLD_ID,
-    selectedScopeIds: [],
-    challengeTypeId: 'type-ryo',
-    challengeTypeSlug: RYO,
-    challengeKey: RYO,
-    runtimeId: 'runtime-old',
-    contentItemIds: ['p1', 'p2', 'p3'],
-  } as unknown as MatchChallengeResult;
   return {
     ...match.serialize(),
     status,
-    challengeResults: [played],
+    challengeResults: [
+      result({
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_1,
+        challengeTypeId: 'type-per-turn',
+        contentItemIds: [],
+        presentedContentItemIds: ['x1', 'x2'],
+      }),
+      result({
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_2,
+        challengeTypeId: 'type-ryo',
+        contentItemIds: ['p1', 'p2', 'p3'],
+        presentedContentItemIds: ['p1', 'p2', 'p3'],
+      }),
+      result({
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_4,
+        challengeTypeId: 'type-retired',
+        contentItemIds: ['r1', 'r2', 'r3'],
+      }),
+      result({
+        occurrenceIndex: 1,
+        slotKey: WorldChallengeSlotKey.SLOT_1,
+        challengeTypeId: 'type-per-turn',
+        contentItemIds: [],
+      }),
+    ],
   };
 };
 
@@ -172,8 +232,7 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
       slotKeys: [...MATCH_SLOT_ORDER],
       slots: MATCH_SLOT_ORDER.map((slotKey) => ({
         slotKey,
-        challengeTypeId: 'type-ryo',
-        challengeTypeSlug: RYO,
+        ...slotMechanic(slotKey),
         displayName: `slot ${slotKey}`,
       })),
     };
@@ -183,6 +242,7 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
     } as unknown as MatchWorldCatalog;
     const launchers = new ChallengeLauncherRegistry();
     launchers.register(ryoLauncher());
+    launchers.register(perTurnLauncher());
     const calls = {
       select: 0,
       reserve: 0,
@@ -202,6 +262,28 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
           : Promise.resolve();
       },
     } as unknown as MatchContentPool;
+    // A replay must never reach the selector: this one fails the test if it does.
+    const selector = {
+      select: () => {
+        calls.select += 1;
+        return Promise.reject(
+          new Error('the selector was called for a replay'),
+        );
+      },
+      unseenByScope: () => {
+        calls.select += 1;
+        return Promise.reject(
+          new Error('the selector was called for a replay'),
+        );
+      },
+    } as unknown as MatchContentSelector;
+    const availability = new MatchContentAvailability(
+      selector,
+      launchers,
+      worlds,
+      sessions,
+      contentPool,
+    );
     const useCases = new MatchUseCases(
       matches,
       sessions,
@@ -219,12 +301,7 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
         unifiedMatchSetupPolicy,
         unifiedMatchBoardPolicy,
       ),
-      {
-        select: () => {
-          calls.select += 1;
-          return Promise.resolve(['fresh-1', 'fresh-2', 'fresh-3']);
-        },
-      } as unknown as MatchContentSelector,
+      selector,
       {
         reserve: (_scope: unknown, ids: string[]) => {
           calls.reserve += 1;
@@ -273,7 +350,7 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
         },
       } as unknown as import('./match-setup-content-check.service').MatchSetupContentCheck,
     );
-    return { useCases, calls, source };
+    return { useCases, calls, source, matches, availability };
   };
 
   const replay = (context: ReturnType<typeof setup>, sourceMatchId?: string) =>
@@ -287,17 +364,21 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
     context: ReturnType<typeof setup>,
     match: Match,
     slotKey: WorldChallengeSlotKey,
+    occurrenceIndex = 0,
   ) =>
     context.useCases.launchUnifiedChallenge({
       sessionId: NEW_SESSION,
       actorId: CONTROLLER,
-      commandId: `launch-${slotKey}`,
+      commandId: `launch-${occurrenceIndex}-${slotKey}`,
       expectedMatchRevision: match.revision,
-      occurrenceIndex: 0,
+      occurrenceIndex,
       slotKey,
     });
 
-  it('makes a new Match with the same Worlds and Scopes, and leaves the finished one as it was', async () => {
+  const codeOf = (error: unknown) =>
+    (error as { getResponse(): { code?: string } }).getResponse().code;
+
+  it('makes a new Match with the same Worlds and Scopes, recording only what was played', async () => {
     const context = setup();
 
     const replayed = await replay(context);
@@ -308,22 +389,16 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
     expect(
       replayed.occurrences.map((occurrence) => occurrence.selectedScopeIds),
     ).toEqual(occurrences().map((occurrence) => occurrence.selectedScopeIds));
-    expect(replayed.replaySource).toEqual({
-      sourceMatchId: context.source.id,
-      positions: [
-        {
-          occurrenceIndex: 0,
-          slotKey: WorldChallengeSlotKey.SLOT_2,
-          challengeTypeId: 'type-ryo',
-          contentItemIds: ['p1', 'p2', 'p3'],
-        },
-      ],
-    });
-    const source = await context.useCases['matches'].findById(
-      context.source.id,
-    );
+    expect(replayed.replaySource?.sourceMatchId).toBe(context.source.id);
+    // The per-turn cell that predates the recording is not in it at all.
+    expect(
+      replayed.replaySource?.positions.map(
+        (position) => `${position.occurrenceIndex}#${position.slotKey}`,
+      ),
+    ).toEqual(['0#slot_1', '0#slot_2', '0#slot_4']);
+    const source = await context.matches.findById(context.source.id);
     expect(source?.status).toBe(MatchStatus.COMPLETED);
-    expect(source?.challengeResults).toHaveLength(1);
+    expect(source?.challengeResults).toHaveLength(4);
   });
 
   it('is free: claims no free Match, spends no token, and skips the seen-Scopes refusal', async () => {
@@ -338,7 +413,7 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
     });
   });
 
-  it('plays the recorded questions without the selector or a reservation', async () => {
+  it('fixed deck: plays the recorded questions, without the selector or a reservation', async () => {
     const context = setup();
     const replayed = await replay(context);
 
@@ -353,48 +428,153 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
       'p2',
       'p3',
     ]);
+    expect(context.calls.checkedRecorded).toEqual([['p1', 'p2', 'p3']]);
     expect(context.calls.select).toBe(0);
     expect(context.calls.reserve).toBe(0);
-    expect(context.calls.checkedRecorded).toEqual([['p1', 'p2', 'p3']]);
-    expect(launched.isReplayedContent(launched.currentChallenge!)).toBe(true);
   });
 
-  it('draws fresh, as any Match does, for a position the finished Match never played', async () => {
+  it('per-turn: launches with no deck and no draw; its turns serve the recorded sequence', async () => {
     const context = setup();
     const replayed = await replay(context);
 
     const launched = await launchPosition(
       context,
       replayed,
-      WorldChallengeSlotKey.SLOT_3,
+      WorldChallengeSlotKey.SLOT_1,
     );
 
-    expect(launched.currentChallenge?.contentItemIds).toEqual([
-      'fresh-1',
-      'fresh-2',
-      'fresh-3',
-    ]);
-    expect(context.calls.select).toBe(1);
-    expect(context.calls.reserve).toBe(1);
-    expect(launched.isReplayedContent(launched.currentChallenge!)).toBe(false);
+    expect(launched.currentChallenge?.contentItemIds).toEqual([]);
+    expect(
+      launched.replayRecordFor({
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_1,
+        challengeTypeId: 'type-per-turn',
+      })?.presentedContentItemIds,
+    ).toEqual(['x1', 'x2']);
+    expect(context.calls.select).toBe(0);
+    expect(context.calls.reserve).toBe(0);
   });
 
-  it('draws fresh when a recorded question can no longer be played', async () => {
+  it.each([
+    ['a position the original never played', 0, WorldChallengeSlotKey.SLOT_3],
+    [
+      'a position whose mechanic has changed since',
+      0,
+      WorldChallengeSlotKey.SLOT_4,
+    ],
+    [
+      'a per-turn position finished before its questions were recorded',
+      1,
+      WorldChallengeSlotKey.SLOT_1,
+    ],
+  ])(
+    'refuses %s, and never refills it',
+    async (_label, occurrenceIndex, slotKey) => {
+      const context = setup();
+      const replayed = await replay(context);
+
+      const refused = await launchPosition(
+        context,
+        replayed,
+        slotKey,
+        occurrenceIndex,
+      ).catch((error) => error);
+
+      expect(codeOf(refused)).toBe('MATCH_REPLAY_POSITION_UNAVAILABLE');
+      expect(context.calls.select).toBe(0);
+      expect(context.calls.reserve).toBe(0);
+    },
+  );
+
+  it('refuses the tap on a position with nothing to replay, before any preflight', async () => {
+    const context = setup();
+    const replayed = await replay(context);
+
+    const refused = await context.useCases
+      .prepareUnifiedChallenge({
+        sessionId: NEW_SESSION,
+        actorId: CONTROLLER,
+        commandId: 'prepare-slot-3',
+        expectedMatchRevision: replayed.revision,
+        occurrenceIndex: 0,
+        slotKey: WorldChallengeSlotKey.SLOT_3,
+      })
+      .catch((error) => error);
+
+    expect(codeOf(refused)).toBe('MATCH_REPLAY_POSITION_UNAVAILABLE');
+  });
+
+  it('refuses a recorded question that can no longer be played, rather than drawing another', async () => {
     const context = setup({ recordedUnplayable: true });
     const replayed = await replay(context);
 
-    const launched = await launchPosition(
+    const refused = await launchPosition(
       context,
       replayed,
       WorldChallengeSlotKey.SLOT_2,
+    ).catch((error) => error);
+
+    expect(codeOf(refused)).toBe('MATCH_REPLAY_POSITION_UNAVAILABLE');
+    expect(context.calls.select).toBe(0);
+  });
+
+  it('shows every position with nothing to replay as «غير متاح», asking no catalogue', async () => {
+    const context = setup();
+    const replayed = await replay(context);
+
+    const state = await context.availability.positionContentState(
+      replayed,
+      NEW_SESSION,
     );
 
-    expect(launched.currentChallenge?.contentItemIds).toEqual([
-      'fresh-1',
-      'fresh-2',
-      'fresh-3',
-    ]);
-    expect(context.calls.select).toBe(1);
+    expect([...state.short].sort()).toEqual(
+      [
+        '0#slot_3',
+        '0#slot_4',
+        '1#slot_1',
+        '1#slot_2',
+        '1#slot_3',
+        '1#slot_4',
+        '2#slot_1',
+        '2#slot_2',
+        '2#slot_3',
+        '2#slot_4',
+      ].sort(),
+    );
+    expect(state.spent.size).toBe(0);
+    expect(context.calls.select).toBe(0);
+  });
+
+  it('the Match itself refuses to bind anything its source did not play', async () => {
+    const context = setup();
+    const replayed = await replay(context);
+
+    const bind = (slotKey: WorldChallengeSlotKey, ids: string[]) => () =>
+      replayed.launchChallenge({
+        commandId: `bind-${slotKey}`,
+        now,
+        occurrenceIndex: 0,
+        slotKey,
+        challengeKey: RYO,
+        runtimeId: 'runtime-x',
+        contentItemIds: ids,
+        launchability: MatchSlotLaunchability.LAUNCHABLE,
+      });
+
+    expect(bind(WorldChallengeSlotKey.SLOT_2, ['p1', 'p2', 'new-1'])).toThrow(
+      expect.objectContaining({
+        response: expect.objectContaining({
+          code: 'MATCH_REPLAY_CONTENT_OUTSIDE_SOURCE',
+        }),
+      }),
+    );
+    expect(bind(WorldChallengeSlotKey.SLOT_3, ['p1', 'p2', 'p3'])).toThrow(
+      expect.objectContaining({
+        response: expect.objectContaining({
+          code: 'MATCH_REPLAY_POSITION_UNAVAILABLE',
+        }),
+      }),
+    );
   });
 
   it('refuses a Match that has not finished', async () => {
@@ -404,9 +584,7 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
 
     const refused = await replay(context).catch((error) => error);
 
-    expect((refused as MatchDomainError).getResponse()).toMatchObject({
-      code: 'MATCH_REPLAY_NOT_FINISHED',
-    });
+    expect(codeOf(refused)).toBe('MATCH_REPLAY_NOT_FINISHED');
   });
 
   it("treats another account's Match as missing", async () => {
@@ -414,9 +592,7 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
 
     const refused = await replay(context).catch((error) => error);
 
-    expect((refused as { getResponse(): unknown }).getResponse()).toMatchObject(
-      { code: 'MATCH_NOT_FOUND' },
-    );
+    expect(codeOf(refused)).toBe('MATCH_NOT_FOUND');
     expect(context.calls.spend + context.calls.claimFree).toBe(0);
   });
 });
