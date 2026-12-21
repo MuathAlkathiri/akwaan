@@ -11,12 +11,11 @@ export interface VoiceClip {
   worldId: string | null;
   scopeId: string | null;
   scopeName: string | null;
-  /** Null when the judge could not score the item. */
+  /** Null when the judge could not score the take. */
   score: number | null;
   durationMs: number | null;
   mimeType: string;
-  consentAt: string;
-  consentVersion: string;
+  savedAt: string;
 }
 
 const PAGE = 50;
@@ -33,7 +32,7 @@ export const useVoiceClips = () =>
         })
       ).data.data,
     getNextPageParam: (last) =>
-      last.length === PAGE ? last[last.length - 1].consentAt : undefined,
+      last.length === PAGE ? last[last.length - 1].savedAt : undefined,
   });
 
 export const useDeleteVoiceClip = () => {

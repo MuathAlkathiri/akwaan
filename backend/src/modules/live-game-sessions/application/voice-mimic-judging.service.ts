@@ -14,6 +14,7 @@ import {
   GameplayObserverRegistry,
   GameplayTerminalObserver,
 } from './gameplay-observer.registry';
+import { SavedVoiceClipService } from './saved-voice-clip.service';
 import { SubmitGameplayCommand } from './submit-gameplay-command.use-case';
 import { VoiceMimicClipPayload } from './voice-mimic-clip.store';
 import {
@@ -110,6 +111,7 @@ export class VoiceMimicJudgingService
     private readonly judge: VoiceMimicJudgeService,
     private readonly submitCommand: SubmitGameplayCommand,
     private readonly observers: GameplayObserverRegistry,
+    private readonly savedClips: SavedVoiceClipService,
   ) {}
 
   onModuleInit(): void {
@@ -155,6 +157,17 @@ export class VoiceMimicJudgingService
       teamId: input.teamId,
       clipId: input.clipId,
       result,
+    });
+    // Temporary, and only for the owner's own matches. Last, in this
+    // background job: the game is already done with the take.
+    await this.savedClips.keep({
+      sessionId: input.sessionId,
+      clipId: input.clipId,
+      itemId: input.itemId,
+      prompt: input.brief.promptAr ?? '',
+      score: result?.score ?? null,
+      durationMs: input.durationMs,
+      take: input.take,
     });
   }
 

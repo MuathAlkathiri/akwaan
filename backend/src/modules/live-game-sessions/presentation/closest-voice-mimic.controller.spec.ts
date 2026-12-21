@@ -2,7 +2,6 @@ import { NotFoundException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { Request, Response } from 'express';
 import { ParticipantCredentialService } from '../application/participant-credential.service';
-import { SavedVoiceClipService } from '../application/saved-voice-clip.service';
 import { SubmitGameplayCommand } from '../application/submit-gameplay-command.use-case';
 import {
   VOICE_MIMIC_CLIP_MAX_BYTES,
@@ -155,10 +154,6 @@ function makeFixture(overrides?: {
     verifyAsync: jest.fn(),
   } as unknown as JwtService;
 
-  const savedClips = {
-    saveWithConsent: jest.fn().mockResolvedValue(undefined),
-  };
-
   const controller = new ClosestVoiceMimicController(
     runtimes,
     sessions,
@@ -168,7 +163,6 @@ function makeFixture(overrides?: {
     submitCommand,
     participantCredentials,
     jwt,
-    savedClips as unknown as SavedVoiceClipService,
   );
 
   return {
@@ -181,7 +175,6 @@ function makeFixture(overrides?: {
     participantCredentials,
     jwt,
     runtimeExtras,
-    savedClips,
   };
 }
 
@@ -215,34 +208,6 @@ describe('ClosestVoiceMimicController', () => {
     (submitCommand.execute as jest.Mock).mock.calls.map(
       ([input, provenance]) => ({ ...input, provenance }),
     );
-
-  it('passes a yes on for the signed-in player only, and says nothing back about the score', async () => {
-    const { controller, savedClips } = makeFixture();
-    await expect(
-      controller.consentToKeepClip(
-        'session-1',
-        'clip-1',
-        { consentVersion: 'v' },
-        { actor: actorA1 },
-      ),
-    ).resolves.toEqual({ saved: true });
-    expect(savedClips.saveWithConsent).toHaveBeenCalledWith({
-      sessionId: 'session-1',
-      clipId: 'clip-1',
-      participantId: 'p-a1',
-      consentVersion: 'v',
-    });
-
-    await expect(
-      controller.consentToKeepClip(
-        'session-2',
-        'clip-1',
-        { consentVersion: 'v' },
-        { actor: actorA1 },
-      ),
-    ).rejects.toBeInstanceOf(LiveSessionForbiddenError);
-    expect(savedClips.saveWithConsent).toHaveBeenCalledTimes(1);
-  });
 
   it('keeps the take, ends the turn, starts the judge and answers without a score', async () => {
     const { controller, judging, clips, submitCommand } = makeFixture();

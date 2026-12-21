@@ -22,8 +22,7 @@ const clip = (patch: Record<string, unknown> = {}) => ({
   score: 83,
   durationMs: 3400,
   mimeType: "audio/wav",
-  consentAt: "2026-12-22T10:00:00.000Z",
-  consentVersion: "2026-12-22",
+  savedAt: "2026-12-22T10:00:00.000Z",
   ...patch,
 });
 

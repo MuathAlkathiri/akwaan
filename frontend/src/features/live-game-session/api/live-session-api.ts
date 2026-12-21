@@ -444,23 +444,3 @@ export async function fetchVoiceMimicClipBlobUrl(
   );
   return URL.createObjectURL(response.data);
 }
-
-/**
- * The player's yes to keeping and publishing their own take. Sent for a yes
- * only: a no, or no answer, sends nothing and the take expires.
- */
-export async function consentToKeepVoiceClip(
-  sessionId: string,
-  credential: string,
-  clipId: string,
-  consentVersion: string,
-): Promise<void> {
-  await apiClient.post(
-    `/live-game-sessions/${sessionId}/closest/voice-mimic-clips/${encodeURIComponent(clipId)}/consent`,
-    { consentVersion },
-    {
-      headers: { Authorization: `Bearer ${credential}` },
-      skipAuthRedirect: true,
-    },
-  );
-}

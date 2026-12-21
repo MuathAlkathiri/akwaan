@@ -21,8 +21,7 @@ const CLIP = {
   durationMs: 3400,
   mimeType: 'audio/webm',
   objectKey: 'voice-clips/secret',
-  consentAt: new Date('2026-12-22T10:00:00.000Z'),
-  consentVersion: '2026-12-22',
+  savedAt: new Date('2026-12-22T10:00:00.000Z'),
 };
 
 const setup = () => {
@@ -58,7 +57,11 @@ describe('SavedVoiceClipsAdminController', () => {
       before: new Date('2026-12-23T00:00:00.000Z'),
       limit: 50,
     });
-    expect(data[0]).toMatchObject({ id: 'clip-1', score: 83 });
+    expect(data[0]).toMatchObject({
+      id: 'clip-1',
+      score: 83,
+      savedAt: CLIP.savedAt,
+    });
     expect(JSON.stringify(data)).not.toMatch(/objectKey|secret/);
   });
 

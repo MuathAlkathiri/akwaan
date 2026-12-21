@@ -22,7 +22,7 @@ import {
 import { clipFileName, clipSeconds } from "./model";
 
 /**
- * «تقليد الصوت» takes whose player agreed to keep and publish them. No player
+ * «تقليد الصوت» takes kept from the owner's own matches. No player
  * name is stored with a voice, so none is shown.
  */
 export function VoiceClipsScreen() {
@@ -38,7 +38,7 @@ export function VoiceClipsScreen() {
     <>
       <AdminPageHeader
         title="أصوات اللاعبين"
-        subtitle="تقليدات وافق أصحابها على حفظها ونشرها. إذا طلب أحد حذف صوته، احذفه من هنا."
+        subtitle="تقليدات محفوظة من مبارياتك أنت. إذا طلب أحد حذف صوته، احذفه من هنا."
       />
       {clips.isError ? (
         <AdminErrorBanner
@@ -55,7 +55,7 @@ export function VoiceClipsScreen() {
                 rows={rows}
                 getRowKey={(clip) => clip.id}
                 caption="أصوات اللاعبين"
-                empty="ما فيه أصوات محفوظة. يظهر الصوت هنا أول ما يوافق لاعب على حفظه."
+                empty="ما فيه أصوات محفوظة. الحفظ يشتغل في مبارياتك أنت بس، وإذا كان مفعّل من إعدادات الخادم."
                 columns={[
                   {
                     key: "question",
@@ -91,9 +91,9 @@ export function VoiceClipsScreen() {
                   },
                   {
                     key: "when",
-                    header: "وقت الموافقة",
+                    header: "وقت الحفظ",
                     className: "whitespace-nowrap",
-                    cell: (clip) => whenLabel(clip.consentAt),
+                    cell: (clip) => whenLabel(clip.savedAt),
                   },
                   {
                     key: "actions",

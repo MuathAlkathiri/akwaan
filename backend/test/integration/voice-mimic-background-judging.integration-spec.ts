@@ -2,6 +2,7 @@ import { MEDIA_OBJECT_STORAGE } from '../../src/common/uploads/media-object-stor
 import crypto from 'crypto';
 import request from 'supertest';
 import { INestApplication } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { Connection } from 'mongoose';
 import { createIntegrationTestApp } from '../helpers/test-app';
 import {
@@ -141,6 +142,7 @@ describe('voice-mimic background judging integration', () => {
     await database.collection('content_exposures').deleteMany({});
     await database.collection('free_match_claims').deleteMany({});
     calls = [];
+    app.get(ConfigService).set('VOICE_CLIP_SAVING_ENABLED', 'false');
   });
 
   afterAll(async () => {
@@ -743,53 +745,57 @@ describe('voice-mimic background judging integration', () => {
     expect(calls).toHaveLength(1);
   }, 120_000);
 
-  it('keeps a take only after its own player says yes, for admins only, until it is deleted', async () => {
+  /** The owner's switch, as the environment would set it. */
+  const saveClipsFrom = (hosts: string) => {
+    app.get(ConfigService).set('VOICE_CLIP_SAVING_ENABLED', 'true');
+    app.get(ConfigService).set('VOICE_CLIP_SAVING_HOST_IDS', hosts);
+  };
+  const savedClips = () =>
+    database.collection('saved_voice_clips').find().toArray();
+
+  it('keeps nothing from the match of a host who is not listed', async () => {
+    saveClipsFrom('someone-else');
+    const { sessionId, first, second } = await openVoiceQuestion();
+    await record(sessionId, first, 'not-kept-a');
+    await record(sessionId, second, 'not-kept-b');
+    (await heard('not-kept-a')).answer(88);
+    (await heard('not-kept-b')).answer(61);
+    await resultOf(sessionId);
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    expect(files.size).toBe(0);
+    expect(await savedClips()).toEqual([]);
+  });
+
+  it("keeps the takes of a listed host's match, for admins only, until they are deleted", async () => {
+    saveClipsFrom(controllerId);
     const { sessionId, first, second } = await openVoiceQuestion();
     await record(sessionId, first, 'keep-me');
-    await record(sessionId, second, 'not-me');
+    const skipped = await http()
+      .post(`/live-game-sessions/${sessionId}/closest/voice-mimic`)
+      .set('Authorization', `Bearer ${second.credential}`)
+      .send({ skip: true })
+      .expect(201);
+    expect(JSON.stringify(skipped.body)).not.toMatch(/saved|voice-clips/);
     (await heard('keep-me')).answer(88);
-    (await heard('not-me')).answer(61);
     const result = await resultOf(sessionId);
     const clipId = (result.voiceClips as Record<string, string>)[first.teamId];
 
-    // Only the phone that recorded it is told which take is its own.
-    const shown = async (phone: Phone) =>
-      JSON.stringify((await phoneState(phone).expect(201)).body);
-    expect(await shown(first)).toContain(`"ownVoiceClipId":"${clipId}"`);
-    expect(await shown(second)).not.toContain(`"ownVoiceClipId":"${clipId}"`);
-
-    const consent = (phone?: Phone) => {
-      const call = http()
-        .post(
-          `/live-game-sessions/${sessionId}/closest/voice-mimic-clips/${clipId}/consent`,
-        )
-        .send({ consentVersion: '2026-12-22' });
-      return phone
-        ? call.set('Authorization', `Bearer ${phone.credential}`)
-        : call;
-    };
-    // Nothing is kept without a yes, and nobody can say it for the player.
-    expect(files.size).toBe(0);
-    await consent().expect(403);
-    await consent(second).expect(403);
-    await bearer(consent()).expect(403);
-    expect(files.size).toBe(0);
-
-    const saved = await consent(first).expect(201);
-    expect(unwrap(saved)).toEqual({ saved: true });
-    await consent(first).expect(201);
+    for (let i = 0; i < 50 && (await savedClips()).length === 0; i += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    // The skipped turn left nothing.
     expect([...files.values()].map(String)).toEqual(['keep-me']);
-    const [record_] = await database
-      .collection('saved_voice_clips')
-      .find()
-      .toArray();
+    const saved = await savedClips();
+    expect(saved).toHaveLength(1);
+    const [record_] = saved;
     expect(record_).toMatchObject({
+      _id: clipId,
       sessionId,
       score: 88,
       durationMs: 2100,
       mimeType: 'audio/wav',
-      consentVersion: '2026-12-22',
       worldId,
+      savedAt: expect.any(Date),
     });
     expect(record_.scopeName).toMatch(/^نطاق /);
     expect(JSON.stringify(record_)).not.toContain(first.participantId);

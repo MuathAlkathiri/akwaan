@@ -356,11 +356,6 @@ export const closest: MechanicBenchFixture = {
       participantId: "p-a1",
       runtime: voiceRevealed(VOICE_UNJUDGED, { actorTeamId: "team-a" }),
     },
-    // The phone that recorded the take is asked whether to keep it.
-    "voice-consent": {
-      participantId: "p-a1",
-      runtime: voiceRevealed(items[2]!, { actorTeamId: "team-a", ownVoiceClipId: "clip-a" }),
-    },
     // The navigator's phone: the way on is his to press.
     "reveal-navigator": {
       participantId: "p-a1",

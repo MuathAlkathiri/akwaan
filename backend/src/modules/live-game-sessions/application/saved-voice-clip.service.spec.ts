@@ -1,22 +1,38 @@
+import { Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { MediaObjectStorage } from '../../../common/uploads/media-object-storage';
-import { CLOSEST_MODE_KEY } from '../domain/closest-gameplay.plugin';
-import { GameplayRuntimeRepository } from '../domain/gameplay-runtime.repository';
+import { LiveGameSessionRepository } from '../domain/live-game-session.repository';
 import { SavedVoiceClipRepository } from '../infrastructure/saved-voice-clip.repository';
 import { SavedVoiceClip } from '../infrastructure/saved-voice-clip.schema';
 import { ScopeNamingService } from './scope-naming.service';
 import {
   SavedVoiceClipService,
-  VOICE_CLIP_CONSENT_VERSIONS,
+  VOICE_CLIP_SAVING_ENABLED,
+  VOICE_CLIP_SAVING_HOST_IDS,
 } from './saved-voice-clip.service';
-import { VoiceMimicClipStore } from './voice-mimic-clip.store';
 
-const VERSION = VOICE_CLIP_CONSENT_VERSIONS[0];
 const NOW = new Date('2026-12-22T10:00:00.000Z');
+const ON = {
+  [VOICE_CLIP_SAVING_ENABLED]: 'true',
+  [VOICE_CLIP_SAVING_HOST_IDS]: 'host-1',
+};
+const TAKE = {
+  sessionId: 'session-1',
+  clipId: 'clip-1',
+  itemId: 'item-1',
+  prompt: 'قلّد المعلّق',
+  score: 83,
+  durationMs: 3400,
+  take: { buffer: Buffer.from('my voice'), mimeType: 'audio/wav' },
+};
 
-function setup(options: { enabled?: boolean; revealed?: boolean } = {}) {
+function setup(
+  env: Record<string, string> = ON,
+  options: { bucket?: boolean; host?: string } = {},
+) {
   const files = new Map<string, Buffer>();
   const storage = {
-    enabled: options.enabled ?? true,
+    enabled: options.bucket ?? true,
     put: jest.fn(async (key: string, body: Buffer) => {
       files.set(key, body);
     }),
@@ -44,43 +60,16 @@ function setup(options: { enabled?: boolean; revealed?: boolean } = {}) {
     }),
     page: jest.fn(),
   };
-  const held = new VoiceMimicClipStore();
-  const clipId = held.save({
-    sessionId: 'session-1',
-    teamId: 'team-a',
-    participantId: 'p-a1',
-    durationMs: 3400,
-    buffer: Buffer.from('my voice'),
-    mimeType: 'audio/webm;codecs=opus',
-  });
-  const runtime = {
-    serialize: () => ({
-      modeKey: CLOSEST_MODE_KEY,
-      runtimeState: {
-        itemsJson: JSON.stringify([
-          { id: 'item-1', prompt: { ar: 'قلّد المعلّق' } },
-        ]),
-        resultsJson: JSON.stringify(
-          options.revealed === false
-            ? []
-            : [
-                {
-                  itemIndex: 0,
-                  answers: { 'team-a': 83, 'team-b': 70 },
-                  voiceClips: { 'team-a': clipId, 'team-b': 'other' },
-                },
-              ],
-        ),
-      },
-    }),
+  const sessions = {
+    findById: jest.fn(async () => ({
+      controllerActorId: options.host ?? 'host-1',
+    })),
   };
   const service = new SavedVoiceClipService(
-    held,
+    { get: (key: string) => env[key] } as unknown as ConfigService,
+    sessions as unknown as LiveGameSessionRepository,
     repository as unknown as SavedVoiceClipRepository,
     storage as unknown as MediaObjectStorage,
-    {
-      findBySessionId: jest.fn().mockResolvedValue(runtime),
-    } as unknown as GameplayRuntimeRepository,
     {
       placeOf: jest.fn().mockResolvedValue({
         worldId: 'world-1',
@@ -90,34 +79,23 @@ function setup(options: { enabled?: boolean; revealed?: boolean } = {}) {
     } as unknown as ScopeNamingService,
     { now: () => NOW },
   );
-  const consent = (patch: Record<string, string> = {}) =>
-    service.saveWithConsent({
-      sessionId: 'session-1',
-      clipId,
-      participantId: 'p-a1',
-      consentVersion: VERSION,
-      ...patch,
-    });
-  return {
-    service,
-    consent,
-    held,
-    clipId,
-    files,
-    records,
-    repository,
-    storage,
-  };
+  return { service, files, records, repository, storage, sessions };
 }
 
 describe('SavedVoiceClipService', () => {
-  it('copies the held take and writes one record after a yes', async () => {
-    const { consent, clipId, files, records } = setup();
-    await consent();
+  let warn: jest.SpyInstance;
+  beforeEach(() => {
+    warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation();
+  });
+  afterEach(() => warn.mockRestore());
+
+  it("keeps a take from a listed host's match, without saying who the player is", async () => {
+    const { service, files, records } = setup();
+    await service.keep(TAKE);
 
     const [record] = [...records.values()];
     expect(record).toEqual({
-      _id: clipId,
+      _id: 'clip-1',
       sessionId: 'session-1',
       itemId: 'item-1',
       prompt: 'قلّد المعلّق',
@@ -126,112 +104,123 @@ describe('SavedVoiceClipService', () => {
       scopeName: 'كأس العالم',
       score: 83,
       durationMs: 3400,
-      mimeType: 'audio/webm;codecs=opus',
+      mimeType: 'audio/wav',
       objectKey: expect.any(String),
-      consentAt: NOW,
-      consentVersion: VERSION,
+      savedAt: NOW,
     });
     expect([...files]).toEqual([[record.objectKey, Buffer.from('my voice')]]);
   });
 
-  it('stores nothing that names the player', async () => {
-    const { consent, records } = setup();
-    await consent();
-    expect(JSON.stringify([...records.values()])).not.toMatch(
-      /p-a1|participant|displayName/,
-    );
+  it.each([
+    ['nothing is set', {}],
+    ['the switch is off', { ...ON, [VOICE_CLIP_SAVING_ENABLED]: 'false' }],
+    ['only the hosts are set', { [VOICE_CLIP_SAVING_HOST_IDS]: 'host-1' }],
+    ['no hosts are set', { [VOICE_CLIP_SAVING_ENABLED]: 'true' }],
+    ['the list is empty', { ...ON, [VOICE_CLIP_SAVING_HOST_IDS]: ' , ' }],
+    ['the host is not listed', { ...ON, [VOICE_CLIP_SAVING_HOST_IDS]: 'x' }],
+    [
+      'the id only looks alike',
+      { ...ON, [VOICE_CLIP_SAVING_HOST_IDS]: 'host-12' },
+    ],
+  ])('keeps nothing when %s', async (_case, env) => {
+    const { service, files, records } = setup(env as Record<string, string>);
+    await service.keep(TAKE);
+    expect(files.size + records.size).toBe(0);
+  });
+
+  it('keeps nothing for a session that has no host id, whatever the list says', async () => {
+    const { service, files } = setup(ON, { host: '' });
+    await service.keep(TAKE);
+    expect(files.size).toBe(0);
+  });
+
+  it('does not even look a session up while the switch is off', async () => {
+    const { service, sessions } = setup({});
+    await service.keep(TAKE);
+    expect(sessions.findById).not.toHaveBeenCalled();
+  });
+
+  it('reads several hosts, with spaces between them', async () => {
+    const { service, records } = setup({
+      ...ON,
+      [VOICE_CLIP_SAVING_HOST_IDS]: 'host-0, host-1 ',
+    });
+    await service.keep(TAKE);
+    expect(records.size).toBe(1);
+  });
+
+  it('keeps a take the judge could not score, with no score', async () => {
+    const { service, records } = setup();
+    await service.keep({ ...TAKE, score: null, durationMs: undefined });
+    expect([...records.values()][0]).toMatchObject({
+      score: null,
+      durationMs: null,
+    });
   });
 
   it('keeps the file at an address nobody can work out', async () => {
-    const { consent, clipId, records } = setup();
-    await consent();
+    const { service, records } = setup();
+    await service.keep(TAKE);
     const [{ objectKey }] = [...records.values()];
     expect(objectKey).toMatch(/^voice-clips\/[0-9a-f]{64}$/);
-    expect(objectKey).not.toContain(clipId);
   });
 
-  it('refuses everybody but the player who recorded it', async () => {
-    const { consent, records, files } = setup();
-    await expect(consent({ participantId: 'p-a2' })).rejects.toMatchObject({
-      code: 'SESSION_FORBIDDEN',
-    });
-    expect(records.size + files.size).toBe(0);
+  it('never throws, and leaves nothing behind, when the bucket fails', async () => {
+    const { service, storage, files, records } = setup();
+    storage.put.mockRejectedValueOnce(new Error('bucket down'));
+    await expect(service.keep(TAKE)).resolves.toBeUndefined();
+    expect(files.size + records.size).toBe(0);
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 
-  it.each([
-    ['another session', { sessionId: 'session-2' }],
-    ['a take no longer held', { clipId: 'gone' }],
-  ])('refuses %s', async (_case, patch) => {
-    const { consent, files } = setup();
-    await expect(consent(patch)).rejects.toMatchObject({
-      code: 'VOICE_CLIP_EXPIRED',
-    });
+  it('never throws, and leaves no file behind, when the record fails', async () => {
+    const { service, repository, files } = setup();
+    repository.insert.mockRejectedValueOnce(new Error('database down'));
+    await expect(service.keep(TAKE)).resolves.toBeUndefined();
     expect(files.size).toBe(0);
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 
-  it('refuses before the reveal', async () => {
-    const { consent, files } = setup({ revealed: false });
-    await expect(consent()).rejects.toMatchObject({
-      code: 'VOICE_CLIP_NOT_REVEALED',
-    });
-    expect(files.size).toBe(0);
-  });
-
-  it('refuses a consent text it does not know', async () => {
-    const { consent, files } = setup();
-    await expect(consent({ consentVersion: 'x' })).rejects.toMatchObject({
-      code: 'VOICE_CLIP_CONSENT_UNKNOWN',
-    });
-    expect(files.size).toBe(0);
-  });
-
-  it('says so when there is nowhere to keep it', async () => {
-    const { consent, records } = setup({ enabled: false });
-    await expect(consent()).rejects.toMatchObject({
-      code: 'VOICE_CLIP_STORAGE_UNAVAILABLE',
-    });
+  it('keeps nothing without a bucket: the local folder is served to anyone', async () => {
+    const { service, storage, records } = setup(ON, { bucket: false });
+    await service.keep(TAKE);
+    expect(storage.put).not.toHaveBeenCalled();
     expect(records.size).toBe(0);
+    expect(warn).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps one file and one record when yes is sent twice at once', async () => {
-    const { consent, records, files } = setup();
-    await Promise.all([consent(), consent()]);
-    await consent();
+  it('keeps one file and one record for the same take', async () => {
+    const { service, records, files } = setup();
+    await Promise.all([service.keep(TAKE), service.keep(TAKE)]);
     expect(records.size).toBe(1);
-    expect(files.size).toBe(1);
     expect([...files.keys()]).toEqual([[...records.values()][0].objectKey]);
   });
 
-  it('leaves no file behind when the record cannot be written', async () => {
-    const { consent, repository, files } = setup();
-    repository.insert.mockRejectedValueOnce(new Error('database down'));
-    await expect(consent()).rejects.toThrow('database down');
-    expect(files.size).toBe(0);
-  });
-
-  it('reads a saved clip back for the admin', async () => {
-    const { service, consent, clipId } = setup();
-    await consent();
-    await expect(service.audio(clipId)).resolves.toEqual({
+  it('reads a saved clip back for the admin, with the switch off again', async () => {
+    const env: Record<string, string> = { ...ON };
+    const { service } = setup(env);
+    await service.keep(TAKE);
+    env[VOICE_CLIP_SAVING_ENABLED] = 'false';
+    await expect(service.audio('clip-1')).resolves.toEqual({
       bytes: Buffer.from('my voice'),
-      mimeType: 'audio/webm;codecs=opus',
+      mimeType: 'audio/wav',
     });
     await expect(service.audio('nope')).resolves.toBeNull();
   });
 
   it('deletes the file and the record', async () => {
-    const { service, consent, clipId, records, files } = setup();
-    await consent();
-    await expect(service.delete(clipId)).resolves.toBe(true);
+    const { service, records, files } = setup();
+    await service.keep(TAKE);
+    await expect(service.delete('clip-1')).resolves.toBe(true);
     expect(records.size + files.size).toBe(0);
-    await expect(service.delete(clipId)).resolves.toBe(false);
+    await expect(service.delete('clip-1')).resolves.toBe(false);
   });
 
   it('keeps the record when the file could not be deleted, so it can be tried again', async () => {
-    const { service, consent, clipId, records, storage } = setup();
-    await consent();
+    const { service, records, storage } = setup();
+    await service.keep(TAKE);
     storage.erase.mockRejectedValueOnce(new Error('bucket down'));
-    await expect(service.delete(clipId)).rejects.toThrow('bucket down');
+    await expect(service.delete('clip-1')).rejects.toThrow('bucket down');
     expect(records.size).toBe(1);
   });
 });

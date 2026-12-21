@@ -34,8 +34,8 @@ export class SavedVoiceClipRepository {
   /** Newest first. */
   page(input: { before?: Date; limit: number }): Promise<SavedVoiceClip[]> {
     return this.model
-      .find(input.before ? { consentAt: { $lt: input.before } } : {})
-      .sort({ consentAt: -1 })
+      .find(input.before ? { savedAt: { $lt: input.before } } : {})
+      .sort({ savedAt: -1 })
       .limit(input.limit)
       .lean<SavedVoiceClip[]>()
       .exec();

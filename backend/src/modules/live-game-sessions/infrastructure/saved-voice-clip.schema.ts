@@ -1,12 +1,12 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
 /**
- * A voice take its player agreed to keep and publish. Nothing here says who
+ * A voice take kept from one of the owner's own matches. Nothing here says who
  * the player is: no name, no participant id.
  */
 @Schema({ collection: 'saved_voice_clips', versionKey: false })
 export class SavedVoiceClip {
-  /** The live take's own id, so a second yes cannot make a second record. */
+  /** The live take's own id, so one take cannot make two records. */
   @Prop({ type: String, required: true })
   _id!: string;
 
@@ -44,13 +44,9 @@ export class SavedVoiceClip {
   objectKey!: string;
 
   @Prop({ type: Date, required: true })
-  consentAt!: Date;
-
-  /** Which wording the player said yes to. */
-  @Prop({ type: String, required: true })
-  consentVersion!: string;
+  savedAt!: Date;
 }
 
 export const SavedVoiceClipSchema =
   SchemaFactory.createForClass(SavedVoiceClip);
-SavedVoiceClipSchema.index({ consentAt: -1 });
+SavedVoiceClipSchema.index({ savedAt: -1 });

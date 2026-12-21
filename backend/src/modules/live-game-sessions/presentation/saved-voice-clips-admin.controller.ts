@@ -34,7 +34,7 @@ export class SavedVoiceClipsQueryDto {
   limit?: number;
 }
 
-/** Player recordings kept with consent. The only way to reach the files. */
+/** Recordings kept from the owner's matches. The only way to reach the files. */
 @ApiTags('Admin voice clips')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -46,7 +46,7 @@ export class SavedVoiceClipsAdminController {
   @Get()
   @ApiOperation({
     operationId: 'adminVoiceClips',
-    summary: 'Voice takes kept with consent, newest first',
+    summary: 'Kept voice takes, newest first',
   })
   async list(@Query() query: SavedVoiceClipsQueryDto) {
     const clips = await this.clips.page({
@@ -65,8 +65,7 @@ export class SavedVoiceClipsAdminController {
         score: clip.score,
         durationMs: clip.durationMs,
         mimeType: clip.mimeType,
-        consentAt: clip.consentAt,
-        consentVersion: clip.consentVersion,
+        savedAt: clip.savedAt,
       })),
     };
   }

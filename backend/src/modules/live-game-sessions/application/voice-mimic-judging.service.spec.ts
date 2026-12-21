@@ -56,6 +56,7 @@ function setup() {
     return {};
   });
   const observers = new GameplayObserverRegistry();
+  const savedClips = { keep: jest.fn().mockResolvedValue(undefined) };
   const service = new VoiceMimicJudgingService(
     {
       findById: jest.fn(async () => ({
@@ -82,6 +83,7 @@ function setup() {
     judge as never,
     { execute } as never,
     observers,
+    savedClips as never,
   );
   service.onModuleInit();
   const start = (teamId: string, over: Partial<VoiceTakeToJudge> = {}) => {
@@ -108,12 +110,59 @@ function setup() {
     world,
     pending,
     observers,
+    savedClips,
   };
 }
 
 describe('VoiceMimicJudgingService', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
+
+  it('offers each judged take for keeping, after its verdict is in', async () => {
+    const { judge, start, recorded, savedClips } = setup();
+    judge.judge.mockResolvedValueOnce(verdict(81));
+    savedClips.keep.mockImplementation(async () => {
+      expect(recorded).toHaveLength(1);
+    });
+    start('a', {
+      brief: { clipKind: 'speech', promptAr: 'قلّد المعلّق' },
+    });
+    await settle();
+    expect(savedClips.keep.mock.calls).toEqual([
+      [
+        {
+          sessionId: 's1',
+          clipId: 'clip-a',
+          itemId: 'item-1',
+          prompt: 'قلّد المعلّق',
+          score: 81,
+          durationMs: 3000,
+          take: { buffer: Buffer.from('take-a'), mimeType: 'audio/wav' },
+        },
+      ],
+    ]);
+  });
+
+  it('offers a take the judge could not score as well, without a score', async () => {
+    const { judge, start, savedClips } = setup();
+    judge.judge.mockRejectedValue(new VoiceMimicJudgeUnavailableError());
+    start('a');
+    await settle();
+    expect(savedClips.keep).toHaveBeenCalledWith(
+      expect.objectContaining({ clipId: 'clip-a', score: null }),
+    );
+  });
+
+  it('records both verdicts while keeping hangs', async () => {
+    const { judge, start, recorded, savedClips } = setup();
+    judge.judge.mockResolvedValue(verdict(70));
+    savedClips.keep.mockReturnValue(new Promise(() => undefined));
+    start('a');
+    await settle();
+    start('b');
+    await settle();
+    expect(recorded).toHaveLength(2);
+  });
 
   it('returns at once and records the verdict when the model answers', async () => {
     const { judge, start, recorded } = setup();

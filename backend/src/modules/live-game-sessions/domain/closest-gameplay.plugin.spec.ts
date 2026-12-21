@@ -1051,34 +1051,6 @@ describe('Closest gameplay', () => {
       }
     });
 
-    it('tells only the phone that recorded a take, and only at the reveal, which one is its own', () => {
-      const viewOf = (
-        state: Record<string, unknown>,
-        participantId: string,
-        teamId: string,
-      ) =>
-        CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
-          state as never,
-          {
-            kind: 'participant',
-            participantId,
-            teamId,
-          } as never,
-        ).ownVoiceClipId;
-      let state = take(voiceRuntime(), 10, 'a1', 'clip-a').runtimeState;
-      state = take(state, 30, 'b1', 'clip-b').runtimeState;
-      expect(viewOf(state, 'a1', 'a')).toBeUndefined();
-
-      state = verdict(state, 32, 'a', 'clip-a', 80).runtimeState;
-      state = verdict(state, 33, 'b', 'clip-b', 62).runtimeState;
-      expect(viewOf(state, 'a1', 'a')).toBe('clip-a');
-      expect(viewOf(state, 'b1', 'b')).toBe('clip-b');
-      expect(viewOf(state, 'a2', 'a')).toBeUndefined();
-      expect(
-        CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(state as never),
-      ).not.toHaveProperty('ownVoiceClipId');
-    });
-
     it('takes the verdicts in either order', () => {
       let state = take(voiceRuntime(), 10, 'a1', 'clip-a').runtimeState;
       state = take(state, 30, 'b1', 'clip-b').runtimeState;

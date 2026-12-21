@@ -1,115 +1,73 @@
 import { randomBytes } from 'crypto';
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import {
   MEDIA_OBJECT_STORAGE,
   MediaObjectStorage,
 } from '../../../common/uploads/media-object-storage';
 import {
-  CLOSEST_MODE_KEY,
-  ClosestItemResult,
-  ClosestRuntimeItem,
-} from '../domain/closest-gameplay.plugin';
-import {
-  GAMEPLAY_RUNTIME_REPOSITORY,
-  GameplayRuntimeRepository,
-} from '../domain/gameplay-runtime.repository';
-import {
-  LiveSessionDomainError,
-  LiveSessionForbiddenError,
-} from '../domain/live-session.errors';
+  LIVE_GAME_SESSION_REPOSITORY,
+  LiveGameSessionRepository,
+} from '../domain/live-game-session.repository';
 import { SavedVoiceClipRepository } from '../infrastructure/saved-voice-clip.repository';
 import { SavedVoiceClip } from '../infrastructure/saved-voice-clip.schema';
 import { LIVE_SESSION_CLOCK, LiveSessionClock } from './live-session-clock';
 import { ScopeNamingService } from './scope-naming.service';
-import { VoiceMimicClipStore } from './voice-mimic-clip.store';
+import { VoiceMimicClipPayload } from './voice-mimic-clip.store';
 
-/**
- * The consent wordings a phone may show, newest first. A changed wording gets
- * a new version here and in the frontend (`voice-clip-consent.tsx`); old ones
- * stay, so a record always says exactly what its player agreed to.
- */
-export const VOICE_CLIP_CONSENT_VERSIONS = ['2026-12-22'] as const;
+/** Off unless it says "true". */
+export const VOICE_CLIP_SAVING_ENABLED = 'VOICE_CLIP_SAVING_ENABLED';
+/** Account ids, comma separated. Empty: nobody's matches are kept. */
+export const VOICE_CLIP_SAVING_HOST_IDS = 'VOICE_CLIP_SAVING_HOST_IDS';
 
-export interface VoiceClipConsentInput {
+export interface VoiceClipToKeep {
   sessionId: string;
   clipId: string;
-  participantId: string;
-  consentVersion: string;
+  itemId: string;
+  prompt: string;
+  /** Null when the judge could not score the take. */
+  score: number | null;
+  durationMs?: number;
+  take: VoiceMimicClipPayload;
 }
 
 /**
- * Voice takes kept because the player who recorded them said yes. Every other
- * take lives in memory for five minutes and is gone.
+ * Keeps «تقليد الصوت» takes from the owner's own matches, for as long as the
+ * owner wants them. Temporary: everyone else's takes live in memory for five
+ * minutes and are gone.
+ *
+ * To stop, turn the switch off. To remove: drop the `keep` call in
+ * `VoiceMimicJudgingService`; the admin page stays until the clips are deleted.
  */
 @Injectable()
 export class SavedVoiceClipService {
+  private readonly logger = new Logger(SavedVoiceClipService.name);
+
   constructor(
-    private readonly held: VoiceMimicClipStore,
+    private readonly config: ConfigService,
+    @Inject(LIVE_GAME_SESSION_REPOSITORY)
+    private readonly sessions: LiveGameSessionRepository,
     private readonly records: SavedVoiceClipRepository,
     @Inject(MEDIA_OBJECT_STORAGE)
     private readonly storage: MediaObjectStorage,
-    @Inject(GAMEPLAY_RUNTIME_REPOSITORY)
-    private readonly runtimes: GameplayRuntimeRepository,
     private readonly scopeNaming: ScopeNamingService,
     @Inject(LIVE_SESSION_CLOCK)
     private readonly clock: LiveSessionClock,
   ) {}
 
-  async saveWithConsent(input: VoiceClipConsentInput): Promise<void> {
-    if (
-      !(VOICE_CLIP_CONSENT_VERSIONS as readonly string[]).includes(
-        input.consentVersion,
-      )
-    ) {
-      throw new LiveSessionDomainError(
-        'VOICE_CLIP_CONSENT_UNKNOWN',
-        'The consent wording is not one this server knows',
-      );
-    }
-    const take = this.held.get(input.sessionId, input.clipId);
-    if (!take) {
-      throw new LiveSessionDomainError(
-        'VOICE_CLIP_EXPIRED',
-        'This recording is no longer held',
-      );
-    }
-    if (take.participantId !== input.participantId) {
-      throw new LiveSessionForbiddenError();
-    }
-    // Never to the local disk: `/uploads` is served to anyone.
-    if (!this.storage.enabled) {
-      throw new LiveSessionDomainError(
-        'VOICE_CLIP_STORAGE_UNAVAILABLE',
-        'There is no object storage to keep this recording in',
-      );
-    }
-    const played = await this.playedItem(
-      input.sessionId,
-      input.clipId,
-      take.teamId,
-    );
-    if (await this.records.findById(input.clipId)) return;
-
-    // Its own random address: the clip id is known to the whole room.
-    const objectKey = `voice-clips/${randomBytes(32).toString('hex')}`;
-    const place = await this.scopeNaming.placeOf(played.itemId);
-    await this.storage.put(objectKey, take.buffer, take.mimeType);
-    let kept = false;
+  /** Never throws: a clip that cannot be kept must not touch the game. */
+  async keep(input: VoiceClipToKeep): Promise<void> {
     try {
-      kept = await this.records.insert({
-        _id: input.clipId,
-        sessionId: input.sessionId,
-        ...played,
-        ...place,
-        durationMs: take.durationMs ?? null,
-        mimeType: take.mimeType,
-        objectKey,
-        consentAt: this.clock.now(),
-        consentVersion: input.consentVersion,
-      });
-    } finally {
-      // The record failed, or another yes for the same take got there first.
-      if (!kept) await this.storage.remove(objectKey);
+      if (!(await this.isWanted(input.sessionId))) return;
+      // Never to the local disk: `/uploads` is served to anyone.
+      if (!this.storage.enabled) {
+        throw new Error('there is no object storage to keep it in');
+      }
+      await this.store(input);
+    } catch (error) {
+      this.logger.warn(
+        `voice clip not kept (${input.sessionId}): ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   }
 
@@ -133,44 +91,42 @@ export class SavedVoiceClipService {
     return true;
   }
 
-  /** What the take was for, once its item has been revealed. */
-  private async playedItem(
-    sessionId: string,
-    clipId: string,
-    teamId: string,
-  ): Promise<{ itemId: string; prompt: string; score: number | null }> {
-    const state = (await this.runtimes.findBySessionId(sessionId))?.serialize();
-    const results =
-      state?.modeKey === CLOSEST_MODE_KEY
-        ? (JSON.parse(
-            String(state.runtimeState.resultsJson ?? '[]'),
-          ) as ClosestItemResult[])
-        : [];
-    const result = results.find(
-      (entry) => entry.voiceClips?.[teamId] === clipId,
-    );
-    const items = JSON.parse(
-      String(state?.runtimeState.itemsJson ?? '[]'),
-    ) as ClosestRuntimeItem[];
-    const item = result && items[result.itemIndex];
-    if (!result || !item) {
-      throw new LiveSessionDomainError(
-        'VOICE_CLIP_NOT_REVEALED',
-        'This recording has not been revealed in the running challenge',
-      );
-    }
-    return {
-      itemId: item.id,
-      prompt: promptText(item.prompt),
-      score: result.answers[teamId] ?? null,
-    };
+  /** The switch is on, and a listed account created this session. */
+  private async isWanted(sessionId: string): Promise<boolean> {
+    const setting = (name: string) => this.config.get<string>(name) ?? '';
+    if (setting(VOICE_CLIP_SAVING_ENABLED).trim() !== 'true') return false;
+    const hosts = setting(VOICE_CLIP_SAVING_HOST_IDS)
+      .split(',')
+      .map((id) => id.trim())
+      .filter(Boolean);
+    if (hosts.length === 0) return false;
+    // From the stored session: nothing a phone sends is asked.
+    const session = await this.sessions.findById(sessionId);
+    return Boolean(session && hosts.includes(session.controllerActorId));
   }
-}
 
-function promptText(prompt: unknown): string {
-  const text =
-    prompt && typeof prompt === 'object'
-      ? (prompt as { ar?: unknown }).ar
-      : prompt;
-  return typeof text === 'string' ? text.trim() : '';
+  private async store(input: VoiceClipToKeep): Promise<void> {
+    // Its own random address: the clip id is known to the whole room.
+    const objectKey = `voice-clips/${randomBytes(32).toString('hex')}`;
+    const place = await this.scopeNaming.placeOf(input.itemId);
+    await this.storage.put(objectKey, input.take.buffer, input.take.mimeType);
+    let kept = false;
+    try {
+      kept = await this.records.insert({
+        _id: input.clipId,
+        sessionId: input.sessionId,
+        itemId: input.itemId,
+        prompt: input.prompt,
+        ...place,
+        score: input.score,
+        durationMs: input.durationMs ?? null,
+        mimeType: input.take.mimeType,
+        objectKey,
+        savedAt: this.clock.now(),
+      });
+    } finally {
+      // The record failed, or this take already has one.
+      if (!kept) await this.storage.remove(objectKey);
+    }
+  }
 }

@@ -9,11 +9,11 @@ const EXTENSIONS: Array<[mime: string, extension: string]> = [
 ];
 
 export function clipFileName(
-  clip: Pick<VoiceClip, "id" | "consentAt" | "mimeType">,
+  clip: Pick<VoiceClip, "id" | "savedAt" | "mimeType">,
 ): string {
   const extension =
     EXTENSIONS.find(([mime]) => clip.mimeType.startsWith(mime))?.[1] ?? "audio";
-  return `akwaan-voice-${clip.consentAt.slice(0, 10)}-${clip.id.slice(0, 8)}.${extension}`;
+  return `akwaan-voice-${clip.savedAt.slice(0, 10)}-${clip.id.slice(0, 8)}.${extension}`;
 }
 
 export const clipSeconds = (durationMs: number | null) =>
