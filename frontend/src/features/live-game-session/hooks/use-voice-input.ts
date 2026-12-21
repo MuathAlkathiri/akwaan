@@ -178,6 +178,20 @@ export interface VoiceAttemptMeta {
   errors: string[];
 }
 
+/** What the mic is doing right now, for an answer that did not come from it. */
+export interface VoiceMicStatus {
+  state: VoiceInputState | "muted";
+  eng: VoiceEngineKind;
+  /** Engines opened since the turn, item or question last changed. */
+  engines: number;
+  /** Engine errors since the last hand-over, most recent last. */
+  errors: string[];
+}
+
+/** Nothing may open the mic from a page nobody is looking at. */
+const pageHidden = () =>
+  typeof document !== "undefined" && document.visibilityState === "hidden";
+
 type EnginePhase = "off" | "starting" | "listening" | "stopping";
 
 interface EngineController {
@@ -252,10 +266,14 @@ export function useVoiceInput({
   finishSentence: () => void;
   /** Measurements of the last reading handed over; see `VoiceAttemptMeta`. */
   meta: () => VoiceAttemptMeta | undefined;
+  /** The mic as it stands now; see `VoiceMicStatus`. */
+  micStatus: () => VoiceMicStatus;
 } {
   const [state, setState] = useState<VoiceInputState>("idle");
   const [transcript, setTranscript] = useState("");
   const [muted, setMuted] = useState(false);
+  // Counts returns to the page, so each one asks again for a listen.
+  const [pageReturns, setPageReturns] = useState(0);
 
   // Single engine lifecycle controller: off → starting → listening → stopping → off.
   // Only one SpeechRecognition instance may ever be active, and a new one never
@@ -353,7 +371,7 @@ export function useVoiceInput({
   const launchRef = useRef<() => void>(() => {});
 
   const canStartNow = useCallback(() => {
-    if (!mountedRef.current) return false;
+    if (!mountedRef.current || pageHidden()) return false;
     if (!enabledRef.current || connectionRef.current !== "connected") {
       return false;
     }
@@ -458,7 +476,7 @@ export function useVoiceInput({
 
   const launchEngine = useCallback(() => {
     const ctrl = ctrlRef.current;
-    if (ctrl.phase !== "off") return;
+    if (ctrl.phase !== "off" || pageHidden()) return;
     if (!enabledRef.current || connectionRef.current !== "connected") return;
     const Recognition =
       window.SpeechRecognition ?? window.webkitSpeechRecognition;
@@ -784,6 +802,7 @@ export function useVoiceInput({
   launchRef.current = launchEngine;
 
   const start = useCallback(() => {
+    if (pageHidden()) return;
     if (!enabledRef.current || connectionRef.current !== "connected") return;
     const Recognition =
       window.SpeechRecognition ?? window.webkitSpeechRecognition;
@@ -900,6 +919,50 @@ export function useVoiceInput({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lifecycleKey]);
 
+  /**
+   * Leaving the page and coming back to it.
+   *
+   * A phone suspends a hidden page with its engine open, and may never report
+   * that the engine ended: the mic then said «أستمع» and heard nothing, on this
+   * picture and the next ones. So the engine is let go when the page is hidden,
+   * and again on return in case only the return was reported. The return then
+   * asks for a listen (whole-turn listeners only), and `reachOff` still decides
+   * when the old engine is out of the way.
+   */
+  useEffect(() => {
+    const letGo = () => {
+      // Offline has already stopped it, and owns what the player is told.
+      if (connectionRef.current !== "connected") return;
+      if (stateRef.current === "unsupported") return;
+      // A finished sentence is on its way to the caller: let it arrive.
+      if (clearTimerRef.current !== undefined) return;
+      stop("idle");
+    };
+    const comeBack = () => {
+      // Whatever failed on the way out or while hidden was not the player.
+      refusalsRef.current = 0;
+      emptyEndsRef.current = 0;
+      transientErrorsRef.current = 0;
+      setPageReturns((count) => count + 1);
+    };
+    const onVisibility = () => {
+      letGo();
+      if (!pageHidden()) comeBack();
+    };
+    // Safari's page cache can keep and restore a page without hiding it.
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) comeBack();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", letGo);
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", letGo);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, [stop]);
+
   // Cleanup on unmount: cancel all timers and abort any open engine without
   // scheduling a post-unmount restart.
   useEffect(() => {
@@ -968,7 +1031,7 @@ export function useVoiceInput({
       startRef.current();
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [autoListen, connection, enabled, muted, state]);
+  }, [autoListen, connection, enabled, muted, pageReturns, state]);
 
   // A new turn, item or question unmutes: silence is for the moment a player
   // asked for it, not for the rest of the challenge.
@@ -977,6 +1040,15 @@ export function useVoiceInput({
   }, [lifecycleKey]);
 
   const meta = useCallback(() => metaRef.current, []);
+  const micStatus = useCallback(
+    (): VoiceMicStatus => ({
+      state: mutedRef.current ? "muted" : stateRef.current,
+      eng: voiceEngineKind(),
+      engines: enginesRef.current,
+      errors: errorsRef.current.slice(-3),
+    }),
+    [],
+  );
   const finishSentence = useCallback(() => ctrlRef.current.finish?.(), []);
 
   return {
@@ -988,5 +1060,6 @@ export function useVoiceInput({
     toggleMute,
     finishSentence,
     meta,
+    micStatus,
   };
 }
