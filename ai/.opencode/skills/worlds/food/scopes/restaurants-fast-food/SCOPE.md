@@ -24,6 +24,9 @@ belong to the Food World only; calories are excluded entirely.
   والقهوه»); generic dishes that point to no single chain (a plain burger,
   fries); mascots; the dish as a cuisine (→ saudi-gulf-dishes or
   world-dishes); packaged products (→ snacks-baqala).
+- Menu questions («من المنيو», owner, 2026-12-22): permanent items on the
+  chain's own Saudi menu, asked with the chain named; sourced in
+  `menu-inside.json` and `menu-count.json` beside `items.json`.
 - Challenges: اقرأ خصمك، مين أقرب، القنبلة. لا تحرقها is not played here
   (owner, 2026-12-18): the board shows «غير متاح».
 - `excludedChallengeTypeIds`: []

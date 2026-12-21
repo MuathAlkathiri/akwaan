@@ -1,0 +1,278 @@
+{
+  "dataset": "menu-inside",
+  "scope": "food/sweets-coffee",
+  "generated": "2026-12-22",
+  "note": "«من المنيو» (owner, 2026-12-22). The chain's own Saudi menu settles what is on it. Quotes join separate menu lines with \" | \"; McDonald's quotes were read in search results, because its site refuses automated access.",
+  "rows": [
+    {
+      "key": "sbux-smallest-cup",
+      "template": "what-is-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Short is the smallest Starbucks cup in Saudi Arabia.",
+      "subject": [
+        "Starbucks",
+        "cup sizes"
+      ],
+      "prompt": "وش اسم أصغر كوب في ستاربكس؟",
+      "options": [
+        "شورت",
+        "تول",
+        "غراندي",
+        "فنتي"
+      ],
+      "reasons": [
+        "أكبر من الأصغر بدرجة",
+        "ثالث حجم",
+        "أكبر واحد فيهم"
+      ],
+      "sources": [
+        {
+          "source": "Starbucks Saudi Arabia",
+          "url": "https://www.starbucks.sa/en/article/726/the-7-sar-brew-is-here-to-stay",
+          "quote": "Prices for all sizes: Short 6 SAR, Tall 7 SAR, Grande 9 SAR, Venti 11 SAR"
+        }
+      ]
+    },
+    {
+      "key": "sbux-macchiato-syrup",
+      "template": "whats-inside",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Starbucks' Caramel Macchiato has vanilla-flavoured syrup under the caramel.",
+      "subject": [
+        "Starbucks",
+        "Caramel Macchiato"
+      ],
+      "prompt": "كراميل ماكياتو من ستاربكس فيه نكهة ثانية غير الكراميل. وش هي؟",
+      "options": [
+        "فانيلا",
+        "بندق",
+        "قرفة",
+        "جوز هند"
+      ],
+      "reasons": [
+        "مو من مكوناته",
+        "مو من مكوناته",
+        "مو من مكوناته"
+      ],
+      "sources": [
+        {
+          "source": "Starbucks Saudi Arabia",
+          "url": "https://www.starbucks.sa/en/espresso-drinks",
+          "quote": "Freshly steamed milk with vanilla-flavoured syrup, marked with espresso and finished with caramel sauce"
+        }
+      ]
+    },
+    {
+      "key": "drcafe-biggest-cup",
+      "template": "what-is-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Jumbo is the largest dr.CAFE cup.",
+      "subject": [
+        "dr.CAFE",
+        "cup sizes"
+      ],
+      "prompt": "وش اسم أكبر كوب في د. كيف؟",
+      "options": [
+        "جامبو",
+        "فنتي",
+        "غراندي",
+        "تول"
+      ],
+      "reasons": [
+        "هذا اسم الكبير في ستاربكس",
+        "أصغر منه بدرجة",
+        "ثاني أصغر حجم"
+      ],
+      "sources": [
+        {
+          "source": "dr.CAFE COFFEE Saudi Arabia",
+          "url": "https://drcafe.com/en-sa/menu/168?def=1",
+          "quote": "Size | Short | Tall | Grande | Jumbo"
+        }
+      ]
+    },
+    {
+      "key": "barns-pretzel",
+      "template": "what-is-it",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Barn's sells pretzels filled with spinach and cheese, or turkey and cheese.",
+      "subject": [
+        "Barn's",
+        "pretzels"
+      ],
+      "prompt": "بارنز عندهم بريتزل بالجبن نوعين: واحد مع تركي، والثاني مع وش؟",
+      "options": [
+        "سبانخ",
+        "زعتر",
+        "زيتون",
+        "هلابينو"
+      ],
+      "reasons": [
+        "مو حشوة البريتزل عندهم",
+        "مو حشوة البريتزل عندهم",
+        "مو حشوة البريتزل عندهم"
+      ],
+      "sources": [
+        {
+          "source": "Barn's",
+          "url": "https://www.barns.com.sa/ar/our-menu",
+          "quote": "بريتزل تركي وجبنة | بريتزل سبانخ وجبنة"
+        }
+      ]
+    },
+    {
+      "key": "barns-croissant-sticks",
+      "template": "whats-inside",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Barn's croissant sticks are filled with KitKat.",
+      "subject": [
+        "Barn's",
+        "Croissant Sticks"
+      ],
+      "prompt": "«أعواد كرواسون» من بارنز، وش حشوتها؟",
+      "options": [
+        "كيت كات",
+        "كيندر",
+        "لوتس",
+        "سنيكرز"
+      ],
+      "reasons": [
+        "مو حشوة أعواد الكرواسون",
+        "مو حشوة أعواد الكرواسون",
+        "مو حشوة أعواد الكرواسون"
+      ],
+      "sources": [
+        {
+          "source": "Barn's",
+          "url": "https://www.barns.com.sa/ar/product/product-details?product_id=403",
+          "quote": "اعواد كرواسون | رقائق الكرواسون المقرمشة وحشوة كيت كات"
+        }
+      ]
+    },
+    {
+      "key": "barns-bubble-gum",
+      "template": "what-is-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Barn's sells a cold sparkling drink that tastes of bubble gum.",
+      "subject": [
+        "Barn's",
+        "Bubble Gum Sparkler"
+      ],
+      "prompt": "أي طعم من هذي تلقاه في مشروب بارد من منيو بارنز؟",
+      "options": [
+        "علكة",
+        "فشار",
+        "معمول",
+        "غزل البنات"
+      ],
+      "reasons": [
+        "مو في مشروبات بارنز",
+        "مو في مشروبات بارنز",
+        "مو في مشروبات بارنز"
+      ],
+      "sources": [
+        {
+          "source": "Barn's",
+          "url": "https://www.barns.com.sa/ar/product/product-details?product_id=372",
+          "quote": "بابل جام سباركلر | مشروب منعش يجمع بين طعم العلكة اللذيذ والمشروبات الغازية"
+        }
+      ]
+    },
+    {
+      "key": "barns-french-coffee",
+      "template": "whats-inside",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Barn's French coffee is flavoured with hazelnut and caramel.",
+      "subject": [
+        "Barn's",
+        "French coffee"
+      ],
+      "prompt": "القهوة الفرنسية من بارنز، أي مكسرات نكهتها فيها؟",
+      "options": [
+        "بندق",
+        "لوز",
+        "فستق",
+        "بيكان"
+      ],
+      "reasons": [
+        "مو نكهة القهوة الفرنسية عندهم",
+        "مو نكهة القهوة الفرنسية عندهم",
+        "البيكان في مشروب ثاني عندهم: آيس بيكان"
+      ],
+      "sources": [
+        {
+          "source": "Barn's",
+          "url": "https://www.barns.com.sa/ar/product/product-details?product_id=116",
+          "quote": "قهوة فرنسية | قهوة عطريه مع مزيج من القهوة المطحونة ناعماً مع الكراميل ونكهة البندق وماء"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Sahlab at Barn's",
+      "reason": "Barn's own description calls it a winter drink, so it is seasonal."
+    },
+    {
+      "what": "Biscuit in dr.CAFE's honey cake",
+      "reason": "The English menu says Lotus; the Arabic one says the caramel only tastes like it."
+    },
+    {
+      "what": "What is not in dr.CAFE's halloumi panini",
+      "reason": "The Arabic and English descriptions differ, and few would remember it."
+    },
+    {
+      "what": "What dr.CAFE prints on the Selfie Latte",
+      "reason": "The answer is in the question."
+    },
+    {
+      "what": "Half Million",
+      "reason": "No official menu was found, and delivery apps alone do not prove a fact."
+    },
+    {
+      "what": "A مين أقرب family for this Scope",
+      "reason": "Five counts were tried and one was worth asking (7 stuffed dates in dr.CAFE's box): the rest were wrong, guessed by everyone, or a package nobody orders. One question is not a family."
+    },
+    {
+      "what": "Iced tea flavour at Tim Hortons",
+      "reason": "Removed by the owner (2026-12-22): the only Saudi menu found is in a file named «OLD MENU»."
+    },
+    {
+      "what": "Which wrap Tim Hortons sells",
+      "reason": "Removed by the owner (2026-12-22): same «OLD MENU» file."
+    },
+    {
+      "what": "The herb in Tim Hortons' halloumi English muffin",
+      "reason": "Removed by the owner (2026-12-22): same «OLD MENU» file."
+    },
+    {
+      "what": "Topping of dr.CAFE's salted caramel cronut",
+      "reason": "Removed by the owner (2026-12-22): marked sold out on the menu."
+    },
+    {
+      "what": "What the fettuccine is in Barn's «فتوتشيني كريب»",
+      "reason": "Removed by the owner (2026-12-22): it reads like a riddle, a style already rejected."
+    }
+  ]
+}
