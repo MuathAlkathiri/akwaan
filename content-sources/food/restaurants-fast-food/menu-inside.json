@@ -1,0 +1,675 @@
+{
+  "dataset": "menu-inside",
+  "scope": "food/restaurants-fast-food",
+  "generated": "2026-12-22",
+  "note": "«من المنيو» (owner, 2026-12-22). The chain's own Saudi menu settles what is on it. Quotes join separate menu lines with \" | \"; McDonald's quotes were read in search results, because its site refuses automated access.",
+  "rows": [
+    {
+      "key": "mcd-big-mac-not",
+      "template": "not-in-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "McDonald's Big Mac in Saudi Arabia has lettuce, onions and pickles but no tomato.",
+      "subject": [
+        "McDonald's",
+        "Big Mac"
+      ],
+      "prompt": "أي إضافة من هذي مو موجودة في البيج ماك؟",
+      "options": [
+        "طماطم",
+        "بصل",
+        "مخلل",
+        "خس"
+      ],
+      "reasons": [
+        "البصل من مكوناته",
+        "المخلل من مكوناته",
+        "الخس من مكوناته"
+      ],
+      "sources": [
+        {
+          "source": "McDonald's Saudi Arabia",
+          "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/product/big-mac.html",
+          "quote": "American cheese, shredded lettuce, onions and pickles top it off"
+        }
+      ]
+    },
+    {
+      "key": "baik-ice-cream-not",
+      "template": "not-in-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "ALBAIK sells strawberry, chocolate and vanilla ice cream, and no mango.",
+      "subject": [
+        "ALBAIK",
+        "ice cream"
+      ],
+      "prompt": "أي نكهة آيس كريم ما تلقاها في البيك؟",
+      "options": [
+        "مانجو",
+        "فراولة",
+        "فانيلا",
+        "شوكولاتة"
+      ],
+      "reasons": [
+        "الفراولة في منيو البيك",
+        "الفانيلا في منيو البيك",
+        "الشوكولاتة في منيو البيك"
+      ],
+      "sources": [
+        {
+          "source": "ALBAIK",
+          "url": "https://www.albaik.com/menu",
+          "quote": "Chocolate Ice Cream | Strawberry Ice Cream | Vanilla Ice Cream"
+        }
+      ]
+    },
+    {
+      "key": "baik-soda-not",
+      "template": "not-in-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "ALBAIK serves Pepsi, Seven Up, Mirinda and Shani, not Coca-Cola.",
+      "subject": [
+        "ALBAIK",
+        "soft drinks"
+      ],
+      "prompt": "أي مشروب غازي ما تلقاه في البيك؟",
+      "options": [
+        "كوكاكولا",
+        "سفن أب",
+        "ميرندا",
+        "شاني"
+      ],
+      "reasons": [
+        "السفن أب في منيو البيك",
+        "الميرندا في منيو البيك",
+        "الشاني في منيو البيك"
+      ],
+      "sources": [
+        {
+          "source": "ALBAIK",
+          "url": "https://www.albaik.com/menu",
+          "quote": "Pepsi | Pepsi - Diet | Seven Up | Mirinda | Mirinda-Citrus | … | Shani | Seven Up Diet"
+        }
+      ]
+    },
+    {
+      "key": "baik-sauce-not",
+      "template": "not-in-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "ALBAIK lists garlic, cocktail, tahina and nugget sauces, and no ranch.",
+      "subject": [
+        "ALBAIK",
+        "sauces"
+      ],
+      "prompt": "أي صوص من هذي مو في منيو البيك؟",
+      "options": [
+        "رانش",
+        "كوكتيل",
+        "طحينة",
+        "ثوم"
+      ],
+      "reasons": [
+        "صوص الكوكتيل في منيو البيك",
+        "صوص الطحينة في منيو البيك",
+        "صوص الثوم في منيو البيك"
+      ],
+      "sources": [
+        {
+          "source": "ALBAIK",
+          "url": "https://www.albaik.com/menu",
+          "quote": "Tahina Sauce | Cocktail Sauce | Nugget Sauce | Garlic Sauce"
+        }
+      ]
+    },
+    {
+      "key": "pj-garden-not",
+      "template": "not-in-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Papa Johns' Garden Special vegetable pizza has tomatoes, mushrooms, olives, peppers and onions, and no corn.",
+      "subject": [
+        "Papa Johns",
+        "Garden Special"
+      ],
+      "prompt": "بيتزا الخضار «الحديقة الخاصة» (جاردن سبيشل) من بابا جونز، وش اللي مو فيها؟",
+      "options": [
+        "ذرة",
+        "فطر",
+        "زيتون",
+        "فلفل أخضر"
+      ],
+      "reasons": [
+        "الفطر من مكوناتها",
+        "الزيتون الأسود من مكوناتها",
+        "الفلفل الأخضر من مكوناتها"
+      ],
+      "sources": [
+        {
+          "source": "Papa Johns Saudi Arabia",
+          "url": "https://www.papajohns.sa/ar/menu",
+          "quote": "الحديقة الخاصة | طماطم طازجة, فطر طازج, زيتون اسود, فلفل اخضر مع بصل و صوص بيتزا"
+        },
+        {
+          "source": "Papa Johns Saudi Arabia",
+          "url": "https://www.papajohns.sa/menu",
+          "quote": "Garden Special | loaded with tomatoes, mushrooms, black olives, green peppers and onions"
+        }
+      ]
+    },
+    {
+      "key": "noura-juice-not",
+      "template": "not-in-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Mama Noura's juice list has melon, carrot and kiwi, and no watermelon.",
+      "subject": [
+        "Mama Noura",
+        "juices"
+      ],
+      "prompt": "أي عصير ما تلقاه في منيو ماما نورة؟",
+      "options": [
+        "بطيخ",
+        "جزر",
+        "كيوي",
+        "شمام"
+      ],
+      "reasons": [
+        "عصير الجزر في المنيو",
+        "عصير الكيوي في المنيو",
+        "عصير الشمام في المنيو"
+      ],
+      "sources": [
+        {
+          "source": "Mama Noura",
+          "url": "https://mamanoura.com/menu",
+          "quote": "عصير الكيوي | عصير الأناناس | عصير الجريب فروت | عصير الشمام | عصير الجزر | عصير الموز بالحليب | عصير الأفوكادو"
+        }
+      ]
+    },
+    {
+      "key": "shawarmer-saji-not",
+      "template": "not-in-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Shawarmer's Saji has fries, pickles and mutawam sauce, and no lettuce.",
+      "subject": [
+        "Shawarmer",
+        "Saji"
+      ],
+      "prompt": "«صاجي» من شاورمر، وش اللي مو موجود جوا اللفة؟",
+      "options": [
+        "خس",
+        "بطاطس",
+        "مخلل",
+        "صوص ثوم"
+      ],
+      "reasons": [
+        "البطاطس داخل اللفة",
+        "المخلل داخل اللفة",
+        "صوص المتوم داخل اللفة"
+      ],
+      "sources": [
+        {
+          "source": "Shawarmer",
+          "url": "https://shawarmer.com/en",
+          "quote": "Saji | Chicken shawarma in saji bread with fries, pickles, and mutawam sauce"
+        }
+      ]
+    },
+    {
+      "key": "mcd-arabia-sauce",
+      "template": "whats-inside",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "McDonald's Chicken McArabia comes with garlic sauce.",
+      "subject": [
+        "McDonald's",
+        "Chicken McArabia"
+      ],
+      "prompt": "وش الصوص اللي يجي في «ماك أرابيا تشيكن»؟",
+      "options": [
+        "صوص ثوم",
+        "طحينة",
+        "باربكيو",
+        "هني ماسترد"
+      ],
+      "reasons": [
+        "يجي مع الشاورما، مو مع الماك أرابيا",
+        "صوص تغميس، مو صوص الماك أرابيا",
+        "صوص تغميس، مو صوص الماك أرابيا"
+      ],
+      "sources": [
+        {
+          "source": "McDonald's Saudi Arabia",
+          "url": "https://www.mcdonalds.com/sa/en-sa/jeddah/product/mcarabia-chicken.html",
+          "quote": "Two Halal grilled chicken patties with lettuce, tomatoes, onions and flavorful garlic sauce held together by Arabic bread"
+        }
+      ]
+    },
+    {
+      "key": "mcd-filet-cheese",
+      "template": "whats-inside",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "McDonald's Filet-O-Fish has cheddar cheese with the fish and tartar sauce.",
+      "subject": [
+        "McDonald's",
+        "Filet-O-Fish"
+      ],
+      "prompt": "فتحت ساندوتش «فيليه أو فيش» من ماكدونالدز. وش بتلقى مع السمك والصوص؟",
+      "options": [
+        "شريحة جبن",
+        "خس",
+        "طماطم",
+        "كول سلو"
+      ],
+      "reasons": [
+        "ما فيه خس",
+        "ما فيه طماطم",
+        "ما فيه كول سلو"
+      ],
+      "sources": [
+        {
+          "source": "McDonald's Saudi Arabia",
+          "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/product/filet-o-fish.html",
+          "quote": "topped with processed cheddar cheese and tangy tartar sauce on a fresh bun"
+        }
+      ]
+    },
+    {
+      "key": "cinnabon-frosting",
+      "template": "whats-inside",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Cinnabon's white frosting is cream cheese frosting.",
+      "subject": [
+        "Cinnabon",
+        "MiniBon"
+      ],
+      "prompt": "الكريمة البيضا اللي فوق رول سينابون، وش أساسها؟",
+      "options": [
+        "جبن كريمي",
+        "مارشميلو",
+        "شوكولاتة بيضا",
+        "حليب مكثف"
+      ],
+      "reasons": [
+        "قوامها يشبهه، بس مو منه",
+        "لونها يشبهها، بس مو منها",
+        "حلاوتها تشبهه، بس مو منه"
+      ],
+      "sources": [
+        {
+          "source": "Cinnabon Saudi Arabia",
+          "url": "https://cinnabon-ksa.com/bakery-menu/",
+          "quote": "oven-fresh with Cinnabon Makara® Cinnamon and signature cream cheese frosting"
+        }
+      ]
+    },
+    {
+      "key": "pj-hawaiian-meat",
+      "template": "whats-inside",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Papa Johns' Hawaiian pizza in Saudi Arabia is pineapple with smoked turkey.",
+      "subject": [
+        "Papa Johns",
+        "Hawaiian"
+      ],
+      "prompt": "بيتزا «هاوايان» من بابا جونز، وش يجي مع الأناناس؟",
+      "options": [
+        "ديك رومي مدخن",
+        "دجاج مشوي",
+        "لحم مفروم",
+        "روبيان"
+      ],
+      "reasons": [
+        "يجي في البيتزا المكسيكية عندهم",
+        "يجي في بيتزا الهوت آند سبايسي عندهم",
+        "إضافة عندهم، بس مو في الهاوايان"
+      ],
+      "sources": [
+        {
+          "source": "Papa Johns Saudi Arabia",
+          "url": "https://www.papajohns.sa/ar/menu",
+          "quote": "هاوايان | تركي مدخن مع الاناناس"
+        },
+        {
+          "source": "Papa Johns Saudi Arabia",
+          "url": "https://www.papajohns.sa/menu",
+          "quote": "Hawaiian | Get a taste of the tropics with sweet, juicy pineapple and smoked turkey"
+        }
+      ]
+    },
+    {
+      "key": "herfy-crunchy-chips",
+      "template": "whats-inside",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Herfy's Crunchy Tortilla sandwich has crunchy chips inside.",
+      "subject": [
+        "Herfy",
+        "Crunchy Tortilla"
+      ],
+      "prompt": "ساندوتش «تورتيلا كرانشي» من هرفي، وش حاطين مع الدجاج عشان يقرمش؟",
+      "options": [
+        "شيبس",
+        "بصل مقلي",
+        "خبز محمص",
+        "مكسرات"
+      ],
+      "reasons": [
+        "مو من مكوناته",
+        "مو من مكوناته",
+        "مو من مكوناته"
+      ],
+      "sources": [
+        {
+          "source": "Herfy sandwich menu, July 2026",
+          "url": "https://herfy.com/wp-content/uploads/2026/07/SandwichesAr_page_1.jpg",
+          "quote": "تورتيلا كرانشي | شرائح دجاج حارة في خبز تورتيلا دافئ مع خس طازج، رقائق مقرمشة ومايونيز حار مميز"
+        },
+        {
+          "source": "Herfy sandwich menu",
+          "url": "https://herfy.com/wp-content/uploads/2025/02/Herfy-Sandwiches_compressed.pdf",
+          "quote": "Crunchy Tortilla Sandwich | Spicy chicken strips in a tortilla with fresh lettuce, crunchy chips, and our signature spicy Mayo"
+        }
+      ]
+    },
+    {
+      "key": "bizz-meltizzr-bread",
+      "template": "whats-inside",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Burgerizzr's Meltizzr comes in potato bread.",
+      "subject": [
+        "Burgerizzr",
+        "Meltizzr"
+      ],
+      "prompt": "برجر «ميلتايززر» من برقرايززر، وش نوع خبزه؟",
+      "options": [
+        "خبز بطاطس",
+        "بريوش",
+        "تورتيلا",
+        "خبز عربي"
+      ],
+      "reasons": [
+        "هذا خبز الكلاسيك عندهم",
+        "هذا خبز ساندوتش التورتيلا عندهم",
+        "مو خبز الميلتايززر"
+      ],
+      "sources": [
+        {
+          "source": "Burgerizzr",
+          "url": "https://www.burgerizzr.com/menu",
+          "quote": "Meltizzr Beef Burger | Fresh grilled beef burger with delicious and light potato bread"
+        }
+      ]
+    },
+    {
+      "key": "bizz-keto-wrap",
+      "template": "whats-inside",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Burgerizzr's keto burger is wrapped in lettuce instead of bread.",
+      "subject": [
+        "Burgerizzr",
+        "Keto Burger"
+      ],
+      "prompt": "برجر «كيتو» من برقرايززر ما فيه خبز. وش حاطين بداله؟",
+      "options": [
+        "خس",
+        "شرايح جبن",
+        "بيض",
+        "باذنجان"
+      ],
+      "reasons": [
+        "مو اللي بدال الخبز عندهم",
+        "مو اللي بدال الخبز عندهم",
+        "مو اللي بدال الخبز عندهم"
+      ],
+      "sources": [
+        {
+          "source": "Burgerizzr",
+          "url": "https://www.burgerizzr.com/menu",
+          "quote": "Classic Beef Keto Burger | Classic Keto burger with fresh and delicious meat wrapped with lettuce"
+        }
+      ]
+    },
+    {
+      "key": "baik-falafel",
+      "template": "what-is-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "ALBAIK sells falafel meals, snacks and sandwiches.",
+      "subject": [
+        "ALBAIK",
+        "falafel"
+      ],
+      "prompt": "أي وحدة من هذي تقدر تطلبها من البيك؟",
+      "options": [
+        "فلافل",
+        "بيتزا",
+        "كبدة",
+        "مكرونة"
+      ],
+      "reasons": [
+        "مو في منيو البيك",
+        "مو في منيو البيك",
+        "مو في منيو البيك"
+      ],
+      "sources": [
+        {
+          "source": "ALBAIK",
+          "url": "https://www.albaik.com/menu",
+          "quote": "Falafel Meal | Falafel Nuggets | Falafel Snacks | Falafel Sandwich"
+        }
+      ]
+    },
+    {
+      "key": "baik-maamoul",
+      "template": "what-is-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "ALBAIK sells its own maamoul.",
+      "subject": [
+        "ALBAIK",
+        "maamoul"
+      ],
+      "prompt": "أي حلا من هذي تلقاه في منيو البيك؟",
+      "options": [
+        "معمول",
+        "بسبوسة",
+        "كنافة",
+        "لقيمات"
+      ],
+      "reasons": [
+        "مو في منيو البيك",
+        "مو في منيو البيك",
+        "مو في منيو البيك"
+      ],
+      "sources": [
+        {
+          "source": "ALBAIK",
+          "url": "https://www.albaik.com/menu",
+          "quote": "Vanilla Ice Cream | ALBAIK Maamoul | Pepsi"
+        }
+      ]
+    },
+    {
+      "key": "dunkin-munchkins",
+      "template": "what-is-it",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Dunkin's Munchkins are doughnut holes, small round doughnut balls.",
+      "subject": [
+        "Dunkin'",
+        "Munchkins"
+      ],
+      "prompt": "طلبت علبة «مانشكنز» من دانكن. وش بتلقى فيها؟",
+      "options": [
+        "كور دونات صغيرة",
+        "كوكيز ميني",
+        "براونيز مقطّع",
+        "كرواسون ميني"
+      ],
+      "reasons": [
+        "مو هذي المانشكنز",
+        "مو هذي المانشكنز",
+        "مو هذي المانشكنز"
+      ],
+      "sources": [
+        {
+          "source": "Dunkin' Saudi Arabia",
+          "url": "https://www.dunkinksa.com/",
+          "quote": "25pcs Assorted Munchkins | Glazed Cake Munchkins"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dunkin%27_Donuts",
+          "quote": "doughnut holes branded as Munchkins"
+        },
+        {
+          "source": "Tasting Table",
+          "url": "https://www.tastingtable.com/1768306/look-back-50-years-dunkin-donuts-munchkins/",
+          "quote": "Munchkins: the company's signature version of donut holes"
+        }
+      ]
+    },
+    {
+      "key": "pj-calamari",
+      "template": "what-is-it",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Papa Johns Saudi Arabia lists calamari among its pizza toppings.",
+      "subject": [
+        "Papa Johns",
+        "toppings"
+      ],
+      "prompt": "أي وحدة من هذي إضافة حقيقية للبيتزا عند بابا جونز السعودية؟",
+      "options": [
+        "كاليماري",
+        "كبدة",
+        "بيض",
+        "بطاطس"
+      ],
+      "reasons": [
+        "مو في قائمة إضافاتهم",
+        "مو في قائمة إضافاتهم",
+        "تجي طبق جانبي، مو إضافة"
+      ],
+      "sources": [
+        {
+          "source": "Papa Johns Saudi Arabia",
+          "url": "https://www.papajohns.sa/ingredients",
+          "quote": "Fish And Seafood | Anchovy filets | Shrimp | Calamari"
+        }
+      ]
+    },
+    {
+      "key": "dunkin-date-muffin",
+      "template": "what-is-it",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Dunkin' in Saudi Arabia sells a dates muffin.",
+      "subject": [
+        "Dunkin'",
+        "muffins"
+      ],
+      "prompt": "أي مافن من هذي تلقاه في دانكن السعودية؟",
+      "options": [
+        "مافن تمر",
+        "مافن هيل",
+        "مافن زعفران",
+        "مافن طحينة"
+      ],
+      "reasons": [
+        "مو في منيو دانكن",
+        "مو في منيو دانكن",
+        "مو في منيو دانكن"
+      ],
+      "sources": [
+        {
+          "source": "Dunkin' Saudi Arabia",
+          "url": "https://www.dunkinksa.com/",
+          "quote": "Apple Muffin | Blueberry Muffin | Chocolate Muffin | Dates Muffin | Vanilla Muffin"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Boston Cream filling (Dunkin')",
+      "reason": "The Saudi menu does not describe it, and delivery listings say Bavarian cream while other sources say custard."
+    },
+    {
+      "what": "Nuts in Pralines 'n Cream (Baskin-Robbins)",
+      "reason": "Pecan is confirmed for the US and the UAE only; no readable Saudi page."
+    },
+    {
+      "what": "Whopper cooked over flame (Burger King)",
+      "reason": "The only Saudi source found is one press release from 2012."
+    },
+    {
+      "what": "What is not in Super Herfy",
+      "reason": "The 2025 menu shows no pickles; the July 2026 menu lists them."
+    },
+    {
+      "what": "Meat of the Herfy Tower burger",
+      "reason": "No longer on the July 2026 menu."
+    },
+    {
+      "what": "Karak at Dunkin'",
+      "reason": "The readable page is only part of the drinks menu, so the wrong options could not be ruled out."
+    },
+    {
+      "what": "What is left for you to do in the Burgerizzr BBQ box",
+      "reason": "The answer is in the question, and lighting the coals is also a fair answer."
+    },
+    {
+      "what": "KFC, Popeyes, Domino's, Pizza Hut, Little Caesars, Hardee's, Subway, Kudu, Al Tazaj, Krispy Kreme and others",
+      "reason": "No readable official Saudi menu: the site blocks automated access, needs an app, or lists no details."
+    }
+  ]
+}
