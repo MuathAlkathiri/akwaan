@@ -281,6 +281,18 @@ export class GeminiImageTextCleanerProvider {
     return this.maxPerJob > 0;
   }
 
+  /**
+   * The OpenRouter account that pays for cleaning, for a balance check; null
+   * when cleaning is off, goes to Google, or its URL names no API root.
+   */
+  openRouterAccount(): { apiKey: string; apiRoot: string } | null {
+    if (!this.isEnabled() || this.transport !== 'openrouter') return null;
+    const apiRoot = /^(https:\/\/.+)\/chat\/completions$/.exec(
+      this.getBaseUrl(),
+    )?.[1];
+    return apiRoot ? { apiKey: this.getApiKey(), apiRoot } : null;
+  }
+
   async cleanLeakedText(
     input: GeminiImageTextCleanInput,
   ): Promise<GeminiImageTextCleanResult> {

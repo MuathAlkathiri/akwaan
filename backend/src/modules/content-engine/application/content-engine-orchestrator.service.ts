@@ -64,6 +64,10 @@ import {
   hasIncompleteHistoricalVerification,
 } from './deterministic-screen.service';
 import { EngineBudgetService } from './engine-budget.service';
+import {
+  EngineCreditCheckService,
+  type CreditCheckBatch,
+} from './engine-credit-check.service';
 import { FactVerificationService } from './fact-verification.service';
 import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
 import {
@@ -183,6 +187,8 @@ export class ContentEngineOrchestratorService {
     private readonly songLengths?: SongLengthQuestionService,
     @Optional()
     private readonly dishes?: LaTahriqhaDishService,
+    @Optional()
+    private readonly credits?: EngineCreditCheckService,
   ) {}
 
   /** The dish records a composed لا تحرقها item is checked against. */
@@ -407,18 +413,6 @@ export class ContentEngineOrchestratorService {
           jobId: job.jobId,
           leaseEpoch: job.leaseEpoch,
           reason: provenance.reason!,
-        });
-        return;
-      }
-
-      // A spent search balance would leave every question of the batch
-      // without a fact check, a judgement or a picture: refuse before the
-      // paid generation rather than after it.
-      if (!rows.length && this.searchCreditsSpent()) {
-        await this.jobs.awaitReview({
-          jobId: job.jobId,
-          leaseEpoch: job.leaseEpoch,
-          reason: SEARCH_CREDITS_EXHAUSTED,
         });
         return;
       }
@@ -707,7 +701,25 @@ export class ContentEngineOrchestratorService {
       const rounds: ReplacementRound[] = [
         ...(existingJob?.replacementRounds ?? []),
       ];
+      const creditBatch: CreditCheckBatch = {
+        mechanicKey: job.mechanicKey,
+        scopeKey: job.scopeKey,
+        slots: plannedBatch?.slots,
+        families: context.canonicalFamilies?.families,
+      };
       if (!rows.length) {
+        // A spent search balance would leave every question of the batch
+        // without a fact check or a picture: refuse before the paid
+        // generation rather than after it.
+        const spent = await this.spentSearchService(creditBatch);
+        if (spent) {
+          await this.jobs.awaitReview({
+            jobId: job.jobId,
+            leaseEpoch: job.leaseEpoch,
+            reason: `${SEARCH_CREDITS_EXHAUSTED}: ${spent}`,
+          });
+          return;
+        }
         await write({
           count: expectedCount,
           generationPlan: pinnedPlan ?? undefined,
@@ -747,7 +759,7 @@ export class ContentEngineOrchestratorService {
           )
             break;
           if (
-            this.searchCreditsSpent() ||
+            (await this.spentSearchService(creditBatch)) ||
             nothingButServiceFailures(rows, rounds.at(-1)?.firstOrdinal ?? 0)
           ) {
             stoppedBy = 'service_down';
@@ -1266,16 +1278,26 @@ export class ContentEngineOrchestratorService {
     }
   }
 
-  private searchCreditsSpent(): boolean {
-    return (
+  /**
+   * The spent search service this batch needs, from its live balance. Without
+   * the credit check wired only a recent refusal is known.
+   */
+  private async spentSearchService(
+    batch: CreditCheckBatch,
+  ): Promise<'serper' | 'brave' | null> {
+    if (this.credits) return this.credits.spentSearchService(batch);
+    if (
       serperCreditsExhausted(
         this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY),
-      ) ||
-      (braveSearchEnabled(this.config) &&
-        braveCreditsExhausted(
-          this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
-        ))
-    );
+      )
+    )
+      return 'serper';
+    return braveSearchEnabled(this.config) &&
+      braveCreditsExhausted(
+        this.config?.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+      )
+      ? 'brave'
+      : null;
   }
 
   private async stopIfCancelled(job: LeasedJob): Promise<boolean> {

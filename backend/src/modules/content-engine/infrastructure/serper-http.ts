@@ -32,6 +32,11 @@ export class SerperRateGate {
     this.creditsExhaustedAt = (this.options.now ?? Date.now)();
   }
 
+  /** The balance was read and holds credit again. */
+  clearCreditsExhausted(): void {
+    this.creditsExhaustedAt = null;
+  }
+
   creditsExhausted(): boolean {
     if (this.creditsExhaustedAt === null) return false;
     const now = (this.options.now ?? Date.now)();

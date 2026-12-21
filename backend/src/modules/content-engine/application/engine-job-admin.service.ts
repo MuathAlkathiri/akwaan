@@ -106,6 +106,11 @@ import {
 import { braveSearchEnabled } from '../domain/engine-media-flags';
 import { braveCreditsExhausted } from '../infrastructure/brave-rate-gate';
 import { serperCreditsExhausted } from '../infrastructure/serper-http';
+import type { CreditNotice } from '../domain/service-credits';
+import {
+  EngineCreditCheckService,
+  type CreditCheckBatch,
+} from './engine-credit-check.service';
 import { SEARCH_CREDITS_EXHAUSTED } from '../domain/search-request-budget';
 import {
   composedSlotCount,
@@ -274,6 +279,7 @@ export class EngineJobAdminService {
      */
     @Optional() private readonly composedVisuals?: ComposedVisualService,
     @Optional() private readonly queue?: EngineJobQueueService,
+    @Optional() private readonly credits?: EngineCreditCheckService,
   ) {}
 
   /**
@@ -303,6 +309,26 @@ export class EngineJobAdminService {
     } catch (error) {
       return `UNAVAILABLE: ${error instanceof Error ? error.message : String(error)}`;
     }
+  }
+
+  /** The spent search service this batch needs; see `EngineCreditCheckService`. */
+  private async spentSearchService(
+    batch: CreditCheckBatch,
+  ): Promise<'serper' | 'brave' | null> {
+    if (this.credits)
+      return this.credits.spentSearchService(batch, { preview: true });
+    if (
+      serperCreditsExhausted(
+        this.config.get<string>(ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY),
+      )
+    )
+      return 'serper';
+    return braveSearchEnabled(this.config) &&
+      braveCreditsExhausted(
+        this.config.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
+      )
+      ? 'brave'
+      : null;
   }
 
   private truthy(key: string): boolean {
@@ -1440,6 +1466,8 @@ export class EngineJobAdminService {
     diagnostic?: PreflightDiagnostic;
     blockedCode?: string;
     blockedReason?: string;
+    /** A balance the batch may need more of. It can still be submitted. */
+    creditNotices?: CreditNotice[];
     /** With BATCH_EXCEEDS_FAMILY_ROOM: the most questions that fit now. */
     maxTargetCount?: number;
     ruleConflicts?: RuleConflict[];
@@ -1689,15 +1717,20 @@ export class EngineJobAdminService {
 
       // The runtime refuses such a batch before generating; saying so here
       // keeps the production list from queueing batches that would only be parked.
-      const serperCreditsSpent = serperCreditsExhausted(
-        this.config.get<string>(ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY),
-      );
-      const braveCreditsSpent =
-        braveSearchEnabled(this.config) &&
-        braveCreditsExhausted(
-          this.config.get<string>(ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY),
-        );
-      const searchCreditsSpent = serperCreditsSpent || braveCreditsSpent;
+      const creditBatch = {
+        mechanicKey: resolvedMechanicKey!,
+        scopeKey: resolvedScopeKey!,
+        slots: generationPlan.slots,
+        families: resolvedContext?.canonicalFamilies?.families,
+      };
+      const spentService = await this.spentSearchService(creditBatch);
+      const searchCreditsSpent = spentService !== null;
+      const cleaningLow = await this.credits?.cleaningCreditLow(creditBatch, {
+        preview: true,
+      });
+      const creditNotices: CreditNotice[] = cleaningLow
+        ? [{ service: 'openrouter', state: 'low' }]
+        : [];
       const submissionReady =
         readiness.submissionReady &&
         withinBatchCap &&
@@ -1718,9 +1751,9 @@ export class EngineJobAdminService {
           ? `BATCH_CAP_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds batch cap ${batchCapMicros} micros`
           : !withinMonthlyBudget
             ? `MONTHLY_BUDGET_EXCEEDED: estimated total job cost ${totalEstimatedMicros} micros exceeds available monthly budget ${budget.availableMicros} micros`
-            : serperCreditsSpent
-              ? `${SEARCH_CREDITS_EXHAUSTED}: Serper balance is spent; top it up in the Serper dashboard, then wait up to five minutes`
-              : braveCreditsSpent
+            : spentService === 'serper'
+              ? `${SEARCH_CREDITS_EXHAUSTED}: Serper balance is spent; top it up in the Serper dashboard, then try again in a minute`
+              : spentService === 'brave'
                 ? `${SEARCH_CREDITS_EXHAUSTED}: Brave Search answered 402; top up its balance, then wait up to five minutes`
                 : undefined;
 
@@ -1753,6 +1786,7 @@ export class EngineJobAdminService {
         budget,
         generatorSupported: true,
         ...(blockedCode ? { blockedCode, blockedReason } : {}),
+        ...(creditNotices.length ? { creditNotices } : {}),
       };
     } catch (error) {
       if (error instanceof BatchExceedsFamilyRoomError) {
