@@ -11,14 +11,17 @@
  *
  * The page is laid out as if the screen were the reference size and then
  * drawn at the screen's real size: `scale = min(width / REF_W, height / REF_H)`.
- * A television gets the laptop's layout, larger; a small laptop gets it a
- * little smaller. `FitStage` then fits a Match stage inside that, exactly as it
+ * A television gets the laptop's layout, larger. A Match screen on a small
+ * laptop gets it a little smaller; a page of the website never shrinks (see
+ * `hostScaleModeFor`). `FitStage` then fits a Match stage inside that, exactly as it
  * did on the laptop — the two zooms multiply, and because the region FitStage
  * measures is already in reference-sized px, it lands on the same zoom it
  * chose on the laptop.
  *
  * Phones (below `md`) and admin are left alone: a phone is held at arm's
- * length and has its own layout, and admin is a tool, not a room.
+ * length and has its own layout, and admin is a tool, not a room. The site's
+ * reading pages (prices, FAQ) grow with home on a television, so the shared
+ * header never changes size between them.
  *
  * Zoom multiplies viewport units too (`100vh` under a zoom of 2 is two screens
  * tall), so the page exposes `--host-zoom` and viewport-relative sizes on host
@@ -38,43 +41,79 @@
  */
 export const HOST_SCALE_REFERENCE_WIDTH = 1440;
 export const HOST_SCALE_REFERENCE_HEIGHT = 810;
-/** Below this the laptop's layout is too small to read; it scrolls instead. */
+/** A Match screen below this is too small to read; it scrolls instead. */
 export const HOST_SCALE_MIN = 0.8;
 /** Past this a 4K screen would draw single words the size of a poster. */
 export const HOST_SCALE_MAX = 2.5;
 /** The `md` breakpoint: narrower than this is a phone, which never scales. */
 export const HOST_SCALE_MIN_VIEWPORT_WIDTH = 768;
 
-/** The zoom for a viewport of `width × height` CSS px. */
-export function hostScaleFor(width: number, height: number): number {
+/**
+ * How a route is scaled.
+ *
+ * - `match`: a screen the room watches mid-Match (the board, every challenge,
+ *   the shared-screen view). It owns the whole screen with no site chrome and
+ *   is fitted both ways: larger on a television, a little smaller on a small
+ *   laptop so a whole stage stays on screen.
+ * - `site`: a page of the website with its header and footer — home, the
+ *   Worlds, Match setup, my Matches, prices, FAQ and the rest. It only ever
+ *   grows. On a laptop it is drawn exactly as designed, and every site page
+ *   shares the one factor, so moving between them (prices → home included)
+ *   never changes the header's size.
+ * - `none`: admin, a paired phone (`/join`), the solo trial and the
+ *   explainer preview.
+ *
+ * Owner report 2026-12-21: with home scaled both ways, a 1366×650 laptop drew
+ * it at 0.80 and a 1280×720 one at 0.89 while the prices page stayed at 1 —
+ * the header looked squeezed, and going from prices to home visibly shrank
+ * the whole screen.
+ */
+export type HostScaleMode = "match" | "site" | "none";
+
+export function hostScaleModeFor(pathname: string): HostScaleMode {
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return "none";
+  if (pathname.startsWith("/join/") || pathname === "/join") return "none";
+  if (pathname === "/try" || pathname.startsWith("/try/")) return "none";
+  if (pathname.startsWith("/dev/explainer/")) return "none";
+  // The development bench that renders every Match screen for review.
+  if (pathname.startsWith("/dev/host-screens")) return "match";
+  if (/^\/live-sessions\/[^/]+\/screen\/?$/.test(pathname)) return "match";
+  if (pathname.startsWith("/live-sessions/")) return "none";
+  // `/matches/new` is Match setup, an ordinary page with the site header.
+  if (
+    pathname.startsWith("/matches/") &&
+    pathname !== "/matches/new" &&
+    pathname !== "/matches/new/"
+  ) {
+    return "match";
+  }
+  return "site";
+}
+
+/**
+ * The zoom for a viewport of `width × height` CSS px. A `site` page never
+ * goes below 1; a `match` screen may, down to `HOST_SCALE_MIN`.
+ */
+export function hostScaleFor(
+  width: number,
+  height: number,
+  mode: Exclude<HostScaleMode, "none"> = "match",
+): number {
   if (!(width > 0) || !(height > 0)) return 1;
   if (width < HOST_SCALE_MIN_VIEWPORT_WIDTH) return 1;
   const raw = Math.min(
     width / HOST_SCALE_REFERENCE_WIDTH,
     height / HOST_SCALE_REFERENCE_HEIGHT,
   );
-  const clamped = Math.min(HOST_SCALE_MAX, Math.max(HOST_SCALE_MIN, raw));
+  const floor = mode === "site" ? 1 : HOST_SCALE_MIN;
+  const clamped = Math.min(HOST_SCALE_MAX, Math.max(floor, raw));
   // Two decimals: finer steps are noise from scrollbars and browser bars.
   return Math.round(clamped * 100) / 100;
 }
 
-/**
- * Whether a route is a host surface: something the room watches on the
- * shared screen.
- *
- * Home and the World pages (the journey into a Match), Match setup, the Match
- * itself, and the shared-screen view. Not admin, not a paired phone (`/join`),
- * and not the website's reading pages (FAQ, terms, shop, login), which are
- * read up close.
- */
+/** Whether a route is scaled at all (see `hostScaleModeFor`). */
 export function isHostScalePath(pathname: string): boolean {
-  if (pathname === "/") return true;
-  if (pathname === "/worlds" || pathname.startsWith("/worlds/")) return true;
-  if (pathname === "/matches" || pathname.startsWith("/matches/")) return true;
-  if (/^\/live-sessions\/[^/]+\/screen\/?$/.test(pathname)) return true;
-  // The development bench that renders every host screen for review.
-  if (pathname.startsWith("/dev/host-screens")) return true;
-  return false;
+  return hostScaleModeFor(pathname) !== "none";
 }
 
 /** The zoom for `pathname` on a `width × height` viewport. */
@@ -83,7 +122,8 @@ export function hostScaleForPath(
   width: number,
   height: number,
 ): number {
-  return isHostScalePath(pathname) ? hostScaleFor(width, height) : 1;
+  const mode = hostScaleModeFor(pathname);
+  return mode === "none" ? 1 : hostScaleFor(width, height, mode);
 }
 
 /** Writes `scale` onto `body`, or clears it when it is 1. */
@@ -111,7 +151,7 @@ export function hostScaleBootScript(): string {
     min: HOST_SCALE_MIN,
     max: HOST_SCALE_MAX,
     phone: HOST_SCALE_MIN_VIEWPORT_WIDTH,
-  })};var p=location.pathname,w=innerWidth,h=innerHeight;var host=p==="/"||p==="/worlds"||p.indexOf("/worlds/")===0||p==="/matches"||p.indexOf("/matches/")===0||/^\\/live-sessions\\/[^/]+\\/screen\\/?$/.test(p)||p.indexOf("/dev/host-screens")===0;if(!host||w<R.phone||!(h>0))return;var s=Math.min(R.max,Math.max(R.min,Math.min(w/R.w,h/R.h)));s=Math.round(s*100)/100;if(s===1)return;var b=document.body;b.style.setProperty("zoom",String(s));b.style.setProperty("--host-zoom",String(s));b.dataset.hostScale=s.toFixed(2);}catch(e){}})();`;
+  })};var p=location.pathname,w=innerWidth,h=innerHeight;var none=p==="/admin"||p.indexOf("/admin/")===0||p==="/join"||p.indexOf("/join/")===0||p==="/try"||p.indexOf("/try/")===0||p.indexOf("/dev/explainer/")===0;var match=p.indexOf("/dev/host-screens")===0||/^\\/live-sessions\\/[^/]+\\/screen\\/?$/.test(p)||(p.indexOf("/matches/")===0&&p!=="/matches/new"&&p!=="/matches/new/");if(!match&&p.indexOf("/live-sessions/")===0)none=true;if(none||w<R.phone||!(w>0)||!(h>0))return;var s=Math.min(R.max,Math.max(match?R.min:1,Math.min(w/R.w,h/R.h)));s=Math.round(s*100)/100;if(s===1)return;var b=document.body;b.style.setProperty("zoom",String(s));b.style.setProperty("--host-zoom",String(s));b.dataset.hostScale=s.toFixed(2);}catch(e){}})();`;
 }
 
 /**
