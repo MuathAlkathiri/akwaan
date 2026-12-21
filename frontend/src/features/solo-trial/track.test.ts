@@ -10,6 +10,7 @@ describe("trialSource", () => {
   it("reads a known ?from= and files the rest under other", () => {
     expect(trialSource("?from=snap")).toBe("snap");
     expect(trialSource("?x=1&from=friends")).toBe("friends");
+    expect(trialSource("?from=home")).toBe("home");
     expect(trialSource("?from=somewhere")).toBe("other");
     expect(trialSource("")).toBe("other");
   });

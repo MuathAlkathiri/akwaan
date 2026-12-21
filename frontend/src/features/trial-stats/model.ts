@@ -53,10 +53,11 @@ export const SOURCE_LABEL: Record<TrialCountSource, string> = {
   instagram: "انستقرام",
   whatsapp: "واتساب",
   friends: "من صديق",
+  home: "زر الصفحة الرئيسية",
   other: "غير معروف",
 };
 
-/** The sources a post can carry; `friends` is written by the game itself. */
+/** The sources a post can carry; `friends` and `home` are written by the site itself. */
 export const TRIAL_LINKS = (
   ["x", "snap", "tiktok", "instagram", "whatsapp"] as const
 ).map((source) => ({

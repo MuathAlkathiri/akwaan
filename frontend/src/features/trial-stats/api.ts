@@ -16,7 +16,7 @@ export type TrialCountEvent =
   | "opponent-won"
   | "draw";
 export type TrialCountSource =
-  "x" | "snap" | "tiktok" | "instagram" | "whatsapp" | "friends" | "other";
+  "x" | "snap" | "tiktok" | "instagram" | "whatsapp" | "friends" | "home" | "other";
 export type TrialTotals = Record<TrialCountEvent, number>;
 
 /** The server's `GET /admin/trial-counters`, as it answers. */
