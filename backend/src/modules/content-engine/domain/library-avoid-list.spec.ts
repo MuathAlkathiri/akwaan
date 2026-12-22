@@ -53,6 +53,42 @@ describe('the «do not repeat» list', () => {
 });
 
 describe('what the owner turned down', () => {
+  it('teaches «سهل» with the owner note', () => {
+    const text = formatOwnerRejections(
+      [
+        {
+          familyKey: 'f',
+          question: 'كم رجل للعنكبوت؟',
+          reason: 'سهل',
+          note: 'الكل\n يعرفها',
+        },
+      ],
+      new Set(['f']),
+    );
+    expect(text).toContain('  - كم رجل للعنكبوت؟ — سهل: الكل يعرفها');
+  });
+
+  it('keeps the old line when there is no note', () => {
+    const text = formatOwnerRejections(
+      [
+        { familyKey: 'f', question: 'سؤال', reason: 'ممل' },
+        { familyKey: 'f', question: 'سؤال ثاني', reason: 'ممل', note: '  ' },
+      ],
+      new Set(['f']),
+    );
+    expect(text).toContain('  - سؤال — ممل');
+    expect(text).not.toContain('ممل:');
+  });
+
+  it('cuts a long note', () => {
+    const text = formatOwnerRejections(
+      [{ familyKey: 'f', question: 'س', reason: 'ممل', note: 'ن'.repeat(200) }],
+      new Set(['f']),
+    );
+    expect(text).toContain(`ممل: ${'ن'.repeat(160)}…`);
+    expect(text).not.toContain('ن'.repeat(161));
+  });
+
   const rejected = (
     familyKey: string,
     n: number,
