@@ -1,0 +1,700 @@
+{
+  "dataset": "hero-rules",
+  "scope": "movies/superheroes",
+  "generated": "2026-12-20",
+  "note": "Bank for «قانون الفيلم» (hero-rules), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "wakanda-challenge-no-powers",
+      "template": "world-rule",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Before the challenge fight the king drinks something that removes the Black Panther's strength.",
+      "subject": [
+        "Black Panther"
+      ],
+      "prompt": "في «Black Panther»، وش لازم يسوي الملك قبل قتال التحدي على العرش؟",
+      "options": [
+        "يشرب شي يسحب قوته",
+        "يسلّم بدلته لخصمه",
+        "يختار مقاتل بداله",
+        "يجلس لحاله ثلاث أيام"
+      ],
+      "reasons": [
+        "البدلة جزء من قوته",
+        "بعض الملوك يرسلون بطل",
+        "يشبه الطقوس القديمة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يسلّم بدلته لخصمه",
+          "basis": "He fights without the suit but does not hand it over."
+        },
+        {
+          "option": "يختار مقاتل بداله",
+          "basis": "He fights himself."
+        },
+        {
+          "option": "يجلس لحاله ثلاث أيام",
+          "basis": "No waiting in isolation is part of the rite."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_(film)",
+          "quote": "T'Challa drinks a liquid that removes his enhanced strength and formally invites anyone to challenge his claim as king in ritual combat"
+        },
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/black-panther/",
+          "quote": "gives T’Challa a drink that removes the power of the Black Panther"
+        }
+      ]
+    },
+    {
+      "key": "endgame-change-the-past",
+      "template": "world-rule",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Banner says changing the past does not change your present.",
+      "subject": [
+        "Avengers: Endgame"
+      ],
+      "prompt": "في «Avengers: Endgame»، حسب كلام بانر، وش يصير لحاضرك إذا غيّرت شي في الماضي؟",
+      "options": [
+        "يبقى زي ما هو",
+        "يتغير على طول",
+        "ينمحي بالكامل",
+        "يتغير شوي شوي"
+      ],
+      "reasons": [
+        "قانون أغلب أفلام الزمن",
+        "فكرة من أفلام ثانية",
+        "مثل الصورة اللي تختفي في فيلم ثاني"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يتغير على طول",
+          "basis": "Banner says this idea is wrong."
+        },
+        {
+          "option": "ينمحي بالكامل",
+          "basis": "Banner says the present cannot be changed by what you do in the past."
+        },
+        {
+          "option": "يتغير شوي شوي",
+          "basis": "Banner says the present cannot be changed at all, slowly or at once."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Avengers:_Endgame",
+          "quote": "Banner theorizes that altering the past will not affect the present, since any changes will create alternate realities."
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Avengers:_Endgame",
+          "quote": "And your former present becomes the past, which can't now be changed by your new future!"
+        }
+      ]
+    },
+    {
+      "key": "spider-verse-wrong-dimension",
+      "template": "world-rule",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Visitors from other dimensions glitch because their cells break down in Miles's world.",
+      "subject": [
+        "Spider-Man: Into the Spider-Verse"
+      ],
+      "prompt": "في «Spider-Man: Into the Spider-Verse»، وش يصير للي يطوّل في عالم غير عالمه؟",
+      "options": [
+        "يتفكك جسمه شوي شوي",
+        "ينسى حياته القديمة",
+        "تنتقل قوته لغيره",
+        "يكبر عمره بسرعة"
+      ],
+      "reasons": [
+        "فكرة الضياع بين العوالم",
+        "مايلز توّه أخذ قوة",
+        "فكرة معروفة عن السفر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ينسى حياته القديمة",
+          "basis": "They remember their homes."
+        },
+        {
+          "option": "تنتقل قوته لغيره",
+          "basis": "Powers do not move between them."
+        },
+        {
+          "option": "يكبر عمره بسرعة",
+          "basis": "They do not age faster."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "discovers that Peter will die from cellular decay if he remains in their dimension"
+        },
+        {
+          "source": "Fandom",
+          "url": "https://intothespiderverse.fandom.com/wiki/Peter_B._Parker",
+          "quote": "atoms were deteriorating since he wasn't in his home dimension"
+        }
+      ]
+    },
+    {
+      "key": "anchor-being-meaning",
+      "template": "world-rule",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "An anchor being is the person who holds a whole universe together.",
+      "subject": [
+        "Deadpool & Wolverine"
+      ],
+      "prompt": "في «Deadpool & Wolverine»، وش معنى «الكائن المرساة»؟",
+      "options": [
+        "شخص يمسك عالمه من الانهيار",
+        "حارس يمنع السفر بين العوالم",
+        "نسخة أصلية ينسخون منها",
+        "سجين ما يقدر يطلع"
+      ],
+      "reasons": [
+        "فيه هيئة تراقب الزمن",
+        "الفيلم مليان نسخ",
+        "فيه مكان ينفون له الناس"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حارس يمنع السفر بين العوالم",
+          "basis": "That is the work of the TVA."
+        },
+        {
+          "option": "نسخة أصلية ينسخون منها",
+          "basis": "Anchor beings are not templates for variants."
+        },
+        {
+          "option": "سجين ما يقدر يطلع",
+          "basis": "That describes people sent to the Void."
+        }
+      ],
+      "sources": [
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/deadpool-wolverine/",
+          "quote": "(the one keeping the universe from falling apart)"
+        },
+        {
+          "source": "looper.com",
+          "url": "https://looper.com/1630472/deadpool-and-wolverine-biggest-unanswered-questions",
+          "quote": "is an individual who acts as the central force in maintaining a universe's equilibrium"
+        }
+      ]
+    },
+    {
+      "key": "rogue-touch-rule",
+      "template": "world-rule",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Rogue's touch absorbs people's life force and mutants' powers.",
+      "subject": [
+        "X-Men"
+      ],
+      "prompt": "في «X-Men»، وش يصير إذا روق لمست أحد بيدها؟",
+      "options": [
+        "تسحب طاقته وقوته",
+        "تقرأ كل أفكاره",
+        "تجمّده في مكانه",
+        "تاخذ شكله بالكامل"
+      ],
+      "reasons": [
+        "فيه غيرها يقرأ الأفكار",
+        "فيه متحول يجمّد",
+        "فيه متحولة تغيّر شكلها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تقرأ كل أفكاره",
+          "basis": "Reading minds is Xavier's gift."
+        },
+        {
+          "option": "تجمّده في مكانه",
+          "basis": "Freezing is Iceman's gift."
+        },
+        {
+          "option": "تاخذ شكله بالكامل",
+          "basis": "Copying looks is Mystique's gift."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://xmenmovies.fandom.com/wiki/Rogue",
+          "quote": "a mutant who can absorb the powers and life force of any person she physically touches"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/X-Men_(film)",
+          "quote": "because of her mutant ability to absorb the life force and powers of others"
+        }
+      ]
+    },
+    {
+      "key": "tumbler-original-purpose",
+      "template": "object-secret",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Tumbler was built for the military as a bridging vehicle.",
+      "subject": [
+        "Batman Begins"
+      ],
+      "prompt": "في «Batman Begins»، سيارة باتمان انصنعت أصلاً للجيش. وش كانت وظيفتها؟",
+      "options": [
+        "تمد جسر فوق الأنهار",
+        "تفجّر ألغام الطريق",
+        "تنقل جرحى المعارك",
+        "تسحب دبابات خربانة"
+      ],
+      "reasons": [
+        "مدرعة وثقيلة",
+        "الجيش يحتاج إسعاف",
+        "قوتها واضحة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تفجّر ألغام الطريق",
+          "basis": "Fox says it was a bridging vehicle."
+        },
+        {
+          "option": "تنقل جرحى المعارك",
+          "basis": "It has two seats and was not an ambulance."
+        },
+        {
+          "option": "تسحب دبابات خربانة",
+          "basis": "Towing is never mentioned."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://batman.fandom.com/wiki/Tumbler",
+          "quote": "a prototype armored tank-like vehicle with a desert camouflage color scheme designed as a bridging device for the military"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Batman_Begins",
+          "quote": "She was built as a bridging vehicle."
+        }
+      ]
+    },
+    {
+      "key": "harvey-dent-coin-secret",
+      "template": "object-secret",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Harvey Dent's lucky coin has heads on both sides.",
+      "subject": [
+        "The Dark Knight"
+      ],
+      "prompt": "في «The Dark Knight»، وش سر العملة اللي يقرر فيها هارفي دنت؟",
+      "options": [
+        "وجهينها نفس الصورة",
+        "داخلها جهاز تصنت",
+        "تميل على جهة وحدة",
+        "مسروقة من الجوكر"
+      ],
+      "reasons": [
+        "فيلم فيه تجسس كثير",
+        "يشبه غش النرد",
+        "الجوكر يحب الألعاب والحيل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "داخلها جهاز تصنت",
+          "basis": "It is an ordinary-looking coin with a trick."
+        },
+        {
+          "option": "تميل على جهة وحدة",
+          "basis": "It is not weighted."
+        },
+        {
+          "option": "مسروقة من الجوكر",
+          "basis": "He had it before meeting the Joker."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://batman.fandom.com/wiki/The_Dark_Knight_(film)",
+          "quote": "As he is arrested Dent gives his coin to Rachel, and it is revealed it is double-headed."
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/The_Dark_Knight",
+          "quote": "not knowing that the coin is double-headed"
+        }
+      ]
+    },
+    {
+      "key": "catwoman-steals-prints",
+      "template": "object-secret",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Besides the pearls, Selina takes Bruce Wayne's fingerprints from his safe.",
+      "subject": [
+        "The Dark Knight Rises"
+      ],
+      "prompt": "في «The Dark Knight Rises»، وش سرقت سيلينا من قصر بروس غير عقد اللؤلؤ؟",
+      "options": [
+        "بصمات أصابعه",
+        "مفتاح كهف باتمان",
+        "مخطط المفاعل السري",
+        "دفتر شيكات الشركة"
+      ],
+      "reasons": [
+        "الكل يبي سر باتمان",
+        "شركة بروس عندها مشاريع سرية",
+        "بروس ملياردير"
+      ],
+      "wrongOptions": [
+        {
+          "option": "مفتاح كهف باتمان",
+          "basis": "She does not know about the cave then."
+        },
+        {
+          "option": "مخطط المفاعل السري",
+          "basis": "The reactor is learned about later."
+        },
+        {
+          "option": "دفتر شيكات الشركة",
+          "basis": "He is ruined with the prints, not with cheques."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Dark_Knight_Rises",
+          "quote": "Bane conspires with Wayne Enterprises board member John Daggett to take over the company by obtaining Bruce's fingerprints. Burglar Selina Kyle steals them from Wayne Manor"
+        },
+        {
+          "source": "Fandom",
+          "url": "https://batman.fandom.com/wiki/Batman_(Nolanverse)",
+          "quote": "Selina informs him that she sold Wayne's fingerprints to Daggett"
+        }
+      ]
+    },
+    {
+      "key": "the-batman-selina-lenses",
+      "template": "object-secret",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Batman gives Selina contact lenses with a camera so that he sees what she sees.",
+      "subject": [
+        "The Batman"
+      ],
+      "prompt": "في «The Batman»، كيف كان باتمان يشوف داخل النادي وسيلينا لحالها هناك؟",
+      "options": [
+        "عدسات عيون فيها كاميرا",
+        "حلق أذن فيه كاميرا",
+        "كاميرات النادي المخترقة",
+        "طيارة صغيرة فوق السقف"
+      ],
+      "reasons": [
+        "يناسب لبس النادي",
+        "باتمان شاطر بالأجهزة",
+        "أداة حديثة للمراقبة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حلق أذن فيه كاميرا",
+          "basis": "The camera is in her eyes."
+        },
+        {
+          "option": "كاميرات النادي المخترقة",
+          "basis": "He uses his own device, not the club's."
+        },
+        {
+          "option": "طيارة صغيرة فوق السقف",
+          "basis": "No drone is used."
+        }
+      ],
+      "sources": [
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/the-batman/",
+          "quote": "He gives her camera contact lenses to use so that he can see what she sees inside the place."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://batman.fandom.com/wiki/Batman_(Robert_Pattinson)",
+          "quote": "After ensuring that Kyle had equipped contact lenses correctly, Batman sent her into the club."
+        }
+      ]
+    },
+    {
+      "key": "joker-card-on-bus",
+      "template": "object-secret",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Arthur's card explains that a condition makes him laugh uncontrollably.",
+      "subject": [
+        "Joker"
+      ],
+      "prompt": "في «Joker»، وش مكتوب في البطاقة اللي عطاها آرثر للمرأة في الباص؟",
+      "options": [
+        "إن ضحكه حالة مرضية",
+        "إنه مهرج للحفلات",
+        "إنه أصم ما يسمع",
+        "إنه يحتاج فلوس"
+      ],
+      "reasons": [
+        "شغله مهرج",
+        "بطاقات الباص تكون كذا",
+        "حالته المادية صعبة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "إنه مهرج للحفلات",
+          "basis": "It is not an advertisement."
+        },
+        {
+          "option": "إنه أصم ما يسمع",
+          "basis": "He can hear and speak."
+        },
+        {
+          "option": "إنه يحتاج فلوس",
+          "basis": "He does not ask for money."
+        }
+      ],
+      "sources": [
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/joker/",
+          "quote": "he hands her a card that explains that he has a condition that causes him to laugh the way that he does"
+        },
+        {
+          "source": "gradesaver.com",
+          "url": "https://www.gradesaver.com/joker/study-guide/summary-part-1",
+          "quote": "explains that his condition causes him to have sudden, uncontrollable bouts of laughter"
+        }
+      ]
+    },
+    {
+      "key": "superman-chest-symbol-meaning",
+      "template": "object-secret",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "On Krypton the symbol on Superman's chest means hope.",
+      "subject": [
+        "Man of Steel"
+      ],
+      "prompt": "في «Man of Steel»، وش معنى الرمز اللي على صدر سوبرمان؟",
+      "options": [
+        "رمز للأمل",
+        "رمز للقوة",
+        "رمز للسلام",
+        "رمز للعدالة"
+      ],
+      "reasons": [
+        "أقرب صفة لسوبرمان",
+        "رسالته للأرض",
+        "شعار الأبطال"
+      ],
+      "wrongOptions": [
+        {
+          "option": "رمز للقوة",
+          "basis": "Clark tells Lois another meaning."
+        },
+        {
+          "option": "رمز للسلام",
+          "basis": "Clark tells Lois another meaning."
+        },
+        {
+          "option": "رمز للعدالة",
+          "basis": "Clark tells Lois another meaning."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Man_of_Steel_(film)",
+          "quote": "The symbol of the House of El means \"Hope\"."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Superman_logo",
+          "quote": "In the 2013 film Man of Steel, Jor-El mentions that the symbol represents the House of El and means \"hope\""
+        }
+      ]
+    },
+    {
+      "key": "magneto-helmet-purpose",
+      "template": "object-secret",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Magneto's helmet blocks Professor X's telepathy.",
+      "subject": [
+        "X2: X-Men United"
+      ],
+      "prompt": "في «X2: X-Men United»، ليش ماقنيتو يلبس الخوذة؟",
+      "options": [
+        "تحميه من قراءة أفكاره",
+        "تقوّي جذبه للمعادن",
+        "تخفي جرح قديم",
+        "توصّل كلامه لأتباعه"
+      ],
+      "reasons": [
+        "قوته على المعادن",
+        "ماضيه مليان ألم",
+        "عنده فريق يقوده"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تقوّي جذبه للمعادن",
+          "basis": "His magnetic power works without it."
+        },
+        {
+          "option": "تخفي جرح قديم",
+          "basis": "No wound is hidden under it."
+        },
+        {
+          "option": "توصّل كلامه لأتباعه",
+          "basis": "It is not a radio."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/X2_(film)",
+          "quote": "He wears a helmet that renders him immune to Xavier's powers and all related telepathic powers."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://xmenmovies.fandom.com/wiki/Magneto",
+          "quote": "Magneto's helmet protects him from psychic attacks, as it is able to completely negate the telepathic abilities."
+        }
+      ]
+    },
+    {
+      "key": "young-xavier-serum-price",
+      "template": "object-secret",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The serum lets young Xavier walk but takes away his telepathy.",
+      "subject": [
+        "X-Men: Days of Future Past"
+      ],
+      "prompt": "في «X-Men: Days of Future Past»، الحقنة خلّت تشارلز يمشي. وش خسر بالمقابل؟",
+      "options": [
+        "قدرته على قراءة الأفكار",
+        "ذكرياته مع ميستيك القديمة",
+        "نومه في الليل كله",
+        "سمعه في أذن وحدة"
+      ],
+      "reasons": [
+        "ميستيك غالية عليه",
+        "يقول إنه يبي ينام",
+        "الأدوية لها أضرار"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ذكرياته مع ميستيك القديمة",
+          "basis": "He remembers her well."
+        },
+        {
+          "option": "نومه في الليل كله",
+          "basis": "He takes it partly so that he can sleep."
+        },
+        {
+          "option": "سمعه في أذن وحدة",
+          "basis": "His hearing is fine."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://xmenmovies.fandom.com/wiki/X-Men:_Days_of_Future_Past",
+          "quote": "regularly injects himself with a serum created by Beast that enables him to walk but inhibits his telepathic powers"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/X-Men:_Days_of_Future_Past",
+          "quote": "uses a serum that allows him to walk, but at the cost of his telepathic abilities"
+        }
+      ]
+    },
+    {
+      "key": "doc-ock-chip-purpose",
+      "template": "object-secret",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A chip stops Octavius's mechanical arms from controlling his mind, until it breaks.",
+      "subject": [
+        "Spider-Man 2"
+      ],
+      "prompt": "في «Spider-Man 2»، وش كانت تسوي الشريحة اللي على رقبة أوكتافيوس قبل تنكسر؟",
+      "options": [
+        "تمنع الأذرع تتحكم فيه",
+        "تشحن الأذرع بالكهرباء",
+        "تبرّد المفاعل وقت التجربة",
+        "تحفظ أسرار اختراعه"
+      ],
+      "reasons": [
+        "الأذرع تحتاج طاقة",
+        "التجربة كانت حارة",
+        "عالم يحمي شغله"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تشحن الأذرع بالكهرباء",
+          "basis": "The chip protects his brain; it is not a battery."
+        },
+        {
+          "option": "تبرّد المفاعل وقت التجربة",
+          "basis": "The chip has nothing to do with the reactor."
+        },
+        {
+          "option": "تحفظ أسرار اختراعه",
+          "basis": "It stores no data."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://spiderman-films.fandom.com/wiki/Spider-Man_2",
+          "quote": "the neural inhibitor chip which prevents the arms from influencing his mind is destroyed"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Spider-Man_2",
+          "quote": "the tentacles, having gained sapience without the inhibitor chip, kill the crew"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in hero-why.json"
+    }
+  ]
+}

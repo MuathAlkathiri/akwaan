@@ -18,3 +18,27 @@
 - `excludedChallengeTypeIds`: []
 - Safety: no spoilers. Character and film names as the Arabic dub gives them,
   with the English names as aliases.
+
+## Family matrix
+
+كل عائلة في الكتالوج لها سطر هنا، وفي `SCOPE.md` و`KNOWLEDGE.md` مع بعض؛ إذا نقص سطر السكوب كامل ما يتحمّل (PARITY_DRIFT).
+
+| # | Family | Arabic | القطها | اقرأ خصمك | مين أقرب | القنبلة | Answer Modes |
+|---|---|---|---|---|---|---|---|
+| 1 | `five-clue-movie-ladder` | خمسة أدلة على الفيلم | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | `laqatha` |
+| 2 | `iconic-scene-decision` | وش صار في المشهد؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 3 | `prop-power-rule` | الأداة والقوة والقاعدة | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 4 | `actor-or-voice` | مين الممثل أو الصوت؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 5 | `odd-movie-out` | الفيلم الدخيل | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 6 | `character-colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 7 | `movie-timeline` | وين يقع على الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 8 | `voice-mimic` | تقليد الصوت | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |
+| 9 | `movie-from-image` | وش اسم الفيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 10 | `character-face` | مين هذي الشخصية؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 11 | `iconic-prop` | وش اسم هالغرض؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 12 | `quote-missing-word` | الكلمة الناقصة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 13 | `quote-to-movie` | من أي فيلم؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | `match` |
+| 14 | `dp-why` | ليش سواها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 15 | `dp-moments` | وش صار بعدها؟ | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 16 | `dp-rules` | قانون الفيلم | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | `multiple_choice` |
+| 17 | `dp-numbers` | أرقام من الشاشة | DO_NOT_FORCE | DO_NOT_FORCE | EXCELLENT | DO_NOT_FORCE | `closest` |

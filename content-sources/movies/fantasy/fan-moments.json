@@ -1,0 +1,1014 @@
+{
+  "dataset": "fan-moments",
+  "scope": "movies/fantasy",
+  "generated": "2026-12-20",
+  "note": "Bank for «وش صار بعدها؟» (fan-moments), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "hp6-nose",
+      "template": "next-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Draco petrifies Harry on the train, breaks his nose and hides him under the Invisibility Cloak.",
+      "subject": [
+        "هاري بوتر والأمير الهجين",
+        "Harry Potter and the Half-Blood Prince"
+      ],
+      "prompt": "في «هاري بوتر والأمير الهجين»، وش سوى دراكو يوم كشف هاري يتجسس عليه بالقطار؟",
+      "options": [
+        "كسر خشمه وغطاه بالعباءة",
+        "سرق عباءته ورماه برا",
+        "بلغ سنيب وسلمه له",
+        "حبسه بصندوق ملابسه"
+      ],
+      "reasons": [
+        "العباءة هي اللي كان متخبي تحتها",
+        "سنيب يحمي دراكو بهالجزء",
+        "الشنط كانت فوق رف القطار"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سرق عباءته ورماه برا",
+          "basis": "He covers Harry with the cloak and leaves it there"
+        },
+        {
+          "option": "بلغ سنيب وسلمه له",
+          "basis": "He tells nobody; Luna finds Harry"
+        },
+        {
+          "option": "حبسه بصندوق ملابسه",
+          "basis": "Harry is left on the compartment floor"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "Kicks Harry in the face, breaking his nose] That's for my father. Enjoy your ride back to London. [Covers Harry with the cloak]"
+        },
+        {
+          "source": "Harry Potter Wiki (Fandom)",
+          "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "He pulls off the cloak and stomps on Harry's nose, breaking it."
+        }
+      ]
+    },
+    {
+      "key": "hp4-ferret",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Moody turns Draco into a ferret when he tries to curse Harry from behind.",
+      "subject": [
+        "هاري بوتر وكأس النار",
+        "Harry Potter and the Goblet of Fire"
+      ],
+      "prompt": "في «هاري بوتر وكأس النار»، وش سوى مودي بدراكو يوم رفع عصاه على هاري من ورا؟",
+      "options": [
+        "حوله إلى نمس صغير",
+        "حوله إلى ضفدع كبير",
+        "علقه من رجله بالهوا",
+        "لصقه على جدار الساحة"
+      ],
+      "reasons": [
+        "الضفادع أشهر تحويل بالقصص",
+        "التعليق بالهوا يصير لغيره بالسلسلة",
+        "مودي عنيف ويعاقب بسرعة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حوله إلى ضفدع كبير",
+          "basis": "The animal is a ferret"
+        },
+        {
+          "option": "علقه من رجله بالهوا",
+          "basis": "He flicks the ferret up and down; he does not hang Draco by the leg"
+        },
+        {
+          "option": "لصقه على جدار الساحة",
+          "basis": "He does not stick him to a wall"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "Harry's confrontation with Malfoy, who is later turned into a ferret by Moody"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "transfigures Draco into a ferret] I'll teach you to curse someone when their back is turned!"
+        }
+      ]
+    },
+    {
+      "key": "hp5-twins-exit",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Fred and George set off fireworks in the Great Hall during an exam and leave the school.",
+      "subject": [
+        "هاري بوتر وجماعة العنقاء",
+        "Harry Potter and the Order of the Phoenix"
+      ],
+      "prompt": "في «هاري بوتر وجماعة العنقاء»، كيف ودع التوأم فريد وجورج المدرسة قدام أمبريدج؟",
+      "options": [
+        "فجروا ألعاب نارية وقت الاختبار",
+        "ملوا مكتبها بالضفادع الحية",
+        "خلوا كراسي الصالة تطير",
+        "أطلقوا ترول بصالة الطعام"
+      ],
+      "reasons": [
+        "التوأم يبيعون مقالب من هالنوع",
+        "سحر مشاغبين يليق بالتوأم",
+        "الترول صار قبل بجزء ثاني"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ملوا مكتبها بالضفادع الحية",
+          "basis": "No frogs are put in her office"
+        },
+        {
+          "option": "خلوا كراسي الصالة تطير",
+          "basis": "They set off fireworks; they do not make the chairs fly"
+        },
+        {
+          "option": "أطلقوا ترول بصالة الطعام",
+          "basis": "The troll belongs to the first film"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-harrypotter5.html",
+          "quote": "caused riotous chaos and disruption during Year 5 O.W.L. exams (on \"Theory of Charms\"), by setting off fireworks in the Great Hall."
+        },
+        {
+          "source": "Harry Potter Wiki (Fandom)",
+          "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+          "quote": "During an examination, the Weasley twins revolt and set off assorted fireworks in the Great Hall"
+        }
+      ]
+    },
+    {
+      "key": "l1-axe",
+      "template": "next-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gimli strikes the Ring with his axe; the axe shatters and the Ring is unharmed.",
+      "subject": [
+        "سيد الخواتم: زمالة الخاتم",
+        "The Lord of the Rings: The Fellowship of the Ring"
+      ],
+      "prompt": "في «سيد الخواتم: زمالة الخاتم»، وش صار يوم ضرب غيملي الخاتم بفأسه؟",
+      "options": [
+        "تكسر الفأس والخاتم سليم",
+        "انشق الخاتم ورجع التحم",
+        "طار الخاتم لين فرودو",
+        "وقف الفأس قبل يلمسه"
+      ],
+      "reasons": [
+        "الخاتم له قوة غريبة",
+        "الخاتم دايم يرجع لفرودو",
+        "الخاتم يتحكم بالناس حوله"
+      ],
+      "wrongOptions": [
+        {
+          "option": "انشق الخاتم ورجع التحم",
+          "basis": "The Ring is not even scratched"
+        },
+        {
+          "option": "طار الخاتم لين فرودو",
+          "basis": "The Ring stays on the stone table"
+        },
+        {
+          "option": "وقف الفأس قبل يلمسه",
+          "basis": "The axe does hit, and it shatters"
+        }
+      ],
+      "sources": [
+        {
+          "source": "LOTR Wiki (Fandom)",
+          "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+          "quote": "tries to destroy the ring with his axe, but fails, with the Ring shattering his axe's blade."
+        },
+        {
+          "source": "Film transcript (UMass)",
+          "url": "https://people.cs.umass.edu/~brenocon/cs490a_f21/hw1/lotr_script.txt",
+          "quote": "He swings his axe down on the ring. The axe shatters with a deafening crack!"
+        }
+      ]
+    },
+    {
+      "key": "l1-well",
+      "template": "next-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "In Moria Pippin knocks a skeleton, chain and bucket down a well, making a huge noise.",
+      "subject": [
+        "سيد الخواتم: زمالة الخاتم",
+        "The Lord of the Rings: The Fellowship of the Ring"
+      ],
+      "prompt": "في «سيد الخواتم: زمالة الخاتم»، وش سبب الضجة اللي كشفت مكانهم داخل مناجم موريا؟",
+      "options": [
+        "بيبين طيح هيكل عظمي بالبير",
+        "غيملي صاح عند قبر قريبه",
+        "سام كسر قدوره على الدرج",
+        "بورومير دق الباب بدرعه"
+      ],
+      "reasons": [
+        "غيملي فعلاً انهار عند القبر",
+        "سام يشيل قدور الطبخ على ظهره",
+        "بورومير يقفل الباب وقت الهجوم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "غيملي صاح عند قبر قريبه",
+          "basis": "Gimli does weep at the tomb, but the noise comes from the well"
+        },
+        {
+          "option": "سام كسر قدوره على الدرج",
+          "basis": "Sam's pots cause no alarm there"
+        },
+        {
+          "option": "بورومير دق الباب بدرعه",
+          "basis": "Boromir bars the door only after the drums start"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+          "quote": "he knocks an entire skeleton in (\"Next, the skeleton ... falls down the well, also dragging down a chain and bucket. The noise is incredible.\""
+        },
+        {
+          "source": "Film transcript (UMass)",
+          "url": "https://people.cs.umass.edu/~brenocon/cs490a_f21/hw1/lotr_script.txt",
+          "quote": "The Fellowship freeze in stunned silence as the armored skeleton clatters down the deep well...echoing loudly!"
+        }
+      ]
+    },
+    {
+      "key": "l3-palantir",
+      "template": "next-move",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Looking into the palantír, Pippin sees a white tree burning.",
+      "subject": [
+        "سيد الخواتم: عودة الملك",
+        "The Lord of the Rings: The Return of the King"
+      ],
+      "prompt": "في «سيد الخواتم: عودة الملك»، وش شاف بيبين يوم لمس كرة سارومان السحرية بالليل؟",
+      "options": [
+        "شجرة بيضا وسط النار",
+        "قرية الهوبيت وهي تحترق",
+        "فرودو مربوط عند البركان",
+        "جيش الأموات يطلع من الجبل"
+      ],
+      "reasons": [
+        "فرودو يشوف القرية محروقة بمرآة الجزء الأول",
+        "غاندالف يخاف يكون انكشف فرودو",
+        "جيش الأموات يظهر بنفس الجزء"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قرية الهوبيت وهي تحترق",
+          "basis": "The burning Shire is Frodo's vision in Galadriel's mirror"
+        },
+        {
+          "option": "فرودو مربوط عند البركان",
+          "basis": "He sees nothing about Frodo, which relieves Gandalf"
+        },
+        {
+          "option": "جيش الأموات يطلع من الجبل",
+          "basis": "The dead appear later and not in the vision"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+          "quote": "Pippin looks into the palantír, seeing Sauron and a burning White Tree."
+        },
+        {
+          "source": "LOTR Wiki (Fandom)",
+          "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+          "quote": "he saw a dead, white tree in a courtyard of stone, with the city around it in flames."
+        }
+      ]
+    },
+    {
+      "key": "p5-compass",
+      "template": "next-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Jack trades away his compass for a drink, which frees Salazar and his ghost crew.",
+      "subject": [
+        "قراصنة الكاريبي: الموتى لا يروون الحكايات",
+        "Pirates of the Caribbean: Dead Men Tell No Tales"
+      ],
+      "prompt": "في «قراصنة الكاريبي: الموتى لا يروون الحكايات»، وش الغلطة اللي فكت حبس سالازار وطاقمه الأشباح؟",
+      "options": [
+        "جاك تنازل عن بوصلته",
+        "هنري فتح صندوق جونز",
+        "كارينا حلت خريطة النجوم",
+        "باربوسا غرق سفينتهم القديمة"
+      ],
+      "reasons": [
+        "الصندوق مشهور من جزء قبل",
+        "كارينا تتبع النجوم طول الفيلم",
+        "باربوسا يتفق معهم بالفيلم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "هنري فتح صندوق جونز",
+          "basis": "The chest is from Dead Man's Chest"
+        },
+        {
+          "option": "كارينا حلت خريطة النجوم",
+          "basis": "Her map leads to the Trident, not to Salazar's release"
+        },
+        {
+          "option": "باربوسا غرق سفينتهم القديمة",
+          "basis": "Barbossa only bargains with Salazar afterwards"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Men_Tell_No_Tales",
+          "quote": "Jack later trades his compass for a drink, an act that destroys the Devil's Triangle and frees Salazar's ghostly crew to seek revenge."
+        },
+        {
+          "source": "What's After the Movie",
+          "url": "https://whatsafterthemovie.com/summary/pirates-of-the-caribbean-dead-men-tell-no-tales",
+          "quote": "he trades his magical compass for a drink, unwittingly causing the Devil’s Triangle barrier to fall, thereby freeing Salazar"
+        }
+      ]
+    },
+    {
+      "key": "j1-monkey",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Peter tries to cheat with the dice and the game turns him into a monkey.",
+      "subject": [
+        "جومانجي",
+        "Jumanji"
+      ],
+      "prompt": "في «جومانجي» الأول، ليش تحول بيتر الصغير إلى قرد؟",
+      "options": [
+        "حاول يغش بالنرد",
+        "أكل من نبتة غريبة",
+        "قرود المطبخ عضته",
+        "رمى النرد بغير دوره"
+      ],
+      "reasons": [
+        "النباتات الغريبة تملى البيت",
+        "القرود أول شي يطلع لهم",
+        "الدور أهم قاعدة باللعبة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أكل من نبتة غريبة",
+          "basis": "The plant attacks people; nobody eats it"
+        },
+        {
+          "option": "قرود المطبخ عضته",
+          "basis": "The monkeys wreck the kitchen but do not change him"
+        },
+        {
+          "option": "رمى النرد بغير دوره",
+          "basis": "His offence is dropping the dice to get a chosen number"
+        }
+      ],
+      "sources": [
+        {
+          "source": "FunTrivia",
+          "url": "https://www.funtrivia.com/en/Movies/Jumanji-7792_3.html",
+          "quote": "Peter tried to cheat so he got turned into a monkey."
+        },
+        {
+          "source": "Jumanji Wiki (Fandom)",
+          "url": "https://jumanji.fandom.com/wiki/Peter_Shepherd",
+          "quote": "Peter often resorts to cheating whilst playing the game, giving \"Jumanji\" reason to pick on him by transforming him into an animal"
+        }
+      ]
+    },
+    {
+      "key": "p1-elizabeth-faints",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Elizabeth faints during Norrington's proposal because of her tight corset and falls into the sea.",
+      "subject": [
+        "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+        "Pirates of the Caribbean: The Curse of the Black Pearl"
+      ],
+      "prompt": "في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، ليش أغمي على إليزابيث وطاحت من القلعة بالبحر؟",
+      "options": [
+        "مشد فستانها كتم نفسها",
+        "شافت سفينة القراصنة تقرب",
+        "ما أكلت شي من الصبح",
+        "القلادة سحبتها للموية"
+      ],
+      "reasons": [
+        "القراصنة هاجموا المدينة بنفس اليوم",
+        "الحفل كان طويل ومتعب",
+        "القلادة الذهبية معها وهي تطيح"
+      ],
+      "wrongOptions": [
+        {
+          "option": "شافت سفينة القراصنة تقرب",
+          "basis": "The Pearl arrives only later, at night"
+        },
+        {
+          "option": "ما أكلت شي من الصبح",
+          "basis": "Hunger is never mentioned; she cannot breathe in the corset"
+        },
+        {
+          "option": "القلادة سحبتها للموية",
+          "basis": "The medallion sends out its pulse only after she is in the water"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+          "quote": "Norrington proposes to Elizabeth atop a cliff, but she faints and falls into the ocean due to her tight-fitting corset"
+        },
+        {
+          "source": "Pirates Wiki (Fandom)",
+          "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+          "quote": "Elizabeth faints—though less through shock at James' words, and more because of the tightness of her corset"
+        }
+      ]
+    },
+    {
+      "key": "hp2-cat-hair",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hermione's Polyjuice Potion goes wrong because the hair she used was a cat's.",
+      "subject": [
+        "هاري بوتر وحجرة الأسرار",
+        "Harry Potter and the Chamber of Secrets"
+      ],
+      "prompt": "في «هاري بوتر وحجرة الأسرار»، وش الغلطة اللي خربت تنكر هيرميون بالشراب؟",
+      "options": [
+        "الشعرة طلعت شعرة قطة",
+        "شربت نصف الكمية بس",
+        "الشراب كان منتهي وقديم",
+        "حطت شعرتين من شخصين"
+      ],
+      "reasons": [
+        "هاري ورون كرهوا طعم الشراب",
+        "الشراب ياخذ وقت طويل لين يجهز",
+        "كل واحد يحط شعرة اللي بيصير مثله"
+      ],
+      "wrongOptions": [
+        {
+          "option": "شربت نصف الكمية بس",
+          "basis": "The amount is not the problem"
+        },
+        {
+          "option": "الشراب كان منتهي وقديم",
+          "basis": "The potion works fine for Harry and Ron"
+        },
+        {
+          "option": "حطت شعرتين من شخصين",
+          "basis": "She uses one hair, and it is a cat's"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "It was cat hair I plucked off Millicent Bulstrode's robes."
+        },
+        {
+          "source": "Harry Potter Wiki (Fandom)",
+          "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "the hair that Hermione took from Millicent Bulstrode's uniform was from a cat"
+        }
+      ]
+    },
+    {
+      "key": "hp6-armchair",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Dumbledore and Harry find Slughorn disguised as an armchair.",
+      "subject": [
+        "هاري بوتر والأمير الهجين",
+        "Harry Potter and the Half-Blood Prince"
+      ],
+      "prompt": "في «هاري بوتر والأمير الهجين»، على أي هيئة كان سلغهورن متخفي يوم زاره ديمبلدور وهاري؟",
+      "options": [
+        "كنبة داخل الصالة",
+        "ساعة جدارية كبيرة",
+        "قطة نايمة بالزاوية",
+        "لوحة فوق المدفأة"
+      ],
+      "reasons": [
+        "البيت كان مقلوب وفيه أثاث مكسر",
+        "مكقوناقل تتحول لقطة",
+        "اللوحات تتكلم بهالعالم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ساعة جدارية كبيرة",
+          "basis": "He is an armchair, not a clock"
+        },
+        {
+          "option": "قطة نايمة بالزاوية",
+          "basis": "Professor McGonagall is the one who turns into a cat"
+        },
+        {
+          "option": "لوحة فوق المدفأة",
+          "basis": "Portraits talk at Hogwarts, not here"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "I must say, you make a very convincing armchair, Horace."
+        },
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-harrypotter6.html",
+          "quote": "was hiding out from the Death Eaters in a Muggle home, disguised in an arm chair."
+        }
+      ]
+    },
+    {
+      "key": "hp6-felix",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Harry only pretended to put Felix Felicis in Ron's drink before the Quidditch match.",
+      "subject": [
+        "هاري بوتر والأمير الهجين",
+        "Harry Potter and the Half-Blood Prince"
+      ],
+      "prompt": "في «هاري بوتر والأمير الهجين»، وش سر تألق رون بالمباراة بعد ما شرب كاسه؟",
+      "options": [
+        "هاري أوهمه إن فيه جرعة حظ",
+        "هاري حط له جرعة حظ",
+        "هيرميون سحرت مضربه بالسر",
+        "سلغهورن أعطاه جرعة شجاعة"
+      ],
+      "reasons": [
+        "هذا اللي ظنه رون نفسه",
+        "هيرميون تدخلت بالسحر بتجارب الفريق",
+        "سلغهورن هو مصدر جرعة الحظ"
+      ],
+      "wrongOptions": [
+        {
+          "option": "هاري حط له جرعة حظ",
+          "basis": "Harry never actually put it in"
+        },
+        {
+          "option": "هيرميون سحرت مضربه بالسر",
+          "basis": "She interferes at the try-outs, not in this match"
+        },
+        {
+          "option": "سلغهورن أعطاه جرعة شجاعة",
+          "basis": "Slughorn gives Ron nothing before the match"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "before which Harry pretended to put Felix Felicis in Ron's drink]"
+        },
+        {
+          "source": "Harry Potter Wiki (Fandom)",
+          "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "Luna Lovegood, rather than Hermione, notices Harry faking to slip Felix Felicis into Ron's drink."
+        }
+      ]
+    },
+    {
+      "key": "hp6-chocolates",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ron eats chocolates laced with love potion that were meant for Harry.",
+      "subject": [
+        "هاري بوتر والأمير الهجين",
+        "Harry Potter and the Half-Blood Prince"
+      ],
+      "prompt": "في «هاري بوتر والأمير الهجين»، ليش صار رون فجأة يهذي بحب روميلدا؟",
+      "options": [
+        "أكل شوكولاتة جاية لهاري",
+        "شم عطر بمحل أخوانه",
+        "شرب من كأس لافندر",
+        "قرا رسالة حب مسحورة"
+      ],
+      "reasons": [
+        "أخوانه يبيعون وصفات الحب بمحلهم",
+        "لافندر كانت متعلقة فيه بهالجزء",
+        "الرسايل المسحورة موجودة بالعالم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "شم عطر بمحل أخوانه",
+          "basis": "The shop sells love potions but he did not catch it there"
+        },
+        {
+          "option": "شرب من كأس لافندر",
+          "basis": "Lavender gives him no potion"
+        },
+        {
+          "option": "قرا رسالة حب مسحورة",
+          "basis": "It is in the sweets, not a letter"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Harry Potter Wiki (Fandom)",
+          "url": "https://harrypotter.fandom.com/wiki/Harry_Potter_and_the_Half-Blood_Prince_(film)",
+          "quote": "When Ron eats the chocolates, which had the love potion and was intended for Harry"
+        },
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-harrypotter6.html",
+          "quote": "Harry found that friend Ron had consumed candy (placed on Harry's bed in a box intended for him) with the love potion Amortentia put in it, by classmate Romilda Vane"
+        }
+      ]
+    },
+    {
+      "key": "fb-case-swap",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Newt and Jacob accidentally swap suitcases.",
+      "subject": [
+        "وحوش مذهلة وأين تجدها",
+        "Fantastic Beasts and Where to Find Them"
+      ],
+      "prompt": "في «وحوش مذهلة وأين تجدها»، كيف وصلت شنطة وحوش نيوت لبيت جيكوب؟",
+      "options": [
+        "تبدلت شنطهم بالغلط",
+        "سرقها من البنك",
+        "نيوت خباها عنده",
+        "لقاها على رصيف الميناء"
+      ],
+      "reasons": [
+        "لقاؤهم كان داخل البنك",
+        "نيوت وثق فيه بعدين",
+        "نيوت واصل نيويورك بالباخرة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سرقها من البنك",
+          "basis": "Jacob does not steal it"
+        },
+        {
+          "option": "نيوت خباها عنده",
+          "basis": "Newt does not know he has it"
+        },
+        {
+          "option": "لقاها على رصيف الميناء",
+          "basis": "They meet at the bank, not at the docks"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fantastic_Beasts_and_Where_to_Find_Them_(film)",
+          "quote": "Newt bumps into No-Maj Jacob Kowalski, an aspiring baker, and unwittingly swaps suitcases."
+        },
+        {
+          "source": "Bustle",
+          "url": "https://www.bustle.com/p/what-happened-in-the-first-fantastic-beasts-brush-up-on-its-twists-turns-before-the-sequel-arrives-13122821",
+          "quote": "When parting ways, Jacob and Newt swap suitcases"
+        }
+      ]
+    },
+    {
+      "key": "h2-beorn",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The bear that chases the company is Beorn, the owner of the house they shelter in.",
+      "subject": [
+        "الهوبيت: خراب سموغ",
+        "The Hobbit: The Desolation of Smaug"
+      ],
+      "prompt": "في «الهوبيت: خراب سموغ»، مين طلع الدب الضخم اللي طارد الأقزام لين البيت؟",
+      "options": [
+        "صاحب البيت نفسه",
+        "حارس ملك الجان",
+        "ساحر صديق غاندالف",
+        "وحش أرسله الأورك"
+      ],
+      "reasons": [
+        "مملكة الجان قريبة من طريقهم",
+        "غاندالف له صديق ساحر يحب الحيوانات",
+        "الأورك كانوا يطاردونهم بنفس الوقت"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حارس ملك الجان",
+          "basis": "He serves nobody"
+        },
+        {
+          "option": "ساحر صديق غاندالف",
+          "basis": "Radagast is a wizard and does not become a bear"
+        },
+        {
+          "option": "وحش أرسله الأورك",
+          "basis": "He hates the Orcs"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "Gandalf ushers Thorin Oakenshield and his company to the nearby home of Beorn, a skin-changer who can take the form of a bear."
+        },
+        {
+          "source": "LOTR Wiki (Fandom)",
+          "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "Upon their arrival, they are attacked by the bear but manage to repel it by barring the door to the house. Gandalf reveals that it is the home of Beorn"
+        }
+      ]
+    },
+    {
+      "key": "p3-crabs",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "In the Locker thousands of crabs carry the Black Pearl across the sand to the sea.",
+      "subject": [
+        "قراصنة الكاريبي: نهاية العالم",
+        "Pirates of the Caribbean: At World's End"
+      ],
+      "prompt": "في «قراصنة الكاريبي: نهاية العالم»، وش اللي شال سفينة جاك من وسط الصحراء لين البحر؟",
+      "options": [
+        "آلاف السلطعونات الصغيرة",
+        "نسخ جاك الكثيرة",
+        "موجة رمل عملاقة",
+        "طاقم من الهياكل العظمية"
+      ],
+      "reasons": [
+        "جاك يشوف نسخ من نفسه بنفس المشهد",
+        "المشهد كله رمل ومتحرك",
+        "الهياكل العظمية كانت بالجزء الأول"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نسخ جاك الكثيرة",
+          "basis": "The copies of Jack are hallucinations"
+        },
+        {
+          "option": "موجة رمل عملاقة",
+          "basis": "Crabs, not a wave, lift the ship"
+        },
+        {
+          "option": "طاقم من الهياكل العظمية",
+          "basis": "The skeleton crew belongs to the first film"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Pirates Wiki (Fandom)",
+          "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "Under sheer numbers, the crabs lift the Black Pearl and begin rolling it across the dunes"
+        },
+        {
+          "source": "What's After the Movie",
+          "url": "https://whatsafterthemovie.com/summary/pirates-of-the-caribbean-at-worlds-end",
+          "quote": "Mysterious crab-like creatures, likely sent by Tia Dalma, ferry the Pearl to an ocean shore"
+        }
+      ]
+    },
+    {
+      "key": "p4-bottle",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Black Pearl is kept shrunken in a bottle in Blackbeard's collection.",
+      "subject": [
+        "قراصنة الكاريبي: في بحار غريبة",
+        "Pirates of the Caribbean: On Stranger Tides"
+      ],
+      "prompt": "في «قراصنة الكاريبي: في بحار غريبة»، وش صار في سفينة اللؤلؤة السوداء؟",
+      "options": [
+        "انحبست مصغرة داخل قارورة",
+        "غرقت قدام شاطئ الحوريات",
+        "صارت سفينة ملك بريطانيا",
+        "اندفنت تحت رمل جزيرة"
+      ],
+      "reasons": [
+        "الحوريات يغرقن السفن بهالجزء",
+        "باربوسا صار يشتغل مع الملك",
+        "سفينة ثانية لقوها معلقة على جرف"
+      ],
+      "wrongOptions": [
+        {
+          "option": "غرقت قدام شاطئ الحوريات",
+          "basis": "The mermaids attack the boats, not the Pearl"
+        },
+        {
+          "option": "صارت سفينة ملك بريطانيا",
+          "basis": "Barbossa sails another ship for the king"
+        },
+        {
+          "option": "اندفنت تحت رمل جزيرة",
+          "basis": "The stranded ship is Ponce de León's Santiago"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+          "quote": "Angelica also shows Jack Blackbeard's collection of captured, miniaturized ships in bottles, including the Black Pearl."
+        },
+        {
+          "source": "Pirates Wiki (Fandom)",
+          "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_On_Stranger_Tides",
+          "quote": "Angelica shows Jack a cabinet filled with ships in a bottle—with the Black Pearl among them"
+        }
+      ]
+    },
+    {
+      "key": "n3-painting",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Water pours from a painting of a ship and carries the children into Narnia.",
+      "subject": [
+        "نارنيا: رحلة جوّاب الفجر",
+        "The Chronicles of Narnia: The Voyage of the Dawn Treader"
+      ],
+      "prompt": "في «نارنيا: رحلة جوّاب الفجر»، كيف وصلوا لوسي وإدموند ويوستاس إلى نارنيا؟",
+      "options": [
+        "موية طلعت من لوحة",
+        "باب انفتح بمحطة القطار",
+        "دولاب ببيت خالتهم",
+        "بوق نفخه كاسبيان"
+      ],
+      "reasons": [
+        "دخلوها من المحطة بالجزء اللي قبله",
+        "الدولاب طريق أول جزء",
+        "البوق ناداهم بالجزء الثاني"
+      ],
+      "wrongOptions": [
+        {
+          "option": "باب انفتح بمحطة القطار",
+          "basis": "The station is in Prince Caspian"
+        },
+        {
+          "option": "دولاب ببيت خالتهم",
+          "basis": "The wardrobe is in the first film"
+        },
+        {
+          "option": "بوق نفخه كاسبيان",
+          "basis": "The horn is in Prince Caspian"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-chroniclesnarnia3.html",
+          "quote": "Suddenly, the water in the picture began to flow into the room"
+        },
+        {
+          "source": "What's After the Movie",
+          "url": "https://whatsafterthemovie.com/summary/the-chronicles-of-narnia-the-voyage-of-the-dawn-treader",
+          "quote": "As they admire it, the scene begins to shift, and water starts to seep into the room."
+        }
+      ]
+    },
+    {
+      "key": "j2-alex-months",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Alex thinks he has been in the game only a few months, though two decades have passed.",
+      "subject": [
+        "جومانجي: مرحباً في الأدغال",
+        "Jumanji: Welcome to the Jungle"
+      ],
+      "prompt": "في «جومانجي: مرحباً في الأدغال»، كم كان أليكس يظن إنه صار له داخل اللعبة؟",
+      "options": [
+        "كم شهر بس",
+        "كم يوم بس",
+        "سنتين تقريباً",
+        "عشر سنين تقريباً"
+      ],
+      "reasons": [
+        "الوقت يمر غريب داخل اللعبة",
+        "عنده بيت وعايش مرتاح، فتحسبها سنين",
+        "عاش ببيت بناه ألان من زمان"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كم يوم بس",
+          "basis": "He says months, not days"
+        },
+        {
+          "option": "سنتين تقريباً",
+          "basis": "He thinks it is only a few months, less than a year"
+        },
+        {
+          "option": "عشر سنين تقريباً",
+          "basis": "The real time is about twenty years, and he is shocked by it"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+          "quote": "Alex thinks he has only been stuck in the game for a couple of months"
+        },
+        {
+          "source": "Looper",
+          "url": "https://www.looper.com/185601/the-entire-jumanji-story-explained",
+          "quote": "Alex thinks only four months have passed since he got sucked into the game in 1996."
+        }
+      ]
+    },
+    {
+      "key": "l2-drain",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Helm's Deep has one weak point: a small drain at the base of the outer wall.",
+      "subject": [
+        "سيد الخواتم: البرجان",
+        "The Lord of the Rings: The Two Towers"
+      ],
+      "prompt": "في «سيد الخواتم: البرجان»، وش نقطة ضعف قلعة هيلم اللي عرفها سارومان؟",
+      "options": [
+        "فتحة تصريف تحت السور",
+        "بوابة خشب بلا حراس",
+        "نفق قديم للأقزام",
+        "برج مهدوم من الخلف"
+      ],
+      "reasons": [
+        "البوابة تنكسر بالمعركة فعلاً",
+        "القلعة وراها كهوف كبيرة",
+        "قلعة قديمة ومتروكة من زمان"
+      ],
+      "wrongOptions": [
+        {
+          "option": "بوابة خشب بلا حراس",
+          "basis": "The gate is defended; the secret weakness is the drain"
+        },
+        {
+          "option": "نفق قديم للأقزام",
+          "basis": "The caves shelter the people and are no tunnel in"
+        },
+        {
+          "option": "برج مهدوم من الخلف",
+          "basis": "No ruined tower is mentioned as the weak point"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+          "quote": "Helm's Deep has one weakness. Its outer wall is solid rock, but for a small culvert at its base, which is little more than a drain."
+        },
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-lordoftherings2.html",
+          "quote": "the walls of Helm's Deep were scaled with ladders and then destroyed with explosives in the area of the sewer drain opening."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in fan-why.json"
+    }
+  ]
+}

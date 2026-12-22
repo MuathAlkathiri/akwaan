@@ -134,7 +134,7 @@ const picture = (over: Record<string, unknown> = {}) => ({
 });
 
 describe('a wild picture question takes the catalog’s names and difficulty', () => {
-  it('writes the wolf’s full line, «ذيب» and «الذيب» included', async () => {
+  it('writes the wolf’s line, each name once after normalization', async () => {
     const stored = await run({
       mechanicKey: BOMB_SLUG,
       familyKey: 'animal-full-photo',
@@ -144,9 +144,6 @@ describe('a wild picture question takes the catalog’s names and difficulty', (
     });
     expect(stored.draft.answerPayload.acceptedAnswers).toEqual([
       'الذئب',
-      'ذئب',
-      'ذيب',
-      'الذيب',
       'الذئب الرمادي',
       'Wolf',
     ]);
@@ -291,7 +288,6 @@ describe('a wild picture question takes the catalog’s names and difficulty', (
       });
       expect(stored.draft.answerPayload.acceptedAnswers).toEqual([
         'التمساح',
-        'تمساح',
         'تمساح النيل',
         'Crocodile',
       ]);

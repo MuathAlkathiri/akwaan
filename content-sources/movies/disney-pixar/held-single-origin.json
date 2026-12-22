@@ -1,0 +1,238 @@
+{
+  "dataset": "held-single-origin",
+  "scope": "movies/disney-pixar",
+  "generated": "2026-12-20",
+  "note": "NOT in any bank. Each row has one page, or two that rest on one origin (origin), so the fact has one source under the two-independent-sources rule. Otherwise ready: the owner can accept them as they are, or a second origin can be found.",
+  "rows": [
+    {
+      "key": "dp-mo-heart",
+      "template": "plan",
+      "origin": "Only Disney Wiki describes the film scene; the second page is the synopsis of the stage version.",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Moana fools Tamatoa with a fake heart made of glowing algae.",
+      "subject": [
+        "موانا",
+        "Moana"
+      ],
+      "prompt": "في «موانا»، كيف خدعت البنت السلطعون العملاق وهو ماسك ماوي؟",
+      "options": [
+        "قلّدت القلب بطحالب مضيئة",
+        "رمت له الخطاف اللامع",
+        "عكست الضوء على عيونه",
+        "غطته برمل لامع"
+      ],
+      "reasons": [
+        "لمعة الطحالب خلته يلحق القلب المزيف",
+        "الخطاف كان هدفهم هم",
+        "ما استخدمت ضوء يعميه"
+      ],
+      "sources": [
+        {
+          "source": "MTI Shows",
+          "url": "https://www.mtishows.com/full-synopsis/18792745",
+          "quote": "Moana cleverly tricks Tamatoa into pursuing a piece of glowing algae that resembles the Heart of Te Fiti"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Tamatoa",
+          "quote": "Moana escapes her cell and creates a phony duplicate of Te Fiti's heart using a barnacle covered in luminescent algae."
+        }
+      ]
+    },
+    {
+      "key": "dp-d-road",
+      "template": "how-many",
+      "origin": "Both pages copy the same spoken line from the film.",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Doc says fixing the road properly takes about five days.",
+      "subject": [
+        "سيارات",
+        "Cars"
+      ],
+      "prompt": "في «سيارات»، كم يوم قدّر دوك إن سفلتة الشارع تاخذ؟",
+      "value": 5,
+      "unit": "يوم",
+      "slider": {
+        "min": 0,
+        "max": 20,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Cars_(film)",
+          "quote": "Doc Hudson: Well, fella does it right, should take him about five days."
+        },
+        {
+          "source": "Scraps from the Loft",
+          "url": "https://scrapsfromtheloft.com/movies/cars-2006-transcript/",
+          "quote": "Well, fella does it right, should take him about five days."
+        }
+      ]
+    },
+    {
+      "key": "dp-d-darla",
+      "template": "how-many",
+      "origin": "Both pages copy the same spoken line from the film.",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Gill says Darla is coming in five days.",
+      "subject": [
+        "البحث عن نيمو",
+        "Finding Nemo"
+      ],
+      "prompt": "في «البحث عن نيمو»، كم يوم باقي على وصول دارلا حسب كلام جيل؟",
+      "value": 5,
+      "unit": "يوم",
+      "slider": {
+        "min": 0,
+        "max": 20,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Finding_Nemo",
+          "quote": "Darla's coming in five days."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Gill",
+          "quote": "Darla's coming in five days, so what're we gonna do?"
+        }
+      ]
+    },
+    {
+      "key": "dp-d-nani",
+      "template": "how-many",
+      "origin": "Two sources exist; kept back because the slider already has two rows with the answer 3.",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The social worker gives Nani three days to fix things.",
+      "subject": [
+        "ليلو وستيتش",
+        "Lilo & Stitch"
+      ],
+      "prompt": "في «ليلو وستيتش»، كم يوم عطى الموظف كوبرا ناني عشان تتعدل الأمور؟",
+      "value": 3,
+      "unit": "يوم",
+      "slider": {
+        "min": 0,
+        "max": 20,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Lilo_%26_Stitch",
+          "quote": "threatens to place Lilo in foster care if their situation does not improve within three days."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Lilo_%26_Stitch",
+          "quote": "therefore giving Nani three days to change his mind and told her to find a job"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-baymax",
+      "template": "how-big",
+      "origin": "Disney Wiki only.",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Baymax worked on the 84th test.",
+      "subject": [
+        "Big Hero 6",
+        "Big Hero 6"
+      ],
+      "prompt": "في «Big Hero 6»، كم تجربة احتاج تاداشي لين اشتغل بيماكس؟",
+      "value": 84,
+      "unit": "تجربة",
+      "slider": {
+        "min": 0,
+        "max": 1100,
+        "step": 5
+      },
+      "sources": [
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Tadashi_Hamada",
+          "quote": "During the eighty-fourth test, Baymax was finally functional."
+        }
+      ]
+    },
+    {
+      "key": "dp-m-mice",
+      "template": "how-hours",
+      "origin": "The two plot texts are near-copies, so they count as one source.",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Four mice become the carriage horses.",
+      "subject": [
+        "سندريلا",
+        "Cinderella"
+      ],
+      "prompt": "في «سندريلا»، كم فأر حوّلته العرابة لحصان يجر العربة؟",
+      "value": 4,
+      "unit": "فأر",
+      "slider": {
+        "min": 0,
+        "max": 72,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cinderella_(1950_film)",
+          "quote": "She transforms a pumpkin into a carriage, Jaq, Gus, and two other mice into horses"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Cinderella_(1950_film)",
+          "quote": "transforms a pumpkin into a carriage, four of the mice into horses"
+        }
+      ]
+    },
+    {
+      "key": "dp-y-carl",
+      "template": "how-years",
+      "origin": "The film never says his age (none in the transcript); 78 comes from studio material, so the review and the wiki share one origin. Arabic Wikipedia says 87.",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Carl is 78 when the trip starts.",
+      "subject": [
+        "فوق",
+        "Up"
+      ],
+      "prompt": "في «فوق»، كم عمر العجوز كارل وقت الرحلة؟",
+      "value": 78,
+      "unit": "سنة",
+      "slider": {
+        "min": 0,
+        "max": 90,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Christianity Today",
+          "url": "https://www.christianitytoday.com/2009/05/up",
+          "quote": "Carl Fredricksen (voiced with gruff perfection by Ed Asner) is a 78-year-old retired balloon salesman"
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Carl_Fredricksen",
+          "quote": "Carl is now 78-years old, has become withdrawn and lonely due to losing his wife."
+        }
+      ]
+    }
+  ]
+}

@@ -623,17 +623,16 @@ export class Match {
    */
   replayPositions(
     /**
-     * What a position finished before shown questions were recorded showed,
+     * What a position whose result has no shown questions really showed,
      * from the no-repeat history; absent → nothing is known to be shown.
      */
     shownBeforeRecording: ReadonlyMap<string, readonly string[]> = new Map(),
   ): MatchReplayPosition[] {
     const positions = new Map<string, MatchReplayPosition>();
     for (const result of this.state.challengeResults) {
-      const presented =
-        result.presentedContentItemIds ??
-        shownBeforeRecording.get(result.positionKey) ??
-        [];
+      const presented = result.presentedContentItemIds?.length
+        ? result.presentedContentItemIds
+        : (shownBeforeRecording.get(result.positionKey) ?? []);
       if (!result.contentItemIds.length && !presented.length) continue;
       positions.set(result.positionKey, {
         occurrenceIndex: result.occurrenceIndex,

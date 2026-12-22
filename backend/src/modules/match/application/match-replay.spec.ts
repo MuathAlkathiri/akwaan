@@ -589,6 +589,49 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
     expect(codeOf(refused)).toBe('MATCH_REPLAY_POSITION_UNAVAILABLE');
   });
 
+  it('a Match stored with empty shown lists: the no-repeat history answers, exactly as for an older one', async () => {
+    const source = finishedMatch(OLD_SESSION);
+    const context = setup({
+      source: {
+        ...source,
+        challengeResults: source.challengeResults.map((entry) => ({
+          ...entry,
+          presentedContentItemIds: entry.presentedContentItemIds ?? [],
+        })),
+      },
+    });
+
+    const replayed = await replay(context);
+
+    const shownAt = (
+      occurrenceIndex: number,
+      slotKey: WorldChallengeSlotKey,
+      challengeTypeId: string,
+    ) =>
+      replayed.replayRecordFor({ occurrenceIndex, slotKey, challengeTypeId })
+        ?.presentedContentItemIds;
+    expect(shownAt(1, WorldChallengeSlotKey.SLOT_2, 'type-ryo')).toEqual([
+      'o1',
+      'o2',
+      'o3',
+    ]);
+    expect(shownAt(1, WorldChallengeSlotKey.SLOT_3, 'type-range')).toEqual([
+      'q1',
+    ]);
+    // A recorded list is never second-guessed, and an unknown one stays empty.
+    expect(shownAt(2, WorldChallengeSlotKey.SLOT_3, 'type-range')).toEqual([
+      'b1',
+      'b2',
+    ]);
+    const refused = await launchPosition(
+      context,
+      replayed,
+      WorldChallengeSlotKey.SLOT_4,
+      2,
+    ).catch((error) => error);
+    expect(codeOf(refused)).toBe('MATCH_REPLAY_POSITION_UNAVAILABLE');
+  });
+
   it('per-turn: launches with no deck and no draw; its turns serve the recorded sequence', async () => {
     const context = setup();
     const replayed = await replay(context);

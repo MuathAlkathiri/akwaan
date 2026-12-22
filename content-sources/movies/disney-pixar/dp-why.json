@@ -1,0 +1,934 @@
+{
+  "dataset": "dp-why",
+  "scope": "movies/disney-pixar",
+  "generated": "2026-12-20",
+  "note": "Bank for «ليش سواها؟» (dp-why), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "dp-inc-boss",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Bob throws his boss through walls because the boss stopped him from stopping a mugging.",
+      "subject": [
+        "الخارقون",
+        "The Incredibles"
+      ],
+      "prompt": "في «الخارقون»، ليش انفجر بوب على مديره القصير ورماه عبر الجدران؟",
+      "options": [
+        "منعه ينقذ رجال ينسرق",
+        "كشف سره قدام الموظفين",
+        "خصم من راتبه غيابه",
+        "رفض تعويض عجوز مسكينة"
+      ],
+      "reasons": [
+        "بوب كان يخبي إنه بطل خارق",
+        "شغل المكتب كله خصومات وحسابات",
+        "بوب ساعد عجوز قبلها بشوي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كشف سره قدام الموظفين",
+          "basis": "The boss never learns who Bob is"
+        },
+        {
+          "option": "خصم من راتبه غيابه",
+          "basis": "The scene is about a mugging outside, not pay"
+        },
+        {
+          "option": "رفض تعويض عجوز مسكينة",
+          "basis": "Bob helps the old client earlier and is only scolded for it"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Incredibles",
+          "quote": "Huph prevents Bob from stopping a mugging; Bob throws Huph through multiple walls in retaliation and is consequently terminated."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Mr._Incredible",
+          "quote": "Huph furiously stops Bob from going to the victim's aid, angrily threatening to fire him, and the mugger escapes."
+        }
+      ]
+    },
+    {
+      "key": "dp-ts2-yard",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Woody goes out to the yard sale to save Wheezy the penguin.",
+      "subject": [
+        "حكاية لعبة 2",
+        "Toy Story 2"
+      ],
+      "prompt": "في «حكاية لعبة 2»، ليش خاطر وودي وطلع لبيع الأغراض المستعملة قدام البيت؟",
+      "options": [
+        "ينقذ البطريق ويزي",
+        "يرجّع قبعته الضايعة",
+        "يصلح ذراعه المقطوعة",
+        "يجيب صاحبته بو بيب"
+      ],
+      "reasons": [
+        "وودي كان يدوّر قبعته أول الفيلم",
+        "ذراعه انشقت قبلها بشوي",
+        "بو بيب من ألعاب نفس البيت"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يرجّع قبعته الضايعة",
+          "basis": "His hat is already found by then"
+        },
+        {
+          "option": "يصلح ذراعه المقطوعة",
+          "basis": "The arm is not repaired at the sale"
+        },
+        {
+          "option": "يجيب صاحبته بو بيب",
+          "basis": "Bo Peep is not put in the sale"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Toy_Story_2",
+          "quote": "After saving Wheezy from being sold at a yard sale, Woody is found and stolen by a greedy toy collector."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Toy_Story_2",
+          "quote": "Woody calls Andy's dog Buster and rides on him to get to the yard sale to save Wheezy."
+        }
+      ]
+    },
+    {
+      "key": "dp-up-worker",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Carl hits a construction worker because the worker damaged his mailbox.",
+      "subject": [
+        "فوق",
+        "Up"
+      ],
+      "prompt": "في «فوق»، ليش ضرب كارل عامل البناء قدام بيته؟",
+      "options": [
+        "خرّب صندوق بريده",
+        "هدم سور حديقته",
+        "فرقع بالوناته الملونة",
+        "سخر من زوجته"
+      ],
+      "reasons": [
+        "العمال يبنون حول بيته",
+        "البالونات أشهر شي بالفيلم",
+        "زوجته أغلى شي عنده"
+      ],
+      "wrongOptions": [
+        {
+          "option": "هدم سور حديقته",
+          "basis": "The worker backs into the mailbox, not a fence"
+        },
+        {
+          "option": "فرقع بالوناته الملونة",
+          "basis": "The balloons go up only later"
+        },
+        {
+          "option": "سخر من زوجته",
+          "basis": "Nobody mocks Ellie in the scene"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+          "quote": "After unintentionally injuring a construction worker who accidentally damaged his mailbox, Carl is ordered by a court to move into an assisted living facility."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Carl_Fredricksen",
+          "quote": "After striking a construction worker with his cane over the accidental damaging of his mailbox, the court labeled Carl as a public menace"
+        }
+      ]
+    },
+    {
+      "key": "dp-tan-deal",
+      "template": "motive",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Flynn agrees to take Rapunzel to the lanterns because she hid his satchel with the crown.",
+      "subject": [
+        "رابونزل",
+        "Tangled"
+      ],
+      "prompt": "في «رابونزل»، ليش وافق فلين ياخذها تشوف الأنوار؟",
+      "options": [
+        "خبّت عنه شنطة التاج",
+        "هددته تسلمه للحرس",
+        "وعدته بجايزة من الملك",
+        "أنقذته من الغرق"
+      ],
+      "reasons": [
+        "الحرس كانوا يطاردونه وقتها",
+        "التاج مسروق وأكيد عليه مكافأة",
+        "تنقذه فعلاً بس بعد الاتفاق"
+      ],
+      "wrongOptions": [
+        {
+          "option": "هددته تسلمه للحرس",
+          "basis": "She wants the trip, not the guards"
+        },
+        {
+          "option": "وعدته بجايزة من الملك",
+          "basis": "She never mentions a king's reward"
+        },
+        {
+          "option": "أنقذته من الغرق",
+          "basis": "The rescue from the flooding cave comes after the deal"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tangled",
+          "quote": "After hiding Flynn's satchel containing the tiara, Rapunzel strikes a deal with Flynn, promising to return the tiara in exchange for taking her to see the lanterns."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Tangled",
+          "quote": "When he wakes up, Rapunzel makes a deal with Flynn, promising to return the satchel with the crown to him if he escorts her to see the floating lights"
+        }
+      ]
+    },
+    {
+      "key": "dp-mul-mushu",
+      "template": "motive",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Mushu goes himself because he broke the stone dragon he was sent to wake.",
+      "subject": [
+        "مولان",
+        "Mulan"
+      ],
+      "prompt": "في «مولان»، الأجداد اختاروا التنين الحجري لمولان، ليش راح موشو بداله؟",
+      "options": [
+        "كسر التمثال وهو يصحّيه",
+        "التنين رفض يترك المعبد",
+        "سبق التنين عشان الشهرة",
+        "مولان دعت باسمه"
+      ],
+      "reasons": [
+        "الحارس الكبير ممكن ما يعجبه الطلب",
+        "موشو يحب الشهرة ويبي يرجع مكانته",
+        "مولان كانت بالمعبد تلك الليلة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "التنين رفض يترك المعبد",
+          "basis": "The stone dragon never wakes, so it refuses nothing"
+        },
+        {
+          "option": "سبق التنين عشان الشهرة",
+          "basis": "He goes only after the statue breaks; he is first told just to wake it"
+        },
+        {
+          "option": "مولان دعت باسمه",
+          "basis": "She does not call on Mushu"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mulan_(1998_film)",
+          "quote": "After accidentally destroying the guardian's statue, Mushu decides to redeem himself to the ancestors by personally aiding Mulan."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Mushu",
+          "quote": "After several unsuccessful attempts at waking the dragon, he ends up accidentally destroying the dragon statue."
+        }
+      ]
+    },
+    {
+      "key": "dp-sb-curse",
+      "template": "motive",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Maleficent curses the baby because she was not invited to the christening.",
+      "subject": [
+        "الجميلة النائمة",
+        "Sleeping Beauty"
+      ],
+      "prompt": "في «الجميلة النائمة»، ليش عصّبت ماليفسنت ولعنت الأميرة الرضيعة؟",
+      "options": [
+        "ما عزموها على الحفل",
+        "الملك سرق أرضها",
+        "رفضوا هديتها للأميرة",
+        "غارت من جمال الأميرة"
+      ],
+      "reasons": [
+        "نسخة «ماليفسنت» الحية فيها خلاف مع الملك",
+        "الجنيات كانوا يقدمون هداياهم وقتها",
+        "الغيرة من الجمال قصة بياض الثلج"
+      ],
+      "wrongOptions": [
+        {
+          "option": "الملك سرق أرضها",
+          "basis": "No land dispute in this film"
+        },
+        {
+          "option": "رفضوا هديتها للأميرة",
+          "basis": "She is angry before any gift of hers could be refused; she came uninvited"
+        },
+        {
+          "option": "غارت من جمال الأميرة",
+          "basis": "She curses a baby and never speaks of beauty"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)",
+          "quote": "After Flora and Fauna give her beauty and song, the evil fairy Maleficent appears, angry at not being invited."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Flora,_Fauna,_and_Merryweather",
+          "quote": "Insulted by her lack of invitation from the kingdom, Maleficent curses the baby, Aurora"
+        }
+      ]
+    },
+    {
+      "key": "dp-mi-night",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sulley goes back to the scare floor after hours for Mike's paperwork.",
+      "subject": [
+        "شركة المرعبين المحدودة",
+        "Monsters, Inc."
+      ],
+      "prompt": "في «شركة المرعبين المحدودة»، ليش كان شلبي لحاله بصالة الرعب بعد الدوام؟",
+      "options": [
+        "يخلّص أوراق صاحبه مارد",
+        "يتدرب على رقم جديد",
+        "يراقب خصمه راندل",
+        "يدوّر خوذته الضايعة"
+      ],
+      "reasons": [
+        "كان ينافس على الرقم القياسي",
+        "راندل خصمه وتصرفاته مريبة",
+        "العمال بالصالة يلبسون خوذ"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يتدرب على رقم جديد",
+          "basis": "He is there with paperwork, not practising"
+        },
+        {
+          "option": "يراقب خصمه راندل",
+          "basis": "He meets Randall's door by chance"
+        },
+        {
+          "option": "يدوّر خوذته الضايعة",
+          "basis": "No lost helmet in the scene"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Monsters,_Inc.",
+          "quote": "\"Sulley\" Sullivan returns to the Scare Floor to retrieve forgotten paperwork for his best friend and assistant Mike Wazowski"
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Monsters,_Inc.",
+          "quote": "In order to allow Mike to take out his girlfriend, Sulley agrees to stay at work late and turn in his paperwork."
+        }
+      ]
+    },
+    {
+      "key": "dp-wr-medal",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Vanellope takes the medal to pay her way into the race.",
+      "subject": [
+        "رالف المدمر",
+        "Wreck-It Ralph"
+      ],
+      "prompt": "في «رالف المدمر»، ليش أخذت فانيلوبي ميدالية رالف؟",
+      "options": [
+        "تدفعها عشان تدخل السباق",
+        "تشتري فيها محرك جديد",
+        "تنتقم من إزعاجه لها",
+        "تثبت إنها بطلة اللعبة"
+      ],
+      "reasons": [
+        "كانت محتاجة سيارة سباق",
+        "تهاوشوا من أول ما تقابلوا",
+        "كانت تبي الباقين يعترفون فيها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تشتري فيها محرك جديد",
+          "basis": "She uses it as the race entry coin; the kart is built later"
+        },
+        {
+          "option": "تنتقم من إزعاجه لها",
+          "basis": "She takes it for the entry fee, not for revenge"
+        },
+        {
+          "option": "تثبت إنها بطلة اللعبة",
+          "basis": "It buys entry, it proves nothing"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wreck-It_Ralph",
+          "quote": "In Sugar Rush, racer Vanellope von Schweetz steals Ralph's medal and uses it to buy her way into the nightly race"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+          "quote": "he meets Vanellope von Schweetz, a glitchy character who makes off with the medal, planning to use it to buy entry into an after-hours race."
+        }
+      ]
+    },
+    {
+      "key": "dp-zoo-big",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Mr. Big spares Judy because she had saved his daughter.",
+      "subject": [
+        "زوتوبيا",
+        "Zootopia"
+      ],
+      "prompt": "في «زوتوبيا»، كان مستر بيج بيرمي جودي بالموية المثلجة، ليش غيّر رأيه؟",
+      "options": [
+        "أنقذت بنته قبلها بيوم",
+        "نِك سدّد دينه القديم",
+        "طلعت تعرف جدته",
+        "خاف من انتقام الشرطة"
+      ],
+      "reasons": [
+        "نِك هو سبب زعله من الأساس",
+        "مستر بيج جاب طاري جدته",
+        "جودي شرطية ووراها مركز كامل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نِك سدّد دينه القديم",
+          "basis": "Nick's rug debt is never paid in the scene"
+        },
+        {
+          "option": "طلعت تعرف جدته",
+          "basis": "Judy does not know his grandmother"
+        },
+        {
+          "option": "خاف من انتقام الشرطة",
+          "basis": "He is ready to ice a police officer until his daughter speaks"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Zootopia",
+          "quote": "Big prepares to drown Judy and Nick, until his daughter Fru Fru reveals Judy saved her life while stopping Weaselton."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Zootopia",
+          "quote": "Big spares their lives after learning that Judy had rescued his daughter Fru Fru from being crushed by a donut sign"
+        }
+      ]
+    },
+    {
+      "key": "dp-inc-capes",
+      "template": "motive",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Edna refuses capes because capes got several heroes killed.",
+      "subject": [
+        "الخارقون",
+        "The Incredibles"
+      ],
+      "prompt": "في «الخارقون»، ليش مصممة البدلات إيدنا ترفض أي بدلة فيها عباءة؟",
+      "options": [
+        "أبطال راحوا ضحيتها",
+        "تبطّئ البطل بالجري",
+        "صارت موضة قديمة",
+        "تحترق بسرعة"
+      ],
+      "reasons": [
+        "السرعة مهمة لأي بطل",
+        "إيدنا مصممة وتكره القديم",
+        "إيدنا تجرب بدلاتها على النار"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تبطّئ البطل بالجري",
+          "basis": "She lists heroes caught by their capes, not speed"
+        },
+        {
+          "option": "صارت موضة قديمة",
+          "basis": "Fashion is not the reason she gives"
+        },
+        {
+          "option": "تحترق بسرعة",
+          "basis": "Fire is not the reason she gives"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Plugged In",
+          "url": "https://www.pluggedin.com/movie-reviews/incredibles/",
+          "quote": "Several superheroes meet their doom when their capes catch on rockets or get sucked into jet turbines."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Edna_Mode",
+          "quote": "because while capes may look cool, they serve no practical purpose and have proven hazardous in the past."
+        }
+      ]
+    },
+    {
+      "key": "dp-ts2-road",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The toys cross the road hidden under traffic cones.",
+      "subject": [
+        "حكاية لعبة 2",
+        "Toy Story 2"
+      ],
+      "prompt": "في «حكاية لعبة 2»، كيف قطعت الألعاب الشارع المزدحم؟",
+      "options": [
+        "تحت أقماع المرور",
+        "على ظهر الكلب",
+        "داخل ماسورة كبيرة",
+        "تحت شاحنة بيتزا"
+      ],
+      "reasons": [
+        "وودي ركب الكلب باستر قبلها",
+        "ماسورة كبيرة تدحرجت بنفس المشهد",
+        "سيارة البيتزا تطلع بنفس الفيلم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "على ظهر الكلب",
+          "basis": "They cross on foot under cones, not on the dog"
+        },
+        {
+          "option": "داخل ماسورة كبيرة",
+          "basis": "The pipe rolls loose because of them; they are not inside it"
+        },
+        {
+          "option": "تحت شاحنة بيتزا",
+          "basis": "They use the pizza truck later, not to cross"
+        }
+      ],
+      "sources": [
+        {
+          "source": "WhatCulture",
+          "url": "https://whatculture.com/film/10-most-intense-pixar-movie-moments?page=4",
+          "quote": "So, hoping to avoid this scenario, the gang disguise themselves as traffic cones."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Toy_Story_2",
+          "quote": "They cross the road by walking while underneath traffic cones, dropping when cars come near."
+        }
+      ]
+    },
+    {
+      "key": "dp-nemo-filter",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gill's plan: Nemo jams the tank filter with a pebble.",
+      "subject": [
+        "البحث عن نيمو",
+        "Finding Nemo"
+      ],
+      "prompt": "في «البحث عن نيمو»، وش طلب جيل زعيم الحوض من نيمو عشان يتوسخ الماء؟",
+      "options": [
+        "يسد الفلتر بحصاة",
+        "يقطع سلك المضخة",
+        "يكب علبة الأكل",
+        "يكسر مصباح الحوض"
+      ],
+      "reasons": [
+        "توقيف المضخة يوسخ الحوض بعد",
+        "الأكل الزايد يوسخ أي حوض",
+        "خطط الهروب فيها تكسير"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يقطع سلك المضخة",
+          "basis": "He is told to jam it with a pebble, not cut a cable"
+        },
+        {
+          "option": "يكب علبة الأكل",
+          "basis": "Food is not part of the plan"
+        },
+        {
+          "option": "يكسر مصباح الحوض",
+          "basis": "No lamp is broken"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Finding_Nemo",
+          "quote": "What we need you to do is take a pebble inside there, and jam the gears."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Gill",
+          "quote": "Learning that because Nemo is a young fish who can fit through small tubes, Gill immediately put together a plan to have him use a pebble to stop the aquarium filter."
+        }
+      ]
+    },
+    {
+      "key": "dp-al-cave",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Aladdin goads the Genie into getting them out of the cave, so no wish is spent.",
+      "subject": [
+        "علاء الدين",
+        "Aladdin"
+      ],
+      "prompt": "في «علاء الدين»، كيف طلع علاء الدين من الكهف بدون ما يخسر أمنية؟",
+      "options": [
+        "استفز الجني بكلامه",
+        "وعد الجني بالحرية",
+        "طار من الفتحة بالبساط",
+        "خلّى عبو يفرك المصباح"
+      ],
+      "reasons": [
+        "وعده بالحرية فعلاً بس بعدين",
+        "البساط كان معهم بالكهف",
+        "عبو هو اللي رجّع المصباح"
+      ],
+      "wrongOptions": [
+        {
+          "option": "وعد الجني بالحرية",
+          "basis": "The promise of freedom comes after they are out"
+        },
+        {
+          "option": "طار من الفتحة بالبساط",
+          "basis": "The carpet flies out only by the Genie's magic"
+        },
+        {
+          "option": "خلّى عبو يفرك المصباح",
+          "basis": "Abu hands the lamp over but does not rub it"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Aladdin_(1992_Disney_film)",
+          "quote": "I don't know, Abu. He probably can't even get us out of this cave."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Genie",
+          "quote": "To ensure he doesn't waste any wishes, Aladdin tricks Genie into freeing him and Abu from the cave, which Genie, in a fit of prideful rage, falls for"
+        }
+      ]
+    },
+    {
+      "key": "dp-tan-paint",
+      "template": "plan",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Rapunzel sends Gothel on a three-day trip by asking for new paint.",
+      "subject": [
+        "رابونزل",
+        "Tangled"
+      ],
+      "prompt": "في «رابونزل»، وش طلبت البطلة من جوثل عشان تبعد عن البرج كم يوم؟",
+      "options": [
+        "ألوان رسم جديدة",
+        "فستان من المدينة",
+        "دواء لمرضها",
+        "كتب من السوق"
+      ],
+      "reasons": [
+        "الفستان هدية متوقعة لعيد ميلاد",
+        "المرض حجة معروفة تطلّع أي أم من البيت",
+        "كانت تقرا كتب بالبرج"
+      ],
+      "wrongOptions": [
+        {
+          "option": "فستان من المدينة",
+          "basis": "She asks for paint, not a dress"
+        },
+        {
+          "option": "دواء لمرضها",
+          "basis": "She does not pretend to be ill"
+        },
+        {
+          "option": "كتب من السوق",
+          "basis": "She does not ask for books"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tangled",
+          "quote": "Rapunzel hatches a new plan and asks Gothel for new paint as a gift, sending her on a three-day journey."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Tangled",
+          "quote": "Rapunzel comes up with a plan to send her \"mother\" away for three days, asking for new paint as a birthday gift instead."
+        }
+      ]
+    },
+    {
+      "key": "dp-zoo-pen",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Judy forces Nick to help by recording him with her carrot pen.",
+      "subject": [
+        "زوتوبيا",
+        "Zootopia"
+      ],
+      "prompt": "في «زوتوبيا»، كيف أجبرت جودي الثعلب نِك يساعدها بالقضية؟",
+      "options": [
+        "سجّلت كلامه بقلمها",
+        "صوّرته وهو يسرق",
+        "حبست صاحبه الصغير",
+        "أخذت مفاتيح سيارته"
+      ],
+      "reasons": [
+        "ورّته صورة بس كانت للمفقود",
+        "صاحبه فينيك كان معه وقتها",
+        "حطت كلبشة على عربيته"
+      ],
+      "wrongOptions": [
+        {
+          "option": "صوّرته وهو يسرق",
+          "basis": "The photo she shows is of the missing otter"
+        },
+        {
+          "option": "حبست صاحبه الصغير",
+          "basis": "Finnick is not held"
+        },
+        {
+          "option": "أخذت مفاتيح سيارته",
+          "basis": "She clamps the stroller; she takes no keys"
+        }
+      ],
+      "sources": [
+        {
+          "source": "IMSDb",
+          "url": "https://imsdb.com/scripts/Zootopia.html",
+          "quote": "Hopps clicks a button on her CARROT PEN, which SPEAKS!"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Zootopia",
+          "quote": "coerces him to assist her with the investigation lest he be charged with tax evasion, which he openly admitted and Judy recorded with her carrot pen"
+        }
+      ]
+    },
+    {
+      "key": "dp-rat-hair",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Remy controls Linguini by pulling his hair under the hat.",
+      "subject": [
+        "الفأر الطباخ",
+        "Ratatouille"
+      ],
+      "prompt": "في «الفأر الطباخ»، كيف كان الفأر يحرك لينجويني وهو يطبخ؟",
+      "options": [
+        "يشد شعره",
+        "يهمس بأذنه",
+        "يدق على راسه",
+        "يسحب ياقته"
+      ],
+      "reasons": [
+        "كان قريب من أذنه طول الوقت",
+        "كان جالس فوق راسه",
+        "سحب الملابس نفس الفكرة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يهمس بأذنه",
+          "basis": "Linguini cannot understand his speech"
+        },
+        {
+          "option": "يدق على راسه",
+          "basis": "Tapping is not how he steers him"
+        },
+        {
+          "option": "يسحب ياقته",
+          "basis": "He pulls hair, not the collar"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+          "quote": "Remy discovers that he can control Linguini's movements like a marionette by pulling on his hair while hiding under his toque."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Remy",
+          "quote": "There Remy learns a way to work with Linguini to cook while Remy can remain covertly hidden which is to use Linguini's hair to control Linguini like a puppet."
+        }
+      ]
+    },
+    {
+      "key": "dp-mul-cannon",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Mulan uses the last cannon to start an avalanche on the Huns.",
+      "subject": [
+        "مولان",
+        "Mulan"
+      ],
+      "prompt": "في «مولان»، وش سوّت البطلة بآخر صاروخ عشان توقف جيش الهون؟",
+      "options": [
+        "أسقطت عليهم الثلج",
+        "صوّبته على قائدهم",
+        "فجّرت فيه الجسر",
+        "حرقت خيام الجيش"
+      ],
+      "reasons": [
+        "الجنود كانوا يبونها تصوّب على القائد",
+        "تفجير الجسر حيلة حربية معروفة",
+        "حرق الخيام حيلة حربية معروفة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "صوّبته على قائدهم",
+          "basis": "She turns the rocket away from Shan Yu to the mountain"
+        },
+        {
+          "option": "فجّرت فيه الجسر",
+          "basis": "There is no bridge in the scene"
+        },
+        {
+          "option": "حرقت خيام الجيش",
+          "basis": "The Huns are charging, not in camp"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mulan_(1998_film)",
+          "quote": "Mulan uses a Huolongchushui cannon to trigger an avalanche and bury the Huns, but is badly injured."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Fa_Mulan",
+          "quote": "she was able to quickly think of using the last cannon to cause an avalanche on the entire Hun army"
+        }
+      ]
+    },
+    {
+      "key": "dp-lk-hula",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Timon and Pumbaa distract the hyenas with a hula dance.",
+      "subject": [
+        "الأسد الملك",
+        "The Lion King"
+      ],
+      "prompt": "في «الأسد الملك»، كيف ألهى تيمون وبومبا الضباع عشان يمر سيمبا؟",
+      "options": [
+        "رقصوا رقصة هاواي",
+        "قلّدوا صوت سكار",
+        "رموا عليهم حشرات",
+        "تظاهروا إنهم أموات"
+      ],
+      "reasons": [
+        "الضباع تسمع كلام سكار",
+        "الحشرات أكل تيمون وبومبا",
+        "التظاهر بالموت حيلة حيوانات معروفة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قلّدوا صوت سكار",
+          "basis": "Nobody imitates Scar"
+        },
+        {
+          "option": "رموا عليهم حشرات",
+          "basis": "No bugs are thrown"
+        },
+        {
+          "option": "تظاهروا إنهم أموات",
+          "basis": "They dance and run, they do not play dead"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Plugged In",
+          "url": "https://www.pluggedin.com/movie-reviews/lionking/",
+          "quote": "Simba’s meerkat pal Timon dons a skirt of leaves to “dress up in drag” and dance the hula."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Timon",
+          "quote": "At Pride Rock, he and Pumbaa dance the hula to distract the hyenas so that Simba and Nala can get by."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "كم مخالفة كتبت جودي بأول يوم",
+      "reason": "السيناريو يقول 200 والويكي يقول 201."
+    },
+    {
+      "what": "هيهي بلع القلب",
+      "reason": "مصدر واحد فقط (ويكي ديزني)."
+    },
+    {
+      "what": "خيانة هانز وسر ميج وهوية سيندروم وسر إرنستو",
+      "reason": "حرق لأحداث الفيلم."
+    },
+    {
+      "what": "لينجويني يخدم الطاولات بزلاجات",
+      "reason": "المشهد من نهاية الفيلم."
+    },
+    {
+      "what": "كم كأس فاز فيها دوك",
+      "reason": "الجواب يكشف سر شخصيته."
+    },
+    {
+      "what": "في «فوق»، وش يسوي الطوق اللي برقبة الكلب دوغ؟",
+      "reason": "انحذف في المراجعة: سؤال واضح لكل من شاف الفيلم"
+    }
+  ]
+}

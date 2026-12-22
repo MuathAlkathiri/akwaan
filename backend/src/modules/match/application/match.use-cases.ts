@@ -196,9 +196,11 @@ export class MatchUseCases {
   }
 
   /**
-   * A fixed deck finished before shown questions were recorded: what it
-   * showed is read from the no-repeat history, which keeps each shown item
-   * under the Match that showed it. Nothing found → nothing to replay there.
+   * A fixed deck whose result does not say what it showed: finished before
+   * shown questions were recorded, or stored with an empty list by the bug
+   * fixed on 2026-12-22 (a challenge that finished showed something). It is
+   * read from the no-repeat history, which keeps each shown item under the
+   * Match that showed it. Nothing found → nothing to replay there.
    * A per-turn position has no deck to check, so it stays «غير متاح».
    */
   private async shownBeforeRecording(
@@ -207,7 +209,7 @@ export class MatchUseCases {
     const shown = new Map<string, string[]>();
     const unrecorded = source.challengeResults.filter(
       (result) =>
-        result.presentedContentItemIds === undefined &&
+        !result.presentedContentItemIds?.length &&
         result.contentItemIds.length > 0,
     );
     if (!unrecorded.length) return shown;
@@ -1369,10 +1371,15 @@ export class MatchUseCases {
     });
   }
 
-  cancel(command: MatchCommand): Promise<Match> {
-    return this.mutate(command, 'cancelled', (match, now) =>
+  async cancel(command: MatchCommand): Promise<Match> {
+    const match = await this.mutate(command, 'cancelled', (match, now) =>
       match.cancel({ commandId: command.commandId, now }),
     );
+    // A challenge cut off here never reaches reconciliation, so what it drew
+    // but never showed goes back to the account now. Shown items stay spent.
+    // The cancel is already durable: a failed release waits for its expiry.
+    await this.exposureLedger.releaseUnseen(match.id).catch(() => undefined);
+    return match;
   }
 
   async get(input: { sessionId: string; actorId: string }): Promise<Match> {

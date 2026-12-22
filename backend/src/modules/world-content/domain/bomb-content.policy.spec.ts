@@ -53,6 +53,16 @@ describe('Bomb authored content', () => {
       );
     });
 
+    it('lets a replay, and only a replay, play fewer than ten', () => {
+      expect(buildBombRuntimeItems(list(2), { replay: true })).toHaveLength(2);
+      expect(() => buildBombRuntimeItems(list(0), { replay: true })).toThrow(
+        /ordered items/,
+      );
+      expect(() => buildBombRuntimeItems(list(2))).toThrow(
+        /10–15 ordered items/,
+      );
+    });
+
     it('rejects the same item played twice', () => {
       const repeated = [...list(9), item(1)];
       expect(() => buildBombRuntimeItems(repeated)).toThrow(/same item twice/);

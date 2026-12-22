@@ -1,0 +1,656 @@
+{
+  "dataset": "dp-numbers",
+  "scope": "movies/disney-pixar",
+  "generated": "2026-12-20",
+  "note": "Bank for «أرقام من الشاشة» (dp-numbers), مين أقرب. One slider per template. difficulty and reasons are judgements.",
+  "sliders": {
+    "how-big": {
+      "min": 0,
+      "max": 1100,
+      "step": 5
+    },
+    "how-years": {
+      "min": 0,
+      "max": 90,
+      "step": 1
+    },
+    "how-many": {
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "how-hours": {
+      "min": 0,
+      "max": 72,
+      "step": 1
+    }
+  },
+  "rows": [
+    {
+      "key": "dp-n-eggs",
+      "template": "how-big",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Marlin and Coral have about 400 eggs at the start.",
+      "subject": [
+        "البحث عن نيمو",
+        "Finding Nemo"
+      ],
+      "prompt": "في «البحث عن نيمو»، كم بيضة تقريباً كانت عند أبو نيمو وأمه بأول الفيلم؟",
+      "value": 400,
+      "unit": "بيضة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Finding_Nemo",
+          "quote": "Coral: There's over 400 eggs."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Marlin",
+          "quote": "They are expecting 400 children, which are due to hatch soon."
+        }
+      ]
+    },
+    {
+      "key": "dp-n-crush",
+      "template": "how-big",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Crush the turtle says he is 150 years old.",
+      "subject": [
+        "البحث عن نيمو",
+        "Finding Nemo"
+      ],
+      "prompt": "في «البحث عن نيمو»، كم عمر السلحفاة كراش (كروات) على كلامه؟",
+      "value": 150,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "IMSDb",
+          "url": "https://imsdb.com/scripts/Finding-Nemo.html",
+          "quote": "CRUSH Hundred and fifty, dude!"
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Crush",
+          "quote": "The 150-year-old sea turtle is young at heart with a laid-back surfer dude attitude that lets him go with the flow."
+        }
+      ]
+    },
+    {
+      "key": "dp-n-judy",
+      "template": "how-big",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Judy has 275 brothers and sisters.",
+      "subject": [
+        "زوتوبيا",
+        "Zootopia"
+      ],
+      "prompt": "في «زوتوبيا»، كم أخ وأخت عند الأرنبة جودي؟",
+      "value": 275,
+      "unit": "أخ وأخت",
+      "sources": [
+        {
+          "source": "IMSDb",
+          "url": "https://imsdb.com/scripts/Zootopia.html",
+          "quote": "Your dad, me, your 275 brothers and sisters-- we're changing the world."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Judy_Hopps",
+          "quote": "275 unnamed siblings"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-nick",
+      "template": "how-big",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Nick says he makes 200 dollars a day.",
+      "subject": [
+        "زوتوبيا",
+        "Zootopia"
+      ],
+      "prompt": "في «زوتوبيا»، كم دولار باليوم يقول الثعلب نِك إنه يكسب؟",
+      "value": 200,
+      "unit": "دولار",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Zootopia",
+          "quote": "Nick: Heh. I make 200 bucks a day, Fluff."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Nick_Wilde",
+          "quote": "claiming to have made $200 on a daily basis since the age of twelve"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-walle",
+      "template": "how-big",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Humans left Earth 700 years before the story.",
+      "subject": [
+        "WALL-E"
+      ],
+      "prompt": "في «WALL-E»، كم سنة مرّت من يوم تركوا البشر الأرض؟",
+      "value": 700,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Plugged In",
+          "url": "https://www.pluggedin.com/movie-reviews/walle/",
+          "quote": "Seven hundred years after humankind fled its refuse-strewn planet, one robot remains: WALL-E."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/WALL-E",
+          "quote": "Humanity was evacuated to space by the megacorporation Buy n Large on giant spaceships 700 years earlier"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-maui",
+      "template": "how-big",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The ocean chooses Moana a thousand years after Maui stole the heart.",
+      "subject": [
+        "موانا",
+        "Moana"
+      ],
+      "prompt": "في «موانا»، كم سنة تقريباً بين سرقة ماوي للقلب واختيار البحر للبطلة؟",
+      "value": 1000,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Moana_(2016_film)",
+          "quote": "A thousand years later, the ocean chooses Moana, the daughter of Motunui's chief Tui, to return the heart to Te Fiti."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Maui",
+          "quote": "A thousand years after Maui's disappearance, Tala's granddaughter, Moana, was chosen by the ocean"
+        }
+      ]
+    },
+    {
+      "key": "dp-n-gaston",
+      "template": "how-big",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Grown-up Gaston sings that he eats five dozen eggs, 60.",
+      "subject": [
+        "الجميلة والوحش",
+        "Beauty and the Beast"
+      ],
+      "prompt": "في «الجميلة والوحش»، كم بيضة ياكل جاستون باليوم بعد ما كبر، حسب أغنيته؟",
+      "value": 60,
+      "unit": "بيضة",
+      "sources": [
+        {
+          "source": "IMSDb",
+          "url": "https://imsdb.com/scripts/Beauty-and-the-Beast.html",
+          "quote": "And now that I'm grown I eat five dozen eggs"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Gaston",
+          "quote": "Gaston's significant strength is attributed to his daily consumption of five dozen eggs."
+        }
+      ]
+    },
+    {
+      "key": "dp-y-candle",
+      "template": "how-years",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The candle was granted 50 years before the story.",
+      "subject": [
+        "إنكانتو",
+        "Encanto"
+      ],
+      "prompt": "في «إنكانتو»، كم سنة مرّت على شمعة العائلة السحرية وقت القصة؟",
+      "value": 50,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Plugged In",
+          "url": "https://www.pluggedin.com/movie-reviews/encanto/",
+          "quote": "one that was mysteriously granted to the Madrigals 50 years ago, one that has never gone out since."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Encanto",
+          "quote": "Fifty years later, a new village thrives under the candle's protection"
+        }
+      ]
+    },
+    {
+      "key": "dp-y-ralph",
+      "template": "how-years",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The game is celebrating its 30th anniversary.",
+      "subject": [
+        "رالف المدمر",
+        "Wreck-It Ralph"
+      ],
+      "prompt": "في «رالف المدمر»، كم سنة كمّلت اللعبة يوم سووا لها حفلة وما عزموا رالف؟",
+      "value": 30,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wreck-It_Ralph",
+          "quote": "After being ostracized at his game's 30th-anniversary commemoration, Ralph decides to win a medal"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Wreck-It_Ralph_(film)",
+          "quote": "Skrillex makes a cameo in Fix-it Felix's penthouse, during the 30th-anniversary party."
+        }
+      ]
+    },
+    {
+      "key": "dp-y-tower",
+      "template": "how-years",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Rapunzel spent 18 years in the tower.",
+      "subject": [
+        "رابونزل",
+        "Tangled"
+      ],
+      "prompt": "في «رابونزل»، كم سنة تقريباً قضتها البطلة محبوسة بالبرج؟",
+      "value": 18,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Plugged In",
+          "url": "https://www.pluggedin.com/movie-reviews/tangled/",
+          "quote": "Through 18 years of frequent hair brushings and lilting songs of renewal, Mother G stays young."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Rapunzel",
+          "quote": "Rapunzel was abducted by Mother Gothel and locked away in a remote tower for eighteen years"
+        }
+      ]
+    },
+    {
+      "key": "dp-y-supers",
+      "template": "how-years",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The story jumps 15 years after the heroes are banned.",
+      "subject": [
+        "الخارقون",
+        "The Incredibles"
+      ],
+      "prompt": "في «الخارقون»، كم سنة مرّت بين منع الأبطال وشغل بوب بالتأمين؟",
+      "value": 15,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/The_Incredibles",
+          "quote": "[Title card reading: \"15 Years Later\"."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Incredibles",
+          "quote": "Fifteen years later, Bob lives with Helen and their children, Violet, Dash, and baby Jack-Jack, in a quiet suburb of Metroville."
+        }
+      ]
+    },
+    {
+      "key": "dp-y-aurora",
+      "template": "how-years",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The curse falls before sunset on Aurora's 16th birthday.",
+      "subject": [
+        "الجميلة النائمة",
+        "Sleeping Beauty"
+      ],
+      "prompt": "في «الجميلة النائمة»، اللعنة قالت إن المغزل يصيب الأميرة بعيد ميلادها الكم؟",
+      "value": 16,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sleeping_Beauty_(1959_film)",
+          "quote": "predicting that before the sun sets on her sixteenth birthday, Aurora will prick her finger on the spindle of a spinning wheel and die."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Flora,_Fauna,_and_Merryweather",
+          "quote": "to prick her finger on a spinning wheel's spindle before the sun sets on her 16th birthday"
+        }
+      ]
+    },
+    {
+      "key": "dp-y-andy",
+      "template": "how-years",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Andy is 17 and leaving for college.",
+      "subject": [
+        "حكاية لعبة 3",
+        "Toy Story 3"
+      ],
+      "prompt": "في «حكاية لعبة 3»، كم عمر آندي وهو يجهز للجامعة؟",
+      "value": 17,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+          "quote": "Andy Davis is 17 years old and preparing to leave for college."
+        },
+        {
+          "source": "Plugged In",
+          "url": "https://www.pluggedin.com/movie-reviews/toystory3/",
+          "quote": "Alas, however, 17-year-olds like Andy aren’t often in the playing mood."
+        }
+      ]
+    },
+    {
+      "key": "dp-d-helium",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Carl says the helium will last three days at best.",
+      "subject": [
+        "فوق",
+        "Up"
+      ],
+      "prompt": "في «فوق»، كم يوم قال كارل إن الهيليوم بيصمد؟",
+      "value": 3,
+      "unit": "يوم",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
+          "quote": "We have three days, at best, before the helium leaks out of those balloons."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Carl_Fredricksen",
+          "quote": "hoping to reach the falls before the balloons deflate in what Carl predicted to be three days."
+        }
+      ]
+    },
+    {
+      "key": "dp-d-final",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The tiebreaker race is one week after the tie.",
+      "subject": [
+        "سيارات",
+        "Cars"
+      ],
+      "prompt": "في «سيارات»، كم يوم بين سباق التعادل والسباق الفاصل بكاليفورنيا؟",
+      "value": 7,
+      "unit": "يوم",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cars_(film)",
+          "quote": "The race ends in a three-way tie between the leaders, setting the stage for a decisive tiebreaker race at the Los Angeles International Speedway in one week."
+        },
+        {
+          "source": "Scraps from the Loft",
+          "url": "https://scrapsfromtheloft.com/movies/cars-2006-transcript/",
+          "quote": "between the three leaders will be held in California in one week."
+        }
+      ]
+    },
+    {
+      "key": "dp-d-ariel",
+      "template": "how-many",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ursula makes Ariel human for three days.",
+      "subject": [
+        "حورية البحر",
+        "The Little Mermaid"
+      ],
+      "prompt": "في «حورية البحر»، كم يوم عطت أورسولا أرييل وهي بشرية؟",
+      "value": 3,
+      "unit": "يوم",
+      "sources": [
+        {
+          "source": "IMSDb",
+          "url": "https://imsdb.com/scripts/Little-Mermaid,-The.html",
+          "quote": "I will make you a potion that will turn you into a human for three days."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(1989_film)",
+          "quote": "Ursula makes a deal with Ariel to transform her into a human for three days in exchange for Ariel's voice"
+        }
+      ]
+    },
+    {
+      "key": "dp-m-hans",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hans has twelve older brothers.",
+      "subject": [
+        "فروزن",
+        "Frozen"
+      ],
+      "prompt": "في «فروزن»، كم أخ أكبر من الأمير هانز؟",
+      "value": 12,
+      "unit": "أخ",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Frozen_(2013_film)",
+          "quote": "Anna: Oh, we could invite all twelve of your brothers to stay with us."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Frozen",
+          "quote": "Hans openly relates to this by mentioning three of his twelve older brothers"
+        }
+      ]
+    },
+    {
+      "key": "dp-m-king",
+      "template": "how-many",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The King has won seven championships.",
+      "subject": [
+        "سيارات",
+        "Cars"
+      ],
+      "prompt": "في «سيارات»، كم مرة فاز الملك بالبطولة قبل اعتزاله؟",
+      "value": 7,
+      "unit": "مرة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cars_(film)",
+          "quote": "Heading into the event, retiring seven-time champion Strip \"The King\" Weathers"
+        },
+        {
+          "source": "What's After the Movie",
+          "url": "https://whatsafterthemovie.com/summary/cars",
+          "quote": "The King is rumored to be hanging up his tires after this season, having already secured seven Piston Cups to his illustrious name."
+        }
+      ]
+    },
+    {
+      "key": "dp-m-pups",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Pongo and Perdita have 15 puppies of their own.",
+      "subject": [
+        "101 كلب دلماسي",
+        "One Hundred and One Dalmatians"
+      ],
+      "prompt": "في «101 كلب دلماسي»، كم جرو ولدت بيرديتا؟",
+      "value": 15,
+      "unit": "جرو",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/One_Hundred_and_One_Dalmatians",
+          "quote": "Perdita becomes pregnant with a litter of 15 puppies"
+        },
+        {
+          "source": "DVDizzy",
+          "url": "https://www.dvdizzy.com/101dalmatians.html",
+          "quote": "To add to the happiness Pongo and his mate, Perdita become the proud parents of 15 puppies."
+        }
+      ]
+    },
+    {
+      "key": "dp-h-judy",
+      "template": "how-hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Chief Bogo gives Judy 48 hours to solve the case.",
+      "subject": [
+        "زوتوبيا",
+        "Zootopia"
+      ],
+      "prompt": "في «زوتوبيا»، كم ساعة عطى بوجو جودي عشان تحل القضية؟",
+      "value": 48,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Zootopia",
+          "quote": "an annoyed Bogo warns her she must solve it within 48 hours, or turn in her badge."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Zootopia",
+          "quote": "However, Bogo gets Judy to agree to resign if she cannot solve the case within 48 hours."
+        }
+      ]
+    },
+    {
+      "key": "dp-h-left",
+      "template": "how-hours",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Nick points out that ten hours are still left.",
+      "subject": [
+        "زوتوبيا",
+        "Zootopia"
+      ],
+      "prompt": "في «زوتوبيا»، كم ساعة قال نِك للمدير إنها باقية لجودي عشان تحل القضية؟",
+      "value": 10,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Zootopia",
+          "quote": "You gave her the 48 hours, so technically we still have... [counts and holds out his paws] ten left to find our Mr. Otterton"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Nick_Wilde",
+          "quote": "noting that she still has ten hours left to solve the case."
+        }
+      ]
+    },
+    {
+      "key": "dp-h-herc",
+      "template": "how-hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hades asks Hercules to give up his strength for 24 hours.",
+      "subject": [
+        "هرقل",
+        "Hercules"
+      ],
+      "prompt": "في «هرقل»، كم ساعة طلب هيدز من البطل يتنازل عن قوته؟",
+      "value": 24,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "What's After the Movie",
+          "url": "https://www.whatsafterthemovie.com/summary/hercules-1997",
+          "quote": "sacrifice his divine strength for 24 hours to save Meg."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Megara",
+          "quote": "manipulate him to give up his strength for twenty-four hours in return for Meg's safety."
+        }
+      ]
+    },
+    {
+      "key": "dp-h-bob",
+      "template": "how-hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Exhausted Bob sleeps 17 hours straight.",
+      "subject": [
+        "الخارقون 2",
+        "Incredibles 2"
+      ],
+      "prompt": "في «الخارقون 2»، كم ساعة نام بوب بعد ما ترك الرضيع عند إيدنا المصممة؟",
+      "value": 17,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "The Ringer",
+          "url": "https://www.theringer.com/2018/06/15/movies/incredibles-2-mr-incredible-parenting-skills",
+          "quote": "Now Bob can sleep, and he does—for 17 straight hours!"
+        },
+        {
+          "source": "Movie Mistakes",
+          "url": "https://moviemistakes.com/film12345",
+          "quote": "he is woken up and Violet informs him he has slept for 17 hours."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in dp-why.json"
+    }
+  ]
+}

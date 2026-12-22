@@ -1,0 +1,1377 @@
+{
+  "dataset": "mix-why",
+  "scope": "movies/movies-mix",
+  "generated": "2026-12-20",
+  "note": "Bank for «ليش سواها؟» (mix-why), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "mix-home-overslept",
+      "template": "motive",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The night before the trip the power fails, so the alarm clock resets and the McCallisters oversleep.",
+      "subject": [
+        "Home Alone"
+      ],
+      "prompt": "في «Home Alone»، ليش العايلة قامت متأخرة يوم السفر؟",
+      "options": [
+        "انقطعت الكهرباء بالليل",
+        "ضبطوا المنبه على وقت غلط",
+        "كيفن طفّى المنبه",
+        "سهروا يجهزون الشنط"
+      ],
+      "reasons": [
+        "البيت كله فوضى والغلط وارد",
+        "كيفن كان زعلان منهم",
+        "عندهم سفر وشنط كثيرة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ضبطوا المنبه على وقت غلط",
+          "basis": "The clock was set; it flashed 12:00 after a power cut."
+        },
+        {
+          "option": "كيفن طفّى المنبه",
+          "basis": "Kevin was asleep in the attic and touched nothing."
+        },
+        {
+          "option": "سهروا يجهزون الشنط",
+          "basis": "No page or scene gives late packing as the cause."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://homealone.fandom.com/wiki/Home_Alone",
+          "quote": "land on an electricity wire, resulting in a power failure. The next morning, when Kate taps the alarm clock, which is flashing 12:00, she picks up her watch to check the time, realizing that they've slept in"
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/homealone.html",
+          "quote": "there was a confused and frantic rush to leave due to an overnight power outage, high winds, downed phone lines, and a late wake-up alarm on a clock radio (causing them to sleep-in)"
+        }
+      ]
+    },
+    {
+      "key": "mix-avatar-seeds",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Sacred seeds settle on Jake and Neytiri takes it as a sign, so she brings him to her clan.",
+      "subject": [
+        "Avatar",
+        "أفاتار"
+      ],
+      "prompt": "في «أفاتار»، وش اللي خلّى نيتيري تاخذ جيك لقبيلتها بدل ما تتركه بالغابة؟",
+      "options": [
+        "بذور الشجرة المقدسة نزلت عليه",
+        "عرفت إنه يتكلم لغة قبيلتها",
+        "أبوها طالب أسير من البشر",
+        "أنقذها من وحوش الغابة بالليل"
+      ],
+      "reasons": [
+        "فريقه يدرس لغة القبيلة",
+        "القبيلة تبي تفهم البشر",
+        "الغابة مليانة وحوش تلك الليلة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عرفت إنه يتكلم لغة قبيلتها",
+          "basis": "Jake does not speak Na'vi yet; she teaches him later."
+        },
+        {
+          "option": "أبوها طالب أسير من البشر",
+          "basis": "Nobody asked for a captive."
+        },
+        {
+          "option": "أنقذها من وحوش الغابة بالليل",
+          "basis": "It is the other way round: she saves him."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://james-camerons-avatar.fandom.com/wiki/Avatar_(film)",
+          "quote": "jellyfish-like creatures known as woodsprites briefly float on Jake, amazing Neytiri who explains that they are the seeds of Eywa, a spiritual and also physical biological entity that the Na'vi revere. Neytiri takes it as a sign"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Avatar_(2009_film)",
+          "quote": "[As sacred seeds gather around him, and land on him] What are they? Neytiri: Seeds of the sacred tree – very pure spirits."
+        }
+      ]
+    },
+    {
+      "key": "mix-300-ephialtes",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Leonidas turns Ephialtes down because he cannot raise his shield high enough to hold the phalanx.",
+      "subject": [
+        "300"
+      ],
+      "prompt": "في «300»، ليش ليونايدس رفض يضم الأحدب إفيالتس لجيشه؟",
+      "options": [
+        "ما يقدر يرفع درعه",
+        "أكبر من العمر المسموح",
+        "أبوه هرب من سبارتا",
+        "ما تدرب مع الجيش"
+      ],
+      "reasons": [
+        "ليونايدس اختار رجاله بشروط",
+        "أهله فعلاً هربوا من سبارتا",
+        "الإسبرطي يتدرب من صغره"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أكبر من العمر المسموح",
+          "basis": "Leonidas never mentions his age."
+        },
+        {
+          "option": "أبوه هرب من سبارتا",
+          "basis": "True of his family, but it is not the reason the king gives."
+        },
+        {
+          "option": "ما تدرب مع الجيش",
+          "basis": "He says his father trained him and shows a good thrust; the shield is the problem."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://300.fandom.com/wiki/Ephialtes",
+          "quote": "he volunteered to Leonidas to join the army, but Ephialtes was too weak to raise his shield high enough so Leonidas rejected him."
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/300-2006",
+          "quote": "Ephialtes cannot raise his shield high enough to maintain the integrity of the phalanx wall, and one gap kills everyone."
+        }
+      ]
+    },
+    {
+      "key": "mix-mib-girl",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "In the shooting test Edwards fires at the cut-out of a little girl because she carries advanced quantum physics books.",
+      "subject": [
+        "Men in Black"
+      ],
+      "prompt": "في «Men in Black»، ليش ويل سميث أطلق على مجسّم البنت الصغيرة وترك الوحوش؟",
+      "options": [
+        "كتبها أكبر من عمرها",
+        "عيونها ما كانت ترمش",
+        "كانت تخبي سلاح وراها",
+        "ظلها كان ظل وحش"
+      ],
+      "reasons": [
+        "علامة معروفة للمخلوقات المتخفية",
+        "هذا المتوقع باختبار رماية",
+        "الفيلم كله عن وحوش متنكرة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عيونها ما كانت ترمش",
+          "basis": "He never mentions her eyes."
+        },
+        {
+          "option": "كانت تخبي سلاح وراها",
+          "basis": "She holds books, not a weapon."
+        },
+        {
+          "option": "ظلها كان ظل وحش",
+          "basis": "No shadow is mentioned in the scene."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://meninblack.fandom.com/wiki/Men_in_Black_(film)",
+          "quote": "the target Edwards shot was an eight-year old girl reading quantum physics books."
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Men-in-Black.html",
+          "quote": "the girl's books were way too advanced for an eight-year-old's."
+        }
+      ]
+    },
+    {
+      "key": "mix-truman-father",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The show staged the drowning of Truman's father so that Truman would fear the water and never leave.",
+      "subject": [
+        "The Truman Show"
+      ],
+      "prompt": "في «The Truman Show»، ليش المخرج رتّب مشهد غرق أبو ترومان بالبحر؟",
+      "options": [
+        "عشان ترومان يخاف من البحر",
+        "عشان ترتفع نسبة المشاهدة",
+        "عشان الممثل طلب يترك الدور",
+        "عشان ترومان يتعلق بأمه"
+      ],
+      "reasons": [
+        "البرنامج عايش على المشاهدين",
+        "الأب فعلاً اختفى من البرنامج",
+        "الأم جزء من الخطة بعد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عشان ترتفع نسبة المشاهدة",
+          "basis": "Ratings are not the reason given."
+        },
+        {
+          "option": "عشان الممثل طلب يترك الدور",
+          "basis": "The actor was written out; he did not ask to leave."
+        },
+        {
+          "option": "عشان ترومان يتعلق بأمه",
+          "basis": "Nothing says the goal was his mother."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://hero.fandom.com/wiki/Truman_Burbank",
+          "quote": "Christof engineered the \"death\" of Truman's father, Kirk in the sea in order to give Truman aquaphobia."
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/the-truman-show-1998",
+          "quote": "A manufactured fear of water, implanted after the staged drowning death of his “father” in childhood, keeps him from sailing away."
+        }
+      ]
+    },
+    {
+      "key": "mix-sw-r2",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Owen first picks a red droid, but it blows its motivator, so he takes R2-D2 instead.",
+      "subject": [
+        "Star Wars"
+      ],
+      "prompt": "في أول «Star Wars»، عم لوك اختار روبوت أحمر. وش خلّاه يغيّره وياخذ R2-D2؟",
+      "options": [
+        "الأحمر خرب وهم ماشين",
+        "سعر الأحمر طلع أغلى",
+        "لوك شاف الرسالة السرية",
+        "البايع رفض يبيع الأحمر"
+      ],
+      "reasons": [
+        "كانوا يفاصلون على السعر",
+        "الرسالة فعلاً داخل الأزرق",
+        "البياعين شكلهم ما ينوثق فيهم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سعر الأحمر طلع أغلى",
+          "basis": "Price is never the reason for the swap."
+        },
+        {
+          "option": "لوك شاف الرسالة السرية",
+          "basis": "Luke finds the message later, while cleaning the droid."
+        },
+        {
+          "option": "البايع رفض يبيع الأحمر",
+          "basis": "The Jawas had already sold the red one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/starw.html",
+          "quote": "Uncle Owen chooses a different, smaller red droid along with C-3PO. To R2's delight, the droid short-circuits as it is led away, a faulty unit with a \"bad motivator.\""
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Star-Wars-A-New-Hope.html",
+          "quote": "a plate pops off the head of the red astro-droid's head plate and it sparks wildly. LUKE Uncle Owen... OWEN Yeah? LUKE This R2 unit has a bad motivator."
+        }
+      ]
+    },
+    {
+      "key": "mix-maverick-rooster",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Rooster resents Maverick for blocking his application to the Naval Academy.",
+      "subject": [
+        "Top Gun: Maverick"
+      ],
+      "prompt": "في «Top Gun: Maverick»، وش اللي سواه مافريك وخلّى روستر شايل عليه من سنين؟",
+      "options": [
+        "وقف أوراق قبوله بالأكاديمية",
+        "طرده من أول تدريب معه",
+        "ما حضر عزاء أبوه",
+        "أعطى مكانه بالمهمة لطيار ثاني"
+      ],
+      "reasons": [
+        "مافريك مدربه وممكن يطرده",
+        "أبوه صديق مافريك القديم",
+        "المنافسة بين الطيارين قوية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "طرده من أول تدريب معه",
+          "basis": "He did not fail him in training; the grudge is older."
+        },
+        {
+          "option": "ما حضر عزاء أبوه",
+          "basis": "No source says Maverick missed a funeral."
+        },
+        {
+          "option": "أعطى مكانه بالمهمة لطيار ثاني",
+          "basis": "It was about his own papers, not a lost seat."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Top_Gun:_Maverick",
+          "quote": "Why'd you pull my papers at the Academy? Why did you stand in my way?"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Top_Gun:_Maverick",
+          "quote": "Rooster, unaware of this, resents Maverick for blocking his Naval Academy application"
+        }
+      ]
+    },
+    {
+      "key": "mix-museum-rexy",
+      "template": "motive",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The T. rex skeleton chases Larry because it wants him to throw a bone, like a dog.",
+      "subject": [
+        "Night at the Museum"
+      ],
+      "prompt": "في «Night at the Museum»، ليش هيكل الديناصور كان يلاحق الحارس لاري؟",
+      "options": [
+        "يبيه يرمي له العظمة",
+        "يبي يطلع من باب المتحف",
+        "يحسبه سرق بيضته",
+        "يدور اللوح الذهبي"
+      ],
+      "reasons": [
+        "كل المعروضات تبي تطلع",
+        "الديناصورات تحمي بيضها",
+        "اللوح هو سر المتحف"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يبي يطلع من باب المتحف",
+          "basis": "He never heads for the exit."
+        },
+        {
+          "option": "يحسبه سرق بيضته",
+          "basis": "There is no egg in the story."
+        },
+        {
+          "option": "يدور اللوح الذهبي",
+          "basis": "The tablet matters to the pharaoh, not to him."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://natm.fandom.com/wiki/Rexy",
+          "quote": "Rexy chases Larry around the museum in an attempt to get him throw him a bone (one of his ribs)."
+        },
+        {
+          "source": "moriareviews.com",
+          "url": "https://www.moriareviews.com/fantasy/night-at-the-museum-2006.htm",
+          "quote": "a very well animated dinosaur skeleton chasing one of its own bones around the halls like a dog"
+        }
+      ]
+    },
+    {
+      "key": "mix-dune-spit",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Stilgar spits in front of Duke Leto: giving up body water is a Fremen sign of respect.",
+      "subject": [
+        "Dune"
+      ],
+      "prompt": "في «Dune»، وش كان يقصد زعيم الصحراء ستيلجار يوم تفل قدام الدوق؟",
+      "options": [
+        "يحترمه ويهديه من مويته",
+        "يتحداه لقتال بالسكاكين",
+        "يرفض وجوده بأرضه",
+        "يحذره من موية مسمومة"
+      ],
+      "reasons": [
+        "الفريمن مشهورين بالسكاكين",
+        "الدوق غريب على أرضهم",
+        "القصر مليان محاولات اغتيال"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يتحداه لقتال بالسكاكين",
+          "basis": "The guards think it is a threat, but it is not."
+        },
+        {
+          "option": "يرفض وجوده بأرضه",
+          "basis": "It looks like an insult, but Duncan explains it is respect."
+        },
+        {
+          "option": "يحذره من موية مسمومة",
+          "basis": "No one is warned about poison here."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dune.fandom.com/wiki/Dune_(2021_film)",
+          "quote": "When Stilgar spits toward the Duke, tension in the room runs high until Duncan again explains that it is a gesture of high respect"
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/dune-2021",
+          "quote": "The Fremen leader Stilgar visits the palace, spits on the table as a gift of water"
+        }
+      ]
+    },
+    {
+      "key": "mix-martian-left",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Debris broke Watney's suit monitor, so the crew got no life signs and left believing he was dead.",
+      "subject": [
+        "The Martian"
+      ],
+      "prompt": "في «The Martian»، وش خلّى الطاقم يقلع ويترك مارك على المريخ؟",
+      "options": [
+        "جهاز بدلته وقف يعطي نبضه",
+        "طلب منهم يقلعون بدونه",
+        "الصاروخ ما يكفي الكل",
+        "ناسا أمرتهم يتركونه ويرجعون"
+      ],
+      "reasons": [
+        "ممكن يضحي عشان الفريق",
+        "الصاروخ كان بيطيح من العاصفة",
+        "ناسا هي اللي تقرر عادة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "طلب منهم يقلعون بدونه",
+          "basis": "He was knocked out and said nothing."
+        },
+        {
+          "option": "الصاروخ ما يكفي الكل",
+          "basis": "The rocket had his seat; the danger was tipping over."
+        },
+        {
+          "option": "ناسا أمرتهم يتركونه ويرجعون",
+          "basis": "The commander decided alone, on Mars."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "He removes a piece of antenna from his stomach and suit's biomonitor, which caused the erroneous life-sign readings"
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/the-martian-2015",
+          "quote": "a flying antenna strikes Watney and hurls him into the dark. His suit’s biomonitor goes offline. Lewis searches as long as she can, but with the MAV about to topple, she makes the agonizing call to launch."
+        }
+      ]
+    },
+    {
+      "key": "mix-opp-kyoto",
+      "template": "motive",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Choosing targets, Secretary of War Stimson removes Kyoto and adds that he and his wife honeymooned there.",
+      "subject": [
+        "Oppenheimer"
+      ],
+      "prompt": "في «Oppenheimer»، وزير الحرب شال مدينة كيوتو من القائمة. وش السبب الشخصي اللي قاله؟",
+      "options": [
+        "قضى فيها شهر العسل",
+        "ولده يدرس فيها",
+        "اشتغل سفير فيها سنتين",
+        "زوجته مولودة فيها"
+      ],
+      "reasons": [
+        "سبب شخصي يخلي الأب يتردد",
+        "كثير وزراء كانوا سفراء",
+        "الزوجة فعلاً لها علاقة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ولده يدرس فيها",
+          "basis": "No son is mentioned."
+        },
+        {
+          "option": "اشتغل سفير فيها سنتين",
+          "basis": "He visited with his wife; he does not say he was posted there."
+        },
+        {
+          "option": "زوجته مولودة فيها",
+          "basis": "They went there together after marrying; she is not from there."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Oppenheimer_(film)",
+          "quote": "I've taken Kyoto off the list due to its cultural significance to the Japanese people. Also, [chuckles] my wife and I honeymooned there."
+        },
+        {
+          "source": "slashfilm.com",
+          "url": "https://www.slashfilm.com/1351827/oppenheimer-stomach-turning-moment-added-by-actor",
+          "quote": "Henry Stimson, suggests the US not bomb Kyoto because he and his wife honeymooned there."
+        }
+      ]
+    },
+    {
+      "key": "mix-castaway-tooth",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Alone on the island, Chuck knocks out his bad tooth with an ice skate blade and a rock.",
+      "subject": [
+        "Cast Away"
+      ],
+      "prompt": "في «Cast Away»، بوش خلع تشاك ضرسه اللي يوجعه؟",
+      "options": [
+        "شفرة حذاء تزلج وحجر",
+        "خيط مربوط بصخرة طايحة",
+        "صدفة حادة وعصا خشب",
+        "سلك شريط فيديو وغصن"
+      ],
+      "reasons": [
+        "طريقة الخيط معروفة بالأفلام",
+        "الصدف متوفر بالجزيرة",
+        "الأشرطة وصلته بالطرود"
+      ],
+      "wrongOptions": [
+        {
+          "option": "خيط مربوط بصخرة طايحة",
+          "basis": "No string is used."
+        },
+        {
+          "option": "صدفة حادة وعصا خشب",
+          "basis": "He uses things from the parcels, not a shell."
+        },
+        {
+          "option": "سلك شريط فيديو وغصن",
+          "basis": "The tapes end up as rope for the raft."
+        }
+      ],
+      "sources": [
+        {
+          "source": "slashfilm.com",
+          "url": "https://www.slashfilm.com/651074/cast-away-ending-explained-time-stops-for-no-one",
+          "quote": "At one point he extracts an infected tooth with a rock and an ice skating blade as a means of survival."
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/cast-away-2000",
+          "quote": "Chuck presses the blade of an ice skate against the tooth and strikes it with a rock."
+        }
+      ]
+    },
+    {
+      "key": "mix-castaway-sail",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A piece of a plastic portable toilet washes up and Chuck uses it as the sail of his raft.",
+      "subject": [
+        "Cast Away"
+      ],
+      "prompt": "في «Cast Away»، من وين جاب تشاك الشراع يوم بنى الطوف؟",
+      "options": [
+        "قطعة من حمام متنقل",
+        "باب الطيارة الطايحة",
+        "مظلة نجاة من الطيارة",
+        "أكياس الطرود المخيطة"
+      ],
+      "reasons": [
+        "الطيارة طاحت جنبه",
+        "المظلات موجودة بالطيارات",
+        "الطرود أنقذته بكل شي"
+      ],
+      "wrongOptions": [
+        {
+          "option": "باب الطيارة الطايحة",
+          "basis": "The plane sank; its door is not used."
+        },
+        {
+          "option": "مظلة نجاة من الطيارة",
+          "basis": "He has a life raft, not a parachute."
+        },
+        {
+          "option": "أكياس الطرود المخيطة",
+          "basis": "The sail is hard plastic, not sewn bags."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://20thcenturystudios.fandom.com/wiki/Cast_Away",
+          "quote": "After a large section from a portable toilet enclosure washes up on the island, he builds a raft, using the plastic as a sail."
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/cast-away-2000",
+          "quote": "half of a plastic portable toilet. Chuck recognizes it as a sail."
+        }
+      ]
+    },
+    {
+      "key": "mix-catchme-hotel",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Cornered in a hotel room, Frank tells Hanratty that he is a Secret Service agent and walks out.",
+      "subject": [
+        "Catch Me If You Can"
+      ],
+      "prompt": "في «Catch Me If You Can»، المحقق هانراتي دخل على فرانك بالفندق. كيف فرانك طلع منها؟",
+      "options": [
+        "قال إنه عميل حكومي مثله",
+        "قال إنه موظف صيانة بالفندق",
+        "نط من شباك الغرفة",
+        "طلع بلبس طيار"
+      ],
+      "reasons": [
+        "سهل يتنكر بأي وظيفة",
+        "يهرب من الشباك بمشهد ثاني",
+        "بدلة الطيار أشهر تنكر له"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قال إنه موظف صيانة بالفندق",
+          "basis": "He claims to be an agent, not staff."
+        },
+        {
+          "option": "نط من شباك الغرفة",
+          "basis": "He slips out of a window later, at his engagement party."
+        },
+        {
+          "option": "طلع بلبس طيار",
+          "basis": "The pilot uniform is not what fools him here."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://movies.fandom.com/wiki/Catch_Me_If_You_Can",
+          "quote": "Carl finds him at a hotel, but Frank tricks Carl into believing he is a Secret Service agent named Barry Allen."
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/catch-me-if-you-can-2002",
+          "quote": "Their first confrontation happens in a Florida hotel room, and Frank talks his way out of it by pretending to be a Secret Service agent."
+        }
+      ]
+    },
+    {
+      "key": "mix-et-thermometer",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Elliott fakes a fever by heating the thermometer under a lamp so that he can stay home with E.T.",
+      "subject": [
+        "إي تي",
+        "E.T. the Extra-Terrestrial"
+      ],
+      "prompt": "في «إي تي»، كيف إليوت أقنع أمه إنه مريض عشان يغيب عن المدرسة؟",
+      "options": [
+        "سخّن ميزان الحرارة باللمبة",
+        "حط ميزان الحرارة بكوب شاي",
+        "رسم حبوب حمرا على وجهه",
+        "شرب موية مالحة"
+      ],
+      "reasons": [
+        "حيلة مشهورة بعد",
+        "حيلة تنفع مع الأمهات",
+        "يطلع شكله تعبان فعلاً"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حط ميزان الحرارة بكوب شاي",
+          "basis": "He uses a lamp, not a hot drink."
+        },
+        {
+          "option": "رسم حبوب حمرا على وجهه",
+          "basis": "He fakes a fever, not a rash."
+        },
+        {
+          "option": "شرب موية مالحة",
+          "basis": "He never makes himself sick."
+        }
+      ],
+      "sources": [
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/etth.html",
+          "quote": "Elliott feigns illness (with the old boyhood tricks of heating up the thermometer under a lamp and putting a blue heating pad over his face) to remain home from school"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+          "quote": "Elliott fakes illness by holding a thermometer to the bulb in his lamp while covering his face with a heating pad"
+        }
+      ]
+    },
+    {
+      "key": "mix-et-halloween",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "On Halloween the boys put a sheet over E.T. and pass him off as their sister Gertie dressed as a ghost.",
+      "subject": [
+        "إي تي",
+        "E.T. the Extra-Terrestrial"
+      ],
+      "prompt": "في «إي تي»، كيف الأخوان طلّعوا إي تي من البيت قدام أمهم؟",
+      "options": [
+        "غطوه بشرشف كأنه أختهم",
+        "خبوه بسلة الدراجة",
+        "حطوه بعربة الحلوى",
+        "لبسوه بدلة رائد فضاء"
+      ],
+      "reasons": [
+        "مشهد السلة هو أشهر مشهد",
+        "كانت ليلة الهالوين والحلوى",
+        "الليلة كلها أزياء تنكرية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "خبوه بسلة الدراجة",
+          "basis": "The basket comes later, in the woods."
+        },
+        {
+          "option": "حطوه بعربة الحلوى",
+          "basis": "There is no candy cart."
+        },
+        {
+          "option": "لبسوه بدلة رائد فضاء",
+          "basis": "He wears a ghost sheet, not a space suit."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://universalstudios.fandom.com/wiki/E.T._the_Extra-Terrestrial",
+          "quote": "On Halloween, Elliot and Michael dress E.T. up in a sheet, pretending to their Mother that it is Gertie dressed up as a ghost."
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/etth2.html",
+          "quote": "E.T. is draped with a white sheet and wears oversized clown shoes over his three-toed feet, pretending to be Gertie dressed as a goblin."
+        }
+      ]
+    },
+    {
+      "key": "mix-parasite-housekeeper",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Kims use the housekeeper's peach allergy to make her look like she has tuberculosis.",
+      "subject": [
+        "Parasite"
+      ],
+      "prompt": "في «Parasite»، كيف عائلة كيم خلّت الأم تطرد مدبرة المنزل؟",
+      "options": [
+        "استغلوا حساسيتها من الخوخ",
+        "خبوا ساعة مسروقة داخل شنطتها",
+        "كسروا تحفة واتهموها",
+        "زوروا رسالة بخطها"
+      ],
+      "reasons": [
+        "تهمة السرقة أسهل خطة",
+        "البيت مليان تحف غالية",
+        "البنت أصلاً شاطرة بالتزوير"
+      ],
+      "wrongOptions": [
+        {
+          "option": "خبوا ساعة مسروقة داخل شنطتها",
+          "basis": "They never accuse her of stealing."
+        },
+        {
+          "option": "كسروا تحفة واتهموها",
+          "basis": "Nothing is broken to blame her."
+        },
+        {
+          "option": "زوروا رسالة بخطها",
+          "basis": "The forgery is used for the university paper, not for her."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+          "quote": "The Kims exploit the peach allergy of the Parks' longtime housekeeper, Moon-gwang, to convince Mrs Park that Moon-gwang has tuberculosis"
+        },
+        {
+          "source": "thisisbarry.com",
+          "url": "https://www.thisisbarry.com/film/parasite-ending-explained-2019-korean-film-gisaengchung/",
+          "quote": "They identify her allergy to peaches and use that to seem like she has tuberculosis."
+        }
+      ]
+    },
+    {
+      "key": "mix-t2-wolfie",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "On the phone the Terminator asks about the dog using a wrong name, and the fake mother does not notice.",
+      "subject": [
+        "Terminator 2",
+        "Terminator 2: Judgment Day"
+      ],
+      "prompt": "في «Terminator 2»، كيف المدمّر كشف على التلفون إن أم جون البديلة مزيفة؟",
+      "options": [
+        "سأل عن الكلب باسم غلط",
+        "سألها عن عيد ميلاد جون",
+        "طلب منها كلمة السر",
+        "سمع صوت معدن بالخلفية"
+      ],
+      "reasons": [
+        "سؤال شخصي ما يعرفه غريب",
+        "كلمات السر عادة العملاء",
+        "العدو مصنوع من معدن سائل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سألها عن عيد ميلاد جون",
+          "basis": "He asks about the dog, not a birthday."
+        },
+        {
+          "option": "طلب منها كلمة السر",
+          "basis": "There is no password between them."
+        },
+        {
+          "option": "سمع صوت معدن بالخلفية",
+          "basis": "He hears the dog barking, nothing metallic."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://terminator.fandom.com/wiki/Max",
+          "quote": "After learning the dog's real name Max from John, he asked \"Janelle\" why Wolfie was barking. \"Janelle\" failed to recognize that the name was incorrect, assuring that \"Wolfie\" was just fine."
+        },
+        {
+          "source": "whatculture.com",
+          "url": "https://whatculture.com/amp/film/10-smartest-decisions-in-sci-fi-movie-history?page=5",
+          "quote": "mimicking John's voice as he asks his mother what's wrong with \"Wolfie\". John's mother, having been assimilated by the T-1000 (Robert Patrick), doesn't know the dog's real name is Max"
+        }
+      ]
+    },
+    {
+      "key": "mix-bttf-vader",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Marty puts on his radiation suit and scares the sleeping George by claiming to be Darth Vader from planet Vulcan.",
+      "subject": [
+        "Back to the Future"
+      ],
+      "prompt": "في «Back to the Future»، كيف مارتي أجبر أبوه الشاب جورج يعزم لورين للحفلة؟",
+      "options": [
+        "زاره بالليل كأنه كائن فضائي",
+        "زوّر رسالة حب باسم لورين الشابة",
+        "قال له إنه ولده",
+        "هدده يقول لبيف"
+      ],
+      "reasons": [
+        "رسايل الحب حيلة معروفة",
+        "هي الحقيقة فعلاً",
+        "بيف مخوّف جورج طول الفيلم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "زوّر رسالة حب باسم لورين الشابة",
+          "basis": "There is a letter in the film, but Marty writes it to Doc."
+        },
+        {
+          "option": "قال له إنه ولده",
+          "basis": "He never tells George who he is."
+        },
+        {
+          "option": "هدده يقول لبيف",
+          "basis": "Biff bullies George, but Marty does not use that."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://backtothefuture.fandom.com/wiki/Back_to_the_Future",
+          "quote": "Marty dresses up in his radioactive suit and rudely awakes George while sleeping. Marty claims to be \"Darth Vader\" from the planet \"Vulcan.\" The next morning, George finds Marty because he is now convinced that he must woo Lorraine."
+        },
+        {
+          "source": "geeksofdoom.com",
+          "url": "https://geeksofdoom.com/2010/10/25/revisiting-a-classic-13-moments-from-back-to-the-future-that-still-get-a-reaction",
+          "quote": "“I am Darth Vader from the planet Vulcan,” Marty exclaims while holding up a gloved hand in the Vulcan salute."
+        }
+      ]
+    },
+    {
+      "key": "mix-jp-can",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Nedry is given a fake shaving cream can to smuggle the dinosaur embryos out.",
+      "subject": [
+        "Jurassic Park"
+      ],
+      "prompt": "في «Jurassic Park»، وين نيدري خبّى أجنة الديناصورات عشان يهربها؟",
+      "options": [
+        "علبة رغوة حلاقة",
+        "ترمس قهوة معدني",
+        "علبة مشروب غازي",
+        "كشاف يد كبير"
+      ],
+      "reasons": [
+        "يحفظ البرودة فعلاً",
+        "نيدري دايم ياكل ويشرب",
+        "كان معه كشاف بالمطر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ترمس قهوة معدني",
+          "basis": "It is a shaving cream can, not a flask."
+        },
+        {
+          "option": "علبة مشروب غازي",
+          "basis": "His drink cans are just on his desk."
+        },
+        {
+          "option": "كشاف يد كبير",
+          "basis": "His torch is only a torch."
+        }
+      ],
+      "sources": [
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/jurassicpark.html",
+          "quote": "Nedry was instructed to hide the valuable frozen, fertilized and viable dinosaur embryos in a disguised shaving cream can of Barbasol to avoid detection by customs"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+          "quote": "In the film, Dodgson gives Nedry a container, disguised as a can of shaving cream, which is used to transport the stolen dinosaur embryos."
+        }
+      ]
+    },
+    {
+      "key": "mix-truman-face",
+      "template": "plan",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Truman cuts features out of women's magazines to rebuild Sylvia's face.",
+      "subject": [
+        "The Truman Show"
+      ],
+      "prompt": "في «The Truman Show»، كيف ترومان كان يحاول يرجّع شكل وجه سيلفيا؟",
+      "options": [
+        "يجمع قصاصات من المجلات",
+        "يرسمها على ورق شغله",
+        "يدور صورتها بألبوم الجامعة",
+        "يوصفها لرسام بالشارع"
+      ],
+      "reasons": [
+        "الرسم أول شي يجي بالبال",
+        "تعارفوا أيام الدراسة",
+        "رسامين الشوارع بكل مدينة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يرسمها على ورق شغله",
+          "basis": "He cuts and pastes; he does not draw."
+        },
+        {
+          "option": "يدور صورتها بألبوم الجامعة",
+          "basis": "The album he looks at has his wedding photos."
+        },
+        {
+          "option": "يوصفها لرسام بالشارع",
+          "basis": "He keeps it secret and tells no artist."
+        }
+      ],
+      "sources": [
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/the-truman-show-1998",
+          "quote": "He collects magazine clippings and assembles her face from fragments."
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Truman-Show,-The.html",
+          "quote": "from photographs of YOUNG WOMEN in the magazine's advertisements, Truman has been able to improvise a composite picture of Sylvia."
+        }
+      ]
+    },
+    {
+      "key": "mix-terminal-quarters",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Viktor earns quarters for food by returning luggage carts.",
+      "subject": [
+        "The Terminal"
+      ],
+      "prompt": "في «The Terminal»، كيف فيكتور جمع أول فلوس ياكل فيها بالمطار؟",
+      "options": [
+        "يرجّع عربات الشنط",
+        "يغسل صحون المطعم",
+        "يترجم للمسافرين",
+        "يلمّع أحذية المسافرين"
+      ],
+      "reasons": [
+        "المطار مليان مطاعم",
+        "يترجم مرة بمشهد مشهور",
+        "شغلة قديمة بالمطارات"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يغسل صحون المطعم",
+          "basis": "He eats at the food court but does not wash dishes."
+        },
+        {
+          "option": "يترجم للمسافرين",
+          "basis": "He translates once, for free, and later."
+        },
+        {
+          "option": "يلمّع أحذية المسافرين",
+          "basis": "He never shines shoes."
+        }
+      ],
+      "sources": [
+        {
+          "source": "popmatters.com",
+          "url": "https://www.popmatters.com/terminal-2004-2496250916.html",
+          "quote": "collects luggage carts to retrieve quarters, spent at Burger King"
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/the-terminal-2004",
+          "quote": "He discovers how to earn quarters for food by returning luggage carts."
+        }
+      ]
+    },
+    {
+      "key": "mix-terminal-english",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Viktor learns English by comparing the same guidebook in two languages.",
+      "subject": [
+        "The Terminal"
+      ],
+      "prompt": "في «The Terminal»، كيف فيكتور علّم نفسه الإنجليزي؟",
+      "options": [
+        "قارن دليل سياحي بلغتين",
+        "ردد إعلانات المطار",
+        "حفظ لوحات المحلات",
+        "تعلم من عامل النظافة العجوز"
+      ],
+      "reasons": [
+        "الإعلانات ما توقف طول اليوم",
+        "عايش بين المحلات",
+        "عامل النظافة يصير صاحبه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ردد إعلانات المطار",
+          "basis": "He uses a book, not the announcements."
+        },
+        {
+          "option": "حفظ لوحات المحلات",
+          "basis": "Signs are not how he learns it."
+        },
+        {
+          "option": "تعلم من عامل النظافة العجوز",
+          "basis": "The cleaner is suspicious of him and does not teach him."
+        }
+      ],
+      "sources": [
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/the-terminal-2004",
+          "quote": "By comparing his Krakozhian-language Fodor’s guide with the English version in a bookshop, he even teaches himself the language."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://movies.fandom.com/wiki/The_Terminal",
+          "quote": "Viktor begins reading an English version of his New York guidebook, which is in his own language, so that he can learn English."
+        }
+      ]
+    },
+    {
+      "key": "mix-esb-garbage",
+      "template": "plan",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Hidden on the Star Destroyer, the Falcon detaches and drifts away with the fleet's dumped garbage.",
+      "subject": [
+        "The Empire Strikes Back"
+      ],
+      "prompt": "في «The Empire Strikes Back»، كيف هان سولو انسحب من أسطول الإمبراطورية وهو لاصق بسفينتهم؟",
+      "options": [
+        "طفا مع نفاياتهم المرمية",
+        "لبس هو وليا بدل جنودهم",
+        "أرسل لهم إشارة استسلام مزيفة",
+        "عطّل الرادار وطار عكسهم"
+      ],
+      "reasons": [
+        "سووها بالفيلم الأول",
+        "الاستسلام كان اقتراح الروبوت",
+        "الرادار هو أكبر خوفه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "لبس هو وليا بدل جنودهم",
+          "basis": "The uniform trick is from the first film."
+        },
+        {
+          "option": "أرسل لهم إشارة استسلام مزيفة",
+          "basis": "He sends no signal; the ship stays silent with the power off."
+        },
+        {
+          "option": "عطّل الرادار وطار عكسهم",
+          "basis": "He sits with the power off; he breaks no radar."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_V_The_Empire_Strikes_Back",
+          "quote": "the Rebels wait for the ship to do its standard dump of refuse before jumping, then detach to float away with it."
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/empi3.html",
+          "quote": "Han rightfully guesses that the Imperial fleet will dump its garbage before entering light-speed, and they will be detached among other debris."
+        }
+      ]
+    },
+    {
+      "key": "mix-gump-boat",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Forrest pays for his shrimping boat with the money from endorsing ping-pong paddles.",
+      "subject": [
+        "Forrest Gump"
+      ],
+      "prompt": "في «Forrest Gump»، من وين جاب فورست فلوس قارب الجمبري؟",
+      "options": [
+        "إعلان لمضارب بنق بونق",
+        "مكافأة وسام الشجاعة بالحرب",
+        "ورث من عايلة بوبا",
+        "راتبه من فريق الكرة"
+      ],
+      "reasons": [
+        "فعلاً أخذ وسام من الرئيس",
+        "القارب كان حلم بوبا",
+        "لعب كرة أيام الجامعة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "مكافأة وسام الشجاعة بالحرب",
+          "basis": "The medal brings no money for the boat."
+        },
+        {
+          "option": "ورث من عايلة بوبا",
+          "basis": "He gives money to Bubba's family, not the reverse."
+        },
+        {
+          "option": "راتبه من فريق الكرة",
+          "basis": "He played in college and was not paid."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Forrest_Gump",
+          "quote": "endorses a ping-pong paddle manufacturer, using the earnings to buy a shrimping boat in Bayou La Batre"
+        },
+        {
+          "source": "Shmoop",
+          "url": "https://www.shmoop.com/study-guides/forrest-gump/tom-hanks-timeline.html",
+          "quote": "makes a boatload of money by endorsing a certain type of ping-pong paddle—and he uses the dough to buy an actual shrimping boat"
+        }
+      ]
+    },
+    {
+      "key": "mix-home-party",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Kevin fools the burglars with moving mannequins and a cardboard figure behind the windows.",
+      "subject": [
+        "Home Alone"
+      ],
+      "prompt": "في «Home Alone»، كيف كيفن أوهم الحرامية إن البيت فيه حفلة؟",
+      "options": [
+        "حرّك مجسمات ورا الشبابيك",
+        "عزم عيال الحارة كلهم عنده",
+        "شغّل تلفزيون بكل غرفة",
+        "وقف سيارات قدام البيت"
+      ],
+      "reasons": [
+        "حفلة لازم لها ناس",
+        "استخدم صوت الفيلم مرة ثانية",
+        "السيارات علامة ضيوف"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عزم عيال الحارة كلهم عنده",
+          "basis": "He is alone the whole time."
+        },
+        {
+          "option": "شغّل تلفزيون بكل غرفة",
+          "basis": "The film tape is used on the pizza boy and Marv, not for the party."
+        },
+        {
+          "option": "وقف سيارات قدام البيت",
+          "basis": "He is eight and moves no cars."
+        }
+      ],
+      "sources": [
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/homealone.html",
+          "quote": "life-sized cardboard cut-out (and mannequin) in the windows to make it appear that there were silhouettes of people attending a party that evening"
+        },
+        {
+          "source": "Fandom",
+          "url": "https://homealone.fandom.com/wiki/Home_Alone",
+          "quote": "Kevin had previously cut the poster out to make him look like a person at the party the previous night and had him going around on a train."
+        }
+      ]
+    },
+    {
+      "key": "mix-inception-airline",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "To give the team the cabin alone with Fischer, Saito buys the whole airline.",
+      "subject": [
+        "Inception"
+      ],
+      "prompt": "في «Inception»، كيف سايتو ضمن للفريق مقصورة الطيارة مع فيشر؟",
+      "options": [
+        "اشترى شركة الطيران",
+        "حجز كل المقاعد",
+        "رشى طاقم الطيارة",
+        "جاب لهم طيارته الخاصة"
+      ],
+      "reasons": [
+        "الحل الأسهل لرجل غني",
+        "المضيفة فعلاً كانت معهم",
+        "سايتو عنده طيارة خاصة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حجز كل المقاعد",
+          "basis": "Buying seats is what others suggest; he goes further."
+        },
+        {
+          "option": "رشى طاقم الطيارة",
+          "basis": "The attendant is in on it because he owns the company."
+        },
+        {
+          "option": "جاب لهم طيارته الخاصة",
+          "basis": "Fischer's own jet is out of service; Saito does not lend one."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Inception",
+          "quote": "Saito buys the airline for Robert's commercial flight to America."
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Inception",
+          "quote": "I bought the airline."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Home Alone: how many pizzas the family ordered",
+      "reason": "Sources conflict: BroBible counts 10, Filmsite says 12."
+    },
+    {
+      "what": "Jurassic Park: how many raptors there were before the big one killed the others",
+      "reason": "Sources conflict on the event: Fandom says the big raptor killed all but two of eight, SpoilerTown says Hammond had three of eight killed."
+    },
+    {
+      "what": "Catch Me If You Can: why Frank peels labels off bottles",
+      "reason": "The film never says it outright; the pages give two different explanations."
+    },
+    {
+      "what": "Bruce Almighty (whole film)",
+      "reason": "Its premise is religious, so it fails the family and religion rule."
+    },
+    {
+      "what": "Ocean's Eleven (whole film)",
+      "reason": "Built on casino gambling winnings."
+    },
+    {
+      "what": "The Shawshank Redemption: the poster, the hammer and the escape",
+      "reason": "Spoils the ending."
+    },
+    {
+      "what": "The Prestige: the secret of the Transported Man",
+      "reason": "Spoils the twist."
+    },
+    {
+      "what": "Men in Black: where the galaxy is hidden",
+      "reason": "Late reveal that the plot turns on."
+    },
+    {
+      "what": "في «Dune»، كم سنة كان الهاركونن ماسكين كوكب الصحراء قبل ما ياخذه الدوق؟",
+      "reason": "انحذف في المراجعة: True (80), but a background number from one line; nobody who saw the film would remember or argue it."
+    },
+    {
+      "what": "في «Catch Me If You Can»، كم يوم ذاكر فرانك لاختبار المحاماة ونجح فيه؟",
+      "reason": "انحذف في المراجعة: SPOILER: how he passed the bar exam is the running mystery answered in the closing scene; the prompt gives it away."
+    }
+  ]
+}

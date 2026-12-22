@@ -1,0 +1,288 @@
+{
+  "dataset": "held-single-origin",
+  "scope": "movies/fantasy",
+  "generated": "2026-12-20",
+  "note": "NOT in any bank. Each row has one page, or two that rest on one origin (origin), so the fact has one source under the two-independent-sources rule. Otherwise ready: the owner can accept them as they are, or a second origin can be found.",
+  "rows": [
+    {
+      "key": "l2-toss",
+      "template": "odd-detail",
+      "origin": "Film dialogue only: Wikiquote and IMSDb transcribe the same line",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Gimli asks Aragorn to toss him across the gap and not to tell the Elf.",
+      "subject": [
+        "سيد الخواتم: البرجان",
+        "The Lord of the Rings: The Two Towers"
+      ],
+      "prompt": "في «سيد الخواتم: البرجان»، وش طلب غيملي من أراغورن قبل ما يرميه على الجسر؟",
+      "options": [
+        "ما يقول لليغولاس",
+        "ما يمسكه من لحيته",
+        "يعد لين ثلاثة",
+        "يرمي فأسه قبله"
+      ],
+      "reasons": [
+        "لحيته لها مزحة مشهورة بالجزء الأول",
+        "هو متردد وواضح عليه الخوف",
+        "فأسه أهم شي عنده بالمعركة"
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Two_Towers",
+          "quote": "I cannot jump the distance, you'll have to toss me!... Don't tell the Elf."
+        }
+      ]
+    },
+    {
+      "key": "hp7-parents",
+      "template": "plan",
+      "origin": "Filmsite only; no second film page found that states it",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Hermione wipes her parents' memory and erases herself from the family photos.",
+      "subject": [
+        "هاري بوتر ومقدسات الموت: الجزء الأول",
+        "Harry Potter and the Deathly Hallows – Part 1"
+      ],
+      "prompt": "في «هاري بوتر ومقدسات الموت: الجزء الأول»، وش سوت هيرميون بأهلها قبل ما تطلع مع هاري؟",
+      "options": [
+        "مسحت نفسها من ذاكرتهم",
+        "خبتهم ببيت رون",
+        "نومتهم لين ترجع",
+        "أرسلتهم لقبو البنك"
+      ],
+      "reasons": [
+        "بيت رون ملجأ للكل",
+        "النوم أخف من النسيان",
+        "البنك مكان محمي"
+      ],
+      "sources": [
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-harrypotter7.html",
+          "quote": "wiped her parents' memory clean with an Obliviate command, and erased her image in family photographs."
+        }
+      ]
+    },
+    {
+      "key": "hp4-ferret-trousers",
+      "template": "next-move",
+      "origin": "Wikiquote only",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Moody drops the ferret down Crabbe's trousers.",
+      "subject": [
+        "هاري بوتر وكأس النار",
+        "Harry Potter and the Goblet of Fire"
+      ],
+      "prompt": "في «هاري بوتر وكأس النار»، وين انتهى دراكو بعد ما صار نمس؟",
+      "options": [
+        "داخل بنطلون كراب",
+        "داخل شنطة هاري",
+        "فوق شجرة الساحة",
+        "داخل قفص هاغريد"
+      ],
+      "reasons": [
+        "كراب دايم جنبه",
+        "هاري كان قريب",
+        "الساحة فيها شجرة"
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "Proceeds to dump the ferret down Crabbe's trousers, to the delight of Cedric and some other students - Harry included!]"
+        }
+      ]
+    },
+    {
+      "key": "hp4-twins-beards",
+      "template": "next-move",
+      "origin": "Wikiquote only",
+      "difficulty": "easy",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The twins' ageing potion backfires and gives them grey hair and beards.",
+      "subject": [
+        "هاري بوتر وكأس النار",
+        "Harry Potter and the Goblet of Fire"
+      ],
+      "prompt": "في «هاري بوتر وكأس النار»، وش صار للتوأم يوم حاولوا يتحايلون على خط العمر؟",
+      "options": [
+        "شاب شعرهم وطلعت لحاهم",
+        "رجعوا أطفال صغار",
+        "انلصقت رجولهم بالأرض",
+        "صار صوتهم مثل البنات"
+      ],
+      "reasons": [
+        "الشراب يغير العمر",
+        "الخط سحر يمنع الناس",
+        "مقالبهم تغير الأصوات"
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Goblet_of_Fire_(film)",
+          "quote": "The flame fires up and they're flung across the room onto the floor. When they get up they have full heads of grey hair and beards]"
+        }
+      ]
+    },
+    {
+      "key": "hp8-vault",
+      "template": "object-secret",
+      "origin": "Filmsite only (film is Deathly Hallows – Part 2)",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "In the Lestrange vault everything they touch multiplies.",
+      "subject": [
+        "هاري بوتر ومقدسات الموت: الجزء الثاني",
+        "Harry Potter and the Deathly Hallows – Part 2"
+      ],
+      "prompt": "في آخر أجزاء هاري بوتر، وش يصير إذا لمسوا الكنوز بخزنة البنك؟",
+      "options": [
+        "تتكاثر لين تغرق المكان",
+        "تتحول أفاعي وتهاجمهم",
+        "تصرخ وتنادي الحراس",
+        "تذوب وتصير رماد"
+      ],
+      "reasons": [
+        "الخزنة لوحدة تحب الأفاعي",
+        "الصوت يكشفهم",
+        "السحر يحمي بطرق غريبة"
+      ],
+      "sources": [
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-harrypotter8.html",
+          "quote": "everything that they touched duplicated itself into many useless copies (that also duplicated) to hide the original."
+        }
+      ]
+    },
+    {
+      "key": "marge-dogs",
+      "template": "how-many",
+      "origin": "Wikiquote only",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Aunt Marge says she has twelve dogs.",
+      "subject": [
+        "هاري بوتر وسجين أزكابان",
+        "Harry Potter and the Prisoner of Azkaban"
+      ],
+      "prompt": "كم كلب عند العمة مارج حسب كلامها في «هاري بوتر وسجين أزكابان»؟",
+      "value": 12,
+      "unit": "كلب",
+      "slider": {
+        "min": 0,
+        "max": 40,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban_(film)",
+          "quote": "what with twelve dogs"
+        }
+      ]
+    },
+    {
+      "key": "dawn-storm",
+      "template": "how-days-hours",
+      "origin": "Filmsite only; Fandom gives two weeks for the book's storm, not the film's",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The storm after Magician's Island lasts fourteen days.",
+      "subject": [
+        "نارنيا: رحلة جوّاب الفجر",
+        "The Chronicles of Narnia: The Voyage of the Dawn Treader"
+      ],
+      "prompt": "كم يوم استمرت العاصفة على السفينة في «نارنيا: رحلة جوّاب الفجر»؟",
+      "value": 14,
+      "unit": "يوم",
+      "slider": {
+        "min": 0,
+        "max": 14,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-chroniclesnarnia3.html",
+          "quote": "a tempestuous storm lasting fourteen days came upon the Dawn Treader after they departed from Magician's Island."
+        }
+      ]
+    },
+    {
+      "key": "h2-keyhole",
+      "template": "world-rule",
+      "origin": "Fandom only",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The moon's light, not the setting sun, reveals the keyhole.",
+      "subject": [
+        "الهوبيت: خراب سموغ",
+        "The Hobbit: The Desolation of Smaug"
+      ],
+      "prompt": "في «الهوبيت: خراب سموغ»، وش اللي كشف ثقب الباب السري بالجبل؟",
+      "options": [
+        "ضوء القمر بعد الغروب",
+        "آخر شعاع من الشمس",
+        "نار من فم سموغ",
+        "شعلة رماها ثورين"
+      ],
+      "reasons": [
+        "الخريطة قالت آخر ضوء",
+        "سموغ نايم داخل الجبل",
+        "ثورين فقد الأمل"
+      ],
+      "sources": [
+        {
+          "source": "LOTR Wiki (Fandom)",
+          "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "the light of the moon reveals the keyhole"
+        }
+      ]
+    },
+    {
+      "key": "h2-fish",
+      "template": "odd-detail",
+      "origin": "Fandom only",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Bard hides the dwarves in barrels covered with fish.",
+      "subject": [
+        "الهوبيت: خراب سموغ",
+        "The Hobbit: The Desolation of Smaug"
+      ],
+      "prompt": "في «الهوبيت: خراب سموغ»، كيف هرب بارد الأقزام لداخل مدينة البحيرة؟",
+      "options": [
+        "براميل مغطاة بالسمك",
+        "توابيت فوق عربة",
+        "ملابس صيادين قديمة",
+        "قارب تحت الجسر"
+      ],
+      "reasons": [
+        "دخلوا البراميل قبلها",
+        "المدينة مدينة صيادين",
+        "المدينة فوق الموية"
+      ],
+      "sources": [
+        {
+          "source": "LOTR Wiki (Fandom)",
+          "url": "https://lotr.fandom.com/wiki/The_Hobbit:_The_Desolation_of_Smaug",
+          "quote": "they make one stop where Bard has them slip back into their barrels and then covered with fish."
+        }
+      ]
+    }
+  ]
+}
