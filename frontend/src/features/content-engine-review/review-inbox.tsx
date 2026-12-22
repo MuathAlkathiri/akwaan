@@ -284,6 +284,7 @@ export function ReviewInbox() {
       <InboxBar
         key={current && card ? `decide-${current.candidateId}` : "idle"}
         entry={failed || !card ? undefined : current}
+        hasDraft={Boolean(card?.publishedContentItemId)}
         onAccept={() => take("accept")}
         onReject={(reason, note) => take("reject", reason, note)}
         onUndo={held ? takeBack : undefined}
@@ -296,9 +297,9 @@ export function ReviewInbox() {
 function problemOf(entry: InboxEntry, card: ReviewCandidate, refusal?: string): string | null {
   if (entry.section === "publish_failed") {
     const failure = card.publishFailure;
-    return refusal || failure
-      ? refusalText(refusal ?? failure?.message, failure?.code)
-      : "قبلته قبل وما انتشر.";
+    // The stored code names the stored refusal, not a network error on top of it.
+    if (refusal && refusal !== failure?.message) return refusalText(refusal);
+    return failure ? refusalText(failure.message, failure.code) : "قبلته قبل وما انتشر.";
   }
   if (refusal) return refusalText(refusal);
   if (entry.section === "needs_work") {
@@ -382,11 +383,14 @@ function InboxQuestion({
  */
 function InboxBar({
   entry,
+  hasDraft,
   onAccept,
   onReject,
   onUndo,
 }: {
   entry: InboxEntry | undefined;
+  /** Accepted, with a content item that is not published: the server refuses to reject it. */
+  hasDraft: boolean;
   onAccept: () => void;
   onReject: (reason: OwnerRejectReason, note: string) => void;
   onUndo?: () => void;
@@ -396,6 +400,18 @@ function InboxBar({
   if (!entry && !onUndo) return null;
 
   const big = "min-h-14 flex-1 text-lead";
+  const openIt = entry && (
+    <Link
+      href={`/admin/content-engine?surface=review&${CANDIDATE_URL_PARAM}=${encodeURIComponent(entry.candidateId)}`}
+      className={cn(
+        "inline-flex items-center justify-center gap-2 rounded-[10px] border-2 border-brand-navy bg-white px-3 font-bold text-brand-navy hover:bg-brand-lavender",
+        big,
+      )}
+    >
+      <ExternalLink className="size-5" aria-hidden />
+      افتحه وكمّله
+    </Link>
+  );
   return (
     <>
       {/* The room the fixed bar covers, so the end of a long question can be read. */}
@@ -434,26 +450,21 @@ function InboxBar({
           )}
           {entry && (
             <div className="flex gap-3">
-              <AdminButton
-                variant="destructive"
-                className={big}
-                aria-expanded={reasonsOpen}
-                onClick={() => setReasonsOpen((open) => !open)}
-              >
-                <X className="size-5" aria-hidden />
-                رفض
-              </AdminButton>
-              {entry.section === "needs_work" ? (
-                <Link
-                  href={`/admin/content-engine?surface=review&${CANDIDATE_URL_PARAM}=${encodeURIComponent(entry.candidateId)}`}
-                  className={cn(
-                    "inline-flex items-center justify-center gap-2 rounded-[10px] border-2 border-brand-navy bg-white px-3 font-bold text-brand-navy hover:bg-brand-lavender",
-                    big,
-                  )}
+              {hasDraft ? (
+                openIt
+              ) : (
+                <AdminButton
+                  variant="destructive"
+                  className={big}
+                  aria-expanded={reasonsOpen}
+                  onClick={() => setReasonsOpen((open) => !open)}
                 >
-                  <ExternalLink className="size-5" aria-hidden />
-                  افتحه وكمّله
-                </Link>
+                  <X className="size-5" aria-hidden />
+                  رفض
+                </AdminButton>
+              )}
+              {entry.section === "needs_work" ? (
+                openIt
               ) : (
                 <AdminButton variant="primary" className={big} onClick={onAccept}>
                   {entry.section === "publish_failed" ? (

@@ -2418,6 +2418,19 @@ export class ContentEngineReviewService {
             'draft',
           );
 
+          // `publishReady` refuses these. A draft made first would leave a
+          // question that can be neither published nor rejected.
+          if (
+            this.hasReadyPublicationAuthorization(locked) &&
+            (!screened.passed ||
+              screened.findings.some(
+                (finding) => finding.severity === 'blocking',
+              ))
+          )
+            throw new ConflictException(
+              'Fresh screening has blocking findings',
+            );
+
           const contentItem = await this.contentItems.create(canonicalDto, {
             session,
           });

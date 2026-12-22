@@ -195,7 +195,14 @@ const build = (
     scopes as never,
     challengeTypes as never,
   );
-  return { service, candidates, publications, screen, compatibility };
+  return {
+    service,
+    candidates,
+    publications,
+    screen,
+    compatibility,
+    contentItems,
+  };
 };
 
 describe('ContentEngineReviewService enforcement characterization', () => {
@@ -1348,6 +1355,43 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     expect(publications.findOne).toHaveBeenCalledWith({
       candidateId: 'candidate-1',
     });
+  });
+
+  it('creates no draft for a ready publication the fresh screening would refuse', async () => {
+    // A draft publication then refuses can neither be published nor rejected.
+    const { service, contentItems } = build({
+      current: candidate({
+        reviewStatus: 'approved',
+        reviewRevision: 2,
+        reviewDecision: {
+          decision: 'approved',
+          readyPublicationAuthorized: true,
+          reviewerId: 'reviewer-1',
+          reviewerEmail: 'reviewer@example.test',
+          revision: 2,
+        },
+        reviewEvents: [
+          {
+            action: 'approved',
+            actorId: 'reviewer-1',
+            actorEmail: 'reviewer@example.test',
+            revision: 2,
+            details: { readyPublicationAuthorized: true },
+          },
+        ],
+      }),
+      screen: {
+        passed: false,
+        findings: [{ code: 'NEW_RULE', severity: 'blocking', message: 'x' }],
+      },
+    });
+    jest
+      .spyOn(service as never, 'canonicalDto' as never)
+      .mockResolvedValue({ scopeId: 'scope-id' } as never);
+    await expect(service.createDraft('candidate-1', 2, actor)).rejects.toThrow(
+      'Fresh screening has blocking findings',
+    );
+    expect(contentItems.create).not.toHaveBeenCalled();
   });
 
   describe('Phase C Final Safety Audit characterization', () => {

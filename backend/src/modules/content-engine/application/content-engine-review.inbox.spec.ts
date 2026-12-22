@@ -4,18 +4,21 @@ type Row = Record<string, unknown>;
 
 /** The values at a dotted path; an array on the way gives one per element. */
 const valuesAt = (row: unknown, path: string): unknown[] =>
-  path.split('.').reduce<unknown[]>(
-    (found, key) =>
-      found
-        .flatMap((value) => (Array.isArray(value) ? value : [value]))
-        .map((value) => (value as Row | null | undefined)?.[key]),
-    [row],
-  );
+  path
+    .split('.')
+    .reduce<unknown[]>(
+      (found, key) =>
+        found
+          .flatMap((value) => (Array.isArray(value) ? value : [value]))
+          .map((value) => (value as Row | null | undefined)?.[key]),
+      [row],
+    );
 
 /** The few MongoDB operators the inbox filter uses, with their real meaning. */
 const matches = (row: Row, filter: Row): boolean =>
   Object.entries(filter).every(([key, want]) => {
-    if (key === '$or') return (want as Row[]).some((part) => matches(row, part));
+    if (key === '$or')
+      return (want as Row[]).some((part) => matches(row, part));
     if (key === '$and')
       return (want as Row[]).every((part) => matches(row, part));
     const values: unknown[] = valuesAt(row, key).map((value) => value ?? null);

@@ -206,6 +206,27 @@ describe("the review inbox", () => {
     expect(screen.queryByRole("button", { name: "قبول" })).toBeNull();
   });
 
+  it("offers no «رفض» for an accepted question that already has a draft: the server cannot take it", async () => {
+    await open(
+      [entry("1", { section: "publish_failed" })],
+      [card("1", { reviewStatus: "approved", publishedContentItemId: "item-1" })],
+    );
+    expect(screen.queryByRole("button", { name: "رفض" })).toBeNull();
+    expect(screen.getByRole("button", { name: "جرّب مرة ثانية" })).toBeEnabled();
+    expect(screen.getByRole("link", { name: "افتحه وكمّله" })).toBeInTheDocument();
+  });
+
+  it("says the network failed, and not the older refusal stored with the question", async () => {
+    publish.mockRejectedValueOnce(new Error("Network Error"));
+    await open(
+      [entry("1", { section: "publish_failed" })],
+      [card("1", { publishFailure: { code: "HISTORICAL_DUPLICATE_OR_OVERLAP", message: "changed" } })],
+    );
+    tap("جرّب مرة ثانية");
+    await pass(UNDO_MS);
+    expect(screen.getByText("ما انحفظ القرار. تأكد من النت وجرّب مرة ثانية.")).toBeInTheDocument();
+  });
+
   it("sends a question that needs work to the review screen", async () => {
     await open(
       [entry("a/1", { section: "needs_work" })],
