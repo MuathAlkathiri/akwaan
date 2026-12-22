@@ -73,6 +73,11 @@ export enum ChallengeAnswerMode {
    */
   LA_TAHRIQHA = 'la_tahriqha',
   /**
+   * Countries Signature «رسالة من المسافر»: one hidden place per item. The
+   * position is the answer, so the item carries no free-text answer payload.
+   */
+  TRAVEL_CALL = 'travel_call',
+  /**
    * Puzzles Signature: a 3×3 board played through puzzles. The item keeps its
    * own answer contract — the mechanic only needs a binary verdict from it.
    */
@@ -378,6 +383,20 @@ export const LA_TAHRIQHA_STAPLE_MESSAGE_AR =
 /** Refusal copy for an ingredient already named in the dish title. */
 export const LA_TAHRIQHA_NAME_KEY_MESSAGE_AR = 'مذكور في اسم الطبق، اختر غيره';
 
+/** Countries Signature: «رسالة من المسافر». */
+export const TRAVEL_CALL_SLUG = 'travel-call';
+/** Three rounds per launch; one ContentItem is one place. */
+export const TRAVEL_CALL_ROUND_COUNT = 3;
+/** The character's messages per place, hard to easy. */
+export const TRAVEL_CALL_CLUE_COUNT = 3;
+export const TRAVEL_CALL_MIN_FORBIDDEN = 3;
+export const TRAVEL_CALL_MAX_FORBIDDEN = 5;
+/** Traveller form: the whole round. */
+export const TRAVEL_CALL_ROUND_SECONDS = 45;
+/** Character form: one clue every 12 s, and 12 s after the last. */
+export const TRAVEL_CALL_CLUE_SECONDS = 12;
+export const TRAVEL_CALL_REVEAL_HOLD_SECONDS = 10;
+
 /** Music Signature: من أول نغمة. */
 export const FIRST_NOTE_SLUG = 'first-note';
 export const FIRST_NOTE_ITEM_COUNT = 3;
@@ -415,7 +434,8 @@ export type ContentPattern =
   | 'laqatha'
   | 'first_note'
   | 'ekshifni'
-  | 'la_tahriqha';
+  | 'la_tahriqha'
+  | 'travel_call';
 
 /** Mechanic-owned authoring structure, distinct from its answer contract. */
 export function contentPatternForChallengeAnswerMode(
@@ -429,6 +449,7 @@ export function contentPatternForChallengeAnswerMode(
   if (mode === ChallengeAnswerMode.FIRST_NOTE) return 'first_note';
   if (mode === ChallengeAnswerMode.EKSHIFNI) return 'ekshifni';
   if (mode === ChallengeAnswerMode.LA_TAHRIQHA) return 'la_tahriqha';
+  if (mode === ChallengeAnswerMode.TRAVEL_CALL) return 'travel_call';
   // Moving XO is deliberately absent: it owns no authoring structure. Its items
   // are ordinary match / multiple_choice content, so they stay `generic` and the
   // mechanic adds no second content shape.
@@ -502,6 +523,8 @@ export const ANSWER_MODE_COMPATIBLE_ITEM_MODES: Readonly<
   // The five correct ingredients are the answer, so the item answers in its own
   // mode rather than borrowing MATCH — exactly as القطعة الدخيلة does.
   [ChallengeAnswerMode.LA_TAHRIQHA]: [ChallengeAnswerMode.LA_TAHRIQHA],
+  // The hidden position is the answer, so a place answers in its own mode.
+  [ChallengeAnswerMode.TRAVEL_CALL]: [ChallengeAnswerMode.TRAVEL_CALL],
   // Moving XO needs a binary result — correct earns one board move, wrong earns
   // none — so V1 consumes only the two modes that give one. `closest` is an
   // estimate and is deliberately absent (§23.11); leaving it out of this map is
