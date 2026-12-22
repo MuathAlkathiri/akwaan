@@ -134,6 +134,7 @@ describeIf('عالم الدول registration', () => {
 
 describe('a travel-call batch through the later stages', () => {
   const orchestrator = (over: { facts: unknown; places: unknown }) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- typed for mock.calls
     const updateOne = jest.fn((..._args: unknown[]) => ({
       exec: async () => ({ matchedCount: 1 }),
     }));

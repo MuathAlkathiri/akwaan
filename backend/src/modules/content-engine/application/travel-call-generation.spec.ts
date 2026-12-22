@@ -112,6 +112,7 @@ function setup(replies: unknown[]) {
     reserve: jest.fn(async () => undefined),
     settle: jest.fn(async () => undefined),
   };
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- typed for mock.calls
   const updateOne = jest.fn((..._args: unknown[]) => ({
     exec: async () => ({}),
   }));
