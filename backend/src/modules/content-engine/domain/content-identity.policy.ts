@@ -820,6 +820,20 @@ export const sourcedSlug = (value: string): string =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+/**
+ * How an item written from a family's bank is marked (`familyBankEntityId` in
+ * `domain/family-bank.ts`): `family-bank:<familyKey>:<entry key>`.
+ */
+export const FAMILY_BANK_ENTITY_PREFIX = 'family-bank:';
+
+const bankEntryOf = (identity: ContentIdentity): string | null => {
+  const entityId = identity.metadata?.entityId;
+  return typeof entityId === 'string' &&
+    entityId.startsWith(FAMILY_BANK_ENTITY_PREFIX)
+    ? entityId
+    : null;
+};
+
 const sourcedEntityOf = (identity: ContentIdentity): string | null => {
   const entityId = identity.metadata?.entityId;
   return typeof entityId === 'string' &&
@@ -877,6 +891,22 @@ const questionWords = (identity: ContentIdentity): Set<string> =>
       .filter((word) => word.length >= 3),
   );
 
+/**
+ * Words that say which quantity a مين أقرب question asks for. The film or game
+ * it is asked about («…», and its other name in brackets) is left out: two
+ * numbers from one film are two questions. The article and what is joined to
+ * it are folded, so «بالبطولة» and «بطولة» are one word.
+ */
+const quantityWords = (identity: ContentIdentity): Set<string> => {
+  const raw = identity.metadata?.rawPrompt ?? '';
+  return new Set(
+    normalizeAnswer(raw.replace(/«[^»]*»|\([^)]*\)/g, ' '))
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter((word) => word.length >= 3)
+      .map((word) => word.replace(/^(?:[وفبك]?ال|لل)(?=\p{L}{3})/u, '')),
+  );
+};
+
 /** Shared words, as a share of the shorter question, that make two alike. */
 const SHARED_WORDING_RATIO = 0.5;
 
@@ -903,6 +933,22 @@ function sharedEvidence(
   return shared / Math.min(wordsA.size, wordsB.size) >= SHARED_WORDING_RATIO
     ? 'WORDING'
     : 'NONE';
+}
+
+/** The same, for two numeric questions of one family with one number. */
+const SAME_QUANTITY_RATIO = 0.4;
+
+/**
+ * Whether two مين أقرب questions of one family may ask for one quantity. Too
+ * few words to tell counts as yes: silence is not proof of a difference.
+ */
+function mayAskSameQuantity(a: ContentIdentity, b: ContentIdentity): boolean {
+  const wordsA = quantityWords(a);
+  const wordsB = quantityWords(b);
+  const shorter = Math.min(wordsA.size, wordsB.size);
+  if (shorter < 3) return true;
+  const shared = [...wordsA].filter((word) => wordsB.has(word)).length;
+  return shared / shorter >= SAME_QUANTITY_RATIO;
 }
 
 export function compareContentIdentities(
@@ -1137,6 +1183,37 @@ export function compareContentIdentities(
     }
   }
 
+  // 1b'. A مين أقرب question written from a family's bank is its entry. Two
+  // entries of «أرقام من الشاشة» whose answers are both 7 ask for two
+  // different numbers; the family and the number they share prove nothing
+  // (production, 2026-12-22: 11 approved Movies questions refused). The entry
+  // decides before the wording does, since one template words many entries;
+  // the same words twice are still the same question.
+  const bankA = bankEntryOf(a);
+  const bankB = bankEntryOf(b);
+  if (
+    bankA &&
+    bankB &&
+    bankA !== bankB &&
+    a.mechanicPayload.answerMode === ChallengeAnswerMode.CLOSEST &&
+    b.mechanicPayload.answerMode === ChallengeAnswerMode.CLOSEST &&
+    a.cognitiveTask.normalizedStemPrompt !==
+      b.cognitiveTask.normalizedStemPrompt
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_BANK_ENTRY',
+      explanation:
+        'Each item is written from a different entry of a verified bank.',
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask: 'MISMATCH',
+        mechanicPayload: 'UNKNOWN',
+      },
+      isCrossScope,
+    };
+  }
+
   // 1c. An FC card question is the card the engine drew. Its prompt is two
   // or three words («هالبطاقة لمين؟») over a picture, so its wording says
   // nothing; read against a question with no resolvable target it was held
@@ -1241,8 +1318,14 @@ export function compareContentIdentities(
       const hasSameFamily =
         Boolean(a.metadata?.familyKey) &&
         a.metadata?.familyKey === b.metadata?.familyKey;
-      if (promptA === promptB || hasSameFamily) {
+      if (promptA === promptB || (bankA && bankA === bankB)) {
         taskMatch = 'MATCH';
+      } else if (hasSameFamily) {
+        // A family is a kind of question, not a question. Its items ask for
+        // one quantity only when their wording says so; otherwise the shared
+        // number is a coincidence the challenge's own rule reads
+        // (`applyDuplicateRule`).
+        taskMatch = mayAskSameQuantity(a, b) ? 'MATCH' : 'OVERLAP';
       } else {
         // Different numeric questions (e.g. continents vs days)
         taskMatch = 'MISMATCH';
