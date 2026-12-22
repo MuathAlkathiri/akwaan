@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import * as api from "@/features/content-engine-review/api";
 import { OWNER_REJECT_REASONS } from "@/features/content-engine-review/reject-reasons";
 import type { ReviewCandidate } from "@/features/content-engine-review/types";
@@ -26,7 +26,7 @@ const setup = () => {
 const pass = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 
 describe("inbox decisions", () => {
-  let bulk: ReturnType<typeof vi.spyOn<typeof api, "bulkApproveAndPublishCandidates">>;
+  let bulk: MockInstance<Parameters<typeof api.bulkApproveAndPublishCandidates>, ReturnType<typeof api.bulkApproveAndPublishCandidates>>;
   const sent = () => bulk.mock.calls.map(([items]) => items[0].candidateId);
 
   beforeEach(() => {

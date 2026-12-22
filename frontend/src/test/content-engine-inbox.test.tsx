@@ -1,0 +1,350 @@
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
+import * as api from "@/features/content-engine-review/api";
+import { ReviewInbox } from "@/features/content-engine-review/review-inbox";
+import type { InboxEntry, ReviewCandidate } from "@/features/content-engine-review/types";
+import { UNDO_MS } from "@/features/content-engine-review/use-inbox-decisions";
+
+const entry = (candidateId: string, over: Partial<InboxEntry> = {}): InboxEntry => ({
+  candidateId,
+  worldKey: "movies",
+  scopeKey: "heroes",
+  mechanicKey: "closest",
+  section: "ready",
+  createdAt: null,
+  ...over,
+});
+
+const card = (id: string, over: Record<string, unknown> = {}): ReviewCandidate =>
+  ({
+    id,
+    candidateId: id,
+    reviewStatus: "pending",
+    reviewRevision: 1,
+    mediaPlan: [],
+    findings: [],
+    factVerification: null,
+    reviewEligibility: { quickReview: { eligible: true, reasons: [], mediaSteps: [] } },
+    draft: { prompt: { ar: `سؤال ${id}` }, answerPayload: { mode: "closest", correctValue: 30 } },
+    ...over,
+  }) as unknown as ReviewCandidate;
+
+const options = {
+  worlds: [
+    { worldKey: "movies", name: "الأفلام", scopes: [{ scopeKey: "heroes", worldKey: "movies", name: "أبطال خارقين" }] },
+    { worldKey: "animals", name: "الحيوانات", scopes: [{ scopeKey: "birds", worldKey: "animals", name: "الطيور" }] },
+  ],
+  scopes: [],
+  mechanics: [
+    { mechanicKey: "closest", name: "مين أقرب", aliases: [] },
+    { mechanicKey: "bomb", name: "القنبلة", aliases: [] },
+  ],
+} as unknown as api.EngineAuthoringOptions;
+
+const countsOf = (entries: InboxEntry[]) => {
+  const counts = { ready: 0, publish_failed: 0, needs_work: 0 };
+  for (const { section } of entries) counts[section] += 1;
+  return counts;
+};
+
+const published = { results: [{ candidateId: "x", status: "approved" as const }], approvedCount: 1, failedCount: 0 };
+const refused = (errorMessage: string) => ({
+  results: [{ candidateId: "x", status: "failed" as const, errorCode: "X", errorMessage }],
+  approvedCount: 0,
+  failedCount: 1,
+});
+
+let inbox: MockInstance<Parameters<typeof api.getInbox>, ReturnType<typeof api.getInbox>>;
+let cards: MockInstance<Parameters<typeof api.getInboxCards>, ReturnType<typeof api.getInboxCards>>;
+let publish: MockInstance<Parameters<typeof api.bulkApproveAndPublishCandidates>, ReturnType<typeof api.bulkApproveAndPublishCandidates>>;
+let reject: MockInstance<Parameters<typeof api.rejectCandidate>, ReturnType<typeof api.rejectCandidate>>;
+
+const open = async (entries: InboxEntry[], rows: ReviewCandidate[] = entries.map((e) => card(e.candidateId))) => {
+  const server = { entries, rows };
+  inbox.mockImplementation(async () => ({ entries: server.entries, counts: countsOf(server.entries) }));
+  cards.mockImplementation(async (ids) => ids.flatMap((id) => server.rows.filter((row) => row.candidateId === id)));
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const view = render(
+    <QueryClientProvider client={client}>
+      <ReviewInbox />
+    </QueryClientProvider>,
+  );
+  await pass(0);
+  return { server, ...view };
+};
+const pass = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+const tap = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
+const question = () => screen.queryByText(/^سؤال /)?.textContent;
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.spyOn(api, "getAuthoringOptions").mockResolvedValue(options);
+  inbox = vi.spyOn(api, "getInbox");
+  cards = vi.spyOn(api, "getInboxCards");
+  publish = vi.spyOn(api, "bulkApproveAndPublishCandidates").mockResolvedValue(published);
+  reject = vi.spyOn(api, "rejectCandidate").mockResolvedValue({} as never);
+});
+afterEach(async () => {
+  // Leaving saves a held decision: do it while the API is still mocked.
+  cleanup();
+  await vi.advanceTimersByTimeAsync(0);
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
+
+describe("the review inbox", () => {
+  it("shows one question with its place, and moves on without waiting for the save", async () => {
+    publish.mockReturnValue(new Promise(() => {}));
+    await open([entry("1"), entry("2"), entry("3")]);
+    expect(screen.getByText("تنتظرك: 3")).toBeInTheDocument();
+    expect(screen.getByText("الأفلام · أبطال خارقين · مين أقرب")).toBeInTheDocument();
+    expect(question()).toBe("سؤال 1");
+    expect(screen.queryByText("سؤال 2")).toBeNull();
+    tap("قبول");
+    expect(question()).toBe("سؤال 2");
+    tap("قبول");
+    await pass(0);
+    expect(question()).toBe("سؤال 3");
+    expect(screen.getByText("تنتظرك: 1")).toBeInTheDocument();
+    expect(publish).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks for a reason, with a note typed before it", async () => {
+    await open([entry("1"), entry("2")]);
+    expect(screen.queryByRole("group", { name: "سبب الرفض" })).toBeNull();
+    tap("رفض");
+    expect(question()).toBe("سؤال 1");
+    const reasons = within(screen.getByRole("group", { name: "سبب الرفض" })).getAllByRole("button");
+    expect(reasons.map((reason) => reason.textContent)).toEqual(["مكرر", "ممل", "غامض", "سهل", "معلومة غلط"]);
+    fireEvent.change(screen.getByLabelText("ملاحظة (اختياري)"), { target: { value: "الكل يعرفها" } });
+    tap("سهل");
+    expect(question()).toBe("سؤال 2");
+    expect(screen.queryByRole("group", { name: "سبب الرفض" })).toBeNull();
+    await pass(UNDO_MS);
+    expect(reject).toHaveBeenCalledWith("1", {
+      expectedRevision: 1,
+      reasonCode: "LOW_QUALITY",
+      explanation: "سهل",
+      note: "الكل يعرفها",
+    });
+    tap("رفض");
+    expect(screen.getByLabelText("ملاحظة (اختياري)")).toHaveValue("");
+  });
+
+  it("undo brings the question back as the current one, even the last one", async () => {
+    await open([entry("1")]);
+    expect(screen.queryByRole("button", { name: "تراجع" })).toBeNull();
+    tap("قبول");
+    expect(screen.getByText("ما فيه شي ينتظرك.")).toBeInTheDocument();
+    tap("تراجع");
+    expect(question()).toBe("سؤال 1");
+    expect(screen.queryByRole("button", { name: "تراجع" })).toBeNull();
+    await pass(UNDO_MS * 2);
+    expect(publish).not.toHaveBeenCalled();
+  });
+
+  it("brings a refused question back at the end, with its reason and a retry on fresh data", async () => {
+    publish.mockResolvedValueOnce(refused("السؤال مكرر (DUPLICATE_ACCEPTED_ANSWER)"));
+    const { server } = await open([entry("1"), entry("2")]);
+    tap("قبول");
+    server.rows = [card("1", { reviewStatus: "approved", reviewRevision: 2 }), card("2")];
+    await pass(UNDO_MS);
+    expect(question()).toBe("سؤال 2");
+    expect(screen.getByText("تنتظرك: 2")).toBeInTheDocument();
+    tap("قبول");
+    await pass(0);
+    expect(question()).toBe("سؤال 1");
+    expect(screen.getByText("السؤال مكرر")).toBeInTheDocument();
+    expect(screen.queryByText(/DUPLICATE/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "قبول" })).toBeNull();
+    tap("جرّب مرة ثانية");
+    await pass(UNDO_MS);
+    expect(publish.mock.lastCall?.[0][0]).toMatchObject({ candidateId: "1", expectedRevision: 2 });
+  });
+
+  it("says an English refusal in plain words", async () => {
+    await open(
+      [entry("1", { section: "publish_failed" })],
+      [
+        card("1", {
+          publishFailure: { code: "HISTORICAL_DUPLICATE_OR_OVERLAP", message: "Historical duplicate screening changed" },
+        }),
+      ],
+    );
+    expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
+    expect(screen.queryByText(/Historical/)).toBeNull();
+  });
+
+  it("never offers to publish a question whose rejection was not saved as a retry", async () => {
+    reject.mockRejectedValueOnce(new Error("Network Error"));
+    await open([entry("1")]);
+    tap("رفض");
+    tap("ممل");
+    await pass(UNDO_MS);
+    expect(question()).toBe("سؤال 1");
+    expect(screen.getByText("ما انحفظ القرار. تأكد من النت وجرّب مرة ثانية.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "جرّب مرة ثانية" })).toBeNull();
+    expect(screen.getByRole("button", { name: "رفض" })).toBeEnabled();
+  });
+
+  it("drops a question whose save was lost but reached the server", async () => {
+    publish.mockRejectedValueOnce(new Error("Network Error"));
+    const { server } = await open([entry("1")]);
+    tap("قبول");
+    server.rows = [];
+    server.entries = [];
+    await pass(UNDO_MS);
+    expect(screen.getByText("ما فيه شي ينتظرك.")).toBeInTheDocument();
+  });
+
+  it("offers a retry for a question accepted before that never published", async () => {
+    await open([entry("1", { section: "publish_failed" })], [card("1", { reviewStatus: "approved" })]);
+    expect(screen.getByText("قبلته قبل وما انتشر.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "جرّب مرة ثانية" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "رفض" })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: "قبول" })).toBeNull();
+  });
+
+  it("sends a question that needs work to the review screen", async () => {
+    await open(
+      [entry("a/1", { section: "needs_work" })],
+      [
+        card("a/1", {
+          reviewEligibility: {
+            quickReview: { eligible: false, reasons: ["ما فيه صورة مرفقة للسؤال.", "ثاني"], mediaSteps: [] },
+          },
+        }),
+      ],
+    );
+    expect(screen.getByText("ما فيه صورة مرفقة للسؤال.")).toBeInTheDocument();
+    expect(screen.queryByText("ثاني")).toBeNull();
+    expect(screen.getByRole("link", { name: "افتحه وكمّله" })).toHaveAttribute(
+      "href",
+      "/admin/content-engine?surface=review&candidate=a%2F1",
+    );
+    expect(screen.getByRole("button", { name: "رفض" })).toBeEnabled();
+    expect(screen.queryByRole("button", { name: "قبول" })).toBeNull();
+  });
+
+  it("loads cards ahead, five at a time, when two loaded ones are left", async () => {
+    const ids = Array.from({ length: 12 }, (_, index) => String(index + 1));
+    await open(ids.map((id) => entry(id)));
+    const asked = () => cards.mock.calls.map(([list]) => list.join(","));
+    expect(asked()).toEqual(["1,2,3,4,5"]);
+    tap("قبول");
+    tap("قبول");
+    await pass(0);
+    expect(asked()).toHaveLength(1);
+    tap("قبول");
+    await pass(0);
+    expect(asked()).toEqual(["1,2,3,4,5", "6,7,8,9,10"]);
+    expect(question()).toBe("سؤال 4");
+  });
+
+  it("skips a question decided somewhere else before it was shown", async () => {
+    await open([entry("1"), entry("gone"), entry("3")], [card("1"), card("3")]);
+    expect(screen.getByText("تنتظرك: 2")).toBeInTheDocument();
+    tap("قبول");
+    expect(question()).toBe("سؤال 3");
+  });
+
+  it("narrows by World and challenge", async () => {
+    await open([
+      entry("1"),
+      entry("2", { worldKey: "animals", scopeKey: "birds" }),
+      entry("3", { worldKey: "animals", scopeKey: "birds", mechanicKey: "bomb" }),
+    ]);
+    fireEvent.change(screen.getByLabelText("العالم"), { target: { value: "animals" } });
+    await pass(0);
+    expect(question()).toBe("سؤال 2");
+    expect(screen.getByText("تنتظرك: 2")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("التحدي"), { target: { value: "bomb" } });
+    await pass(0);
+    expect(question()).toBe("سؤال 3");
+    expect(screen.getByText("الحيوانات · الطيور · القنبلة")).toBeInTheDocument();
+  });
+
+  it("keeps «قبول» and «رفض» last in the bar, so «تراجع» never lands under a second tap", async () => {
+    await open([entry("1"), entry("2")]);
+    tap("قبول");
+    const names = screen.getAllByRole("button").map((button) => button.textContent);
+    expect(names.slice(-3)).toEqual(["تراجع", "رفض", "قبول"]);
+  });
+
+  it("undo shows the question even after the filter moved away from it", async () => {
+    await open([entry("1"), entry("2", { worldKey: "animals", scopeKey: "birds" })]);
+    tap("قبول");
+    fireEvent.change(screen.getByLabelText("العالم"), { target: { value: "animals" } });
+    await pass(0);
+    tap("تراجع");
+    expect(question()).toBe("سؤال 1");
+  });
+
+  it("looks again when the queue is finished", async () => {
+    const { server } = await open([entry("1")]);
+    tap("قبول");
+    server.entries = [entry("new")];
+    server.rows = [card("new")];
+    await pass(UNDO_MS);
+    expect(question()).toBe("سؤال new");
+    expect(inbox).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows the picture, the options and the sources", async () => {
+    await open(
+      [entry("1")],
+      [
+        card("1", {
+          draft: {
+            prompt: { ar: "سؤال 1" },
+            media: { type: "image", assets: [{ url: "https://img.test/a.jpg" }] },
+            answerPayload: {
+              options: [
+                { id: "a", label: { ar: "أول" } },
+                { id: "b", label: { ar: "ثاني" } },
+              ],
+              correctOptionId: "b",
+            },
+          },
+          factVerification: { claims: [{ evidence: [{ sourceName: "ويكيبيديا", url: "https://w.test/x" }] }] },
+        }),
+      ],
+    );
+    expect(screen.getByRole("img", { name: "صورة السؤال" })).toHaveAttribute("src", "https://img.test/a.jpg");
+    expect(screen.getByText("أول")).toBeInTheDocument();
+    expect(screen.getByLabelText("الجواب الصحيح")).toBeInTheDocument();
+    expect(screen.getByText("المصدر").closest("details")).not.toHaveAttribute("open");
+    expect(screen.getByRole("link", { name: "ويكيبيديا", hidden: true })).toHaveAttribute("href", "https://w.test/x");
+  });
+
+  it("says when nothing waits, and when loading failed", async () => {
+    const { unmount } = await open([]);
+    expect(screen.getByText("ما فيه شي ينتظرك.")).toBeInTheDocument();
+    unmount();
+
+    await open([entry("1")]);
+    expect(question()).toBe("سؤال 1");
+  });
+
+  it("retries a failed load of the queue and of the cards", async () => {
+    inbox.mockRejectedValueOnce(new Error("x"));
+    cards.mockRejectedValueOnce(new Error("x"));
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <ReviewInbox />
+      </QueryClientProvider>,
+    );
+    await pass(0);
+    expect(screen.getByRole("alert")).toHaveTextContent("ما قدرنا نجيب الأسئلة.");
+    inbox.mockResolvedValue({ entries: [entry("1")], counts: countsOf([entry("1")]) });
+    tap("إعادة المحاولة");
+    await pass(0);
+    expect(screen.getByRole("alert")).toHaveTextContent("ما قدرنا نجيب الأسئلة.");
+    cards.mockResolvedValue([card("1")]);
+    tap("إعادة المحاولة");
+    await pass(0);
+    expect(question()).toBe("سؤال 1");
+  });
+});
