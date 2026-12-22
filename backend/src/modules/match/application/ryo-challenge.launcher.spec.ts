@@ -19,7 +19,7 @@ describe('RyoChallengeLauncher completion summary', () => {
       },
     }) as unknown as GameplayRuntimeState;
 
-  it('counts the answering team’s «شاكك فيهم» point, not only the read', () => {
+  it('counts the answering team’s point, not only the read', () => {
     // Doubted and right: the reader loses one, the answering team gains one.
     const summary = launcher().buildCompletionSummary(
       runtime([

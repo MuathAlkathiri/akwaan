@@ -87,7 +87,10 @@ const PREVIEW_RYO_SCENARIO: RyoTutorialScenario & {
       correctAnswer: "الأردن",
       decision: "steal",
       correct: true,
-      mechanicPoints: [{ teamId: "team-b", points: 1 }],
+      mechanicPoints: [
+        { teamId: "team-a", points: 1 },
+        { teamId: "team-b", points: 1 },
+      ],
     },
     {
       prompt: "ما أكبر جزيرة في العالم من حيث المساحة؟",
@@ -97,7 +100,7 @@ const PREVIEW_RYO_SCENARIO: RyoTutorialScenario & {
       correctAnswer: "غرينلاند",
       decision: "steal",
       correct: false,
-      mechanicPoints: [{ teamId: "team-a", points: -1 }],
+      mechanicPoints: [],
     },
     {
       prompt: "في أي مدينة يقع برج خليفة؟",
