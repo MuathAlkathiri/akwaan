@@ -1,0 +1,530 @@
+{
+  "dataset": "mix-numbers",
+  "scope": "movies/movies-mix",
+  "generated": "2026-12-20",
+  "note": "Bank for «أرقام من الشاشة» (mix-numbers), مين أقرب. One slider per template. difficulty and reasons are judgements.",
+  "sliders": {
+    "how-many": {
+      "min": 0,
+      "max": 40,
+      "step": 1
+    },
+    "how-old-long": {
+      "min": 0,
+      "max": 90,
+      "step": 1
+    },
+    "how-days-hours": {
+      "min": 0,
+      "max": 160,
+      "step": 1
+    },
+    "how-far-much": {
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  },
+  "rows": [
+    {
+      "key": "mix-gump-sodas",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Before meeting President Kennedy, Forrest drinks about fifteen Dr Peppers.",
+      "subject": [
+        "Forrest Gump"
+      ],
+      "prompt": "في «Forrest Gump»، كم قارورة «دكتور بيبر» شرب فورست قبل ما يقابل الرئيس؟",
+      "value": 15,
+      "unit": "قارورة",
+      "sources": [
+        {
+          "source": "Heroes Wiki",
+          "url": "https://hero.fandom.com/wiki/Forrest_Gump",
+          "quote": "Forrest (having drank fifteen bottles of Dr Pepper) gave an honest answer"
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Forrest-Gump.html",
+          "quote": "they was free, I musta drank me about fifteen Dr. Peppers."
+        }
+      ]
+    },
+    {
+      "key": "mix-home-people",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Kate tells Kevin there are 15 people in the house the night before the trip.",
+      "subject": [
+        "Home Alone"
+      ],
+      "prompt": "في «Home Alone»، كم شخص كان بالبيت ليلة السفر على كلام الأم؟",
+      "value": 15,
+      "unit": "شخص",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://homealone.fandom.com/wiki/Home_Alone",
+          "quote": "they had fifteen people trying to make an international flight."
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Home_Alone",
+          "quote": "There are 15 people in this house. You're the only one who has to make trouble."
+        }
+      ]
+    },
+    {
+      "key": "mix-dune-crew",
+      "template": "how-many",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The harvester that Leto rescues from the worm carries a crew of 21.",
+      "subject": [
+        "Dune"
+      ],
+      "prompt": "في «Dune»، الدودة قربت من الحصّادة والدوق يبي ينقذ طاقمها. كم واحد كانوا؟",
+      "value": 21,
+      "unit": "شخص",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dune.fandom.com/wiki/Dune_(2021_film)",
+          "quote": "Leto orders that the crew of 21 aboard be evacuated by transferring to Leto's small squadron of ornithopters."
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Dune-Part-One.html",
+          "quote": "How many men on that crawler? KYNES Crew of twenty-one."
+        }
+      ]
+    },
+    {
+      "key": "mix-jaws-length",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Seeing the shark beside the boat, Quint estimates it at 25 feet.",
+      "subject": [
+        "Jaws"
+      ],
+      "prompt": "في «Jaws»، كم قدم قدّر الصياد كوينت طول القرش أول ما طلع جنب القارب؟",
+      "value": 25,
+      "unit": "قدم",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jaws_(film)",
+          "quote": "Quint, estimating it is 25 feet (7.6 m) long and weighs 3 tonnes"
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/jaws3.html",
+          "quote": "Quint estimates it is 25 feet long: \"Three tons of him.\""
+        }
+      ]
+    },
+    {
+      "key": "mix-shawshank-letters",
+      "template": "how-old-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Andy writes to the state for six years before the library gets its first books and money.",
+      "subject": [
+        "The Shawshank Redemption"
+      ],
+      "prompt": "في «The Shawshank Redemption»، كم سنة ظل آندي يرسل خطابات لين جته كتب المكتبة؟",
+      "value": 6,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/shaw2.html",
+          "quote": "after six years of request letters, boxes of books (\"a charitable donation\") are delivered"
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Shawshank-Redemption,-The.html",
+          "quote": "ANDY Only took six years. (beat) From now on, I send two letters a week instead of one."
+        }
+      ]
+    },
+    {
+      "key": "mix-interstellar-ship",
+      "template": "how-old-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The trip down to the water planet costs the crew 23 years on the ship above.",
+      "subject": [
+        "Interstellar"
+      ],
+      "prompt": "في «Interstellar»، نزلوا كوكب الموج فترة قصيرة. كم سنة مرت على زميلهم بالمركبة؟",
+      "value": 23,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+          "quote": "By the time they leave the planet, Cooper and Brand discover that 23 years have elapsed on the Endurance."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://interstellarfilm.fandom.com/wiki/TARS",
+          "quote": "TARS spent 23 years maintaining the Endurance along with Romilly."
+        }
+      ]
+    },
+    {
+      "key": "mix-truman-years",
+      "template": "how-old-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The show about Truman has been running for about 30 years.",
+      "subject": [
+        "The Truman Show"
+      ],
+      "prompt": "في «The Truman Show»، كم سنة لهم يصورون ترومان بدون ما يدري؟",
+      "value": 30,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://hero.fandom.com/wiki/Truman_Burbank",
+          "quote": "After 30 years of the show's success, Truman started to experience clues about the nature of his reality"
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/trumanshow.html",
+          "quote": "filmed for his entire life 24 hours a day without his knowledge over a period of 30 years"
+        }
+      ]
+    },
+    {
+      "key": "mix-shawshank-brooks",
+      "template": "how-old-long",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Brooks, the old librarian, has been inside for fifty years when he is released.",
+      "subject": [
+        "The Shawshank Redemption"
+      ],
+      "prompt": "في «The Shawshank Redemption»، كم سنة لأمين المكتبة العجوز بروكس بالسجن على كلام ريد؟",
+      "value": 50,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
+          "quote": "Brooks is paroled in 1954 after serving 50 years, but cannot adjust to the outside world"
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/shaw2.html",
+          "quote": "The man's been in here fifty years, Heywood, fifty years. This is all he knows."
+        }
+      ]
+    },
+    {
+      "key": "mix-titanic-years",
+      "template": "how-old-long",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Old Rose tells her story 84 years after the sinking.",
+      "subject": [
+        "Titanic"
+      ],
+      "prompt": "في «Titanic»، كم سنة مرت على الغرق لما روز العجوز حكت القصة؟",
+      "value": 84,
+      "unit": "سنة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Titanic_(1997_film)",
+          "quote": "It's been 84 years, and I can still smell the fresh paint."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://jamescameronstitanic.fandom.com/wiki/Rose_DeWitt_Bukater",
+          "quote": "In 1996, 84 years after the sinking, treasure hunters led by the famed Brock Lovett are searching for a rare diamond called the Heart of the Ocean"
+        }
+      ]
+    },
+    {
+      "key": "mix-wwz-turn",
+      "template": "how-days-hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gerry counts twelve seconds from the bite until the man turns.",
+      "subject": [
+        "World War Z"
+      ],
+      "prompt": "في «World War Z»، جيري عدّ بأول الفيلم كم ياخذ المعضوض لين يتحول. كم ثانية؟",
+      "value": 12,
+      "unit": "ثانية",
+      "sources": [
+        {
+          "source": "WhatCulture",
+          "url": "https://whatculture.com/film/8-smartest-decisions-in-zombie-movie-history?page=4",
+          "quote": "Gerry immediately runs to the edge of the building as he counts to 12. Why 12? That's because it takes 12 seconds for somebody to become infected"
+        },
+        {
+          "source": "Fandom",
+          "url": "https://jhmovie.fandom.com/wiki/World_War_Z_(film)",
+          "quote": "Gerry discovers it takes 12 seconds for an infection to complete."
+        }
+      ]
+    },
+    {
+      "key": "mix-martian-days",
+      "template": "how-days-hours",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Ares III mission and its habitat were planned for 31 days on Mars.",
+      "subject": [
+        "The Martian"
+      ],
+      "prompt": "في «The Martian»، كم يوم كان مخطط للمهمة على سطح المريخ قبل العاصفة؟",
+      "value": 31,
+      "unit": "يوم",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://hero.fandom.com/wiki/Mark_Watney",
+          "quote": "the crew of the Ares III manned mission to Mars is exploring the Acidalia Planitia on Martian solar day (sol) 18 of their 31-sol expedition."
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Martian,-The.html",
+          "quote": "And I'm in a Hab designed to last thirty-one days."
+        }
+      ]
+    },
+    {
+      "key": "mix-jp-coolant",
+      "template": "how-days-hours",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The smuggling container keeps the embryos alive for 36 hours.",
+      "subject": [
+        "Jurassic Park"
+      ],
+      "prompt": "في «Jurassic Park»، كم ساعة تقدر حافظة نيدري تبرّد الأجنة المسروقة؟",
+      "value": 36,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Jurassic_Park_(film)",
+          "quote": "There's enough coolant inside for thirty-six hours."
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/jurassicpark.html",
+          "quote": "he was to deliver the embryos within 36 hours"
+        }
+      ]
+    },
+    {
+      "key": "mix-quiet-day",
+      "template": "how-days-hours",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The film opens on Day 89, with the family searching a silent shop.",
+      "subject": [
+        "A Quiet Place"
+      ],
+      "prompt": "في «A Quiet Place»، أول مشهد بالبقالة المهجورة كان باليوم كم من الكارثة؟",
+      "value": 89,
+      "unit": "يوم",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://aquietplace.fandom.com/wiki/A_Quiet_Place",
+          "quote": "Day 89[] Most of Earth's human population has been wiped out by sightless extraterrestrial creatures with hypersensitive hearing"
+        },
+        {
+          "source": "whatsafterthemovie.com",
+          "url": "https://www.whatsafterthemovie.com/summary/a-quiet-place",
+          "quote": "Amid the chilling remnants of a ghost town, Day 89 unfurls with a somber tale of survival. A family, discreetly padding barefoot through an abandoned store"
+        }
+      ]
+    },
+    {
+      "key": "mix-taken-window",
+      "template": "how-days-hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Bryan is told that he has 96 hours to find his daughter before she is gone for good.",
+      "subject": [
+        "Taken"
+      ],
+      "prompt": "في «Taken»، كم ساعة قالوا لبراين إن قدامه عشان يلقى بنته؟",
+      "value": 96,
+      "unit": "ساعة",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Taken_(film)",
+          "quote": "our analyst says you have a 96-hour window from the time she was grabbed."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://taken.fandom.com/wiki/Taken",
+          "quote": "Kim must be found within 96 hours or she will be lost forever."
+        }
+      ]
+    },
+    {
+      "key": "mix-gladiator-games",
+      "template": "how-days-hours",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Commodus orders 150 days of games in Rome in honour of his father.",
+      "subject": [
+        "Gladiator"
+      ],
+      "prompt": "في «Gladiator»، كم يوم ألعاب أمر فيها الإمبراطور الجديد كومودوس بروما؟",
+      "value": 150,
+      "unit": "يوم",
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gladiator_(2000_film)",
+          "quote": "Commodus organizes 150 days of gladiatorial games to commemorate his father and win the approval of the Roman public."
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Gladiator_(2000_film)",
+          "quote": "Games. One hundred and fifty days of games."
+        }
+      ]
+    },
+    {
+      "key": "mix-titanic-reward",
+      "template": "how-far-much",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Cal first thinks twenty dollars is enough to thank Jack for saving Rose.",
+      "subject": [
+        "Titanic"
+      ],
+      "prompt": "في «Titanic»، كم دولار كان كال بيعطي جاك أول شي لأنه أنقذ روز؟",
+      "value": 20,
+      "unit": "دولار",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://jamescameronstitanic.fandom.com/wiki/Rose_DeWitt_Bukater",
+          "quote": "Cal originally wanted to pay Jack $20 ($550 today) for rescuing Rose"
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Titanic.html",
+          "quote": "perhaps a little something for the boy? CAL Oh, right. Mr. Lovejoy. A twenty should do it."
+        }
+      ]
+    },
+    {
+      "key": "mix-titanic-diamond",
+      "template": "how-far-much",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The blue diamond that Cal gives Rose is 56 carats.",
+      "subject": [
+        "Titanic"
+      ],
+      "prompt": "في «Titanic»، كم قيراط كانت الألماسة الزرقاء اللي أهداها كال لروز؟",
+      "value": 56,
+      "unit": "قيراط",
+      "sources": [
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/titanic.html",
+          "quote": "a safebox with a drawing of a woman wearing a 56-carat blue diamond necklace."
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Titanic.html",
+          "quote": "Yes it is. 56 carats. He takes the necklace and during the following places it around her throat."
+        }
+      ]
+    },
+    {
+      "key": "mix-gump-iq",
+      "template": "how-far-much",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The school principal says Forrest's IQ is 75.",
+      "subject": [
+        "Forrest Gump"
+      ],
+      "prompt": "في «Forrest Gump»، كم كانت درجة ذكاء فورست يوم أمه سجلته بالمدرسة؟",
+      "value": 75,
+      "unit": "درجة",
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://hero.fandom.com/wiki/Forrest_Gump",
+          "quote": "He also had a relatively low IQ of 75, which nearly prevented him from being accepted into public school"
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/forrestgump.html",
+          "quote": "he was diagnosed with an IQ of 75"
+        }
+      ]
+    },
+    {
+      "key": "mix-interstellar-honesty",
+      "template": "how-far-much",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "TARS tells Cooper that its honesty setting is ninety percent.",
+      "subject": [
+        "Interstellar"
+      ],
+      "prompt": "في «Interstellar»، كوبر سأل الروبوت تارس أول مرة عن نسبة صراحته. كم بالمية قال؟",
+      "value": 90,
+      "unit": "%",
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Interstellar_(film)",
+          "quote": "Hey TARS, what’s your honesty Parameter? TARS: Ninety percent. Cooper: Ninety percent?"
+        },
+        {
+          "source": "Fandom",
+          "url": "https://interstellarfilm.fandom.com/wiki/TARS",
+          "quote": "In the original script, TARS had a more human-like appearance, but essentially the same personality and lines and is still 90% honest."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in mix-why.json"
+    }
+  ]
+}

@@ -1,0 +1,838 @@
+{
+  "dataset": "fan-why",
+  "scope": "movies/fantasy",
+  "generated": "2026-12-20",
+  "note": "Bank for «ليش سواها؟» (fan-why), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "hp2-dobby-bludger",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Dobby bewitched the Bludger that broke Harry's arm to force him to leave Hogwarts.",
+      "subject": [
+        "هاري بوتر وحجرة الأسرار",
+        "Harry Potter and the Chamber of Secrets"
+      ],
+      "prompt": "في «هاري بوتر وحجرة الأسرار»، ليش سحر دوبي الكرة المجنونة اللي كسرت ذراع هاري؟",
+      "options": [
+        "يبيه يترك المدرسة ويرجع",
+        "أمره سيده لوسيوس يأذيه",
+        "يبي يوقف المباراة لدراكو",
+        "يبي يكشف كذب لوكهارت"
+      ],
+      "reasons": [
+        "دوبي يخدم بيت مالفوي",
+        "دراكو كان يلعب ضد هاري بنفس المباراة",
+        "لوكهارت هو اللي خرب ذراعه بعدها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أمره سيده لوسيوس يأذيه",
+          "basis": "Dobby acts against his masters' wishes, not on orders"
+        },
+        {
+          "option": "يبي يوقف المباراة لدراكو",
+          "basis": "He is not helping Draco win; Harry wins the match"
+        },
+        {
+          "option": "يبي يكشف كذب لوكهارت",
+          "basis": "Lockhart only botches the healing afterwards"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "while recovering, Dobby visits him and reveals he closed the barrier and made the rogue Bludger to force him to leave the school"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(film)",
+          "quote": "Dobby thought his Bludger would be enough to make Harry Potter see"
+        }
+      ]
+    },
+    {
+      "key": "hp5-occlumency",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Snape teaches Harry Occlumency to shield his mind from Voldemort.",
+      "subject": [
+        "هاري بوتر وجماعة العنقاء",
+        "Harry Potter and the Order of the Phoenix"
+      ],
+      "prompt": "في «هاري بوتر وجماعة العنقاء»، ليش صار سنيب يعطي هاري دروس خاصة لحاله؟",
+      "options": [
+        "يتعلم يقفل عقله عن فولدمورت",
+        "يتعلم وصفات تنجحه بالاختبار",
+        "يتعلم يبارز أتباع فولدمورت",
+        "يتعلم يخبي جيشه عن أمبريدج"
+      ],
+      "reasons": [
+        "سنيب أستاذ الوصفات أصلاً",
+        "هاري يحتاج يتدرب على القتال",
+        "أمبريدج كانت تطارد تدريباتهم السرية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يتعلم وصفات تنجحه بالاختبار",
+          "basis": "The lessons are Occlumency, not Potions"
+        },
+        {
+          "option": "يتعلم يبارز أتباع فولدمورت",
+          "basis": "Harry himself teaches duelling to the students; Snape's lessons are about the mind"
+        },
+        {
+          "option": "يتعلم يخبي جيشه عن أمبريدج",
+          "basis": "Snape's lessons are ordered by Dumbledore and have nothing to do with hiding the group"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix_(film)",
+          "quote": "Dumbledore has Severus Snape teach Harry Occlumency to defend his mind from Voldemort's influence."
+        },
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-harrypotter5.html",
+          "quote": "Professor Snape was instructed by Dumbledore to give Occlumency lessons to Harry to shield him from the telepathic \"connection between the Dark Lord's mind\" and his own."
+        }
+      ]
+    },
+    {
+      "key": "fb-jacob-loan",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Jacob is at the bank trying to get a loan to open a bakery when he meets Newt.",
+      "subject": [
+        "وحوش مذهلة وأين تجدها",
+        "Fantastic Beasts and Where to Find Them"
+      ],
+      "prompt": "في «وحوش مذهلة وأين تجدها»، ليش كان جيكوب في البنك يوم قابل نيوت؟",
+      "options": [
+        "يبي قرض يفتح به مخبز",
+        "يبي وظيفة حارس هناك",
+        "يبي يبيع خاتم جدته",
+        "يبي يصرف راتب المصنع"
+      ],
+      "reasons": [
+        "كان يدور حياة أحسن من المصنع",
+        "جدته لها ذكر في حلمه ووصفاتها",
+        "هو فعلاً عامل مصنع معلبات"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يبي وظيفة حارس هناك",
+          "basis": "He is not applying for a job"
+        },
+        {
+          "option": "يبي يبيع خاتم جدته",
+          "basis": "He brings pastries made with his grandmother's recipes, not a ring"
+        },
+        {
+          "option": "يبي يصرف راتب المصنع",
+          "basis": "He works at a cannery but is there for a loan"
+        }
+      ],
+      "sources": [
+        {
+          "source": "TheWrap",
+          "url": "https://www.thewrap.com/fantastic-beasts-1-2-recap-before-sequel",
+          "quote": "where Jacob, who dreams of being a baker, is trying to get a loan to start his own bakery."
+        },
+        {
+          "source": "Harry Potter Wiki (Fandom)",
+          "url": "https://harrypotter.fandom.com/wiki/Fantastic_Beasts_and_Where_to_Find_Them_(film)",
+          "quote": "Newt bumps into Jacob Kowalski, a No-Maj who is trying to get a bank loan to open a bakery."
+        }
+      ]
+    },
+    {
+      "key": "p1-turner-name",
+      "template": "motive",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Barbossa's crew take Elizabeth because she has the medallion and calls herself Elizabeth Turner.",
+      "subject": [
+        "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
+        "Pirates of the Caribbean: The Curse of the Black Pearl"
+      ],
+      "prompt": "في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، ليش اقتنع باربوسا إن إليزابيث هي اللي يحتاجها لفك اللعنة؟",
+      "options": [
+        "قالت إن اسم عائلتها ترنر",
+        "عرفت تقرا نقوش القلادة",
+        "قالت إنها بنت جاك سبارو",
+        "سمعها تغني أغنية القراصنة"
+      ],
+      "reasons": [
+        "القلادة كانت معها فعلاً",
+        "جاك كان بنفس المدينة ذاك اليوم",
+        "كانت تغنيها وهي صغيرة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عرفت تقرا نقوش القلادة",
+          "basis": "She recognises the medallion but reads no inscription"
+        },
+        {
+          "option": "قالت إنها بنت جاك سبارو",
+          "basis": "She never claims to be Jack's daughter"
+        },
+        {
+          "option": "سمعها تغني أغنية القراصنة",
+          "basis": "She sings the song as a child and to Jack on the island, not to convince Barbossa"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+          "quote": "After Elizabeth indentifies herself as Elizabeth Turner, the pirates take her hostage and bring her before Captain Barbossa."
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Pirates_of_the_Caribbean:_The_Curse_of_the_Black_Pearl",
+          "quote": "No! She had the medallion. She was the proper age! Ragetti: She said her name was Turner."
+        }
+      ]
+    },
+    {
+      "key": "n1-wardrobe-window",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The four siblings hide in the wardrobe after breaking a window during cricket.",
+      "subject": [
+        "نارنيا: الأسد والساحرة وخزانة الملابس",
+        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+      ],
+      "prompt": "في «نارنيا: الأسد والساحرة وخزانة الملابس»، ليش دخل الإخوة الأربعة كلهم الدولاب مع بعض؟",
+      "options": [
+        "كسروا نافذة وانحاشوا من المربية",
+        "كانوا يلعبون الغميضة بالمطر",
+        "سمعوا صوت الطيارات فوقهم",
+        "لوسي تحدتهم يدخلون معها"
+      ],
+      "reasons": [
+        "لوسي اكتشفت الدولاب وهي تلعب الغميضة",
+        "الفيلم يبدأ بقصف لندن",
+        "لوسي كانت تحاول تقنعهم بنارنيا"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كانوا يلعبون الغميضة بالمطر",
+          "basis": "Hide-and-seek is how Lucy finds it alone the first time"
+        },
+        {
+          "option": "سمعوا صوت الطيارات فوقهم",
+          "basis": "The air raid is in London before they reach the house"
+        },
+        {
+          "option": "لوسي تحدتهم يدخلون معها",
+          "basis": "They enter to escape Mrs. Macready, not on a dare"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "After accidentally breaking a window, the siblings flee the housekeeper through the wardrobe and enter Narnia."
+        },
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-chroniclesnarnia.html",
+          "quote": "During an outdoor game of cricket, the four siblings accidentally shattered a window, and hid from the angry housekeeper Mrs. Macready (Elizabeth Hawthorne) by entering the wardrobe"
+        }
+      ]
+    },
+    {
+      "key": "n1-tumnus-flute",
+      "template": "motive",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Tumnus plays his flute to lull Lucy to sleep, planning to hand her to the White Witch.",
+      "subject": [
+        "نارنيا: الأسد والساحرة وخزانة الملابس",
+        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+      ],
+      "prompt": "في «نارنيا: الأسد والساحرة وخزانة الملابس»، وش كان قصد تومنوس يوم عزف الناي للوسي في بيته؟",
+      "options": [
+        "ينومها ويسلمها للساحرة",
+        "ينسيها طريق الرجعة لبيتها",
+        "ينادي أصحابه يشوفون البشرية",
+        "يخبي صوتها عن الذيابة"
+      ],
+      "reasons": [
+        "هي فعلاً كانت تبي ترجع لإخوانها",
+        "البشر نادرين جداً في نارنيا",
+        "الذيابة شرطة الساحرة وتتنصت"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ينسيها طريق الرجعة لبيتها",
+          "basis": "The aim is kidnapping, not memory loss"
+        },
+        {
+          "option": "ينادي أصحابه يشوفون البشرية",
+          "basis": "He is hiding her presence, not inviting others"
+        },
+        {
+          "option": "يخبي صوتها عن الذيابة",
+          "basis": "The music is meant to put her to sleep, not to mask her voice"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe",
+          "quote": "Tumnus lulls Lucy to sleep by playing a flute lullaby. When she wakes up, he explains that he had intended to betray her to the White Witch"
+        },
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-chroniclesnarnia.html",
+          "quote": "Playing his flute for her, the \"terrible faun\" hypnotized her and informed her she was being kidnapped."
+        }
+      ]
+    },
+    {
+      "key": "n2-caspian-flees",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Caspian flees the castle because his uncle Miraz now has a newborn son and orders him killed.",
+      "subject": [
+        "نارنيا: الأمير كاسبيان",
+        "The Chronicles of Narnia: Prince Caspian"
+      ],
+      "prompt": "في «نارنيا: الأمير كاسبيان»، وش الحدث اللي خلى حياة كاسبيان بخطر وهربه من القصر بالليل؟",
+      "options": [
+        "زوجة عمه ولدت ولد",
+        "عمه مات فجأة بفراشه",
+        "البوق السحري انسرق منه",
+        "أهل نارنيا هجموا على القصر"
+      ],
+      "reasons": [
+        "عمه هو الحاكم وقتها",
+        "البوق كان معه وهو يهرب",
+        "القصر ينهجم عليه فعلاً بعدين بالفيلم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عمه مات فجأة بفراشه",
+          "basis": "Miraz is alive and orders the killing"
+        },
+        {
+          "option": "البوق السحري انسرق منه",
+          "basis": "The horn is given to him as he escapes"
+        },
+        {
+          "option": "أهل نارنيا هجموا على القصر",
+          "basis": "The Narnian raid on the castle comes later"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-chroniclesnarnia2.html",
+          "quote": "the film opened with the birth of a son for corrupt King Miraz (Sergio Castellitto) by Lady Prunaprismia. The King then ordered his General Glozelle (Pierfrancesco Favino) to eliminate"
+        },
+        {
+          "source": "Narnia Wiki (Fandom)",
+          "url": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_Prince_Caspian_(film)",
+          "quote": "Because his uncle Miraz now has an heir, he can get rid of his nephew."
+        }
+      ]
+    },
+    {
+      "key": "n2-miraz-duel",
+      "template": "motive",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Miraz accepts Peter's duel, despite his bigger army, so as not to look like a coward.",
+      "subject": [
+        "نارنيا: الأمير كاسبيان",
+        "The Chronicles of Narnia: Prince Caspian"
+      ],
+      "prompt": "في «نارنيا: الأمير كاسبيان»، جيش ميراز أكبر بكثير، فليش وافق يبارز بيتر لحاله؟",
+      "options": [
+        "خاف يطلع جبان قدام رجاله",
+        "يبي يوفر جنوده لحرب ثانية",
+        "بيتر وعده يسلم له كاسبيان",
+        "كان يظن إن بيتر مصاب"
+      ],
+      "reasons": [
+        "سبب منطقي لأي قائد",
+        "ميراز كل همه يخلص من كاسبيان",
+        "بيتر أصغر منه وشكله أضعف"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يبي يوفر جنوده لحرب ثانية",
+          "basis": "He has the numbers and is goaded by his own officers"
+        },
+        {
+          "option": "بيتر وعده يسلم له كاسبيان",
+          "basis": "Peter offers single combat, not Caspian"
+        },
+        {
+          "option": "كان يظن إن بيتر مصاب",
+          "basis": "Peter is simply younger; no injury is the reason"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-chroniclesnarnia2.html",
+          "quote": "he was goaded by his officers into accepting the challenge to duel Peter, half his age, to avoid looking like a coward."
+        },
+        {
+          "source": "Narnia Wiki (Fandom)",
+          "url": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_Prince_Caspian_(film)",
+          "quote": "Miraz, who can't afford to look cowardly in the face of his army, accepts the challenge."
+        }
+      ]
+    },
+    {
+      "key": "n3-dufflepuds",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The invisible Dufflepuds abduct Lucy to make her read a spell that makes them visible.",
+      "subject": [
+        "نارنيا: رحلة جوّاب الفجر",
+        "The Chronicles of Narnia: The Voyage of the Dawn Treader"
+      ],
+      "prompt": "في «نارنيا: رحلة جوّاب الفجر»، ليش خطفت المخلوقات المخفية لوسي من المخيم؟",
+      "options": [
+        "تقرا لهم تعويذة تظهرهم",
+        "تعالج ملكهم بقارورتها السحرية",
+        "تدلهم على مكان السيوف",
+        "تصير خادمة عند الساحر"
+      ],
+      "reasons": [
+        "لوسي معها قارورة الشفا من أول جزء",
+        "الرحلة كلها تدور سيوف ضايعة",
+        "الجزيرة فيها بيت ساحر فعلاً"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تعالج ملكهم بقارورتها السحرية",
+          "basis": "They want a spell read, not healing"
+        },
+        {
+          "option": "تدلهم على مكان السيوف",
+          "basis": "They do not ask about the swords"
+        },
+        {
+          "option": "تصير خادمة عند الساحر",
+          "basis": "They fear the magician and send her into his house only to read"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Narnia Wiki (Fandom)",
+          "url": "https://narnia.fandom.com/wiki/The_Chronicles_of_Narnia:_The_Voyage_of_the_Dawn_Treader_(film)",
+          "quote": "Lucy is abducted by invisible Dufflepuds, who force her to enter their oppressor's manor to recite a spell of visibility."
+        },
+        {
+          "source": "Filmsite",
+          "url": "https://www.filmsite.org/series-chroniclesnarnia3.html",
+          "quote": "She had been ordered by the illiterate Dufflepuds to recite a spell of visibility"
+        }
+      ]
+    },
+    {
+      "key": "j2-becomes-video",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Alex shrugs off the board game because he only likes video games, so it turns into a video game cartridge.",
+      "subject": [
+        "جومانجي: مرحباً في الأدغال",
+        "Jumanji: Welcome to the Jungle"
+      ],
+      "prompt": "في «جومانجي: مرحباً في الأدغال»، ليش تحولت جومانجي من لعبة لوح إلى لعبة فيديو؟",
+      "options": [
+        "أليكس ما اهتم بألعاب اللوح",
+        "أليكس كسر اللوح بالغلط",
+        "أبو أليكس رماها بالبحر",
+        "النرد ضاع بين الرمل"
+      ],
+      "reasons": [
+        "اللعبة تغير شكلها بعد ما رماها على جنب",
+        "أبوه هو اللي لقاها عند الشاطئ",
+        "اللعبة كانت مدفونة بالرمل"
+      ],
+      "wrongOptions": [
+        {
+          "option": "أليكس كسر اللوح بالغلط",
+          "basis": "He puts the board aside; he does not break it"
+        },
+        {
+          "option": "أبو أليكس رماها بالبحر",
+          "basis": "His father finds it on the beach and brings it home"
+        },
+        {
+          "option": "النرد ضاع بين الرمل",
+          "basis": "No die is lost; the game changes by itself"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+          "quote": "in video games, he sets the boardgame aside. Later that night, Alex finds it transformed into a video game cartridge."
+        },
+        {
+          "source": "What's After the Movie",
+          "url": "https://whatsafterthemovie.com/summary/jumanji-welcome-to-the-jungle",
+          "quote": "when Alex rejects the game, it magically morphs into a video game cartridge."
+        }
+      ]
+    },
+    {
+      "key": "j3-spencer-returns",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Spencer goes back into Jumanji because he wants to feel like his strong avatar Bravestone again.",
+      "subject": [
+        "جومانجي: المرحلة التالية",
+        "Jumanji: The Next Level"
+      ],
+      "prompt": "في «جومانجي: المرحلة التالية»، ليش رجع سبنسر للعبة بإرادته؟",
+      "options": [
+        "اشتاق يحس إنه قوي",
+        "نسي جوهرة ثمينة هناك",
+        "يبي ينقذ جده المخطوف",
+        "تحداه أصحابه يرجع"
+      ],
+      "reasons": [
+        "الجزء الأول كله عن جوهرة",
+        "جده يدخل اللعبة فعلاً بهالجزء",
+        "أصحابه كلهم رجعوا وراه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نسي جوهرة ثمينة هناك",
+          "basis": "The jewel is the quest inside the game, not his reason"
+        },
+        {
+          "option": "يبي ينقذ جده المخطوف",
+          "basis": "His grandfather is pulled in afterwards"
+        },
+        {
+          "option": "تحداه أصحابه يرجع",
+          "basis": "His friends do not know he went in"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Jumanji:_The_Next_Level",
+          "quote": "decides to go back to Jumanji, wanting to feel like his avatar again: the strong, courageous Dr. Smolder Bravestone."
+        },
+        {
+          "source": "What's After the Movie",
+          "url": "https://whatsafterthemovie.com/summary/jumanji-the-next-level",
+          "quote": "his experiences in Jumanji are what truly made him feel alive, prompting him to seek a way back into the game."
+        }
+      ]
+    },
+    {
+      "key": "hp1-troll-lie",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "After the troll attack Hermione tells the teachers she went looking for the troll herself.",
+      "subject": [
+        "هاري بوتر وحجر الفلاسفة",
+        "Harry Potter and the Philosopher's Stone"
+      ],
+      "prompt": "في «هاري بوتر وحجر الفلاسفة»، كيف غطت هيرميون على هاري ورون قدام الأساتذة بعد هجوم الترول؟",
+      "options": [
+        "قالت إنها راحت تدور عليه",
+        "قالت إنها ضاعت بالممرات",
+        "قالت إن نيفل طلب مساعدتها",
+        "قالت إن سنيب أرسلها هناك"
+      ],
+      "reasons": [
+        "عذر منطقي لطالبة في أول سنة",
+        "نيفل دايم في ورطة معهم",
+        "سنيب كان بينهم وكلهم يشكون فيه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قالت إنها ضاعت بالممرات",
+          "basis": "She never says she got lost; she claims she sought the troll"
+        },
+        {
+          "option": "قالت إن نيفل طلب مساعدتها",
+          "basis": "Neville is not mentioned in her excuse"
+        },
+        {
+          "option": "قالت إن سنيب أرسلها هناك",
+          "basis": "She does not blame or mention Snape"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(film)",
+          "quote": "when the teachers find them, Hermione takes the blame, claiming she went looking for the troll."
+        },
+        {
+          "source": "Film subtitles",
+          "url": "https://gist.githubusercontent.com/pandeybk/6c2aae5794a8052fc6369fa2a26eb220/raw",
+          "quote": "I went looking for the troll. I thought I could handle it."
+        }
+      ]
+    },
+    {
+      "key": "l1-moth",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Trapped on top of Orthanc, Gandalf catches a moth and uses it to call for help.",
+      "subject": [
+        "سيد الخواتم: زمالة الخاتم",
+        "The Lord of the Rings: The Fellowship of the Ring"
+      ],
+      "prompt": "في «سيد الخواتم: زمالة الخاتم»، كيف طلب غاندالف النجدة وهو محبوس فوق برج سارومان؟",
+      "options": [
+        "همس لفراشة صغيرة",
+        "ولع نار فوق البرج",
+        "صفر لحصانه الأبيض",
+        "رمى عصاه من فوق"
+      ],
+      "reasons": [
+        "النيران تستخدم للنجدة بجزء ثاني",
+        "ينادي حصانه بالصفير بالجزء الثاني",
+        "العصا كانت محور قتاله مع سارومان"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ولع نار فوق البرج",
+          "basis": "Beacons are used in The Return of the King"
+        },
+        {
+          "option": "صفر لحصانه الأبيض",
+          "basis": "He whistles for Shadowfax in The Two Towers"
+        },
+        {
+          "option": "رمى عصاه من فوق",
+          "basis": "Saruman has already taken his staff"
+        }
+      ],
+      "sources": [
+        {
+          "source": "LOTR Wiki (Fandom)",
+          "url": "https://lotr.fandom.com/wiki/The_Lord_of_the_Rings:_The_Fellowship_of_the_Ring",
+          "quote": "Gandalf communicates with a small moth which alerts Gwaihir."
+        },
+        {
+          "source": "Film transcript (UMass)",
+          "url": "https://people.cs.umass.edu/~brenocon/cs490a_f21/hw1/lotr_script.txt",
+          "quote": "SNATCHES THE MOTH. Gandalf brings his hand close to his face and opens it. The moth sits on the palm of his hand as Gandalf mutter strange words in a foreign tongue."
+        }
+      ]
+    },
+    {
+      "key": "l3-sam-blamed",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Gollum turns Frodo against Sam by accusing Sam of eating the food.",
+      "subject": [
+        "سيد الخواتم: عودة الملك",
+        "The Lord of the Rings: The Return of the King"
+      ],
+      "prompt": "في «سيد الخواتم: عودة الملك»، كيف خلى غولوم فرودو يطرد سام؟",
+      "options": [
+        "اتهمه إنه أكل خبزهم",
+        "خبى الخاتم في شنطته",
+        "قال إنه باعهم للأورك",
+        "سرق سيف فرودو باسمه"
+      ],
+      "reasons": [
+        "غولوم كان يقول لفرودو إن سام يبي الخاتم",
+        "الأورك كانوا قريبين من الدرج",
+        "السيف مهم لفرودو بالمشهد اللي بعده"
+      ],
+      "wrongOptions": [
+        {
+          "option": "خبى الخاتم في شنطته",
+          "basis": "The Ring never leaves Frodo at this point"
+        },
+        {
+          "option": "قال إنه باعهم للأورك",
+          "basis": "He makes no claim about Orcs"
+        },
+        {
+          "option": "سرق سيف فرودو باسمه",
+          "basis": "The sword is not stolen"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+          "quote": "Gollum frames Sam for eating food supplies and desiring the Ring; Frodo is deceived and orders Sam to go home."
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King",
+          "quote": "Crumbs on his jacketses! He took it! He took it! I've seen him."
+        }
+      ]
+    },
+    {
+      "key": "h1-trolls",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Bilbo stalls the three trolls until dawn, when sunlight turns them to stone.",
+      "subject": [
+        "الهوبيت: رحلة غير متوقعة",
+        "The Hobbit: An Unexpected Journey"
+      ],
+      "prompt": "في «الهوبيت: رحلة غير متوقعة»، كيف نجا الأقزام من الترول الثلاثة اللي كانوا بيطبخونهم؟",
+      "options": [
+        "بيلبو شغلهم لين طلع الفجر",
+        "بيلبو لبس الخاتم وفكهم",
+        "ثورين غلبهم بسيفه الجديد",
+        "النسور شالتهم من فوق النار"
+      ],
+      "reasons": [
+        "الخاتم أشهر شي مع بيلبو",
+        "ثورين ياخذ سيفه من كهف العمالقة",
+        "النسور تنقذهم بآخر الرحلة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "بيلبو لبس الخاتم وفكهم",
+          "basis": "Bilbo has not found the Ring yet"
+        },
+        {
+          "option": "ثورين غلبهم بسيفه الجديد",
+          "basis": "Thorin gets the sword afterwards, from the troll cave"
+        },
+        {
+          "option": "النسور شالتهم من فوق النار",
+          "basis": "The eagles come much later in the film"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Hobbit:_An_Unexpected_Journey",
+          "quote": "Bilbo delays the Trolls from eating them until dawn, and Gandalf exposes them to sunlight, turning them to stone."
+        },
+        {
+          "source": "LOTR Wiki (Fandom)",
+          "url": "https://lotr.fandom.com/wiki/The_Hobbit:_An_Unexpected_Journey",
+          "quote": "In the book, it was Gandalf that stalled the trolls until they turned into stone. This was done by Bilbo in the film."
+        }
+      ]
+    },
+    {
+      "key": "p3-upside-down",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The crew escape Davy Jones' Locker by capsizing the Black Pearl at sunset.",
+      "subject": [
+        "قراصنة الكاريبي: نهاية العالم",
+        "Pirates of the Caribbean: At World's End"
+      ],
+      "prompt": "في «قراصنة الكاريبي: نهاية العالم»، كيف طلعت السفينة من عالم ديفي جونز؟",
+      "options": [
+        "قلبوها وقت الغروب",
+        "نزلوا بها من شلال",
+        "حرقوا أشرعتها كلها",
+        "جروها وسط الرمل"
+      ],
+      "reasons": [
+        "الشلال هو طريق الدخول",
+        "جاك مشهور بالتضحية بسفنه",
+        "السفينة كانت فوق رمل أول المشهد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نزلوا بها من شلال",
+          "basis": "They go over the waterfall to get in, not out"
+        },
+        {
+          "option": "حرقوا أشرعتها كلها",
+          "basis": "The sails are not burned"
+        },
+        {
+          "option": "جروها وسط الرمل",
+          "basis": "The ship crosses the sand to the sea, but that does not get them out"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Pirates Wiki (Fandom)",
+          "url": "https://pirates.fandom.com/wiki/Pirates_of_the_Caribbean:_At_World's_End",
+          "quote": "He lures the crew into rocking the ship, tipping it upside down in the water just as the sun sets in the Locker."
+        },
+        {
+          "source": "What's After the Movie",
+          "url": "https://whatsafterthemovie.com/summary/pirates-of-the-caribbean-at-worlds-end",
+          "quote": "Jack uncovers a clue that the only way to escape the Locker is to capsize the Black Pearl. As they execute this daring plan at sunset"
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "عدد السنين اللي ضاعها أليكس داخل جومانجي",
+      "reason": "صفحة تقول 20 سنة وصفحة تقول 21"
+    },
+    {
+      "what": "عدد الأرواح اللي باقي على جاك يجمعها لديفي جونز",
+      "reason": "مصدر يقول 100 ومصدر يقول 99 بعد احتساب ويل"
+    },
+    {
+      "what": "رسالة التنين المكتوبة بالنار في رحلة جوّاب الفجر",
+      "reason": "تكشف هوية التنين"
+    },
+    {
+      "what": "ليش أكلة البشر بيشوون جاك",
+      "reason": "السبب عقيدة دينية عندهم وما يناسب جمهور العائلة"
+    },
+    {
+      "what": "إليزابيث تحرق مخزون الجزيرة عشان الدخان",
+      "reason": "الجواب عن مخزون خمر"
+    },
+    {
+      "what": "مين بقى داخل جومانجي في المرحلة التالية",
+      "reason": "يحرق النهاية"
+    },
+    {
+      "what": "في «هاري بوتر وسجين أزكابان»، كيف أبعدت هيرميون المستذئب عن هاري بالغابة؟",
+      "reason": "انحذف في المراجعة: Spoiler: that the howl was Hermione is revealed only in the late time-travel climax. The fact itself is true."
+    }
+  ]
+}

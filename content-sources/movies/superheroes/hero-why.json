@@ -1,0 +1,931 @@
+{
+  "dataset": "hero-why",
+  "scope": "movies/superheroes",
+  "generated": "2026-12-20",
+  "note": "Bank for «ليش سواها؟» (hero-why), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "vulture-lost-cleanup-job",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Adrian Toomes turned to crime after Damage Control took over his salvage company's clean-up job.",
+      "subject": [
+        "Spider-Man: Homecoming"
+      ],
+      "prompt": "في «Spider-Man: Homecoming»، ليش تومز ترك شغله وصار الشرير «فولتشر»؟",
+      "options": [
+        "أخذوا منه عقد التنظيف",
+        "طردوه من شركة ستارك",
+        "خسر بيته في المعركة",
+        "سجنوا واحد من عياله"
+      ],
+      "reasons": [
+        "يكره ستارك فيبان إنه كان موظف عنده",
+        "القصة تبدأ بعد معركة نيويورك",
+        "كلامه كله عن عائلته"
+      ],
+      "wrongOptions": [
+        {
+          "option": "طردوه من شركة ستارك",
+          "basis": "He ran his own salvage company and never worked for Stark."
+        },
+        {
+          "option": "خسر بيته في المعركة",
+          "basis": "He loses a work contract, not a house."
+        },
+        {
+          "option": "سجنوا واحد من عياله",
+          "basis": "His family is free and knows nothing of his crimes."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Vulture",
+          "quote": "lost his livelihood after Damage Control, a joint venture between the federal government and Stark Industries, took over salvaging operations in New York City"
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Spider-Man:_Homecoming",
+          "quote": "Adrian Toomes and his salvage company are contracted to clean up the city, but their operation is taken over by the Department of Damage Control"
+        }
+      ]
+    },
+    {
+      "key": "no-way-home-why-the-spell",
+      "template": "motive",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Peter asks Strange for the spell after his friends' MIT applications are rejected because of him.",
+      "subject": [
+        "Spider-Man: No Way Home"
+      ],
+      "prompt": "في «Spider-Man: No Way Home»، وش اللي خلّى بيتر يروح لدكتور سترينج يطلب التعويذة؟",
+      "options": [
+        "أصحابه انرفضوا من الجامعة",
+        "عمته انطردت من شغلها",
+        "المدرسة فصلته من الدراسة",
+        "الشرطة حكمت عليه بالسجن"
+      ],
+      "reasons": [
+        "الفضيحة أثرت على عمته بعد",
+        "رجوعه للمدرسة كان محرج",
+        "حققوا معه أول الفيلم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عمته انطردت من شغلها",
+          "basis": "The trigger in the film is the college rejections."
+        },
+        {
+          "option": "المدرسة فصلته من الدراسة",
+          "basis": "He is back at school for his senior year."
+        },
+        {
+          "option": "الشرطة حكمت عليه بالسجن",
+          "basis": "The charges against him are dropped."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+          "quote": "Parker visits the New York Sanctum and asks Doctor Strange to make the identity of Spider-Man a secret once more to get his friends into MIT."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home",
+          "quote": "After Peter, MJ, and Ned's MIT applications are rejected, Peter goes to the New York Sanctum"
+        }
+      ]
+    },
+    {
+      "key": "spider-man-lets-thief-go",
+      "template": "motive",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Peter lets the thief run because the fight promoter he robbed had just cheated Peter.",
+      "subject": [
+        "Spider-Man (2002)",
+        "Spider-Man"
+      ],
+      "prompt": "في «Spider-Man (2002)»، ليش بيتر ترك الحرامي يهرب قدامه عند المصعد؟",
+      "options": [
+        "صاحب الفلوس كان غاشّه",
+        "خاف أحد يكشف قوته",
+        "ظنّه واحد من الموظفين",
+        "الحرامي هدده بالسلاح"
+      ],
+      "reasons": [
+        "كان توّه مخبّي قوته عن الناس",
+        "الموقف صار بسرعة",
+        "الحرامي كان مسلح"
+      ],
+      "wrongOptions": [
+        {
+          "option": "خاف أحد يكشف قوته",
+          "basis": "He had just used his powers in front of a crowd."
+        },
+        {
+          "option": "ظنّه واحد من الموظفين",
+          "basis": "The robbed man is shouting for someone to stop the thief."
+        },
+        {
+          "option": "الحرامي هدده بالسلاح",
+          "basis": "The thief runs past and Peter simply steps aside."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://spiderman-films.fandom.com/wiki/Spider-Man_(film)",
+          "quote": "When a thief steals money from the promoter, Peter allows him to escape as revenge."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
+          "quote": "When the wrestling organizer is robbed, a bitter Peter steps out of the way, allowing the thief to escape."
+        }
+      ]
+    },
+    {
+      "key": "spider-man-wrestling-for-car",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Peter enters the wrestling event for money to buy a car and impress Mary Jane.",
+      "subject": [
+        "Spider-Man (2002)",
+        "Spider-Man"
+      ],
+      "prompt": "في «Spider-Man (2002)»، وش كان بيتر ناوي يشتري بفلوس المصارعة؟",
+      "options": [
+        "سيارة تعجب ماري جين",
+        "كاميرا جديدة للجريدة",
+        "بدلة أقوى لسبايدرمان",
+        "علاج لعمته المريضة"
+      ],
+      "reasons": [
+        "يشتغل مصور بعدين",
+        "بدلته الأولى كانت بسيطة",
+        "عمته تعبت في الفيلم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كاميرا جديدة للجريدة",
+          "basis": "His photography job comes later and is not why he fights."
+        },
+        {
+          "option": "بدلة أقوى لسبايدرمان",
+          "basis": "He makes his costume himself and never plans to buy one."
+        },
+        {
+          "option": "علاج لعمته المريضة",
+          "basis": "May is hurt much later in the film."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://spiderman-films.fandom.com/wiki/Spider-Man_(film)",
+          "quote": "Peter enters an underground wrestling event to get money to buy a car and impress Mary Jane."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
+          "quote": "Hoping to buy a car to impress Mary Jane, Peter enters an underground wrestling event and wins his match, but is swindled out of his earnings."
+        }
+      ]
+    },
+    {
+      "key": "batman-begins-leaves-opera",
+      "template": "motive",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Young Bruce asks to leave the opera because the bat-like performers frighten him.",
+      "subject": [
+        "Batman Begins"
+      ],
+      "prompt": "في «Batman Begins»، ليش بروس الصغير طلب من أهله يطلعون من المسرح؟",
+      "options": [
+        "الممثلين ذكّروه بالخفافيش",
+        "شاف رجّال يراقب أمه",
+        "حس بالملل من الغناء",
+        "تعب من ريحة الدخان"
+      ],
+      "reasons": [
+        "بعدها يطلع لهم مسلح برا",
+        "العرض أوبرا وهو طفل",
+        "المسرح فيه مؤثرات"
+      ],
+      "wrongOptions": [
+        {
+          "option": "شاف رجّال يراقب أمه",
+          "basis": "The mugger only appears outside in the alley."
+        },
+        {
+          "option": "حس بالملل من الغناء",
+          "basis": "He is frightened, not bored."
+        },
+        {
+          "option": "تعب من ريحة الدخان",
+          "basis": "Nothing about smoke makes him leave."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://batman.fandom.com/wiki/Batman_Begins",
+          "quote": "When Bruce and his parents attend the opera Mefistofele, Bruce is frightened by the portrayals of bat-like demons in the performance."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Batman_Begins",
+          "quote": "One evening, Bruce visits the opera with his parents; the performers masquerading as bats upset him, and he asks to leave."
+        }
+      ]
+    },
+    {
+      "key": "logan-saving-for-boat",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Logan saves for a boat so that Charles's seizures can't hurt anyone out at sea.",
+      "subject": [
+        "Logan"
+      ],
+      "prompt": "في «Logan»، ليش لوغان يجمع فلوس عشان يشتري قارب؟",
+      "options": [
+        "يبعد تشارلز عن الناس",
+        "يهرّب لورا لدولة ثانية",
+        "يشتغل بصيد السمك",
+        "يوصل جزيرة فيها علاج"
+      ],
+      "reasons": [
+        "لورا معه أغلب الفيلم",
+        "شغله سواق ما يعجبه",
+        "تشارلز ياخذ دواء طول الوقت"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يهرّب لورا لدولة ثانية",
+          "basis": "He is saving for the boat before he meets Laura."
+        },
+        {
+          "option": "يشتغل بصيد السمك",
+          "basis": "The boat is for living away from people, not fishing."
+        },
+        {
+          "option": "يوصل جزيرة فيها علاج",
+          "basis": "He looks for open water, not for a cure."
+        }
+      ],
+      "sources": [
+        {
+          "source": "pluggedin.com",
+          "url": "https://www.pluggedin.com/movie-reviews/logan/",
+          "quote": "So Logan’s squirreling away money to buy a boat—something they can take into open waters, where Charles’ increasing dementia won’t hurt or kill anyone."
+        },
+        {
+          "source": "highonfilms.com",
+          "url": "https://www.highonfilms.com/logan-2017-movie-ending-explained/",
+          "quote": "He plans to buy the ‘Sunseeker,’ a boat in which he and Xavier can escape to the ocean, where the seizures wouldn’t affect people."
+        }
+      ]
+    },
+    {
+      "key": "black-manta-hates-aquaman",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Manta hates Aquaman because he refused to save Manta's father in the submarine.",
+      "subject": [
+        "Aquaman"
+      ],
+      "prompt": "في «Aquaman»، وش سبب كره مانتا لأكوامان؟",
+      "options": [
+        "رفض ينقذ أبوه",
+        "سرق منه الغواصة",
+        "سلّمه لجيش أتلانتس",
+        "طرده من القراصنة"
+      ],
+      "reasons": [
+        "أول مواجهة بينهم في غواصة",
+        "مانتا يتعامل مع أتلانتس",
+        "مانتا كان مع قراصنة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سرق منه الغواصة",
+          "basis": "The pirates are the ones hijacking the submarine."
+        },
+        {
+          "option": "سلّمه لجيش أتلانتس",
+          "basis": "Manta works with Orm; Arthur never hands him over."
+        },
+        {
+          "option": "طرده من القراصنة",
+          "basis": "Arthur was never part of the pirate crew."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dcextendeduniverse.fandom.com/wiki/Black_Manta",
+          "quote": "he came into conflict with Aquaman after the latter refused to save his father's life"
+        },
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/aquaman/",
+          "quote": "David desperately tries to free his father and pleads for Arthur’s help, but he refuses to save Jesse because he and his son have killed innocent people."
+        }
+      ]
+    },
+    {
+      "key": "shazam-locks-police-in-shop",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Billy locks two police officers in a shop so he can use their car's computer to look for his mother.",
+      "subject": [
+        "Shazam!"
+      ],
+      "prompt": "في «Shazam!»، ليش بيلي حبس الشرطة داخل المحل أول الفيلم؟",
+      "options": [
+        "يدوّر عن أمه بكمبيوترهم",
+        "يسرق سلاح من سيارتهم",
+        "يهرّب صديقه من السجن",
+        "يصوّر مقلب مع فريدي"
+      ],
+      "reasons": [
+        "هو دخل سيارتهم فعلاً",
+        "صديقه فريدي معه في كل مشكلة",
+        "يصورون مقاطع بعدين"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يسرق سلاح من سيارتهم",
+          "basis": "He only uses the computer in the car."
+        },
+        {
+          "option": "يهرّب صديقه من السجن",
+          "basis": "He has not met Freddy yet."
+        },
+        {
+          "option": "يصوّر مقلب مع فريدي",
+          "basis": "The videos with Freddy come after he gets his powers."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dcextendeduniverse.fandom.com/wiki/Shazam!_(film)",
+          "quote": "lures some police officers to a pawn shop and locks them in while he uses their computer to search for information regarding his mother"
+        },
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/shazam/",
+          "quote": "only to lock them in the store so he can get in their car and look up information on a woman named Rachel Batson, whom he believes to be his long lost mother"
+        }
+      ]
+    },
+    {
+      "key": "ultron-cuts-klaue-arm",
+      "template": "motive",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ultron cuts off Klaue's arm in anger because Klaue compared him to Tony Stark.",
+      "subject": [
+        "Avengers: Age of Ultron"
+      ],
+      "prompt": "في «Avengers: Age of Ultron»، وش اللي خلّى ألترون يعصّب ويقطع يد المهرب كلاو؟",
+      "options": [
+        "شبّهه بتوني ستارك",
+        "رفض يبيع المعدن",
+        "بلّغ عنه الأفنجرز",
+        "حاول يطفّيه بجهاز"
+      ],
+      "reasons": [
+        "ألترون جاي ياخذ الفايبرينيوم",
+        "الأفنجرز يوصلون نفس المكان",
+        "ألترون آلة يخاف الإطفاء"
+      ],
+      "wrongOptions": [
+        {
+          "option": "رفض يبيع المعدن",
+          "basis": "Klaue is paid for the vibranium; the trigger is the comparison."
+        },
+        {
+          "option": "بلّغ عنه الأفنجرز",
+          "basis": "The Avengers arrive afterwards on their own."
+        },
+        {
+          "option": "حاول يطفّيه بجهاز",
+          "basis": "Klaue never tries to switch him off."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Ultron",
+          "quote": "Ultron took offense at the idea of being compared to Stark's own Iron Legion and, in a fit of anger, sliced Klaue's arm off"
+        },
+        {
+          "source": "denofgeek.com",
+          "url": "https://www.denofgeek.com/movies/avengers-age-of-ultron-recap-legacy-mcu-connections/",
+          "quote": "Ultron cuts off Klaue’s arm in a fit of rage when the arms dealer points out his similarities to his creator, Tony Stark"
+        }
+      ]
+    },
+    {
+      "key": "lex-luthor-sinks-the-coast",
+      "template": "motive",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Lex Luthor wants to sink the western U.S. so that his cheap desert land becomes coastline.",
+      "subject": [
+        "Superman (1978)"
+      ],
+      "prompt": "في «Superman (1978)»، ليش ليكس لوثر يبي يغرّق الساحل الغربي؟",
+      "options": [
+        "تصير أراضيه على البحر",
+        "يغرق مخبأ سوبرمان",
+        "ينتقم من سجن قديم",
+        "يطلّع كنز تحت الأرض"
+      ],
+      "reasons": [
+        "يحاول يتخلص من سوبرمان",
+        "هو مجرم مطلوب",
+        "مخبأه نفسه تحت الأرض"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يغرق مخبأ سوبرمان",
+          "basis": "Superman's fortress is in the ice, not on the coast."
+        },
+        {
+          "option": "ينتقم من سجن قديم",
+          "basis": "His plan is about the value of land."
+        },
+        {
+          "option": "يطلّع كنز تحت الأرض",
+          "basis": "There is no buried treasure in his plan."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Superman_(1978_film)",
+          "quote": "revealing his plan to sink the western U.S., making his desert land prime coastline"
+        },
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Superman_(1978_film)",
+          "quote": "Fall into the sea. Bye-bye, California. Hello, new West Coast. My West Coast."
+        }
+      ]
+    },
+    {
+      "key": "winter-soldier-usb-hiding-place",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Steve hides Fury's USB drive in a hospital vending machine.",
+      "subject": [
+        "Captain America: The Winter Soldier"
+      ],
+      "prompt": "في «Captain America: The Winter Soldier»، وين خبّى ستيف الفلاش اللي عطاه فيوري؟",
+      "options": [
+        "في مكينة بيع الحلويات",
+        "تحت مقعد دراجته النارية",
+        "داخل درع كابتن أمريكا",
+        "في درج غرفة المستشفى"
+      ],
+      "reasons": [
+        "دراجته معه أغلب الوقت",
+        "الدرع ما يفارقه",
+        "كان بالمستشفى وقتها"
+      ],
+      "wrongOptions": [
+        {
+          "option": "تحت مقعد دراجته النارية",
+          "basis": "He hides it at the hospital before riding away."
+        },
+        {
+          "option": "داخل درع كابتن أمريكا",
+          "basis": "He goes to the Triskelion with the shield and without the drive."
+        },
+        {
+          "option": "في درج غرفة المستشفى",
+          "basis": "It is in the hospital, but in the machine in the corridor."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_The_Winter_Soldier",
+          "quote": "Feeling suspicious, Rogers quickly hides the USB in a vending machine and leaves."
+        },
+        {
+          "source": "share.transistor.fm",
+          "url": "https://share.transistor.fm/s/0466c00c",
+          "quote": "Steve has to hide the USB drive Fury died to protect, which he does behind a pack of Hubba Bubba in a vending machine."
+        }
+      ]
+    },
+    {
+      "key": "civil-war-giant-man-movie-idea",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Spider-Man's idea for bringing down Giant-Man comes from The Empire Strikes Back.",
+      "subject": [
+        "Captain America: Civil War"
+      ],
+      "prompt": "في «Captain America: Civil War»، من أي فيلم جاب سبايدرمان فكرة تطييح آنت مان العملاق؟",
+      "options": [
+        "الإمبراطورية ترد الضربات",
+        "كينق كونق القديم",
+        "عودة محارب الجيداي",
+        "حديقة الديناصورات الأولى"
+      ],
+      "reasons": [
+        "وحش ضخم ويطيح",
+        "نفس السلسلة وفيها معارك مشاة",
+        "وحوش ضخمة تطيح وتطارد الناس"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كينق كونق القديم",
+          "basis": "He never mentions King Kong."
+        },
+        {
+          "option": "عودة محارب الجيداي",
+          "basis": "He names the snow-planet film, not this one."
+        },
+        {
+          "option": "حديقة الديناصورات الأولى",
+          "basis": "He never mentions Jurassic Park."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man",
+          "quote": "Spider-Man was inspired by the movie The Empire Strikes Back and had come up with a strategy to defeat Giant-Man"
+        },
+        {
+          "source": "Scraps from the Loft (film dialogue)",
+          "url": "https://scrapsfromtheloft.com/movies/captain-america-civil-war-transcript/",
+          "quote": "Hey, guys, you ever see that really old movie, Empire Strikes Back?"
+        }
+      ]
+    },
+    {
+      "key": "x2-magneto-escapes-with-iron",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Magneto escapes his plastic prison with iron that Mystique injected into a guard.",
+      "subject": [
+        "X2: X-Men United"
+      ],
+      "prompt": "في «X2: X-Men United»، كيف طلع ماقنيتو من سجنه البلاستيك؟",
+      "options": [
+        "سحب حديد من جسم الحارس",
+        "ميستيك فتحت له الباب",
+        "جذب سلاح الحارس إليه",
+        "كسر الجدار بكرسي الزائر"
+      ],
+      "reasons": [
+        "هي ساعدته فعلاً",
+        "قوته على المعادن",
+        "فيه كرسي متحرك للزوار"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ميستيك فتحت له الباب",
+          "basis": "Mystique helps from outside; she does not open the cell."
+        },
+        {
+          "option": "جذب سلاح الحارس إليه",
+          "basis": "The guards carry no metal near the cell."
+        },
+        {
+          "option": "كسر الجدار بكرسي الزائر",
+          "basis": "The wheelchair is Xavier's, and it is plastic."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://xmenmovies.fandom.com/wiki/Plastic_Prison",
+          "quote": "injected him with a suspension of iron particles"
+        },
+        {
+          "source": "geektyrant.com",
+          "url": "https://geektyrant.com/news/kyle-hill-explores-magnetos-strength-in-new-because-science-episode",
+          "quote": "Magneto then senses the extra iron and uses his magnetic powers to pull out the iron from the guard’s body and form three balls to destroy the prison."
+        }
+      ]
+    },
+    {
+      "key": "aquaman-hides-in-whale",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Arthur and Mera escape Orm's men by hiding in a whale's mouth.",
+      "subject": [
+        "Aquaman"
+      ],
+      "prompt": "في «Aquaman»، وين تخبّى آرثر وميرا يوم هربوا من جنود أورم؟",
+      "options": [
+        "في فم حوت",
+        "داخل سفينة غرقانة",
+        "تحت صدفة عملاقة",
+        "بين أسنان قرش"
+      ],
+      "reasons": [
+        "قاع البحر مليان حطام",
+        "تناسب عالم أتلانتس",
+        "أتلانتس يركبون القروش"
+      ],
+      "wrongOptions": [
+        {
+          "option": "داخل سفينة غرقانة",
+          "basis": "The shipwreck is a meeting place, not the escape."
+        },
+        {
+          "option": "تحت صدفة عملاقة",
+          "basis": "No giant shell is used."
+        },
+        {
+          "option": "بين أسنان قرش",
+          "basis": "The sharks belong to the soldiers chasing them."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dcextendeduniverse.fandom.com/wiki/Aquaman",
+          "quote": "The two would escape Orm and his men by hiding in a whale's mouth."
+        },
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/aquaman/",
+          "quote": "The two hide in the mouth of a whale that Arthur summons so that it can take them somewhere safe above the surface."
+        }
+      ]
+    },
+    {
+      "key": "dark-knight-joker-getaway",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Joker leaves the bank robbery in a school bus.",
+      "subject": [
+        "The Dark Knight"
+      ],
+      "prompt": "في «The Dark Knight»، وش ركب الجوكر يوم هرب من سرقة البنك؟",
+      "options": [
+        "باص مدرسة",
+        "سيارة إسعاف",
+        "شاحنة زبالة",
+        "سيارة شرطة"
+      ],
+      "reasons": [
+        "يلبس ممرض بعدين",
+        "الشاحنات تظهر في مطاردته",
+        "يطلع من نافذتها بعدين"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سيارة إسعاف",
+          "basis": "The nurse disguise belongs to the hospital scene."
+        },
+        {
+          "option": "شاحنة زبالة",
+          "basis": "The garbage truck is in the convoy chase."
+        },
+        {
+          "option": "سيارة شرطة",
+          "basis": "He rides a police car after escaping custody."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://batman.fandom.com/wiki/The_Dark_Knight_(film)",
+          "quote": "then takes the money for himself, driving away in a school bus"
+        },
+        {
+          "source": "gradesaver.com",
+          "url": "https://www.gradesaver.com/the-dark-knight/study-guide/summary-part-1",
+          "quote": "The Joker gets on the bus and drives away, pulling the pin and revealing that the grenade is a gas grenade."
+        }
+      ]
+    },
+    {
+      "key": "days-of-future-past-why-quicksilver",
+      "template": "plan",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Logan and Charles recruit Quicksilver to break Magneto out of the Pentagon.",
+      "subject": [
+        "X-Men: Days of Future Past"
+      ],
+      "prompt": "في «X-Men: Days of Future Past»، وش المهمة اللي احتاجوا فيها السريع كويك سيلفر؟",
+      "options": [
+        "يهرّبون ماقنيتو من البنتاغون",
+        "يسرقون ملفات من تراسك",
+        "يلحقون ميستيك في باريس",
+        "ينقذون بيست من الجيش"
+      ],
+      "reasons": [
+        "بوليفار تراسك هو الخطر",
+        "باريس محطة بعدها",
+        "بيست واحد من الفريق"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يسرقون ملفات من تراسك",
+          "basis": "They need him for a prisoner, not for files."
+        },
+        {
+          "option": "يلحقون ميستيك في باريس",
+          "basis": "Quicksilver does not go to Paris with them."
+        },
+        {
+          "option": "ينقذون بيست من الجيش",
+          "basis": "Hank is free and helps with the plan."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://xmenmovies.fandom.com/wiki/X-Men:_Days_of_Future_Past",
+          "quote": "With the help of Peter Maximoff, the trio then successfully break Magneto out of the Pentagon."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/X-Men:_Days_of_Future_Past",
+          "quote": "They recruit Quicksilver, a mutant who can run at superhuman speeds, and break Magneto out of the Pentagon"
+        }
+      ]
+    },
+    {
+      "key": "superman-2025-calls-krypto",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Beaten and lying in the snow, Superman whistles for Krypto, who takes him to the Fortress.",
+      "subject": [
+        "Superman (2025)",
+        "Superman"
+      ],
+      "prompt": "في «Superman (2025)»، وش سوّى سوبرمان يوم طاح مصاب في الثلج أول الفيلم؟",
+      "options": [
+        "صفّر لكلبه كريبتو",
+        "اتصل على لويس لين",
+        "حفر ملجأ بعيونه",
+        "ضغط جهاز استغاثة"
+      ],
+      "reasons": [
+        "لويس تعرف سره",
+        "عيونه تذوب الثلج",
+        "عنده روبوتات في القلعة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "اتصل على لويس لين",
+          "basis": "He calls no one; he whistles."
+        },
+        {
+          "option": "حفر ملجأ بعيونه",
+          "basis": "He is too hurt and waits for the dog."
+        },
+        {
+          "option": "ضغط جهاز استغاثة",
+          "basis": "The robots only treat him after he is brought in."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dcuniverse.fandom.com/wiki/Superman_(film)",
+          "quote": "Summoning Krypto the Superdog with a sharp whistle, he is taken into the Fortress of Solitude"
+        },
+        {
+          "source": "themoviespoiler.com",
+          "url": "https://themoviespoiler.com/movies/superman/",
+          "quote": "He whistles for Krypto The Superdog to come to his aid."
+        }
+      ]
+    },
+    {
+      "key": "wonder-woman-steve-confesses",
+      "template": "plan",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The Amazons question Steve with the Lasso of Hestia and he reveals he is a spy.",
+      "subject": [
+        "Wonder Woman"
+      ],
+      "prompt": "في «Wonder Woman»، كيف خلّوا الأمازونيات الطيار ستيف يقول الحقيقة؟",
+      "options": [
+        "ربطوه بحبل ديانا الذهبي",
+        "سقوه من نبع الجزيرة",
+        "هددوه بسيف الملكة",
+        "قرأوا دفتر الدكتورة السري"
+      ],
+      "reasons": [
+        "الجزيرة فيها مياه تعالج",
+        "كانوا محاربات ومسلحات",
+        "معه دفتر مسروق"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سقوه من نبع الجزيرة",
+          "basis": "The healing water is where he bathes."
+        },
+        {
+          "option": "هددوه بسيف الملكة",
+          "basis": "The lasso, not a threat, makes him talk."
+        },
+        {
+          "option": "قرأوا دفتر الدكتورة السري",
+          "basis": "The notebook is in code and is read later in London."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://dcextendeduniverse.fandom.com/wiki/Wonder_Woman",
+          "quote": "Trevor was taken to be interrogated using the Lasso of Hestia."
+        },
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wonder_Woman_(2017_film)",
+          "quote": "Steve is interrogated with the Lasso of Hestia and reveals that a great war is consuming the outside world and that he is an Allied spy."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "كم يوم ظل توني تايه في الفضاء أول «إندقيم»",
+      "reason": "مصدر يقول 22 ومصدر يقول 23"
+    },
+    {
+      "what": "عمر بيلي في «شازام»",
+      "reason": "مصدر يقول 14 ومصدر يقول 15"
+    },
+    {
+      "what": "كم بدلة عند توني في «آيرون مان 3»",
+      "reason": "الأرقام تختلف: 34 و35 و42"
+    },
+    {
+      "what": "من وش قالت أم ديانا إنها خلقتها",
+      "reason": "موضوع ديني حساس"
+    },
+    {
+      "what": "كيف فقد فيوري عينه في «كابتن مارفل»",
+      "reason": "مفاجأة الفيلم، حرق"
+    },
+    {
+      "what": "صاحب الكلب كريبتو الحقيقي",
+      "reason": "مشهد النهاية، حرق"
+    },
+    {
+      "what": "وش صار لماقنيتو والرئيس كينيدي",
+      "reason": "سياسة وكشف متأخر"
+    },
+    {
+      "what": "كم سنة قفزت القصة في «إندقيم»",
+      "reason": "حرق لبداية الفيلم ونهاية اللي قبله"
+    },
+    {
+      "what": "كم دولار طلب ريس من فوكس في «ذا دارك نايت»",
+      "reason": "10 ملايين، لقيناها في مصدر واحد"
+    }
+  ]
+}

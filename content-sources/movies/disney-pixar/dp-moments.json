@@ -1,0 +1,663 @@
+{
+  "dataset": "dp-moments",
+  "scope": "movies/disney-pixar",
+  "generated": "2026-12-20",
+  "note": "Bank for «وش صار بعدها؟» (dp-moments), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "dp-ts3-reset",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Trying to fix Buzz, the toys reset him to Spanish mode.",
+      "subject": [
+        "حكاية لعبة 3",
+        "Toy Story 3"
+      ],
+      "prompt": "في «حكاية لعبة 3»، حاولوا يصلحون باز، وش صار له؟",
+      "options": [
+        "صار يتكلم إسباني",
+        "انطفى وما اشتغل",
+        "صار صوته بطيء",
+        "علق على جملة وحدة"
+      ],
+      "reasons": [
+        "زر الإعادة ممكن يطفي اللعبة",
+        "الألعاب صوتها يبطى إذا ضعفت بطاريتها",
+        "الألعاب الناطقة تعلق على جملة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "انطفى وما اشتغل",
+          "basis": "He switches on again, in Spanish"
+        },
+        {
+          "option": "صار صوته بطيء",
+          "basis": "His voice keeps its speed"
+        },
+        {
+          "option": "علق على جملة وحدة",
+          "basis": "He talks freely, in Spanish"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Toy_Story_3",
+          "quote": "That night, the toys initiate an escape plan, accidentally resetting Buzz to Spanish mode in the process."
+        },
+        {
+          "source": "Plugged In",
+          "url": "https://www.pluggedin.com/movie-reviews/toystory3/",
+          "quote": "That attraction intensifies when Buzz’s computer processor is accidentally switched to Spanish."
+        }
+      ]
+    },
+    {
+      "key": "dp-ts-tv",
+      "template": "next-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Buzz realises he is a toy after a TV commercial.",
+      "subject": [
+        "حكاية لعبة",
+        "Toy Story"
+      ],
+      "prompt": "في «حكاية لعبة»، وش شاف باز ببيت سيد وخلّاه يصدق إنه لعبة؟",
+      "options": [
+        "إعلان بالتلفزيون",
+        "نسخة ثانية منه",
+        "كرتونته الأصلية",
+        "رسالة من آندي"
+      ],
+      "reasons": [
+        "رف نسخ باز موجود بالجزء الثاني",
+        "الكرتونة تثبت إنه لعبة بعد",
+        "آندي كاتب اسمه على ألعابه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "نسخة ثانية منه",
+          "basis": "The second Buzz is in the next film"
+        },
+        {
+          "option": "كرتونته الأصلية",
+          "basis": "He does not see his box there"
+        },
+        {
+          "option": "رسالة من آندي",
+          "basis": "There is no message from Andy"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Toy_Story",
+          "quote": "After evading Sid's dog Scud, Buzz sees a television commercial promoting Buzz Lightyear toys and suffers an existential crisis, finally realizing that he is a toy."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Toy_Story",
+          "quote": "While the duo split up to hide from Scud, Buzz watches a TV commercial for the line of toys of himself"
+        }
+      ]
+    },
+    {
+      "key": "dp-tz-hair",
+      "template": "next-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Tarzan tries to pluck an elephant hair and starts a stampede toward the gorillas.",
+      "subject": [
+        "طرزان",
+        "Tarzan"
+      ],
+      "prompt": "في «طرزان»، وش صار يوم حاول طرزان الصغير يسحب شعرة فيل؟",
+      "options": [
+        "هجّت الفيلة على الغوريلات",
+        "طاح بفخ صيادين",
+        "رماه الفيل فوق شجرة",
+        "طلعت له نمرة جايعة"
+      ],
+      "reasons": [
+        "الصيادين يطلعون بعدين بالفيلم",
+        "الفيل يقدر يرميه بخرطومه",
+        "فيه نمرة تهاجمهم بمشهد ثاني"
+      ],
+      "wrongOptions": [
+        {
+          "option": "طاح بفخ صيادين",
+          "basis": "The hunters come when he is grown"
+        },
+        {
+          "option": "رماه الفيل فوق شجرة",
+          "basis": "He is not thrown into a tree"
+        },
+        {
+          "option": "طلعت له نمرة جايعة",
+          "basis": "The leopard attacks in other scenes"
+        }
+      ],
+      "sources": [
+        {
+          "source": "What's After the Movie",
+          "url": "https://www.whatsafterthemovie.com/summary/tarzan",
+          "quote": "such as attempting to pull a hair from an elephant’s tail, which leads to a stampede that threatens the tribe, inciting the ire of Kerchak."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Tarzan_(film)",
+          "quote": "Eventually, he gets the hair, but his actions cause all the elephants (except Tantor) to stampede right towards the gorillas"
+        }
+      ]
+    },
+    {
+      "key": "dp-al-abu",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Abu grabs a forbidden jewel and the cave collapses.",
+      "subject": [
+        "علاء الدين",
+        "Aladdin"
+      ],
+      "prompt": "في «علاء الدين»، وش سوّى القرد عبو وخلّى الكهف ينهار؟",
+      "options": [
+        "لمس جوهرة ممنوعة",
+        "فرك المصباح بالغلط",
+        "كسر باب الكنز",
+        "سرق البساط الطاير"
+      ],
+      "reasons": [
+        "المصباح كان بنفس الكهف",
+        "الغرفة كلها كنوز وعبو طماع",
+        "البساط كان بنفس الغرفة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "فرك المصباح بالغلط",
+          "basis": "The lamp is not rubbed by Abu"
+        },
+        {
+          "option": "كسر باب الكنز",
+          "basis": "No door is broken"
+        },
+        {
+          "option": "سرق البساط الطاير",
+          "basis": "The carpet comes along freely"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Aladdin_(1992_Disney_film)",
+          "quote": "Aladdin finds both the lamp and a flying magic carpet inside, but Abu grabs a large jewel and triggers a cave-in."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Aladdin_(character)",
+          "quote": "Abu, overcome with greed, seizes one of the forbidden treasures, causing the cave to shake more in violence"
+        }
+      ]
+    },
+    {
+      "key": "dp-mi-sock",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A child's sock on George's back sets off the 2319 alarm.",
+      "subject": [
+        "شركة المرعبين المحدودة",
+        "Monsters, Inc."
+      ],
+      "prompt": "في «شركة المرعبين المحدودة»، وش كان لاصق بظهر الوحش جورج يوم صرخوا 2319؟",
+      "options": [
+        "جورب طفل",
+        "لعبة قطن",
+        "مصاصة رضيع",
+        "شريطة شعر"
+      ],
+      "reasons": [
+        "غرف الأطفال مليانة ألعاب",
+        "المصاصة غرض رضّع معروف",
+        "بو شعرها مربوط"
+      ],
+      "wrongOptions": [
+        {
+          "option": "لعبة قطن",
+          "basis": "It is a sock, not a toy"
+        },
+        {
+          "option": "مصاصة رضيع",
+          "basis": "It is a sock, not a dummy"
+        },
+        {
+          "option": "شريطة شعر",
+          "basis": "It is a sock, not a ribbon"
+        }
+      ],
+      "sources": [
+        {
+          "source": "TheGamer",
+          "url": "https://www.thegamer.com/monsters-inc-things-little-known-trivia-unnoticed/",
+          "quote": "In the movie, a code 2319 refers to the white sock stuck on George's back."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/George_Sanderson",
+          "quote": "When he comes out of his doors one day, he has a child's sock on his back"
+        }
+      ]
+    },
+    {
+      "key": "dp-ts3-potato",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Mr. Potato Head uses a tortilla as his body.",
+      "subject": [
+        "حكاية لعبة 3",
+        "Toy Story 3"
+      ],
+      "prompt": "في «حكاية لعبة 3»، أستاذ بطاطس راح جسمه، وش أول شي ركّب عليه عيونه وأطرافه؟",
+      "options": [
+        "خبزة تورتيلا",
+        "شريحة بيتزا",
+        "كرة مطاط",
+        "علبة كرتون"
+      ],
+      "reasons": [
+        "مطعم البيتزا معروف بهالأفلام",
+        "الروضة مليانة كور",
+        "الروضة مليانة كراتين"
+      ],
+      "wrongOptions": [
+        {
+          "option": "شريحة بيتزا",
+          "basis": "It is a tortilla, not pizza"
+        },
+        {
+          "option": "كرة مطاط",
+          "basis": "No ball is used"
+        },
+        {
+          "option": "علبة كرتون",
+          "basis": "No box is used"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Movie Mistakes",
+          "url": "https://moviemistakes.com/film8327",
+          "quote": "When Mr. Potatohead has a tortilla for a body he has his eyebrows with him"
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Mr._Potato_Head",
+          "quote": "After his hand grabs hold of the tortilla, he sticks his parts into it, turning himself into \"Mr. Tortilla Head\"."
+        }
+      ]
+    },
+    {
+      "key": "dp-io-candy",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Bing Bong cries candy.",
+      "subject": [
+        "قلباً وقالباً",
+        "Inside Out"
+      ],
+      "prompt": "في «قلباً وقالباً»، وش ينزل من عيون بينج بونج إذا بكى؟",
+      "options": [
+        "حبات حلوى",
+        "فقاعات صابون",
+        "قطرات ألوان",
+        "حبات لؤلؤ"
+      ],
+      "reasons": [
+        "الفقاعات تناسب خيال الأطفال",
+        "الألوان أساس عالم المشاعر",
+        "دموع اللؤلؤ معروفة بالحكايات"
+      ],
+      "wrongOptions": [
+        {
+          "option": "فقاعات صابون",
+          "basis": "He cries candy, not bubbles"
+        },
+        {
+          "option": "قطرات ألوان",
+          "basis": "He cries candy, not paint"
+        },
+        {
+          "option": "حبات لؤلؤ",
+          "basis": "He cries candy, not pearls"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Inside_Out_(2015_film)",
+          "quote": "[as he cries, pieces of candy fall like tears to the ground]"
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Bing_Bong",
+          "quote": "He cried candy when he was sad."
+        }
+      ]
+    },
+    {
+      "key": "dp-up-alpha",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Alpha, the scary dog, speaks in a squeaky voice because of his collar.",
+      "subject": [
+        "فوق",
+        "Up"
+      ],
+      "prompt": "في «فوق»، وش المضحك بألفا زعيم الكلاب أول ما تكلم؟",
+      "options": [
+        "صوته رفيع مرة",
+        "يتكلم بالمقلوب",
+        "يتلعثم كثير",
+        "يكرر آخر كلمة"
+      ],
+      "reasons": [
+        "جهاز خربان ممكن يلخبط الكلام",
+        "التلعثم نكتة معروفة بالكرتون",
+        "الأجهزة الخربانة تعيد الكلام"
+      ],
+      "wrongOptions": [
+        {
+          "option": "يتكلم بالمقلوب",
+          "basis": "His words are in order; the pitch is wrong"
+        },
+        {
+          "option": "يتلعثم كثير",
+          "basis": "He does not stammer"
+        },
+        {
+          "option": "يكرر آخر كلمة",
+          "basis": "He does not repeat words"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikiquote",
+          "url": "https://en.wikiquote.org/wiki/Up_(2009_film)",
+          "quote": "Alpha: [in a squeaky voice] No. Soon enough the bird will be ours yet again."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Up",
+          "quote": "Alpha has a problem with his collar which makes his voice high-pitched (like a chipmunk)."
+        }
+      ]
+    },
+    {
+      "key": "dp-cars-lights",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "McQueen's headlights are only stickers.",
+      "subject": [
+        "سيارات",
+        "Cars"
+      ],
+      "prompt": "في «سيارات»، وش سر كشافات برق بنزين (ماكوين) الأمامية؟",
+      "options": [
+        "مجرد ملصقات",
+        "مكسورة من الحادث",
+        "تشتغل بالنهار بس",
+        "مسروقة من سيارة"
+      ],
+      "reasons": [
+        "وصل البلدة بعد مطاردة وفوضى",
+        "متعود يتسابق بالنهار",
+        "القطع المسروقة تناسب عالم سيارات"
+      ],
+      "wrongOptions": [
+        {
+          "option": "مكسورة من الحادث",
+          "basis": "They were never real lamps"
+        },
+        {
+          "option": "تشتغل بالنهار بس",
+          "basis": "They never work at all"
+        },
+        {
+          "option": "مسروقة من سيارة",
+          "basis": "They are stickers, not stolen parts"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Scraps from the Loft",
+          "url": "https://scrapsfromtheloft.com/movies/cars-2006-transcript/",
+          "quote": "You saying he doesn’t have headlights? That’s what I’m telling ya. They’re stickers!"
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/Lightning_McQueen",
+          "quote": "Until Cars 2, Lightning had no headlights, just stickers in place of them, like most other stock cars."
+        }
+      ]
+    },
+    {
+      "key": "dp-cin-horse",
+      "template": "odd-detail",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The fairy godmother turns the horse into the coachman.",
+      "subject": [
+        "سندريلا",
+        "Cinderella"
+      ],
+      "prompt": "في «سندريلا»، وش صار الحصان بسحر العرابة ليلة الحفلة؟",
+      "options": [
+        "سائق العربة",
+        "خادم الباب",
+        "عازف الحفلة",
+        "حارس القصر"
+      ],
+      "reasons": [
+        "الخادم طلع بنفس المشهد بس من الكلب",
+        "أي حفلة تحتاج عازفين",
+        "الحراس موجودين بالقصر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "خادم الباب",
+          "basis": "The dog becomes the footman"
+        },
+        {
+          "option": "عازف الحفلة",
+          "basis": "No animal becomes a musician"
+        },
+        {
+          "option": "حارس القصر",
+          "basis": "No animal becomes a guard"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Cinderella_(1950_film)",
+          "quote": "She transforms a pumpkin into a carriage, Jaq, Gus, and two other mice into horses, Cinderella's horse Major into a coachman"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Fairy_Godmother",
+          "quote": "She then turns Cinderella's horse, Major, into a coachman, and her dog Bruno into a footman."
+        }
+      ]
+    },
+    {
+      "key": "dp-sw-heart",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The huntsman brings the queen a pig's heart.",
+      "subject": [
+        "بياض الثلج",
+        "Snow White and the Seven Dwarfs"
+      ],
+      "prompt": "في «بياض الثلج»، وش جاب الصياد للملكة عشان يخدعها؟",
+      "options": [
+        "قلب خنزير",
+        "قلب غزال",
+        "قلب ذئب",
+        "قلب أرنب"
+      ],
+      "reasons": [
+        "الغزلان كانت حولها بالغابة",
+        "الذيب حيوان الغابة بالحكايات",
+        "الأرانب من أصحابها بالغابة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قلب غزال",
+          "basis": "The mirror says it is a pig's heart"
+        },
+        {
+          "option": "قلب ذئب",
+          "basis": "The mirror says it is a pig's heart"
+        },
+        {
+          "option": "قلب أرنب",
+          "basis": "The mirror says it is a pig's heart"
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
+          "quote": "Enraged that the Huntsman gave her a pig's heart, the Queen uses a potion to disguise herself as an old peddler"
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Snow_White_and_the_Seven_Dwarfs",
+          "quote": "the Huntsman has decieved her by bringing her a pig's heart."
+        }
+      ]
+    },
+    {
+      "key": "dp-lm-fork",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Ariel uses a fork to comb her hair at dinner.",
+      "subject": [
+        "حورية البحر",
+        "The Little Mermaid"
+      ],
+      "prompt": "في «حورية البحر»، وش سوّت أرييل بالشوكة على العشاء؟",
+      "options": [
+        "مشّطت شعرها",
+        "عزفت عليها موسيقى",
+        "حكّت ظهر سيباستيان",
+        "علّقتها بأذنها"
+      ],
+      "reasons": [
+        "النورس قال لها عن غرض ثاني إنه للموسيقى",
+        "سيباستيان كان بالقصر وقتها",
+        "كانت تجمع أغراض البشر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "عزفت عليها موسيقى",
+          "basis": "She combs her hair; the pipe is what she is told makes music"
+        },
+        {
+          "option": "حكّت ظهر سيباستيان",
+          "basis": "She does not touch Sebastian with it"
+        },
+        {
+          "option": "علّقتها بأذنها",
+          "basis": "She does not wear it"
+        }
+      ],
+      "sources": [
+        {
+          "source": "IMSDb",
+          "url": "https://imsdb.com/scripts/Little-Mermaid,-The.html",
+          "quote": "(Ariel starts combing hair with a fork. They look dumbfounded and she is embarrased."
+        },
+        {
+          "source": "Disney Wiki",
+          "url": "https://disney.fandom.com/wiki/Ariel",
+          "quote": "At dinner, Ariel notices a fork and uses it to comb her hair, leaving Eric and his servants dumbfounded."
+        }
+      ]
+    },
+    {
+      "key": "dp-we-plant",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "WALL-E keeps the plant in an old shoe.",
+      "subject": [
+        "WALL-E"
+      ],
+      "prompt": "في «WALL-E»، وين حط الروبوت النبتة الصغيرة اللي لقاها؟",
+      "options": [
+        "جزمة قديمة",
+        "خوذة عامل",
+        "علبة معدن",
+        "كوب مكسور"
+      ],
+      "reasons": [
+        "الخوذ ترمى مع المخلفات",
+        "الأرض مليانة علب",
+        "الكوب أقرب شي للأصيص"
+      ],
+      "wrongOptions": [
+        {
+          "option": "خوذة عامل",
+          "basis": "He puts it in an old boot"
+        },
+        {
+          "option": "علبة معدن",
+          "basis": "He puts it in an old boot"
+        },
+        {
+          "option": "كوب مكسور",
+          "basis": "He puts it in an old boot"
+        }
+      ],
+      "sources": [
+        {
+          "source": "What's After the Movie",
+          "url": "https://www.whatsafterthemovie.com/summary/wall-e",
+          "quote": "Unsure of its significance, he knows it requires soil and care, so he gently places it inside an old shoe filled with dirt."
+        },
+        {
+          "source": "Pixar Wiki",
+          "url": "https://pixar.fandom.com/wiki/WALL%E2%80%A2E",
+          "quote": "he carefully pots it in an old boot he had collected earlier in the day."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in dp-why.json"
+    }
+  ]
+}

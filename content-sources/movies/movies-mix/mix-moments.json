@@ -1,0 +1,602 @@
+{
+  "dataset": "mix-moments",
+  "scope": "movies/movies-mix",
+  "generated": "2026-12-20",
+  "note": "Bank for «وش صار بعدها؟» (mix-moments), اقرأ خصمك. options[0] is the right answer; wrongOptions says why each other one is wrong. difficulty and reasons are judgements.",
+  "rows": [
+    {
+      "key": "mix-raiders-sword",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "A swordsman shows off with his blade and Indy simply pulls a gun and shoots him.",
+      "subject": [
+        "Raiders of the Lost Ark"
+      ],
+      "prompt": "في أول فيلم إنديانا جونز، رجال استعرض بسيفه قدامه بالسوق. وش سوى إندي؟",
+      "options": [
+        "طلّع مسدسه وأطلق",
+        "سحب السيف بالكرباج",
+        "أخذ سيف من البسطة",
+        "رمى عليه سلة فواكه"
+      ],
+      "reasons": [
+        "الكرباج سلاحه المعروف",
+        "متوقع قتال سيوف طويل",
+        "السوق مليان بسطات"
+      ],
+      "wrongOptions": [
+        {
+          "option": "سحب السيف بالكرباج",
+          "basis": "He does not even reach for the whip."
+        },
+        {
+          "option": "أخذ سيف من البسطة",
+          "basis": "There is no sword fight."
+        },
+        {
+          "option": "رمى عليه سلة فواكه",
+          "basis": "Nothing is thrown at him."
+        }
+      ],
+      "sources": [
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/raiders-of-the-lost-ark-1981",
+          "quote": "A robed swordsman blocks Indy’s path, twirls his blade with great ceremony, and Indy simply shoots him."
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/raid2.html",
+          "quote": "Without hesitation or the slightest bit of fair play, and without bothering to reach for his whip, Indy reaches for his gun and shoots his opponent down."
+        }
+      ]
+    },
+    {
+      "key": "mix-esb-cave",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The asteroid cave where the Falcon hides turns out to be the inside of a giant space worm.",
+      "subject": [
+        "The Empire Strikes Back"
+      ],
+      "prompt": "في «The Empire Strikes Back»، هان سولو خبّى مركبته بكهف داخل كويكب. وش طلع الكهف؟",
+      "options": [
+        "جوف دودة عملاقة",
+        "قاعدة سرية للإمبراطورية",
+        "فوهة بركان نشط",
+        "مقبرة سفن قديمة"
+      ],
+      "reasons": [
+        "الإمبراطورية كانت تلاحقه",
+        "الأرض كانت تهتز",
+        "مكان مناسب لسفن ضايعة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قاعدة سرية للإمبراطورية",
+          "basis": "The fleet is outside, not in the cave."
+        },
+        {
+          "option": "فوهة بركان نشط",
+          "basis": "The shaking comes from the creature."
+        },
+        {
+          "option": "مقبرة سفن قديمة",
+          "basis": "They find no ships inside."
+        }
+      ],
+      "sources": [
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/empi3.html",
+          "quote": "it becomes clear that the cave is a creature - they are in the gullet of a giant space worm with enormous teeth!"
+        },
+        {
+          "source": "Fandom",
+          "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_V_The_Empire_Strikes_Back",
+          "quote": "Solo and his companions are forced to escape what turns out not to be a cavern, but the inside of a titanic Exogorth"
+        }
+      ]
+    },
+    {
+      "key": "mix-esb-tauntaun",
+      "template": "next-move",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Han cuts open his dead tauntaun and puts Luke inside to keep him from freezing.",
+      "subject": [
+        "The Empire Strikes Back"
+      ],
+      "prompt": "في «The Empire Strikes Back»، لوك كان بيموت من البرد بالثلج. وش سوى هان سولو؟",
+      "options": [
+        "دخّله ببطن حيوان ميت",
+        "حفر له حفرة بالثلج",
+        "ولّع نار بسيف الليزر",
+        "غطاه بجناح مركبة"
+      ],
+      "reasons": [
+        "طريقة معروفة بالثلوج",
+        "السيف كان بيده فعلاً",
+        "متوقع يلقى حطام حوله"
+      ],
+      "wrongOptions": [
+        {
+          "option": "حفر له حفرة بالثلج",
+          "basis": "He builds a shelter after that; the animal comes first."
+        },
+        {
+          "option": "ولّع نار بسيف الليزر",
+          "basis": "He uses the sabre to cut, not to light a fire."
+        },
+        {
+          "option": "غطاه بجناح مركبة",
+          "basis": "There is no wreck nearby."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Empire_Strikes_Back",
+          "quote": "Han Solo discovers Luke and insulates him against the weather inside a tauntaun carcass"
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/empi2.html",
+          "quote": "Solo drags the delusionary Luke to the beast's side, cuts open its belly"
+        }
+      ]
+    },
+    {
+      "key": "mix-shawshank-record",
+      "template": "next-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "When the library donation arrives, Andy locks himself in and plays an opera record to the whole prison.",
+      "subject": [
+        "The Shawshank Redemption"
+      ],
+      "prompt": "في «The Shawshank Redemption»، آندي لقى أسطوانات مع كتب المكتبة. وش سوى؟",
+      "options": [
+        "شغّل أوبرا للسجن كله",
+        "خبّاها عن الحراس",
+        "باعها لواحد من المساجين",
+        "أهداها للمساجين القدام"
+      ],
+      "reasons": [
+        "الحراس يصادرون أي شي",
+        "المساجين يبيعون ويشترون بينهم",
+        "آندي كريم مع المساجين"
+      ],
+      "wrongOptions": [
+        {
+          "option": "خبّاها عن الحراس",
+          "basis": "He plays it at once, for everyone to hear."
+        },
+        {
+          "option": "باعها لواحد من المساجين",
+          "basis": "He sells nothing; he plays the record."
+        },
+        {
+          "option": "أهداها للمساجين القدام",
+          "basis": "He shares the sound, not the record."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/The_Shawshank_Redemption",
+          "quote": "the legislature sends a library donation that includes a recording of The Marriage of Figaro; Andy plays an excerpt over the public address system"
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/shaw2.html",
+          "quote": "he places the record Duettino: Sull'Aria on a phonograph player in the office, locks the doors and broadcasts the opera on the P.A. system"
+        }
+      ]
+    },
+    {
+      "key": "mix-jaws-fin",
+      "template": "next-move",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The crowd panics at a fin on the Fourth of July, but it is a prank by boys with a fake fin.",
+      "subject": [
+        "Jaws"
+      ],
+      "prompt": "في «Jaws»، الناس هربوا من زعنفة قرش بعيد الاستقلال الأمريكي. وش طلعت؟",
+      "options": [
+        "زعنفة مزيفة مع ولدين",
+        "دلفين صغير ضايع",
+        "لوح تزلج مقلوب",
+        "غواص من الشرطة"
+      ],
+      "reasons": [
+        "زعنفة الدلفين تشبه القرش",
+        "الشاطئ مليان ألواح",
+        "الشرطة كانت تراقب البحر"
+      ],
+      "wrongOptions": [
+        {
+          "option": "دلفين صغير ضايع",
+          "basis": "No dolphin is seen."
+        },
+        {
+          "option": "لوح تزلج مقلوب",
+          "basis": "It is a made fin, not a board."
+        },
+        {
+          "option": "غواص من الشرطة",
+          "basis": "The police are in boats and on the sand."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://jaws.fandom.com/wiki/Jaws",
+          "quote": "a dorsal fin is sighted, causing mass panic, only for it to come on land and be discovered to be made of plastic — it was a prank orchestrated by local teenagers."
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/jaws3.html",
+          "quote": "But the \"shark\" is only a fake - a large cardboard fin propelled in the water as a hoax by boys wearing half-wetsuits and snorkeling masks."
+        }
+      ]
+    },
+    {
+      "key": "mix-titanic-suit",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Molly Brown lends Jack the evening suit she had bought for her son.",
+      "subject": [
+        "Titanic"
+      ],
+      "prompt": "في «Titanic»، من وين جاب جاك بدلة عشاء الدرجة الأولى؟",
+      "options": [
+        "مولي جابتها لولدها وسلّفته",
+        "روز أخذتها من دولاب كال",
+        "خيّطها خياط السفينة",
+        "استعارها من نادل السفينة"
+      ],
+      "reasons": [
+        "روز تبيه يحضر العشاء",
+        "أغنياء السفينة عندهم خياطين",
+        "النادل يلبس بدلة رسمية"
+      ],
+      "wrongOptions": [
+        {
+          "option": "روز أخذتها من دولاب كال",
+          "basis": "Rose only sees him in it on the stairs."
+        },
+        {
+          "option": "خيّطها خياط السفينة",
+          "basis": "No tailor makes him one; it is borrowed."
+        },
+        {
+          "option": "استعارها من نادل السفينة",
+          "basis": "No waiter helps him."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+          "quote": "She is friendly to Jack and lends him a suit of evening clothes (bought for her son) when he is invited to dinner in the first-class dining saloon."
+        },
+        {
+          "source": "Fandom",
+          "url": "https://jamescameronstitanic.fandom.com/wiki/Jack_Dawson",
+          "quote": "Molly Brown, a feisty and kind-hearted passenger, took Jack under her wing and lent him a tuxedo originally intended for her son."
+        }
+      ]
+    },
+    {
+      "key": "mix-titanic-excuse",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "To cover for the rescue, Rose says she slipped while leaning over to see the propellers.",
+      "subject": [
+        "Titanic"
+      ],
+      "prompt": "في «Titanic»، وش العذر اللي قالته روز عن وقفتها عند سور السفينة؟",
+      "options": [
+        "كانت تبي تشوف المراوح",
+        "كانت تبي تشوف الدلافين",
+        "طاح عقدها وحاولت تلحقه",
+        "داخت من هزة السفينة"
+      ],
+      "reasons": [
+        "الدلافين تطلع بمشهد ثاني",
+        "العقد أهم غرض بالفيلم",
+        "كثير ناس يدوخون بالسفن"
+      ],
+      "wrongOptions": [
+        {
+          "option": "كانت تبي تشوف الدلافين",
+          "basis": "The dolphins are seen from the bow in another scene."
+        },
+        {
+          "option": "طاح عقدها وحاولت تلحقه",
+          "basis": "She does not have the necklace yet."
+        },
+        {
+          "option": "داخت من هزة السفينة",
+          "basis": "She does not claim to be dizzy."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://jamescameronstitanic.fandom.com/wiki/Rose_DeWitt_Bukater",
+          "quote": "remarking she had slipped while she had been trying to view the propellers and Jack had saved her."
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Titanic.html",
+          "quote": "I was leaning way over, to see the... ah... propellers. And I slipped and I would have gone overboard"
+        }
+      ]
+    },
+    {
+      "key": "mix-matrix-phone",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Neo gets Morpheus' phone at his desk in a delivery envelope; it rings as soon as he opens it.",
+      "subject": [
+        "The Matrix"
+      ],
+      "prompt": "في «The Matrix»، كيف وصل لنيو الجوال اللي كلّمه منه مورفيوس بالدوام؟",
+      "options": [
+        "بظرف مع مندوب توصيل",
+        "لقاه بدرج مكتبه",
+        "أعطته ترينيتي بالمصعد",
+        "كان داخل كتاب مجوف"
+      ],
+      "reasons": [
+        "كأن أحد دخل قبله",
+        "ترينيتي هي اللي وصلت له",
+        "عنده كتاب يخبي فيه"
+      ],
+      "wrongOptions": [
+        {
+          "option": "لقاه بدرج مكتبه",
+          "basis": "It comes by courier, not from his drawer."
+        },
+        {
+          "option": "أعطته ترينيتي بالمصعد",
+          "basis": "She met him at the club, not at work."
+        },
+        {
+          "option": "كان داخل كتاب مجوف",
+          "basis": "The hollow book is at home, with his disks."
+        }
+      ],
+      "sources": [
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/matrix.html",
+          "quote": "In his bare greenish-tinged cubicle, Neo received a FedEx envelope - inside was a ringing Nokia cellphone with Morpheus on the line"
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Matrix,-The.html",
+          "quote": "the Fedex guy hands him the softpak. FEDEX Have a nice day. He opens the bag. Inside is a CELLULAR PHONE."
+        }
+      ]
+    },
+    {
+      "key": "mix-truman-rain",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The rain machine misses: it rains on Truman alone.",
+      "subject": [
+        "The Truman Show"
+      ],
+      "prompt": "في «The Truman Show»، وش كان غريب بالمطر اللي خلّى ترومان يشك؟",
+      "options": [
+        "ينزل عليه هو بس",
+        "ينزل بنفس الساعة يومياً",
+        "طعمه مالح مثل البحر",
+        "يوقف إذا رفع راسه"
+      ],
+      "reasons": [
+        "البرنامج كله بجدول",
+        "القبة جنب البحر",
+        "المخرج يشوفه ويتحكم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ينزل بنفس الساعة يومياً",
+          "basis": "His neighbours keep a schedule; the rain does not."
+        },
+        {
+          "option": "طعمه مالح مثل البحر",
+          "basis": "Nobody tastes it."
+        },
+        {
+          "option": "يوقف إذا رفع راسه",
+          "basis": "It follows him around; it does not stop at his look."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://movies.fandom.com/wiki/The_Truman_Show",
+          "quote": "Truman starts to notice strange occurs, like a spotlight falling from a clear sky, rain showering only on him"
+        },
+        {
+          "source": "spoilertown.com",
+          "url": "https://spoilertown.com/the-truman-show-1998",
+          "quote": "Rain falls only on him, briefly, before the weather team corrects its targeting."
+        }
+      ]
+    },
+    {
+      "key": "mix-mib-sugar",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "The bug wearing Edgar's skin walks in and asks his wife for sugar in water.",
+      "subject": [
+        "Men in Black"
+      ],
+      "prompt": "في «Men in Black»، الحشرة لبست جلد المزارع إدغار ودخلت البيت. وش طلبت من زوجته؟",
+      "options": [
+        "موية مليانة سكر",
+        "لحم ني من الثلاجة",
+        "حليب دافي بعسل",
+        "بيض بقشره"
+      ],
+      "reasons": [
+        "وحش ومتوقع ياكل لحم",
+        "شي حلو يناسب الحشرات",
+        "أكل غريب يناسب المشهد"
+      ],
+      "wrongOptions": [
+        {
+          "option": "لحم ني من الثلاجة",
+          "basis": "It never asks for meat."
+        },
+        {
+          "option": "حليب دافي بعسل",
+          "basis": "It asks for sugar in water, not milk."
+        },
+        {
+          "option": "بيض بقشره",
+          "basis": "No eggs are mentioned."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://meninblack.fandom.com/wiki/Men_in_Black_(film)",
+          "quote": "He asks for sugar water, and then freaks Beatrice out so he can get away."
+        },
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Men-in-Black.html",
+          "quote": "(CONT'D) In water. Frightened, she takes a glass of water from the table. She dumps some of the sugar into it. EDGAR (CONT'D) More. She puts more, till the glass is brimming."
+        }
+      ]
+    },
+    {
+      "key": "mix-gump-elvis",
+      "template": "odd-detail",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Elvis, a guest at the Gump house, copies the way Forrest dances in his leg braces.",
+      "subject": [
+        "Forrest Gump"
+      ],
+      "prompt": "في «Forrest Gump»، فورست الصغير هو السبب بحركة مشهورة لإلفيس. وش كان أصلها؟",
+      "options": [
+        "رقصه بدعامات رجوله",
+        "ركضه من المتنمرين",
+        "جلسته على الكرسي",
+        "طريقته بلعب البنق بونق"
+      ],
+      "reasons": [
+        "الركض أشهر شي فيه",
+        "الكرسي صورة الفيلم",
+        "حركاته باللعب سريعة"
+      ],
+      "wrongOptions": [
+        {
+          "option": "ركضه من المتنمرين",
+          "basis": "He runs later; Elvis saw him dance."
+        },
+        {
+          "option": "جلسته على الكرسي",
+          "basis": "The bench is when he is grown up."
+        },
+        {
+          "option": "طريقته بلعب البنق بونق",
+          "basis": "He learns that game in the army."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Forrest_Gump",
+          "quote": "Among their tenants is Elvis Presley, who incorporates Forrest's jerky dance movements into his performances."
+        },
+        {
+          "source": "filmsite.org",
+          "url": "https://www.filmsite.org/forrestgump.html",
+          "quote": "while growing up with the restrictive leg braces, Forrest danced with hip gyrations for a guitar-playing housemate (Peter Dobson) - who later became famed RnR singer Elvis Presley with the same dance moves"
+        }
+      ]
+    },
+    {
+      "key": "mix-bttf-calvin",
+      "template": "odd-detail",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "fact": "Young Lorraine calls Marty Calvin Klein because she read it on his underwear.",
+      "subject": [
+        "Back to the Future"
+      ],
+      "prompt": "في «Back to the Future»، ليش لورين الشابة كانت تنادي مارتي «كالفن كلاين»؟",
+      "options": [
+        "قرته على ملابسه الداخلية",
+        "قال لها إنه اسمه",
+        "يشبه عارض مشهور",
+        "لقته مكتوب ببطاقة محفظته"
+      ],
+      "reasons": [
+        "مارتي يخبي اسمه الحقيقي",
+        "الاسم ماركة أزياء",
+        "طبيعي تدور هويته وهو نايم"
+      ],
+      "wrongOptions": [
+        {
+          "option": "قال لها إنه اسمه",
+          "basis": "He says people call him Marty."
+        },
+        {
+          "option": "يشبه عارض مشهور",
+          "basis": "The brand does not exist yet in 1955."
+        },
+        {
+          "option": "لقته مكتوب ببطاقة محفظته",
+          "basis": "She saw clothes, not a wallet."
+        }
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://backtothefuture.fandom.com/wiki/Back_to_the_Future",
+          "quote": "she likes the stranger, who she calls \"Calvin Klein\" because she sees the name on his underwear."
+        },
+        {
+          "source": "syfy.com",
+          "url": "https://www.syfy.com/syfy-wire/back-to-the-future-best-time-travel-jokes",
+          "quote": "“It’s all over your underwear,” the future Mrs. Lorraine McFly (Lea Thompson) points out, referring to the Calvin Klein brand underwear he’s sporting."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "(all withheld facts of this Scope)",
+      "reason": "listed once, in mix-why.json"
+    }
+  ]
+}

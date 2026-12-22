@@ -1,0 +1,193 @@
+{
+  "dataset": "held-single-origin",
+  "scope": "movies/superheroes",
+  "generated": "2026-12-20",
+  "note": "NOT in any bank. Each row has one page, or two that rest on one origin (origin), so the fact has one source under the two-independent-sources rule. Otherwise ready: the owner can accept them as they are, or a second origin can be found.",
+  "rows": [
+    {
+      "key": "rocket-leg-prank",
+      "template": "motive",
+      "origin": "Fandom only; the Inverse page speaks of the running gag but does not state the reason in one sentence",
+      "difficulty": "easy",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Rocket asks for a prisoner's false leg only as a joke.",
+      "subject": [
+        "حراس المجرة",
+        "Guardians of the Galaxy"
+      ],
+      "prompt": "في «حراس المجرة»، ليش روكيت طلب رجل السجين الصناعية؟",
+      "options": [
+        "كان يمزح بس",
+        "يفتح فيها باب السجن",
+        "يبيعها بعد الهروب",
+        "يصنع منها سلاح"
+      ],
+      "reasons": [
+        "طلبها ضمن خطة الهروب",
+        "روكيت يحب الفلوس",
+        "روكيت يصنع أسلحة"
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Rocket_Raccoon",
+          "quote": "he then revealed that stealing the leg was simply a joke"
+        }
+      ]
+    },
+    {
+      "key": "flagpole-pin",
+      "template": "plan",
+      "origin": "Sources disagree on the detail: Fandom says a pin, flicks.co.nz says bolts; the fall itself is stated by Fandom only",
+      "difficulty": "easy",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Steve gets the flag by removing the pin that holds the pole up.",
+      "subject": [
+        "المنتقم الأول",
+        "Captain America: The First Avenger"
+      ],
+      "prompt": "في «المنتقم الأول»، كيف جاب ستيف العلم من فوق العمود؟",
+      "options": [
+        "طيّح العمود كله",
+        "تسلقه بحبل",
+        "رماه بحجر",
+        "ركب فوق جندي"
+      ],
+      "reasons": [
+        "الكل حاول يتسلق",
+        "حل ذكي ثاني",
+        "يحتاج طول زيادة"
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Steve_Rogers",
+          "quote": "Rogers instead simply removed the pole's support pin, allowing it to fall down before removing the flag"
+        },
+        {
+          "source": "flicks.co.nz",
+          "url": "https://www.flicks.co.nz/features/revisiting-captain-america-an-honest-to-goodness-film/",
+          "quote": "which sees Steve remove the bolts of the base to score the flag"
+        }
+      ]
+    },
+    {
+      "key": "miles-zero-on-test",
+      "template": "world-rule",
+      "origin": "Fandom only",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "A zero on a true-or-false test shows that Miles knew every answer.",
+      "subject": [
+        "سبايدر فيرس",
+        "Spider-Man: Into the Spider-Verse"
+      ],
+      "prompt": "في «سبايدر فيرس»، كيف عرفت المعلمة إن مايلز رسب عمداً؟",
+      "options": [
+        "جاب صفر كامل",
+        "شافته يمسح الحل",
+        "صديقه بلّغ عنه",
+        "كتب اسم غيره"
+      ],
+      "reasons": [
+        "طريقة كشف معتادة",
+        "قصة مدرسة عادية",
+        "حيلة للتهرب"
+      ],
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://spiderman-films.fandom.com/wiki/Spider-Man:_Into_the_Spider-Verse",
+          "quote": "the only way he could do that would be to know every answer and purposely answer wrong"
+        }
+      ]
+    },
+    {
+      "key": "lab-super-spiders",
+      "template": "small-count",
+      "origin": "Shmoop only",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "The lab has made 15 super spiders.",
+      "subject": [
+        "سبايدرمان 2002",
+        "Spider-Man"
+      ],
+      "prompt": "في «سبايدرمان 2002»، كم عنكبوت معدّل كان في المختبر قبل ما يهرب واحد؟",
+      "value": 15,
+      "unit": "عنكبوت",
+      "slider": {
+        "min": 0,
+        "max": 70,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "shmoop.com",
+          "url": "https://shmoop.com/study-guides/spider-man/scene-2-summary.html",
+          "quote": "they've genetically engineered 15 super spiders"
+        }
+      ]
+    },
+    {
+      "key": "quill-years-in-space",
+      "template": "years",
+      "origin": "Fandom only",
+      "difficulty": "medium",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "26 years pass between Quill's abduction and the main story.",
+      "subject": [
+        "حراس المجرة",
+        "Guardians of the Galaxy"
+      ],
+      "prompt": "في «حراس المجرة»، كم سنة عاش كويل في الفضاء بعد ما انخطف؟",
+      "value": 26,
+      "unit": "سنة",
+      "slider": {
+        "min": 0,
+        "max": 40,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "Fandom",
+          "url": "https://marvelcinematicuniverse.fandom.com/wiki/Guardians_of_the_Galaxy_(film)",
+          "quote": "Twenty-six years later, Quill is now an adult"
+        }
+      ]
+    },
+    {
+      "key": "etta-outfit-number",
+      "template": "big-count",
+      "origin": "Shooting script only; no page confirms that the line is in the film",
+      "difficulty": "hard",
+      "verdict": "single-origin",
+      "bank": false,
+      "fact": "Etta counts Diana's outfit as number 226.",
+      "subject": [
+        "وندر وومان",
+        "Wonder Woman"
+      ],
+      "prompt": "في «وندر وومان»، كم لبس جربت ديانا في المحل؟",
+      "value": 226,
+      "unit": "لبس",
+      "slider": {
+        "min": 0,
+        "max": 700,
+        "step": 1
+      },
+      "sources": [
+        {
+          "source": "imsdb.com",
+          "url": "https://imsdb.com/scripts/Wonder-Woman.html",
+          "quote": "outfit number two hundred and twenty-six"
+        }
+      ]
+    }
+  ]
+}
