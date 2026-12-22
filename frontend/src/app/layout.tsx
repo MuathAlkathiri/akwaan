@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Providers } from "./providers";
+import { Analytics } from "@/components/analytics";
 import { Layout } from "@/components/layout";
 import { hostScaleBootScript } from "@/components/layout/host-scale";
 import "./globals.css";
@@ -182,6 +183,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: hostScaleBootScript() }} />
         <Providers>
           <Layout>{children}</Layout>
+          <Analytics />
         </Providers>
       </body>
     </html>
