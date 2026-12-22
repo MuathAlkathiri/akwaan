@@ -9,6 +9,7 @@ import {
   CandidateMediaAttachDto,
   CandidateMediaReviewDto,
   CandidateMediaRightsAcknowledgementDto,
+  InboxCardsQueryDto,
   PreparedClipChooseDto,
   PreparedClipsDoneDto,
   PreparedClipUploadDto,
@@ -279,5 +280,58 @@ describe('media-review DTOs under the global ValidationPipe', () => {
     await expect(
       run(PreparedClipChooseDto, { expectedMediaReviewRevision: 4 }),
     ).rejects.toBeInstanceOf(BadRequestException);
+  });
+});
+
+describe('ContentEngineReviewController inbox', () => {
+  const pipe = new ValidationPipe({
+    whitelist: true,
+    forbidNonWhitelisted: true,
+    transform: true,
+  });
+  const cards = (ids?: string) =>
+    pipe.transform(ids === undefined ? {} : { ids }, {
+      type: 'query',
+      metatype: InboxCardsQueryDto,
+    }) as Promise<InboxCardsQueryDto>;
+
+  it('delegates the queue and the cards', async () => {
+    const review = {
+      inbox: jest.fn(async () => ({ entries: [], counts: {} })),
+      inboxCards: jest.fn(async () => ['card']),
+    };
+    const controller = new ContentEngineReviewController(
+      review as never,
+      {} as never,
+    );
+    const query = { worldKey: 'animals', mechanicKey: 'closest' };
+    expect(await controller.inbox(query)).toMatchObject({
+      data: { entries: [] },
+    });
+    expect(review.inbox).toHaveBeenCalledWith(query);
+    expect(await controller.inboxCards(await cards('a, b,'))).toMatchObject({
+      data: ['card'],
+    });
+    expect(review.inboxCards).toHaveBeenCalledWith(['a', 'b']);
+  });
+
+  it('asks for 1 to 20 cards', async () => {
+    const many = (count: number) =>
+      Array.from({ length: count }, (_, index) => `c${index}`).join(',');
+    expect((await cards(many(20))).ids).toHaveLength(20);
+    await expect(cards(many(21))).rejects.toThrow(BadRequestException);
+    await expect(cards('')).rejects.toThrow(BadRequestException);
+    await expect(cards()).rejects.toThrow(BadRequestException);
+  });
+
+  it('is routed before the single-candidate route', () => {
+    const methods = Object.getOwnPropertyNames(
+      ContentEngineReviewController.prototype,
+    );
+    expect(methods.indexOf('inbox')).toBeGreaterThan(-1);
+    expect(methods.indexOf('inbox')).toBeLessThan(methods.indexOf('detail'));
+    expect(methods.indexOf('inboxCards')).toBeLessThan(
+      methods.indexOf('detail'),
+    );
   });
 });

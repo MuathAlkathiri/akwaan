@@ -109,7 +109,16 @@ import {
 import { approvedPicturesOf } from '../domain/library-growth';
 import { MediaRightsService } from '../../media-rights/application/media-rights.service';
 import { MediaLibraryService } from './media-library.service';
-import { REVIEWABLE_PIPELINE_STATUSES } from '../domain/content-engine.constants';
+import {
+  isTerminal,
+  REVIEWABLE_PIPELINE_STATUSES,
+} from '../domain/content-engine.constants';
+import {
+  type InboxEntry,
+  type InboxSection,
+  inboxSection,
+  sortInbox,
+} from '../domain/review-inbox';
 import {
   standingParkedFindings,
   statusAfterRescreen,
@@ -483,6 +492,104 @@ export class ContentEngineReviewService {
     return live.map((candidate) =>
       this.present(candidate, byId.get(candidate.jobId), null, overlapTexts),
     );
+  }
+
+  /**
+   * Every question waiting for the owner: undecided, or accepted and never
+   * published. Unlike `list` it has no row limit, because a question missing
+   * from here is a question nobody will ever see.
+   */
+  async inbox(query: { worldKey?: string; mechanicKey?: string }): Promise<{
+    entries: InboxEntry[];
+    counts: Record<InboxSection, number>;
+  }> {
+    const { rows, jobs } = await this.inboxRows(
+      {},
+      {
+        ...(query.worldKey ? { worldKey: query.worldKey } : {}),
+        ...(query.mechanicKey ? { mechanicKey: query.mechanicKey } : {}),
+      },
+    );
+    const counts: Record<InboxSection, number> = {
+      ready: 0,
+      publish_failed: 0,
+      needs_work: 0,
+    };
+    const entries = rows.map((candidate): InboxEntry => {
+      const job = jobs.get(candidate.jobId)!;
+      const section = inboxSection({
+        reviewStatus: candidate.reviewStatus ?? 'pending',
+        reviewRevision: candidate.reviewRevision ?? 0,
+        quickReview: this.computeReviewEligibility(candidate, null, job)
+          .quickReview,
+        publishFailure: candidate.publishFailure,
+      });
+      counts[section] += 1;
+      const { createdAt } = candidate as { createdAt?: Date | string };
+      return {
+        candidateId: candidate.candidateId,
+        worldKey: job.worldKey,
+        scopeKey: job.scopeKey,
+        mechanicKey: job.mechanicKey,
+        section,
+        createdAt: createdAt ? new Date(createdAt).toISOString() : null,
+      };
+    });
+    return { entries: sortInbox(entries), counts };
+  }
+
+  /** The cards for `ids`, in that order, without those already decided. */
+  async inboxCards(ids: string[]) {
+    const { rows, jobs } = await this.inboxRows({ candidateId: { $in: ids } });
+    const overlapTexts = await this.overlapReferenceTexts(rows);
+    const byId = new Map(rows.map((row) => [row.candidateId, row]));
+    return [...new Set(ids)].flatMap((id) => {
+      const row = byId.get(id);
+      return row
+        ? [this.present(row, jobs.get(row.jobId), null, overlapTexts)]
+        : [];
+    });
+  }
+
+  private async inboxRows(
+    candidateFilter: FilterQuery<EngineCandidateDocument>,
+    jobFilter: FilterQuery<EngineJobDocument> = {},
+  ) {
+    const waiting = await this.candidates
+      .find({
+        ...candidateFilter,
+        $or: [
+          {
+            reviewStatus: 'pending',
+            publishedContentItemId: null,
+            status: { $in: [...REVIEWABLE_PIPELINE_STATUSES] },
+          },
+          {
+            reviewStatus: 'approved',
+            'reviewDecision.readyPublicationAuthorized': true,
+            'reviewEvents.action': { $ne: 'ready_published' },
+          },
+        ],
+      })
+      .lean()
+      .exec();
+    const named = await this.jobs
+      .find({
+        ...jobFilter,
+        _id: { $in: [...new Set(waiting.map((row) => row.jobId))] },
+      })
+      .lean()
+      .exec();
+    // A batch still running has half-checked questions.
+    const jobs = new Map(
+      named
+        .filter((job) => isTerminal(job.status))
+        .map((job) => [String(job._id), job]),
+    );
+    const rows = await this.withLiveMediaRights(
+      waiting.filter((row) => jobs.has(row.jobId)),
+    );
+    return { rows, jobs };
   }
 
   async detail(candidateId: string) {

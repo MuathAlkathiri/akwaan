@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, SchemaTypes } from 'mongoose';
+import type { PublishFailure } from '../domain/review-inbox';
 
 export const CANDIDATE_STATUSES = [
   'generated',
@@ -207,6 +208,13 @@ export class EngineCandidateDocument {
   /** Convenience pointer only. Uniqueness is enforced by engine_draft_publications. */
   @Prop({ type: String, default: null })
   publishedContentItemId!: string | null;
+
+  /**
+   * Why the owner's last accept was not published. Never a decision and never
+   * part of `reviewRevision`; cleared once the question is published.
+   */
+  @Prop({ type: Object, default: undefined })
+  publishFailure?: PublishFailure | null;
 
   /** Last lease epoch allowed to mutate this candidate. */
   @Prop({ type: Number, required: true, default: 0 })

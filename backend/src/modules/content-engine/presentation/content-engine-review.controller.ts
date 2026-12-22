@@ -38,6 +38,8 @@ import {
   CandidateMediaSuggestionDto,
   CandidateRejectionDto,
   CreateCandidateDraftDto,
+  InboxCardsQueryDto,
+  InboxQueryDto,
   PreparedClipChooseDto,
   PreparedClipsDoneDto,
   PreparedClipUploadDto,
@@ -84,6 +86,18 @@ export class ContentEngineReviewController {
   @Get('jobs/:jobId/spending')
   async spending(@Param('jobId') jobId: string) {
     return envelope(await this.review.spending(jobId));
+  }
+
+  // Both inbox routes stay above `candidates/:candidateId`, which would
+  // otherwise read «inbox» as a candidate id.
+  @Get('candidates/inbox')
+  async inbox(@Query() query: InboxQueryDto) {
+    return envelope(await this.review.inbox(query));
+  }
+
+  @Get('candidates/inbox/cards')
+  async inboxCards(@Query() query: InboxCardsQueryDto) {
+    return envelope(await this.review.inboxCards(query.ids));
   }
 
   @Get('candidates/:candidateId')

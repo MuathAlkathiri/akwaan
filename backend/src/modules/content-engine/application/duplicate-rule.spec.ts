@@ -369,6 +369,7 @@ describe('where a record’s challenge comes from', () => {
                     reviewDecision: {
                       reasonCode: 'LOW_QUALITY',
                       explanation: 'ممل',
+                      note: 'شفناه كثير',
                     },
                     authoring: { assignedSlot: { familyKey: 'bird-photo' } },
                     draft: bomb('نسر'),
@@ -408,6 +409,7 @@ describe('where a record’s challenge comes from', () => {
         ownerRejected: entry.ownerRejected,
         engineDropped: entry.engineDropped,
         lesson: entry.ownerRejection?.familyKey,
+        note: entry.ownerRejection?.note,
       })),
     ).toEqual([
       { id: 'item-1', mechanicKeys: ['bomb'] },
@@ -416,6 +418,7 @@ describe('where a record’s challenge comes from', () => {
         mechanicKeys: ['combo'],
         ownerRejected: true,
         lesson: 'bird-photo',
+        note: 'شفناه كثير',
       },
       { id: 'c-parked', mechanicKeys: ['combo'], engineDropped: true },
     ]);

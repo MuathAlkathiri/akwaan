@@ -34,6 +34,28 @@ export class ReviewCandidateQueryDto {
   @IsOptional() @IsString() status?: string;
 }
 
+export class InboxQueryDto {
+  @IsOptional() @IsString() worldKey?: string;
+  @IsOptional() @IsString() mechanicKey?: string;
+}
+
+/** `ids=a,b`: a few cards of the inbox queue, in the order asked. */
+export class InboxCardsQueryDto {
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string'
+      ? value
+          .split(',')
+          .map((id) => id.trim())
+          .filter(Boolean)
+      : value,
+  )
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(20)
+  @IsString({ each: true })
+  ids!: string[];
+}
+
 export class CandidateEditDto {
   @IsInt() @Min(0) expectedRevision!: number;
   @IsObject() draft!: Record<string, unknown>;
