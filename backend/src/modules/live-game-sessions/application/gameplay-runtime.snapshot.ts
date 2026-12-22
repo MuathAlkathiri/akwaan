@@ -19,6 +19,7 @@ import {
   RYO_REVEAL_PHASE,
   ryoItemAudioUrl,
 } from '../domain/ryo-gameplay.plugin';
+import { RyoOwnChoice, ryoOwnChoice } from '../domain/ryo-private-choice';
 import type { GameplayRuntimeState } from '../domain/gameplay-runtime';
 
 /**
@@ -219,6 +220,12 @@ export interface GameplayRuntimeSnapshot {
     participantId: string;
     isCaptain: boolean;
   } | null;
+  /**
+   * اقرأ خصمك only: what *this* player has picked, so a reloaded phone returns
+   * to the same place. Present for the one player holding the action and absent
+   * for everybody else, the shared screen and their own teammates included.
+   */
+  ryoOwnChoice?: RyoOwnChoice;
   /**
    * Who may move the room past the reveal being held right now, for every
    * mechanic that holds one («اقرأ خصمك» between items, «مين أقرب» revealed).
@@ -450,6 +457,12 @@ export class GameplayRuntimeSnapshotMapper {
             },
           }
         : undefined;
+    const ownChoice =
+      state.modeKey === RYO_MODE_KEY &&
+      !awaitingPresentation &&
+      actor.kind === 'participant'
+        ? ryoOwnChoice(state, actor.participantId)
+        : undefined;
     return {
       runtimeId: state.id,
       sessionId: state.sessionId,
@@ -575,6 +588,7 @@ export class GameplayRuntimeSnapshotMapper {
         state,
         plugin,
       ),
+      ...(ownChoice ? { ryoOwnChoice: ownChoice } : {}),
       ...(state.modeKey === RYO_MODE_KEY &&
       state.runtimeState.phase === RYO_REVEAL_PHASE
         ? { ryoNavigator: currentRyoNavigator(sessionState, state) ?? null }

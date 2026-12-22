@@ -46,6 +46,7 @@ import {
 import { GameplayRuntimeSocketFacade } from '../application/gameplay-runtime.socket-facade';
 import {
   BombProbeSocketDto,
+  RyoChoiceSocketDto,
   CompleteGameplayRoundSocketDto,
   CreateGameplayRoundSocketDto,
   GameplayRoundSocketMutationDto,
@@ -545,6 +546,35 @@ export class LiveGameSessionsGateway
       }
       return { ok: true, matched: result.matched };
     });
+  }
+
+  /**
+   * اقرأ خصمك: keeps a pick nobody else may notice.
+   *
+   * Only the caller hears anything, and only that it was kept or why not. No
+   * snapshot, no event to the room, and a refusal is an answer rather than an
+   * error banner: the usual one is that the question ended a moment earlier.
+   */
+  @SubscribeMessage('live-session:ryo-choice')
+  async ryoChoice(
+    @ConnectedSocket() client: LiveSocket,
+    @MessageBody() body: RyoChoiceSocketDto,
+  ) {
+    try {
+      this.assertCommandRate(client);
+      await this.gameplay.saveRyoChoice(client.data.actor, body);
+      return { ok: true };
+    } catch (error) {
+      return {
+        ok: false,
+        code:
+          error instanceof Error &&
+          'code' in error &&
+          typeof error.code === 'string'
+            ? error.code
+            : 'LIVE_SESSION_ERROR',
+      };
+    }
   }
 
   @SubscribeMessage('live-session:runtime-complete')

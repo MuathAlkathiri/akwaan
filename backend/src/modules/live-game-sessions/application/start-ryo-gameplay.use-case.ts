@@ -61,6 +61,13 @@ export function plainAnswerPayload(payload: unknown): Record<string, unknown> {
   return fields;
 }
 
+/** اقرأ خصمك has no question without choices (owner, 2026-12-22). */
+export function hasRyoChoices(answerPayload: unknown): boolean {
+  const options = (answerPayload as { options?: unknown } | null | undefined)
+    ?.options;
+  return Array.isArray(options) && options.length >= 2;
+}
+
 @Injectable()
 export class StartRyoGameplay {
   constructor(
@@ -135,14 +142,12 @@ export class StartRyoGameplay {
         !item.compatibleChallengeTypeIds.some(
           (id) => String(id) === String(mechanic._id),
         ) ||
-        ![
-          ChallengeAnswerMode.MULTIPLE_CHOICE,
-          ChallengeAnswerMode.CLOSEST,
-        ].includes(item.answerPayload.mode)
+        item.answerPayload.mode !== ChallengeAnswerMode.MULTIPLE_CHOICE ||
+        !hasRyoChoices(plainAnswerPayload(item.answerPayload))
       )
         throw new LiveSessionDomainError(
           'RYO_CONTENT_INVALID',
-          'Every item must be ready, compatible, in the World, and machine-checkable',
+          'Every item must be ready, compatible, in the World, and offer choices',
         );
     }
     const teams = sessionState.teams

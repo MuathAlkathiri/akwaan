@@ -224,6 +224,9 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'expire-race',
   // اقرأ خصمك: past an item's reveal, by the host or when the hold ends.
   'advance-ryo-item',
+  'lock-ryo-read',
+  'change-ryo-read',
+  'end-ryo-confrontation',
   // مين أقرب.
   'submit-estimate',
   'advance-closest-item',

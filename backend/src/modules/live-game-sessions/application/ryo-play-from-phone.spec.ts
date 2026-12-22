@@ -28,6 +28,7 @@ import {
 import {
   openRyoItemAssignments,
   RYO_ADVANCE_COMMAND,
+  RYO_LOCK_READ_COMMAND,
   RYO_COUNT_LEAD_MS,
   RYO_COUNTDOWN_MS,
   RYO_GAMEPLAY_PLUGIN,
@@ -389,6 +390,19 @@ function makeHarness() {
     decide(actor: LiveSessionActor, decision: 'steal' | 'trust') {
       return h.submit(actor, { kind: 'decision', decision });
     },
+    /** «ثابت»: ends the confrontation at once. */
+    lock(actor: LiveSessionActor) {
+      sequence += 1;
+      return commands.execute({
+        sessionId: SESSION_ID,
+        actor,
+        commandId: `cmd-lock-${sequence}`,
+        expectedSessionRevision: session.revision,
+        expectedRuntimeRevision: runtime.revision,
+        commandType: RYO_LOCK_READ_COMMAND,
+        payload: {},
+      });
+    },
     advance(actor: LiveSessionActor, expectedRuntimeRevision?: number) {
       sequence += 1;
       return commands.execute({
@@ -407,13 +421,14 @@ function makeHarness() {
 
 const visibleAt = new Date(T0.getTime() + RYO_COUNT_LEAD_MS + RYO_COUNTDOWN_MS);
 
-/** Item 0 resolved: team A answered wrong, team B read «متأكد منهم». */
+/** Item 0 resolved: team A answered wrong, team B read «إيه» and stood by it. */
 async function resolvedFirstItem() {
   const h = makeHarness();
   h.activate(T0);
   h.setNow(new Date(visibleAt.getTime() + 5_000));
   await h.answer(player(A_CAPTAIN), WRONG_OPTION);
   await h.decide(player(B_ONE), 'steal');
+  await h.lock(player(B_ONE));
   return h;
 }
 
@@ -516,14 +531,13 @@ describe('اقرأ خصمك played from the phones', () => {
         decisionSubmitted: true,
         correct: false,
         decision: 'steal',
-        // «متأكد منهم» on a wrong answer: the read missed, so the reading team
-        // loses its point and the answering team gains nothing.
-        opposingTeamPoints: -1,
+        // «إيه» on a wrong answer: the read missed, and nothing is taken away.
+        opposingTeamPoints: 0,
         answeringTeamPoints: 0,
       });
       expect(JSON.parse(String(outcome.pointsByTeamJson))).toEqual({
         [TEAM_A]: 0,
-        [TEAM_B]: -1,
+        [TEAM_B]: 0,
       });
       // The recap record carries the same fields.
       const results = JSON.parse(
@@ -532,12 +546,12 @@ describe('اقرأ خصمك played from the phones', () => {
       expect(results[0]).toMatchObject({
         answerSubmitted: true,
         decisionSubmitted: true,
-        opposingTeamPoints: -1,
+        opposingTeamPoints: 0,
         answeringTeamPoints: 0,
       });
     });
 
-    it('records a read nobody made as not made, while still scoring it as «شاكك فيهم»', async () => {
+    it('records a read nobody made as no read at all', async () => {
       const h = makeHarness();
       h.activate(T0);
       h.setNow(new Date(visibleAt.getTime() + 1_000));
@@ -553,7 +567,7 @@ describe('اقرأ خصمك played from the phones', () => {
       ).outcome.publicPayload;
       expect(outcome.decisionSubmitted).toBe(false);
       expect(outcome.answerSubmitted).toBe(true);
-      expect(outcome.decision).toBe('trust');
+      expect(outcome.decision).toBeNull();
     });
   });
 

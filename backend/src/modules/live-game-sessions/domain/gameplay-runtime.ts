@@ -172,6 +172,21 @@ export interface GameplayRuntimeState {
       participantId?: string;
     }>;
   };
+  /**
+   * What players have picked but not committed, and nobody else may learn.
+   *
+   * Kept beside the mode state rather than inside it, because mode state is
+   * what every surface is projected from. Writing it moves no `revision`,
+   * records no transition and publishes nothing: that a player changed their
+   * mind is itself the secret. Only the owner's own phone is ever told, through
+   * an explicit projection.
+   */
+  privateChoices?: Record<string, unknown> | null;
+  /**
+   * Counts writes to `privateChoices`. Saves are guarded on it as well as on
+   * `revision`, so a save built from an older read cannot silently undo one.
+   */
+  privateRevision?: number;
   runtimeState: GameplayModeState;
   activeRound?: GameplayRoundState;
   completedRounds: CompletedGameplayRoundSummary[];
@@ -255,10 +270,32 @@ const MAX_EVENTS = 100;
 const MAX_COMPLETED_ROUNDS = 50;
 
 export class GameplayRuntime {
+  /** `privateRevision` as it was read, which is what a save is guarded on. */
+  readonly loadedPrivateRevision: number | undefined;
+
   private constructor(
     private readonly state: GameplayRuntimeState,
     private readonly plugin: GameplayModePlugin,
-  ) {}
+  ) {
+    this.loadedPrivateRevision = state.privateRevision;
+  }
+
+  /**
+   * Replaces the uncommitted picks, silently.
+   *
+   * No revision, transition, event or processed command id: anything another
+   * device could notice would give the change away.
+   */
+  setPrivateChoices(choices: Record<string, unknown> | null): void {
+    if (this.state.suspendedAt) {
+      throw new LiveSessionDomainError(
+        'GAMEPLAY_RUNTIME_SUSPENDED',
+        'This challenge is paused on the board; resume it first',
+      );
+    }
+    this.state.privateChoices = choices;
+    this.state.privateRevision = (this.state.privateRevision ?? 0) + 1;
+  }
 
   static create(input: {
     id?: string;
