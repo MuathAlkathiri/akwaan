@@ -912,6 +912,41 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     );
   });
 
+  it('stores the owner note beside the reason', async () => {
+    const noted = build();
+    await noted.service.reject(
+      'candidate-1',
+      {
+        expectedRevision: 1,
+        reasonCode: 'LOW_QUALITY',
+        explanation: 'سهل',
+        note: 'الكل يعرفها',
+      },
+      actor,
+    );
+    const update = (service: ReturnType<typeof build>) =>
+      (service.candidates.findOneAndUpdate.mock.calls as unknown[][])[0][1] as {
+        $set: { reviewDecision: Record<string, unknown> };
+        $push: { reviewEvents: { details: unknown } };
+      };
+    expect(update(noted).$set.reviewDecision).toMatchObject({
+      explanation: 'سهل',
+      note: 'الكل يعرفها',
+    });
+    expect(update(noted).$push.reviewEvents.details).toEqual({
+      note: 'الكل يعرفها',
+    });
+
+    const plain = build();
+    await plain.service.reject(
+      'candidate-1',
+      { expectedRevision: 1, reasonCode: 'LOW_QUALITY', explanation: 'سهل' },
+      actor,
+    );
+    expect(update(plain).$set.reviewDecision.note).toBeNull();
+    expect(update(plain).$push.reviewEvents.details).toBeNull();
+  });
+
   it('requires an explanation for OTHER and rejects repeated decisions', async () => {
     const { service, candidates } = build();
     await expect(

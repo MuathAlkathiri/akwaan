@@ -177,6 +177,12 @@ export class CandidateRejectionDto {
   @IsString()
   @MaxLength(2000)
   explanation?: string;
+  /** The owner's own words beside a one-tap reason. */
+  @IsOptional()
+  @Transform(trimString)
+  @IsString()
+  @MaxLength(300)
+  note?: string;
 }
 
 export class CreateCandidateDraftDto {

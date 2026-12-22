@@ -1641,6 +1641,7 @@ export class ContentEngineReviewService {
       throw new ConflictException('Candidate is already rejected');
     }
     const explanation = dto.explanation?.trim() ?? '';
+    const note = dto.note?.trim() || null;
     if (dto.reasonCode === 'OTHER' && !explanation) {
       throw new BadRequestException({
         code: 'REJECTION_EXPLANATION_REQUIRED',
@@ -1652,6 +1653,7 @@ export class ContentEngineReviewService {
       decision: 'rejected',
       reasonCode: dto.reasonCode,
       explanation,
+      note,
       reviewerId: actor.id,
       reviewerEmail: actor.email,
       decidedAt: new Date(),
@@ -1672,6 +1674,7 @@ export class ContentEngineReviewService {
             reviewEvents: this.event('rejected', actor, nextRevision, {
               reasonCode: dto.reasonCode,
               explanation,
+              details: note ? { note } : null,
             }),
           },
         },
