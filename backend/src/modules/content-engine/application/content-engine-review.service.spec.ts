@@ -2689,4 +2689,193 @@ describe('ContentEngineReviewService.bulkApproveAndPublish', () => {
       },
     ]);
   });
+
+  describe('bulk retry of an accepted question that never published', () => {
+    const textJob = {
+      'job-text': {
+        _id: 'job-text',
+        mechanicKey: 'read-your-opponent',
+        worldKey: 'world',
+        scopeKey: 'scope',
+        status: 'awaiting_review',
+      },
+    };
+    const approvedEvent = {
+      action: 'approved',
+      actorId: 'reviewer-1',
+      actorEmail: 'reviewer@example.test',
+      revision: 2,
+      details: { readyPublicationAuthorized: true },
+    };
+    const accepted = (over: Record<string, unknown> = {}) =>
+      candidate({
+        candidateId: 'c',
+        jobId: 'job-text',
+        reviewStatus: 'approved',
+        reviewRevision: 2,
+        mediaPlan: [],
+        reviewDecision: {
+          readyPublicationAuthorized: true,
+          reviewerId: 'reviewer-1',
+          reviewerEmail: 'reviewer@example.test',
+          revision: 2,
+        },
+        reviewEvents: [approvedEvent],
+        ...over,
+      });
+    const pending = (over: Record<string, unknown> = {}) =>
+      candidate({
+        candidateId: 'c',
+        jobId: 'job-text',
+        reviewRevision: 1,
+        mediaPlan: [],
+        ...over,
+      });
+    const refusal = new ConflictException({ code: 'X', message: 'م' });
+
+    const setup = (row: Record<string, unknown>) => {
+      const harness = makeHarness([row], textJob);
+      const { service, store } = harness;
+      const doc = store.get('c')!;
+      const approve = jest
+        .spyOn(service, 'approve')
+        .mockImplementation(async () => {
+          doc.reviewStatus = 'approved';
+          doc.reviewRevision = (doc.reviewRevision as number) + 1;
+          return {
+            reviewRevision: doc.reviewRevision,
+            publishedContentItemId: null,
+          } as never;
+        });
+      const createDraft = jest
+        .spyOn(service, 'createDraft')
+        .mockImplementation(async () => {
+          doc.publishedContentItemId = 'item-1';
+          doc.reviewRevision = (doc.reviewRevision as number) + 1;
+          return { contentItemId: 'item-1' } as never;
+        });
+      const publishReady = jest
+        .spyOn(service, 'publishReady')
+        .mockImplementation(async () => {
+          doc.reviewRevision = (doc.reviewRevision as number) + 1;
+          return { id: 'item-1' } as never;
+        });
+      const run = async (expectedRevision: number) =>
+        (
+          await service.bulkApproveAndPublish(
+            { candidates: [{ candidateId: 'c', expectedRevision }] },
+            actor,
+            harness.mediaReview,
+          )
+        ).results[0];
+      return { doc, approve, createDraft, publishReady, run };
+    };
+
+    it('publishes a question accepted before without approving it again', async () => {
+      const t = setup(accepted());
+      expect(await t.run(2)).toEqual({
+        candidateId: 'c',
+        status: 'approved',
+        contentItemId: 'item-1',
+      });
+      expect(t.approve).not.toHaveBeenCalled();
+      expect(t.createDraft).toHaveBeenCalledTimes(1);
+      expect(t.createDraft).toHaveBeenCalledWith('c', 2, actor);
+      expect(t.publishReady).toHaveBeenCalledTimes(1);
+      expect(t.publishReady).toHaveBeenCalledWith('c', 3, actor);
+    });
+
+    it('resumes from the draft', async () => {
+      const t = setup(
+        accepted({ publishedContentItemId: 'item-1', reviewRevision: 3 }),
+      );
+      expect(await t.run(3)).toMatchObject({ status: 'approved' });
+      expect(t.approve).not.toHaveBeenCalled();
+      expect(t.createDraft).not.toHaveBeenCalled();
+      expect(t.publishReady).toHaveBeenCalledWith('c', 3, actor);
+    });
+
+    it('refuses an approved question without authorisation', async () => {
+      const t = setup(accepted({ reviewEvents: [] }));
+      t.approve.mockRestore();
+      expect(await t.run(2)).toMatchObject({
+        status: 'failed',
+        errorCode: 'QUICK_REVIEW_INELIGIBLE',
+      });
+      expect(t.createDraft).not.toHaveBeenCalled();
+      expect(t.publishReady).not.toHaveBeenCalled();
+    });
+
+    it('stores why publication was refused', async () => {
+      const atDraft = setup(pending());
+      atDraft.createDraft.mockRejectedValue(refusal);
+      expect(await atDraft.run(1)).toMatchObject({
+        status: 'failed',
+        errorCode: 'X',
+        errorMessage: 'م',
+      });
+      expect(atDraft.doc.reviewRevision).toBe(2);
+      expect(atDraft.doc.publishFailure).toMatchObject({
+        code: 'X',
+        message: 'م',
+        revision: 2,
+      });
+
+      const atApprove = setup(pending());
+      atApprove.approve.mockRejectedValue(refusal);
+      await atApprove.run(1);
+      expect(atApprove.doc.reviewStatus).toBe('pending');
+      expect(atApprove.doc.reviewRevision).toBe(1);
+      expect(atApprove.doc.publishFailure).toMatchObject({
+        code: 'X',
+        revision: 1,
+      });
+    });
+
+    it('a revision conflict stores nothing and says where the question is now', async () => {
+      const behind = setup(pending({ reviewRevision: 5 }));
+      expect(await behind.run(1)).toMatchObject({
+        status: 'failed',
+        currentRevision: 5,
+      });
+      expect(behind.doc).not.toHaveProperty('publishFailure');
+
+      const lostRace = setup(pending());
+      lostRace.approve.mockRejectedValue(
+        new ConflictException({ message: 'changed', currentRevision: 2 }),
+      );
+      expect(await lostRace.run(1)).toMatchObject({ currentRevision: 2 });
+      expect(lostRace.doc).not.toHaveProperty('publishFailure');
+    });
+
+    it('success clears the stored reason', async () => {
+      const t = setup(
+        accepted({
+          publishFailure: { code: 'X', message: 'م', revision: 2 },
+        }),
+      );
+      expect(await t.run(2)).toMatchObject({ status: 'approved' });
+      expect(t.doc.publishFailure).toBeNull();
+    });
+
+    it('retrying a published question makes no second item', async () => {
+      const t = setup(
+        accepted({
+          publishedContentItemId: 'item-1',
+          reviewRevision: 4,
+          reviewEvents: [
+            approvedEvent,
+            { action: 'ready_published', revision: 4 },
+          ],
+        }),
+      );
+      expect(await t.run(4)).toEqual({
+        candidateId: 'c',
+        status: 'approved',
+        contentItemId: 'item-1',
+      });
+      expect(t.createDraft).not.toHaveBeenCalled();
+      expect(t.publishReady).not.toHaveBeenCalled();
+    });
+  });
 });

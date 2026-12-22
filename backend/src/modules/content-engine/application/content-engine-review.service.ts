@@ -139,6 +139,8 @@ export type BulkApproveAndPublishItemResult =
       status: 'failed';
       errorCode: string;
       errorMessage: string;
+      /** Set when the question moved on since the reviewer saw it. */
+      currentRevision?: number;
     };
 
 export interface BulkApproveAndPublishResult {
@@ -2779,13 +2781,36 @@ export class ContentEngineReviewService {
     let failedCount = 0;
 
     for (const item of dto.candidates) {
+      let revisionChecked = false;
       try {
         const current = await this.requireCandidate(item.candidateId);
         if ((current.reviewRevision ?? 0) !== item.expectedRevision) {
           await this.throwCas(item.candidateId, item.expectedRevision);
         }
+        revisionChecked = true;
 
-        if (item.approveComposerMedia !== false) {
+        // Accepted before, and publication failed: the recorded approval
+        // stands, so only the steps after it run again.
+        const resuming =
+          current.reviewStatus === 'approved' &&
+          this.hasReadyPublicationAuthorization(current);
+        if (
+          resuming &&
+          current.publishedContentItemId &&
+          current.reviewEvents.some(
+            (event) => event.action === 'ready_published',
+          )
+        ) {
+          results.push({
+            candidateId: item.candidateId,
+            status: 'approved',
+            contentItemId: current.publishedContentItemId,
+          });
+          approvedCount += 1;
+          continue;
+        }
+
+        if (!resuming && item.approveComposerMedia !== false) {
           const [hydrated] = await this.withLiveMediaRights([current]);
           const slots = (hydrated.mediaPlan ??
             []) as unknown as CandidateMediaSlot[];
@@ -2823,15 +2848,17 @@ export class ContentEngineReviewService {
           }
         }
 
-        const approved = await this.approve(
-          item.candidateId,
-          {
-            expectedRevision: item.expectedRevision,
-            assessmentBasis: 'HUMAN_DIRECT_REVIEW',
-            readyPublicationAuthorized: true,
-          },
-          actor,
-        );
+        const approved = resuming
+          ? current
+          : await this.approve(
+              item.candidateId,
+              {
+                expectedRevision: item.expectedRevision,
+                assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+                readyPublicationAuthorized: true,
+              },
+              actor,
+            );
 
         if (!approved.publishedContentItemId) {
           await this.createDraft(
@@ -2859,6 +2886,8 @@ export class ContentEngineReviewService {
             '',
         );
 
+        if (current.publishFailure)
+          await this.recordPublishFailure(item.candidateId, null);
         results.push({
           candidateId: item.candidateId,
           status: 'approved',
@@ -2867,17 +2896,79 @@ export class ContentEngineReviewService {
         approvedCount += 1;
       } catch (error) {
         const { errorCode, errorMessage } = this.extractBulkError(error);
+        const currentRevision = this.conflictRevision(error);
+        if (revisionChecked && currentRevision === undefined)
+          await this.recordPublishFailure(item.candidateId, {
+            code: errorCode,
+            message: errorMessage,
+          });
         results.push({
           candidateId: item.candidateId,
           status: 'failed',
           errorCode,
           errorMessage,
+          ...(currentRevision === undefined ? {} : { currentRevision }),
         });
         failedCount += 1;
       }
     }
 
     return { results, approvedCount, failedCount };
+  }
+
+  /** The candidate's real revision, when `error` is a revision conflict. */
+  private conflictRevision(error: unknown): number | undefined {
+    if (!(error instanceof ConflictException)) return undefined;
+    const body = error.getResponse() as { currentRevision?: unknown };
+    return typeof body?.currentRevision === 'number'
+      ? body.currentRevision
+      : undefined;
+  }
+
+  /**
+   * Keeps why an accept did not publish beside the question, or clears it.
+   * Best effort and never a decision: `reviewRevision` stays as it is, and a
+   * failure here is logged without changing the item's result.
+   */
+  private async recordPublishFailure(
+    candidateId: string,
+    failure: { code: string; message: string } | null,
+  ): Promise<void> {
+    try {
+      if (!failure) {
+        await this.candidates
+          .updateOne({ candidateId }, { $set: { publishFailure: null } })
+          .exec();
+        return;
+      }
+      const { reviewRevision } = await this.requireCandidate(candidateId);
+      // Another device may have published or rejected it in the meantime.
+      await this.candidates
+        .updateOne(
+          {
+            candidateId,
+            reviewRevision,
+            reviewStatus: { $ne: 'rejected' },
+            'reviewEvents.action': { $ne: 'ready_published' },
+          },
+          {
+            $set: {
+              publishFailure: {
+                ...failure,
+                at: new Date(),
+                revision: reviewRevision ?? 0,
+              },
+            },
+          },
+        )
+        .exec();
+    } catch (error) {
+      this.logger.warn({
+        event: 'engine_publish_failure_not_recorded',
+        candidateId,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+    }
   }
 
   private extractBulkError(error: unknown): {
