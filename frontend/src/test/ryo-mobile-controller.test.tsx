@@ -237,6 +237,25 @@ describe("اقرأ خصمك phone controller", () => {
     expect(screen.getByRole("button", { name: /بهبد/ })).toBeEnabled();
   });
 
+  it("forgets its own pick once the turn went to someone else and came back", () => {
+    const ryoChoice = vi.fn().mockResolvedValue({ ok: true });
+    const { show } = renderPhone(runtimeWith(), vi.fn(), { ryoChoice });
+    fireEvent.click(screen.getByRole("button", { name: "تسعة" }));
+    ryoChoice.mockClear();
+    show(runtimeWith({ assigned: false }));
+    // The replacement picked «ثمانية» meanwhile.
+    show(
+      runtimeWith({
+        own: { role: "answering", optionId: "eight", answerSent: false },
+      }),
+    );
+    expect(screen.getByRole("button", { name: "ثمانية" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(ryoChoice).not.toHaveBeenCalled();
+  });
+
   it("stops claiming a pick the server would not keep", async () => {
     const ryoChoice = vi
       .fn()

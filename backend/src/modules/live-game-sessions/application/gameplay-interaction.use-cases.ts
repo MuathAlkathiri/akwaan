@@ -359,11 +359,16 @@ export class GameplayInteractionUseCases {
         // gets their confrontation; with one missing, the reveal comes at once.
         // Without this settlement a window that closed on its own would stop on
         // an item that was already over: never scored, never moved past.
+        // An item already resolved is on its reveal: resolving it again would
+        // reopen a confrontation that is over.
         this.assertRyoWindowOver(runtime, now);
-        if (interaction.status === 'open') {
+        if (
+          interaction.status !== 'closed' &&
+          interaction.status !== 'adjudicating'
+        ) {
           throw new LiveSessionDomainError(
             'INVALID_INTERACTION_TRANSITION',
-            'Close the interaction before resolving it',
+            'Only a closed interaction can be resolved',
           );
         }
         const step = { runtime, session, now, commandId: command.commandId };

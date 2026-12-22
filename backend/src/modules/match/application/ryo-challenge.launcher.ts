@@ -175,7 +175,12 @@ export class RyoChallengeLauncher
       // rows show each team's point, and «محد» only when nobody scored.
       const pointsByTeam: Record<string, number> = {};
       for (const teamId of [result.answeringTeamId, result.opposingTeamId]) {
-        if (typeof teamId === 'string' && teamId) pointsByTeam[teamId] = 0;
+        if (typeof teamId === 'string' && teamId) {
+          pointsByTeam[teamId] = 0;
+          // An item can score nothing, so a team may have no event at all: it
+          // still ranks, at 0.
+          totals.set(teamId, totals.get(teamId) ?? 0);
+        }
       }
       for (const event of events) {
         if (typeof event.teamId !== 'string') continue;

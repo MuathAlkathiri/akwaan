@@ -35,6 +35,9 @@ export function useRyoChoice<T extends string>(input: {
   const { id, stored, save } = input;
   const [local, setLocal] = useState<{ id: string; value: T }>();
   const value = local?.id === id ? local.value : stored;
+  // Gone with its question or its turn. A pick kept across a turn that left and
+  // came back would write over what the replacement chose in between.
+  if (local && local.id !== id) setLocal(undefined);
 
   const send = useRef(input.send);
   send.current = input.send;

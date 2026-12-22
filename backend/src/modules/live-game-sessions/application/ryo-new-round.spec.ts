@@ -914,6 +914,32 @@ describe('اقرأ خصمك: the new round', () => {
         ).toBe('RYO_ITEM_STILL_OPEN');
       }
     });
+
+    it('cannot be resolved again while its reveal is up', async () => {
+      const h = openItem();
+      after(h, 50_000);
+      await h.decide(READER, 'steal');
+      await h.send(ANSWERER, RIGHT, 'know');
+      await h.command(READER, RYO_LOCK_READ_COMMAND);
+      expect(phase(h)).toBe('between_items');
+      after(h, 15_000);
+      const state = h.runtime.serialize();
+      expect(
+        await rejectionCode(
+          h.interactions.resolve({
+            sessionId: SESSION_ID,
+            roundId: state.activeRound!.id,
+            actor: CONTROLLER_ACTOR,
+            commandId: 'resolve-again',
+            expectedSessionRevision: h.session.revision,
+            expectedRuntimeRevision: h.runtime.revision,
+            expectedInteractionRevision:
+              state.activeRound!.interaction!.revision,
+          }),
+        ),
+      ).toBe('INVALID_INTERACTION_TRANSITION');
+      expect(phase(h)).toBe('between_items');
+    });
   });
 
   describe('secrecy', () => {
