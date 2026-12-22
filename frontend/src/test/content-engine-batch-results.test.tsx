@@ -425,7 +425,7 @@ describe("polling", () => {
   });
 });
 
-describe("the four rejection reasons", () => {
+describe("the five rejection reasons", () => {
   const show = (rows: ReviewCandidate[]) =>
     render(<BatchQuickReview candidates={rows} onChanged={vi.fn()} onOpenDetail={vi.fn()} />);
 
@@ -434,25 +434,33 @@ describe("the four rejection reasons", () => {
     const approve = vi
       .spyOn(api, "bulkApproveAndPublishCandidates")
       .mockResolvedValue({ results: [], approvedCount: 0, failedCount: 0 });
-    show(["keep", "r1", "r2", "r3", "r4"].map((id) => candidate(id)));
+    show(["keep", "r1", "r2", "r3", "r4", "r5"].map((id) => candidate(id)));
     const tap = (id: string, label: string) => {
       const card = screen.getByTestId(`batch-card-${id}`);
       fireEvent.click(card);
       const chips = within(card).getByRole("group", { name: "سبب الرفض" });
-      expect(within(chips).getAllByRole("button")).toHaveLength(4);
+      expect(within(chips).getAllByRole("button").map((chip) => chip.textContent)).toEqual([
+        "مكرر",
+        "ممل",
+        "غامض",
+        "سهل",
+        "معلومة غلط",
+      ]);
       fireEvent.click(within(chips).getByRole("button", { name: label }));
     };
     tap("r1", "مكرر");
     tap("r2", "ممل");
     tap("r3", "غامض");
-    tap("r4", "معلومة غلط");
+    tap("r4", "سهل");
+    tap("r5", "معلومة غلط");
     fireEvent.click(screen.getByTestId("button-approve-batch"));
-    await waitFor(() => expect(reject).toHaveBeenCalledTimes(4));
+    await waitFor(() => expect(reject).toHaveBeenCalledTimes(5));
     expect(reject.mock.calls).toEqual([
       ["r1", { expectedRevision: 2, reasonCode: "DUPLICATE" }],
       ["r2", { expectedRevision: 2, reasonCode: "LOW_QUALITY", explanation: "ممل" }],
       ["r3", { expectedRevision: 2, reasonCode: "LOW_QUALITY", explanation: "غامض" }],
-      ["r4", { expectedRevision: 2, reasonCode: "FACTUAL_ERROR" }],
+      ["r4", { expectedRevision: 2, reasonCode: "LOW_QUALITY", explanation: "سهل" }],
+      ["r5", { expectedRevision: 2, reasonCode: "FACTUAL_ERROR" }],
     ]);
     expect(approve).toHaveBeenCalledTimes(1);
     expect(approve.mock.calls[0][0].map((item) => item.candidateId)).toEqual(["keep"]);

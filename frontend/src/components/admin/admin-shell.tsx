@@ -10,7 +10,9 @@ import { useAuth } from "@/components/auth/auth-provider";
 import {
   adminNavigation,
   isAdminNavigationActive,
+  REVIEW_INBOX_HREF,
 } from "@/config/admin-navigation";
+import { useInboxCount } from "@/features/content-engine-review/use-inbox-count";
 import { cn } from "@/lib/utils";
 
 /**
@@ -130,10 +132,22 @@ function AdminNavLinks({ onNavigate }: { onNavigate?: () => void }) {
             )}
           >
             {item.label}
+            {item.href === REVIEW_INBOX_HREF && <InboxCount />}
           </Link>
         );
       })}
     </nav>
+  );
+}
+
+/** How many questions wait; nothing at zero, while loading or on an error. */
+function InboxCount() {
+  const count = useInboxCount();
+  if (!count) return null;
+  return (
+    <span className="ms-auto rounded-full bg-white px-2 text-small font-bold text-brand-navy">
+      {count}
+    </span>
   );
 }
 

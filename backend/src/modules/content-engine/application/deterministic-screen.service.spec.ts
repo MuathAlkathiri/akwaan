@@ -1978,6 +1978,65 @@ describe('DeterministicScreenService — Content Engine V2 Slice 2C Deduplicatio
       ).toBe(true);
     });
 
+    it('lets a bank مين أقرب question stand beside a published one with its number', () => {
+      // Production, 2026-12-22: `dp-m-king` refused over `dp-d-final`.
+      const question = (key: string, ar: string, unit: string) => ({
+        prompt: { ar },
+        answerPayload: { mode: 'closest', correctValue: 7 },
+        mechanicPayload: {
+          closestSlider: {
+            mode: 'numeric-range',
+            min: 0,
+            max: 20,
+            step: 1,
+            unit,
+          },
+        },
+        metadata: {
+          familyKey: 'dp-numbers',
+          entityId: `family-bank:dp-numbers:${key}`,
+        },
+      });
+      const published = question(
+        'dp-d-final',
+        'في «سيارات» (Cars)، كم يوم بين سباق التعادل والسباق الفاصل بكاليفورنيا؟',
+        'يوم',
+      );
+      const waiting = question(
+        'dp-m-king',
+        'في «سيارات» (Cars)، كم مرة فاز الملك بالبطولة قبل اعتزاله؟',
+        'مرة',
+      );
+      const repeats = (sourceType: 'CANONICAL_READY' | 'SETTLED_CANDIDATE') => {
+        const session = service.createSession({ scopeKey: 'disney-pixar' });
+        service.registerHistoricalRecords(
+          [
+            {
+              id: 'published-final',
+              sourceType,
+              scopeKey: 'disney-pixar',
+              draft: published,
+            },
+          ],
+          session,
+        );
+        return (draft: Record<string, unknown>) =>
+          service
+            .screen(draft, null, {
+              scopeKey: 'disney-pixar',
+              mechanicKey: 'closest',
+              session,
+            })
+            .findings.map((f) => f.code)
+            .filter((code) => /DUPLICATE|OVERLAP|REPEAT/.test(code));
+      };
+      expect(repeats('CANONICAL_READY')(waiting)).toEqual([]);
+      expect(repeats('SETTLED_CANDIDATE')(waiting)).toEqual([]);
+      expect(repeats('CANONICAL_READY')(published)).toContain(
+        'DUPLICATE_HISTORICAL_CONTENT',
+      );
+    });
+
     it('blocks identical factual task even when distractors vary (DUPLICATE_HISTORICAL_CONTENT)', () => {
       service.registerHistoricalRecords([
         {

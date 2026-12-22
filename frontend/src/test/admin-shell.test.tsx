@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const nav = vi.hoisted(() => ({ pathname: "/admin/discount-codes", logout: vi.fn() }));
 
@@ -9,6 +10,7 @@ vi.mock("@/components/auth/auth-provider", () => ({
   useAuth: () => ({ logout: nav.logout, isAdmin: true, isAuthenticated: true }),
 }));
 
+import * as engineApi from "@/features/content-engine-review/api";
 import {
   AdminButton,
   AdminDrawer,
@@ -28,6 +30,7 @@ describe("admin navigation", () => {
       "لوحة التحكم",
       "العوالم",
       "محرّك المحتوى",
+      "صندوق المراجعة",
       "ملاحظات اللاعبين",
       "أصوات اللاعبين",
       "الإجابات البديلة",
@@ -50,14 +53,74 @@ describe("admin navigation", () => {
   });
 });
 
+const waiting = (ready: number, publish_failed = 0) => ({
+  entries: [],
+  counts: { ready, publish_failed, needs_work: 0 },
+});
+const renderShell = () =>
+  render(
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <AdminShell>محتوى</AdminShell>
+    </QueryClientProvider>,
+  );
+
+describe("the inbox link", () => {
+  const link = () => screen.getByRole("link", { name: /^صندوق المراجعة/ });
+  const settle = () => act(() => new Promise<void>((done) => setTimeout(done, 20)));
+
+  beforeEach(() => {
+    nav.pathname = "/admin";
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("carries the number waiting, without holding the menu back", async () => {
+    vi.spyOn(engineApi, "getInbox").mockResolvedValue(waiting(60, 4));
+    renderShell();
+    expect(link()).toHaveTextContent(/^صندوق المراجعة$/);
+    await settle();
+    expect(link()).toHaveTextContent("صندوق المراجعة64");
+  });
+
+  it("shows no number at zero or when the count fails", async () => {
+    const inbox = vi.spyOn(engineApi, "getInbox").mockResolvedValue(waiting(0));
+    const { unmount } = renderShell();
+    await settle();
+    expect(link()).toHaveTextContent(/^صندوق المراجعة$/);
+    unmount();
+    inbox.mockRejectedValue(new Error("x"));
+    renderShell();
+    await settle();
+    expect(link()).toHaveTextContent(/^صندوق المراجعة$/);
+  });
+
+  it("is the only current link on its own page", () => {
+    vi.spyOn(engineApi, "getInbox").mockResolvedValue(waiting(0));
+    nav.pathname = "/admin/content-engine/inbox";
+    renderShell();
+    expect(screen.getAllByRole("link", { current: "page" })).toEqual([link()]);
+  });
+
+  it("leaves «محرّك المحتوى» current on its own page", () => {
+    vi.spyOn(engineApi, "getInbox").mockResolvedValue(waiting(0));
+    nav.pathname = "/admin/content-engine";
+    renderShell();
+    expect(screen.getAllByRole("link", { current: "page" }).map((item) => item.textContent)).toEqual([
+      "محرّك المحتوى",
+    ]);
+  });
+});
+
 describe("AdminShell", () => {
   beforeEach(() => {
     nav.pathname = "/admin/discount-codes";
     nav.logout.mockReset();
+    vi.spyOn(engineApi, "getInbox").mockResolvedValue(waiting(0));
   });
 
   it("marks only the current page in the sidebar", () => {
-    render(<AdminShell>محتوى</AdminShell>);
+    renderShell();
     const sidebar = screen.getAllByRole("navigation", { name: "الإدارة" })[0];
     const current = within(sidebar).getAllByRole("link", { current: "page" });
     expect(current.map((link) => link.textContent)).toEqual(["أكواد الخصم"]);
@@ -65,7 +128,7 @@ describe("AdminShell", () => {
 
   it("treats the dashboard as current only on its own path", () => {
     nav.pathname = "/admin/worlds";
-    render(<AdminShell>محتوى</AdminShell>);
+    renderShell();
     const sidebar = screen.getAllByRole("navigation", { name: "الإدارة" })[0];
     expect(
       within(sidebar).getByRole("link", { name: "لوحة التحكم" }),
@@ -77,7 +140,7 @@ describe("AdminShell", () => {
   });
 
   it("offers the way back to the site and sign-out, and no balance chip", () => {
-    render(<AdminShell>محتوى</AdminShell>);
+    renderShell();
     expect(screen.getAllByRole("link", { name: "الرجوع للموقع" })[0]).toHaveAttribute(
       "href",
       "/",

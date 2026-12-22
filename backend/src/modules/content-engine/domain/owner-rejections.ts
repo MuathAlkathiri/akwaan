@@ -1,10 +1,11 @@
 /**
  * What the owner turned down, as lessons for the next batch
  * (ENGINE-OWNER-FLOW §6). The reasons are the ones the owner's screen writes
- * (`frontend/.../reject-reasons.ts`): «ممل» and «غامض» are both stored as
- * LOW_QUALITY with that word as the explanation.
+ * (`frontend/.../reject-reasons.ts`): «ممل», «غامض» and «سهل» are all stored
+ * as LOW_QUALITY with that bare word as the explanation; what the owner typed
+ * beside it is the note.
  */
-export const OWNER_TASTE_REASONS = ['ممل', 'غامض'] as const;
+export const OWNER_TASTE_REASONS = ['ممل', 'غامض', 'سهل'] as const;
 export type OwnerTasteReason = (typeof OWNER_TASTE_REASONS)[number];
 
 export const MAX_OWNER_REJECTIONS_PER_FAMILY = 8;
@@ -14,10 +15,19 @@ export interface OwnerRejection {
   familyKey: string;
   question: string;
   reason: OwnerTasteReason;
+  /** What the owner typed beside the reason, in their own words. */
+  note?: string;
 }
 
 export const isOwnerTasteReason = (value: unknown): value is OwnerTasteReason =>
   OWNER_TASTE_REASONS.some((reason) => reason === value);
+
+const shortLine = (value: string): string => {
+  const text = value.replace(/\s+/g, ' ').trim();
+  return text.length > MAX_LINE_CHARS
+    ? `${text.slice(0, MAX_LINE_CHARS)}…`
+    : text;
+};
 
 /**
  * The prompt section, for the families this batch writes and no other.
@@ -28,14 +38,16 @@ export function formatOwnerRejections(
   familyKeys: ReadonlySet<string>,
 ): string | undefined {
   const byFamily = new Map<string, string[]>();
-  for (const { familyKey, question, reason } of rejections ?? []) {
-    const text = question.replace(/\s+/g, ' ').trim();
+  for (const { familyKey, question, reason, note } of rejections ?? []) {
+    const text = shortLine(question);
     if (!text || !familyKeys.has(familyKey)) continue;
     const lines = byFamily.get(familyKey) ?? [];
     if (lines.length >= MAX_OWNER_REJECTIONS_PER_FAMILY) continue;
-    const short =
-      text.length > MAX_LINE_CHARS ? `${text.slice(0, MAX_LINE_CHARS)}…` : text;
-    byFamily.set(familyKey, [...lines, `  - ${short} — ${reason}`]);
+    const why = shortLine(note ?? '');
+    byFamily.set(familyKey, [
+      ...lines,
+      `  - ${text} — ${reason}${why ? `: ${why}` : ''}`,
+    ]);
   }
   if (byFamily.size === 0) return undefined;
   return [

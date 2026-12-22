@@ -14,18 +14,26 @@ export const QUALITY_DETAILS = [
 
 export type QualityDetail = (typeof QUALITY_DETAILS)[number];
 
-/** The body of a rejection, with the detail only when one was chosen. */
+/** The body of a rejection, with the detail and the owner's note only when given. */
 export function rejectionBody(
   expectedRevision: number,
   reasonCode: string,
   detail?: string | null,
-): { expectedRevision: number; reasonCode: string; explanation?: string } {
+  note?: string | null,
+): { expectedRevision: number; reasonCode: string; explanation?: string; note?: string } {
   const explanation = reasonCode === "LOW_QUALITY" ? detail?.trim() : undefined;
-  return { expectedRevision, reasonCode, ...(explanation ? { explanation } : {}) };
+  const words = note?.trim();
+  return {
+    expectedRevision,
+    reasonCode,
+    ...(explanation ? { explanation } : {}),
+    ...(words ? { note: words } : {}),
+  };
 }
 
 /**
- * The four reasons the owner rejects with, one tap each (owner, 2026-12-16).
+ * The reasons the owner rejects with, one tap each (owner, 2026-12-16; «سهل»
+ * added 2026-12-22). «ممل», «غامض» and «سهل» teach the next batch.
  * They are recorded under the existing codes, through `rejectionBody`, so the
  * record reads the same as a rejection from the detailed page. The detailed
  * page keeps its full list for audits.
@@ -34,6 +42,7 @@ export const OWNER_REJECT_REASONS = [
   { key: "duplicate", label: "مكرر", reasonCode: "DUPLICATE", detail: null },
   { key: "boring", label: "ممل", reasonCode: "LOW_QUALITY", detail: "ممل" },
   { key: "ambiguous", label: "غامض", reasonCode: "LOW_QUALITY", detail: "غامض" },
+  { key: "easy", label: "سهل", reasonCode: "LOW_QUALITY", detail: "سهل" },
   { key: "wrong", label: "معلومة غلط", reasonCode: "FACTUAL_ERROR", detail: null },
 ] as const;
 

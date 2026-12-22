@@ -109,7 +109,16 @@ import {
 import { approvedPicturesOf } from '../domain/library-growth';
 import { MediaRightsService } from '../../media-rights/application/media-rights.service';
 import { MediaLibraryService } from './media-library.service';
-import { REVIEWABLE_PIPELINE_STATUSES } from '../domain/content-engine.constants';
+import {
+  isTerminal,
+  REVIEWABLE_PIPELINE_STATUSES,
+} from '../domain/content-engine.constants';
+import {
+  type InboxEntry,
+  type InboxSection,
+  inboxSection,
+  sortInbox,
+} from '../domain/review-inbox';
 import {
   standingParkedFindings,
   statusAfterRescreen,
@@ -130,6 +139,8 @@ export type BulkApproveAndPublishItemResult =
       status: 'failed';
       errorCode: string;
       errorMessage: string;
+      /** Set when the question moved on since the reviewer saw it. */
+      currentRevision?: number;
     };
 
 export interface BulkApproveAndPublishResult {
@@ -483,6 +494,104 @@ export class ContentEngineReviewService {
     return live.map((candidate) =>
       this.present(candidate, byId.get(candidate.jobId), null, overlapTexts),
     );
+  }
+
+  /**
+   * Every question waiting for the owner: undecided, or accepted and never
+   * published. Unlike `list` it has no row limit, because a question missing
+   * from here is a question nobody will ever see.
+   */
+  async inbox(query: { worldKey?: string; mechanicKey?: string }): Promise<{
+    entries: InboxEntry[];
+    counts: Record<InboxSection, number>;
+  }> {
+    const { rows, jobs } = await this.inboxRows(
+      {},
+      {
+        ...(query.worldKey ? { worldKey: query.worldKey } : {}),
+        ...(query.mechanicKey ? { mechanicKey: query.mechanicKey } : {}),
+      },
+    );
+    const counts: Record<InboxSection, number> = {
+      ready: 0,
+      publish_failed: 0,
+      needs_work: 0,
+    };
+    const entries = rows.map((candidate): InboxEntry => {
+      const job = jobs.get(candidate.jobId)!;
+      const section = inboxSection({
+        reviewStatus: candidate.reviewStatus ?? 'pending',
+        reviewRevision: candidate.reviewRevision ?? 0,
+        quickReview: this.computeReviewEligibility(candidate, null, job)
+          .quickReview,
+        publishFailure: candidate.publishFailure,
+      });
+      counts[section] += 1;
+      const { createdAt } = candidate as { createdAt?: Date | string };
+      return {
+        candidateId: candidate.candidateId,
+        worldKey: job.worldKey,
+        scopeKey: job.scopeKey,
+        mechanicKey: job.mechanicKey,
+        section,
+        createdAt: createdAt ? new Date(createdAt).toISOString() : null,
+      };
+    });
+    return { entries: sortInbox(entries), counts };
+  }
+
+  /** The cards for `ids`, in that order, without those already decided. */
+  async inboxCards(ids: string[]) {
+    const { rows, jobs } = await this.inboxRows({ candidateId: { $in: ids } });
+    const overlapTexts = await this.overlapReferenceTexts(rows);
+    const byId = new Map(rows.map((row) => [row.candidateId, row]));
+    return [...new Set(ids)].flatMap((id) => {
+      const row = byId.get(id);
+      return row
+        ? [this.present(row, jobs.get(row.jobId), null, overlapTexts)]
+        : [];
+    });
+  }
+
+  private async inboxRows(
+    candidateFilter: FilterQuery<EngineCandidateDocument>,
+    jobFilter: FilterQuery<EngineJobDocument> = {},
+  ) {
+    const waiting = await this.candidates
+      .find({
+        ...candidateFilter,
+        $or: [
+          {
+            reviewStatus: 'pending',
+            publishedContentItemId: null,
+            status: { $in: [...REVIEWABLE_PIPELINE_STATUSES] },
+          },
+          {
+            reviewStatus: 'approved',
+            'reviewDecision.readyPublicationAuthorized': true,
+            'reviewEvents.action': { $ne: 'ready_published' },
+          },
+        ],
+      })
+      .lean()
+      .exec();
+    const named = await this.jobs
+      .find({
+        ...jobFilter,
+        _id: { $in: [...new Set(waiting.map((row) => row.jobId))] },
+      })
+      .lean()
+      .exec();
+    // A batch still running has half-checked questions.
+    const jobs = new Map(
+      named
+        .filter((job) => isTerminal(job.status))
+        .map((job) => [String(job._id), job]),
+    );
+    const rows = await this.withLiveMediaRights(
+      waiting.filter((row) => jobs.has(row.jobId)),
+    );
+    return { rows, jobs };
   }
 
   async detail(candidateId: string) {
@@ -1641,6 +1750,7 @@ export class ContentEngineReviewService {
       throw new ConflictException('Candidate is already rejected');
     }
     const explanation = dto.explanation?.trim() ?? '';
+    const note = dto.note?.trim() || null;
     if (dto.reasonCode === 'OTHER' && !explanation) {
       throw new BadRequestException({
         code: 'REJECTION_EXPLANATION_REQUIRED',
@@ -1652,6 +1762,7 @@ export class ContentEngineReviewService {
       decision: 'rejected',
       reasonCode: dto.reasonCode,
       explanation,
+      note,
       reviewerId: actor.id,
       reviewerEmail: actor.email,
       decidedAt: new Date(),
@@ -1672,6 +1783,7 @@ export class ContentEngineReviewService {
             reviewEvents: this.event('rejected', actor, nextRevision, {
               reasonCode: dto.reasonCode,
               explanation,
+              details: note ? { note } : null,
             }),
           },
         },
@@ -2306,6 +2418,19 @@ export class ContentEngineReviewService {
             'draft',
           );
 
+          // `publishReady` refuses these. A draft made first would leave a
+          // question that can be neither published nor rejected.
+          if (
+            this.hasReadyPublicationAuthorization(locked) &&
+            (!screened.passed ||
+              screened.findings.some(
+                (finding) => finding.severity === 'blocking',
+              ))
+          )
+            throw new ConflictException(
+              'Fresh screening has blocking findings',
+            );
+
           const contentItem = await this.contentItems.create(canonicalDto, {
             session,
           });
@@ -2669,13 +2794,36 @@ export class ContentEngineReviewService {
     let failedCount = 0;
 
     for (const item of dto.candidates) {
+      let revisionChecked = false;
       try {
         const current = await this.requireCandidate(item.candidateId);
         if ((current.reviewRevision ?? 0) !== item.expectedRevision) {
           await this.throwCas(item.candidateId, item.expectedRevision);
         }
+        revisionChecked = true;
 
-        if (item.approveComposerMedia !== false) {
+        // Accepted before, and publication failed: the recorded approval
+        // stands, so only the steps after it run again.
+        const resuming =
+          current.reviewStatus === 'approved' &&
+          this.hasReadyPublicationAuthorization(current);
+        if (
+          resuming &&
+          current.publishedContentItemId &&
+          current.reviewEvents.some(
+            (event) => event.action === 'ready_published',
+          )
+        ) {
+          results.push({
+            candidateId: item.candidateId,
+            status: 'approved',
+            contentItemId: current.publishedContentItemId,
+          });
+          approvedCount += 1;
+          continue;
+        }
+
+        if (!resuming && item.approveComposerMedia !== false) {
           const [hydrated] = await this.withLiveMediaRights([current]);
           const slots = (hydrated.mediaPlan ??
             []) as unknown as CandidateMediaSlot[];
@@ -2713,15 +2861,17 @@ export class ContentEngineReviewService {
           }
         }
 
-        const approved = await this.approve(
-          item.candidateId,
-          {
-            expectedRevision: item.expectedRevision,
-            assessmentBasis: 'HUMAN_DIRECT_REVIEW',
-            readyPublicationAuthorized: true,
-          },
-          actor,
-        );
+        const approved = resuming
+          ? current
+          : await this.approve(
+              item.candidateId,
+              {
+                expectedRevision: item.expectedRevision,
+                assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+                readyPublicationAuthorized: true,
+              },
+              actor,
+            );
 
         if (!approved.publishedContentItemId) {
           await this.createDraft(
@@ -2749,6 +2899,8 @@ export class ContentEngineReviewService {
             '',
         );
 
+        if (current.publishFailure)
+          await this.recordPublishFailure(item.candidateId, null);
         results.push({
           candidateId: item.candidateId,
           status: 'approved',
@@ -2757,17 +2909,79 @@ export class ContentEngineReviewService {
         approvedCount += 1;
       } catch (error) {
         const { errorCode, errorMessage } = this.extractBulkError(error);
+        const currentRevision = this.conflictRevision(error);
+        if (revisionChecked && currentRevision === undefined)
+          await this.recordPublishFailure(item.candidateId, {
+            code: errorCode,
+            message: errorMessage,
+          });
         results.push({
           candidateId: item.candidateId,
           status: 'failed',
           errorCode,
           errorMessage,
+          ...(currentRevision === undefined ? {} : { currentRevision }),
         });
         failedCount += 1;
       }
     }
 
     return { results, approvedCount, failedCount };
+  }
+
+  /** The candidate's real revision, when `error` is a revision conflict. */
+  private conflictRevision(error: unknown): number | undefined {
+    if (!(error instanceof ConflictException)) return undefined;
+    const body = error.getResponse() as { currentRevision?: unknown };
+    return typeof body?.currentRevision === 'number'
+      ? body.currentRevision
+      : undefined;
+  }
+
+  /**
+   * Keeps why an accept did not publish beside the question, or clears it.
+   * Best effort and never a decision: `reviewRevision` stays as it is, and a
+   * failure here is logged without changing the item's result.
+   */
+  private async recordPublishFailure(
+    candidateId: string,
+    failure: { code: string; message: string } | null,
+  ): Promise<void> {
+    try {
+      if (!failure) {
+        await this.candidates
+          .updateOne({ candidateId }, { $set: { publishFailure: null } })
+          .exec();
+        return;
+      }
+      const { reviewRevision } = await this.requireCandidate(candidateId);
+      // Another device may have published or rejected it in the meantime.
+      await this.candidates
+        .updateOne(
+          {
+            candidateId,
+            reviewRevision,
+            reviewStatus: { $ne: 'rejected' },
+            'reviewEvents.action': { $ne: 'ready_published' },
+          },
+          {
+            $set: {
+              publishFailure: {
+                ...failure,
+                at: new Date(),
+                revision: reviewRevision ?? 0,
+              },
+            },
+          },
+        )
+        .exec();
+    } catch (error) {
+      this.logger.warn({
+        event: 'engine_publish_failure_not_recorded',
+        candidateId,
+        reason: error instanceof Error ? error.message : String(error),
+      });
+    }
   }
 
   private extractBulkError(error: unknown): {
