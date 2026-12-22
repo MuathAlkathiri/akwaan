@@ -1,4 +1,7 @@
-import { ReassignTeamActions } from './reassign-team-actions.use-case';
+import {
+  ReassignTeamActions,
+  RYO_RETURN_GRACE_MS,
+} from './reassign-team-actions.use-case';
 import { LiveGameSessionSnapshotMapper } from './live-game-session.snapshot';
 import { CORE_TIMED_TURNS_MODE } from '../domain/live-game-mode.registry';
 import { LiveGameSession } from '../domain/live-game-session';
@@ -222,12 +225,13 @@ function runtimeStore(initial: GameplayRuntimeState) {
 function useCase(
   session: LiveGameSession,
   runtimes: ReturnType<typeof runtimeStore>['repository'],
+  now: () => Date = () => NOW,
 ) {
   const published: string[] = [];
   const instance = new ReassignTeamActions(
     { findById: () => Promise.resolve(session) } as never,
     runtimes as never,
-    { now: () => NOW },
+    { now },
     new LiveGameSessionSnapshotMapper(),
     {
       publish: (event: string) => published.push(event),
@@ -292,6 +296,58 @@ describe('disconnect-driven team action reassignment', () => {
       expect(changed).toHaveLength(1);
       expect(holderOf(store.current())).toBe(ids.bob);
       expect(store.current().activeRound!.activeParticipantId).toBe(ids.bob);
+    });
+  });
+
+  describe('اقرأ خصمك: a refreshed page keeps its seat', () => {
+    const later = (ms: number) => () => new Date(NOW.getTime() + ms);
+    // alice holds the action and her line dropped at NOW.
+    const setup = (
+      now: () => Date,
+      connected = { alice: false, bob: true },
+    ) => {
+      const { session, ids, teamId } = sessionWith(connected);
+      const store = runtimeStore({
+        ...runtimeState({
+          teamId,
+          holderId: ids.alice,
+          rotation: [ids.alice, ids.bob],
+          revision: 5,
+        }),
+        modeKey: 'read-your-opponent',
+      });
+      return { ids, store, ...useCase(session, store.repository, now) };
+    };
+
+    it('waits for a player who has only just dropped', async () => {
+      const { instance, store, ids, published } = setup(later(2_000));
+      expect(await instance.forSession('session-1')).toEqual([]);
+      expect(holderOf(store.current())).toBe(ids.alice);
+      expect(published).toEqual([]);
+      instance.onModuleDestroy();
+    });
+
+    it('hands over once they have been gone long enough', async () => {
+      const { instance, store, ids } = setup(later(RYO_RETURN_GRACE_MS));
+      expect(await instance.forSession('session-1')).toHaveLength(1);
+      expect(holderOf(store.current())).toBe(ids.bob);
+    });
+
+    it('comes back by itself to hand over, with nothing else happening', async () => {
+      jest.useFakeTimers();
+      try {
+        let now = NOW;
+        const { instance, store, ids } = setup(() => now);
+        await instance.forSession('session-1');
+        await instance.forSession('session-1');
+        now = later(RYO_RETURN_GRACE_MS)();
+        await jest.advanceTimersByTimeAsync(RYO_RETURN_GRACE_MS);
+        expect(holderOf(store.current())).toBe(ids.bob);
+        expect(store.saves).toHaveLength(1);
+        expect(jest.getTimerCount()).toBe(0);
+      } finally {
+        jest.useRealTimers();
+      }
     });
   });
 

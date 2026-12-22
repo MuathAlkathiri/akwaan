@@ -76,21 +76,21 @@ const READ_YOUR_OPPONENT: ChallengeMotion = {
       <Stage>
         <rect x="62" y="6" width="76" height="108" rx="14" strokeWidth="2.5" className={`${FILL.white} ${NAVY}`} />
         <rect x="88" y="12" width="24" height="4" rx="2" className={FILL.navy} />
-        <Btn x={70} y={30} w={60} h={30} label="متأكد" rest="mint-tint" on="mint" a="ryo-trust" onA="ryo-trust-on" />
-        <Btn x={70} y={70} w={60} h={30} label="شاكك" rest="coral-tint" on="coral" a="ryo-doubt" onA="ryo-doubt-on" />
+        <Btn x={70} y={30} w={60} h={30} label="إيه" size={17} rest="white" on="gold" a="ryo-trust" onA="ryo-trust-on" />
+        <Btn x={70} y={70} w={60} h={30} label="لا" size={17} rest="white" on="gold" a="ryo-doubt" onA="ryo-doubt-on" />
         <Finger a="ryo-finger" />
       </Stage>
     ),
     win: (
       <Stage>
         <g data-a="ryo-chip">
-          <rect x="20" y="16" width="66" height="26" rx="13" strokeWidth="2" className={`${FILL.mint} ${NAVY}`} />
-          <Word x={53} y={34}>متأكد</Word>
+          <rect x="20" y="16" width="66" height="26" rx="13" strokeWidth="2" className={`${FILL.gold} ${NAVY}`} />
+          <Word x={53} y={34}>إيه</Word>
         </g>
         <Tick x={53} y={78} r={24} a="ryo-right" />
         <Cross x={53} y={78} r={24} a="ryo-wrong" hidden />
         <Num x={140} y={84} size={40} a="ryo-plus">+1</Num>
-        <Num x={140} y={84} size={40} tone="coral" a="ryo-minus" hidden>−1</Num>
+        <Num x={140} y={84} size={40} a="ryo-zero" hidden>0</Num>
       </Stage>
     ),
   },
@@ -112,7 +112,7 @@ const READ_YOUR_OPPONENT: ChallengeMotion = {
     blink(tl, "ryo-you", "+=.3");
     tl.to({}, { duration: 0.3 })
 
-      // 2 · tap «متأكد», then «شاكك»
+      // 2 · tap «إيه», then «لا»
       .call(show(1))
       .set([a("ryo-trust-on"), a("ryo-doubt-on")], { opacity: 0 });
     tap(tl, a("ryo-trust"), a("ryo-trust-on"), 122, 54, a("ryo-finger"));
@@ -122,9 +122,9 @@ const READ_YOUR_OPPONENT: ChallengeMotion = {
       .to(a("ryo-doubt-on"), { opacity: 1, duration: 0.12 }, "<")
       .to(a("ryo-doubt"), { scale: 1, duration: 0.2 })
       .to(a("ryo-finger"), { opacity: 0, x: 175, y: 112, duration: 0.4 }, "+=.4")
-      // 3 · a right read is +1, a wrong one −1
+      // 3 · a right read is +1, a wrong one costs nothing
       .call(show(2))
-      .set([a("ryo-plus"), a("ryo-minus"), a("ryo-wrong")], { opacity: 0 })
+      .set([a("ryo-plus"), a("ryo-zero"), a("ryo-wrong")], { opacity: 0 })
       .set(a("ryo-right"), { opacity: 1 });
     pop(tl, a("ryo-chip"));
     pop(tl, a("ryo-right"));
@@ -135,10 +135,10 @@ const READ_YOUR_OPPONENT: ChallengeMotion = {
       "<",
     );
     pop(tl, a("ryo-wrong"));
-    pop(tl, a("ryo-minus"));
+    pop(tl, a("ryo-zero"));
     tl.to({}, { duration: 0.9 })
       // Leave the last frame as the still picture shows it.
-      .set(a("ryo-minus"), { opacity: 0, y: 0 })
+      .set(a("ryo-zero"), { opacity: 0, y: 0 })
       .set(a("ryo-wrong"), { opacity: 0 })
       .set([a("ryo-plus"), a("ryo-right")], { opacity: 1, y: 0, scale: 1 });
   },

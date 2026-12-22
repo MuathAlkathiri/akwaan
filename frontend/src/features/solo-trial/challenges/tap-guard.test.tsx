@@ -68,7 +68,7 @@ describe("a double tap inside a challenge", () => {
     atOnce(button("يلا"));
     expect(button("يلا")).toBeVisible();
     tap(button("يلا"));
-    atOnce(button(/شاك فيه/));
+    atOnce(button("لا"));
     expect(screen.queryByTestId("trial-reveal")).toBeNull();
   });
 });

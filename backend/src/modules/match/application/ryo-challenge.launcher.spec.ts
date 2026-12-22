@@ -19,7 +19,7 @@ describe('RyoChallengeLauncher completion summary', () => {
       },
     }) as unknown as GameplayRuntimeState;
 
-  it('counts the answering team’s «شاكك فيهم» point, not only the read', () => {
+  it('counts the answering team’s point, not only the read', () => {
     // Doubted and right: the reader loses one, the answering team gains one.
     const summary = launcher().buildCompletionSummary(
       runtime([
@@ -46,6 +46,19 @@ describe('RyoChallengeLauncher completion summary', () => {
       { teamId: 'b', points: -1 },
       { teamId: 'a', points: 1 },
     ]);
+  });
+
+  it('ranks a team no item paid at 0, so −1 never wins', () => {
+    const base = { answeringTeamId: 'a', opposingTeamId: 'b' };
+    const summary = launcher().buildCompletionSummary(
+      runtime([
+        // Scored by the old rule before the update; the next moved nothing.
+        { ...base, itemIndex: 0, scoreEventJson: event('a', -1) },
+        { ...base, itemIndex: 1, itemScoreEventsJson: '[]' },
+      ]),
+    );
+    expect(summary.winnerTeamId).toBe('b');
+    expect(summary.mechanicSummary).toEqual({ a: -1, b: 0 });
   });
 
   it('gives every item each team’s point and whether each side acted', () => {

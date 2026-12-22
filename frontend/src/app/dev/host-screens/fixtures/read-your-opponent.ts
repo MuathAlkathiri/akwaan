@@ -157,12 +157,16 @@ function round({
   } as unknown as ActiveRound;
 }
 
-/** Item 2 resolved: team A (answering) wrong, team B doubted them, +1 to B. */
+/** Item 2 resolved: a guess, wrong, and the reader caught it: +1 to B. */
 const OUTCOME_WRONG = {
   correct: false,
   selectedAnswer: "هدفان",
   correctAnswer: "ثلاثة أهداف",
   decision: "trust",
+  secret: "guess",
+  resolvedAt: at(-6_000),
+  answererParticipantId: "p-a2",
+  deciderParticipantId: "p-b1",
   answerSubmitted: true,
   decisionSubmitted: true,
   readMatchedOutcome: true,
@@ -174,12 +178,16 @@ const OUTCOME_WRONG = {
   pointsByTeamJson: JSON.stringify({ "team-a": 0, "team-b": 1 }),
 };
 
-/** Team A right, team B doubted them: +1 to A, −1 to B. */
+/** Right and known, while the reader said «لا»: +1 to A, nothing to B. */
 const OUTCOME_RIGHT = {
   correct: true,
   selectedAnswer: "إنييستا",
   correctAnswer: "إنييستا",
   decision: "trust",
+  secret: "know",
+  resolvedAt: at(-6_000),
+  answererParticipantId: "p-a2",
+  deciderParticipantId: "p-b1",
   answerSubmitted: true,
   decisionSubmitted: true,
   readMatchedOutcome: false,
@@ -187,8 +195,24 @@ const OUTCOME_RIGHT = {
   answeringTeamId: "team-a",
   opposingTeamId: "team-b",
   answeringTeamPoints: 1,
+  opposingTeamPoints: 0,
+  pointsByTeamJson: JSON.stringify({ "team-a": 1, "team-b": 0 }),
+};
+
+/** A match finished under the old rule: no secret, no instant, and a −1. */
+const OUTCOME_OLD = {
+  ...OUTCOME_RIGHT,
+  secret: undefined,
+  resolvedAt: undefined,
   opposingTeamPoints: -1,
   pointsByTeamJson: JSON.stringify({ "team-a": 1, "team-b": -1 }),
+};
+
+/** Long labels, each on its own line even on the shortest phone. */
+const LONG_TEXT_ITEM = {
+  ...LONG_ITEM,
+  id: "ryo-item-long-text",
+  options: LONG_OPTIONS_AUDIO.options,
 };
 
 const NAVIGATOR = { teamId: "team-a", participantId: "p-a1", isCaptain: true };
@@ -229,6 +253,30 @@ const live = (options: RoundOptions, extra: Partial<GameplayRuntimeSnapshot> = {
   ...extra,
 });
 
+/** The confrontation, 5.4 seconds left of the server's eight. */
+const confront = (
+  read: "steal" | "trust",
+  actor?: RoundOptions["actor"],
+  extra: Partial<GameplayRuntimeSnapshot> = {},
+) => ({
+  ...live({
+    submissions: ["answer", "decision"],
+    ...(actor ? { actor } : {}),
+  }),
+  modeState: {
+    phase: "confronting",
+    currentItemIndex: 1,
+    confrontationEndsAt: at(5_400),
+    confrontationRead: read,
+    confrontationReadChanged: false,
+  },
+  ...extra,
+});
+
+const answering = { role: "answering", assigned: true } as const;
+const opposing = { role: "opposing", assigned: true } as const;
+const canSubmit = { availableActions: ["submission:create"] };
+
 /** The phones, each as one player sees it. */
 const phone: Record<string, PhoneBenchState> = {
   // «3، 2، 1» — 1.35 s into the count.
@@ -265,6 +313,61 @@ const phone: Record<string, PhoneBenchState> = {
       { availableActions: ["submission:create"] },
     ),
   },
+  "choose-long-text": {
+    participantId: "p-a2",
+    runtime: live({ item: LONG_TEXT_ITEM, actor: answering }, canSubmit),
+  },
+  "choose-picked": {
+    participantId: "p-a2",
+    runtime: live(
+      { item: LONG_TEXT_ITEM, actor: answering },
+      {
+        ...canSubmit,
+        ryoOwnChoice: { role: "answering", optionId: "o2", answerSent: false },
+      },
+    ),
+  },
+  "read-picked": {
+    participantId: "p-b1",
+    runtime: live(
+      { submissions: ["decision"], actor: opposing },
+      { ryoOwnChoice: { role: "deciding", decision: "trust" } },
+    ),
+  },
+  "read-audio": {
+    participantId: "p-b1",
+    runtime: live(
+      { item: AUDIO_ITEM, actor: opposing },
+      { availableActions: ["submission:create", "mode:replay-ryo-clip"] },
+    ),
+  },
+  "read-teammate": {
+    participantId: "p-b2",
+    runtime: live({ actor: { role: "opposing", assigned: false } }),
+  },
+  confront: { participantId: "p-b1", runtime: confront("trust", opposing) },
+  "confront-yes": { participantId: "p-b1", runtime: confront("steal", opposing) },
+  "confront-teammate": {
+    participantId: "p-b2",
+    runtime: confront("trust", { role: "opposing", assigned: false }),
+  },
+  "act-teammate": {
+    participantId: "p-a1",
+    runtime: confront("trust", { role: "answering", assigned: false }),
+  },
+  "reveal-wait": {
+    participantId: "p-a2",
+    runtime: held(
+      { ...OUTCOME_RIGHT, resolvedAt: at(-1_000) },
+      TEXT_ITEM,
+      {},
+      answering,
+    ),
+  },
+  "after-answerer": {
+    participantId: "p-a2",
+    runtime: held(OUTCOME_WRONG, LONG_ITEM, {}, answering),
+  },
   read: {
     participantId: "p-b1",
     runtime: live(
@@ -274,10 +377,17 @@ const phone: Record<string, PhoneBenchState> = {
   },
   locked: {
     participantId: "p-a2",
-    runtime: live({
-      submissions: ["answer"],
-      actor: { role: "answering", assigned: true },
-    }),
+    runtime: live(
+      { submissions: ["answer"], actor: answering },
+      {
+        ryoOwnChoice: {
+          role: "answering",
+          optionId: "o1",
+          secret: "know",
+          answerSent: true,
+        },
+      },
+    ),
   },
   urgent: {
     participantId: "p-b1",
@@ -327,6 +437,12 @@ export const readYourOpponent: MechanicBenchFixture = {
     "question-audio": live({ item: AUDIO_ITEM }),
     "question-audio-long": live({ item: LONG_OPTIONS_AUDIO }),
     urgent: live({ secondsLeft: 6, submissions: ["answer"] }),
+    confront: confront("trust"),
+    "confront-yes": confront("steal"),
+    "reveal-call": held({ ...OUTCOME_WRONG, resolvedAt: at(-1_500) }, LONG_ITEM),
+    "reveal-answer": held({ ...OUTCOME_WRONG, resolvedAt: at(-3_000) }, LONG_ITEM),
+    "reveal-secret": held({ ...OUTCOME_WRONG, resolvedAt: at(-4_300) }, LONG_ITEM),
+    "after-old": held(OUTCOME_OLD, TEXT_ITEM),
     // The held reveal after question 2: the host may move the room on.
     reveal: held(OUTCOME_WRONG, LONG_ITEM),
     "after-right": held(OUTCOME_RIGHT, TEXT_ITEM, { ryoNavigator: { teamId: "team-a", participantId: "p-a2", isCaptain: false } }),
@@ -335,19 +451,21 @@ export const readYourOpponent: MechanicBenchFixture = {
       {
         ...OUTCOME_WRONG,
         selectedAnswer: null,
+        secret: null,
+        decision: null,
         answerSubmitted: false,
         decisionSubmitted: false,
-        pointsByTeamJson: JSON.stringify({ "team-a": 0, "team-b": 1 }),
+        pointsByTeamJson: JSON.stringify({ "team-a": 0, "team-b": 0 }),
       },
       LONG_ITEM,
     ),
   },
   phone,
   result: {
-    winnerTeamId: "team-b",
+    winnerTeamId: "team-a",
     details: {
       itemsPlayed: 3,
-      mechanicTotals: { "team-a": 0, "team-b": 2 },
+      mechanicTotals: { "team-a": 2, "team-b": 1 },
       items: [
         {
           itemIndex: 0,
@@ -362,7 +480,7 @@ export const readYourOpponent: MechanicBenchFixture = {
           deciderParticipantId: "p-a1",
           decision: "steal",
           decisionSubmitted: true,
-          pointsByTeam: { "team-a": 1, "team-b": 0 },
+          pointsByTeam: { "team-a": 1, "team-b": 1 },
         },
         {
           itemIndex: 1,
@@ -375,9 +493,9 @@ export const readYourOpponent: MechanicBenchFixture = {
           answerSubmitted: false,
           opposingTeamId: "team-b",
           deciderParticipantId: "p-b1",
-          decision: "trust",
+          decision: null,
           decisionSubmitted: false,
-          pointsByTeam: { "team-a": 0, "team-b": 1 },
+          pointsByTeam: { "team-a": 0, "team-b": 0 },
         },
         {
           itemIndex: 2,
@@ -392,7 +510,7 @@ export const readYourOpponent: MechanicBenchFixture = {
           deciderParticipantId: "p-a2",
           decision: "trust",
           decisionSubmitted: true,
-          pointsByTeam: { "team-a": -1, "team-b": 1 },
+          pointsByTeam: { "team-a": 1, "team-b": 0 },
         },
       ],
     },

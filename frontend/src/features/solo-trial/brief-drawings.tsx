@@ -15,7 +15,7 @@ export type BriefArt =
   | "either-point"
   | "hidden"
   | "read"
-  | "plus-minus"
+  | "point"
   | "levels"
   | "die"
   | "ladder"
@@ -371,13 +371,10 @@ const DRAWINGS: Record<BriefArt, ReactNode> = {
       </Bubble>
     </Sheet>
   ),
-  "plus-minus": (
+  point: (
     <Sheet>
-      <Badge x={45} fill={MINT}>
+      <Badge x={24} fill={MINT}>
         +1
-      </Badge>
-      <Badge x={3} fill={CORAL}>
-        −1
       </Badge>
     </Sheet>
   ),

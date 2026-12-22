@@ -107,9 +107,9 @@ export const SCORING_RULE_DECLARATIONS: readonly ScoringRuleDeclaration[] = [
   {
     id: SCORING_RULE_IDS.RYO_PAYOFF_MATRIX,
     description:
-      'Read Your Opponent payoff matrix: trust/steal resolution, including the -1 on a failed steal.',
+      'Read Your Opponent: one point for a right answer and one for a right read. Never a negative.',
     perfectClearBonusEligible: false,
-    allowsNegativeDelta: true,
+    allowsNegativeDelta: false,
     requiresMechanicBinding: true,
   },
   {

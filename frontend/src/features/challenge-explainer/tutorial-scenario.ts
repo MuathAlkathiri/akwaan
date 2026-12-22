@@ -565,15 +565,3 @@ export const TUTORIAL_ROLES = {
 
 /** The real RYO question window, from `ChallengeCountdown`'s own contract. */
 export const TUTORIAL_WINDOW_MS = 10_000;
-
-/**
- * The payoff as the demo must present it: which *team* gains or loses.
- *
- * The rule already decided the role and the delta; this only maps the role onto
- * the two demonstration teams. No scoring decision is made here.
- */
-export function tutorialPayoffTeamId(outcome: RyoTutorialOutcome): string {
-  return outcome.teamRole === "answering"
-    ? TUTORIAL_ROLES.answeringTeamId
-    : TUTORIAL_ROLES.opposingTeamId;
-}

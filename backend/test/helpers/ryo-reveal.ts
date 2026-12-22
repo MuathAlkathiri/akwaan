@@ -5,7 +5,47 @@ import {
   GameplayRuntimeRepository,
 } from '../../src/modules/live-game-sessions/domain/gameplay-runtime.repository';
 import { SubmitGameplayCommand } from '../../src/modules/live-game-sessions/application/submit-gameplay-command.use-case';
-import { RYO_REVEAL_PHASE } from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
+import {
+  RYO_CONFRONTATION_PHASE,
+  RYO_REVEAL_PHASE,
+  ryoAssignedParticipants,
+} from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
+
+/**
+ * The reader's «ثابت»: ends the eight-second confrontation at once, as the
+ * assigned player would from their phone. Does nothing outside one.
+ */
+export async function lockRyoRead(
+  app: INestApplication,
+  sessionId: string,
+  sessionRevision: (sessionId: string) => Promise<number>,
+): Promise<void> {
+  const runtime = (
+    await app
+      .get<GameplayRuntimeRepository>(GAMEPLAY_RUNTIME_REPOSITORY)
+      .findBySessionId(sessionId)
+  )?.serialize();
+  if (runtime?.runtimeState.phase !== RYO_CONFRONTATION_PHASE) return;
+  const participantId = ryoAssignedParticipants(
+    runtime.runtimeState,
+  ).deciderParticipantId;
+  await app.get(SubmitGameplayCommand).execute({
+    sessionId,
+    actor: {
+      kind: 'participant',
+      actorId: participantId,
+      participantId,
+      sessionId,
+      role: 'team-player',
+      credentialVersion: 1,
+    },
+    commandId: randomUUID(),
+    expectedSessionRevision: await sessionRevision(sessionId),
+    expectedRuntimeRevision: runtime.revision,
+    commandType: 'lock-ryo-read',
+    payload: {},
+  });
+}
 
 /**
  * The host's «التالي» after an اقرأ خصمك item resolves.

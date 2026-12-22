@@ -6,11 +6,6 @@ import {
   MarhalaPhoneMoved,
   MarhalaPhoneThrow,
 } from "@/features/live-game-session/components/marhala-phone-screen";
-import {
-  RyoPhoneChoose,
-  RyoPhoneRead,
-} from "@/features/live-game-session/components/ryo-phone-screen";
-import type { RyoItem } from "@/features/live-game-session/components/ryo-view-model";
 
 /**
  * The Match speaks to a team; the solo trial speaks to one person through the
@@ -101,75 +96,6 @@ describe("المرحلة on one person's phone", () => {
     expect(text("وصلتوا!")).toBeNull();
     solo.rerender(<MarhalaPhoneMoved kind="up" {...moved} stamps={stamps} />);
     expect(text("قفزة!")).toBeInTheDocument();
-  });
-});
-
-describe("اقرأ خصمك on one person's phone", () => {
-  const item = {
-    prompt: { ar: "وش اسمه؟" },
-    options: [{ id: "a", label: { ar: "أتريوس" } }],
-  } as unknown as RyoItem;
-  const read = {
-    item,
-    seconds: 15,
-    fraction: 0.75,
-    answeringName: "مقمق",
-    answeringSlot: "2" as const,
-    canAct: true,
-    sending: false,
-    onDecide: vi.fn(),
-  };
-
-  it("offers a team's two reads, or one person's", () => {
-    const { unmount } = render(<RyoPhoneRead {...read} />);
-    expect(text("متأكد منهم")).toBeInTheDocument();
-    expect(text("بيعرفها؟")).toBeInTheDocument();
-    expect(body()).toContain("لكم");
-    unmount();
-    render(
-      <RyoPhoneRead
-        {...read}
-        copy={{
-          title: "تصدّقه؟",
-          decisions: {
-            steal: { label: "متأكد منه", line: "عرفها لك نقطة" },
-            trust: { label: "شاك فيه", line: "غلط لك نقطة" },
-          },
-        }}
-        line="مختمها مرتين"
-      />,
-    );
-    expect(text("متأكد منه")).toBeInTheDocument();
-    expect(text("شاك فيه")).toBeInTheDocument();
-    expect(text("تصدّقه؟")).toBeInTheDocument();
-    expect(text("مختمها مرتين")).toBeInTheDocument();
-    expect(body()).not.toMatch(/منهم|فيهم|لكم/);
-  });
-
-  it("turns the ring red later on a shorter clock when asked", () => {
-    const urgent = () => screen.getByTestId("ring-timer").dataset.urgent;
-    const nine = { ...read, seconds: 9 };
-    const { unmount } = render(<RyoPhoneRead {...nine} />);
-    expect(urgent()).toBe("true");
-    unmount();
-    const solo = render(<RyoPhoneRead {...nine} urgentFrom={5} />);
-    expect(urgent()).toBe("false");
-    solo.unmount();
-    render(
-      <RyoPhoneChoose
-        item={item}
-        seconds={9}
-        fraction={0.5}
-        canAct
-        sending={false}
-        onPick={vi.fn()}
-        number=""
-        setNumber={vi.fn()}
-        onSendNumber={vi.fn()}
-        urgentFrom={5}
-      />,
-    );
-    expect(urgent()).toBe("false");
   });
 });
 

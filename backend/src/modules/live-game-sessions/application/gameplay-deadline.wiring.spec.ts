@@ -518,6 +518,13 @@ describe('a mechanic may own more than one deadline window', () => {
         });
         continue;
       }
+      if (plugin.key === 'read-your-opponent') {
+        // The confrontation ends by itself after its eight seconds.
+        expect(declaration.commandTypeByPhase).toEqual({
+          confronting: 'end-ryo-confrontation',
+        });
+        continue;
+      }
       if (plugin.key === 'closest') {
         // The held reveal moves on by itself when its hold ends.
         expect(declaration.commandTypeByPhase).toEqual({

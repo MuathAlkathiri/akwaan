@@ -1,5 +1,8 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
-import { StartRyoGameplay } from '../../live-game-sessions/application/start-ryo-gameplay.use-case';
+import {
+  hasRyoChoices,
+  StartRyoGameplay,
+} from '../../live-game-sessions/application/start-ryo-gameplay.use-case';
 import {
   GAMEPLAY_RUNTIME_REPOSITORY,
   GameplayRuntimeRepository,
@@ -62,10 +65,11 @@ export class RyoChallengeLauncher
       requiresTeamAssignment: true,
       requiresConnectedPresence: true,
     },
+    // Choices only: the phone shows options and nothing else, so an item
+    // without them is never drawn, whatever its status says.
     isPlayableItem: (item: MatchSelectableContentItem) =>
-      // Machine-checkable only: RYO never carries an open answer.
-      item.answerMode === ChallengeAnswerMode.MULTIPLE_CHOICE ||
-      item.answerMode === ChallengeAnswerMode.CLOSEST,
+      item.answerMode === ChallengeAnswerMode.MULTIPLE_CHOICE &&
+      hasRyoChoices(item.answerPayload),
   };
 
   constructor(
@@ -146,7 +150,7 @@ export class RyoChallengeLauncher
    * Everything the recap needs to explain all three interactions.
    *
    * Each item carries who answered, what they answered, whether it was right,
-   * who made the blind Trust/Steal call, and the signed payoff that moved. Those
+   * who made the read, and the points that moved. Those
    * payoffs are *mechanic* accounting: they decide who won the challenge and
    * they are what the recap shows, but they never reach the Match scoreboard —
    * the Match receives one point for the winner and nothing else.
@@ -161,8 +165,8 @@ export class RyoChallengeLauncher
     const results = this.parseList(runtime.runtimeState?.resultsJson);
     const totals = new Map<string, number>();
     const items = results.map((result, index) => {
-      // Every event the item minted. A record from before an item could carry
-      // two (the answering team's «شاكك فيهم» point) has only the one.
+      // Every event the item minted: none, one or two. A record from before an
+      // item could carry two has only the single one.
       const listed = this.parseList(result.itemScoreEventsJson);
       const single = this.parseEvent(result.scoreEventJson);
       const events = listed.length ? listed : single ? [single] : [];
@@ -171,7 +175,12 @@ export class RyoChallengeLauncher
       // rows show each team's point, and «محد» only when nobody scored.
       const pointsByTeam: Record<string, number> = {};
       for (const teamId of [result.answeringTeamId, result.opposingTeamId]) {
-        if (typeof teamId === 'string' && teamId) pointsByTeam[teamId] = 0;
+        if (typeof teamId === 'string' && teamId) {
+          pointsByTeam[teamId] = 0;
+          // An item can score nothing, so a team may have no event at all: it
+          // still ranks, at 0.
+          totals.set(teamId, totals.get(teamId) ?? 0);
+        }
       }
       for (const event of events) {
         if (typeof event.teamId !== 'string') continue;
@@ -191,6 +200,8 @@ export class RyoChallengeLauncher
         opposingTeamId: result.opposingTeamId ?? null,
         deciderParticipantId: result.deciderParticipantId ?? null,
         decision: result.decision ?? null,
+        // «أعرفها» / «بهبد»: what the answerer admitted, if anything.
+        secret: result.secret ?? null,
         // Whether each side acted before the window closed. A record from
         // before these existed did not say: its answer is read from whether
         // one was recorded, and its read as made — what the recap always showed.
@@ -219,11 +230,13 @@ export class RyoChallengeLauncher
         ? ranked[0][0]
         : null;
     const mechanicTotals = Object.fromEntries(totals);
-    const resolvedAt = results.map(
-      (result) =>
-        (this.parseEvent(result.scoreEventJson)?.createdAt as
-          string | undefined) ?? null,
-    );
+    // An item can score nothing, so the record names its own instant; an older
+    // one is read from the event it always had.
+    const resolvedAt = results.map((result) => {
+      const at =
+        result.resolvedAt ?? this.parseEvent(result.scoreEventJson)?.createdAt;
+      return typeof at === 'string' ? at : null;
+    });
     return {
       challengeKey: this.key,
       winnerTeamId,

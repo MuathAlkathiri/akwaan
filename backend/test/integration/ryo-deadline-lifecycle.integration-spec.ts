@@ -14,6 +14,7 @@ import {
   seedIntegrationFixtures,
 } from '../fixtures/integration.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
@@ -52,8 +53,16 @@ import {
 import {
   RYO_MODE_KEY,
   RYO_REVEAL_HOLD_SECONDS,
+  RYO_REVEAL_PHASE,
   RYO_TIMER_SECONDS,
+  ryoAssignedParticipants,
 } from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
+import { SaveRyoChoice } from '../../src/modules/live-game-sessions/application/save-ryo-choice.use-case';
+import { SubmitGameplayCommand } from '../../src/modules/live-game-sessions/application/submit-gameplay-command.use-case';
+import {
+  advancePastRyoReveal,
+  waitForRyoItemVisible,
+} from '../helpers/ryo-reveal';
 import { LIVE_SESSION_TRANSITION_PUBLISHER } from '../../src/modules/live-game-sessions/application/live-session-transition.publisher';
 
 /**
@@ -113,6 +122,7 @@ describe('RYO deadline lifecycle integration', () => {
     });
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = await currentUserId();
+    await giveMatchTokens(app, controllerId);
     ({ contentItemIds, worldId, scopeIds } = await seedWorld());
   }, 120_000);
 
@@ -476,6 +486,16 @@ describe('RYO deadline lifecycle integration', () => {
         { $set: { 'state.runtimeState.deadlineAt': past } },
       );
     return past;
+  };
+
+  /** Waits for the item's reveal, then has the host move on. */
+  const passReveal = async (sessionId: string) => {
+    await waitForRuntime(
+      sessionId,
+      (document) => document.state.runtimeState.phase === RYO_REVEAL_PHASE,
+      'the reveal to be held',
+    );
+    await advancePastRyoReveal(app, sessionId, controllerId, sessionRevision);
   };
 
   /** Whether the runtime is holding a resolved item's reveal. */
@@ -970,6 +990,7 @@ describe('RYO deadline lifecycle integration', () => {
     await giveItemsAudio(sessionId, [1]);
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
     const prepared = await waitForRuntime(
       sessionId,
       (d) => d.state.currentPresentation?.status === 'prepared',
@@ -1227,6 +1248,7 @@ describe('RYO deadline lifecycle integration', () => {
 
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
 
     const held = await waitForRuntime(
       sessionId,
@@ -1255,6 +1277,7 @@ describe('RYO deadline lifecycle integration', () => {
 
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
     await waitForRuntime(
       sessionId,
       (document) =>
@@ -1330,6 +1353,7 @@ describe('RYO deadline lifecycle integration', () => {
 
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
     const held = await waitForRuntime(
       sessionId,
       (document) =>
@@ -1369,6 +1393,7 @@ describe('RYO deadline lifecycle integration', () => {
 
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
     const held = await waitForRuntime(
       sessionId,
       (document) =>
@@ -1414,6 +1439,7 @@ describe('RYO deadline lifecycle integration', () => {
 
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
     const held = await waitForRuntime(
       sessionId,
       (document) =>
@@ -1742,15 +1768,217 @@ describe('RYO deadline lifecycle integration', () => {
       interactions.resolve({ ...base, commandId: uuid() }),
     ]);
     const fulfilled = results.filter((r) => r.status === 'fulfilled');
-    expect(fulfilled.length).toBeGreaterThanOrEqual(1);
+    // Never both. Neither is possible too: the window is over, so the server's
+    // own timer is a third contender and may have settled it first.
+    expect(fulfilled.length).toBeLessThanOrEqual(1);
 
     const after = await rawRuntime(sessionId);
     // One resolution is recorded, not two, and the runtime is still coherent.
     const resolvedTransitions = (
       after!.state.transitions as Array<{ type: string }>
     ).filter((t) => t.type === 'interaction-resolved');
-    expect(resolvedTransitions.length).toBeLessThanOrEqual(1);
+    expect(resolvedTransitions).toHaveLength(1);
     expect(after!.state.completedRounds.length).toBeLessThanOrEqual(1);
     expect(await runtimes().findBySessionId(sessionId)).toBeTruthy();
+  }, 120_000);
+
+  /** Item 1 open and past its one-time count, with who holds each action. */
+  const openRyoItem = async () => {
+    // A question once shown is never drawn again, and this suite's pool is small.
+    await database.collection('content_exposures').deleteMany({});
+    const started = await startSession();
+    const { sessionId, participants } = started;
+    await createUnified(sessionId);
+    await launchRyo(sessionId);
+    await activateRyo(sessionId, participants);
+    const state = (await runtimes().findBySessionId(sessionId))!.serialize();
+    await waitForRyoItemVisible(
+      state.activeRound!.interaction!.prompt.visibleFrom,
+    );
+    const assigned = ryoAssignedParticipants(state.runtimeState);
+    const holder = (id: string) =>
+      participants.find(
+        (actor) => actor.kind === 'participant' && actor.participantId === id,
+      )!;
+    return {
+      sessionId,
+      answerer: holder(assigned.answererParticipantId),
+      reader: holder(assigned.deciderParticipantId),
+      optionIds: (
+        JSON.parse(
+          String(
+            state.activeRound!.interaction!.prompt.internalPayload.itemJson,
+          ),
+        ) as { options: Array<{ id: string }> }
+      ).options.map((option) => option.id),
+    };
+  };
+
+  const submitRyo = async (
+    sessionId: string,
+    actor: LiveSessionActor,
+    payload: Record<string, string>,
+  ) => {
+    const document = (await rawRuntime(sessionId))!;
+    await app.get(GameplayInteractionUseCases).submit({
+      sessionId,
+      roundId: String(document.state.activeRound.id),
+      actor,
+      commandId: uuid(),
+      expectedSessionRevision: await sessionRevision(sessionId),
+      expectedRuntimeRevision: Number(document.state.revision),
+      expectedInteractionRevision: Number(
+        document.state.activeRound.interaction.revision,
+      ),
+      payload,
+    });
+  };
+
+  const revisionsOf = async (sessionId: string) => {
+    const document = (await rawRuntime(sessionId))!;
+    return {
+      revision: Number(document.state.revision),
+      stored: Number(document.revision),
+      transitions: document.state.transitions.length,
+      events: document.state.events.length,
+      session: await sessionRevision(sessionId),
+    };
+  };
+
+  it('stores a private pick without moving anything a device could notice', async () => {
+    const { sessionId, answerer, reader, optionIds } = await openRyoItem();
+    const save = app.get(SaveRyoChoice);
+    await submitRyo(sessionId, reader, { kind: 'decision', decision: 'steal' });
+    const before = await revisionsOf(sessionId);
+    // Together, on purpose: neither may lose the other.
+    await Promise.all([
+      save.execute({
+        sessionId,
+        actor: answerer,
+        itemIndex: 0,
+        choice: { kind: 'answer', optionId: optionIds[0] },
+      }),
+      save.execute({
+        sessionId,
+        actor: reader,
+        itemIndex: 0,
+        choice: { kind: 'read', decision: 'trust' },
+      }),
+    ]);
+    expect(await revisionsOf(sessionId)).toEqual(before);
+    expect((await rawRuntime(sessionId))!.state.privateChoices).toMatchObject({
+      itemIndex: 0,
+      answer: { optionId: optionIds[0] },
+      read: { decision: 'trust' },
+    });
+
+    // The minute ends with the secret never pressed: the picks still count,
+    // and the confrontation the scheduler opens is watched by its own deadline.
+    await expireDeadlineInMongo(sessionId);
+    await converge(sessionId);
+    const confronting = await waitForRuntime(
+      sessionId,
+      (document) =>
+        (document.state as Record<string, Record<string, unknown>>).runtimeState
+          .phase === 'confronting',
+      'the confrontation to start',
+    );
+    expect(
+      (confronting.state as Record<string, Record<string, unknown>>)
+        .runtimeState.confrontationRead,
+    ).toBe('trust');
+    expect(app.get(GameplayDeadlineScheduler).armedKeyFor(sessionId)).toContain(
+      'end-ryo-confrontation',
+    );
+  }, 120_000);
+
+  it('never lets a normal save undo a private pick made underneath it', async () => {
+    const { sessionId, answerer, optionIds } = await openRyoItem();
+    const stale = (await runtimes().findBySessionId(sessionId))!;
+    await app.get(SaveRyoChoice).execute({
+      sessionId,
+      actor: answerer,
+      itemIndex: 0,
+      choice: { kind: 'answer', optionId: optionIds[1] },
+    });
+    // The revision still matches; only the private guard can refuse this.
+    await expect(runtimes().save(stale, stale.revision)).rejects.toThrow();
+    expect(
+      (await rawRuntime(sessionId))!.state.privateChoices.answer.optionId,
+    ).toBe(optionIds[1]);
+  }, 120_000);
+
+  it('ends a confrontation by itself, even across a restart', async () => {
+    const { sessionId, answerer, reader, optionIds } = await openRyoItem();
+    await submitRyo(sessionId, answerer, {
+      kind: 'answer',
+      mode: 'multiple_choice',
+      optionId: optionIds[0],
+      secret: 'guess',
+    });
+    await submitRyo(sessionId, reader, { kind: 'decision', decision: 'steal' });
+    const opened = (await rawRuntime(sessionId))!;
+    expect(opened.state.runtimeState.phase).toBe('confronting');
+    expect(
+      new Date(String(opened.state.runtimeState.deadlineAt)).getTime() -
+        Date.now(),
+    ).toBeLessThanOrEqual(8_000);
+
+    const scheduler = app.get(GameplayDeadlineScheduler);
+    scheduler.onModuleDestroy();
+    await expireRevealHoldInMongo(sessionId);
+    await scheduler.onApplicationBootstrap();
+
+    const settled = await waitForRuntime(
+      sessionId,
+      (document) => holdingReveal(document),
+      'the confrontation to settle after the restart',
+    );
+    const [result] = JSON.parse(
+      String(
+        (settled.state as Record<string, Record<string, unknown>>).runtimeState
+          .resultsJson,
+      ),
+    ) as Array<Record<string, unknown>>;
+    expect(result).toMatchObject({ decision: 'steal', secret: 'guess' });
+  }, 120_000);
+
+  it('settles once when «ثابت» arrives twice at the same instant', async () => {
+    const { sessionId, answerer, reader, optionIds } = await openRyoItem();
+    await submitRyo(sessionId, answerer, {
+      kind: 'answer',
+      mode: 'multiple_choice',
+      optionId: optionIds[0],
+      secret: 'know',
+    });
+    await submitRyo(sessionId, reader, { kind: 'decision', decision: 'steal' });
+    const document = (await rawRuntime(sessionId))!;
+    const press = {
+      sessionId,
+      expectedSessionRevision: await sessionRevision(sessionId),
+      expectedRuntimeRevision: Number(document.state.revision),
+      payload: {},
+    };
+    const commands = app.get(SubmitGameplayCommand);
+    const pressed = await Promise.allSettled([
+      commands.execute({
+        ...press,
+        actor: reader,
+        commandId: uuid(),
+        commandType: 'lock-ryo-read',
+      }),
+      commands.execute({
+        ...press,
+        actor: reader,
+        commandId: uuid(),
+        commandType: 'lock-ryo-read',
+      }),
+    ]);
+    expect(pressed.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    const after = (await rawRuntime(sessionId))!;
+    expect(holdingReveal(after)).toBe(true);
+    expect(
+      JSON.parse(String(after.state.runtimeState.resultsJson)),
+    ).toHaveLength(1);
   }, 120_000);
 });

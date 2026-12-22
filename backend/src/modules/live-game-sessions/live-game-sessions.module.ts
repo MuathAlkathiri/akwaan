@@ -110,6 +110,7 @@ import {
   StartGameplayRuntime,
 } from './application/gameplay-runtime.lifecycle';
 import { SubmitGameplayCommand } from './application/submit-gameplay-command.use-case';
+import { SaveRyoChoice } from './application/save-ryo-choice.use-case';
 import { ProbeBombAnswer } from './application/probe-bomb-answer.use-case';
 import { GameplayRuntimeSocketFacade } from './application/gameplay-runtime.socket-facade';
 import { GameplayRuntimeController } from './presentation/gameplay-runtime.controller';
@@ -224,6 +225,7 @@ const applicationProviders = [
   CancelGameplayRound,
   SubmitGameplayCommand,
   ProbeBombAnswer,
+  SaveRyoChoice,
   CompleteGameplayRuntime,
   CancelGameplayRuntime,
   SuspendGameplayRuntime,

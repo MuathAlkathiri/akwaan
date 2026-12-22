@@ -15,7 +15,8 @@ export interface RyoPayoffInput {
   itemIndex: number;
   selectedAnswer: string | number | null;
   correctAnswer: string | number;
-  decision: RyoDecision;
+  /** `null` when nobody read before the window closed. */
+  decision: RyoDecision | null;
   correct: boolean;
 }
 
@@ -24,22 +25,18 @@ export class RyoPayoffMatrixRule implements ScoringRuleCalculator<RyoPayoffInput
   readonly ruleId = SCORING_RULE_IDS.RYO_PAYOFF_MATRIX;
 
   calculate(input: RyoPayoffInput): ScoreEventDraft[] {
-    // "متأكد منهم" is the confident read; "شاكك فيهم" is the doubtful one. The
-    // payoff asks one question only — was the read right? — so the deciding
-    // team gains a point when its read matched what the answer turned out to
-    // be, and loses one when it did not. Symmetric on purpose: an option that
-    // can never cost anything is not a decision, and the old matrix made the
-    // doubtful read free, which put its break-even at two thirds and let a
-    // counting player press it every round.
-    const confident = input.decision === 'STEAL';
-    const readCorrectly = ryoReadMatchedOutcome(input.decision, input.correct);
-    const reason = confident
-      ? input.correct
-        ? 'ryo.steal.correct'
-        : 'ryo.steal.failed'
-      : input.correct
-        ? 'ryo.trust.wrong'
-        : 'ryo.trust.correct';
+    // Two questions, each worth one point, and nothing is ever taken away:
+    // was the answer right (the answering team's point), and was the read right
+    // (the reading team's point). "إيه" is the `STEAL` read — the answer will be
+    // right — and "لا" is the `TRUST` read — it will not.
+    //
+    // The earlier matrix charged a wrong read a point and paid a right answer
+    // only when it had been doubted. Players could not follow it, so the owner
+    // replaced it (2026-12-22). Results saved under it keep the points they were
+    // saved with, minus ones included.
+    //
+    // A missing read is `null`, never a default side: it pays nothing. So an
+    // item can legitimately mint no event at all.
     const metadata = {
       answeringTeamId: input.answeringTeamId,
       opposingTeamId: input.opposingTeamId,
@@ -49,28 +46,29 @@ export class RyoPayoffMatrixRule implements ScoringRuleCalculator<RyoPayoffInput
       correctAnswer: input.correctAnswer,
       opponentDecision: input.decision,
     };
-
-    const events: ScoreEventDraft[] = [
-      {
-        teamId: input.opposingTeamId,
-        delta: readCorrectly ? 1 : -1,
-        reason,
-        metadata,
-      },
-    ];
-
-    // Doubted and right anyway: the answering team takes a point for it. Without
-    // this the answering team has no stake in its own answer at all, and its
-    // best play becomes answering wrong on purpose.
-    if (!confident && input.correct) {
+    const events: ScoreEventDraft[] = [];
+    if (
+      input.decision &&
+      ryoReadMatchedOutcome(input.decision, input.correct)
+    ) {
       events.push({
-        teamId: input.answeringTeamId,
+        teamId: input.opposingTeamId,
         delta: 1,
-        reason: 'ryo.trust.vindicated',
+        reason:
+          input.decision === 'STEAL'
+            ? 'ryo.steal.correct'
+            : 'ryo.trust.correct',
         metadata,
       });
     }
-
+    if (input.correct) {
+      events.push({
+        teamId: input.answeringTeamId,
+        delta: 1,
+        reason: 'ryo.answer.correct',
+        metadata,
+      });
+    }
     return events;
   }
 }

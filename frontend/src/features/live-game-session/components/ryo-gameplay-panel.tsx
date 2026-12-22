@@ -14,7 +14,8 @@ import { Button } from "@/components/ui/button";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSession } from "../hooks/live-session-context";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
-import { ryoDecisionRevealLabel } from "../match/ryo-decision.presentation";
+import type { RyoDecision } from "../match/ryo-decision.presentation";
+import { useRyoChoice } from "../hooks/use-ryo-choice";
 import type { GameplayRuntimeSnapshot } from "../model";
 import { MarhalaQuestionAudio } from "./marhala-screen";
 import { getMediaUrl } from "@/lib/api/media-url";
@@ -22,32 +23,43 @@ import { useRyoAudioReplay } from "../hooks/use-ryo-audio-replay";
 import { QuestionVerdict } from "./question-verdict";
 import {
   parseRyoItem,
-  ryoAfterPhoneCopy,
-  ryoAnswered,
   ryoCountWindow,
-  ryoDecisionText,
   ryoNavigatorName,
   ryoNavigatorOf,
   ryoPointsOf,
 } from "./ryo-view-model";
 import {
-  RyoTvAfter,
   RyoTvCount,
   RyoTvQuestion,
   ryoTvTeams,
   useRyoRayColor,
-  type RyoTvAfterTeam,
 } from "./ryo-tv-screen";
+import { RyoTvConfrontation, RyoTvReveal } from "./ryo-round-tv";
 import {
   RyoPhoneAfter,
-  RyoPhoneChoose,
   RyoPhoneCount,
-  RyoPhoneLocked,
-  RyoPhoneRead,
   RyoPhoneWaiting,
 } from "./ryo-phone-screen";
+import {
+  RyoActPhone,
+  RyoAnswerPhone,
+  RyoConfrontPhone,
+  RyoReadPhone,
+  RyoRevealWaitPhone,
+} from "./ryo-round-phone";
+import {
+  isRyoRead,
+  isRyoSecret,
+  otherRyoRead,
+  ryoAfterTitle,
+  ryoBeatReached,
+  ryoEnding,
+  ryoRoundOutcome,
+  ryoSecretStamp,
+  type RyoSecret,
+} from "./ryo-round-copy";
 import { useRyoTvSounds } from "./use-ryo-tv-sounds";
-import { personPhrase } from "../match/person-phrases";
+import { personNameOf, personPhrase } from "../match/person-phrases";
 
 /**
  * Every score event the latest resolved item minted, the deciding team's
@@ -200,6 +212,9 @@ export const RYO_AUDIO_READY_TIMEOUT_MS = Number(
   process.env.NEXT_PUBLIC_RYO_AUDIO_READY_TIMEOUT_MS ?? 8000,
 );
 
+/** The confrontation's length, for the ring only; its end is the server's. */
+const RYO_CONFRONTATION_MS = 8_000;
+
 export function RyoGameplayPanel({
   runtime,
 }: {
@@ -212,11 +227,8 @@ export function RyoGameplayPanel({
     presentationReadySocket,
     connectionEpoch,
     snapshotReceivedAtMs,
+    ryoChoice,
   } = useLiveSession();
-  const [number, setNumber] = useState("");
-  // This phone's own decision, echoed back after it locks in. It is the local
-  // player's own choice — never the opponent's — so showing it leaks nothing.
-  const [myDecision, setMyDecision] = useState<string>();
   const [sending, setSending] = useState(false);
   const round = runtime.activeRound;
   const interaction = round?.interaction;
@@ -481,14 +493,6 @@ export function RyoGameplayPanel({
     !alreadySubmitted &&
     connection === "connected";
   const phone = useMobileSurface();
-  const deciderName = (participantId: unknown) =>
-    snapshot?.participants.find((person) => person.id === participantId)
-      ?.displayName ?? "";
-  const assignedName = deciderName(
-    role === "answering"
-      ? prompt?.payload.answererParticipantId
-      : prompt?.payload.deciderParticipantId,
-  );
   const itemIndex = Number(runtime.modeState.currentItemIndex ?? 0);
   // The clip exists for this item. The URL does not travel to a phone — only
   // the shared screen plays it — so presence, not address, is what gates the
@@ -500,6 +504,10 @@ export function RyoGameplayPanel({
     eligiblePhase:
       String(round?.modeState.phase ?? "") === "collecting" && !terminal,
   });
+  const confronting = runtime.modeState.phase === "confronting";
+  const confrontationRead = isRyoRead(runtime.modeState.confrontationRead)
+    ? runtime.modeState.confrontationRead
+    : undefined;
   const [replaySending, setReplaySending] = useState(false);
   // The guard is a ref, not the state above. Two taps inside one tick — an
   // impatient finger, or a stuck touch event — do not re-render between
@@ -532,18 +540,85 @@ export function RyoGameplayPanel({
     snapshot?.teams.find((candidate) => candidate.id === id)?.name ?? "الفريق";
   useEffect(() => {
     setSending(false);
-  }, [interaction?.id, interaction?.status, submissions.length, itemIndex]);
-  useEffect(() => {
-    setNumber("");
-    setMyDecision(undefined);
-  }, [interaction?.id, itemIndex]);
+    // Only this phone's own side landing ends its send; the opponent's does not.
+  }, [interaction?.id, interaction?.status, alreadySubmitted, itemIndex]);
 
-  const submit = (payload: Record<string, string | number>) => {
+  const command = (commandType: string, payload: Record<string, string> = {}) =>
+    gameplayCommand("gameplay-command", {
+      roundId: round?.id,
+      commandType,
+      payload,
+    });
+  const submit = (payload: Record<string, string>) => {
     if (!canSubmit || sending) return;
     setSending(true);
     gameplayCommand("interaction-submit", { roundId: round?.id, payload });
   };
+  // A send that never came back must not leave the page dead.
+  useEffect(() => {
+    if (!sending) return;
+    const timer = setTimeout(() => setSending(false), 5_000);
+    return () => clearTimeout(timer);
+  }, [sending]);
 
+  // This player's own picks. Neither is news to anybody: an answer that is not
+  // sent yet still counts when the minute runs out, and a read may change until
+  // the confrontation without the room ever knowing.
+  const own = runtime.ryoOwnChoice;
+  const pickOpen =
+    phone &&
+    isAssignedActor &&
+    connection === "connected" &&
+    Boolean(ryoChoice) &&
+    interaction?.status === "open" &&
+    !confronting;
+  const choiceId = `${interaction?.id ?? ""}:${role}:${isAssignedActor}`;
+  const answerPick = useRyoChoice<string>({
+    id: choiceId,
+    stored: role === "answering" ? own?.optionId : undefined,
+    save: pickOpen && role === "answering" && !answerLocked,
+    send: async (optionId) =>
+      ryoChoice?.({ itemIndex, optionId }) ?? { ok: false, code: "NO_ANSWER" },
+  });
+  const readPick = useRyoChoice<RyoDecision>({
+    id: choiceId,
+    stored: role === "opposing" ? own?.decision : undefined,
+    // The first read goes out as an ordinary submission, because that there is
+    // one is public; only what follows it is private.
+    save: pickOpen && role === "opposing" && decisionLocked,
+    send: async (decision) =>
+      ryoChoice?.({ itemIndex, decision }) ?? { ok: false, code: "NO_ANSWER" },
+  });
+  const sendAnswer = (secret: RyoSecret) => {
+    if (!answerPick.value) return;
+    submit({
+      kind: "answer",
+      mode: "multiple_choice",
+      optionId: answerPick.value,
+      secret,
+    });
+  };
+
+  // One press of the confrontation at a time, released by the server's next
+  // word or, if none comes, shortly after.
+  const [pressing, setPressing] = useState(false);
+  const pressingRef = useRef(false);
+  const release = useCallback(() => {
+    pressingRef.current = false;
+    setPressing(false);
+  }, []);
+  useEffect(release, [runtime.revision, release]);
+  useEffect(() => {
+    if (!pressing) return;
+    const timer = setTimeout(release, 1_500);
+    return () => clearTimeout(timer);
+  }, [pressing, release]);
+  const press = (commandType: string, payload?: Record<string, string>) => {
+    if (pressingRef.current) return;
+    pressingRef.current = true;
+    setPressing(true);
+    command(commandType, payload);
+  };
 
   // ── Where the question stands, on the server's clock ──────────────────────
   //
@@ -590,6 +665,18 @@ export function RyoGameplayPanel({
     !Number.isFinite(visibleFromMs) ||
     serverNowMs >= visibleFromMs;
   const canAct = canSubmit && questionStarted && !count;
+  // The first read is sent as soon as it is picked, and again if a send was
+  // lost: a gold button must never stand for a read the server does not have.
+  const firstRead =
+    role === "opposing" && !decisionLocked && canAct && remainingMs !== 0
+      ? readPick.value
+      : undefined;
+  const submitRef = useRef(submit);
+  submitRef.current = submit;
+  useEffect(() => {
+    if (!firstRead || sending) return;
+    submitRef.current({ kind: "decision", decision: firstRead });
+  }, [firstRead, sending]);
   const seconds =
     remainingMs !== undefined && Number.isFinite(remainingMs)
       ? Math.ceil(remainingMs / 1000)
@@ -604,7 +691,6 @@ export function RyoGameplayPanel({
       : 1;
 
   const teams = snapshot?.teams ?? [];
-  const answeringIdentity = teamIdentityOf(answeringTeamId, teams);
 
   // The server holds a resolved item on its reveal (`between_items`) until
   // whoever it names moves the room on, or the hold runs out. Who may cut it
@@ -651,6 +737,39 @@ export function RyoGameplayPanel({
   const personName = (id: string) =>
     snapshot?.participants.find((person) => person.id === id)?.displayName ??
     "";
+  // Who the room watches: the two people of this question, by name.
+  const playerOf = (participantId: unknown, teamId: string) => ({
+    name: personNameOf({
+      displayName: personName(String(participantId ?? "")) || undefined,
+      teamName: team(teamId),
+    }),
+    slot: teamIdentityOf(teamId, snapshot?.teams ?? []).slot,
+  });
+  const answerer = playerOf(
+    outcomePayload?.answererParticipantId ??
+      prompt?.payload.answererParticipantId,
+    outcomeAnsweringId,
+  );
+  const reader = playerOf(
+    outcomePayload?.deciderParticipantId ?? prompt?.payload.deciderParticipantId,
+    outcomeOpposingId,
+  );
+  const outcome = outcomePayload ? ryoRoundOutcome(outcomePayload) : undefined;
+  const reached = (beat: Parameters<typeof ryoBeatReached>[0]) =>
+    ryoBeatReached(beat, outcomePayload?.resolvedAt, serverNowMs);
+  const confrontationMs = Math.max(
+    0,
+    Date.parse(String(runtime.modeState.confrontationEndsAt ?? "")) -
+      serverNowMs || 0,
+  );
+  const confrontation =
+    confronting && confrontationRead && !outcomePayload
+      ? {
+          read: confrontationRead,
+          seconds: Math.ceil(confrontationMs / 1000),
+          fraction: Math.min(1, confrontationMs / RYO_CONFRONTATION_MS),
+        }
+      : undefined;
   const navigatorName = navigator
     ? ryoNavigatorName(navigator, { team, person: personName })
     : undefined;
@@ -676,11 +795,20 @@ export function RyoGameplayPanel({
       String(round?.modeState.phase ?? "collecting") === "collecting",
     audioItem,
     outcome:
-      outcomePayload && interaction
+      outcomePayload && interaction && reached("answer")
         ? {
             interactionId: interaction.id,
             correct: outcomePayload.correct === true,
           }
+        : undefined,
+    stamp: confrontation
+      ? `read:${confrontation.read}`
+      : outcomePayload
+        ? reached("secret")
+          ? "secret"
+          : reached("call")
+            ? "call"
+            : undefined
         : undefined,
   });
 
@@ -696,10 +824,6 @@ export function RyoGameplayPanel({
       : role === "opposing"
         ? opposingTeamId
         : undefined);
-  const [myPick, setMyPick] = useState<string>();
-  useEffect(() => {
-    setMyPick(undefined);
-  }, [interaction?.id, itemIndex]);
 
   if (awaiting) {
     return (
@@ -783,25 +907,17 @@ export function RyoGameplayPanel({
       ) : undefined;
 
     let body: React.ReactNode;
-    if (outcomePayload) {
+    const mySlotNow = teamIdentityOf(myTeamId ?? answeringTeamId, teams).slot;
+    if (outcome && !reached("phones")) {
+      body = <RyoRevealWaitPhone slot={mySlotNow} />;
+    } else if (outcomePayload && outcome) {
       const side: "answering" | "opposing" | "none" =
         myTeamId === outcomeAnsweringId
           ? "answering"
           : myTeamId === outcomeOpposingId
             ? "opposing"
             : "none";
-      const copy = ryoAfterPhoneCopy({
-        side,
-        delta: myTeamId ? (points[myTeamId] ?? 0) : 0,
-        correct: outcomePayload.correct === true,
-        answered: ryoAnswered(outcomePayload),
-        decision: String(outcomePayload.decision ?? ""),
-        decisionSubmitted: outcomePayload.decisionSubmitted !== false,
-        correctAnswer: String(outcomePayload.correctAnswer ?? ""),
-        answeringName: team(outcomeAnsweringId),
-        opposingName: team(outcomeOpposingId),
-      });
-      const mySlot = teamIdentityOf(myTeamId ?? outcomeAnsweringId, teams).slot;
+      const delta = myTeamId ? (points[myTeamId] ?? 0) : 0;
       const navSlot = teamIdentityOf(
         navigator?.teamId ?? outcomeAnsweringId,
         teams,
@@ -809,10 +925,20 @@ export function RyoGameplayPanel({
       const whereTo = lastItem ? "للنتيجة" : "للسؤال اللي بعده";
       body = (
         <RyoPhoneAfter
-          slot={mySlot}
-          delta={copy.delta}
-          title={copy.title}
-          line={copy.line}
+          slot={mySlotNow}
+          delta={delta}
+          title={ryoAfterTitle({
+            side,
+            mine:
+              myParticipantId !== undefined &&
+              myParticipantId ===
+                (side === "answering"
+                  ? outcomePayload.answererParticipantId
+                  : outcomePayload.deciderParticipantId),
+            outcome,
+            correctAnswer: String(outcomePayload.correctAnswer ?? ""),
+            delta,
+          })}
           verdict={
             runtime.currentContentItemId ? (
               <QuestionVerdict
@@ -854,61 +980,61 @@ export function RyoGameplayPanel({
           جارٍ تجهيز السؤال التالي…
         </RyoPhoneWaiting>
       );
-    } else if (alreadySubmitted) {
-      const otherLocked = role === "answering" ? decisionLocked : answerLocked;
-      const otherId = role === "answering" ? opposingTeamId : answeringTeamId;
+    } else if (role === "answering" && (answerLocked || confronting)) {
       body = (
-        <RyoPhoneLocked
-          pick={sending ? "جارٍ تثبيت اختيارك…" : (myPick ?? "وصل اختياركم")}
-          {...(!otherLocked
-            ? {
-                otherTeam: {
-                  name: team(otherId),
-                  slot: teamIdentityOf(otherId, teams).slot,
-                  verb: role === "answering" ? "للحين يقرونكم" : "للحين يختارون",
-                },
-              }
-            : {})}
+        <RyoActPhone
+          slot={mySlotNow}
+          readerName={reader.name}
+          mine={isAssignedActor}
+          secret={isRyoSecret(own?.secret) ? own.secret : undefined}
+        />
+      );
+    } else if (role === "opposing" && confrontation) {
+      const { read, ...clock } = confrontation;
+      body = (
+        <RyoConfrontPhone
+          {...clock}
+          answererName={answerer.name}
+          answererSlot={answerer.slot}
+          read={read}
+          canAct={isAssignedActor && connection === "connected"}
+          {...(isAssignedActor ? {} : { holderName: reader.name })}
+          busy={pressing || confrontationMs === 0}
+          onLock={() => press("lock-ryo-read")}
+          onChange={() =>
+            press("change-ryo-read", { decision: otherRyoRead(read) })
+          }
         />
       );
     } else if (role === "answering" || role === "opposing") {
-      const common = {
-        item,
+      const clock = {
         ...(seconds !== undefined ? { seconds } : {}),
         fraction,
-        canAct,
-        ...(!isAssignedActor && assignedName
-          ? { holderName: assignedName }
-          : {}),
-        sending,
         ...(replayControl ? { replay: replayControl } : {}),
       };
       body =
         role === "answering" ? (
-          <RyoPhoneChoose
-            {...common}
-            onPick={(optionId, label) => {
-              setMyPick(label);
-              submit({ kind: "answer", mode: "multiple_choice", optionId });
-            }}
-            number={number}
-            setNumber={setNumber}
-            onSendNumber={() => {
-              if (!number.trim() || !Number.isFinite(Number(number))) return;
-              setMyPick(number.trim());
-              submit({ kind: "answer", mode: "closest", value: Number(number) });
-            }}
+          <RyoAnswerPhone
+            {...clock}
+            item={item}
+            canAct={canAct}
+            {...(isAssignedActor ? {} : { holderName: answerer.name })}
+            picked={answerPick.value}
+            sending={sending}
+            onPick={answerPick.choose}
+            onSend={sendAnswer}
           />
         ) : (
-          <RyoPhoneRead
-            {...common}
-            answeringName={team(answeringTeamId)}
-            answeringSlot={answeringIdentity.slot}
-            onDecide={(decision) => {
-              setMyDecision(decision);
-              setMyPick(ryoDecisionRevealLabel(decision));
-              submit({ kind: "decision", decision });
-            }}
+          <RyoReadPhone
+            {...clock}
+            answererName={answerer.name}
+            answererSlot={answerer.slot}
+            canAct={
+              isAssignedActor && connection === "connected" && seconds !== 0
+            }
+            {...(isAssignedActor ? {} : { holderName: reader.name })}
+            picked={readPick.value}
+            onChoose={readPick.choose}
           />
         );
     } else {
@@ -922,7 +1048,6 @@ export function RyoGameplayPanel({
       <div
         className="flex min-h-0 flex-1 flex-col"
         data-testid="ryo-phone-controller"
-        data-my-decision={myDecision}
       >
         {body}
       </div>
@@ -934,6 +1059,7 @@ export function RyoGameplayPanel({
     teams,
     { answeringTeamId, opposingTeamId },
     { answer: answerLocked, decision: decisionLocked },
+    { answerer: answerer.name, reader: reader.name },
   );
 
   if (count && countStartAt !== undefined) {
@@ -949,52 +1075,37 @@ export function RyoGameplayPanel({
     );
   }
 
-  if (outcomePayload) {
-    const correct = outcomePayload.correct === true;
-    const answered = ryoAnswered(outcomePayload);
-    const decisionSubmitted = outcomePayload.decisionSubmitted !== false;
+  if (outcomePayload && outcome) {
+    const { selectedAnswer } = outcomePayload;
     const selected =
-      typeof outcomePayload.selectedAnswer === "string" ||
-      typeof outcomePayload.selectedAnswer === "number"
-        ? String(outcomePayload.selectedAnswer)
-        : "";
-    const afterTeams = ryoTvTeams(
-      teams,
-      {
-        answeringTeamId: outcomeAnsweringId,
-        opposingTeamId: outcomeOpposingId,
-      },
-      { answer: true, decision: true },
-    ).map((entry) => {
-      const delta = points[entry.id] ?? 0;
-      const answering = entry.id === outcomeAnsweringId;
-      return {
-        ...entry,
-        delta,
-        result: answering
-          ? {
-              tone: correct ? "right" : "wrong",
-              label: "اختاروا",
-              value: answered && selected ? selected : "ما جاوبوا",
-            }
-          : {
-              tone: delta > 0 ? "right" : "wrong",
-              label: "قالوا",
-              value: ryoDecisionText(
-                outcomePayload.decision,
-                decisionSubmitted,
-              ),
-            },
-      } as RyoTvAfterTeam;
-    }) as unknown as readonly [RyoTvAfterTeam, RyoTvAfterTeam];
+      outcome.answered &&
+      (typeof selectedAnswer === "string" || typeof selectedAnswer === "number")
+        ? String(selectedAnswer)
+        : undefined;
     return (
       <div className="flex min-h-0 flex-1 flex-col" data-testid="ryo-tv">
-        <RyoTvAfter
+        <RyoTvReveal
           {...(item ? { item } : {})}
           itemIndex={outcomeItemIndex}
           {...(scope ? { scope } : {})}
+          reader={reader}
+          answerer={answerer}
+          read={outcome.read}
+          {...(selected ? { selectedAnswer: selected } : {})}
           correctAnswer={String(outcomePayload.correctAnswer ?? "")}
-          teams={afterTeams}
+          correct={outcome.correct}
+          secretStamp={ryoSecretStamp(outcome.secret)}
+          ending={ryoEnding(outcome, reader.name)}
+          deltas={{
+            reader: points[outcomeOpposingId] ?? 0,
+            answerer: points[outcomeAnsweringId] ?? 0,
+          }}
+          shown={{
+            call: reached("call"),
+            answer: reached("answer"),
+            secret: reached("secret"),
+            ending: reached("ending"),
+          }}
           rayColor={rayColor}
           lastItem={lastItem}
           {...(navigatorName
@@ -1008,6 +1119,22 @@ export function RyoGameplayPanel({
               }
             : {})}
           {...(canAdvance ? { onAdvance: advance, advancing } : {})}
+        />
+      </div>
+    );
+  }
+
+  if (confrontation) {
+    return (
+      <div className="flex min-h-0 flex-1 flex-col" data-testid="ryo-tv">
+        <RyoTvConfrontation
+          {...confrontation}
+          {...(item ? { item } : {})}
+          itemIndex={itemIndex}
+          {...(scope ? { scope } : {})}
+          reader={reader}
+          answerer={answerer}
+          rayColor={rayColor}
         />
       </div>
     );

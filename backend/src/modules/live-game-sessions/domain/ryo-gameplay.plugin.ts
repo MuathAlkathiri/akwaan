@@ -108,6 +108,34 @@ export function holdRyoReveal(
   };
 }
 
+/**
+ * The confrontation: eight seconds in which the reader's word is on the shared
+ * screen and only they can still turn it around («ثابت» / «غيّرت رأيي»).
+ *
+ * It starts the moment both sides are done, and its end is one instant written
+ * to state (`deadlineAt`), so a restart, a reload or a change of mind never
+ * moves it. Pausing the challenge shifts it like any other future instant.
+ */
+export const RYO_CONFRONTATION_PHASE = 'confronting';
+export const RYO_CONFRONTATION_SECONDS = 8;
+/** «ثابت»: the reader stands by it, and the reveal comes at once. */
+export const RYO_LOCK_READ_COMMAND = 'lock-ryo-read';
+/** «غيّرت رأيي»: names the read it changes *to*, so a double press is one. */
+export const RYO_CHANGE_READ_COMMAND = 'change-ryo-read';
+/** The eight seconds ran out. Issued by the scheduler only. */
+export const RYO_END_CONFRONTATION_COMMAND = 'end-ryo-confrontation';
+/** The event both endings record; the session layer settles the item on it. */
+export const RYO_CONFRONTATION_ENDED_EVENT = 'ryo-confrontation-ended';
+
+export type RyoRead = 'steal' | 'trust';
+/** «أعرفها» / «بهبد»: what the answerer admits, shown only at the reveal. */
+export type RyoSecret = 'know' | 'guess';
+
+export const isRyoRead = (value: unknown): value is RyoRead =>
+  value === 'steal' || value === 'trust';
+const isRyoSecret = (value: unknown): value is RyoSecret =>
+  value === 'know' || value === 'guess';
+
 /** The `SafeQuestionMedia.type` value that denotes playable audio. */
 const AUDIO_MEDIA_KIND = 'audio';
 
@@ -364,15 +392,19 @@ function parse<T>(value: unknown, label: string): T {
 /**
  * When the last resolved item resolved, as the reveal card times itself.
  *
- * The outcome record carries no instant of its own; the score event minted in
- * the same transaction does, and it is what every surface reads `resolvedAt`
- * from. `undefined` when nothing has resolved yet or the record is unreadable.
+ * The record says so itself (`resolvedAt`), because an item can score nothing
+ * and then has no event to read an instant from. A record from before that field
+ * existed is read from the event it always had. `undefined` when nothing has resolved yet or the record is unreadable.
  */
 function ryoLastResolvedAt(state: GameplayModeState): string | undefined {
   try {
     const results = JSON.parse(String(state.resultsJson ?? '[]')) as unknown;
     if (!Array.isArray(results) || results.length === 0) return undefined;
-    const latest = results[results.length - 1] as { scoreEventJson?: unknown };
+    const latest = results[results.length - 1] as {
+      resolvedAt?: unknown;
+      scoreEventJson?: unknown;
+    };
+    if (typeof latest?.resolvedAt === 'string') return latest.resolvedAt;
     if (typeof latest?.scoreEventJson !== 'string') return undefined;
     const event = JSON.parse(latest.scoreEventJson) as { createdAt?: unknown };
     return typeof event?.createdAt === 'string' ? event.createdAt : undefined;
@@ -419,10 +451,8 @@ export function advanceRyoChallengeState(
   scoreEvent: Record<string, unknown> | Record<string, unknown>[],
   result: GameplayModeState,
 ): GameplayModeState {
-  // An item can mint more than one event: the deciding team's read always,
-  // and the answering team's point when it was doubted and right anyway
-  // («شاكك فيهم» + a correct answer). Every one is kept — only the first used
-  // to be, which silently dropped that second point.
+  // An item mints one event per point it paid: the right read's, the right
+  // answer's, both, or none at all. Every one is kept.
   const minted = Array.isArray(scoreEvent) ? scoreEvent : [scoreEvent];
   const events = parse<Record<string, unknown>[]>(
     state.scoreEventsJson ?? '[]',
@@ -435,9 +465,9 @@ export function advanceRyoChallengeState(
   events.push(...minted);
   results.push({
     ...result,
-    // The deciding team's event, kept under its old name: it times the reveal
-    // and older readers expect exactly one.
-    scoreEventJson: JSON.stringify(minted[0]),
+    // The first event under its old name, for readers that expect exactly one.
+    // Absent when the item scored nothing.
+    ...(minted.length ? { scoreEventJson: JSON.stringify(minted[0]) } : {}),
     itemScoreEventsJson: JSON.stringify(minted),
   });
   const currentItemIndex = Number(state.currentItemIndex ?? 0) + 1;
@@ -476,7 +506,9 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
 
 function validateRound(state: GameplayModeState): GameplayModeState {
   if (
-    !['collecting', 'resolved', 'completed'].includes(String(state.phase)) ||
+    !['collecting', RYO_CONFRONTATION_PHASE, 'resolved', 'completed'].includes(
+      String(state.phase),
+    ) ||
     typeof state.itemIndex !== 'number' ||
     typeof state.answeringTeamId !== 'string' ||
     typeof state.opposingTeamId !== 'string'
@@ -505,6 +537,9 @@ function submission(payload: GameplayCommandPayload): GameplayCommandPayload {
       kind: 'answer',
       mode: 'multiple_choice',
       optionId: payload.optionId,
+      // Absent from a phone still on the page it loaded before the secret
+      // existed: the answer counts and the secret reads «بدون اعتراف!».
+      ...(isRyoSecret(payload.secret) ? { secret: payload.secret } : {}),
     };
   if (
     payload.kind === 'answer' &&
@@ -555,7 +590,120 @@ function actorSubmission(
       'Only the assigned player may take this action for the team',
     );
   }
+  if (
+    valid.kind === 'answer' &&
+    valid.mode === 'multiple_choice' &&
+    !ryoOptionExists(prompt, String(valid.optionId))
+  ) {
+    throw new LiveSessionDomainError(
+      'INVALID_RYO_SUBMISSION',
+      'The chosen option does not belong to this question',
+    );
+  }
   return valid;
+}
+
+/** Whether the question in play offers this option. */
+export function ryoOptionExists(
+  prompt: Pick<GameplayPromptState, 'internalPayload'>,
+  optionId: string,
+): boolean {
+  if (typeof prompt.internalPayload.itemJson !== 'string') return true;
+  const item = parse<{ options?: unknown }>(
+    prompt.internalPayload.itemJson,
+    'item',
+  );
+  return (
+    Array.isArray(item.options) &&
+    item.options.some(
+      (option: unknown) =>
+        String((option as { id?: unknown } | null)?.id) === optionId,
+    )
+  );
+}
+
+/**
+ * The reader's two presses during the confrontation, and its end.
+ *
+ * None of them scores anything here. An ending returns the state untouched
+ * under `RYO_CONFRONTATION_ENDED_EVENT`, and the session layer settles the item
+ * in the same transaction; the guard on the runtime revision is what makes a
+ * press that races the clock, or another press, lose cleanly.
+ */
+function handleRyoConfrontation(
+  context: GameplayPluginContext,
+  command: {
+    type: string;
+    payload: GameplayCommandPayload;
+    runtimeState: GameplayModeState;
+    roundState: GameplayModeState;
+  },
+): GameplayCommandResult {
+  const runtimeState = validateRuntime(command.runtimeState ?? {});
+  const roundState = validateRound(command.roundState ?? {});
+  const endsAt = Date.parse(String(runtimeState.deadlineAt ?? ''));
+  const now = (context.now ?? new Date()).getTime();
+  if (
+    runtimeState.phase !== RYO_CONFRONTATION_PHASE ||
+    !Number.isFinite(endsAt)
+  ) {
+    throw new LiveSessionDomainError(
+      'RYO_CONFRONTATION_OVER',
+      'There is no confrontation to act in',
+    );
+  }
+  const ended = {
+    runtimeState,
+    roundState,
+    eventType: RYO_CONFRONTATION_ENDED_EVENT,
+    eventPayload: { itemIndex: Number(roundState.itemIndex) },
+    effects: [],
+  };
+  if (command.type === RYO_END_CONFRONTATION_COMMAND) {
+    if (now < endsAt) {
+      throw new LiveSessionDomainError(
+        'RYO_CONFRONTATION_RUNNING',
+        'The confrontation has not run out yet',
+      );
+    }
+    return ended;
+  }
+  const { deciderParticipantId } = ryoAssignedParticipants(runtimeState);
+  if (
+    !context.submitterParticipantId ||
+    context.submitterParticipantId !== deciderParticipantId
+  ) {
+    throw new LiveSessionDomainError(
+      'RYO_NOT_ASSIGNED_PARTICIPANT',
+      'Only the assigned player may take this action for the team',
+    );
+  }
+  // The last instant belongs to the clock: whoever reads the stored end agrees.
+  if (now >= endsAt) {
+    throw new LiveSessionDomainError(
+      'RYO_CONFRONTATION_OVER',
+      'The confrontation has already ended',
+    );
+  }
+  if (command.type === RYO_LOCK_READ_COMMAND) return ended;
+  const read = command.payload.decision as RyoRead;
+  const changed = read !== runtimeState.confrontationRead;
+  return {
+    runtimeState: {
+      ...runtimeState,
+      ...(changed
+        ? {
+            confrontationRead: read,
+            confrontationReadChanged: true,
+            confrontationReaderId: context.submitterParticipantId,
+          }
+        : {}),
+    },
+    roundState,
+    eventType: 'ryo-read-changed',
+    eventPayload: { itemIndex: Number(roundState.itemIndex) },
+    effects: [],
+  };
 }
 
 /**
@@ -689,6 +837,9 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     source: 'runtime-state',
     commandType: 'advance-ryo-item',
     activePhases: [RYO_REVEAL_PHASE],
+    commandTypeByPhase: {
+      [RYO_CONFRONTATION_PHASE]: 'end-ryo-confrontation',
+    },
   },
   createInitialRuntimeState: (context) =>
     validateRuntime(context.initialState ?? {}),
@@ -708,46 +859,77 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   validateRuntimeState: validateRuntime,
   validateRoundState: validateRound,
   /**
-   * Two mode commands.
+   * The mode commands.
    *
-   * Answers and decisions are *interaction submissions*, not mode commands —
-   * they are collected blind and resolved together. Replay is neither: it
+   * Answers and first reads are *interaction submissions*, not mode commands —
+   * they are collected blind. The reader's two presses in the confrontation are
+   * mode commands, because by then the read is public. Replay is neither: it
    * changes nothing that is scored, so putting it on the mode-command path
    * keeps the submission set exactly as it was. Advancing past a reveal is the
    * host's, the answering team's navigator's (see `ryoNavigator`), or — when
    * the hold ends — the scheduler's under the host's identity.
    */
   command: (type) =>
-    type === 'advance-ryo-item'
+    type === 'lock-ryo-read'
       ? {
           type,
-          // The host's «السؤال N», the scheduler when the hold ends (as the
-          // host), or the answering team's navigator from their phone.
-          authorization: 'controller-or-ryo-navigator',
+          authorization: 'connected-player',
           allowedRoundStatuses: ['active'],
           validatePayload: () => ({}),
         }
-      : type === 'request-ryo-replay'
+      : type === 'change-ryo-read'
         ? {
             type,
-            authorization: 'controller-or-connected-player',
+            authorization: 'connected-player',
             allowedRoundStatuses: ['active'],
             validatePayload: (payload) => {
-              const value = payload as { itemIndex?: unknown };
-              if (
-                typeof value?.itemIndex !== 'number' ||
-                !Number.isInteger(value.itemIndex) ||
-                value.itemIndex < 0
-              ) {
+              const decision = (payload as { decision?: unknown })?.decision;
+              if (!isRyoRead(decision)) {
                 throw new LiveSessionDomainError(
                   'INVALID_GAMEPLAY_COMMAND',
-                  'A replay request must name the item it is replaying',
+                  'A changed read must name what it changes to',
                 );
               }
-              return { itemIndex: value.itemIndex };
+              return { decision };
             },
           }
-        : undefined,
+        : type === 'end-ryo-confrontation'
+          ? {
+              type,
+              authorization: 'internal',
+              allowedRoundStatuses: ['active'],
+              validatePayload: () => ({}),
+            }
+          : type === 'advance-ryo-item'
+            ? {
+                type,
+                // The host's «السؤال N», the scheduler when the hold ends (as the
+                // host), or the answering team's navigator from their phone.
+                authorization: 'controller-or-ryo-navigator',
+                allowedRoundStatuses: ['active'],
+                validatePayload: () => ({}),
+              }
+            : type === 'request-ryo-replay'
+              ? {
+                  type,
+                  authorization: 'controller-or-connected-player',
+                  allowedRoundStatuses: ['active'],
+                  validatePayload: (payload) => {
+                    const value = payload as { itemIndex?: unknown };
+                    if (
+                      typeof value?.itemIndex !== 'number' ||
+                      !Number.isInteger(value.itemIndex) ||
+                      value.itemIndex < 0
+                    ) {
+                      throw new LiveSessionDomainError(
+                        'INVALID_GAMEPLAY_COMMAND',
+                        'A replay request must name the item it is replaying',
+                      );
+                    }
+                    return { itemIndex: value.itemIndex };
+                  },
+                }
+              : undefined,
   /**
    * Authorise one replay of the current clip.
    *
@@ -759,6 +941,13 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
   handleCommand(context, command) {
     if (command.type === RYO_ADVANCE_COMMAND) {
       return advanceRyoPastReveal(context, command);
+    }
+    if (
+      command.type === RYO_LOCK_READ_COMMAND ||
+      command.type === RYO_CHANGE_READ_COMMAND ||
+      command.type === RYO_END_CONFRONTATION_COMMAND
+    ) {
+      return handleRyoConfrontation(context, command);
     }
     if (command.type !== 'request-ryo-replay') {
       throw new LiveSessionDomainError(
@@ -900,6 +1089,15 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       typeof valid.deadlineAt === 'string'
         ? { revealEndsAt: valid.deadlineAt }
         : {}),
+      // The reader's word becomes public here and not a moment earlier. The
+      // answer and the secret still are not: they arrive with the outcome.
+      ...(valid.phase === RYO_CONFRONTATION_PHASE
+        ? {
+            confrontationEndsAt: String(valid.deadlineAt ?? ''),
+            confrontationRead: String(valid.confrontationRead ?? ''),
+            confrontationReadChanged: valid.confrontationReadChanged === true,
+          }
+        : {}),
       scoreEventsJson: valid.scoreEventsJson ?? '[]',
       resultsJson: valid.resultsJson ?? '[]',
       // The cooldown the server actually enforces, published so a client can
@@ -914,7 +1112,28 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       ...ryoAssignedParticipants(valid),
     };
   },
-  projectRoundState: validateRound,
+  /**
+   * Named field by field, like the runtime projection above: whatever a later
+   * change writes to the round stays on the server until it is listed here.
+   */
+  projectRoundState(state) {
+    const valid = validateRound(state);
+    const projected: GameplayModeState = {};
+    for (const field of [
+      'phase',
+      'itemIndex',
+      'answeringTeamId',
+      'opposingTeamId',
+      'answererParticipantId',
+      'deciderParticipantId',
+      'audioReplaySequence',
+      'audioReplayAt',
+      'audioReplayItemIndex',
+    ]) {
+      if (valid[field] !== undefined) projected[field] = valid[field];
+    }
+    return projected;
+  },
   /**
    * Fair-start: the three surfaces that must acknowledge before RYO presents.
    *
@@ -1160,9 +1379,9 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
      * The drama of this mechanic is watching the opponent commit before you do, so
      * every actor sees that a submission exists and its `kind` — which follows from
      * the two sides' roles, and those are already on the screen. The choice itself
-     * (`decision`, `optionId`, `value`) is never projected to *anyone*, not even its
-     * own author: it reaches a client for the first time inside the simultaneous
-     * outcome.
+     * (`decision`, `optionId`, `value`, `secret`) is never projected here to
+     * *anyone*. Its own author gets it back separately (`ryoOwnChoice`), so a
+     * reloaded phone returns to the same place.
      *
      * Only *live* submissions are projected. A withdrawn or superseded one is dropped
      * entirely rather than published with its status, for two reasons that are the
@@ -1178,7 +1397,7 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
       }
       return { status: value.status, kind: value.payload.kind };
     },
-    createOutcome(submissions, _now, prompt) {
+    createOutcome(submissions, now, prompt) {
       const answer = submissions.find((s) => s.payload.kind === 'answer');
       const decision = submissions.find((s) => s.payload.kind === 'decision');
       const item = parse<Record<string, unknown>>(
@@ -1216,12 +1435,23 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         item.answerMode === 'multiple_choice'
           ? optionLabel(item, String(item.correctOptionId ?? ''))
           : String(correctAnswer ?? '');
-      const opponentDecision = decision?.payload.decision ?? 'trust';
+      const read = isRyoRead(decision?.payload.decision)
+        ? decision.payload.decision
+        : null;
+      const secret = isRyoSecret(answerPayload?.secret)
+        ? answerPayload.secret
+        : null;
+      // Whoever actually acted is who the reveal names; the assigned player only
+      // when nobody did.
       const answererParticipantId = String(
-        prompt?.internalPayload.answererParticipantId ?? '',
+        answer?.participantId ??
+          prompt?.internalPayload.answererParticipantId ??
+          '',
       );
       const deciderParticipantId = String(
-        prompt?.internalPayload.deciderParticipantId ?? '',
+        decision?.participantId ??
+          prompt?.internalPayload.deciderParticipantId ??
+          '',
       );
       return {
         outcome: {
@@ -1231,11 +1461,12 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             selectedAnswer: selectedAnswerText || null,
             correctAnswer: correctAnswerText,
             correct,
-            decision: opponentDecision,
-            // Whether each side actually acted before the window closed. A
-            // missing read is still *scored* as «شاكك فيهم» (`decision` above
-            // says so); these let a recap say «ما جاوبوا» / «ما قرروا» instead
-            // of presenting the default as a choice somebody made.
+            // `null` when nobody read: it scores nothing and is shown as missing.
+            decision: read,
+            // `null` when the answer was picked but never sent with its secret.
+            secret,
+            resolvedAt: now.toISOString(),
+            // Whether each side actually acted before the window closed.
             answerSubmitted: Boolean(answer),
             decisionSubmitted: Boolean(decision),
             itemIndex: Number(item.itemIndex ?? 0),
@@ -1255,15 +1486,17 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
             deciderParticipantId,
             /**
              * Who the point went to, decided here rather than on a screen.
-             * The payoff turns on one question — did the read match the
-             * outcome — and a surface that worked that out for itself would
+             * The reading team's point turns on one question — did the read
+             * match the outcome — and a surface that worked that out for itself would
              * start lying the day the rule moved, so the record carries the
              * answer and every recap reads it.
              */
-            readMatchedOutcome: ryoReadMatchedOutcome(
-              String(opponentDecision).toUpperCase() as 'STEAL' | 'TRUST',
-              correct,
-            ),
+            readMatchedOutcome: read
+              ? ryoReadMatchedOutcome(
+                  read.toUpperCase() as 'STEAL' | 'TRUST',
+                  correct,
+                )
+              : false,
           },
           teamPayload: {},
           participantPayload: {},
@@ -1276,7 +1509,7 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
               itemIndex: item.itemIndex,
               selectedAnswer,
               correctAnswer,
-              decision: String(opponentDecision).toUpperCase(),
+              decision: read ? read.toUpperCase() : null,
               correct,
             }),
           },
