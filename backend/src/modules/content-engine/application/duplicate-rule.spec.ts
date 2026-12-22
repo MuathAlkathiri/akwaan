@@ -88,6 +88,7 @@ describe('the duplicate rule', () => {
       'laqatha',
       'odd-piece',
       'qassa-athar',
+      'travel-call',
     ]);
     expect([...QUESTION_MECHANICS].sort()).toEqual([
       'closest',

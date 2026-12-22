@@ -96,6 +96,8 @@ export const FAILURE_REASON_LABELS: Record<string, string> = {
     "الوسيط الأصلي مطلوب. ارفعه ثم راجعه قبل اعتماد السؤال.",
   MEDIA_DISCOVERY_NO_CONFIDENT_MATCH:
     "ما لقينا صورة نتأكد إنها للموضوع نفسه. اختر من المقترحات تحت أو ارفع صورة.",
+  MEDIA_LICENCE_NOT_STATED:
+    "لقينا صور للمكان، بس ما فيها رخصة واضحة أو اسم المصور. ارفع صورة رخصتها معروفة.",
   MEDIA_DISCOVERY_NO_RESULT: "البحث ما لقى أي صورة. ارفع صورة من عندك.",
   MEDIA_DISCOVERY_UNAVAILABLE:
     "مصادر الصور ما ردّت وقت البحث. ارفع صورة أو جرّب دفعة ثانية.",

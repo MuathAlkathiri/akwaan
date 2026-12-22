@@ -1,0 +1,102 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { BatchQuickReview } from "@/features/content-engine-review/batch-quick-review";
+import type { ReviewCandidate } from "@/features/content-engine-review/types";
+
+const map = vi.fn((_props: Record<string, unknown>) => <div data-testid="map" />);
+vi.mock("@/features/live-game-session/components/travel-call-map", () => ({
+  TravelCallMap: (props: Record<string, unknown>) => map(props),
+}));
+
+const ARTICLE = "https://en.wikipedia.org/wiki/Mount_Fuji";
+
+/**
+ * رسالة من المسافر from the engine (2026-12-23): the owner does not know
+ * geography, so the card shows the point on the game's own map beside
+ * everything the players will meet.
+ */
+const place = (visualCheck: Record<string, unknown> = { status: "clear" }): ReviewCandidate =>
+  ({
+    candidateId: "p1",
+    reviewStatus: "pending",
+    reviewRevision: 0,
+    mediaReviewRevision: 1,
+    authoring: { travelCallPlace: { article: ARTICLE } },
+    mediaPlan: [
+      {
+        slotKey: "place-photo",
+        purpose: "gameplay",
+        required: true,
+        status: "resolved",
+        asset: { url: "https://cdn.example/fuji.jpg" },
+        provenance: {
+          acquisition: "retrieve",
+          provider: "wikimedia-commons",
+          licenceNote: "CC BY-SA 4.0 — by Someone — via wikimedia-commons",
+        },
+        visualCheck,
+      },
+    ],
+    draft: {
+      prompt: { ar: "وين هذا المكان؟" },
+      answerPayload: { mode: "travel_call" },
+      mechanicPayload: {
+        variant: "travel-call",
+        mapKey: "east-asia",
+        placeName: { ar: "جبل فوجي", en: "Mount Fuji" },
+        country: { ar: "اليابان", en: "Japan" },
+        lat: 35.36,
+        lng: 138.73,
+        forbidden: [
+          { label: "فوجي", forms: ["فوجي", "Fuji"] },
+          { label: "اليابان", forms: ["اليابان", "Japan"] },
+          { label: "بركان", forms: ["بركان"] },
+        ],
+        clues: [{ ar: "الصعب" }, { ar: "الوسط" }, { ar: "السهل" }],
+      },
+    },
+  }) as unknown as ReviewCandidate;
+
+const show = (candidate: ReviewCandidate) => {
+  render(<BatchQuickReview candidates={[candidate]} onChanged={vi.fn()} onOpenDetail={vi.fn()} />);
+  return within(screen.getByTestId("batch-card-p1"));
+};
+
+describe("a رسالة من المسافر candidate on the batch screen", () => {
+  beforeEach(() => {
+    map.mockClear();
+  });
+
+  it("shows the place, its point on the game's map, the words and the clues in order", () => {
+    const card = show(place());
+    expect(card.getByTestId("batch-card-answer")).toHaveTextContent("جبل فوجي، اليابان");
+    expect(map.mock.calls[0][0]).toMatchObject({
+      mapKey: "east-asia",
+      answer: { lat: 35.36, lng: 138.73 },
+      pins: [],
+    });
+    expect(map.mock.calls[0][0]).not.toHaveProperty("onPin");
+    const words = card.getAllByTestId("travel-call-word").map((node) => node.textContent);
+    expect(words).toHaveLength(3);
+    expect(words[0]).toContain("فوجي");
+    expect(words[0]).toContain("Fuji");
+    expect(card.getAllByTestId("travel-call-clue").map((node) => node.textContent)).toEqual([
+      "الصعب",
+      "الوسط",
+      "السهل",
+    ]);
+  });
+
+  it("links the article and names the photo's licence", () => {
+    const card = show(place());
+    expect(card.getByTestId("travel-call-source")).toHaveAttribute("href", ARTICLE);
+    expect(card.getByTestId("travel-call-licence")).toHaveTextContent("CC BY-SA 4.0 — by Someone");
+  });
+
+  it("says so when there is writing in the photo", () => {
+    expect(show(place()).queryByTestId("travel-call-readable-text")).toBeNull();
+    screen.getByTestId("batch-card-p1").remove();
+    const card = show(place({ status: "clear", readableText: "BUS 12" }));
+    expect(card.getByTestId("travel-call-readable-text")).toHaveTextContent("BUS 12");
+  });
+});

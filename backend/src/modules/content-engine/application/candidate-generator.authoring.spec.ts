@@ -989,6 +989,9 @@ describe('buildPrompt', () => {
       // لا تحرقها, the same way: composed from verified dish records, never
       // asked of the model (2026-12-10).
       la_tahriqha: 'la-tahriqha-v1',
+      // رسالة من المسافر: the engine draws the place, the model writes the
+      // clues and forbidden words from its article (2026-12-23).
+      travel_call: 'travel-call-v1',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();
