@@ -396,6 +396,8 @@ export const TRAVEL_CALL_ROUND_SECONDS = 45;
 /** Character form: one clue every 12 s, and 12 s after the last. */
 export const TRAVEL_CALL_CLUE_SECONDS = 12;
 export const TRAVEL_CALL_REVEAL_HOLD_SECONDS = 10;
+/** How long a traveller who dropped has to be back before a teammate goes. */
+export const TRAVEL_CALL_TAKEOVER_SECONDS = 5;
 /** What a traveller may write in one round. */
 export const TRAVEL_CALL_MAX_MESSAGES = 5;
 export const TRAVEL_CALL_MESSAGE_CHARACTERS = 60;

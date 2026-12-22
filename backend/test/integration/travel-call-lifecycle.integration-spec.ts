@@ -36,6 +36,7 @@ import {
   JoinLiveSession,
   SetParticipantReadiness,
 } from '../../src/modules/live-game-sessions/application/live-participant.use-cases';
+import { TokenLedgerService } from '../../src/modules/entitlements/application/token-ledger.service';
 import { UpdateParticipantPresence } from '../../src/modules/live-game-sessions/application/update-participant-presence.use-case';
 import { GameplayDeadlineScheduler } from '../../src/modules/live-game-sessions/application/gameplay-deadline.scheduler';
 import { GetGameplayRuntime } from '../../src/modules/live-game-sessions/application/gameplay-runtime.queries';
@@ -65,7 +66,6 @@ type MatchSnapshot = LiveGameSessionSnapshot & {
 };
 
 const SLOT = WorldChallengeSlotKey.SLOT_1;
-const PER_TEAM = 2;
 const ROME = { lat: 41.8902, lng: 12.4922 };
 const PARIS = { lat: 48.8566, lng: 2.3522 };
 
@@ -92,6 +92,13 @@ describe('رسالة من المسافر lifecycle integration', () => {
         .id,
     );
     ({ worldId, scopeIds } = await seedWorld());
+    // One Match for every test here; an account starts with fewer.
+    await app.get(TokenLedgerService).grant({
+      accountId: controllerId,
+      amount: 10,
+      reason: 'admin.grant',
+      idempotencyKey: 'travel-call-lifecycle',
+    });
   }, 240_000);
 
   beforeEach(async () => {
@@ -280,7 +287,8 @@ describe('رسالة من المسافر lifecycle integration', () => {
       .collection('content_exposures')
       .countDocuments({ state: 'exposed' });
 
-  const startSession = async () => {
+  /** How many players each team has; one in either is the character form. */
+  const startSession = async (playersPerTeam: [number, number] = [2, 1]) => {
     const created = unwrap<{ snapshot: LiveGameSessionSnapshot }>(
       await bearer(http().post('/live-game-sessions'))
         .send({
@@ -298,7 +306,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
     const roster: LiveSessionActor[][] = [];
     for (const [teamIndex, team] of created.teams.entries()) {
       const members: LiveSessionActor[] = [];
-      for (let seat = 0; seat < PER_TEAM; seat += 1) {
+      for (let seat = 0; seat < playersPerTeam[teamIndex]; seat += 1) {
         const joined = await app.get(JoinLiveSession).execute({
           joinCode: access.joinCode,
           displayName: `لاعب ${teamIndex + 1}-${seat + 1}`,
@@ -356,15 +364,19 @@ describe('رسالة من المسافر lifecycle integration', () => {
       await bearer(http().get(matchRoute(sessionId))).expect(200),
     );
   const launch = async (sessionId: string) => {
-    await bearer(http().post(matchRoute(sessionId, '/unified')))
-      .send({
-        occurrences: [0, 1, 2].map((occurrenceIndex) => ({
-          occurrenceIndex,
-          worldId,
-          selectedScopeIds: scopeIds,
-        })),
-      })
-      .expect(201);
+    const created = await bearer(
+      http().post(matchRoute(sessionId, '/unified')),
+    ).send({
+      occurrences: [0, 1, 2].map((occurrenceIndex) => ({
+        occurrenceIndex,
+        worldId,
+        selectedScopeIds: scopeIds,
+      })),
+    });
+    if (created.status !== 201)
+      throw new Error(
+        `match: ${created.status} ${JSON.stringify(created.body)}`,
+      );
     let selectingTeamId = '';
     for (const path of ['prepare', 'launch']) {
       const current = await snapshot(sessionId);
@@ -412,7 +424,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
     sessionId: string,
     actor: LiveSessionActor,
     commandType: string,
-    payload: Record<string, number> = {},
+    payload: Record<string, number | string> = {},
   ) => {
     const current = await runtime(sessionId);
     return app.get(SubmitGameplayCommand).execute({
@@ -432,8 +444,8 @@ describe('رسالة من المسافر lifecycle integration', () => {
       .modeState;
 
   /**
-   * Brings the server's next wake-up forward to now, moving the round's end by
-   * the same amount, then leaves the production scheduler to find it.
+   * Brings the server's next wake-up forward to now, moving every other time in
+   * the round by the same amount, then leaves the production scheduler to find it.
    */
   const passTime = async (
     sessionId: string,
@@ -449,10 +461,11 @@ describe('رسالة من المسافر lifecycle integration', () => {
     await database.collection('gameplay_runtimes').updateOne(
       { runtimeId: document!.runtimeId },
       {
-        $set: {
-          'state.runtimeState.deadlineAt': earlier(state.deadlineAt),
-          'state.runtimeState.endsAt': earlier(state.endsAt) ?? null,
-        },
+        $set: Object.fromEntries(
+          ['deadlineAt', 'endsAt', 'briefingUntil', 'gatherUntil'].map(
+            (key) => [`state.runtimeState.${key}`, earlier(state[key]) ?? null],
+          ),
+        ),
       },
     );
     await app.get(GameplayDeadlineScheduler).synchronize(sessionId);
@@ -472,23 +485,51 @@ describe('رسالة من المسافر lifecycle integration', () => {
     return passTime(sessionId, (state) => state.phase === 'playing');
   };
 
+  type Session = Awaited<ReturnType<typeof startSession>>;
+  /** Who holds one of a team's roles now, as the actor their phone is. */
+  const roleOf = async (
+    session: Session,
+    teamIndex: number,
+    role: 'travellerId' | 'holderId',
+  ) => {
+    const state = await rawState(session.sessionId);
+    const id = (
+      JSON.parse(String(state.rolesJson)) as Record<
+        string,
+        Record<typeof role, string | null>
+      >
+    )[session.teamIds[teamIndex]][role];
+    return session.roster[teamIndex].find(
+      (member) => member.participantId === id,
+    )!;
+  };
+  /** Both travellers' photos have loaded, so the 45 seconds are running. */
+  const photosReady = async (session: Session) => {
+    const { roundIndex } = await rawState(session.sessionId);
+    for (const teamIndex of [0, 1])
+      await command(
+        session.sessionId,
+        await roleOf(session, teamIndex, 'travellerId'),
+        'ready-travel-call-photo',
+        { roundIndex: Number(roundIndex) },
+      );
+  };
+  const openTraveller = async (session: Session) => {
+    await present(session.sessionId);
+    await passTime(session.sessionId, (state) => state.phase === 'briefing');
+    await photosReady(session);
+    expect((await rawState(session.sessionId)).phase).toBe('playing');
+  };
+
   const lock = async (
-    session: Awaited<ReturnType<typeof startSession>>,
+    session: Session,
     teamIndex: number,
     at: { lat: number; lng: number },
   ) => {
     const state = await rawState(session.sessionId);
-    const { holderId } = (
-      JSON.parse(String(state.rolesJson)) as Record<
-        string,
-        { holderId: string }
-      >
-    )[session.teamIds[teamIndex]];
     await command(
       session.sessionId,
-      session.roster[teamIndex].find(
-        (member) => member.participantId === holderId,
-      )!,
+      await roleOf(session, teamIndex, 'holderId'),
       'lock-travel-call-pin',
       { roundIndex: Number(state.roundIndex), ...at },
     );
@@ -547,15 +588,16 @@ describe('رسالة من المسافر lifecycle integration', () => {
   }, 120_000);
 
   it('plays three rounds and gives the Match exactly one point', async () => {
-    const session = await startSession();
+    const session = await startSession([2, 2]);
     await launch(session.sessionId);
     const [teamA, teamB] = session.teamIds;
-    await open(session.sessionId);
-    for (const [a, b] of [
+    await openTraveller(session);
+    for (const [index, [a, b]] of [
       [ROME, PARIS],
       [ROME, ROME],
       [ROME, PARIS],
-    ]) {
+    ].entries()) {
+      if (index > 0) await photosReady(session);
       await lock(session, 0, a);
       await lock(session, 1, b);
       expect((await rawState(session.sessionId)).phase).toBe('revealed');
@@ -566,9 +608,9 @@ describe('رسالة من المسافر lifecycle integration', () => {
         round.teams.map((team) => team.points),
       ),
     ).toEqual([
-      [3, 0],
+      [3, 1],
       [3, 3],
-      [3, 0],
+      [3, 1],
     ]);
 
     const finished = await snapshot(session.sessionId);
@@ -576,7 +618,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
     expect(finished.match.challengeResult).toMatchObject({
       challengeKey: TRAVEL_CALL_SLUG,
       winnerTeamId: teamA,
-      details: { mechanicTotals: { [teamA]: 9, [teamB]: 3 } },
+      details: { mechanicTotals: { [teamA]: 9, [teamB]: 5 } },
     });
     expect(finished.match.challengeHistory).toHaveLength(1);
     const totals = (
@@ -589,6 +631,92 @@ describe('رسالة من المسافر lifecycle integration', () => {
     ).toBe(0);
     expect(await exposedCount()).toBe(3);
   }, 120_000);
+
+  it('shows the photo and the words to the two travellers’ real snapshots only', async () => {
+    const session = await startSession([3, 2]);
+    await launch(session.sessionId);
+    await openTraveller(session);
+    const place = await currentPlace(session.sessionId);
+    const roundIndex = 0;
+    const [travellerA, travellerB] = [
+      await roleOf(session, 0, 'travellerId'),
+      await roleOf(session, 1, 'travellerId'),
+    ];
+    const say = (actor: LiveSessionActor, text: string) =>
+      command(session.sessionId, actor, 'send-travel-call-message', {
+        roundIndex,
+        text,
+      });
+    const answer = await say(travellerA, 'برج مايل');
+    // What the sender's own phone gets back carries it too.
+    expect(JSON.stringify(answer)).toContain('برج مايل');
+    await say(travellerB, `أنا في ${place.forbidden[0].forms[0]} الحين`);
+
+    for (const actor of [controller(), ...session.roster.flat()]) {
+      const text = JSON.stringify(
+        await app.get(GetGameplayRuntime).execute(session.sessionId, actor),
+      );
+      const travels = [travellerA, travellerB].includes(actor);
+      const holds = (secret: string, may: boolean) =>
+        expect([secret, text.includes(secret)]).toEqual([secret, may]);
+      holds('secret-photo', travels);
+      holds(place.forbidden[0].label, travels);
+      holds('برج مايل', session.roster[0].includes(actor));
+      holds('الحين', actor === travellerB);
+      for (const secret of [
+        place.placeName,
+        place.country,
+        String(place.lat),
+        ...place.clues,
+      ])
+        holds(secret, false);
+    }
+  }, 60_000);
+
+  it('replaces a traveller who drops after 5 real seconds, with no command to wake it', async () => {
+    const session = await startSession([3, 2]);
+    await launch(session.sessionId);
+    await openTraveller(session);
+    const dropped = await roleOf(session, 0, 'travellerId');
+    const holder = await roleOf(session, 0, 'holderId');
+    const before = await rawState(session.sessionId);
+    const leave = Date.now();
+    await app
+      .get(UpdateParticipantPresence)
+      .disconnected(
+        session.sessionId,
+        dropped.participantId!,
+        `socket-${dropped.participantId}`,
+      );
+    expect((await rawState(session.sessionId)).rolesJson).toBe(
+      before.rolesJson,
+    );
+
+    // Nothing from here on but reading the database.
+    while (
+      (await rawState(session.sessionId)).rolesJson === before.rolesJson &&
+      Date.now() - leave < 15_000
+    )
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    const waited = Date.now() - leave;
+    expect(waited).toBeGreaterThanOrEqual(5_000);
+    expect(waited).toBeLessThan(9_000);
+
+    const after = await rawState(session.sessionId);
+    expect(after).toMatchObject({
+      phase: 'playing',
+      endsAt: before.endsAt,
+      deadlineAt: before.endsAt,
+    });
+    const replacement = await roleOf(session, 0, 'travellerId');
+    expect(replacement).not.toBe(dropped);
+    expect((await roleOf(session, 0, 'holderId')).participantId).toBe(
+      holder.participantId,
+    );
+    expect(
+      String((await projection(session.sessionId, replacement)).travellerJson),
+    ).toContain('secret-photo');
+  }, 60_000);
 
   it('leaves the third place unused when the room stops in round 2', async () => {
     const session = await startSession();

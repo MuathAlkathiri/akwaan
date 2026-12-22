@@ -74,3 +74,35 @@ export function pickRoles(input: {
     holderId: inTurn.find((id) => connected.has(id)) ?? inTurn[0] ?? '',
   };
 }
+
+/** Who travels for the rest of a round when its traveller has not come back. */
+export function replacementTraveller(input: {
+  roundIndex: number;
+  roster: readonly string[];
+  connected: ReadonlySet<string>;
+  holderId: string;
+  travelled: readonly (string | null)[];
+}): string | null {
+  return pickTraveller({
+    ...input,
+    roster: input.roster.filter((id) => id !== input.holderId),
+  });
+}
+
+/**
+ * Who takes the map from a holder who has gone: the captain, else the next in
+ * join order. Nobody who has seen this round's photo, so possibly nobody.
+ */
+export function replacementHolder(input: {
+  roster: readonly string[];
+  connected: ReadonlySet<string>;
+  holderId: string;
+  captainId?: string;
+  seen: readonly (string | null)[];
+}): string | null {
+  const { roster, connected, holderId, captainId, seen } = input;
+  const free = from(roster, roster.indexOf(holderId) + 1).filter(
+    (id) => id !== holderId && connected.has(id) && !seen.includes(id),
+  );
+  return free.find((id) => id === captainId) ?? free[0] ?? null;
+}

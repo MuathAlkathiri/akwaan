@@ -168,6 +168,35 @@ export class TravelCallGame {
     return this;
   }
 
+  /** What the server is told when somebody comes, goes, or is made captain. */
+  roster(captain?: { teamId: string; captainId: string | undefined }) {
+    return this.plugin.onRosterChanged!(this.runtime, {
+      participants: this.participants,
+      now: this.now,
+      ...(captain ? { captain } : {}),
+    });
+  }
+
+  private told(captain?: {
+    teamId: string;
+    captainId: string | undefined;
+  }): this {
+    this.runtime = this.roster(captain) ?? this.runtime;
+    return this;
+  }
+
+  drop(...ids: string[]): this {
+    return this.connect(false, ...ids).told();
+  }
+
+  back(...ids: string[]): this {
+    return this.connect(true, ...ids).told();
+  }
+
+  captain(teamId: string, captainId: string | undefined): this {
+    return this.told({ teamId, captainId });
+  }
+
   traveller(teamId: string): string | null {
     return (
       JSON.parse(String(this.runtime.rolesJson)) as Record<

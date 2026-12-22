@@ -582,6 +582,22 @@ export interface GameplayModePlugin {
     roundState: GameplayModeState;
     orderedContentItemIds: readonly string[];
   }): string[];
+  /**
+   * What this mechanic does when a player comes or goes, or the host names a
+   * captain, for one that keeps its own roles instead of `teamActionJson`.
+   *
+   * Returns the state to save, or null when nothing changes: it is asked again
+   * by every connection and by a periodic scan. It may move `deadlineAt`; the
+   * caller tells the scheduler. Absent means the shared assignment decides.
+   */
+  onRosterChanged?(
+    state: GameplayModeState,
+    input: {
+      participants: readonly EligibleParticipant[];
+      now: Date;
+      captain?: { teamId: string; captainId: string | undefined };
+    },
+  ): GameplayModeState | null;
   readonly interaction?: GameplayInteractionPlugin;
   /**
    * This mechanic's own deadline contract, when it keeps a clock outside its

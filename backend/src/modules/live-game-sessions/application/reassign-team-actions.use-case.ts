@@ -26,6 +26,8 @@ import {
 import { LiveSessionConcurrencyError } from '../domain/live-session.errors';
 import { eligibleParticipantsOf } from './start-top5.use-case';
 import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
+import { GameplayModeRegistry } from '../domain/gameplay-mode.registry';
+import { GameplayObserverRegistry } from './gameplay-observer.registry';
 
 /**
  * Why a run is happening.
@@ -51,7 +53,8 @@ type ReassignmentPlan =
  * turn rather than interrupting whoever is acting now.
  *
  * Mechanic-agnostic on purpose. Anything that persists `teamActionJson` gets this
- * behaviour; anything that does not is left completely alone.
+ * behaviour; a mechanic that keeps its own roles answers `onRosterChanged`
+ * instead; anything else is left completely alone.
  */
 @Injectable()
 export class ReassignTeamActions {
@@ -68,6 +71,8 @@ export class ReassignTeamActions {
     private readonly snapshots: LiveGameSessionSnapshotMapper,
     @Inject(LIVE_SESSION_TRANSITION_PUBLISHER)
     private readonly publisher: LiveSessionTransitionPublisher,
+    private readonly modes?: GameplayModeRegistry,
+    private readonly observers?: GameplayObserverRegistry,
   ) {}
 
   /**
@@ -200,6 +205,47 @@ export class ReassignTeamActions {
           sequence: runtime.revision,
         },
       ];
+    }
+    const plugin = this.modes?.resolve(state.modeKey, state.modeVersion);
+    if (plugin?.onRosterChanged) {
+      // Paused on the board, it is asked again by the scan after it resumes.
+      if (state.activeRound?.status !== 'active' || state.suspendedAt) {
+        return [];
+      }
+      const now = this.clock.now();
+      const next = plugin.onRosterChanged(state.runtimeState, {
+        participants: eligibleParticipantsOf(session.serialize()),
+        now,
+        ...(plan.kind === 'captain'
+          ? { captain: { teamId: plan.teamId, captainId: plan.captainId } }
+          : {}),
+      });
+      if (!next) return [];
+      const previousRevision = runtime.revision;
+      runtime.applyModeState({
+        commandId: randomUUID(),
+        actorId: 'system',
+        runtimeState: next,
+        roundState: state.activeRound.modeState,
+        eventType: 'team-roles-changed',
+        eventPayload: {},
+        now,
+        sessionRevision: session.revision,
+      });
+      await this.runtimes.save(runtime, previousRevision);
+      this.publisher.publish(
+        'live-session:state-changed',
+        this.snapshots.toSnapshot(session, session.controllerActorId, now),
+        { reason: 'team-roles-changed' },
+      );
+      // The mechanic may have asked to be woken sooner, and no command follows
+      // to arm that: without this the takeover would wait for the next one.
+      await this.observers?.notifyRuntimeMutated({
+        sessionId,
+        runtimeId: runtime.id,
+        runtimeState: runtime.serialize(),
+      });
+      return [];
     }
     // Only a mechanic that opted in, and only while it is actually running.
     if (

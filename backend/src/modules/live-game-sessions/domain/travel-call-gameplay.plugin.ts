@@ -16,7 +16,12 @@ import {
   TeamNavigator,
 } from './team-navigator';
 import { toSafeQuestionMedia } from './safe-question-media';
-import { pickRoles, TravelCallRoles } from './travel-call-roles';
+import {
+  pickRoles,
+  replacementHolder,
+  replacementTraveller,
+  TravelCallRoles,
+} from './travel-call-roles';
 import {
   characterPoints,
   distanceKm,
@@ -42,6 +47,7 @@ import {
   TRAVEL_CALL_ROUND_COUNT,
   TRAVEL_CALL_ROUND_SECONDS,
   TRAVEL_CALL_SLUG,
+  TRAVEL_CALL_TAKEOVER_SECONDS,
 } from '../../world-content/domain/world-content.constants';
 import { ContentItemMedia } from '../../world-content/domain/world-content.types';
 
@@ -57,7 +63,7 @@ import { ContentItemMedia } from '../../world-content/domain/world-content.types
  *
  * Two times, on purpose. `endsAt` is the clock players see and never moves
  * inside a round; `deadlineAt` is only the server's next wake-up — the next
- * clue, a look at who is here, or the end — and is never projected.
+ * clue, a look at who is here, a takeover, or the end — and is never projected.
  *
  * Every time is its own top-level state key. A challenge put aside on the board
  * moves those forward when it is picked up again, and nothing inside a JSON
@@ -171,6 +177,9 @@ const locksOf = (state: GameplayModeState) =>
 /** Which player's photo has loaded, per team. */
 const photoReadyOf = (state: GameplayModeState) =>
   parse<Record<string, string>>(state.photoReadyJson ?? '{}', 'photo ready');
+/** Everyone who has had this round's photo, per team, so none gets the map. */
+const seenOf = (state: GameplayModeState) =>
+  parse<Record<string, string[]>>(state.seenJson ?? '{}', 'photo seen');
 const resultsOf = (state: GameplayModeState) =>
   parse<TravelCallRoundResult[]>(state.resultsJson ?? '[]', 'results');
 
@@ -401,6 +410,156 @@ const connectedIds = (
       .map((participant) => participant.participantId),
   );
 
+/** When each team's absent traveller is replaced, in the order of the teams. */
+const TAKEOVER_KEYS = ['takeoverAt0', 'takeoverAt1'] as const;
+const NO_TAKEOVERS = { takeoverAt0: null, takeoverAt1: null };
+
+/** Who has travelled for a team in the rounds before this one, oldest first. */
+const travelledBefore = (
+  runtime: GameplayModeState,
+  teamId: string,
+): (string | null)[] =>
+  resultsOf(runtime).map(
+    (result) =>
+      result.teams.find((team) => team.teamId === teamId)?.travellerId ?? null,
+  );
+
+/** The earliest thing a traveller round is waiting for. Never the clock itself. */
+function withNextWake(runtime: GameplayModeState): GameplayModeState {
+  const times = [
+    runtime.phase === 'briefing' ? runtime.briefingUntil : runtime.endsAt,
+    ...TAKEOVER_KEYS.map((key) => runtime[key]),
+  ].filter((time): time is string => typeof time === 'string');
+  return {
+    ...runtime,
+    deadlineAt: times.reduce((first, time) =>
+      Date.parse(time) < Date.parse(first) ? time : first,
+    ),
+  };
+}
+
+/** Who would travel in this team's absent traveller's place, if it matters. */
+function nextTraveller(
+  runtime: GameplayModeState,
+  teamId: string,
+  participants: readonly EligibleParticipant[],
+): string | null {
+  const roles = rolesOf(runtime)[teamId];
+  if (
+    isLocked(locksOf(runtime), teamId) ||
+    (messagesOf(runtime)[teamId] ?? []).length >= TRAVEL_CALL_MAX_MESSAGES
+  ) {
+    return null;
+  }
+  return replacementTraveller({
+    roundIndex: Number(runtime.roundIndex),
+    roster: currentRoster(runtime, participants)[teamId],
+    connected: connectedIds(participants),
+    holderId: roles.holderId,
+    travelled: [...travelledBefore(runtime, teamId), roles.travellerId],
+  });
+}
+
+/**
+ * A player came or went, or the host named a captain.
+ *
+ * The map moves at once, because a pin nobody can move is a stopped game. The
+ * photo waits 5 seconds: showing a second player the place cannot be undone,
+ * and most drops are a phone changing networks.
+ */
+function handleRoster(
+  state: GameplayModeState,
+  input: {
+    participants: readonly EligibleParticipant[];
+    now: Date;
+    captain?: { teamId: string; captainId: string | undefined };
+  },
+): GameplayModeState | null {
+  const runtime = validateRuntime(state);
+  const { participants, now, captain } = input;
+  let next = runtime;
+
+  if (captain && runtime.phase !== 'completed') {
+    const captains = captainsOf(runtime);
+    if (
+      teamsOf(runtime).includes(captain.teamId) &&
+      captains[captain.teamId] !== captain.captainId
+    ) {
+      // Read when the next round picks its roles; this one keeps its holder.
+      captains[captain.teamId] = captain.captainId;
+      next = { ...next, captainsJson: JSON.stringify(captains) };
+    }
+  }
+
+  if (runtime.phase === 'briefing' || runtime.phase === 'playing') {
+    const connected = connectedIds(participants);
+    const roster = currentRoster(runtime, participants);
+    teamsOf(runtime).forEach((teamId, index) => {
+      if (isLocked(locksOf(next), teamId)) return;
+      const roles = rolesOf(next);
+      const { holderId, travellerId } = roles[teamId];
+      if (!connected.has(holderId)) {
+        const replacement = replacementHolder({
+          roster: roster[teamId],
+          connected,
+          holderId,
+          captainId: captainsOf(next)[teamId],
+          seen: [travellerId, ...(seenOf(next)[teamId] ?? [])],
+        });
+        if (replacement) {
+          roles[teamId] = { travellerId, holderId: replacement };
+          next = { ...next, rolesJson: JSON.stringify(roles) };
+        }
+      }
+      if (travellerId === null) return;
+      const key = TAKEOVER_KEYS[index];
+      if (connected.has(travellerId)) {
+        if (next[key]) next = withNextWake({ ...next, [key]: null });
+      } else if (!next[key] && nextTraveller(next, teamId, participants)) {
+        next = withNextWake({
+          ...next,
+          [key]: after(now, TRAVEL_CALL_TAKEOVER_SECONDS),
+        });
+      }
+    });
+  }
+  return next === runtime ? null : validateRuntime(next);
+}
+
+/** Gives the photo to a teammate of every traveller whose 5 seconds are up. */
+function takeOver(
+  context: GameplayPluginContext,
+  runtime: GameplayModeState,
+  now: Date,
+): GameplayCommandResult {
+  const participants = context.eligibleParticipants ?? [];
+  const connected = connectedIds(participants);
+  let next = runtime;
+  teamsOf(runtime).forEach((teamId, index) => {
+    const at = runtime[TAKEOVER_KEYS[index]];
+    if (typeof at !== 'string' || Date.parse(at) > now.getTime()) return;
+    next = { ...next, [TAKEOVER_KEYS[index]]: null };
+    const roles = rolesOf(next);
+    if (connected.has(String(roles[teamId].travellerId))) return;
+    const travellerId = nextTraveller(next, teamId, participants);
+    if (!travellerId) return;
+    roles[teamId] = { ...roles[teamId], travellerId };
+    const seen = seenOf(next);
+    seen[teamId] = [...(seen[teamId] ?? []), travellerId];
+    const ready = photoReadyOf(next);
+    delete ready[teamId];
+    next = {
+      ...next,
+      rolesJson: JSON.stringify(roles),
+      seenJson: JSON.stringify(seen),
+      photoReadyJson: JSON.stringify(ready),
+    };
+  });
+  return step(withNextWake(next), 'travel-call-roles-checked', {
+    roundIndex: Number(runtime.roundIndex),
+  });
+}
+
 /** The committed step, with nothing in its event that a screen may not read. */
 function step(
   state: GameplayModeState,
@@ -446,6 +605,9 @@ function openRound(
     photoReadyJson: '{}',
     messagesJson: '{}',
     blockedJson: '{}',
+    seenJson: '{}',
+    ...NO_TAKEOVERS,
+    briefingUntil: null,
     clueIndex: 0,
     visibleFrom: null,
     gatherUntil: null,
@@ -462,25 +624,28 @@ function openRound(
             roster: roster[teamId],
             connected,
             captainId: captainsOf(runtime)[teamId],
-            travelled: resultsOf(runtime).map(
-              (result) =>
-                result.teams.find((team) => team.teamId === teamId)
-                  ?.travellerId ?? null,
-            ),
+            travelled: travelledBefore(runtime, teamId),
           }),
         ]),
       ),
     );
 
   if (teams.every((teamId) => here(teamId) >= 2)) {
+    const rolesJson = rolesFor('traveller');
+    const roles = rolesOf({ rolesJson });
     return step(
-      {
+      withNextWake({
         ...fresh,
         phase: 'briefing',
         form: 'traveller',
-        rolesJson: rolesFor('traveller'),
-        deadlineAt: after(now, TRAVEL_CALL_BRIEFING_SECONDS),
-      },
+        rolesJson,
+        seenJson: JSON.stringify(
+          Object.fromEntries(
+            teams.map((teamId) => [teamId, [roles[teamId].travellerId]]),
+          ),
+        ),
+        briefingUntil: after(now, TRAVEL_CALL_BRIEFING_SECONDS),
+      }),
       'travel-call-round-opened',
       { roundIndex, form: 'traveller' },
     );
@@ -531,7 +696,7 @@ function startWriting(
 ): GameplayCommandResult {
   const endsAt = after(now, TRAVEL_CALL_ROUND_SECONDS);
   return step(
-    { ...runtime, phase: 'playing', endsAt, deadlineAt: endsAt },
+    withNextWake({ ...runtime, phase: 'playing', briefingUntil: null, endsAt }),
     'travel-call-clock-started',
     { roundIndex: Number(runtime.roundIndex) },
   );
@@ -591,6 +756,7 @@ function resolve(runtime: GameplayModeState, now: Date): GameplayCommandResult {
   const next = validateRuntime({
     ...runtime,
     phase: 'revealed',
+    ...NO_TAKEOVERS,
     endsAt: null,
     deadlineAt: new Date(
       now.getTime() + TRAVEL_CALL_REVEAL_HOLD_SECONDS * 1000,
@@ -800,7 +966,7 @@ function handlePin(
   };
 }
 
-/** The server's wake-up: who is here, a photo too late, a clue, or time up. */
+/** The server's wake-up: who is here, a late photo, a takeover, a clue, the end. */
 function handleExpiry(
   context: GameplayPluginContext,
   runtime: GameplayModeState,
@@ -816,9 +982,16 @@ function handleExpiry(
   if (runtime.phase === 'gathering') {
     return openRound(context, runtime, roundIndex, now);
   }
-  if (runtime.phase === 'briefing') return startWriting(runtime, now);
+  // Time up comes first. A takeover due at the same moment is still written
+  // down, and wakes the server again at once.
+  if (runtime.phase === 'briefing') {
+    return now.getTime() >= Date.parse(String(runtime.briefingUntil))
+      ? startWriting(runtime, now)
+      : takeOver(context, runtime, now);
+  }
   const endsAt = Date.parse(String(runtime.endsAt));
   if (now.getTime() >= endsAt) return resolve(runtime, now);
+  if (runtime.form === 'traveller') return takeOver(context, runtime, now);
   // Counted from the round's own start, so one late wake-up delays one clue
   // and not the ones after it.
   const startedAt = endsAt - CHARACTER_ROUND_MS;
@@ -1132,6 +1305,7 @@ export const TRAVEL_CALL_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     }
   },
   handleCommand: handle,
+  onRosterChanged: handleRoster,
   /** A place still behind the count has been drawn but not shown. */
   presentedContentItemIds({ runtimeState }) {
     const index = Number(runtimeState.roundIndex);
