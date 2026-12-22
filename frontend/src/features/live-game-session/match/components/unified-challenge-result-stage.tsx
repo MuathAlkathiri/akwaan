@@ -28,6 +28,7 @@ import { OddPieceResultRecap } from "./odd-piece-result-recap";
 import { LaqathaResultRecap } from "./laqatha-result-recap";
 import { EkshifniResultRecap } from "./ekshifni-result-recap";
 import { LaTahriqhaResultRecap } from "./la-tahriqha-result-recap";
+import { TravelCallResultRecap } from "./travel-call-result-recap";
 import { FirstNoteResultRecap } from "./first-note-result-recap";
 import { BombResultRecap } from "./bomb-result-recap";
 import { RakkibhaResultRecap } from "./rakkibha-result-recap";
@@ -57,6 +58,7 @@ const DRAWN_AT_READING_WIDTH: ReadonlySet<string> = new Set([
   "first-note",
   "moving-xo",
   "la-tahriqha",
+  "travel-call",
 ]);
 
 export function UnifiedChallengeResultStage({
@@ -307,6 +309,14 @@ function ChallengeResultBody({
     case "ekshifni":
       return (
         <EkshifniResultRecap
+          result={result}
+          snapshot={snapshot}
+          sound={!previewOnly}
+        />
+      );
+    case "travel-call":
+      return (
+        <TravelCallResultRecap
           result={result}
           snapshot={snapshot}
           sound={!previewOnly}

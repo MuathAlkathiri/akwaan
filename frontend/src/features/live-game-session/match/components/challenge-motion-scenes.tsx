@@ -985,6 +985,101 @@ const LA_TAHRIQHA: ChallengeMotion = {
   },
 };
 
+/* ── رسالة من المسافر ─────────────────────────────────────────────────── */
+
+/** A map sheet with one coast on it. */
+function MapSheet({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={8} strokeWidth={2.5} className={cn(FILL.cyan, NAVY)} />
+      <path
+        d={`M${x + w * 0.2} ${y + h * 0.3} q${w * 0.2} ${-h * 0.22} ${w * 0.36} ${-h * 0.04} t${w * 0.24} ${h * 0.2} q${w * 0.06} ${h * 0.3} ${-w * 0.2} ${h * 0.32} t${-w * 0.36} ${-h * 0.1} q${-w * 0.12} ${-h * 0.2} ${-w * 0.04} ${-h * 0.38} z`}
+        strokeWidth={2}
+        strokeLinejoin="round"
+        className={cn(FILL.white, NAVY)}
+      />
+    </g>
+  );
+}
+
+function MapPin({ x, y, tone, a: name }: { x: number; y: number; tone: Tone; a: string }) {
+  return (
+    <g data-a={name}>
+      <path
+        d={`M${x} ${y} l-8 -15 a10 10 0 1 1 16 0 z`}
+        strokeWidth={2.5}
+        strokeLinejoin="round"
+        className={cn(FILL[tone], NAVY)}
+      />
+      <circle cx={x} cy={y - 20} r={3.5} className={FILL.white} />
+    </g>
+  );
+}
+
+function Letter({ x, y, a: name }: { x: number; y: number; a: string }) {
+  return (
+    <g data-a={name}>
+      <rect x={x - 17} y={y - 12} width={34} height={24} rx={4} strokeWidth={2.5} className={cn(FILL.gold, NAVY)} />
+      <path d={`M${x - 15} ${y - 9} l15 11 l15 -11`} fill="none" strokeWidth={2.5} strokeLinejoin="round" className={NAVY} />
+    </g>
+  );
+}
+
+const TRAVEL_CALL: ChallengeMotion = {
+  stages: {
+    play: (
+      <Stage>
+        <Face x={152} y={66} r={24} team={1} a="tc-from" />
+        <Letter x={100} y={42} a="tc-l0" />
+        <Letter x={60} y={62} a="tc-l1" />
+        <Letter x={98} y={84} a="tc-l2" />
+      </Stage>
+    ),
+    answer: (
+      <Stage>
+        <Phone x={64} y={6} w={72} h={108}>
+          <MapSheet x={70} y={22} w={60} h={78} />
+        </Phone>
+        <MapPin x={102} y={66} tone="t1" a="tc-pin" />
+      </Stage>
+    ),
+    win: (
+      <Stage>
+        <MapSheet x={34} y={14} w={132} h={92} />
+        <Star x={92} y={58} r={11} a="tc-star" />
+        <MapPin x={112} y={62} tone="t1" a="tc-near" />
+        <MapPin x={58} y={88} tone="t2" a="tc-far" />
+        <Tick x={142} y={36} r={12} a="tc-right" />
+      </Stage>
+    ),
+  },
+  timeline: (tl, show) => {
+    const letters = [0, 1, 2].map((i) => a(`tc-l${i}`));
+    tl.call(show(0)).set(letters, { opacity: 0 });
+    letters.forEach((letter) => pop(tl, letter, "+=.25"));
+    hold(tl, 1);
+
+    tl.call(show(1)).fromTo(
+      a("tc-pin"),
+      { x: -22, y: -26 },
+      { x: 0, y: 0, duration: 0.8, ease: "power2.inOut", immediateRender: false },
+      "+=.3",
+    );
+    hold(tl, 1);
+
+    tl.call(show(2)).set([a("tc-star"), a("tc-right")], { opacity: 0 });
+    tl.fromTo(
+      [a("tc-near"), a("tc-far")],
+      { y: -40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.45, stagger: 0.2, ease: "power2.in", immediateRender: false },
+      "+=.2",
+    );
+    pop(tl, a("tc-star"), "+=.3");
+    pop(tl, a("tc-right"), "+=.2");
+    hold(tl, 0.8);
+  },
+};
+
 /* ── المرحلة ──────────────────────────────────────────────────────────── */
 
 /** A die showing 1–6, the steps a difficulty moves you on the board. */
@@ -1565,6 +1660,7 @@ export const SCENES: Record<string, ChallengeMotion> = {
   "first-note": FIRST_NOTE,
   ekshifni: EKSHIFNI,
   "la-tahriqha": LA_TAHRIQHA,
+  "travel-call": TRAVEL_CALL,
   marhala: MARHALA,
   "odd-piece": ODD_PIECE,
   "qassa-athar": QASSA_ATHAR,

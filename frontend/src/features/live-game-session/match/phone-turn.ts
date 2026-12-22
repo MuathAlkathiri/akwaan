@@ -3,6 +3,7 @@ import { readComboView } from "./combo.presentation";
 import { readEkshifniView } from "./ekshifni.presentation";
 import { readFirstNoteView } from "./first-note.presentation";
 import { readLaTahriqhaView } from "./la-tahriqha.presentation";
+import { readTravelCallView } from "./travel-call.presentation";
 import { readLaqathaView } from "./laqatha.presentation";
 import { readMarhalaView } from "./marhala.presentation";
 import { readMovingXoView } from "./moving-xo.presentation";
@@ -92,6 +93,14 @@ export function phoneCanAct(gameplay: GameplayRuntimeSnapshot): boolean {
       return (
         view.phase === "selecting" &&
         view.isDishCaptain &&
+        !(view.actorTeamId && view.teamStatus[view.actorTeamId]?.locked)
+      );
+    }
+    case "travel-call": {
+      const view = readTravelCallView(state);
+      return (
+        view.phase === "playing" &&
+        view.isMapHolder &&
         !(view.actorTeamId && view.teamStatus[view.actorTeamId]?.locked)
       );
     }
