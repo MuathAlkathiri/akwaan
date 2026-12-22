@@ -24,6 +24,7 @@ import {
   LatLng,
   travellerPoints,
 } from '../../world-content/domain/travel-call-content.policy';
+import { findForbidden } from '../../world-content/domain/travel-call-forbidden.policy';
 import {
   TRAVEL_CALL_MAP_KEYS,
   TravelCallMapKey,
@@ -34,6 +35,9 @@ import {
   TRAVEL_CALL_CLUE_SECONDS,
   TRAVEL_CALL_GATHER_CHECK_SECONDS,
   TRAVEL_CALL_GATHER_SECONDS,
+  TRAVEL_CALL_MAX_MESSAGES,
+  TRAVEL_CALL_MESSAGE_CHARACTERS,
+  TRAVEL_CALL_REPEAT_SECONDS,
   TRAVEL_CALL_REVEAL_HOLD_SECONDS,
   TRAVEL_CALL_ROUND_COUNT,
   TRAVEL_CALL_ROUND_SECONDS,
@@ -169,6 +173,27 @@ const photoReadyOf = (state: GameplayModeState) =>
   parse<Record<string, string>>(state.photoReadyJson ?? '{}', 'photo ready');
 const resultsOf = (state: GameplayModeState) =>
   parse<TravelCallRoundResult[]>(state.resultsJson ?? '[]', 'results');
+
+interface SentMessage {
+  text: string;
+  at: string;
+  by: string;
+}
+interface BlockedMessage extends SentMessage {
+  /** The forbidden word it said, as the traveller reads it. */
+  word: string;
+  /** How many had got through before it, so the next one that does clears it. */
+  after: number;
+}
+const messagesOf = (state: GameplayModeState) =>
+  parse<Record<string, SentMessage[]>>(state.messagesJson ?? '{}', 'messages');
+const blockedOf = (state: GameplayModeState) =>
+  parse<Record<string, BlockedMessage[]>>(
+    state.blockedJson ?? '{}',
+    'blocked messages',
+  );
+/** The most a round can pay, so the most forbidden words can take from it. */
+const MOST_POINTS = 3;
 
 const isLocked = (locks: Record<string, unknown>, teamId: string): boolean =>
   locks[teamId] !== undefined;
@@ -311,6 +336,28 @@ function roundPayload(payload: GameplayCommandPayload): GameplayCommandPayload {
   return payload;
 }
 
+/** The words, tidied to one line. Too long or empty is refused, not punished. */
+function messagePayload(
+  payload: GameplayCommandPayload,
+): GameplayCommandPayload {
+  const text =
+    typeof payload.text === 'string'
+      ? payload.text.trim().replace(/\s+/gu, ' ')
+      : '';
+  if (
+    Object.keys(payload).some((key) => !['roundIndex', 'text'].includes(key)) ||
+    !Number.isInteger(payload.roundIndex) ||
+    !text.replace(/[\p{Cf}\s]/gu, '') ||
+    [...text].length > TRAVEL_CALL_MESSAGE_CHARACTERS
+  ) {
+    return refuse(
+      'INVALID_TRAVEL_CALL_MESSAGE',
+      `Send the round and 1 to ${TRAVEL_CALL_MESSAGE_CHARACTERS} characters`,
+    );
+  }
+  return { roundIndex: payload.roundIndex, text };
+}
+
 function noPayload(payload: GameplayCommandPayload): GameplayCommandPayload {
   if (Object.keys(payload).length) {
     return refuse(
@@ -397,6 +444,8 @@ function openRound(
     pinsJson: '{}',
     locksJson: '{}',
     photoReadyJson: '{}',
+    messagesJson: '{}',
+    blockedJson: '{}',
     clueIndex: 0,
     visibleFrom: null,
     gatherUntil: null,
@@ -495,6 +544,8 @@ function resolve(runtime: GameplayModeState, now: Date): GameplayCommandResult {
   const roles = rolesOf(runtime);
   const pins = pinsOf(runtime);
   const locks = locksOf(runtime);
+  const messages = messagesOf(runtime);
+  const blocked = blockedOf(runtime);
   const travelling = runtime.form === 'traveller';
   const teams = teamsOf(runtime).map((teamId): TravelCallTeamRound => {
     const pin = pins[teamId] ?? null;
@@ -502,24 +553,27 @@ function resolve(runtime: GameplayModeState, now: Date): GameplayCommandResult {
     // A pin nobody locked stood until the end, so it earned the last clue.
     // With a traveller there are no clues, and only the distance pays.
     const lockedAtClue = pin && !travelling ? (locks[teamId] ?? 2) : null;
-    const points =
+    const basePoints =
       km === null
         ? 0
         : lockedAtClue === null
           ? travellerPoints(place.mapKey, km)
           : characterPoints(place.mapKey, km, lockedAtClue);
+    const stopped = blocked[teamId] ?? [];
+    const penalty = Math.min(stopped.length, basePoints);
+    const last = stopped[stopped.length - 1];
     return {
       teamId,
       travellerId: roles[teamId]?.travellerId ?? null,
       holderId: roles[teamId]?.holderId ?? '',
       pin,
       km,
-      basePoints: points,
-      penalty: 0,
-      points,
+      basePoints,
+      penalty,
+      points: basePoints - penalty,
       lockedAtClue,
-      messages: [],
-      lastBlocked: null,
+      messages: (messages[teamId] ?? []).map((message) => message.text),
+      lastBlocked: last ? { text: last.text, word: last.word } : null,
     };
   });
   const result: TravelCallRoundResult = {
@@ -617,6 +671,80 @@ function handlePhotoReady(
     return startWriting(next, now);
   }
   return step(next, 'travel-call-photo-ready', { teamId, roundIndex });
+}
+
+/**
+ * One message from a traveller to their own team.
+ *
+ * A message sent again because its answer was lost is recognised before
+ * anything else can refuse it, so it is never an error and never a second
+ * penalty. A blocked message and one that got through leave the same event: only
+ * the player who wrote it learns that it was stopped.
+ */
+function handleMessage(
+  context: GameplayPluginContext,
+  runtime: GameplayModeState,
+  payload: GameplayCommandPayload,
+  now: Date,
+): GameplayCommandResult {
+  const roundIndex = Number(runtime.roundIndex);
+  const stale = (): never =>
+    refuse('TRAVEL_CALL_STALE_ROUND', 'That message was for another round');
+  if (
+    payload.roundIndex !== roundIndex ||
+    runtime.phase === TRAVEL_CALL_REVEAL_PHASE ||
+    runtime.phase === 'completed'
+  ) {
+    return stale();
+  }
+  if (runtime.phase !== 'playing') {
+    return refuse('MODE_COMMAND_UNAVAILABLE', 'The clock has not started');
+  }
+  const teamId = travellerTeam(context, runtime);
+  const text = String(payload.text);
+  const messages = messagesOf(runtime);
+  const blocked = blockedOf(runtime);
+  const sent = messages[teamId] ?? [];
+  const stopped = blocked[teamId] ?? [];
+  const done = (change: GameplayModeState) =>
+    step({ ...runtime, ...change }, 'travel-call-message-sent', {
+      teamId,
+      roundIndex,
+    });
+
+  const since = now.getTime() - TRAVEL_CALL_REPEAT_SECONDS * 1000;
+  if (
+    [...sent, ...stopped].some(
+      (message) => message.text === text && Date.parse(message.at) > since,
+    )
+  ) {
+    return done({});
+  }
+  if (now.getTime() >= Date.parse(String(runtime.endsAt))) return stale();
+  if (isLocked(locksOf(runtime), teamId)) {
+    return refuse(
+      'TRAVEL_CALL_ALREADY_LOCKED',
+      'This team has already locked its pin',
+    );
+  }
+  if (sent.length >= TRAVEL_CALL_MAX_MESSAGES) {
+    return refuse(
+      'TRAVEL_CALL_NO_MESSAGES_LEFT',
+      `A traveller writes ${TRAVEL_CALL_MAX_MESSAGES} messages a round`,
+    );
+  }
+  const message: SentMessage = {
+    text,
+    at: now.toISOString(),
+    by: String(context.submitterParticipantId),
+  };
+  const word = findForbidden(text, placesOf(runtime)[roundIndex].forbidden);
+  if (word !== null) {
+    blocked[teamId] = [...stopped, { ...message, word, after: sent.length }];
+    return done({ blockedJson: JSON.stringify(blocked) });
+  }
+  messages[teamId] = [...sent, message];
+  return done({ messagesJson: JSON.stringify(messages) });
 }
 
 function handlePin(
@@ -776,6 +904,8 @@ function handle(
   switch (command.type) {
     case 'ready-travel-call-photo':
       return handlePhotoReady(context, runtime, command.payload, now);
+    case 'send-travel-call-message':
+      return handleMessage(context, runtime, command.payload, now);
     case 'place-travel-call-pin':
       return handlePin(context, runtime, command.payload, false, now);
     case 'lock-travel-call-pin':
@@ -824,6 +954,23 @@ function publicState(
   const isMe = (id: string | null | undefined) =>
     Boolean(ownTeam && actor?.participantId && id === actor.participantId);
   const isTraveller = isMe(ownTeam && roles[ownTeam]?.travellerId);
+  const messages = messagesOf(valid);
+  const sent = (teamId: string) => messages[teamId] ?? [];
+  /**
+   * The message that was stopped, for the player who wrote it and nobody else,
+   * until one gets through.
+   */
+  const myBlocked = (teamId: string) => {
+    const stopped = blockedOf(valid)[teamId] ?? [];
+    const last = stopped[stopped.length - 1];
+    if (!last || !isMe(last.by) || last.after !== sent(teamId).length)
+      return null;
+    return {
+      text: last.text,
+      word: last.word,
+      costsPoint: stopped.length <= MOST_POINTS,
+    };
+  };
   const media = () =>
     toSafeQuestionMedia(place.media as ContentItemMedia | null | undefined);
   return {
@@ -860,8 +1007,19 @@ function publicState(
     ...(valid.phase === 'completed' && valid.resultJson
       ? { resultJson: valid.resultJson }
       : {}),
+    // How many each traveller has sent is for the room's screen; what, for nobody.
+    ...(actor?.controller
+      ? {
+          messageCountsJson: JSON.stringify(
+            Object.fromEntries(teams.map((id) => [id, sent(id).length])),
+          ),
+        }
+      : {}),
     ...(actor
       ? {
+          messagesJson: JSON.stringify(
+            ownTeam ? sent(ownTeam).map((message) => message.text) : [],
+          ),
           actorTeamId: ownTeam ?? null,
           isMapHolder: isMe(ownTeam && roles[ownTeam]?.holderId),
           isTraveller,
@@ -876,6 +1034,11 @@ function publicState(
                   media: media(),
                   // What players read. The spellings the check knows stay here.
                   forbidden: place.forbidden.map((word) => word.label),
+                  messagesLeft: Math.max(
+                    0,
+                    TRAVEL_CALL_MAX_MESSAGES - sent(String(ownTeam)).length,
+                  ),
+                  blocked: myBlocked(String(ownTeam)),
                 }),
               }
             : {}),
@@ -930,6 +1093,13 @@ export const TRAVEL_CALL_GAMEPLAY_PLUGIN: GameplayModePlugin = {
           authorization: 'connected-player',
           allowedRoundStatuses: ['active'],
           validatePayload: roundPayload,
+        };
+      case 'send-travel-call-message':
+        return {
+          type,
+          authorization: 'connected-player',
+          allowedRoundStatuses: ['active'],
+          validatePayload: messagePayload,
         };
       case 'place-travel-call-pin':
       case 'lock-travel-call-pin':

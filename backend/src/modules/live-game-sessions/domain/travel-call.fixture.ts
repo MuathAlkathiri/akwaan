@@ -215,6 +215,15 @@ export class TravelCallGame {
     );
   }
 
+  /** The team's traveller writes, unless somebody else is named. */
+  write(teamId: string, text: string, by = this.traveller(teamId)): this {
+    return this.send(
+      'send-travel-call-message',
+      { roundIndex: Number(this.runtime.roundIndex), text },
+      by ?? undefined,
+    );
+  }
+
   /** The latest resolved round, one team's half. */
   graded(teamId: string) {
     const results = JSON.parse(String(this.runtime.resultsJson)) as {
@@ -222,7 +231,11 @@ export class TravelCallGame {
         teamId: string;
         travellerId: string | null;
         km: number | null;
+        basePoints: number;
+        penalty: number;
         points: number;
+        messages: string[];
+        lastBlocked: { text: string; word: string } | null;
         lockedAtClue: number | null;
         pin: { lat: number; lng: number } | null;
       }[];

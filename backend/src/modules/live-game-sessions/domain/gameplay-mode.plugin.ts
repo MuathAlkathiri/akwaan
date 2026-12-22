@@ -289,6 +289,7 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   // رسالة من المسافر: the traveller's photo, the pin, its lock, the server's
   // wake-up, and moving on.
   'ready-travel-call-photo',
+  'send-travel-call-message',
   'place-travel-call-pin',
   'lock-travel-call-pin',
   'expire-travel-call',

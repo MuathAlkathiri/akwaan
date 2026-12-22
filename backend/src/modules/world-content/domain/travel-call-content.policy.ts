@@ -9,6 +9,7 @@ import {
   TRAVEL_CALL_MAP_KEYS,
   TravelCallMapKey,
 } from './travel-call-maps';
+import { findForbidden } from './travel-call-forbidden.policy';
 import {
   ContentMediaType,
   TRAVEL_CALL_CLUE_COUNT,
@@ -176,6 +177,24 @@ export function validateTravelCallPayload(
       'TRAVEL_CALL_CLUE_REQUIRED',
       'Every clue needs Arabic text',
     );
+
+  // رائد lives by the traveller's rule: no clue says the place or its words.
+  const spoken = (value: unknown): string[] =>
+    Object.values((value ?? {}) as Record<string, unknown>).filter(
+      (text): text is string => filled(text),
+    );
+  const unsayable = [
+    ...forbidden.map((word) => ({
+      label: String(word?.label ?? ''),
+      forms: listOf(word?.forms).filter((form) => filled(form)) as string[],
+    })),
+    { label: 'the place', forms: spoken(payload.placeName) },
+  ];
+  check(
+    !clues.flatMap(spoken).some((clue) => findForbidden(clue, unsayable)),
+    'TRAVEL_CALL_CLUE_SAYS_FORBIDDEN',
+    'A clue may not say the place or one of its forbidden words',
+  );
 
   const clueSources = listOf(payload.clueSources);
   check(
