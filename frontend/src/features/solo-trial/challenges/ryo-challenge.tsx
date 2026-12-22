@@ -2,11 +2,6 @@
 
 import { useState } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import {
-  RyoPhoneChoose,
-  RyoPhoneRead,
-} from "@/features/live-game-session/components/ryo-phone-screen";
-import type { RyoItem } from "@/features/live-game-session/components/ryo-view-model";
 import { cn } from "@/lib/utils";
 import { ryoSteps, TrialBrief } from "../brief";
 import type { RyoTurn, TrialChallengeOf, TrialQuestion } from "../pack";
@@ -20,42 +15,13 @@ import {
   useScreen,
   type ChallengeProps,
 } from "./shared";
+import { TrialRyoAnswer, TrialRyoRead } from "./ryo-phone";
 import { RyoWhy } from "./ryo-why";
 
 const ANSWER_MS = 20_000;
 const URGENT_SECONDS = 5;
 /** From here a question takes three lines on a narrow phone. */
 const LONG_PROMPT = 50;
-
-const plus = <bdi dir="ltr">+1</bdi>;
-const minus = <bdi dir="ltr">−1</bdi>;
-
-const DECISIONS = {
-  steal: {
-    label: "متأكد منه",
-    line: (
-      <>
-        عرفها {plus} لك، غلط {minus}
-      </>
-    ),
-  },
-  trust: {
-    label: "شاك فيه",
-    line: (
-      <>
-        غلط {plus} لك، عرفها {minus}
-      </>
-    ),
-  },
-};
-
-/** The Match's phone screens read an authored item; a pack question is one. */
-const asItem = (question: TrialQuestion): RyoItem => ({
-  id: question.id,
-  prompt: question.prompt,
-  answerMode: "multiple_choice",
-  options: question.options,
-});
 
 const labelOf = (question: TrialQuestion, optionId: string) =>
   question.options.find((option) => option.id === optionId)?.label ?? "";
@@ -145,34 +111,22 @@ function RyoRound({
     onExpire: () => onChoose(null),
   });
 
+  const ring = { ...clock, urgentFrom: URGENT_SECONDS };
+
   if (turn.by === "player") {
     return (
-      <RyoPhoneChoose
-        item={asItem(turn.question)}
-        {...clock}
-        urgentFrom={URGENT_SECONDS}
-        canAct
-        sending={false}
-        onPick={onChoose}
-        number=""
-        setNumber={() => undefined}
-        onSendNumber={() => undefined}
-      />
+      <TrialRyoAnswer question={turn.question} clock={ring} onPick={onChoose} />
     );
   }
   const compact = turn.question.prompt.length > LONG_PROMPT;
   return (
-    <RyoPhoneRead
+    <TrialRyoRead
       compact={compact}
-      item={asItem(turn.question)}
-      {...clock}
-      urgentFrom={URGENT_SECONDS}
-      answeringName={opponentName}
-      answeringSlot="2"
-      canAct
-      sending={false}
+      question={turn.question}
+      clock={ring}
+      opponentName={opponentName}
       onDecide={onChoose}
-      replay={
+      options={
         <ul className="m-0 flex list-none flex-wrap justify-center gap-1.5 p-0">
           {turn.question.options.map((option) => (
             <li
@@ -188,14 +142,6 @@ function RyoRound({
           ))}
         </ul>
       }
-      copy={{
-        title: (
-          <>
-            <bdi>{opponentName}</bdi> جاوب، تصدّقه؟
-          </>
-        ),
-        decisions: DECISIONS,
-      }}
       line={
         <p className="m-0 rounded-2xl border-[2.5px] border-brand-navy bg-brand-lavender px-4 py-1 text-center text-[19px] font-medium leading-8">
           «<BidiText>{turn.opponentLine}</BidiText>»
@@ -229,8 +175,8 @@ function RyoReveal({
         ? "صح عليك!"
         : "غلط!"
       : score.right
-        ? "قراءتك صح!"
-        : "قراءتك غلط!";
+        ? "توقعتها!"
+        : "راحت عليك هالمرة!";
 
   return (
     <TrialReveal

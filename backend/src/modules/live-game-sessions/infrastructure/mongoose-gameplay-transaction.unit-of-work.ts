@@ -142,7 +142,11 @@ export class MongooseGameplayTransactionUnitOfWork implements GameplayTransactio
         const state = runtime.serialize();
         const result = await this.runtimes
           .replaceOne(
-            { runtimeId: state.id, revision: expectedRevision },
+            {
+              runtimeId: state.id,
+              revision: expectedRevision,
+              'state.privateRevision': runtime.loadedPrivateRevision ?? null,
+            },
             {
               runtimeId: state.id,
               sessionId: state.sessionId,

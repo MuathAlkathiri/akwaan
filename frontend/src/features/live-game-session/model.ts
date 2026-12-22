@@ -257,6 +257,17 @@ export interface GameplayRuntimeSnapshot {
   availableActions: string[];
   serverTimestamp: string;
   /**
+   * «اقرأ خصمك»: this player's own pick, on their own phone and nowhere else.
+   * Absent for everyone else and once the question is resolved.
+   */
+  ryoOwnChoice?: {
+    role: "answering" | "deciding";
+    optionId?: string;
+    secret?: string;
+    answerSent?: boolean;
+    decision?: "trust" | "steal";
+  };
+  /**
    * «اقرأ خصمك»: who moves the room on from a resolved question — the
    * answering team's captain, or its answerer when the captain is away. `null`
    * when nobody on that team is present; absent outside the reveal hold and in

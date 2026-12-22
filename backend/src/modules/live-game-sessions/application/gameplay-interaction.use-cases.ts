@@ -25,14 +25,13 @@ import {
 import { GameplayCommandPayload } from '../domain/gameplay-mode.plugin';
 import { LiveGameSessionSnapshotMapper } from './live-game-session.snapshot';
 import { ScoringService } from '../../scoring/application/scoring.service';
-import { SCORING_RULE_IDS } from '../../scoring/domain/scoring-rule';
 import {
-  advanceRyoChallengeState,
   assertRyoItemVisible,
-  holdRyoReveal,
+  RYO_CONFRONTATION_PHASE,
   RYO_MODE_KEY,
-  ryoItemPoints,
 } from '../domain/ryo-gameplay.plugin';
+import { liveRyoSubmission } from '../domain/ryo-private-choice';
+import { beginRyoConfrontation, settleRyoItem } from './ryo-item-settlement';
 
 export interface InteractionMutationCommand {
   sessionId: string;
@@ -111,6 +110,7 @@ export class GameplayInteractionUseCases {
       command,
       'controller',
       (i, now) => i.close(now),
+      (runtime, now) => this.assertRyoWindowOver(runtime, now),
     );
   }
 
@@ -197,6 +197,20 @@ export class GameplayInteractionUseCases {
         // already open, but nothing may land before the question is shown.
         if (runtime.modeKey === RYO_MODE_KEY) {
           assertRyoItemVisible(interaction.prompt, now);
+          // Once per *side*, not only per player: a replacement does not get to
+          // send a second answer over the one that was already sent, and a read
+          // that exists is changed quietly (`SaveRyoChoice`), never re-sent.
+          if (
+            liveRyoSubmission(
+              state,
+              validatedPayload.kind === 'answer' ? 'answer' : 'decision',
+            )
+          ) {
+            throw new LiveSessionDomainError(
+              'SUBMISSION_POLICY_VIOLATION',
+              'This side has already submitted',
+            );
+          }
         }
         runtime.submitInteraction({
           participantId: participantActor.participantId,
@@ -215,6 +229,24 @@ export class GameplayInteractionUseCases {
           updated &&
           plugin.shouldAutoResolve?.(updated.submissions, updated.prompt)
         ) {
+          if (runtime.modeKey === RYO_MODE_KEY) {
+            // Both sides are in. That does not end the item, it starts the
+            // confrontation; the item settles when that is over.
+            runtime.mutateInteraction(
+              `${command.commandId}:auto-close`,
+              'system',
+              now,
+              (value) => value.close(now),
+              'interaction-auto-closed',
+            );
+            beginRyoConfrontation({
+              runtime,
+              session,
+              now,
+              commandId: command.commandId,
+            });
+            return;
+          }
           runtime.mutateInteraction(
             `${command.commandId}:auto-close`,
             'system',
@@ -242,118 +274,16 @@ export class GameplayInteractionUseCases {
             now,
             adjudicated.prompt,
           );
-          const scored = this.scoreRyoOutcome(
-            runtime,
-            session,
-            plugin.validateOutcome(result.outcome),
-            now,
-          );
           runtime.resolveInteraction(
-            scored.outcome,
+            plugin.validateOutcome(result.outcome),
             `${command.commandId}:auto-resolve`,
             'system',
             now,
             session.revision,
           );
-          this.applyRyoResolution(runtime, session, scored, now);
         }
       },
     );
-  }
-
-  /**
-   * Mints an RYO item's score events *before* the outcome is recorded, so the
-   * outcome the reveal reads can say what each team's point was.
-   *
-   * Scoring is pure — the events are only persisted by `applyRyoResolution`
-   * below, in the same transaction — so minting first changes no rule and no
-   * total; it only lets the public payload carry the per-team delta instead of
-   * every screen re-deriving it. Any other mechanic passes straight through.
-   */
-  private scoreRyoOutcome(
-    runtime: GameplayRuntime,
-    session: LiveGameSession,
-    outcome: import('../domain/gameplay-interaction').GameplayOutcomeState,
-    now: Date,
-  ): {
-    outcome: import('../domain/gameplay-interaction').GameplayOutcomeState;
-    events?: ReturnType<ScoringService['score']>;
-  } {
-    if (runtime.modeKey !== RYO_MODE_KEY) return { outcome };
-    if (typeof outcome.privatePayload.scoringInputJson !== 'string') {
-      throw new LiveSessionDomainError(
-        'INVALID_RYO_OUTCOME',
-        'RYO scoring facts are missing',
-      );
-    }
-    const scoringInput = JSON.parse(
-      outcome.privatePayload.scoringInputJson,
-    ) as Parameters<
-      import('../../scoring/application/ryo-payoff-matrix.rule').RyoPayoffMatrixRule['calculate']
-    >[0];
-    const events = this.scoring.score(
-      SCORING_RULE_IDS.RYO_PAYOFF_MATRIX,
-      scoringInput,
-      { matchId: session.id, challengeSessionId: runtime.id, occurredAt: now },
-    );
-    return {
-      outcome: {
-        ...outcome,
-        publicPayload: {
-          ...outcome.publicPayload,
-          ...ryoItemPoints(
-            events as unknown as Record<string, unknown>[],
-            String(outcome.publicPayload.answeringTeamId ?? ''),
-            String(outcome.publicPayload.opposingTeamId ?? ''),
-          ),
-        },
-      },
-      events,
-    };
-  }
-
-  private applyRyoResolution(
-    runtime: GameplayRuntime,
-    session: LiveGameSession,
-    scored: {
-      outcome: import('../domain/gameplay-interaction').GameplayOutcomeState;
-      events?: ReturnType<ScoringService['score']>;
-    },
-    now: Date,
-  ): void {
-    if (runtime.modeKey !== RYO_MODE_KEY) return;
-    const { outcome, events } = scored;
-    const state = runtime.serialize();
-    const round = state.activeRound;
-    if (!round || !events || events.length === 0) {
-      throw new LiveSessionDomainError(
-        'INVALID_RYO_OUTCOME',
-        'RYO scoring facts are missing',
-      );
-    }
-    const runtimeState = advanceRyoChallengeState(
-      state.runtimeState,
-      events as unknown as Record<string, unknown>[],
-      outcome.publicPayload,
-    );
-    const nextIndex = Number(runtimeState.currentItemIndex);
-    // The item holds on its reveal — the last one too, so the room sees the
-    // whole of it before the recap. The next item (or the end) is opened by
-    // `advance-ryo-item`: the host's «التالي», or the deadline scheduler when
-    // the hold in `deadlineAt` runs out.
-    runtime.applyModeState({
-      commandId: `${events[0].id}:state`,
-      actorId: 'system',
-      runtimeState: holdRyoReveal(runtimeState, now),
-      roundState: {
-        ...round.modeState,
-        phase: 'resolved',
-      },
-      eventType: 'ryo-item-resolved',
-      eventPayload: { itemIndex: nextIndex - 1 },
-      now,
-      sessionRevision: session.revision,
-    });
   }
 
   withdraw(command: InteractionMutationCommand & { submissionId: string }) {
@@ -372,6 +302,16 @@ export class GameplayInteractionUseCases {
             : '',
           now,
         ),
+      (runtime) => {
+        // A sent answer is final, and taking a read back would tell the room
+        // the reader is wavering.
+        if (runtime.modeKey === RYO_MODE_KEY) {
+          throw new LiveSessionDomainError(
+            'SUBMISSION_POLICY_VIOLATION',
+            'Nothing sent in this challenge can be taken back',
+          );
+        }
+      },
     );
   }
 
@@ -414,19 +354,38 @@ export class GameplayInteractionUseCases {
         interaction.revision,
         command.expectedInteractionRevision,
       );
+      if (runtime.modeKey === RYO_MODE_KEY) {
+        // The answering window is over. With both sides in, the reader still
+        // gets their confrontation; with one missing, the reveal comes at once.
+        // Without this settlement a window that closed on its own would stop on
+        // an item that was already over: never scored, never moved past.
+        // An item already resolved is on its reveal: resolving it again would
+        // reopen a confrontation that is over.
+        this.assertRyoWindowOver(runtime, now);
+        if (
+          interaction.status !== 'closed' &&
+          interaction.status !== 'adjudicating'
+        ) {
+          throw new LiveSessionDomainError(
+            'INVALID_INTERACTION_TRANSITION',
+            'Only a closed interaction can be resolved',
+          );
+        }
+        const step = { runtime, session, now, commandId: command.commandId };
+        if (beginRyoConfrontation(step)) return;
+        const previousSessionRevision = session.revision;
+        session.completeCommand(command.commandId, now);
+        settleRyoItem({ ...step, modes: this.modes, scoring: this.scoring });
+        await context.saveSession(session, previousSessionRevision);
+        return;
+      }
       const plugin = this.requireInteractionPlugin(runtime);
       const result = plugin.createOutcome(
         interaction.submissions,
         now,
         interaction.prompt,
       );
-      const scored = this.scoreRyoOutcome(
-        runtime,
-        session,
-        plugin.validateOutcome(result.outcome),
-        now,
-      );
-      const outcome = scored.outcome;
+      const outcome = plugin.validateOutcome(result.outcome);
       const previousSessionRevision = session.revision;
       for (const effect of result.effects) {
         if (effect.type === 'switch-active-team') {
@@ -452,15 +411,31 @@ export class GameplayInteractionUseCases {
         now,
         session.revision,
       );
-      // The same post-resolution advance the auto-resolve path runs. Without
-      // it a resolution that arrives from anywhere other than the second
-      // player's submission — a host resolving by hand, or a deadline expiring
-      // with nobody having answered — settled the interaction and then stopped:
-      // the item never scored, the index never moved, and the round stayed
-      // open on an item that was already over.
-      this.applyRyoResolution(runtime, session, scored, now);
       await context.saveSession(session, previousSessionRevision);
     });
+  }
+
+  /**
+   * اقرأ خصمك only: nobody ends the question or the confrontation early.
+   *
+   * The scheduler closes and resolves under the host's identity, so the actor
+   * cannot tell it from a host's own request; the clock can. Closing early
+   * would put the read on the screen before both sides were done with it.
+   */
+  private assertRyoWindowOver(runtime: GameplayRuntime, now: Date): void {
+    if (runtime.modeKey !== RYO_MODE_KEY) return;
+    const round = runtime.serialize().activeRound;
+    const deadline = round?.interaction?.prompt.deadlineAt;
+    if (
+      round?.modeState.phase === RYO_CONFRONTATION_PHASE ||
+      !deadline ||
+      now.getTime() < deadline.getTime()
+    ) {
+      throw new LiveSessionDomainError(
+        'RYO_ITEM_STILL_OPEN',
+        'This question ends by itself',
+      );
+    }
   }
 
   private interactionMutation(
@@ -471,12 +446,14 @@ export class GameplayInteractionUseCases {
       interaction: import('../domain/gameplay-interaction').GameplayInteraction,
       now: Date,
     ) => void,
+    guard?: (runtime: GameplayRuntime, now: Date) => void,
   ) {
     return this.runtimeMutation(
       event,
       command,
       requirement,
       (_session, runtime, now) => {
+        guard?.(runtime, now);
         const state = runtime.serialize();
         this.assertRound(command.roundId, state.activeRound?.id);
         const interaction = state.activeRound?.interaction;

@@ -84,61 +84,54 @@ describe('Scoring foundation (roadmap 8, 16)', () => {
       correctAnswer: 'option-a',
     };
 
-    // One question decides the deciding team's payoff: was its read right?
+    // Two separate questions: was the answer right (a point for the team that
+    // answered), and was the read right (a point for the team that read).
+    // Nothing is ever taken away.
+    const points = (events: ReturnType<typeof scoring.score>) => ({
+      answering: events
+        .filter((event) => event.teamId === 'team-a')
+        .reduce((sum, event) => sum + event.delta, 0),
+      reading: events
+        .filter((event) => event.teamId === 'team-b')
+        .reduce((sum, event) => sum + event.delta, 0),
+    });
+
     it.each([
-      ['STEAL', true, 'team-b', 1, 'ryo.steal.correct'],
-      ['STEAL', false, 'team-b', -1, 'ryo.steal.failed'],
-      ['TRUST', false, 'team-b', 1, 'ryo.trust.correct'],
-      ['TRUST', true, 'team-b', -1, 'ryo.trust.wrong'],
+      ['STEAL', true, 1, 1, ['ryo.steal.correct', 'ryo.answer.correct']],
+      ['STEAL', false, 0, 0, []],
+      ['TRUST', false, 0, 1, ['ryo.trust.correct']],
+      ['TRUST', true, 1, 0, ['ryo.answer.correct']],
+      // Nobody read: a right answer still pays, and the reading team gets
+      // nothing whichever way the answer went.
+      [null, true, 1, 0, ['ryo.answer.correct']],
+      [null, false, 0, 0, []],
     ] as const)(
-      '%s + correct=%s scores the exact signed payoff',
-      (decision, correct, teamId, delta, reason) => {
-        const [event] = scoring.score(
+      '%s + correct=%s pays the answer %i and the read %i',
+      (decision, correct, answering, reading, reasons) => {
+        const events = scoring.score(
           SCORING_RULE_IDS.RYO_PAYOFF_MATRIX,
           { ...base, decision, correct },
           context,
         );
-        expect(event).toMatchObject({ teamId, delta, reason });
-        expect(event.metadata).toMatchObject({
-          answeringTeamId: 'team-a',
-          opposingTeamId: 'team-b',
-          opponentDecision: decision,
-        });
+        expect(points(events)).toEqual({ answering, reading });
+        expect(events.map((event) => event.reason)).toEqual(reasons);
+        for (const event of events) {
+          expect(event.delta).toBe(1);
+          expect(event.metadata).toMatchObject({
+            answeringTeamId: 'team-a',
+            opposingTeamId: 'team-b',
+            opponentDecision: decision,
+          });
+        }
       },
     );
 
-    it('pays the answering team too when it is doubted and right anyway', () => {
-      const events = scoring.score(
-        SCORING_RULE_IDS.RYO_PAYOFF_MATRIX,
-        { ...base, decision: 'TRUST', correct: true },
-        context,
-      );
-      expect(events).toHaveLength(2);
-      expect(events[0]).toMatchObject({ teamId: 'team-b', delta: -1 });
-      expect(events[1]).toMatchObject({
-        teamId: 'team-a',
-        delta: 1,
-        reason: 'ryo.trust.vindicated',
-      });
+    it('is declared as a rule that never takes a point away', () => {
+      expect(
+        registry.declaration(SCORING_RULE_IDS.RYO_PAYOFF_MATRIX)
+          .allowsNegativeDelta,
+      ).toBe(false);
     });
-
-    it('pays exactly one team in every other cell', () => {
-      const cells = [
-        { decision: 'STEAL', correct: true },
-        { decision: 'STEAL', correct: false },
-        { decision: 'TRUST', correct: false },
-      ] as const;
-      for (const cell of cells) {
-        expect(
-          scoring.score(
-            SCORING_RULE_IDS.RYO_PAYOFF_MATRIX,
-            { ...base, ...cell },
-            context,
-          ),
-        ).toHaveLength(1);
-      }
-    });
-
   describe('the read behind the payoff', () => {
     // One definition serves both the score and every screen that reports it,
     // so this is the only place the question is answered.
@@ -157,14 +150,14 @@ describe('Scoring foundation (roadmap 8, 16)', () => {
     it('agrees with the payoff it decides', () => {
       for (const decision of ['STEAL', 'TRUST'] as const) {
         for (const correct of [true, false]) {
-          const [event] = scoring.score(
+          const events = scoring.score(
             SCORING_RULE_IDS.RYO_PAYOFF_MATRIX,
             { ...base, decision, correct },
             context,
           );
-          expect(event.delta).toBe(
-            ryoReadMatchedOutcome(decision, correct) ? 1 : -1,
-          );
+          expect(
+            events.some((event) => event.teamId === base.opposingTeamId),
+          ).toBe(ryoReadMatchedOutcome(decision, correct));
         }
       }
     });
@@ -281,10 +274,10 @@ describe('Scoring foundation (roadmap 8, 16)', () => {
     it('preserves a negative delta from a rule that allows one', () => {
       bindTestRule(
         () => [{ teamId: 'team-b', delta: -1, reason: 'failed-steal' }],
-        SCORING_RULE_IDS.RYO_PAYOFF_MATRIX,
+        SCORING_RULE_IDS.MANUAL_CORRECTION,
       );
       const [event] = scoring.score(
-        SCORING_RULE_IDS.RYO_PAYOFF_MATRIX,
+        SCORING_RULE_IDS.MANUAL_CORRECTION,
         {},
         context,
       );

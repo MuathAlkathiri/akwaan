@@ -3680,8 +3680,8 @@ function RyoTutorialEditor({
             }
             className="h-10 w-full rounded-[var(--radius)] border border-border bg-background px-2 text-small font-bold"
           >
-            <option value="TRUST">شاكك فيهم</option>
-            <option value="STEAL">متأكد منهم</option>
+            <option value="TRUST">لا، ما بيطلع صح</option>
+            <option value="STEAL">إيه، بيطلع صح</option>
           </select>
         </div>
       </div>

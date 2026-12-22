@@ -23,26 +23,21 @@ export function ryoSteps(
   return by === "player"
     ? [
         { text: "جاوب على السؤال.", art: "answer" },
-        { text: `${opponentName} يتوقع: بتعرفها أو لا؟`, art: "opponent-read" },
+        { text: `${opponentName} يتوقع: جوابك بيطلع صح أو لا؟`, art: "opponent-read" },
         {
-          text: "جاوبت صح وهو شاك فيك؟ النقطة لك. متأكد منك؟ النقطة له.",
+          text: "جوابك صح؟ لك نقطة. توقعها؟ له نقطة.",
           art: "either-point",
         },
       ]
     : [
         { text: `${opponentName} يجاوب، وجوابه مخفي عنك.`, art: "hidden" },
         {
-          text: "تتوقع جاوب صح؟ اختر «متأكد منه» أو «شاك فيه».",
+          text: "جوابه بيطلع صح؟ اختر «إيه» أو «لا».",
           art: "read",
         },
         {
-          text: (
-            <>
-              <span className="inline-block">توقعك صح: {signed("+1")}.</span>{" "}
-              <span className="inline-block">توقعك غلط: {signed("−1")}.</span>
-            </>
-          ),
-          art: "plus-minus",
+          text: <>توقعتها؟ لك نقطة {signed("+1")}. ما توقعتها؟ ما تخسر شي.</>,
+          art: "point",
         },
       ];
 }

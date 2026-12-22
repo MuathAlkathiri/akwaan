@@ -250,8 +250,6 @@ function buildChallengeResult(
       };
     case "ryo":
     case undefined: {
-      const owner = example.outcome.teamRole === "answering" ? a : b;
-      const other = owner === a ? b : a;
       const answer = (id: string) =>
         example.options.find((o) => o.id === id)?.label;
       const customItems = example.previewRecapItems as
@@ -269,9 +267,12 @@ function buildChallengeResult(
                 correctAnswer: answer(example.correctOptionId),
                 decision: example.opposingDecision.toLowerCase(),
                 correct: example.outcome.correct,
-                mechanicPoints: [
-                  { teamId: owner, points: example.outcome.delta },
-                ],
+                mechanicPoints: ryoExamplePoints(
+                  a,
+                  b,
+                  example.outcome.correct,
+                  example.opposingDecision === "STEAL",
+                ),
               },
             ];
       const mechanicTotals = items.reduce<Record<string, number>>(
@@ -284,17 +285,11 @@ function buildChallengeResult(
         { [a]: 0, [b]: 0 },
       );
       const winnerTeamId =
-        customItems && customItems.length > 0
-          ? mechanicTotals[a] === mechanicTotals[b]
-            ? null
-            : mechanicTotals[a] > mechanicTotals[b]
-              ? a
-              : b
-          : example.outcome.delta > 0
-            ? owner
-            : example.outcome.delta < 0
-              ? other
-              : null;
+        mechanicTotals[a] === mechanicTotals[b]
+          ? null
+          : mechanicTotals[a]! > mechanicTotals[b]!
+            ? a
+            : b;
       return {
         ...base,
         winnerTeamId,
@@ -668,6 +663,26 @@ function buildChallengeResult(
   }
 }
 
+
+/**
+ * Both teams' points for a worked «اقرأ خصمك» example: a right answer is a
+ * point for whoever answered, a right read a point for whoever read.
+ *
+ * Worked out from the example's facts and not from its stored `delta`, which
+ * was written under an older rule and names one team only.
+ */
+function ryoExamplePoints(
+  answeringTeamId: string,
+  opposingTeamId: string,
+  correct: boolean,
+  saidRight: boolean,
+): Array<{ teamId: string; points: number }> {
+  return [
+    { teamId: answeringTeamId, points: correct ? 1 : 0 },
+    { teamId: opposingTeamId, points: saidRight === correct ? 1 : 0 },
+  ];
+}
+
 export function sceneProjection(
   example: SceneExample,
   step: number,
@@ -820,7 +835,6 @@ export function sceneProjection(
     case undefined: {
       const label = (id: string) =>
         example.options.find((o) => o.id === id)?.label ?? "";
-      const teamId = example.outcome.teamRole === "answering" ? a : b;
       const trusted = example.opposingDecision === "STEAL";
       const readMatchedOutcome = example.outcome.correct ? trusted : !trusted;
       const payload = {
@@ -828,8 +842,15 @@ export function sceneProjection(
         selectedAnswer: label(example.answeringSelectionOptionId),
         correctAnswer: label(example.correctOptionId),
         decision: example.opposingDecision.toLowerCase(),
-        teamId,
-        delta: example.outcome.delta,
+        // The demonstration's own secret: sure when right, a guess when not.
+        secret: example.outcome.correct ? "know" : "guess",
+        pointsByTeamJson: json(
+          Object.fromEntries(
+            ryoExamplePoints(a, b, example.outcome.correct, trusted).map(
+              (entry) => [entry.teamId, entry.points],
+            ),
+          ),
+        ),
         readMatchedOutcome,
       };
       Object.assign(state, {

@@ -522,11 +522,11 @@ describe('Mechanic tutorial HTTP integration', () => {
         }),
       )
       .expect(200);
-    // Wrong answer + steal is the one losing combination in the real matrix.
+    // Wrong answer + steal: neither side is right, so nobody scores.
     expect(saved.body.data.draft.outcome).toMatchObject({
       teamRole: 'opposing',
-      delta: -1,
-      reason: 'ryo.steal.failed',
+      delta: 0,
+      reason: 'ryo.no-points',
       correct: false,
     });
 
@@ -536,7 +536,7 @@ describe('Mechanic tutorial HTTP integration', () => {
     expect(trusted.body.data.draft.outcome).toMatchObject({
       teamRole: 'answering',
       delta: 1,
-      reason: 'ryo.trust.correct',
+      reason: 'ryo.answer.correct',
     });
   });
 

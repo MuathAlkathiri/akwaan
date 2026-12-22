@@ -498,6 +498,36 @@ export class LiveSessionSocket {
   }
 
   /**
+   * Keeps an «اقرأ خصمك» pick without the room noticing.
+   *
+   * Not a command: it carries no revision, changes no snapshot and is answered
+   * to this phone alone.
+   */
+  saveRyoChoice(payload: {
+    sessionId: string;
+    itemIndex: number;
+    optionId?: string;
+    decision?: string;
+  }): Promise<{ ok: true } | { ok: false; code: string }> {
+    const socket = this.socket;
+    if (!socket?.connected) {
+      return Promise.resolve({ ok: false, code: "NO_ANSWER" });
+    }
+    return new Promise((resolve) => {
+      socket
+        .timeout(3_000)
+        .emit(
+          "live-session:ryo-choice",
+          payload,
+          (error: unknown, ack: { ok?: boolean; code?: string } | undefined) => {
+            if (!error && ack?.ok === true) resolve({ ok: true });
+            else resolve({ ok: false, code: ack?.code ?? "NO_ANSWER" });
+          },
+        );
+    });
+  }
+
+  /**
    * Sends one command and follows it to an outcome.
    *
    * Three things can happen to a send, and each is answered differently:

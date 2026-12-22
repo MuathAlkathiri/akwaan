@@ -37,6 +37,7 @@ import {
   type SceneWorldContext,
 } from "./scene-projection";
 import { BOMB_SKIP_PENALTY_SECONDS } from "../live-game-session/bomb-rules";
+import { RYO_DECISION_PRESENTATION } from "../live-game-session/match/ryo-decision.presentation";
 import { useBoundedAudio } from "../live-game-session/hooks/use-bounded-audio";
 import { TravelCallGameplayPanel } from "../live-game-session/components/travel-call-gameplay-panel";
 import { SceneTemplate } from "./scene-template";
@@ -48,8 +49,8 @@ const captions = {
     "أول فريق يصف 3 علامات في خط واحد يفوز بالتحدي.",
   ],
   ryo: [
-    "فريق يجاوب، والخصم يقرر: متأكد منهم ولا شاكك فيهم؟",
-    "تنكشف الإجابة. القراءة الصح تعطيكم نقطة، والغلط تاخذ منكم وحدة.",
+    "واحد يجاوب ويقول سره، والخصم يتوقع: جوابه بيطلع صح؟",
+    "الجواب الصح نقطة، واللي يتوقع صح نقطة. ومحد يخسر شي.",
     "الأكثر نقاط بعد 3 أسئلة يفوز بالتحدي.",
   ],
   closest: [
@@ -123,7 +124,7 @@ const deviceRoles = {
     ["يتابع الشاشة", "يتابع الشاشة"],
   ],
   ryo: [
-    ["يجاوب", "يقرأ الخصم"],
+    ["يجاوب", "يتوقع جواب الخصم"],
     ["يتابع الشاشة", "يتابع الشاشة"],
     ["يشوف النتيجة", "يشوف النتيجة"],
   ],
@@ -255,18 +256,13 @@ function ryoExplainLine(
   answeringName: string,
   opposingName: string,
 ) {
-  const correct = example.outcome.correct;
-  const trusted = example.opposingDecision === "STEAL";
-  if (correct && trusted) {
-    return `${answeringName} جاوب صح، و${opposingName} قرأهم صح وسرق النقطة.`;
-  }
-  if (!correct && !trusted) {
-    return `${answeringName} جاوب غلط، و${opposingName} شكّ فيهم صح وأخذ النقطة.`;
-  }
-  if (correct && !trusted) {
-    return `${answeringName} جاوب صح، و${opposingName} شكّ فيهم غلط وخسر نقطة.`;
-  }
-  return `${answeringName} جاوب غلط، و${opposingName} وثق فيهم غلط وخسر نقطة.`;
+  const { correct } = example.outcome;
+  const said = example.opposingDecision === "STEAL";
+  const answer = correct
+    ? `جواب ${answeringName} صح، لهم نقطة.`
+    : `جواب ${answeringName} غلط.`;
+  const read = `كلمة ${opposingName} «${RYO_DECISION_PRESENTATION[said ? "steal" : "trust"].title}»`;
+  return `${answer} ${read}${said === correct ? "، وتوقعوها، لهم نقطة." : "، وما توقعوها."}`;
 }
 
 /**

@@ -1,130 +1,67 @@
 import type { ReactNode } from "react";
 import { signedPoint } from "@/features/live-game-session/match/components/stage/teams-stage";
+import { RYO_DECISION_PRESENTATION } from "@/features/live-game-session/match/ryo-decision.presentation";
 import { cn } from "@/lib/utils";
 import type { RyoTurn } from "../pack";
-import { scoreRyoTurn, type Side } from "../rules";
+import { scoreRyoTurn } from "../rules";
 
-type Read = "steal" | "trust";
-const READS: readonly Read[] = ["steal", "trust"];
-type Score = Record<Side, number>;
+const quoted = (read: string) =>
+  `«${RYO_DECISION_PRESENTATION[read === "steal" ? "steal" : "trust"].title}»`;
 
-/** What each side got and why, in one sentence. */
+/** What each side did and what it won them: the answer first, then the read. */
 export function ryoWhy(
   turn: RyoTurn,
   choice: string | null,
   opponentName: string,
-): string {
+): readonly [string, string] {
   const name = opponentName;
+  const score = scoreRyoTurn(turn, choice);
   if (turn.by === "player") {
-    const sure = turn.opponentRead === "steal";
-    if (choice === turn.question.correctOptionId)
-      return sure
-        ? `جاوبت صح، بس ${name} كان متأكد منك، فالنقطة له.`
-        : `جاوبت صح و${name} شك فيك، فالنقطة لك وتنقص منه نقطة.`;
-    const missed = choice === null ? "خلص وقتك" : "غلطت";
-    return sure
-      ? `${missed}، بس ${name} كان متأكد منك، فتنقص منه نقطة.`
-      : `${missed} و${name} شك فيك، فالنقطة له.`;
+    return [
+      choice === null
+        ? "خلص وقتك."
+        : score.player
+          ? "جوابك صح، لك نقطة."
+          : "جوابك غلط.",
+      `${name} قال ${quoted(turn.opponentRead)}${
+        score.opponent ? " وتوقعها، له نقطة." : " وما توقعها."
+      }`,
+    ];
   }
-  if (choice === null) return "ما اخترت، فتنحسب عليك قراءة غلط.";
-  const sure = choice === "steal";
-  if (turn.opponentOptionId === turn.question.correctOptionId)
-    return sure
-      ? `${name} عرفها وأنت متأكد منه، فالنقطة لك.`
-      : `${name} عرفها وأنت شكيت فيه، فالنقطة له وتنقص منك نقطة.`;
-  return sure
-    ? `${name} غلط وأنت متأكد منه، فتنقص منك نقطة.`
-    : `${name} غلط وأنت شكيت فيه، فالنقطة لك.`;
+  return [
+    score.opponent ? `جواب ${name} صح، له نقطة.` : `جواب ${name} غلط.`,
+    choice === null
+      ? "خلص وقتك وما اخترت."
+      : `قلت ${quoted(choice)}${score.player ? " وتوقعتها، لك نقطة." : " وما توقعتها."}`,
+  ];
 }
 
-const CASES: Record<RyoTurn["by"], Record<Read, string>> = {
-  player: { steal: "كان متأكد منك", trust: "كان شاك فيك" },
-  opponent: { steal: "كنت متأكد منه", trust: "كنت شاك فيه" },
-};
-
-/** Points with their sign on the left, coloured only where they count. */
 function Points({
+  who,
   value,
-  real,
   testId,
 }: {
+  who: ReactNode;
   value: number;
-  real: boolean;
-  testId?: string;
+  testId: string;
 }) {
   return (
-    <strong
-      data-testid={testId}
-      className={cn(
-        "min-w-[52px] rounded-xl border-[2.5px] px-2 text-center text-[21px] font-bold leading-[32px]",
-        !real
-          ? "border-transparent"
-          : value > 0
-            ? "border-brand-navy bg-brand-mint"
-            : value < 0
-              ? "border-brand-navy bg-brand-coral"
-              : "border-brand-navy bg-white",
-      )}
-    >
-      <bdi dir="ltr">{signedPoint(value)}</bdi>
-    </strong>
+    <span className="flex min-w-0 items-center gap-2 text-[19px] font-bold">
+      <span className="min-w-0 truncate">{who}</span>
+      <strong
+        data-testid={testId}
+        className={cn(
+          "min-w-[52px] rounded-xl border-[2.5px] border-brand-navy px-2 text-center text-[21px] font-bold leading-[32px]",
+          value > 0 ? "bg-brand-mint" : "bg-white",
+        )}
+      >
+        <bdi dir="ltr">{signedPoint(value)}</bdi>
+      </strong>
+    </span>
   );
 }
 
-function Case({
-  read,
-  title,
-  score,
-  real,
-  opponentName,
-}: {
-  read: Read;
-  title: string;
-  score: Score;
-  /** The read that was made, rather than the one that could have been. */
-  real: boolean;
-  opponentName: string;
-}) {
-  const row = (name: ReactNode, side: Side) => (
-    <div className="flex items-center justify-between gap-2">
-      <span className="min-w-0 truncate text-[18px] font-bold leading-7">
-        {name}
-      </span>
-      <Points
-        value={score[side]}
-        real={real}
-        testId={real ? `trial-points-${side}` : undefined}
-      />
-    </div>
-  );
-  return (
-    <div
-      data-testid={`trial-case-${read}`}
-      className={cn(
-        "relative box-border flex min-w-0 flex-1 flex-col gap-1.5 rounded-[20px] px-3 pb-2.5 pt-4",
-        real
-          ? "border-[3px] border-brand-navy bg-brand-lavender shadow-[4px_5px_0_hsl(var(--brand-navy))]"
-          : "border-[2.5px] border-dashed border-brand-dash bg-white text-brand-slate",
-      )}
-    >
-      {real && (
-        <span className="absolute inset-x-0 -top-[15px] mx-auto w-fit rounded-full bg-brand-navy px-3 text-[15px] font-bold leading-[26px] text-white">
-          اللي صار
-        </span>
-      )}
-      <span className="whitespace-nowrap text-center text-[17px] font-bold leading-7">
-        {real ? title : `لو ${title}`}
-      </span>
-      {row("أنت", "player")}
-      {row(<bdi>{opponentName}</bdi>, "opponent")}
-    </div>
-  );
-}
-
-/**
- * Why a question was scored as it was: the sentence, then the read that was
- * made beside the one that was not. Every number comes from `scoreRyoTurn`.
- */
+/** Why a question was scored as it was. Every number is `scoreRyoTurn`'s. */
 export function RyoWhy({
   turn,
   choice,
@@ -134,47 +71,26 @@ export function RyoWhy({
   choice: string | null;
   opponentName: string;
 }) {
-  const happened = turn.by === "player" ? turn.opponentRead : choice;
   const got = scoreRyoTurn(turn, choice);
-  // What happened stands first, which is the right-hand side.
-  const order = [...READS].sort(
-    (a, b) => Number(b === happened) - Number(a === happened),
-  );
   return (
     <>
       <p
         data-testid="trial-why"
-        className="m-0 max-w-[340px] text-[20px] font-bold leading-[31px] [text-wrap:balance]"
+        className="m-0 max-w-[340px] text-[20px] font-bold leading-[33px]"
       >
-        {ryoWhy(turn, choice, opponentName)}
-      </p>
-      {happened === null && (
-        <div className="-mt-1 flex items-center justify-center gap-5 text-[18px] font-bold">
-          <span className="flex items-center gap-2">
-            أنت
-            <Points value={got.player} real testId="trial-points-player" />
+        {ryoWhy(turn, choice, opponentName).map((sentence) => (
+          <span key={sentence} className="block">
+            {sentence}
           </span>
-          <span className="flex items-center gap-2">
-            <bdi>{opponentName}</bdi>
-            <Points value={got.opponent} real testId="trial-points-opponent" />
-          </span>
-        </div>
-      )}
-      <div className="flex w-full items-stretch gap-3 pt-2">
-        {order.map((read) => (
-          <Case
-            key={read}
-            read={read}
-            title={CASES[turn.by][read]}
-            score={
-              turn.by === "player"
-                ? scoreRyoTurn({ ...turn, opponentRead: read }, choice)
-                : scoreRyoTurn(turn, read)
-            }
-            real={read === happened}
-            opponentName={opponentName}
-          />
         ))}
+      </p>
+      <div className="flex w-full items-center justify-center gap-7 pt-1">
+        <Points who="أنت" value={got.player} testId="trial-points-player" />
+        <Points
+          who={<bdi>{opponentName}</bdi>}
+          value={got.opponent}
+          testId="trial-points-opponent"
+        />
       </div>
     </>
   );

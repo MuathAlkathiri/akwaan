@@ -348,15 +348,15 @@ describe("GameScene unified explainers", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "التالي" }));
     expect(screen.getByTestId("ryo-explain-line")).toHaveTextContent(
-      "الفريق الأول جاوب صح، والفريق الثاني قرأهم صح وسرق النقطة.",
+      "جواب الفريق الأول صح، لهم نقطة. كلمة الفريق الثاني «إيه»، وتوقعوها، لهم نقطة.",
     );
-    // Both teams' drawn phones are in: locked, or already showing the result.
-    const phones = screen.getAllByTestId("drawn-phone");
-    expect(phones).toHaveLength(2);
-    for (const phone of phones) {
-      expect(["locked", "result"]).toContain(phone.dataset.phoneState);
-    }
-    expect(screen.getByTestId("teams-stage")).not.toHaveTextContent("يختارون");
+    // Both points are on the board, and nobody is still choosing.
+    expect(
+      screen.getAllByTestId("point-chip").map((chip) => chip.dataset.delta),
+    ).toEqual(["1", "1"]);
+    expect(screen.getByTestId("ryo-tv-reveal")).not.toHaveTextContent(
+      "لحظة أفكر",
+    );
   });
 
   it("shows the bank-or-continue decision on combo step 2 and UnifiedChallengeResultStage on step 3", () => {
