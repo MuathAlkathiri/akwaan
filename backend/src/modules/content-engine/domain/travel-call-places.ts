@@ -241,3 +241,18 @@ export function travelCallPlaceProblems(
   });
   return problems;
 }
+
+/**
+ * What the photo must not say in writing: every spelling of every forbidden
+ * word, which includes the place's own name. Empty for any other draft.
+ */
+export function travelCallAnswers(draft: unknown): string[] {
+  const { answerPayload, mechanicPayload } = (draft ?? {}) as {
+    answerPayload?: { mode?: unknown };
+    mechanicPayload?: Partial<TravelCallPayload>;
+  };
+  if (answerPayload?.mode !== 'travel_call') return [];
+  return [
+    ...new Set((mechanicPayload?.forbidden ?? []).flatMap((word) => word.forms)),
+  ];
+}

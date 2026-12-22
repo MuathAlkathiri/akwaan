@@ -20,6 +20,6 @@ See SCOPE.md for the countries.
 - Two places closer than 300 km are one pin; the checker refuses the pair.
 
 ## Families
-None declared yet. The one family of رسالة من المسافر (a listed place) is added to
-this file with the engine work that can draw it, never before: a catalogue may not
-offer what the engine cannot make (`OPENING-A-WORLD.md` §4).
+None declared yet. This Scope has no places list, so the engine has nothing to draw.
+Add `content-sources/world/north-america/places.json` first, then the `traveller-place` family
+(copy it from `east-asia/KNOWLEDGE.md`).

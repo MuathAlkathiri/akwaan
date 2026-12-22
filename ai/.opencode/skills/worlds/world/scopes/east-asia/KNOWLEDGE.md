@@ -20,6 +20,39 @@ See SCOPE.md for the countries.
 - Two places closer than 300 km are one pin; the checker refuses the pair.
 
 ## Families
-None declared yet. The one family of رسالة من المسافر (a listed place) is added to
-this file with the engine work that can draw it, never before: a catalogue may not
-offer what the engine cannot make (`OPENING-A-WORLD.md` §4).
+One family, drawn from the Scope's places list. The World's other three challenges have none yet.
+
+| Family | Name | رسالة من المسافر | اقرأ خصمك | مين أقرب | القنبلة | Answer modes | Status |
+|---|---|---|---|---|---|---|---|
+| `traveller-place` | مكان المسافر | EXCELLENT | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | travel_call | active |
+
+## Machine-Readable Family Catalog
+
+```akwaan-families
+{
+  "version": 1,
+  "scope": "world.east-asia",
+  "families": [
+    {
+      "familyKey": "traveller-place",
+      "name": "مكان المسافر",
+      "description": "مكان واحد من قائمة السكوب (content-sources/world/east-asia/places.json). المحرك يختار المكان، والموديل يكتب ثلاث تلميحات من مقالة المكان والكلمات الممنوعة، ولا يختار مكان ولا نقطة. الصورة حقيقية ورخصتها مكتوبة. الزوايا: مكان تعرفه العائلة من السفر أو الأفلام أو المقاطع.",
+      "playerSolve": "واحد يشوف الصورة ويوصفها بدون الكلمات الممنوعة، والفريق يحط الدبوس على الخريطة.",
+      "modality": "image",
+      "evidenceType": "image",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "travel-call": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "travel_call"
+      ],
+      "status": "active",
+      "capacity": 17
+    }
+  ]
+}
+```

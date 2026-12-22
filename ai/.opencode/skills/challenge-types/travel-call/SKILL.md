@@ -11,9 +11,10 @@ runtime contract for authoring. The authority is the code:
 - countries and distances: `backend/src/modules/world-content/domain/travel-call-maps.ts`;
 - design: `docs/superpowers/specs/2026-12-22-travel-call-design.md`.
 
-> **Engine status (2026-12-22):** the Content Engine does **not** generate this
-> mechanic yet. Places lists and their checker exist; clues, forbidden words and
-> photos wait for the engine work the owner has to approve.
+> **Engine status (2026-12-23):** the Content Engine generates this mechanic in the
+> three Scopes with a places list (arab-countries, western-europe, east-asia). It
+> draws the place, the model writes the clues and forbidden words from the place's
+> article, and the photo comes from the library or an open source with a licence.
 
 ## Experience Goal
 Someone weak in geography wins it for the team by describing well.
