@@ -888,6 +888,7 @@ export class CandidateMediaEnrichmentService {
               ? { leadPhrases: markPhrasesWithoutText(intent.subject) }
               : {}),
             kind: intent.kind,
+            ...(intent.placeArticle ? { article: intent.placeArticle } : {}),
             // A real-photo family looks at more pictures, none under TV size
             // (animals prod-1: a 600×400 dolphin, a 500 px Pexels page).
             ...(strict

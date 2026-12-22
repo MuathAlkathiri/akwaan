@@ -22,6 +22,7 @@ import {
   placeDrawOrder,
   placeEntityId,
   readPlaceRecords,
+  TRAVEL_CALL_UNCHECKED,
   travelCallPlaceProblems,
   travelCallPlacesPath,
   type TravelCallPlaceRecord,
@@ -89,8 +90,6 @@ interface Written {
   quotes: string[];
   problems: TravelCallProblem[];
 }
-
-const UNCHECKED = 'TRAVEL_CALL_SOURCE_CHECK_FAILED';
 
 /**
  * «رسالة من المسافر»: draws places from the Scope's checked list, gives the
@@ -187,7 +186,7 @@ export class TravelCallPlaceService {
 
     const failed = written.filter(
       ({ problems }) =>
-        problems.length && !problems.some(({ code }) => code === UNCHECKED),
+        problems.length && !problems.some(({ code }) => code === TRAVEL_CALL_UNCHECKED),
     );
     if (failed.length) {
       const again = await this.rewrite(input, failed);
@@ -314,6 +313,7 @@ export class TravelCallPlaceService {
           // Read out to players before the reveal, so it says nothing.
           altText: 'صورة المكان',
           placePhoto: true,
+          placeArticle: article.url,
         },
         travelCallPlace: {
           scopeKey,
@@ -377,9 +377,9 @@ export class TravelCallPlaceService {
               : 'its quote does not say this'
           }`,
         });
-      else if (!entry.problems.some(({ code }) => code === UNCHECKED))
+      else if (!entry.problems.some(({ code }) => code === TRAVEL_CALL_UNCHECKED))
         entry.problems.push({
-          code: UNCHECKED,
+          code: TRAVEL_CALL_UNCHECKED,
           detail: 'nobody could check the clues against the article',
         });
     });

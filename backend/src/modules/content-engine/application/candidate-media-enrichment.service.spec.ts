@@ -2137,6 +2137,7 @@ describe('a place photo (placePhoto)', () => {
           mustNotShow: [],
           altText: 'صورة المكان',
           placePhoto: true,
+          placeArticle: 'https://en.wikipedia.org/wiki/Mount_Fuji',
         },
       },
       ...over,
@@ -2160,7 +2161,10 @@ describe('a place photo (placePhoto)', () => {
       subject: { name: 'Mount Fuji', realPhoto: true },
       acceptedAnswers: ['جبل فوجي', 'Mount Fuji', 'Japan'],
     });
-    expect(discover.mock.calls[0][0]).toMatchObject({ minShortSide: 720 });
+    expect(discover.mock.calls[0][0]).toMatchObject({
+      minShortSide: 720,
+      article: 'https://en.wikipedia.org/wiki/Mount_Fuji',
+    });
     expect(slotOf(outcome).provenance?.licenceNote).toContain('by Someone');
   });
 

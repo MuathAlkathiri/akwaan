@@ -38,6 +38,8 @@ export interface MediaDiscoveryQuery {
   leadPhrases?: string[];
   /** What sort of thing the subject is, where the caller knows. */
   kind?: string;
+  /** The subject's Wikipedia article, where the caller knows it. */
+  article?: string;
   /** Which providers to ask. Defaults to the primary ones. */
   tier?: MediaDiscoveryTier;
   limit?: number;
@@ -109,6 +111,7 @@ export class MediaDiscoveryError extends Error {
 export interface MediaDiscoverySearchOptions {
   limit: number;
   kind?: string;
+  article?: string;
   signal?: AbortSignal;
 }
 

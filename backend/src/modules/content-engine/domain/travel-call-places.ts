@@ -188,6 +188,9 @@ const plain = (value: string): string =>
     .trim()
     .toLowerCase();
 
+/** The check of the clues never answered: the service's failure, not the place's. */
+export const TRAVEL_CALL_UNCHECKED = 'TRAVEL_CALL_SOURCE_CHECK_FAILED';
+
 /** The game's own contract, but for the photo, which is found later. */
 export const travelCallContractProblems = (
   payload: Partial<TravelCallPayload> | undefined,

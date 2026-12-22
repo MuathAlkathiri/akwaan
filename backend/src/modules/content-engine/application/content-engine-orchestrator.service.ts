@@ -39,6 +39,7 @@ import {
   BOMB_SLUG,
   ODD_PIECE_SLUG,
   FIRST_NOTE_SLUG,
+  TRAVEL_CALL_SLUG,
   QASSA_ATHAR_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { QASSA_ATHAR_PAYLOAD_VARIANT } from '../../live-game-sessions/domain/qassa-athar-content';
@@ -540,6 +541,11 @@ export class ContentEngineOrchestratorService {
                   !(
                     record.rejectedWithoutMedia &&
                     job.mechanicKey === FIRST_NOTE_SLUG
+                  ) &&
+                  // A short fixed list must not lose places to an outage.
+                  !(
+                    record.serviceDropped &&
+                    job.mechanicKey === TRAVEL_CALL_SLUG
                   ),
               )
               .map(

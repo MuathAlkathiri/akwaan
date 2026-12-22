@@ -10,6 +10,8 @@ import {
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
+import { noteStatesUsableLicence } from '../domain/media-discovery';
+import { TRAVEL_CALL_IMAGE_SLOT } from '../domain/media-requirements';
 import { AuthenticatedUser } from '../../auth/auth.types';
 import { MediaRightsService } from '../../media-rights/application/media-rights.service';
 import {
@@ -371,6 +373,16 @@ export class CandidateMediaReviewService {
       });
     }
 
+    // رسالة من المسافر: only a photo with a stated licence, and what the look
+    // found in it (the place's name, some writing) stays on it.
+    const placePhoto = slotKey === TRAVEL_CALL_IMAGE_SLOT;
+    if (placePhoto && !noteStatesUsableLicence(chosen.licenceNote)) {
+      throw new BadRequestException({
+        code: 'MEDIA_LICENCE_NOT_STATED',
+        message: 'هذي الصورة رخصتها أو اسم مصورها مو مكتوب. اختر غيرها.',
+      });
+    }
+
     if (isAudioSlot && chosen.provider === YOUTUBE_AUDIO_PROVIDER) {
       return this.requestFetch(candidate, slotKey, chosen, dto, actor);
     }
@@ -442,6 +454,7 @@ export class CandidateMediaReviewService {
         asset: ingested.asset,
         provenance: { ...ingested.provenance, actorId: actor.id },
         rights,
+        ...(placePhoto ? { visualCheck: chosen.visualCheck ?? null } : {}),
       }),
     );
     // The others stay on offer; the one now attached is no longer a suggestion.

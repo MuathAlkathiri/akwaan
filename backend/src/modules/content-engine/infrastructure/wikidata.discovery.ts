@@ -67,6 +67,11 @@ export class WikidataDiscoveryProvider implements MediaDiscoveryProvider {
     phrase: string,
     options: MediaDiscoverySearchOptions,
   ): Promise<DiscoveredMedia[]> {
+    // The article says which one is meant, so no name is matched.
+    if (options.article) {
+      const own = await this.claimsOfArticle(options.article, options.signal);
+      return this.picture(own, IMAGE, phrase, options.signal);
+    }
     // "Stamford Bridge (stadium)": the bracket says which Stamford Bridge.
     const gloss = subjectTokens(/\(([^)]*)\)/.exec(phrase)?.[1] ?? '');
     const name = phrase.replace(/\([^)]*\)/g, ' ').trim();
@@ -111,22 +116,56 @@ export class WikidataDiscoveryProvider implements MediaDiscoveryProvider {
       );
       // A club and a person can share a name; the kind says which is meant.
       if (options.kind && human !== wantsPerson) continue;
-      const file = values(own, wantsMark ? LOGO_IMAGE : IMAGE).find(
-        (value): value is string => typeof value === 'string' && !!value.trim(),
+      const found = await this.picture(
+        own,
+        wantsMark ? LOGO_IMAGE : IMAGE,
+        phrase,
+        options.signal,
       );
-      if (!file) continue;
-      const [media] = await this.commons.lookup([file], phrase, options.signal);
-      if (!media) continue;
-      return [
-        {
-          ...media,
-          provider: this.name,
-          rank: 0,
-          subjectVerified: true,
-        },
-      ];
+      if (found.length) return found;
     }
     return [];
+  }
+
+  /** The picture an entry names for itself, read from Commons. */
+  private async picture(
+    claims: WikidataClaims | undefined,
+    property: string,
+    phrase: string,
+    signal?: AbortSignal,
+  ): Promise<DiscoveredMedia[]> {
+    const file = values(claims, property).find(
+      (value): value is string => typeof value === 'string' && !!value.trim(),
+    );
+    if (!file) return [];
+    const [media] = await this.commons.lookup([file], phrase, signal);
+    return media
+      ? [{ ...media, provider: this.name, rank: 0, subjectVerified: true }]
+      : [];
+  }
+
+  /** The claims of the entry a Wikipedia article is about. */
+  private async claimsOfArticle(
+    article: string,
+    signal?: AbortSignal,
+  ): Promise<WikidataClaims | undefined> {
+    const page = /^https:\/\/([a-z-]+)\.wikipedia\.org\/wiki\/([^?#]+)/.exec(
+      article,
+    );
+    if (!page) return undefined;
+    const url = new URL(API_URL);
+    url.search = new URLSearchParams({
+      action: 'wbgetentities',
+      format: 'json',
+      sites: `${page[1].replace(/-/g, '_')}wiki`,
+      titles: decodeURIComponent(page[2]).replace(/_/g, ' '),
+      props: 'claims',
+    }).toString();
+    const payload = await discoveryJson(url, 'Wikidata', this.options, signal);
+    const entities = (
+      payload as { entities?: Record<string, { claims?: WikidataClaims }> }
+    )?.entities;
+    return Object.values(entities ?? {})[0]?.claims;
   }
 
   private async entries(

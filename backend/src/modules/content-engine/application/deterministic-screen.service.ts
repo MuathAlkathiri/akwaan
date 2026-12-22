@@ -88,6 +88,7 @@ import {
   travelCallContractProblems,
   type TravelCallProblem,
 } from '../domain/travel-call-places';
+import { dropReasonOf } from '../domain/replacement-rounds';
 import {
   CATALOG_ANSWER_AMBIGUOUS,
   CATALOG_ANSWER_NOT_LISTED,
@@ -169,6 +170,8 @@ export interface HistoricalContentRecord {
    * owner never saw it, so it says nothing about what may be asked next.
    */
   engineDropped?: boolean;
+  /** Dropped because a service failed, so its subject was never really tried. */
+  serviceDropped?: boolean;
   /** Turned down as «ممل» or «غامض»: a lesson for its family's next batch. */
   ownerRejection?: OwnerRejection;
 }
@@ -1282,7 +1285,12 @@ export class DeterministicScreenService {
               ? { ownerRejected: true, ...ownerRejectionOf(cand) }
               : cand.status === 'screened_reject' ||
                   cand.status === 'generation_failed'
-                ? { engineDropped: true }
+                ? {
+                    engineDropped: true,
+                    ...(dropReasonOf(cand) === 'service_down'
+                      ? { serviceDropped: true }
+                      : {}),
+                  }
                 : {}),
           });
         }

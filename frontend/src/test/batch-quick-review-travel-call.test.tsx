@@ -93,6 +93,15 @@ describe("a رسالة من المسافر candidate on the batch screen", () =>
     expect(card.getByTestId("travel-call-licence")).toHaveTextContent("CC BY-SA 4.0 — by Someone");
   });
 
+  it("warns when an uploaded photo has no licence", () => {
+    const upload = place();
+    upload.mediaPlan![0].provenance = {
+      acquisition: "upload",
+      provider: "admin-upload",
+    } as never;
+    expect(show(upload).getByTestId("travel-call-licence-missing")).toBeInTheDocument();
+  });
+
   it("says so when there is writing in the photo", () => {
     expect(show(place()).queryByTestId("travel-call-readable-text")).toBeNull();
     screen.getByTestId("batch-card-p1").remove();

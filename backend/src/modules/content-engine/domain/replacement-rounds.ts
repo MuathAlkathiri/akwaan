@@ -5,6 +5,7 @@ import {
   PICTURE_SUBJECT_REPEATED_IN_BATCH,
 } from './real-photo-batch';
 import { AUDIO_REQUIRED_NOT_FOUND, isServiceFailure } from './required-media';
+import { TRAVEL_CALL_UNCHECKED } from './travel-call-places';
 
 /**
  * Replacement rounds (ENGINE-OWNER-FLOW, Phase B): the owner asked for a
@@ -71,6 +72,7 @@ export function dropReasonOf(row: ReplacementRow): ShortfallReason {
         finding?.severity === 'blocking',
     )
     .map((finding: { code?: unknown }) => String(finding.code));
+  if (codes.includes(TRAVEL_CALL_UNCHECKED)) return 'service_down';
   const missing = codes.find(
     (code) =>
       code === PICTURE_REQUIRED_NOT_FOUND || code === AUDIO_REQUIRED_NOT_FOUND,

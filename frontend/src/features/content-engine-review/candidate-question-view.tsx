@@ -241,6 +241,8 @@ type PlaceView = {
   article: string | null;
   licence: string | null;
   readableText: string | null;
+  /** A photo is attached and nothing says whose it is (a reviewer's upload). */
+  licenceMissing: boolean;
 };
 
 function travelCallPlaceOf(candidate: ReviewCandidate): PlaceView | null {
@@ -259,6 +261,7 @@ function travelCallPlaceOf(candidate: ReviewCandidate): PlaceView | null {
   if (payload?.variant !== "travel-call") return null;
   const { lat, lng } = payload;
   const slot = gameplaySlot(candidate);
+  const licence = slot?.provenance?.licenceNote?.trim() || null;
   const article = candidate.authoring?.travelCallPlace?.article;
   return {
     name: [payload.placeName?.ar, payload.country?.ar].filter(Boolean).join("، ") || "—",
@@ -270,7 +273,8 @@ function travelCallPlaceOf(candidate: ReviewCandidate): PlaceView | null {
     })),
     clues: (payload.clues ?? []).map((clue) => clue.ar?.trim() || "—"),
     article: article && /^https:\/\//.test(article) ? article : null,
-    licence: slot?.provenance?.licenceNote?.trim() || null,
+    licence,
+    licenceMissing: Boolean(slot?.asset?.url) && !licence,
     readableText: slot?.visualCheck?.readableText?.trim() || null,
   };
 }
@@ -518,6 +522,14 @@ export function CandidateQuestionView({
                 data-testid="travel-call-readable-text"
               >
                 في الصورة كتابة: <bdi>{place.readableText}</bdi>
+              </p>
+            )}
+            {place.licenceMissing && (
+              <p
+                className="rounded bg-brand-gold-tint px-2 py-1 font-semibold text-brand-bronze"
+                data-testid="travel-call-licence-missing"
+              >
+                رخصة الصورة مو مكتوبة. تأكد منها قبل الاعتماد.
               </p>
             )}
             {place.at && place.mapKey && (

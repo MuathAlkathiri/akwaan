@@ -99,6 +99,8 @@ export interface CandidateMediaIntent {
    * with no clear licence, never one with writing cleaned off it.
    */
   placePhoto?: boolean;
+  /** Its Wikipedia article: which place of that name is meant. */
+  placeArticle?: string;
   /** The template's picture is one part filling the frame (`pictureFraming`). */
   partFillsFrame?: boolean;
   /**
@@ -544,6 +546,9 @@ export function mediaIntentOf(
       : {}),
     ...(intent.photographOnly === true ? { photographOnly: true } : {}),
     ...(intent.placePhoto === true ? { placePhoto: true } : {}),
+    ...(intent.placePhoto === true && typeof intent.placeArticle === 'string'
+      ? { placeArticle: intent.placeArticle }
+      : {}),
     ...(intent.partFillsFrame === true ? { partFillsFrame: true } : {}),
     ...(intent.closeUp === true ? { closeUp: true } : {}),
     ...((intent.partFillsFrame === true || intent.closeUp === true) &&
