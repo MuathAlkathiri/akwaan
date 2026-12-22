@@ -115,12 +115,17 @@ function load(id: string): void {
     ad_personalization: "denied",
     analytics_storage: "granted",
   });
-  gtag("js", new Date());
-  gtag("config", id, {
+  const options = {
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
-  });
+  };
+  // Before `js`, which is when Google's tag configures itself and sends a
+  // page_view of its own. Given only in `config`, this comes too late and the
+  // first page is counted twice.
+  gtag("set", options);
+  gtag("js", new Date());
+  gtag("config", id, options);
   const script = document.createElement("script");
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
