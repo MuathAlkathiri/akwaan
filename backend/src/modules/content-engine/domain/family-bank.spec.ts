@@ -202,6 +202,22 @@ describe('the bank entry owns the concept and the claims (round 3)', () => {
     });
   });
 
+  it('lets the note alone go once the entry fixes the options too (prod, 2026-12-22)', () => {
+    const whole = { ...gorilla, options: ['نبات', 'لحم', 'سمك', 'حشرات'] };
+    const concept = 'Spotted hyenas are mainly active hunters.';
+    expect(familyBankSubjectCheck(whole, { concept })).toEqual({
+      status: 'matched',
+      ignoredConcept: concept,
+    });
+    // The picture the players would see still has to be the gorilla.
+    expect(
+      familyBankSubjectCheck(whole, { concept, shown: ['spotted hyena'] }),
+    ).toEqual({ status: 'off-subject', modelConcept: concept });
+    expect(
+      familyBankSubjectCheck(whole, { concept, shown: ['mountain gorilla'] }),
+    ).toMatchObject({ status: 'matched' });
+  });
+
   it('passes a concept that names the subject, in either language, «ال» or not', () => {
     for (const concept of [
       'Wild gorillas eat mostly plants.',

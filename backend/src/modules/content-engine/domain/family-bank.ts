@@ -856,6 +856,12 @@ export interface FamilyBankSubjectStamp {
   /** What the model wrote, kept for the reviewer when it is refused. */
   modelConcept?: string;
   modelPrompt?: string;
+  /**
+   * A matched stamp's note about something else, overruled because the entry
+   * fixed the whole question. What else the model wrote beside such a note is
+   * dropped by the generator.
+   */
+  ignoredConcept?: string;
 }
 
 /**
@@ -870,10 +876,17 @@ export interface FamilyBankSubjectStamp {
  * (`FIXED_PROMPT_NOT_USED`). Such a question is not the model's, and for a
  * Bomb text card it must not name the subject: «وش اسم الكرتون؟» asks for
  * the very name the subject is (D-140; spacetoon, prod 2026-12-13).
+ *
+ * An entry that fixes the question and its options is not blocked by the note
+ * alone: the item is the bank's word for word, its concept and claims
+ * included, so a stray note reaches nobody (disney-pixar, prod 2026-12-22:
+ * `dp-sw-heart` refused for a WALL-E note, `dp-mi-night` for another spelling
+ * of its film). What a player could still see is the picture or sound the
+ * model asked for: `shown` is its wording, and it must name the subject.
  */
 export function familyBankSubjectCheck(
   entry: FamilyBankEntry,
-  written: { concept?: unknown; prompt?: unknown },
+  written: { concept?: unknown; prompt?: unknown; shown?: string[] },
   fixedPrompt?: string,
 ): FamilyBankSubjectStamp | undefined {
   if (!entry.subject?.length) return undefined;
@@ -902,6 +915,10 @@ export function familyBankSubjectCheck(
     entry.prompt !== undefined || Boolean(fixedPrompt?.trim());
   const promptOk = promptFixed || (Boolean(promptText) && mentions(promptText));
   if (conceptOk && promptOk) return { status: 'matched' };
+  const wholeQuestionFixed = Boolean(entry.prompt && entry.options?.length);
+  const shown = written.shown?.filter((value) => value.trim()) ?? [];
+  if (wholeQuestionFixed && (!shown.length || shown.some(mentions)))
+    return { status: 'matched', ignoredConcept: concept.slice(0, 300) };
   return {
     status: 'off-subject',
     ...(concept ? { modelConcept: concept.slice(0, 300) } : {}),

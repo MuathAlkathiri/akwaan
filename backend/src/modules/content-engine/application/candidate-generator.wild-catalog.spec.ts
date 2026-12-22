@@ -420,10 +420,11 @@ describe('a wild myth takes its options from the bank', () => {
 
   /**
    * Round 3: a gorilla question was saved with the model's hyena concept and
-   * hyena claims. The concept and claims are the entry's now, and a draft
-   * about another animal is stamped for the screen to refuse.
+   * hyena claims. The concept and claims are the entry's now, and so are the
+   * question and options, so a note about another animal is recorded and
+   * ignored, and the model's remarks go with it (2026-12-22).
    */
-  it('takes the concept and claims from the entry, and stamps a draft about another animal', async () => {
+  it('takes the concept and claims from the entry, and ignores a note about another animal', async () => {
     const offSubject = await run({
       mechanicKey: 'read-your-opponent',
       familyKey: 'myth-or-fact',
@@ -442,10 +443,12 @@ describe('a wild myth takes its options from the bank', () => {
         (r) => `${r.source}${r.url ? ` (${r.url})` : ''}: «${r.quote}»`,
       ),
     );
-    expect(offSubject.authoring.familyBankSubject).toMatchObject({
-      status: 'off-subject',
-      modelConcept: 'Koalas sleep for most of the day.',
+    expect(offSubject.authoring.familyBankSubject).toEqual({
+      status: 'matched',
+      ignoredConcept: 'Koalas sleep for most of the day.',
     });
+    expect(offSubject.draft.prompt.ar).toBe(entry.prompt);
+    expect(offSubject.authoring.estimatedConfidence).toBeUndefined();
 
     const onSubject = await run({
       mechanicKey: 'read-your-opponent',

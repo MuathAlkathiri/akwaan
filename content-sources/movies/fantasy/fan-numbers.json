@@ -35,9 +35,11 @@
       "fact": "Bilbo celebrates his 111th birthday at the start of the film.",
       "subject": [
         "سيد الخواتم: زمالة الخاتم",
-        "The Lord of the Rings: The Fellowship of the Ring"
+        "The Lord of the Rings: The Fellowship of the Ring",
+        "سيد الخواتم 1",
+        "The Fellowship of the Ring"
       ],
-      "prompt": "كم صار عمر بيلبو في حفلة ميلاده ببداية «سيد الخواتم: زمالة الخاتم»؟",
+      "prompt": "كم صار عمر بيلبو في حفلة ميلاده ببداية «سيد الخواتم 1» (The Fellowship of the Ring)؟",
       "value": 111,
       "unit": "سنة",
       "sources": [
@@ -62,9 +64,11 @@
       "fact": "The Chamber of Secrets was last opened 50 years before the film's events.",
       "subject": [
         "هاري بوتر وحجرة الأسرار",
-        "Harry Potter and the Chamber of Secrets"
+        "Harry Potter and the Chamber of Secrets",
+        "هاري بوتر 2",
+        "Chamber of Secrets"
       ],
-      "prompt": "في «هاري بوتر وحجرة الأسرار»، قبل كم سنة انفتحت الحجرة آخر مرة؟",
+      "prompt": "في «هاري بوتر 2» (Chamber of Secrets)، قبل كم سنة انفتحت الحجرة آخر مرة؟",
       "value": 50,
       "unit": "سنة",
       "sources": [
@@ -89,9 +93,11 @@
       "fact": "Sirius Black spent twelve years in Azkaban.",
       "subject": [
         "هاري بوتر وسجين أزكابان",
-        "Harry Potter and the Prisoner of Azkaban"
+        "Harry Potter and the Prisoner of Azkaban",
+        "هاري بوتر 3",
+        "Prisoner of Azkaban"
       ],
-      "prompt": "كم سنة قعد سيريوس بلاك مسجون قبل ما يهرب في «هاري بوتر وسجين أزكابان»؟",
+      "prompt": "كم سنة قعد سيريوس بلاك مسجون قبل ما يهرب في «هاري بوتر 3» (Prisoner of Azkaban)؟",
       "value": 12,
       "unit": "سنة",
       "sources": [
@@ -143,9 +149,11 @@
       "fact": "Davy Jones' deal gave Jack thirteen years as captain of the Black Pearl.",
       "subject": [
         "قراصنة الكاريبي: صندوق الرجل الميت",
-        "Pirates of the Caribbean: Dead Man's Chest"
+        "Pirates of the Caribbean: Dead Man's Chest",
+        "قراصنة الكاريبي 2",
+        "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، كم سنة عطى ديفي جونز جاك يكون قبطان قبل ما يطالبه بالدين؟",
+      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم سنة عطى ديفي جونز جاك يكون قبطان قبل ما يطالبه بالدين؟",
       "value": 13,
       "unit": "سنة",
       "sources": [
@@ -170,9 +178,11 @@
       "fact": "Davy Jones offers dying sailors one hundred years of service on his ship.",
       "subject": [
         "قراصنة الكاريبي: صندوق الرجل الميت",
-        "Pirates of the Caribbean: Dead Man's Chest"
+        "Pirates of the Caribbean: Dead Man's Chest",
+        "قراصنة الكاريبي 2",
+        "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، كم سنة خدمة يعرضها ديفي جونز على البحارة بدل الموت؟",
+      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم سنة خدمة يعرضها ديفي جونز على البحارة بدل الموت؟",
       "value": 100,
       "unit": "سنة",
       "sources": [
@@ -197,9 +207,11 @@
       "fact": "Davy Jones can step on land only once every ten years.",
       "subject": [
         "قراصنة الكاريبي: صندوق الرجل الميت",
-        "Pirates of the Caribbean: Dead Man's Chest"
+        "Pirates of the Caribbean: Dead Man's Chest",
+        "قراصنة الكاريبي 2",
+        "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، كل كم سنة يقدر ديفي جونز ينزل اليابسة مرة وحدة؟",
+      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كل كم سنة يقدر ديفي جونز ينزل اليابسة مرة وحدة؟",
       "value": 10,
       "unit": "سنة",
       "sources": [
@@ -224,9 +236,11 @@
       "fact": "Narnia has been in winter without Christmas for 100 years when Lucy arrives.",
       "subject": [
         "نارنيا: الأسد والساحرة وخزانة الملابس",
-        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+        "نارنيا 1",
+        "The Lion, the Witch and the Wardrobe"
       ],
-      "prompt": "كم سنة والشتا مخيم على نارنيا لما وصلتها لوسي في «نارنيا: الأسد والساحرة وخزانة الملابس»؟",
+      "prompt": "كم سنة والشتا مخيم على نارنيا لما وصلتها لوسي في «نارنيا 1» (The Lion, the Witch and the Wardrobe)؟",
       "value": 100,
       "unit": "سنة",
       "sources": [
@@ -251,9 +265,11 @@
       "fact": "Dudley counts 36 birthday presents and is angry because last year he had 37.",
       "subject": [
         "هاري بوتر وحجر الفلاسفة",
-        "Harry Potter and the Philosopher's Stone"
+        "Harry Potter and the Philosopher's Stone",
+        "هاري بوتر 1",
+        "Philosopher's Stone"
       ],
-      "prompt": "كم هدية جت دادلي بعيد ميلاده وزعل إنها قليلة في «هاري بوتر وحجر الفلاسفة»؟",
+      "prompt": "كم هدية جت دادلي بعيد ميلاده وزعل إنها قليلة في «هاري بوتر 1» (Philosopher's Stone)؟",
       "value": 36,
       "unit": "هدية",
       "sources": [
@@ -278,9 +294,11 @@
       "fact": "At Helm's Deep Gimli boasts of two kills and Legolas says he is on seventeen.",
       "subject": [
         "سيد الخواتم: البرجان",
-        "The Lord of the Rings: The Two Towers"
+        "The Lord of the Rings: The Two Towers",
+        "سيد الخواتم 2",
+        "The Two Towers"
       ],
-      "prompt": "في «سيد الخواتم: البرجان»، قال غيملي «عندي 2!» بمعركة قلعة هيلم، كم كان عداد ليغولاس وقتها؟",
+      "prompt": "في «سيد الخواتم 2» (The Two Towers)، قال غيملي «عندي 2!» بمعركة قلعة هيلم، كم كان عداد ليغولاس وقتها؟",
       "value": 17,
       "unit": "خصم",
       "sources": [
@@ -305,9 +323,11 @@
       "fact": "Seven Muggles saw the flying car.",
       "subject": [
         "هاري بوتر وحجرة الأسرار",
-        "Harry Potter and the Chamber of Secrets"
+        "Harry Potter and the Chamber of Secrets",
+        "هاري بوتر 2",
+        "Chamber of Secrets"
       ],
-      "prompt": "كم واحد من الناس العاديين شاف السيارة الطايرة في «هاري بوتر وحجرة الأسرار» حسب كلام سنيب؟",
+      "prompt": "كم واحد من الناس العاديين شاف السيارة الطايرة في «هاري بوتر 2» (Chamber of Secrets) حسب كلام سنيب؟",
       "value": 7,
       "unit": "شخص",
       "sources": [
@@ -332,9 +352,11 @@
       "fact": "There are nine Pirate Lords in the Brethren Court.",
       "subject": [
         "قراصنة الكاريبي: نهاية العالم",
-        "Pirates of the Caribbean: At World's End"
+        "Pirates of the Caribbean: At World's End",
+        "قراصنة الكاريبي 3",
+        "At World's End"
       ],
-      "prompt": "كم سيد من أسياد القراصنة لازم يجتمعون بالمجلس في «قراصنة الكاريبي: نهاية العالم»؟",
+      "prompt": "كم سيد من أسياد القراصنة لازم يجتمعون بالمجلس في «قراصنة الكاريبي 3» (At World's End)؟",
       "value": 9,
       "unit": "سيد",
       "sources": [
@@ -359,9 +381,11 @@
       "fact": "Caspian is looking for seven lost lords.",
       "subject": [
         "نارنيا: رحلة جوّاب الفجر",
-        "The Chronicles of Narnia: The Voyage of the Dawn Treader"
+        "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+        "نارنيا 3",
+        "The Voyage of the Dawn Treader"
       ],
-      "prompt": "كم لورد ضايع طلع كاسبيان يدور عليهم بالبحر في «نارنيا: رحلة جوّاب الفجر»؟",
+      "prompt": "كم لورد ضايع طلع كاسبيان يدور عليهم بالبحر في «نارنيا 3» (The Voyage of the Dawn Treader)؟",
       "value": 7,
       "unit": "لورد",
       "sources": [
@@ -386,9 +410,11 @@
       "fact": "Gandalf tells Aragorn to look for him at first light on the fifth day.",
       "subject": [
         "سيد الخواتم: البرجان",
-        "The Lord of the Rings: The Two Towers"
+        "The Lord of the Rings: The Two Towers",
+        "سيد الخواتم 2",
+        "The Two Towers"
       ],
-      "prompt": "في «سيد الخواتم: البرجان»، غاندالف قال لأراغورن ينتظره مع الفجر، فجر اليوم رقم كم؟",
+      "prompt": "في «سيد الخواتم 2» (The Two Towers)، غاندالف قال لأراغورن ينتظره مع الفجر، فجر اليوم رقم كم؟",
       "value": 5,
       "unit": "يوم",
       "sources": [
@@ -413,9 +439,11 @@
       "fact": "After Frodo is stabbed, Sam says they are six days from Rivendell.",
       "subject": [
         "سيد الخواتم: زمالة الخاتم",
-        "The Lord of the Rings: The Fellowship of the Ring"
+        "The Lord of the Rings: The Fellowship of the Ring",
+        "سيد الخواتم 1",
+        "The Fellowship of the Ring"
       ],
-      "prompt": "بعد ما انطعن فرودو في «سيد الخواتم: زمالة الخاتم»، كم يوم قال سام إن المسافة لين ريفنديل؟",
+      "prompt": "بعد ما انطعن فرودو في «سيد الخواتم 1» (The Fellowship of the Ring)، كم يوم قال سام إن المسافة لين ريفنديل؟",
       "value": 6,
       "unit": "يوم",
       "sources": [
@@ -440,9 +468,11 @@
       "fact": "Jack was really stuck on the island for only three days before rum-runners picked him up.",
       "subject": [
         "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
-        "Pirates of the Caribbean: The Curse of the Black Pearl"
+        "Pirates of the Caribbean: The Curse of the Black Pearl",
+        "قراصنة الكاريبي 1",
+        "The Curse of the Black Pearl"
       ],
-      "prompt": "كم يوم قعد جاك فعلاً على الجزيرة المهجورة أول مرة حسب اعترافه في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»؟",
+      "prompt": "كم يوم قعد جاك فعلاً على الجزيرة المهجورة أول مرة حسب اعترافه في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)؟",
       "value": 3,
       "unit": "يوم",
       "sources": [
@@ -467,9 +497,11 @@
       "fact": "Davy Jones gives Jack three days to bring one hundred souls.",
       "subject": [
         "قراصنة الكاريبي: صندوق الرجل الميت",
-        "Pirates of the Caribbean: Dead Man's Chest"
+        "Pirates of the Caribbean: Dead Man's Chest",
+        "قراصنة الكاريبي 2",
+        "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، كم يوم عطى ديفي جونز جاك يجمع له 100 روح؟",
+      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، كم يوم عطى ديفي جونز جاك يجمع له 100 روح؟",
       "value": 3,
       "unit": "يوم",
       "sources": [
@@ -494,9 +526,11 @@
       "fact": "Saruman sends an army of 10,000 Uruk-hai to Helm's Deep.",
       "subject": [
         "سيد الخواتم: البرجان",
-        "The Lord of the Rings: The Two Towers"
+        "The Lord of the Rings: The Two Towers",
+        "سيد الخواتم 2",
+        "The Two Towers"
       ],
-      "prompt": "كم مقاتل تقريباً أرسل سارومان على قلعة هيلم في «سيد الخواتم: البرجان»؟",
+      "prompt": "كم مقاتل تقريباً أرسل سارومان على قلعة هيلم في «سيد الخواتم 2» (The Two Towers)؟",
       "value": 10000,
       "unit": "مقاتل",
       "sources": [
@@ -521,9 +555,11 @@
       "fact": "Théoden musters six thousand riders at Dunharrow.",
       "subject": [
         "سيد الخواتم: عودة الملك",
-        "The Lord of the Rings: The Return of the King"
+        "The Lord of the Rings: The Return of the King",
+        "سيد الخواتم 3",
+        "The Return of the King"
       ],
-      "prompt": "كم فارس جمع الملك ثيودن قبل ما يطلع لنجدة غوندور في «سيد الخواتم: عودة الملك»؟",
+      "prompt": "كم فارس جمع الملك ثيودن قبل ما يطلع لنجدة غوندور في «سيد الخواتم 3» (The Return of the King)؟",
       "value": 6000,
       "unit": "فارس",
       "sources": [
@@ -548,9 +584,11 @@
       "fact": "The Ring was lost for 2,500 years before Gollum found it.",
       "subject": [
         "سيد الخواتم: زمالة الخاتم",
-        "The Lord of the Rings: The Fellowship of the Ring"
+        "The Lord of the Rings: The Fellowship of the Ring",
+        "سيد الخواتم 1",
+        "The Fellowship of the Ring"
       ],
-      "prompt": "كم سنة ضاع الخاتم قبل ما يوصل لغولوم في «سيد الخواتم: زمالة الخاتم»؟",
+      "prompt": "كم سنة ضاع الخاتم قبل ما يوصل لغولوم في «سيد الخواتم 1» (The Fellowship of the Ring)؟",
       "value": 2500,
       "unit": "سنة",
       "sources": [
@@ -575,9 +613,11 @@
       "fact": "1,300 Narnian years have passed when the Pevensies return.",
       "subject": [
         "نارنيا: الأمير كاسبيان",
-        "The Chronicles of Narnia: Prince Caspian"
+        "The Chronicles of Narnia: Prince Caspian",
+        "نارنيا 2",
+        "Prince Caspian"
       ],
-      "prompt": "كم سنة مرت على نارنيا لما رجع لها الإخوة الأربعة في «نارنيا: الأمير كاسبيان»؟",
+      "prompt": "كم سنة مرت على نارنيا لما رجع لها الإخوة الأربعة في «نارنيا 2» (Prince Caspian)؟",
       "value": 1300,
       "unit": "سنة",
       "sources": [
@@ -602,9 +642,11 @@
       "fact": "The cursed Aztec treasure has 882 identical gold pieces.",
       "subject": [
         "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
-        "Pirates of the Caribbean: The Curse of the Black Pearl"
+        "Pirates of the Caribbean: The Curse of the Black Pearl",
+        "قراصنة الكاريبي 1",
+        "The Curse of the Black Pearl"
       ],
-      "prompt": "كم قطعة ذهب ملعونة كانت بالصندوق كامل في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»؟",
+      "prompt": "كم قطعة ذهب ملعونة كانت بالصندوق كامل في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)؟",
       "value": 882,
       "unit": "قطعة",
       "sources": [

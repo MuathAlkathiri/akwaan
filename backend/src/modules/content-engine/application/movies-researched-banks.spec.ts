@@ -248,6 +248,36 @@ describeIf('Movies researched banks (2026-12-20)', () => {
     },
   );
 
+  /** Owner, 2026-12-22: «قلباً وقالباً» alone was not recognised. */
+  it.each(Object.keys(BANKS))(
+    '%s names each film the way people say it, and knows both names',
+    (scope) => {
+      const rows = [...Object.keys(BANKS[scope]), 'held-single-origin'].flatMap(
+        (file) => data(scope, file).rows,
+      );
+      const unknown = rows.flatMap((row) => {
+        const pair =
+          /«([^»]+)» \(([^)]*[A-Za-z][^)]*)\)/.exec(row.prompt) ??
+          /([A-Z][A-Za-z0-9 -]*) \(«([^»]+)»\)/.exec(row.prompt);
+        const subject = row.subject.map(normalizeAnswer);
+        return (pair?.slice(1) ?? [])
+          .filter(
+            (name) => !subject.some((s) => s.includes(normalizeAnswer(name))),
+          )
+          .map((name) => [row.key, name]);
+      });
+      expect(unknown).toEqual([]);
+      for (const { prompt } of rows) {
+        // A full stop, or a number, at the edge of an English name jumps to
+        // its other side in Arabic text unless a mark (U+200E) holds it.
+        expect(prompt).not.toMatch(/[A-Za-z]\.[)»]/);
+        expect(prompt).not.toMatch(/\(\d+ [A-Za-z]/);
+        if (scope === 'movies-mix' || scope === 'superheroes')
+          expect(prompt).not.toMatch(/«(?:إي تي|أفاتار)»|فيلم إنديانا جونز/);
+      }
+    },
+  );
+
   it('asks no question twice in the four Movies Scopes', () => {
     const prompts = Object.keys(BANKS).flatMap((scope) =>
       catalog(scope).families.flatMap((f) =>

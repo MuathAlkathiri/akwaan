@@ -26,6 +26,7 @@ Read 2026-12-20. **69 questions: 19 مين أقرب, 50 اقرأ خصمك.** Eve
 - اقرأ خصمك: `options[0]` is right; `wrongOptions` says why each other option is wrong, with a source where one was needed and reasoning otherwise.
 - مين أقرب: one slider per template, so the range says nothing about the answer.
 - `subject[0]` is the film. It decides how a batch is spread, so it keeps the spelling of the earlier banks.
+- **Film names (owner, 2026-12-22):** English only. `E.T.` is followed by an invisible left-to-right mark (U+200E), or its last full stop jumps sides in Arabic text.
 - `difficulty` and `reasons` are judgements, not sourced facts.
 - **Pausing:** a dull template stops alone with `"status": "paused"` on that variant in `KNOWLEDGE.md`; a family stops the same way.
 

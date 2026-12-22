@@ -14,9 +14,11 @@
       "fact": "Gimli asks Aragorn to toss him across the gap and not to tell the Elf.",
       "subject": [
         "سيد الخواتم: البرجان",
-        "The Lord of the Rings: The Two Towers"
+        "The Lord of the Rings: The Two Towers",
+        "سيد الخواتم 2",
+        "The Two Towers"
       ],
-      "prompt": "في «سيد الخواتم: البرجان»، وش طلب غيملي من أراغورن قبل ما يرميه على الجسر؟",
+      "prompt": "في «سيد الخواتم 2» (The Two Towers)، وش طلب غيملي من أراغورن قبل ما يرميه على الجسر؟",
       "options": [
         "ما يقول لليغولاس",
         "ما يمسكه من لحيته",
@@ -46,9 +48,11 @@
       "fact": "Hermione wipes her parents' memory and erases herself from the family photos.",
       "subject": [
         "هاري بوتر ومقدسات الموت: الجزء الأول",
-        "Harry Potter and the Deathly Hallows – Part 1"
+        "Harry Potter and the Deathly Hallows – Part 1",
+        "هاري بوتر 7",
+        "Deathly Hallows Part 1"
       ],
-      "prompt": "في «هاري بوتر ومقدسات الموت: الجزء الأول»، وش سوت هيرميون بأهلها قبل ما تطلع مع هاري؟",
+      "prompt": "في «هاري بوتر 7» (Deathly Hallows Part 1)، وش سوت هيرميون بأهلها قبل ما تطلع مع هاري؟",
       "options": [
         "مسحت نفسها من ذاكرتهم",
         "خبتهم ببيت رون",
@@ -78,9 +82,11 @@
       "fact": "Moody drops the ferret down Crabbe's trousers.",
       "subject": [
         "هاري بوتر وكأس النار",
-        "Harry Potter and the Goblet of Fire"
+        "Harry Potter and the Goblet of Fire",
+        "هاري بوتر 4",
+        "Goblet of Fire"
       ],
-      "prompt": "في «هاري بوتر وكأس النار»، وين انتهى دراكو بعد ما صار نمس؟",
+      "prompt": "في «هاري بوتر 4» (Goblet of Fire)، وين انتهى دراكو بعد ما صار نمس؟",
       "options": [
         "داخل بنطلون كراب",
         "داخل شنطة هاري",
@@ -110,9 +116,11 @@
       "fact": "The twins' ageing potion backfires and gives them grey hair and beards.",
       "subject": [
         "هاري بوتر وكأس النار",
-        "Harry Potter and the Goblet of Fire"
+        "Harry Potter and the Goblet of Fire",
+        "هاري بوتر 4",
+        "Goblet of Fire"
       ],
-      "prompt": "في «هاري بوتر وكأس النار»، وش صار للتوأم يوم حاولوا يتحايلون على خط العمر؟",
+      "prompt": "في «هاري بوتر 4» (Goblet of Fire)، وش صار للتوأم يوم حاولوا يتحايلون على خط العمر؟",
       "options": [
         "شاب شعرهم وطلعت لحاهم",
         "رجعوا أطفال صغار",
@@ -174,9 +182,11 @@
       "fact": "Aunt Marge says she has twelve dogs.",
       "subject": [
         "هاري بوتر وسجين أزكابان",
-        "Harry Potter and the Prisoner of Azkaban"
+        "Harry Potter and the Prisoner of Azkaban",
+        "هاري بوتر 3",
+        "Prisoner of Azkaban"
       ],
-      "prompt": "كم كلب عند العمة مارج حسب كلامها في «هاري بوتر وسجين أزكابان»؟",
+      "prompt": "كم كلب عند العمة مارج حسب كلامها في «هاري بوتر 3» (Prisoner of Azkaban)؟",
       "value": 12,
       "unit": "كلب",
       "slider": {
@@ -202,9 +212,11 @@
       "fact": "The storm after Magician's Island lasts fourteen days.",
       "subject": [
         "نارنيا: رحلة جوّاب الفجر",
-        "The Chronicles of Narnia: The Voyage of the Dawn Treader"
+        "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+        "نارنيا 3",
+        "The Voyage of the Dawn Treader"
       ],
-      "prompt": "كم يوم استمرت العاصفة على السفينة في «نارنيا: رحلة جوّاب الفجر»؟",
+      "prompt": "كم يوم استمرت العاصفة على السفينة في «نارنيا 3» (The Voyage of the Dawn Treader)؟",
       "value": 14,
       "unit": "يوم",
       "slider": {
@@ -230,9 +242,11 @@
       "fact": "The moon's light, not the setting sun, reveals the keyhole.",
       "subject": [
         "الهوبيت: خراب سموغ",
-        "The Hobbit: The Desolation of Smaug"
+        "The Hobbit: The Desolation of Smaug",
+        "الهوبيت 2",
+        "The Desolation of Smaug"
       ],
-      "prompt": "في «الهوبيت: خراب سموغ»، وش اللي كشف ثقب الباب السري بالجبل؟",
+      "prompt": "في «الهوبيت 2» (The Desolation of Smaug)، وش اللي كشف ثقب الباب السري بالجبل؟",
       "options": [
         "ضوء القمر بعد الغروب",
         "آخر شعاع من الشمس",
@@ -262,9 +276,11 @@
       "fact": "Bard hides the dwarves in barrels covered with fish.",
       "subject": [
         "الهوبيت: خراب سموغ",
-        "The Hobbit: The Desolation of Smaug"
+        "The Hobbit: The Desolation of Smaug",
+        "الهوبيت 2",
+        "The Desolation of Smaug"
       ],
-      "prompt": "في «الهوبيت: خراب سموغ»، كيف هرب بارد الأقزام لداخل مدينة البحيرة؟",
+      "prompt": "في «الهوبيت 2» (The Desolation of Smaug)، كيف هرب بارد الأقزام لداخل مدينة البحيرة؟",
       "options": [
         "براميل مغطاة بالسمك",
         "توابيت فوق عربة",

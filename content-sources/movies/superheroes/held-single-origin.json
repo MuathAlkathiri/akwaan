@@ -16,7 +16,7 @@
         "حراس المجرة",
         "Guardians of the Galaxy"
       ],
-      "prompt": "في «حراس المجرة»، ليش روكيت طلب رجل السجين الصناعية؟",
+      "prompt": "في «Guardians of the Galaxy»، ليش روكيت طلب رجل السجين الصناعية؟",
       "options": [
         "كان يمزح بس",
         "يفتح فيها باب السجن",
@@ -48,7 +48,7 @@
         "المنتقم الأول",
         "Captain America: The First Avenger"
       ],
-      "prompt": "في «المنتقم الأول»، كيف جاب ستيف العلم من فوق العمود؟",
+      "prompt": "في «Captain America: The First Avenger»، كيف جاب ستيف العلم من فوق العمود؟",
       "options": [
         "طيّح العمود كله",
         "تسلقه بحبل",
@@ -85,7 +85,7 @@
         "سبايدر فيرس",
         "Spider-Man: Into the Spider-Verse"
       ],
-      "prompt": "في «سبايدر فيرس»، كيف عرفت المعلمة إن مايلز رسب عمداً؟",
+      "prompt": "في «Spider-Man: Into the Spider-Verse»، كيف عرفت المعلمة إن مايلز رسب عمداً؟",
       "options": [
         "جاب صفر كامل",
         "شافته يمسح الحل",
@@ -115,9 +115,10 @@
       "fact": "The lab has made 15 super spiders.",
       "subject": [
         "سبايدرمان 2002",
-        "Spider-Man"
+        "Spider-Man",
+        "Spider-Man (2002)"
       ],
-      "prompt": "في «سبايدرمان 2002»، كم عنكبوت معدّل كان في المختبر قبل ما يهرب واحد؟",
+      "prompt": "في «Spider-Man (2002)»، كم عنكبوت معدّل كان في المختبر قبل ما يهرب واحد؟",
       "value": 15,
       "unit": "عنكبوت",
       "slider": {
@@ -145,7 +146,7 @@
         "حراس المجرة",
         "Guardians of the Galaxy"
       ],
-      "prompt": "في «حراس المجرة»، كم سنة عاش كويل في الفضاء بعد ما انخطف؟",
+      "prompt": "في «Guardians of the Galaxy»، كم سنة عاش كويل في الفضاء بعد ما انخطف؟",
       "value": 26,
       "unit": "سنة",
       "slider": {
@@ -173,7 +174,7 @@
         "وندر وومان",
         "Wonder Woman"
       ],
-      "prompt": "في «وندر وومان»، كم لبس جربت ديانا في المحل؟",
+      "prompt": "في «Wonder Woman»، كم لبس جربت ديانا في المحل؟",
       "value": 226,
       "unit": "لبس",
       "slider": {

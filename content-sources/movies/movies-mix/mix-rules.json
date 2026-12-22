@@ -356,9 +356,11 @@
       "bank": true,
       "fact": "The Nazis copied only one side of the medallion, so their staff was too long and they dug in the wrong place.",
       "subject": [
-        "Raiders of the Lost Ark"
+        "Raiders of the Lost Ark",
+        "إنديانا جونز",
+        "Indiana Jones"
       ],
-      "prompt": "في أول فيلم إنديانا جونز، وش الغلط بنسخة الميدالية اللي مع الألمان؟",
+      "prompt": "في أول فيلم «Indiana Jones»، وش الغلط بنسخة الميدالية اللي مع الألمان؟",
       "options": [
         "ناقصها كلام الوجه الثاني",
         "منقوشة بالمقلوب",

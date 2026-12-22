@@ -13,9 +13,11 @@
       "fact": "Draco petrifies Harry on the train, breaks his nose and hides him under the Invisibility Cloak.",
       "subject": [
         "هاري بوتر والأمير الهجين",
-        "Harry Potter and the Half-Blood Prince"
+        "Harry Potter and the Half-Blood Prince",
+        "هاري بوتر 6",
+        "Half-Blood Prince"
       ],
-      "prompt": "في «هاري بوتر والأمير الهجين»، وش سوى دراكو يوم كشف هاري يتجسس عليه بالقطار؟",
+      "prompt": "في «هاري بوتر 6» (Half-Blood Prince)، وش سوى دراكو يوم كشف هاري يتجسس عليه بالقطار؟",
       "options": [
         "كسر خشمه وغطاه بالعباءة",
         "سرق عباءته ورماه برا",
@@ -63,9 +65,11 @@
       "fact": "Moody turns Draco into a ferret when he tries to curse Harry from behind.",
       "subject": [
         "هاري بوتر وكأس النار",
-        "Harry Potter and the Goblet of Fire"
+        "Harry Potter and the Goblet of Fire",
+        "هاري بوتر 4",
+        "Goblet of Fire"
       ],
-      "prompt": "في «هاري بوتر وكأس النار»، وش سوى مودي بدراكو يوم رفع عصاه على هاري من ورا؟",
+      "prompt": "في «هاري بوتر 4» (Goblet of Fire)، وش سوى مودي بدراكو يوم رفع عصاه على هاري من ورا؟",
       "options": [
         "حوله إلى نمس صغير",
         "حوله إلى ضفدع كبير",
@@ -113,9 +117,11 @@
       "fact": "Fred and George set off fireworks in the Great Hall during an exam and leave the school.",
       "subject": [
         "هاري بوتر وجماعة العنقاء",
-        "Harry Potter and the Order of the Phoenix"
+        "Harry Potter and the Order of the Phoenix",
+        "هاري بوتر 5",
+        "Order of the Phoenix"
       ],
-      "prompt": "في «هاري بوتر وجماعة العنقاء»، كيف ودع التوأم فريد وجورج المدرسة قدام أمبريدج؟",
+      "prompt": "في «هاري بوتر 5» (Order of the Phoenix)، كيف ودع التوأم فريد وجورج المدرسة قدام أمبريدج؟",
       "options": [
         "فجروا ألعاب نارية وقت الاختبار",
         "ملوا مكتبها بالضفادع الحية",
@@ -163,9 +169,11 @@
       "fact": "Gimli strikes the Ring with his axe; the axe shatters and the Ring is unharmed.",
       "subject": [
         "سيد الخواتم: زمالة الخاتم",
-        "The Lord of the Rings: The Fellowship of the Ring"
+        "The Lord of the Rings: The Fellowship of the Ring",
+        "سيد الخواتم 1",
+        "The Fellowship of the Ring"
       ],
-      "prompt": "في «سيد الخواتم: زمالة الخاتم»، وش صار يوم ضرب غيملي الخاتم بفأسه؟",
+      "prompt": "في «سيد الخواتم 1» (The Fellowship of the Ring)، وش صار يوم ضرب غيملي الخاتم بفأسه؟",
       "options": [
         "تكسر الفأس والخاتم سليم",
         "انشق الخاتم ورجع التحم",
@@ -213,9 +221,11 @@
       "fact": "In Moria Pippin knocks a skeleton, chain and bucket down a well, making a huge noise.",
       "subject": [
         "سيد الخواتم: زمالة الخاتم",
-        "The Lord of the Rings: The Fellowship of the Ring"
+        "The Lord of the Rings: The Fellowship of the Ring",
+        "سيد الخواتم 1",
+        "The Fellowship of the Ring"
       ],
-      "prompt": "في «سيد الخواتم: زمالة الخاتم»، وش سبب الضجة اللي كشفت مكانهم داخل مناجم موريا؟",
+      "prompt": "في «سيد الخواتم 1» (The Fellowship of the Ring)، وش سبب الضجة اللي كشفت مكانهم داخل مناجم موريا؟",
       "options": [
         "بيبين طيح هيكل عظمي بالبير",
         "غيملي صاح عند قبر قريبه",
@@ -263,9 +273,11 @@
       "fact": "Looking into the palantír, Pippin sees a white tree burning.",
       "subject": [
         "سيد الخواتم: عودة الملك",
-        "The Lord of the Rings: The Return of the King"
+        "The Lord of the Rings: The Return of the King",
+        "سيد الخواتم 3",
+        "The Return of the King"
       ],
-      "prompt": "في «سيد الخواتم: عودة الملك»، وش شاف بيبين يوم لمس كرة سارومان السحرية بالليل؟",
+      "prompt": "في «سيد الخواتم 3» (The Return of the King)، وش شاف بيبين يوم لمس كرة سارومان السحرية بالليل؟",
       "options": [
         "شجرة بيضا وسط النار",
         "قرية الهوبيت وهي تحترق",
@@ -313,9 +325,11 @@
       "fact": "Jack trades away his compass for a drink, which frees Salazar and his ghost crew.",
       "subject": [
         "قراصنة الكاريبي: الموتى لا يروون الحكايات",
-        "Pirates of the Caribbean: Dead Men Tell No Tales"
+        "Pirates of the Caribbean: Dead Men Tell No Tales",
+        "قراصنة الكاريبي 5",
+        "Dead Men Tell No Tales"
       ],
-      "prompt": "في «قراصنة الكاريبي: الموتى لا يروون الحكايات»، وش الغلطة اللي فكت حبس سالازار وطاقمه الأشباح؟",
+      "prompt": "في «قراصنة الكاريبي 5» (Dead Men Tell No Tales)، وش الغلطة اللي فكت حبس سالازار وطاقمه الأشباح؟",
       "options": [
         "جاك تنازل عن بوصلته",
         "هنري فتح صندوق جونز",
@@ -413,9 +427,11 @@
       "fact": "Elizabeth faints during Norrington's proposal because of her tight corset and falls into the sea.",
       "subject": [
         "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
-        "Pirates of the Caribbean: The Curse of the Black Pearl"
+        "Pirates of the Caribbean: The Curse of the Black Pearl",
+        "قراصنة الكاريبي 1",
+        "The Curse of the Black Pearl"
       ],
-      "prompt": "في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، ليش أغمي على إليزابيث وطاحت من القلعة بالبحر؟",
+      "prompt": "في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)، ليش أغمي على إليزابيث وطاحت من القلعة بالبحر؟",
       "options": [
         "مشد فستانها كتم نفسها",
         "شافت سفينة القراصنة تقرب",
@@ -463,9 +479,11 @@
       "fact": "Hermione's Polyjuice Potion goes wrong because the hair she used was a cat's.",
       "subject": [
         "هاري بوتر وحجرة الأسرار",
-        "Harry Potter and the Chamber of Secrets"
+        "Harry Potter and the Chamber of Secrets",
+        "هاري بوتر 2",
+        "Chamber of Secrets"
       ],
-      "prompt": "في «هاري بوتر وحجرة الأسرار»، وش الغلطة اللي خربت تنكر هيرميون بالشراب؟",
+      "prompt": "في «هاري بوتر 2» (Chamber of Secrets)، وش الغلطة اللي خربت تنكر هيرميون بالشراب؟",
       "options": [
         "الشعرة طلعت شعرة قطة",
         "شربت نصف الكمية بس",
@@ -513,9 +531,11 @@
       "fact": "Dumbledore and Harry find Slughorn disguised as an armchair.",
       "subject": [
         "هاري بوتر والأمير الهجين",
-        "Harry Potter and the Half-Blood Prince"
+        "Harry Potter and the Half-Blood Prince",
+        "هاري بوتر 6",
+        "Half-Blood Prince"
       ],
-      "prompt": "في «هاري بوتر والأمير الهجين»، على أي هيئة كان سلغهورن متخفي يوم زاره ديمبلدور وهاري؟",
+      "prompt": "في «هاري بوتر 6» (Half-Blood Prince)، على أي هيئة كان سلغهورن متخفي يوم زاره ديمبلدور وهاري؟",
       "options": [
         "كنبة داخل الصالة",
         "ساعة جدارية كبيرة",
@@ -563,9 +583,11 @@
       "fact": "Harry only pretended to put Felix Felicis in Ron's drink before the Quidditch match.",
       "subject": [
         "هاري بوتر والأمير الهجين",
-        "Harry Potter and the Half-Blood Prince"
+        "Harry Potter and the Half-Blood Prince",
+        "هاري بوتر 6",
+        "Half-Blood Prince"
       ],
-      "prompt": "في «هاري بوتر والأمير الهجين»، وش سر تألق رون بالمباراة بعد ما شرب كاسه؟",
+      "prompt": "في «هاري بوتر 6» (Half-Blood Prince)، وش سر تألق رون بالمباراة بعد ما شرب كاسه؟",
       "options": [
         "هاري أوهمه إن فيه جرعة حظ",
         "هاري حط له جرعة حظ",
@@ -613,9 +635,11 @@
       "fact": "Ron eats chocolates laced with love potion that were meant for Harry.",
       "subject": [
         "هاري بوتر والأمير الهجين",
-        "Harry Potter and the Half-Blood Prince"
+        "Harry Potter and the Half-Blood Prince",
+        "هاري بوتر 6",
+        "Half-Blood Prince"
       ],
-      "prompt": "في «هاري بوتر والأمير الهجين»، ليش صار رون فجأة يهذي بحب روميلدا؟",
+      "prompt": "في «هاري بوتر 6» (Half-Blood Prince)، ليش صار رون فجأة يهذي بحب روميلدا؟",
       "options": [
         "أكل شوكولاتة جاية لهاري",
         "شم عطر بمحل أخوانه",
@@ -663,9 +687,11 @@
       "fact": "Newt and Jacob accidentally swap suitcases.",
       "subject": [
         "وحوش مذهلة وأين تجدها",
-        "Fantastic Beasts and Where to Find Them"
+        "Fantastic Beasts and Where to Find Them",
+        "وحوش مذهلة",
+        "Fantastic Beasts"
       ],
-      "prompt": "في «وحوش مذهلة وأين تجدها»، كيف وصلت شنطة وحوش نيوت لبيت جيكوب؟",
+      "prompt": "في «وحوش مذهلة» (Fantastic Beasts)، كيف وصلت شنطة وحوش نيوت لبيت جيكوب؟",
       "options": [
         "تبدلت شنطهم بالغلط",
         "سرقها من البنك",
@@ -713,9 +739,11 @@
       "fact": "The bear that chases the company is Beorn, the owner of the house they shelter in.",
       "subject": [
         "الهوبيت: خراب سموغ",
-        "The Hobbit: The Desolation of Smaug"
+        "The Hobbit: The Desolation of Smaug",
+        "الهوبيت 2",
+        "The Desolation of Smaug"
       ],
-      "prompt": "في «الهوبيت: خراب سموغ»، مين طلع الدب الضخم اللي طارد الأقزام لين البيت؟",
+      "prompt": "في «الهوبيت 2» (The Desolation of Smaug)، مين طلع الدب الضخم اللي طارد الأقزام لين البيت؟",
       "options": [
         "صاحب البيت نفسه",
         "حارس ملك الجان",
@@ -763,9 +791,11 @@
       "fact": "In the Locker thousands of crabs carry the Black Pearl across the sand to the sea.",
       "subject": [
         "قراصنة الكاريبي: نهاية العالم",
-        "Pirates of the Caribbean: At World's End"
+        "Pirates of the Caribbean: At World's End",
+        "قراصنة الكاريبي 3",
+        "At World's End"
       ],
-      "prompt": "في «قراصنة الكاريبي: نهاية العالم»، وش اللي شال سفينة جاك من وسط الصحراء لين البحر؟",
+      "prompt": "في «قراصنة الكاريبي 3» (At World's End)، وش اللي شال سفينة جاك من وسط الصحراء لين البحر؟",
       "options": [
         "آلاف السلطعونات الصغيرة",
         "نسخ جاك الكثيرة",
@@ -813,9 +843,11 @@
       "fact": "The Black Pearl is kept shrunken in a bottle in Blackbeard's collection.",
       "subject": [
         "قراصنة الكاريبي: في بحار غريبة",
-        "Pirates of the Caribbean: On Stranger Tides"
+        "Pirates of the Caribbean: On Stranger Tides",
+        "قراصنة الكاريبي 4",
+        "On Stranger Tides"
       ],
-      "prompt": "في «قراصنة الكاريبي: في بحار غريبة»، وش صار في سفينة اللؤلؤة السوداء؟",
+      "prompt": "في «قراصنة الكاريبي 4» (On Stranger Tides)، وش صار في سفينة اللؤلؤة السوداء؟",
       "options": [
         "انحبست مصغرة داخل قارورة",
         "غرقت قدام شاطئ الحوريات",
@@ -863,9 +895,11 @@
       "fact": "Water pours from a painting of a ship and carries the children into Narnia.",
       "subject": [
         "نارنيا: رحلة جوّاب الفجر",
-        "The Chronicles of Narnia: The Voyage of the Dawn Treader"
+        "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+        "نارنيا 3",
+        "The Voyage of the Dawn Treader"
       ],
-      "prompt": "في «نارنيا: رحلة جوّاب الفجر»، كيف وصلوا لوسي وإدموند ويوستاس إلى نارنيا؟",
+      "prompt": "في «نارنيا 3» (The Voyage of the Dawn Treader)، كيف وصلوا لوسي وإدموند ويوستاس إلى نارنيا؟",
       "options": [
         "موية طلعت من لوحة",
         "باب انفتح بمحطة القطار",
@@ -913,9 +947,10 @@
       "fact": "Alex thinks he has been in the game only a few months, though two decades have passed.",
       "subject": [
         "جومانجي: مرحباً في الأدغال",
-        "Jumanji: Welcome to the Jungle"
+        "Jumanji: Welcome to the Jungle",
+        "Welcome to the Jungle"
       ],
-      "prompt": "في «جومانجي: مرحباً في الأدغال»، كم كان أليكس يظن إنه صار له داخل اللعبة؟",
+      "prompt": "في «جومانجي» (Welcome to the Jungle)، كم كان أليكس يظن إنه صار له داخل اللعبة؟",
       "options": [
         "كم شهر بس",
         "كم يوم بس",
@@ -963,9 +998,11 @@
       "fact": "Helm's Deep has one weak point: a small drain at the base of the outer wall.",
       "subject": [
         "سيد الخواتم: البرجان",
-        "The Lord of the Rings: The Two Towers"
+        "The Lord of the Rings: The Two Towers",
+        "سيد الخواتم 2",
+        "The Two Towers"
       ],
-      "prompt": "في «سيد الخواتم: البرجان»، وش نقطة ضعف قلعة هيلم اللي عرفها سارومان؟",
+      "prompt": "في «سيد الخواتم 2» (The Two Towers)، وش نقطة ضعف قلعة هيلم اللي عرفها سارومان؟",
       "options": [
         "فتحة تصريف تحت السور",
         "بوابة خشب بلا حراس",
