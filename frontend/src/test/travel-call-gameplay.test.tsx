@@ -383,6 +383,112 @@ describe("a pin the server has not got", () => {
   });
 });
 
+describe("a lock the server has not got", () => {
+  type Outcome = { status: string; code?: string };
+  const STALE = { status: "rejected", code: "STALE_RUNTIME_REVISION" };
+  const pinned = (over: Record<string, unknown> = {}) =>
+    holder({ ownPinJson: JSON.stringify(PARIS), ...over });
+  const button = () => screen.getByTestId("travel-call-lock");
+  const answer = (send: ReturnType<typeof vi.fn>, outcome: Outcome) =>
+    act(() =>
+      (
+        send.mock.lastCall![2] as { onOutcome: (outcome: Outcome) => void }
+      ).onOutcome(outcome),
+    );
+  const pass = (ms = 1000) => act(() => void vi.advanceTimersByTime(ms));
+  const pressed = async () => {
+    const shown = await phone(pinned());
+    fireEvent.click(button());
+    return shown;
+  };
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
+  it.each([STALE, { status: "unknown" }])(
+    "is sent again by itself, as the same press, after %o",
+    async (outcome) => {
+      const { send, show } = await pressed();
+      answer(send, outcome);
+      // The button stays down, so a second press starts no second chain.
+      expect(button()).toBeDisabled();
+      fireEvent.click(button());
+      expect(commands(send)).toHaveLength(1);
+      // A pin the server held from before is not what was pressed.
+      show(pinned({ ownPinJson: JSON.stringify({ lat: 41.9, lng: 12.5 }) }));
+      pass();
+      expect(commands(send)).toHaveLength(2);
+      const [first, second] = commands(send) as { commandId?: string }[];
+      expect(first!.commandId).toEqual(expect.any(String));
+      expect(second).toEqual(first);
+      answer(send, { status: "accepted" });
+      pass(10_000);
+      expect(commands(send)).toHaveLength(2);
+    },
+  );
+
+  it("reads «already locked» as the lock having landed", async () => {
+    const { send } = await pressed();
+    answer(send, STALE);
+    pass();
+    answer(send, { status: "rejected", code: "TRAVEL_CALL_ALREADY_LOCKED" });
+    pass(10_000);
+    expect(commands(send)).toHaveLength(2);
+    expect(button()).toBeDisabled();
+  });
+
+  it.each([
+    ["the next round", pinned({ roundIndex: 2 })],
+    ["the reveal", revealed()],
+    ["another holder", pinned({ isMapHolder: false })],
+    [
+      "the lock itself",
+      pinned({ teamStatusJson: JSON.stringify({ [A]: { locked: true } }) }),
+    ],
+  ])("is not sent again after %s", async (_, state) => {
+    const { send, show } = await pressed();
+    answer(send, STALE);
+    show(state);
+    pass(10_000);
+    expect(commands(send)).toHaveLength(1);
+    const { canResend } = send.mock.calls[0]![2] as {
+      canResend: (latest: unknown) => boolean;
+    };
+    expect(canResend({ gameplay: runtimeOf(state) })).toBe(false);
+  });
+
+  it("does not come back when the map does", async () => {
+    const { send, show } = await pressed();
+    answer(send, STALE);
+    show(pinned({ isMapHolder: false }));
+    show(pinned());
+    expect(button()).toBeEnabled();
+    pass(10_000);
+    expect(commands(send)).toHaveLength(1);
+  });
+
+  it("gives the button back when it gives up, and when it is really refused", async () => {
+    const { send } = await pressed();
+    for (
+      let chain = 0;
+      chain < 20 && button().matches(":disabled");
+      chain += 1
+    ) {
+      answer(send, STALE);
+      pass();
+    }
+    const tries = commands(send).length;
+    expect(tries).toBeGreaterThan(2);
+    expect(tries).toBeLessThan(10);
+    expect(button()).toBeEnabled();
+    fireEvent.click(button());
+    expect(commands(send)).toHaveLength(tries + 1);
+    answer(send, { status: "rejected", code: "TRAVEL_CALL_NOT_MAP_HOLDER" });
+    expect(button()).toBeEnabled();
+    pass(10_000);
+    expect(commands(send)).toHaveLength(tries + 1);
+  });
+});
+
 describe("a teammate's phone", () => {
   it("shows the same map and pin, read-only, and who holds it", async () => {
     await phone(

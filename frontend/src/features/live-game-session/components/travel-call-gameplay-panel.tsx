@@ -79,6 +79,18 @@ const SENDER = PLAYER_CHARACTERS.astronaut!.label;
 /** How long a pin that did not arrive waits before it is sent again. */
 const RESEND_PIN_MS = 800;
 
+/** How many times a lock goes again before its button is given back. */
+const LOCK_RESENDS = 5;
+
+/** One press of the lock button, and everything sent for it. */
+interface LockPress {
+  commandId: string;
+  payload: { roundIndex: number; lat: number; lng: number };
+  /** The moment it was pressed in: past it, nothing more is sent. */
+  guard: string;
+  resends: number;
+}
+
 /** The room's screen: a new message, a team's lock, and a place that paid. */
 function useTravelCallTvSounds(enabled: boolean, view: TravelCallView) {
   const play = usePlaySound();
@@ -192,7 +204,7 @@ export function TravelCallGameplayPanel({
     ? view.teamStatus[view.actorTeamId]?.locked === true
     : false;
   // The server's next word on the round is what releases a pressed button.
-  const guard = `${view.phase}:${view.roundIndex}:${String(lockedNow)}`;
+  const guard = `${view.phase}:${view.roundIndex}:${String(lockedNow)}:${String(view.isMapHolder)}`;
   const [guardedAt, setGuardedAt] = useState(guard);
   if (guardedAt !== guard) {
     setGuardedAt(guard);
@@ -210,10 +222,16 @@ export function TravelCallGameplayPanel({
     commandType: string,
     payload: Record<string, number | string> = {},
     delivery?: Parameters<typeof gameplayCommand>[2],
+    commandId?: string,
   ) =>
     gameplayCommand(
       "gameplay-command",
-      { roundId: runtime.activeRound?.id, commandType, payload },
+      {
+        roundId: runtime.activeRound?.id,
+        commandType,
+        payload,
+        ...(commandId ? { commandId } : {}),
+      },
       delivery,
     );
   /** Whether the room is still where it was when this phone was pressed. */
@@ -224,34 +242,102 @@ export function TravelCallGameplayPanel({
       const now = readTravelCallView(latest.gameplay.modeState);
       return now.phase === phase && now.roundIndex === roundIndex;
     };
-  const press = (
-    name: "lock" | "advance",
-    commandType: string,
-    payload: Record<string, number>,
-  ) => {
+  const advance = () => {
     if (pending || !connected) return;
-    setPending(name);
+    setPending("advance");
     try {
-      send(commandType, payload, {
-        canResend: stillAt(view.phase, view.roundIndex),
-        onOutcome: (outcome) => {
-          if (outcome.status !== "accepted") setPending(undefined);
+      send(
+        TRAVEL_CALL_ADVANCE_COMMAND,
+        {},
+        {
+          canResend: stillAt(view.phase, view.roundIndex),
+          onOutcome: (outcome) => {
+            if (outcome.status !== "accepted") setPending(undefined);
+          },
         },
-      });
+      );
     } catch {
       // The connection went between the last render and the press.
       setPending(undefined);
     }
   };
-  const lock = () => {
-    if (!ownPin) return;
-    press("lock", TRAVEL_CALL_LOCK_COMMAND, {
-      roundIndex: view.roundIndex,
-      lat: ownPin.lat,
-      lng: ownPin.lng,
-    });
+
+  // A lock is one press, however many times it has to be sent: the same place,
+  // under the same id, for as long as this phone is where it was pressed. The
+  // button stays down until the server has it, refuses it, or this gives up.
+  const lockPress = useRef<LockPress>();
+  const lockTimer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(lockTimer.current), []);
+  useEffect(() => {
+    if (lockPress.current?.guard === guard) return;
+    lockPress.current = undefined;
+    window.clearTimeout(lockTimer.current);
+  }, [guard]);
+  const deliverLock = useRef<(pressed: LockPress) => void>();
+  deliverLock.current = (pressed) => {
+    const giveBack = () => {
+      if (lockPress.current !== pressed) return;
+      lockPress.current = undefined;
+      setPending(undefined);
+    };
+    const again = () => {
+      if (lockPress.current !== pressed) return;
+      if (pressed.resends >= LOCK_RESENDS) return giveBack();
+      pressed.resends += 1;
+      window.clearTimeout(lockTimer.current);
+      lockTimer.current = window.setTimeout(() => {
+        if (lockPress.current === pressed) deliverLock.current?.(pressed);
+      }, RESEND_PIN_MS);
+    };
+    const open = stillAt("playing", pressed.payload.roundIndex);
+    try {
+      send(
+        TRAVEL_CALL_LOCK_COMMAND,
+        pressed.payload,
+        {
+          canResend: (latest) => {
+            if (!open(latest)) return false;
+            const now = readTravelCallView(latest.gameplay!.modeState);
+            return (
+              now.isMapHolder &&
+              now.teamStatus[now.actorTeamId ?? ""]?.locked !== true
+            );
+          },
+          onOutcome: (outcome) => {
+            if (outcome.status === "accepted") return;
+            if (outcome.status === "unknown") return again();
+            if (outcome.status === "rejected") {
+              // Its own answer was lost: the team is locked, as was asked.
+              if (outcome.code === "TRAVEL_CALL_ALREADY_LOCKED") return;
+              if (STALE_REVISION_CODES.includes(outcome.code)) return again();
+            }
+            giveBack();
+          },
+        },
+        pressed.commandId,
+      );
+    } catch {
+      // No connection: at the press that is said at once, later it may be back.
+      if (pressed.resends === 0) giveBack();
+      else again();
+    }
   };
-  const advance = () => press("advance", TRAVEL_CALL_ADVANCE_COMMAND, {});
+  const lock = () => {
+    if (!ownPin || pending || !connected) return;
+    setPending("lock");
+    const pressed: LockPress = {
+      commandId: crypto.randomUUID(),
+      payload: {
+        roundIndex: view.roundIndex,
+        lat: ownPin.lat,
+        lng: ownPin.lng,
+      },
+      guard,
+      resends: 0,
+    };
+    lockPress.current = pressed;
+    deliverLock.current?.(pressed);
+  };
 
   // A pin on this screen is a pin the team is counting on: time may run out
   // with no lock. So each one is sent until the server has it or refuses it,
@@ -468,11 +554,12 @@ export function TravelCallGameplayPanel({
           locked={lockedNow}
           connected={connected}
           revision={runtime.revision}
-          onCommand={(commandType, payload, onOutcome) =>
+          onCommand={(commandType, payload, onOutcome, commandId) =>
             send(
               commandType,
               { roundIndex: view.roundIndex, ...payload },
               { canResend: stillAt(view.phase, view.roundIndex), onOutcome },
+              commandId,
             )
           }
         />

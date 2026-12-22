@@ -39,6 +39,8 @@ const arrivedLate = (outcome: Outcome) =>
 
 /** A message on its way, or one nothing came back about. */
 interface Sending {
+  /** The same for every send of it, so it can neither arrive nor cost twice. */
+  commandId: string;
   /** What the server was sent, and what the box said then. */
   text: string;
   typed: string;
@@ -85,6 +87,7 @@ export function TravelCallTravellerPhone({
     commandType: string,
     payload: Record<string, string>,
     onOutcome: GameplayCommandDelivery["onOutcome"],
+    commandId?: string,
   ) => void;
 }) {
   const { blocked, forbidden, messagesLeft } = traveller;
@@ -197,6 +200,7 @@ export function TravelCallTravellerPhone({
             );
           }
         },
+        message.commandId,
       );
     } catch {
       now({ status: "unknown" });
@@ -205,6 +209,9 @@ export function TravelCallTravellerPhone({
   const submit = () => {
     if (!canSend) return;
     const message: Sending = {
+      // Pressed again after silence, it is still the first one.
+      commandId:
+        sending?.text === tidy ? sending.commandId : crypto.randomUUID(),
       text: tidy,
       typed: text,
       after: messages.length,

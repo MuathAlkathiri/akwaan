@@ -185,6 +185,12 @@ const commands = (send: ReturnType<typeof vi.fn>, type?: string) =>
 const sent = (send: ReturnType<typeof vi.fn>) =>
   commands(send, "send-travel-call-message");
 
+const ids = (send: ReturnType<typeof vi.fn>) =>
+  send.mock.calls
+    .map(([, body]) => body as { commandType: string; commandId?: string })
+    .filter((body) => body.commandType === "send-travel-call-message")
+    .map((body) => body.commandId);
+
 const box = () => screen.getByRole<HTMLInputElement>("textbox");
 const write = (text: string) => {
   fireEvent.change(box(), { target: { value: text } });
@@ -342,6 +348,20 @@ describe("the traveller's phone", () => {
     act(() => void vi.advanceTimersByTime(1000));
     expect(sent(send)).toHaveLength(2);
     expect(sent(send)[1]!.payload).toEqual(sent(send)[0]!.payload);
+    expect(ids(send)[0]).toEqual(expect.any(String));
+    expect(ids(send)[1]).toBe(ids(send)[0]);
+  });
+
+  it("is the same message when it is pressed again after silence", async () => {
+    const { send } = await phone(traveller());
+    write("ملعب كبير");
+    act(() => sent(send)[0]!.delivery.onOutcome({ status: "unknown" }));
+    fireEvent.click(screen.getByRole("button", { name: "أرسل" }));
+    act(() => sent(send)[1]!.delivery.onOutcome({ status: "unknown" }));
+    write("ملعب صغير");
+    const [first, again, other] = ids(send);
+    expect(again).toBe(first);
+    expect(other).not.toBe(first);
   });
 
   it("does not chase a message into another round", async () => {
