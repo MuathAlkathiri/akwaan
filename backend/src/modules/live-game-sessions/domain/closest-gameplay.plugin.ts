@@ -65,6 +65,8 @@ export interface ClosestVoiceSubmissionMeta {
   clipId: string | null;
   commentAr: string | null;
   judgeSource: VoiceMimicJudgeSource | null;
+  /** A real take the judge could not score, even after a second try. */
+  unjudged?: true;
 }
 
 export interface ClosestRuntimeItem {
@@ -113,16 +115,25 @@ export function closestItemTimerSeconds(
 
 /**
  * «تقليد الصوت» is played one team at a time, so two people are never
- * shouting into two phones in the same room. These bound the wait for the
- * judge once a take is in: the team's clock stops while it is judged, but a
- * server that dies mid-judgement must not hold the item forever.
+ * shouting into two phones in the same room. Judging runs behind the play: a
+ * team's turn ends the moment its take is in, and the item is graded once both
+ * turns are over and every take has its verdict.
+ *
+ * This is the longest the room waits for a verdict after the second turn. The
+ * judge usually answers in a few seconds; its own calls give up after 15 s
+ * each, so this leaves room for a slow call, its repeat and another model.
+ * When it runs out — a judge that never answers, or a restart that lost the
+ * takes — the item ends with no points and the challenge goes on.
  */
-export const CLOSEST_VOICE_JUDGE_HOLD_SECONDS = 60;
-/** Time handed back to a team whose take the judge could not score. */
-export const CLOSEST_VOICE_RELEASE_MIN_SECONDS = 8;
+export const CLOSEST_VOICE_JUDGE_WAIT_SECONDS = 45;
+/** The server's own command that hands in one take's verdict. */
+export const CLOSEST_VOICE_VERDICT_COMMAND = 'record-voice-verdict';
 
 const VOICE_TURN_KEYS = [
   'voiceTurnTeamId',
+  'voiceAwaitingJudge',
+  // Written by the release that judged inside the turn; a match that was
+  // running then may still carry them.
   'voiceJudgingTeamId',
   'voiceHeldRemainingMs',
 ] as const;
@@ -158,9 +169,29 @@ function voiceJudgingTeam(runtime: GameplayModeState): string | null {
     : null;
 }
 
+/** Takes that are in and not judged yet: team → clip id. Private. */
+function pendingTakesOf(runtime: GameplayModeState): Record<string, string> {
+  return parse<Record<string, string>>(
+    runtime.voicePendingJson ?? '{}',
+    'pending voice takes',
+  );
+}
+
+/** Both turns are over and at least one take is still with the judge. */
+function awaitingJudge(runtime: GameplayModeState): boolean {
+  return runtime.phase === 'collecting' && runtime.voiceAwaitingJudge === true;
+}
+
 function withoutVoiceTurn(runtime: GameplayModeState): GameplayModeState {
   const next = { ...runtime };
   for (const key of VOICE_TURN_KEYS) delete next[key];
+  return next;
+}
+
+/** An item's whole voice bookkeeping, dropped when the item is over. */
+function withoutVoiceState(runtime: GameplayModeState): GameplayModeState {
+  const next = withoutVoiceTurn(runtime);
+  delete next.voicePendingJson;
   return next;
 }
 
@@ -232,6 +263,11 @@ export interface ClosestItemResult {
    * faster is part of the game.
    */
   decidedBy?: 'first-answer';
+  /**
+   * `voice-mimic` only: a team sent a real take and the judge could not score
+   * it. Nobody gets the point and no score is shown for either team.
+   */
+  noScoreReason?: 'voice-unjudged';
   resolutionReason: 'both-submitted' | 'deadline';
   resolvedAt: string;
 }
@@ -325,6 +361,7 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
   }
   const voiceMeta =
     state.voiceMetaJson !== undefined ? voiceMetaOf(state) : undefined;
+  if (state.voicePendingJson !== undefined) pendingTakesOf(state);
   return {
     ...state,
     itemsJson: JSON.stringify(items),
@@ -387,17 +424,46 @@ function numericPayload(
   return payload;
 }
 
+function invalidVoiceCommand(): never {
+  throw new LiveSessionDomainError(
+    'INVALID_CLOSEST_COMMAND',
+    'The voice take command is malformed',
+  );
+}
+
+function isClipId(value: unknown): value is string {
+  return typeof value === 'string' && value.length > 0 && value.length <= 128;
+}
+
 function takePayload(payload: GameplayCommandPayload): GameplayCommandPayload {
   if (
-    Object.keys(payload).some((key) => key !== 'assignmentSequence') ||
+    Object.keys(payload).some(
+      (key) => key !== 'assignmentSequence' && key !== 'voiceClipId',
+    ) ||
+    !isClipId(payload.voiceClipId) ||
     (payload.assignmentSequence !== undefined &&
       typeof payload.assignmentSequence !== 'number')
   ) {
-    throw new LiveSessionDomainError(
-      'INVALID_CLOSEST_COMMAND',
-      'A voice take command carries only the assignment sequence',
-    );
+    return invalidVoiceCommand();
   }
+  return payload;
+}
+
+/** One take's verdict: a score with its comment, or `failed`. Never both. */
+function verdictPayload(
+  payload: GameplayCommandPayload,
+): GameplayCommandPayload {
+  const { teamId, voiceClipId, failed, ...estimate } = payload;
+  if (typeof teamId !== 'string' || !teamId || !isClipId(voiceClipId)) {
+    return invalidVoiceCommand();
+  }
+  if (failed !== undefined) {
+    if (failed !== true || Object.keys(estimate).length) {
+      return invalidVoiceCommand();
+    }
+    return payload;
+  }
+  numericPayload(estimate);
   return payload;
 }
 
@@ -461,6 +527,15 @@ export function gradeClosestItem(input: {
     ]),
   ) as Record<string, number | null>;
   const [teamA, teamB] = input.teamIds;
+  const isVoiceMimic = input.item.slider?.mode === 'voice-mimic';
+  // A take nobody could judge: its team is not marked down for that, so the
+  // item is nobody's, and the other team's number is not shown either.
+  const unjudged =
+    isVoiceMimic &&
+    input.teamIds.some((id) => input.voiceMeta?.[id]?.unjudged === true);
+  if (unjudged) {
+    for (const teamId of input.teamIds) distances[teamId] = null;
+  }
   const a = distances[teamA];
   const b = distances[teamB];
   let winnerTeamId: string | null = null;
@@ -475,7 +550,6 @@ export function gradeClosestItem(input: {
     input.firstTeamId !== undefined &&
     input.teamIds.includes(input.firstTeamId);
   if (decidedByFirstAnswer) winnerTeamId = input.firstTeamId!;
-  const isVoiceMimic = input.item.slider?.mode === 'voice-mimic';
   return {
     itemIndex: input.itemIndex,
     contentItemId: input.item.id,
@@ -501,7 +575,9 @@ export function gradeClosestItem(input: {
             voiceComments: Object.fromEntries(
               input.teamIds.map((teamId) => [
                 teamId,
-                input.voiceMeta?.[teamId]?.commentAr ?? null,
+                unjudged
+                  ? null
+                  : (input.voiceMeta?.[teamId]?.commentAr ?? null),
               ]),
             ),
             voiceJudgeSources: Object.fromEntries(
@@ -513,12 +589,16 @@ export function gradeClosestItem(input: {
           }
         : {}),
     answers: Object.fromEntries(
-      input.teamIds.map((teamId) => [teamId, input.answers[teamId] ?? null]),
+      input.teamIds.map((teamId) => [
+        teamId,
+        unjudged ? null : (input.answers[teamId] ?? null),
+      ]),
     ),
     distances,
     assignedParticipantIds: input.assignedParticipantIds,
     winnerTeamId,
-    tie: winnerTeamId === null,
+    tie: winnerTeamId === null && !unjudged,
+    ...(unjudged ? { noScoreReason: 'voice-unjudged' as const } : {}),
     ...(decidedByFirstAnswer ? { decidedBy: 'first-answer' as const } : {}),
     resolutionReason: input.resolutionReason,
     resolvedAt: input.resolvedAt,
@@ -575,6 +655,15 @@ function resolve(
     ? undefined
     : Object.keys(answersOf(runtime))[0];
   const voiceMeta = voiceMetaOf(runtime);
+  // A take still with the judge when the wait ends was never scored.
+  for (const [teamId, clipId] of Object.entries(pendingTakesOf(runtime))) {
+    voiceMeta[teamId] = {
+      clipId,
+      commentAr: null,
+      judgeSource: null,
+      unjudged: true,
+    };
+  }
   const result = gradeClosestItem({
     item: itemsOf(runtime)[Number(runtime.currentItemIndex)],
     teamIds: teams,
@@ -597,7 +686,7 @@ function resolve(
   }
   const results = [...resultsOf(runtime), result];
   const next = validateRuntime({
-    ...withoutVoiceTurn(runtime),
+    ...withoutVoiceState(runtime),
     phase: 'revealed',
     resultsJson: JSON.stringify(results),
     answersJson: '{}',
@@ -625,10 +714,33 @@ function resolve(
   };
 }
 
+/** Every take has its verdict, or one of them never will. */
+function verdictsSettled(runtime: GameplayModeState): boolean {
+  return (
+    Object.keys(pendingTakesOf(runtime)).length === 0 ||
+    Object.values(voiceMetaOf(runtime)).some((meta) => meta.unjudged === true)
+  );
+}
+
+function resolveVoiceItem(
+  context: GameplayPluginContext,
+  runtime: GameplayModeState,
+  reason: 'both-submitted' | 'deadline',
+): GameplayCommandResult {
+  return resolve(
+    context,
+    runtime,
+    Object.keys(submittedByOf(runtime)).length === 2
+      ? 'both-submitted'
+      : reason,
+  );
+}
+
 /**
- * A voice turn is over — the team's take is scored, it skipped, or its clock
- * ran out. The second team now hears the clip again and gets its own window;
- * after the second team, the item is graded.
+ * A voice turn is over — the team's take is in, it skipped, or its clock ran
+ * out. The second team now hears the clip again and gets its own window; after
+ * the second team the item is graded, once the judge has answered for every
+ * take that is in.
  */
 function endVoiceTurn(
   context: GameplayPluginContext,
@@ -638,11 +750,23 @@ function endVoiceTurn(
 ): GameplayCommandResult {
   const [first, second] = voiceTurnOrder(runtime);
   if (closestVoiceTurnTeam(runtime) !== first) {
-    return resolve(
-      context,
-      runtime,
-      Object.keys(answersOf(runtime)).length === 2 ? 'both-submitted' : reason,
-    );
+    if (verdictsSettled(runtime)) {
+      return resolveVoiceItem(context, runtime, reason);
+    }
+    return {
+      runtimeState: validateRuntime({
+        ...runtime,
+        voiceAwaitingJudge: true,
+        deadlineAt: new Date(
+          (context.now ?? fail('Server command time is missing')).getTime() +
+            CLOSEST_VOICE_JUDGE_WAIT_SECONDS * 1000,
+        ).toISOString(),
+      }),
+      roundState,
+      eventType: 'closest-voice-judging',
+      eventPayload: { itemIndex: runtime.currentItemIndex },
+      effects: [],
+    };
   }
   const now = context.now ?? fail('Server command time is missing');
   const item = itemsOf(runtime)[Number(runtime.currentItemIndex)];
@@ -695,6 +819,12 @@ function submitterTeam(
 }
 
 function assertVoiceTurn(runtime: GameplayModeState, teamId: string): void {
+  if (awaitingJudge(runtime)) {
+    throw new LiveSessionDomainError(
+      'MODE_COMMAND_UNAVAILABLE',
+      'Both teams have had their turn',
+    );
+  }
   if (closestVoiceTurnTeam(runtime) !== teamId) {
     throw new LiveSessionDomainError(
       'CLOSEST_VOICE_NOT_YOUR_TURN',
@@ -725,6 +855,13 @@ function handle(
       runtime.visibleFrom as string | undefined,
       context.now ?? fail('Server command time is missing'),
     );
+    const voiceItem = isVoiceItem(runtime);
+    if (voiceItem && context.serverOwnedCommand !== true) {
+      throw new LiveSessionDomainError(
+        'MODE_COMMAND_UNAVAILABLE',
+        'A voice take is scored by the judge, not by the phone',
+      );
+    }
     const participantId = context.submitterParticipantId;
     if (!participantId) {
       throw new LiveSessionDomainError(
@@ -759,7 +896,6 @@ function handle(
         'This team already submitted an estimate',
       );
     }
-    const voiceItem = isVoiceItem(runtime);
     if (voiceItem) assertVoiceTurn(runtime, teamId);
     const slider = itemsOf(runtime)[Number(runtime.currentItemIndex)].slider;
     const submittedValue = Number(command.payload.value);
@@ -823,7 +959,12 @@ function handle(
       teamActionJson: serializeTeamActionAssignments(remainingAssignments),
     });
     if (voiceItem) {
-      return endVoiceTurn(context, submitted, 'both-submitted', command.roundState);
+      return endVoiceTurn(
+        context,
+        submitted,
+        'both-submitted',
+        command.roundState,
+      );
     }
     if (Object.keys(answers).length === 2) {
       return resolve(context, submitted, 'both-submitted');
@@ -836,87 +977,100 @@ function handle(
       effects: [],
     };
   }
-  if (
-    command.type === 'receive-voice-take' ||
-    command.type === 'release-voice-take'
-  ) {
+  if (command.type === 'receive-voice-take') {
     if (runtime.phase !== 'collecting' || !isVoiceItem(runtime)) {
       throw new LiveSessionDomainError(
         'MODE_COMMAND_UNAVAILABLE',
         'No voice take is being collected',
       );
     }
-    assertChallengeItemVisible(
-      runtime.visibleFrom as string | undefined,
-      context.now ?? fail('Server command time is missing'),
-    );
+    const now = context.now ?? fail('Server command time is missing');
+    assertChallengeItemVisible(runtime.visibleFrom as string | undefined, now);
     const teamId = submitterTeam(context, runtime, command.payload);
     assertVoiceTurn(runtime, teamId);
-    const now = context.now ?? fail('Server command time is missing');
-    const deadline =
-      typeof runtime.deadlineAt === 'string'
-        ? Date.parse(runtime.deadlineAt)
-        : Number.NaN;
-    if (command.type === 'receive-voice-take') {
-      if (answersOf(runtime)[teamId] !== undefined) {
-        throw new LiveSessionDomainError(
-          'CLOSEST_TEAM_ALREADY_SUBMITTED',
-          'This team already submitted an estimate',
-        );
-      }
-      if (voiceJudgingTeam(runtime) !== null) {
-        throw new LiveSessionDomainError(
-          'CLOSEST_VOICE_ALREADY_JUDGING',
-          'This take is already being judged',
-        );
-      }
-      if (!Number.isFinite(deadline) || now.getTime() >= deadline) {
-        throw new LiveSessionDomainError(
-          'MODE_COMMAND_UNAVAILABLE',
-          'The recording window has closed',
-        );
-      }
-      // The take is in on time: the team's clock stops here, not when the
-      // judge answers.
-      return {
-        runtimeState: validateRuntime({
-          ...runtime,
-          voiceJudgingTeamId: teamId,
-          voiceHeldRemainingMs: deadline - now.getTime(),
-          deadlineAt: new Date(
-            now.getTime() + CLOSEST_VOICE_JUDGE_HOLD_SECONDS * 1000,
-          ).toISOString(),
-        }),
-        roundState: command.roundState,
-        eventType: 'closest-voice-take-received',
-        eventPayload: { teamId },
-        effects: [],
-      };
-    }
-    if (voiceJudgingTeam(runtime) !== teamId) {
+    if (
+      typeof runtime.deadlineAt !== 'string' ||
+      !(now.getTime() < Date.parse(runtime.deadlineAt))
+    ) {
       throw new LiveSessionDomainError(
         'MODE_COMMAND_UNAVAILABLE',
-        'This team has no take being judged',
+        'The recording window has closed',
       );
     }
-    // The judge could not score it: hand back the time the team had left.
-    const held = Number(runtime.voiceHeldRemainingMs);
-    const released = { ...runtime };
-    delete released.voiceJudgingTeamId;
-    delete released.voiceHeldRemainingMs;
-    return {
-      runtimeState: validateRuntime({
-        ...released,
-        deadlineAt: new Date(
-          now.getTime() +
-            Math.max(
-              Number.isFinite(held) ? held : 0,
-              CLOSEST_VOICE_RELEASE_MIN_SECONDS * 1000,
-            ),
-        ).toISOString(),
+    // The take is in on time, so the turn is over; the judge hears it while
+    // the other team plays.
+    return endVoiceTurn(
+      context,
+      validateRuntime({
+        ...runtime,
+        voicePendingJson: JSON.stringify({
+          ...pendingTakesOf(runtime),
+          [teamId]: String(command.payload.voiceClipId),
+        }),
+        submittedByJson: JSON.stringify({
+          ...submittedByOf(runtime),
+          [teamId]: String(context.submitterParticipantId),
+        }),
+        teamActionJson: serializeTeamActionAssignments(
+          clearTeamAction(
+            parseTeamActionAssignments(runtime.teamActionJson),
+            closestAnswerAction(teamId),
+          ),
+        ),
       }),
+      'both-submitted',
+      command.roundState,
+    );
+  }
+  if (command.type === CLOSEST_VOICE_VERDICT_COMMAND) {
+    const teamId = String(command.payload.teamId);
+    const clipId = String(command.payload.voiceClipId);
+    const pending = pendingTakesOf(runtime);
+    // The clip id is unique to one take, so a verdict that comes twice, too
+    // late, or for another item or round finds nothing waiting here.
+    if (runtime.phase !== 'collecting' || pending[teamId] !== clipId) {
+      throw new LiveSessionDomainError(
+        'CLOSEST_VOICE_VERDICT_STALE',
+        'There is no take waiting for this verdict',
+      );
+    }
+    delete pending[teamId];
+    const failed = command.payload.failed === true;
+    const score = Number(command.payload.value);
+    if (!failed && (score < 0 || score > 100)) return invalidVoiceCommand();
+    const judged = validateRuntime({
+      ...runtime,
+      voicePendingJson: JSON.stringify(pending),
+      ...(failed
+        ? {}
+        : {
+            answersJson: JSON.stringify({
+              ...answersOf(runtime),
+              [teamId]: score,
+            }),
+          }),
+      voiceMetaJson: JSON.stringify({
+        ...voiceMetaOf(runtime),
+        [teamId]: failed
+          ? { clipId, commentAr: null, judgeSource: null, unjudged: true }
+          : {
+              clipId,
+              commentAr: String(command.payload.voiceCommentAr ?? '') || null,
+              judgeSource:
+                command.payload.voiceJudgeSource === 'dsp-fallback'
+                  ? 'dsp-fallback'
+                  : 'ai',
+            },
+      }),
+    });
+    if (awaitingJudge(judged) && verdictsSettled(judged)) {
+      return resolveVoiceItem(context, judged, 'deadline');
+    }
+    return {
+      runtimeState: judged,
       roundState: command.roundState,
-      eventType: 'closest-voice-take-released',
+      // Says a take was judged, never how: the other team may be recording.
+      eventType: 'closest-voice-take-judged',
       eventPayload: { teamId },
       effects: [],
     };
@@ -932,6 +1086,9 @@ function handle(
         'MODE_COMMAND_UNAVAILABLE',
         'Closest deadline has not elapsed',
       );
+    }
+    if (awaitingJudge(runtime)) {
+      return resolve(context, runtime, 'deadline');
     }
     if (isVoiceItem(runtime)) {
       return endVoiceTurn(context, runtime, 'deadline', command.roundState);
@@ -980,7 +1137,7 @@ function handle(
   const nextIndex = current + 1;
   const nextItem = itemsOf(runtime)[nextIndex];
   const next = validateRuntime({
-    ...withoutVoiceTurn(moved),
+    ...withoutVoiceState(moved),
     currentItemIndex: nextIndex,
     phase: 'collecting',
     answersJson: '{}',
@@ -1070,8 +1227,15 @@ function publicState(
   const latest = resultsOf(valid).at(-1);
   const revealed = valid.phase !== 'collecting';
   const ownTeam = actor?.teamId;
+  const voiceItem = item.slider?.mode === 'voice-mimic';
+  const waitingForJudge = awaitingJudge(valid);
+  const pendingTakes = pendingTakesOf(valid);
+  const voiceMeta = voiceItem ? voiceMetaOf(valid) : {};
+  // A voice score is nobody's to see before the reveal, its own team included.
   const visibleOwnAnswer =
-    ownTeam && answers[ownTeam] !== undefined ? answers[ownTeam] : undefined;
+    !voiceItem && ownTeam && answers[ownTeam] !== undefined
+      ? answers[ownTeam]
+      : undefined;
   return {
     phase: valid.phase,
     currentItemIndex: valid.currentItemIndex,
@@ -1088,7 +1252,7 @@ function publicState(
     }),
     // The answer window only. While a reveal holds, `deadlineAt` is when the
     // room moves on, which is `advanceAt` — never a timer to draw.
-    deadlineAt: revealed ? null : (valid.deadlineAt ?? null),
+    deadlineAt: revealed || waitingForJudge ? null : (valid.deadlineAt ?? null),
     ...(valid.phase === CLOSEST_REVEAL_PHASE
       ? {
           advanceAt:
@@ -1124,12 +1288,22 @@ function publicState(
     // «تقليد الصوت»: when recording opens, after the clip has played. Derived
     // from the same server deadline, so every screen locks and unlocks
     // together and a reload cannot open it early.
-    ...(item.slider?.mode === 'voice-mimic'
+    ...(voiceItem
       ? {
-          voiceTurnTeamId: revealed ? null : closestVoiceTurnTeam(valid),
-          voiceJudgingTeamId: revealed ? null : voiceJudgingTeam(valid),
+          voiceTurnTeamId:
+            revealed || waitingForJudge ? null : closestVoiceTurnTeam(valid),
+          // Both turns are over and the room waits for the judge.
+          voiceVerdictPending: waitingForJudge,
+          // For pages opened before `voiceVerdictPending` existed: naming a
+          // team here is what stops their clock and shows their judging line.
+          voiceJudgingTeamId: revealed
+            ? null
+            : waitingForJudge
+              ? closestVoiceTurnTeam(valid)
+              : voiceJudgingTeam(valid),
           recordOpensAt:
             !revealed &&
+            !waitingForJudge &&
             typeof valid.deadlineAt === 'string' &&
             voiceJudgingTeam(valid) === null
               ? new Date(
@@ -1142,7 +1316,13 @@ function publicState(
     teamIdsJson: JSON.stringify(teams),
     submissionStatusJson: JSON.stringify(
       Object.fromEntries(
-        teams.map((teamId) => [teamId, answers[teamId] !== undefined]),
+        teams.map((teamId) => [
+          teamId,
+          answers[teamId] !== undefined ||
+            pendingTakes[teamId] !== undefined ||
+            voiceMeta[teamId] !== undefined ||
+            waitingForJudge,
+        ]),
       ),
     ),
     assignedParticipantIdsJson: JSON.stringify(assignedIds(assignments, teams)),
@@ -1249,12 +1429,21 @@ export const CLOSEST_GAMEPLAY_PLUGIN: GameplayModePlugin = {
         validatePayload: numericPayload,
       };
     }
-    if (type === 'receive-voice-take' || type === 'release-voice-take') {
+    if (type === 'receive-voice-take') {
       return {
         type,
-        authorization: 'connected-player',
+        // Sent only by the upload endpoint, for the player it authenticated.
+        authorization: 'internal',
         allowedRoundStatuses: ['active'],
         validatePayload: takePayload,
+      };
+    }
+    if (type === CLOSEST_VOICE_VERDICT_COMMAND) {
+      return {
+        type,
+        authorization: 'internal',
+        allowedRoundStatuses: ['active'],
+        validatePayload: verdictPayload,
       };
     }
     if (type === CLOSEST_ADVANCE_COMMAND) {

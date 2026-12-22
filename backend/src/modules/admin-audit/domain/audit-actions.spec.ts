@@ -22,6 +22,7 @@ import { ScopesController } from '../../world-content/presentation/scopes.contro
 import { WorldChallengeConfigurationsController } from '../../world-content/presentation/world-challenge-configurations.controller';
 import { WorldsController } from '../../world-content/presentation/worlds.controller';
 import { ContentSignalController } from '../../content-signal/presentation/content-signal.controller';
+import { SavedVoiceClipsAdminController } from '../../live-game-sessions/presentation/saved-voice-clips-admin.controller';
 import { AUDIT_ACTIONS } from './audit-actions';
 
 /** Every controller that has an admin-only route today. */
@@ -43,6 +44,7 @@ const CONTROLLERS = [
   WorldChallengeConfigurationsController,
   WorldsController,
   ContentSignalController,
+  SavedVoiceClipsAdminController,
 ];
 
 const WRITES = [

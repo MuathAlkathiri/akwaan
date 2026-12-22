@@ -229,7 +229,7 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'advance-closest-item',
   'expire-closest-item',
   'receive-voice-take',
-  'release-voice-take',
+  'record-voice-verdict',
   // بدليل واحد.
   'submit-one-clue-answer',
   'advance-one-clue-item',

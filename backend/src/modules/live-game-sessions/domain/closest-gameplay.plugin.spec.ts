@@ -1,7 +1,7 @@
 import {
   CLOSEST_GAMEPLAY_PLUGIN,
   CLOSEST_TIMER_SECONDS,
-  CLOSEST_VOICE_JUDGE_HOLD_SECONDS,
+  CLOSEST_VOICE_JUDGE_WAIT_SECONDS,
   CLOSEST_VOICE_MIMIC_TIMER_SECONDS,
   closestAnswerAction,
   closestDistance,
@@ -735,6 +735,7 @@ describe('Closest gameplay', () => {
         {
           now: new Date('2026-01-01T00:00:08.000Z'),
           submitterParticipantId: 'a1',
+          serverOwnedCommand: true,
         } as never,
         {
           type: 'submit-estimate',
@@ -774,6 +775,7 @@ describe('Closest gameplay', () => {
         {
           now: new Date('2026-01-01T00:00:14.000Z'),
           submitterParticipantId: 'b1',
+          serverOwnedCommand: true,
         } as never,
         {
           type: 'submit-estimate',
@@ -839,6 +841,7 @@ describe('Closest gameplay', () => {
       CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
         {
           now: at(second),
+          serverOwnedCommand: true,
           ...(participantId ? { submitterParticipantId: participantId } : {}),
         } as never,
         {
@@ -895,51 +898,315 @@ describe('Closest gameplay', () => {
       expect(resolved.runtimeState.voiceTurnTeamId).toBeUndefined();
     });
 
-    it('stops the team clock the moment its take is received', () => {
-      const base = voiceRuntime(); // deadline at 20 s
-      const received = run(base, 'receive-voice-take', 18, 'a1');
-      expect(received.runtimeState.deadlineAt).toBe(
-        at(18 + CLOSEST_VOICE_JUDGE_HOLD_SECONDS).toISOString(),
-      );
-      const view = CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(
-        received.runtimeState,
-      );
-      expect(view.voiceJudgingTeamId).toBe('a');
-      expect(view.recordOpensAt).toBeNull();
+    const take = (
+      state: Record<string, unknown>,
+      second: number,
+      participantId: string,
+      clip: string,
+    ) =>
+      run(state, 'receive-voice-take', second, participantId, {
+        voiceClipId: clip,
+      });
+    const verdict = (
+      state: Record<string, unknown>,
+      second: number,
+      teamId: string,
+      clip: string,
+      value: number,
+      commentAr = `تعليق ${teamId}`,
+    ) =>
+      run(state, 'record-voice-verdict', second, undefined, {
+        teamId,
+        voiceClipId: clip,
+        value,
+        voiceCommentAr: commentAr,
+        voiceJudgeSource: 'ai',
+      });
+    const failedVerdict = (
+      state: Record<string, unknown>,
+      second: number,
+      teamId: string,
+      clip: string,
+    ) =>
+      run(state, 'record-voice-verdict', second, undefined, {
+        teamId,
+        voiceClipId: clip,
+        failed: true,
+      });
+    const skip = (
+      state: Record<string, unknown>,
+      second: number,
+      participantId: string,
+    ) =>
+      run(state, 'submit-estimate', second, participantId, {
+        value: 0,
+        voiceCommentAr: 'ما سجّل محاولة هالمرة!',
+        voiceJudgeSource: 'dsp-fallback',
+      });
+    const resultOf = (state: Record<string, unknown>) =>
+      JSON.parse(String(state.resultsJson))[0];
+    const views = (state: Record<string, unknown>) => [
+      CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(state as never),
+      ...(['a', 'b'] as const).map((teamId) =>
+        CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeStateForActor!(
+          state as never,
+          {
+            kind: 'participant',
+            participantId: `${teamId}1`,
+            teamId,
+          } as never,
+        ),
+      ),
+    ];
 
-      // The judge answers after the original deadline: the take still counts.
-      const scoredLate = run(
-        received.runtimeState,
-        'submit-estimate',
-        27,
-        'a1',
-        scored(64, 'clip-a'),
+    it('hands the turn over the moment the first take is received, before any verdict', () => {
+      const received = take(voiceRuntime(), 18, 'a1', 'clip-a');
+      expect(received.eventType).toBe('closest-voice-turn-passed');
+      expect(received.runtimeState.phase).toBe('collecting');
+      expect(received.runtimeState.deadlineAt).toBe(
+        at(18 + closestItemTimerSeconds(voiceItem())).toISOString(),
       );
-      expect(scoredLate.eventType).toBe('closest-voice-turn-passed');
-      expect(JSON.parse(String(scoredLate.runtimeState.answersJson))).toEqual({
-        a: 64,
+      const view = views(received.runtimeState)[0];
+      expect(view.voiceTurnTeamId).toBe('b');
+      expect(view.voiceJudgingTeamId).toBeNull();
+      expect(view.voiceVerdictPending).toBe(false);
+      expect(JSON.parse(String(view.submissionStatusJson))).toEqual({
+        a: true,
+        b: false,
+      });
+      // Team B may record at once: nothing waits for the judge.
+      expect(() =>
+        take(received.runtimeState, 25, 'b1', 'clip-b'),
+      ).not.toThrow();
+    });
+
+    it('shows nothing of the first verdict on any screen, the first team’s own included', () => {
+      const received = take(voiceRuntime(), 18, 'a1', 'clip-a-secret');
+      const before = views(received.runtimeState);
+      const judged = verdict(
+        received.runtimeState,
+        22,
+        'a',
+        'clip-a-secret',
+        83,
+        'تعليق سري',
+      );
+      // Not one projected field changes when the first verdict lands.
+      expect(views(judged.runtimeState)).toEqual(before);
+      expect(JSON.stringify(judged.eventPayload)).not.toMatch(/83|سري/);
+      expect(judged.runtimeState.deadlineAt).toBe(
+        received.runtimeState.deadlineAt,
+      );
+      for (const view of views(judged.runtimeState)) {
+        const text = JSON.stringify(view);
+        expect(text).not.toContain('83');
+        expect(text).not.toContain('سري');
+        expect(text).not.toContain('clip-a-secret');
+        expect(view.ownSubmittedValue).toBeUndefined();
+      }
+    });
+
+    it('hides a failed first verdict too', () => {
+      const received = take(voiceRuntime(), 18, 'a1', 'clip-a');
+      const failed = failedVerdict(received.runtimeState, 22, 'a', 'clip-a');
+      expect(views(failed.runtimeState)).toEqual(views(received.runtimeState));
+    });
+
+    it('waits for the judge after the second take, then reveals both together', () => {
+      let state = take(voiceRuntime(), 10, 'a1', 'clip-a').runtimeState;
+      state = verdict(state, 14, 'a', 'clip-a', 80).runtimeState;
+      const second = take(state, 30, 'b1', 'clip-b');
+      expect(second.eventType).toBe('closest-voice-judging');
+      expect(second.runtimeState.phase).toBe('collecting');
+      expect(second.runtimeState.deadlineAt).toBe(
+        at(30 + CLOSEST_VOICE_JUDGE_WAIT_SECONDS).toISOString(),
+      );
+      for (const view of views(second.runtimeState)) {
+        expect(view.voiceVerdictPending).toBe(true);
+        expect(view.voiceTurnTeamId).toBeNull();
+        // Pages opened before this release read this field to stop their clock.
+        expect(view.voiceJudgingTeamId).toBe('b');
+        expect(view.deadlineAt).toBeNull();
+        expect(view.recordOpensAt).toBeNull();
+        expect(JSON.parse(String(view.submissionStatusJson))).toEqual({
+          a: true,
+          b: true,
+        });
+        expect(JSON.stringify(view)).not.toContain('80');
+      }
+
+      const done = verdict(second.runtimeState, 33, 'b', 'clip-b', 62);
+      expect(done.eventType).toBe('closest-item-resolved');
+      expect(done.runtimeState.phase).toBe('revealed');
+      expect(resultOf(done.runtimeState)).toMatchObject({
+        answers: { a: 80, b: 62 },
+        winnerTeamId: 'a',
+        voiceClips: { a: 'clip-a', b: 'clip-b' },
+        voiceComments: { a: 'تعليق a', b: 'تعليق b' },
+        assignedParticipantIds: { a: 'a1', b: 'b1' },
+        resolutionReason: 'both-submitted',
+      });
+      for (const key of Object.keys(done.runtimeState)) {
+        expect(['voicePendingJson', 'voiceAwaitingJudge']).not.toContain(key);
+      }
+    });
+
+    it('takes the verdicts in either order', () => {
+      let state = take(voiceRuntime(), 10, 'a1', 'clip-a').runtimeState;
+      state = take(state, 30, 'b1', 'clip-b').runtimeState;
+      const bFirst = verdict(state, 32, 'b', 'clip-b', 90);
+      expect(bFirst.runtimeState.phase).toBe('collecting');
+      expect(bFirst.runtimeState.deadlineAt).toBe(state.deadlineAt);
+      const both = verdict(bFirst.runtimeState, 33, 'a', 'clip-a', 70);
+      expect(resultOf(both.runtimeState)).toMatchObject({
+        answers: { a: 70, b: 90 },
+        winnerTeamId: 'b',
       });
     });
 
+    it.each(['skipped', 'timed out'] as const)(
+      'waits for the first verdict when the second team %s, then scores it as today',
+      (how) => {
+        const state = take(voiceRuntime(), 10, 'a1', 'clip-a').runtimeState;
+        const ended =
+          how === 'skipped'
+            ? skip(state, 20, 'b1')
+            : run(state, 'expire-closest-item', 35);
+        expect(ended.eventType).toBe('closest-voice-judging');
+        const done = verdict(ended.runtimeState, 37, 'a', 'clip-a', 55);
+        expect(resultOf(done.runtimeState)).toMatchObject({
+          answers: { a: 55, b: how === 'skipped' ? 0 : null },
+          winnerTeamId: 'a',
+        });
+        expect(resultOf(done.runtimeState).noScoreReason).toBeUndefined();
+      },
+    );
+
+    it('gives no points and shows no score when a real take cannot be judged', () => {
+      let state = take(voiceRuntime(), 10, 'a1', 'clip-a').runtimeState;
+      state = verdict(state, 14, 'a', 'clip-a', 88).runtimeState;
+      state = take(state, 30, 'b1', 'clip-b').runtimeState;
+      const done = failedVerdict(state, 34, 'b', 'clip-b');
+      expect(done.runtimeState.phase).toBe('revealed');
+      expect(resultOf(done.runtimeState)).toMatchObject({
+        noScoreReason: 'voice-unjudged',
+        winnerTeamId: null,
+        tie: false,
+        answers: { a: null, b: null },
+        distances: { a: null, b: null },
+        voiceComments: { a: null, b: null },
+        voiceClips: { a: 'clip-a', b: 'clip-b' },
+      });
+      expect(JSON.stringify(done.runtimeState.resultsJson)).not.toContain('88');
+    });
+
+    it('never hangs: an unanswered wait ends with no points, and the challenge goes on', () => {
+      let state = take(voiceRuntime(), 10, 'a1', 'clip-a').runtimeState;
+      state = take(state, 30, 'b1', 'clip-b').runtimeState;
+      expect(() =>
+        run(
+          state,
+          'expire-closest-item',
+          29 + CLOSEST_VOICE_JUDGE_WAIT_SECONDS,
+        ),
+      ).toThrow('deadline has not elapsed');
+      const ended = run(
+        state,
+        'expire-closest-item',
+        30 + CLOSEST_VOICE_JUDGE_WAIT_SECONDS,
+      );
+      expect(resultOf(ended.runtimeState)).toMatchObject({
+        noScoreReason: 'voice-unjudged',
+        winnerTeamId: null,
+        resolutionReason: 'deadline',
+      });
+      const next = CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+        {
+          now: at(100),
+          eligibleParticipants: [
+            { participantId: 'a1', teamId: 'a', connected: true },
+            { participantId: 'b1', teamId: 'b', connected: true },
+          ],
+        } as never,
+        {
+          type: 'advance-closest-item',
+          payload: {},
+          runtimeState: ended.runtimeState,
+          roundState: ended.roundState,
+        },
+      );
+      expect(next.runtimeState).toMatchObject({
+        phase: 'collecting',
+        currentItemIndex: 1,
+      });
+    });
+
+    it('refuses a late, duplicate or foreign verdict without touching the item', () => {
+      let state = take(voiceRuntime(), 10, 'a1', 'clip-a').runtimeState;
+      expect(() => verdict(state, 12, 'a', 'clip-old-item', 90)).toThrow(
+        'no take waiting',
+      );
+      expect(() => verdict(state, 12, 'b', 'clip-a', 90)).toThrow(
+        'no take waiting',
+      );
+      state = verdict(state, 13, 'a', 'clip-a', 60).runtimeState;
+      expect(() => verdict(state, 14, 'a', 'clip-a', 99)).toThrow(
+        'no take waiting',
+      );
+      const revealed = skip(state, 20, 'b1');
+      expect(revealed.runtimeState.phase).toBe('revealed');
+      expect(() =>
+        verdict(revealed.runtimeState, 21, 'a', 'clip-a', 99),
+      ).toThrow('no take waiting');
+    });
+
+    it('refuses anything more from a team whose take is in', () => {
+      const state = take(voiceRuntime(), 10, 'a1', 'clip-a').runtimeState;
+      expect(() => take(state, 11, 'a1', 'clip-a2')).toThrow();
+      expect(() => skip(state, 11, 'a1')).toThrow();
+    });
+
+    it('lets nobody but the server score a voice question', () => {
+      for (const type of ['receive-voice-take', 'record-voice-verdict']) {
+        expect(CLOSEST_GAMEPLAY_PLUGIN.command(type)!.authorization).toBe(
+          'internal',
+        );
+      }
+      expect(() =>
+        CLOSEST_GAMEPLAY_PLUGIN.handleCommand!(
+          { now: at(5), submitterParticipantId: 'a1' } as never,
+          {
+            type: 'submit-estimate',
+            payload: { value: 100 },
+            runtimeState: voiceRuntime() as never,
+            roundState: { phase: 'collecting', itemIndex: 0 },
+          },
+        ),
+      ).toThrow('scored by the judge');
+    });
+
     it('refuses a take that arrives after the window closed', () => {
-      expect(() => run(voiceRuntime(), 'receive-voice-take', 21, 'a1')).toThrow(
+      expect(() => take(voiceRuntime(), 21, 'a1', 'clip-a')).toThrow(
         'recording window has closed',
       );
     });
 
-    it('hands back the remaining time when the judge cannot score a take', () => {
-      const received = run(voiceRuntime(), 'receive-voice-take', 10, 'a1');
-      const released = run(received.runtimeState, 'release-voice-take', 30, 'a1');
-      // 10 s were left at receipt.
-      expect(released.runtimeState.deadlineAt).toBe(at(40).toISOString());
+    it('carries on a question the previous release left with its judge', () => {
+      const legacy = {
+        ...voiceRuntime(),
+        voiceTurnTeamId: 'a',
+        voiceJudgingTeamId: 'a',
+        voiceHeldRemainingMs: 4000,
+        deadlineAt: at(60).toISOString(),
+      };
+      // The phone sends the lost take again…
       expect(
-        CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState(released.runtimeState)
-          .voiceJudgingTeamId,
-      ).toBeNull();
-      // And the team may send it again.
-      expect(() =>
-        run(released.runtimeState, 'receive-voice-take', 31, 'a1'),
-      ).not.toThrow();
+        take(legacy, 30, 'a1', 'clip-a').runtimeState.voiceTurnTeamId,
+      ).toBe('b');
+      // …or nobody does and the hold runs out.
+      expect(run(legacy, 'expire-closest-item', 60).eventType).toBe(
+        'closest-voice-turn-passed',
+      );
     });
 
     it('passes the turn when the first team runs out of time', () => {
@@ -961,6 +1228,7 @@ describe('Closest gameplay', () => {
         {
           now: new Date('2026-01-01T00:00:09.000Z'),
           submitterParticipantId: 'a1',
+          serverOwnedCommand: true,
         } as never,
         {
           type: 'submit-estimate',

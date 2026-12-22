@@ -35,6 +35,8 @@ interface ClosestRecapItem {
   winnerTeamId: string | null;
   tie: boolean;
   decidedBy?: "first-answer";
+  /** The judge could not score a take: nobody's item, and not a tie. */
+  noScoreReason?: "voice-unjudged";
   voiceComments?: Record<string, string | null>;
   voiceClips?: Record<string, string | null>;
   voiceJudgeSources?: Record<string, "ai" | "dsp-fallback" | null>;
@@ -173,7 +175,9 @@ export function ClosestResultRecap({
         return {
           key: String(n),
           testId: `closest-result-item-${n}`,
-          main: isVoiceMimic(item) ? (
+          main: item.noScoreReason ? (
+            "ما قدرنا نحكم هالمرة"
+          ) : isVoiceMimic(item) ? (
             item.winnerTeamId ? (
               <>
                 الأقرب <bdi>{teamName(snapshot, item.winnerTeamId)}</bdi>
@@ -196,7 +200,7 @@ export function ClosestResultRecap({
               {isColour(item) && "اللون الصحيح"}
             </span>
           ),
-          sub: (
+          sub: item.noScoreReason ? undefined : (
             <>
               <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 {teams.map((team) => (
@@ -249,7 +253,9 @@ export function ClosestResultRecap({
               points={1}
             />
           ) : (
-            <ResultQuiet>تعادل</ResultQuiet>
+            <ResultQuiet>
+              {item.noScoreReason ? "ولا نقطة لأحد" : "تعادل"}
+            </ResultQuiet>
           ),
         };
       })}

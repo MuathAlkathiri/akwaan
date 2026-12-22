@@ -69,6 +69,8 @@ const PREFERRED_MIME_TYPES = [
 ] as const;
 
 const MIN_RECORD_SECONDS = 3;
+/** How long a stopped recorder may take to hand its audio over. */
+const STOP_GRACE_MS = 1_000;
 
 function clampMaxRecordSeconds(value?: number): number {
   if (typeof value !== "number" || !Number.isFinite(value)) {
@@ -161,6 +163,9 @@ export function VoiceMimicRecorder({
   const startedAtRef = useRef<number>(0);
   const tickIntervalRef = useRef<number | null>(null);
   const maxTimerRef = useRef<number | null>(null);
+  const stopGraceRef = useRef<number | null>(null);
+  /** Ends the running recording with whatever was heard; safe to call twice. */
+  const finishRecordingRef = useRef<(() => void) | null>(null);
   const previewUrlRef = useRef<string | null>(null);
   const referenceAudioRef = useBoundedAudio({
     src: referenceAudioUrl ?? undefined,
@@ -186,6 +191,10 @@ export function VoiceMimicRecorder({
     if (maxTimerRef.current !== null) {
       window.clearTimeout(maxTimerRef.current);
       maxTimerRef.current = null;
+    }
+    if (stopGraceRef.current !== null) {
+      window.clearTimeout(stopGraceRef.current);
+      stopGraceRef.current = null;
     }
   }, []);
 
@@ -222,19 +231,26 @@ export function VoiceMimicRecorder({
   }, [maxSeconds]);
 
   const stopRecording = useCallback(() => {
+    // Already stopping: its audio is on the way.
+    if (stopGraceRef.current !== null) return;
     clearTimers();
     const recorder = recorderRef.current;
     if (recorder && recorder.state !== "inactive") {
       try {
         recorder.stop();
       } catch {
-        stopStreamTracks(streamRef.current);
-        streamRef.current = null;
-        recorderRef.current = null;
-        if (!unmountedRef.current) {
-          setMicStatus("ready");
-        }
+        finishRecordingRef.current?.();
+        return;
       }
+      // A phone that took the microphone away may never report the stop.
+      if (finishRecordingRef.current) {
+        stopGraceRef.current = window.setTimeout(
+          () => finishRecordingRef.current?.(),
+          STOP_GRACE_MS,
+        );
+      }
+    } else if (finishRecordingRef.current) {
+      finishRecordingRef.current();
     } else {
       stopStreamTracks(streamRef.current);
       streamRef.current = null;
@@ -286,7 +302,8 @@ export function VoiceMimicRecorder({
       return;
     }
 
-    if (unmountedRef.current) {
+    // Gone, or gone to the background, while the microphone was opening.
+    if (unmountedRef.current || document.visibilityState === "hidden") {
       stopStreamTracks(stream);
       return;
     }
@@ -324,6 +341,7 @@ export function VoiceMimicRecorder({
     };
 
     recorder.onerror = () => {
+      finishRecordingRef.current = null;
       clearTimers();
       stopStreamTracks(streamRef.current);
       streamRef.current = null;
@@ -334,7 +352,9 @@ export function VoiceMimicRecorder({
       }
     };
 
-    recorder.onstop = () => {
+    const finish = () => {
+      if (finishRecordingRef.current !== finish) return;
+      finishRecordingRef.current = null;
       clearTimers();
       stopStreamTracks(streamRef.current);
       streamRef.current = null;
@@ -350,6 +370,13 @@ export function VoiceMimicRecorder({
         Math.min(maxMs, Date.now() - startedAtRef.current),
       );
       chunksRef.current = [];
+      if (blob.size === 0) {
+        // Nothing was heard: the attempt is not used up.
+        autoSubmitOnStopRef.current = false;
+        setMicStatus("ready");
+        setLocalError("انقطع التسجيل. جرّب مرة ثانية.");
+        return;
+      }
 
       if (previewUrlRef.current && typeof URL.revokeObjectURL === "function") {
         URL.revokeObjectURL(previewUrlRef.current);
@@ -375,10 +402,13 @@ export function VoiceMimicRecorder({
         void submitRecordedTake(nextTake);
       }
     };
+    finishRecordingRef.current = finish;
+    recorder.onstop = finish;
 
     try {
       recorder.start();
     } catch {
+      finishRecordingRef.current = null;
       stopStreamTracks(stream);
       streamRef.current = null;
       recorderRef.current = null;
@@ -408,6 +438,18 @@ export function VoiceMimicRecorder({
     submitting,
     referenceAudioRef,
   ]);
+
+  // A hidden page loses the microphone on phones: stop and keep what was heard.
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden" && recorderRef.current) {
+        stopRecording();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () =>
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, [stopRecording]);
 
   // Auto-submit when the 20-second round timer reaches 0 while a take is ready
   // or currently recording.
@@ -450,6 +492,7 @@ export function VoiceMimicRecorder({
     unmountedRef.current = false;
     return () => {
       unmountedRef.current = true;
+      finishRecordingRef.current = null;
       clearTimers();
       const recorder = recorderRef.current;
       if (recorder && recorder.state !== "inactive") {
@@ -645,7 +688,7 @@ export function VoiceMimicRecorder({
               aria-hidden
             />
             <p className="font-display text-lead font-extrabold text-[hsl(var(--brand-navy))]">
-              جاري تحكيم تقليدك…
+              نرسل صوتك…
             </p>
           </div>
         ) : micUnavailable ? (
@@ -855,7 +898,7 @@ export function VoiceMimicRecorder({
             )}
           >
             <Send className="size-5" aria-hidden />
-            {busy ? "جاري تحكيم تقليدك…" : "إرسال التقليد"}
+            {busy ? "نرسل صوتك…" : "إرسال التقليد"}
           </button>
         </MobileActionArea>
       )}

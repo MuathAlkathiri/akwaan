@@ -59,7 +59,9 @@ const STATUS: Record<ClosestTeamDoing, (form: ClosestForm) => string> = {
       ? CLOSEST_COPY.lockedColour
       : form === "line"
         ? CLOSEST_COPY.lockedPlace
-        : CLOSEST_COPY.lockedNumber,
+        : form === "voice"
+          ? CLOSEST_COPY.voiceDone
+          : CLOSEST_COPY.lockedNumber,
   watching: () => CLOSEST_COPY.watching,
   first: () => CLOSEST_COPY.firstToMimic,
   after: () => CLOSEST_COPY.after,
@@ -130,7 +132,7 @@ export function ClosestTvQuestion({
   picture?: ReactNode;
   anchors?: { left: string; right: string };
   transcript?: string;
-  /** Voice: who records now, and who after. */
+  /** Voice: who records now, and who after. Absent while both are judged. */
   voiceTurn?: { now: ClosestTvTeam; next?: ClosestTvTeam; hearing: boolean };
   rayColor: string;
 }) {
