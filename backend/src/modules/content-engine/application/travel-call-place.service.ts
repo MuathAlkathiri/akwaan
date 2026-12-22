@@ -186,7 +186,8 @@ export class TravelCallPlaceService {
 
     const failed = written.filter(
       ({ problems }) =>
-        problems.length && !problems.some(({ code }) => code === TRAVEL_CALL_UNCHECKED),
+        problems.length &&
+        !problems.some(({ code }) => code === TRAVEL_CALL_UNCHECKED),
     );
     if (failed.length) {
       const again = await this.rewrite(input, failed);
@@ -377,7 +378,9 @@ export class TravelCallPlaceService {
               : 'its quote does not say this'
           }`,
         });
-      else if (!entry.problems.some(({ code }) => code === TRAVEL_CALL_UNCHECKED))
+      else if (
+        !entry.problems.some(({ code }) => code === TRAVEL_CALL_UNCHECKED)
+      )
         entry.problems.push({
           code: TRAVEL_CALL_UNCHECKED,
           detail: 'nobody could check the clues against the article',
