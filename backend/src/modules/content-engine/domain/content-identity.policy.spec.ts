@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { ChallengeAnswerMode } from '../../world-content/domain/world-content.constants';
 import {
   compareContentIdentities,
@@ -5,6 +7,7 @@ import {
 } from './content-identity.policy';
 import { RawContentItemInput } from './content-identity.types';
 import { applyDuplicateRule } from './duplicate-rule';
+import { familyBankEntityId } from './family-bank';
 
 describe('مين أقرب items whose number says nothing (staging batch 6b15b760)', () => {
   const voice = (who: string, line: string): RawContentItemInput => ({
@@ -1597,5 +1600,198 @@ describe('owner-picked Bomb pictures (bomb-pictures.json)', () => {
     const compared = compareContentIdentities(a, b);
     expect(compared.reasonCode).not.toBe('DISTINCT_OWNER_PICTURE');
     expect(applyDuplicateRule('bomb', a, b, compared).result).toBe('DUPLICATE');
+  });
+});
+
+describe('مين أقرب questions of one family with one number', () => {
+  // Production, 2026-12-22: 11 approved Movies questions were refused as
+  // duplicates of a published one because both came from the Scope's
+  // «أرقام من الشاشة» family and both answers were the same number.
+  const banks = {
+    'dp-numbers': 'disney-pixar',
+    'fan-numbers': 'fantasy',
+    'mix-numbers': 'movies-mix',
+    'hero-numbers': 'superheroes',
+  } as const;
+  type Bank = keyof typeof banks;
+  type Row = { key: string; prompt: string; value: number };
+  const rowsOf = (bank: Bank): Row[] =>
+    (
+      JSON.parse(
+        readFileSync(
+          join(
+            __dirname,
+            '../../../../../content-sources/movies',
+            banks[bank],
+            `${bank}.json`,
+          ),
+          'utf8',
+        ),
+      ) as { rows: Row[] }
+    ).rows;
+  const row = (bank: Bank, key: string): Row => {
+    const found = rowsOf(bank).find((entry) => entry.key === key);
+    if (!found) throw new Error(`no ${key} in ${bank}`);
+    return found;
+  };
+  const item = (
+    familyKey: string,
+    prompt: string,
+    value: number,
+    key?: string,
+  ) =>
+    extractContentIdentity({
+      scopeKey: 'one-scope',
+      worldKey: 'movies',
+      prompt: { ar: prompt },
+      answerPayload: {
+        mode: ChallengeAnswerMode.CLOSEST,
+        correctValue: value,
+      },
+      metadata: {
+        familyKey,
+        ...(key ? { entityId: familyBankEntityId(familyKey, key) } : {}),
+      },
+    });
+  const verdict = (a: ReturnType<typeof item>, b: ReturnType<typeof item>) => {
+    const forward = applyDuplicateRule(
+      'closest',
+      a,
+      b,
+      compareContentIdentities(a, b),
+    ).result;
+    const backward = applyDuplicateRule(
+      'closest',
+      b,
+      a,
+      compareContentIdentities(b, a),
+    ).result;
+    expect(backward).toBe(forward);
+    return forward;
+  };
+
+  const pairs: Array<[Bank, string, string]> = [
+    ['dp-numbers', 'dp-d-ariel', 'dp-d-helium'],
+    ['dp-numbers', 'dp-y-supers', 'dp-m-pups'],
+    ['dp-numbers', 'dp-m-king', 'dp-d-final'],
+    ['dp-numbers', 'dp-h-bob', 'dp-y-andy'],
+    ['fan-numbers', 'lost-lords', 'car-witnesses'],
+    ['fan-numbers', 'jones-deadline', 'jack-island'],
+    ['fan-numbers', 'narnia-winter', 'jones-service'],
+    ['mix-numbers', 'mix-home-people', 'mix-gump-sodas'],
+    [
+      'hero-numbers',
+      'strange-grand-canyon-hours',
+      'deadpool-bullets-on-bridge',
+    ],
+    ['hero-numbers', 'peter-b-years-as-spider-man', 'rocket-prison-escapes'],
+    ['hero-numbers', 'superman-years-on-earth', 'loki-falling-minutes'],
+  ];
+
+  describe.each(pairs)('%s: %s and %s', (bank, left, right) => {
+    const a = row(bank, left);
+    const b = row(bank, right);
+
+    it('share their number', () => expect(a.value).toBe(b.value));
+
+    it('are two questions by their bank entries', () => {
+      expect(
+        verdict(
+          item(bank, a.prompt, a.value, a.key),
+          item(bank, b.prompt, b.value, b.key),
+        ),
+      ).toBe('DISTINCT');
+    });
+
+    it('are two questions by their wording when an entry is not named', () => {
+      expect(
+        verdict(item(bank, a.prompt, a.value), item(bank, b.prompt, b.value)),
+      ).toBe('DISTINCT');
+      expect(
+        verdict(
+          item(bank, a.prompt, a.value, a.key),
+          item(bank, b.prompt, b.value),
+        ),
+      ).toBe('DISTINCT');
+    });
+  });
+
+  it('tells two entries apart even when one template words them both', () => {
+    expect(
+      verdict(
+        item('fame', 'كم كان تقييم ديبالا أول ما نزلت FIFA 15؟', 70, 'dybala'),
+        item('fame', 'كم كان تقييم غنابري أول ما نزلت FIFA 15؟', 70, 'gnabry'),
+      ),
+    ).toBe('DISTINCT');
+  });
+
+  const king = row('dp-numbers', 'dp-m-king');
+  const kingReworded = 'كم بطولة فاز فيها الملك قبل ما يعتزل في فيلم «كارز»؟';
+
+  it('keeps the same bank entry a repeat, however it is worded', () => {
+    const drawn = item('dp-numbers', king.prompt, king.value, king.key);
+    expect(verdict(drawn, drawn)).toBe('DUPLICATE');
+    expect(
+      verdict(
+        drawn,
+        item('dp-numbers', 'الملك بطل كم مرة؟', king.value, king.key),
+      ),
+    ).toBe('DUPLICATE');
+  });
+
+  it('keeps the same words a repeat, whatever the entries say', () => {
+    for (const [left, right] of [
+      [undefined, undefined],
+      [king.key, undefined],
+      [king.key, 'another-key'],
+    ])
+      expect(
+        verdict(
+          item('dp-numbers', king.prompt, king.value, left),
+          item('dp-numbers', king.prompt, king.value, right),
+        ),
+      ).toBe('DUPLICATE');
+  });
+
+  it('keeps one fact in other words a repeat when an entry is not named', () => {
+    for (const key of [undefined, king.key])
+      expect(
+        verdict(
+          item('dp-numbers', king.prompt, king.value, key),
+          item('dp-numbers', kingReworded, king.value),
+        ),
+      ).toBe('DUPLICATE');
+    const helium = row('dp-numbers', 'dp-d-helium');
+    expect(
+      verdict(
+        item('dp-numbers', helium.prompt, helium.value),
+        item(
+          'dp-numbers',
+          'كارل قال الهيليوم يصمد كم يوم في فيلم «فوق»؟',
+          helium.value,
+        ),
+      ),
+    ).toBe('DUPLICATE');
+  });
+
+  it('frees no other challenge by its bank entries', () => {
+    const recall = (key: string) =>
+      extractContentIdentity({
+        scopeKey: 'one-scope',
+        prompt: { ar: 'مين هذا؟' },
+        answerPayload: {
+          mode: ChallengeAnswerMode.MATCH,
+          acceptedAnswers: ['الملك'],
+        },
+        metadata: {
+          familyKey: 'faces',
+          entityId: familyBankEntityId('faces', key),
+        },
+      });
+    const a = recall('one');
+    const b = recall('two');
+    expect(
+      applyDuplicateRule('bomb', a, b, compareContentIdentities(a, b)).result,
+    ).toBe('DUPLICATE');
   });
 });
