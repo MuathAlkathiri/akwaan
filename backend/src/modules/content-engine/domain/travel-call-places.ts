@@ -253,6 +253,8 @@ export function travelCallAnswers(draft: unknown): string[] {
   };
   if (answerPayload?.mode !== 'travel_call') return [];
   return [
-    ...new Set((mechanicPayload?.forbidden ?? []).flatMap((word) => word.forms)),
+    ...new Set(
+      (mechanicPayload?.forbidden ?? []).flatMap((word) => word.forms),
+    ),
   ];
 }

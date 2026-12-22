@@ -94,7 +94,11 @@ function setup(replies: Array<unknown> = [], read = jest.fn()) {
   );
   return { service, generateText, budget, read };
 }
-const plan = (service: TravelCallPlaceService, count = 1, used: string[] = []) =>
+const plan = (
+  service: TravelCallPlaceService,
+  count = 1,
+  used: string[] = [],
+) =>
   service.planBatch({ seed: 's', scopeKey: SCOPE, count, usedEntityIds: used });
 const writer = {
   model: 'writer',
@@ -136,10 +140,7 @@ describe('planning a batch of places', () => {
 });
 
 describe('writing the places', () => {
-  const write = async (
-    context: ReturnType<typeof setup>,
-    raws: unknown[],
-  ) =>
+  const write = async (context: ReturnType<typeof setup>, raws: unknown[]) =>
     context.service.write({
       jobId: 'job',
       reservationKey: 'job:generation:1',
@@ -193,9 +194,9 @@ describe('writing the places', () => {
       { text: JSON.stringify({ candidates: [badReply] }), usage },
     ]);
     const [built] = await write(context, [badReply]);
-    expect(
-      built.authoring.travelCallPlace.problems.map((p) => p.code),
-    ).toEqual(['TRAVEL_CALL_CLUE_QUOTE_MISSING']);
+    expect(built.authoring.travelCallPlace.problems.map((p) => p.code)).toEqual(
+      ['TRAVEL_CALL_CLUE_QUOTE_MISSING'],
+    );
     expect(context.generateText).toHaveBeenCalledTimes(1);
   });
 

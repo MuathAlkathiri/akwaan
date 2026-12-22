@@ -2136,7 +2136,7 @@ export function composeGenerationPromptParts(
         : answerMode === 'odd_piece'
           ? resolveRequestedDifficulty('odd-piece', options?.difficulty)
           : answerMode === 'travel_call'
-          ? resolveRequestedDifficulty(TRAVEL_CALL_SLUG, options?.difficulty)
+            ? resolveRequestedDifficulty(TRAVEL_CALL_SLUG, options?.difficulty)
           : // Three mechanics author in options. اقرأ خصمك and المرحلة each
           // take their own difficulty mix; إكس أو المتحرك has one level.
           resolveRequestedDifficulty(
@@ -3310,7 +3310,7 @@ export class CandidateGeneratorService {
           : answerMode === 'odd_piece'
             ? ODD_PIECE_CANDIDATE_SCHEMA
             : answerMode === 'travel_call'
-            ? TRAVEL_CALL_CANDIDATE_SCHEMA
+              ? TRAVEL_CALL_CANDIDATE_SCHEMA
             : input.context.mechanicKey === MOVING_XO_SLUG
             ? MOVING_XO_CANDIDATE_SCHEMA
             : input.context.mechanicKey === MARHALA_SLUG

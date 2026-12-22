@@ -149,7 +149,11 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   'western-europe': ['western-europe', 'غرب أوروبا', 'غرب اوروبا'],
   'eastern-europe': ['eastern-europe', 'شرق أوروبا', 'شرق اوروبا'],
   'east-asia': ['east-asia', 'شرق آسيا', 'شرق اسيا'],
-  'central-south-asia': ['central-south-asia', 'وسط وجنوب آسيا', 'وسط وجنوب اسيا'],
+  'central-south-asia': [
+    'central-south-asia',
+    'وسط وجنوب آسيا',
+    'وسط وجنوب اسيا',
+  ],
   africa: ['africa', 'أفريقيا', 'افريقيا'],
   'north-america': ['north-america', 'أمريكا الشمالية', 'امريكا الشمالية'],
   'south-america': ['south-america', 'أمريكا الجنوبية', 'امريكا الجنوبية'],

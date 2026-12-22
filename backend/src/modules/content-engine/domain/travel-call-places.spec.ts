@@ -161,7 +161,10 @@ describe('a place written by the model', () => {
 
   it('refuses a clue too long to be one message, and a repeated one', () => {
     const clues = reply().clues;
-    clues[0] = { ...clues[0], text: 'م'.repeat(TRAVEL_CALL_CLUE_MAX_CHARS + 1) };
+    clues[0] = {
+      ...clues[0],
+      text: 'م'.repeat(TRAVEL_CALL_CLUE_MAX_CHARS + 1),
+    };
     clues[2] = { ...clues[1] };
     expect(codes(reply({ clues }))).toEqual([
       'TRAVEL_CALL_CLUE_TOO_LONG',

@@ -32,11 +32,7 @@ export class WikipediaArticleReader {
     }).toString();
     for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
       try {
-        const reply = (await discoveryJson(
-          api,
-          'Wikipedia',
-          this.options,
-        )) as {
+        const reply = (await discoveryJson(api, 'Wikipedia', this.options)) as {
           query?: { pages?: Record<string, { extract?: unknown }> };
         };
         const extract = Object.values(reply.query?.pages ?? {})[0]?.extract;
