@@ -43,6 +43,12 @@ function collectTexts(value: unknown, texts: string[]): void {
     if (!ADDRESS.test(value)) texts.push(value);
   } else if (Array.isArray(value)) {
     value.forEach((entry) => collectTexts(entry, texts));
+  } else if (
+    typeof (value as { toJSON?: unknown } | null)?.toJSON === 'function'
+  ) {
+    // A stored item's parts are Mongoose documents, which link back to their
+    // parent: walked as they are, the walk never ends.
+    collectTexts((value as { toJSON(): unknown }).toJSON(), texts);
   } else if (value && typeof value === 'object') {
     for (const [key, entry] of Object.entries(value)) {
       if (typeof entry === 'string' && UNSEEN_KEY.test(key)) continue;

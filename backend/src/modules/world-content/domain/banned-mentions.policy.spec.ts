@@ -1,3 +1,5 @@
+import { model, Types } from 'mongoose';
+import { ContentItemSchema } from '../schemas/content-item.schema';
 import { mentionsIsrael, playerVisibleTextsOf } from './banned-mentions.policy';
 
 describe('mentionsIsrael', () => {
@@ -87,6 +89,23 @@ describe('playerVisibleTextsOf', () => {
         'كشف',
         'موضوع',
       ]),
+    );
+  });
+
+  it('reads a stored item, whose parts are Mongoose documents', () => {
+    const stored = new (model('BannedMentionsItem', ContentItemSchema))({
+      scopeId: new Types.ObjectId(),
+      worldId: new Types.ObjectId(),
+      prompt: { ar: 'سؤال' },
+      answerPayload: {
+        mode: 'multiple_choice',
+        options: [{ id: 'a', label: { ar: 'خيار' } }],
+        correctOptionId: 'a',
+      },
+      media: { type: 'image', assets: [{ url: '/x', altText: 'وصف' }] },
+    });
+    expect(playerVisibleTextsOf(stored)).toEqual(
+      expect.arrayContaining(['سؤال', 'خيار', 'وصف']),
     );
   });
 
