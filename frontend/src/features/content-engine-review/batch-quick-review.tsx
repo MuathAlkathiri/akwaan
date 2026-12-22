@@ -12,6 +12,7 @@ import {
   FAILURE_REASON_LABELS,
   UNSUPPORTED_REASON_LABELS,
 } from "./candidate-media-panel";
+import { mediaStepsOf, messageOf, prepareBulkItem } from "./publish-candidate";
 import {
   OWNER_REJECT_REASONS,
   type OwnerRejectReason,
@@ -344,26 +345,7 @@ const canGoInOneClick = (candidate: ReviewCandidate): boolean => {
   return Boolean(quick?.eligible || quick?.eligibleWithMediaSteps);
 };
 
-const isComposerClearedSlot = (
-  candidate: ReviewCandidate,
-  slotKey: string,
-): boolean => {
-  const slot = (candidate.mediaPlan ?? []).find((entry) => entry.slotKey === slotKey);
-  return Boolean(
-    slot &&
-      slot.status === "resolved" &&
-      slot.asset?.url?.trim() &&
-      slot.provenance?.provider === "akwaan-composer" &&
-      slot.rights?.status === "CLEARED",
-  );
-};
-
 const BULK_APPROVE_CHUNK_SIZE = 50;
-
-export const messageOf = (error: unknown): string => {
-  const data = (error as { response?: { data?: { message?: string; reasons?: string[] } } })?.response?.data;
-  return data?.reasons?.join("، ") || data?.message || (error as Error)?.message || "تعذر التنفيذ";
-};
 
 /** The server's limit on an uploaded file (candidateMediaAssetInterceptor). */
 const MAX_PICTURE_BYTES = 5 * 1024 * 1024;
@@ -523,45 +505,13 @@ export function BatchQuickReview({
     if (ready.length > 0) {
       const bulkItems: api.BulkApproveAndPublishItem[] = [];
       for (const candidate of ready) {
-        const nonComposerMediaSteps = (
-          candidate.reviewEligibility?.quickReview?.mediaSteps ?? []
-        ).filter(
-          (step) =>
-            step.review && !isComposerClearedSlot(candidate, step.slotKey),
-        );
-        let mediaRevision = candidate.mediaReviewRevision ?? 0;
-        if (nonComposerMediaSteps.length > 0) {
-          setRunning(candidate.candidateId);
-          let mediaFailed = false;
-          for (const step of nonComposerMediaSteps) {
-            try {
-              const reviewed = await api.reviewCandidateMedia(
-                candidate.candidateId,
-                step.slotKey,
-                {
-                  expectedMediaReviewRevision: mediaRevision,
-                  status: "approved",
-                },
-              );
-              mediaRevision = reviewed.mediaReviewRevision ?? mediaRevision + 1;
-            } catch (error) {
-              done[candidate.candidateId] = {
-                outcome: "failed",
-                note: messageOf(error),
-              };
-              setOutcomes((current) => ({ ...current, ...done }));
-              mediaFailed = true;
-              break;
-            }
-          }
-          if (mediaFailed) continue;
+        if (mediaStepsOf(candidate).length > 0) setRunning(candidate.candidateId);
+        try {
+          bulkItems.push(await prepareBulkItem(candidate));
+        } catch (error) {
+          done[candidate.candidateId] = { outcome: "failed", note: messageOf(error) };
+          setOutcomes((current) => ({ ...current, ...done }));
         }
-        bulkItems.push({
-          candidateId: candidate.candidateId,
-          expectedRevision: candidate.reviewRevision,
-          mediaReviewRevision: mediaRevision,
-          approveComposerMedia: true,
-        });
       }
 
       for (let i = 0; i < bulkItems.length; i += BULK_APPROVE_CHUNK_SIZE) {

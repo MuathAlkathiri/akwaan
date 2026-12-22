@@ -312,6 +312,18 @@ export interface FamilyComplianceResolution {
   resolvedAt?: string | Date;
 }
 
+export type InboxSection = "ready" | "publish_failed" | "needs_work";
+
+/** One question of the review inbox, in the order the server gives. */
+export interface InboxEntry {
+  candidateId: string;
+  worldKey: string;
+  scopeKey: string;
+  mechanicKey: string;
+  section: InboxSection;
+  createdAt: string | null;
+}
+
 export interface ReviewCandidate {
   id: string;
   candidateId: string;
@@ -354,6 +366,8 @@ export interface ReviewCandidate {
     /** Slice 3C: Family compliance evaluation */
     familyCompliance?: FamilyComplianceStatus;
   } | null;
+  /** Why the owner's last accept was not published. */
+  publishFailure?: { code: string; message: string } | null;
   factualClaims: string[];
   findings: ScreenFinding[];
   factVerification: Record<string, unknown> | null;
