@@ -1,6 +1,6 @@
 # «رسالة من المسافر» — Signature of «عالم الدول» — design
 
-Date: 2026-12-22 · Owner: Muath · Status: 🟡 CONCEPT APPROVED — REVISED AFTER OWNER EDITS (both teams at once, random places, written messages) — THIS DOC AWAITS OWNER APPROVAL · NOT IMPLEMENTED
+Date: 2026-12-22 · Owner: Muath · Status: 🟡 DESIGN APPROVED — NOT IMPLEMENTED (owner, 2026-12-22). Plan: `docs/superpowers/plans/2026-12-22-travel-call.md`
 Name: «رسالة من المسافر» (owner, 2026-12-22). Key: `travel-call`.
 World: «عالم الدول», eight Scopes (owner, 2026-12-22, §4.1). Player screens approved 2026-12-22 (§12).
 Base: `staging`. Related: roadmap §3, §5.5, §8, §10.4, §16.2, §16.11; `OPENING-A-WORLD.md`; World `world`.
