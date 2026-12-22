@@ -23,9 +23,9 @@ export function ryoSteps(
   return by === "player"
     ? [
         { text: "جاوب على السؤال.", art: "answer" },
-        { text: `${opponentName} يحزر: جوابك بيطلع صح أو لا؟`, art: "opponent-read" },
+        { text: `${opponentName} يتوقع: جوابك بيطلع صح أو لا؟`, art: "opponent-read" },
         {
-          text: "جوابك صح؟ لك نقطة. حزرها؟ له نقطة.",
+          text: "جوابك صح؟ لك نقطة. توقعها؟ له نقطة.",
           art: "either-point",
         },
       ]
@@ -36,7 +36,7 @@ export function ryoSteps(
           art: "read",
         },
         {
-          text: <>حزرتها؟ لك نقطة {signed("+1")}. ما حزرتها؟ ما تخسر شي.</>,
+          text: <>توقعتها؟ لك نقطة {signed("+1")}. ما توقعتها؟ ما تخسر شي.</>,
           art: "point",
         },
       ];

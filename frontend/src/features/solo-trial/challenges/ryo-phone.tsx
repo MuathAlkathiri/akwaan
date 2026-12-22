@@ -137,7 +137,7 @@ export function TrialRyoRead({
           </div>
           {line}
           <span className="font-play text-[17px] font-bold leading-7 text-brand-slate">
-            حزرتها؟ لك نقطة
+            توقعتها؟ لك نقطة
           </span>
         </div>
         <div

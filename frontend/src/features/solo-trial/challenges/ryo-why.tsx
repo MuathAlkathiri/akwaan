@@ -24,7 +24,7 @@ export function ryoWhy(
           ? "جوابك صح، لك نقطة."
           : "جوابك غلط.",
       `${name} قال ${quoted(turn.opponentRead)}${
-        score.opponent ? " وحزرها، له نقطة." : " وما حزرها."
+        score.opponent ? " وتوقعها، له نقطة." : " وما توقعها."
       }`,
     ];
   }
@@ -32,7 +32,7 @@ export function ryoWhy(
     score.opponent ? `جواب ${name} صح، له نقطة.` : `جواب ${name} غلط.`,
     choice === null
       ? "خلص وقتك وما اخترت."
-      : `قلت ${quoted(choice)}${score.player ? " وحزرتها، لك نقطة." : " وما حزرتها."}`,
+      : `قلت ${quoted(choice)}${score.player ? " وتوقعتها، لك نقطة." : " وما توقعتها."}`,
   ];
 }
 

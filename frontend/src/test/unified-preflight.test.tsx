@@ -762,7 +762,7 @@ describe("challenge preflight", () => {
     expect(tiles).toHaveLength(3);
     expect(tiles[0]!.querySelector("svg")).not.toBeNull();
     expect(tiles[0]).toHaveTextContent("هم يجاوبون، وأنتم تقرونهم");
-    expect(tiles[2]).toHaveTextContent("حزرتوها؟ نقطة لكم");
+    expect(tiles[2]).toHaveTextContent("توقعتوها؟ نقطة لكم");
     // No «انتبهوا» line on screen; a screen reader still hears every rule.
     expect(screen.queryByTestId("challenge-card-heads")).toBeNull();
     expect(screen.getByTestId("challenge-card-rules")).toHaveTextContent(

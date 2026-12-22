@@ -40,7 +40,7 @@ describe("اقرأ خصمك, alone", () => {
     expect(shown()).not.toContain("مقمق قال");
     press(/جيسون/);
     expect(shown()).toContain("صح عليك!");
-    expect(shown()).toContain("مقمق قال «لا» وما حزرها.");
+    expect(shown()).toContain("مقمق قال «لا» وما توقعها.");
     expect(screen.getByTestId("trial-points-player")).toHaveTextContent("+1");
     expect(screen.getByTestId("trial-points-opponent")).toHaveTextContent("0");
     expect(score()).toBe("1 : 0");
@@ -48,7 +48,7 @@ describe("اقرأ خصمك, alone", () => {
 
     // The other half is explained when it comes, once, with no clock running.
     expect(shown()).toContain("مقمق يجاوب، وجوابه مخفي عنك.");
-    expect(shown()).toContain("حزرتها؟ لك نقطة +1. ما حزرتها؟ ما تخسر شي.");
+    expect(shown()).toContain("توقعتها؟ لك نقطة +1. ما توقعتها؟ ما تخسر شي.");
     expect(shown()).not.toContain("هالاند");
     pass(60_000);
     expect(shown()).not.toContain("خلص الوقت!");
@@ -58,13 +58,13 @@ describe("اقرأ خصمك, alone", () => {
     for (const option of ["58", "64", "70", "75"])
       expect(screen.getByText(option)).toBeInTheDocument();
     press("لا");
-    expect(shown()).toContain("حزرتها!");
+    expect(shown()).toContain("توقعتها!");
     expect(screen.getByTestId("trial-opponent-answer")).toHaveTextContent("75");
     expect(screen.getByTestId("trial-right-answer")).toHaveTextContent("58");
     next();
 
     press(/Nomad/);
-    expect(shown()).toContain("مقمق قال «إيه» وحزرها، له نقطة.");
+    expect(shown()).toContain("مقمق قال «إيه» وتوقعها، له نقطة.");
     expect(screen.getByTestId("trial-points-player")).toHaveTextContent("+1");
     next();
 
@@ -147,7 +147,7 @@ describe("the reveal says why", () => {
       "right, opponent said yes",
       mine("steal"),
       RIGHT,
-      "جوابك صح، لك نقطة.مقمق قال «إيه» وحزرها، له نقطة.",
+      "جوابك صح، لك نقطة.مقمق قال «إيه» وتوقعها، له نقطة.",
       1,
       1,
     ],
@@ -155,7 +155,7 @@ describe("the reveal says why", () => {
       "right, opponent said no",
       mine("trust"),
       RIGHT,
-      "جوابك صح، لك نقطة.مقمق قال «لا» وما حزرها.",
+      "جوابك صح، لك نقطة.مقمق قال «لا» وما توقعها.",
       1,
       0,
     ],
@@ -163,7 +163,7 @@ describe("the reveal says why", () => {
       "wrong, opponent said no",
       mine("trust"),
       WRONG,
-      "جوابك غلط.مقمق قال «لا» وحزرها، له نقطة.",
+      "جوابك غلط.مقمق قال «لا» وتوقعها، له نقطة.",
       0,
       1,
     ],
@@ -171,7 +171,7 @@ describe("the reveal says why", () => {
       "wrong, opponent said yes",
       mine("steal"),
       WRONG,
-      "جوابك غلط.مقمق قال «إيه» وما حزرها.",
+      "جوابك غلط.مقمق قال «إيه» وما توقعها.",
       0,
       0,
     ],
@@ -179,7 +179,7 @@ describe("the reveal says why", () => {
       "out of time, opponent said no",
       mine("trust"),
       null,
-      "خلص وقتك.مقمق قال «لا» وحزرها، له نقطة.",
+      "خلص وقتك.مقمق قال «لا» وتوقعها، له نقطة.",
       0,
       1,
     ],
@@ -187,7 +187,7 @@ describe("the reveal says why", () => {
       "out of time, opponent said yes",
       mine("steal"),
       null,
-      "خلص وقتك.مقمق قال «إيه» وما حزرها.",
+      "خلص وقتك.مقمق قال «إيه» وما توقعها.",
       0,
       0,
     ],
@@ -195,7 +195,7 @@ describe("the reveal says why", () => {
       "he was right, player said yes",
       theirs(true),
       "steal",
-      "جواب مقمق صح، له نقطة.قلت «إيه» وحزرتها، لك نقطة.",
+      "جواب مقمق صح، له نقطة.قلت «إيه» وتوقعتها، لك نقطة.",
       1,
       1,
     ],
@@ -203,7 +203,7 @@ describe("the reveal says why", () => {
       "he was right, player said no",
       theirs(true),
       "trust",
-      "جواب مقمق صح، له نقطة.قلت «لا» وما حزرتها.",
+      "جواب مقمق صح، له نقطة.قلت «لا» وما توقعتها.",
       0,
       1,
     ],
@@ -211,7 +211,7 @@ describe("the reveal says why", () => {
       "he was wrong, player said no",
       theirs(false),
       "trust",
-      "جواب مقمق غلط.قلت «لا» وحزرتها، لك نقطة.",
+      "جواب مقمق غلط.قلت «لا» وتوقعتها، لك نقطة.",
       1,
       0,
     ],
@@ -219,7 +219,7 @@ describe("the reveal says why", () => {
       "he was wrong, player said yes",
       theirs(false),
       "steal",
-      "جواب مقمق غلط.قلت «إيه» وما حزرتها.",
+      "جواب مقمق غلط.قلت «إيه» وما توقعتها.",
       0,
       0,
     ],

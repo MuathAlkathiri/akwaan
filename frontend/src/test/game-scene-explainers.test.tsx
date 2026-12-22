@@ -297,7 +297,7 @@ describe("GameScene unified explainers", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "التالي" }));
     expect(screen.getByTestId("ryo-explain-line")).toHaveTextContent(
-      "جواب الفريق الأول صح، لهم نقطة. كلمة الفريق الثاني «إيه»، وحزروها، لهم نقطة.",
+      "جواب الفريق الأول صح، لهم نقطة. كلمة الفريق الثاني «إيه»، وتوقعوها، لهم نقطة.",
     );
     // Both points are on the board, and nobody is still choosing.
     expect(

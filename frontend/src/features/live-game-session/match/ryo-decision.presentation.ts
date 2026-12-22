@@ -27,12 +27,12 @@ export interface RyoDecisionCopy {
 export const RYO_DECISION_PRESENTATION: Record<RyoDecision, RyoDecisionCopy> = {
   trust: {
     title: "لا",
-    description: "ما بيطلع صح. حزرتها؟ لك نقطة.",
+    description: "ما بيطلع صح. توقعتها؟ لك نقطة.",
     revealLabel: "لا، ما بيطلع صح",
   },
   steal: {
     title: "إيه",
-    description: "بيطلع صح. حزرتها؟ لك نقطة.",
+    description: "بيطلع صح. توقعتها؟ لك نقطة.",
     revealLabel: "إيه، بيطلع صح",
   },
 };

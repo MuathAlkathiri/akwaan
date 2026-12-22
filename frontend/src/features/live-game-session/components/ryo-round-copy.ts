@@ -83,7 +83,7 @@ export function ryoEnding(outcome: RyoRoundOutcome, reader: string): string {
   if (!read) return correct ? "جواب صح!" : "جواب غلط!";
   if (!secret) {
     return ryoReadWasRight(outcome)
-      ? `حزرتها يا ${reader}!`
+      ? `توقعتها يا ${reader}!`
       : `راحت عليك يا ${reader}!`;
   }
   const knew = secret === "know";
@@ -119,7 +119,7 @@ export function ryoAfterTitle(input: {
   if (side === "opposing") {
     if (!outcome.read) return outcome.correct ? "جواب صح!" : "جواب غلط!";
     if (ryoReadWasRight(outcome)) {
-      return `${mine ? "حزرتها!" : "حزرتوها!"}${point}`;
+      return `${mine ? "توقعتها!" : "توقعتوها!"}${point}`;
     }
     return mine ? "راحت عليك هالمرة" : "راحت عليكم هالمرة";
   }

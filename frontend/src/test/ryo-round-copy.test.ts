@@ -42,7 +42,7 @@ describe("the round's last line", () => {
     expect(ryoEnding(outcome({ read: null, correct: false }), "فهد")).toBe(
       "جواب غلط!",
     );
-    expect(ryoEnding(outcome({ secret: null }), "فهد")).toBe("حزرتها يا فهد!");
+    expect(ryoEnding(outcome({ secret: null }), "فهد")).toBe("توقعتها يا فهد!");
     expect(ryoEnding(outcome({ secret: null, correct: false }), "فهد")).toBe(
       "راحت عليك يا فهد!",
     );
@@ -66,7 +66,7 @@ describe("the phone after the reveal", () => {
     ).toBe("غلط! الصح 64");
     expect(
       ryoAfterTitle({ ...base, side: "opposing", outcome: outcome() }),
-    ).toBe("حزرتها! نقطة");
+    ).toBe("توقعتها! نقطة");
     expect(
       ryoAfterTitle({
         ...base,
