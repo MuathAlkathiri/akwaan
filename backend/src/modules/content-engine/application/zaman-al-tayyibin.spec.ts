@@ -228,18 +228,31 @@ describe('زمن الطيبين: cancelled question kinds are blocked by the scr
       (ban) => ban.code === 'SCOPE_BOMB_NAME_ONLY',
     );
     expect(
-      nameOnly.asks({ prompt: 'من أي دولة هذا الفنان؟', mechanicKey: 'bomb' }),
+      nameOnly.asks({
+        prompt: 'من أي دولة هذا الفنان؟',
+        mechanicKey: 'bomb',
+        texts: [],
+      }),
     ).toBe(true);
     expect(
-      nameOnly.asks({ prompt: 'مين هذا الفنان؟', mechanicKey: 'bomb' }),
+      nameOnly.asks({
+        prompt: 'مين هذا الفنان؟',
+        mechanicKey: 'bomb',
+        texts: [],
+      }),
     ).toBe(false);
     expect(
-      nameOnly.asks({ prompt: 'مين هذي الفنانة؟', mechanicKey: 'bomb' }),
+      nameOnly.asks({
+        prompt: 'مين هذي الفنانة؟',
+        mechanicKey: 'bomb',
+        texts: [],
+      }),
     ).toBe(false);
     expect(
       nameOnly.asks({
         prompt: 'ميادة الحناوي من وين؟',
         mechanicKey: 'read-your-opponent',
+        texts: [],
       }),
     ).toBe(false);
   });

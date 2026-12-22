@@ -1,13 +1,24 @@
+import {
+  ISRAEL_MENTION_CODE,
+  ISRAEL_MENTION_REASON,
+  mentionsIsrael,
+} from '../../world-content/domain/banned-mentions.policy';
+
 /**
- * Questions a Scope's owner has ruled out, enforced on every candidate of
- * that Scope whatever family or mechanic it came from. The catalog leaves
+ * Questions the owner has ruled out, in one Scope or in all of them, enforced
+ * on every candidate whatever family or mechanic it came from. The catalog leaves
  * such families out; this is the check that a model cannot write one anyway.
  */
 export interface ScopeQuestionBan {
   code: string;
   reason: string;
   /** True when the candidate asks the banned kind of question. */
-  asks(input: { prompt: string; mechanicKey?: string }): boolean;
+  asks(input: {
+    prompt: string;
+    mechanicKey?: string;
+    /** Every text of the candidate a player can read, the prompt included. */
+    texts: readonly string[];
+  }): boolean;
 }
 
 /** A prompt with its quoted song titles taken out: «أنت عمري» is not about age. */
@@ -22,6 +33,15 @@ const DEATH_OR_AGE =
   /توف[ىيا]|توفي|وفات|الوفا[ةه]|رحيل|رحل عن|رحلت عن|(?:^|[\s،.؟?])مات(?:$|[\s،.؟?])|ماتت|موته|موتها|كم كان عمر|كم عمر|عمره|عمرها|بعمر|سن الوفا|\bage\b|\bdied\b|\bdeath\b|\bpassed away\b/i;
 
 const BOMB_NAME_PROMPTS = new Set(['مين هذا الفنان؟', 'مين هذي الفنانة؟']);
+
+/** Bans that hold in every World and Scope, including ones not built yet. */
+export const EVERY_SCOPE_BANS: readonly ScopeQuestionBan[] = [
+  {
+    code: ISRAEL_MENTION_CODE,
+    reason: ISRAEL_MENTION_REASON,
+    asks: ({ texts }) => texts.some(mentionsIsrael),
+  },
+];
 
 export const SCOPE_QUESTION_BANS: Readonly<
   Record<string, readonly ScopeQuestionBan[]>
@@ -48,5 +68,8 @@ export const SCOPE_QUESTION_BANS: Readonly<
 export function scopeQuestionBansOf(
   scopeKey: string | undefined,
 ): readonly ScopeQuestionBan[] {
-  return (scopeKey && SCOPE_QUESTION_BANS[scopeKey]) || [];
+  return [
+    ...EVERY_SCOPE_BANS,
+    ...((scopeKey && SCOPE_QUESTION_BANS[scopeKey]) || []),
+  ];
 }
