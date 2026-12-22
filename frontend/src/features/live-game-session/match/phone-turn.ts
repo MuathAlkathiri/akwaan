@@ -100,7 +100,8 @@ export function phoneCanAct(gameplay: GameplayRuntimeSnapshot): boolean {
       const view = readTravelCallView(state);
       return (
         view.phase === "playing" &&
-        view.isMapHolder &&
+        (view.isMapHolder ||
+          (view.isTraveller && (view.traveller?.messagesLeft ?? 0) > 0)) &&
         !(view.actorTeamId && view.teamStatus[view.actorTeamId]?.locked)
       );
     }

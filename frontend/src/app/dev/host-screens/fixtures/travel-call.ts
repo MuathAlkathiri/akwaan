@@ -151,6 +151,125 @@ const holder = (clueIndex: number, over: ModeState = {}, clues = CLUES) =>
     ),
     PLAY,
   );
+// ── The traveller form ─────────────────────────────────────────────────────
+const WORDS = ["أنفيلد", "ليفربول", "إنجلترا", "بريطانيا"];
+const LONG_WORDS = [
+  "الطرف الأغر",
+  "عمود نيلسون",
+  "المملكة المتحدة",
+  "المتحف الوطني",
+  "لندن",
+];
+const SENT = ["ملعب كراسيه كلها حمراء", "صلاح لعب هنا سنين"];
+const FULL = [
+  "ملعب كبير كراسيه حمراء والناس تغني فيه قبل كل مباراة أغنية ط",
+  "هنا لعب محمد صلاح سنين وسجّل أهداف كثيرة والناس كلها تحبه مر",
+  "المدينة على البحر وكانت ميناء كبير وطلعت منها فرقة موسيقى مش",
+  "الشعار حقهم طير أحمر واقف والفريق الثاني بالمدينة لونه أزرق",
+  "الجو أغلب السنة غيم ومطر والعلم فيه صليب أحمر على أبيض كبير",
+];
+const travelling = (over: ModeState = {}) =>
+  playing(0, {
+    form: "traveller",
+    endsAt: at(31_000),
+    cluesJson: "[]",
+    rolesJson: JSON.stringify({
+      "team-a": { travellerId: "p-a2", holderId: "p-a1" },
+      "team-b": { travellerId: "p-b1", holderId: "p-b2" },
+    }),
+    teamStatusJson: JSON.stringify({
+      "team-a": { locked: false },
+      "team-b": { locked: false },
+    }),
+    messageCountsJson: JSON.stringify({ "team-a": 3, "team-b": 1 }),
+    ...over,
+  });
+const WRITE = {
+  availableActions: [
+    "mode:send-travel-call-message",
+    "mode:ready-travel-call-photo",
+  ],
+};
+const writer = (
+  messages: string[],
+  {
+    forbidden = WORDS,
+    blocked = null,
+    ...over
+  }: ModeState & { forbidden?: string[]; blocked?: ModeState | null } = {},
+) => ({
+  participantId: "p-b1",
+  runtime: state(
+    travelling({
+      actorTeamId: "team-b",
+      isMapHolder: false,
+      isTraveller: true,
+      ownPinJson: "null",
+      messagesJson: JSON.stringify(messages),
+      travellerJson: JSON.stringify({
+        media: {
+          type: "image",
+          url: "https://bench-media.test/travel-call.webp",
+          altText: "",
+        },
+        forbidden,
+        messagesLeft: 5 - messages.length,
+        blocked,
+      }),
+      ...over,
+    }),
+    WRITE,
+  ),
+});
+const reader = (messages: string[], isMapHolder: boolean) => ({
+  participantId: isMapHolder ? "p-b2" : "p-b1",
+  runtime: state(
+    travelling({
+      // Seen from a teammate's phone, the writer is somebody else.
+      rolesJson: JSON.stringify({
+        "team-a": { travellerId: "p-a2", holderId: "p-a1" },
+        "team-b": {
+          travellerId: isMapHolder ? "p-b1" : "p-b3",
+          holderId: "p-b2",
+        },
+      }),
+      actorTeamId: "team-b",
+      isMapHolder,
+      isTraveller: false,
+      ownPinJson: PIN,
+      messagesJson: JSON.stringify(messages),
+    }),
+    isMapHolder ? PLAY : { availableActions: [] },
+  ),
+});
+const story = (base: Team, over: ModeState) =>
+  ({
+    ...base,
+    travellerId: base.teamId === "team-a" ? "p-a2" : "p-b1",
+    lockedAtClue: null,
+    ...over,
+  }) as unknown as Team;
+const travelled = (a: Team, b: Team, over: ModeState = {}) =>
+  revealed(a, b, { form: "traveller", ...over }, { form: "traveller" });
+const TOLD = story(NEAR, { messages: [...SENT, "مدينة فرقة البيتلز"] });
+const LOST = story(FAR, {
+  basePoints: 2,
+  penalty: 1,
+  points: 1,
+  messages: ["ملعب على مدرجه حروف كبيرة", "فريق لونه أحمر"],
+  lastBlocked: { text: "ملعب ليفربول", word: "ليفربول" },
+});
+const CROWDED = story(FAR, {
+  basePoints: 2,
+  penalty: 2,
+  points: 0,
+  messages: FULL,
+  lastBlocked: {
+    text: "الملعب هذا في مدينة ليفربول اللي على البحر شمال إنجلترا كلها",
+    word: "ليفربول",
+  },
+});
+
 /** One pin near the middle of each region, for looking at every map. */
 const onMap = (mapKey: string, lat: number, lng: number) => ({
   participantId: "p-b2",
@@ -167,6 +286,29 @@ export const travelCall: MechanicBenchFixture = {
     first: state(playing(0)),
     long: state(playing(2, {}, LONG_CLUES)),
     count: state(counting()),
+    traveller: state(travelling()),
+    "traveller-locked": state(
+      travelling({
+        teamStatusJson: JSON.stringify({
+          "team-a": { locked: false },
+          "team-b": { locked: true },
+        }),
+      }),
+    ),
+    briefing: state(travelling({ phase: "briefing", endsAt: null })),
+    awaited: state(
+      travelling({
+        phase: "gathering",
+        form: "character",
+        endsAt: null,
+        rolesJson: "{}",
+      }),
+    ),
+    "traveller-reveal": state(travelled(TOLD, LOST), NEXT),
+    "traveller-reveal-long": state(
+      travelled(story(NEAR, { messages: FULL }), CROWDED),
+      NEXT,
+    ),
     reveal: state(revealed(NEAR, FAR), NEXT),
     "reveal-close": state(revealed(...BOTH_CLOSE), NEXT),
     "reveal-far": state(revealed(NEAR, ATHENS), NEXT),
@@ -186,6 +328,28 @@ export const travelCall: MechanicBenchFixture = {
     count: {
       participantId: "p-b2",
       runtime: state(counting({ actorTeamId: "team-b", isMapHolder: true })),
+    },
+    writer: writer(SENT),
+    "writer-first": writer([]),
+    "writer-briefing": writer([], { phase: "briefing", endsAt: null }),
+    "writer-blocked": writer(SENT.slice(0, 1), {
+      blocked: { text: "ملعب ليفربول", word: "ليفربول", costsPoint: true },
+    }),
+    "writer-long": writer(FULL.slice(0, 4), {
+      forbidden: LONG_WORDS,
+      blocked: {
+        text: FULL[4],
+        word: "المملكة المتحدة",
+        costsPoint: true,
+      },
+    }),
+    "writer-done": writer(FULL),
+    "traveller-holder": reader(SENT, true),
+    "traveller-holder-long": reader(FULL, true),
+    "traveller-mate": reader(SENT, false),
+    "traveller-reveal": {
+      participantId: "p-b1",
+      runtime: state(travelled(TOLD, LOST, { actorTeamId: "team-b" })),
     },
     // One player, the second message up, the pin placed.
     play: { participantId: "p-b2", runtime: holder(1) },

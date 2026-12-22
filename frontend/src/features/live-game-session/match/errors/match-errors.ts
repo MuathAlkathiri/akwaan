@@ -201,9 +201,10 @@ export function matchErrorIsRecoverable(code?: string): boolean {
 
 /**
  * Refusals a challenge's own phone screen already answers in place (the gold
- * line under «لا تحرقها»'s input), or a pin of «رسالة من المسافر» that landed
- * just after its round closed or its map changed hands: the next snapshot shows
- * it. The room's banner stays quiet for them: nothing went wrong with the Match.
+ * line under «لا تحرقها»'s input), or a pin or message of «رسالة من المسافر»
+ * that landed just after its round closed or its role changed hands: the next
+ * snapshot shows it. The room's banner stays quiet for them: nothing went wrong
+ * with the Match.
  */
 const handledInPlace = new Set<string>([
   "LA_TAHRIQHA_INGREDIENT_STAPLE",
@@ -215,6 +216,8 @@ const handledInPlace = new Set<string>([
   "TRAVEL_CALL_STALE_ROUND",
   "TRAVEL_CALL_ALREADY_LOCKED",
   "TRAVEL_CALL_NOT_MAP_HOLDER",
+  "TRAVEL_CALL_NOT_TRAVELLER",
+  "TRAVEL_CALL_NO_MESSAGES_LEFT",
 ]);
 
 export function matchErrorIsHandledInPlace(code?: string): boolean {
