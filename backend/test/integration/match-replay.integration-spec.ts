@@ -17,6 +17,7 @@ import { loginForToken } from '../helpers/auth-helper';
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
+  ContentMediaType,
   WorldChallengeSlotKey,
   WorldContentStatus,
 } from '../../src/modules/world-content/domain/world-content.constants';
@@ -41,10 +42,18 @@ import {
   MATCH_REPOSITORY,
   MatchRepository,
 } from '../../src/modules/match/persistence/match.repository';
+import { GameplayObserverRegistry } from '../../src/modules/live-game-sessions/application/gameplay-observer.registry';
+import { PresentationReady } from '../../src/modules/live-game-sessions/application/gameplay-runtime.lifecycle';
+import { SubmitGameplayCommand } from '../../src/modules/live-game-sessions/application/submit-gameplay-command.use-case';
+import {
+  GAMEPLAY_RUNTIME_REPOSITORY,
+  GameplayRuntimeRepository,
+} from '../../src/modules/live-game-sessions/domain/gameplay-runtime.repository';
+import { BOMB_MODE_KEY } from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
+import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
 import { CLOSEST_MODE_KEY } from '../../src/modules/live-game-sessions/domain/closest-gameplay.plugin';
 import { ONE_CLUE_MODE_KEY } from '../../src/modules/live-game-sessions/domain/one-clue-gameplay.plugin';
 import { RYO_MODE_KEY } from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
-import { TOP5_SLUG } from '../../src/modules/world-content/domain/world-content.constants';
 
 /**
  * Playing a finished Match again from «مبارياتي» with the same questions, on
@@ -90,10 +99,17 @@ describe('match replay integration', () => {
    * account, so the per-account no-repeat rule would legitimately exhaust the
    * seeded content partway through. That rule has its own suite; this one is about
    * abort and launch-time recovery, so each scenario starts as a first-time
-   * account would.
+   * account would. Tokens likewise: creating a Match spends one.
    */
   beforeEach(async () => {
     await database.collection('content_exposures').deleteMany({});
+    await database
+      .collection('token_balances')
+      .updateOne(
+        { accountId: controllerId },
+        { $set: { balance: 10 } },
+        { upsert: true },
+      );
   });
 
   afterAll(async () => {
@@ -143,7 +159,7 @@ describe('match replay integration', () => {
     const ryo = await challengeType(RYO_MODE_KEY);
     // A fourth, distinct mechanic: a World refuses the same challenge type in
     // two board positions, and a unified Match needs all four configured.
-    const top5 = await challengeType(TOP5_SLUG);
+    const bomb = await challengeType(BOMB_MODE_KEY);
 
     const world = (
       await bearer(http().post('/admin/worlds'))
@@ -173,7 +189,7 @@ describe('match replay integration', () => {
       [closest.id, WorldChallengeSlotKey.SLOT_1],
       [ryo.id, WorldChallengeSlotKey.SLOT_2],
       [oneClue.id, WorldChallengeSlotKey.SLOT_3],
-      [top5.id, WorldChallengeSlotKey.SLOT_4],
+      [bomb.id, WorldChallengeSlotKey.SLOT_4],
     ].entries()) {
       await configure({
         challengeTypeId,
@@ -189,10 +205,13 @@ describe('match replay integration', () => {
       answerPayload: Record<string, unknown>,
       label: string,
       mechanicPayload?: Record<string, unknown>,
+      /** Fields that must differ between items: Bomb's picture and answer. */
+      own?: (key: string) => Record<string, unknown>,
+      perScope = 3,
     ) => {
       const ids: string[] = [];
       for (const [scopeIndex, scopeId] of scopes.entries()) {
-        for (let round = 0; round < 3; round += 1) {
+        for (let round = 0; round < perScope; round += 1) {
           const response = await bearer(
             http().post('/admin/content-items'),
           ).send({
@@ -201,6 +220,7 @@ describe('match replay integration', () => {
             compatibleChallengeTypeIds: [mechanicId],
             answerPayload,
             ...(mechanicPayload ? { mechanicPayload } : {}),
+            ...(own?.(`${scopeIndex}-${round}`) ?? {}),
             status: ContentItemStatus.READY,
           });
           if (response.status !== 201) {
@@ -247,6 +267,24 @@ describe('match replay integration', () => {
           correctOptionId: 'right',
         },
         'اقرأ',
+      ),
+      // Enough for a run in each of two Matches of one account.
+      [BOMB_MODE_KEY]: await seedItems(
+        bomb.id,
+        {},
+        'صورة',
+        undefined,
+        (key) => ({
+          media: {
+            type: ContentMediaType.IMAGE,
+            assets: [{ url: `/uploads/bomb/${key}.webp`, altText: key }],
+          },
+          answerPayload: {
+            mode: ChallengeAnswerMode.MATCH,
+            acceptedAnswers: [`جواب ${key}`],
+          },
+        }),
+        5,
       ),
     };
 
@@ -396,6 +434,268 @@ describe('match replay integration', () => {
   };
 
   const matches = () => app.get<MatchRepository>(MATCH_REPOSITORY);
+
+  const runtimes = () =>
+    app.get<GameplayRuntimeRepository>(GAMEPLAY_RUNTIME_REPOSITORY);
+  const runtimeOf = async (sessionId: string) =>
+    (await runtimes().findBySessionId(sessionId))!;
+  const host = (): LiveSessionActor => ({
+    kind: 'user',
+    actorId: controllerId,
+  });
+
+  /** Every surface the runtime waits for says it is showing the challenge. */
+  const showChallenge = async (
+    sessionId: string,
+    participants: LiveSessionActor[],
+  ) => {
+    const surfaces = (
+      await runtimeOf(sessionId)
+    ).requiredPresentationSurfaces() ?? [{ capability: 'shared' as const }];
+    for (const surface of surfaces) {
+      const phone =
+        'participantId' in surface
+          ? participants.find((entry) =>
+              entry.kind === 'participant'
+                ? entry.participantId === surface.participantId
+                : false,
+            )
+          : undefined;
+      await app.get(PresentationReady).execute({
+        sessionId,
+        actor: phone ?? host(),
+        connectionId: `screen-${surface.capability}`,
+        commandId: uuid(),
+        expectedRuntimeRevision: (await runtimeOf(sessionId)).revision,
+        expectedSessionRevision: await sessionRevision(sessionId),
+      });
+    }
+  };
+
+  const send = async (
+    sessionId: string,
+    commandType: string,
+    actor: LiveSessionActor = host(),
+  ) => {
+    const runtime = (await runtimeOf(sessionId)).serialize();
+    return app.get(SubmitGameplayCommand).execute({
+      sessionId,
+      actor,
+      commandId: uuid(),
+      expectedSessionRevision: await sessionRevision(sessionId),
+      expectedRuntimeRevision: runtime.revision,
+      roundId: runtime.activeRound!.id,
+      commandType,
+      payload: {},
+    });
+  };
+
+  const until = async (what: string, done: () => Promise<boolean>) => {
+    for (let attempt = 0; attempt < 100; attempt += 1) {
+      if (await done()) return;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    throw new Error(`timed out waiting for ${what}`);
+  };
+
+  /** Three اقرأ خصمك items nobody answers, each reveal moved past by the host. */
+  const finishRyo = async (
+    sessionId: string,
+    participants: LiveSessionActor[],
+  ) => {
+    await showChallenge(sessionId, participants);
+    for (let item = 0; item < 3; item += 1) {
+      // Only the clock is compressed; the scheduler resolves the item itself.
+      await database.collection('gameplay_runtimes').updateOne(
+        { sessionId, status: 'round-active' },
+        {
+          $set: {
+            'state.activeRound.interaction.prompt.deadlineAt': new Date(
+              Date.now() - 5_000,
+            ),
+          },
+        },
+      );
+      const runtime = await runtimeOf(sessionId);
+      await app.get(GameplayObserverRegistry).notifyRuntimeMutated({
+        sessionId,
+        runtimeId: runtime.id,
+        runtimeState: runtime.serialize(),
+      });
+      await until(
+        `item ${item + 1} to resolve`,
+        async () =>
+          (await runtimeOf(sessionId)).serialize().runtimeState.phase ===
+          'between_items',
+      );
+      await send(sessionId, 'advance-ryo-item');
+    }
+  };
+
+  /** One picture skipped, then the clock runs out on the second. */
+  const finishBombOnSecondPicture = async (
+    sessionId: string,
+    participants: LiveSessionActor[],
+  ) => {
+    await showChallenge(sessionId, participants);
+    await send(sessionId, 'start-bomb-challenge');
+    const { visibleFrom } = (await runtimeOf(sessionId)).serialize()
+      .runtimeState;
+    await waitForChallengeItemVisible(
+      typeof visibleFrom === 'string' ? visibleFrom : undefined,
+    );
+    const holder = (await runtimeOf(sessionId)).serialize().activeRound!
+      .activeParticipantId;
+    await send(
+      sessionId,
+      'skip',
+      participants.find((entry) => entry.actorId === holder),
+    );
+    const session = (await database
+      .collection('live_game_sessions')
+      .findOne({ sessionId }))!;
+    const active = (session.state.teams as Array<{ id: string }>).findIndex(
+      (team) => team.id === session.state.activeTeamId,
+    );
+    await database.collection('live_game_sessions').updateOne(
+      { sessionId },
+      {
+        $set: {
+          [`state.teams.${active}.clock.startedAt`]: new Date(
+            Date.now() - 3_600_000,
+          ),
+        },
+      },
+    );
+    await app.get(GameplayDeadlineScheduler).schedule(sessionId);
+    // The boom holds the room first; the challenge ends when the hold does.
+    await until(
+      'the bomb to end',
+      async () =>
+        !(await matches().findActiveBySessionId(sessionId))!.currentChallenge,
+    );
+  };
+
+  /** Back to the board from the result screen. */
+  const backToBoard = async (sessionId: string) =>
+    bearer(http().post(matchRoute(sessionId, '/unified/challenges/continue')))
+      .send({
+        commandId: uuid(),
+        expectedMatchRevision: (await snapshotOf(sessionId)).match.revision,
+      })
+      .expect(201);
+
+  /** Replays the Match in a new room; what each of the two positions plays. */
+  const replayedDecks = async (sourceMatchId: string) => {
+    const decks: Record<string, string[] | string> = {};
+    const room = await startSession();
+    await bearer(http().post(matchRoute(room.sessionId, '/unified/replay')))
+      .send({ sourceMatchId })
+      .expect(201);
+    for (const slotKey of [
+      WorldChallengeSlotKey.SLOT_2,
+      WorldChallengeSlotKey.SLOT_4,
+    ]) {
+      const board = (await snapshotOf(room.sessionId)).match.unified.board;
+      const position = board.positions.find(
+        (entry) => entry.positionKey === `0#${slotKey}`,
+      )!;
+      if (position.status === 'unavailable') {
+        decks[slotKey] = 'unavailable';
+        continue;
+      }
+      await launch(room.sessionId, slotKey);
+      const active = (await matches().findActiveBySessionId(room.sessionId))!;
+      decks[slotKey] = [...active.currentChallenge!.contentItemIds];
+      await bearer(
+        http().post(`/live-game-sessions/${room.sessionId}/runtime/cancel`),
+      )
+        .send({
+          commandId: uuid(),
+          expectedRuntimeRevision: (await runtimeOf(room.sessionId)).revision,
+          expectedSessionRevision: await sessionRevision(room.sessionId),
+        })
+        .expect(201);
+    }
+    return decks;
+  };
+
+  it('records what اقرأ خصمك and القنبلة showed when they finish, and replays exactly that', async () => {
+    const first = await startSession();
+    await createUnified(first.sessionId);
+    await launch(first.sessionId, WorldChallengeSlotKey.SLOT_2);
+    await finishRyo(first.sessionId, first.participants);
+    await backToBoard(first.sessionId);
+    await launch(first.sessionId, WorldChallengeSlotKey.SLOT_4);
+    await finishBombOnSecondPicture(first.sessionId, first.participants);
+
+    const played = (await matches().findActiveBySessionId(first.sessionId))!;
+    const [ryo, bomb] = played.challengeResults;
+    expect(ryo.challengeKey).toBe(RYO_MODE_KEY);
+    expect(bomb.challengeKey).toBe(BOMB_MODE_KEY);
+    expect(ryo.contentItemIds).toHaveLength(3);
+    expect(bomb.contentItemIds.length).toBeGreaterThanOrEqual(10);
+
+    // Ten more positions are other suites' business: only the status moves,
+    // both results stay as the real completion wrote them.
+    await database.collection('matches').updateOne(
+      { matchId: played.id },
+      {
+        $set: {
+          status: MatchStatus.COMPLETED,
+          stage: MatchStage.MATCH_COMPLETE,
+          completedAt: new Date(),
+        },
+      },
+    );
+    const shown = {
+      [WorldChallengeSlotKey.SLOT_2]: ryo.contentItemIds,
+      [WorldChallengeSlotKey.SLOT_4]: bomb.contentItemIds.slice(0, 2),
+    };
+    expect({
+      [WorldChallengeSlotKey.SLOT_2]: ryo.presentedContentItemIds,
+      [WorldChallengeSlotKey.SLOT_4]: bomb.presentedContentItemIds,
+    }).toEqual(shown);
+    expect(await replayedDecks(played.id)).toEqual(shown);
+  }, 240_000);
+
+  it('replays a Match stored with empty shown lists from the no-repeat history, and nothing when the history has none', async () => {
+    const first = await startSession();
+    await createUnified(first.sessionId);
+    await launch(first.sessionId, WorldChallengeSlotKey.SLOT_2);
+    await finishRyo(first.sessionId, first.participants);
+    await backToBoard(first.sessionId);
+    await launch(first.sessionId, WorldChallengeSlotKey.SLOT_4);
+    await finishBombOnSecondPicture(first.sessionId, first.participants);
+    const played = (await matches().findActiveBySessionId(first.sessionId))!;
+    const [ryo, bomb] = played.challengeResults;
+
+    // As every Match finished between 2026-12-21 and this fix is stored.
+    await database.collection('matches').updateOne(
+      { matchId: played.id },
+      {
+        $set: {
+          status: MatchStatus.COMPLETED,
+          stage: MatchStage.MATCH_COMPLETE,
+          completedAt: new Date(),
+          'challengeResults.0.presentedContentItemIds': [],
+          'challengeResults.1.presentedContentItemIds': [],
+        },
+      },
+    );
+    expect(await replayedDecks(played.id)).toEqual({
+      [WorldChallengeSlotKey.SLOT_2]: ryo.contentItemIds,
+      [WorldChallengeSlotKey.SLOT_4]: bomb.contentItemIds.slice(0, 2),
+    });
+
+    await database
+      .collection('content_exposures')
+      .deleteMany({ matchId: played.id });
+    expect(await replayedDecks(played.id)).toEqual({
+      [WorldChallengeSlotKey.SLOT_2]: 'unavailable',
+      [WorldChallengeSlotKey.SLOT_4]: 'unavailable',
+    });
+  }, 240_000);
 
   it('replays an older finished Match: only what the history says was shown comes back, the unplayed position stays «غير متاح»', async () => {
     // The first evening: one position played for real, so its questions are

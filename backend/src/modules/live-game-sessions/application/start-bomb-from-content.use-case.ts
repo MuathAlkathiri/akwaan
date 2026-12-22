@@ -155,6 +155,8 @@ export class StartBombGameplayFromContent {
     pickerParticipantId?: string;
     /** Bomb challenges this Match has already played; rotates the holder. */
     holderTurn?: number;
+    /** A replay plays only what the original showed, however few pictures. */
+    replay?: boolean;
   }) {
     const session = await this.sessions.findById(input.sessionId);
     if (!session || session.controllerActorId !== input.actorId) {
@@ -215,7 +217,9 @@ export class StartBombGameplayFromContent {
 
     // Cardinality, media, answers and normalization all live in one policy, so
     // the board and the admin reject the same content for the same reasons.
-    const runtimeItems = buildBombRuntimeItems(authored);
+    const runtimeItems = buildBombRuntimeItems(authored, {
+      replay: input.replay,
+    });
 
     const teams = sessionState.teams
       .filter((team) => team.active)

@@ -243,14 +243,19 @@ export function readBombItem(
  *
  * Returns the shape the existing Bomb plugin already expects, so the domain
  * plugin never learns what a ContentItem is — the adapter boundary lives here.
+ *
+ * A replay plays only the pictures the original showed, however few, so it
+ * alone may start below the authored minimum.
  */
 export function buildBombRuntimeItems(
   items: BombAuthoredItem[],
+  options: { replay?: boolean } = {},
 ): BombRuntimeItem[] {
-  if (items.length < BOMB_MIN_ITEMS || items.length > BOMB_MAX_ITEMS) {
+  const minimum = options.replay ? 1 : BOMB_MIN_ITEMS;
+  if (items.length < minimum || items.length > BOMB_MAX_ITEMS) {
     reject(
       'BOMB_ITEM_COUNT_INVALID',
-      `Bomb needs ${BOMB_MIN_ITEMS}–${BOMB_MAX_ITEMS} ordered items, received ${items.length}.`,
+      `Bomb needs ${minimum}–${BOMB_MAX_ITEMS} ordered items, received ${items.length}.`,
     );
   }
 

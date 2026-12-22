@@ -857,6 +857,9 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * resolves, so between items it already names an item nobody has seen. The
    * round is the item in play.
    *
+   * A completed runtime has no round left. There the counter is exactly how
+   * many items were resolved, and every resolved item was shown.
+   *
    * Burned at presentation, not at reveal — once the prompt has been read, the
    * item is spent whatever happens next. Both teams see one prompt, and the
    * private halves of an RYO decision are two views of one ContentItem, so this
@@ -872,10 +875,13 @@ export const RYO_GAMEPLAY_PLUGIN: GameplayModePlugin = {
     } catch {
       return [];
     }
-    const index = Number(roundState.itemIndex);
-    if (!Number.isInteger(index) || index < 0) return [];
+    const shown =
+      roundState.itemIndex === undefined
+        ? Number(runtimeState.currentItemIndex ?? 0)
+        : Number(roundState.itemIndex) + 1;
+    if (!Number.isInteger(shown) || shown < 1) return [];
     return items
-      .slice(0, Math.min(index + 1, items.length))
+      .slice(0, Math.min(shown, items.length))
       .map((item) => String(item?.id ?? ''))
       .filter(Boolean);
   },

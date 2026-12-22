@@ -22,6 +22,7 @@ import {
   GetGameplayRuntime,
 } from '../../live-game-sessions/application/gameplay-runtime.queries';
 import { GameplayInteractionUseCases } from '../../live-game-sessions/application/gameplay-interaction.use-cases';
+import { pendingDeadline } from '../../live-game-sessions/application/gameplay-deadline.scheduler';
 import { LIVE_SESSION_CLOCK } from '../../live-game-sessions/application/live-session-clock';
 import {
   StartTeamTurn,
@@ -38,8 +39,14 @@ import {
 } from '../../live-game-sessions/domain/gameplay-runtime';
 import { GAMEPLAY_RUNTIME_REPOSITORY } from '../../live-game-sessions/domain/gameplay-runtime.repository';
 import { LIVE_GAME_SESSION_REPOSITORY } from '../../live-game-sessions/domain/live-game-session.repository';
+import { BOMB_START_COMMAND } from '../../live-game-sessions/domain/bomb-holder-setup';
 import { MARHALA_COMMANDS } from '../../live-game-sessions/domain/marhala-gameplay.plugin';
 import { MOVING_XO_COMMANDS } from '../../live-game-sessions/domain/moving-xo-gameplay.plugin';
+import {
+  RYO_REVEAL_PHASE,
+  advanceRyoChallengeState,
+  holdRyoReveal,
+} from '../../live-game-sessions/domain/ryo-gameplay.plugin';
 import { buildQassaAtharDataset } from '../../live-game-sessions/domain/qassa-athar-content';
 import { qassaAtharFixtureRecords } from '../../live-game-sessions/domain/qassa-athar.fixture';
 import { MATCH_REPOSITORY } from '../persistence/match.repository';
@@ -49,6 +56,7 @@ import {
   ChallengeLauncherRegistry,
   MatchChallengeLauncher,
 } from './challenge-launcher.registry';
+import { BombChallengeLauncher } from './bomb-challenge.launcher';
 import { ContentExposureService } from './content-exposure.service';
 import { QassaAtharCatalogService } from '../../world-content/application/qassa-athar-catalog.service';
 
@@ -108,6 +116,23 @@ const square = (index: number, assetOrigin: string) => ({
   orientation: 'square',
 });
 
+interface Move {
+  type: string;
+  payload?: GameplayCommandPayload;
+  teamId?: string;
+}
+
+/** The server's own draw for an on-demand mechanic, marked like the rest. */
+const drawn = (index: number, extra: Doc): GameplayCommandPayload => ({
+  questionJson: JSON.stringify({
+    contentItemId: idOf(index),
+    scopeId: 'scope-0',
+    prompt: ar(index),
+    acceptedAnswers: [`answer ${index}`],
+    ...extra,
+  }),
+});
+
 interface Fixture {
   /** How many items the Match binds at launch; 0 for an on-demand mechanic. */
   count: number;
@@ -116,7 +141,16 @@ interface Fixture {
   second?: { runtime?: Doc; round?: Doc };
   /** Commands that put the first on-demand question in front of a team. */
   open?: Array<{ type: string; payload: GameplayCommandPayload }>;
-  /** For content the screens never name: the ids the opening shows. */
+  /**
+   * What a player or the host does when no clock is running, to play on to the
+   * end. A mechanic whose clocks carry it all the way needs none.
+   */
+  play?: (state: GameplayRuntimeState) => Move;
+  /** What the room does before the first item may be played. */
+  setup?: Move[];
+  /** How many of the bound items a run to the end shows; all when absent. */
+  shownAtEnd?: number | 'varies';
+  /** For content the screens never name: the ids shown so far. */
   shown?: (state: GameplayModeState) => string[];
 }
 
@@ -125,6 +159,14 @@ const FIXTURES: Record<string, Fixture> = {
     count: BOMB_MIN_ITEMS,
     item: (index) => ({ answerPayload: match(index) }),
     second: { round: { itemIndex: 1 } },
+    setup: [{ type: BOMB_START_COMMAND }],
+    // One skip, then the clock runs out on the second picture: the rest of the
+    // deck was never on a screen.
+    play: ({ activeRound }) => ({
+      type:
+        Number(activeRound!.modeState.itemIndex) < 1 ? 'skip' : 'expire-team',
+    }),
+    shownAtEnd: 2,
   },
   closest: {
     count: 3,
@@ -140,6 +182,8 @@ const FIXTURES: Record<string, Fixture> = {
       mechanicPayload: { comboStage: (index % 4) + 1 },
     }),
     second: { runtime: { questionIndex: 1 } },
+    // Each team's run breaks on its first question when the clock runs out.
+    shownAtEnd: 2,
   },
   ekshifni: {
     count: 3,
@@ -156,6 +200,7 @@ const FIXTURES: Record<string, Fixture> = {
       },
     }),
     second: { runtime: { currentImageIndex: 1 } },
+    play: () => ({ type: 'advance-ekshifni' }),
   },
   'first-note': {
     count: 3,
@@ -165,6 +210,20 @@ const FIXTURES: Record<string, Fixture> = {
       mechanicPayload: { contextualClue: ar(index) },
     }),
     second: { runtime: { currentSongIndex: 1 } },
+    // One bid, a pass, and two wrong answers: the shortest unwon song.
+    play: ({ runtimeState: state }): Move =>
+      state.phase === 'auction'
+        ? {
+            teamId: String(state.biddingTeamId),
+            ...(state.currentBidSeconds == null
+              ? { type: 'submit-first-note-bid', payload: { seconds: 10 } }
+              : { type: 'pass-first-note-bid' }),
+          }
+        : {
+            type: 'submit-first-note-answer',
+            payload: { answer: 'غلط' },
+            teamId: String(state.answerOwnerTeamId),
+          },
   },
   'la-tahriqha': {
     count: 3,
@@ -199,34 +258,35 @@ const FIXTURES: Record<string, Fixture> = {
       },
       {
         type: MARHALA_COMMANDS.openQuestion,
-        payload: {
-          questionJson: JSON.stringify({
-            contentItemId: idOf(0),
-            scopeId: 'scope-0',
-            difficulty: 'easy',
-            prompt: ar(0),
-            acceptedAnswers: ['answer 0'],
-          }),
-        },
+        payload: drawn(0, { difficulty: 'easy' }),
       },
     ],
+    // A second question for the other team, then nothing is left to draw.
+    play: ({ runtimeState: state }): Move =>
+      (JSON.parse(String(state.turnsJson)) as unknown[]).length < 2
+        ? {
+            type: MARHALA_COMMANDS.openQuestion,
+            payload: drawn(1, { difficulty: state.selectedDifficulty }),
+          }
+        : { type: MARHALA_COMMANDS.exhausted },
+    shownAtEnd: 2,
   },
   'moving-xo': {
     count: 0,
     open: [
       {
         type: MOVING_XO_COMMANDS.openQuestion,
-        payload: {
-          questionJson: JSON.stringify({
-            contentItemId: idOf(0),
-            scopeId: 'scope-0',
-            answerMode: 'match',
-            prompt: ar(0),
-            acceptedAnswers: ['answer 0'],
-          }),
-        },
+        payload: drawn(0, { answerMode: 'match' }),
       },
     ],
+    play: ({ runtimeState: state }): Move =>
+      (state.presentedContentItemIds as unknown as string[]).length < 2
+        ? {
+            type: MOVING_XO_COMMANDS.openQuestion,
+            payload: drawn(1, { answerMode: 'match' }),
+          }
+        : { type: MOVING_XO_COMMANDS.exhausted },
+    shownAtEnd: 2,
   },
   'odd-piece': {
     count: 3,
@@ -264,6 +324,7 @@ const FIXTURES: Record<string, Fixture> = {
       mechanicPayload: { clues: clues(index) },
     }),
     second: { runtime: { currentItemIndex: 1 } },
+    play: () => ({ type: 'advance-one-clue-item' }),
   },
   'qassa-athar': {
     count: 0,
@@ -271,11 +332,15 @@ const FIXTURES: Record<string, Fixture> = {
     shown: (state) =>
       (JSON.parse(String(state.secretContentItemIdsJson)) as string[]).slice(
         0,
-        1,
+        Number(state.roundIndex) + 1,
       ),
+    shownAtEnd: 3,
   },
   rakkibha: {
     count: 3,
+    // Nobody assembles a puzzle before the race clock ends, and each team opens
+    // on its own, drawn at random: one puzzle or two.
+    shownAtEnd: 'varies',
     item: (index) => ({
       answerPayload: { mode: ChallengeAnswerMode.MATCH },
       mechanicPayload: {
@@ -534,6 +599,92 @@ function harness(Launcher: Class<MatchChallengeLauncher>) {
     const state = runtime.serialize();
     return modes.resolve(state.modeKey, state.modeVersion);
   };
+  const send = (
+    type: string,
+    payload: GameplayCommandPayload = {},
+    now: Date = NOW,
+    teamId = TEAM_A,
+  ) => {
+    const state = runtime.serialize();
+    const round = state.activeRound!;
+    // The phone the mechanic gave the turn to, where it gave it to one.
+    const teammates = participants.filter((entry) => entry.teamId === teamId);
+    const turns = JSON.parse(
+      String(state.runtimeState.teamActionJson ?? '{}'),
+    ) as { assignments?: unknown[] };
+    const held = JSON.stringify(turns.assignments ?? []);
+    const submitter =
+      teammates.find((entry) =>
+        held.includes(`"participantId":"${entry.id}"`),
+      ) ?? teammates[0];
+    const handled = plugin().handleCommand(
+      {
+        sessionId: SESSION,
+        runtimeId: state.id,
+        roundId: round.id,
+        activeTeamId: teamId,
+        activeParticipantId: 'a1',
+        submitterParticipantId: submitter.id,
+        eligibleParticipants: participants.map((entry) => ({
+          participantId: entry.id,
+          teamId: entry.teamId,
+          connected: true,
+        })),
+        serverOwnedCommand: true,
+        runtimeState: state.runtimeState,
+        now,
+      },
+      {
+        type,
+        payload,
+        runtimeState: state.runtimeState,
+        roundState: round.modeState,
+      },
+    );
+    if (handled.nextInteraction) prompts.push(handled.nextInteraction.input);
+    runtime.applyModeState({
+      commandId: next(),
+      actorId: HOST,
+      runtimeState: handled.runtimeState,
+      roundState: handled.roundState,
+      eventType: handled.eventType,
+      eventPayload: handled.eventPayload,
+      now,
+      sessionRevision: 1,
+      activeParticipantId: handled.assignment?.participantId,
+    });
+    if (handled.prepareNextPresentation)
+      runtime.prepareNextPresentation(next(), HOST, now);
+  };
+  /** Every surface has the item that was being held back: it opens. */
+  const openPrepared = (now: Date): boolean => {
+    const checkpoint = runtime.serialize().currentPresentation;
+    if (checkpoint?.status !== 'prepared') return false;
+    runtime.activateCurrentPresentation(
+      checkpoint.generation,
+      next(),
+      HOST,
+      now,
+    );
+    return true;
+  };
+  /** An item settles through the interaction, as `applyRyoResolution` does. */
+  const resolveRyoItem = (now: Date) => {
+    const state = runtime.serialize();
+    runtime.applyModeState({
+      commandId: next(),
+      actorId: 'system',
+      runtimeState: holdRyoReveal(
+        advanceRyoChallengeState(state.runtimeState, [{ id: next() }], {}),
+        now,
+      ),
+      roundState: { ...state.activeRound!.modeState, phase: 'resolved' },
+      eventType: 'ryo-item-resolved',
+      eventPayload: {},
+      now,
+      sessionRevision: 1,
+    });
+  };
   return {
     launcher,
     fixture,
@@ -554,44 +705,66 @@ function harness(Launcher: Class<MatchChallengeLauncher>) {
     },
     activate() {
       runtime.activatePresentation(next(), HOST, NOW);
-      for (const { type, payload } of fixture.open ?? []) {
-        const state = runtime.serialize();
-        const round = state.activeRound!;
-        const handled = plugin().handleCommand(
-          {
-            sessionId: SESSION,
-            runtimeId: state.id,
-            roundId: round.id,
-            activeTeamId: TEAM_A,
-            activeParticipantId: 'a1',
-            submitterParticipantId: 'a1',
-            eligibleParticipants: participants.map((entry) => ({
-              participantId: entry.id,
-              teamId: entry.teamId,
-              connected: true,
-            })),
-            serverOwnedCommand: true,
-            runtimeState: state.runtimeState,
-            now: new Date(NOW.getTime() + 10_000),
-          },
-          {
-            type,
-            payload,
-            runtimeState: state.runtimeState,
-            roundState: round.modeState,
-          },
-        );
-        runtime.applyModeState({
-          commandId: next(),
-          actorId: HOST,
-          runtimeState: handled.runtimeState,
-          roundState: handled.roundState,
-          eventType: handled.eventType,
-          eventPayload: handled.eventPayload,
-          now: NOW,
-          sessionRevision: 1,
-        });
+      for (const { type, payload } of fixture.open ?? [])
+        send(type, payload, new Date(NOW.getTime() + 10_000));
+      openPrepared(NOW);
+    },
+    /**
+     * Plays the challenge to its own end through the mechanic's real reducer,
+     * then closes the runtime the way production does, and returns the runtime
+     * the Match reads plus everything that was on a screen along the way.
+     */
+    finish(play = fixture.play): {
+      terminal: GameplayRuntimeState;
+      seen: string[];
+    } {
+      const seen = new Set<string>();
+      let now = new Date(NOW.getTime() + 10_000);
+      for (const move of fixture.setup ?? [])
+        send(move.type, move.payload, now, move.teamId);
+      if (!runtime.serialize().presentationActivatedAt)
+        runtime.activatePresentation(next(), HOST, now);
+      for (let step = 0; ; step += 1) {
+        if (step > 200) throw new Error(`${slug} never ended`);
+        const state = this.state();
+        const { runtimeState } = state;
+        for (const id of fixture.shown?.(runtimeState) ?? this.onScreen(state))
+          seen.add(id);
+        if (
+          runtimeState.phase === 'completed' ||
+          state.activeRound!.modeState.phase === 'completed'
+        )
+          break;
+        if (openPrepared(now)) continue;
+        if (
+          slug === 'read-your-opponent' &&
+          runtimeState.phase !== RYO_REVEAL_PHASE
+        ) {
+          resolveRyoItem(now);
+          continue;
+        }
+        const pending = pendingDeadline(state, plugin().deadline);
+        if (pending?.kind === 'mode-command') {
+          now = new Date(
+            Math.max(now.getTime(), Date.parse(pending.deadlineAt)) + 1,
+          );
+          send(pending.commandType, {}, now);
+          continue;
+        }
+        const move = play!(state);
+        // Past any count that still hides the item.
+        now = new Date(now.getTime() + 10_000);
+        send(move.type, move.payload, now, move.teamId);
       }
+      runtime.completeRound({
+        roundId: runtime.serialize().activeRound!.id,
+        commandId: next(),
+        actorId: HOST,
+        reason: 'completed',
+        now,
+      });
+      runtime.complete(next(), HOST, now);
+      return { terminal: this.state(), seen: [...seen] };
     },
     state: (): GameplayRuntimeState => {
       const state = runtime.serialize();
@@ -626,7 +799,7 @@ function harness(Launcher: Class<MatchChallengeLauncher>) {
         ),
       ];
       const text = JSON.stringify(screens);
-      return Array.from({ length: Math.max(1, fixture.count) }, (_, at) => at)
+      return Array.from({ length: Math.max(2, fixture.count) }, (_, at) => at)
         .filter((at) => text.includes(mark(at)))
         .map(idOf);
     },
@@ -697,4 +870,34 @@ describe('every launcher reports exactly what it showed', () => {
       expect(h.launchIds).toEqual(expect.arrayContaining(after));
     },
   );
+
+  // Completing a runtime discards its round, so a report that reads the round
+  // is right all the way through and empty at the one moment the Match records
+  // it — which made the position «غير متاح» in every replay (2026-12-22).
+  it.each(named)(
+    '%s still reports exactly what it showed once it has finished',
+    async (_name, Launcher) => {
+      const h = harness(Launcher);
+      await h.start();
+      h.activate();
+      const { terminal, seen } = h.finish();
+
+      expect(terminal.status).toBe('completed');
+      expect(terminal.activeRound).toBeUndefined();
+      expect(h.launcher.detectTerminal(terminal)).toBe(true);
+      const count = h.fixture.shownAtEnd ?? h.fixture.count;
+      if (count === 'varies') expect(seen.length).toBeGreaterThan(0);
+      else expect(seen).toHaveLength(count);
+      expect([...h.presented(terminal)].sort()).toEqual([...seen].sort());
+    },
+  );
+
+  it('a Bomb that runs out of pictures reports its whole deck', async () => {
+    const h = harness(BombChallengeLauncher);
+    await h.start();
+    h.activate();
+    const { terminal } = h.finish(() => ({ type: 'skip' }));
+
+    expect(h.presented(terminal)).toEqual(h.launchIds);
+  });
 });
