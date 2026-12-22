@@ -93,6 +93,12 @@ export interface CandidateMediaIntent {
   libraryAliases?: string[];
   /** The family takes real photographs only (`photographOnly`). */
   photographOnly?: boolean;
+  /**
+   * رسالة من المسافر: a real photograph of a place, from our library or an
+   * openly licensed source only. Never a paid web search, never a picture
+   * with no clear licence, never one with writing cleaned off it.
+   */
+  placePhoto?: boolean;
   /** The template's picture is one part filling the frame (`pictureFraming`). */
   partFillsFrame?: boolean;
   /**

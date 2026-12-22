@@ -98,6 +98,9 @@ export interface MediaRequirementEntry {
 /** من أول نغمة's one media slot: the song clip. */
 export const FIRST_NOTE_AUDIO_SLOT = 'song-audio';
 
+/** رسالة من المسافر's one media slot. */
+export const TRAVEL_CALL_IMAGE_SLOT = 'place-photo';
+
 /** القنبلة's one media slot. */
 export const BOMB_IMAGE_SLOT = 'item-image';
 

@@ -1,0 +1,504 @@
+import { existsSync, readFileSync } from 'fs';
+import { dirname, join, resolve } from 'path';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import type { AiProvider } from '../../ai-agent/domain/ai-provider.interface';
+import type { TravelCallPayload } from '../../world-content/domain/world-content.types';
+import type { CandidateMediaIntent } from '../domain/candidate-media-intent';
+import {
+  ENGINE_AI_PROVIDER,
+  ENGINE_FACT_ASSESSMENT_MODEL,
+} from '../domain/content-engine.constants';
+import type { TokenUsage } from '../domain/engine-pricing.service';
+import type {
+  ClaimVerificationResult,
+  FactEvidenceState,
+  FactVerificationResult,
+} from '../domain/fact-verification.types';
+import { TRAVEL_CALL_IMAGE_SLOT } from '../domain/media-requirements';
+import {
+  TRAVEL_CALL_PROMPT_AR,
+  assembleTravelCallPlace,
+  placeDrawOrder,
+  placeEntityId,
+  readPlaceRecords,
+  travelCallPlaceProblems,
+  travelCallPlacesPath,
+  type TravelCallPlaceRecord,
+  type TravelCallProblem,
+} from '../domain/travel-call-places';
+import {
+  TRAVEL_CALL_CANDIDATE_SCHEMA,
+  TRAVEL_CALL_SOURCE_CHECK_SCHEMA,
+  travelCallRewritePrompt,
+  travelCallSourceCheckPrompt,
+  type TravelCallPlan,
+} from '../domain/travel-call-writing';
+import { WikipediaArticleReader } from '../infrastructure/wikipedia-article.reader';
+import { EngineBudgetService } from './engine-budget.service';
+
+const SOURCE_CHECK_OUTPUT_TOKENS = 3_000;
+const CALL_TIMEOUT_MS = 120_000;
+
+/** Why a Scope cannot give a batch of places, named for the job's failure. */
+export class TravelCallPlaceUnavailableError extends Error {
+  constructor(
+    public readonly code:
+      'TRAVEL_CALL_PLACES_EXHAUSTED' | 'TRAVEL_CALL_ARTICLE_UNAVAILABLE',
+    detail: string,
+  ) {
+    super(`${code}: ${detail}`);
+    this.name = 'TravelCallPlaceUnavailableError';
+  }
+}
+
+/** Kept on the candidate: where it came from and what was proved. */
+export interface TravelCallPlaceStamp {
+  scopeKey: string;
+  placeKey: string;
+  article: string;
+  checkedAt: string;
+  clues: Array<{ text: string; quote: string }>;
+  /** Empty when every check passed. */
+  problems: TravelCallProblem[];
+}
+
+export interface BuiltTravelCallPlace {
+  draft: Record<string, unknown>;
+  factualClaims: string[];
+  authoring: {
+    concept: string;
+    mediaIntent: CandidateMediaIntent;
+    travelCallPlace: TravelCallPlaceStamp;
+  };
+}
+
+interface WriterSettings {
+  model: string;
+  provider: string;
+  maxOutputTokens: (count: number) => number;
+  omitTemperature?: boolean;
+  temperature?: number;
+  reasoningEffort?: 'minimal' | 'low' | 'medium' | 'high' | null;
+}
+
+interface Written {
+  plan: TravelCallPlan;
+  raw: unknown;
+  payload: TravelCallPayload;
+  quotes: string[];
+  problems: TravelCallProblem[];
+}
+
+const UNCHECKED = 'TRAVEL_CALL_SOURCE_CHECK_FAILED';
+
+/**
+ * «رسالة من المسافر»: draws places from the Scope's checked list, gives the
+ * writer each one's Wikipedia article, and lets nothing through that the
+ * article does not say. A place that fails is written again once; after that
+ * its reason stays on it and the screen refuses it.
+ */
+@Injectable()
+export class TravelCallPlaceService {
+  private readonly logger = new Logger(TravelCallPlaceService.name);
+  private readonly cache = new Map<string, TravelCallPlaceRecord[]>();
+
+  constructor(
+    private readonly config: ConfigService,
+    private readonly articles: WikipediaArticleReader,
+    private readonly budget: EngineBudgetService,
+    @Optional()
+    @Inject(ENGINE_AI_PROVIDER)
+    private readonly provider?: AiProvider | null,
+  ) {}
+
+  records(scopeKey: string): TravelCallPlaceRecord[] {
+    const cached = this.cache.get(scopeKey);
+    if (cached) return cached;
+    const file = join(this.authoringRoot(), travelCallPlacesPath(scopeKey));
+    let rows: TravelCallPlaceRecord[] = [];
+    if (existsSync(file)) {
+      try {
+        rows = readPlaceRecords(JSON.parse(readFileSync(file, 'utf8')));
+      } catch (error) {
+        this.logger.warn(`${file} cannot be read: ${String(error)}`);
+      }
+    }
+    this.cache.set(scopeKey, rows);
+    return rows;
+  }
+
+  /** A different unused place per slot, or a named refusal before any spend. */
+  async planBatch(input: {
+    seed: string;
+    scopeKey: string;
+    count: number;
+    usedEntityIds?: readonly string[];
+  }): Promise<TravelCallPlan[]> {
+    const open = placeDrawOrder(
+      this.records(input.scopeKey),
+      input.seed,
+      input.usedEntityIds,
+    );
+    if (open.length < input.count) {
+      throw new TravelCallPlaceUnavailableError(
+        'TRAVEL_CALL_PLACES_EXHAUSTED',
+        `${input.count} place(s) asked and ${open.length} unused left in ${travelCallPlacesPath(input.scopeKey)}`,
+      );
+    }
+    const plans: TravelCallPlan[] = [];
+    for (const record of open) {
+      if (plans.length === input.count) break;
+      const article = await this.articles.read(record.article);
+      if (article) plans.push({ record, article });
+    }
+    if (plans.length < input.count) {
+      throw new TravelCallPlaceUnavailableError(
+        'TRAVEL_CALL_ARTICLE_UNAVAILABLE',
+        `only ${plans.length} of ${input.count} place(s) have an article that could be read`,
+      );
+    }
+    return plans;
+  }
+
+  /** The model's replies, checked, repaired once and made into candidates. */
+  async write(input: {
+    jobId: string;
+    /** The generation reservation these calls belong to. */
+    reservationKey: string;
+    writer: WriterSettings;
+    scopeKey: string;
+    plans: readonly TravelCallPlan[];
+    raws: readonly unknown[];
+  }): Promise<BuiltTravelCallPlace[]> {
+    const assemble = (plan: TravelCallPlan, raw: unknown): Written => {
+      const written = assembleTravelCallPlace(plan.record, input.scopeKey, raw);
+      return {
+        plan,
+        raw,
+        ...written,
+        problems: travelCallPlaceProblems({ ...plan, ...written }),
+      };
+    };
+    const written = input.plans.map((plan, index) =>
+      assemble(plan, input.raws[index]),
+    );
+    await this.checkSources(input, written, 'first');
+
+    const failed = written.filter(
+      ({ problems }) =>
+        problems.length && !problems.some(({ code }) => code === UNCHECKED),
+    );
+    if (failed.length) {
+      const again = await this.rewrite(input, failed);
+      const rewritten = failed.flatMap((entry, index) =>
+        again[index] === undefined ? [] : [{ entry, raw: again[index] }],
+      );
+      for (const { entry, raw } of rewritten)
+        Object.assign(entry, assemble(entry.plan, raw));
+      await this.checkSources(
+        input,
+        rewritten.map(({ entry }) => entry),
+        'second',
+      );
+    }
+    return written.map((entry) => this.candidate(entry, input.scopeKey));
+  }
+
+  /** The fact check of a place: its record and its article, already read. */
+  verify(row: {
+    draft?: unknown;
+    authoring?: unknown;
+  }): FactVerificationResult | null {
+    const stamp = (
+      row.authoring as { travelCallPlace?: TravelCallPlaceStamp } | null
+    )?.travelCallPlace;
+    if (!stamp?.placeKey) return null;
+    const payload = (
+      row.draft as { mechanicPayload?: Partial<TravelCallPayload> } | null
+    )?.mechanicPayload;
+    const record = this.records(stamp.scopeKey).find(
+      (entry) => entry.key === stamp.placeKey,
+    );
+    const claim = (
+      statement: string,
+      state: FactEvidenceState,
+      url: string,
+      excerpt: string,
+      reason: string,
+    ): ClaimVerificationResult => ({
+      claim: statement,
+      state,
+      attempts: 0,
+      reason,
+      evidence: [
+        {
+          sourceId: url,
+          sourceName: new URL(url).hostname,
+          url,
+          excerpt,
+          retrievedAt: stamp.checkedAt,
+          relation:
+            state === 'SUPPORTED'
+              ? 'supports'
+              : state === 'CONTRADICTED'
+                ? 'contradicts'
+                : 'mentions',
+        },
+      ],
+    });
+    const placed =
+      record !== undefined &&
+      payload?.lat === record.lat &&
+      payload.lng === record.lng &&
+      payload.placeName?.ar === record.nameAr &&
+      payload.country?.ar === record.countryAr;
+    const claims = [
+      claim(
+        `${payload?.placeName?.ar ?? stamp.placeKey}: ${payload?.country?.ar ?? ''}، ${payload?.lat}، ${payload?.lng}`,
+        placed ? 'SUPPORTED' : 'CONTRADICTED',
+        record?.positionSource ?? stamp.article,
+        record ? `${record.nameEn}: ${record.lat}, ${record.lng}` : 'no record',
+        placed ? 'MATCHES_PLACES_LIST' : 'DIFFERS_FROM_PLACES_LIST',
+      ),
+      ...(payload?.clues ?? []).map((clue, index) => {
+        const proof = stamp.clues[index];
+        const proved = !stamp.problems.length && proof?.text === clue.ar;
+        return claim(
+          clue.ar,
+          proved ? 'SUPPORTED' : 'UNSUPPORTED',
+          stamp.article,
+          proof?.quote || '—',
+          proved ? 'QUOTED_FROM_ARTICLE' : 'NOT_PROVED_BY_ARTICLE',
+        );
+      }),
+    ];
+    const state = (['CONTRADICTED', 'UNSUPPORTED'] as const).find((bad) =>
+      claims.some((entry) => entry.state === bad),
+    );
+    return {
+      state: state ?? 'SUPPORTED',
+      claims,
+      automaticAdvance: !state,
+    };
+  }
+
+  private candidate(entry: Written, scopeKey: string): BuiltTravelCallPlace {
+    const { record, article } = entry.plan;
+    const clues = entry.payload.clues.map((clue, index) => ({
+      text: clue.ar,
+      quote: entry.quotes[index] ?? '',
+    }));
+    return {
+      draft: {
+        prompt: { ar: TRAVEL_CALL_PROMPT_AR },
+        answerPayload: { mode: 'travel_call' },
+        mechanicPayload: entry.payload,
+        isReusableAcrossSessions: false,
+        metadata: {
+          entityId: placeEntityId(record.key),
+          subject: record.nameAr,
+        },
+      },
+      factualClaims: clues.map((clue) => clue.text).filter(Boolean),
+      authoring: {
+        concept: `${record.nameAr} (${record.nameEn})`,
+        mediaIntent: {
+          slotKey: TRAVEL_CALL_IMAGE_SLOT,
+          subject: record.nameEn,
+          subjectAr: record.nameAr,
+          kind: 'place',
+          mustNotShow: [
+            ...new Set(entry.payload.forbidden.flatMap((word) => word.forms)),
+          ],
+          // Read out to players before the reveal, so it says nothing.
+          altText: 'صورة المكان',
+          placePhoto: true,
+        },
+        travelCallPlace: {
+          scopeKey,
+          placeKey: record.key,
+          article: article.url,
+          checkedAt: new Date().toISOString(),
+          clues,
+          problems: entry.problems,
+        },
+      },
+    };
+  }
+
+  /** Asks whether each quote says what its clue says; adds what it does not. */
+  private async checkSources(
+    input: { jobId: string; reservationKey: string },
+    written: readonly Written[],
+    round: 'first' | 'second',
+  ): Promise<void> {
+    const ready = written.filter((entry) => !entry.problems.length);
+    if (!ready.length) return;
+    const clues = ready.flatMap((entry) =>
+      entry.payload.clues.map((clue, index) => ({
+        entry,
+        index,
+        place: entry.plan.record.nameEn,
+        text: clue.ar,
+        quote: entry.quotes[index],
+      })),
+    );
+    const model =
+      this.config.get<string>(ENGINE_FACT_ASSESSMENT_MODEL)?.trim() ||
+      this.config.get<string>('ENGINE_QUALITY_MODEL')?.trim();
+    const reply = model
+      ? await this.ask({
+          reservationId: `${input.reservationKey}:source-check:${round}`,
+          jobId: input.jobId,
+          stage: 'fact_assessment',
+          provider: this.config.get<string>('ENGINE_PROVIDER_NAME') ?? 'fake',
+          model,
+          prompt: travelCallSourceCheckPrompt(clues),
+          schema: TRAVEL_CALL_SOURCE_CHECK_SCHEMA,
+          maxOutputTokens: SOURCE_CHECK_OUTPUT_TOKENS,
+          omitTemperature: true,
+        })
+      : null;
+    const verdicts = (Array.isArray(reply?.clues) ? reply.clues : []) as Array<{
+      index?: unknown;
+      supported?: unknown;
+      missing?: unknown;
+    }>;
+    clues.forEach(({ entry, index }, position) => {
+      const verdict = verdicts.find((row) => row?.index === position + 1);
+      if (verdict?.supported === true) return;
+      if (typeof verdict?.supported === 'boolean')
+        entry.problems.push({
+          code: 'TRAVEL_CALL_CLUE_NOT_IN_SOURCE',
+          detail: `clue ${index + 1}: ${
+            typeof verdict.missing === 'string' && verdict.missing.trim()
+              ? verdict.missing.trim().slice(0, 300)
+              : 'its quote does not say this'
+          }`,
+        });
+      else if (!entry.problems.some(({ code }) => code === UNCHECKED))
+        entry.problems.push({
+          code: UNCHECKED,
+          detail: 'nobody could check the clues against the article',
+        });
+    });
+  }
+
+  private async rewrite(
+    input: { jobId: string; reservationKey: string; writer: WriterSettings },
+    failed: readonly Written[],
+  ): Promise<unknown[]> {
+    const { writer } = input;
+    const reply = await this.ask({
+      reservationId: `${input.reservationKey}:rewrite`,
+      jobId: input.jobId,
+      stage: 'generation',
+      provider: writer.provider,
+      model: writer.model,
+      prompt: travelCallRewritePrompt(failed),
+      schema: TRAVEL_CALL_CANDIDATE_SCHEMA,
+      maxOutputTokens: writer.maxOutputTokens(failed.length),
+      omitTemperature: writer.omitTemperature,
+      temperature: writer.temperature,
+      reasoningEffort: writer.reasoningEffort,
+    });
+    // By position, so a reply of another length answers nothing safely.
+    return Array.isArray(reply?.candidates) &&
+      reply.candidates.length === failed.length
+      ? (reply.candidates as unknown[])
+      : [];
+  }
+
+  /** One budgeted call, or null: a failure here never costs the batch. */
+  private async ask(call: {
+    reservationId: string;
+    jobId: string;
+    stage: string;
+    provider: string;
+    model: string;
+    prompt: string;
+    schema: unknown;
+    maxOutputTokens: number;
+    omitTemperature?: boolean;
+    temperature?: number;
+    reasoningEffort?: WriterSettings['reasoningEffort'];
+  }): Promise<Record<string, unknown> | null> {
+    if (!this.provider) return null;
+    const { reservationId } = call;
+    try {
+      await this.budget.reserve({
+        reservationId,
+        jobId: call.jobId,
+        stage: call.stage,
+        provider: call.provider,
+        model: call.model,
+        expected: {
+          promptTokens: Math.ceil(call.prompt.length / 2),
+          maxOutputTokens: call.maxOutputTokens,
+        },
+      });
+    } catch (error) {
+      this.logger.warn(`${reservationId} not reserved: ${String(error)}`);
+      return null;
+    }
+    let response: Awaited<ReturnType<AiProvider['generateText']>>;
+    try {
+      response = await this.provider.generateText({
+        model: call.model,
+        prompt: call.prompt,
+        responseSchema: call.schema as Record<string, unknown>,
+        omitTemperature: call.omitTemperature,
+        ...(call.temperature !== undefined
+          ? { temperature: call.temperature }
+          : {}),
+        reasoningEffort: call.reasoningEffort ?? null,
+        maxOutputTokens: call.maxOutputTokens,
+        timeoutMs: CALL_TIMEOUT_MS,
+      });
+    } catch (error) {
+      const failure = error as {
+        definitelyNotBilled?: unknown;
+        billableUsage?: TokenUsage;
+      };
+      this.logger.warn(`${reservationId} failed: ${String(error)}`);
+      await this.budget
+        .settle({
+          reservationId,
+          ...(failure?.definitelyNotBilled === true
+            ? { providerRejected: true }
+            : failure?.billableUsage
+              ? { usage: failure.billableUsage }
+              : { timedOut: true }),
+        })
+        .catch(() => undefined);
+      return null;
+    }
+    await this.budget.settle({
+      reservationId,
+      usage: response.usage,
+      ...(response.diagnostics
+        ? { diagnostics: { ...response.diagnostics } }
+        : {}),
+    });
+    try {
+      const parsed = JSON.parse(response.text) as unknown;
+      return parsed && typeof parsed === 'object'
+        ? (parsed as Record<string, unknown>)
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private authoringRoot(): string {
+    const configured = this.config.get<string>('ENGINE_AUTHORING_ROOT')?.trim();
+    if (configured) return resolve(configured);
+    let root = process.cwd();
+    for (let i = 0; i < 6; i += 1) {
+      if (existsSync(join(root, 'ai/.opencode/authoring-manifest.json'))) break;
+      root = dirname(root);
+    }
+    return root;
+  }
+}
