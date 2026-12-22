@@ -204,11 +204,11 @@ describe('presented content, per mechanic', () => {
     ['مين اقرب', CLOSEST_GAMEPLAY_PLUGIN],
     ['بدليل واحد', ONE_CLUE_GAMEPLAY_PLUGIN],
   ])('%s', (_label, plugin) => {
-    const ITEMS = [
-      { contentItemId: 'c1' },
-      { contentItemId: 'c2' },
-      { contentItemId: 'c3' },
-    ];
+    // `id`, as the start use cases store them. This list once said
+    // `contentItemId`, the shape the report wrongly read, and so agreed with a
+    // mechanic that recorded nothing. `content-exposure.contract.spec.ts`
+    // holds the shape against a real start.
+    const ITEMS = [{ id: 'c1' }, { id: 'c2' }, { id: 'c3' }];
     const presented = (currentItemIndex: number | null) =>
       plugin.presentedContentItemIds!({
         runtimeState: {
@@ -216,7 +216,7 @@ describe('presented content, per mechanic', () => {
           ...(currentItemIndex === null ? {} : { currentItemIndex }),
         },
         roundState: {},
-        orderedContentItemIds: ITEMS.map((i) => i.contentItemId),
+        orderedContentItemIds: ITEMS.map((i) => i.id),
       });
 
     it('burns the active item only', () => {
