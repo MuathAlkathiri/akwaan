@@ -82,6 +82,12 @@ describe('importing reviewed questions', () => {
     ).not.toContain('السؤال ما يحدد موسمه ولا سنته، والبادج ما يعطي النسخة');
   });
 
+  it('refuses a row that mentions Israel, even in a wrong option only', () => {
+    expect(rowProblems(row({ opt3: 'إسرائيل' }), 'world-cup')).toContain(
+      'فيه ذكر إسرائيل، وهذا ممنوع في كل العوالم',
+    );
+  });
+
   it('passes a sound row', () => {
     expect(rowProblems(row(), 'world-cup')).toEqual([]);
   });

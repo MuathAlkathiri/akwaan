@@ -1,4 +1,5 @@
 import { scopeQuestionBansOf } from '../domain/scope-question-bans';
+import { playerVisibleTextsOf } from '../../world-content/domain/banned-mentions.policy';
 import { Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
@@ -1531,9 +1532,21 @@ export class DeterministicScreenService {
     // A slot whose template fixed the question was not asked for a wording.
     findings.push(...this.screenFixedPrompt(prompt, authoring));
 
-    // Questions the Scope's owner ruled out, whatever family wrote them.
+    // Questions the owner ruled out, whatever family wrote them. The planned
+    // picture's subject and caption are read too: they become the item's.
+    const texts = [
+      ...playerVisibleTextsOf(draft),
+      ...[
+        assemblyIntent?.subject,
+        assemblyIntent?.subjectAr,
+        assemblyIntent?.altText,
+        ...(assemblyIntent?.parts ?? []),
+      ].filter((text): text is string => typeof text === 'string'),
+    ];
     for (const ban of scopeQuestionBansOf(screenOptions?.scopeKey)) {
-      if (ban.asks({ prompt, mechanicKey: screenOptions?.mechanicKey })) {
+      if (
+        ban.asks({ prompt, mechanicKey: screenOptions?.mechanicKey, texts })
+      ) {
         findings.push(blocking(ban.code, ban.reason));
       }
     }

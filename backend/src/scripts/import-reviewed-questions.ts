@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { readFileSync } from 'fs';
 import { MongoClient, ObjectId } from 'mongodb';
+import { mentionsIsrael } from '../modules/world-content/domain/banned-mentions.policy';
 
 /**
  * Puts reviewed questions into a Scope's content, from a CSV the owner has
@@ -206,6 +207,12 @@ export function rowProblems(row: ReviewedRow, scopeKey: string): string[] {
     if (new Set(wrong).size !== wrong.length) problems.push('خياران متطابقان');
   }
   if (!row.source) problems.push('بلا مصدر');
+  // This import writes to the collection directly, past both gates that
+  // refuse the mention, so it is refused here.
+  const texts = [row.question_ar, row.answer_ar, ...wrong, row.edition];
+  if (texts.some((text) => mentionsIsrael(text ?? ''))) {
+    problems.push('فيه ذكر إسرائيل، وهذا ممنوع في كل العوالم');
+  }
   return problems;
 }
 

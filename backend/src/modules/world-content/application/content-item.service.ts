@@ -4,13 +4,19 @@ import {
 } from './qassa-athar-catalog.service';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ClientSession, Types } from 'mongoose';
+import {
+  ISRAEL_MENTION_CODE,
+  ISRAEL_MENTION_REASON,
+  mentionsIsrael,
+  playerVisibleTextsOf,
+} from '../domain/banned-mentions.policy';
 import { ContentItemCompatibilityPolicy } from '../domain/content-item-compatibility.policy';
 import {
   ChallengeFamily,
   ContentItemStatus,
   QASSA_ATHAR_SLUG,
 } from '../domain/world-content.constants';
-import { assertNoIssues } from '../domain/world-content.errors';
+import { assertNoIssues, issue } from '../domain/world-content.errors';
 import {
   ContentAnswerPayload,
   ContentItemView,
@@ -196,6 +202,16 @@ export class ContentItemService {
       this.policy.findLegacyFields(raw as unknown as Record<string, unknown>),
       'Legacy question fields are not part of the World Content domain',
     );
+    // Drafts included; archiving is how an item that has one is retired.
+    if (
+      candidate.status !== ContentItemStatus.ARCHIVED &&
+      playerVisibleTextsOf(candidate).some(mentionsIsrael)
+    ) {
+      assertNoIssues(
+        [issue(ISRAEL_MENTION_CODE, ISRAEL_MENTION_REASON)],
+        'This content item mentions a banned subject',
+      );
+    }
     const { report, compatibleFamilies } = await this.evaluate(
       candidate,
       authoring,
