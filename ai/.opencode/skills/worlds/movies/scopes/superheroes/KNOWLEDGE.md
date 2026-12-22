@@ -150,7 +150,7 @@ unstable claim. Arabic fandom spellings must match established usage.
 | في «Deadpool & Wolverine»، وش كان ويد يبي من هابي هوقان أول الفيلم؟ | ينضم لفريق الأفنجرز | يشتري بدلة من ستارك · يشتغل حارس عند بيبر · يقابل سبايدرمان شخصياً |
 | في «Avengers: Endgame»، كيف رجع سكوت لانق من العالم الكمي؟ | فأر داس على الجهاز | بنته شغّلت الجهاز · صاعقة ضربت السيارة · حارس المستودع فتحه |
 | في «Thor: Ragnarok»، طيارة الأفنجرز ما عرفت ثور. وش اللقب اللي قبلته في الأخير؟ | بوينت بريك | أقوى منتقم · ملك أسقارد · ابن أودين |
-| أول «Wonder Woman 1984»، ليش منعوا ديانا الصغيرة من الفوز بالسباق؟ | أخذت طريق مختصر | عمرها أصغر من المسموح · استعملت حصان غيرها · دفّت متسابقة قدامها |
+| في بداية «Wonder Woman 1984»، ليش منعوا ديانا الصغيرة من الفوز بالسباق؟ | أخذت طريق مختصر | عمرها أصغر من المسموح · استعملت حصان غيرها · دفّت متسابقة قدامها |
 
 ### وش صار بعدها؟ › التفصيلة الغريبة (`hero-moments` › `odd-detail`)
 
@@ -206,7 +206,7 @@ unstable claim. Arabic fandom spellings must match established usage.
 | السؤال | الجواب | المؤشر |
 |---|---|---|
 | في «Batman Begins»، كم سنة غاب بروس عن قوثام قبل يرجع ويصير باتمان؟ | 7 سنة | 0 إلى 40 |
-| أول «The Dark Knight Rises»، كم سنة كان بروس معتزل باتمان وحابس نفسه بالقصر؟ | 8 سنة | 0 إلى 40 |
+| في بداية «The Dark Knight Rises»، كم سنة كان بروس معتزل باتمان وحابس نفسه بالقصر؟ | 8 سنة | 0 إلى 40 |
 | في «Spider-Man: Into the Spider-Verse»، من كم سنة وبيتر اللي درّب مايلز وهو سبايدرمان؟ | 22 سنة | 0 إلى 40 |
 | في «Superman (2025)»، قبل كم سنة وصل سوبرمان الأرض وهو رضيع؟ | 30 سنة | 0 إلى 40 |
 | في «Man of Steel»، كم سنة ظل زود يدور في الفضاء قبل يلقى الأرض؟ | 33 سنة | 0 إلى 40 |
@@ -2050,7 +2050,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Before she can hurl her spear for the winning shot, Antiope stops her since she cheated."
             }
           ],
-          "prompt": "أول «Wonder Woman 1984»، ليش منعوا ديانا الصغيرة من الفوز بالسباق؟",
+          "prompt": "في بداية «Wonder Woman 1984»، ليش منعوا ديانا الصغيرة من الفوز بالسباق؟",
           "options": [
             "أخذت طريق مختصر",
             "عمرها أصغر من المسموح",
@@ -3142,7 +3142,7 @@ unstable claim. Arabic fandom spellings must match established usage.
               "quote": "Set eight years after the events of The Dark Knight, it follows a retired Wayne being forced to resume his role as Batman"
             }
           ],
-          "prompt": "أول «The Dark Knight Rises»، كم سنة كان بروس معتزل باتمان وحابس نفسه بالقصر؟",
+          "prompt": "في بداية «The Dark Knight Rises»، كم سنة كان بروس معتزل باتمان وحابس نفسه بالقصر؟",
           "correctValue": 8,
           "slider": {
             "min": 0,
