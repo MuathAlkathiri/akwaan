@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -87,6 +88,7 @@ export function PasswordlessLoginForm({
       setError(null);
       try {
         const result = await loginWithOtp(identifier, entered);
+        if (result.user.role !== "admin") trackEvent("login");
         router.push(
           result.user.role === "admin"
             ? "/admin"

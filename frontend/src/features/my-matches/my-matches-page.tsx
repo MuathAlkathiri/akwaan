@@ -19,6 +19,7 @@ import { discTint } from "@/features/worlds/components/world-disc";
 import { HolderAvatar } from "@/features/live-game-session/match/components/match-end-pieces";
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
 import { getMediaUrl } from "@/lib/api/media-url";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { createReplayDraft } from "./replay";
 import { replaySameQuestions } from "./replay-same-questions";
@@ -244,6 +245,7 @@ function MatchCard({
     setReplaying(true);
     try {
       const created = await replaySameQuestions(match);
+      trackEvent("match_created", { kind: "replay" });
       router.push(matchBoardRoute(created.sessionId));
     } catch (cause) {
       toast.error(

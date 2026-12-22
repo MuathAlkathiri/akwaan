@@ -8,6 +8,7 @@ import {
   createDraft,
   type DraftOccurrence,
 } from "@/features/match-setup/state/match-setup-draft";
+import { trackEvent } from "@/lib/analytics";
 import type { MatchSetupController } from "@/features/match-setup/state/use-match-setup";
 import { consumePlayNow, rememberPlayNow } from "../utils/play-now-intent";
 
@@ -116,6 +117,7 @@ export function usePlayNow({
   }, [authLoading, catalogue, draw, isAuthenticated, request, router]);
 
   const play = useCallback(() => {
+    trackEvent("play_now_click", { signed_in: isAuthenticated });
     // A guest is on the way to sign in: no layer to flash past on the way out.
     if (authLoading || isAuthenticated) setLayer({ stage: "picking" });
     setRequest((count) => count + 1);

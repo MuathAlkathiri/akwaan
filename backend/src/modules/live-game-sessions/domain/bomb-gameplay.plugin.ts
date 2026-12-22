@@ -49,6 +49,9 @@ export function compactMicEvidence(value: unknown): string | undefined {
   if (typeof raw.src === 'string' && raw.src.trim()) {
     compact.src = raw.src.trim().slice(0, 32);
   }
+  if (typeof raw.state === 'string' && raw.state.trim()) {
+    compact.state = raw.state.trim().slice(0, 32);
+  }
   if (typeof raw.eng === 'string' && raw.eng.trim()) {
     compact.eng = raw.eng.trim().slice(0, 32);
   }

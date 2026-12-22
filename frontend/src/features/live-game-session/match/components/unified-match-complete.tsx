@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { trackEvent } from "@/lib/analytics";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
@@ -96,6 +97,22 @@ export function UnifiedMatchComplete({ actor }: { actor: MatchActor }) {
     return list;
   }, [worldCount, timeline, withTitles, awardedCount, titlesFrom, titles?.mvp]);
   useEndCues(cues, elapsed);
+
+  // Once for the Match, from the host's own screen; a refresh of the end does
+  // not count it again.
+  const sessionId = snapshot?.sessionId;
+  const ended = actor === "controller" && Boolean(match);
+  useEffect(() => {
+    if (!ended || !sessionId) return;
+    const key = `akwaan:match-counted:${sessionId}`;
+    try {
+      if (window.sessionStorage.getItem(key)) return;
+      window.sessionStorage.setItem(key, "1");
+    } catch {
+      // A storage-denied browser may count twice; the Match is unaffected.
+    }
+    trackEvent("match_completed");
+  }, [ended, sessionId]);
 
   if (!snapshot || !match) return null;
   const standings: MatchTeamStanding[] =

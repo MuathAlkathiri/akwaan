@@ -13,7 +13,6 @@ import {
   useTokenAccount,
   type TokenAccount,
 } from "../api/token-balance";
-import { LAUNCH_GIFT_CODE, LAUNCH_GIFT_MATCHES } from "../launch-gift-code";
 import { spokenMatches } from "../spoken-matches";
 import { ContactLink } from "./contact-link";
 import { GiftCodeForm } from "./gift-code-form";
@@ -64,12 +63,6 @@ function wayToMore(account: TokenAccount | undefined): string {
     return account.weekly.renewsAt
       ? "تتجدد يوم الخميس، وإذا عندك كود حطه هنا."
       : "وهذا آخر أسبوع في الشهر المجاني. إذا عندك كود حطه هنا.";
-  }
-  if (
-    account?.weekly &&
-    !account.giftCodesRedeemed?.includes(LAUNCH_GIFT_CODE)
-  ) {
-    return `حط كود ${LAUNCH_GIFT_CODE} وتاخذ ${spokenMatches(LAUNCH_GIFT_MATCHES)} زيادة لفترة محدودة.`;
   }
   return "إذا عندك كود حطه هنا.";
 }

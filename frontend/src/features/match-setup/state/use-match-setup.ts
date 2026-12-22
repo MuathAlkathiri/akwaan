@@ -7,6 +7,7 @@ import {
   createLiveSession,
   takeOverPreviousPlayers,
 } from "@/features/live-game-session/api/live-session-api";
+import { trackEvent } from "@/lib/analytics";
 import {
   createConfiguredMatch,
   MatchSetupFailure,
@@ -119,6 +120,7 @@ export function useMatchSetup(
       }
       // Cleared only now that a Match actually exists.
       clearStoredDraft();
+      trackEvent("match_created", { kind: "new" });
       router.push(matchBoardRoute(created.sessionId));
       return { ok: true, created };
     } catch (cause) {

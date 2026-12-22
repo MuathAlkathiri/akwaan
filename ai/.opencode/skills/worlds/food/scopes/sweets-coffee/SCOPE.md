@@ -25,9 +25,12 @@ belong to the Food World only; calories are excluded entirely.
   chains and the doughnut, ice-cream and cinnamon-roll shops (دانكن، كرسبي
   كريم، باسكن روبنز، سينابون → restaurants-fast-food). A café is never asked
   by its bare logo or its name sign.
-- Challenges: القنبلة. لا تحرقها is not played here (owner, 2026-12-18);
-  اقرأ خصمك has no family, and مين أقرب «كم عمره؟» is paused for thin data:
-  the board shows «غير متاح» for all three.
+- Menu questions («من المنيو», owner, 2026-12-22): permanent items on the
+  café's own Saudi menu, asked with the café named; sourced in
+  `menu-inside.json` beside `items.json`.
+- Challenges: اقرأ خصمك، مين أقرب، القنبلة. لا تحرقها is not played here
+  (owner, 2026-12-18): the board shows «غير متاح». مين أقرب «كم عمره؟»
+  stays paused for thin data; the other مين أقرب families are active.
 - `excludedChallengeTypeIds`: []
 - Pattern exclusions: none.
 - Safety: no caffeine or health claims; no origin question for baklava,
