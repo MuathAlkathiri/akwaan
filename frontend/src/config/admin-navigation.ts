@@ -1,4 +1,5 @@
 import {
+  Inbox,
   LayoutDashboard,
   ScanSearch,
   Ticket,
@@ -23,6 +24,9 @@ export interface AdminNavigationItem {
   dashboardTitle?: string;
   showOnDashboard?: boolean;
 }
+
+/** Every engine question waiting for the owner; the menu shows how many. */
+export const REVIEW_INBOX_HREF = "/admin/content-engine/inbox";
 
 /**
  * The admin sidebar, in the order the approved design lists it. Every label is
@@ -49,6 +53,7 @@ export const adminNavigation: AdminNavigationItem[] = [
     dashboardTitle: "محرّك المحتوى",
     dashboardDescription: "مراجعة المرشحات واعتمادها كمسودات فقط.",
   },
+  { label: "صندوق المراجعة", href: REVIEW_INBOX_HREF, icon: Inbox },
   {
     label: "ملاحظات اللاعبين",
     href: "/admin/player-feedback",
@@ -139,7 +144,17 @@ const NAVIGATION_PARENT: Array<[prefix: string, href: string]> = [
   ["/admin/accounts/", "/admin/subscriptions"],
 ];
 
+/** The item a path belongs to; where one item's path holds another's, the longer one wins. */
 export function isAdminNavigationActive(pathname: string, href: string) {
+  return (
+    covers(pathname, href) &&
+    !adminNavigation.some(
+      (item) => item.href.startsWith(`${href}/`) && covers(pathname, item.href),
+    )
+  );
+}
+
+function covers(pathname: string, href: string): boolean {
   if (href === "/admin") return pathname === href;
   if (NAVIGATION_PARENT.some(([prefix, parent]) => parent === href && pathname.startsWith(prefix)))
     return true;
