@@ -779,6 +779,86 @@ describe('the Movies movie-timeline banks, end to end', () => {
   );
 });
 
+/**
+ * The Movies number banks (prod, 2026-12-22): 80 of 85 were refused with
+ * FAMILY_BANK_OFF_SUBJECT because the entry's own English brief, which rarely
+ * names the film, was read as a model's note about something else.
+ */
+describe('the Movies number banks, end to end', () => {
+  it.each([
+    ['disney-pixar', 'dp-numbers', 23],
+    ['fantasy', 'fan-numbers', 22],
+    ['movies-mix', 'mix-numbers', 19],
+    ['superheroes', 'hero-numbers', 21],
+  ])(
+    'writes every entry of %s/%s (%i) with 0 LLM calls and 0 blockers',
+    async (scope, familyKey, count) => {
+      const families = parseFamilyBlock(
+        readFileSync(
+          resolve(
+            __dirname,
+            `../../../../../ai/.opencode/skills/worlds/movies/scopes/${scope}/KNOWLEDGE.md`,
+          ),
+          'utf8',
+        ),
+        'KNOWLEDGE.md',
+        { worldKey: 'movies', scopeKey: scope },
+      ) as unknown as Array<{
+        familyKey: string;
+        bank?: Array<{ key: string; variant: string; brief: string }>;
+      }>;
+      const source = JSON.parse(
+        readFileSync(
+          resolve(
+            __dirname,
+            `../../../../../content-sources/movies/${scope}/${familyKey}.json`,
+          ),
+          'utf8',
+        ),
+      ) as { rows: Array<{ key: string; prompt: string; value: number }> };
+      const bank = families.find((f) => f.familyKey === familyKey)!.bank!;
+      expect(source.rows).toHaveLength(count);
+      const { stored, blockers, generateText } = await run({
+        slots: bank.map((entry) => ({
+          familyKey,
+          variantKey: entry.variant,
+          closestSliderMode: 'numeric-range',
+          evidenceType: 'none',
+          familyModality: 'text',
+        })),
+        families,
+        target: { worldKey: 'movies', scopeKey: scope },
+      });
+      expect(generateText).not.toHaveBeenCalled();
+      const byKey = <T extends { key: string }>(rows: T[]) =>
+        rows.sort((a, b) => a.key.localeCompare(b.key));
+      // Every row of the dataset, its question and number word for word.
+      expect(
+        byKey(
+          stored.map((row, index) => ({
+            key: row.authoring.familyBankEntry as string,
+            prompt: row.draft.prompt.ar as string,
+            value: row.draft.answerPayload.correctValue as number,
+            subject: row.authoring.familyBankSubject as unknown,
+            blockers: blockers[index],
+          })),
+        ),
+      ).toEqual(
+        byKey(
+          source.rows.map(({ key, prompt, value }) => ({
+            key,
+            prompt,
+            value,
+            subject: { status: 'matched' },
+            blockers: [],
+          })),
+        ),
+      );
+    },
+    60000,
+  );
+});
+
 /** The owner's pinned Movies clips (2026-12-14), from the real registry. */
 describe('the owner’s pinned Movies «تقليد الصوت» clips, end to end', () => {
   const MOVIE_VOICE: SlotSpec = {
