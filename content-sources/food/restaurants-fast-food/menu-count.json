@@ -1,0 +1,328 @@
+{
+  "dataset": "menu-count",
+  "scope": "food/restaurants-fast-food",
+  "generated": "2026-12-22",
+  "note": "«من المنيو» (owner, 2026-12-22). The chain's own Saudi menu settles what is on it. Quotes join separate menu lines with \" | \"; McDonald's quotes were read in search results, because its site refuses automated access.",
+  "sliders": {
+    "how-many": {
+      "min": 1,
+      "max": 40,
+      "step": 1
+    }
+  },
+  "rows": [
+    {
+      "key": "baik-nuggets-small",
+      "template": "how-many",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "ALBAIK's small nuggets meal has 7 pieces.",
+      "subject": [
+        "ALBAIK",
+        "nuggets meal"
+      ],
+      "prompt": "وجبة المسحب الصغيرة من البيك، كم قطعة فيها؟",
+      "value": 7,
+      "unit": "قطعة",
+      "sources": [
+        {
+          "source": "ALBAIK",
+          "url": "https://www.albaik.com/menu",
+          "quote": "7 Piece Chicken Nuggets Meal | 10 Piece Chicken Nuggets Meal"
+        }
+      ]
+    },
+    {
+      "key": "baik-chicken-big",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "ALBAIK's bigger bone-in chicken meal has 8 pieces.",
+      "subject": [
+        "ALBAIK",
+        "bone-in chicken meal"
+      ],
+      "prompt": "وجبة البروستد الكبيرة من البيك، كم قطعة دجاج فيها؟",
+      "value": 8,
+      "unit": "قطعة",
+      "sources": [
+        {
+          "source": "ALBAIK",
+          "url": "https://www.albaik.com/menu",
+          "quote": "ALBAIK 8 Piece Chicken Meal | ALBAIK 4 Piece Chicken Meal"
+        }
+      ]
+    },
+    {
+      "key": "shawarmer-azeima",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Shawarmer's Al Azeima has 30 pieces of shawarma.",
+      "subject": [
+        "Shawarmer",
+        "Al Azeima"
+      ],
+      "prompt": "صحن «العزيمة» من شاورمر، كم قطعة شاورما فيه؟",
+      "value": 30,
+      "unit": "قطعة",
+      "sources": [
+        {
+          "source": "Shawarmer",
+          "url": "https://shawarmer.com/en",
+          "quote": "Al Azeima | 30 Pieces of chicken shawarma with 6 dipping sauces"
+        }
+      ]
+    },
+    {
+      "key": "shawarmer-sabbosa",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Shawarmer's Sabbosa comes in 10 pieces.",
+      "subject": [
+        "Shawarmer",
+        "Sabbosa"
+      ],
+      "prompt": "طلبت «سببوسة» من شاورمر. كم حبة بتجيك؟",
+      "value": 10,
+      "unit": "حبة",
+      "sources": [
+        {
+          "source": "Shawarmer",
+          "url": "https://shawarmer.com/en",
+          "quote": "Sabbosa | 10 Pieces of Sabbosa Stuffed with chicken, potato and Mozzarella cheese"
+        }
+      ]
+    },
+    {
+      "key": "dunkin-munchkins-25",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Dunkin's assorted Munchkins box in Saudi Arabia has 25 pieces.",
+      "subject": [
+        "Dunkin'",
+        "Munchkins box"
+      ],
+      "prompt": "علبة المانشكنز المشكلة من دانكن السعودية، كم حبة فيها؟",
+      "value": 25,
+      "unit": "حبة",
+      "sources": [
+        {
+          "source": "Dunkin' Saudi Arabia",
+          "url": "https://www.dunkinksa.com/",
+          "quote": "25pcs Assorted Munchkins"
+        }
+      ]
+    },
+    {
+      "key": "baskin-family-pack",
+      "template": "how-many",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Baskin-Robbins' Family Pack holds about 30 scoops.",
+      "subject": [
+        "Baskin-Robbins",
+        "Family Pack"
+      ],
+      "prompt": "العلبة العائلية من باسكن روبنز، كم سكوب تقريبًا تطلع منها؟",
+      "value": 30,
+      "unit": "سكوب",
+      "sources": [
+        {
+          "source": "Baskin Robbins Middle East",
+          "url": "https://www.baskinrobbinsmea.com/en/take-me-home/",
+          "quote": "Family Pack – Approx. 30 scoops"
+        }
+      ]
+    },
+    {
+      "key": "cinnabon-minibon-box",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Cinnabon's bigger MiniBon box in Saudi Arabia has 15 rolls.",
+      "subject": [
+        "Cinnabon",
+        "MiniBon box"
+      ],
+      "prompt": "أكبر علبة ميني بون من سينابون السعودية، كم رول فيها؟",
+      "value": 15,
+      "unit": "رول",
+      "sources": [
+        {
+          "source": "Cinnabon Saudi Arabia",
+          "url": "https://cinnabon-ksa.com/bakery-menu/",
+          "quote": "4-count and 6-count of Cinnabon Classic Rolls or 9-count and 15-count of Minibon rolls"
+        }
+      ]
+    },
+    {
+      "key": "noura-falafel",
+      "template": "how-many",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Mama Noura's falafel order is 6 pieces.",
+      "subject": [
+        "Mama Noura",
+        "falafel"
+      ],
+      "prompt": "طلبت «فلافل حب» من ماما نورة. كم حبة بتجيك؟",
+      "value": 6,
+      "unit": "حبة",
+      "sources": [
+        {
+          "source": "Mama Noura",
+          "url": "https://mamanoura.com/menu",
+          "quote": "فلافل حب 6 حبات"
+        }
+      ]
+    },
+    {
+      "key": "bizz-classic-box",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Burgerizzr's Classic Box has 6 burgers.",
+      "subject": [
+        "Burgerizzr",
+        "Classic Box"
+      ],
+      "prompt": "«بوكس كلاسيك» من برقرايززر، كم برجر فيه؟",
+      "value": 6,
+      "unit": "برجر",
+      "sources": [
+        {
+          "source": "Burgerizzr",
+          "url": "https://www.burgerizzr.com/menu",
+          "quote": "Burgerizzr Classic Box | A special box containing 6 classic burgers"
+        }
+      ]
+    },
+    {
+      "key": "mcd-nuggets-small",
+      "template": "how-many",
+      "difficulty": "easy",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "The smallest McNuggets order at McDonald's Saudi Arabia has 4 pieces.",
+      "subject": [
+        "McDonald's",
+        "McNuggets"
+      ],
+      "prompt": "أصغر طلب ماك ناجتس في ماكدونالدز السعودية، كم حبة فيه؟",
+      "value": 4,
+      "unit": "حبة",
+      "sources": [
+        {
+          "source": "McDonald's Saudi Arabia",
+          "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/product/chicken-mcnuggets-4-pieces.html",
+          "quote": "Chicken McNuggets 4 pieces"
+        }
+      ]
+    },
+    {
+      "key": "herfy-mozzarella",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "Herfy's Mozzarella Sticks order has 3 pieces.",
+      "subject": [
+        "Herfy",
+        "Mozzarella Sticks"
+      ],
+      "prompt": "طلبت أصابع الموزاريلا من هرفي. كم حبة بتجيك؟",
+      "value": 3,
+      "unit": "حبة",
+      "sources": [
+        {
+          "source": "Herfy side orders menu, July 2026",
+          "url": "https://herfy.com/wp-content/uploads/2026/07/Side-Orders-1-scaled.jpg",
+          "quote": "Mozzarella Sticks 3 pcs | The famous mozzarella cheese sticks with the unique Herfy flavour"
+        }
+      ]
+    },
+    {
+      "key": "mcd-big-tasty-cheese",
+      "template": "how-many",
+      "difficulty": "medium",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "McDonald's Big Tasty has 3 slices of emmental cheese.",
+      "subject": [
+        "McDonald's",
+        "Big Tasty"
+      ],
+      "prompt": "كم شريحة جبن في البيج تيستي من ماكدونالدز؟",
+      "value": 3,
+      "unit": "شريحة",
+      "sources": [
+        {
+          "source": "McDonald's Saudi Arabia",
+          "url": "https://www.mcdonalds.com/sa/en-sa/riyadh/product/big-tasty.html",
+          "quote": "smothered in our one of a kind Big Tasty Sauce and 3 slices of emmental cheese"
+        }
+      ]
+    },
+    {
+      "key": "pj-large-inch",
+      "template": "how-many",
+      "difficulty": "hard",
+      "verdict": "verified",
+      "bank": true,
+      "checkedOn": "2026-12-22",
+      "fact": "A large Papa Johns pizza in Saudi Arabia is 13 inches.",
+      "subject": [
+        "Papa Johns",
+        "large pizza"
+      ],
+      "prompt": "البيتزا اللارج من بابا جونز السعودية، كم إنش؟",
+      "value": 13,
+      "unit": "إنش",
+      "sources": [
+        {
+          "source": "Papa Johns Saudi Arabia",
+          "url": "https://www.papajohns.sa/menu",
+          "quote": "Small 8\" / Medium 10\" / Large 13\""
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "what": "Double Arabo pieces (Shawarmer)",
+      "reason": "True (12), but the same question as Al Azeima with one word changed."
+    },
+    {
+      "what": "KFC bucket sizes",
+      "reason": "Third-party menus disagree."
+    },
+    {
+      "what": "Largest McNuggets box",
+      "reason": "The Saudi pages differ by city (9 or 12)."
+    }
+  ]
+}
