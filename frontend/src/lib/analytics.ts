@@ -9,6 +9,7 @@
  * id, room code or gift code. Losing it costs a count, never the game.
  */
 export type AnalyticsEvent =
+  | "demo_cta_click"
   | "demo_start"
   | "demo_complete"
   | "demo_share"
