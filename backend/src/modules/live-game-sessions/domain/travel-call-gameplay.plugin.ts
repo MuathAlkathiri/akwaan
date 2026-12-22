@@ -449,7 +449,12 @@ function handlePin(
   now: Date,
 ): GameplayCommandResult {
   const roundIndex = Number(runtime.roundIndex);
-  if (payload.roundIndex !== roundIndex) {
+  // A finger lifted just as time ran out is late, like one for another round.
+  if (
+    payload.roundIndex !== roundIndex ||
+    runtime.phase === TRAVEL_CALL_REVEAL_PHASE ||
+    runtime.phase === 'completed'
+  ) {
     return refuse(
       'TRAVEL_CALL_STALE_ROUND',
       'That pin was meant for another round',

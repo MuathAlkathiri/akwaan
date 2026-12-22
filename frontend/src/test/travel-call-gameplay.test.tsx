@@ -79,7 +79,8 @@ const round = (over: { a?: object; b?: object } = {}) => ({
       travellerId: null,
       holderId: "p-1",
       pin: { lat: 53.15, lng: -1.95 },
-      km: 74,
+      // The server measures in fractions; nobody should read them.
+      km: 74.0858,
       basePoints: 3,
       penalty: 0,
       points: 3,
@@ -135,7 +136,10 @@ const runtimeOf = (
     modeState,
   }) as unknown as GameplayRuntimeSnapshot;
 
-const context = (gameplayCommand: ReturnType<typeof vi.fn>) =>
+const context = (
+  gameplayCommand: ReturnType<typeof vi.fn>,
+  connection = "connected",
+) =>
   ({
     snapshot: {
       sessionId: "session-1",
@@ -152,7 +156,7 @@ const context = (gameplayCommand: ReturnType<typeof vi.fn>) =>
       ],
       availableActions: [],
     },
-    connection: "connected",
+    connection,
     gameplayCommand,
     resync: vi.fn(),
   }) as never;
@@ -163,8 +167,8 @@ const phone = async (
   participantId = "p-1",
 ) => {
   const send = vi.fn();
-  const tree = (state: Record<string, unknown>) => (
-    <LiveSessionContext.Provider value={context(send)}>
+  const tree = (state: Record<string, unknown>, connection?: string) => (
+    <LiveSessionContext.Provider value={context(send, connection)}>
       <MobileGameplayShell participantId={participantId}>
         <TravelCallGameplayPanel
           runtime={runtimeOf(state, actions)}
@@ -177,7 +181,8 @@ const phone = async (
   await act(async () => undefined);
   return {
     send,
-    show: (state: Record<string, unknown>) => view.rerender(tree(state)),
+    show: (state: Record<string, unknown>, connection?: string) =>
+      view.rerender(tree(state, connection)),
   };
 };
 const tv = async (
@@ -298,6 +303,86 @@ describe("the map holder's phone", () => {
   });
 });
 
+describe("a pin the server has not got", () => {
+  type Delivery = {
+    canResend: (latest: unknown) => boolean;
+    onOutcome: (outcome: { status: string; code?: string }) => void;
+  };
+  const movePin = () => {
+    const map = screen.getByTestId("travel-call-map-surface");
+    fireEvent.keyDown(map, { key: "ArrowLeft" });
+    fireEvent.keyDown(map, { key: "Enter" });
+  };
+  const delivery = (send: ReturnType<typeof vi.fn>, call: number) =>
+    send.mock.calls[call]![2] as Delivery;
+
+  it("is sent once the connection is back", async () => {
+    const state = holder({ ownPinJson: JSON.stringify(PARIS) });
+    const { send, show } = await phone(state);
+    show(state, "reconnecting");
+    movePin();
+    expect(commands(send)).toEqual([]);
+    show(state, "connected");
+    expect(commands(send)).toHaveLength(1);
+    expect(commands(send)[0]!.commandType).toBe("place-travel-call-pin");
+    show(state, "connected");
+    expect(commands(send)).toHaveLength(1);
+  });
+
+  it("is sent again after silence or a stale refusal, never after a real one", async () => {
+    vi.useFakeTimers();
+    try {
+      const { send } = await phone(
+        holder({ ownPinJson: JSON.stringify(PARIS) }),
+      );
+      movePin();
+      act(() => delivery(send, 0).onOutcome({ status: "unknown" }));
+      act(() => void vi.advanceTimersByTime(1000));
+      expect(commands(send)).toHaveLength(2);
+      expect(commands(send)[1]).toEqual(commands(send)[0]);
+      act(() =>
+        delivery(send, 1).onOutcome({
+          status: "rejected",
+          code: "STALE_RUNTIME_REVISION",
+        }),
+      );
+      act(() => void vi.advanceTimersByTime(1000));
+      expect(commands(send)).toHaveLength(3);
+      act(() =>
+        delivery(send, 2).onOutcome({
+          status: "rejected",
+          code: "TRAVEL_CALL_ALREADY_LOCKED",
+        }),
+      );
+      act(() => void vi.advanceTimersByTime(5000));
+      expect(commands(send)).toHaveLength(3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not chase a lock into the reveal or the next round", async () => {
+    const { send } = await phone(holder({ ownPinJson: JSON.stringify(PARIS) }));
+    fireEvent.click(screen.getByTestId("travel-call-lock"));
+    const { canResend } = delivery(send, 0);
+    const latest = (state: Record<string, unknown>) => ({
+      gameplay: runtimeOf(state),
+    });
+    expect(canResend(latest(holder()))).toBe(true);
+    expect(canResend(latest(revealed()))).toBe(false);
+    expect(canResend(latest(holder({ roundIndex: 2 })))).toBe(false);
+  });
+
+  it("gives the lock back when the connection drops under the finger", async () => {
+    const { send } = await phone(holder({ ownPinJson: JSON.stringify(PARIS) }));
+    send.mockImplementationOnce(() => {
+      throw new Error("Live session connection is not available");
+    });
+    fireEvent.click(screen.getByTestId("travel-call-lock"));
+    expect(screen.getByTestId("travel-call-lock")).toBeEnabled();
+  });
+});
+
 describe("a teammate's phone", () => {
   it("shows the same map and pin, read-only, and who holds it", async () => {
     await phone(
@@ -353,7 +438,11 @@ describe("the room's screen", () => {
       revealed({
         revealJson: JSON.stringify(
           round({
-            b: { pin: { lat: 51.5, lng: -0.12 }, km: 1288, lockedAtClue: 2 },
+            b: {
+              pin: { lat: 51.5, lng: -0.12 },
+              km: 1288.0234,
+              lockedAtClue: 2,
+            },
           }),
         ),
       }),

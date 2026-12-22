@@ -181,6 +181,19 @@ describe('رسالة من المسافر — the character round', () => {
     ).toBe('INVALID_TRAVEL_CALL_POSITION');
   });
 
+  it('calls a pin or lock that lands after time is up a stale one', () => {
+    const game = new TravelCallGame().open();
+    for (let clue = 0; clue < 3; clue += 1) game.wake();
+    expect(game.runtime.phase).toBe('revealed');
+    for (const type of ['place-travel-call-pin', 'lock-travel-call-pin']) {
+      expect(
+        codeOf(() =>
+          game.send(type, { roundIndex: 0, ...ROME }, game.holder(TEAM_A)),
+        ),
+      ).toBe('TRAVEL_CALL_STALE_ROUND');
+    }
+  });
+
   it('refuses a pin before the count ends', () => {
     const game = new TravelCallGame().activate();
     expect(

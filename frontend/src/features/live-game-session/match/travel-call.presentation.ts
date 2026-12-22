@@ -47,8 +47,9 @@ export function travelCallNextMessageLine(seconds: number): string {
   return `الرسالة الجاية بعد ${after}`;
 }
 
+/** The server measures in fractions of a kilometre; people read whole ones. */
 export function travelCallKm(km: number): string {
-  return `${km.toLocaleString("en-US")} كم`;
+  return `${Math.round(km).toLocaleString("en-US")} كم`;
 }
 
 /** «بعيدين 74 كم بس» when it paid, plain when it did not. */

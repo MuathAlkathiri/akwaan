@@ -46,7 +46,8 @@ import type { MatchActor } from "../match/types";
 import { useInteractionDeadline } from "../hooks/use-interaction-deadline";
 import { useLiveSessionClock } from "../hooks/live-session-clock-context";
 import { useLiveSession } from "../hooks/live-session-context";
-import type { GameplayRuntimeSnapshot } from "../model";
+import type { GameplayRuntimeSnapshot, LiveSessionSnapshot } from "../model";
+import { STALE_REVISION_CODES } from "../realtime/live-session-socket";
 import { navigatorName, readNavigator } from "./closest-view-model";
 import { PLAYER_CHARACTERS } from "./player-characters";
 import { RyoPhoneWaiting } from "./ryo-phone-screen";
@@ -67,6 +68,9 @@ import {
 
 /** Who sends the messages when a team has one player: an Akwaan character. */
 const SENDER = PLAYER_CHARACTERS.astronaut!.label;
+
+/** How long a pin that did not arrive waits before it is sent again. */
+const RESEND_PIN_MS = 800;
 
 /** The room's screen: a new message, a team's lock, and a place that paid. */
 function useTravelCallTvSounds(enabled: boolean, view: TravelCallView) {
@@ -173,7 +177,6 @@ export function TravelCallGameplayPanel({
 
   // ── This phone's own pin ─────────────────────────────────────────────────
   const [draft, setDraft] = useState<{ round: number; at: LatLng }>();
-  const latestDraft = useRef<LatLng>();
   const [pending, setPending] = useState<string>();
   const lockedNow = view.actorTeamId
     ? view.teamStatus[view.actorTeamId]?.locked === true
@@ -203,39 +206,95 @@ export function TravelCallGameplayPanel({
       { roundId: runtime.activeRound?.id, commandType, payload },
       delivery,
     );
-  const release = {
-    onOutcome: (outcome: { status: string }) => {
-      if (outcome.status !== "accepted") setPending(undefined);
-    },
-  };
-  const place = (at: LatLng) => {
-    setDraft({ round: view.roundIndex, at });
-    latestDraft.current = at;
-    if (!connected) return;
-    send(
-      TRAVEL_CALL_PLACE_COMMAND,
-      { roundIndex: view.roundIndex, ...at },
-      // A place already moved again is not worth sending twice.
-      {
-        canResend: () => latestDraft.current === at,
-        onOutcome: () => undefined,
-      },
-    );
+  /** Whether the room is still where it was when this phone was pressed. */
+  const stillAt =
+    (phase: TravelCallView["phase"], roundIndex: number) =>
+    (latest: LiveSessionSnapshot) => {
+      if (!latest.gameplay) return false;
+      const now = readTravelCallView(latest.gameplay.modeState);
+      return now.phase === phase && now.roundIndex === roundIndex;
+    };
+  const press = (
+    name: "lock" | "advance",
+    commandType: string,
+    payload: Record<string, number>,
+  ) => {
+    if (pending || !connected) return;
+    setPending(name);
+    try {
+      send(commandType, payload, {
+        canResend: stillAt(view.phase, view.roundIndex),
+        onOutcome: (outcome) => {
+          if (outcome.status !== "accepted") setPending(undefined);
+        },
+      });
+    } catch {
+      // The connection went between the last render and the press.
+      setPending(undefined);
+    }
   };
   const lock = () => {
-    if (!ownPin || pending || !connected) return;
-    setPending("lock");
-    send(
-      TRAVEL_CALL_LOCK_COMMAND,
-      { roundIndex: view.roundIndex, lat: ownPin.lat, lng: ownPin.lng },
-      release,
-    );
+    if (!ownPin) return;
+    press("lock", TRAVEL_CALL_LOCK_COMMAND, {
+      roundIndex: view.roundIndex,
+      lat: ownPin.lat,
+      lng: ownPin.lng,
+    });
   };
-  const advance = () => {
-    if (pending || !connected) return;
-    setPending("advance");
-    send(TRAVEL_CALL_ADVANCE_COMMAND, {}, release);
+  const advance = () => press("advance", TRAVEL_CALL_ADVANCE_COMMAND, {});
+
+  // A pin on this screen is a pin the team is counting on: time may run out
+  // with no lock. So each one is sent until the server has it or refuses it,
+  // through a dropped connection too.
+  const place = (at: LatLng) => setDraft({ round: view.roundIndex, at });
+  const latestDraft = useRef(draft);
+  const sentDraft = useRef<typeof draft>();
+  const [resend, setResend] = useState(0);
+  const resendTimer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(resendTimer.current), []);
+  const deliver = useRef<(moved: NonNullable<typeof draft>) => void>();
+  deliver.current = (moved) => {
+    const again = () => {
+      if (sentDraft.current !== moved) return;
+      window.clearTimeout(resendTimer.current);
+      resendTimer.current = window.setTimeout(() => {
+        if (sentDraft.current !== moved) return;
+        sentDraft.current = undefined;
+        setResend((count) => count + 1);
+      }, RESEND_PIN_MS);
+    };
+    const open = stillAt("playing", moved.round);
+    try {
+      send(
+        TRAVEL_CALL_PLACE_COMMAND,
+        { roundIndex: moved.round, ...moved.at },
+        {
+          // A place already moved again is not worth sending twice.
+          canResend: (latest) => latestDraft.current === moved && open(latest),
+          onOutcome: (outcome) => {
+            if (
+              outcome.status === "unknown" ||
+              (outcome.status === "rejected" &&
+                STALE_REVISION_CODES.includes(outcome.code))
+            ) {
+              again();
+            }
+          },
+        },
+      );
+    } catch {
+      again();
+    }
   };
+  const { roundIndex } = view;
+  useEffect(() => {
+    latestDraft.current = draft;
+    if (!draft || draft.round !== roundIndex || sentDraft.current === draft)
+      return;
+    if (!holds || pending || !connected) return;
+    sentDraft.current = draft;
+    deliver.current?.(draft);
+  }, [draft, roundIndex, holds, pending, connected, resend]);
 
   // ── Shared reads ─────────────────────────────────────────────────────────
   const allTeams = snapshot?.teams ?? [];
