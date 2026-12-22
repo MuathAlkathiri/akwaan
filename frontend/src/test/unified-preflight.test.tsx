@@ -762,11 +762,11 @@ describe("challenge preflight", () => {
     expect(tiles).toHaveLength(3);
     expect(tiles[0]!.querySelector("svg")).not.toBeNull();
     expect(tiles[0]).toHaveTextContent("هم يجاوبون، وأنتم تقرونهم");
-    expect(tiles[2]).toHaveTextContent("قريتوهم صح؟ نقطة لكم");
+    expect(tiles[2]).toHaveTextContent("حزرتوها؟ نقطة لكم");
     // No «انتبهوا» line on screen; a screen reader still hears every rule.
     expect(screen.queryByTestId("challenge-card-heads")).toBeNull();
     expect(screen.getByTestId("challenge-card-rules")).toHaveTextContent(
-      "شكّيتوا فيهم وطلعوا عارفين؟ هم بعد ياخذون نقطة.",
+      "السر «أعرفها» أو «بهبد» ينكشف في النهاية، وما يحرّك أي نقطة.",
     );
     // Without a motion preference to read (as in tests) nothing is lifted.
     expect(tiles.some((tile) => tile.dataset.active)).toBe(false);

@@ -362,7 +362,7 @@ export function RyoTvReveal({
                 ? "text-[21px] leading-[28px]"
                 : answer.length > 11
                   ? "text-[28px] leading-[36px]"
-                  : "text-[46px] leading-[60px]",
+                  : "pb-3 pt-0 text-[42px] leading-[60px]",
               correct ? "bg-brand-mint" : "bg-brand-coral",
               styles.ryoFlip,
             )}
