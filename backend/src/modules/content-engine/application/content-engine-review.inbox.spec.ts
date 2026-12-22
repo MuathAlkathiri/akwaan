@@ -230,4 +230,113 @@ describe('the review inbox', () => {
       job: { worldKey: 'animals', scopeKey: 'birds' },
     });
   });
+
+  describe('why an accepted question did not publish', () => {
+    const cardOf = async (over: Row) =>
+      (
+        await build([candidate('c', over)]).service.inboxCards(['c'])
+      )[0] as unknown as Row;
+
+    it('a real refusal of the question offers no retry; a passing one does', async () => {
+      expect(
+        await cardOf({
+          publishFailure: {
+            code: 'DUPLICATE_HISTORICAL_CONTENT',
+            message: 'x',
+            revision: 1,
+          },
+        }),
+      ).toMatchObject({
+        publishFailure: { code: 'DUPLICATE_HISTORICAL_CONTENT', retry: false },
+      });
+      for (const code of [
+        'Conflict',
+        'MongoServerError',
+        'HISTORICAL_VERIFICATION_INCOMPLETE',
+      ])
+        expect(
+          await cardOf({ publishFailure: { code, message: 'x', revision: 1 } }),
+        ).toMatchObject({ publishFailure: { retry: true } });
+    });
+
+    it('a refusal about the picture offers a retry once the question can be accepted', async () => {
+      for (const code of ['MEDIA_NOT_READY', 'QUICK_REVIEW_INELIGIBLE']) {
+        const publishFailure = { code, message: 'x', revision: 1 };
+        expect(await cardOf({ publishFailure })).toMatchObject({
+          publishFailure: { retry: true },
+        });
+        expect(await cardOf({ publishFailure, draft: null })).toMatchObject({
+          publishFailure: { retry: false },
+        });
+      }
+      expect(
+        await cardOf({
+          publishFailure: {
+            code: 'MEDIA_REVISION_CONFLICT',
+            message: 'x',
+            revision: 1,
+          },
+        }),
+      ).toMatchObject({ publishFailure: { retry: true } });
+    });
+
+    it('the refusal of a rule that is gone is not shown, and nothing publishes by itself', async () => {
+      const old = {
+        ...accepted,
+        publishFailure: {
+          code: 'Conflict',
+          message: 'Contradictory factual evidence requires detailed review',
+          revision: 2,
+        },
+      };
+      expect((await cardOf(old)).publishFailure).toBeNull();
+      const inbox = await build([candidate('c', old)]).service.inbox({});
+      expect(inbox.counts.publish_failed).toBe(1);
+    });
+
+    it('a refusal from before an edit or a re-check is not shown', async () => {
+      const edited = {
+        reviewRevision: 2,
+        publishFailure: {
+          code: 'DUPLICATE_HISTORICAL_CONTENT',
+          message: 'x',
+          revision: 1,
+        },
+      };
+      expect((await cardOf(edited)).publishFailure).toBeNull();
+    });
+  });
+
+  it('a card carries what the search found against it', async () => {
+    const { service } = build([
+      candidate('against', {
+        status: 'fact_blocked',
+        factVerification: {
+          state: 'CONTRADICTED',
+          claims: [
+            {
+              state: 'CONTRADICTED',
+              evidence: [
+                {
+                  relation: 'contradicts',
+                  excerpt: 'no',
+                  sourceName: 'A',
+                  url: 'https://a.test',
+                },
+              ],
+            },
+          ],
+        },
+      }),
+      candidate('fine'),
+    ]);
+    const [against, fine] = (await service.inboxCards([
+      'against',
+      'fine',
+    ])) as unknown as Row[];
+    expect(against.searchContradiction).toEqual({
+      sources: [{ name: 'A', url: 'https://a.test', excerpt: 'no' }],
+    });
+    expect(fine.searchContradiction).toBeNull();
+  });
 });

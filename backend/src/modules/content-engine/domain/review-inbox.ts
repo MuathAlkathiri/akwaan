@@ -22,6 +22,47 @@ export interface PublishFailure {
   revision: number;
 }
 
+/** Refusals of a rule that is gone (owner, 2026-12-22): never today's reason. */
+const RETIRED_REFUSALS: readonly string[] = [
+  'Contradictory factual evidence requires detailed review',
+];
+
+/** The last refusal, unless the question or the rule has changed since. */
+export function currentPublishFailure<
+  T extends Pick<PublishFailure, 'message' | 'revision'>,
+>(failure: T | null | undefined, reviewRevision: number): T | null {
+  return failure &&
+    failure.revision === reviewRevision &&
+    !RETIRED_REFUSALS.includes(failure.message)
+    ? failure
+    : null;
+}
+
+/** Coded refusals about the moment and not about the question. */
+const PASSING_REFUSALS: readonly string[] = [
+  'HISTORICAL_VERIFICATION_INCOMPLETE',
+  'MEDIA_REVIEW_SERVICE_UNAVAILABLE',
+  'MEDIA_REVISION_CONFLICT',
+  'UNKNOWN_ERROR',
+];
+
+/**
+ * Refusals the owner can settle without a new question revision (a picture or
+ * its rights): only the question's state now says whether a retry can work.
+ */
+export const FIXED_OUTSIDE_THE_QUESTION: readonly string[] = [
+  'MEDIA_NOT_READY',
+  'QUICK_REVIEW_INELIGIBLE',
+];
+
+/**
+ * Whether accepting the unchanged question again could end differently. Every
+ * rule that judges the question refuses with its own CODE; anything else (a
+ * lost race, a database error) may pass next time.
+ */
+export const retryCanSucceed = (code: string): boolean =>
+  !/^[A-Z0-9]+(_[A-Z0-9]+)+$/.test(code) || PASSING_REFUSALS.includes(code);
+
 const SECTION_ORDER: readonly InboxSection[] = [
   'ready',
   'publish_failed',
@@ -36,7 +77,7 @@ export function inboxSection(input: {
 }): InboxSection {
   // The queue only holds approved questions that never published.
   if (input.reviewStatus === 'approved') return 'publish_failed';
-  if (input.publishFailure?.revision === input.reviewRevision)
+  if (currentPublishFailure(input.publishFailure, input.reviewRevision))
     return 'publish_failed';
   return input.quickReview.eligible || input.quickReview.eligibleWithMediaSteps
     ? 'ready'
