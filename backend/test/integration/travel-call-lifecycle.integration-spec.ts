@@ -718,6 +718,189 @@ describe('رسالة من المسافر lifecycle integration', () => {
     ).toContain('secret-photo');
   }, 60_000);
 
+  const wait = (ms: number) =>
+    new Promise((resolve) => setTimeout(resolve, ms));
+
+  /**
+   * One press on a phone, sent the way the phone sends it. The socket gives a
+   * stale refusal three sends on fresh revisions; then the challenge's screen
+   * waits 0.8 s and starts again. Always the same command id, always what was
+   * pressed. A lock gives up after five more goes, as its button does.
+   */
+  const press = async (
+    session: Session,
+    actor: LiveSessionActor,
+    commandType: string,
+    payload: Record<string, number | string>,
+    stillWanted: () => boolean = () => true,
+  ) => {
+    const commandId = uuid();
+    const locking = commandType === 'lock-travel-call-pin';
+    let sends = 0;
+    for (let goes = 0; !locking || goes <= 5; goes += 1) {
+      if (goes > 0) await wait(800);
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        if (!stillWanted()) return { sends, landed: false };
+        const current = await runtime(session.sessionId);
+        sends += 1;
+        try {
+          await app.get(SubmitGameplayCommand).execute({
+            sessionId: session.sessionId,
+            roundId: current.serialize().activeRound!.id,
+            actor,
+            commandId,
+            commandType,
+            payload,
+            expectedSessionRevision: await sessionRevision(session.sessionId),
+            expectedRuntimeRevision: current.revision,
+          });
+          return { sends, landed: true };
+        } catch (error) {
+          const code = String((error as { code?: unknown }).code);
+          if (!['STALE_RUNTIME_REVISION', 'STALE_REVISION'].includes(code))
+            throw error;
+        }
+      }
+    }
+    throw new Error(`${commandType} gave up after ${sends} sends`);
+  };
+
+  it.each(['time runs out', 'both teams lock'])(
+    'takes ten pins and five messages from each team at once, each exactly once, until %s',
+    async (ending) => {
+      const session = await startSession([2, 2]);
+      await launch(session.sessionId);
+      await openTraveller(session);
+      const roundIndex = 0;
+      const PINS = 10;
+      const words = ['أول', 'ثاني', 'ثالث', 'رابع', 'خامس'];
+      const text = (team: number, at: number) =>
+        `${['شمال', 'جنوب'][team]} ${words[at]}`;
+      // The last one is each team's own, and none of the others is near it.
+      const pin = (team: number, at: number) =>
+        at === PINS - 1
+          ? [ROME, PARIS][team]
+          : { lat: 50 + team + at / 10, lng: 20 + at / 10 };
+      const presses: { sends: number; landed: boolean }[] = [];
+
+      await Promise.all(
+        [0, 1].map(async (team) => {
+          const holder = await roleOf(session, team, 'holderId');
+          const traveller = await roleOf(session, team, 'travellerId');
+          // A finger does not wait for the last pin's answer; a pin that was
+          // moved again is not worth sending twice.
+          const pins = async () => {
+            const moves: Promise<{ sends: number; landed: boolean }>[] = [];
+            let latest = 0;
+            for (let at = 0; at < PINS; at += 1) {
+              latest = at;
+              moves.push(
+                press(
+                  session,
+                  holder,
+                  'place-travel-call-pin',
+                  { roundIndex, ...pin(team, at) },
+                  () => latest === at,
+                ),
+              );
+              await wait(200);
+            }
+            const moved = await Promise.all(moves);
+            expect(moved[PINS - 1].landed).toBe(true);
+            presses.push(...moved);
+          };
+          // The box waits for the answer before it takes the next message.
+          const messages = async () => {
+            for (let at = 0; at < words.length; at += 1) {
+              presses.push(
+                await press(session, traveller, 'send-travel-call-message', {
+                  roundIndex,
+                  text: text(team, at),
+                }),
+              );
+              await wait(200);
+            }
+          };
+          await Promise.all([pins(), messages()]);
+          // What the server holds before any lock could cover for a lost pin.
+          const state = await rawState(session.sessionId);
+          expect(
+            (JSON.parse(String(state.pinsJson)) as Record<string, unknown>)[
+              session.teamIds[team]
+            ],
+          ).toEqual(pin(team, PINS - 1));
+        }),
+      );
+      expect(presses).toHaveLength(2 * (PINS + words.length));
+      // Without a clash this would not have been a test of clashing.
+      expect(Math.max(...presses.map(({ sends }) => sends))).toBeGreaterThan(1);
+
+      if (ending === 'time runs out') {
+        await passTime(
+          session.sessionId,
+          (state) => state.phase === 'revealed',
+        );
+      } else {
+        const locks = await Promise.all(
+          [0, 1].map(async (team) =>
+            press(
+              session,
+              await roleOf(session, team, 'holderId'),
+              'lock-travel-call-pin',
+              { roundIndex, ...pin(team, PINS - 1) },
+            ),
+          ),
+        );
+        expect(locks.every(({ landed }) => landed)).toBe(true);
+        presses.push(...locks);
+        expect((await rawState(session.sessionId)).phase).toBe('revealed');
+      }
+      const results = await rounds(session.sessionId);
+      expect(results).toHaveLength(1);
+      for (const team of [0, 1]) {
+        expect(results[0].teams[team]).toMatchObject({
+          teamId: session.teamIds[team],
+          pin: pin(team, PINS - 1),
+          points: [3, 1][team],
+          messages: words.map((_, at) => text(team, at)),
+        });
+      }
+      process.stderr.write(
+        `SENDS ${JSON.stringify(presses.map((p) => p.sends))}\n`,
+      );
+    },
+    60_000,
+  );
+
+  it('counts a lock once when its answer is lost and it is sent again', async () => {
+    const session = await startSession([2, 2]);
+    await launch(session.sessionId);
+    await openTraveller(session);
+    const holder = await roleOf(session, 0, 'holderId');
+    const current = await runtime(session.sessionId);
+    const lockOnce = {
+      sessionId: session.sessionId,
+      roundId: current.serialize().activeRound!.id,
+      actor: holder,
+      commandId: uuid(),
+      commandType: 'lock-travel-call-pin',
+      payload: { roundIndex: 0, ...ROME },
+      expectedSessionRevision: await sessionRevision(session.sessionId),
+      expectedRuntimeRevision: current.revision,
+    };
+    await app.get(SubmitGameplayCommand).execute(lockOnce);
+    const locked = await rawState(session.sessionId);
+    await app.get(SubmitGameplayCommand).execute(lockOnce);
+    expect(await rawState(session.sessionId)).toEqual(locked);
+    // The round goes on, and the same press again cannot touch the next one.
+    await lock(session, 1, PARIS);
+    await command(session.sessionId, controller(), 'advance-travel-call');
+    await photosReady(session);
+    const next = await rawState(session.sessionId);
+    await app.get(SubmitGameplayCommand).execute(lockOnce);
+    expect(await rawState(session.sessionId)).toEqual(next);
+  }, 60_000);
+
   it('leaves the third place unused when the room stops in round 2', async () => {
     const session = await startSession();
     await launch(session.sessionId);
