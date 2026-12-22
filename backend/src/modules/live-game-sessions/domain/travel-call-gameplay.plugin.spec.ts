@@ -142,7 +142,7 @@ describe('رسالة من المسافر — the character round', () => {
   });
 
   it('refuses everyone but the player who holds the map', () => {
-    const game = new TravelCallGame(travelCallPlayers(2), {
+    const game = new TravelCallGame(travelCallPlayers(2, 1), {
       [TEAM_A]: 'team-a-p2',
     }).open();
     expect(game.holder(TEAM_A)).toBe('team-a-p2');
@@ -213,7 +213,7 @@ describe('رسالة من المسافر — the character round', () => {
       ...player,
       connected: player.participantId !== 'team-a-p1',
     }));
-    game.wake();
+    while (game.runtime.phase === 'gathering') game.wake();
     expect(game.holder(TEAM_A)).toBe('team-a-p2');
   });
 });

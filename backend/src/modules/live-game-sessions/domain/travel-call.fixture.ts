@@ -40,13 +40,19 @@ export const travelCallPlace = (index: number): TravelCallRuntimePlace => ({
   clues: [`دليل صعب ${index}`, `دليل متوسط ${index}`, `دليل سهل ${index}`],
 });
 
-export const travelCallPlayers = (perTeam: number): EligibleParticipant[] =>
+export const travelCallPlayers = (
+  perTeam: number,
+  inTeamB = perTeam,
+): EligibleParticipant[] =>
   [TEAM_A, TEAM_B].flatMap((teamId) =>
-    Array.from({ length: perTeam }, (_, index) => ({
-      participantId: `${teamId}-p${index + 1}`,
-      teamId,
-      connected: true,
-    })),
+    Array.from(
+      { length: teamId === TEAM_A ? perTeam : inTeamB },
+      (_, index) => ({
+        participantId: `${teamId}-p${index + 1}`,
+        teamId,
+        connected: true,
+      }),
+    ),
   );
 
 export const travelCallLaunchState = (
@@ -76,8 +82,9 @@ export class TravelCallGame {
   runtime: GameplayModeState;
   round: GameplayModeState;
 
+  /** Two against one, so a game that says nothing else is the character form. */
   constructor(
-    public participants = travelCallPlayers(2),
+    public participants = travelCallPlayers(2, 1),
     captains: Record<string, string> = {},
   ) {
     const context = {
@@ -153,6 +160,36 @@ export class TravelCallGame {
 
   readonly events: Record<string, unknown>[] = [];
 
+  /** Players whose phones are, or are not, here from now on. */
+  connect(connected: boolean, ...ids: string[]): this {
+    this.participants = this.participants.map((player) =>
+      ids.includes(player.participantId) ? { ...player, connected } : player,
+    );
+    return this;
+  }
+
+  traveller(teamId: string): string | null {
+    return (
+      JSON.parse(String(this.runtime.rolesJson)) as Record<
+        string,
+        { travellerId: string | null }
+      >
+    )[teamId].travellerId;
+  }
+
+  ready(teamId: string): this {
+    return this.send(
+      'ready-travel-call-photo',
+      { roundIndex: Number(this.runtime.roundIndex) },
+      this.traveller(teamId) ?? undefined,
+    );
+  }
+
+  /** Both travellers' photos are in, so the clock is running. */
+  bothReady(): this {
+    return this.ready(TEAM_A).ready(TEAM_B);
+  }
+
   holder(teamId: string): string {
     return (
       JSON.parse(String(this.runtime.rolesJson)) as Record<
@@ -183,6 +220,7 @@ export class TravelCallGame {
     const results = JSON.parse(String(this.runtime.resultsJson)) as {
       teams: {
         teamId: string;
+        travellerId: string | null;
         km: number | null;
         points: number;
         lockedAtClue: number | null;

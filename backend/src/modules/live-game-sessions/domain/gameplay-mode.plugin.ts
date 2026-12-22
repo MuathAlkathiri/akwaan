@@ -286,7 +286,9 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'lock-la-tahriqha-dish',
   'advance-la-tahriqha',
   'expire-la-tahriqha-dish',
-  // رسالة من المسافر: the pin, its lock, the server's wake-up, and moving on.
+  // رسالة من المسافر: the traveller's photo, the pin, its lock, the server's
+  // wake-up, and moving on.
+  'ready-travel-call-photo',
   'place-travel-call-pin',
   'lock-travel-call-pin',
   'expire-travel-call',
