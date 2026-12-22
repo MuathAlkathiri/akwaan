@@ -1,5 +1,7 @@
 import apiClient from "@/lib/api/client";
 import type {
+  InboxEntry,
+  InboxSection,
   MediaLibraryEntry,
   MediaLibrarySuggestions,
   PlayerFacesCatalog,
@@ -20,6 +22,20 @@ const unwrap = async <T>(request: Promise<{ data: { data: T } }>) =>
 export const listCandidates = (params: Record<string, string | undefined>) =>
   unwrap<ReviewCandidate[]>(
     apiClient.get("/admin/content-engine/candidates", { params }),
+  );
+
+/** Every question waiting for the owner, ordered; no row limit. */
+export const getInbox = (query: { worldKey?: string; mechanicKey?: string }) =>
+  unwrap<{ entries: InboxEntry[]; counts: Record<InboxSection, number> }>(
+    apiClient.get("/admin/content-engine/candidates/inbox", { params: query }),
+  );
+
+/** The cards for up to 20 inbox ids, in that order; a decided one is left out. */
+export const getInboxCards = (ids: string[]) =>
+  unwrap<ReviewCandidate[]>(
+    apiClient.get("/admin/content-engine/candidates/inbox/cards", {
+      params: { ids: ids.join(",") },
+    }),
   );
 
 export const getCandidate = (candidateId: string) =>
@@ -87,7 +103,7 @@ export const approveCandidate = (
 
 export const rejectCandidate = (
   candidateId: string,
-  data: Record<string, unknown>,
+  data: { note?: string } & Record<string, unknown>,
 ) =>
   unwrap<ReviewCandidate>(
     apiClient.post(
@@ -133,6 +149,8 @@ export interface BulkApproveAndPublishItemResult {
   contentItemId?: string;
   errorCode?: string;
   errorMessage?: string;
+  /** Set when the question moved on since this card loaded. */
+  currentRevision?: number;
 }
 
 export interface BulkApproveAndPublishResponse {

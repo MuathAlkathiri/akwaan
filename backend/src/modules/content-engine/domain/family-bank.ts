@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { TEXT_CARD_MAX_LENGTH } from './bomb-text-card';
+import { FAMILY_BANK_ENTITY_PREFIX } from './content-identity.policy';
 import type {
   ClaimVerificationResult,
   FactVerificationResult,
@@ -658,7 +659,7 @@ export function familyBankEntityId(
   familyKey: string,
   entryKey: string,
 ): string {
-  return `family-bank:${familyKey}:${entryKey}`;
+  return `${FAMILY_BANK_ENTITY_PREFIX}${familyKey}:${entryKey}`;
 }
 
 /**

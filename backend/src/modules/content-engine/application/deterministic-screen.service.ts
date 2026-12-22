@@ -521,7 +521,7 @@ const mechanicsOf = (
   return known.length ? { mechanicKeys: known } : {};
 };
 
-/** The owner's «ممل» / «غامض» on a rejected candidate, with its family. */
+/** The owner's taste reason and note on a rejected candidate, with its family. */
 const ownerRejectionOf = (candidate: {
   reviewDecision?: Record<string, unknown> | null;
   authoring?: unknown;
@@ -529,6 +529,7 @@ const ownerRejectionOf = (candidate: {
 }): Pick<HistoricalContentRecord, 'ownerRejection'> => {
   const decision = candidate.reviewDecision;
   const reason = decision?.explanation;
+  const note = decision?.note;
   const familyKey = (
     candidate.authoring as { assignedSlot?: { familyKey?: unknown } } | null
   )?.assignedSlot?.familyKey;
@@ -538,7 +539,14 @@ const ownerRejectionOf = (candidate: {
     isOwnerTasteReason(reason) &&
     typeof familyKey === 'string' &&
     typeof question === 'string'
-    ? { ownerRejection: { familyKey, question, reason } }
+    ? {
+        ownerRejection: {
+          familyKey,
+          question,
+          reason,
+          ...(typeof note === 'string' && note.trim() ? { note } : {}),
+        },
+      }
     : {};
 };
 
