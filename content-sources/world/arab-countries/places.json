@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "scope": "world.arab-countries",
+  "places": [
+    {
+      "key": "burj-khalifa",
+      "nameAr": "برج خليفة، دبي",
+      "nameEn": "Burj Khalifa, Dubai",
+      "countryAr": "الإمارات",
+      "countryIso3": "ARE",
+      "lat": 25.197222,
+      "lng": 55.274167,
+      "positionSource": "https://www.wikidata.org/wiki/Q12495",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/446646206",
+        "lat": 25.197034,
+        "lng": 55.274133
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "giza-pyramids",
+      "nameAr": "أهرامات الجيزة",
+      "nameEn": "Pyramids of Giza",
+      "countryAr": "مصر",
+      "countryIso3": "EGY",
+      "lat": 29.976111,
+      "lng": 31.132778,
+      "positionSource": "https://www.wikidata.org/wiki/Q12508",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/4420397",
+        "lat": 29.979165,
+        "lng": 31.134213
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "karnak-temple",
+      "nameAr": "معبد الكرنك، الأقصر",
+      "nameEn": "Karnak Temple, Luxor",
+      "countryAr": "مصر",
+      "countryIso3": "EGY",
+      "lat": 25.718333,
+      "lng": 32.658333,
+      "positionSource": "https://www.wikidata.org/wiki/Q522862",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/relation/14358790",
+        "lat": 25.715917,
+        "lng": 32.657841
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "petra",
+      "nameAr": "البتراء",
+      "nameEn": "Petra",
+      "countryAr": "الأردن",
+      "countryIso3": "JOR",
+      "lat": 30.328889,
+      "lng": 35.440278,
+      "positionSource": "https://www.wikidata.org/wiki/Q5788",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/488848937",
+        "lat": 30.322076,
+        "lng": 35.451525
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "hegra",
+      "nameAr": "مدائن صالح، العلا",
+      "nameEn": "Hegra (Mada'in Salih), AlUla",
+      "countryAr": "السعودية",
+      "countryIso3": "SAU",
+      "lat": 26.814167,
+      "lng": 37.9475,
+      "positionSource": "https://www.wikidata.org/wiki/Q27356",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/849621507",
+        "lat": 26.791362,
+        "lng": 37.959889
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "kingdom-centre",
+      "nameAr": "برج المملكة، الرياض",
+      "nameEn": "Kingdom Centre, Riyadh",
+      "countryAr": "السعودية",
+      "countryIso3": "SAU",
+      "lat": 24.711389,
+      "lng": 46.674444,
+      "positionSource": "https://www.wikidata.org/wiki/Q656743",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/264745917",
+        "lat": 24.71138,
+        "lng": 46.674353
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "jeddah-fountain",
+      "nameAr": "نافورة جدة",
+      "nameEn": "King Fahd's Fountain, Jeddah",
+      "countryAr": "السعودية",
+      "countryIso3": "SAU",
+      "lat": 21.515556,
+      "lng": 39.145,
+      "positionSource": "https://www.wikidata.org/wiki/Q240426",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/node/3098654094",
+        "lat": 21.51566,
+        "lng": 39.145046
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "rijal-almaa",
+      "nameAr": "رجال ألمع، عسير",
+      "nameEn": "Rijal Almaa, Asir",
+      "countryAr": "السعودية",
+      "countryIso3": "SAU",
+      "lat": 18.212,
+      "lng": 42.273,
+      "positionSource": "https://www.wikidata.org/wiki/Q12239256",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/node/7160717585",
+        "lat": 18.212459,
+        "lng": 42.273415
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "kuwait-towers",
+      "nameAr": "أبراج الكويت",
+      "nameEn": "Kuwait Towers",
+      "countryAr": "الكويت",
+      "countryIso3": "KWT",
+      "lat": 29.39,
+      "lng": 48.003056,
+      "positionSource": "https://www.wikidata.org/wiki/Q1335640",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/627399824",
+        "lat": 29.389921,
+        "lng": 48.003287
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "souq-waqif",
+      "nameAr": "سوق واقف، الدوحة",
+      "nameEn": "Souq Waqif, Doha",
+      "countryAr": "قطر",
+      "countryIso3": "QAT",
+      "lat": 25.287384,
+      "lng": 51.533206,
+      "positionSource": "https://www.wikidata.org/wiki/Q4117959",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/43688092",
+        "lat": 25.288229,
+        "lng": 51.533217
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "raouche-rock",
+      "nameAr": "صخرة الروشة، بيروت",
+      "nameEn": "Raouche Rock, Beirut",
+      "countryAr": "لبنان",
+      "countryIso3": "LBN",
+      "lat": 33.88986,
+      "lng": 35.47033,
+      "positionSource": "https://www.wikidata.org/wiki/Q12219879",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/relation/7041296",
+        "lat": 33.890228,
+        "lng": 35.470043
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "aleppo-citadel",
+      "nameAr": "قلعة حلب",
+      "nameEn": "Citadel of Aleppo",
+      "countryAr": "سوريا",
+      "countryIso3": "SYR",
+      "lat": 36.199167,
+      "lng": 37.1625,
+      "positionSource": "https://www.wikidata.org/wiki/Q206231",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/311591335",
+        "lat": 36.199519,
+        "lng": 37.162919
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "wadi-darbat",
+      "nameAr": "وادي دربات، صلالة",
+      "nameEn": "Wadi Darbat, Salalah",
+      "countryAr": "عُمان",
+      "countryIso3": "OMN",
+      "lat": 17.03089,
+      "lng": 54.43666,
+      "positionSource": "https://www.wikidata.org/wiki/Q12250585",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/node/320844302",
+        "lat": 17.076145,
+        "lng": 54.43587
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "jemaa-el-fnaa",
+      "nameAr": "ساحة جامع الفنا، مراكش",
+      "nameEn": "Jemaa el-Fnaa, Marrakesh",
+      "countryAr": "المغرب",
+      "countryIso3": "MAR",
+      "lat": 31.625971,
+      "lng": -7.989098,
+      "positionSource": "https://www.wikidata.org/wiki/Q258348",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/1132585098",
+        "lat": 31.62583,
+        "lng": -7.988919
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "sidi-bou-said",
+      "nameAr": "سيدي بوسعيد",
+      "nameEn": "Sidi Bou Said",
+      "countryAr": "تونس",
+      "countryIso3": "TUN",
+      "lat": 36.869758,
+      "lng": 10.341014,
+      "positionSource": "https://www.wikidata.org/wiki/Q877391",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/relation/7116249",
+        "lat": 36.871094,
+        "lng": 10.349052
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "samarra-minaret",
+      "nameAr": "ملوية سامراء",
+      "nameEn": "Malwiya Minaret, Samarra",
+      "countryAr": "العراق",
+      "countryIso3": "IRQ",
+      "lat": 34.206195,
+      "lng": 43.87985,
+      "positionSource": "https://www.wikidata.org/wiki/Q593115",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/1059875891",
+        "lat": 34.205771,
+        "lng": 43.879769
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "bab-al-yaman",
+      "nameAr": "باب اليمن، صنعاء القديمة",
+      "nameEn": "Bab al-Yaman, Old Sana'a",
+      "countryAr": "اليمن",
+      "countryIso3": "YEM",
+      "lat": 15.352647,
+      "lng": 44.213042,
+      "positionSource": "https://www.wikidata.org/wiki/Q110156134",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/node/7669718692",
+        "lat": 15.351049,
+        "lng": 44.215926
+      },
+      "asOf": "2026-12-22"
+    }
+  ]
+}

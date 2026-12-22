@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "scope": "world.western-europe",
+  "places": [
+    {
+      "key": "big-ben",
+      "nameAr": "بيق بن، لندن",
+      "nameEn": "Big Ben, London",
+      "countryAr": "بريطانيا",
+      "countryIso3": "GBR",
+      "lat": 51.50067,
+      "lng": -0.12457,
+      "positionSource": "https://www.wikidata.org/wiki/Q41225",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/node/1802652184",
+        "lat": 51.500704,
+        "lng": -0.124572
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "edinburgh-castle",
+      "nameAr": "قلعة إدنبرة",
+      "nameEn": "Edinburgh Castle",
+      "countryAr": "بريطانيا",
+      "countryIso3": "GBR",
+      "lat": 55.9487,
+      "lng": -3.20073,
+      "positionSource": "https://www.wikidata.org/wiki/Q212065",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/4301292",
+        "lat": 55.948691,
+        "lng": -3.200432
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "versailles",
+      "nameAr": "قصر فرساي",
+      "nameEn": "Palace of Versailles",
+      "countryAr": "فرنسا",
+      "countryIso3": "FRA",
+      "lat": 48.804722,
+      "lng": 2.120278,
+      "positionSource": "https://www.wikidata.org/wiki/Q2946",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/relation/1149002",
+        "lat": 48.804425,
+        "lng": 2.120285
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "colosseum",
+      "nameAr": "الكولوسيوم، روما",
+      "nameEn": "Colosseum, Rome",
+      "countryAr": "إيطاليا",
+      "countryIso3": "ITA",
+      "lat": 41.890278,
+      "lng": 12.492222,
+      "positionSource": "https://www.wikidata.org/wiki/Q10285",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/relation/1834818",
+        "lat": 41.890257,
+        "lng": 12.492384
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "pisa-tower",
+      "nameAr": "برج بيزا المائل",
+      "nameEn": "Leaning Tower of Pisa",
+      "countryAr": "إيطاليا",
+      "countryIso3": "ITA",
+      "lat": 43.72301,
+      "lng": 10.396624,
+      "positionSource": "https://www.wikidata.org/wiki/Q39054",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/relation/12982355",
+        "lat": 43.723016,
+        "lng": 10.396632
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "venice-rialto",
+      "nameAr": "جسر ريالتو، البندقية",
+      "nameEn": "Rialto Bridge, Venice",
+      "countryAr": "إيطاليا",
+      "countryIso3": "ITA",
+      "lat": 45.438008,
+      "lng": 12.335639,
+      "positionSource": "https://www.wikidata.org/wiki/Q52505",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/450089441",
+        "lat": 45.438136,
+        "lng": 12.33579
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "sagrada-familia",
+      "nameAr": "ساغرادا فاميليا، برشلونة",
+      "nameEn": "Sagrada Familia, Barcelona",
+      "countryAr": "إسبانيا",
+      "countryIso3": "ESP",
+      "lat": 41.40369,
+      "lng": 2.17433,
+      "positionSource": "https://www.wikidata.org/wiki/Q48435",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/relation/9194723",
+        "lat": 41.403505,
+        "lng": 2.174428
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "alhambra",
+      "nameAr": "قصر الحمراء، غرناطة",
+      "nameEn": "Alhambra, Granada",
+      "countryAr": "إسبانيا",
+      "countryIso3": "ESP",
+      "lat": 37.17634,
+      "lng": -3.58821,
+      "positionSource": "https://www.wikidata.org/wiki/Q47476",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/92528618",
+        "lat": 37.176055,
+        "lng": -3.58811
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "brandenburg-gate",
+      "nameAr": "بوابة براندنبورغ، برلين",
+      "nameEn": "Brandenburg Gate, Berlin",
+      "countryAr": "ألمانيا",
+      "countryIso3": "DEU",
+      "lat": 52.516272,
+      "lng": 13.377722,
+      "positionSource": "https://www.wikidata.org/wiki/Q82425",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/518071791",
+        "lat": 52.51627,
+        "lng": 13.377703
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "neuschwanstein",
+      "nameAr": "قلعة نويشفانشتاين",
+      "nameEn": "Neuschwanstein Castle",
+      "countryAr": "ألمانيا",
+      "countryIso3": "DEU",
+      "lat": 47.557489,
+      "lng": 10.749442,
+      "positionSource": "https://www.wikidata.org/wiki/Q4152",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/221601969",
+        "lat": 47.557552,
+        "lng": 10.749696
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "titisee",
+      "nameAr": "بحيرة تيتيزي",
+      "nameEn": "Titisee Lake",
+      "countryAr": "ألمانيا",
+      "countryIso3": "DEU",
+      "lat": 47.893333,
+      "lng": 8.146111,
+      "positionSource": "https://www.wikidata.org/wiki/Q700097",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/1082712024",
+        "lat": 47.901172,
+        "lng": 8.151727
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "geneva-fountain",
+      "nameAr": "نافورة جنيف",
+      "nameEn": "Jet d'Eau, Geneva",
+      "countryAr": "سويسرا",
+      "countryIso3": "CHE",
+      "lat": 46.207388,
+      "lng": 6.155904,
+      "positionSource": "https://www.wikidata.org/wiki/Q684661",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/node/60018172",
+        "lat": 46.207381,
+        "lng": 6.155889
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "zell-am-see",
+      "nameAr": "زيلامسي",
+      "nameEn": "Zell am See",
+      "countryAr": "النمسا",
+      "countryIso3": "AUT",
+      "lat": 47.323333,
+      "lng": 12.798056,
+      "positionSource": "https://www.wikidata.org/wiki/Q187572",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/relation/945962",
+        "lat": 47.323964,
+        "lng": 12.796316
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "keukenhof",
+      "nameAr": "حدائق كوكينهوف",
+      "nameEn": "Keukenhof Gardens",
+      "countryAr": "هولندا",
+      "countryIso3": "NLD",
+      "lat": 52.268889,
+      "lng": 4.547222,
+      "positionSource": "https://www.wikidata.org/wiki/Q18769666",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/way/24463630",
+        "lat": 52.269873,
+        "lng": 4.547257
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "santorini-oia",
+      "nameAr": "سانتوريني (قرية أويا)",
+      "nameEn": "Oia, Santorini",
+      "countryAr": "اليونان",
+      "countryIso3": "GRC",
+      "lat": 36.46234,
+      "lng": 25.375694,
+      "positionSource": "https://www.wikidata.org/wiki/Q1655349",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/node/1842740560",
+        "lat": 36.462212,
+        "lng": 25.375726
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "acropolis",
+      "nameAr": "أكروبوليس أثينا",
+      "nameEn": "Acropolis of Athens",
+      "countryAr": "اليونان",
+      "countryIso3": "GRC",
+      "lat": 37.971667,
+      "lng": 23.726111,
+      "positionSource": "https://www.wikidata.org/wiki/Q131013",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/relation/4423249",
+        "lat": 37.971689,
+        "lng": 23.72632
+      },
+      "asOf": "2026-12-22"
+    },
+    {
+      "key": "tromso",
+      "nameAr": "ترومسو",
+      "nameEn": "Tromsø",
+      "countryAr": "النرويج",
+      "countryIso3": "NOR",
+      "lat": 69.651667,
+      "lng": 18.955556,
+      "positionSource": "https://www.wikidata.org/wiki/Q42328401",
+      "secondSource": {
+        "url": "https://www.openstreetmap.org/relation/407754",
+        "lat": 69.651635,
+        "lng": 18.955859
+      },
+      "asOf": "2026-12-22"
+    }
+  ]
+}

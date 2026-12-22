@@ -35,7 +35,9 @@ CANONICAL_WORLDS = {
     "series": ["breaking-bad", "from", "game-of-thrones", "series-mix"],
     "sports": ["formula-1", "nba", "ufc", "wwe"],
     "video-games": ["call-of-duty", "fifa", "god-of-war", "gta", "marvel-rivals", "minecraft", "overwatch", "resident-evil", "valorant"],
-    "world": ["cities-landmarks", "countries-flags", "geography", "peoples-cultures"]
+    # عالم الدول: eight regional Scopes (owner, 2026-12-22, roadmap §16.12); they
+    # replace the four thematic ones. Keys are the maps' own (travel-call-maps.ts).
+    "world": ["arab-countries", "western-europe", "eastern-europe", "east-asia", "central-south-asia", "africa", "north-america", "south-america"]
 }
 
 manifest = {
@@ -64,6 +66,9 @@ manifest = {
         # Animals Signature «خمّن المخفي» (D-136). Since D-138 (2026-12-12) each
         # animal is one Content Item the engine proposes and review approves.
         "qassa-athar": {"category": "SIGNATURE", "boundWorld": "animals", "status": "AUTHORABLE", "profile": "ai/.opencode/skills/challenge-types/qassa-athar/SKILL.md"},
+        # Countries Signature «رسالة من المسافر» (roadmap §16.12). Places come from
+        # content-sources/world/<scope>/places.json; the engine cannot draw it yet.
+        "travel-call": {"category": "SIGNATURE", "boundWorld": "world", "status": "AUTHORABLE", "profile": "ai/.opencode/skills/challenge-types/travel-call/SKILL.md"},
         
         "one-clue": {"category": "SHARED", "status": "LEGACY", "profile": "ai/.opencode/skills/challenge-types/one-clue/SKILL.md"},
         "guess-your-teammate": {"category": "SHARED", "status": "LEGACY", "profile": "ai/.opencode/skills/challenge-types/guess-your-teammate/SKILL.md"},
