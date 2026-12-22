@@ -1,5 +1,6 @@
 "use client";
 
+import { StandaloneHomeLink } from "@/components/install/standalone-home";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,6 +31,7 @@ export function PlayerLobby({ participantId }: { participantId: string }) {
       <Card role="alert" className="mx-auto mt-10 max-w-lg">
         <CardContent className="pt-6 text-center font-bold">
           ما عدت في هذي الجلسة. اطلب من المضيف يضيفك من جديد.
+          <StandaloneHomeLink />
         </CardContent>
       </Card>
     );

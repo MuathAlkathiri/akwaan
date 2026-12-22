@@ -7,10 +7,7 @@ import {
   VOICE_MIMIC_CLIP_MAX_BYTES,
   VoiceMimicClipStore,
 } from '../application/voice-mimic-clip.store';
-import {
-  VoiceMimicJudgeService,
-  VoiceMimicJudgeUnavailableError,
-} from '../application/voice-mimic-judge.service';
+import { VoiceMimicJudgingService } from '../application/voice-mimic-judging.service';
 import {
   CLOSEST_MODE_KEY,
   closestAnswerAction,
@@ -143,17 +140,12 @@ function makeFixture(overrides?: {
   const runtimes = {
     findBySessionId: jest.fn().mockResolvedValue(runtime),
   } as unknown as GameplayRuntimeRepository;
-  const judge = {
-    judge: jest.fn().mockResolvedValue({
-      score: 86,
-      commentAr: 'أداء خرافي! جبت النبرة صح!',
-      source: 'ai',
-    }),
-    compareTakes: jest.fn().mockResolvedValue(null),
-  } as unknown as VoiceMimicJudgeService;
+  const judging = { start: jest.fn() };
   const clips = new VoiceMimicClipStore();
   const submitCommand = {
-    execute: jest.fn().mockResolvedValue({ sessionId: 'session-1', revision: 4 }),
+    execute: jest
+      .fn()
+      .mockResolvedValue({ sessionId: 'session-1', revision: 4 }),
   } as unknown as SubmitGameplayCommand;
   const participantCredentials = {
     authenticate: jest.fn(),
@@ -166,7 +158,7 @@ function makeFixture(overrides?: {
     runtimes,
     sessions,
     { now: () => now },
-    judge,
+    judging as unknown as VoiceMimicJudgingService,
     clips,
     submitCommand,
     participantCredentials,
@@ -177,7 +169,7 @@ function makeFixture(overrides?: {
     controller,
     sessions,
     runtimes,
-    judge,
+    judging,
     clips,
     submitCommand,
     participantCredentials,
@@ -205,150 +197,141 @@ describe('ClosestVoiceMimicController', () => {
     credentialVersion: 1,
   };
 
-  it('judges audio, stores clip ephemerally, submits submit-estimate, and returns result', async () => {
-    const { controller, judge, clips, submitCommand } = makeFixture();
-    const audioBytes = Buffer.from('recorded-voice-audio-bytes');
+  const takeOf = (text: string, extra: Record<string, unknown> = {}) => ({
+    roundId: 'round-1',
+    audioBase64: Buffer.from(text).toString('base64'),
+    mimeType: 'audio/webm;codecs=opus',
+    assignmentSequence: 1,
+    ...extra,
+  });
+  const commandsOf = (submitCommand: SubmitGameplayCommand) =>
+    (submitCommand.execute as jest.Mock).mock.calls.map(
+      ([input, provenance]) => ({ ...input, provenance }),
+    );
+
+  it('keeps the take, ends the turn, starts the judge and answers without a score', async () => {
+    const { controller, judging, clips, submitCommand } = makeFixture();
+    const order: string[] = [];
+    (submitCommand.execute as jest.Mock).mockImplementation(async () => {
+      order.push('turn-ended');
+      return { sessionId: 'session-1', revision: 4 };
+    });
+    judging.start.mockImplementation(() => order.push('judging-started'));
 
     const response = await controller.submitVoiceMimic(
       'session-1',
-      {
-        roundId: 'round-1',
-        audioBase64: audioBytes.toString('base64'),
-        mimeType: 'audio/webm;codecs=opus',
-        durationMs: 3400,
-        assignmentSequence: 1,
-      },
+      takeOf('recorded-voice-audio-bytes', { durationMs: 3400 }),
       { actor: actorA1 },
     );
 
-    expect(judge.judge).toHaveBeenCalledWith(
-      expect.objectContaining({
+    expect(order).toEqual(['turn-ended', 'judging-started']);
+    expect(response).toEqual({
+      received: true,
+      snapshot: { sessionId: 'session-1', revision: 4 },
+    });
+    const [command] = commandsOf(submitCommand);
+    expect(command).toMatchObject({
+      sessionId: 'session-1',
+      roundId: 'round-1',
+      actor: actorA1,
+      commandType: 'receive-voice-take',
+      expectedSessionRevision: 3,
+      expectedRuntimeRevision: 7,
+      provenance: { serverOwned: true },
+    });
+    const clipId = command.payload.voiceClipId as string;
+    expect(command.payload).toEqual({
+      voiceClipId: clipId,
+      assignmentSequence: 1,
+    });
+    expect(clips.get('session-1', clipId)?.buffer.toString()).toBe(
+      'recorded-voice-audio-bytes',
+    );
+    expect(judging.start).toHaveBeenCalledWith({
+      sessionId: 'session-1',
+      roundId: 'round-1',
+      itemId: 'item-voice',
+      teamId: 'team-a',
+      clipId,
+      take: {
+        buffer: Buffer.from('recorded-voice-audio-bytes'),
+        mimeType: 'audio/webm;codecs=opus',
+      },
+      brief: {
         referenceAudioUrl: '/uploads/ref-commentator.mp3',
-        attemptMimeType: 'audio/webm;codecs=opus',
         clipKind: 'speech',
         promptAr: 'قلّد صوت المعلّق!',
         targetTranscript: 'جووول عالمي!',
-        attemptDurationMs: 3400,
-      }),
+      },
+      durationMs: 3400,
+    });
+  });
+
+  it('keeps nothing and judges nothing when the take is refused', async () => {
+    const { controller, judging, clips, submitCommand } = makeFixture();
+    let clipId = '';
+    (submitCommand.execute as jest.Mock).mockImplementation(
+      async (input: { payload: { voiceClipId: string } }) => {
+        clipId = input.payload.voiceClipId;
+        throw new LiveSessionDomainError('MODE_COMMAND_UNAVAILABLE', 'late');
+      },
     );
-    expect(response.score).toBe(86);
-    expect(response.commentAr).toBe('أداء خرافي! جبت النبرة صح!');
-    expect(response.judgeSource).toBe('ai');
-    expect(typeof response.clipId).toBe('string');
-    expect(clips.get('session-1', response.clipId!)?.buffer.equals(audioBytes)).toBe(
-      true,
-    );
-    expect(submitCommand.execute).toHaveBeenCalledWith(
-      expect.objectContaining({
-        sessionId: 'session-1',
-        roundId: 'round-1',
+
+    await expect(
+      controller.submitVoiceMimic('session-1', takeOf('late'), {
         actor: actorA1,
-        commandType: 'submit-estimate',
-        expectedSessionRevision: 3,
-        expectedRuntimeRevision: 7,
-        payload: {
-          value: 86,
-          assignmentSequence: 1,
-          voiceClipId: response.clipId,
-          voiceCommentAr: 'أداء خرافي! جبت النبرة صح!',
-          voiceJudgeSource: 'ai',
-        },
       }),
-    );
+    ).rejects.toMatchObject({ code: 'MODE_COMMAND_UNAVAILABLE' });
+
+    expect(clipId).not.toBe('');
+    expect(clips.get('session-1', clipId)).toBeNull();
+    expect(judging.start).not.toHaveBeenCalled();
   });
 
-  describe('head-to-head with the take already in', () => {
-    const rivalBytes = Buffer.from('team-b-take');
-    const send = (controller: ClosestVoiceMimicController) =>
-      controller.submitVoiceMimic(
-        'session-1',
-        {
-          roundId: 'round-1',
-          audioBase64: Buffer.from('team-a-take').toString('base64'),
-          mimeType: 'audio/wav',
-          assignmentSequence: 1,
-        },
-        { actor: actorA1 },
-      );
-    const withRival = (judgeSource: 'ai' | 'dsp-fallback', rivalScore = 90) => {
-      const fixture = makeFixture({ answers: { 'team-b': rivalScore } });
-      const clipId = fixture.clips.save({
-        sessionId: 'session-1',
-        teamId: 'team-b',
-        buffer: rivalBytes,
-        mimeType: 'audio/wav',
-      });
-      fixture.runtimeExtras.voiceMetaJson = JSON.stringify({
-        'team-b': { clipId, commentAr: 'تعليق الفريق الثاني', judgeSource },
-      });
-      return fixture;
-    };
-
-    it('lifts this take past the rival when the side-by-side listen prefers it, keeping its comment', async () => {
-      const { controller, judge, submitCommand } = withRival('ai');
-      (judge.compareTakes as jest.Mock).mockResolvedValueOnce('second');
-
-      const response = await send(controller);
-
-      expect(judge.compareTakes).toHaveBeenCalledWith(
-        expect.objectContaining({
-          referenceAudioUrl: '/uploads/ref-commentator.mp3',
-          first: { buffer: rivalBytes, mimeType: 'audio/wav' },
-          second: expect.objectContaining({ mimeType: 'audio/wav' }),
-        }),
-      );
-      expect(response.score).toBe(91);
-      expect(response.commentAr).toBe('أداء خرافي! جبت النبرة صح!');
-      expect(submitCommand.execute).toHaveBeenCalledWith(
-        expect.objectContaining({
-          commandType: 'submit-estimate',
-          payload: expect.objectContaining({
-            value: 91,
-            voiceCommentAr: 'أداء خرافي! جبت النبرة صح!',
-          }),
-        }),
-      );
-    });
-
-    it('keeps the independent score when the listen is unsure', async () => {
-      const { controller } = withRival('ai');
-      const response = await send(controller);
-      expect(response.score).toBe(86);
-    });
-
-    it('does not compare against a take the model never heard', async () => {
-      const { controller, judge } = withRival('dsp-fallback', 0);
-      const response = await send(controller);
-      expect(judge.compareTakes).not.toHaveBeenCalled();
-      expect(response.score).toBe(86);
-    });
-
-    it('does not compare the first take of an item', async () => {
-      const { controller, judge } = makeFixture();
-      await send(controller);
-      expect(judge.compareTakes).not.toHaveBeenCalled();
-    });
-  });
-
-  it('submits score 0 without invoking AI judge when skip is true or audio is empty', async () => {
-    const { controller, judge, submitCommand } = makeFixture();
-
-    const response = await controller.submitVoiceMimic(
-      'session-1',
-      { roundId: 'round-1', skip: true, assignmentSequence: 1 },
-      { actor: actorA1 },
+  it('answers a take sent twice without judging it again', async () => {
+    const { controller, judging, submitCommand, runtimeExtras } = makeFixture();
+    runtimeExtras.submittedByJson = JSON.stringify({ 'team-a': 'p-a1' });
+    runtimeExtras.voicePendingJson = JSON.stringify({ 'team-a': 'clip-1' });
+    // The turn has passed: the player no longer holds the assignment.
+    runtimeExtras.teamActionJson = serializeTeamActionAssignments(
+      createTeamActionAssignmentState([
+        { teamId: 'team-a', order: ['p-a1', 'p-a2'], cursor: 1 },
+        { teamId: 'team-b', order: ['p-b1'], cursor: 0 },
+      ]),
     );
 
-    expect(judge.judge).not.toHaveBeenCalled();
-    expect(response).toMatchObject({
-      score: 0,
-      commentAr: 'ما سجّل محاولة هالمرة!',
-      judgeSource: 'dsp-fallback',
-      clipId: null,
+    await expect(
+      controller.submitVoiceMimic('session-1', takeOf('again'), {
+        actor: actorA1,
+      }),
+    ).resolves.toEqual({ received: true });
+
+    expect(submitCommand.execute).not.toHaveBeenCalled();
+    expect(judging.start).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['a skip', { roundId: 'round-1', skip: true, assignmentSequence: 1 }],
+    [
+      'an empty take',
+      { roundId: 'round-1', audioBase64: '  ', assignmentSequence: 1 },
+    ],
+  ])('scores %s 0 without the judge', async (_name, body) => {
+    const { controller, judging, submitCommand } = makeFixture();
+
+    const response = await controller.submitVoiceMimic('session-1', body, {
+      actor: actorA1,
     });
-    expect(submitCommand.execute).toHaveBeenCalledWith(
+
+    expect(judging.start).not.toHaveBeenCalled();
+    expect(response).toEqual({
+      received: true,
+      snapshot: { sessionId: 'session-1', revision: 4 },
+    });
+    expect(commandsOf(submitCommand)).toEqual([
       expect.objectContaining({
         commandType: 'submit-estimate',
+        provenance: { serverOwned: true },
         payload: {
           value: 0,
           assignmentSequence: 1,
@@ -356,114 +339,81 @@ describe('ClosestVoiceMimicController', () => {
           voiceJudgeSource: 'dsp-fallback',
         },
       }),
-    );
+    ]);
   });
 
-  it('blocks unauthorized / unassigned participants BEFORE calling AI judge', async () => {
-    const { controller, judge, submitCommand } = makeFixture();
+  it.each([
+    [
+      'a player who is not the assigned one',
+      {},
+      takeOf('audio'),
+      actorA2,
+      'CLOSEST_NOT_ASSIGNED_PARTICIPANT',
+    ],
+    [
+      'a take over the size limit',
+      {},
+      takeOf('', {
+        audioBase64: Buffer.alloc(VOICE_MIMIC_CLIP_MAX_BYTES + 10, 5).toString(
+          'base64',
+        ),
+      }),
+      actorA1,
+      'VOICE_MIMIC_AUDIO_TOO_LARGE',
+    ],
+    [
+      'an item that is not a voice question',
+      { sliderMode: 'numeric-range' as const },
+      takeOf('audio'),
+      actorA1,
+      'VOICE_MIMIC_NOT_ACTIVE',
+    ],
+    [
+      'an item that is already revealed',
+      { phase: 'revealed' },
+      takeOf('audio'),
+      actorA1,
+      'MODE_COMMAND_UNAVAILABLE',
+    ],
+    [
+      'a take for another round',
+      {},
+      takeOf('audio', { roundId: 'round-0' }),
+      actorA1,
+      'GAMEPLAY_ROUND_MISMATCH',
+    ],
+  ])(
+    'refuses %s before spending a judge call',
+    async (_name, overrides, body, actor, code) => {
+      const { controller, judging, submitCommand } = makeFixture(overrides);
 
-    await expect(
-      controller.submitVoiceMimic(
-        'session-1',
-        {
-          roundId: 'round-1',
-          audioBase64: Buffer.from('audio').toString('base64'),
-        },
-        { actor: actorA2 },
-      ),
-    ).rejects.toMatchObject({ code: 'CLOSEST_NOT_ASSIGNED_PARTICIPANT' });
+      await expect(
+        controller.submitVoiceMimic('session-1', body, { actor }),
+      ).rejects.toMatchObject({ code });
 
-    expect(judge.judge).not.toHaveBeenCalled();
-    expect(submitCommand.execute).not.toHaveBeenCalled();
-  });
+      expect(judging.start).not.toHaveBeenCalled();
+      expect(submitCommand.execute).not.toHaveBeenCalled();
+    },
+  );
 
-  it('rejects audio exceeding 350 KB BEFORE calling AI judge', async () => {
-    const { controller, judge } = makeFixture();
-    const oversized = Buffer.alloc(VOICE_MIMIC_CLIP_MAX_BYTES + 10, 5);
-
-    await expect(
-      controller.submitVoiceMimic(
-        'session-1',
-        {
-          roundId: 'round-1',
-          audioBase64: oversized.toString('base64'),
-        },
-        { actor: actorA1 },
-      ),
-    ).rejects.toMatchObject({ code: 'VOICE_MIMIC_AUDIO_TOO_LARGE' });
-
-    expect(judge.judge).not.toHaveBeenCalled();
-  });
-
-  it('rejects non-voice-mimic items BEFORE calling AI judge', async () => {
-    const { controller, judge } = makeFixture({ sliderMode: 'numeric-range' });
-
-    await expect(
-      controller.submitVoiceMimic(
-        'session-1',
-        {
-          roundId: 'round-1',
-          audioBase64: Buffer.from('audio').toString('base64'),
-        },
-        { actor: actorA1 },
-      ),
-    ).rejects.toMatchObject({ code: 'VOICE_MIMIC_NOT_ACTIVE' });
-
-    expect(judge.judge).not.toHaveBeenCalled();
-  });
-
-  it('retries once on STALE_RUNTIME_REVISION if opponent committed while judging', async () => {
-    const { controller, submitCommand } = makeFixture();
+  it('tries again when a verdict for the other team commits at the same moment', async () => {
+    const { controller, judging, submitCommand } = makeFixture();
+    const stale = () =>
+      new LiveSessionDomainError('STALE_RUNTIME_REVISION', 'stale');
     (submitCommand.execute as jest.Mock)
-      // receive-voice-take
-      .mockResolvedValueOnce({ sessionId: 'session-1', revision: 4 })
-      .mockRejectedValueOnce(
-        new LiveSessionDomainError('STALE_RUNTIME_REVISION', 'stale'),
-      )
+      .mockRejectedValueOnce(stale())
+      .mockRejectedValueOnce(stale())
       .mockResolvedValueOnce({ sessionId: 'session-1', revision: 5 });
 
     const response = await controller.submitVoiceMimic(
       'session-1',
-      {
-        roundId: 'round-1',
-        audioBase64: Buffer.from('voice').toString('base64'),
-      },
+      takeOf('voice'),
       { actor: actorA1 },
     );
 
     expect(submitCommand.execute).toHaveBeenCalledTimes(3);
-    expect(response.score).toBe(86);
-  });
-
-  it('stops the clock before judging, and gives the time back if the judge fails', async () => {
-    const { controller, judge, submitCommand } = makeFixture();
-    const order: string[] = [];
-    (submitCommand.execute as jest.Mock).mockImplementation(
-      async (input: { commandType: string }) => {
-        order.push(input.commandType);
-        return { sessionId: 'session-1', revision: 4 };
-      },
-    );
-    (judge.judge as jest.Mock).mockImplementationOnce(async () => {
-      order.push('judge');
-      throw new VoiceMimicJudgeUnavailableError();
-    });
-
-    await expect(
-      controller.submitVoiceMimic(
-        'session-1',
-        {
-          roundId: 'round-1',
-          audioBase64: Buffer.from('voice').toString('base64'),
-        },
-        { actor: actorA1 },
-      ),
-    ).rejects.toMatchObject({ code: 'VOICE_MIMIC_JUDGE_UNAVAILABLE' });
-    expect(order).toEqual([
-      'receive-voice-take',
-      'judge',
-      'release-voice-take',
-    ]);
+    expect(response.received).toBe(true);
+    expect(judging.start).toHaveBeenCalledTimes(1);
   });
 
   describe('GET voice-mimic-clips/:clipId', () => {

@@ -111,6 +111,7 @@ interface ClosestResult {
   tie: boolean;
   /** Equal distance, and the point went to the team that answered first. */
   decidedBy?: "first-answer";
+  noScoreReason?: "voice-unjudged";
   voiceClips?: Record<string, string | null>;
   voiceComments?: Record<string, string | null>;
   voiceJudgeSources?: Record<string, "ai" | "dsp-fallback" | null>;
@@ -460,10 +461,10 @@ export function ClosestGameplayPanel({
   // submission status.
   const [sending, setSending] = useState(false);
   const [voiceError, setVoiceError] = useState<string | null>(null);
-  const [localVoiceSubmitted, setLocalVoiceSubmitted] = useState<{
-    score: number;
-    commentAr: string;
-  } | null>(null);
+  /** What this phone sent, until the server's own state says so too. */
+  const [localVoiceSubmitted, setLocalVoiceSubmitted] = useState<
+    "take" | "skip" | null
+  >(null);
   /**
    * Whether the player has actually chosen, as opposed to merely being shown a
    * slider.
@@ -510,8 +511,10 @@ export function ClosestGameplayPanel({
     typeof state.recordOpensAt === "string" ? state.recordOpensAt : undefined,
     revealed,
   );
-  // «تقليد الصوت» is played one team at a time; while a take is with the
-  // judge, that team's clock is stopped.
+  // «تقليد الصوت» is played one team at a time, and the judge works behind the
+  // play. Once both turns are over the room waits for it, without a clock.
+  const voiceVerdictPending =
+    voiceMimicQuestion && !revealed && state.voiceVerdictPending === true;
   const voiceTurnTeamId =
     typeof state.voiceTurnTeamId === "string" ? state.voiceTurnTeamId : null;
   const voiceJudgingTeamId =
@@ -544,7 +547,7 @@ export function ClosestGameplayPanel({
   const ownSubmittedValue =
     typeof state.ownSubmittedValue === "number"
       ? state.ownSubmittedValue
-      : localVoiceSubmitted?.score;
+      : undefined;
   const canSubmitAction =
     runtime.availableActions.includes("mode:submit-estimate") ||
     runtime.availableActions.includes("mode:submit-voice-mimic");
@@ -691,7 +694,7 @@ export function ClosestGameplayPanel({
           typeof state.assignmentSequence === "number"
             ? state.assignmentSequence
             : undefined;
-        const response = await submitClosestVoiceMimic(
+        await submitClosestVoiceMimic(
           runtime.sessionId,
           credential,
           {
@@ -700,19 +703,10 @@ export function ClosestGameplayPanel({
             ...(assignmentSequence !== undefined ? { assignmentSequence } : {}),
           },
         );
-        setLocalVoiceSubmitted({
-          score: response.score,
-          commentAr: response.commentAr,
-        });
+        setLocalVoiceSubmitted(payload.skip ? "skip" : "take");
         resync?.();
-      } catch (error) {
-        const code = (error as { response?: { data?: { code?: unknown } } })
-          ?.response?.data?.code;
-        setVoiceError(
-          code === "VOICE_MIMIC_JUDGE_UNAVAILABLE"
-            ? "الحكم ما ردّ هالمرة — اضغط «إرسال التقليد» مرة ثانية."
-            : "تعذّر إرسال التقليد. جرّب مرة ثانية أو تخطّ الجولة.",
-        );
+      } catch {
+        setVoiceError("تعذّر إرسال التقليد. جرّب مرة ثانية أو تخطّ الجولة.");
         setSending(false);
       }
     },
@@ -803,7 +797,10 @@ export function ClosestGameplayPanel({
       remainingMs !== undefined ? Math.max(0, Math.ceil(remainingMs / 1000)) : undefined,
     collecting: !revealed && !voiceListening && !voiceJudging,
     audioItem: item?.media?.type === "audio",
-    outcome: result && item ? { interactionId: item.id, correct: true } : undefined,
+    outcome:
+      result && item && !result.noScoreReason
+        ? { interactionId: item.id, correct: true }
+        : undefined,
   });
   // The way on after a reveal: the navigator's phone (or the host) may press;
   // a second tap waits for the room to move.
@@ -943,8 +940,14 @@ export function ClosestGameplayPanel({
           <ClosestTvVoiceReveal
             {...(scope ? { scope } : {})}
             progress={progress}
-            title={winnerId ? closestVoiceWinnerTitle(teamName(winnerId)) : prompt}
-            question={!winnerId}
+            title={
+              winnerId
+                ? closestVoiceWinnerTitle(teamName(winnerId))
+                : result.noScoreReason
+                  ? CLOSEST_COPY.voiceUnjudged
+                  : prompt
+            }
+            question={!winnerId && !result.noScoreReason}
             takes={[take(stageTeams[0]!), take(stageTeams[1]!)]}
             nav={nav}
             rayColor={rayColor}
@@ -1017,7 +1020,9 @@ export function ClosestGameplayPanel({
             ? form === "voice"
               ? closestVoiceWinnerTitle(teamName(winnerId))
               : closestNearerTitle(teamName(winnerId))
-            : CLOSEST_COPY.even)
+            : result.noScoreReason
+              ? CLOSEST_COPY.voiceUnjudged
+              : CLOSEST_COPY.even)
         }
         line={
           form === "number"
@@ -1092,16 +1097,21 @@ export function ClosestGameplayPanel({
       form === "hue" && colourShowing
         ? CLOSEST_COPY.showColour
         : form === "voice"
-          ? voiceListening
-            ? CLOSEST_COPY.hear
-            : closestVoiceTurnTitle(turnTeam.name)
+          ? voiceVerdictPending
+            ? CLOSEST_COPY.voiceJudging
+            : voiceListening
+              ? CLOSEST_COPY.hear
+              : closestVoiceTurnTitle(turnTeam.name)
           : prompt;
     return (
       <>
         {deciders.map((decider) => (
           <DeciderHighlight key={decider.slot} {...decider} />
         ))}
-        {form === "voice" && item?.media?.type === "audio" && item.media.url && (
+        {form === "voice" &&
+          !voiceVerdictPending &&
+          item?.media?.type === "audio" &&
+          item.media.url && (
           <div className="sr-only">
             <VoiceMimicReferenceAudio
               key={voiceTurnTeamId ?? "first"}
@@ -1151,7 +1161,7 @@ export function ClosestGameplayPanel({
           {...(form === "line" && ends ? { anchors: ends } : {})}
           {...(numberReferences ? { anchors: numberReferences } : {})}
           {...(item?.slider?.targetTranscript ? { transcript: item.slider.targetTranscript } : {})}
-          {...(form === "voice"
+          {...(form === "voice" && !voiceVerdictPending
             ? {
                 voiceTurn: {
                   now: turnTeam,
@@ -1172,20 +1182,39 @@ export function ClosestGameplayPanel({
     ? {
         name: teamName(otherTeamId),
         slot: teamIdentityOf(otherTeamId, allTeams).slot,
-        verb: submitted[otherTeamId]
-          ? form === "hue"
-            ? CLOSEST_COPY.lockedColour
-            : form === "line"
-              ? CLOSEST_COPY.lockedPlace
-              : CLOSEST_COPY.lockedNumber
-          : form === "hue"
-            ? CLOSEST_COPY.choosingColour
-            : CLOSEST_COPY.moving,
+        verb: form === "voice"
+          ? submitted[otherTeamId]
+            ? CLOSEST_COPY.voiceDone
+            : CLOSEST_COPY.voiceUpNow
+          : submitted[otherTeamId]
+            ? form === "hue"
+              ? CLOSEST_COPY.lockedColour
+              : form === "line"
+                ? CLOSEST_COPY.lockedPlace
+                : CLOSEST_COPY.lockedNumber
+            : form === "hue"
+              ? CLOSEST_COPY.choosingColour
+              : CLOSEST_COPY.moving,
       }
     : undefined;
+  if (voiceVerdictPending) {
+    return (
+      <RyoPhoneWaiting testId="closest-voice-judging">
+        {CLOSEST_COPY.voiceJudging}
+      </RyoPhoneWaiting>
+    );
+  }
   if (effectiveOwnSubmitted && actorTeamId) {
     const pick =
-      ownSubmittedValue === undefined ? (
+      form === "voice" ? (
+        localVoiceSubmitted === "take" ? (
+          CLOSEST_COPY.voiceSent
+        ) : localVoiceSubmitted === "skip" ? (
+          CLOSEST_COPY.voiceSkipped
+        ) : (
+          CLOSEST_COPY.voiceOwnDone
+        )
+      ) : ownSubmittedValue === undefined ? (
         "✓"
       ) : form === "hue" ? (
         <span
@@ -1207,15 +1236,10 @@ export function ClosestGameplayPanel({
         <bdi>{formatValue(ownSubmittedValue)}</bdi>
       );
     return (
-      <>
-        <ClosestPhoneLocked
-          pick={pick}
-          {...(otherTeam ? { otherTeam } : {})}
-        />
-        {localVoiceSubmitted?.commentAr && (
-          <p className="sr-only">{localVoiceSubmitted.commentAr}</p>
-        )}
-      </>
+      <ClosestPhoneLocked
+        pick={pick}
+        {...(otherTeam ? { otherTeam } : {})}
+      />
     );
   }
   if (form === "voice") {

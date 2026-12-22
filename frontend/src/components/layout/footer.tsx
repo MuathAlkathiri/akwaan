@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { InstallAppEntry } from "@/components/install/install-app-entry";
 import { SocialIcon } from "@/components/akwaan/social-icon";
 import { PRIMARY_SOCIAL_LINK, SOCIAL_LINKS } from "@/lib/social";
 import { SUPPORT_EMAIL } from "@/lib/support";
@@ -105,6 +106,7 @@ export function Footer() {
                   <FooterLink href={item.href}>{item.label}</FooterLink>
                 </li>
               ))}
+              <InstallAppEntry className={FOOTER_LINK_CLASS} />
             </FooterNav>
 
             <FooterNav id="footer-legal" title="الدعم والقانونية">
@@ -133,6 +135,9 @@ export function Footer() {
     </footer>
   );
 }
+
+const FOOTER_LINK_CLASS =
+  "inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2";
 
 /** One titled list of links, so both groups are built the same way. */
 function FooterNav({
@@ -172,7 +177,7 @@ function FooterLink({
       onClick={(event) =>
         href.includes("#") ? smoothScrollToHash(event, href) : undefined
       }
-      className="inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+      className={FOOTER_LINK_CLASS}
     >
       {children}
     </Link>

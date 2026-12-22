@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { trackEvent } from "@/lib/analytics";
 import apiClient from "@/lib/api/client";
 
 /** The week's free Matches during the launch month. */
@@ -89,7 +90,11 @@ export function useRedeemGiftCode() {
           { code },
         )
       ).data,
-    onSuccess: () =>
-      client.invalidateQueries({ queryKey: tokenBalanceQueryKey }),
+    onSuccess: () => {
+      // Counted here, under every code field (the home strip, the
+      // out-of-matches dialog, the buy panel), so each success counts once.
+      trackEvent("gift_code_redeemed");
+      return client.invalidateQueries({ queryKey: tokenBalanceQueryKey });
+    },
   });
 }

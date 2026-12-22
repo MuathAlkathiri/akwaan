@@ -24,7 +24,10 @@ import {
 } from 'class-validator';
 import { Request, Response } from 'express';
 import { JwtPayload } from '../../auth/auth.types';
-import { LIVE_SESSION_CLOCK, LiveSessionClock } from '../application/live-session-clock';
+import {
+  LIVE_SESSION_CLOCK,
+  LiveSessionClock,
+} from '../application/live-session-clock';
 import { LiveSessionActor } from '../application/live-session-actor';
 import { ParticipantCredentialService } from '../application/participant-credential.service';
 import { eligibleParticipantsOf } from '../application/start-top5.use-case';
@@ -33,16 +36,11 @@ import {
   VOICE_MIMIC_CLIP_MAX_BYTES,
   VoiceMimicClipStore,
 } from '../application/voice-mimic-clip.store';
-import {
-  settleHeadToHead,
-  VoiceMimicJudgeService,
-  VoiceMimicJudgeUnavailableError,
-} from '../application/voice-mimic-judge.service';
+import { VoiceMimicJudgingService } from '../application/voice-mimic-judging.service';
 import {
   CLOSEST_MODE_KEY,
   ClosestRuntimeItem,
   closestAnswerAction,
-  VoiceMimicJudgeSource,
 } from '../domain/closest-gameplay.plugin';
 import {
   GAMEPLAY_RUNTIME_REPOSITORY,
@@ -75,6 +73,8 @@ const STALE_RETRY_CODES = new Set([
   'STALE_RUNTIME_REVISION',
   'CONCURRENT_UPDATE',
 ]);
+/** Verdicts for the other team can commit while a take is being received. */
+const COMMIT_ATTEMPTS = 5;
 
 export class SubmitVoiceMimicDto {
   @IsOptional()
@@ -176,13 +176,18 @@ export class ClosestVoiceMimicController {
     private readonly sessions: LiveGameSessionRepository,
     @Inject(LIVE_SESSION_CLOCK)
     private readonly clock: LiveSessionClock,
-    private readonly judge: VoiceMimicJudgeService,
+    private readonly judging: VoiceMimicJudgingService,
     private readonly clips: VoiceMimicClipStore,
     private readonly submitCommand: SubmitGameplayCommand,
     private readonly participantCredentials: ParticipantCredentialService,
     private readonly jwt: JwtService,
   ) {}
 
+  /**
+   * Takes one team's recording. The turn ends as soon as the take is
+   * committed, and the answer never carries a score: the judge works behind
+   * the play and both scores appear together at the reveal.
+   */
   @UseGuards(ParticipantCredentialGuard)
   @Post('voice-mimic')
   async submitVoiceMimic(
@@ -244,13 +249,17 @@ export class ClosestVoiceMimicController {
       );
     }
 
-    // Pre-validate team action assignment BEFORE spending any AI judge call.
+    // Everything is checked before a take is kept or a judge call is spent.
     const teams = JSON.parse(String(modeState.teamIdsJson ?? '[]')) as string[];
-    const answers = JSON.parse(
-      String(modeState.answersJson ?? '{}'),
-    ) as Record<string, number>;
     const assignments = parseTeamActionAssignments(modeState.teamActionJson);
     const participantId = participant.actor.participantId;
+    const submittedBy = JSON.parse(
+      String(modeState.submittedByJson ?? '{}'),
+    ) as Record<string, string>;
+    if (Object.values(submittedBy).includes(participantId)) {
+      // The same take again, after a lost answer: it is already in.
+      return { received: true as const };
+    }
     const teamId = teams.find(
       (id) =>
         assignmentFor(assignments, closestAnswerAction(id))?.participantId ===
@@ -271,189 +280,65 @@ export class ClosestVoiceMimicController {
         ? { sequence: body.assignmentSequence }
         : {}),
     });
-    if (answers[teamId] !== undefined) {
-      throw new LiveSessionDomainError(
-        'CLOSEST_TEAM_ALREADY_SUBMITTED',
-        'This team already submitted an estimate',
-      );
-    }
 
-    const rawAudio = body.audioBase64?.trim() ?? '';
-    const isSkip = body.skip === true || !rawAudio;
     const roundId = body.roundId ?? activeRound.id;
+    const sequence: Record<string, number> =
+      typeof body.assignmentSequence === 'number'
+        ? { assignmentSequence: body.assignmentSequence }
+        : {};
+    const rawAudio = body.audioBase64?.trim() ?? '';
+    const take =
+      body.skip === true || !rawAudio
+        ? null
+        : parseBase64Audio(rawAudio, body.mimeType);
 
-    if (isSkip) {
-      const snapshot = await this.submitEstimateWithRetry({
+    if (!take || take.buffer.length === 0) {
+      const snapshot = await this.executeWithRetry({
         sessionId,
         roundId,
         actor: participant.actor,
-        value: 0,
-        assignmentSequence: body.assignmentSequence,
-        voiceCommentAr: SKIP_COMMENT_AR,
-        voiceJudgeSource: 'dsp-fallback',
+        commandType: 'submit-estimate',
+        payload: {
+          value: 0,
+          ...sequence,
+          voiceCommentAr: SKIP_COMMENT_AR,
+          voiceJudgeSource: 'dsp-fallback',
+        },
       });
-      return {
-        score: 0,
-        commentAr: SKIP_COMMENT_AR,
-        judgeSource: 'dsp-fallback' as const,
-        clipId: null,
-        snapshot,
-      };
+      return { received: true as const, snapshot };
     }
 
-    const decoded = parseBase64Audio(rawAudio, body.mimeType);
-    if (decoded.buffer.length === 0) {
-      const snapshot = await this.submitEstimateWithRetry({
-        sessionId,
-        roundId,
-        actor: participant.actor,
-        value: 0,
-        assignmentSequence: body.assignmentSequence,
-        voiceCommentAr: SKIP_COMMENT_AR,
-        voiceJudgeSource: 'dsp-fallback',
-      });
-      return {
-        score: 0,
-        commentAr: SKIP_COMMENT_AR,
-        judgeSource: 'dsp-fallback' as const,
-        clipId: null,
-        snapshot,
-      };
-    }
-
-    // Stop this team's clock the moment its take is in: judging can take
-    // longer than the seconds the team had left.
-    await this.executeWithRetry({
-      sessionId,
-      roundId,
-      actor: participant.actor,
-      commandType: 'receive-voice-take',
-      payload:
-        typeof body.assignmentSequence === 'number'
-          ? { assignmentSequence: body.assignmentSequence }
-          : {},
-    });
-
-    // The other team's take, when it is already in and was heard by the
-    // model: the two are then compared side by side, while this take is
-    // judged, so the head-to-head adds no waiting.
-    const rival = this.rivalTake(sessionId, modeState, teams, teamId, answers);
-    const referenceAudioUrl = extractReferenceAudioUrl(currentItem.media);
-    const clipKind = currentItem.slider.clipKind ?? 'speech';
-    const promptAr = extractPromptAr(currentItem.prompt);
-
-    let judged;
-    let headToHead: 'first' | 'second' | null = null;
+    const clipId = this.clips.save({ sessionId, teamId, ...take });
+    let snapshot;
     try {
-      [judged, headToHead] = await Promise.all([
-        this.judge.judge({
-          referenceAudioUrl,
-          attemptBuffer: decoded.buffer,
-          attemptMimeType: decoded.mimeType,
-          clipKind,
-          promptAr,
-          targetTranscript: currentItem.slider.targetTranscript,
-          attemptDurationMs: body.durationMs,
-        }),
-        rival
-          ? this.judge
-              .compareTakes({
-                referenceAudioUrl,
-                first: rival.clip,
-                second: { buffer: decoded.buffer, mimeType: decoded.mimeType },
-                clipKind,
-                promptAr,
-              })
-              .catch(() => null)
-          : Promise.resolve(null),
-      ]);
-    } catch (error) {
-      // Nothing is recorded: the team gets its remaining time back and can
-      // send the same take again.
-      await this.executeWithRetry({
+      snapshot = await this.executeWithRetry({
         sessionId,
         roundId,
         actor: participant.actor,
-        commandType: 'release-voice-take',
-        payload:
-          typeof body.assignmentSequence === 'number'
-            ? { assignmentSequence: body.assignmentSequence }
-            : {},
-      }).catch(() => undefined);
-      if (error instanceof VoiceMimicJudgeUnavailableError) {
-        throw new LiveSessionDomainError(
-          'VOICE_MIMIC_JUDGE_UNAVAILABLE',
-          'The voice judge is unavailable right now; send the take again',
-        );
-      }
+        commandType: 'receive-voice-take',
+        payload: { voiceClipId: clipId, ...sequence },
+      });
+    } catch (error) {
+      this.clips.delete(sessionId, clipId);
       throw error;
     }
 
-    // Each take keeps its own comment; only this take's number moves, and
-    // only when the side-by-side listen disagrees with the two scores.
-    if (rival && judged.source === 'ai') {
-      judged = {
-        ...judged,
-        score: settleHeadToHead({
-          firstScore: rival.score,
-          secondScore: judged.score,
-          winner: headToHead,
-        }),
-      };
-    }
-
-    const clipId = this.clips.save({
-      sessionId,
-      teamId,
-      buffer: decoded.buffer,
-      mimeType: decoded.mimeType,
-    });
-
-    const snapshot = await this.submitEstimateWithRetry({
+    this.judging.start({
       sessionId,
       roundId,
-      actor: participant.actor,
-      value: judged.score,
-      assignmentSequence: body.assignmentSequence,
-      voiceClipId: clipId,
-      voiceCommentAr: judged.commentAr,
-      voiceJudgeSource: judged.source,
-    });
-
-    return {
-      score: judged.score,
-      commentAr: judged.commentAr,
-      judgeSource: judged.source,
+      itemId: currentItem.id,
+      teamId,
       clipId,
-      snapshot,
-    };
-  }
-
-  /** The other team's model-judged take on this item, if it is still held. */
-  private rivalTake(
-    sessionId: string,
-    modeState: Record<string, unknown>,
-    teams: string[],
-    teamId: string,
-    answers: Record<string, number>,
-  ): { score: number; clip: { buffer: Buffer; mimeType: string } } | null {
-    const rivalTeamId = teams.find((id) => id !== teamId);
-    if (!rivalTeamId || typeof answers[rivalTeamId] !== 'number') return null;
-    let meta: Record<string, { clipId?: unknown; judgeSource?: unknown }>;
-    try {
-      meta = JSON.parse(String(modeState.voiceMetaJson ?? '{}'));
-    } catch {
-      return null;
-    }
-    const rivalMeta = meta?.[rivalTeamId];
-    if (
-      rivalMeta?.judgeSource !== 'ai' ||
-      typeof rivalMeta.clipId !== 'string'
-    ) {
-      return null;
-    }
-    const clip = this.clips.get(sessionId, rivalMeta.clipId);
-    return clip ? { score: answers[rivalTeamId], clip } : null;
+      take,
+      brief: {
+        referenceAudioUrl: extractReferenceAudioUrl(currentItem.media),
+        clipKind: currentItem.slider.clipKind ?? 'speech',
+        promptAr: extractPromptAr(currentItem.prompt),
+        targetTranscript: currentItem.slider.targetTranscript,
+      },
+      durationMs: body.durationMs,
+    });
+    return { received: true as const, snapshot };
   }
 
   @Get('voice-mimic-clips/:clipId')
@@ -510,33 +395,6 @@ export class ClosestVoiceMimicController {
     throw new LiveSessionForbiddenError();
   }
 
-  private submitEstimateWithRetry(input: {
-    sessionId: string;
-    roundId: string;
-    actor: LiveSessionActor;
-    value: number;
-    assignmentSequence?: number;
-    voiceClipId?: string;
-    voiceCommentAr: string;
-    voiceJudgeSource: VoiceMimicJudgeSource;
-  }) {
-    return this.executeWithRetry({
-      sessionId: input.sessionId,
-      roundId: input.roundId,
-      actor: input.actor,
-      commandType: 'submit-estimate',
-      payload: {
-        value: input.value,
-        ...(typeof input.assignmentSequence === 'number'
-          ? { assignmentSequence: input.assignmentSequence }
-          : {}),
-        ...(input.voiceClipId ? { voiceClipId: input.voiceClipId } : {}),
-        voiceCommentAr: input.voiceCommentAr,
-        voiceJudgeSource: input.voiceJudgeSource,
-      },
-    });
-  }
-
   private async executeWithRetry(input: {
     sessionId: string;
     roundId: string;
@@ -544,7 +402,7 @@ export class ClosestVoiceMimicController {
     commandType: string;
     payload: Record<string, string | number>;
   }) {
-    for (let attempt = 0; attempt < 2; attempt += 1) {
+    for (let attempt = 0; attempt < COMMIT_ATTEMPTS; attempt += 1) {
       const freshSession = await this.sessions.findById(input.sessionId);
       if (!freshSession) throw new LiveSessionNotFoundError(input.sessionId);
       const freshRuntime = await this.runtimes.findBySessionId(input.sessionId);
@@ -553,19 +411,23 @@ export class ClosestVoiceMimicController {
       }
 
       try {
-        return await this.submitCommand.execute({
-          sessionId: input.sessionId,
-          roundId: input.roundId,
-          actor: input.actor,
-          commandId: randomUUID(),
-          expectedSessionRevision: freshSession.revision,
-          expectedRuntimeRevision: freshRuntime.revision,
-          commandType: input.commandType,
-          payload: input.payload,
-        });
+        // The server's own commands: a phone cannot send them itself.
+        return await this.submitCommand.execute(
+          {
+            sessionId: input.sessionId,
+            roundId: input.roundId,
+            actor: input.actor,
+            commandId: randomUUID(),
+            expectedSessionRevision: freshSession.revision,
+            expectedRuntimeRevision: freshRuntime.revision,
+            commandType: input.commandType,
+            payload: input.payload,
+          },
+          { serverOwned: true },
+        );
       } catch (error) {
         if (
-          attempt === 0 &&
+          attempt < COMMIT_ATTEMPTS - 1 &&
           error instanceof LiveSessionDomainError &&
           STALE_RETRY_CODES.has(error.code)
         ) {

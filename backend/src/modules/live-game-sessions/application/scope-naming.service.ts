@@ -61,4 +61,23 @@ export class ScopeNamingService {
       return {};
     }
   }
+
+  /** The World and Scope one item belongs to, as far as they are known. */
+  async placeOf(itemId: string): Promise<{
+    worldId: string | null;
+    scopeId: string | null;
+    scopeName: string | null;
+  }> {
+    try {
+      const [item] = await this.items.findByIds([itemId]);
+      const names = await this.nameByItemId([itemId]);
+      return {
+        worldId: item?.worldId ? String(item.worldId) : null,
+        scopeId: item?.scopeId ? String(item.scopeId) : null,
+        scopeName: names[itemId] ?? null,
+      };
+    } catch {
+      return { worldId: null, scopeId: null, scopeName: null };
+    }
+  }
 }

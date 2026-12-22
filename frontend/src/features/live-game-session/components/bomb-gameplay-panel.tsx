@@ -17,7 +17,10 @@ import {
   type BombVoiceState,
   useBombVoiceInput,
 } from "../hooks/use-bomb-voice-input";
-import type { VoiceAttemptMeta } from "../hooks/use-voice-input";
+import type {
+  VoiceAttemptMeta,
+  VoiceMicStatus,
+} from "../hooks/use-voice-input";
 import { useTeamClockDisplay } from "../hooks/use-team-clock-display";
 import { countdownSeconds } from "../match/components/countdown-urgency";
 import { useCountdownSurface } from "../match/components/countdown-presentation";
@@ -350,6 +353,10 @@ export function BombGameplayPanel({
   const voiceMetaRef = useRef<() => VoiceAttemptMeta | undefined>(
     () => undefined,
   );
+  // What the mic is doing when the player types instead.
+  const micStatusRef = useRef<() => VoiceMicStatus | undefined>(
+    () => undefined,
+  );
   const [acknowledged, setAcknowledged] = useState(0);
   const [notice, setNotice] = useState<AnswerNotice>();
   // What the server judged wrong, in the player's own words. With the mic on,
@@ -645,7 +652,9 @@ export function BombGameplayPanel({
         .filter((alternative) => alternative && alternative !== trimmed);
       // What the phone measured about this attempt, for the server's log.
       const clientJson = JSON.stringify(
-        spoken ? (voiceMetaRef.current() ?? { src: "final" }) : { src: "typed" },
+        spoken
+          ? (voiceMetaRef.current() ?? { src: "final" })
+          : { src: "typed", ...micStatusRef.current() },
       );
       try {
         gameplayCommand(
@@ -761,6 +770,7 @@ export function BombGameplayPanel({
     onReading: offerReading,
   });
   voiceMetaRef.current = voice.meta ?? (() => undefined);
+  micStatusRef.current = voice.micStatus ?? (() => undefined);
 
   function submit(event: FormEvent) {
     event.preventDefault();

@@ -18,6 +18,7 @@ interface ClosestRevealedResult {
   answers?: Record<string, number | null>;
   distances: Record<string, number | null>;
   winnerTeamId: string | null;
+  noScoreReason?: "voice-unjudged";
   resolvedAt: string;
   voiceComments?: Record<string, string | null>;
 }
@@ -29,7 +30,8 @@ interface ClosestRevealedResult {
  * applies the smallest distance and, on an equal distance, the team that locked
  * in first. A tie the server left undecided is still `correct` — both teams
  * were right to the same degree — with no single team named. Only when neither
- * team sent an estimate is it `nobody`.
+ * team sent an estimate is it `nobody`. A voice take the judge could not score
+ * has no verdict at all, so it makes no moment.
  *
  * The value is written the way the panel writes it, from the item's authored
  * slider on the same state: a unit, grouping, or a bare calendar year. A colour
@@ -45,7 +47,8 @@ export const closestRevealAdapter: RevealAdapter = (state) => {
   if (
     !result ||
     typeof result.resolvedAt !== "string" ||
-    typeof result.correctValue !== "number"
+    typeof result.correctValue !== "number" ||
+    result.noScoreReason
   ) {
     return undefined;
   }

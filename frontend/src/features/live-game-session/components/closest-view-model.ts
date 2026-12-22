@@ -33,6 +33,8 @@ export interface ClosestRevealResult {
   winnerTeamId: string | null;
   tie: boolean;
   decidedBy?: "first-answer";
+  /** A take the judge could not score: nobody's item, and not a tie. */
+  noScoreReason?: "voice-unjudged";
   /** Between-anchors only: the answer's name, when the author gave one. */
   answerLabel?: string;
   voiceClips?: Record<string, string | null>;
@@ -68,6 +70,14 @@ export const CLOSEST_COPY = {
   nextPhone: "السؤال اللي بعده",
   results: "شوفوا النتيجة",
   even: "تعادل",
+  // «تقليد الصوت»: the judge works behind the play.
+  voiceDone: "خلّصوا دورهم",
+  voiceUpNow: "دورهم الحين",
+  voiceSent: "وصل صوتك",
+  voiceSkipped: "تخطّيتوا دوركم",
+  voiceOwnDone: "خلّصتوا دوركم",
+  voiceJudging: "نحكم بين الصوتين…",
+  voiceUnjudged: "ما قدرنا نحكم هالمرة، ولا نقطة لأحد",
 } as const;
 
 /** «معذه أقرب!»: on a phone after the reveal. */

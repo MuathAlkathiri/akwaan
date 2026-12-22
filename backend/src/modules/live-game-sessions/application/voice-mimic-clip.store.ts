@@ -89,6 +89,12 @@ export class VoiceMimicClipStore {
     };
   }
 
+  delete(sessionId: string, clipId: string): void {
+    if (this.entries.get(clipId)?.sessionId === sessionId) {
+      this.entries.delete(clipId);
+    }
+  }
+
   purgeSession(sessionId: string): void {
     for (const [clipId, entry] of this.entries.entries()) {
       if (entry.sessionId === sessionId) {
