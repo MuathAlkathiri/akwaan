@@ -50,6 +50,12 @@ vi.mock("@/features/live-game-session/hooks/use-bomb-voice-input", () => ({
       start: vi.fn(),
       stop: vi.fn(),
       toggleMute: vi.fn(),
+      micStatus: () => ({
+        state: "error",
+        eng: "ios",
+        engines: 3,
+        errors: ["audio-capture"],
+      }),
     };
   },
 }));
@@ -262,6 +268,21 @@ describe("the acting phone", () => {
       },
       expect.anything(),
     );
+  });
+
+  it("tells the server what the mic was doing when an answer is typed", () => {
+    const { cmd } = renderPhone();
+    fireEvent.change(screen.getByTestId("bomb-phone-answer"), {
+      target: { value: "طوكيو" },
+    });
+    fireEvent.click(screen.getByTestId("bomb-phone-submit"));
+    expect(JSON.parse(cmd.mock.calls[0][1].payload.clientJson)).toEqual({
+      src: "typed",
+      state: "error",
+      eng: "ios",
+      engines: 3,
+      errors: ["audio-capture"],
+    });
   });
 
   it("skips with the canonical command and never subtracts time itself", () => {

@@ -782,11 +782,13 @@ describe('Bomb gameplay rules', () => {
       const typedMiss = run('submit-answer', {
         answer: 'خطأ',
         itemIndex: 0,
-        clientJson: JSON.stringify({ src: 'typed' }),
+        clientJson: JSON.stringify({ src: 'typed', state: 'listening' }),
       });
       expect(typedMiss.eventType).toBe('bomb-answer-incorrect');
+      // Why the player typed: what the mic was doing at that moment.
       expect(JSON.parse(String(typedMiss.eventPayload.mic))).toEqual({
         src: 'typed',
+        state: 'listening',
       });
       expect(typedMiss.eventPayload).not.toHaveProperty('correctAnswer');
 
