@@ -286,6 +286,11 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'lock-la-tahriqha-dish',
   'advance-la-tahriqha',
   'expire-la-tahriqha-dish',
+  // رسالة من المسافر: the pin, its lock, the server's wake-up, and moving on.
+  'place-travel-call-pin',
+  'lock-travel-call-pin',
+  'expire-travel-call',
+  'advance-travel-call',
   // اقرأ خصمك: replay the shared audio clip. Presentation only — it moves no
   // phase, no clock and no score.
   'request-ryo-replay',

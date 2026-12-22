@@ -53,6 +53,7 @@ import { ODD_PIECE_MODE_KEY } from '../domain/odd-piece-hotspot-gameplay.plugin'
 import { LAQATHA_MODE_KEY } from '../domain/laqatha-gameplay.plugin';
 import { EKSHIFNI_MODE_KEY } from '../domain/ekshifni-gameplay.plugin';
 import { LA_TAHRIQHA_MODE_KEY } from '../domain/la-tahriqha-gameplay.plugin';
+import { TRAVEL_CALL_MODE_KEY } from '../domain/travel-call-gameplay.plugin';
 import { FIRST_NOTE_MODE_KEY } from '../domain/first-note-gameplay.plugin';
 import { MOVING_XO_MODE_KEY } from '../domain/moving-xo-board';
 import { QASSA_ATHAR_MODE_KEY } from '../domain/qassa-athar-gameplay.plugin';
@@ -537,6 +538,11 @@ export class SubmitGameplayCommand {
         command,
         now,
       );
+      const travelCallTerminal = this.completeTravelCallIfTerminal(
+        runtime,
+        command,
+        now,
+      );
       const movingXoTerminal = this.completeMovingXoIfTerminal(
         runtime,
         command,
@@ -565,6 +571,7 @@ export class SubmitGameplayCommand {
           firstNoteTerminal ||
           ekshifniTerminal ||
           laTahriqhaTerminal ||
+          travelCallTerminal ||
           movingXoTerminal ||
           qassaAtharTerminal,
       };
@@ -1130,6 +1137,36 @@ export class SubmitGameplayCommand {
         commandId: `${command.commandId}:round-complete`,
         actorId: command.actor.actorId,
         reason: 'la-tahriqha-three-dishes-completed',
+        result: {
+          resultJson: state.runtimeState.resultJson,
+          resultsJson: state.runtimeState.resultsJson,
+        },
+        now,
+      });
+    }
+    runtime.complete(
+      `${command.commandId}:runtime-complete`,
+      command.actor.actorId,
+      now,
+    );
+    return true;
+  }
+
+  private completeTravelCallIfTerminal(
+    runtime: import('../domain/gameplay-runtime').GameplayRuntime,
+    command: GameplayRuntimeCommand,
+    now: Date,
+  ): boolean {
+    if (runtime.modeKey !== TRAVEL_CALL_MODE_KEY) return false;
+    const state = runtime.serialize();
+    if (state.runtimeState.phase !== 'completed') return false;
+    const round = state.activeRound;
+    if (round) {
+      runtime.completeRound({
+        roundId: round.id,
+        commandId: `${command.commandId}:round-complete`,
+        actorId: command.actor.actorId,
+        reason: 'travel-call-three-rounds-completed',
         result: {
           resultJson: state.runtimeState.resultJson,
           resultsJson: state.runtimeState.resultsJson,

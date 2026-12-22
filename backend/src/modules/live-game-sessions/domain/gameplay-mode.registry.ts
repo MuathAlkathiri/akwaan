@@ -19,6 +19,7 @@ import { EKSHIFNI_GAMEPLAY_PLUGIN } from './ekshifni-gameplay.plugin';
 import { LA_TAHRIQHA_GAMEPLAY_PLUGIN } from './la-tahriqha-gameplay.plugin';
 import { MOVING_XO_GAMEPLAY_PLUGIN } from './moving-xo-gameplay.plugin';
 import { QASSA_ATHAR_GAMEPLAY_PLUGIN } from './qassa-athar-gameplay.plugin';
+import { TRAVEL_CALL_GAMEPLAY_PLUGIN } from './travel-call-gameplay.plugin';
 
 @Injectable()
 export class GameplayModeRegistry {
@@ -111,6 +112,13 @@ export class GameplayModeRegistry {
         LA_TAHRIQHA_GAMEPLAY_PLUGIN.version,
       ),
       LA_TAHRIQHA_GAMEPLAY_PLUGIN,
+    ],
+    [
+      this.registryKey(
+        TRAVEL_CALL_GAMEPLAY_PLUGIN.key,
+        TRAVEL_CALL_GAMEPLAY_PLUGIN.version,
+      ),
+      TRAVEL_CALL_GAMEPLAY_PLUGIN,
     ],
     [
       this.registryKey(
