@@ -16,10 +16,13 @@ const mocks = vi.hoisted(() => ({
   scopes: [] as PlayableScope[],
   isAuthenticated: true,
   push: vi.fn(),
+  trackEvent: vi.fn(),
   createConfiguredMatch: vi.fn(),
   /** Questions left per World for this account; unknown unless a test says. */
   remaining: undefined as Map<string, number> | undefined,
 }));
+
+vi.mock("@/lib/analytics", () => ({ trackEvent: mocks.trackEvent }));
 
 vi.mock("@/features/worlds/api/world-remaining", () => ({
   useWorldRemaining: () => ({ data: mocks.remaining }),
@@ -535,11 +538,39 @@ describe("home is a dashboard of Worlds", () => {
 });
 
 describe("the hero's solo trial link", () => {
-  it("offers a game against مقمق at plain /try", () => {
+  const trialLink = () => {
     renderHome();
-    const link = screen.getByTestId("hero-solo-trial");
+    mocks.trackEvent.mockClear();
+    return screen.getByTestId("hero-solo-trial");
+  };
+  const auxClick = (link: HTMLElement, button: number) =>
+    fireEvent(link, new MouseEvent("auxclick", { bubbles: true, button }));
+
+  it("offers a game against مقمق at plain /try", () => {
+    const link = trialLink();
     expect(link).toHaveAttribute("href", "/try");
     expect(link).toHaveTextContent("العب ضد مقمق");
     expect(link).toHaveTextContent("تجربة لحالك، بدون تسجيل");
+  });
+
+  it.each([
+    ["a normal press", {}],
+    ["a ctrl click", { ctrlKey: true }],
+    ["a cmd click", { metaKey: true }],
+  ])("counts %s once", (_name, init) => {
+    fireEvent.click(trialLink(), init);
+    expect(mocks.trackEvent.mock.calls).toEqual([["demo_cta_click"]]);
+  });
+
+  it("counts a middle click once", () => {
+    auxClick(trialLink(), 1);
+    expect(mocks.trackEvent.mock.calls).toEqual([["demo_cta_click"]]);
+  });
+
+  it("does not count a right click", () => {
+    const link = trialLink();
+    auxClick(link, 2);
+    fireEvent.contextMenu(link);
+    expect(mocks.trackEvent).not.toHaveBeenCalled();
   });
 });

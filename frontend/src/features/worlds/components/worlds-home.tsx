@@ -31,6 +31,7 @@ import {
   type DraftOccurrence,
   type MatchSetupDraft,
 } from "@/features/match-setup/state/match-setup-draft";
+import { trackEvent } from "@/lib/analytics";
 import { useMatchSetup } from "@/features/match-setup/state/use-match-setup";
 import { extractJoinCode } from "@/lib/share";
 import { SOCIAL_LINKS } from "@/lib/social";
@@ -507,6 +508,11 @@ function AkwaanHero({
         <Link
           href="/try"
           data-testid="hero-solo-trial"
+          onClick={() => trackEvent("demo_cta_click")}
+          // A middle click opens a new tab without firing `click`.
+          onAuxClick={(event) => {
+            if (event.button === 1) trackEvent("demo_cta_click");
+          }}
           className="me-1.5 flex min-h-[3.375rem] items-center justify-center gap-3 rounded-full border-[2.5px] border-brand-navy bg-white px-6 py-2 text-brand-navy shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform duration-150 hover:-translate-y-0.5"
         >
           <LobbyMonster className="h-11 w-auto shrink-0" />
