@@ -26,6 +26,7 @@ Read 2026-12-20. **72 questions: 22 مين أقرب, 50 اقرأ خصمك.** Eve
 - اقرأ خصمك: `options[0]` is right; `wrongOptions` says why each other option is wrong, with a source where one was needed and reasoning otherwise.
 - مين أقرب: one slider per template, so the range says nothing about the answer.
 - `subject[0]` is the film. It decides how a batch is spread, so it keeps the spelling of the earlier banks.
+- **Film names (owner, 2026-12-22):** the Arabic series name with the film's number in release order, then the English subtitle: `«هاري بوتر 2» (Chamber of Secrets)`. Narnia is numbered by film, not by book. Jumanji has no numbers: the 1995 film is «جومانجي» الأول, the others `«جومانجي» (Welcome to the Jungle)` and `«جومانجي» (The Next Level)`. The first Fantastic Beasts is `«وحوش مذهلة» (Fantastic Beasts)`.
 - `difficulty` and `reasons` are judgements, not sourced facts.
 - **Pausing:** a dull template stops alone with `"status": "paused"` on that variant in `KNOWLEDGE.md`; a family stops the same way.
 
