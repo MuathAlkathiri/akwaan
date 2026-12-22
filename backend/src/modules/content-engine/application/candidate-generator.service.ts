@@ -2363,6 +2363,41 @@ export interface CandidateAuthoring {
     cognitiveTask?: string;
   };
 }
+/**
+ * What the model wrote about the picture or sound it asked for: the words
+ * that decide what a player would see or hear.
+ */
+const shownIntentWords = (authoring?: CandidateAuthoring): string[] => {
+  const { mediaIntent, audioIntent } = authoring ?? {};
+  return [
+    mediaIntent?.subject,
+    mediaIntent?.subjectAr,
+    audioIntent?.subject,
+    audioIntent?.subjectAr,
+  ].filter((value): value is string => Boolean(value));
+};
+/**
+ * The authoring without the model's remarks on an item whose note was about
+ * something else: its reasons and its estimate, the picture's description,
+ * and, on a text question, the whole picture or sound it asked for.
+ */
+const withoutModelRemarks = (
+  authoring: CandidateAuthoring | undefined,
+  textSlot: boolean,
+): CandidateAuthoring => {
+  const kept = { ...(authoring ?? {}) };
+  delete kept.distractorRationale;
+  delete kept.estimatedConfidence;
+  delete kept.difficultyJustification;
+  if (textSlot) {
+    delete kept.mediaIntent;
+    delete kept.audioIntent;
+  } else if (kept.mediaIntent) {
+    kept.mediaIntent = { ...kept.mediaIntent };
+    delete kept.mediaIntent.altText;
+  }
+  return kept;
+};
 /** Trimmed string, or undefined for anything empty or non-string. */
 const text = (raw: unknown): string | undefined =>
   typeof raw === 'string' && raw.trim() ? raw.trim() : undefined;
@@ -3674,16 +3709,25 @@ export class CandidateGeneratorService {
         // A question the slot's template fixed is not the model's to word,
         // so only the concept is held to the subject (the same sentence the
         // screen holds the item to, below).
+        // A text question shows no picture, so one the model asked for is
+        // not held against it; it is dropped below when the note was off.
+        const textSlot = assignedSlot?.evidenceType === 'none';
         bankSubject = familyBankSubjectCheck(
           banked.entry,
           {
             concept: (authoring as { concept?: unknown } | undefined)?.concept,
             prompt: written.prompt,
+            shown: textSlot ? [] : shownIntentWords(authoring),
           },
           fcPlan?.fixedPrompt ??
             picturePlan?.record.prompt ??
             assignedSlot?.variantPrompt,
         );
+        // The note was about something else and the bank fixed the question:
+        // nothing the model wrote beside that note is kept.
+        if (bankSubject?.ignoredConcept !== undefined) {
+          authoring = withoutModelRemarks(authoring, textSlot);
+        }
         // The concept is the entry's brief and the claims the fact check
         // reads are the sources' own words, never the model's paraphrase
         // («commonly cited as about 62 km/h»).
