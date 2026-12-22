@@ -188,6 +188,14 @@ const plain = (value: string): string =>
     .trim()
     .toLowerCase();
 
+/** The game's own contract, but for the photo, which is found later. */
+export const travelCallContractProblems = (
+  payload: Partial<TravelCallPayload> | undefined,
+): TravelCallProblem[] =>
+  validateTravelCallPayload(payload, undefined)
+    .filter((issue) => issue.code !== 'TRAVEL_CALL_IMAGE_REQUIRED')
+    .map((issue) => ({ code: issue.code, detail: issue.message }));
+
 /** What stops a written place, before anyone pays to check its facts. */
 export function travelCallPlaceProblems(
   input: AssembledTravelCallPlace & {
@@ -196,13 +204,7 @@ export function travelCallPlaceProblems(
   },
 ): TravelCallProblem[] {
   const { payload, quotes, record, article } = input;
-  // The photo is found later, so its absence is not the writer's problem.
-  const problems: TravelCallProblem[] = validateTravelCallPayload(
-    payload,
-    undefined,
-  )
-    .filter((issue) => issue.code !== 'TRAVEL_CALL_IMAGE_REQUIRED')
-    .map((issue) => ({ code: issue.code, detail: issue.message }));
+  const problems = travelCallContractProblems(payload);
 
   const country = payload.forbidden.find(
     (word) => word.label === record.countryAr,

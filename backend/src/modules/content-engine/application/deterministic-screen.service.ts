@@ -80,7 +80,14 @@ import { classifyHistoricalApprovals } from './historical-approved-inventory';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
 import { dishCardProblems } from '../domain/la-tahriqha-dishes';
 import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
-import type { LaTahriqhaPayload } from '../../world-content/domain/world-content.types';
+import type {
+  LaTahriqhaPayload,
+  TravelCallPayload,
+} from '../../world-content/domain/world-content.types';
+import {
+  travelCallContractProblems,
+  type TravelCallProblem,
+} from '../domain/travel-call-places';
 import {
   CATALOG_ANSWER_AMBIGUOUS,
   CATALOG_ANSWER_NOT_LISTED,
@@ -1580,6 +1587,20 @@ export class DeterministicScreenService {
         findings,
       };
     }
+    if (payload.mode === 'travel_call') {
+      // رسالة من المسافر: checked when it was written, against the list and
+      // the article (`travel-call-place.service.ts`). A place with no such
+      // record was checked by nobody. Its photo is found after this.
+      findings.push(...this.screenTravelCall(draft, authoring));
+      findings.push(
+        ...this.screenDeduplication(draft, authoring, screenOptions),
+      );
+      findings.push(...this.deferredNotes());
+      return {
+        passed: !findings.some((finding) => finding.severity === 'blocking'),
+        findings,
+      };
+    }
     if (payload.mode === 'top_5') {
       findings.push(...this.screenTop5(draft, prompt));
       findings.push(
@@ -2664,6 +2685,34 @@ export class DeterministicScreenService {
       ).map((entry) => blocking(entry.code, entry.message)),
     );
     return findings;
+  }
+
+  private screenTravelCall(
+    draft: Record<string, unknown>,
+    authoring?: Record<string, unknown> | null,
+  ): ScreenFinding[] {
+    const stamp = authoring?.travelCallPlace as
+      { problems?: TravelCallProblem[] } | undefined;
+    if (!Array.isArray(stamp?.problems)) {
+      return [
+        blocking(
+          'TRAVEL_CALL_PLACE_UNCHECKED',
+          'the place was not drawn from the Scope list and checked by the engine',
+        ),
+      ];
+    }
+    const problems = [
+      ...stamp.problems,
+      ...travelCallContractProblems(
+        draft.mechanicPayload as Partial<TravelCallPayload> | undefined,
+      ),
+    ];
+    return problems
+      .filter(
+        (entry, index) =>
+          problems.findIndex((other) => other.code === entry.code) === index,
+      )
+      .map((entry) => blocking(entry.code, entry.detail));
   }
 
   private screenTop5(
