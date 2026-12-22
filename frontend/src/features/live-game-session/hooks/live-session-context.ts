@@ -77,6 +77,15 @@ export interface LiveSessionContextValue {
     clientJson?: string;
   }) => void;
   /**
+   * «اقرأ خصمك» only: keep a pick on the server without any other device being
+   * told that anything happened.
+   */
+  ryoChoice?: (input: {
+    itemIndex: number;
+    optionId?: string;
+    decision?: string;
+  }) => Promise<{ ok: true } | { ok: false; code: string }>;
+  /**
    * Fair-start: acknowledge this surface can present the runtime at exactly these
    * revisions. The caller supplies the revisions from the snapshot it is looking
    * at, so delivery does not depend on any provider-internal ref catching up.

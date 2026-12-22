@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   RYO_COUNTDOWN_MS,
-  ryoAfterPhoneCopy,
   ryoCountWindow,
   ryoDecisionText,
   ryoNavigatorName,
@@ -138,35 +137,7 @@ describe("who moves the room on", () => {
   });
 });
 
-describe("what a phone says after a question", () => {
-  const base = {
-    correct: true,
-    answered: true,
-    decision: "trust",
-    decisionSubmitted: true,
-    correctAnswer: "ميرسي",
-    answeringName: "معذه",
-    opposingName: "الذيب",
-  };
-
-  it("after-right, from the answering side", () => {
-    expect(ryoAfterPhoneCopy({ ...base, side: "answering", delta: 1 })).toEqual({
-      delta: 1,
-      title: "جاوبتوا صح: ميرسي",
-      line: "والذيب كان شاكك فيكم",
-    });
-  });
-
-  it("after-wrong, from the reading side", () => {
-    expect(ryoAfterPhoneCopy({ ...base, side: "opposing", delta: -1 })).toEqual({
-      delta: -1,
-      title: "طلعوا يعرفونها!",
-      line: "شكّيتوا في معذه وجاوبوا صح: ميرسي",
-    });
-  });
-
-  it("says «ما قرروا» for a read nobody made", () => {
-    expect(ryoDecisionText("trust", false)).toBe("ما قرروا");
-    expect(ryoDecisionText("steal", true)).toBe("متأكد منهم");
-  });
+it("names a read on a recap row, and one nobody made", () => {
+  expect(ryoDecisionText("trust", false)).toBe("ما قرروا");
+  expect(ryoDecisionText("steal", true)).toBe("إيه، بيطلع صح");
 });

@@ -7,8 +7,7 @@ import type { GameplayRuntimeSnapshot } from "@/features/live-game-session/model
 /**
  * The most important screen in the game.
  *
- * Read Your Opponent's payoff matrix is mathematically symmetric — Steal and Trust
- * each win a point in one branch and concede one in the other. The screen therefore
+ * «إيه» and «لا» each win the same point and cost nothing. The screen therefore
  * has to present them as *equally weighted*. Any visual bias toward one option is not
  * a styling preference: it tells players which choice the designer prefers, they take
  * it, and the bluffing layer the whole mechanic rests on stops existing.
@@ -163,30 +162,28 @@ describe("the Steal / Trust decision", () => {
 });
 
 describe("the read-your-opponent choice terminology", () => {
-  it("names the choices by the psychological read, not trust/steal", () => {
+  it("asks one question about a person, answered «إيه» or «لا»", () => {
     renderPhone(ryoRuntime({ role: "opposing" }));
     const controls = decisionControls();
-    expect(within(controls).getByText("شاكك فيهم")).toBeTruthy();
-    expect(within(controls).getByText("متأكد منهم")).toBeTruthy();
+    expect(within(controls).getByText("لا")).toBeTruthy();
+    expect(within(controls).getByText("إيه")).toBeTruthy();
     // The retired labels are gone from the active choice surface.
+    expect(controls.textContent).not.toContain("شاكك فيهم");
+    expect(controls.textContent).not.toContain("متأكد منهم");
     expect(controls.textContent).not.toContain("ثق فيهم");
     expect(controls.textContent).not.toContain("اسرق النقاط");
     expect(controls.textContent).not.toContain("نثق بإجابتكم");
     expect(controls.textContent).not.toContain("نسرق النقاط");
   });
 
-  it("says under each choice what it wins and what it costs", () => {
+  it("says what a right read wins, and names no cost", () => {
     renderPhone(ryoRuntime({ role: "opposing" }));
-    const controls = decisionControls();
-    const trustButton = controls.querySelector('[data-decision="trust"]');
-    const stealButton = controls.querySelector('[data-decision="steal"]');
-    expect(trustButton?.textContent).toContain("شاكك فيهم");
-    expect(trustButton?.textContent).toContain("غلطوا +1 لكم، عرفوا −1");
-    expect(stealButton?.textContent).toContain("متأكد منهم");
-    expect(stealButton?.textContent).toContain("عرفوا +1 لكم، غلطوا −1");
+    const page = screen.getByTestId("ryo-phone-read");
+    expect(page).toHaveTextContent("حزرتها؟ لك نقطة");
+    expect(page.textContent).not.toMatch(/[−-]1/);
   });
 
-  it("submits the canonical trust value when «شاكك فيهم» is tapped", () => {
+  it("submits the canonical trust value when «لا» is tapped", () => {
     renderPhone(ryoRuntime({ role: "opposing" }));
     fireEvent.click(
       decisionControls().querySelector('[data-decision="trust"]') as HTMLElement,
@@ -197,7 +194,7 @@ describe("the read-your-opponent choice terminology", () => {
     });
   });
 
-  it("submits the canonical steal value when «متأكد منهم» is tapped", () => {
+  it("submits the canonical steal value when «إيه» is tapped", () => {
     renderPhone(ryoRuntime({ role: "opposing" }));
     fireEvent.click(
       decisionControls().querySelector('[data-decision="steal"]') as HTMLElement,
@@ -216,20 +213,19 @@ describe("the read-your-opponent choice terminology", () => {
     expect(controls.textContent).not.toContain("steal");
   });
 
-  it("echoes the label back after this phone locks its choice in", () => {
+  it("keeps the read lit after it is in, because it may still change", () => {
     const { rerender } = renderPhone(ryoRuntime({ role: "opposing" }));
     fireEvent.click(
       decisionControls().querySelector('[data-decision="steal"]') as HTMLElement,
     );
-    // The same instance re-renders with the server now reporting this side's
-    // decision as locked; the local choice it just made is echoed back.
     rerender(
       ryoRuntime({ role: "opposing", submissions: [{ kind: "decision" }] }),
     );
-    const pick = screen.getByTestId("ryo-phone-locked-pick");
-    expect(pick.textContent).toContain("متأكد منهم");
-    expect(screen.getByTestId("ryo-phone-locked").textContent).not.toContain(
-      "steal",
+    expect(
+      decisionControls().querySelector('[data-decision="steal"]'),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("ryo-phone-read")).toHaveTextContent(
+      "تقدر تغيّر لين ينتهي الوقت",
     );
   });
 });
@@ -273,9 +269,9 @@ describe("the per-team lock indicators on the room's screen", () => {
   it("shows one per team, both visible to both sides", () => {
     render(<RyoGameplayPanel runtime={ryoRuntime({ role: "opposing" })} />);
     expect(team("1").textContent).toContain("صقور الرياض");
-    expect(team("1").textContent).toContain("يختارون...");
+    expect(team("1").textContent).toContain("لحظة أفكر...");
     expect(team("2").textContent).toContain("نجوم جدة");
-    expect(team("2").textContent).toContain("يقرونهم...");
+    expect(team("2").textContent).toContain("عيني عليك...");
     expect(phoneOf("1").dataset.phoneState).toBe("answering");
     expect(phoneOf("2").dataset.phoneState).toBe("reading");
   });
@@ -289,7 +285,7 @@ describe("the per-team lock indicators on the room's screen", () => {
     // The answering team has committed and the opposing team has not: watching
     // exactly this happen is the mechanic.
     expect(phoneOf("1").dataset.phoneState).toBe("locked");
-    expect(team("1").textContent).toContain("اختاروا");
+    expect(team("1").textContent).toContain("خلاص، جاوبت!");
     expect(phoneOf("2").dataset.phoneState).toBe("reading");
   });
 
@@ -300,7 +296,7 @@ describe("the per-team lock indicators on the room's screen", () => {
       />,
     );
     expect(phoneOf("2").dataset.phoneState).toBe("locked");
-    for (const leak of ["steal", "trust", "سرقة", "ثقة", "متأكد منهم", "شاكك فيهم"]) {
+    for (const leak of ["steal", "trust", "سرقة", "ثقة", "قدها", "مالك فيها"]) {
       expect(document.body.textContent?.includes(leak)).toBe(false);
     }
   });

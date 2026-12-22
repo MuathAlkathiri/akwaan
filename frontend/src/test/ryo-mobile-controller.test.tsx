@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { RyoGameplayPanel } from "@/features/live-game-session/components/ryo-gameplay-panel";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
@@ -31,6 +31,10 @@ function runtimeWith({
   outcome,
   phase,
   itemIndex = 0,
+  own,
+  confront,
+  actions = ["submission:create"],
+  revision = 4,
 }: {
   role?: string;
   assigned?: boolean;
@@ -39,15 +43,32 @@ function runtimeWith({
   outcome?: Record<string, unknown>;
   phase?: string;
   itemIndex?: number;
+  own?: GameplayRuntimeSnapshot["ryoOwnChoice"];
+  /** The reader's word, 5 seconds before the server ends the confrontation. */
+  confront?: "steal" | "trust";
+  actions?: string[];
+  revision?: number;
 } = {}): GameplayRuntimeSnapshot {
   return {
     runtimeId: "runtime-1",
     sessionId: "session-1",
     mode: { key: "read-your-opponent", version: 1 },
     status: "round-active",
-    revision: 4,
-    modeState: { currentItemIndex: itemIndex, ...(phase ? { phase } : {}) },
-    availableActions: ["submission:create"],
+    revision,
+    ...(own ? { ryoOwnChoice: own } : {}),
+    modeState: {
+      currentItemIndex: itemIndex,
+      ...(phase ? { phase } : {}),
+      ...(confront
+        ? {
+            phase: "confronting",
+            confrontationRead: confront,
+            confrontationReadChanged: false,
+            confrontationEndsAt: "2026-09-05T12:00:05.000Z",
+          }
+        : {}),
+    },
+    availableActions: actions,
     activeRound: {
       id: "round-1",
       status: "active",
@@ -78,7 +99,7 @@ function runtimeWith({
   } as unknown as GameplayRuntimeSnapshot;
 }
 
-const context = (gameplayCommand = vi.fn()) =>
+const context = (gameplayCommand = vi.fn(), ryoChoice?: unknown) =>
   ({
     snapshot: {
       sessionId: "session-1",
@@ -106,18 +127,28 @@ const context = (gameplayCommand = vi.fn()) =>
     },
     connection: "connected",
     gameplayCommand,
+    ...(ryoChoice ? { ryoChoice } : {}),
     command: vi.fn(),
   }) as never;
 
-function renderPhone(runtime = runtimeWith(), gameplayCommand = vi.fn()) {
-  const view = render(
-    <LiveSessionContext.Provider value={context(gameplayCommand)}>
-      <MobileGameplayShell participantId="p-answerer">
-        <RyoGameplayPanel runtime={runtime} />
+function renderPhone(
+  runtime = runtimeWith(),
+  gameplayCommand = vi.fn(),
+  { as = "p-answerer", ryoChoice }: { as?: string; ryoChoice?: unknown } = {},
+) {
+  const tree = (next: GameplayRuntimeSnapshot) => (
+    <LiveSessionContext.Provider value={context(gameplayCommand, ryoChoice)}>
+      <MobileGameplayShell participantId={as}>
+        <RyoGameplayPanel runtime={next} />
       </MobileGameplayShell>
-    </LiveSessionContext.Provider>,
+    </LiveSessionContext.Provider>
   );
-  return { ...view, gameplayCommand };
+  const view = render(tree(runtime));
+  return {
+    ...view,
+    gameplayCommand,
+    show: (next: GameplayRuntimeSnapshot) => view.rerender(tree(next)),
+  };
 }
 
 describe("اقرأ خصمك phone controller", () => {
@@ -135,70 +166,158 @@ describe("اقرأ خصمك phone controller", () => {
     );
   });
 
-  it("submits the projected option id exactly once and exposes a pending state", () => {
+  it("sends the answer and the secret together, once, and only after a pick", () => {
     const command = vi.fn();
     renderPhone(runtimeWith(), command);
-    const answer = screen.getByRole("button", { name: "ثمانية" });
-    fireEvent.click(answer);
-    fireEvent.click(answer);
+    const know = screen.getByRole("button", { name: /أعرفها/ });
+    expect(know).toBeDisabled();
+    expect(screen.getByRole("button", { name: /بهبد/ })).toBeDisabled();
+    expect(screen.getByText("اختار جوابك أول")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "تسعة" }));
+    // A pick is not a send, and it may still change.
+    fireEvent.click(screen.getByRole("button", { name: "ثمانية" }));
+    expect(command).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "ثمانية" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByText("بيني وبينك، تعرفها؟")).toBeInTheDocument();
+
+    fireEvent.click(know);
+    fireEvent.click(know);
     expect(command).toHaveBeenCalledTimes(1);
     expect(command).toHaveBeenCalledWith("interaction-submit", {
       roundId: "round-1",
-      payload: { kind: "answer", mode: "multiple_choice", optionId: "eight" },
+      payload: {
+        kind: "answer",
+        mode: "multiple_choice",
+        optionId: "eight",
+        secret: "know",
+      },
     });
-    expect(answer).toBeDisabled();
     expect(screen.getByText("جارٍ تثبيت اختيارك…")).toBeInTheDocument();
   });
 
-  it("submits an exact finite closest estimate", () => {
+  it("keeps an unsent pick on the server, quietly, and the last one wins", async () => {
     const command = vi.fn();
+    let release: (() => void) | undefined;
+    const ryoChoice = vi
+      .fn()
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            release = () => resolve({ ok: true });
+          }),
+      )
+      .mockResolvedValue({ ok: true });
+    renderPhone(runtimeWith(), command, { ryoChoice });
+    fireEvent.click(screen.getByRole("button", { name: "تسعة" }));
+    fireEvent.click(screen.getByRole("button", { name: "ثمانية" }));
+    expect(ryoChoice).toHaveBeenCalledTimes(1);
+    await act(async () => release?.());
+    await waitFor(() => expect(ryoChoice).toHaveBeenCalledTimes(2));
+    expect(ryoChoice).toHaveBeenLastCalledWith({
+      itemIndex: 0,
+      optionId: "eight",
+    });
+    expect(command).not.toHaveBeenCalled();
+  });
+
+  it("picks up where it was after a reload", () => {
     renderPhone(
-      runtimeWith({ item: { ...ITEM, answerMode: "closest", options: null } }),
-      command,
+      runtimeWith({
+        own: { role: "answering", optionId: "nine", answerSent: false },
+      }),
     );
-    fireEvent.change(screen.getByTestId("ryo-phone-number"), {
-      target: { value: "8.5" },
-    });
-    fireEvent.click(screen.getByTestId("ryo-phone-number-submit"));
-    expect(command).toHaveBeenCalledWith("interaction-submit", {
-      roundId: "round-1",
-      payload: { kind: "answer", mode: "closest", value: 8.5 },
-    });
+    expect(screen.getByRole("button", { name: "تسعة" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByRole("button", { name: /بهبد/ })).toBeEnabled();
   });
 
-  it("preserves a closest draft when only the opponent submission changes", () => {
-    const closest = { ...ITEM, answerMode: "closest", options: null };
-    const { rerender } = renderPhone(runtimeWith({ item: closest }));
-    const input = screen.getByTestId("ryo-phone-number");
-    fireEvent.change(input, { target: { value: "8.5" } });
-    rerender(
-      <LiveSessionContext.Provider value={context()}>
-        <MobileGameplayShell participantId="p-answerer">
-          <RyoGameplayPanel
-            runtime={runtimeWith({
-              item: closest,
-              submissions: [{ kind: "decision" }],
-            })}
-          />
-        </MobileGameplayShell>
-      </LiveSessionContext.Provider>,
+  it("stops claiming a pick the server would not keep", async () => {
+    const ryoChoice = vi
+      .fn()
+      .mockResolvedValue({ ok: false, code: "RYO_CHOICE_UNAVAILABLE" });
+    renderPhone(runtimeWith(), vi.fn(), { ryoChoice });
+    fireEvent.click(screen.getByRole("button", { name: "تسعة" }));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "تسعة" })).toHaveAttribute(
+        "aria-pressed",
+        "false",
+      ),
     );
-    expect(screen.getByTestId("ryo-phone-number")).toHaveValue("8.5");
+    expect(ryoChoice).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps Trust and Steal equal and submits only the canonical decision", () => {
+  it("asks the reader about the person, and sends the first read once", () => {
     const command = vi.fn();
-    renderPhone(runtimeWith({ role: "opposing" }), command);
+    renderPhone(runtimeWith({ role: "opposing" }), command, {
+      as: "p-decider",
+    });
+    const page = screen.getByTestId("ryo-phone-read");
+    expect(page).toHaveTextContent("جواب لاعب ألفا");
+    expect(page).toHaveTextContent("بيطلع صح؟");
+    expect(page).toHaveTextContent("حزرتها؟ لك نقطة");
     const controls = screen.getByTestId("ryo-phone-decision-controls");
-    const buttons = Array.from(controls.querySelectorAll("button"));
-    expect(buttons).toHaveLength(2);
-    expect(buttons[0].className).toBe(buttons[1].className);
-    fireEvent.click(within(controls).getByText("متأكد منهم"));
+    const [yes, no] = Array.from(controls.querySelectorAll("button"));
+    expect(yes!.className).toBe(no!.className);
+    expect(yes).toHaveTextContent("إيه");
+    expect(no).toHaveTextContent("لا");
+    fireEvent.click(yes!);
+    fireEvent.click(yes!);
+    expect(command).toHaveBeenCalledTimes(1);
     expect(command).toHaveBeenCalledWith("interaction-submit", {
       roundId: "round-1",
       payload: { kind: "decision", decision: "steal" },
     });
-    expect(screen.getByText("جارٍ تثبيت اختيارك…")).toBeInTheDocument();
+    expect(yes).toHaveAttribute("aria-pressed", "true");
+    expect(page).toHaveTextContent("تقدر تغيّر لين ينتهي الوقت");
+  });
+
+  it("changes the read without telling the room, once the first is in", async () => {
+    const command = vi.fn();
+    const ryoChoice = vi.fn().mockResolvedValue({ ok: true });
+    renderPhone(
+      runtimeWith({
+        role: "opposing",
+        submissions: [{ kind: "decision" }],
+        own: { role: "deciding", decision: "steal" },
+      }),
+      command,
+      { as: "p-decider", ryoChoice },
+    );
+    expect(screen.getByRole("button", { name: "إيه" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "لا" }));
+    await waitFor(() =>
+      expect(ryoChoice).toHaveBeenCalledWith({
+        itemIndex: 0,
+        decision: "trust",
+      }),
+    );
+    expect(ryoChoice).toHaveBeenCalledTimes(1);
+    expect(command).not.toHaveBeenCalled();
+  });
+
+  it("sends the first read again when it was lost", () => {
+    vi.useFakeTimers();
+    try {
+      const command = vi.fn();
+      renderPhone(runtimeWith({ role: "opposing" }), command, {
+        as: "p-decider",
+      });
+      fireEvent.click(screen.getByRole("button", { name: "لا" }));
+      expect(command).toHaveBeenCalledTimes(1);
+      act(() => void vi.advanceTimersByTime(5_100));
+      expect(command).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("shows teammates the options without buttons and whose turn it is, and spectators none", () => {
@@ -275,8 +394,7 @@ describe("اقرأ خصمك phone controller", () => {
     expect(screen.queryByTestId("question-reveal")).toBeNull();
     const after = screen.getByTestId("ryo-phone-after");
     expect(after).toHaveAttribute("data-delta", "0");
-    expect(after).toHaveTextContent("جاوبتوا غلط");
-    expect(after).toHaveTextContent("الجواب الصح: ثمانية");
+    expect(after).toHaveTextContent("غلط! الصح ثمانية");
     // Moving the room on is the server's to grant; this phone has no grant.
     expect(screen.queryByTestId("ryo-phone-next")).toBeNull();
     expect(screen.queryByTestId("ryo-phone-decision-controls")).toBeNull();
@@ -323,7 +441,7 @@ describe("اقرأ خصمك phone controller", () => {
       </LiveSessionContext.Provider>,
     );
     expect(screen.queryByTestId("ryo-phone-answer-controls")).toBeNull();
-    expect(screen.getByTestId("ryo-phone-locked")).toBeInTheDocument();
+    expect(screen.getByTestId("ryo-phone-act")).toBeInTheDocument();
 
     rerender(
       <LiveSessionContext.Provider value={context()}>
@@ -401,25 +519,111 @@ describe("اقرأ خصمك phone: count, lock and the way on", () => {
     }
   });
 
-  it("shows its own pick once locked, and who is still choosing", () => {
+  it("gives the answerer a face to keep, and a teammate no secret", () => {
+    const sent = {
+      submissions: [{ kind: "answer" }],
+      own: {
+        role: "answering" as const,
+        optionId: "eight",
+        secret: "guess",
+        answerSent: true,
+      },
+    };
+    const { show, unmount } = renderPhone(runtimeWith(sent));
+    expect(screen.getByTestId("ryo-phone-act")).toHaveTextContent(
+      "مثّل على لاعب بيتا!",
+    );
+    expect(screen.getByTestId("ryo-phone-act-line")).toHaveTextContent(
+      "هبدة، بس لا تبيّن",
+    );
+    // Through the confrontation too.
+    show(runtimeWith({ ...sent, confront: "steal" }));
+    expect(screen.getByTestId("ryo-phone-act")).toBeInTheDocument();
+    unmount();
+    renderPhone(
+      runtimeWith({ assigned: false, submissions: [{ kind: "answer" }] }),
+    );
+    expect(screen.getByTestId("ryo-phone-act")).toHaveTextContent(
+      "عيونكم على الشاشة",
+    );
+    expect(screen.queryByTestId("ryo-phone-act-line")).toBeNull();
+  });
+
+  it("lets only the reader stand by the read or turn it over, one press at a time", () => {
     const command = vi.fn();
-    const { rerender } = renderPhone(runtimeWith(), command);
-    fireEvent.click(screen.getByRole("button", { name: "ثمانية" }));
-    rerender(
-      <LiveSessionContext.Provider value={context(command)}>
-        <MobileGameplayShell participantId="p-answerer">
-          <RyoGameplayPanel
-            runtime={runtimeWith({ submissions: [{ kind: "answer" }] })}
-          />
-        </MobileGameplayShell>
-      </LiveSessionContext.Provider>,
+    const reader = { role: "opposing", confront: "trust" as const };
+    const { show, unmount } = renderPhone(runtimeWith(reader), command, {
+      as: "p-decider",
+    });
+    expect(screen.getByTestId("ryo-phone-confront")).toHaveTextContent(
+      "جواب لاعب ألفا؟ قلت",
     );
-    expect(screen.getByTestId("ryo-phone-locked-pick")).toHaveTextContent(
-      "ثمانية",
+    expect(screen.getByTestId("ryo-phone-confront-read")).toHaveTextContent(
+      "لا، ما بيطلع صح",
     );
-    expect(screen.getByTestId("ryo-phone-locked")).toHaveTextContent(
-      "بيتا للحين يقرونكم",
+    expect(screen.getByTestId("ring-timer")).toHaveTextContent("5");
+    fireEvent.click(screen.getByTestId("ryo-phone-change"));
+    fireEvent.click(screen.getByTestId("ryo-phone-change"));
+    fireEvent.click(screen.getByTestId("ryo-phone-lock"));
+    expect(command.mock.calls).toEqual([
+      [
+        "gameplay-command",
+        {
+          roundId: "round-1",
+          commandType: "change-ryo-read",
+          payload: { decision: "steal" },
+        },
+      ],
+    ]);
+    // The server's word frees the buttons, and is the word shown.
+    show(runtimeWith({ ...reader, confront: "steal", revision: 5 }));
+    expect(screen.getByTestId("ryo-phone-confront-read")).toHaveTextContent(
+      "إيه، بيطلع صح",
     );
+    fireEvent.click(screen.getByTestId("ryo-phone-lock"));
+    expect(command).toHaveBeenLastCalledWith("gameplay-command", {
+      roundId: "round-1",
+      commandType: "lock-ryo-read",
+      payload: {},
+    });
+    unmount();
+    renderPhone(runtimeWith({ ...reader, assigned: false }), command);
+    expect(screen.queryByTestId("ryo-phone-lock")).toBeNull();
+    expect(screen.getByTestId("ryo-phone-turn-line")).toHaveTextContent(
+      "الدور على لاعب بيتا",
+    );
+  });
+
+  it("does not offer the clip again during the confrontation", () => {
+    const item = {
+      ...ITEM,
+      media: { type: "audio", url: "https://example.test/clip.mp3" },
+    };
+    const actions = ["submission:create", "mode:replay-ryo-clip"];
+    const { unmount } = renderPhone(
+      runtimeWith({ item, role: "opposing", actions }),
+    );
+    expect(screen.getByText("إعادة المقطع")).toBeInTheDocument();
+    unmount();
+    renderPhone(
+      runtimeWith({ item, role: "opposing", actions, confront: "steal" }),
+    );
+    expect(screen.queryByText("إعادة المقطع")).toBeNull();
+  });
+
+  it("does not spoil the reveal while the screen is telling it", () => {
+    const at = (resolvedAt: string) =>
+      runtimeWith({
+        phase: "between_items",
+        outcome: { ...resolvedOutcome, resolvedAt },
+      });
+    const { show } = renderPhone(at("2026-09-05T11:59:55.000Z"));
+    expect(screen.getByTestId("ryo-phone-reveal-wait")).toHaveTextContent(
+      "لحظة الكشف...",
+    );
+    expect(document.body).not.toHaveTextContent("ثمانية");
+    show(at("2026-09-05T11:59:54.000Z"));
+    expect(screen.getByTestId("ryo-phone-after")).toBeInTheDocument();
   });
 
   it("gives only the navigator the button, and tells everyone else who moves the room on", () => {
@@ -441,7 +645,7 @@ describe("اقرأ خصمك phone: count, lock and the way on", () => {
       payload: {},
     });
     expect(screen.getByTestId("ryo-phone-after")).toHaveTextContent(
-      "جاوبتوا صح: ثمانية",
+      "جوابكم صح! نقطة",
     );
     rerender(
       <LiveSessionContext.Provider value={context()}>
@@ -460,10 +664,9 @@ describe("اقرأ خصمك phone: count, lock and the way on", () => {
     expect(screen.getByTestId("ryo-phone-navigator")).toHaveTextContent(
       "الانتقال عند لاعب ألفا للسؤال اللي بعده",
     );
-    // The reading team doubted a team that knew it: −1.
+    // A match finished under the old rule keeps the −1 it was saved with.
     const after = screen.getByTestId("ryo-phone-after");
     expect(after).toHaveAttribute("data-delta", "-1");
-    expect(after).toHaveTextContent("طلعوا يعرفونها!");
-    expect(after).toHaveTextContent("شكّيتوا في ألفا وجاوبوا صح: ثمانية");
+    expect(after).toHaveTextContent("راحت عليكم هالمرة");
   });
 });

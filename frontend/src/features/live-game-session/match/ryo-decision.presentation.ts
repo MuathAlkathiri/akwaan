@@ -3,40 +3,37 @@
  *
  * The runtime, the protocol, the payload and the scoring all speak in `trust` and
  * `steal` — those never change and are never shown to a player. What a player
- * reads is the *psychological* decision underneath: "do I think the answering
- * team actually knows the answer?". `trust` is the doubtful read ("شاكك فيهم"),
- * `steal` is the confident read that bets against them ("متأكد منهم").
+ * reads is one plain question about a person, «جواب خالد بيطلع صح؟», and its two
+ * answers: `steal` is «إيه» and `trust` is «لا».
  *
- * Both reads cost a point when they miss, so neither description may promise a
- * free option: a player who reads "مو متأكد إنهم يعرفون" and loses a point for
- * it was misled by this file.
+ * A right read is a point and a wrong one costs nothing.
  *
- * Every RYO surface — the phone choice buttons, the locked-in echo, the reveal,
- * the result recap — reads its wording from here, so the pair can never drift into
+ * Every RYO surface — the phone's buttons, the confrontation, the result recap,
+ * the explainers — reads its wording from here, so the pair can never drift into
  * two different vocabularies on two screens, and no component hand-maps a raw
  * `trust`/`steal` to Arabic on its own.
  */
 export type RyoDecision = "trust" | "steal";
 
 export interface RyoDecisionCopy {
-  /** The dominant choice title. */
+  /** The button. */
   title: string;
-  /** Static instructional copy shown under the title, before selection. */
+  /** What the choice means and wins, where there is room to explain it. */
   description: string;
-  /** The choice named on its own, for locked/reveal/recap surfaces. */
+  /** The choice as a sentence, where the question is not beside it. */
   revealLabel: string;
 }
 
 export const RYO_DECISION_PRESENTATION: Record<RyoDecision, RyoDecisionCopy> = {
   trust: {
-    title: "شاكك فيهم",
-    description: "ما أظنهم يعرفون. غلطوا: +1 لكم · عرفوا: −1 عليكم و+1 لهم.",
-    revealLabel: "شاكك فيهم",
+    title: "لا",
+    description: "ما بيطلع صح. حزرتها؟ لك نقطة.",
+    revealLabel: "لا، ما بيطلع صح",
   },
   steal: {
-    title: "متأكد منهم",
-    description: "أكيد يعرفون. عرفوا: +1 لكم · غلطوا: −1 عليكم.",
-    revealLabel: "متأكد منهم",
+    title: "إيه",
+    description: "بيطلع صح. حزرتها؟ لك نقطة.",
+    revealLabel: "إيه، بيطلع صح",
   },
 };
 

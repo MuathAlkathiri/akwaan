@@ -80,71 +80,30 @@ describe("the reading challenge", () => {
   const wrong = (turn: typeof doubted) =>
     turn.question.options.find((option) => option.id !== right(turn))!.id;
 
-  it("pays a doubted right answer, and costs the doubter", () => {
-    expect(scoreRyoTurn(doubted, right(doubted))).toEqual({
-      player: 1,
-      opponent: -1,
-      right: true,
-    });
-  });
-  it("pays the doubter when the answer is wrong", () => {
-    expect(scoreRyoTurn(doubted, wrong(doubted))).toEqual({
-      player: 0,
-      opponent: 1,
-      right: false,
-    });
-  });
-  it("pays a confident read only when the answer is right", () => {
-    expect(scoreRyoTurn(trusted, right(trusted))).toEqual({
-      player: 0,
-      opponent: 1,
-      right: true,
-    });
-    expect(scoreRyoTurn(trusted, wrong(trusted))).toEqual({
-      player: 0,
-      opponent: -1,
-      right: false,
-    });
-  });
-  it("scores the player's reads the same way", () => {
-    expect(scoreRyoTurn(wrongOpponent, "trust")).toEqual({
-      player: 1,
-      opponent: 0,
-      right: true,
-    });
-    expect(scoreRyoTurn(wrongOpponent, "steal")).toEqual({
-      player: -1,
-      opponent: 0,
-      right: false,
-    });
-    expect(scoreRyoTurn(rightOpponent, "steal")).toEqual({
-      player: 1,
-      opponent: 0,
-      right: true,
-    });
-    expect(scoreRyoTurn(rightOpponent, "trust")).toEqual({
-      player: -1,
-      opponent: 1,
-      right: false,
-    });
-  });
-  it("counts a timeout as a wrong answer or a wrong read", () => {
-    expect(scoreRyoTurn(doubted, null)).toEqual({
-      player: 0,
-      opponent: 1,
-      right: false,
-    });
-    expect(scoreRyoTurn(wrongOpponent, null)).toEqual({
-      player: -1,
-      opponent: 0,
-      right: false,
-    });
-    expect(scoreRyoTurn(rightOpponent, null)).toEqual({
-      player: -1,
-      opponent: 1,
-      right: false,
-    });
-  });
+  it.each([
+    // [turn, the player's choice, the player's point, the opponent's, right]
+    ["right, read as «لا»", doubted, right(doubted), 1, 0, true],
+    ["wrong, read as «لا»", doubted, wrong(doubted), 0, 1, false],
+    ["no answer, read as «لا»", doubted, null, 0, 1, false],
+    ["right, read as «إيه»", trusted, right(trusted), 1, 1, true],
+    ["wrong, read as «إيه»", trusted, wrong(trusted), 0, 0, false],
+    ["no answer, read as «إيه»", trusted, null, 0, 0, false],
+    ["he is wrong, «لا»", wrongOpponent, "trust", 1, 0, true],
+    ["he is wrong, «إيه»", wrongOpponent, "steal", 0, 0, false],
+    ["he is wrong, no read", wrongOpponent, null, 0, 0, false],
+    ["he is right, «إيه»", rightOpponent, "steal", 1, 1, true],
+    ["he is right, «لا»", rightOpponent, "trust", 0, 1, false],
+    ["he is right, no read", rightOpponent, null, 0, 1, false],
+  ] as const)(
+    "a right answer and a right read are a point each: %s",
+    (_name, turn, choice, player, opponent, isRight) => {
+      expect(scoreRyoTurn(turn, choice)).toEqual({
+        player,
+        opponent,
+        right: isRight,
+      });
+    },
+  );
   it("gives 10 a right choice, out of 40", () => {
     expect(ryoResult(turns, PERFECT)).toEqual({
       winner: "player",

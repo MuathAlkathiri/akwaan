@@ -303,6 +303,19 @@ export function LiveSessionProvider({
     [sessionId],
   );
 
+  const ryoChoice = useCallback(
+    async (input: {
+      itemIndex: number;
+      optionId?: string;
+      decision?: string;
+    }) =>
+      socketRef.current?.saveRyoChoice({ sessionId, ...input }) ?? {
+        ok: false as const,
+        code: "NO_ANSWER",
+      },
+    [sessionId],
+  );
+
   const gameplayCommand = useCallback(
     (
       action: string,
@@ -455,6 +468,7 @@ export function LiveSessionProvider({
       command,
       gameplayCommand,
       bombProbe,
+      ryoChoice,
       presentationReady,
       presentationReadySocket,
       recordContentSignal: sendContentSignal,
@@ -469,6 +483,7 @@ export function LiveSessionProvider({
       command,
       gameplayCommand,
       bombProbe,
+      ryoChoice,
       presentationReady,
       presentationReadySocket,
       adoptSnapshot,

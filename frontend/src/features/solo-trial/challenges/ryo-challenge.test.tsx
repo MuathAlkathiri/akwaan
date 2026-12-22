@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RyoTurn, TrialChallengeOf } from "../pack";
 import { games1 } from "../packs/games-1";
-import { scoreRyoTurn } from "../rules";
 import { RyoChallenge } from "./ryo-challenge";
 
 const challenge = games1.challenges[1] as TrialChallengeOf<"ryo">;
@@ -38,18 +37,18 @@ describe("اقرأ خصمك, alone", () => {
 
     expect(shown()).toContain("مين كان في الجيش قبل؟");
     expect(shown()).toContain("GTA 6");
-    expect(shown()).not.toContain("شاك فيك");
+    expect(shown()).not.toContain("مقمق قال");
     press(/جيسون/);
     expect(shown()).toContain("صح عليك!");
-    expect(shown()).toContain("مقمق شك فيك");
+    expect(shown()).toContain("مقمق قال «لا» وما حزرها.");
     expect(screen.getByTestId("trial-points-player")).toHaveTextContent("+1");
-    expect(screen.getByTestId("trial-points-opponent")).toHaveTextContent("−1");
-    expect(score()).toBe("1 : -1");
+    expect(screen.getByTestId("trial-points-opponent")).toHaveTextContent("0");
+    expect(score()).toBe("1 : 0");
     next();
 
     // The other half is explained when it comes, once, with no clock running.
     expect(shown()).toContain("مقمق يجاوب، وجوابه مخفي عنك.");
-    expect(shown()).toContain("توقعك صح: +1. توقعك غلط: −1.");
+    expect(shown()).toContain("حزرتها؟ لك نقطة +1. ما حزرتها؟ ما تخسر شي.");
     expect(shown()).not.toContain("هالاند");
     pass(60_000);
     expect(shown()).not.toContain("خلص الوقت!");
@@ -58,19 +57,19 @@ describe("اقرأ خصمك, alone", () => {
     expect(shown()).toContain("هالاند؟ من يومه وحش!");
     for (const option of ["58", "64", "70", "75"])
       expect(screen.getByText(option)).toBeInTheDocument();
-    press(/شاك فيه/);
-    expect(shown()).toContain("قراءتك صح!");
+    press("لا");
+    expect(shown()).toContain("حزرتها!");
     expect(screen.getByTestId("trial-opponent-answer")).toHaveTextContent("75");
     expect(screen.getByTestId("trial-right-answer")).toHaveTextContent("58");
     next();
 
     press(/Nomad/);
-    expect(shown()).toContain("مقمق كان متأكد منك");
-    expect(screen.getByTestId("trial-points-player")).toHaveTextContent("0");
+    expect(shown()).toContain("مقمق قال «إيه» وحزرها، له نقطة.");
+    expect(screen.getByTestId("trial-points-player")).toHaveTextContent("+1");
     next();
 
     expect(shown()).toContain("مختمها مرتين، لا تشك فيني.");
-    press(/متأكد منه/);
+    press("إيه");
     const button = screen.getByRole("button", { name: "التالي" });
     expect(onFinish).not.toHaveBeenCalled();
     fireEvent.click(button);
@@ -90,7 +89,7 @@ describe("اقرأ خصمك, alone", () => {
     press("يلا");
     expect(screen.queryByTestId("trial-opponent-answer")).toBeNull();
     expect(document.body.innerHTML).not.toMatch(/مقمق جاوب/);
-    expect(screen.getByRole("button", { name: /متأكد منه/ })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "إيه" })).toBeEnabled();
     expect(shown()).not.toMatch(/منهم|فيهم|لكم/);
   });
 
@@ -111,7 +110,7 @@ describe("اقرأ خصمك, alone", () => {
     press("يلا");
     pass(20_100);
     expect(shown()).toContain("خلص الوقت!");
-    expect(screen.getByTestId("trial-points-player")).toHaveTextContent("−1");
+    expect(screen.getByTestId("trial-points-player")).toHaveTextContent("0");
   });
 
   it("takes the first of two taps", () => {
@@ -145,99 +144,99 @@ const WRONG = asked!.question.options.find(({ id }) => id !== RIGHT)!.id;
 describe("the reveal says why", () => {
   it.each<[string, RyoTurn, string | null, string, number, number]>([
     [
-      "right, opponent sure",
+      "right, opponent said yes",
       mine("steal"),
       RIGHT,
-      "جاوبت صح، بس مقمق كان متأكد منك، فالنقطة له.",
-      0,
+      "جوابك صح، لك نقطة.مقمق قال «إيه» وحزرها، له نقطة.",
+      1,
       1,
     ],
     [
-      "right, opponent doubted",
+      "right, opponent said no",
       mine("trust"),
       RIGHT,
-      "جاوبت صح ومقمق شك فيك، فالنقطة لك وتنقص منه نقطة.",
+      "جوابك صح، لك نقطة.مقمق قال «لا» وما حزرها.",
       1,
-      -1,
+      0,
     ],
     [
-      "wrong, opponent doubted",
+      "wrong, opponent said no",
       mine("trust"),
       WRONG,
-      "غلطت ومقمق شك فيك، فالنقطة له.",
+      "جوابك غلط.مقمق قال «لا» وحزرها، له نقطة.",
       0,
       1,
     ],
     [
-      "wrong, opponent sure",
+      "wrong, opponent said yes",
       mine("steal"),
       WRONG,
-      "غلطت، بس مقمق كان متأكد منك، فتنقص منه نقطة.",
+      "جوابك غلط.مقمق قال «إيه» وما حزرها.",
       0,
-      -1,
+      0,
     ],
     [
-      "out of time, opponent doubted",
+      "out of time, opponent said no",
       mine("trust"),
       null,
-      "خلص وقتك ومقمق شك فيك، فالنقطة له.",
+      "خلص وقتك.مقمق قال «لا» وحزرها، له نقطة.",
       0,
       1,
     ],
     [
-      "out of time, opponent sure",
+      "out of time, opponent said yes",
       mine("steal"),
       null,
-      "خلص وقتك، بس مقمق كان متأكد منك، فتنقص منه نقطة.",
+      "خلص وقتك.مقمق قال «إيه» وما حزرها.",
       0,
-      -1,
+      0,
     ],
     [
-      "he was right, player sure",
+      "he was right, player said yes",
       theirs(true),
       "steal",
-      "مقمق عرفها وأنت متأكد منه، فالنقطة لك.",
+      "جواب مقمق صح، له نقطة.قلت «إيه» وحزرتها، لك نقطة.",
       1,
-      0,
+      1,
     ],
     [
-      "he was right, player doubted",
+      "he was right, player said no",
       theirs(true),
       "trust",
-      "مقمق عرفها وأنت شكيت فيه، فالنقطة له وتنقص منك نقطة.",
-      -1,
+      "جواب مقمق صح، له نقطة.قلت «لا» وما حزرتها.",
+      0,
       1,
     ],
     [
-      "he was wrong, player doubted",
+      "he was wrong, player said no",
       theirs(false),
       "trust",
-      "مقمق غلط وأنت شكيت فيه، فالنقطة لك.",
+      "جواب مقمق غلط.قلت «لا» وحزرتها، لك نقطة.",
       1,
       0,
     ],
     [
-      "he was wrong, player sure",
+      "he was wrong, player said yes",
       theirs(false),
       "steal",
-      "مقمق غلط وأنت متأكد منه، فتنقص منك نقطة.",
-      -1,
+      "جواب مقمق غلط.قلت «إيه» وما حزرتها.",
+      0,
       0,
     ],
     [
       "he was right, player did not choose",
       theirs(true),
       null,
-      "ما اخترت، فتنحسب عليك قراءة غلط.",
-      -1,
+      "جواب مقمق صح، له نقطة.خلص وقتك وما اخترت.",
+      0,
       1,
     ],
     [
       "he was wrong, player did not choose",
       theirs(false),
       null,
-      "ما اخترت، فتنحسب عليك قراءة غلط.",
-      -1,
+      "جواب مقمق غلط.خلص وقتك وما اخترت.",
+      0,
       0,
     ],
   ])("%s", (_name, turn, choice, why, player, opponent) => {
@@ -255,35 +254,15 @@ describe("the reveal says why", () => {
           turn.question.options.find(({ id }) => id === choice)!.label,
         ),
       );
-    else press(choice === "steal" ? /متأكد منه/ : /شاك فيه/);
+    else press(choice === "steal" ? "إيه" : "لا");
 
     expect(screen.getByTestId("trial-why").textContent).toBe(why);
-    const sign = (value: number) =>
-      value > 0 ? `+${value}` : value < 0 ? `−${-value}` : "0";
+    const sign = (value: number) => (value > 0 ? `+${value}` : "0");
     expect(screen.getByTestId("trial-points-player").textContent).toBe(
       sign(player),
     );
     expect(screen.getByTestId("trial-points-opponent").textContent).toBe(
       sign(opponent),
     );
-
-    // Each case beside the other, by the same rules that keep the score.
-    const happened = turn.by === "player" ? turn.opponentRead : choice;
-    for (const as of ["steal", "trust"] as const) {
-      const card = screen.getByTestId(`trial-case-${as}`);
-      const score =
-        turn.by === "player"
-          ? scoreRyoTurn({ ...turn, opponentRead: as }, choice)
-          : scoreRyoTurn(turn, as);
-      const title = (
-        turn.by === "player"
-          ? { steal: "كان متأكد منك", trust: "كان شاك فيك" }
-          : { steal: "كنت متأكد منه", trust: "كنت شاك فيه" }
-      )[as];
-      expect(card.textContent).toBe(
-        `${as === happened ? `اللي صار${title}` : `لو ${title}`}أنت${sign(score.player)}مقمق${sign(score.opponent)}`,
-      );
-    }
-    expect(screen.queryAllByText("اللي صار")).toHaveLength(happened ? 1 : 0);
   });
 });
