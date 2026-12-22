@@ -484,6 +484,29 @@ describe("the traveller's photo", () => {
   });
 });
 
+describe("a photo that hangs", () => {
+  const RETRY = "الصورة ما فتحت، حاول مرة ثانية";
+  const photo = () => screen.getByRole("img", { name: "صورة المكان" });
+  const pass = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
+
+  it("offers another try while it is still on its way, and takes it late", async () => {
+    vi.useFakeTimers();
+    await phone(traveller());
+    pass(2_000);
+    expect(screen.queryByRole("button", { name: RETRY })).toBeNull();
+    pass(5_000);
+    fireEvent.click(screen.getByRole("button", { name: RETRY }));
+    // The new try has its own time.
+    expect(screen.queryByRole("button", { name: RETRY })).toBeNull();
+    pass(7_000);
+    expect(screen.getByRole("button", { name: RETRY })).toBeEnabled();
+    fireEvent.load(photo());
+    expect(screen.queryByRole("button", { name: RETRY })).toBeNull();
+    pass(20_000);
+    expect(screen.queryByRole("button", { name: RETRY })).toBeNull();
+  });
+});
+
 describe("the phones that read", () => {
   const holder = (over: Record<string, unknown> = {}) =>
     base({
@@ -511,6 +534,17 @@ describe("the phones that read", () => {
     expect(lock).toBeEnabled();
     expect(screen.queryByText(/نقط|نقاط/)).toBeNull();
     expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
+  it("show no map to a player who has seen the photo", async () => {
+    await phone(
+      holder({ isMapHolder: false, hasSeenPhoto: true, ownPinJson: "null" }),
+      { actions: [] },
+    );
+    expect(screen.queryByTestId("travel-call-map")).toBeNull();
+    expect(
+      screen.getByText("شفت الصورة، والباقي على فريقك"),
+    ).toBeInTheDocument();
   });
 
   it("say so while nothing has been written", async () => {

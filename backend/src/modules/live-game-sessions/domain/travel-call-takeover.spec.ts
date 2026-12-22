@@ -106,6 +106,21 @@ describe('رسالة من المسافر — a traveller who drops', () => {
     expect(JSON.stringify(game.view(TEAM_A, T))).not.toContain('secret-photo');
   });
 
+  it('keeps the pin from a replaced traveller who comes back', () => {
+    const pinOf = (game: TravelCallGame, id: string) =>
+      JSON.parse(String(game.view(TEAM_A, id).ownPinJson));
+    const game = playing().drop(T).wake().back(T).pin(TEAM_A, FLORENCE);
+    expect(game.traveller(TEAM_A)).toBe(SPARE);
+    // Having seen the photo, they would steer it by words.
+    expect(pinOf(game, T)).toBeNull();
+    expect(game.view(TEAM_A, T).hasSeenPhoto).toBe(true);
+    expect(pinOf(game, H)).toEqual(FLORENCE);
+    expect(game.view(TEAM_A, H).hasSeenPhoto).toBe(false);
+    // The reveal hides nothing from anyone.
+    game.lock(TEAM_A, FLORENCE).lock(TEAM_B, ROME);
+    expect(pinOf(game, T)).toEqual(FLORENCE);
+  });
+
   it('is not replaced once their team has locked or written all five', () => {
     const locked = playing().lock(TEAM_A, ROME).connect(false, T);
     expect(locked.roster()).toBeNull();

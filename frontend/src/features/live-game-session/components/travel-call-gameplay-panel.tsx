@@ -199,6 +199,17 @@ export function TravelCallGameplayPanel({
 
   // ── This phone's own pin ─────────────────────────────────────────────────
   const [draft, setDraft] = useState<{ round: number; at: LatLng }>();
+  /** The pin the server says it has, and the revision that shows it. */
+  const [received, setReceived] = useState<{
+    draft: NonNullable<typeof draft>;
+    revision: number;
+  }>();
+  if (received && runtime.revision >= received.revision) {
+    // From here the server's pin is the one to show: a teammate may have held
+    // the map and moved it while this phone was away.
+    setReceived(undefined);
+    if (draft === received.draft) setDraft(undefined);
+  }
   const [pending, setPending] = useState<string>();
   const lockedNow = view.actorTeamId
     ? view.teamStatus[view.actorTeamId]?.locked === true
@@ -368,6 +379,12 @@ export function TravelCallGameplayPanel({
           // A place already moved again is not worth sending twice.
           canResend: (latest) => latestDraft.current === moved && open(latest),
           onOutcome: (outcome) => {
+            if (
+              outcome.status === "accepted" &&
+              outcome.runtimeRevision !== undefined
+            ) {
+              setReceived({ draft: moved, revision: outcome.runtimeRevision });
+            }
             if (
               outcome.status === "unknown" ||
               (outcome.status === "rejected" &&
@@ -563,6 +580,13 @@ export function TravelCallGameplayPanel({
             )
           }
         />
+      );
+    }
+    if (view.phase === "playing" && view.hasSeenPhoto) {
+      return (
+        <RyoPhoneWaiting testId="travel-call-phone-waiting">
+          شفت الصورة، والباقي على فريقك
+        </RyoPhoneWaiting>
       );
     }
     if (view.phase !== "playing" || !mapKey || !ownTeamId) {

@@ -29,6 +29,9 @@ import { TravelCallStill } from "./travel-call-phone-screen";
 /** How long a command that did not arrive waits before it is sent again. */
 const AGAIN_MS = 800;
 
+/** How long a photo may be on its way before another try is offered. */
+const PHOTO_SLOW_MS = 6_000;
+
 /** The visible height under which the short layout is drawn. */
 const SHORT_VIEWPORT = 520;
 
@@ -103,6 +106,16 @@ export function TravelCallTravellerPhone({
   const [photoState, setPhotoState] = useState<"loading" | "shown" | "failed">(
     "loading",
   );
+  // A photo that hangs says nothing, neither loaded nor failed.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!photo || photoState !== "loading") return;
+    const id = window.setTimeout(() => setSlow(true), PHOTO_SLOW_MS);
+    return () => {
+      window.clearTimeout(id);
+      setSlow(false);
+    };
+  }, [photo, photoState, attempt]);
   // `told` is the photo load the server knows of: once is enough for each.
   const told = useRef<number>();
   const [tellAgain, setTellAgain] = useState(0);
@@ -281,17 +294,20 @@ export function TravelCallTravellerPhone({
                 className="absolute inset-0 block size-full object-cover"
               />
             )}
-            {(!photo || photoState === "failed") && (
+            {(!photo ||
+              photoState === "failed" ||
+              (slow && photoState === "loading")) && (
               <button
                 type="button"
                 disabled={!photo}
                 onClick={() => {
                   setAttempt((tries) => tries + 1);
                   setPhotoState("loading");
+                  setSlow(false);
                 }}
                 className="absolute inset-0 flex size-full items-center justify-center bg-white px-6 text-center font-play text-[19px] font-bold leading-7 text-[hsl(var(--brand-navy))] underline decoration-2 underline-offset-4"
               >
-                الصورة ما فتحت، حاول مرة ثانية
+                {photo ? "الصورة ما فتحت، حاول مرة ثانية" : "ما فيه صورة"}
               </button>
             )}
             {timer && (

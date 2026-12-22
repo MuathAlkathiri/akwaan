@@ -1142,6 +1142,11 @@ function publicState(
   const isMe = (id: string | null | undefined) =>
     Boolean(ownTeam && actor?.participantId && id === actor.participantId);
   const isTraveller = isMe(ownTeam && roles[ownTeam]?.travellerId);
+  // A traveller who was replaced has still seen the photo.
+  const hasSeenPhoto =
+    !isTraveller &&
+    !revealed &&
+    (seenOf(valid)[String(ownTeam)] ?? []).some((id) => isMe(id));
   const messages = messagesOf(valid);
   const sent = (teamId: string) => messages[teamId] ?? [];
   /**
@@ -1211,9 +1216,13 @@ function publicState(
           actorTeamId: ownTeam ?? null,
           isMapHolder: isMe(ownTeam && roles[ownTeam]?.holderId),
           isTraveller,
-          // The traveller never sees the pin, or they would steer it by words.
+          hasSeenPhoto,
+          // Nobody who saw the photo sees the pin, or they would steer it by
+          // words.
           ownPinJson: JSON.stringify(
-            ownTeam && !isTraveller ? (pinsOf(valid)[ownTeam] ?? null) : null,
+            ownTeam && !isTraveller && !hasSeenPhoto
+              ? (pinsOf(valid)[ownTeam] ?? null)
+              : null,
           ),
           ...(isTraveller &&
           (valid.phase === 'briefing' || valid.phase === 'playing')

@@ -24,14 +24,17 @@ function readingsOf(word: string): ReadonlySet<string> {
   if (/^[وفبلك]./u.test(word)) bases.push(word.slice(1));
   // «وبالقاهرة»: joined to the sentence, then to the place.
   if (/^[وف][بلك]./u.test(word)) bases.push(word.slice(2));
+  // The way people write «على ال» and «هذي ال»: «عالقاهرة», «وهالقاهرة».
+  const spoken = /^[وف]?[عه](ال.*)$/u.exec(word);
+  if (spoken) bases.push(spoken[1]);
   return new Set(bases.flatMap((base) => [base, withoutArticle(base)]));
 }
 
 const wordsOf = (text: string): string[] =>
   normalizeAnswer(text).split(' ').filter(Boolean);
 
-/** Dots, dashes and underscores inside a word: «ب.ي.ز.ا», «بي-زا», «new_york». */
-const JOINERS = /[._\p{Pd}]/gu;
+/** Any mark put inside a word: «ب.ي.ز.ا», «بي/زا», «بي،زا», «new_york». */
+const JOINERS = /[^\p{L}\p{M}\p{N}]/gu;
 
 /** Letters typed one by one, read as every word they could be spelling. */
 function spelledOut(words: readonly string[]): string[] {

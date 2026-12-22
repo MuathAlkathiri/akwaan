@@ -178,6 +178,8 @@ export interface TravelCallView {
   actorTeamId?: string;
   isMapHolder: boolean;
   isTraveller: boolean;
+  /** Was this round's traveller and was replaced: no map for them. */
+  hasSeenPhoto: boolean;
   traveller?: TravelCallTraveller;
   /** The viewer's own team's messages. The other team's are never sent. */
   messages: string[];
@@ -220,6 +222,7 @@ export function readTravelCallView(
     actorTeamId: text(state.actorTeamId),
     isMapHolder: state.isMapHolder === true,
     isTraveller: state.isTraveller === true,
+    hasSeenPhoto: state.hasSeenPhoto === true,
     traveller: json<TravelCallTraveller | undefined>(
       state.travellerJson,
       undefined,

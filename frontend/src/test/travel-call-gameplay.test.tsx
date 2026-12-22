@@ -361,6 +361,26 @@ describe("a pin the server has not got", () => {
     }
   });
 
+  it("gives way to the server's pin once it has been received", async () => {
+    const { send, show } = await phone(
+      holder({ ownPinJson: JSON.stringify(PARIS) }),
+    );
+    movePin();
+    const mine = commands(send)[0]!.payload as { lat: number; lng: number };
+    act(() =>
+      delivery(send, 0).onOutcome({
+        status: "accepted",
+        runtimeRevision: 4,
+      } as never),
+    );
+    // Away for a while: a teammate held the map and moved the pin.
+    const theirs = { lat: 41.9, lng: 12.5 };
+    expect(mine.lat).not.toBe(theirs.lat);
+    show(holder({ ownPinJson: JSON.stringify(theirs) }));
+    fireEvent.click(screen.getByTestId("travel-call-lock"));
+    expect(commands(send).pop()!.payload).toEqual({ roundIndex: 1, ...theirs });
+  });
+
   it("does not chase a lock into the reveal or the next round", async () => {
     const { send } = await phone(holder({ ownPinJson: JSON.stringify(PARIS) }));
     fireEvent.click(screen.getByTestId("travel-call-lock"));

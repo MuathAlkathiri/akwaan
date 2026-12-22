@@ -20,6 +20,9 @@ describe('the forbidden words of a place', () => {
     'P I S A',
     'رحت «بيزا»، حلوة',
     'بي_زا',
+    'بي/زا',
+    'بي*زا',
+    'بي،زا',
   ])('blocks %s', (text) => expect(findForbidden(text, PISA)).toBe('بيزا'));
 
   it.each(['ايطاليا', 'بايطاليا', 'والإيطاليا', 'Italy', 'فإيطاليا'])(
@@ -45,6 +48,9 @@ describe('the forbidden words of a place', () => {
     ['قاهرة المعز', 'القاهرة'],
     ['بالقاهرة', 'القاهرة'],
     ['وبالقاهرة', 'القاهرة'],
+    ['عالقاهرة', 'القاهرة'],
+    ['هالقاهرة', 'القاهرة'],
+    ['وهالقاهرة', 'القاهرة'],
     ['ا ل ق ا ه ر ة', 'القاهرة'],
     ['شفت برج ايفل', 'برج إيفل'],
     ['برجايفل', 'برج إيفل'],
@@ -60,10 +66,17 @@ describe('the forbidden words of a place', () => {
     expect(findForbidden(text, CITY)).toBe(label),
   );
 
-  it.each(['برج طويل', 'نيو كاسل', 'قهر', 'اريس', 'أبراج'])(
-    'leaves %s alone',
-    (text) => expect(findForbidden(text, CITY)).toBeNull(),
-  );
+  it.each([
+    'عالم',
+    'هالة',
+    'عالي',
+    'برج،طويل',
+    'برج طويل',
+    'نيو كاسل',
+    'قهر',
+    'اريس',
+    'أبراج',
+  ])('leaves %s alone', (text) => expect(findForbidden(text, CITY)).toBeNull());
 
   it('keeps a word whose own first letter looks like a prefix', () => {
     const words = [{ label: 'لندن', forms: ['لندن'] }];
