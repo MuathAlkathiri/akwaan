@@ -218,6 +218,53 @@ describe('the bank entry owns the concept and the claims (round 3)', () => {
     ).toMatchObject({ status: 'matched' });
   });
 
+  describe('a «مين أقرب» entry that fixes the question and its number (prod, 2026-12-22)', () => {
+    const helium: FamilyBankEntry = {
+      key: 'dp-up-helium',
+      brief: 'Carl says the helium will last three days at best',
+      subject: ['Up', 'فوق'],
+      prompt: 'في فيلم «Up»، كم يوم قال كارل إن الهيليوم بيكفي؟',
+      correctValue: 3,
+      slider: { min: 0, max: 30, step: 1, unit: 'يوم' },
+    };
+    const note = 'Koalas sleep for most of the day.';
+
+    it('takes the entry’s own brief as the bank’s words, not a stray note', () => {
+      expect(familyBankSubjectCheck(helium, { concept: helium.brief })).toEqual(
+        { status: 'matched' },
+      );
+    });
+
+    it('records and ignores a model’s stray note, as with fixed options', () => {
+      expect(familyBankSubjectCheck(helium, { concept: note })).toEqual({
+        status: 'matched',
+        ignoredConcept: note,
+      });
+    });
+
+    it('still refuses a picture of something else, whatever the note says', () => {
+      for (const concept of [helium.brief, note])
+        expect(
+          familyBankSubjectCheck(helium, { concept, shown: ['koala'] }),
+        ).toEqual({ status: 'off-subject', modelConcept: concept });
+    });
+
+    it('still refuses an off-subject draft where the question or the number is the model’s', () => {
+      const { prompt: _p, ...noPrompt } = helium;
+      const { correctValue: _c, slider: _s, ...noNumber } = helium;
+      void [_p, _c, _s];
+      expect(
+        familyBankSubjectCheck(noPrompt, {
+          concept: note,
+          prompt: { ar: 'كم ساعة ينام الكوالا؟' },
+        }),
+      ).toMatchObject({ status: 'off-subject' });
+      expect(familyBankSubjectCheck(noNumber, { concept: note })).toMatchObject(
+        { status: 'off-subject' },
+      );
+    });
+  });
+
   it('passes a concept that names the subject, in either language, «ال» or not', () => {
     for (const concept of [
       'Wild gorillas eat mostly plants.',
