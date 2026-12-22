@@ -60,6 +60,29 @@ describe("loading", () => {
     expect(calls.filter((call) => call[1] === "page_view")).toHaveLength(2);
   });
 
+  // Google's tag sends a page_view of its own when `js` runs, and only a `set`
+  // made before it stops that: the same option in `config` is too late.
+  it("turns Google's own page view and ad signals off before `js`", () => {
+    analytics.trackPage("/faq", "");
+    const calls = sent();
+    const js = calls.findIndex((call) => call[0] === "js");
+    const setBefore = Object.assign(
+      {},
+      ...calls
+        .slice(0, js)
+        .filter((call) => call[0] === "set")
+        .map((call) => call[1]),
+    );
+    expect(js).toBeGreaterThan(0);
+    expect(setBefore).toMatchObject({
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: `${window.location.origin}/faq`,
+    });
+    expect(calls.filter((call) => call[1] === "page_view")).toHaveLength(1);
+  });
+
   it("does nothing without an id", () => {
     vi.stubEnv("NEXT_PUBLIC_GA_ID", "");
     analytics.trackPage("/", "");
