@@ -114,7 +114,7 @@ const readyItems = (
     worldId: 'w',
     scopeId: SCOPE_IDS[scopeKey],
     compatibleChallengeTypeIds: [CHALLENGE_IDS[mechanicKey]],
-    answerPayload: { mode },
+    answerPayload: { mode, options: [{ id: 'a' }, { id: 'b' }] },
   }));
 
 /** The real launchers, so a need here is the number a Match plays with. */

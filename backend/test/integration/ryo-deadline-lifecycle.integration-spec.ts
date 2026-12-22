@@ -53,12 +53,16 @@ import {
 import {
   RYO_MODE_KEY,
   RYO_REVEAL_HOLD_SECONDS,
+  RYO_REVEAL_PHASE,
   RYO_TIMER_SECONDS,
   ryoAssignedParticipants,
 } from '../../src/modules/live-game-sessions/domain/ryo-gameplay.plugin';
 import { SaveRyoChoice } from '../../src/modules/live-game-sessions/application/save-ryo-choice.use-case';
 import { SubmitGameplayCommand } from '../../src/modules/live-game-sessions/application/submit-gameplay-command.use-case';
-import { waitForRyoItemVisible } from '../helpers/ryo-reveal';
+import {
+  advancePastRyoReveal,
+  waitForRyoItemVisible,
+} from '../helpers/ryo-reveal';
 import { LIVE_SESSION_TRANSITION_PUBLISHER } from '../../src/modules/live-game-sessions/application/live-session-transition.publisher';
 
 /**
@@ -482,6 +486,16 @@ describe('RYO deadline lifecycle integration', () => {
         { $set: { 'state.runtimeState.deadlineAt': past } },
       );
     return past;
+  };
+
+  /** Waits for the item's reveal, then has the host move on. */
+  const passReveal = async (sessionId: string) => {
+    await waitForRuntime(
+      sessionId,
+      (document) => document.state.runtimeState.phase === RYO_REVEAL_PHASE,
+      'the reveal to be held',
+    );
+    await advancePastRyoReveal(app, sessionId, controllerId, sessionRevision);
   };
 
   /** Whether the runtime is holding a resolved item's reveal. */
@@ -976,6 +990,7 @@ describe('RYO deadline lifecycle integration', () => {
     await giveItemsAudio(sessionId, [1]);
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
     const prepared = await waitForRuntime(
       sessionId,
       (d) => d.state.currentPresentation?.status === 'prepared',
@@ -1233,6 +1248,7 @@ describe('RYO deadline lifecycle integration', () => {
 
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
 
     const held = await waitForRuntime(
       sessionId,
@@ -1261,6 +1277,7 @@ describe('RYO deadline lifecycle integration', () => {
 
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
     await waitForRuntime(
       sessionId,
       (document) =>
@@ -1336,6 +1353,7 @@ describe('RYO deadline lifecycle integration', () => {
 
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
     const held = await waitForRuntime(
       sessionId,
       (document) =>
@@ -1375,6 +1393,7 @@ describe('RYO deadline lifecycle integration', () => {
 
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
     const held = await waitForRuntime(
       sessionId,
       (document) =>
@@ -1420,6 +1439,7 @@ describe('RYO deadline lifecycle integration', () => {
 
     await expireDeadlineInMongo(sessionId);
     await converge(sessionId);
+    await passReveal(sessionId);
     const held = await waitForRuntime(
       sessionId,
       (document) =>
@@ -1748,14 +1768,16 @@ describe('RYO deadline lifecycle integration', () => {
       interactions.resolve({ ...base, commandId: uuid() }),
     ]);
     const fulfilled = results.filter((r) => r.status === 'fulfilled');
-    expect(fulfilled.length).toBeGreaterThanOrEqual(1);
+    // Never both. Neither is possible too: the window is over, so the server's
+    // own timer is a third contender and may have settled it first.
+    expect(fulfilled.length).toBeLessThanOrEqual(1);
 
     const after = await rawRuntime(sessionId);
     // One resolution is recorded, not two, and the runtime is still coherent.
     const resolvedTransitions = (
       after!.state.transitions as Array<{ type: string }>
     ).filter((t) => t.type === 'interaction-resolved');
-    expect(resolvedTransitions.length).toBeLessThanOrEqual(1);
+    expect(resolvedTransitions).toHaveLength(1);
     expect(after!.state.completedRounds.length).toBeLessThanOrEqual(1);
     expect(await runtimes().findBySessionId(sessionId)).toBeTruthy();
   }, 120_000);
