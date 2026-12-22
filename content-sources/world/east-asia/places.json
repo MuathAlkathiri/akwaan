@@ -16,6 +16,7 @@
         "lat": 35.362838,
         "lng": 138.730768
       },
+      "article": "https://en.wikipedia.org/wiki/Mount_Fuji",
       "asOf": "2026-12-22"
     },
     {
@@ -32,6 +33,7 @@
         "lat": 34.687183,
         "lng": 135.525396
       },
+      "article": "https://en.wikipedia.org/wiki/Osaka_Castle",
       "asOf": "2026-12-22"
     },
     {
@@ -48,6 +50,7 @@
         "lat": 37.579754,
         "lng": 126.976682
       },
+      "article": "https://en.wikipedia.org/wiki/Gyeongbokgung",
       "asOf": "2026-12-22"
     },
     {
@@ -64,6 +67,7 @@
         "lat": 33.458889,
         "lng": 126.940818
       },
+      "article": "https://en.wikipedia.org/wiki/Seongsan_Ilchulbong",
       "asOf": "2026-12-22"
     },
     {
@@ -80,6 +84,7 @@
         "lat": 39.917276,
         "lng": 116.390769
       },
+      "article": "https://en.wikipedia.org/wiki/Forbidden_City",
       "asOf": "2026-12-22"
     },
     {
@@ -96,6 +101,7 @@
         "lat": 31.241946,
         "lng": 121.49526
       },
+      "article": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower",
       "asOf": "2026-12-22"
     },
     {
@@ -112,6 +118,7 @@
         "lat": 34.387362,
         "lng": 109.27767
       },
+      "article": "https://en.wikipedia.org/wiki/Terracotta_Army",
       "asOf": "2026-12-22"
     },
     {
@@ -128,6 +135,7 @@
         "lat": 29.346451,
         "lng": 110.50513
       },
+      "article": "https://en.wikipedia.org/wiki/Zhangjiajie_National_Forest_Park",
       "asOf": "2026-12-22"
     },
     {
@@ -144,6 +152,7 @@
         "lat": 20.908438,
         "lng": 107.068278
       },
+      "article": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay",
       "asOf": "2026-12-22"
     },
     {
@@ -160,6 +169,7 @@
         "lat": 13.412521,
         "lng": 103.866592
       },
+      "article": "https://en.wikipedia.org/wiki/Angkor_Wat",
       "asOf": "2026-12-22"
     },
     {
@@ -176,6 +186,7 @@
         "lat": 13.749351,
         "lng": 100.491864
       },
+      "article": "https://en.wikipedia.org/wiki/Grand_Palace",
       "asOf": "2026-12-22"
     },
     {
@@ -192,6 +203,7 @@
         "lat": 8.274628,
         "lng": 98.500923
       },
+      "article": "https://en.wikipedia.org/wiki/Khao_Phing_Kan",
       "asOf": "2026-12-22"
     },
     {
@@ -208,6 +220,7 @@
         "lat": 3.157968,
         "lng": 101.711205
       },
+      "article": "https://en.wikipedia.org/wiki/Petronas_Towers",
       "asOf": "2026-12-22"
     },
     {
@@ -224,6 +237,7 @@
         "lat": 1.283697,
         "lng": 103.860723
       },
+      "article": "https://en.wikipedia.org/wiki/Marina_Bay_Sands",
       "asOf": "2026-12-22"
     },
     {
@@ -240,6 +254,7 @@
         "lat": -8.275507,
         "lng": 115.16626
       },
+      "article": "https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan",
       "asOf": "2026-12-22"
     },
     {
@@ -256,6 +271,7 @@
         "lat": -6.705014,
         "lng": 106.994
       },
+      "article": "https://en.wikipedia.org/wiki/Puncak",
       "asOf": "2026-12-22"
     },
     {
@@ -272,6 +288,7 @@
         "lat": 11.969369,
         "lng": 121.922734
       },
+      "article": "https://en.wikipedia.org/wiki/Boracay",
       "asOf": "2026-12-22"
     }
   ]

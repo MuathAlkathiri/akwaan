@@ -281,6 +281,10 @@ def check_place(place: dict, rules: ScopeRules, outlines: dict) -> Iterable[tupl
     elif second["url"] == place.get("positionSource"):
         yield "SOURCE_MISSING", "secondSource is the first source again"
 
+    # The engine writes the clues from this page and nothing else.
+    if not re.match(r"^https://(ar|en)\.wikipedia\.org/wiki/\S+$", str(place.get("article"))):
+        yield "ARTICLE_MISSING", "article needs an Arabic or English Wikipedia address"
+
     if code not in rules.countries:
         yield "OUTSIDE_SCOPE", f"{code} is not a country of this Scope"
     spot = position_of(place)

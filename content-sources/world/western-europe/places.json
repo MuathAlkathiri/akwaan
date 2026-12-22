@@ -16,6 +16,7 @@
         "lat": 51.500704,
         "lng": -0.124572
       },
+      "article": "https://en.wikipedia.org/wiki/Big_Ben",
       "asOf": "2026-12-22"
     },
     {
@@ -32,6 +33,7 @@
         "lat": 55.948691,
         "lng": -3.200432
       },
+      "article": "https://en.wikipedia.org/wiki/Edinburgh_Castle",
       "asOf": "2026-12-22"
     },
     {
@@ -48,6 +50,7 @@
         "lat": 48.804425,
         "lng": 2.120285
       },
+      "article": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
       "asOf": "2026-12-22"
     },
     {
@@ -64,6 +67,7 @@
         "lat": 41.890257,
         "lng": 12.492384
       },
+      "article": "https://en.wikipedia.org/wiki/Colosseum",
       "asOf": "2026-12-22"
     },
     {
@@ -80,6 +84,7 @@
         "lat": 43.723016,
         "lng": 10.396632
       },
+      "article": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
       "asOf": "2026-12-22"
     },
     {
@@ -96,6 +101,7 @@
         "lat": 45.438136,
         "lng": 12.33579
       },
+      "article": "https://en.wikipedia.org/wiki/Rialto_Bridge",
       "asOf": "2026-12-22"
     },
     {
@@ -112,6 +118,7 @@
         "lat": 41.403505,
         "lng": 2.174428
       },
+      "article": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
       "asOf": "2026-12-22"
     },
     {
@@ -128,6 +135,7 @@
         "lat": 37.176055,
         "lng": -3.58811
       },
+      "article": "https://en.wikipedia.org/wiki/Alhambra",
       "asOf": "2026-12-22"
     },
     {
@@ -144,6 +152,7 @@
         "lat": 52.51627,
         "lng": 13.377703
       },
+      "article": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
       "asOf": "2026-12-22"
     },
     {
@@ -160,6 +169,7 @@
         "lat": 47.557552,
         "lng": 10.749696
       },
+      "article": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
       "asOf": "2026-12-22"
     },
     {
@@ -176,6 +186,7 @@
         "lat": 47.901172,
         "lng": 8.151727
       },
+      "article": "https://en.wikipedia.org/wiki/Titisee",
       "asOf": "2026-12-22"
     },
     {
@@ -192,6 +203,7 @@
         "lat": 46.207381,
         "lng": 6.155889
       },
+      "article": "https://en.wikipedia.org/wiki/Jet_d%27Eau",
       "asOf": "2026-12-22"
     },
     {
@@ -208,6 +220,7 @@
         "lat": 47.323964,
         "lng": 12.796316
       },
+      "article": "https://en.wikipedia.org/wiki/Zell_am_See",
       "asOf": "2026-12-22"
     },
     {
@@ -224,6 +237,7 @@
         "lat": 52.269873,
         "lng": 4.547257
       },
+      "article": "https://en.wikipedia.org/wiki/Keukenhof",
       "asOf": "2026-12-22"
     },
     {
@@ -240,6 +254,7 @@
         "lat": 36.462212,
         "lng": 25.375726
       },
+      "article": "https://en.wikipedia.org/wiki/Oia,_Greece",
       "asOf": "2026-12-22"
     },
     {
@@ -256,6 +271,7 @@
         "lat": 37.971689,
         "lng": 23.72632
       },
+      "article": "https://en.wikipedia.org/wiki/Acropolis_of_Athens",
       "asOf": "2026-12-22"
     },
     {
@@ -272,6 +288,7 @@
         "lat": 69.651635,
         "lng": 18.955859
       },
+      "article": "https://en.wikipedia.org/wiki/Troms%C3%B8",
       "asOf": "2026-12-22"
     }
   ]

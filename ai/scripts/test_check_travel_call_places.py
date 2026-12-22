@@ -41,6 +41,7 @@ def place(**over) -> dict:
         "lat": 30.3289, "lng": 35.4403,
         "positionSource": "https://www.wikidata.org/wiki/Q5788",
         "secondSource": {"url": "https://www.openstreetmap.org/way/1", "lat": 30.33, "lng": 35.44},
+        "article": "https://en.wikipedia.org/wiki/Petra",
         "asOf": "2026-12-22",
     }
     record.update(over)
@@ -108,6 +109,11 @@ class CheckPlacesTests(unittest.TestCase):
         same = {"url": place()["positionSource"], "lat": 30.33, "lng": 35.44}
         self.assertIn("SOURCE_MISSING", self.codes(place(secondSource=same)))
         self.assertIn("FIELD_MISSING", self.codes(place(countryAr=" ")))
+
+    def test_article_the_clues_are_written_from(self):
+        self.assertIn("ARTICLE_MISSING", self.codes(place(article=None)))
+        self.assertIn("ARTICLE_MISSING", self.codes(place(article="https://example.org/petra")))
+        self.assertNotIn("ARTICLE_MISSING", self.codes(place(article="https://ar.wikipedia.org/wiki/x")))
 
     def test_sources_that_disagree(self):
         off = {"url": "https://www.openstreetmap.org/way/1", "lat": 31.0, "lng": 35.44}
