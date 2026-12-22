@@ -460,3 +460,46 @@ describe('CandidateMediaEnrichmentService — Gemini text-clean fallback', () =>
     );
   });
 });
+
+describe('a place photo is never cleaned of its writing', () => {
+  it('leaves the slot empty when every licensed photo shows the answer', async () => {
+    const { service, cleanLeakedText, reserve } = makeHarness({
+      candidates: [
+        discovered({
+          title: 'Mount Fuji sign.jpg',
+          licence: { name: 'CC0', url: null, attributionRequired: false },
+        }),
+      ],
+      visualCheck: () => ({
+        status: 'leaks',
+        hasReadableText: true,
+        depictsSubject: true,
+      }),
+    });
+    const outcome = await service.enrich({
+      ...baseInput(),
+      mechanicKey: 'travel-call',
+      scopeKey: 'east-asia',
+      mediaPlan: [
+        {
+          slotKey: 'place-photo',
+          purpose: 'gameplay' as const,
+          required: true,
+          status: 'planned' as const,
+        },
+      ],
+      authoring: {
+        mediaIntent: {
+          slotKey: 'place-photo',
+          subject: 'Mount Fuji',
+          kind: 'place',
+          mustNotShow: [],
+          placePhoto: true,
+        },
+      },
+    } as never);
+    expect(outcome.resolved).toEqual([]);
+    expect(cleanLeakedText).not.toHaveBeenCalled();
+    expect(reserve).not.toHaveBeenCalled();
+  });
+});

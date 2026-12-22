@@ -164,9 +164,9 @@ describe('writing the places', () => {
       kind: 'place',
       placePhoto: true,
     });
-    expect(built.authoring.mediaIntent.mustNotShow).toEqual(
-      expect.arrayContaining([record.nameAr, 'اليابان', 'Japan', 'سوشي']),
-    );
+    // The words are read for in the picture as answers are: a volcano is
+    // what the photo shows, and only its written name gives it away.
+    expect(built.authoring.mediaIntent.mustNotShow).toEqual([]);
     expect(context.generateText).toHaveBeenCalledTimes(1);
     expect(context.generateText.mock.calls[0][0].model).toBe('reader');
   });

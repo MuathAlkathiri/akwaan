@@ -2110,3 +2110,144 @@ describe('media stage with enrichment', () => {
     expect(updateOne).not.toHaveBeenCalled();
   });
 });
+
+/**
+ * رسالة من المسافر (owner, 2026-12-23): a real photo of the place from our
+ * library or an open source, with a stated licence; no paid search and
+ * nothing cleaned.
+ */
+describe('a place photo (placePhoto)', () => {
+  const trip = (over: Record<string, unknown> = {}) =>
+    input({
+      mechanicKey: 'travel-call',
+      scopeKey: 'east-asia',
+      mediaPlan: [planned({ slotKey: 'place-photo' })],
+      check: {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: 'وين هذا المكان؟',
+        acceptedAnswers: ['جبل فوجي', 'Mount Fuji', 'Japan'],
+      },
+      authoring: {
+        mediaIntent: {
+          slotKey: 'place-photo',
+          subject: 'Mount Fuji',
+          subjectAr: 'جبل فوجي',
+          kind: 'place',
+          mustNotShow: [],
+          altText: 'صورة المكان',
+          placePhoto: true,
+        },
+      },
+      ...over,
+    });
+  const fuji = (name: string, over: Partial<DiscoveredMedia> = {}) => ({
+    ...media(name, `Mount Fuji ${name}.jpg`),
+    ...over,
+  });
+  const slotOf = (outcome: { set: Record<string, unknown> }) =>
+    (outcome.set.mediaPlan as CandidateMediaSlot[])[0];
+
+  it('attaches a licensed photo a model looked at, and asks for a real photograph', async () => {
+    const { service, check, discover } = build({
+      found: [fuji('a')],
+      web: [fuji('web')],
+      looks: {},
+    });
+    const outcome = await service.enrich(trip());
+    expect(outcome.resolved).toEqual(['place-photo']);
+    expect(check.mock.calls[0][0]).toMatchObject({
+      subject: { name: 'Mount Fuji', realPhoto: true },
+      acceptedAnswers: ['جبل فوجي', 'Mount Fuji', 'Japan'],
+    });
+    expect(discover.mock.calls[0][0]).toMatchObject({ minShortSide: 720 });
+    expect(slotOf(outcome).provenance?.licenceNote).toContain('by Someone');
+  });
+
+  it('takes no photo whose licence or photographer is not stated', async () => {
+    const { service, ingestRemote, check } = build({
+      found: [
+        fuji('none', {
+          licence: { name: null, url: null, attributionRequired: null },
+        }),
+        fuji('anon', { author: null }),
+      ],
+      looks: {},
+    });
+    const outcome = await service.enrich(trip());
+    expect(ingestRemote).not.toHaveBeenCalled();
+    expect(check).not.toHaveBeenCalled();
+    expect(slotOf(outcome).failureReason).toBe('MEDIA_LICENCE_NOT_STATED');
+  });
+
+  it('takes a public-domain photo with no photographer named', async () => {
+    const { service } = build({
+      found: [
+        fuji('pd', {
+          author: null,
+          licence: {
+            name: 'Public domain',
+            url: null,
+            attributionRequired: false,
+          },
+        }),
+      ],
+      looks: {},
+    });
+    expect((await service.enrich(trip())).resolved).toEqual(['place-photo']);
+  });
+
+  it.each([
+    ['nothing is found', [] as DiscoveredMedia[], {}],
+    ['every photo shows writing', [fuji('a')], { a: 'leaks' as const }],
+    ['only another place is found', [media('x', 'Some lake.jpg')], {}],
+    ['nobody could look', [fuji('a')], { a: 'unchecked' as const }],
+  ])('never asks the paid search when %s', async (_name, found, looks) => {
+    const { service, discover, ingestRemote } = build({
+      found,
+      web: [fuji('web')],
+      looks,
+    });
+    const outcome = await service.enrich(trip());
+    expect(outcome.resolved).toEqual([]);
+    expect(ingestRemote).not.toHaveBeenCalled();
+    expect(
+      discover.mock.calls.filter(([query]) => query?.tier === 'fallback'),
+    ).toEqual([]);
+  });
+
+  it('takes a library photo only with its licence, and looks at it again', async () => {
+    const url = 'https://cdn.example/fuji.jpg';
+    const asset = {
+      url,
+      mimetype: 'image/jpeg',
+      width: 1600,
+      height: 1000,
+      sha256: 'd'.repeat(64),
+    };
+    const unlicensed = build({
+      held: [{ url, asset }],
+      found: [],
+      looks: {},
+    });
+    expect((await unlicensed.service.enrich(trip())).resolved).toEqual([]);
+    const licensed = build({
+      held: [
+        {
+          url,
+          asset,
+          provenance: {
+            provider: 'wikimedia-commons',
+            licenceNote: 'CC BY 4.0 — by Someone — via wikimedia-commons',
+          },
+        },
+      ],
+      found: [],
+      looks: {},
+    });
+    expect((await licensed.service.enrich(trip())).resolved).toEqual([
+      'place-photo',
+    ]);
+    expect(licensed.check).toHaveBeenCalledTimes(1);
+  });
+});

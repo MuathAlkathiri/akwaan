@@ -20,7 +20,9 @@ import {
   markPhrasesWithoutText,
   DiscoveredMedia,
   licenceNoteOf,
+  noteStatesUsableLicence,
   plainSubjectPhrases,
+  statesUsableLicence,
   subjectTokens,
   titleNamesSubject,
 } from '../domain/media-discovery';
@@ -528,7 +530,8 @@ export class CandidateMediaEnrichmentService {
       // A real-photo family (`photographOnly`, the Animals catalogs): every
       // picture attached is one a model looked at and found clear, of TV
       // size, and not a file another question in the batch already holds.
-      const strict = intent.photographOnly === true;
+      const strict =
+        intent.photographOnly === true || intent.placePhoto === true;
       // A close-up whose catalog part is unknown has nothing a look could
       // confirm, so no search is spent on it (animals prod-1).
       if (strict && intent.closeUp && !intent.requiredPart && !intent.pinned) {
@@ -611,6 +614,7 @@ export class CandidateMediaEnrichmentService {
                     ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
                     ...(intent.altText ? { description: intent.altText } : {}),
                     ...(intent.photographOnly ? { photographOnly: true } : {}),
+                    ...(intent.placePhoto ? { realPhoto: true } : {}),
                     ...(intent.partFillsFrame ? { partFillsFrame: true } : {}),
                     ...(intent.closeUp ? { closeUp: true } : {}),
                     ...((intent.partFillsFrame || intent.closeUp) &&
@@ -706,6 +710,11 @@ export class CandidateMediaEnrichmentService {
         const source = owned.provenance?.sourceUrl;
         if (excluded.has(url) || (source && excluded.has(source))) continue;
         if (
+          intent.placePhoto &&
+          !noteStatesUsableLicence(owned.provenance?.licenceNote)
+        )
+          continue;
+        if (
           strict &&
           owned.approval &&
           !photoLargeEnough(
@@ -722,6 +731,8 @@ export class CandidateMediaEnrichmentService {
         const clean =
           owned.approval &&
           !colourTargetPart &&
+          // Another question's look never read for this place's words.
+          !intent.placePhoto &&
           verdictStillHolds(owned.visualCheck, owned.approval.context, asked)
             ? owned.visualCheck
             : undefined;
@@ -734,14 +745,16 @@ export class CandidateMediaEnrichmentService {
             ? await lookAt(
                 url,
                 // Approved for a looser family, it is asked what this one asks.
-                !owned.approval ||
-                  owned.approval.context.photographOnly ||
-                  !asked.photographOnly,
+                !intent.placePhoto &&
+                  (!owned.approval ||
+                    owned.approval.context.photographOnly ||
+                    !asked.photographOnly),
               )
             : undefined);
         const usableOwned =
           seen?.status !== 'leaks' &&
           seen?.status !== 'off-subject' &&
+          (!intent.placePhoto || seen?.status === 'clear') &&
           (!colourTargetPart ||
             !isPublic ||
             typeof seen?.extractedHue === 'number');
@@ -885,6 +898,13 @@ export class CandidateMediaEnrichmentService {
               : { limit: ENRICHMENT_DISCOVERY_LIMIT * reach }),
           });
           found = result.candidates.filter(usable);
+          if (intent.placePhoto && found.length > 0) {
+            found = found.filter(statesUsableLicence);
+            if (found.length === 0) {
+              wait('MEDIA_LICENCE_NOT_STATED');
+              continue;
+            }
+          }
           if (found.length === 0) {
             const fromWeb = (await this.webSearch(intent, reach)).filter(usable);
             webAsked = true;
@@ -933,6 +953,9 @@ export class CandidateMediaEnrichmentService {
                 intent.subjectAr,
               ])))),
       );
+      // A look cannot tell one lake from another, so a place's photo is
+      // attached only when its file names the place.
+      if (intent.placePhoto) found = confident;
       // Owner, 2026-11-28: with nothing tied to the subject, the engine takes
       // its best guess rather than leaving the slot empty — the first picture
       // a model has looked at and found clear of the answer. The reviewer sees
@@ -1120,6 +1143,8 @@ export class CandidateMediaEnrichmentService {
         attached === null &&
         !storageFailed &&
         !colourTargetPart &&
+        // A real place is shown as it was photographed.
+        !intent.placePhoto &&
         cleanJobId &&
         this.budget &&
         this.canUseGeminiClean(cleanJobId)
@@ -2258,7 +2283,8 @@ export class CandidateMediaEnrichmentService {
     intent: CandidateMediaIntent,
     reach = 1,
   ): Promise<DiscoveredMedia[]> {
-    if (!this.discovery.hasFallback()) return [];
+    // A web result states no licence, so a place's photo never comes from it.
+    if (intent.placePhoto || !this.discovery.hasFallback()) return [];
     try {
       const basePhrase = intent.pictureSubject
         ? inGamePhrase(intent.subject, intent.pictureSubject.title)

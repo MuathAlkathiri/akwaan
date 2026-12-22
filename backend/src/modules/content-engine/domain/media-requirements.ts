@@ -12,6 +12,7 @@ import {
   MOVING_XO_SLUG,
   ODD_PIECE_SLUG,
   FORWARD_PUZZLE_SCOPE_SLUGS,
+  TRAVEL_CALL_SLUG,
   VISUAL_PUZZLE_SCOPE_SLUGS,
 } from '../../world-content/domain/world-content.constants';
 
@@ -169,6 +170,22 @@ export const MEDIA_REQUIREMENTS: readonly MediaRequirementEntry[] = [
         purpose: 'gameplay',
         required: true,
         mediaType: 'audio',
+        targetPath: 'media',
+        acquisition: ['retrieve', 'upload'],
+        aspectPolicy: 'native',
+      },
+    ],
+  },
+  {
+    // رسالة من المسافر: the place the traveller is calling from, a real
+    // photograph from the library or an open source with a stated licence.
+    mechanicKey: TRAVEL_CALL_SLUG,
+    slots: [
+      {
+        slotKey: TRAVEL_CALL_IMAGE_SLOT,
+        purpose: 'gameplay',
+        required: true,
+        mediaType: 'image',
         targetPath: 'media',
         acquisition: ['retrieve', 'upload'],
         aspectPolicy: 'native',

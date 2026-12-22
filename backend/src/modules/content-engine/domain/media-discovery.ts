@@ -180,12 +180,45 @@ export function plainText(value: unknown): string | null {
  */
 export function licenceNoteOf(media: DiscoveredMedia): string {
   const parts = [
-    media.licence.name ?? 'licence not stated',
+    media.licence.name ?? NOT_STATED,
     media.author ? `by ${media.author}` : null,
     `via ${media.provider}`,
     media.pageUrl,
   ].filter((part): part is string => Boolean(part));
   return parts.join(' — ');
+}
+
+const NOT_STATED = 'licence not stated';
+/** Terms that do not allow use in a game that is sold. */
+const CLOSED_LICENCE =
+  /\b(?:NC|ND|non-?commercial|no-?derivatives|fair use|non-?free|all rights reserved)\b/i;
+const NEEDS_NO_CREDIT = /public domain|\bPDM?\b|\bCC[ -]?0\b|no restrictions/i;
+
+/**
+ * Whether a file states a licence we can use and, where the licence asks for
+ * credit, who to credit. Only what the page claims; `media-rights` clears it.
+ */
+export function statesUsableLicence(
+  media: Pick<DiscoveredMedia, 'licence' | 'author'>,
+): boolean {
+  const name = media.licence.name?.trim();
+  if (!name || CLOSED_LICENCE.test(name)) return false;
+  return (
+    Boolean(media.author?.trim()) ||
+    media.licence.attributionRequired === false ||
+    NEEDS_NO_CREDIT.test(name)
+  );
+}
+
+/** The same question of a stored note (`licenceNoteOf`). */
+export function noteStatesUsableLicence(note: string | undefined): boolean {
+  const text = note?.trim();
+  if (!text || text.startsWith(NOT_STATED)) return false;
+  const [name] = text.split(' — ');
+  return (
+    !CLOSED_LICENCE.test(name) &&
+    (NEEDS_NO_CREDIT.test(name) || / — by \S/.test(text))
+  );
 }
 
 /** Normalised, de-duplicated search phrases: lead phrases, subject, rest. */

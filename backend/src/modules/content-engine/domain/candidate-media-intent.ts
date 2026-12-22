@@ -543,6 +543,7 @@ export function mediaIntentOf(
       ? { libraryAliases: namesOf(intent.libraryAliases) }
       : {}),
     ...(intent.photographOnly === true ? { photographOnly: true } : {}),
+    ...(intent.placePhoto === true ? { placePhoto: true } : {}),
     ...(intent.partFillsFrame === true ? { partFillsFrame: true } : {}),
     ...(intent.closeUp === true ? { closeUp: true } : {}),
     ...((intent.partFillsFrame === true || intent.closeUp === true) &&

@@ -308,9 +308,9 @@ export class TravelCallPlaceService {
           subject: record.nameEn,
           subjectAr: record.nameAr,
           kind: 'place',
-          mustNotShow: [
-            ...new Set(entry.payload.forbidden.flatMap((word) => word.forms)),
-          ],
+          // Its words are read for as answers are (`travelCallAnswers`): the
+          // thing itself may be in the photo, only its written name may not.
+          mustNotShow: [],
           // Read out to players before the reveal, so it says nothing.
           altText: 'صورة المكان',
           placePhoto: true,
