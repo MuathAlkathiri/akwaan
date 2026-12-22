@@ -212,6 +212,7 @@ const challengeNames: Record<string, string> = {
   "la-tahriqha": "لا تحرقها",
   "first-note": "من أول نغمة",
   "qassa-athar": "خمّن المخفي",
+  "travel-call": "رسالة من المسافر",
 };
 
 function buildChallengeResult(
@@ -543,6 +544,13 @@ function buildChallengeResult(
         },
       };
     }
+    case "travel-call":
+      return {
+        ...base,
+        winnerTeamId: example.outcome.winnerTeam,
+        tie: example.outcome.winnerTeam === null,
+        details: {},
+      };
     case "la-tahriqha": {
       const winnerTeamId = example.outcome.tie
         ? null
@@ -1461,6 +1469,117 @@ export function sceneProjection(
       });
       if (step === 0 && actor === active)
         allow("mode:submit-qassa-athar-guess");
+      break;
+    }
+    case "travel-call": {
+      // One round, three moments: both travellers writing, both teams reading,
+      // then the place. Each viewer is handed only what a real one is.
+      const { place, travellers, outcome } = example;
+      const own = travellers.find((traveller) => traveller.team === actor);
+      const ownWord = outcome.teams.find(
+        (team) => team.team === actor,
+      )?.blockedWord;
+      const perTeam = <T>(
+        value: (traveller: (typeof travellers)[number]) => T,
+      ) =>
+        json(
+          Object.fromEntries(
+            travellers.map((traveller) => [traveller.team, value(traveller)]),
+          ),
+        );
+      const media = {
+        type: "image",
+        url: tutorialMediaUrl(place.photoUrl),
+        altText: "",
+      };
+      const writing = step === 0;
+      const revealed = step === 2;
+      // The phone drawn for a team is its traveller first, then its map holder.
+      const rolesOf = (teamId: string) => ({
+        travellerId: writing ? teamId : null,
+        holderId: writing ? `${teamId}-holder` : teamId,
+      });
+      Object.assign(state, {
+        phase: revealed ? "revealed" : "playing",
+        form: "traveller",
+        roundIndex: 0,
+        roundCount: 3,
+        mapKey: place.mapKey,
+        endsAt: revealed
+          ? null
+          : new Date(
+              Date.parse(stamp) + (writing ? 32_000 : 14_000),
+            ).toISOString(),
+        clueIndex: 0,
+        clueCount: 3,
+        cluesJson: "[]",
+        rolesJson: perTeam(({ team }) => rolesOf(team)),
+        teamStatusJson: perTeam(() => ({ locked: revealed })),
+        totalsJson: json(
+          Object.fromEntries(
+            outcome.teams.map((team) => [
+              team.team,
+              revealed ? team.points : 0,
+            ]),
+          ),
+        ),
+        isTraveller: !!own && writing,
+        isMapHolder: !!own && step === 1,
+        ...(own
+          ? {
+              messagesJson: json(own.messages),
+              ownPinJson: json(writing ? null : own.pin),
+            }
+          : { messageCountsJson: perTeam(({ messages }) => messages.length) }),
+        travellerJson:
+          own && writing
+            ? json({
+                media,
+                forbidden: place.forbidden.map((word) => word.label),
+                messagesLeft: 5 - own.messages.length,
+                blocked:
+                  own.blocked && ownWord
+                    ? { text: own.blocked, word: ownWord, costsPoint: true }
+                    : null,
+              })
+            : null,
+        revealJson: revealed
+          ? json({
+              roundIndex: 0,
+              form: "traveller",
+              contentItemId: "example",
+              placeName: place.name,
+              country: place.country,
+              mapKey: place.mapKey,
+              lat: place.lat,
+              lng: place.lng,
+              media,
+              teams: travellers.map((traveller, index) => {
+                const { km, basePoints, penalty, points, blockedWord } =
+                  outcome.teams[index];
+                return {
+                  teamId: traveller.team,
+                  ...rolesOf(traveller.team),
+                  pin: traveller.pin,
+                  km,
+                  basePoints,
+                  penalty,
+                  points,
+                  lockedAtClue: null,
+                  messages: traveller.messages,
+                  lastBlocked:
+                    traveller.blocked && blockedWord
+                      ? { text: traveller.blocked, word: blockedWord }
+                      : null,
+                };
+              }),
+              resolvedAt: stamp,
+            })
+          : null,
+      });
+      if (writing) allow("mode:send-travel-call-message");
+      else if (step === 1)
+        allow("mode:place-travel-call-pin", "mode:lock-travel-call-pin");
       break;
     }
   }

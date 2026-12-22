@@ -838,6 +838,87 @@ describe('Mechanic tutorial HTTP integration', () => {
     },
   );
 
+  it('publishes a travel-call round, and refuses a place a Match can still ask', async () => {
+    const slug = 'travel-call';
+    await database.collection('challenge_types').insertOne({
+      _id: new Types.ObjectId(),
+      name: 'رسالة من المسافر',
+      slug,
+      family: 'coop',
+      itemStructure: 'discrete_triple',
+      answerMode: 'travel_call',
+      scoringRuleId: 'challenge.win',
+      status: 'active',
+      sortOrder: 40,
+      defaultPresentation: { inputType: 'phone-text' },
+    });
+    const input = {
+      kind: slug,
+      version: 1,
+      place: {
+        mapKey: 'western-europe',
+        name: 'برج إيفل',
+        country: 'فرنسا',
+        lat: 48.8584,
+        lng: 2.2945,
+        photoUrl: '/tutorial-media/travel-call/eiffel.svg',
+        forbidden: ['برج', 'إيفل', 'باريس', 'فرنسا'].map((word) => ({
+          label: word,
+          forms: [word],
+        })),
+      },
+      travellers: [
+        {
+          team: 'team-a',
+          messages: ['شي طويل كله حديد'],
+          pin: { lat: 48.4, lng: 2.7 },
+        },
+        {
+          team: 'team-b',
+          messages: ['بالليل كله أنوار'],
+          blocked: 'أنا في باريس',
+          pin: { lat: 50.85, lng: 4.35 },
+        },
+      ],
+    };
+    const saved = await admin('put', '/draft', slug).send(input).expect(200);
+    expect(saved.body.data.draft).toMatchObject(input);
+    expect((await publicTutorial(slug).expect(200)).body.data).toBeNull();
+
+    // The same spot under another name is still the same photo to describe.
+    const { insertedId } = await database
+      .collection('content_items')
+      .insertOne({
+        worldId: new Types.ObjectId(),
+        scopeId: new Types.ObjectId(),
+        status: 'ready',
+        mechanicPayload: {
+          variant: 'travel-call',
+          placeName: { ar: 'معلم فرنسي' },
+          lat: 48.858,
+          lng: 2.294,
+        },
+      });
+    const refused = await admin('post', '/publish', slug).send({}).expect(400);
+    expect(JSON.stringify(refused.body)).toContain(
+      'TUTORIAL_OVERLAPS_COMPETITIVE_CONTENT',
+    );
+    await database.collection('content_items').deleteOne({ _id: insertedId });
+
+    await admin('post', '/publish', slug).send({}).expect(201);
+    const live = await publicTutorial(slug).expect(200);
+    expect(live.body.data.scenario).toMatchObject({
+      ...input,
+      outcome: {
+        winnerTeam: 'team-a',
+        teams: [
+          { team: 'team-a', points: 3 },
+          { team: 'team-b', basePoints: 2, penalty: 1, points: 1 },
+        ],
+      },
+    });
+  });
+
   it('404s an unknown mechanic key rather than inventing one', async () => {
     await request(app.getHttpServer())
       .get('/mechanics/not-a-mechanic/tutorial')

@@ -7,6 +7,7 @@ import {
   SAMPLE_LA_TAHRIQHA_TUTORIAL_SCENARIO,
   SAMPLE_MARHALA_TUTORIAL_SCENARIO,
   SAMPLE_ODD_PIECE_V2_TUTORIAL_SCENARIO,
+  SAMPLE_TRAVEL_CALL_TUTORIAL_SCENARIO,
   type ClosestTutorialScenario,
   type FirstNoteTutorialScenario,
   type RyoTutorialScenario,
@@ -209,6 +210,56 @@ describe("GameScene unified explainers", () => {
       expect(phone).toHaveAttribute("data-showing-result", "true");
     }
     expect(screen.queryByText(/فزتم بالمباراة/)).toBeNull();
+  });
+
+  it("teaches travel-call with a good message, a blocked one, then the reveal", () => {
+    const { place, travellers } = SAMPLE_TRAVEL_CALL_TUTORIAL_SCENARIO;
+    const [good, stopped] = travellers;
+    render(
+      <MechanicTutorialRenderer
+        scenario={SAMPLE_TRAVEL_CALL_TUTORIAL_SCENARIO}
+      />,
+    );
+
+    // 1: both travellers write. One is getting through; one was stopped.
+    const [second, first] = screen.getAllByTestId(
+      "travel-call-traveller-phone",
+    );
+    for (const text of good.messages)
+      expect(first).toHaveTextContent(text);
+    expect(first.querySelector('[role="alert"]')).toBeNull();
+    expect(second.querySelector('[role="alert"]')).toHaveTextContent(
+      "«باريس» ممنوعة، راحت عليكم نقطة",
+    );
+    expect(second).not.toHaveTextContent(good.messages[0]);
+    // The room's screen says neither the place nor a word anyone wrote.
+    const room = () => screen.getByTestId("travel-call-tv-play");
+    for (const secret of [place.name, ...good.messages, stopped.blocked!])
+      expect(room()).not.toHaveTextContent(secret);
+
+    // 2: each team reads its own messages beside its own pin.
+    fireEvent.click(screen.getByRole("button", { name: "التالي" }));
+    const phones = screen.getAllByTestId("travel-call-phone-play");
+    expect(phones).toHaveLength(2);
+    expect(phones[1]).toHaveTextContent(good.messages[0]);
+    expect(phones[1]).not.toHaveTextContent(stopped.messages[0]);
+    expect(phones[0]).toHaveTextContent(stopped.messages[0]);
+    expect(phones[0]).not.toHaveTextContent(stopped.blocked!);
+    expect(screen.queryByText(place.name)).toBeNull();
+
+    // 3: the place, what each side wrote, and what the word cost.
+    fireEvent.click(screen.getByRole("button", { name: "التالي" }));
+    expect(screen.getAllByText(place.name).length).toBeGreaterThan(0);
+    expect(screen.getByTestId("travel-call-story-1")).toHaveTextContent(
+      "3 نقاط",
+    );
+    expect(screen.getByTestId("travel-call-story-2")).toHaveTextContent(
+      stopped.blocked!,
+    );
+    expect(screen.getByTestId("travel-call-story-2")).toHaveTextContent(
+      "وراحت وحدة بكلمة ممنوعة",
+    );
+    expect(screen.getAllByTestId("travel-call-phone-reveal")).toHaveLength(2);
   });
 
   it("bounds tutorial audio at the attempt and steal bids", () => {

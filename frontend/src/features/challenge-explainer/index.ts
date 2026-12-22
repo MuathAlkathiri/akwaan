@@ -23,5 +23,6 @@ export * from "./odd-piece-demo-scenario";
 export * from "./ekshifni-demo-scenario";
 export * from "./la-tahriqha-demo-scenario";
 export * from "./qassa-athar-demo-scenario";
+export * from "./travel-call-demo-scenario";
 export * from "./tutorial-scenario";
 export { usePublishedTutorial } from "./use-published-tutorial";
