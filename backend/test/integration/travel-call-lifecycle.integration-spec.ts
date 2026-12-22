@@ -282,10 +282,12 @@ describe('رسالة من المسافر lifecycle integration', () => {
     JSON.parse(
       String((await rawState(sessionId)).resultsJson),
     ) as TravelCallRoundResult[];
-  const exposedCount = () =>
-    database
-      .collection('content_exposures')
-      .countDocuments({ state: 'exposed' });
+  /** This session's own; an earlier test's room may still be playing. */
+  const exposedCount = async (sessionId: string) =>
+    database.collection('content_exposures').countDocuments({
+      state: 'exposed',
+      matchId: (await snapshot(sessionId)).match.id,
+    });
 
   /** How many players each team has; one in either is the character form. */
   const startSession = async (playersPerTeam: [number, number] = [2, 1]) => {
@@ -539,14 +541,14 @@ describe('رسالة من المسافر lifecycle integration', () => {
     const session = await startSession();
     await launch(session.sessionId);
     expect((await rawState(session.sessionId)).phase).toBe('preparing');
-    expect(await exposedCount()).toBe(0);
+    expect(await exposedCount(session.sessionId)).toBe(0);
 
     await present(session.sessionId);
     expect((await rawState(session.sessionId)).phase).toBe('gathering');
-    expect(await exposedCount()).toBe(0);
+    expect(await exposedCount(session.sessionId)).toBe(0);
 
     await passTime(session.sessionId, (state) => state.phase === 'playing');
-    expect(await exposedCount()).toBe(1);
+    expect(await exposedCount(session.sessionId)).toBe(1);
     const place = await currentPlace(session.sessionId);
     for (const clueIndex of [0, 1, 2]) {
       const state = await rawState(session.sessionId);
@@ -584,7 +586,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
       (state) => state.roundIndex === 1,
     );
     expect(second.phase).toBe('playing');
-    expect(await exposedCount()).toBe(2);
+    expect(await exposedCount(session.sessionId)).toBe(2);
   }, 120_000);
 
   it('plays three rounds and gives the Match exactly one point', async () => {
@@ -629,7 +631,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
     expect(
       totals.find((entry) => entry.teamId === teamB)?.signedTotal ?? 0,
     ).toBe(0);
-    expect(await exposedCount()).toBe(3);
+    expect(await exposedCount(session.sessionId)).toBe(3);
   }, 120_000);
 
   it('shows the photo and the words to the two travellers’ real snapshots only', async () => {
@@ -917,7 +919,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
         expectedRuntimeRevision: (await runtime(session.sessionId)).revision,
       })
       .expect(201);
-    expect(await exposedCount()).toBe(2);
+    expect(await exposedCount(session.sessionId)).toBe(2);
     expect((await snapshot(session.sessionId)).match.stage.key).toBe(
       MatchStage.BOARD,
     );
