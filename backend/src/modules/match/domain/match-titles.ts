@@ -181,6 +181,13 @@ export const MATCH_TITLE_RULES: Readonly<Record<string, TitleRule>> = {
     combine: 'sum',
     stat: (n) => `${counted(n, 'نقطة', 'نقاط')} من الأطباق`,
   },
+  'travel-call': {
+    key: 'travel-guide',
+    titleAr: 'المرشد السياحي',
+    better: 'higher',
+    combine: 'sum',
+    stat: (n) => `${counted(n, 'نقطة', 'نقاط')} من الرحلات`,
+  },
   'odd-piece': {
     key: 'oddpiece-sixsix',
     titleAr: 'ستة على ستة',

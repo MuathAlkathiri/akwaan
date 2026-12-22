@@ -49,11 +49,11 @@ describe('Match module architecture', () => {
     const launchers = matchFiles.filter((path) =>
       path.endsWith('.launcher.ts'),
     );
-    expect(launchers).toHaveLength(15);
+    expect(launchers).toHaveLength(16);
     for (const path of launchers) {
       const content = read(path);
       expect(content).toMatch(
-        /StartRyoGameplay|StartTop5|StartRakkibha|StartClosestGameplay|StartOneClueGameplay|StartBombGameplayFromContent|StartComboGameplay|StartMarhalaGameplay|StartOddPieceGameplay|StartLaqathaGameplay|StartFirstNoteGameplay|StartEkshifniGameplay|StartLaTahriqhaGameplay|StartMovingXoGameplay|StartQassaAtharGameplay/,
+        /StartRyoGameplay|StartTop5|StartRakkibha|StartClosestGameplay|StartOneClueGameplay|StartTravelCallGameplay|StartBombGameplayFromContent|StartComboGameplay|StartMarhalaGameplay|StartOddPieceGameplay|StartLaqathaGameplay|StartFirstNoteGameplay|StartEkshifniGameplay|StartLaTahriqhaGameplay|StartMovingXoGameplay|StartQassaAtharGameplay/,
       );
       // No launcher may build a runtime, a round, or an interaction itself.
       expect(content).not.toMatch(
@@ -284,6 +284,7 @@ describe('Match module architecture', () => {
       'live-game-sessions/domain/first-note-gameplay.plugin',
       'live-game-sessions/domain/ekshifni-gameplay.plugin',
       'live-game-sessions/domain/la-tahriqha-gameplay.plugin',
+      'live-game-sessions/domain/travel-call-gameplay.plugin',
       // المرحلة draws content on demand, so the Match layer reads the board's own
       // vocabulary to decide what a difficulty is worth.
       'live-game-sessions/domain/marhala-board',
@@ -291,6 +292,7 @@ describe('Match module architecture', () => {
       'live-game-sessions/application/start-first-note-gameplay.use-case',
       'live-game-sessions/application/start-ekshifni-gameplay.use-case',
       'live-game-sessions/application/start-la-tahriqha-gameplay.use-case',
+      'live-game-sessions/application/start-travel-call-gameplay.use-case',
       // المرحلة draws on demand, so the runtime declares what it needs through a
       // registry and the Match layer registers something that can answer — the
       // same one-way pattern as the gameplay observer registry.
