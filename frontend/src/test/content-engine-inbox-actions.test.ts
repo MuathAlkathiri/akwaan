@@ -51,7 +51,9 @@ const published = {
 const httpError = (status: number, data: unknown = {}) =>
   Object.assign(new Error("http"), { response: { status, data } });
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe("the rejection body", () => {
   it("carries the owner's note beside the bare reason", () => {
