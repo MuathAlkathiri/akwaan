@@ -1,0 +1,204 @@
+import { EligibleParticipant } from './team-action-assignment';
+import {
+  GameplayCommandPayload,
+  GameplayModeState,
+} from './gameplay-mode.plugin';
+import {
+  TRAVEL_CALL_GAMEPLAY_PLUGIN,
+  TravelCallRuntimePlace,
+} from './travel-call-gameplay.plugin';
+
+/** Test helper: one «رسالة من المسافر» challenge driven through its plugin. */
+export const TEAM_A = 'team-a';
+export const TEAM_B = 'team-b';
+
+export const ROME = { lat: 41.8902, lng: 12.4922 };
+/** About 230 km from Rome: inside the 2-point ring of western-europe. */
+export const FLORENCE = { lat: 43.7696, lng: 11.2558 };
+/** Over 1,000 km from Rome: outside it. */
+export const PARIS = { lat: 48.8566, lng: 2.3522 };
+
+export const travelCallPlace = (index: number): TravelCallRuntimePlace => ({
+  id: `place-${index}`,
+  mapKey: 'western-europe',
+  placeName: `المكان السري ${index}`,
+  country: `الدولة السرية ${index}`,
+  ...ROME,
+  media: {
+    type: 'image',
+    assets: [
+      {
+        url: `https://media.test/secret-photo-${index}.jpg`,
+        altText: `وصف الصورة ${index}`,
+      },
+    ],
+  },
+  forbidden: [1, 2, 3].map((word) => ({
+    label: `ممنوعة${index}${word}`,
+    forms: [`شكل${index}${word}`],
+  })),
+  clues: [`دليل صعب ${index}`, `دليل متوسط ${index}`, `دليل سهل ${index}`],
+});
+
+export const travelCallPlayers = (perTeam: number): EligibleParticipant[] =>
+  [TEAM_A, TEAM_B].flatMap((teamId) =>
+    Array.from({ length: perTeam }, (_, index) => ({
+      participantId: `${teamId}-p${index + 1}`,
+      teamId,
+      connected: true,
+    })),
+  );
+
+export const travelCallLaunchState = (
+  participants: readonly EligibleParticipant[],
+  captains: Record<string, string> = {},
+): GameplayModeState => ({
+  placesJson: JSON.stringify([1, 2, 3].map(travelCallPlace)),
+  teamIdsJson: JSON.stringify([TEAM_A, TEAM_B]),
+  rosterJson: JSON.stringify(
+    Object.fromEntries(
+      [TEAM_A, TEAM_B].map((teamId) => [
+        teamId,
+        participants
+          .filter((participant) => participant.teamId === teamId)
+          .map((participant) => participant.participantId),
+      ]),
+    ),
+  ),
+  captainsJson: JSON.stringify(captains),
+  roundIndex: 0,
+  phase: 'preparing',
+});
+
+export class TravelCallGame {
+  readonly plugin = TRAVEL_CALL_GAMEPLAY_PLUGIN;
+  now = new Date('2026-12-22T18:00:00.000Z');
+  runtime: GameplayModeState;
+  round: GameplayModeState;
+
+  constructor(
+    public participants = travelCallPlayers(2),
+    captains: Record<string, string> = {},
+  ) {
+    const context = {
+      sessionId: 's',
+      runtimeId: 'r',
+      initialState: travelCallLaunchState(participants, captains),
+    };
+    this.runtime = this.plugin.createInitialRuntimeState(context);
+    this.round = this.plugin.createInitialRoundState({
+      ...context,
+      runtimeState: this.runtime,
+    });
+  }
+
+  activate(): this {
+    this.runtime = this.plugin.activatePresentation!(this.runtime, this.now, {
+      sessionId: 's',
+      runtimeId: 'r',
+    }) as GameplayModeState;
+    return this;
+  }
+
+  /** Moves the clock to the server's own wake-up time and lets it fire. */
+  wake(): this {
+    this.now = new Date(String(this.runtime.deadlineAt));
+    const byPhase = this.plugin.deadline as {
+      commandType: string;
+      commandTypeByPhase?: Record<string, string>;
+    };
+    return this.send(
+      byPhase.commandTypeByPhase?.[String(this.runtime.phase)] ??
+        byPhase.commandType,
+    );
+  }
+
+  /** Activation and the count, so round 1 is open. */
+  open(): this {
+    return this.activate().wake();
+  }
+
+  later(seconds: number): this {
+    this.now = new Date(this.now.getTime() + seconds * 1000);
+    return this;
+  }
+
+  send(
+    type: string,
+    payload: GameplayCommandPayload = {},
+    submitterParticipantId?: string,
+  ): this {
+    const command = this.plugin.command(type);
+    if (!command) throw new Error(`unknown command ${type}`);
+    const result = this.plugin.handleCommand(
+      {
+        sessionId: 's',
+        runtimeId: 'r',
+        now: this.now,
+        eligibleParticipants: this.participants,
+        ...(submitterParticipantId ? { submitterParticipantId } : {}),
+      },
+      {
+        type,
+        payload: command.validatePayload(payload),
+        runtimeState: this.runtime,
+        roundState: this.round,
+      },
+    );
+    this.runtime = result.runtimeState;
+    this.round = result.roundState;
+    this.events.push({ type: result.eventType, ...result.eventPayload });
+    return this;
+  }
+
+  readonly events: Record<string, unknown>[] = [];
+
+  holder(teamId: string): string {
+    return (
+      JSON.parse(String(this.runtime.rolesJson)) as Record<
+        string,
+        { holderId: string }
+      >
+    )[teamId].holderId;
+  }
+
+  pin(teamId: string, at: { lat: number; lng: number }): this {
+    return this.send(
+      'place-travel-call-pin',
+      { roundIndex: Number(this.runtime.roundIndex), ...at },
+      this.holder(teamId),
+    );
+  }
+
+  lock(teamId: string, at: { lat: number; lng: number }): this {
+    return this.send(
+      'lock-travel-call-pin',
+      { roundIndex: Number(this.runtime.roundIndex), ...at },
+      this.holder(teamId),
+    );
+  }
+
+  /** The latest resolved round, one team's half. */
+  graded(teamId: string) {
+    const results = JSON.parse(String(this.runtime.resultsJson)) as {
+      teams: {
+        teamId: string;
+        km: number | null;
+        points: number;
+        lockedAtClue: number | null;
+        pin: { lat: number; lng: number } | null;
+      }[];
+    }[];
+    return results[results.length - 1].teams.find(
+      (team) => team.teamId === teamId,
+    )!;
+  }
+
+  view(teamId?: string, participantId?: string): GameplayModeState {
+    return this.plugin.projectRuntimeStateForActor!(this.runtime, {
+      controller: !teamId,
+      ...(teamId ? { teamId } : {}),
+      ...(participantId ? { participantId } : {}),
+    } as never);
+  }
+}

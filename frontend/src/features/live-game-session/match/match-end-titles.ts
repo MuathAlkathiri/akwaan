@@ -107,6 +107,14 @@ export const MATCH_TITLE_DEFINITIONS: readonly MatchTitleDefinition[] = [
     art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 64C10 60 12 30 36 32c4-22 44-22 48 0 24-2 26 28 2 32v36H34z\" fill=\"#FFFFFF\"></path><path d=\"M34 86h52M48 64v10M60 62v12M72 64v10\" fill=\"none\" stroke-width=\"4\"></path><path d=\"M46 100v8M74 100v8\" fill=\"none\"></path></g>",
   },
   {
+    key: "travel-guide",
+    modeKey: "travel-call",
+    challengeAr: "رسالة من المسافر",
+    titleAr: "المرشد السياحي",
+    descriptionAr: "أكثر نقاط من الرحلات",
+    art: "<g stroke=\"#1B173B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 40l32-12 36 12 32-12v62l-32 12-36-12-32 12z\" fill=\"#8DD3F5\"></path><path d=\"M42 28v62M78 40v62\" fill=\"none\"></path><path d=\"M60 78C44 56 36 46 36 32a24 24 0 0 1 48 0c0 14-8 24-24 46z\" fill=\"#F5A04C\"></path><circle cx=\"60\" cy=\"32\" r=\"9\" fill=\"#FFFFFF\"></circle></g>",
+  },
+  {
     key: "oddpiece-sixsix",
     modeKey: "odd-piece",
     challengeAr: "القطعة الدخيلة",

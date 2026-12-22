@@ -1,6 +1,6 @@
 # «رسالة من المسافر» — Signature of «عالم الدول» — design
 
-Date: 2026-12-22 · Owner: Muath · Status: 🟡 CONCEPT APPROVED — REVISED AFTER OWNER EDITS (both teams at once, random places, written messages) — THIS DOC AWAITS OWNER APPROVAL · NOT IMPLEMENTED
+Date: 2026-12-22 · Owner: Muath · Status: 🟡 DESIGN APPROVED — NOT IMPLEMENTED (owner, 2026-12-22). Plan: `docs/superpowers/plans/2026-12-22-travel-call.md`
 Name: «رسالة من المسافر» (owner, 2026-12-22). Key: `travel-call`.
 World: «عالم الدول», eight Scopes (owner, 2026-12-22, §4.1). Player screens approved 2026-12-22 (§12).
 Base: `staging`. Related: roadmap §3, §5.5, §8, §10.4, §16.2, §16.11; `OPENING-A-WORLD.md`; World `world`.
@@ -129,7 +129,10 @@ Traveller points, by distance (starting values, to tune after play):
 | شرق آسيا، وسط وجنوب آسيا، أمريكا الشمالية، أمريكا الجنوبية | ≤ 300 km | ≤ 900 km | ≤ 2,000 km |
 | أفريقيا | ≤ 200 km | ≤ 600 km | ≤ 1,400 km |
 | غرب أوروبا، شرق أوروبا | ≤ 150 km | ≤ 500 km | ≤ 1,200 km |
-| الدول العربية | ≤ 150 km | ≤ 400 km | ≤ 800 km |
+| الدول العربية | ≤ 200 km (was 150) | ≤ 400 km | ≤ 800 km |
+
+الدول العربية was widened while building: from Mauritania to Oman, 150 km is only 6 px on a
+360 px phone, and the frame cannot be tighter without losing a country.
 
 **Precision on a phone.** A fingertip covers far more than the 3-point circle, so the
 player drags: the pin sits above the finger, and a small magnifier shows the spot under

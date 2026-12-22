@@ -1,3 +1,4 @@
+import type { TravelCallMapKey } from './travel-call-maps';
 import {
   ChallengeAnswerMode,
   ChallengeFamily,
@@ -291,6 +292,10 @@ export type ContentAnswerPayload =
        * source of truth for what belongs in the dish.
        */
       mode: ChallengeAnswerMode.LA_TAHRIQHA;
+    }
+  | {
+      /** «رسالة من المسافر»: the answer is the place's position. */
+      mode: ChallengeAnswerMode.TRAVEL_CALL;
     };
 
 /**
@@ -548,6 +553,23 @@ export interface LaTahriqhaPayload {
   timerSeconds?: number;
 }
 
+/** «رسالة من المسافر» (Countries Signature) authoring: one hidden place. */
+export interface TravelCallPayload {
+  variant: 'travel-call';
+  mapKey: TravelCallMapKey;
+  placeName: LocalizedText;
+  country: LocalizedText;
+  lat: number;
+  lng: number;
+  /** The page the position was read from. */
+  positionSource: string;
+  /** 3–5. `label` is what the traveller sees; `forms` are what is compared. */
+  forbidden: { label: string; forms: string[] }[];
+  /** Exactly three, hard to easy, for the character form. */
+  clues: LocalizedText[];
+  clueSources: string[];
+}
+
 export interface ContentItemView {
   id: string;
   scopeId: string;
@@ -566,7 +588,8 @@ export interface ContentItemView {
     | OddPieceHotspotPayload
     | LaqathaPayload
     | EkshifniPayload
-    | LaTahriqhaPayload;
+    | LaTahriqhaPayload
+    | TravelCallPayload;
   isReusableAcrossSessions: boolean;
   /** «احتياطي»: drawn only after the non-reserve unseen pool runs short. */
   isFallback?: boolean;

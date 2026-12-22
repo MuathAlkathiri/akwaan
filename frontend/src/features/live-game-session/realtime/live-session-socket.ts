@@ -85,7 +85,7 @@ const MAX_PRESENTATION_RETRIES = 10;
  * has since moved on. They are the only failures worth resending — every other
  * refusal would fail again for the same reason.
  */
-const STALE_REVISION_CODES = [
+export const STALE_REVISION_CODES = [
   "STALE_RUNTIME_REVISION",
   "STALE_REVISION",
   "CONCURRENT_UPDATE",

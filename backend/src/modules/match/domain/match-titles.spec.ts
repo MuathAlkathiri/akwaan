@@ -427,9 +427,18 @@ describe('computeMatchTitles', () => {
         value: 5,
         statAr: '5 قطع دخيلة انكشفت',
       },
+      {
+        mode: 'travel-call',
+        key: 'travel-guide',
+        titleAr: 'المرشد السياحي',
+        stat: { a2: 6, b1: 4 },
+        winner: 'a2',
+        value: 6,
+        statAr: '6 نقاط من الرحلات',
+      },
     ];
 
-    it('covers all twelve titles', () => {
+    it('covers all thirteen titles', () => {
       expect(Object.keys(MATCH_TITLE_RULES).sort()).toEqual(
         cases.map((entry) => entry.mode).sort(),
       );

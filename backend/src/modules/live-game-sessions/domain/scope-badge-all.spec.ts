@@ -10,6 +10,7 @@ import { MOVING_XO_GAMEPLAY_PLUGIN } from './moving-xo-gameplay.plugin';
 import { ODD_PIECE_HOTSPOT_GAMEPLAY_PLUGIN } from './odd-piece-hotspot-gameplay.plugin';
 import { ONE_CLUE_GAMEPLAY_PLUGIN } from './one-clue-gameplay.plugin';
 import { RYO_GAMEPLAY_PLUGIN } from './ryo-gameplay.plugin';
+import { TRAVEL_CALL_GAMEPLAY_PLUGIN } from './travel-call-gameplay.plugin';
 
 /**
  * The Scope badge needs every mechanic to say which items it will play, so
@@ -27,6 +28,7 @@ const MECHANICS = [
   ['اكشفني', EKSHIFNI_GAMEPLAY_PLUGIN],
   ['أول نغمة', FIRST_NOTE_GAMEPLAY_PLUGIN],
   ['لا تحرقها', LA_TAHRIQHA_GAMEPLAY_PLUGIN],
+  ['رسالة من المسافر', TRAVEL_CALL_GAMEPLAY_PLUGIN],
   ['لقّطها', LAQATHA_GAMEPLAY_PLUGIN],
   ['المرحلة', MARHALA_GAMEPLAY_PLUGIN],
   ['إكس أو المتحرك', MOVING_XO_GAMEPLAY_PLUGIN],
@@ -124,6 +126,12 @@ describe('what a mechanic names covers what the snapshot asks for', () => {
       'لا تحرقها',
       LA_TAHRIQHA_GAMEPLAY_PLUGIN,
       { dishesJson: JSON.stringify([{ id: 'd1' }]), currentDishIndex: 0 },
+      {},
+    ],
+    [
+      'رسالة من المسافر',
+      TRAVEL_CALL_GAMEPLAY_PLUGIN,
+      { placesJson: JSON.stringify([{ id: 'p1' }]), roundIndex: 0 },
       {},
     ],
     [

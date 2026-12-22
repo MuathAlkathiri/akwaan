@@ -25,6 +25,7 @@ import {
   ODD_PIECE_SLUG,
   EKSHIFNI_SLUG,
   LA_TAHRIQHA_SLUG,
+  TRAVEL_CALL_SLUG,
   QASSA_ATHAR_SLUG,
   ONE_CLUE_VALUES,
   LAQATHA_SLUG,
@@ -63,6 +64,7 @@ import {
   FirstNotePayload,
   EkshifniPayload,
   LaTahriqhaPayload,
+  TravelCallPayload,
   CLOSEST_COLOUR_HUE_MAX,
   CLOSEST_ANSWER_LABEL_MAX_LENGTH,
   CLOSEST_COLOUR_REVEAL_MAX_SECONDS,
@@ -79,6 +81,7 @@ import {
   validateEkshifniPayload,
 } from './ekshifni-content.policy';
 import { validateLaTahriqhaPayload } from './la-tahriqha-content.policy';
+import { validateTravelCallPayload } from './travel-call-content.policy';
 import { qassaAtharPayloadProblems } from '../../live-game-sessions/domain/qassa-athar-content';
 
 /**
@@ -154,6 +157,7 @@ export class ContentItemCompatibilityPolicy {
     blockers.push(...this.validateOddPiecePayload(input.item, referenced));
     blockers.push(...this.validateEkshifniPayload(input.item, referenced));
     blockers.push(...this.validateLaTahriqhaPayload(input.item, referenced));
+    blockers.push(...this.validateTravelCallPayload(input.item, referenced));
     blockers.push(...this.validateQassaAtharPayload(input.item, referenced));
     blockers.push(...this.validateMovingXoContent(input, referenced));
     warnings.push(...this.reuseWarnings(input.item, referenced));
@@ -336,6 +340,19 @@ export class ContentItemCompatibilityPolicy {
       return [];
     return validateLaTahriqhaPayload(
       item.mechanicPayload as Partial<LaTahriqhaPayload>,
+    );
+  }
+
+  /** «رسالة من المسافر»: one place, checked with the launcher's own rule. */
+  private validateTravelCallPayload(
+    item: ContentItemView,
+    challengeTypes: ChallengeTypeView[],
+  ): WorldContentIssue[] {
+    if (!challengeTypes.some((type) => type.slug === TRAVEL_CALL_SLUG))
+      return [];
+    return validateTravelCallPayload(
+      item.mechanicPayload as Partial<TravelCallPayload>,
+      item.media,
     );
   }
 
@@ -1033,6 +1050,8 @@ export class ContentItemCompatibilityPolicy {
       // correct ingredient cards — so there is nothing here to check twice. The
       // dish itself is validated by `validateLaTahriqhaPayload` above.
       case ChallengeAnswerMode.LA_TAHRIQHA:
+      // «رسالة من المسافر»: the position in the mechanic payload is the answer.
+      case ChallengeAnswerMode.TRAVEL_CALL:
         return [];
       default:
         return [

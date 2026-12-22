@@ -37,6 +37,8 @@ export const PERSON_PHRASES = {
   dice: "النرد عند",
   /** Dragging the pointer of «مين أقرب». */
   pointer: "المؤشر عند",
+  /** Holding the map's pin of «رسالة من المسافر». */
+  pin: "الدبوس عند",
   /** Recording the voice of «تقليد الصوت». */
   recording: "التسجيل عند",
   /** Holding the bomb. */

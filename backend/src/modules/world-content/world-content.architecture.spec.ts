@@ -142,6 +142,7 @@ describe('World Content architecture', () => {
       'modules/live-game-sessions/application/start-rakkibha.use-case.ts',
       'modules/live-game-sessions/application/start-ryo-gameplay.use-case.ts',
       'modules/live-game-sessions/application/start-top5.use-case.ts',
+      'modules/live-game-sessions/application/start-travel-call-gameplay.use-case.ts',
       // The Top 5 plugin reads the content contract's own constants rather than
       // restating ten, five, and the rank set a second time.
       // المرحلة's difficulty vocabulary is content metadata, so the board reads it
@@ -173,6 +174,8 @@ describe('World Content architecture', () => {
       // أفضل 5's content shape and its card figure split.
       'modules/live-game-sessions/domain/top5-content.ts',
       'modules/live-game-sessions/domain/top5-keep-or-give.plugin.ts',
+      // «رسالة من المسافر» measures with the content contract's own distances.
+      'modules/live-game-sessions/domain/travel-call-gameplay.plugin.ts',
       'modules/live-game-sessions/live-game-sessions.module.ts',
       'modules/live-game-sessions/presentation/gameplay-runtime.dto.ts',
     ]);
