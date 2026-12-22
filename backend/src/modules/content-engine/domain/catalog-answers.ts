@@ -46,6 +46,8 @@ const MAX_NAMES = 10;
  * The entry's names, the head first, each spelling once. Spellings the
  * matcher folds together («ذئب» and «ذيب») are both kept: the owner's ruling
  * is written in the list, not left to the normalizer (review, round 2).
+ * The stored draft keeps the first of them (`withDistinctAcceptedAnswers`);
+ * the matcher still takes the others.
  */
 export function catalogAcceptedAnswers(entry: FamilyAnswerEntry): string[] {
   const seen = new Set<string>();

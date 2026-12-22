@@ -17,6 +17,7 @@ import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { ClientSession, Connection, FilterQuery, Model, Types } from 'mongoose';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { withDistinctAcceptedAnswers } from '../domain/accepted-answers';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { AuthenticatedUser } from '../../auth/auth.types';
 import { ContentItemService } from '../../world-content/application/content-item.service';
@@ -508,7 +509,7 @@ export class ContentEngineReviewService {
       if (candidate.draft) {
         liveCompatibility = this.compatibility.evaluate({
           mechanicKey: refs.job.mechanicKey,
-          draft: candidate.draft,
+          draft: this.storedDraft(candidate.draft),
           references: refs.compatibility,
         }) as unknown as Record<string, unknown>;
       }
@@ -1460,7 +1461,7 @@ export class ContentEngineReviewService {
               code: 'HISTORICAL_VERIFICATION_INCOMPLETE',
               message: 'Historical inventory is incomplete',
             });
-          const freshDraft = this.stripTargetFields(fresh.draft ?? {});
+          const freshDraft = this.storedDraft(fresh.draft ?? {});
           const screened = this.screen.screen(freshDraft, fresh.authoring, {
             candidateId,
             worldKey: job.worldKey,
@@ -1698,7 +1699,7 @@ export class ContentEngineReviewService {
     }
 
     const references = await this.references(current.jobId, current);
-    const sanitizedDraft = this.stripTargetFields(current.draft ?? {});
+    const sanitizedDraft = this.storedDraft(current.draft ?? {});
 
     const session = this.screen.createSession?.({
       worldKey: references.job.worldKey,
@@ -1907,7 +1908,7 @@ export class ContentEngineReviewService {
             { worldKey: job.worldKey, scopeKey: job.scopeKey, mongoSession },
             screeningSession,
           );
-          const draft = this.stripTargetFields(fresh.draft ?? {});
+          const draft = this.storedDraft(fresh.draft ?? {});
           const assignedFamilyKey = (
             fresh.authoring as
               { assignedSlot?: { familyKey?: string } } | undefined
@@ -2278,7 +2279,7 @@ export class ContentEngineReviewService {
               code: 'HISTORICAL_VERIFICATION_INCOMPLETE',
               message: 'Historical inventory is incomplete',
             });
-          const lockedDraft = this.stripTargetFields(locked.draft ?? {});
+          const lockedDraft = this.storedDraft(locked.draft ?? {});
           const screened = this.screen.screen(lockedDraft, locked.authoring, {
             candidateId,
             worldKey: job.worldKey,
@@ -2528,7 +2529,7 @@ export class ContentEngineReviewService {
             screeningSession.historicalRecords.filter(
               (record) => record.id !== link.contentItemId,
             );
-          const draft = this.stripTargetFields(fresh.draft ?? {});
+          const draft = this.storedDraft(fresh.draft ?? {});
           const screened = this.screen.screen(draft, fresh.authoring, {
             candidateId,
             worldKey: job.worldKey,
@@ -2784,13 +2785,30 @@ export class ContentEngineReviewService {
           message?: unknown;
           reasons?: unknown;
           error?: unknown;
+          blockers?: unknown;
         };
+        // The canonical policy's own codes («DUPLICATE_ACCEPTED_ANSWER»): the
+        // general message alone does not say what to fix.
+        const blockerCodes = Array.isArray(body.blockers)
+          ? [
+              ...new Set(
+                body.blockers
+                  .map((blocker) => (blocker as { code?: unknown })?.code)
+                  .filter(
+                    (code): code is string =>
+                      typeof code === 'string' && Boolean(code.trim()),
+                  ),
+              ),
+            ]
+          : [];
         const errorCode =
           typeof body.code === 'string' && body.code.trim()
             ? body.code
-            : typeof body.error === 'string' && body.error.trim()
-              ? body.error
-              : error.name;
+            : blockerCodes.length
+              ? blockerCodes[0]
+              : typeof body.error === 'string' && body.error.trim()
+                ? body.error
+                : error.name;
         const reasons = Array.isArray(body.reasons)
           ? body.reasons.filter(
               (r): r is string => typeof r === 'string' && Boolean(r.trim()),
@@ -2805,7 +2823,11 @@ export class ContentEngineReviewService {
             : error.message;
         return {
           errorCode,
-          errorMessage: reasons.length ? reasons.join('، ') : message,
+          errorMessage: reasons.length
+            ? reasons.join('، ')
+            : blockerCodes.length
+              ? `${message} (${blockerCodes.join(', ')})`
+              : message,
         };
       }
     }
@@ -2823,7 +2845,7 @@ export class ContentEngineReviewService {
       throw new BadRequestException('Candidate has no draft payload');
     const refs = await this.references(candidate.jobId, candidate);
     this.assertTargetNotRetargeted(candidate.draft, refs);
-    const sanitizedDraft = this.stripTargetFields(candidate.draft);
+    const sanitizedDraft = this.storedDraft(candidate.draft);
     const identityMetadata = this.assertIdentityMetadata(
       sanitizedDraft,
       candidate.authoring,
@@ -3037,6 +3059,16 @@ export class ContentEngineReviewService {
       delete clean[key];
     }
     return clean;
+  }
+
+  /**
+   * A stored draft as every review step reads it. Candidates saved before the
+   * generator dropped repeated accepted answers are read without them, so they
+   * publish with no manual edit. A person's edit is not read through here: it
+   * is still told which answer repeats.
+   */
+  private storedDraft(draft: Record<string, unknown>): Record<string, unknown> {
+    return withDistinctAcceptedAnswers(this.stripTargetFields(draft));
   }
 
   private async validateEditedDraft(
@@ -3572,7 +3604,7 @@ export class ContentEngineReviewService {
     this.assertTargetNotRetargeted(candidate.draft, refs);
     const liveCompatibility = this.compatibility.evaluate({
       mechanicKey: refs.job.mechanicKey,
-      draft: this.stripTargetFields(candidate.draft),
+      draft: this.storedDraft(candidate.draft),
       references: refs.compatibility,
     });
     if (liveCompatibility.preDraft.blockers.length > 0) {
@@ -3661,7 +3693,7 @@ export class ContentEngineReviewService {
       } | null
     )?.approvedEvidence?.contentHash;
     if (typeof approvedContentHash === 'string' && candidate.draft) {
-      const draft = this.stripTargetFields(candidate.draft);
+      const draft = this.storedDraft(candidate.draft);
       const identityMetadata = this.assertIdentityMetadata(
         draft,
         candidate.authoring,
@@ -4026,7 +4058,7 @@ export class ContentEngineReviewService {
           candidateDraft: draft,
           candidateAuthoring: authoring,
           referenceId: sibling.candidateId,
-          referenceDraft: this.stripTargetFields(sibling.draft),
+          referenceDraft: this.storedDraft(sibling.draft),
           referenceAuthoring: sibling.authoring,
           scopeKey: target.scopeKey,
           worldKey: target.worldKey,
@@ -4121,7 +4153,7 @@ export class ContentEngineReviewService {
           candidateDraft: draft,
           candidateAuthoring: authoring,
           referenceId: sibling.candidateId,
-          referenceDraft: this.stripTargetFields(sibling.draft),
+          referenceDraft: this.storedDraft(sibling.draft),
           referenceAuthoring: sibling.authoring,
           scopeKey: target.scopeKey,
           worldKey: target.worldKey,

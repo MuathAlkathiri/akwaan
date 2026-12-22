@@ -1,4 +1,5 @@
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { withDistinctAcceptedAnswers } from '../domain/accepted-answers';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
@@ -3949,6 +3950,9 @@ export class CandidateGeneratorService {
       }
       const candidateAuthoring =
         Object.keys(mergedAuthoring).length > 0 ? mergedAuthoring : null;
+      // Whoever wrote the answers (model, bank, catalog or compositor), the
+      // stored draft lists each one once.
+      draft = withDistinctAcceptedAnswers(draft);
       // Upsert on (jobId, ordinal): a recovered job refills the same slots
       // instead of growing a second batch.
       await this.candidates
