@@ -3,6 +3,7 @@ import { INestApplication } from '@nestjs/common';
 import { Connection } from 'mongoose';
 import {
   advancePastRyoReveal,
+  lockRyoRead,
   waitForRyoItemVisible,
 } from '../helpers/ryo-reveal';
 import { createIntegrationTestApp } from '../helpers/test-app';
@@ -16,6 +17,7 @@ import {
   seedIntegrationFixtures,
 } from '../fixtures/integration.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
@@ -123,6 +125,7 @@ describe('Match API integration', () => {
     });
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = await currentUserId();
+    await giveMatchTokens(app, controllerId);
     ({ worldId, contentItemIds, outsideContentItemIds, scopeIds } =
       await seedWorld());
   }, 60_000);
@@ -504,7 +507,7 @@ describe('Match API integration', () => {
     const afterAnswer = (await runtimes.findBySessionId(
       sessionId,
     ))!.serialize();
-    // The second submission completes the pair, so the mechanic auto-resolves.
+    // The second submission completes the pair, so the confrontation starts.
     await interactions.submit({
       sessionId,
       roundId: round.id,
@@ -516,6 +519,8 @@ describe('Match API integration', () => {
         afterAnswer.activeRound!.interaction!.revision,
       payload: { kind: 'decision', decision: 'trust' },
     });
+    // Both sides are in: the reader stands by it, and the reveal follows.
+    await lockRyoRead(app, sessionId, sessionRevision);
     // The item now holds its reveal; the host moves on, as at a real table.
     await advancePastRyoReveal(app, sessionId, controllerId, sessionRevision);
   };
