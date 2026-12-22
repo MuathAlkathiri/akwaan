@@ -913,6 +913,17 @@ function handleMessage(
   return done({ messagesJson: JSON.stringify(messages) });
 }
 
+/**
+ * The clue that is out by the clock. The stored one is behind it while the
+ * server's wake-up is late, and a lock is paid by when it landed.
+ */
+function clueDueAt(runtime: GameplayModeState, now: Date): 0 | 1 | 2 {
+  if (runtime.form !== 'character') return 0;
+  const startedAt = Date.parse(String(runtime.endsAt)) - CHARACTER_ROUND_MS;
+  const due = Math.floor((now.getTime() - startedAt) / CLUE_MS);
+  return Math.min(TRAVEL_CALL_CLUE_COUNT - 1, Math.max(0, due)) as 0 | 1 | 2;
+}
+
 function handlePin(
   context: GameplayPluginContext,
   runtime: GameplayModeState,
@@ -935,6 +946,10 @@ function handlePin(
   if (runtime.phase !== 'playing') {
     return refuse('MODE_COMMAND_UNAVAILABLE', 'The map is not open');
   }
+  // The clock decides, even when the server's own wake-up is a moment late.
+  if (now.getTime() >= Date.parse(String(runtime.endsAt))) {
+    return refuse('TRAVEL_CALL_STALE_ROUND', 'Time was up for that pin');
+  }
   const teamId = holderTeam(context, runtime);
   const locks = locksOf(runtime);
   if (isLocked(locks, teamId)) {
@@ -947,7 +962,7 @@ function handlePin(
     ...pinsOf(runtime),
     [teamId]: { lat: Number(payload.lat), lng: Number(payload.lng) },
   };
-  if (locking) locks[teamId] = Number(runtime.clueIndex) as 0 | 1 | 2;
+  if (locking) locks[teamId] = clueDueAt(runtime, now);
   const next = validateRuntime({
     ...runtime,
     pinsJson: JSON.stringify(pins),

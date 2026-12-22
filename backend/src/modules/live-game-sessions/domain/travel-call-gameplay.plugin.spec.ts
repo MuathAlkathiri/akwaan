@@ -194,6 +194,27 @@ describe('رسالة من المسافر — the character round', () => {
     }
   });
 
+  it('pays a lock by the time it landed, though the next clue is late to show', () => {
+    const second = new TravelCallGame().open().later(15).lock(TEAM_A, FLORENCE);
+    second.lock(TEAM_B, FLORENCE);
+    expect(second.graded(TEAM_A)).toMatchObject({ points: 2, lockedAtClue: 1 });
+    const third = new TravelCallGame().open().later(35).lock(TEAM_A, FLORENCE);
+    third.lock(TEAM_B, FLORENCE);
+    expect(third.graded(TEAM_A)).toMatchObject({ points: 1, lockedAtClue: 2 });
+  });
+
+  it('refuses a pin or lock after the clock ran out, though the round is late to close', () => {
+    for (const type of ['place-travel-call-pin', 'lock-travel-call-pin']) {
+      const game = new TravelCallGame().open().later(36);
+      expect(game.runtime.phase).toBe('playing');
+      expect(
+        codeOf(() =>
+          game.send(type, { roundIndex: 0, ...ROME }, game.holder(TEAM_A)),
+        ),
+      ).toBe('TRAVEL_CALL_STALE_ROUND');
+    }
+  });
+
   it('refuses a pin before the count ends', () => {
     const game = new TravelCallGame().activate();
     expect(
