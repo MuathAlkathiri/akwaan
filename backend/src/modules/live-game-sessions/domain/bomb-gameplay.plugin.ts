@@ -270,6 +270,18 @@ function lastOutcomeJson(
   return JSON.stringify(value);
 }
 
+/** The furthest item the run has left behind, or -1 before the first. */
+function lastLoggedItemIndex(state: GameplayModeState): number {
+  try {
+    const history = JSON.parse(
+      String(state.outcomeHistoryJson ?? '[]'),
+    ) as BombItemOutcome[];
+    return Math.max(-1, ...history.map((entry) => entry.itemIndex));
+  } catch {
+    return -1;
+  }
+}
+
 export function bombTerminalSummary(
   state: GameplayModeState,
 ): BombItemOutcome[] {
@@ -1069,9 +1081,16 @@ export const BOMB_GAMEPLAY_PLUGIN: GameplayModePlugin = {
    * Bomb plays its selection in order, so position is identity. `itemIndex` is
    * set to `itemCount` when the run is exhausted, which clamps to the whole
    * selection — every item really was shown in that case.
+   *
+   * A completed runtime has no round left. There the outcome history says how
+   * far the run got: every item is logged as it is left, the one the clock ran
+   * out on included, so its last entry is the last picture shown.
    */
-  presentedContentItemIds({ roundState, orderedContentItemIds }) {
-    const index = Number(roundState.itemIndex);
+  presentedContentItemIds({ runtimeState, roundState, orderedContentItemIds }) {
+    const index =
+      roundState.itemIndex === undefined
+        ? lastLoggedItemIndex(runtimeState)
+        : Number(roundState.itemIndex);
     if (!Number.isFinite(index) || index < 0) return [];
     return orderedContentItemIds.slice(
       0,

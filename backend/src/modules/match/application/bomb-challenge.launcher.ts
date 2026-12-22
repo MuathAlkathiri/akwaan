@@ -137,6 +137,7 @@ export class BombChallengeLauncher
         ? { pickerParticipantId: context.pickerParticipantId }
         : {}),
       holderTurn: context.playedBefore ?? 0,
+      ...(context.replay ? { replay: true } : {}),
     });
     const runtime = await this.runtimes.findBySessionId(context.sessionId);
     if (!runtime) {
