@@ -13,9 +13,11 @@
       "fact": "Dobby bewitched the Bludger that broke Harry's arm to force him to leave Hogwarts.",
       "subject": [
         "هاري بوتر وحجرة الأسرار",
-        "Harry Potter and the Chamber of Secrets"
+        "Harry Potter and the Chamber of Secrets",
+        "هاري بوتر 2",
+        "Chamber of Secrets"
       ],
-      "prompt": "في «هاري بوتر وحجرة الأسرار»، ليش سحر دوبي الكرة المجنونة اللي كسرت ذراع هاري؟",
+      "prompt": "في «هاري بوتر 2» (Chamber of Secrets)، ليش سحر دوبي الكرة المجنونة اللي كسرت ذراع هاري؟",
       "options": [
         "يبيه يترك المدرسة ويرجع",
         "أمره سيده لوسيوس يأذيه",
@@ -63,9 +65,11 @@
       "fact": "Snape teaches Harry Occlumency to shield his mind from Voldemort.",
       "subject": [
         "هاري بوتر وجماعة العنقاء",
-        "Harry Potter and the Order of the Phoenix"
+        "Harry Potter and the Order of the Phoenix",
+        "هاري بوتر 5",
+        "Order of the Phoenix"
       ],
-      "prompt": "في «هاري بوتر وجماعة العنقاء»، ليش صار سنيب يعطي هاري دروس خاصة لحاله؟",
+      "prompt": "في «هاري بوتر 5» (Order of the Phoenix)، ليش صار سنيب يعطي هاري دروس خاصة لحاله؟",
       "options": [
         "يتعلم يقفل عقله عن فولدمورت",
         "يتعلم وصفات تنجحه بالاختبار",
@@ -113,9 +117,11 @@
       "fact": "Jacob is at the bank trying to get a loan to open a bakery when he meets Newt.",
       "subject": [
         "وحوش مذهلة وأين تجدها",
-        "Fantastic Beasts and Where to Find Them"
+        "Fantastic Beasts and Where to Find Them",
+        "وحوش مذهلة",
+        "Fantastic Beasts"
       ],
-      "prompt": "في «وحوش مذهلة وأين تجدها»، ليش كان جيكوب في البنك يوم قابل نيوت؟",
+      "prompt": "في «وحوش مذهلة» (Fantastic Beasts)، ليش كان جيكوب في البنك يوم قابل نيوت؟",
       "options": [
         "يبي قرض يفتح به مخبز",
         "يبي وظيفة حارس هناك",
@@ -163,9 +169,11 @@
       "fact": "Barbossa's crew take Elizabeth because she has the medallion and calls herself Elizabeth Turner.",
       "subject": [
         "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
-        "Pirates of the Caribbean: The Curse of the Black Pearl"
+        "Pirates of the Caribbean: The Curse of the Black Pearl",
+        "قراصنة الكاريبي 1",
+        "The Curse of the Black Pearl"
       ],
-      "prompt": "في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، ليش اقتنع باربوسا إن إليزابيث هي اللي يحتاجها لفك اللعنة؟",
+      "prompt": "في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)، ليش اقتنع باربوسا إن إليزابيث هي اللي يحتاجها لفك اللعنة؟",
       "options": [
         "قالت إن اسم عائلتها ترنر",
         "عرفت تقرا نقوش القلادة",
@@ -213,9 +221,11 @@
       "fact": "The four siblings hide in the wardrobe after breaking a window during cricket.",
       "subject": [
         "نارنيا: الأسد والساحرة وخزانة الملابس",
-        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+        "نارنيا 1",
+        "The Lion, the Witch and the Wardrobe"
       ],
-      "prompt": "في «نارنيا: الأسد والساحرة وخزانة الملابس»، ليش دخل الإخوة الأربعة كلهم الدولاب مع بعض؟",
+      "prompt": "في «نارنيا 1» (The Lion, the Witch and the Wardrobe)، ليش دخل الإخوة الأربعة كلهم الدولاب مع بعض؟",
       "options": [
         "كسروا نافذة وانحاشوا من المربية",
         "كانوا يلعبون الغميضة بالمطر",
@@ -263,9 +273,11 @@
       "fact": "Tumnus plays his flute to lull Lucy to sleep, planning to hand her to the White Witch.",
       "subject": [
         "نارنيا: الأسد والساحرة وخزانة الملابس",
-        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+        "نارنيا 1",
+        "The Lion, the Witch and the Wardrobe"
       ],
-      "prompt": "في «نارنيا: الأسد والساحرة وخزانة الملابس»، وش كان قصد تومنوس يوم عزف الناي للوسي في بيته؟",
+      "prompt": "في «نارنيا 1» (The Lion, the Witch and the Wardrobe)، وش كان قصد تومنوس يوم عزف الناي للوسي في بيته؟",
       "options": [
         "ينومها ويسلمها للساحرة",
         "ينسيها طريق الرجعة لبيتها",
@@ -313,9 +325,11 @@
       "fact": "Caspian flees the castle because his uncle Miraz now has a newborn son and orders him killed.",
       "subject": [
         "نارنيا: الأمير كاسبيان",
-        "The Chronicles of Narnia: Prince Caspian"
+        "The Chronicles of Narnia: Prince Caspian",
+        "نارنيا 2",
+        "Prince Caspian"
       ],
-      "prompt": "في «نارنيا: الأمير كاسبيان»، وش الحدث اللي خلى حياة كاسبيان بخطر وهربه من القصر بالليل؟",
+      "prompt": "في «نارنيا 2» (Prince Caspian)، وش الحدث اللي خلى حياة كاسبيان بخطر وهربه من القصر بالليل؟",
       "options": [
         "زوجة عمه ولدت ولد",
         "عمه مات فجأة بفراشه",
@@ -363,9 +377,11 @@
       "fact": "Miraz accepts Peter's duel, despite his bigger army, so as not to look like a coward.",
       "subject": [
         "نارنيا: الأمير كاسبيان",
-        "The Chronicles of Narnia: Prince Caspian"
+        "The Chronicles of Narnia: Prince Caspian",
+        "نارنيا 2",
+        "Prince Caspian"
       ],
-      "prompt": "في «نارنيا: الأمير كاسبيان»، جيش ميراز أكبر بكثير، فليش وافق يبارز بيتر لحاله؟",
+      "prompt": "في «نارنيا 2» (Prince Caspian)، جيش ميراز أكبر بكثير، فليش وافق يبارز بيتر لحاله؟",
       "options": [
         "خاف يطلع جبان قدام رجاله",
         "يبي يوفر جنوده لحرب ثانية",
@@ -413,9 +429,11 @@
       "fact": "The invisible Dufflepuds abduct Lucy to make her read a spell that makes them visible.",
       "subject": [
         "نارنيا: رحلة جوّاب الفجر",
-        "The Chronicles of Narnia: The Voyage of the Dawn Treader"
+        "The Chronicles of Narnia: The Voyage of the Dawn Treader",
+        "نارنيا 3",
+        "The Voyage of the Dawn Treader"
       ],
-      "prompt": "في «نارنيا: رحلة جوّاب الفجر»، ليش خطفت المخلوقات المخفية لوسي من المخيم؟",
+      "prompt": "في «نارنيا 3» (The Voyage of the Dawn Treader)، ليش خطفت المخلوقات المخفية لوسي من المخيم؟",
       "options": [
         "تقرا لهم تعويذة تظهرهم",
         "تعالج ملكهم بقارورتها السحرية",
@@ -463,9 +481,10 @@
       "fact": "Alex shrugs off the board game because he only likes video games, so it turns into a video game cartridge.",
       "subject": [
         "جومانجي: مرحباً في الأدغال",
-        "Jumanji: Welcome to the Jungle"
+        "Jumanji: Welcome to the Jungle",
+        "Welcome to the Jungle"
       ],
-      "prompt": "في «جومانجي: مرحباً في الأدغال»، ليش تحولت جومانجي من لعبة لوح إلى لعبة فيديو؟",
+      "prompt": "في «جومانجي» (Welcome to the Jungle)، ليش تحولت جومانجي من لعبة لوح إلى لعبة فيديو؟",
       "options": [
         "أليكس ما اهتم بألعاب اللوح",
         "أليكس كسر اللوح بالغلط",
@@ -513,9 +532,10 @@
       "fact": "Spencer goes back into Jumanji because he wants to feel like his strong avatar Bravestone again.",
       "subject": [
         "جومانجي: المرحلة التالية",
-        "Jumanji: The Next Level"
+        "Jumanji: The Next Level",
+        "The Next Level"
       ],
-      "prompt": "في «جومانجي: المرحلة التالية»، ليش رجع سبنسر للعبة بإرادته؟",
+      "prompt": "في «جومانجي» (The Next Level)، ليش رجع سبنسر للعبة بإرادته؟",
       "options": [
         "اشتاق يحس إنه قوي",
         "نسي جوهرة ثمينة هناك",
@@ -563,9 +583,11 @@
       "fact": "After the troll attack Hermione tells the teachers she went looking for the troll herself.",
       "subject": [
         "هاري بوتر وحجر الفلاسفة",
-        "Harry Potter and the Philosopher's Stone"
+        "Harry Potter and the Philosopher's Stone",
+        "هاري بوتر 1",
+        "Philosopher's Stone"
       ],
-      "prompt": "في «هاري بوتر وحجر الفلاسفة»، كيف غطت هيرميون على هاري ورون قدام الأساتذة بعد هجوم الترول؟",
+      "prompt": "في «هاري بوتر 1» (Philosopher's Stone)، كيف غطت هيرميون على هاري ورون قدام الأساتذة بعد هجوم الترول؟",
       "options": [
         "قالت إنها راحت تدور عليه",
         "قالت إنها ضاعت بالممرات",
@@ -613,9 +635,11 @@
       "fact": "Trapped on top of Orthanc, Gandalf catches a moth and uses it to call for help.",
       "subject": [
         "سيد الخواتم: زمالة الخاتم",
-        "The Lord of the Rings: The Fellowship of the Ring"
+        "The Lord of the Rings: The Fellowship of the Ring",
+        "سيد الخواتم 1",
+        "The Fellowship of the Ring"
       ],
-      "prompt": "في «سيد الخواتم: زمالة الخاتم»، كيف طلب غاندالف النجدة وهو محبوس فوق برج سارومان؟",
+      "prompt": "في «سيد الخواتم 1» (The Fellowship of the Ring)، كيف طلب غاندالف النجدة وهو محبوس فوق برج سارومان؟",
       "options": [
         "همس لفراشة صغيرة",
         "ولع نار فوق البرج",
@@ -663,9 +687,11 @@
       "fact": "Gollum turns Frodo against Sam by accusing Sam of eating the food.",
       "subject": [
         "سيد الخواتم: عودة الملك",
-        "The Lord of the Rings: The Return of the King"
+        "The Lord of the Rings: The Return of the King",
+        "سيد الخواتم 3",
+        "The Return of the King"
       ],
-      "prompt": "في «سيد الخواتم: عودة الملك»، كيف خلى غولوم فرودو يطرد سام؟",
+      "prompt": "في «سيد الخواتم 3» (The Return of the King)، كيف خلى غولوم فرودو يطرد سام؟",
       "options": [
         "اتهمه إنه أكل خبزهم",
         "خبى الخاتم في شنطته",
@@ -713,9 +739,11 @@
       "fact": "Bilbo stalls the three trolls until dawn, when sunlight turns them to stone.",
       "subject": [
         "الهوبيت: رحلة غير متوقعة",
-        "The Hobbit: An Unexpected Journey"
+        "The Hobbit: An Unexpected Journey",
+        "الهوبيت 1",
+        "An Unexpected Journey"
       ],
-      "prompt": "في «الهوبيت: رحلة غير متوقعة»، كيف نجا الأقزام من الترول الثلاثة اللي كانوا بيطبخونهم؟",
+      "prompt": "في «الهوبيت 1» (An Unexpected Journey)، كيف نجا الأقزام من الترول الثلاثة اللي كانوا بيطبخونهم؟",
       "options": [
         "بيلبو شغلهم لين طلع الفجر",
         "بيلبو لبس الخاتم وفكهم",
@@ -763,9 +791,11 @@
       "fact": "The crew escape Davy Jones' Locker by capsizing the Black Pearl at sunset.",
       "subject": [
         "قراصنة الكاريبي: نهاية العالم",
-        "Pirates of the Caribbean: At World's End"
+        "Pirates of the Caribbean: At World's End",
+        "قراصنة الكاريبي 3",
+        "At World's End"
       ],
-      "prompt": "في «قراصنة الكاريبي: نهاية العالم»، كيف طلعت السفينة من عالم ديفي جونز؟",
+      "prompt": "في «قراصنة الكاريبي 3» (At World's End)، كيف طلعت السفينة من عالم ديفي جونز؟",
       "options": [
         "قلبوها وقت الغروب",
         "نزلوا بها من شلال",

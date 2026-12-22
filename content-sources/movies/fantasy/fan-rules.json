@@ -13,9 +13,11 @@
       "fact": "The victims are only petrified because none of them looked the monster directly in the eye.",
       "subject": [
         "هاري بوتر وحجرة الأسرار",
-        "Harry Potter and the Chamber of Secrets"
+        "Harry Potter and the Chamber of Secrets",
+        "هاري بوتر 2",
+        "Chamber of Secrets"
       ],
-      "prompt": "في «هاري بوتر وحجرة الأسرار»، ليش تجمد ضحايا الوحش بدل ما يموتون؟",
+      "prompt": "في «هاري بوتر 2» (Chamber of Secrets)، ليش تجمد ضحايا الوحش بدل ما يموتون؟",
       "options": [
         "ما طاحت عينهم بعينه مباشرة",
         "كانوا لابسين تمايم حماية",
@@ -63,9 +65,11 @@
       "fact": "Thestrals can only be seen by people who have seen death.",
       "subject": [
         "هاري بوتر وجماعة العنقاء",
-        "Harry Potter and the Order of the Phoenix"
+        "Harry Potter and the Order of the Phoenix",
+        "هاري بوتر 5",
+        "Order of the Phoenix"
       ],
-      "prompt": "في «هاري بوتر وجماعة العنقاء»، مين يقدر يشوف الخيول السودا اللي تجر العربات؟",
+      "prompt": "في «هاري بوتر 5» (Order of the Phoenix)، مين يقدر يشوف الخيول السودا اللي تجر العربات؟",
       "options": [
         "اللي شاف أحد يموت",
         "اللي عمره فوق سبعطعش",
@@ -113,9 +117,11 @@
       "fact": "Moonlight shows Barbossa's cursed crew as skeletons.",
       "subject": [
         "قراصنة الكاريبي: لعنة اللؤلؤة السوداء",
-        "Pirates of the Caribbean: The Curse of the Black Pearl"
+        "Pirates of the Caribbean: The Curse of the Black Pearl",
+        "قراصنة الكاريبي 1",
+        "The Curse of the Black Pearl"
       ],
-      "prompt": "في «قراصنة الكاريبي: لعنة اللؤلؤة السوداء»، متى يبان شكل طاقم باربوسا الحقيقي؟",
+      "prompt": "في «قراصنة الكاريبي 1» (The Curse of the Black Pearl)، متى يبان شكل طاقم باربوسا الحقيقي؟",
       "options": [
         "إذا وقفوا تحت القمر",
         "إذا انجرحوا بالسيف",
@@ -163,9 +169,11 @@
       "fact": "A Pirate King is hard to elect because each pirate lord votes only for himself.",
       "subject": [
         "قراصنة الكاريبي: نهاية العالم",
-        "Pirates of the Caribbean: At World's End"
+        "Pirates of the Caribbean: At World's End",
+        "قراصنة الكاريبي 3",
+        "At World's End"
       ],
-      "prompt": "في «قراصنة الكاريبي: نهاية العالم»، ليش كان شبه مستحيل إن أسياد القراصنة يختارون ملك لهم؟",
+      "prompt": "في «قراصنة الكاريبي 3» (At World's End)، ليش كان شبه مستحيل إن أسياد القراصنة يختارون ملك لهم؟",
       "options": [
         "كل واحد يصوت لنفسه",
         "لازم يوافق ديفي جونز",
@@ -213,9 +221,11 @@
       "fact": "The Men of the Mountain were cursed because they swore to fight for Gondor's king and fled.",
       "subject": [
         "سيد الخواتم: عودة الملك",
-        "The Lord of the Rings: The Return of the King"
+        "The Lord of the Rings: The Return of the King",
+        "سيد الخواتم 3",
+        "The Return of the King"
       ],
-      "prompt": "في «سيد الخواتم: عودة الملك»، ليش انلعن جيش الأموات اللي بالجبل؟",
+      "prompt": "في «سيد الخواتم 3» (The Return of the King)، ليش انلعن جيش الأموات اللي بالجبل؟",
       "options": [
         "هربوا بعد ما عاهدوا الملك",
         "سرقوا كنز ملوك غوندور",
@@ -263,9 +273,11 @@
       "fact": "Lucy comes back from hours in Narnia to find almost no time has passed at home.",
       "subject": [
         "نارنيا: الأسد والساحرة وخزانة الملابس",
-        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+        "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+        "نارنيا 1",
+        "The Lion, the Witch and the Wardrobe"
       ],
-      "prompt": "في «نارنيا: الأسد والساحرة وخزانة الملابس»، رجعت لوسي بعد ساعات عند تومنوس، كم مر وقت ببيت البروفيسور؟",
+      "prompt": "في «نارنيا 1» (The Lion, the Witch and the Wardrobe)، رجعت لوسي بعد ساعات عند تومنوس، كم مر وقت ببيت البروفيسور؟",
       "options": [
         "لحظات ما تنحسب",
         "ساعات بنفس المدة",
@@ -363,9 +375,10 @@
       "fact": "Franklin Finbar's listed weaknesses include cake.",
       "subject": [
         "جومانجي: مرحباً في الأدغال",
-        "Jumanji: Welcome to the Jungle"
+        "Jumanji: Welcome to the Jungle",
+        "Welcome to the Jungle"
       ],
-      "prompt": "في «جومانجي: مرحباً في الأدغال»، وش من نقاط ضعف فينبار القصير، شخصية كيفن هارت؟",
+      "prompt": "في «جومانجي» (Welcome to the Jungle)، وش من نقاط ضعف فينبار القصير، شخصية كيفن هارت؟",
       "options": [
         "أكل الكيك",
         "قرصة بعوضة",
@@ -413,9 +426,10 @@
       "fact": "Milo, as the zoologist Finbar, cannot pass on information quickly, which costs the team lives.",
       "subject": [
         "جومانجي: المرحلة التالية",
-        "Jumanji: The Next Level"
+        "Jumanji: The Next Level",
+        "The Next Level"
       ],
-      "prompt": "في «جومانجي: المرحلة التالية»، وش كانت مشكلة مايلو يوم صار هو خبير الحيوانات؟",
+      "prompt": "في «جومانجي» (The Next Level)، وش كانت مشكلة مايلو يوم صار هو خبير الحيوانات؟",
       "options": [
         "يطول لين يقول المعلومة",
         "يخاف من كل الحيوانات",
@@ -463,9 +477,11 @@
       "fact": "Umbridge's punishment quill carves what Harry writes into his own hand.",
       "subject": [
         "هاري بوتر وجماعة العنقاء",
-        "Harry Potter and the Order of the Phoenix"
+        "Harry Potter and the Order of the Phoenix",
+        "هاري بوتر 5",
+        "Order of the Phoenix"
       ],
-      "prompt": "في «هاري بوتر وجماعة العنقاء»، وش سر الريشة اللي عاقبت بها أمبريدج هاري؟",
+      "prompt": "في «هاري بوتر 5» (Order of the Phoenix)، وش سر الريشة اللي عاقبت بها أمبريدج هاري؟",
       "options": [
         "تحفر الكلام على يده",
         "تصحح كلامه من نفسها",
@@ -513,9 +529,11 @@
       "fact": "The golden egg's clue can only be heard properly when it is opened underwater.",
       "subject": [
         "هاري بوتر وكأس النار",
-        "Harry Potter and the Goblet of Fire"
+        "Harry Potter and the Goblet of Fire",
+        "هاري بوتر 4",
+        "Goblet of Fire"
       ],
-      "prompt": "في «هاري بوتر وكأس النار»، وين لازم تنفتح البيضة الذهبية عشان ينفهم لغزها؟",
+      "prompt": "في «هاري بوتر 4» (Goblet of Fire)، وين لازم تنفتح البيضة الذهبية عشان ينفهم لغزها؟",
       "options": [
         "تحت الموية",
         "فوق النار",
@@ -563,9 +581,11 @@
       "fact": "The Deluminator leads Ron back to Harry and Hermione.",
       "subject": [
         "هاري بوتر ومقدسات الموت: الجزء الأول",
-        "Harry Potter and the Deathly Hallows – Part 1"
+        "Harry Potter and the Deathly Hallows – Part 1",
+        "هاري بوتر 7",
+        "Deathly Hallows Part 1"
       ],
-      "prompt": "في «هاري بوتر ومقدسات الموت: الجزء الأول»، وش اللي دل رون على مكان هاري وهيرميون بعد ما تركهم؟",
+      "prompt": "في «هاري بوتر 7» (Deathly Hallows Part 1)، وش اللي دل رون على مكان هاري وهيرميون بعد ما تركهم؟",
       "options": [
         "مطفئ أنوار ديمبلدور",
         "خريطة المدرسة القديمة",
@@ -613,9 +633,11 @@
       "fact": "Jack's compass points to the thing its holder wants most.",
       "subject": [
         "قراصنة الكاريبي: صندوق الرجل الميت",
-        "Pirates of the Caribbean: Dead Man's Chest"
+        "Pirates of the Caribbean: Dead Man's Chest",
+        "قراصنة الكاريبي 2",
+        "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، وين تأشر بوصلة جاك سبارو؟",
+      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، وين تأشر بوصلة جاك سبارو؟",
       "options": [
         "لأكثر شي يتمناه ماسكها",
         "لأقرب كنز مدفون",
@@ -663,9 +685,11 @@
       "fact": "Tia Dalma gives Jack a jar of dirt because Davy Jones cannot step on land.",
       "subject": [
         "قراصنة الكاريبي: صندوق الرجل الميت",
-        "Pirates of the Caribbean: Dead Man's Chest"
+        "Pirates of the Caribbean: Dead Man's Chest",
+        "قراصنة الكاريبي 2",
+        "Dead Man's Chest"
       ],
-      "prompt": "في «قراصنة الكاريبي: صندوق الرجل الميت»، ليش عطت تيا دالما جاك برطمان تراب يشيله معه؟",
+      "prompt": "في «قراصنة الكاريبي 2» (Dead Man's Chest)، ليش عطت تيا دالما جاك برطمان تراب يشيله معه؟",
       "options": [
         "جونز ما يقدر يدوس اليابسة",
         "التراب يطفي علامة يده",

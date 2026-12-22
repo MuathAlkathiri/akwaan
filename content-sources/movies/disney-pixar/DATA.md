@@ -26,6 +26,7 @@ Read 2026-12-20. **65 questions: 23 مين أقرب, 42 اقرأ خصمك.** Eve
 - اقرأ خصمك: `options[0]` is right; `wrongOptions` says why each other option is wrong, with a source where one was needed and reasoning otherwise.
 - مين أقرب: one slider per template, so the range says nothing about the answer.
 - `subject[0]` is the film. It decides how a batch is spread, so it keeps the spelling of the earlier banks.
+- **Film names (owner, 2026-12-22):** the name people say comes first. Well-known Arabic title: `«حكاية لعبة» (Toy Story)`. Otherwise English first: `Inside Out («قلباً وقالباً»)`. Same name in both languages: once. No final full stop inside the brackets (`Monsters, Inc`), it jumps sides in Arabic text; `101 Dalmatians` starts with an invisible left-to-right mark (U+200E) for the same reason.
 - `difficulty` and `reasons` are judgements, not sourced facts.
 - **Pausing:** a dull template stops alone with `"status": "paused"` on that variant in `KNOWLEDGE.md`; a family stops the same way.
 

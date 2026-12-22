@@ -12,9 +12,11 @@
       "bank": true,
       "fact": "A swordsman shows off with his blade and Indy simply pulls a gun and shoots him.",
       "subject": [
-        "Raiders of the Lost Ark"
+        "Raiders of the Lost Ark",
+        "إنديانا جونز",
+        "Indiana Jones"
       ],
-      "prompt": "في أول فيلم إنديانا جونز، رجال استعرض بسيفه قدامه بالسوق. وش سوى إندي؟",
+      "prompt": "في أول فيلم «Indiana Jones»، رجال استعرض بسيفه قدامه بالسوق. وش سوى إندي؟",
       "options": [
         "طلّع مسدسه وأطلق",
         "سحب السيف بالكرباج",
