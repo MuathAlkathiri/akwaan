@@ -307,7 +307,7 @@ describe('the review inbox', () => {
     });
   });
 
-  it('a card carries what the search found against it', async () => {
+  it('every screen that can accept gets what the search found against it', async () => {
     const { service } = build([
       candidate('against', {
         status: 'fact_blocked',
@@ -330,13 +330,16 @@ describe('the review inbox', () => {
       }),
       candidate('fine'),
     ]);
-    const [against, fine] = (await service.inboxCards([
-      'against',
-      'fine',
-    ])) as unknown as Row[];
-    expect(against.searchContradiction).toEqual({
-      sources: [{ name: 'A', url: 'https://a.test', excerpt: 'no' }],
-    });
-    expect(fine.searchContradiction).toBeNull();
+    // The batch page and the voice screen read the list; the inbox its cards.
+    for (const rows of [
+      await service.inboxCards(['against', 'fine']),
+      await service.list({}),
+    ]) {
+      const [against, fine] = rows as unknown as Row[];
+      expect(against.searchContradiction).toEqual({
+        sources: [{ name: 'A', url: 'https://a.test', excerpt: 'no' }],
+      });
+      expect(fine.searchContradiction).toBeNull();
+    }
   });
 });

@@ -172,6 +172,26 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     expect(approve).toHaveBeenCalledWith("cid-1", { expectedRevision: 1, assessmentBasis: "HUMAN_DIRECT_REVIEW", readyPublicationAuthorized: true });
   });
 
+  it("shows what the search found beside the accept button", async () => {
+    renderWorkspace([
+      mockCandidate("cid-1", "سؤال", {
+        humanAssessment: null,
+        searchContradiction: {
+          sources: [{ name: "ESPN", url: "https://espn.test/a", excerpt: "in the 52nd minute" }],
+        },
+        reviewEligibility: { assessmentCurrent: false, assessmentStale: false, evidenceCount: 0, requiresFactualOverride: false, allowedFactualOverrideCodes: [], canApprove: false, canCreateDraft: false, approvalBlockers: [], quickReview: { eligible: true, reasons: [] } },
+      }),
+    ]);
+    await openReview();
+    fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    await screen.findByTestId("button-quick-approve-candidate");
+    expect(
+      within(screen.getByTestId("decision-bar")).getByRole("region", {
+        name: "البحث لقى كلام يخالف الجواب",
+      }),
+    ).toHaveTextContent("in the 52nd minute");
+  });
+
   it("«مو مكرر» shows the overlapping question and approves with exactly the offered fingerprints", async () => {
     const step = {
       fingerprint: FP_A,

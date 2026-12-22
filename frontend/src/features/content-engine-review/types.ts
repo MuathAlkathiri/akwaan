@@ -368,7 +368,7 @@ export interface ReviewCandidate {
   } | null;
   /** Why the owner's last accept was not published; `retry` is false when trying again cannot help. */
   publishFailure?: { code: string; message: string; retry?: boolean } | null;
-  /** Inbox cards only: what the automated search found against the answer. */
+  /** What the automated search found against the answer: shown before every accept. */
   searchContradiction?: {
     sources: Array<{ name: string | null; url: string | null; excerpt: string }>;
   } | null;

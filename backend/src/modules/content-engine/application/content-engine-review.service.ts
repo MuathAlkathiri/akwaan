@@ -570,7 +570,6 @@ export class ContentEngineReviewService {
               // A missing authoring profile is the server's fault.
               (AUTHORING_BLOCKERS as readonly string[]).includes(failure.code),
           },
-          searchContradiction: searchContradictionOf(row),
         },
       ];
     });
@@ -5449,6 +5448,8 @@ export class ContentEngineReviewService {
       mediaPlan: withVoiceClipMarks(candidate.mediaPlan, candidate.authoring),
       mediaReviewRevision: candidate.mediaReviewRevision ?? 0,
       mediaEvents: candidate.mediaEvents ?? [],
+      // Every screen that can accept a question warns with it first.
+      searchContradiction: searchContradictionOf(candidate),
       reviewEligibility: this.computeReviewEligibility(
         candidate,
         targetResolutionError,

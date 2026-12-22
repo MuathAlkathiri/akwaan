@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { type Dispatch, type SetStateAction, useEffect, useMemo, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { REVIEW_INBOX_HREF } from "@/config/admin-navigation";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { audioClipToWav } from "./audio-clip-to-wav";
@@ -24,6 +26,7 @@ import {
   type RejectMarks,
   rejectionBody,
 } from "./reject-reasons";
+import { SearchWarning } from "./search-warning";
 import type { CandidateMediaSlot, ReviewCandidate } from "./types";
 import { VoiceClipReview } from "./voice-clip-review";
 import { voiceReviewQueue } from "./voice-clip-review-queue";
@@ -209,12 +212,16 @@ export function BatchQuickReview({
           .map((candidate) => candidate.candidateId)
       : [],
   );
-  const ready = pending.filter(
+  const acceptable = pending.filter(
     (candidate) =>
       !rejected.has(candidate.candidateId) &&
       !failedOddPieceSlot(candidate) &&
       canGoInOneClick(candidate),
   );
+  // One tap for the whole batch must not accept what the search disagrees
+  // with: the owner accepts that one alone, with its warning in view.
+  const ready = acceptable.filter((candidate) => !candidate.searchContradiction);
+  const contradicted = acceptable.length - ready.length;
   const marked = pending.filter((candidate) => rejected.has(candidate.candidateId));
   const broken = pending.filter(
     (candidate) =>
@@ -534,6 +541,7 @@ export function BatchQuickReview({
           <p className="text-small text-muted-foreground">
             {ready.length} جاهز للاعتماد
             {marked.length ? ` · ${marked.length} للرفض` : ""}
+            {contradicted ? ` · ${contradicted} البحث يخالف جوابه` : ""}
             {waiting.length ? ` · ${waiting.length} يحتاج صورة أو صوت أو مراجعة تفصيلية` : ""}
             {checking.size ? ` · ${checking.size} يفحص…` : ""}
             {broken.length ? ` · ${broken.length} فشل تجهيز صورته` : ""}
@@ -598,7 +606,7 @@ export function BatchQuickReview({
                   ? "border-destructive/60 bg-destructive/5 opacity-70"
                   : failedSlot
                     ? "border-destructive/60 bg-destructive/5"
-                    : eligible
+                    : eligible && !candidate.searchContradiction
                       ? ""
                       : "border-dashed"
               }`}
@@ -738,6 +746,19 @@ export function BatchQuickReview({
                 picturePicker(candidate, slot, suggestions, false)
               ) : null}
               <CandidateQuestionView candidate={candidate} />
+              {candidate.searchContradiction && (
+                <>
+                  <SearchWarning sources={candidate.searchContradiction.sources} />
+                  {eligible && !isRejected && (
+                    <Link
+                      href={REVIEW_INBOX_HREF}
+                      className="inline-flex min-h-11 items-center text-small font-bold underline"
+                    >
+                      اقبله من صندوق المراجعة
+                    </Link>
+                  )}
+                </>
+              )}
               {stillChecking && (
                 <p className="text-caption text-muted-foreground" data-testid="batch-card-checking">
                   يفحص…
