@@ -1172,6 +1172,18 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     );
   });
 
+  it.each([500, 429])("sends the owner to check the state when the answer leaves it unknown (%s)", async (status) => {
+    renderWorkspace([oneTap()]);
+    vi.spyOn(api, "approveCandidate").mockResolvedValue(oneTap({ reviewStatus: "approved", reviewRevision: 2 }));
+    vi.spyOn(api, "createCanonicalDraft").mockRejectedValue({ response: { status, data: { statusCode: status, message: "x" } } });
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    fireEvent.click(await screen.findByTestId("button-quick-approve-candidate"));
+    // Every button is locked until the state is checked, so it never says «جرّب مرة ثانية».
+    expect(await screen.findByTestId("review-action-error")).toHaveTextContent(
+      "حُفظ الاعتماد وتعذر إنشاء المسودة. تحقق من الحالة ثم أعد المحاولة.",
+    );
+  });
+
   it("reads the question again after any refusal, not only after a race", async () => {
     renderWorkspace([oneTap()]);
     vi.spyOn(api, "approveCandidate").mockRejectedValue({ response: { status: 400, data: { code: "MENTIONS_ISRAEL", message: "x" } } });

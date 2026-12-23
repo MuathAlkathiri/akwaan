@@ -356,6 +356,46 @@ describe('a question the search disagrees with is published only with its warnin
   });
 });
 
+describe('a refused accept leaves the picture as it was', () => {
+  it.each([
+    [
+      'contradicted',
+      { status: 'fact_blocked', factVerification: AGAINST },
+      'awaiting_review',
+    ],
+    ['not checked yet', { status: 'screened_pass' }, 'leased'],
+  ])('%s: no media review is recorded', async (_name, over, jobStatus) => {
+    const t = build(
+      {
+        ...over,
+        mediaPlan: [
+          {
+            slotKey: 'item-image',
+            purpose: 'gameplay',
+            required: true,
+            status: 'resolved',
+            asset: { url: '/uploads/a.png' },
+            provenance: { provider: 'akwaan-composer' },
+            rights: { status: 'CLEARED' },
+          },
+        ],
+      },
+      jobStatus,
+    );
+    const recordReview = jest.fn(async () => ({ mediaReviewRevision: 1 }));
+    const { results } = await t.service.bulkApproveAndPublish(
+      { candidates: [{ candidateId: 'c', expectedRevision: 1 }] },
+      actor,
+      { recordReview } as never,
+    );
+    expect(results[0]).toMatchObject({
+      status: 'failed',
+      errorCode: expect.stringMatching(/^SEARCH_/),
+    });
+    expect(recordReview).not.toHaveBeenCalled();
+  });
+});
+
 describe('a question whose own search has not finished waits for it', () => {
   it.each(['queued', 'leased'])(
     '%s and not checked: refused everywhere, with or without the field',

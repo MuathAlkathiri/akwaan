@@ -10,6 +10,13 @@ export const NOT_SAVED = "ما انحفظ القرار. تأكد من النت �
 /** Decided or edited in another place after this page read it. */
 export const MOVED_ON = "السؤال تغيّر من مكان ثاني.";
 
+/**
+ * A race the server names only in English. A rule has its own CODE and is never
+ * one, whatever its message says.
+ */
+export const saysMovedOn = (message: string, code?: string): boolean =>
+  !code?.includes("_") && /changed|reload|stale/i.test(message);
+
 /** True of every refusal: said when no sentence below fits. */
 const LAST_CHECK = "ما عدّى الفحص الأخير قبل النشر.";
 
@@ -57,5 +64,6 @@ export function refusalText(message?: string, code?: string, otherwise = LAST_CH
   if (own) return own;
   const plain = (message ?? "").replace(/\s*\([A-Z0-9_, ]+\)/g, "").trim();
   if (/^[^A-Za-z]*[\u0600-\u06FF]/.test(plain) && !plain.match(CODE)) return plain;
-  return (message?.match(CODE) ?? []).map(sentenceOf).find(Boolean) ?? otherwise;
+  const named = (message?.match(CODE) ?? []).map(sentenceOf).find(Boolean);
+  return named ?? (saysMovedOn(message ?? "", code) ? MOVED_ON : otherwise);
 }

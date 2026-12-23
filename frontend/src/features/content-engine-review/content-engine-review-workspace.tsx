@@ -40,8 +40,7 @@ import { getMediaUrl } from "@/lib/api/media-url";
 import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
 import { BatchQuickReview } from "./batch-quick-review";
-import { messageOf, NOT_REJECTED, refusalOfError, warningShown } from "./publish-candidate";
-import { MOVED_ON } from "./refusal-texts";
+import { isRevisionRace, NOT_REJECTED, refusalOfError, warningShown } from "./publish-candidate";
 import { SearchWarning } from "./search-warning";
 import { BatchResults } from "./batch-results";
 import { ProductionList } from "./production-list";
@@ -413,13 +412,9 @@ const extractConflictDetails = (
     }
   )?.response;
   const code = typeof response?.data?.code === "string" ? response.data.code : undefined;
-  // A rule refuses with a 409 too. Only these say that the question moved on.
-  const isConflict =
-    typeof response?.data?.currentRevision === "number" ||
-    (response?.status === 409 &&
-      (code ? code.endsWith("REVISION_CONFLICT") : /changed|reload|stale/i.test(messageOf(err))));
+  const isConflict = isRevisionRace(err);
   return {
-    message: refusalOfError(err, isConflict ? MOVED_ON : otherwise),
+    message: refusalOfError(err, otherwise),
     isConflict,
     currentRevision: response?.data?.currentRevision,
     code,
@@ -1054,7 +1049,9 @@ export function ContentEngineReviewWorkspace() {
       return item;
     } catch (error) {
       const status = (error as { response?: { status?: number } })?.response?.status;
-      if (typeof status !== "number" || status === 408 || status === 429 || status >= 500) {
+      // Unknown: the buttons stay locked until the state is checked.
+      const unknown = typeof status !== "number" || status === 408 || status === 429 || status >= 500;
+      if (unknown) {
         unknownApprovalsRef.current = new Set(unknownApprovalsRef.current).add(approved.candidateId);
         rememberUnknownApprovals(client, unknownApprovalsRef.current);
         setUnknownApprovals(unknownApprovalsRef.current);
@@ -1062,7 +1059,7 @@ export function ContentEngineReviewWorkspace() {
       await client.invalidateQueries({ queryKey: ["content-engine-review"] });
       await client.invalidateQueries({ queryKey: ["content-engine-review-detail", approved.candidateId] });
       await client.invalidateQueries({ queryKey: ["content-engine-canonical-item"] });
-      const failure = new Error(`${stage === "draft" ? "حُفظ الاعتماد وتعذر إنشاء المسودة" : "حُفظت المسودة وتعذر نشرها"}. ${typeof status === "number" ? extractConflictDetails(error).message : "تحقق من الحالة ثم أعد المحاولة."}`);
+      const failure = new Error(`${stage === "draft" ? "حُفظ الاعتماد وتعذر إنشاء المسودة" : "حُفظت المسودة وتعذر نشرها"}. ${unknown ? "تحقق من الحالة ثم أعد المحاولة." : refusalOfError(error)}`);
       Object.assign(failure, { publicationStageFailure: true });
       throw failure;
     } finally { setPublicationStage(null); }

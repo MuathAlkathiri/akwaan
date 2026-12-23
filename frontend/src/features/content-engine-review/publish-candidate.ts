@@ -1,7 +1,7 @@
 import * as api from "./api";
 import type { BulkApproveAndPublishItem, BulkApproveAndPublishItemResult } from "./api";
 import { type OwnerRejectReason, rejectionBody } from "./reject-reasons";
-import { MOVED_ON, NOT_SAVED, refusalText } from "./refusal-texts";
+import { MOVED_ON, NOT_SAVED, refusalText, saysMovedOn } from "./refusal-texts";
 import type { ReviewCandidate } from "./types";
 
 /**
@@ -56,6 +56,18 @@ export function isStaleDecision(error: unknown): boolean {
   return (
     response?.status === 404 ||
     (response?.status === 409 && typeof response.data?.currentRevision === "number")
+  );
+}
+
+/** A rule refuses with a 409 too. Only these say that the question moved on. */
+export function isRevisionRace(error: unknown): boolean {
+  const response = (error as { response?: { status?: number; data?: RefusalBody & { currentRevision?: unknown } } } | null)
+    ?.response;
+  const code = response?.data?.code;
+  return (
+    typeof response?.data?.currentRevision === "number" ||
+    (response?.status === 409 &&
+      (Boolean(code?.endsWith("REVISION_CONFLICT")) || saysMovedOn(messageOf(error), code)))
   );
 }
 

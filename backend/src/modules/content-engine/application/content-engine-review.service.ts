@@ -2868,6 +2868,9 @@ export class ContentEngineReviewService {
               (!slot.review || slot.review.status === 'pending'),
           );
           if (composerPendingSlots.length > 0) {
+            // `approve` asks again; asked here so that a refusal leaves the picture as it was.
+            const { job } = await this.references(current.jobId, current);
+            this.assertSearchSeen(current, job, item.searchContradictionShown);
             if (!mediaReview) {
               throw new ServiceUnavailableException({
                 code: 'MEDIA_REVIEW_SERVICE_UNAVAILABLE',

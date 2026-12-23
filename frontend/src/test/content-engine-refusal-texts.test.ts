@@ -71,6 +71,17 @@ describe("the owner's words for a refusal", () => {
     );
   });
 
+  it("says that the question moved on when the server says so only in English", () => {
+    for (const message of ["Automated findings changed; reload before reviewing", "Candidate approval or publication revision is stale"]) {
+      expect(refusalOfError(http(409, { statusCode: 409, error: "Conflict", message }))).toBe(MOVED_ON);
+      expect(refusalOfResult({ candidateId: "1", status: "failed", errorCode: "Conflict", errorMessage: message })).toBe(MOVED_ON);
+    }
+    // A rule keeps its own name, whatever its English says.
+    expect(
+      refusalOfResult({ candidateId: "1", status: "failed", errorCode: "APPROVED_CONTENT_CHANGED", errorMessage: "Canonical content changed since approval" }),
+    ).toBe("السؤال تغيّر بعد ما قبلته.");
+  });
+
   it("reads a list of messages, as every validation error sends", () => {
     expect(refusalOfError(http(400, { error: "Bad Request", message: ["expectedRevision must be an integer", "x"] }))).toBe(
       GENERAL,
