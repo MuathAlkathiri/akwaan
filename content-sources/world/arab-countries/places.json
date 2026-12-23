@@ -6,6 +6,16 @@
       "key": "burj-khalifa",
       "nameAr": "برج خليفة، دبي",
       "nameEn": "Burj Khalifa, Dubai",
+      "telling": [
+        "خليفة",
+        "Khalifa"
+      ],
+      "city": {
+        "label": "دبي",
+        "forms": [
+          "Dubai"
+        ]
+      },
       "countryAr": "الإمارات",
       "countryIso3": "ARE",
       "lat": 25.197222,
@@ -23,6 +33,19 @@
       "key": "giza-pyramids",
       "nameAr": "أهرامات الجيزة",
       "nameEn": "Pyramids of Giza",
+      "telling": [
+        "أهرامات",
+        "الأهرام",
+        "هرم",
+        "Pyramids",
+        "Pyramid"
+      ],
+      "city": {
+        "label": "الجيزة",
+        "forms": [
+          "Giza"
+        ]
+      },
       "countryAr": "مصر",
       "countryIso3": "EGY",
       "lat": 29.976111,
@@ -40,6 +63,16 @@
       "key": "karnak-temple",
       "nameAr": "معبد الكرنك، الأقصر",
       "nameEn": "Karnak Temple, Luxor",
+      "telling": [
+        "الكرنك",
+        "Karnak"
+      ],
+      "city": {
+        "label": "الأقصر",
+        "forms": [
+          "Luxor"
+        ]
+      },
       "countryAr": "مصر",
       "countryIso3": "EGY",
       "lat": 25.718333,
@@ -57,6 +90,17 @@
       "key": "petra",
       "nameAr": "البتراء",
       "nameEn": "Petra",
+      "telling": [
+        "البتراء",
+        "البترا",
+        "Petra"
+      ],
+      "city": {
+        "label": "وادي موسى",
+        "forms": [
+          "Wadi Musa"
+        ]
+      },
       "countryAr": "الأردن",
       "countryIso3": "JOR",
       "lat": 30.328889,
@@ -74,6 +118,21 @@
       "key": "hegra",
       "nameAr": "مدائن صالح، العلا",
       "nameEn": "Hegra (Mada'in Salih), AlUla",
+      "telling": [
+        "مدائن صالح",
+        "مداين صالح",
+        "مدائن",
+        "Hegra",
+        "Mada'in",
+        "Madain Saleh"
+      ],
+      "city": {
+        "label": "العلا",
+        "forms": [
+          "AlUla",
+          "Al Ula"
+        ]
+      },
       "countryAr": "السعودية",
       "countryIso3": "SAU",
       "lat": 26.814167,
@@ -91,6 +150,17 @@
       "key": "kingdom-centre",
       "nameAr": "برج المملكة، الرياض",
       "nameEn": "Kingdom Centre, Riyadh",
+      "telling": [
+        "المملكة",
+        "برج المملكة",
+        "Kingdom"
+      ],
+      "city": {
+        "label": "الرياض",
+        "forms": [
+          "Riyadh"
+        ]
+      },
       "countryAr": "السعودية",
       "countryIso3": "SAU",
       "lat": 24.711389,
@@ -108,6 +178,16 @@
       "key": "jeddah-fountain",
       "nameAr": "نافورة جدة",
       "nameEn": "King Fahd's Fountain, Jeddah",
+      "telling": [
+        "نافورة الملك فهد",
+        "King Fahd's Fountain"
+      ],
+      "city": {
+        "label": "جدة",
+        "forms": [
+          "Jeddah"
+        ]
+      },
       "countryAr": "السعودية",
       "countryIso3": "SAU",
       "lat": 21.515556,
@@ -125,6 +205,16 @@
       "key": "rijal-almaa",
       "nameAr": "رجال ألمع، عسير",
       "nameEn": "Rijal Almaa, Asir",
+      "telling": [
+        "ألمع",
+        "Almaa"
+      ],
+      "city": {
+        "label": "عسير",
+        "forms": [
+          "Asir"
+        ]
+      },
       "countryAr": "السعودية",
       "countryIso3": "SAU",
       "lat": 18.212,
@@ -142,6 +232,10 @@
       "key": "kuwait-towers",
       "nameAr": "أبراج الكويت",
       "nameEn": "Kuwait Towers",
+      "telling": [
+        "أبراج الكويت",
+        "Kuwait"
+      ],
       "countryAr": "الكويت",
       "countryIso3": "KWT",
       "lat": 29.39,
@@ -159,6 +253,16 @@
       "key": "souq-waqif",
       "nameAr": "سوق واقف، الدوحة",
       "nameEn": "Souq Waqif, Doha",
+      "telling": [
+        "سوق واقف",
+        "Souq Waqif"
+      ],
+      "city": {
+        "label": "الدوحة",
+        "forms": [
+          "Doha"
+        ]
+      },
       "countryAr": "قطر",
       "countryIso3": "QAT",
       "lat": 25.287384,
@@ -176,6 +280,16 @@
       "key": "raouche-rock",
       "nameAr": "صخرة الروشة، بيروت",
       "nameEn": "Raouche Rock, Beirut",
+      "telling": [
+        "الروشة",
+        "Raouche"
+      ],
+      "city": {
+        "label": "بيروت",
+        "forms": [
+          "Beirut"
+        ]
+      },
       "countryAr": "لبنان",
       "countryIso3": "LBN",
       "lat": 33.88986,
@@ -193,6 +307,16 @@
       "key": "aleppo-citadel",
       "nameAr": "قلعة حلب",
       "nameEn": "Citadel of Aleppo",
+      "telling": [
+        "قلعة حلب",
+        "Citadel of Aleppo"
+      ],
+      "city": {
+        "label": "حلب",
+        "forms": [
+          "Aleppo"
+        ]
+      },
       "countryAr": "سوريا",
       "countryIso3": "SYR",
       "lat": 36.199167,
@@ -210,6 +334,16 @@
       "key": "wadi-darbat",
       "nameAr": "وادي دربات، صلالة",
       "nameEn": "Wadi Darbat, Salalah",
+      "telling": [
+        "دربات",
+        "Darbat"
+      ],
+      "city": {
+        "label": "صلالة",
+        "forms": [
+          "Salalah"
+        ]
+      },
       "countryAr": "عُمان",
       "countryIso3": "OMN",
       "lat": 17.03089,
@@ -227,6 +361,19 @@
       "key": "jemaa-el-fnaa",
       "nameAr": "ساحة جامع الفنا، مراكش",
       "nameEn": "Jemaa el-Fnaa, Marrakesh",
+      "telling": [
+        "الفنا",
+        "جامع الفنا",
+        "Fnaa",
+        "Fna"
+      ],
+      "city": {
+        "label": "مراكش",
+        "forms": [
+          "Marrakesh",
+          "Marrakech"
+        ]
+      },
       "countryAr": "المغرب",
       "countryIso3": "MAR",
       "lat": 31.625971,
@@ -244,6 +391,11 @@
       "key": "sidi-bou-said",
       "nameAr": "سيدي بوسعيد",
       "nameEn": "Sidi Bou Said",
+      "telling": [
+        "بوسعيد",
+        "سيدي بو سعيد",
+        "Bou Said"
+      ],
       "countryAr": "تونس",
       "countryIso3": "TUN",
       "lat": 36.869758,
@@ -261,6 +413,16 @@
       "key": "samarra-minaret",
       "nameAr": "ملوية سامراء",
       "nameEn": "Malwiya Minaret, Samarra",
+      "telling": [
+        "الملوية",
+        "Malwiya"
+      ],
+      "city": {
+        "label": "سامراء",
+        "forms": [
+          "Samarra"
+        ]
+      },
       "countryAr": "العراق",
       "countryIso3": "IRQ",
       "lat": 34.206195,
@@ -278,6 +440,18 @@
       "key": "bab-al-yaman",
       "nameAr": "باب اليمن، صنعاء القديمة",
       "nameEn": "Bab al-Yaman, Old Sana'a",
+      "telling": [
+        "باب اليمن",
+        "Bab al-Yaman",
+        "Bab al-Yemen"
+      ],
+      "city": {
+        "label": "صنعاء",
+        "forms": [
+          "Sana'a",
+          "Sanaa"
+        ]
+      },
       "countryAr": "اليمن",
       "countryIso3": "YEM",
       "lat": 15.352647,

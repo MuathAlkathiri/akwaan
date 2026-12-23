@@ -14,6 +14,7 @@ const place = (key: string) => ({
   key,
   nameAr: `مكان ${key}`,
   nameEn: `Place ${key}`,
+  telling: [`كلمة ${key}`],
   countryAr: 'اليابان',
   countryIso3: 'JPN',
   lat: 35,

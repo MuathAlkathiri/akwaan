@@ -35,6 +35,8 @@ const place = (key: string) => ({
   key,
   nameAr: NAMES[key],
   nameEn: `Place ${key.toUpperCase()}`,
+  telling: [`${NAMES[key].split(' ').pop()}`],
+  city: { label: 'أوساكا', forms: ['Osaka'] },
   countryAr: 'اليابان',
   countryIso3: 'JPN',
   lat: 35.360556,
@@ -254,6 +256,59 @@ describe('a batch of places', () => {
         count: 1,
       }),
     ).rejects.toThrow(/TRAVEL_CALL_NOT_CONFIGURED/);
+  });
+});
+
+describe('a clue that says what it may not', () => {
+  const problemsOf = (updateOne: jest.Mock) =>
+    (
+      updateOne.mock.calls[0] as [
+        unknown,
+        {
+          $set: {
+            authoring: { travelCallPlace: { problems: { code: string }[] } };
+          };
+        },
+      ]
+    )[1].$set.authoring.travelCallPlace.problems;
+  const clueSaying = (word: string) => {
+    const clues = reply(0).clues.map((clue) => ({ ...clue }));
+    clues[2].text = `تحت ${word} بحيرة هادية`;
+    return reply(0, { clues });
+  };
+
+  it.each([
+    ['the place', 'جبل فوجي'],
+    ['its telling word alone', 'فوجي'],
+    ['its city, which the model left out', 'أوساكا'],
+    ['its country', 'اليابان'],
+    ['a giveaway', 'السوشي'],
+  ])('is written again, and dropped if it still says %s', async (_n, word) => {
+    const { generate, generateText, updateOne } = setup([
+      { text: JSON.stringify({ candidates: [clueSaying(word)] }), usage },
+      { text: JSON.stringify({ candidates: [clueSaying(word)] }), usage },
+    ]);
+    await generate(1, {
+      existingEntityIds: [placeEntityId('b'), placeEntityId('c')],
+    });
+    expect(problemsOf(updateOne).map(({ code }) => code)).toEqual([
+      'TRAVEL_CALL_CLUE_SAYS_FORBIDDEN',
+    ]);
+    // Written, then rewritten; no source check is paid for either.
+    expect(generateText).toHaveBeenCalledTimes(2);
+    expect(generateText.mock.calls[1][0].prompt).toContain('clue 3');
+  });
+
+  it('is accepted once the rewrite no longer says it', async () => {
+    const { generate, updateOne } = setup([
+      { text: JSON.stringify({ candidates: [clueSaying('فوجي')] }), usage },
+      { text: JSON.stringify({ candidates: [reply(0)] }), usage },
+      supported(1),
+    ]);
+    await generate(1, {
+      existingEntityIds: [placeEntityId('b'), placeEntityId('c')],
+    });
+    expect(problemsOf(updateOne)).toEqual([]);
   });
 });
 

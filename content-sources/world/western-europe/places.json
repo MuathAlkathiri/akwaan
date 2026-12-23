@@ -6,6 +6,18 @@
       "key": "big-ben",
       "nameAr": "بيق بن، لندن",
       "nameEn": "Big Ben, London",
+      "telling": [
+        "بيق بن",
+        "بيغ بن",
+        "بيج بن",
+        "Big Ben"
+      ],
+      "city": {
+        "label": "لندن",
+        "forms": [
+          "London"
+        ]
+      },
       "countryAr": "بريطانيا",
       "countryIso3": "GBR",
       "lat": 51.50067,
@@ -23,6 +35,16 @@
       "key": "edinburgh-castle",
       "nameAr": "قلعة إدنبرة",
       "nameEn": "Edinburgh Castle",
+      "telling": [
+        "قلعة إدنبرة",
+        "Edinburgh Castle"
+      ],
+      "city": {
+        "label": "إدنبرة",
+        "forms": [
+          "Edinburgh"
+        ]
+      },
       "countryAr": "بريطانيا",
       "countryIso3": "GBR",
       "lat": 55.9487,
@@ -40,6 +62,10 @@
       "key": "versailles",
       "nameAr": "قصر فرساي",
       "nameEn": "Palace of Versailles",
+      "telling": [
+        "فرساي",
+        "Versailles"
+      ],
       "countryAr": "فرنسا",
       "countryIso3": "FRA",
       "lat": 48.804722,
@@ -57,6 +83,19 @@
       "key": "colosseum",
       "nameAr": "الكولوسيوم، روما",
       "nameEn": "Colosseum, Rome",
+      "telling": [
+        "الكولوسيوم",
+        "الكولسيوم",
+        "Colosseum",
+        "Coliseum"
+      ],
+      "city": {
+        "label": "روما",
+        "forms": [
+          "Rome",
+          "Roma"
+        ]
+      },
       "countryAr": "إيطاليا",
       "countryIso3": "ITA",
       "lat": 41.890278,
@@ -74,6 +113,17 @@
       "key": "pisa-tower",
       "nameAr": "برج بيزا المائل",
       "nameEn": "Leaning Tower of Pisa",
+      "telling": [
+        "برج بيزا",
+        "المائل",
+        "Leaning Tower"
+      ],
+      "city": {
+        "label": "بيزا",
+        "forms": [
+          "Pisa"
+        ]
+      },
       "countryAr": "إيطاليا",
       "countryIso3": "ITA",
       "lat": 43.72301,
@@ -91,6 +141,17 @@
       "key": "venice-rialto",
       "nameAr": "جسر ريالتو، البندقية",
       "nameEn": "Rialto Bridge, Venice",
+      "telling": [
+        "ريالتو",
+        "Rialto"
+      ],
+      "city": {
+        "label": "البندقية",
+        "forms": [
+          "فينيسيا",
+          "Venice"
+        ]
+      },
       "countryAr": "إيطاليا",
       "countryIso3": "ITA",
       "lat": 45.438008,
@@ -108,6 +169,19 @@
       "key": "sagrada-familia",
       "nameAr": "ساغرادا فاميليا، برشلونة",
       "nameEn": "Sagrada Familia, Barcelona",
+      "telling": [
+        "ساغرادا",
+        "سقرادا",
+        "فاميليا",
+        "Sagrada",
+        "Familia"
+      ],
+      "city": {
+        "label": "برشلونة",
+        "forms": [
+          "Barcelona"
+        ]
+      },
       "countryAr": "إسبانيا",
       "countryIso3": "ESP",
       "lat": 41.40369,
@@ -125,6 +199,16 @@
       "key": "alhambra",
       "nameAr": "قصر الحمراء، غرناطة",
       "nameEn": "Alhambra, Granada",
+      "telling": [
+        "الحمراء",
+        "Alhambra"
+      ],
+      "city": {
+        "label": "غرناطة",
+        "forms": [
+          "Granada"
+        ]
+      },
       "countryAr": "إسبانيا",
       "countryIso3": "ESP",
       "lat": 37.17634,
@@ -142,6 +226,17 @@
       "key": "brandenburg-gate",
       "nameAr": "بوابة براندنبورغ، برلين",
       "nameEn": "Brandenburg Gate, Berlin",
+      "telling": [
+        "براندنبورغ",
+        "براندنبورق",
+        "Brandenburg"
+      ],
+      "city": {
+        "label": "برلين",
+        "forms": [
+          "Berlin"
+        ]
+      },
       "countryAr": "ألمانيا",
       "countryIso3": "DEU",
       "lat": 52.516272,
@@ -159,6 +254,10 @@
       "key": "neuschwanstein",
       "nameAr": "قلعة نويشفانشتاين",
       "nameEn": "Neuschwanstein Castle",
+      "telling": [
+        "نويشفانشتاين",
+        "Neuschwanstein"
+      ],
       "countryAr": "ألمانيا",
       "countryIso3": "DEU",
       "lat": 47.557489,
@@ -176,6 +275,10 @@
       "key": "titisee",
       "nameAr": "بحيرة تيتيزي",
       "nameEn": "Titisee Lake",
+      "telling": [
+        "تيتيزي",
+        "Titisee"
+      ],
       "countryAr": "ألمانيا",
       "countryIso3": "DEU",
       "lat": 47.893333,
@@ -193,6 +296,16 @@
       "key": "geneva-fountain",
       "nameAr": "نافورة جنيف",
       "nameEn": "Jet d'Eau, Geneva",
+      "telling": [
+        "نافورة جنيف",
+        "Jet d'Eau"
+      ],
+      "city": {
+        "label": "جنيف",
+        "forms": [
+          "Geneva"
+        ]
+      },
       "countryAr": "سويسرا",
       "countryIso3": "CHE",
       "lat": 46.207388,
@@ -210,6 +323,11 @@
       "key": "zell-am-see",
       "nameAr": "زيلامسي",
       "nameEn": "Zell am See",
+      "telling": [
+        "زيلامسي",
+        "زيلم سي",
+        "Zell am See"
+      ],
       "countryAr": "النمسا",
       "countryIso3": "AUT",
       "lat": 47.323333,
@@ -227,6 +345,10 @@
       "key": "keukenhof",
       "nameAr": "حدائق كوكينهوف",
       "nameEn": "Keukenhof Gardens",
+      "telling": [
+        "كوكينهوف",
+        "Keukenhof"
+      ],
       "countryAr": "هولندا",
       "countryIso3": "NLD",
       "lat": 52.268889,
@@ -244,6 +366,12 @@
       "key": "santorini-oia",
       "nameAr": "سانتوريني (قرية أويا)",
       "nameEn": "Oia, Santorini",
+      "telling": [
+        "سانتوريني",
+        "أويا",
+        "Santorini",
+        "Oia"
+      ],
       "countryAr": "اليونان",
       "countryIso3": "GRC",
       "lat": 36.46234,
@@ -261,6 +389,16 @@
       "key": "acropolis",
       "nameAr": "أكروبوليس أثينا",
       "nameEn": "Acropolis of Athens",
+      "telling": [
+        "أكروبوليس",
+        "Acropolis"
+      ],
+      "city": {
+        "label": "أثينا",
+        "forms": [
+          "Athens"
+        ]
+      },
       "countryAr": "اليونان",
       "countryIso3": "GRC",
       "lat": 37.971667,
@@ -278,6 +416,11 @@
       "key": "tromso",
       "nameAr": "ترومسو",
       "nameEn": "Tromsø",
+      "telling": [
+        "ترومسو",
+        "Tromsø",
+        "Tromso"
+      ],
       "countryAr": "النرويج",
       "countryIso3": "NOR",
       "lat": 69.651667,

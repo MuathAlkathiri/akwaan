@@ -36,7 +36,7 @@ RULES = checker.ScopeRules(countries={"JOR", "EGY"}, map_file=MAP, same_pin_km=2
 
 def place(**over) -> dict:
     record = {
-        "key": "petra", "nameAr": "البتراء", "nameEn": "Petra",
+        "key": "petra", "nameAr": "البتراء", "nameEn": "Petra", "telling": ["بترا"],
         "countryAr": "الأردن", "countryIso3": "JOR",
         "lat": 30.3289, "lng": 35.4403,
         "positionSource": "https://www.wikidata.org/wiki/Q5788",
@@ -109,6 +109,9 @@ class CheckPlacesTests(unittest.TestCase):
         same = {"url": place()["positionSource"], "lat": 30.33, "lng": 35.44}
         self.assertIn("SOURCE_MISSING", self.codes(place(secondSource=same)))
         self.assertIn("FIELD_MISSING", self.codes(place(countryAr=" ")))
+        # Without its telling words a thin reply leaves «خليفة» sayable.
+        self.assertIn("FIELD_MISSING", self.codes(place(telling=[])))
+        self.assertIn("FIELD_MISSING", self.codes(place(city={"label": "وادي موسى", "forms": []})))
 
     def test_article_the_clues_are_written_from(self):
         self.assertIn("ARTICLE_MISSING", self.codes(place(article=None)))

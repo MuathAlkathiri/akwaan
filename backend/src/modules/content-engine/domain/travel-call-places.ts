@@ -5,6 +5,10 @@ import {
   isPosition,
   validateTravelCallPayload,
 } from '../../world-content/domain/travel-call-content.policy';
+import {
+  findForbidden,
+  type ForbiddenWord,
+} from '../../world-content/domain/travel-call-forbidden.policy';
 import type { TravelCallMapKey } from '../../world-content/domain/travel-call-maps';
 import {
   TRAVEL_CALL_CLUE_COUNT,
@@ -34,6 +38,10 @@ export interface TravelCallPlaceRecord {
   key: string;
   nameAr: string;
   nameEn: string;
+  /** What gives the place away on its own: «خليفة» of «برج خليفة، دبي». */
+  telling: string[];
+  /** Its city or area, when that is not the place itself. */
+  city?: { label: string; forms: string[] };
   countryAr: string;
   countryIso3: string;
   lat: number;
@@ -86,6 +94,7 @@ export function readPlaceRecords(raw: unknown): TravelCallPlaceRecord[] {
           place?.countryAr,
           place?.countryIso3,
         ].every(text) &&
+        listOf(place.telling).some(text) &&
         /^https:\/\//.test(text(place.positionSource)) &&
         /^https:\/\/(ar|en)\.wikipedia\.org\/wiki\/\S+$/.test(
           text(place.article),
@@ -134,29 +143,47 @@ export function assembleTravelCallPlace(
     const label = text(entry.label);
     return { label, forms: uniqueWords([label, ...listOf(entry.forms)]) };
   };
-  const taken = new Set<string>();
+  // The list's city, not the model's: a thin reply must not leave it sayable.
+  const writtenCity = word(reply.city);
+  const city = record.city
+    ? {
+        label: record.city.label,
+        forms: uniqueWords([
+          record.city.label,
+          ...record.city.forms,
+          ...(normalizeAnswer(writtenCity.label) ===
+          normalizeAnswer(record.city.label)
+            ? writtenCity.forms
+            : []),
+        ]),
+      }
+    : writtenCity;
+  // The place, its city and its country come first, so the cap never drops them.
   const forbidden = [
     {
       label: record.nameAr,
       forms: uniqueWords([
         record.nameAr,
         record.nameEn,
+        ...record.telling,
         ...listOf(reply.placeForms),
       ]),
     },
-    word(reply.city),
+    city,
     {
       label: record.countryAr,
       forms: uniqueWords([record.countryAr, ...listOf(reply.countryForms)]),
     },
     ...listOf(reply.giveaways).map(word),
   ]
-    .filter(({ label }) => {
-      const key = normalizeAnswer(label);
-      if (!key || taken.has(key)) return false;
-      taken.add(key);
-      return true;
-    })
+    .reduce<ForbiddenWord[]>((words, next) => {
+      const key = normalizeAnswer(next.label);
+      const same = words.find((word) => normalizeAnswer(word.label) === key);
+      // Singapore is its own country: one word, with the spellings of both.
+      if (same) same.forms = uniqueWords([...same.forms, ...next.forms]);
+      else if (key) words.push(next);
+      return words;
+    }, [])
     .slice(0, TRAVEL_CALL_MAX_FORBIDDEN);
   const clues = listOf(reply.clues).map(recordOf);
   return {
@@ -207,7 +234,20 @@ export function travelCallPlaceProblems(
   },
 ): TravelCallProblem[] {
   const { payload, quotes, record, article } = input;
-  const problems = travelCallContractProblems(payload);
+  const problems = travelCallContractProblems(payload).map((problem) =>
+    problem.code === 'TRAVEL_CALL_CLUE_SAYS_FORBIDDEN'
+      ? {
+          ...problem,
+          // The writer gets one more try, so it is told which word to drop.
+          detail: payload.clues
+            .flatMap(({ ar }, index) => {
+              const said = findForbidden(ar, payload.forbidden);
+              return said ? [`clue ${index + 1} says «${said}»`] : [];
+            })
+            .join('; ') || problem.detail,
+        }
+      : problem,
+  );
 
   const country = payload.forbidden.find(
     (word) => word.label === record.countryAr,

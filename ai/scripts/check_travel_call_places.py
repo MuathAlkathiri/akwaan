@@ -265,6 +265,12 @@ def check_place(place: dict, rules: ScopeRules, outlines: dict) -> Iterable[tupl
     for field in ("key", "nameAr", "nameEn", "countryAr", "countryIso3", "asOf"):
         if not filled(place.get(field)):
             yield "FIELD_MISSING", field
+    telling = place.get("telling")
+    if not (isinstance(telling, list) and telling and all(filled(word) for word in telling)):
+        yield "FIELD_MISSING", "telling"
+    city = place.get("city")
+    if city is not None and not (isinstance(city, dict) and filled(city.get("label")) and city.get("forms")):
+        yield "FIELD_MISSING", "city"
     for text in texts_in(place):
         if not is_url(text) and mentions_israel(text):
             yield "MENTIONS_ISRAEL", text

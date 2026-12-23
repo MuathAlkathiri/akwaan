@@ -6,6 +6,10 @@
       "key": "mount-fuji",
       "nameAr": "جبل فوجي",
       "nameEn": "Mount Fuji",
+      "telling": [
+        "فوجي",
+        "Fuji"
+      ],
       "countryAr": "اليابان",
       "countryIso3": "JPN",
       "lat": 35.360556,
@@ -23,6 +27,16 @@
       "key": "osaka-castle",
       "nameAr": "قلعة أوساكا",
       "nameEn": "Osaka Castle",
+      "telling": [
+        "قلعة أوساكا",
+        "Osaka Castle"
+      ],
+      "city": {
+        "label": "أوساكا",
+        "forms": [
+          "Osaka"
+        ]
+      },
       "countryAr": "اليابان",
       "countryIso3": "JPN",
       "lat": 34.687222,
@@ -40,6 +54,17 @@
       "key": "gyeongbokgung",
       "nameAr": "قصر غيونغبوك، سيول",
       "nameEn": "Gyeongbokgung Palace, Seoul",
+      "telling": [
+        "غيونغبوك",
+        "قيونغبوك",
+        "Gyeongbokgung"
+      ],
+      "city": {
+        "label": "سيول",
+        "forms": [
+          "Seoul"
+        ]
+      },
       "countryAr": "كوريا الجنوبية",
       "countryIso3": "KOR",
       "lat": 37.579884,
@@ -57,6 +82,17 @@
       "key": "jeju-seongsan",
       "nameAr": "قمة سيونغسان، جزيرة جيجو",
       "nameEn": "Seongsan Ilchulbong, Jeju Island",
+      "telling": [
+        "سيونغسان",
+        "Seongsan",
+        "Ilchulbong"
+      ],
+      "city": {
+        "label": "جيجو",
+        "forms": [
+          "Jeju"
+        ]
+      },
       "countryAr": "كوريا الجنوبية",
       "countryIso3": "KOR",
       "lat": 33.458056,
@@ -74,6 +110,18 @@
       "key": "forbidden-city",
       "nameAr": "المدينة المحرّمة، بكين",
       "nameEn": "Forbidden City, Beijing",
+      "telling": [
+        "المدينة المحرمة",
+        "المحرمة",
+        "Forbidden City"
+      ],
+      "city": {
+        "label": "بكين",
+        "forms": [
+          "بيجين",
+          "Beijing"
+        ]
+      },
       "countryAr": "الصين",
       "countryIso3": "CHN",
       "lat": 39.915833,
@@ -91,6 +139,19 @@
       "key": "oriental-pearl",
       "nameAr": "برج لؤلؤة الشرق، شنغهاي",
       "nameEn": "Oriental Pearl Tower, Shanghai",
+      "telling": [
+        "لؤلؤة",
+        "لؤلؤ",
+        "Oriental Pearl",
+        "Pearl"
+      ],
+      "city": {
+        "label": "شنغهاي",
+        "forms": [
+          "شانغهاي",
+          "Shanghai"
+        ]
+      },
       "countryAr": "الصين",
       "countryIso3": "CHN",
       "lat": 31.241669,
@@ -108,6 +169,19 @@
       "key": "terracotta-army",
       "nameAr": "جيش الطين، شيآن",
       "nameEn": "Terracotta Army, Xi'an",
+      "telling": [
+        "جيش الطين",
+        "الطين",
+        "تيراكوتا",
+        "Terracotta"
+      ],
+      "city": {
+        "label": "شيآن",
+        "forms": [
+          "Xi'an",
+          "Xian"
+        ]
+      },
       "countryAr": "الصين",
       "countryIso3": "CHN",
       "lat": 34.385,
@@ -125,6 +199,12 @@
       "key": "zhangjiajie",
       "nameAr": "جبال تشانغجياجيه (جبال أفاتار)",
       "nameEn": "Zhangjiajie National Forest Park",
+      "telling": [
+        "تشانغجياجيه",
+        "أفاتار",
+        "Zhangjiajie",
+        "Avatar"
+      ],
       "countryAr": "الصين",
       "countryIso3": "CHN",
       "lat": 29.3274,
@@ -142,6 +222,11 @@
       "key": "ha-long-bay",
       "nameAr": "خليج ها لونغ",
       "nameEn": "Ha Long Bay",
+      "telling": [
+        "ها لونغ",
+        "Ha Long",
+        "Halong"
+      ],
       "countryAr": "فيتنام",
       "countryIso3": "VNM",
       "lat": 20.9,
@@ -159,6 +244,18 @@
       "key": "angkor-wat",
       "nameAr": "أنغكور وات",
       "nameEn": "Angkor Wat",
+      "telling": [
+        "أنغكور",
+        "أنكور",
+        "Angkor"
+      ],
+      "city": {
+        "label": "سيام ريب",
+        "forms": [
+          "سيم ريب",
+          "Siem Reap"
+        ]
+      },
       "countryAr": "كمبوديا",
       "countryIso3": "KHM",
       "lat": 13.4125,
@@ -176,6 +273,16 @@
       "key": "bangkok-grand-palace",
       "nameAr": "القصر الكبير، بانكوك",
       "nameEn": "Grand Palace, Bangkok",
+      "telling": [
+        "القصر الكبير",
+        "Grand Palace"
+      ],
+      "city": {
+        "label": "بانكوك",
+        "forms": [
+          "Bangkok"
+        ]
+      },
       "countryAr": "تايلند",
       "countryIso3": "THA",
       "lat": 13.750139,
@@ -193,6 +300,13 @@
       "key": "james-bond-island",
       "nameAr": "جزيرة جيمس بوند",
       "nameEn": "James Bond Island (Khao Phing Kan)",
+      "telling": [
+        "جيمس بوند",
+        "بوند",
+        "James Bond",
+        "Bond",
+        "Khao Phing Kan"
+      ],
       "countryAr": "تايلند",
       "countryIso3": "THA",
       "lat": 8.274444,
@@ -210,6 +324,16 @@
       "key": "petronas-towers",
       "nameAr": "برجا بتروناس، كوالالمبور",
       "nameEn": "Petronas Towers, Kuala Lumpur",
+      "telling": [
+        "بتروناس",
+        "Petronas"
+      ],
+      "city": {
+        "label": "كوالالمبور",
+        "forms": [
+          "Kuala Lumpur"
+        ]
+      },
       "countryAr": "ماليزيا",
       "countryIso3": "MYS",
       "lat": 3.157778,
@@ -227,6 +351,20 @@
       "key": "marina-bay-sands",
       "nameAr": "مارينا باي ساندز، سنغافورة",
       "nameEn": "Marina Bay Sands, Singapore",
+      "telling": [
+        "مارينا باي",
+        "مارينا",
+        "ساندز",
+        "Marina Bay",
+        "Marina",
+        "Sands"
+      ],
+      "city": {
+        "label": "سنغافورة",
+        "forms": [
+          "Singapore"
+        ]
+      },
       "countryAr": "سنغافورة",
       "countryIso3": "SGP",
       "lat": 1.2825,
@@ -244,6 +382,19 @@
       "key": "ulun-danu-bratan",
       "nameAr": "معبد أولون دانو، بالي",
       "nameEn": "Pura Ulun Danu Bratan, Bali",
+      "telling": [
+        "أولون دانو",
+        "أولون",
+        "دانو",
+        "Ulun Danu",
+        "Bratan"
+      ],
+      "city": {
+        "label": "بالي",
+        "forms": [
+          "Bali"
+        ]
+      },
       "countryAr": "إندونيسيا",
       "countryIso3": "IDN",
       "lat": -8.27061,
@@ -261,6 +412,11 @@
       "key": "puncak-pass",
       "nameAr": "بونشاك",
       "nameEn": "Puncak Pass",
+      "telling": [
+        "بونشاك",
+        "بونتشاك",
+        "Puncak"
+      ],
       "countryAr": "إندونيسيا",
       "countryIso3": "IDN",
       "lat": -6.704,
@@ -278,6 +434,10 @@
       "key": "boracay",
       "nameAr": "جزيرة بوراكاي",
       "nameEn": "Boracay Island",
+      "telling": [
+        "بوراكاي",
+        "Boracay"
+      ],
       "countryAr": "الفلبين",
       "countryIso3": "PHL",
       "lat": 11.975,

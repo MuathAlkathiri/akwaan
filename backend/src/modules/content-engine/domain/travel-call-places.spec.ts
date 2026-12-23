@@ -1,3 +1,6 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
+import { findForbidden } from '../../world-content/domain/travel-call-forbidden.policy';
 import {
   TRAVEL_CALL_CLUE_MAX_CHARS,
   assembleTravelCallPlace,
@@ -5,6 +8,7 @@ import {
   placeEntityId,
   readPlaceRecords,
   travelCallPlaceProblems,
+  travelCallPlacesPath,
   type TravelCallPlaceRecord,
 } from './travel-call-places';
 
@@ -20,6 +24,7 @@ const fuji: TravelCallPlaceRecord = {
   key: 'mount-fuji',
   nameAr: 'جبل فوجي',
   nameEn: 'Mount Fuji',
+  telling: ['فوجي', 'Fuji'],
   countryAr: 'اليابان',
   countryIso3: 'JPN',
   lat: 35.360556,
@@ -68,6 +73,7 @@ describe('the places list', () => {
         fuji,
         { ...fuji, key: 'no-article', article: undefined },
         { ...fuji, key: 'no-position', lat: 'x' },
+        { ...fuji, key: 'no-telling-word', telling: [] },
         { ...fuji, key: 'eiffel-tower', nameAr: 'برج إيفل' },
         { ...fuji, key: 'banned', countryAr: 'إسرائيل' },
       ],
@@ -191,5 +197,85 @@ describe('a place written by the model', () => {
 
   it('never asks for the photo here: it is found later', () => {
     expect(codes(reply())).not.toContain('TRAVEL_CALL_IMAGE_REQUIRED');
+  });
+});
+
+/** What a clue may not say, however little the model wrote. */
+describe('the forbidden words of the real lists', () => {
+  const lists = ['arab-countries', 'east-asia', 'western-europe'].flatMap(
+    (scope) =>
+      readPlaceRecords(
+        JSON.parse(
+          readFileSync(
+            join(__dirname, '../../../../../', travelCallPlacesPath(scope)),
+            'utf8',
+          ),
+        ),
+      ).map((record) => ({ scope, record, key: record.key })),
+  );
+  const thin = reply({
+    placeForms: [],
+    countryForms: ['Country'],
+    giveaways: ['أ', 'ب', 'ت', 'ث'].map((letter) => ({
+      label: `كلمة${letter}`,
+      forms: [],
+    })),
+  });
+
+  it('reads all 51 places', () => expect(lists).toHaveLength(51));
+
+  it.each(lists)(
+    '$key: place, city and country stay forbidden, each word alone',
+    ({ scope, record }) => {
+      const { payload } = assembleTravelCallPlace(record, scope, thin);
+      expect(payload.forbidden.length).toBeLessThanOrEqual(5);
+      const labels = payload.forbidden.map((word) => word.label);
+      expect(labels).toEqual(
+        expect.arrayContaining([
+          record.nameAr,
+          record.countryAr,
+          ...(record.city ? [record.city.label] : []),
+        ]),
+      );
+      const said = [
+        ...record.nameAr.split(/[،()]/),
+        ...record.nameEn.split(/[,()]/),
+        ...record.telling,
+        ...(record.city ? [record.city.label, ...record.city.forms] : []),
+        record.countryAr,
+      ].filter((word) => word.trim());
+      expect(
+        said.filter(
+          (word) => !findForbidden(`أنا عند ${word} الحين`, payload.forbidden),
+        ),
+      ).toEqual([]);
+    },
+  );
+
+  it('keeps the spellings of both when city and country share a name', () => {
+    const { record, scope } = lists.find(
+      ({ key }) => key === 'marina-bay-sands',
+    )!;
+    const { payload } = assembleTravelCallPlace(
+      record,
+      scope,
+      reply({ countryForms: ['Singaporean'] }),
+    );
+    expect(
+      payload.forbidden.find((word) => word.label === 'سنغافورة')?.forms,
+    ).toEqual(expect.arrayContaining(['Singapore', 'Singaporean']));
+  });
+
+  it('tells the writer which clue said which word', () => {
+    const clues = reply().clues;
+    clues[2] = { ...clues[2], text: 'الناس تطلع فوجي كل سنة' };
+    const [problem] = travelCallPlaceProblems({
+      record: fuji,
+      article: ARTICLE,
+      ...assembleTravelCallPlace(fuji, 'east-asia', reply({ clues })),
+    });
+    expect(problem.code).toBe('TRAVEL_CALL_CLUE_SAYS_FORBIDDEN');
+    expect(problem.detail).toContain('clue 3');
+    expect(problem.detail).toContain('جبل فوجي');
   });
 });
