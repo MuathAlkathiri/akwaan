@@ -40,6 +40,7 @@ describe('the forbidden words of a place', () => {
     { label: 'برج إيفل', forms: ['برج إيفل', 'إيفل', 'Eiffel Tower'] },
     { label: 'نيويورك', forms: ['نيويورك', 'نيو يورك', 'New York'] },
     { label: 'باريس', forms: ['باريس', 'Paris'] },
+    { label: 'إيفل', forms: ['The Eiffel'] },
   ];
 
   it.each([
@@ -55,6 +56,7 @@ describe('the forbidden words of a place', () => {
     ['شفت برج ايفل', 'برج إيفل'],
     ['برجايفل', 'برج إيفل'],
     ['the EIFFEL tower', 'برج إيفل'],
+    ['eiffel', 'إيفل'],
     ['نيو يورك', 'نيويورك'],
     ['new-york', 'نيويورك'],
     ['newyork', 'نيويورك'],
@@ -93,6 +95,30 @@ describe('the forbidden words of a place', () => {
       'بيزا',
     );
   });
+
+  /** «أل» of the word itself is not the article: «ألمع» is not «مع». */
+  const OWN_AL = [
+    { label: 'رجال ألمع', forms: ['رجال ألمع', 'ألمع'] },
+    { label: 'ألمانيا', forms: ['ألمانيا', 'ألماني', 'ألمان'] },
+  ];
+
+  it.each(['الناس تتصور مع بعض', 'ماني عارف وين أنا', 'سبايدر مان'])(
+    'never takes «أل» off a word that starts with it: %s',
+    (text) => expect(findForbidden(text, OWN_AL)).toBeNull(),
+  );
+
+  it.each([
+    ['المع', 'رجال ألمع'],
+    ['في ألمع', 'رجال ألمع'],
+    ['رجال المع', 'رجال ألمع'],
+    ['الماني', 'ألمانيا'],
+    ['أكل ألماني', 'ألمانيا'],
+    ['بالألمان', 'ألمانيا'],
+    ['والمانيا', 'ألمانيا'],
+    ['ا ل م ا ن ي', 'ألمانيا'],
+  ])('still reads %s as %s', (text, label) =>
+    expect(findForbidden(text, OWN_AL)).toBe(label),
+  );
 
   it('never matches an empty spelling', () => {
     expect(

@@ -30,8 +30,18 @@ function readingsOf(word: string): ReadonlySet<string> {
   return new Set(bases.flatMap((base) => [base, withoutArticle(base)]));
 }
 
+/**
+ * Folded words with their article still on. The folding takes «ال» off the
+ * front of a text, so a word goes in front of it and comes off again.
+ */
 const wordsOf = (text: string): string[] =>
-  normalizeAnswer(text).split(' ').filter(Boolean);
+  normalizeAnswer(`x ${text.replace(/^\s*the\s+/iu, '')}`)
+    .split(' ')
+    .slice(1)
+    .filter(Boolean);
+
+/** «ألمع», «ألمانيا»: that «ال» is the word's own. «مع» is another word. */
+const OWN_AL = /^[أإآ]ل/u;
 
 /** Any mark put inside a word: «ب.ي.ز.ا», «بي/زا», «بي،زا», «new_york». */
 const JOINERS = /[^\p{L}\p{M}\p{N}]/gu;
@@ -69,7 +79,13 @@ export function findForbidden(
   const says = (form: string): boolean => {
     const parts = wordsOf(form);
     if (!parts.length) return false;
-    const bare = parts.map(withoutArticle);
+    const own = form
+      .split(/[^\p{L}\p{M}\p{N}]+/u)
+      .filter(Boolean)
+      .map((word) => OWN_AL.test(word));
+    const bare = parts.map((part, index) =>
+      own[index] ? part : withoutArticle(part),
+    );
     const joined = [parts.join(''), bare.join('')];
     return (
       alone.some((readings) => joined.some((word) => readings.has(word))) ||

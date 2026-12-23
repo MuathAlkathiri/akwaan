@@ -70,8 +70,7 @@ const supported = (n: number) => ({
   text: JSON.stringify({
     clues: Array.from({ length: n * 3 }, (_, i) => ({
       index: i + 1,
-      supported: true,
-      missing: '',
+      added: [],
     })),
   }),
   usage,
@@ -175,7 +174,7 @@ function setup(replies: unknown[]) {
 describe('travel-call is generatable', () => {
   it('has its own answer mode and prompt revision', () => {
     expect(generatorAnswerModeFor('travel-call')).toBe('travel_call');
-    expect(promptVersionFor('travel-call')).toBe('travel-call-v1');
+    expect(promptVersionFor('travel-call')).toBe('travel-call-v2');
   });
 
   it('is never read as another challenge by the parser', () => {
@@ -237,6 +236,36 @@ describe('a batch of places', () => {
     ).rejects.toThrow(/TRAVEL_CALL_PLACES_EXHAUSTED/);
     expect(generateText).not.toHaveBeenCalled();
     expect(budget.reserve).not.toHaveBeenCalled();
+  });
+
+  it('tells the writer what is already forbidden and how many words are left', async () => {
+    const { generate, generateText } = setup([
+      { text: JSON.stringify({ candidates: [reply(0)] }), usage },
+      supported(1),
+    ]);
+    await generate(1, {
+      existingEntityIds: [placeEntityId('b'), placeEntityId('c')],
+    });
+    const { prompt } = generateText.mock.calls[0][0];
+    // The place, its city, its country and «جبل»: one word is left to write.
+    expect(prompt).toMatch(/Already forbidden: .*أوساكا.*يابانيين.*جبال/);
+    expect(prompt).toContain('Giveaways to write: 1');
+  });
+
+  it('writes a place refused in an earlier batch only after the fresh ones', async () => {
+    const { generate } = setup([
+      { text: JSON.stringify({ candidates: [reply(0), reply(1)] }), usage },
+      supported(2),
+    ]);
+    const saved = await generate(2, { triedEntityIds: [placeEntityId('a')] });
+    expect(
+      saved
+        .map(
+          ({ draft }) =>
+            (draft as { metadata: { entityId: string } }).metadata.entityId,
+        )
+        .sort(),
+    ).toEqual([placeEntityId('b'), placeEntityId('c')]);
   });
 
   it('refuses a batch when the places service is not bound', async () => {

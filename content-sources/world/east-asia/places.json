@@ -110,6 +110,7 @@
       "key": "forbidden-city",
       "nameAr": "المدينة المحرّمة، بكين",
       "nameEn": "Forbidden City, Beijing",
+      "kind": "قصر",
       "telling": [
         "المدينة المحرمة",
         "المحرمة",
@@ -169,6 +170,7 @@
       "key": "terracotta-army",
       "nameAr": "جيش الطين، شيآن",
       "nameEn": "Terracotta Army, Xi'an",
+      "kind": "تمثال",
       "telling": [
         "جيش الطين",
         "الطين",
@@ -244,6 +246,7 @@
       "key": "angkor-wat",
       "nameAr": "أنغكور وات",
       "nameEn": "Angkor Wat",
+      "kind": "معبد",
       "telling": [
         "أنغكور",
         "أنكور",
@@ -351,6 +354,7 @@
       "key": "marina-bay-sands",
       "nameAr": "مارينا باي ساندز، سنغافورة",
       "nameEn": "Marina Bay Sands, Singapore",
+      "kind": "فندق",
       "telling": [
         "مارينا باي",
         "مارينا",

@@ -15,6 +15,7 @@ import {
   TRAVEL_CALL_MAX_FORBIDDEN,
 } from '../../world-content/domain/world-content.constants';
 import type { TravelCallPayload } from '../../world-content/domain/world-content.types';
+import { countryWordsOf, placeKindOf, wordFamilyOf } from './travel-call-words';
 
 /**
  * «رسالة من المسافر» places, drawn from the Scope's checked list
@@ -40,6 +41,8 @@ export interface TravelCallPlaceRecord {
   nameEn: string;
   /** What gives the place away on its own: «خليفة» of «برج خليفة، دبي». */
   telling: string[];
+  /** What sort of thing it is, when its name does not start with it. */
+  kind?: string;
   /** Its city or area, when that is not the place itself. */
   city?: { label: string; forms: string[] };
   countryAr: string;
@@ -107,18 +110,55 @@ export function readPlaceRecords(raw: unknown): TravelCallPlaceRecord[] {
     );
 }
 
-/** The unused places, in an order the seed fixes. */
+/**
+ * Which places a new batch may not draw, and which it draws last.
+ *
+ * Only what the owner was shown is spent. A place the engine refused over its
+ * clues or its photo is still a good place, and the list is short: it comes
+ * back once the fresh ones are used. One that a failed service dropped was
+ * never tried at all.
+ */
+export function placeHistory(
+  records: ReadonlyArray<{
+    draft: Record<string, unknown>;
+    engineDropped?: boolean;
+    serviceDropped?: boolean;
+  }>,
+): { used: string[]; tried: string[] } {
+  const idsOf = (rows: typeof records) => [
+    ...new Set(
+      rows
+        .map((row) => text(recordOf(row.draft?.metadata).entityId))
+        .filter(Boolean),
+    ),
+  ];
+  const used = idsOf(records.filter((row) => !row.engineDropped));
+  return {
+    used,
+    tried: idsOf(
+      records.filter((row) => row.engineDropped && !row.serviceDropped),
+    ).filter((id) => !used.includes(id)),
+  };
+}
+
+/** The unused places, in an order the seed fixes; the ones tried before last. */
 export function placeDrawOrder(
   records: readonly TravelCallPlaceRecord[],
   seed: string,
   usedEntityIds: readonly string[] = [],
+  triedEntityIds: readonly string[] = [],
 ): TravelCallPlaceRecord[] {
   const used = new Set(usedEntityIds);
+  const tried = new Set(triedEntityIds);
+  const wasTried = (place: TravelCallPlaceRecord) =>
+    Number(tried.has(placeEntityId(place.key)));
   const rank = (place: TravelCallPlaceRecord) =>
     createHash('sha256').update(`${seed}:${place.key}`).digest('hex');
   return records
     .filter((place) => !used.has(placeEntityId(place.key)))
-    .sort((a, b) => rank(a).localeCompare(rank(b)));
+    .sort(
+      (a, b) => wasTried(a) - wasTried(b) || rank(a).localeCompare(rank(b)),
+    );
 }
 
 const uniqueWords = (words: unknown[]): string[] => {
@@ -130,6 +170,65 @@ const uniqueWords = (words: unknown[]): string[] => {
     return true;
   });
 };
+
+/**
+ * What is forbidden before the model writes anything: the place, its city, its
+ * country and its people, and what sort of thing it is.
+ */
+export function fixedForbiddenOf(
+  record: TravelCallPlaceRecord,
+): ForbiddenWord[] {
+  const kind = placeKindOf(record);
+  return [
+    {
+      label: record.nameAr,
+      forms: uniqueWords([record.nameAr, record.nameEn, ...record.telling]),
+    },
+    ...(record.city
+      ? [
+          {
+            label: record.city.label,
+            forms: uniqueWords([record.city.label, ...record.city.forms]),
+          },
+        ]
+      : []),
+    {
+      label: record.countryAr,
+      forms: uniqueWords([
+        record.countryAr,
+        ...countryWordsOf(record.countryIso3),
+      ]),
+    },
+    ...(kind ? [kind] : []),
+  ].reduce<ForbiddenWord[]>((words, next) => addTo(words, next), []);
+}
+
+/** A word that is there already gives its spellings and takes no slot. */
+function addTo(words: ForbiddenWord[], next: ForbiddenWord): ForbiddenWord[] {
+  const key = normalizeAnswer(next.label);
+  if (!key) return words;
+  // Singapore is its own country: one word, with the spellings of both.
+  const same = words.find((word) => normalizeAnswer(word.label) === key);
+  if (same) same.forms = uniqueWords([...same.forms, ...next.forms]);
+  else words.push(next);
+  return words;
+}
+
+/**
+ * A word of the model's. «أبراج» is «برج» and «سوق واقف» holds «واقف»: what is
+ * forbidden already takes no second slot, and what we know every spelling of
+ * gets them all.
+ */
+function addSpoken(words: ForbiddenWord[], next: ForbiddenWord): void {
+  const family = next.label.split(/\s+/u).map(wordFamilyOf).find(Boolean);
+  const covered = findForbidden(next.label, words);
+  addTo(words, {
+    label: covered ?? family?.label ?? next.label,
+    forms: covered
+      ? next.forms
+      : uniqueWords([...(family?.forms ?? []), ...next.forms]),
+  });
+}
 
 /** The list's facts and the model's words, as the game stores them. */
 export function assembleTravelCallPlace(
@@ -143,48 +242,22 @@ export function assembleTravelCallPlace(
     const label = text(entry.label);
     return { label, forms: uniqueWords([label, ...listOf(entry.forms)]) };
   };
+  // The fixed words come first, so the cap never drops them.
+  const forbidden = fixedForbiddenOf(record);
+  const spell = (label: string, forms: unknown[]) => {
+    const own = forbidden.find((entry) => entry.label === label);
+    if (own) own.forms = uniqueWords([...own.forms, ...forms]);
+  };
+  spell(record.nameAr, listOf(reply.placeForms));
+  spell(record.countryAr, listOf(reply.countryForms));
   // The list's city, not the model's: a thin reply must not leave it sayable.
-  const writtenCity = word(reply.city);
-  const city = record.city
-    ? {
-        label: record.city.label,
-        forms: uniqueWords([
-          record.city.label,
-          ...record.city.forms,
-          ...(normalizeAnswer(writtenCity.label) ===
-          normalizeAnswer(record.city.label)
-            ? writtenCity.forms
-            : []),
-        ]),
-      }
-    : writtenCity;
-  // The place, its city and its country come first, so the cap never drops them.
-  const forbidden = [
-    {
-      label: record.nameAr,
-      forms: uniqueWords([
-        record.nameAr,
-        record.nameEn,
-        ...record.telling,
-        ...listOf(reply.placeForms),
-      ]),
-    },
-    city,
-    {
-      label: record.countryAr,
-      forms: uniqueWords([record.countryAr, ...listOf(reply.countryForms)]),
-    },
-    ...listOf(reply.giveaways).map(word),
-  ]
-    .reduce<ForbiddenWord[]>((words, next) => {
-      const key = normalizeAnswer(next.label);
-      const same = words.find((word) => normalizeAnswer(word.label) === key);
-      // Singapore is its own country: one word, with the spellings of both.
-      if (same) same.forms = uniqueWords([...same.forms, ...next.forms]);
-      else if (key) words.push(next);
-      return words;
-    }, [])
-    .slice(0, TRAVEL_CALL_MAX_FORBIDDEN);
+  const city = word(reply.city);
+  if (!record.city) addSpoken(forbidden, city);
+  else if (normalizeAnswer(city.label) === normalizeAnswer(record.city.label))
+    spell(record.city.label, city.forms);
+  for (const giveaway of listOf(reply.giveaways))
+    addSpoken(forbidden, word(giveaway));
+  forbidden.splice(TRAVEL_CALL_MAX_FORBIDDEN);
   const clues = listOf(reply.clues).map(recordOf);
   return {
     payload: {

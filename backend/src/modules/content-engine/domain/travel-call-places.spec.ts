@@ -1,10 +1,12 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { findForbidden } from '../../world-content/domain/travel-call-forbidden.policy';
+import { placeKindOf, wordFamilyOf } from './travel-call-words';
 import {
   TRAVEL_CALL_CLUE_MAX_CHARS,
   assembleTravelCallPlace,
   placeDrawOrder,
+  placeHistory,
   placeEntityId,
   readPlaceRecords,
   travelCallPlaceProblems,
@@ -88,6 +90,45 @@ describe('the places list', () => {
     expect(order.map((row) => row.key).sort()).toEqual(['a', 'b', 'd', 'e']);
     expect(placeDrawOrder(rows, 'job-1', [placeEntityId('c')])).toEqual(order);
   });
+
+  it('draws a place that failed before again, after every fresh one', () => {
+    const rows = ['a', 'b', 'c', 'd', 'e'].map((key) => ({ ...fuji, key }));
+    for (const seed of ['job-1', 'job-2', 'job-3']) {
+      const order = placeDrawOrder(
+        rows,
+        seed,
+        [placeEntityId('c')],
+        [placeEntityId('a'), placeEntityId('e')],
+      ).map((row) => row.key);
+      expect(order.slice(0, 2).sort()).toEqual(['b', 'd']);
+      expect(order.slice(2).sort()).toEqual(['a', 'e']);
+    }
+  });
+
+  it('spends only the places the owner was shown', () => {
+    const of = (key: string, over: Record<string, unknown> = {}) => ({
+      draft: { metadata: { entityId: placeEntityId(key) } },
+      ...over,
+    });
+    expect(
+      placeHistory([
+        of('published'),
+        of('waiting'),
+        of('turned-down', { ownerRejected: true }),
+        of('refused', { engineDropped: true }),
+        of('unchecked', { engineDropped: true, serviceDropped: true }),
+        // Refused once, then made well in a later batch.
+        of('second-time', { engineDropped: true }),
+        of('second-time'),
+        { draft: {} },
+      ]),
+    ).toEqual({
+      used: ['published', 'waiting', 'turned-down', 'second-time'].map(
+        placeEntityId,
+      ),
+      tried: [placeEntityId('refused')],
+    });
+  });
 });
 
 describe('a place written by the model', () => {
@@ -125,10 +166,10 @@ describe('a place written by the model', () => {
     );
     expect(payload.forbidden.map((word) => word.label)).toEqual([
       'جبل فوجي',
-      'طوكيو',
       'اليابان',
+      'جبل',
+      'طوكيو',
       'بركان',
-      'سوشي',
     ]);
     expect(payload.forbidden[0].forms).toEqual([
       'جبل فوجي',
@@ -137,12 +178,9 @@ describe('a place written by the model', () => {
       'Fuji',
       'Fujisan',
     ]);
-    expect(payload.forbidden[2].forms).toEqual([
-      'اليابان',
-      'ياباني',
-      'Japan',
-      'Japanese',
-    ]);
+    expect(payload.forbidden[1].forms).toEqual(
+      expect.arrayContaining(['اليابان', 'ياباني', 'يابانيين', 'Japanese']),
+    );
   });
 
   it('does not forbid one word twice when the place is its own city', () => {
@@ -178,20 +216,25 @@ describe('a place written by the model', () => {
     ]);
   });
 
-  it('refuses a country with no English spelling', () => {
-    expect(codes(reply({ countryForms: ['ياباني'] }))).toEqual([
-      'TRAVEL_CALL_ENGLISH_SPELLING_MISSING',
-    ]);
+  it('refuses a country with no English spelling, when we hold none', () => {
+    const record = { ...fuji, countryAr: 'بلد', countryIso3: 'XXX' };
+    expect(
+      travelCallPlaceProblems({
+        record,
+        article: ARTICLE,
+        ...assembleTravelCallPlace(
+          record,
+          'east-asia',
+          reply({ countryForms: ['بلدي'] }),
+        ),
+      }).map((problem) => problem.code),
+    ).toEqual(['TRAVEL_CALL_ENGLISH_SPELLING_MISSING']);
+    expect(codes(reply({ countryForms: [] }))).toEqual([]);
   });
 
   it('answers with the game contract for an empty or broken reply', () => {
     for (const raw of [null, 'x', {}, { clues: 'no' }]) {
-      expect(codes(raw)).toEqual(
-        expect.arrayContaining([
-          'TRAVEL_CALL_FORBIDDEN_COUNT_INVALID',
-          'TRAVEL_CALL_CLUE_COUNT_INVALID',
-        ]),
-      );
+      expect(codes(raw)).toEqual(['TRAVEL_CALL_CLUE_COUNT_INVALID']);
     }
   });
 
@@ -251,6 +294,96 @@ describe('the forbidden words of the real lists', () => {
       ).toEqual([]);
     },
   );
+
+  it.each(lists)(
+    '$key: its people and what it is are forbidden, with nothing from the model',
+    ({ record, scope }) => {
+      const { payload } = assembleTravelCallPlace(record, scope, {});
+      const country = payload.forbidden.find(
+        (word) => word.label === record.countryAr,
+      )!;
+      // The country, its adjective for a man and a woman, and its people.
+      expect(
+        country.forms.filter((form) => /[ء-ي]/.test(form)).length,
+      ).toBeGreaterThanOrEqual(4);
+      expect(country.forms.some((form) => /[a-z]/i.test(form))).toBe(true);
+      if (record.kind) expect(wordFamilyOf(record.kind)).not.toBeNull();
+      const kind = placeKindOf(record);
+      if (kind)
+        expect(payload.forbidden.map((word) => word.label)).toContain(
+          kind.label,
+        );
+    },
+  );
+
+  const said = (key: string, message: string, giveaways: unknown[] = []) => {
+    const { record, scope } = lists.find((entry) => entry.key === key)!;
+    return findForbidden(
+      message,
+      assembleTravelCallPlace(record, scope, reply({ giveaways })).payload
+        .forbidden,
+    );
+  };
+  const ball = { label: 'كرة', forms: ['كرات'] };
+  const tank = { label: 'خزان', forms: [] };
+  const market = { label: 'سوق', forms: [] };
+
+  // What passed in the first real batch (owner, 2026-12-23).
+  it.each([
+    ['kuwait-towers', 'ثلاث أبراج زرقا على البحر'],
+    ['kuwait-towers', 'برجين جنب بعض'],
+    ['kuwait-towers', 'فيه كور زرقا'],
+    ['kuwait-towers', 'كورة زرقا'],
+    ['kuwait-towers', 'خزان موية'],
+    ['kuwait-towers', 'خزانات فوق'],
+    ['kuwait-towers', 'كويتيين كثير'],
+    ['jemaa-el-fnaa', 'ساحات كبيرة'],
+    ['jemaa-el-fnaa', 'حولي أسواق'],
+    ['jemaa-el-fnaa', 'كلهم مغاربة'],
+    ['samarra-minaret', 'مئذنة ملفوفة'],
+    ['burj-khalifa', 'ناطحة سحاب'],
+    ['colosseum', 'طليان'],
+    ['neuschwanstein', 'قلاع قديمة'],
+  ])('%s: «%s» is caught', (key, message) =>
+    expect(
+      said(key, message, key === 'jemaa-el-fnaa' ? [market] : [ball, tank]),
+    ).not.toBeNull(),
+  );
+
+  it.each([
+    ['kuwait-towers', 'قدامي البحر والجو حار'],
+    ['kuwait-towers', 'شي أزرق عالي وشكله من الفضاء'],
+    ['rijal-almaa', 'البيوت من حجر مع بعض'],
+    ['jemaa-el-fnaa', 'دخان شوي وطبول وناس بالليل'],
+    ['neuschwanstein', 'ماني قادر أوصف جماله'],
+    ['bab-al-yaman', 'مدخل قديم والناس تدخل وتطلع'],
+  ])('%s: «%s» can still be said', (key, message) =>
+    expect(said(key, message, [ball, market])).toBeNull(),
+  );
+
+  it('spends no slot on a giveaway another word already covers', () => {
+    const { record, scope } = lists.find(({ key }) => key === 'kuwait-towers')!;
+    const { payload } = assembleTravelCallPlace(
+      record,
+      scope,
+      reply({
+        giveaways: [
+          { label: 'أبراج', forms: ['بروج عالية'] },
+          { label: 'كور', forms: [] },
+          { label: 'كرات', forms: [] },
+          tank,
+        ],
+      }),
+    );
+    expect(payload.forbidden.map((word) => word.label)).toEqual([
+      'أبراج الكويت',
+      'الكويت',
+      'برج',
+      'كرة',
+      'خزان',
+    ]);
+    expect(payload.forbidden[2].forms).toContain('بروج عالية');
+  });
 
   it('keeps the spellings of both when city and country share a name', () => {
     const { record, scope } = lists.find(

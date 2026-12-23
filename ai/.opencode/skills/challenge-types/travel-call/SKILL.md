@@ -54,36 +54,48 @@ Item is one place, in the Scope of its country.
   must pass on it.
 - `telling` holds what gives the place away on its own («خليفة»), and `city` its city with
   its spellings. A clue that says any of them is refused.
+- `kind` (optional) names what sort of thing it is when the name does not start with it:
+  «منارة» for ملوية سامراء. It is one of the words of `travel-call-words.ts`.
+- A place the engine refused over its clues or photo is drawn again, after the fresh ones.
 - One spot a Saudi family has heard of or seen. Not a country, a river or a wall.
 - No two places inside one 3-point ring.
 - «برج إيفل» belongs to the how-to-play example and stays out.
 
 ## The photo
 - Shows what a traveller can describe: a shape, colours, people doing something.
+- **The place is what the photo is obviously of**, and clear at phone size. A skyline with
+  it small in the distance is refused, and the next photo is tried.
 - **No readable text that names the place**, its city or its country, in any
   language: signs, plates, tickets, watermarks, flags with a name on them.
 - Never generated, and never a photo with text painted out of it.
 - No licence, no item.
 
 ## Forbidden words
-1. The place, its city and its country, then at most two giveaways: the first
-   words anybody would reach for («بيتزا» for Italy).
-2. Each with its Arabic and English spellings and the common variants. The server
-   already folds أ/إ/آ, ة/ه, ى/ي, tashkeel and attached prefixes; do not list those.
-3. The adjective is its own spelling: «إيطالي» beside «إيطاليا».
-4. Not so many that nothing is left to say.
+1. The engine writes these itself: the place, its city, its country with its people
+   («مغربي»، «مغاربة»), and what sort of thing it is («برج»، «أبراج»).
+2. The model fills what is left up to five with giveaways: the first words out of anybody's
+   mouth at the photo («كرة» and «خزان» for أبراج الكويت).
+3. The match is by whole words, so each has its singular, dual and plural (broken plurals
+   above all: «سوق»، «أسواق»), its Saudi spelling («كورة»، «كور»), its everyday synonym
+   and its English. The server already folds أ/إ/آ, ة/ه, ى/ي, tashkeel and attached
+   prefixes; do not list those.
+4. Nothing so general that nothing is left to say: «مكان»، «كبير», a colour.
 
 ## The three clues
 Sent by «رائد», in the first person, Saudi dialect, one short message each.
-1. **Hard:** a feeling or a scene true of a region, not one place.
+1. **Hard:** a scene true of a region, not one place.
 2. **Medium:** narrows it to a country or two.
 3. **Easy:** most families have it now, without its name.
 
 - None holds a forbidden word in any spelling.
+- One quoted fact each. Ordinary description beside it is fine (people taking photos,
+  sand in a desert); an added name, number, location, use, event, superlative or
+  particular colour or shape is refused unless the quote says it.
+- Natural Saudi speech, and no filler: «أحس إني في بلد بعيد» helps nobody.
 - Facts only from sources; nothing that changes (prices, records still being
   set, who owns it).
 - Not a direction on the map («فوق إيطاليا»), and not wordplay on the name.
-- Gender-neutral.
+- Gender-neutral, for رائد too: «قدامي» and «وصلت», never «أنا واقف».
 
 Example, برج بيزا المائل. Forbidden: بيزا، إيطاليا، برج، مائل، بيتزا.
 «كل اللي حولي يسوون نفس الحركة بيدينهم قدام الكاميرا» ← «المبنى وراي كأن أساسه تعبان
