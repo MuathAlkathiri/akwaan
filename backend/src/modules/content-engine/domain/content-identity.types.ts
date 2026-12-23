@@ -103,6 +103,10 @@ export interface MechanicPayloadIdentity {
   };
   /** Media subject identifiers (independent of CDN host or URL query). */
   mediaSubjectKeys?: string[];
+  /** مين أقرب only: the pictures shown with the question, not its answer. */
+  questionPictureKeys?: string[];
+  /** مين أقرب only: what the author asked the picture to show, folded. */
+  pictureSubject?: string;
   /**
    * How the item shows its subject, when its family declares it
    * (`mechanicPayload.subjectPresentation`, written by the engine). Absent on
@@ -154,6 +158,9 @@ export type ComparisonReasonCode =
   | 'SAME_DISH_FEW_CARDS_CHANGED'
   | 'DISTINCT_DISH_CARD_SET'
   | 'DISTINCT_PLACE'
+  | 'SAME_RANKING'
+  | 'DISTINCT_RANKING'
+  | 'DISTINCT_PICTURE'
   | 'DISTINCT_SOURCED_RECORD'
   | 'DISTINCT_BANK_ENTRY'
   | 'SAME_TASK_REWORDED_PROMPT'
@@ -211,6 +218,8 @@ export interface ContentIdentityComparison {
 }
 
 export interface RawContentItemInput {
+  /** What the picture is to show, known before the engine has found it. */
+  pictureSubject?: string;
   prompt?: { ar?: string; en?: string } | string;
   answerPayload?: {
     mode: ChallengeAnswerMode | string;

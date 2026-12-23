@@ -4,6 +4,7 @@ import {
   compareContentIdentities,
   extractContentIdentity,
 } from './content-identity.policy';
+import { questionPictureSubjectOf } from './candidate-media-intent';
 import { ContentIdentityComparison } from './content-identity.types';
 import { applyDuplicateRule } from './duplicate-rule';
 
@@ -140,6 +141,7 @@ export function identityOf(
   identityMetadata: Record<string, unknown>,
   scopeKey?: string,
   worldKey?: string,
+  authoring?: Record<string, unknown> | null,
 ) {
   return extractContentIdentity({
     scopeKey,
@@ -150,6 +152,7 @@ export function identityOf(
     media: draft.media as any,
     revealMedia: draft.revealMedia as any,
     metadata: identityMetadata as any,
+    pictureSubject: questionPictureSubjectOf(authoring),
   });
 }
 
@@ -185,12 +188,14 @@ export function compareBatchCandidates(input: {
     candidateMetadata,
     input.scopeKey,
     input.worldKey,
+    input.candidateAuthoring,
   );
   const referenceIdentity = identityOf(
     input.referenceDraft,
     referenceMetadata,
     input.scopeKey,
     input.worldKey,
+    input.referenceAuthoring,
   );
   const comparison = applyDuplicateRule(
     input.mechanicKey,
