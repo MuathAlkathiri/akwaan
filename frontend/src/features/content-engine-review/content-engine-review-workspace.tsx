@@ -40,6 +40,7 @@ import { getMediaUrl } from "@/lib/api/media-url";
 import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
 import { BatchQuickReview } from "./batch-quick-review";
+import { SearchWarning } from "./search-warning";
 import { BatchResults } from "./batch-results";
 import { ProductionList } from "./production-list";
 import { useProductionSubmitter } from "./production-submitter";
@@ -2717,6 +2718,9 @@ export function ContentEngineReviewWorkspace() {
             data-testid="decision-bar"
             className="z-10 space-y-2 rounded-2xl border-2 border-brand-navy bg-white p-3 md:sticky md:bottom-4 md:shadow-[0_-10px_24px_-14px_hsl(var(--brand-navy)/0.35)]"
           >
+            {candidate.searchContradiction && candidate.reviewStatus !== "rejected" && (
+              <SearchWarning sources={candidate.searchContradiction.sources} />
+            )}
             {quickMode && (candidate.reviewEligibility?.quickReview?.mediaSteps?.length ?? 0) > 0 && (
               <p className="text-caption text-muted-foreground" data-testid="quick-approve-media-note">
                 الضغطة تعتمد السؤال والصورة مع بعض

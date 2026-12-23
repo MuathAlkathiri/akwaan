@@ -100,6 +100,28 @@ describe("voice review mode", () => {
     expect(audio().autoplay).toBe(true);
   });
 
+  it("warns before the choice when the search disagrees; Enter on its source never publishes", () => {
+    const choose = vi.spyOn(api, "choosePreparedClip");
+    show([
+      {
+        ...first,
+        searchContradiction: {
+          sources: [{ name: "Wiki", url: "https://wiki.test/a", excerpt: "voiced by another hero" }],
+        },
+      },
+      second,
+    ]);
+    const warning = screen.getByRole("region", { name: "البحث لقى كلام يخالف الجواب" });
+    expect(warning).toHaveTextContent("voiced by another hero");
+    expect(
+      warning.compareDocumentPosition(audio()) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole("link", { name: "Wiki" }), { key: "Enter" });
+    expect(choose).not.toHaveBeenCalled();
+    fireEvent.keyDown(window, { key: "Enter" });
+    expect(choose).toHaveBeenCalledTimes(1);
+  });
+
   it("Enter takes the clip, approves with the returned revision, and moves on", async () => {
     const choose = vi
       .spyOn(api, "choosePreparedClip")

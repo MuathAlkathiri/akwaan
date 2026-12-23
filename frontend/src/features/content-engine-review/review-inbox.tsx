@@ -25,6 +25,7 @@ import {
 import { MISSING_DISPLAY_NAME, useEngineNames } from "./engine-names";
 import { OWNER_REJECT_REASONS, type OwnerRejectReason } from "./reject-reasons";
 import { CANDIDATE_URL_PARAM } from "./review-navigation";
+import { SearchWarning } from "./search-warning";
 import type { InboxEntry, ReviewCandidate } from "./types";
 import { INBOX_QUERY } from "./use-inbox-count";
 import { useInboxDecisions } from "./use-inbox-decisions";
@@ -41,11 +42,23 @@ const REFUSALS: Record<string, string> = {
   OVERLAP_ACKNOWLEDGMENT_REQUIRED: "يشبه سؤال ثاني.",
   OVERLAP_EVIDENCE_UNVERIFIABLE: "يشبه سؤال ثاني.",
   DUPLICATE_ACCEPTED_ANSWER: "فيه إجابة مقبولة مكررة.",
+  APPROVED_CONTENT_CHANGED: "السؤال تغيّر بعد ما قبلته.",
+  MEDIA_NOT_READY: "الصورة أو حقوقها مو جاهزة.",
 };
+
+/** One proven repeat or possible one, wherever the other question is. */
+const refusalOf = (code: string): string | undefined =>
+  REFUSALS[code] ??
+  (/^DUPLICATE_(HISTORICAL_|APPROVED_CANDIDATE)/.test(code)
+    ? "فيه سؤال ثاني مثله."
+    : code.startsWith("POTENTIAL_OVERLAP_")
+      ? "يشبه سؤال ثاني."
+      : undefined);
 
 /** A server refusal in the owner's words: no codes and no English sentences. */
 function refusalText(message: string | undefined, code?: string): string {
-  if (code && REFUSALS[code]) return REFUSALS[code];
+  const known = code && refusalOf(code);
+  if (known) return known;
   const plain = (message ?? "").replace(/\s*\([A-Z0-9_, ]+\)/g, "").trim();
   return /^[^A-Za-z]*[\u0600-\u06FF]/.test(plain) ? plain : "ما عدّى الفحص الأخير قبل النشر.";
 }
@@ -285,6 +298,7 @@ export function ReviewInbox() {
         key={current && card ? `decide-${current.candidateId}` : "idle"}
         entry={failed || !card ? undefined : current}
         hasDraft={Boolean(card?.publishedContentItemId)}
+        hopeless={current?.section === "publish_failed" && card?.publishFailure?.retry === false}
         onAccept={() => take("accept")}
         onReject={(reason, note) => take("reject", reason, note)}
         onUndo={held ? takeBack : undefined}
@@ -335,6 +349,7 @@ function InboxQuestion({
           {problem}
         </p>
       )}
+      {card.searchContradiction && <SearchWarning sources={card.searchContradiction.sources} />}
       {picture &&
         (audio ? (
           <audio controls preload="metadata" src={getMediaUrl(picture)} className="w-full" />
@@ -384,6 +399,7 @@ function InboxQuestion({
 function InboxBar({
   entry,
   hasDraft,
+  hopeless,
   onAccept,
   onReject,
   onUndo,
@@ -391,6 +407,8 @@ function InboxBar({
   entry: InboxEntry | undefined;
   /** Accepted, with a content item that is not published: the server refuses to reject it. */
   hasDraft: boolean;
+  /** Refused by a rule about the question itself: the same accept fails again. */
+  hopeless: boolean;
   onAccept: () => void;
   onReject: (reason: OwnerRejectReason, note: string) => void;
   onUndo?: () => void;
@@ -463,8 +481,8 @@ function InboxBar({
                   رفض
                 </AdminButton>
               )}
-              {entry.section === "needs_work" ? (
-                openIt
+              {entry.section === "needs_work" || hopeless ? (
+                !hasDraft && openIt
               ) : (
                 <AdminButton variant="primary" className={big} onClick={onAccept}>
                   {entry.section === "publish_failed" ? (

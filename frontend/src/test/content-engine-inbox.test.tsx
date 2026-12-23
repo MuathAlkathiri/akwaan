@@ -227,6 +227,102 @@ describe("the review inbox", () => {
     expect(screen.getByText("ما انحفظ القرار. تأكد من النت وجرّب مرة ثانية.")).toBeInTheDocument();
   });
 
+  const against = (sources: Array<{ name: string | null; url: string | null; excerpt: string }>) => ({
+    searchContradiction: { sources },
+  });
+
+  it("warns what the search found, with its words and source, and still takes «قبول»", async () => {
+    await open(
+      [entry("1"), entry("2")],
+      [
+        card("1", against([
+          { name: "ESPN", url: "https://espn.test/a", excerpt: "equalised in the 52nd minute" },
+          { name: null, url: null, excerpt: "نص بدون رابط" },
+        ])),
+        card("2"),
+      ],
+    );
+    const warning = screen.getByRole("region", { name: "البحث لقى كلام يخالف الجواب" });
+    expect(within(warning).getByText("equalised in the 52nd minute")).toBeVisible();
+    expect(within(warning).getByText("نص بدون رابط")).toBeVisible();
+    expect(warning.closest("details")).toBeNull();
+    expect(within(warning).getByRole("link", { name: "ESPN" })).toHaveAttribute("href", "https://espn.test/a");
+    expect(within(warning).getAllByRole("link")).toHaveLength(1);
+    // A long text scrolls, so its source has to come before it.
+    expect(
+      within(warning).getByRole("link").compareDocumentPosition(
+        within(warning).getByText("equalised in the 52nd minute"),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    tap("قبول");
+    expect(question()).toBe("سؤال 2");
+    expect(screen.queryByText("البحث لقى كلام يخالف الجواب")).toBeNull();
+  });
+
+  it("warns even when there is no text to show, and never links an unsafe address", async () => {
+    await open([entry("1"), entry("2")], [
+      card("1", against([])),
+      card("2", against([{ name: "x", url: "javascript:alert(1)", excerpt: "نص" }])),
+    ]);
+    expect(screen.getByText("البحث لقى كلام يخالف الجواب")).toBeInTheDocument();
+    tap("قبول");
+    expect(screen.queryByRole("link", { name: "x" })).toBeNull();
+    expect(screen.getByText("x")).toBeInTheDocument();
+  });
+
+  it("offers no retry that cannot succeed, but a way out and the real reason", async () => {
+    await open(
+      [entry("1", { section: "publish_failed" })],
+      [
+        card("1", {
+          publishFailure: {
+            code: "DUPLICATE_HISTORICAL_CONTENT",
+            message: "Fresh screening has blocking findings",
+            retry: false,
+          },
+        }),
+      ],
+    );
+    expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "جرّب مرة ثانية" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "قبول" })).toBeNull();
+    expect(screen.getByRole("button", { name: "رفض" })).toBeEnabled();
+    expect(screen.getByRole("link", { name: "افتحه وكمّله" })).toBeInTheDocument();
+  });
+
+  it("offers one way out for a hopeless question with a draft", async () => {
+    await open(
+      [entry("1", { section: "publish_failed" })],
+      [
+        card("1", {
+          reviewStatus: "approved",
+          publishedContentItemId: "item-1",
+          publishFailure: { code: "APPROVED_CONTENT_CHANGED", message: "x", retry: false },
+        }),
+      ],
+    );
+    expect(screen.getAllByRole("link", { name: "افتحه وكمّله" })).toHaveLength(1);
+    expect(screen.queryByRole("button", { name: "جرّب مرة ثانية" })).toBeNull();
+  });
+
+  it("shows the finding's reason after an accept that a duplicate refused", async () => {
+    const { server } = await open([entry("1")]);
+    publish.mockResolvedValueOnce(refused("Fresh screening has blocking findings"));
+    tap("قبول");
+    server.rows = [
+      card("1", {
+        publishFailure: {
+          code: "DUPLICATE_HISTORICAL_CONTENT",
+          message: "Fresh screening has blocking findings",
+          retry: false,
+        },
+      }),
+    ];
+    await pass(UNDO_MS);
+    expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "جرّب مرة ثانية" })).toBeNull();
+  });
+
   it("sends a question that needs work to the review screen", async () => {
     await open(
       [entry("a/1", { section: "needs_work" })],

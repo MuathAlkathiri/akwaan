@@ -1,3 +1,4 @@
+import { WorldContentValidationError } from '../../world-content/domain/world-content.errors';
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { CandidateMediaReviewService } from './candidate-media-review.service';
 import { ContentEngineReviewService } from './content-engine-review.service';
@@ -1355,6 +1356,110 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     expect(publications.findOne).toHaveBeenCalledWith({
       candidateId: 'candidate-1',
     });
+  });
+
+  it('a refusal names its rule: a READY issue, a stored finding', () => {
+    const { service } = build();
+    const codeOf = (error: unknown) =>
+      (
+        service as unknown as {
+          extractBulkError(e: unknown): { errorCode: string };
+        }
+      ).extractBulkError(error).errorCode;
+    expect(
+      codeOf(
+        new WorldContentValidationError([
+          { code: 'QASSA_ATHAR_WORLD_CONFLICT', message: 'x' },
+        ]),
+      ),
+    ).toBe('QASSA_ATHAR_WORLD_CONFLICT');
+    const refusal = (over: Record<string, unknown>) => {
+      try {
+        (
+          service as unknown as { assertDraftCreationSafety(c: unknown): void }
+        ).assertDraftCreationSafety(over);
+      } catch (error) {
+        return codeOf(error);
+      }
+      return null;
+    };
+    const approved = (over: Record<string, unknown>) =>
+      candidate({
+        reviewStatus: 'approved',
+        reviewRevision: 2,
+        reviewDecision: {
+          decision: 'approved',
+          reviewerId: 'reviewer-1',
+          reviewerEmail: 'reviewer@example.test',
+          revision: 2,
+          assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+        },
+        reviewEvents: [
+          {
+            action: 'approved',
+            actorId: 'reviewer-1',
+            actorEmail: 'reviewer@example.test',
+            revision: 2,
+          },
+        ],
+        ...over,
+      }) as unknown as Record<string, unknown>;
+    expect(refusal(approved({}))).toBeNull();
+    expect(
+      refusal(
+        approved({
+          findings: [
+            { code: 'ANSWER_IN_PROMPT', severity: 'blocking', message: 'x' },
+          ],
+        }),
+      ),
+    ).toBe('ANSWER_IN_PROMPT');
+  });
+
+  it('the detailed path still needs evidence before a contradicted question gets a draft', async () => {
+    const detailed = (evidence: unknown[]) =>
+      build({
+        current: candidate({
+          status: 'fact_blocked',
+          factVerification: { state: 'CONTRADICTED' },
+          reviewStatus: 'approved',
+          reviewRevision: 2,
+          humanAssessment: {
+            factualState: 'CONTRADICTED',
+            assessedRevision: 1,
+            evidence,
+          },
+          reviewDecision: {
+            decision: 'approved',
+            factualOverrideCode: 'ACCEPTED_WITH_EVIDENCE',
+            factualOverrideExplanation: 'A newer source settles it.',
+            reviewerId: 'reviewer-1',
+            reviewerEmail: 'reviewer@example.test',
+            revision: 2,
+          },
+          reviewEvents: [
+            {
+              action: 'approved',
+              actorId: 'reviewer-1',
+              actorEmail: 'reviewer@example.test',
+              revision: 2,
+            },
+          ],
+        }),
+      });
+    for (const [evidence, message] of [
+      [[], 'requires recorded human evidence'],
+      [[{ url: 'https://a.test' }], 'requires claim-associated evidence'],
+    ] as const) {
+      const { service, contentItems } = detailed([...evidence]);
+      jest
+        .spyOn(service as never, 'canonicalDto' as never)
+        .mockResolvedValue({ scopeId: 'scope-id' } as never);
+      await expect(
+        service.createDraft('candidate-1', 2, actor),
+      ).rejects.toThrow(message);
+      expect(contentItems.create).not.toHaveBeenCalled();
+    }
   });
 
   it('creates no draft for a ready publication the fresh screening would refuse', async () => {
