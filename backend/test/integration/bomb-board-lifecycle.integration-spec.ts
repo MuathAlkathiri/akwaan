@@ -13,6 +13,7 @@ import {
   seedIntegrationFixtures,
 } from '../fixtures/integration.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
 import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
 import {
   ChallengeAnswerMode,
@@ -86,6 +87,7 @@ describe('Bomb board lifecycle integration', () => {
     });
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = await currentUserId();
+    await giveMatchTokens(app, controllerId);
     ({ worldId, scopeIds, bombItemIds, bombItemIdsSecondRun, ryoItemIds } =
       await seedWorld());
   }, 180_000);

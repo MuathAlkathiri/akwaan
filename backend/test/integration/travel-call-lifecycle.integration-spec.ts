@@ -14,6 +14,7 @@ import {
 } from '../fixtures/integration.fixture';
 import { productionMechanicFixture } from '../fixtures/production-mechanic.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
@@ -36,7 +37,6 @@ import {
   JoinLiveSession,
   SetParticipantReadiness,
 } from '../../src/modules/live-game-sessions/application/live-participant.use-cases';
-import { TokenLedgerService } from '../../src/modules/entitlements/application/token-ledger.service';
 import { UpdateParticipantPresence } from '../../src/modules/live-game-sessions/application/update-participant-presence.use-case';
 import { GameplayDeadlineScheduler } from '../../src/modules/live-game-sessions/application/gameplay-deadline.scheduler';
 import { GetGameplayRuntime } from '../../src/modules/live-game-sessions/application/gameplay-runtime.queries';
@@ -91,14 +91,8 @@ describe('رسالة من المسافر lifecycle integration', () => {
       unwrap<{ id: string }>(await bearer(http().get('/auth/me')).expect(200))
         .id,
     );
+    await giveMatchTokens(app, controllerId);
     ({ worldId, scopeIds } = await seedWorld());
-    // One Match for every test here; an account starts with fewer.
-    await app.get(TokenLedgerService).grant({
-      accountId: controllerId,
-      amount: 10,
-      reason: 'admin.grant',
-      idempotencyKey: 'travel-call-lifecycle',
-    });
   }, 240_000);
 
   beforeEach(async () => {
