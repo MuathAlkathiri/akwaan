@@ -10,6 +10,7 @@ import {
   ODD_PIECE_SLUG,
   QASSA_ATHAR_SLUG,
   TOP5_SLUG,
+  TRAVEL_CALL_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import type {
   ComparisonReasonCode,
@@ -37,6 +38,7 @@ export const RECOGNITION_MECHANICS: readonly string[] = [
   EKSHIFNI_SLUG,
   LAQATHA_SLUG,
   QASSA_ATHAR_SLUG,
+  TRAVEL_CALL_SLUG,
 ];
 
 /** Challenges that ask a written question: the same answer is allowed. */

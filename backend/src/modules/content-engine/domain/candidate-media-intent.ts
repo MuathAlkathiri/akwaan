@@ -93,6 +93,14 @@ export interface CandidateMediaIntent {
   libraryAliases?: string[];
   /** The family takes real photographs only (`photographOnly`). */
   photographOnly?: boolean;
+  /**
+   * رسالة من المسافر: a real photograph of a place, from our library or an
+   * openly licensed source only. Never a paid web search, never a picture
+   * with no clear licence, never one with writing cleaned off it.
+   */
+  placePhoto?: boolean;
+  /** Its Wikipedia article: which place of that name is meant. */
+  placeArticle?: string;
   /** The template's picture is one part filling the frame (`pictureFraming`). */
   partFillsFrame?: boolean;
   /**
@@ -537,6 +545,10 @@ export function mediaIntentOf(
       ? { libraryAliases: namesOf(intent.libraryAliases) }
       : {}),
     ...(intent.photographOnly === true ? { photographOnly: true } : {}),
+    ...(intent.placePhoto === true ? { placePhoto: true } : {}),
+    ...(intent.placePhoto === true && typeof intent.placeArticle === 'string'
+      ? { placeArticle: intent.placeArticle }
+      : {}),
     ...(intent.partFillsFrame === true ? { partFillsFrame: true } : {}),
     ...(intent.closeUp === true ? { closeUp: true } : {}),
     ...((intent.partFillsFrame === true || intent.closeUp === true) &&

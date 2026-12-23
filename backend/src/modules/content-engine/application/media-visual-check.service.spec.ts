@@ -1696,3 +1696,62 @@ describe('MediaVisualCheckService', () => {
     });
   });
 });
+
+describe('a real photograph of a place (realPhoto)', () => {
+  const place = {
+    ...request,
+    question: 'وين هذا المكان؟',
+    acceptedAnswers: ['جبل فوجي', 'Japan'],
+    mustNotShow: [],
+    subject: { name: 'Mount Fuji', realPhoto: true },
+  };
+  const verdict = (over: Record<string, unknown> = {}) => ({
+    readableText: '',
+    leaks: false,
+    depictsSubject: true,
+    overlaidText: false,
+    claimedFraming: 'unstated',
+    shownFraming: 'whole',
+    medium: 'photograph',
+    reason: 'a snowy mountain',
+    ...over,
+  });
+
+  it('asks what kind of picture it is, and nothing about animals', async () => {
+    const { service, provider } = build({ reply: verdict() });
+    expect(await service.check(place)).toEqual({ status: 'clear' });
+    const [sent] = provider.generateText.mock.calls[0] as unknown as [
+      Record<string, any>,
+    ];
+    expect(sent.responseSchema.required).toContain('medium');
+    expect(sent.responseSchema.required).not.toContain('sceneProblems');
+    expect(sent.prompt).not.toContain('live animal');
+    expect(sent.prompt).toContain('a map');
+  });
+
+  it.each(['ai-generated', 'illustration', 'render'])(
+    'refuses a picture that is %s',
+    async (medium) => {
+      const { service } = build({ reply: verdict({ medium }) });
+      expect((await service.check(place)).status).toBe('off-subject');
+    },
+  );
+
+  it('does not pass a look that never said what kind of picture it is', async () => {
+    const { service } = build({ reply: verdict({ medium: undefined }) });
+    expect((await service.check(place)).status).toBe('unchecked');
+  });
+
+  it('keeps harmless writing it read, so the reviewer is told', async () => {
+    const { service } = build({ reply: verdict({ readableText: ' BUS 12 ' }) });
+    expect(await service.check(place)).toEqual({
+      status: 'clear',
+      readableText: 'BUS 12',
+    });
+  });
+
+  it('refuses a photo with writing that names Israel', async () => {
+    const { service } = build({ reply: verdict({ readableText: 'ISRAEL' }) });
+    expect((await service.check(place)).status).toBe('leaks');
+  });
+});

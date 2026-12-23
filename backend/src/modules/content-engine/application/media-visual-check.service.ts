@@ -1,3 +1,4 @@
+import { mentionsIsrael } from '../../world-content/domain/banned-mentions.policy';
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import sharp from 'sharp';
@@ -142,6 +143,7 @@ export const PHOTO_SCENE_PROBLEMS = [
 /** The plain-subject subject fields the questions below depend on. */
 interface PlainSubjectOptIns {
   photographOnly?: boolean;
+  realPhoto?: boolean;
   partFillsFrame?: boolean;
   closeUp?: boolean;
   requiredPart?: string;
@@ -164,6 +166,7 @@ function plainSubjectSchema(
   const distinctive = Boolean(subject.distinctiveOf?.trim());
   if (
     !subject.photographOnly &&
+    !subject.realPhoto &&
     !subject.partFillsFrame &&
     !subject.closeUp &&
     !distinctive
@@ -185,7 +188,9 @@ function plainSubjectSchema(
         ...(subject.species?.trim() ? ['showsSpecies'] : []),
         ...(subject.description?.trim() ? ['descriptionMatches'] : []),
       ]
-    : [];
+    : subject.realPhoto
+      ? ['medium']
+      : [];
   return {
     ...base,
     required: [
@@ -211,7 +216,9 @@ function plainSubjectSchema(
               ? { descriptionMatches: { type: 'boolean' } }
               : {}),
           }
-        : {}),
+        : subject.realPhoto
+          ? { medium: { type: 'string', enum: [...PICTURE_MEDIA] } }
+          : {}),
       ...(subject.partFillsFrame
         ? {
             shownFraming: { type: 'string', enum: [...DETAIL_FRAMINGS] },
@@ -481,6 +488,11 @@ export interface MediaVisualCheckInput {
     description?: string;
     /** Refuse anything but a real photograph (the family's `photographOnly`). */
     photographOnly?: boolean;
+    /**
+     * Refuse anything but a real photograph of a place, and report writing
+     * that names nothing. None of the live-animal questions.
+     */
+    realPhoto?: boolean;
     /** Refuse a whole head or face where one part must fill the frame. */
     partFillsFrame?: boolean;
     /**
@@ -785,6 +797,17 @@ export class MediaVisualCheckService {
       // a colour wheel — character names, subtitles, or anime logos do not
       // reveal the hue, so skip the text-leak rejection and proceed to subject
       // + chromatic hex verification.
+      const readable =
+        typeof verdict.readableText === 'string'
+          ? verdict.readableText.trim()
+          : '';
+      if (input.subject?.realPhoto && mentionsIsrael(readable)) {
+        return {
+          status: 'leaks',
+          evidence: readable.slice(0, 300),
+          hasReadableText: true,
+        };
+      }
       if (verdict.leaks && !input.colourTargetPart) {
         const evidence = evidenceOf([verdict.readableText, verdict.reason]);
         return {
@@ -883,6 +906,7 @@ export class MediaVisualCheckService {
           !claimed ||
           !shown ||
           (photo && (!medium || !sceneProblems)) ||
+          (input.subject.realPhoto && !medium) ||
           (species && typeof verdict.showsSpecies !== 'boolean') ||
           (described && typeof verdict.descriptionMatches !== 'boolean') ||
           (strictPart &&
@@ -906,7 +930,10 @@ export class MediaVisualCheckService {
         }
         // The catalog asks for a real photograph; a generated picture, a
         // drawing or a render is not one, however clean.
-        if (input.subject.photographOnly && medium !== 'photograph') {
+        if (
+          (input.subject.photographOnly || input.subject.realPhoto) &&
+          medium !== 'photograph'
+        ) {
           const evidence = evidenceOf([
             `not a real photograph (${medium})`,
             verdict.reason,
@@ -1026,7 +1053,12 @@ export class MediaVisualCheckService {
           extractedHex: parsedColour.hex,
         };
       }
-      return { status: 'clear' };
+      return {
+        status: 'clear',
+        ...(input.subject?.realPhoto && readable
+          ? { readableText: readable.slice(0, 300) }
+          : {}),
+      };
     } catch {
       return { status: 'unchecked' };
     }
@@ -1663,6 +1695,12 @@ export class MediaVisualCheckService {
             ...(input.subject.distinctiveOf?.trim()
               ? [
                   `The question asks players to name ${input.subject.distinctiveOf.trim()} from this picture alone, without reading anything. Set "showsDistinctive" to true only if the picture shows something a regular customer would recognise as distinctive of it: its own signature item as it serves it, its packaging or cup design, its interior or its storefront style. A generic item any shop or kitchen could serve (a plain scoop of ice cream, a plain glazed doughnut, plain fried chicken, a plain burger or pizza), a bare logo or emblem on its own, a name sign, or a picture where you cannot tell is false.`,
+                ]
+              : []),
+            ...(input.subject.realPhoto
+              ? [
+                  'This must be a real camera photograph of the place itself. Set "medium" to "photograph" only for that. Set "ai-generated" for a picture made by an image generator, even a photorealistic one; "illustration" for a drawing, a painting, an engraving, a map, a flag, a plan or a scanned print; "render" for a 3D image, a scale model or a screenshot. When unsure between a real photograph and a generated one, do not choose "photograph".',
+                  'Set "leaks" to true as well if any writing in the picture names the place, its city or its country, in any language or script.',
                 ]
               : []),
             ...(input.subject.photographOnly

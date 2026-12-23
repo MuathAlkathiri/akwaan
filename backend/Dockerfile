@@ -68,6 +68,9 @@ COPY --from=build --chown=node:node /app/content-sources/video-games ./content-s
 # The Food World's dish records and sourced numbers. Without them «لا تحرقها»
 # refuses every batch with LA_TAHRIQHA_NO_APPROVED_DISH.
 COPY --from=build --chown=node:node /app/content-sources/food ./content-sources/food
+# The places of «عالم الدول». Without them «رسالة من المسافر» refuses every
+# batch with TRAVEL_CALL_PLACES_EXHAUSTED.
+COPY --from=build --chown=node:node /app/content-sources/world ./content-sources/world
 
 ENV ENGINE_AUTHORING_ROOT=/app
 

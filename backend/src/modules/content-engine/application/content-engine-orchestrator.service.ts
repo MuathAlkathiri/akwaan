@@ -39,6 +39,7 @@ import {
   BOMB_SLUG,
   ODD_PIECE_SLUG,
   FIRST_NOTE_SLUG,
+  TRAVEL_CALL_SLUG,
   QASSA_ATHAR_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { QASSA_ATHAR_PAYLOAD_VARIANT } from '../../live-game-sessions/domain/qassa-athar-content';
@@ -71,6 +72,8 @@ import {
   type CreditCheckBatch,
 } from './engine-credit-check.service';
 import { FactVerificationService } from './fact-verification.service';
+import { TravelCallPlaceService } from './travel-call-place.service';
+import { travelCallAnswers } from '../domain/travel-call-places';
 import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
 import {
   APPROVED_PLAN_CHECKPOINT_STAGE,
@@ -193,6 +196,8 @@ export class ContentEngineOrchestratorService {
     private readonly dishes?: LaTahriqhaDishService,
     @Optional()
     private readonly credits?: EngineCreditCheckService,
+    @Optional()
+    private readonly travelPlaces?: TravelCallPlaceService,
   ) {}
 
   /** The dish records a composed لا تحرقها item is checked against. */
@@ -536,6 +541,11 @@ export class ContentEngineOrchestratorService {
                   !(
                     record.rejectedWithoutMedia &&
                     job.mechanicKey === FIRST_NOTE_SLUG
+                  ) &&
+                  // A short fixed list must not lose places to an outage.
+                  !(
+                    record.serviceDropped &&
+                    job.mechanicKey === TRAVEL_CALL_SLUG
                   ),
               )
               .map(
@@ -1217,6 +1227,8 @@ export class ContentEngineOrchestratorService {
         (await this.songLengths?.verify(row)) ??
         (await this.fcCards?.verify(row)) ??
         this.dishRecords().verify(row) ??
+        // Each clue was read against the place's own article when written.
+        this.travelPlaces?.verify(row) ??
         verifyComposedVisualCandidate(row) ??
         verifyBankDirectCandidate({
           authoring: row.authoring,
@@ -1433,6 +1445,14 @@ export class ContentEngineOrchestratorService {
         ?.mechanicPayload?.closestSlider?.mode
     );
     if (closestMode === 'colour-hue' || closestMode === 'voice-mimic') {
+      return false;
+    }
+    // رسالة من المسافر: a photo to describe and a point on a map. Every place
+    // has the same prompt, so a judge of questions has nothing to read.
+    if (
+      (row.draft as { answerPayload?: { mode?: unknown } } | null)
+        ?.answerPayload?.mode === 'travel_call'
+    ) {
       return false;
     }
     // خمّن المخفي: an animal record, not a question. Each value was fact
@@ -1875,6 +1895,8 @@ function acceptedAnswersOf(draft: unknown): string[] {
   const answers = (
     draft as { answerPayload?: { acceptedAnswers?: unknown } } | null
   )?.answerPayload?.acceptedAnswers;
+  const words = travelCallAnswers(draft);
+  if (words.length) return words;
   return Array.isArray(answers)
     ? answers.filter((answer): answer is string => typeof answer === 'string')
     : [];

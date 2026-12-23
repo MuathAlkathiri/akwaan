@@ -16,6 +16,8 @@ This script safely provisions the 6 approved missing Scopes:
       - 'spot-the-error' (اكتشف الخطأ)
 
 Targeting:
+  - 'world' (عالم الدول) and its eight Scopes are created as drafts, and only
+    by a run that names it: --only=world.
   - --only=<world,...> restricts the run to those World keys; omit for the full
     sweep. Mirrors `provision-production-mechanics.ts --only=`. A restricted run
     produces a different plan hash, so a scoped hash can never satisfy
@@ -38,7 +40,7 @@ import hashlib
 import json
 import os
 import sys
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from collections.abc import Sequence
 from typing import Any
 from urllib.parse import urlparse
@@ -53,6 +55,7 @@ PLAN_PATH_DEFAULT = "/tmp/akwaan-active-world-scopes-plan.json"
 CANONICAL_WORLD_ALIASES: dict[str, tuple[str, ...]] = {
     "video-games": ("video-games", "world-1785784447249", "عالم الالعاب الالكترونية", "عالم الألعاب الإلكترونية", "فيديو قيمز"),
     "puzzles": ("puzzles", "world-1786388973542", "عالم الالغاز", "عالم الألغاز"),
+    "world": ("world", "عالم الدول"),
 }
 
 # The approved active-world scopes
@@ -132,6 +135,47 @@ APPROVED_SCOPES_SPEC: dict[str, list[dict[str, Any]]] = {
     ],
 }
 
+# Worlds this tool may also create, as drafts players never see. Only a run that
+# names one with --only touches it: a sweep must not open a new World.
+NEW_WORLDS_SPEC: dict[str, dict[str, Any]] = {
+    # عالم الدول and its eight regions (owner, 2026-12-22, roadmap §16.12).
+    "world": {
+        "name": "عالم الدول",
+        "description": "دول وأماكن تعرفها من السفر والأفلام والمقاطع",
+        "scopes": [
+            {
+                "name": name,
+                "slug": slug,
+                "description": description,
+                "status": "draft",
+                "excludedChallengeTypeIds": [],
+            }
+            for slug, name, description in (
+                ("arab-countries", "الدول العربية", "أماكن تعرفها من الدول العربية"),
+                ("western-europe", "غرب أوروبا", "أماكن تعرفها من غرب أوروبا"),
+                ("eastern-europe", "شرق أوروبا", "أماكن تعرفها من شرق أوروبا"),
+                ("east-asia", "شرق آسيا", "أماكن تعرفها من شرق آسيا"),
+                ("central-south-asia", "وسط وجنوب آسيا", "أماكن تعرفها من وسط وجنوب آسيا"),
+                ("africa", "أفريقيا", "أماكن تعرفها من أفريقيا"),
+                ("north-america", "أمريكا الشمالية", "أماكن تعرفها من أمريكا الشمالية"),
+                ("south-america", "أمريكا الجنوبية", "أماكن تعرفها من أمريكا الجنوبية"),
+            )
+        ],
+    },
+}
+
+#: Stands for the id of a World the same run is about to create.
+NEW_WORLD_ID = "(new)"
+
+
+@dataclass
+class WorldAction:
+    action: str  # "CREATE", "EXISTS_IDENTICAL"
+    slug: str
+    name: str
+    status: str
+    world_id: str | None = None
+
 
 @dataclass
 class ScopeAction:
@@ -153,6 +197,7 @@ class ProvisioningPlan:
     blockers: list[str]
     #: Worlds this run was restricted to, or None for the full sweep.
     only: tuple[str, ...] | None = None
+    world_actions: list[WorldAction] = field(default_factory=list)
 
     @property
     def is_safe(self) -> bool:
@@ -181,6 +226,8 @@ class ProvisioningPlan:
             "target_url": self.target_url,
             "scopes": [asdict(s) for s in self.scope_actions],
         }
+        if self.world_actions:
+            payload["worlds"] = [asdict(w) for w in self.world_actions]
         if self.only:
             payload["only"] = list(self.only)
         encoded = json.dumps(payload, sort_keys=True).encode("utf-8")
@@ -261,6 +308,16 @@ class TargetClient:
         data = res.json()
         return data if isinstance(data, list) else data.get("data", [])
 
+    def create_world(self, payload: dict[str, Any]) -> dict[str, Any]:
+        res = requests.post(
+            f"{self.base_url}/admin/worlds",
+            json=payload,
+            headers=self._headers(),
+            timeout=15,
+        )
+        res.raise_for_status()
+        return res.json().get("data", res.json())
+
     def create_scope(
         self, world_id: str, payload: dict[str, Any]
     ) -> dict[str, Any]:
@@ -296,13 +353,17 @@ def selected_worlds(only: Sequence[str] | None) -> dict[str, list[dict[str, Any]
     """
     if not only:
         return dict(APPROVED_SCOPES_SPEC)
-    unknown = [key for key in only if key not in APPROVED_SCOPES_SPEC]
+    known = {
+        **APPROVED_SCOPES_SPEC,
+        **{key: world["scopes"] for key, world in NEW_WORLDS_SPEC.items()},
+    }
+    unknown = [key for key in only if key not in known]
     if unknown:
         raise ValueError(
             f"Not an approved World key: {', '.join(unknown)}. "
-            f"Known: {', '.join(APPROVED_SCOPES_SPEC)}"
+            f"Known: {', '.join(known)}"
         )
-    return {key: APPROVED_SCOPES_SPEC[key] for key in only}
+    return {key: known[key] for key in only}
 
 
 def build_plan(
@@ -315,15 +376,27 @@ def build_plan(
     existing_worlds = client.list_worlds()
 
     scope_actions: list[ScopeAction] = []
+    world_actions: list[WorldAction] = []
 
     for world_key, scope_specs in spec.items():
         world = resolve_world(world_key, existing_worlds)
-        if not world:
+        new_world = NEW_WORLDS_SPEC.get(world_key)
+        if not world and not new_world:
             blockers.append(f"Parent World '{world_key}' not found in target database.")
             continue
+        if new_world:
+            world_actions.append(
+                WorldAction(
+                    action="EXISTS_IDENTICAL" if world else "CREATE",
+                    slug=world_key,
+                    name=(world or new_world)["name"],
+                    status=(world or {}).get("status", "draft"),
+                    world_id=str(world["id"]) if world else None,
+                )
+            )
 
-        world_id = str(world["id"])
-        existing_scopes = client.list_scopes(world_id)
+        world_id = str(world["id"]) if world else NEW_WORLD_ID
+        existing_scopes = client.list_scopes(world_id) if world else []
         existing_by_slug = {s.get("slug"): s for s in existing_scopes}
 
         for spec in scope_specs:
@@ -359,6 +432,7 @@ def build_plan(
         scope_actions=scope_actions,
         blockers=blockers,
         only=tuple(only) if only else None,
+        world_actions=world_actions,
     )
 
 
@@ -375,6 +449,24 @@ def execute_plan(client: TargetClient, plan: ProvisioningPlan) -> dict[str, Any]
         for s in specs:
             specs_by_world_and_slug[(w_key, s["slug"])] = s
 
+    for w_key, world in NEW_WORLDS_SPEC.items():
+        for s in world["scopes"]:
+            specs_by_world_and_slug[(w_key, s["slug"])] = s
+
+    created_worlds: dict[str, str] = {}
+    for world_action in plan.world_actions:
+        if world_action.action == "CREATE":
+            world = NEW_WORLDS_SPEC[world_action.slug]
+            res = client.create_world(
+                {
+                    "name": world["name"],
+                    "slug": world_action.slug,
+                    "description": world["description"],
+                    "status": "draft",
+                }
+            )
+            created_worlds[world_action.slug] = str(res["id"])
+
     for scope_action in plan.scope_actions:
         if scope_action.action == "CREATE":
             spec = specs_by_world_and_slug[(scope_action.world_slug, scope_action.slug)]
@@ -385,7 +477,10 @@ def execute_plan(client: TargetClient, plan: ProvisioningPlan) -> dict[str, Any]
                 "status": spec["status"],
                 "excludedChallengeTypeIds": spec.get("excludedChallengeTypeIds", []),
             }
-            res = client.create_scope(scope_action.parent_world_id, payload)
+            res = client.create_scope(
+                created_worlds.get(scope_action.world_slug, scope_action.parent_world_id),
+                payload,
+            )
             created_scopes.append(
                 {
                     "slug": scope_action.slug,
@@ -407,6 +502,7 @@ def execute_plan(client: TargetClient, plan: ProvisioningPlan) -> dict[str, Any]
             )
 
     return {
+        "worlds_created": created_worlds,
         "scopes_created": created_scopes,
         "scopes_reused": reused_scopes,
     }
@@ -424,7 +520,7 @@ def main() -> int:
         "--only",
         help=(
             "Restrict the run to these World keys, comma-separated "
-            f"(known: {', '.join(APPROVED_SCOPES_SPEC)}). "
+            f"(known: {', '.join([*APPROVED_SCOPES_SPEC, *NEW_WORLDS_SPEC])}). "
             "Omit to sweep every approved World, as before."
         ),
     )
@@ -460,6 +556,9 @@ def main() -> int:
     for b in plan.blockers:
         print(f"  [BLOCKER] {b}")
 
+    for w in plan.world_actions:
+        print(f"\n  [{w.action}] World -> {w.name} ({w.slug}) | status={w.status}")
+
     print(f"\nScopes Plan ({len(plan.scope_actions)} Approved Scopes):")
     for s in plan.scope_actions:
         print(f"  [{s.action}] {s.world_slug} -> {s.name} ({s.slug}) | status={s.status}")
@@ -474,6 +573,7 @@ def main() -> int:
                 "target_environment": plan.target_environment,
                 "plan_hash": plan_h,
                 "only": list(plan.only) if plan.only else None,
+                "world_actions": [asdict(w) for w in plan.world_actions],
                 "scope_actions": [asdict(s) for s in plan.scope_actions],
                 "blockers": plan.blockers,
             },

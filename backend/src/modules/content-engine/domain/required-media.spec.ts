@@ -38,6 +38,7 @@ describe('a required slot left empty', () => {
       'ekshifni',
       'first-note',
       'odd-piece',
+      'travel-call',
     ]);
   });
 

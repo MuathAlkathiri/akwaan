@@ -34,6 +34,9 @@ export const CANONICAL_WORLD_ALIASES: Record<string, readonly string[]> = {
   // Animals (owner, 2026-12-11). No runtime World exists yet; it is expected
   // to be created with the canonical slug, like Food.
   animals: ['animals', 'الحيوانات', 'عالم الحيوانات'],
+  // عالم الدول (owner, 2026-12-22). No runtime World exists yet; it is expected
+  // to be created with the canonical slug, like Food.
+  world: ['world', 'عالم الدول', 'الدول'],
 };
 
 export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
@@ -140,6 +143,20 @@ export const CANONICAL_SCOPE_ALIASES: Record<string, readonly string[]> = {
   marine: ['marine', 'بحرية', 'البحر'],
   birds: ['birds', 'طيور', 'الطيور'],
   desert: ['desert', 'صحراوية', 'البادية', 'الصحراء'],
+  // عالم الدول — the eight regions (owner, 2026-12-22). The keys are the maps'
+  // own; world-world-registration.spec.ts fails if they and the manifest drift.
+  'arab-countries': ['arab-countries', 'الدول العربية'],
+  'western-europe': ['western-europe', 'غرب أوروبا', 'غرب اوروبا'],
+  'eastern-europe': ['eastern-europe', 'شرق أوروبا', 'شرق اوروبا'],
+  'east-asia': ['east-asia', 'شرق آسيا', 'شرق اسيا'],
+  'central-south-asia': [
+    'central-south-asia',
+    'وسط وجنوب آسيا',
+    'وسط وجنوب اسيا',
+  ],
+  africa: ['africa', 'أفريقيا', 'افريقيا'],
+  'north-america': ['north-america', 'أمريكا الشمالية', 'امريكا الشمالية'],
+  'south-america': ['south-america', 'أمريكا الجنوبية', 'امريكا الجنوبية'],
 };
 
 export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<
@@ -161,6 +178,7 @@ export const CANONICAL_CHALLENGE_TYPE_ALIASES: Record<
   ],
   'top-5': ['top-5', 'أفضل 5', 'افضل 5'],
   first_note: ['first_note', 'first-note', 'من أول نغمة', 'من اول نغمة'],
+  'travel-call': ['travel-call', 'travel_call', 'رسالة من المسافر'],
   'qassa-athar': [
     'qassa-athar',
     'qassa_athar',

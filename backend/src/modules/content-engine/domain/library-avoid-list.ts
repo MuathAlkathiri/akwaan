@@ -55,8 +55,13 @@ function answerSubjectOf(draft: Record<string, unknown>): string {
     | {
         subjectPresentation?: unknown;
         bombTextCard?: { text?: unknown };
+        placeName?: { ar?: unknown };
       }
     | undefined;
+  // رسالة من المسافر asks every place in the same words.
+  const place = mechanicPayload?.placeName?.ar;
+  if (payload?.mode === 'travel_call')
+    return typeof place === 'string' ? place.trim() : '';
   // A text card is spent by its text, not by who said it.
   const card = mechanicPayload?.bombTextCard?.text;
   if (typeof card === 'string' && card.trim()) return `«${card.trim()}»`;

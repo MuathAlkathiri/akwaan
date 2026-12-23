@@ -83,6 +83,38 @@ describe('WikidataDiscoveryProvider', () => {
     });
   });
 
+  it('takes the picture of the article’s own entry, never of a namesake', async () => {
+    const { provider, calls } = build({
+      hits: [{ id: 'Q9', label: 'Grand Palace' }],
+      claims: { Q873: { P18: [claim('Phra Thinang Chakri.jpg')] } },
+    });
+    const found = await provider.search('Grand Palace', {
+      limit: 4,
+      kind: 'place',
+      article: 'https://en.wikipedia.org/wiki/Grand_Palace%2C_Bangkok',
+    });
+    expect(found.map(({ title }) => title)).toEqual([
+      'Phra Thinang Chakri.jpg',
+    ]);
+    expect(found[0].subjectVerified).toBe(true);
+    expect(calls[0].searchParams.get('action')).toBe('wbgetentities');
+    expect(calls[0].searchParams.get('sites')).toBe('enwiki');
+    expect(calls[0].searchParams.get('titles')).toBe('Grand Palace, Bangkok');
+  });
+
+  it('finds nothing when the article has no entry', async () => {
+    const { provider } = build({
+      hits: [{ id: 'Q9', label: 'Grand Palace' }],
+      claims: { '-1': {} },
+    });
+    expect(
+      await provider.search('Grand Palace', {
+        limit: 4,
+        article: 'https://en.wikipedia.org/wiki/Nowhere',
+      }),
+    ).toEqual([]);
+  });
+
   it('ignores an entry that merely contains the name', async () => {
     const { provider, fetchImpl } = build({
       hits: [{ id: 'Q9', label: 'Battle of Stamford Bridge' }],

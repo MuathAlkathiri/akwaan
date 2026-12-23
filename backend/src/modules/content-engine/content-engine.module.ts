@@ -85,6 +85,8 @@ import { RecipeCompositor } from './application/recipe-compositor.service';
 import { RecipeQuestionService } from './application/recipe-question.service';
 import { SourcedNumberQuestionService } from './application/sourced-number-question.service';
 import { LaTahriqhaDishService } from './application/la-tahriqha-dish.service';
+import { TravelCallPlaceService } from './application/travel-call-place.service';
+import { WikipediaArticleReader } from './infrastructure/wikipedia-article.reader';
 import { BombPictureService } from './application/bomb-picture.service';
 import { FcCard, FcCardSchema } from '../world-content/schemas/fc-card.schema';
 import { DifferenceSceneService } from './application/difference-scene.service';
@@ -355,6 +357,11 @@ import {
     RecipeQuestionService,
     SourcedNumberQuestionService,
     LaTahriqhaDishService,
+    TravelCallPlaceService,
+    {
+      provide: WikipediaArticleReader,
+      useFactory: () => new WikipediaArticleReader(),
+    },
     BombPictureService,
     YoutubeProbeService,
     DifferenceSceneStore,

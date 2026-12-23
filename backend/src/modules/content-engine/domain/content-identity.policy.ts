@@ -317,6 +317,8 @@ export function inferCognitiveTask(
     taskType = 'clue_progression';
   } else if (mode === ChallengeAnswerMode.ODD_PIECE) {
     taskType = 'visual_anomaly_detection';
+  } else if (mode === ChallengeAnswerMode.TRAVEL_CALL) {
+    taskType = 'clue_deduction';
   } else if (mode === ChallengeAnswerMode.LA_TAHRIQHA) {
     taskType = 'recipe_discrimination';
   } else if (mode === ChallengeAnswerMode.TOP_5) {
@@ -472,6 +474,24 @@ export function extractSemanticTarget(
       normalizedValue: '',
       semanticFact,
     };
+  }
+
+  if (mode === ChallengeAnswerMode.TRAVEL_CALL) {
+    const place = normalizeAnswer(
+      extractText(
+        (input.mechanicPayload as { placeName?: unknown } | undefined)
+          ?.placeName,
+      ),
+    );
+    return place
+      ? {
+          targetType: 'target_entity',
+          normalizedValue: place,
+          acceptedAnswers: [place],
+          subject: place,
+          semanticFact,
+        }
+      : { targetType: 'unspecified', normalizedValue: '', semanticFact };
   }
 
   if (mode === ChallengeAnswerMode.LA_TAHRIQHA) {
@@ -1079,6 +1099,31 @@ export function compareContentIdentities(
       dimensions: {
         semanticTarget: 'UNKNOWN',
         cognitiveTask: bothVote ? 'MATCH' : 'MISMATCH',
+        mechanicPayload: 'UNKNOWN',
+      },
+      isCrossScope,
+    };
+  }
+
+  // رسالة من المسافر asks every place the same way, so the place is the whole
+  // question: the same one is a repeat whatever its clues say.
+  if (
+    a.mechanicPayload.answerMode === ChallengeAnswerMode.TRAVEL_CALL &&
+    b.mechanicPayload.answerMode === ChallengeAnswerMode.TRAVEL_CALL &&
+    a.semanticTarget.normalizedValue &&
+    b.semanticTarget.normalizedValue
+  ) {
+    const same =
+      a.semanticTarget.normalizedValue === b.semanticTarget.normalizedValue;
+    return {
+      result: same ? 'DUPLICATE' : 'DISTINCT',
+      reasonCode: same ? 'SAME_ANSWER_SUBJECT' : 'DISTINCT_PLACE',
+      explanation: same
+        ? 'Both messages are from the same place.'
+        : 'Two different places are two different questions.',
+      dimensions: {
+        semanticTarget: same ? 'MATCH' : 'MISMATCH',
+        cognitiveTask: 'MATCH',
         mechanicPayload: 'UNKNOWN',
       },
       isCrossScope,

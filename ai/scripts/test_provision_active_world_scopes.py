@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import json
+import os
 import unittest
 from unittest.mock import MagicMock
 
@@ -259,6 +261,59 @@ class TestPlanHashBindsTheTarget(unittest.TestCase):
             only=["puzzles"],
         )
         self.assertEqual(first.plan_hash(), second.plan_hash())
+
+
+class TestNewDraftWorld(unittest.TestCase):
+    """عالم الدول (owner, 2026-12-22): created as a draft, and only when named."""
+
+    def setUp(self):
+        self.client = MagicMock(spec=provisioner.TargetClient)
+        self.client.base_url = "http://localhost:3002"
+        self.client.environment = "local"
+        self.client.is_remote = False
+        self.client.list_worlds.return_value = []
+        self.client.list_scopes.return_value = []
+        self.client.create_world.side_effect = lambda payload: {"id": "w_world", **payload}
+        self.client.create_scope.side_effect = lambda wid, payload: {"id": f"id_{payload['slug']}", **payload}
+
+    def test_plans_one_draft_world_and_eight_draft_scopes(self):
+        plan = provisioner.build_plan(self.client, only=["world"])
+        self.assertTrue(plan.is_safe)
+        self.assertEqual([(w.action, w.slug, w.status) for w in plan.world_actions], [("CREATE", "world", "draft")])
+        self.assertEqual(len(plan.scope_actions), 8)
+        self.assertEqual({(s.action, s.status) for s in plan.scope_actions}, {("CREATE", "draft")})
+        # Planning writes nothing.
+        self.client.create_world.assert_not_called()
+        self.client.create_scope.assert_not_called()
+
+    def test_scope_keys_are_the_manifest_ones(self):
+        with open(os.path.join(os.path.dirname(__file__), "../.opencode/authoring-manifest.json"), encoding="utf-8") as f:
+            manifest = json.load(f)
+        plan = provisioner.build_plan(self.client, only=["world"])
+        self.assertEqual({s.slug for s in plan.scope_actions}, set(manifest["worlds"]["world"]["scopes"]))
+
+    def test_a_sweep_never_creates_it(self):
+        self.client.list_worlds.return_value = [
+            {"id": "w_vg", "name": "x", "slug": "video-games"},
+            {"id": "w_puz", "name": "y", "slug": "puzzles"},
+        ]
+        plan = provisioner.build_plan(self.client)
+        self.assertEqual(plan.world_actions, [])
+        self.assertEqual({s.world_slug for s in plan.scope_actions}, {"video-games", "puzzles"})
+
+    def test_scopes_go_under_the_world_it_created(self):
+        plan = provisioner.build_plan(self.client, only=["world"])
+        result = provisioner.execute_plan(self.client, plan)
+        self.assertEqual(self.client.create_world.call_args.args[0]["status"], "draft")
+        self.assertEqual({call.args[0] for call in self.client.create_scope.call_args_list}, {"w_world"})
+        self.assertEqual(len(result["scopes_created"]), 8)
+
+    def test_an_existing_world_is_reused_whatever_its_status(self):
+        self.client.list_worlds.return_value = [{"id": "w1", "name": "عالم الدول", "slug": "world", "status": "active"}]
+        plan = provisioner.build_plan(self.client, only=["world"])
+        self.assertEqual([w.action for w in plan.world_actions], ["EXISTS_IDENTICAL"])
+        provisioner.execute_plan(self.client, plan)
+        self.client.create_world.assert_not_called()
 
 
 def asdict_slug(action):
