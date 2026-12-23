@@ -250,6 +250,7 @@ describe('a batch of places', () => {
     // The place, its city, its country and «جبل»: one word is left to write.
     expect(prompt).toMatch(/Already forbidden: .*أوساكا.*يابانيين.*جبال/);
     expect(prompt).toContain('Giveaways to write: 1');
+    expect(prompt).not.toContain('one fewer if you give a city');
   });
 
   it('writes a place refused in an earlier batch only after the fresh ones', async () => {

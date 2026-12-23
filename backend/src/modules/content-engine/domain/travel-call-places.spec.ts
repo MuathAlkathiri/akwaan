@@ -7,6 +7,7 @@ import {
   assembleTravelCallPlace,
   placeDrawOrder,
   placeHistory,
+  travelCallAnswers,
   placeEntityId,
   readPlaceRecords,
   travelCallPlaceProblems,
@@ -357,6 +358,9 @@ describe('the forbidden words of the real lists', () => {
     ['jemaa-el-fnaa', 'دخان شوي وطبول وناس بالليل'],
     ['neuschwanstein', 'ماني قادر أوصف جماله'],
     ['bab-al-yaman', 'مدخل قديم والناس تدخل وتطلع'],
+    ['bab-al-yaman', 'ريحة كباب من بعيد'],
+    ['kuwait-towers', 'أشوفكم بكرة وعندي فكرة'],
+    ['venice-rialto', 'قوارب في القناة الكبرى'],
   ])('%s: «%s» can still be said', (key, message) =>
     expect(said(key, message, [ball, market])).toBeNull(),
   );
@@ -383,6 +387,57 @@ describe('the forbidden words of the real lists', () => {
       'خزان',
     ]);
     expect(payload.forbidden[2].forms).toContain('بروج عالية');
+  });
+
+  const wordsAt = (key: string, over: Record<string, unknown>) => {
+    const { record, scope } = lists.find((entry) => entry.key === key)!;
+    return assembleTravelCallPlace(record, scope, reply(over)).payload;
+  };
+
+  it('keeps every known word of a giveaway of two', () => {
+    const { forbidden } = wordsAt('big-ben', {
+      giveaways: [{ label: 'برج الساعة', forms: ['clock tower'] }],
+    });
+    expect(findForbidden('قدامي أبراج', forbidden)).toBe('برج');
+    expect(findForbidden('شفت tower', forbidden)).toBe('برج');
+  });
+
+  it('gives a giveaway its own slot when only part of it is forbidden', () => {
+    const { forbidden } = wordsAt('mount-fuji', {
+      giveaways: [{ label: 'قطار اليابان', forms: ['قطار'] }],
+    });
+    expect(findForbidden('ركبت قطار', forbidden)).toBe('قطار اليابان');
+  });
+
+  it('takes no slot for a city that is the country said again', () => {
+    const { forbidden } = wordsAt('kuwait-towers', {
+      city: { label: 'مدينة الكويت', forms: ['Kuwait City'] },
+      giveaways: [ball, tank],
+    });
+    expect(forbidden.map((word) => word.label)).toEqual([
+      'أبراج الكويت',
+      'الكويت',
+      'برج',
+      'كرة',
+      'خزان',
+    ]);
+  });
+
+  it('reads the photo for the names, not for a sign that says HOTEL', () => {
+    const answers = travelCallAnswers({
+      answerPayload: { mode: 'travel_call' },
+      mechanicPayload: wordsAt('marina-bay-sands', {
+        giveaways: [{ label: 'سفينة', forms: ['ship'] }],
+      }),
+    });
+    expect(answers).not.toContain('hotel');
+    expect(answers).toEqual(
+      expect.arrayContaining([
+        'Marina Bay Sands, Singapore',
+        'سنغافورة',
+        'ship',
+      ]),
+    );
   });
 
   it('keeps the spellings of both when city and country share a name', () => {

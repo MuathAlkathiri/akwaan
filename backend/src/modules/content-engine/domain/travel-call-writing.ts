@@ -89,7 +89,7 @@ const placeBlock = (plan: TravelCallPlan, index: number): string => {
   return [
     `### PLACE ${index}: ${plan.record.nameAr} (${plan.record.nameEn}) — ${plan.record.countryAr}`,
     `Already forbidden: ${fixed.flatMap((entry) => entry.forms).join('، ')}`,
-    `Giveaways to write: ${TRAVEL_CALL_MAX_FORBIDDEN - fixed.length}`,
+    `Giveaways to write: ${TRAVEL_CALL_MAX_FORBIDDEN - fixed.length}${plan.record.city ? '' : ' (one fewer if you give a city)'}`,
     `<article index="${index}">\n${plan.article.text}\n</article>`,
   ].join('\n');
 };

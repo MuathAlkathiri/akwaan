@@ -120,6 +120,26 @@ describe('the forbidden words of a place', () => {
     expect(findForbidden(text, OWN_AL)).toBe(label),
   );
 
+  /** Everyday words whose first letter is their own, not «ب» or «ف» or «ك». */
+  const BALL_AND_DOOR = [
+    { label: 'كرة', forms: ['كرة'] },
+    { label: 'باب', forms: ['باب'] },
+  ];
+
+  it.each(['أشوفكم بكرة', 'وبكرة نرجع', 'عندي فكرة', 'الفكرة حلوة', 'وكباب'])(
+    'leaves %s alone',
+    (text) => expect(findForbidden(text, BALL_AND_DOOR)).toBeNull(),
+  );
+
+  it.each([
+    ['وكرة', 'كرة'],
+    ['بالكرة', 'كرة'],
+    ['للباب', 'باب'],
+    ['بباب', 'باب'],
+  ])('still reads %s as %s', (text, label) =>
+    expect(findForbidden(text, BALL_AND_DOOR)).toBe(label),
+  );
+
   it('never matches an empty spelling', () => {
     expect(
       findForbidden('كلام', [{ label: 'x', forms: ['', '…'] }]),

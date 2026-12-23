@@ -18,8 +18,16 @@ export interface ForbiddenWord {
 const withoutArticle = (word: string): string =>
   /^(ال|لل)./u.test(word) ? word.slice(2) : word;
 
+/**
+ * Everyday words, folded, whose first letter only looks like a prefix:
+ * «بكرة» (tomorrow) is not «ب» and «كرة», nor «كباب» «ك» and «باب».
+ */
+const NEVER_SPLIT: ReadonlySet<string> = new Set(['بكره', 'فكره', 'كباب']);
+
 /** A word as written, and with what Arabic hangs on its front taken off. */
 function readingsOf(word: string): ReadonlySet<string> {
+  if (NEVER_SPLIT.has(word.replace(/^[وف]?(?:ال)?(?=.{4})/u, '')))
+    return new Set([word]);
   const bases = [word];
   if (/^[وفبلك]./u.test(word)) bases.push(word.slice(1));
   // «وبالقاهرة»: joined to the sentence, then to the place.

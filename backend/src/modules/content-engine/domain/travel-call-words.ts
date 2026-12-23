@@ -8,6 +8,8 @@ import type { ForbiddenWord } from '../../world-content/domain/travel-call-forbi
  */
 
 /**
+ * «كبري» is not here: folded, it is the «الكبرى» of Venice's own canal.
+ *
  * One idea per row, the first word being its label. A place whose name (or
  * `kind`) is one of these has it forbidden, and a giveaway of the model's that
  * is one of these gets the whole row.
@@ -27,7 +29,7 @@ const WORD_FAMILIES: readonly (readonly string[])[] = [
   'نافورة، نوافير، نافورات، fountain، fountains',
   'ساحة، ساحات، ساحتين، ميدان، ميادين، square، plaza',
   'سوق، أسواق، سوقين، بازار، market، markets، souq، souk، bazaar',
-  'جسر، جسور، جسرين، كبري، كوبري، كباري، bridge، bridges',
+  'جسر، جسور، جسرين، كوبري، كباري، bridge، bridges',
   'بوابة، بوابات، باب، أبواب، بيبان، gate، gates',
   'صخرة، صخرتين، صخور، صخر، rock، rocks',
   'فندق، فنادق، hotel، hotels',
@@ -68,7 +70,7 @@ const COUNTRY_WORDS: Readonly<Record<string, string>> = {
   FRA: 'فرنسي، فرنسية، فرنسيين، France، French',
   ITA: 'إيطالي، إيطالية، إيطاليين، طليان، Italy، Italian',
   ESP: 'إسباني، إسبانية، إسبان، إسبانيين، Spain، Spanish',
-  DEU: 'ألماني، ألمانية، ألمان، Germany، German',
+  DEU: 'ألماني، ألمانية، ألمان، ألمانيين، Germany، German',
   CHE: 'سويسري، سويسرية، سويسريين، Switzerland، Swiss',
   AUT: 'نمساوي، نمساوية، نمساويين، Austria، Austrian',
   NLD: 'هولندي، هولندية، هولنديين، Netherlands، Holland، Dutch',

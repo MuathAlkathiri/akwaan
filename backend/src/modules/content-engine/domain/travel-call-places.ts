@@ -215,18 +215,23 @@ function addTo(words: ForbiddenWord[], next: ForbiddenWord): ForbiddenWord[] {
 }
 
 /**
- * A word of the model's. «أبراج» is «برج» and «سوق واقف» holds «واقف»: what is
- * forbidden already takes no second slot, and what we know every spelling of
- * gets them all.
+ * A giveaway of the model's. «أبراج» is «برج»: a word we know every spelling
+ * of gets them all, and what is forbidden already takes no second slot.
  */
-function addSpoken(words: ForbiddenWord[], next: ForbiddenWord): void {
-  const family = next.label.split(/\s+/u).map(wordFamilyOf).find(Boolean);
-  const covered = findForbidden(next.label, words);
+function addGiveaway(words: ForbiddenWord[], next: ForbiddenWord): void {
+  const parts = next.label.split(/\s+/u);
+  const families = parts.flatMap((part) => wordFamilyOf(part) ?? []);
+  // «برج الساعة» where «ساعة» is forbidden: «برج» is what is left to add.
+  const fresh = families.filter(
+    ({ label }) => !words.some((word) => word.label === label),
+  );
+  const covered =
+    parts.length === 1 && !families.length
+      ? findForbidden(next.label, words)
+      : null;
   addTo(words, {
-    label: covered ?? family?.label ?? next.label,
-    forms: covered
-      ? next.forms
-      : uniqueWords([...(family?.forms ?? []), ...next.forms]),
+    label: covered ?? (fresh[0] ?? families[0])?.label ?? next.label,
+    forms: uniqueWords([...fresh.flatMap(({ forms }) => forms), ...next.forms]),
   });
 }
 
@@ -252,11 +257,16 @@ export function assembleTravelCallPlace(
   spell(record.countryAr, listOf(reply.countryForms));
   // The list's city, not the model's: a thin reply must not leave it sayable.
   const city = word(reply.city);
-  if (!record.city) addSpoken(forbidden, city);
+  if (!record.city)
+    // «مدينة الكويت» is «الكويت» again.
+    addTo(forbidden, {
+      ...city,
+      label: findForbidden(city.label, forbidden) ?? city.label,
+    });
   else if (normalizeAnswer(city.label) === normalizeAnswer(record.city.label))
     spell(record.city.label, city.forms);
   for (const giveaway of listOf(reply.giveaways))
-    addSpoken(forbidden, word(giveaway));
+    addGiveaway(forbidden, word(giveaway));
   forbidden.splice(TRAVEL_CALL_MAX_FORBIDDEN);
   const clues = listOf(reply.clues).map(recordOf);
   return {
@@ -360,8 +370,9 @@ export function travelCallPlaceProblems(
 }
 
 /**
- * What the photo must not say in writing: every spelling of every forbidden
- * word, which includes the place's own name. Empty for any other draft.
+ * What the photo must not say in writing: every spelling of the forbidden
+ * words, which include the place's own name, but for the sort of thing it is
+ * («فندق»): a HOTEL sign names no place. Empty for any other draft.
  */
 export function travelCallAnswers(draft: unknown): string[] {
   const { answerPayload, mechanicPayload } = (draft ?? {}) as {
@@ -371,7 +382,9 @@ export function travelCallAnswers(draft: unknown): string[] {
   if (answerPayload?.mode !== 'travel_call') return [];
   return [
     ...new Set(
-      (mechanicPayload?.forbidden ?? []).flatMap((word) => word.forms),
+      (mechanicPayload?.forbidden ?? [])
+        .filter((word) => !wordFamilyOf(word.label))
+        .flatMap((word) => word.forms),
     ),
   ];
 }
