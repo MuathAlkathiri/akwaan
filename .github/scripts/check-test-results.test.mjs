@@ -38,6 +38,8 @@ const ENDINGS = {
   empty: "",
   emptygroup: "describe('a', () => {});",
   allskipped: "describe.skip('a', () => { it('one', () => {}); });",
+  only: `it.only('runs', () => {});
+  it('is left out', () => { expect(1).toBe(2); });`,
   beforeall: `describe('a', () => {
     beforeAll(() => { throw new Error('no database'); });
     it('one', () => {});
@@ -52,6 +54,12 @@ const ENDINGS = {
   });`,
   unhandled: `it('one', async () => {
     setTimeout(() => Promise.reject(new Error('late rejection')), 5);
+    await new Promise((done) => setTimeout(done, 30));
+  });`,
+  lateafterskip: `it('one', () => {});
+  it.skip('two', () => {});
+  afterAll(async () => {
+    setTimeout(() => { throw new Error('closed twice'); }, 5);
     await new Promise((done) => setTimeout(done, 30));
   });`,
   shaky: `let tries = 0;
@@ -146,15 +154,13 @@ function report(runner, ...files) {
 
 /** Every line a list could hold for these results. */
 const everyName = ({ testResults }) =>
-  testResults.flatMap(({ name, assertionResults }) => {
-    const file = path.relative(lab, name);
-    return [
-      file,
-      ...assertionResults.map(({ ancestorTitles, title }) =>
-        [file, ...ancestorTitles.filter(Boolean), title].join(" › "),
+  testResults.flatMap(({ name, assertionResults }) =>
+    assertionResults.map(({ ancestorTitles, title }) =>
+      [path.relative(lab, name), ...ancestorTitles.filter(Boolean), title].join(
+        " › ",
       ),
-    ];
-  });
+    ),
+  );
 
 /** A throwaway repository with result files and lists of known failures. */
 function run(t, { args, results = {}, known = {}, testFiles = [] }) {
@@ -234,6 +240,8 @@ const MIXED = [
   "backend/src/mixed.spec.ts › group › fails",
   "backend/src/mixed.spec.ts › group › same name",
   "backend/src/mixed.spec.ts › group › has a name on two lines",
+  "backend/src/mixed.spec.ts › group › is skipped",
+  "backend/src/mixed.spec.ts › group › is a todo",
 ];
 
 test("a job passes when every test passes", (t) => {
@@ -289,6 +297,7 @@ for (const [suite, runner, endings] of [
       emptygroup: "must contain at least one test",
       afterall: "close failed",
       failandhook: "close failed",
+      lateafterskip: "closed twice",
       killed: "SIGKILL",
     },
   ],
@@ -304,6 +313,7 @@ for (const [suite, runner, endings] of [
       afterall: "close failed",
       failandhook: "close failed",
       unhandled: "late rejection",
+      lateafterskip: "closed twice",
       memory: "out of memory",
     },
   ],
@@ -321,13 +331,23 @@ for (const [suite, runner] of [
   ["backend-unit", "jest"],
   ["frontend", "vitest"],
 ]) {
-  test(`${runner}: a file with every test skipped counts only when the file itself is listed`, (t) => {
+  test(`${runner}: a skipped test needs a line on the list, like a failure`, (t) => {
     const content = report(runner, "ok", "allskipped");
-    const [file, ...itsTests] = everyName(report(runner, "allskipped"));
-    assertRed(job(t, suite, content, { known: itsTests }), file, "ran no test");
-    assertGreen(job(t, suite, content, { known: [file] }));
+    const [name] = everyName(report(runner, "allskipped"));
+    assertRed(job(t, suite, content), `Newly skipped: ${name}`);
+    assertGreen(job(t, suite, content, { known: [name] }));
   });
 }
+
+test("a broken file is one problem, also when its tests never ran", (t) => {
+  const ended = job(t, "frontend", report("vitest", "ok", "beforeall"));
+  assertRed(ended, "RED: 1 problem,", "no database");
+});
+
+test("a forgotten `.only` fails the job, with the names of the tests it leaves out", (t) => {
+  const ended = job(t, "backend-unit", report("jest", "ok", "only"));
+  assertRed(ended, "Newly skipped: backend/src/only.spec.ts › is left out");
+});
 
 test("vitest: a report without the errors outside the tests fails the job", (t) => {
   const plain = report("vitest", "ok");
@@ -342,10 +362,10 @@ test("a command that failed although every test passed fails the job", (t) => {
   );
 });
 
-test("a listed file of skipped tests does not explain a command that failed", (t) => {
+test("a listed skipped test does not explain a command that failed", (t) => {
   assertRed(
     job(t, "backend-unit", report("jest", "ok", "allskipped"), {
-      known: ["backend/src/allskipped.spec.ts"],
+      known: ["backend/src/allskipped.spec.ts › a › one"],
       outcome: "failure",
     }),
     /although no test did/,
@@ -517,23 +537,6 @@ test("the report keeps the line of a test that fails only sometimes, unless it i
   );
 });
 
-test("the report asks to remove a listed test that is skipped now", (t) => {
-  const { advice } = adviceOn(
-    t,
-    "backend/src/mixed.spec.ts › group › is skipped",
-    {
-      results: { "backend-unit-2.json": report("jest", "mixed") },
-      testFiles: ["backend/src/mixed.spec.ts"],
-    },
-  );
-  assert.match(advice, /^Skipped now: /);
-});
-
-test("the report asks to remove a listed file that runs its tests again", (t) => {
-  const { advice } = adviceOn(t, "backend/src/ok.spec.ts");
-  assert.match(advice, /^Runs its tests again: /);
-});
-
 test("the report gives no advice on the tests of a file that did not run", (t) => {
   const lost = adviceOn(t, "backend/src/lost.spec.ts › one", {
     testFiles: ["backend/src/lost.spec.ts"],
@@ -560,6 +563,25 @@ test("test files that no job ran fail the report, as one problem", (t) => {
   );
 });
 
+test("a test file whose name no runner looks for fails the report", (t) => {
+  for (const file of [
+    "backend/src/lost.test.ts",
+    "backend/scripts/lost.spec.mjs",
+    "backend/test/integration/lost.spec.ts",
+    "frontend/src/lost.spec.tsx",
+  ]) {
+    assertRed(whole(t, { testFiles: [file] }), "RED: 1 problem,", file);
+  }
+});
+
+test("browser tests and files that only sound like a test may stay out", (t) => {
+  assertGreen(
+    whole(t, {
+      testFiles: ["frontend/e2e/game.spec.ts", "frontend/src/mic-test.tsx"],
+    }),
+  );
+});
+
 test("a run without any results fails the report", (t) => {
   assertRed(
     run(t, {
@@ -573,6 +595,9 @@ test("a run without any results fails the report", (t) => {
 
 for (const result of ["failure", "cancelled", "skipped"]) {
   test(`a job that ended as «${result}» fails the report`, (t) => {
-    assertRed(whole(t, { jobs: { checks: result } }), `checks: ${result}`);
+    assertRed(
+      whole(t, { jobs: { checks: result } }),
+      `checks: ${result}\n    Its own log says why.`,
+    );
   });
 }

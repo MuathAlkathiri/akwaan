@@ -6,13 +6,13 @@ from the repository root; do not create nested lockfiles.
 ## Tests on GitHub
 
 Every pull request to `staging` or `main` runs the test suites on GitHub's
-machines, in about eight minutes: backend unit, backend integration with MongoDB,
+machines, in six to eight minutes: backend unit, backend integration with MongoDB,
 frontend, and one job for types, frontend lint, the API contract and both builds
 (`.github/workflows/tests.yml`). A run tests the branch merged into its base.
 
 **Push, and read the result there. Do not run a full suite on the laptop**, nor
-`npm run verify`, which runs them all: on 2026-12-23 that froze it. Run only the test
-files you are changing:
+`npm run verify`, which runs several: on 2026-12-23 full runs froze it. Run only the
+test files you are changing:
 
 ```bash
 npm run test --workspace backend -- path/to/file.spec.ts
@@ -26,31 +26,39 @@ gh pr checks <pull request>       # which jobs are red, with the number of the r
 gh run view <run> --log-failed    # what made them red
 ```
 
-`Report` is the verdict. It counts each suite and repeats every reason for red:
+`Report` is the verdict. It counts each suite and names what made the run red:
 
-- `New failure: <test>`: a test failed that is not on a list of known failures.
-- Anything else, such as `It could not run` or `did not run`: a file or a whole
-  suite broke. No list excuses that.
+- `New failure`: a test failed that is not on a list of known failures.
+- `Newly skipped`: a test did not run, because of a `.skip`, or a `.only` next to it.
+- `Job checks: failure`: types, lint, the API contract or a build. The log of that job
+  says which.
+- Anything else, such as `It could not run` or `did not run`: a file or a whole suite
+  broke, or no suite looks for a test file with that name. No list excuses that.
 
-No run at all usually means that the branch conflicts with its base: merge the base
-into it and push. If a failure has nothing to do with your change, run the failed
-jobs once more with `gh run rerun <run> --failed`. A test that then passes is
-unstable: say so in the pull request. Frontend tests get two more tries on their own,
-and `Report` warns `Needed another try` with the name of a test that used one.
+If there is no run at all, merge the base into the branch and push. Usually the two
+conflict, or the pull request got another base after its last push.
+
+If a failure has nothing to do with your change, run the failed jobs once more with
+`gh run rerun <run> --failed`. A test that then passes is unstable: say so in the pull
+request. A re-run tests the same merge again, so if the base was repaired since, merge
+it and push instead.
+
+`Needed another try` is a warning about a frontend test that passed only on its second
+or third try. Look into it when your change touches that screen.
 
 ### Known failures
 
-`.github/known-failures/` names the tests that already fail on `main`, one per
-line, and only a failure that is not there turns a run red.
+`.github/known-failures/` names the tests that already fail on `main`, or are skipped
+there on purpose, one per line. They leave a run green; any other test turns it red.
 
 - Fix a listed test and you delete its line. When one passes again, `Report` stays
   green and warns `This line can go`: delete it in your pull request.
 - A new line hides a failure. Add one only for a test that also fails without your
-  change, and say so in the pull request.
+  change, or that you skip on purpose, and say so in the pull request.
 - `[sometimes]` marks a test that fails in some runs and passes in others.
-- A file name alone is a file whose tests are all skipped on purpose.
 - The lists hold names, not reasons: a listed test that starts to fail for another
-  reason stays green. Read its failure when you change what it covers.
+  reason, such as a broken `beforeAll`, stays green. Read its failure when you change
+  what it covers.
 
 ## Fast, deterministic verification
 

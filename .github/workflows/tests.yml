@@ -79,7 +79,8 @@ jobs:
         with:
           name: ${{ github.job }}-${{ matrix.shard }}
           path: ${{ runner.temp }}/${{ github.job }}-${{ matrix.shard }}.json
-          retention-days: 14
+          # GitHub can run failed jobs again for 30 days, and `Report` reads all of them.
+          retention-days: 30
           overwrite: true
 
   backend-unit:

@@ -1,11 +1,14 @@
 // Decides whether the tests that ran on GitHub count as a pass.
 //
-// Some tests fail on `main` today. They are listed by name, one per line, in
-// .github/known-failures/<suite>.txt, and only a failure that is not listed
-// turns the check red. `[sometimes]` before a name marks a test that also passes
-// now and then. A file name alone is a file whose tests are all skipped on
-// purpose. The lists excuse nothing else: a file that could not run, a broken
-// hook, a worker that died and a missing report are always red.
+// Some tests fail on `main` today, and a few are skipped on purpose. They are
+// listed by name, one per line, in .github/known-failures/<suite>.txt. A test
+// that did not pass and is not listed turns the check red. `[sometimes]` before a
+// name marks a test that also passes now and then.
+//
+// The lists excuse nothing else: a file that could not run, an error outside its
+// tests, a missing report and a test file that no job ran are always red. Jest
+// hides two things from this check: a broken `beforeAll` looks like a failure of
+// each test it was meant for, and a worker that died is replaced without a word.
 //
 //   check-test-results.mjs job --suite <suite> --results <file> --outcome <success or failure>
 //   check-test-results.mjs report --results <folder> --jobs <the `needs` context as JSON>
@@ -21,15 +24,15 @@ import { parseArgs } from "node:util";
 const SUITES = {
   "backend-unit": {
     title: "Backend unit",
-    files: ["backend/src/**/*.spec.ts"],
+    folders: ["backend", ":!backend/test/integration"],
   },
   "backend-integration": {
     title: "Backend integration",
-    files: ["backend/test/integration/**/*.integration-spec.ts"],
+    folders: ["backend/test/integration"],
   },
   frontend: {
     title: "Frontend",
-    files: ["frontend/src/**/*.test.ts", "frontend/src/**/*.test.tsx"],
+    folders: ["frontend", ":!frontend/e2e"],
     vitest: true,
   },
 };
@@ -64,8 +67,11 @@ function errorsAround(result, outside, vitest) {
     const own = outside.filter(({ file }) => file === result.name);
     return own.map(({ message }) => message);
   }
-  const failed = /Test suite failed to run/.test(result.message);
-  return failed ? [result.message] : [];
+  if (/Test suite failed to run/.test(result.message)) return [result.message];
+  // Jest leaves a late error with the last test it saw, even a skipped one.
+  return result.assertionResults.flatMap((test) =>
+    test.status === "failed" ? [] : (test.failureMessages ?? []),
+  );
 }
 
 /** Why no list can excuse a file, or null when its tests speak for themselves. */
@@ -83,9 +89,9 @@ function whyBroken({ status, assertionResults: tests }, errors, vitest) {
   return null;
 }
 
-/** One report as named tests, files that ran none, and what is always red. */
+/** One report as files, named tests and what is always red. */
 function readReport(file, suite) {
-  const found = { files: [], tests: [], idle: [], problems: [] };
+  const found = { files: [], tests: [], problems: [] };
   const { vitest } = SUITES[suite];
   let report;
   try {
@@ -128,9 +134,6 @@ function readReport(file, suite) {
     if (broken) {
       const detail = errors.join("\n") || result.message;
       found.problems.push({ what: `${broken}: ${name}`, file: name, detail });
-    } else if (!count(tests, "passed", "failed")) {
-      const message = "It ran no test: all of them are skipped.";
-      found.idle.push({ file: name, id: name, message });
     }
   }
   // A worker that dies leaves an error that names no file.
@@ -144,34 +147,38 @@ function readReport(file, suite) {
   return found;
 }
 
-/** Splits what failed into listed and new, and keeps the lines nothing needed. */
-function compare({ tests, idle }, known) {
+/** The files that are a problem already, whatever their tests say. */
+const brokenFiles = ({ problems }) => new Set(problems.map(({ file }) => file));
+
+/** Splits what did not pass into listed and new, and keeps the unused lines. */
+function compare(found, known) {
   const lines = new Map();
   for (const entry of known) {
     lines.set(entry.id, [...(lines.get(entry.id) ?? []), entry]);
   }
   const listed = [];
   const fresh = [];
-  const failed = tests.filter(({ status }) => status === "failed");
-  for (const failure of [...failed, ...idle]) {
-    // Each line excuses one failure, so a second test of the same name is new.
-    (lines.get(failure.id)?.pop() ? listed : fresh).push(failure);
+  const broken = brokenFiles(found);
+  const judged = found.tests.filter(
+    ({ status, file }) =>
+      status === "failed" || (status !== "passed" && !broken.has(file)),
+  );
+  for (const test of judged) {
+    // Each line excuses one test, so a second one of the same name is new.
+    (lines.get(test.id)?.pop() ? listed : fresh).push(test);
   }
   const unused = [...lines.values()].flat().sort((a, b) => a.line - b.line);
   return { listed, fresh, unused };
 }
 
-const asProblem = ({ id, file, message }) => ({
-  what: `New failure: ${id}`,
+const asProblem = ({ id, file, status, message }) => ({
+  what: `${status === "failed" ? "New failure" : "Newly skipped"}: ${id}`,
   file,
   detail: message,
 });
 
-/** A failed test, and not a file whose tests are all skipped. */
-const isTest = ({ status }) => status === "failed";
-
-const count = (tests, ...statuses) =>
-  tests.filter(({ status }) => statuses.includes(status)).length;
+const count = (tests, wanted) =>
+  tests.filter(({ status }) => status === wanted).length;
 
 function printProblems(problems, lines) {
   for (const { what, detail } of problems) {
@@ -214,7 +221,7 @@ function judgeJob({ suite, results, outcome }) {
   } else if (
     outcome === "failure" &&
     !problems.length &&
-    !listed.some(isTest)
+    !count(listed, "failed")
   ) {
     problems.push({
       what: "The test command failed although no test did",
@@ -224,10 +231,10 @@ function judgeJob({ suite, results, outcome }) {
 
   console.log(
     `${SUITES[suite].title}: ${found.files.length} files, ${found.tests.length} tests, ` +
-      `${count(found.tests, "passed")} passed, ${listed.length} known failures, ${fresh.length} new failures.`,
+      `${count(found.tests, "passed")} passed, ${listed.length} on the list, ${fresh.length} new.`,
   );
   printProblems(problems, 25);
-  verdict(problems, `no failure outside ${listOf(suite)}.`);
+  verdict(problems, `every test passed or is in ${listOf(suite)}.`);
   annotate(
     "error",
     problems.map(({ what, file, detail }) => ({
@@ -238,37 +245,34 @@ function judgeJob({ suite, results, outcome }) {
   );
 }
 
+/** Every file named like a test, also when no runner looks for such a name. */
 function testFilesOf(suite) {
-  const patterns = SUITES[suite].files.map((pattern) => `:(glob)${pattern}`);
-  return execFileSync("git", ["ls-files", "-z", "--", ...patterns], {
+  const { folders } = SUITES[suite];
+  return execFileSync("git", ["ls-files", "-z", "--", ...folders], {
     cwd: root,
     encoding: "utf8",
   })
     .split("\0")
-    .filter(Boolean);
+    .filter((file) => /\.(integration-)?(spec|test)\.[cm]?[jt]sx?$/.test(file));
 }
 
 /** The lines that can go, but only from files that ran to their end. */
-function removable(suite, unused, { files, tests, problems }, allFiles) {
-  const statuses = new Map(tests.map(({ id, status }) => [id, status]));
-  const broken = new Set(problems.map(({ file }) => file));
-  const reason = (id) => {
-    if (files.includes(id)) return "Runs its tests again";
-    if (!statuses.has(id)) return "No such test";
-    return statuses.get(id) === "passed" ? "Passes again" : "Skipped now";
-  };
+function removable(suite, unused, found, allFiles) {
+  const ran = new Set(found.tests.map(({ id }) => id));
+  const broken = brokenFiles(found);
   return unused
     .filter(({ id, sometimes }) => {
-      if (sometimes && statuses.get(id) === "passed") return false;
+      if (sometimes && ran.has(id)) return false;
       const [file] = id.split(" › ");
       return (
-        !allFiles.includes(file) || (files.includes(file) && !broken.has(file))
+        !allFiles.includes(file) ||
+        (found.files.includes(file) && !broken.has(file))
       );
     })
     .map(({ id, line }) => ({
       file: listOf(suite),
       line,
-      text: `${reason(id)}: ${id}`,
+      text: `${ran.has(id) ? "Passes again" : "No such test"}: ${id}`,
     }));
 }
 
@@ -281,7 +285,6 @@ function judgeSuite(suite, folder) {
   const found = {
     files: all("files"),
     tests: all("tests"),
-    idle: all("idle"),
     problems: all("problems"),
   };
   const { listed, fresh, unused } = compare(found, readKnownFailures(suite));
@@ -289,6 +292,9 @@ function judgeSuite(suite, folder) {
   const allFiles = testFilesOf(suite);
   const missing = allFiles.filter((file) => !found.files.includes(file));
   const problems = [...found.problems, ...fresh.map(asProblem)];
+  const passed = count(found.tests, "passed");
+  const knownFailures = count(listed, "failed");
+  const newFailures = count(fresh, "failed");
   if (missing.length) {
     problems.push({
       what: `${SUITES[suite].title}: ${missing.length} of ${allFiles.length} test files did not run`,
@@ -306,10 +312,10 @@ function judgeSuite(suite, folder) {
       SUITES[suite].title,
       found.files.length,
       found.tests.length,
-      count(found.tests, "passed"),
-      listed.filter(isTest).length,
-      fresh.filter(isTest).length,
-      count(found.tests, "pending", "skipped", "todo", "disabled"),
+      passed,
+      knownFailures,
+      newFailures,
+      found.tests.length - passed - knownFailures - newFailures,
     ],
   };
 }
@@ -325,7 +331,10 @@ function judgeRun({ results, jobs }) {
     // A test job fails because of its suite's problems, which are already here.
     const explained = suites.some((s) => s.suite === name && s.problems.length);
     if (result !== "success" && !explained) {
-      problems.push({ what: `Job ${name}: ${result}` });
+      problems.push({
+        what: `Job ${name}: ${result}`,
+        detail: "Its own log says why.",
+      });
     }
   }
   const notes = [
@@ -359,7 +368,7 @@ function judgeRun({ results, jobs }) {
     console.log(`\n${heading}:`);
     for (const entry of entries) console.log(`  ${withPlace(entry)}`);
   }
-  verdict(problems, "no failure outside the lists, and every test file ran.");
+  verdict(problems, "every test file ran, and every test passed or is listed.");
   for (const { title, entries } of notes) {
     annotate(
       "warning",

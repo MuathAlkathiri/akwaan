@@ -152,5 +152,7 @@ backend/test/integration/unified-match-preflight.integration-spec.ts › Unified
 [sometimes] backend/test/integration/la-tahriqha-typed.integration-spec.ts › لا تحرقها typed lifecycle integration › a typed challenge runs three dishes to a winner
 [sometimes] backend/test/integration/match-api.integration-spec.ts › Match API integration › hides controller-only Match actions from participants
 
-# Every test in this file is skipped on purpose while ركّبها is retired.
-backend/test/integration/rakkibha.integration-spec.ts
+# Skipped on purpose while ركّبها is retired.
+backend/test/integration/rakkibha.integration-spec.ts › Rakkibha race integration › fair-start: hides every private view and arms no clock until activation, then reveals only to the right holder
+backend/test/integration/rakkibha.integration-spec.ts › Rakkibha race integration › keeps private roles, actor-local correctness, penalty, progression, and reconnect stable for three players
+backend/test/integration/rakkibha.integration-spec.ts › Rakkibha race integration › never gives a two-player reference holder any candidates
