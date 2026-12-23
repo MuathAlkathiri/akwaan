@@ -43,7 +43,7 @@ Item is one place, in the Scope of its country.
 |---|---|
 | `variant: 'travel-call'`, `mapKey` (the Scope's key) | the engine |
 | `placeName`, `country`, `lat`, `lng`, `positionSource` | **the places list**, never a model |
-| `forbidden` — 3 to 5 of `{ label, forms[] }` | a model, then checked |
+| `forbidden` — 3 to 5 of `{ label, forms[] }` | the place, city and country from the list; the rest a model, then checked |
 | `clues` — exactly 3, hard to easy | a model, then checked |
 | `clueSources` — at least one address | the fact check |
 
@@ -52,6 +52,8 @@ Item is one place, in the Scope of its country.
 ## The place
 - `content-sources/world/<scope>/places.json`; `python3 ai/scripts/check_travel_call_places.py`
   must pass on it.
+- `telling` holds what gives the place away on its own («خليفة»), and `city` its city with
+  its spellings. A clue that says any of them is refused.
 - One spot a Saudi family has heard of or seen. Not a country, a river or a wall.
 - No two places inside one 3-point ring.
 - «برج إيفل» belongs to the how-to-play example and stays out.
