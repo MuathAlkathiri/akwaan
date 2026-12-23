@@ -147,6 +147,13 @@ export class CandidateApprovalDto {
   @IsOptional()
   @IsBoolean()
   readyPublicationAuthorized?: boolean;
+  /**
+   * The page drew what the search found against the question beside this tap.
+   * Never implied: a page that does not send it did not show it.
+   */
+  @IsOptional()
+  @IsBoolean()
+  searchContradictionShown?: boolean;
   @IsOptional()
   @IsIn(['HUMAN_DIRECT_REVIEW'])
   assessmentBasis?: 'HUMAN_DIRECT_REVIEW';
@@ -209,6 +216,13 @@ export class CandidateRejectionDto {
 
 export class CreateCandidateDraftDto {
   @IsInt() @Min(0) expectedRevision!: number;
+  /**
+   * The page drew what the search found against the question beside this tap.
+   * Never implied: a page that does not send it did not show it.
+   */
+  @IsOptional()
+  @IsBoolean()
+  searchContradictionShown?: boolean;
 }
 
 export class BulkApproveAndPublishItemDto {
@@ -229,6 +243,14 @@ export class BulkApproveAndPublishItemDto {
   @IsOptional()
   @IsBoolean()
   approveComposerMedia?: boolean;
+
+  /**
+   * The page drew what the search found against the question beside this tap.
+   * Never implied: a page that does not send it did not show it.
+   */
+  @IsOptional()
+  @IsBoolean()
+  searchContradictionShown?: boolean;
 }
 
 export class BulkApproveAndPublishDto {
