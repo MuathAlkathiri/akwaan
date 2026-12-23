@@ -82,6 +82,42 @@ jobs:
           retention-days: 30
           overwrite: true
 
+  # Proof only, removed in the next commit: the toss forced to each team in turn.
+  coin-toss:
+    name: Coin toss won by team ${{ matrix.side }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [0, 1]
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - name: Start MongoDB
+        run: |
+          docker compose -f docker-compose.test.yml up --detach --wait mongodb-test
+          container=$(docker compose -f docker-compose.test.yml ps --quiet mongodb-test)
+          address=$(docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$container")
+          echo "$address mongodb-test" | sudo tee -a /etc/hosts
+      - name: Force the toss
+        run: |
+          file=backend/src/modules/match/application/match.use-cases.ts
+          sed -i 's/const roll = randomInt(0, teams.length);/const roll = ${{ matrix.side }};/' "$file"
+          grep -n 'const roll = ${{ matrix.side }};' "$file"
+      - name: Tests
+        env:
+          NODE_ENV: test
+          MONGODB_URI: mongodb://mongodb-test:27017/akwaan_integration_test?replicaSet=rs0
+          TEST_MONGODB_URI: mongodb://mongodb-test:27017/akwaan_integration_test?replicaSet=rs0
+          JWT_SECRET: github-integration-only-secret
+          LAUNCH_CAMPAIGN_ENDS_AT: "2026-01-01T00:00:00.000Z"
+        run: >
+          npm run test:integration --workspace backend --
+          --forceExit --verbose
+          bomb-board-lifecycle combo-lifecycle la-tahriqha-lifecycle unified-match-preflight
+
   backend-unit:
     name: Backend unit ${{ matrix.shard }}
     runs-on: ubuntu-latest
