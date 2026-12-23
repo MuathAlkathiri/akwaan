@@ -239,12 +239,13 @@ export function travelCallPlaceProblems(
       ? {
           ...problem,
           // The writer gets one more try, so it is told which word to drop.
-          detail: payload.clues
-            .flatMap(({ ar }, index) => {
-              const said = findForbidden(ar, payload.forbidden);
-              return said ? [`clue ${index + 1} says «${said}»`] : [];
-            })
-            .join('; ') || problem.detail,
+          detail:
+            payload.clues
+              .flatMap(({ ar }, index) => {
+                const said = findForbidden(ar, payload.forbidden);
+                return said ? [`clue ${index + 1} says «${said}»`] : [];
+              })
+              .join('; ') || problem.detail,
         }
       : problem,
   );
