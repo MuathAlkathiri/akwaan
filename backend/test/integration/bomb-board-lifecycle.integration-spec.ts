@@ -46,7 +46,10 @@ import {
   GAMEPLAY_RUNTIME_REPOSITORY,
   GameplayRuntimeRepository,
 } from '../../src/modules/live-game-sessions/domain/gameplay-runtime.repository';
-import { BOMB_MODE_KEY } from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
+import {
+  BOMB_BOOM_PHASE,
+  BOMB_MODE_KEY,
+} from '../../src/modules/live-game-sessions/domain/bomb-gameplay.plugin';
 import {
   LIVE_GAME_SESSION_REPOSITORY,
   LiveGameSessionRepository,
@@ -691,6 +694,44 @@ describe('Bomb board lifecycle integration', () => {
     );
   };
 
+  /**
+   * Watches the final boom to its end.
+   *
+   * A clock that runs out does not complete the challenge at once: the boom
+   * holds the room first (owner playtest 2026-12-18), with the challenge still
+   * open and nothing scored, and then the server alone completes it. No client
+   * command is sent here.
+   */
+  const boomOver = async (sessionId: string) => {
+    const until = async (
+      reached: (
+        runtime: NonNullable<Awaited<ReturnType<typeof rawRuntime>>>,
+      ) => boolean,
+    ) => {
+      const giveUpAt = Date.now() + 10_000;
+      let runtime = (await rawRuntime(sessionId))!;
+      while (!reached(runtime) && Date.now() < giveUpAt) {
+        await settle(50);
+        runtime = (await rawRuntime(sessionId))!;
+      }
+      return runtime;
+    };
+    const boom = await until(
+      ({ state }) => state.activeRound?.modeState.phase === BOMB_BOOM_PHASE,
+    );
+    expect(boom.state.activeRound?.modeState.phase).toBe(BOMB_BOOM_PHASE);
+    expect(['completed', 'cancelled']).not.toContain(String(boom.status));
+    expect(boom.state.completedRounds).toHaveLength(0);
+    const boomUntil = Date.parse(String(boom.state.runtimeState.boomUntil));
+
+    const finished = await until(({ status }) =>
+      ['completed', 'cancelled'].includes(String(status)),
+    );
+    expect(['completed', 'cancelled']).toContain(String(finished.status));
+    // The room saw all of it.
+    expect(Date.now()).toBeGreaterThanOrEqual(boomUntil);
+  };
+
   const bombRunning = async (sessionId: string) => {
     await createUnified(sessionId);
     await launch(sessionId, WorldChallengeSlotKey.SLOT_1, bombItemIds);
@@ -1220,6 +1261,8 @@ describe('Bomb board lifecycle integration', () => {
       await activeActor(sessionId, participants),
       'skip',
     );
+    await boomOver(sessionId);
+    await settle();
 
     // The mechanic resolved, through the same verdict a timeout produces.
     const runtime = (await rawRuntime(sessionId))!;
@@ -1266,7 +1309,8 @@ describe('Bomb board lifecycle integration', () => {
       await activeActor(sessionId, participants),
       'skip',
     );
-    // Wait past the instant the armed timer was due to fire.
+    await boomOver(sessionId);
+    // And well past the instant the timer armed before the skip was due.
     await settle(3_000);
 
     const runtime = (await rawRuntime(sessionId))!;
@@ -1299,6 +1343,7 @@ describe('Bomb board lifecycle integration', () => {
     // scheduler alone resolves it.
     await expireActiveClock(sessionId);
     await app.get(GameplayDeadlineScheduler).schedule(sessionId);
+    await boomOver(sessionId);
     await settle();
 
     const runtime = (await rawRuntime(sessionId))!;
@@ -1352,6 +1397,7 @@ describe('Bomb board lifecycle integration', () => {
     // Finish the first Bomb the ordinary way: its clock runs out.
     await expireActiveClock(sessionId);
     await app.get(GameplayDeadlineScheduler).schedule(sessionId);
+    await boomOver(sessionId);
     await settle();
     expect(['completed', 'cancelled']).toContain(
       String((await rawRuntime(sessionId))!.status),
@@ -1623,6 +1669,7 @@ describe('Bomb board lifecycle integration', () => {
     await command(sessionId, actor, 'submit-answer', {
       answer: answerFor(0),
     }).catch(() => undefined);
+    await boomOver(sessionId);
     await settle();
 
     const runtime = (await rawRuntime(sessionId))!;
@@ -1650,6 +1697,7 @@ describe('Bomb board lifecycle integration', () => {
     expect(live).toContain(sessionId);
 
     await scheduler.onApplicationBootstrap();
+    await boomOver(sessionId);
     await settle();
 
     const runtime = (await rawRuntime(sessionId))!;
@@ -1883,10 +1931,17 @@ describe('Bomb board lifecycle integration', () => {
         (await rawRuntime(sessionId))!.state.presentationActivatedAt ?? null,
       ).toBeNull();
       expect((await clocks(sessionId)).some((c) => c.running)).toBe(false);
-      // Only the host may start, and only once.
-      await expect(
-        command(sessionId, participants[A2], 'start-bomb-challenge'),
-      ).rejects.toBeDefined();
+      // Only the host may start — or the phone that picked the challenge, here
+      // the picking team's captain A2 (owner rule 2026-12-18) — and only once.
+      // A teammate and the other team are refused.
+      for (const phone of [P1, A3, P2]) {
+        await expect(
+          command(sessionId, participants[phone], 'start-bomb-challenge'),
+        ).rejects.toBeDefined();
+      }
+      expect(
+        (await rawRuntime(sessionId))!.state.presentationActivatedAt ?? null,
+      ).toBeNull();
       await startBomb(sessionId);
       await expect(startBomb(sessionId)).rejects.toMatchObject({
         code: 'BOMB_ALREADY_STARTED',
@@ -1937,21 +1992,20 @@ describe('Bomb board lifecycle integration', () => {
         answer: answerFor(0),
       });
       expect(await holder()).toBe(participants[P2].participantId);
-      // And back to team A: its initial holder already had the first turn, so
-      // Bomb's existing rule decides — the first connected player, Player 1 —
-      // not a forced return to A3.
+      // And back to team A: the chosen holder keeps the bomb for the whole
+      // challenge (owner rule 2026-12-08), so it returns to A3, not Player 1.
       await command(sessionId, participants[P2], 'submit-answer', {
         answer: answerFor(1),
       });
-      expect(await holder()).toBe(participants[P1].participantId);
+      expect(await holder()).toBe(participants[A3].participantId);
       // A wrong answer keeps the bomb where it is.
-      await command(sessionId, participants[P1], 'submit-answer', {
+      await command(sessionId, participants[A3], 'submit-answer', {
         answer: 'لا شيء',
       });
-      expect(await holder()).toBe(participants[P1].participantId);
+      expect(await holder()).toBe(participants[A3].participantId);
       // Unauthorized: a teammate who does not hold the bomb is refused.
       await expect(
-        command(sessionId, participants[A3], 'submit-answer', {
+        command(sessionId, participants[P1], 'submit-answer', {
           answer: answerFor(2),
         }),
       ).rejects.toBeDefined();
