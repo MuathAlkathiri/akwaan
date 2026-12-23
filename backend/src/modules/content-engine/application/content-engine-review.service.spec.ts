@@ -1783,6 +1783,7 @@ describe('ContentEngineReviewService enforcement characterization', () => {
           factualOverrideCode: 'ACCEPTED_WITH_EVIDENCE',
           factualOverrideExplanation:
             'A newer official patch note resolves the contradicted claim completely.',
+          searchContradictionShown: true,
         } as never,
         actor,
       );
@@ -2758,8 +2759,18 @@ describe('ContentEngineReviewService.bulkApproveAndPublish', () => {
       },
       actor,
     );
-    expect(createDraftSpy).toHaveBeenCalledWith('cand-composer', 2, actor);
-    expect(publishReadySpy).toHaveBeenCalledWith('cand-composer', 3, actor);
+    expect(createDraftSpy).toHaveBeenCalledWith(
+      'cand-composer',
+      2,
+      actor,
+      undefined,
+    );
+    expect(publishReadySpy).toHaveBeenCalledWith(
+      'cand-composer',
+      3,
+      actor,
+      undefined,
+    );
   });
 
   it('isolates failures for stale revisions and unapproved non-composer media while succeeding for other candidates', async () => {
@@ -3006,9 +3017,9 @@ describe('ContentEngineReviewService.bulkApproveAndPublish', () => {
       });
       expect(t.approve).not.toHaveBeenCalled();
       expect(t.createDraft).toHaveBeenCalledTimes(1);
-      expect(t.createDraft).toHaveBeenCalledWith('c', 2, actor);
+      expect(t.createDraft).toHaveBeenCalledWith('c', 2, actor, undefined);
       expect(t.publishReady).toHaveBeenCalledTimes(1);
-      expect(t.publishReady).toHaveBeenCalledWith('c', 3, actor);
+      expect(t.publishReady).toHaveBeenCalledWith('c', 3, actor, undefined);
     });
 
     it('resumes from the draft', async () => {
@@ -3018,7 +3029,7 @@ describe('ContentEngineReviewService.bulkApproveAndPublish', () => {
       expect(await t.run(3)).toMatchObject({ status: 'approved' });
       expect(t.approve).not.toHaveBeenCalled();
       expect(t.createDraft).not.toHaveBeenCalled();
-      expect(t.publishReady).toHaveBeenCalledWith('c', 3, actor);
+      expect(t.publishReady).toHaveBeenCalledWith('c', 3, actor, undefined);
     });
 
     it('refuses an approved question without authorisation', async () => {

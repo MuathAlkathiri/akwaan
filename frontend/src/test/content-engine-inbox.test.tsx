@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } fr
 import * as api from "@/features/content-engine-review/api";
 import { ReviewInbox } from "@/features/content-engine-review/review-inbox";
 import type { InboxEntry, ReviewCandidate } from "@/features/content-engine-review/types";
-import { UNDO_MS } from "@/features/content-engine-review/use-inbox-decisions";
+import { SAME_TAP_MS, UNDO_MS } from "@/features/content-engine-review/use-inbox-decisions";
 
 const entry = (candidateId: string, over: Partial<InboxEntry> = {}): InboxEntry => ({
   candidateId,
@@ -49,8 +49,8 @@ const countsOf = (entries: InboxEntry[]) => {
 };
 
 const published = { results: [{ candidateId: "x", status: "approved" as const }], approvedCount: 1, failedCount: 0 };
-const refused = (errorMessage: string) => ({
-  results: [{ candidateId: "x", status: "failed" as const, errorCode: "X", errorMessage }],
+const refused = (errorMessage: string, errorCode = "X") => ({
+  results: [{ candidateId: "x", status: "failed" as const, errorCode, errorMessage }],
   approvedCount: 0,
   failedCount: 1,
 });
@@ -71,6 +71,8 @@ const open = async (entries: InboxEntry[], rows: ReviewCandidate[] = entries.map
     </QueryClientProvider>,
   );
   await pass(0);
+  // A question takes an accept half a second after it appears.
+  await pass(SAME_TAP_MS);
   return { server, ...view };
 };
 const pass = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
@@ -103,6 +105,7 @@ describe("the review inbox", () => {
     expect(screen.queryByText("سؤال 2")).toBeNull();
     tap("قبول");
     expect(question()).toBe("سؤال 2");
+    await pass(SAME_TAP_MS);
     tap("قبول");
     await pass(0);
     expect(question()).toBe("سؤال 3");
@@ -158,6 +161,7 @@ describe("the review inbox", () => {
     expect(screen.getByText("السؤال مكرر")).toBeInTheDocument();
     expect(screen.queryByText(/DUPLICATE/)).toBeNull();
     expect(screen.queryByRole("button", { name: "قبول" })).toBeNull();
+    await pass(SAME_TAP_MS);
     tap("جرّب مرة ثانية");
     await pass(UNDO_MS);
     expect(publish.mock.lastCall?.[0][0]).toMatchObject({ candidateId: "1", expectedRevision: 2 });
@@ -276,18 +280,31 @@ describe("the review inbox", () => {
       [
         card("1", {
           publishFailure: {
-            code: "DUPLICATE_HISTORICAL_CONTENT",
+            code: "MENTIONS_ISRAEL",
             message: "Fresh screening has blocking findings",
             retry: false,
           },
         }),
       ],
     );
-    expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
+    expect(screen.getByText("فيه ذكر إسرائيل، وهذا ممنوع في كل الأسئلة.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "جرّب مرة ثانية" })).toBeNull();
     expect(screen.queryByRole("button", { name: "قبول" })).toBeNull();
     expect(screen.getByRole("button", { name: "رفض" })).toBeEnabled();
     expect(screen.getByRole("link", { name: "افتحه وكمّله" })).toBeInTheDocument();
+  });
+
+  const repeat = {
+    code: "DUPLICATE_HISTORICAL_CONTENT",
+    message: "Fresh screening has blocking findings",
+    retry: true,
+  };
+
+  it("lets a repeat be tried again: the other question may be gone", async () => {
+    await open([entry("1", { section: "publish_failed" })], [card("1", { publishFailure: repeat })]);
+    expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "رفض" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "جرّب مرة ثانية" })).toBeEnabled();
   });
 
   it("offers one way out for a hopeless question with a draft", async () => {
@@ -307,20 +324,22 @@ describe("the review inbox", () => {
 
   it("shows the finding's reason after an accept that a duplicate refused", async () => {
     const { server } = await open([entry("1")]);
-    publish.mockResolvedValueOnce(refused("Fresh screening has blocking findings"));
+    publish.mockResolvedValueOnce(refused(repeat.message, repeat.code));
     tap("قبول");
-    server.rows = [
-      card("1", {
-        publishFailure: {
-          code: "DUPLICATE_HISTORICAL_CONTENT",
-          message: "Fresh screening has blocking findings",
-          retry: false,
-        },
-      }),
-    ];
+    server.rows = [card("1", { publishFailure: repeat })];
     await pass(UNDO_MS);
     expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "جرّب مرة ثانية" })).toBeNull();
+    expect(screen.getByRole("button", { name: "جرّب مرة ثانية" })).toBeEnabled();
+  });
+
+  it("says what just happened here before the refusal stored with the question", async () => {
+    const stored = { code: "Conflict", message: "Candidate changed", retry: true };
+    const { server } = await open([entry("1", { section: "publish_failed" })], [card("1", { publishFailure: stored })]);
+    publish.mockResolvedValueOnce(refused(repeat.message, repeat.code));
+    server.rows = [card("1", { publishFailure: stored })];
+    tap("جرّب مرة ثانية");
+    await pass(UNDO_MS);
+    expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
   });
 
   it("sends a question that needs work to the review screen", async () => {
@@ -344,14 +363,54 @@ describe("the review inbox", () => {
     expect(screen.queryByRole("button", { name: "قبول" })).toBeNull();
   });
 
+  it("a double tap on «قبول» sends one question, not the next one unread", async () => {
+    await open([entry("1"), entry("2")]);
+    tap("قبول");
+    await pass(100);
+    tap("قبول");
+    expect(question()).toBe("سؤال 2");
+    await pass(UNDO_MS);
+    expect(publish.mock.calls.map(([items]) => items[0].candidateId)).toEqual(["1"]);
+    tap("قبول");
+    await pass(UNDO_MS);
+    expect(publish.mock.calls.map(([items]) => items[0].candidateId)).toEqual(["1", "2"]);
+  });
+
+  it("holds «جرّب مرة ثانية» and «افتحه وكمّله» the same way", async () => {
+    await open([entry("1"), entry("2", { section: "publish_failed" }), entry("3", { section: "needs_work" })]);
+    tap("قبول");
+    tap("جرّب مرة ثانية");
+    expect(question()).toBe("سؤال 2");
+    await pass(SAME_TAP_MS);
+    tap("جرّب مرة ثانية");
+    expect(question()).toBe("سؤال 3");
+    const link = screen.getByRole("link", { name: "افتحه وكمّله" });
+    // False when the page stopped the link from opening.
+    expect(fireEvent.click(link)).toBe(false);
+  });
+
+  it("«رفض» opens its reasons at once, even right after «تراجع»", async () => {
+    await open([entry("1"), entry("2")]);
+    tap("قبول");
+    tap("تراجع");
+    await pass(100);
+    tap("رفض");
+    tap("ممل");
+    expect(question()).toBe("سؤال 2");
+    await pass(UNDO_MS);
+    expect(reject.mock.calls[0][0]).toBe("1");
+    expect(publish).not.toHaveBeenCalled();
+  });
+
   it("loads cards ahead, five at a time, when two loaded ones are left", async () => {
     const ids = Array.from({ length: 12 }, (_, index) => String(index + 1));
     await open(ids.map((id) => entry(id)));
     const asked = () => cards.mock.calls.map(([list]) => list.join(","));
     expect(asked()).toEqual(["1,2,3,4,5"]);
     tap("قبول");
+    await pass(SAME_TAP_MS);
     tap("قبول");
-    await pass(0);
+    await pass(SAME_TAP_MS);
     expect(asked()).toHaveLength(1);
     tap("قبول");
     await pass(0);

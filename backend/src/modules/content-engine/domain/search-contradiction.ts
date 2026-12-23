@@ -50,3 +50,48 @@ export function searchContradictionOf(candidate: {
       })),
   };
 }
+
+/** What a tap is told when it cannot publish because of the search. */
+export const SEARCH_REFUSALS = {
+  /** The page did not say that it showed what the search found. */
+  SEARCH_CONTRADICTION_NOT_SHOWN:
+    'البحث لقى كلام يخالف الجواب. حدّث الصفحة واقرأه، وبعدها قرّر.',
+  /** The search can still find something, without a new question revision. */
+  SEARCH_NOT_FINISHED: 'باقي نفحص هذا السؤال. حدّث الصفحة بعد ما تخلص الدفعة.',
+} as const;
+
+export type SearchRefusal = keyof typeof SEARCH_REFUSALS;
+
+/** The part of a batch that says whether it can still check a question. */
+export type CheckingJob = {
+  status: string;
+  cancellationRequested?: boolean;
+};
+
+/** A batch in one of these can still write what the search found. */
+const CHECKING_JOB_STATUSES: readonly string[] = ['queued', 'leased'];
+
+/**
+ * Whether the question's own search can still end after a decision. A batch
+ * that ended, even badly, checks nothing more, so nothing waits for it. Nor
+ * does one cancelled while it waits in the queue: it never starts again.
+ */
+export const searchNotFinished = (
+  candidate: { factVerification?: unknown },
+  job: CheckingJob | null | undefined,
+): boolean =>
+  !candidate.factVerification &&
+  CHECKING_JOB_STATUSES.includes(job?.status ?? '') &&
+  !(job?.status === 'queued' && job.cancellationRequested);
+
+/** Why this tap may not publish the question, or null. */
+export function searchRefusal(
+  candidate: { status?: string | null; factVerification?: unknown },
+  job: CheckingJob | null | undefined,
+  contradictionShown: boolean | undefined,
+): SearchRefusal | null {
+  if (searchNotFinished(candidate, job)) return 'SEARCH_NOT_FINISHED';
+  return searchContradictionOf(candidate) && contradictionShown !== true
+    ? 'SEARCH_CONTRADICTION_NOT_SHOWN'
+    : null;
+}

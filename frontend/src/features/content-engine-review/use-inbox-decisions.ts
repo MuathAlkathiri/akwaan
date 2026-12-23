@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { acceptCandidate, isStaleDecision, rejectWithReason } from "./publish-candidate";
+import { NOT_SAVED } from "./refusal-texts";
 import type { OwnerRejectReason } from "./reject-reasons";
 import type { ReviewCandidate } from "./types";
 
 /** How long the latest decision waits, so «تراجع» can still take it back. */
 export const UNDO_MS = 5_000;
 
-const NOT_SAVED = "ما انحفظ القرار. تأكد من النت وجرّب مرة ثانية.";
+/** A tap this soon after a question appears was meant for the one before it. */
+export const SAME_TAP_MS = 500;
 
 export type InboxDecision =
   | { kind: "accept"; candidate: ReviewCandidate }
@@ -24,7 +26,7 @@ export type InboxDecision =
  */
 export function useInboxDecisions(handlers: {
   onSaved: (candidateId: string) => void;
-  /** Not saved: the question goes to the end of the inbox with this reason. */
+  /** Not saved: the question goes to the end of the inbox with this reason, in the owner's words. */
   onFailed: (candidate: ReviewCandidate, reason: string) => void;
 }) {
   const [held, setHeld] = useState<InboxDecision | null>(null);

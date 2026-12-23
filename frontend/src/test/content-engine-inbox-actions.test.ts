@@ -111,6 +111,22 @@ describe("accepting one question", () => {
     expect(await acceptCandidate(card())).toBe("السؤال مكرر");
   });
 
+  it("names the rule by the code of the refusal, not by its English sentence", async () => {
+    vi.spyOn(api, "bulkApproveAndPublishCandidates").mockResolvedValue({
+      results: [
+        {
+          candidateId: "c1",
+          status: "failed",
+          errorCode: "MENTIONS_ISRAEL",
+          errorMessage: "Fresh screening has blocking findings",
+        },
+      ],
+      approvedCount: 0,
+      failedCount: 1,
+    });
+    expect(await acceptCandidate(card())).toBe("فيه ذكر إسرائيل، وهذا ممنوع في كل الأسئلة.");
+  });
+
   it("reviews no media for a question accepted before", async () => {
     const media = vi.spyOn(api, "reviewCandidateMedia");
     vi.spyOn(api, "bulkApproveAndPublishCandidates").mockResolvedValue(published);
