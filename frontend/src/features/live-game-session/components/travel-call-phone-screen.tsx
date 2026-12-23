@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
+import { TravelCallBubble } from "./travel-call-parts";
 
 const BUTTON =
   "box-border flex min-h-[clamp(52px,7.4dvh,62px)] w-full flex-none items-center justify-center rounded-[18px] border-[3px] px-3 text-center font-play text-[clamp(20px,5.8vw,23px)] font-bold leading-8";
@@ -80,6 +81,7 @@ export function TravelCallPhonePlay({
   line,
   sender,
   messages,
+  empty,
   map,
   foot,
   hint,
@@ -90,6 +92,8 @@ export function TravelCallPhonePlay({
   line: string;
   sender: string;
   messages: readonly string[];
+  /** What stands in the messages' place before the first one. */
+  empty?: string;
   map: ReactNode;
   foot: ReactNode;
   hint?: string;
@@ -132,18 +136,22 @@ export function TravelCallPhonePlay({
           aria-label={`رسائل ${sender}`}
           className="m-0 flex min-h-0 flex-1 list-none flex-col gap-[clamp(4px,0.8dvh,7px)] overflow-y-auto p-0"
         >
+          {messages.length === 0 && empty && (
+            <li className="my-auto self-center text-[17px] font-medium text-brand-slate">
+              {empty}
+            </li>
+          )}
           {messages.map((message, index) => (
-            <li
+            <TravelCallBubble
               key={index}
               className={cn(
-                "box-border max-w-full flex-none self-start rounded-[4px_16px_16px_16px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-[#EFECF8] px-3 py-[clamp(1px,0.5dvh,5px)] font-question text-[clamp(15px,4.3vw,17px)] font-bold leading-[1.45] [direction:rtl]",
+                "px-3 py-[clamp(1px,0.5dvh,5px)] text-[clamp(15px,4.3vw,17px)] leading-[1.45]",
                 index === 0 && "mt-auto",
                 index === messages.length - 1 && "mb-auto",
               )}
-              style={{ borderRadius: "16px 4px 16px 16px" }}
             >
-              <BidiText>{message}</BidiText>
-            </li>
+              {message}
+            </TravelCallBubble>
           ))}
         </ul>
         <div

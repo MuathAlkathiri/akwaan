@@ -213,12 +213,12 @@ describe("اقرأ خصمك — the phone's fair-start surface", () => {
       "من رفع كأس العالم 2022؟",
     );
     expect(screen.getByTestId("teams-stage-team-1")).toHaveTextContent(
-      "يختارون...",
+      "لحظة أفكر...",
     );
     expect(screen.getByTestId("teams-stage-team-2")).toHaveTextContent(
-      "يقرونهم...",
+      "عيني عليك...",
     );
-    expect(screen.queryByRole("button", { name: /متأكد منهم/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /إيه/ })).toBeNull();
 
     await waitFor(() =>
       expect(mocks.presentationReadySocket).toHaveBeenCalledTimes(1),
@@ -335,7 +335,7 @@ describe("اقرأ خصمك after a question, on the room's screen", () => {
       ...extra,
     }) as unknown as GameplayRuntimeSnapshot;
 
-  it("shows the answer, each team's choice and point, and lets the host move on once", () => {
+  it("shows the read, the answer and the point, and lets the host move on once", () => {
     render(
       <RyoGameplayPanel
         runtime={heldRuntime(["mode:advance-ryo-item"], {
@@ -347,15 +347,15 @@ describe("اقرأ خصمك after a question, on the room's screen", () => {
         })}
       />,
     );
-    expect(screen.getByTestId("ryo-tv-after")).toBeInTheDocument();
-    expect(screen.getByTestId("ryo-tv-answer")).toHaveTextContent("الأرجنتين");
+    expect(screen.getByTestId("ryo-tv-card-call")).toHaveTextContent(
+      "مالك فيها",
+    );
+    expect(screen.getByTestId("ryo-tv-answer")).toHaveTextContent("البرازيل");
+    expect(screen.getByTestId("ryo-tv-correct")).toHaveTextContent("الأرجنتين");
     // Points from the record's own score events (a record before
-    // `pointsByTeamJson`): the reading team +1, the answering team 0.
+    // `pointsByTeamJson`): the reading team +1, the answering team nothing.
     const chips = screen.getAllByTestId("point-chip");
-    expect(chips.map((chip) => chip.getAttribute("data-delta"))).toEqual([
-      "0",
-      "1",
-    ]);
+    expect(chips.map((chip) => chip.getAttribute("data-delta"))).toEqual(["1"]);
     expect(screen.getByTestId("ryo-tv-navigator")).toHaveTextContent(
       "الانتقال عند كابتن أسود الشمال",
     );
@@ -395,27 +395,76 @@ describe("اقرأ خصمك after a question, on the room's screen", () => {
     );
     const chips = screen.getAllByTestId("point-chip");
     expect(chips.map((chip) => chip.getAttribute("data-delta"))).toEqual([
-      "1",
       "-1",
+      "1",
     ]);
-    expect(chips[1]).toHaveTextContent("−1");
+    // The reader's side is drawn first; an old −1 shows as it was saved.
+    expect(chips[0]).toHaveTextContent("−1");
     // Not a button: this screen may not move the room on.
     expect(screen.getByTestId("ryo-tv-next").tagName).not.toBe("BUTTON");
   });
 
-  it("says «ما جاوبوا» and «ما قرروا» when a team sent nothing", () => {
+  it("says what is missing when nobody answered or read", () => {
     render(
       <RyoGameplayPanel
         runtime={heldRuntime([], {}, {
           selectedAnswer: null,
           answerSubmitted: false,
+          decision: null,
           decisionSubmitted: false,
+          secret: null,
         })}
       />,
     );
-    const phones = screen.getAllByTestId("drawn-phone");
-    expect(phones[0]).toHaveTextContent("ما جاوبوا");
-    expect(phones[1]).toHaveTextContent("ما قرروا");
+    expect(screen.getByTestId("ryo-tv-card-call")).toHaveTextContent("ولا كلمة");
+    expect(screen.getByTestId("ryo-tv-answer")).toHaveTextContent("ما فيه جواب");
+    expect(screen.getByTestId("ryo-tv-card-secret")).toHaveTextContent(
+      "بدون اعتراف!",
+    );
+    expect(screen.getByTestId("ryo-tv-ending")).toHaveTextContent("طار الوقت!");
+  });
+
+  it("tells it in order: the word, the answer, the secret, the last line", () => {
+    const beats = (msAgo: number) => {
+      const view = render(
+        <RyoGameplayPanel
+          runtime={heldRuntime(["mode:advance-ryo-item"], {}, {
+            secret: "guess",
+            resolvedAt: new Date(
+              Date.parse("2026-01-01T00:00:10.000Z") - msAgo,
+            ).toISOString(),
+          })}
+        />,
+      );
+      const text = document.body.textContent ?? "";
+      const seen = {
+        shown: ["call", "answer", "secret"].filter(
+          (card) =>
+            screen.getByTestId(`ryo-tv-card-${card}`).dataset.shown === "true",
+        ),
+        answer: text.includes("البرازيل"),
+        secret: text.includes("بهبد"),
+        ending: text.includes("انصادت الهبدة!"),
+        next: screen.queryByTestId("ryo-tv-next") !== null,
+      };
+      view.unmount();
+      return seen;
+    };
+    expect(beats(100)).toEqual({
+      shown: [],
+      answer: false,
+      secret: false,
+      ending: false,
+      next: false,
+    });
+    expect(beats(1_000).shown).toEqual(["call"]);
+    expect(beats(2_500)).toMatchObject({
+      shown: ["call", "answer"],
+      answer: true,
+      secret: false,
+    });
+    expect(beats(4_100)).toMatchObject({ secret: true, ending: false });
+    expect(beats(4_900)).toMatchObject({ ending: true, next: true });
   });
 
   it("offers «شوفوا النتيجة» after the third question", () => {
@@ -427,6 +476,41 @@ describe("اقرأ خصمك after a question, on the room's screen", () => {
     expect(screen.getByTestId("ryo-tv-next")).toHaveTextContent(
       "شوفوا النتيجة",
     );
+  });
+});
+
+describe("اقرأ خصمك's confrontation on the room's screen", () => {
+  const confronting = (read: "steal" | "trust") =>
+    ({
+      ...activatedRuntime,
+      modeState: {
+        currentItemIndex: 0,
+        phase: "confronting",
+        confrontationRead: read,
+        confrontationReadChanged: false,
+        confrontationEndsAt: "2026-01-01T00:00:16.500Z",
+      },
+    }) as unknown as GameplayRuntimeSnapshot;
+
+  it("calls the reader's word, turns it over at once, and keeps the clock", () => {
+    const { rerender } = render(
+      <RyoGameplayPanel runtime={confronting("steal")} />,
+    );
+    // No names in this session's snapshot: the captain stands in for the person.
+    expect(screen.getByTestId("ryo-tv-call")).toHaveTextContent(
+      "قدها يا كابتن أسود الشمال!",
+    );
+    expect(screen.getByTestId("ryo-tv-confront")).toHaveTextContent(
+      "تثبت ولا تغيّر؟",
+    );
+    const seconds = () => screen.getByTestId("ring-timer").textContent;
+    expect(seconds()).toContain("7");
+    rerender(<RyoGameplayPanel runtime={confronting("trust")} />);
+    expect(screen.getByTestId("ryo-tv-call")).toHaveTextContent(
+      "مالك فيها يا كابتن أسود الشمال!",
+    );
+    expect(seconds()).toContain("7");
+    expect(screen.queryByRole("button")).toBeNull();
   });
 });
 
@@ -451,7 +535,7 @@ describe("اقرأ خصمك on the room's screen never shows a pick before the r
       expect(phone.textContent).not.toContain("البرازيل");
     }
     expect(screen.getByTestId("teams-stage-team-1")).toHaveTextContent(
-      "اختاروا",
+      "خلاص، جاوبت!",
     );
   });
 });

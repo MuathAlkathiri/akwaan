@@ -38,6 +38,8 @@ export function useRyoTvSounds(input: {
   audioItem: boolean;
   /** The resolved outcome, once the reveal is on screen. */
   outcome: { interactionId: string; correct: boolean } | undefined;
+  /** What was last stamped on the screen: the reader's word, or the secret. */
+  stamp?: string | undefined;
 }): { onCountStep: (step: 0 | 1 | 2 | 3) => void } {
   const play = usePlaySound();
   const enabled = input.enabled;
@@ -129,6 +131,19 @@ export function useRyoTvSounds(input: {
     verdictSounded.current = outcome.interactionId;
     sound(outcome.correct ? "right" : "wrong");
   }, [outcome, sound]);
+
+  // A word stamped, or turned over in front of everyone: only a change seen.
+  const stamped = useRef<{ id?: string; stamp?: string }>({});
+  const { stamp } = input;
+  useEffect(() => {
+    const before = stamped.current;
+    stamped.current = {
+      ...(interactionId ? { id: interactionId } : {}),
+      ...(stamp ? { stamp } : {}),
+    };
+    if (!stamp || before.id !== interactionId || before.stamp === stamp) return;
+    sound("tap");
+  }, [interactionId, stamp, sound]);
 
   const onCountStep = useCallback(
     (step: 0 | 1 | 2 | 3) => sound("count", step),

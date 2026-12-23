@@ -13,6 +13,7 @@ import {
   SAMPLE_EKSHIFNI_TUTORIAL_SCENARIO,
   SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO,
   SAMPLE_TOP5_TUTORIAL_SCENARIO,
+  SAMPLE_TRAVEL_CALL_TUTORIAL_SCENARIO,
 } from "@/features/challenge-explainer";
 
 /**
@@ -1065,6 +1066,62 @@ describe("mechanic tutorial editor", () => {
           { team: "team-a", animalId: "plains-zebra" },
           { team: "team-b", animalId: "arabian-oryx" },
           { team: "team-a", animalId: "dromedary-camel" },
+        ],
+      },
+      "w-1",
+    );
+  });
+
+  it("authors رسالة من المسافر as a place, messages and pins, never a score", async () => {
+    const user = userEvent.setup();
+    const stored = state({
+      mechanicKey: "travel-call",
+      mechanicName: "رسالة من المسافر",
+      draft: SAMPLE_TRAVEL_CALL_TUTORIAL_SCENARIO,
+      hasUnpublishedChanges: true,
+    });
+    api.fetchAdminTutorial.mockResolvedValue(stored);
+    api.saveTutorialDraft.mockResolvedValue(stored);
+    render(<MechanicTutorialEditor mechanicKey="travel-call" worldId="w-1" />);
+
+    const name = await screen.findByLabelText("اسم المكان");
+    expect(name).toHaveValue("برج إيفل");
+    expect(screen.getByTestId("tutorial-preview")).toBeInTheDocument();
+
+    await user.clear(name);
+    await user.type(name, "ساعة بيغ بن ");
+    const words = screen.getByLabelText(/الكلمات الممنوعة/);
+    await user.clear(words);
+    await user.type(
+      words,
+      "لندن = لندن، london{enter}ساعة{enter}بيغ بن{enter}",
+    );
+    const messages = screen.getByLabelText("رسائل الفريق الأول");
+    await user.clear(messages);
+    await user.type(messages, "ضباب وشاي{enter}{enter}باصات حمراء");
+    await user.click(screen.getByTestId("tutorial-save"));
+
+    const { outcome, ...authored } = SAMPLE_TRAVEL_CALL_TUTORIAL_SCENARIO;
+    expect(outcome.winnerTeam).toBe("team-a");
+    expect(api.saveTutorialDraft).toHaveBeenCalledWith(
+      "travel-call",
+      {
+        ...authored,
+        place: {
+          ...authored.place,
+          name: "ساعة بيغ بن",
+          forbidden: [
+            { label: "لندن", forms: ["لندن", "london"] },
+            { label: "ساعة", forms: ["ساعة"] },
+            { label: "بيغ بن", forms: ["بيغ بن"] },
+          ],
+        },
+        travellers: [
+          {
+            ...authored.travellers[0],
+            messages: ["ضباب وشاي", "باصات حمراء"],
+          },
+          authored.travellers[1],
         ],
       },
       "w-1",

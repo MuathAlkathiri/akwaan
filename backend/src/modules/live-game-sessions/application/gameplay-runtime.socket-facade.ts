@@ -14,9 +14,11 @@ import {
 import { GetGameplayRuntime } from './gameplay-runtime.queries';
 import { LiveSessionActor } from './live-session-actor';
 import { ProbeBombAnswer } from './probe-bomb-answer.use-case';
+import { SaveRyoChoice } from './save-ryo-choice.use-case';
 import { SubmitGameplayCommand } from './submit-gameplay-command.use-case';
 import {
   BombProbeSocketDto,
+  RyoChoiceSocketDto,
   CompleteGameplayRoundSocketDto,
   GameplayRoundSocketMutationDto,
   GameplaySocketMutationDto,
@@ -39,6 +41,7 @@ export class GameplayRuntimeSocketFacade {
     private readonly cancelRuntime: CancelGameplayRuntime,
     private readonly presentationReadyAck: PresentationReady,
     private readonly bombProbe: ProbeBombAnswer,
+    private readonly ryoChoice: SaveRyoChoice,
   ) {}
 
   snapshot(actor: LiveSessionActor, sessionId: string) {
@@ -86,6 +89,17 @@ export class GameplayRuntimeSocketFacade {
   /** A Bomb reading still being spoken; a miss changes nothing. */
   probeBombAnswer(actor: LiveSessionActor, body: BombProbeSocketDto) {
     return this.bombProbe.execute({ ...body, actor });
+  }
+  /** اقرأ خصمك: a pick only its owner may know about. Tells nobody. */
+  saveRyoChoice(actor: LiveSessionActor, body: RyoChoiceSocketDto) {
+    return this.ryoChoice.execute({
+      sessionId: body.sessionId,
+      actor,
+      itemIndex: body.itemIndex,
+      choice: body.decision
+        ? { kind: 'read', decision: body.decision }
+        : { kind: 'answer', optionId: body.optionId ?? '' },
+    });
   }
   complete(actor: LiveSessionActor, body: GameplaySocketMutationDto) {
     return this.completeRuntime.execute({ ...body, actor });

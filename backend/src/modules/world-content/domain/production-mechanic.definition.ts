@@ -77,7 +77,7 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
     answerMode: ChallengeAnswerMode.RYO,
     seed: {
       name: 'اقرأ خصمك',
-      description: 'فريق يجاوب، والفريق الثاني يقرأهم: متأكد منهم أو شاكك فيهم.',
+      description: 'واحد يجاوب، والخصم يتوقع: جوابه بيطلع صح أو لا؟',
       defaultPresentation: {
         inputType: 'phone-choice',
         timerSeconds: 60,

@@ -224,6 +224,9 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'expire-race',
   // اقرأ خصمك: past an item's reveal, by the host or when the hold ends.
   'advance-ryo-item',
+  'lock-ryo-read',
+  'change-ryo-read',
+  'end-ryo-confrontation',
   // مين أقرب.
   'submit-estimate',
   'advance-closest-item',
@@ -286,7 +289,10 @@ export const MODE_COMMAND_TYPES: readonly string[] = [
   'lock-la-tahriqha-dish',
   'advance-la-tahriqha',
   'expire-la-tahriqha-dish',
-  // رسالة من المسافر: the pin, its lock, the server's wake-up, and moving on.
+  // رسالة من المسافر: the traveller's photo, the pin, its lock, the server's
+  // wake-up, and moving on.
+  'ready-travel-call-photo',
+  'send-travel-call-message',
   'place-travel-call-pin',
   'lock-travel-call-pin',
   'expire-travel-call',
@@ -579,6 +585,22 @@ export interface GameplayModePlugin {
     roundState: GameplayModeState;
     orderedContentItemIds: readonly string[];
   }): string[];
+  /**
+   * What this mechanic does when a player comes or goes, or the host names a
+   * captain, for one that keeps its own roles instead of `teamActionJson`.
+   *
+   * Returns the state to save, or null when nothing changes: it is asked again
+   * by every connection and by a periodic scan. It may move `deadlineAt`; the
+   * caller tells the scheduler. Absent means the shared assignment decides.
+   */
+  onRosterChanged?(
+    state: GameplayModeState,
+    input: {
+      participants: readonly EligibleParticipant[];
+      now: Date;
+      captain?: { teamId: string; captainId: string | undefined };
+    },
+  ): GameplayModeState | null;
   readonly interaction?: GameplayInteractionPlugin;
   /**
    * This mechanic's own deadline contract, when it keeps a clock outside its

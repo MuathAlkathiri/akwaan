@@ -207,3 +207,22 @@ export class BombProbeSocketDto {
   @MaxLength(600)
   clientJson?: string;
 }
+
+/** اقرأ خصمك: an answer picked but not sent, or a read changed. One of the two. */
+export class RyoChoiceSocketDto {
+  @IsUUID()
+  sessionId!: string;
+
+  @IsInt()
+  @Min(0)
+  itemIndex!: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  optionId?: string;
+
+  @IsOptional()
+  @IsIn(['steal', 'trust'])
+  decision?: 'steal' | 'trust';
+}

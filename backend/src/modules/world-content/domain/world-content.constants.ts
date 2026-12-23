@@ -396,6 +396,18 @@ export const TRAVEL_CALL_ROUND_SECONDS = 45;
 /** Character form: one clue every 12 s, and 12 s after the last. */
 export const TRAVEL_CALL_CLUE_SECONDS = 12;
 export const TRAVEL_CALL_REVEAL_HOLD_SECONDS = 10;
+/** How long a traveller who dropped has to be back before a teammate goes. */
+export const TRAVEL_CALL_TAKEOVER_SECONDS = 5;
+/** What a traveller may write in one round. */
+export const TRAVEL_CALL_MAX_MESSAGES = 5;
+export const TRAVEL_CALL_MESSAGE_CHARACTERS = 60;
+/** The same words again this soon are one message sent twice by the network. */
+export const TRAVEL_CALL_REPEAT_SECONDS = 3;
+/** How long a round waits for each team's second player, and how often it looks. */
+export const TRAVEL_CALL_GATHER_SECONDS = 15;
+export const TRAVEL_CALL_GATHER_CHECK_SECONDS = 3;
+/** The longest the clock waits for the two travellers' photos. */
+export const TRAVEL_CALL_BRIEFING_SECONDS = 10;
 
 /** Music Signature: من أول نغمة. */
 export const FIRST_NOTE_SLUG = 'first-note';

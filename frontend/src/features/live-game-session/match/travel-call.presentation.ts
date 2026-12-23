@@ -7,9 +7,16 @@ export const TRAVEL_CALL_CHALLENGE_NAME = "رسالة من المسافر";
 export const TRAVEL_CALL_PLACE_COMMAND = "place-travel-call-pin";
 export const TRAVEL_CALL_LOCK_COMMAND = "lock-travel-call-pin";
 export const TRAVEL_CALL_ADVANCE_COMMAND = "advance-travel-call";
+export const TRAVEL_CALL_PHOTO_COMMAND = "ready-travel-call-photo";
+export const TRAVEL_CALL_MESSAGE_COMMAND = "send-travel-call-message";
 
-/** The server's own timings for the character form, for drawing the clock only. */
+/** The server's own timings, for drawing the clock only. */
 export const TRAVEL_CALL_CLUE_MS = 12_000;
+const TRAVELLER_ROUND_MS = 45_000;
+
+/** What a traveller may write in one round; the server holds them to it. */
+export const TRAVEL_CALL_MAX_MESSAGES = 5;
+export const TRAVEL_CALL_MESSAGE_CHARACTERS = 60;
 
 export const TRAVEL_CALL_MESSAGE_NAMES = [
   "الرسالة الأولى",
@@ -52,23 +59,88 @@ export function travelCallKm(km: number): string {
   return `${Math.round(km).toLocaleString("en-US")} كم`;
 }
 
-/** «بعيدين 74 كم بس» when it paid, plain when it did not. */
-export function travelCallDistanceLine(team: TravelCallTeamRound): string {
+/**
+ * How far, and where a point went: «بعيدين 74 كم بس» when it paid in full,
+ * «بعيدين 288 كم ولهم نقطتين، وراحت وحدة بكلمة ممنوعة» when it did not.
+ */
+export function travelCallScoreLine(
+  team: TravelCallTeamRound,
+  whose: "لهم" | "لكم",
+): string {
   if (team.km === null) return "";
-  return `بعيدين ${travelCallKm(team.km)}${team.points > 0 ? " بس" : ""}`;
+  const far = `بعيدين ${travelCallKm(team.km)}`;
+  const { basePoints = team.points, penalty = 0 } = team;
+  if (basePoints <= 0) return far;
+  if (penalty <= 0) return `${far} بس`;
+  const lost =
+    basePoints === 1
+      ? "وراحت بكلمة ممنوعة"
+      : penalty >= basePoints
+        ? "وراحت كلها بكلمات ممنوعة"
+        : penalty === 1
+          ? "وراحت وحدة بكلمة ممنوعة"
+          : "وراحت ثنتين بكلمات ممنوعة";
+  return `${far} و${whose} ${travelCallPointsLabel(basePoints)}، ${lost}`;
+}
+
+export function travelCallMessagesLeftLine(left: number): string {
+  if (left <= 0) return "خلصت رسائلك";
+  if (left === 1) return "باقي لك رسالة وحدة";
+  if (left === 2) return "باقي لك رسالتين";
+  return `باقي لك ${left} رسائل`;
+}
+
+/** What stopped the last message, and what it cost. */
+export function travelCallBlockedLines(
+  blocked: TravelCallBlocked,
+): [string, string] {
+  return blocked.costsPoint
+    ? [
+        `«${blocked.word}» ممنوعة، راحت عليكم نقطة`,
+        "رسالتك ما وصلت. غيّرها وأرسلها",
+      ]
+    : [`«${blocked.word}» ممنوعة، ورسالتك ما وصلت`, "غيّرها وأرسلها"];
+}
+
+/** The server counts a character as a person does: an emoji is one. */
+export function travelCallMessageDraft(value: string): string {
+  return [...value].slice(0, TRAVEL_CALL_MESSAGE_CHARACTERS).join("");
+}
+
+export interface TravelCallBlocked {
+  text: string;
+  word: string;
+  /** False once there was no point left to lose. */
+  costsPoint: boolean;
+}
+
+/** What only the traveller's own phone is sent. */
+export interface TravelCallTraveller {
+  media?: { type: string; url: string } | null;
+  forbidden: string[];
+  messagesLeft: number;
+  blocked: TravelCallBlocked | null;
 }
 
 export interface TravelCallTeamRound {
   teamId: string;
+  /** Null when رائد wrote to both teams. */
+  travellerId?: string | null;
   holderId: string;
   pin: LatLng | null;
   km: number | null;
+  /** What the distance earned, and what forbidden words took from it. */
+  basePoints?: number;
+  penalty?: number;
   points: number;
   lockedAtClue: number | null;
+  messages?: string[];
+  lastBlocked?: { text: string; word: string } | null;
 }
 
 export interface TravelCallReveal {
   roundIndex: number;
+  form?: TravelCallView["form"];
   placeName: string;
   country: string;
   mapKey: string;
@@ -88,6 +160,8 @@ export interface TravelCallView {
     | "playing"
     | "revealed"
     | "completed";
+  /** A player writes to each team, or رائد writes to both. */
+  form: "traveller" | "character";
   roundIndex: number;
   roundCount: number;
   mapKey?: string;
@@ -103,6 +177,14 @@ export interface TravelCallView {
   teamStatus: Record<string, { locked: boolean }>;
   actorTeamId?: string;
   isMapHolder: boolean;
+  isTraveller: boolean;
+  /** Was this round's traveller and was replaced: no map for them. */
+  hasSeenPhoto: boolean;
+  traveller?: TravelCallTraveller;
+  /** The viewer's own team's messages. The other team's are never sent. */
+  messages: string[];
+  /** How many each traveller has sent: the room's screen only, and no text. */
+  messageCounts: Record<string, number>;
   /** The viewer's own team's pin. The other team's is never sent. */
   ownPin?: LatLng;
   reveal?: TravelCallReveal;
@@ -125,6 +207,7 @@ export function readTravelCallView(
 ): TravelCallView {
   return {
     phase: (text(state.phase) ?? "preparing") as TravelCallView["phase"],
+    form: state.form === "traveller" ? "traveller" : "character",
     roundIndex: Number(state.roundIndex ?? 0),
     roundCount: Number(state.roundCount ?? 3),
     mapKey: text(state.mapKey),
@@ -138,7 +221,22 @@ export function readTravelCallView(
     teamStatus: json<TravelCallView["teamStatus"]>(state.teamStatusJson, {}),
     actorTeamId: text(state.actorTeamId),
     isMapHolder: state.isMapHolder === true,
+    isTraveller: state.isTraveller === true,
+    hasSeenPhoto: state.hasSeenPhoto === true,
+    traveller: json<TravelCallTraveller | undefined>(
+      state.travellerJson,
+      undefined,
+    ),
+    messages: json<string[]>(state.messagesJson, []),
+    messageCounts: json<Record<string, number>>(state.messageCountsJson, {}),
     ownPin: json<LatLng | undefined>(state.ownPinJson, undefined),
     reveal: json<TravelCallReveal | undefined>(state.revealJson, undefined),
   };
+}
+
+/** How long this round's whole clock is. */
+export function travelCallRoundMs(view: TravelCallView): number {
+  return view.form === "traveller"
+    ? TRAVELLER_ROUND_MS
+    : TRAVEL_CALL_CLUE_MS * view.clueCount;
 }

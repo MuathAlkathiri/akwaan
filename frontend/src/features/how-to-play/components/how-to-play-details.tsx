@@ -75,10 +75,10 @@ const RYO_SCORING_ROWS: {
   opposing: string;
   answering: string;
 }[] = [
-  { read: "متأكد منهم", answered: "عرفوا ✅", opposing: "+1", answering: "—" },
-  { read: "متأكد منهم", answered: "غلطوا ❌", opposing: "−1", answering: "—" },
-  { read: "شاكك فيهم", answered: "غلطوا ❌", opposing: "+1", answering: "—" },
-  { read: "شاكك فيهم", answered: "عرفوا ✅", opposing: "−1", answering: "+1" },
+  { read: "إيه", answered: "صح ✅", opposing: "+1", answering: "+1" },
+  { read: "إيه", answered: "غلط ❌", opposing: "—", answering: "—" },
+  { read: "لا", answered: "غلط ❌", opposing: "+1", answering: "—" },
+  { read: "لا", answered: "صح ✅", opposing: "—", answering: "+1" },
 ];
 
 const CHALLENGES: {
@@ -90,7 +90,7 @@ const CHALLENGES: {
   {
     Icon: Eye,
     title: "اقرأ خصمك",
-    copy: "فريق يجاوب على السؤال، والفريق الثاني في نفس الوقت يقرأهم: «متأكد منهم» إنهم يعرفون الجواب، أو «شاكك فيهم». بعد كل سؤال ينكشف الجواب الصحيح، ثم قرار الخصم، ثم لمين راحت النقطة.",
+    copy: "واحد يجاوب على السؤال ويقول لنا سره: يعرفها أو هبدة. وفي نفس الوقت واحد من الخصم يتوقع: جوابه بيطلع صح؟ بعدها تطلع كلمة الخصم على الشاشة وعنده 8 ثواني يثبت أو يغيّر، ثم ينكشف الجواب والسر.",
     surface: "bg-[hsl(var(--brand-purple))] text-white",
   },
   {
@@ -293,10 +293,9 @@ export function HowToPlayDetails() {
           </p>
           <Fold>
           <p>
-            في «اقرأ خصمك» النقطة على قراءتك للخصم، مو على الإجابة: إذا
-            قريتهم صح تكسب نقطة، وإذا قريتهم غلط تخسر نقطة. وإذا شكّيت فيهم
-            وطلعوا يعرفون، ياخذون هم بعد نقطة — عشان كذا الفريق المجاوب يكسب
-            دايم إذا جاوب صح.
+            في «اقرأ خصمك» فيه نقطتين كل سؤال: الجواب الصح نقطة لفريق اللي
+            جاوب، واللي يتوقع صح نقطة لفريقه. الغلط ما ينقص شي، والسر للطقطقة
+            بس وما يحرّك أي نقطة.
           </p>
           <table
             data-testid="ryo-scoring-table"
@@ -304,8 +303,8 @@ export function HowToPlayDetails() {
           >
             <thead>
               <tr className="border-b-2 border-brand-dash">
-                <th className="py-1.5 text-start font-extrabold">قرار الخصم</th>
-                <th className="py-1.5 text-start font-extrabold">الفريق المجاوب</th>
+                <th className="py-1.5 text-start font-extrabold">جوابه بيطلع صح؟</th>
+                <th className="py-1.5 text-start font-extrabold">الجواب</th>
                 <th className="py-1.5 text-start font-extrabold">الخصم</th>
                 <th className="py-1.5 text-start font-extrabold">المجاوب</th>
               </tr>
@@ -327,8 +326,8 @@ export function HowToPlayDetails() {
           <p>
             في بقية التحديات، النقطة تروح للفريق اللي ينجح في الجولة، وفيه
             نقطة إضافية للفريق اللي يكمل جولات التحدي الثلاث كلها — هذي
-            النقطة الإضافية ما تنطبق على «اقرأ خصمك»، لأن حسابه أصلًا معلّق
-            بقرار الخصم.
+            النقطة الإضافية ما تنطبق على «اقرأ خصمك»، لأن كل سؤال فيه نقطة
+            للجواب ونقطة للي يتوقع صح.
           </p>
           <p>
             المجموع المعروض على الشاشة ما ينزل تحت 0، وبعد آخر تحدي تطلع

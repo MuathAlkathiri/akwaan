@@ -1026,6 +1026,41 @@ export interface StoredQassaAtharTutorialScenario {
   };
 }
 
+/** «رسالة من المسافر»: one traveller round, and what the rules made of it. */
+export interface StoredTravelCallTutorialScenario {
+  kind: 'travel-call';
+  version: 1;
+  place: {
+    mapKey: string;
+    name: string;
+    country: string;
+    lat: number;
+    lng: number;
+    photoUrl: string;
+    forbidden: Array<{ label: string; forms: string[] }>;
+  };
+  travellers: Array<{
+    team: 'team-a' | 'team-b';
+    messages: string[];
+    /** The message a forbidden word stopped. */
+    blocked?: string;
+    pin: { lat: number; lng: number };
+  }>;
+  caption?: string;
+  outcome: {
+    teams: Array<{
+      team: 'team-a' | 'team-b';
+      km: number;
+      basePoints: number;
+      penalty: number;
+      points: number;
+      blockedWord: string | null;
+    }>;
+    winnerTeam: 'team-a' | 'team-b' | null;
+    reason: 'travel-call.closest-pin';
+  };
+}
+
 export type StoredTutorialScenario =
   | StoredRyoTutorialScenario
   | StoredClosestTutorialScenario
@@ -1039,7 +1074,8 @@ export type StoredTutorialScenario =
   | StoredFirstNoteTutorialScenario
   | StoredLaTahriqhaTutorialScenario
   | StoredOddPieceTutorialScenario
-  | StoredQassaAtharTutorialScenario;
+  | StoredQassaAtharTutorialScenario
+  | StoredTravelCallTutorialScenario;
 
 /** Uniform issue shape for every validation and readiness surface. */
 export interface WorldContentIssue {

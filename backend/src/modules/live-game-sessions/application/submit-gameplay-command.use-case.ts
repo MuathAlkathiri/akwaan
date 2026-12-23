@@ -43,7 +43,11 @@ import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
 import { COMBO_MODE_KEY } from '../domain/combo-gameplay.plugin';
 import { CLOSEST_MODE_KEY } from '../domain/closest-gameplay.plugin';
 import { ONE_CLUE_MODE_KEY } from '../domain/one-clue-gameplay.plugin';
-import { RYO_MODE_KEY } from '../domain/ryo-gameplay.plugin';
+import {
+  RYO_CONFRONTATION_ENDED_EVENT,
+  RYO_MODE_KEY,
+} from '../domain/ryo-gameplay.plugin';
+import { settleRyoItem } from './ryo-item-settlement';
 import {
   findEligibleTeamParticipant,
   isEligibleTeamParticipant,
@@ -458,6 +462,19 @@ export class SubmitGameplayCommand {
                 round.activeParticipantId,
               )),
       });
+      if (
+        runtime.modeKey === RYO_MODE_KEY &&
+        handled.eventType === RYO_CONFRONTATION_ENDED_EVENT
+      ) {
+        settleRyoItem({
+          runtime,
+          session,
+          now,
+          commandId: command.commandId,
+          modes: this.modes,
+          scoring: this.scoring,
+        });
+      }
       // A setup that was holding the one-time activation is complete. If the
       // room's surfaces already acknowledged, play starts now, in this same
       // transaction — the mechanic's own hook starts its clock.

@@ -249,6 +249,7 @@ const TutorialOutcomeDefinition = new MongooseSchema(
     correctTeam: { type: String, enum: ['team-b'] },
     correctAtClue: { type: Number },
     correctValue: { type: Number },
+    teams: { type: [MongooseSchema.Types.Mixed], default: undefined },
     itemPoints: { type: MongooseSchema.Types.Mixed, default: undefined },
     finalTotals: { type: MongooseSchema.Types.Mixed, default: undefined },
     entries: { type: [Top5TutorialEntryDefinition], default: undefined },
@@ -334,15 +335,17 @@ export const TutorialScenarioDefinition = new MongooseSchema(
         'ekshifni',
         'la-tahriqha',
         'qassa-athar',
+        'travel-call',
       ],
       default: undefined,
     },
     version: { type: Number, enum: [1, 2], default: undefined },
-    // «خمّن المخفي» teaches with animals and verdict cells, not a question.
+    // «خمّن المخفي» teaches with animals and verdict cells, not a question, and
+    // «رسالة من المسافر» with a place.
     prompt: {
       type: String,
       required(this: { kind?: string }) {
-        return this.kind !== 'qassa-athar';
+        return this.kind !== 'qassa-athar' && this.kind !== 'travel-call';
       },
       trim: true,
     },
@@ -460,6 +463,8 @@ export const TutorialScenarioDefinition = new MongooseSchema(
     columns: { type: [MongooseSchema.Types.Mixed], default: undefined },
     hiddenAnimalNameAr: { type: String, trim: true, default: undefined },
     rows: { type: [MongooseSchema.Types.Mixed], default: undefined },
+    place: { type: MongooseSchema.Types.Mixed, default: undefined },
+    travellers: { type: [MongooseSchema.Types.Mixed], default: undefined },
     ...MarhalaTutorialScenarioFields,
     startingTeam: {
       type: String,

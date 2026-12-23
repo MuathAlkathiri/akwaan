@@ -36,6 +36,7 @@ import {
   JoinLiveSession,
   SetParticipantReadiness,
 } from '../../src/modules/live-game-sessions/application/live-participant.use-cases';
+import { TokenLedgerService } from '../../src/modules/entitlements/application/token-ledger.service';
 import { UpdateParticipantPresence } from '../../src/modules/live-game-sessions/application/update-participant-presence.use-case';
 import { GameplayDeadlineScheduler } from '../../src/modules/live-game-sessions/application/gameplay-deadline.scheduler';
 import { GetGameplayRuntime } from '../../src/modules/live-game-sessions/application/gameplay-runtime.queries';
@@ -65,7 +66,6 @@ type MatchSnapshot = LiveGameSessionSnapshot & {
 };
 
 const SLOT = WorldChallengeSlotKey.SLOT_1;
-const PER_TEAM = 2;
 const ROME = { lat: 41.8902, lng: 12.4922 };
 const PARIS = { lat: 48.8566, lng: 2.3522 };
 
@@ -92,6 +92,13 @@ describe('رسالة من المسافر lifecycle integration', () => {
         .id,
     );
     ({ worldId, scopeIds } = await seedWorld());
+    // One Match for every test here; an account starts with fewer.
+    await app.get(TokenLedgerService).grant({
+      accountId: controllerId,
+      amount: 10,
+      reason: 'admin.grant',
+      idempotencyKey: 'travel-call-lifecycle',
+    });
   }, 240_000);
 
   beforeEach(async () => {
@@ -275,12 +282,15 @@ describe('رسالة من المسافر lifecycle integration', () => {
     JSON.parse(
       String((await rawState(sessionId)).resultsJson),
     ) as TravelCallRoundResult[];
-  const exposedCount = () =>
-    database
-      .collection('content_exposures')
-      .countDocuments({ state: 'exposed' });
+  /** This session's own; an earlier test's room may still be playing. */
+  const exposedCount = async (sessionId: string) =>
+    database.collection('content_exposures').countDocuments({
+      state: 'exposed',
+      matchId: (await snapshot(sessionId)).match.id,
+    });
 
-  const startSession = async () => {
+  /** How many players each team has; one in either is the character form. */
+  const startSession = async (playersPerTeam: [number, number] = [2, 1]) => {
     const created = unwrap<{ snapshot: LiveGameSessionSnapshot }>(
       await bearer(http().post('/live-game-sessions'))
         .send({
@@ -298,7 +308,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
     const roster: LiveSessionActor[][] = [];
     for (const [teamIndex, team] of created.teams.entries()) {
       const members: LiveSessionActor[] = [];
-      for (let seat = 0; seat < PER_TEAM; seat += 1) {
+      for (let seat = 0; seat < playersPerTeam[teamIndex]; seat += 1) {
         const joined = await app.get(JoinLiveSession).execute({
           joinCode: access.joinCode,
           displayName: `لاعب ${teamIndex + 1}-${seat + 1}`,
@@ -356,15 +366,19 @@ describe('رسالة من المسافر lifecycle integration', () => {
       await bearer(http().get(matchRoute(sessionId))).expect(200),
     );
   const launch = async (sessionId: string) => {
-    await bearer(http().post(matchRoute(sessionId, '/unified')))
-      .send({
-        occurrences: [0, 1, 2].map((occurrenceIndex) => ({
-          occurrenceIndex,
-          worldId,
-          selectedScopeIds: scopeIds,
-        })),
-      })
-      .expect(201);
+    const created = await bearer(
+      http().post(matchRoute(sessionId, '/unified')),
+    ).send({
+      occurrences: [0, 1, 2].map((occurrenceIndex) => ({
+        occurrenceIndex,
+        worldId,
+        selectedScopeIds: scopeIds,
+      })),
+    });
+    if (created.status !== 201)
+      throw new Error(
+        `match: ${created.status} ${JSON.stringify(created.body)}`,
+      );
     let selectingTeamId = '';
     for (const path of ['prepare', 'launch']) {
       const current = await snapshot(sessionId);
@@ -412,7 +426,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
     sessionId: string,
     actor: LiveSessionActor,
     commandType: string,
-    payload: Record<string, number> = {},
+    payload: Record<string, number | string> = {},
   ) => {
     const current = await runtime(sessionId);
     return app.get(SubmitGameplayCommand).execute({
@@ -432,8 +446,8 @@ describe('رسالة من المسافر lifecycle integration', () => {
       .modeState;
 
   /**
-   * Brings the server's next wake-up forward to now, moving the round's end by
-   * the same amount, then leaves the production scheduler to find it.
+   * Brings the server's next wake-up forward to now, moving every other time in
+   * the round by the same amount, then leaves the production scheduler to find it.
    */
   const passTime = async (
     sessionId: string,
@@ -449,10 +463,11 @@ describe('رسالة من المسافر lifecycle integration', () => {
     await database.collection('gameplay_runtimes').updateOne(
       { runtimeId: document!.runtimeId },
       {
-        $set: {
-          'state.runtimeState.deadlineAt': earlier(state.deadlineAt),
-          'state.runtimeState.endsAt': earlier(state.endsAt) ?? null,
-        },
+        $set: Object.fromEntries(
+          ['deadlineAt', 'endsAt', 'briefingUntil', 'gatherUntil'].map(
+            (key) => [`state.runtimeState.${key}`, earlier(state[key]) ?? null],
+          ),
+        ),
       },
     );
     await app.get(GameplayDeadlineScheduler).synchronize(sessionId);
@@ -472,23 +487,51 @@ describe('رسالة من المسافر lifecycle integration', () => {
     return passTime(sessionId, (state) => state.phase === 'playing');
   };
 
+  type Session = Awaited<ReturnType<typeof startSession>>;
+  /** Who holds one of a team's roles now, as the actor their phone is. */
+  const roleOf = async (
+    session: Session,
+    teamIndex: number,
+    role: 'travellerId' | 'holderId',
+  ) => {
+    const state = await rawState(session.sessionId);
+    const id = (
+      JSON.parse(String(state.rolesJson)) as Record<
+        string,
+        Record<typeof role, string | null>
+      >
+    )[session.teamIds[teamIndex]][role];
+    return session.roster[teamIndex].find(
+      (member) => member.participantId === id,
+    )!;
+  };
+  /** Both travellers' photos have loaded, so the 45 seconds are running. */
+  const photosReady = async (session: Session) => {
+    const { roundIndex } = await rawState(session.sessionId);
+    for (const teamIndex of [0, 1])
+      await command(
+        session.sessionId,
+        await roleOf(session, teamIndex, 'travellerId'),
+        'ready-travel-call-photo',
+        { roundIndex: Number(roundIndex) },
+      );
+  };
+  const openTraveller = async (session: Session) => {
+    await present(session.sessionId);
+    await passTime(session.sessionId, (state) => state.phase === 'briefing');
+    await photosReady(session);
+    expect((await rawState(session.sessionId)).phase).toBe('playing');
+  };
+
   const lock = async (
-    session: Awaited<ReturnType<typeof startSession>>,
+    session: Session,
     teamIndex: number,
     at: { lat: number; lng: number },
   ) => {
     const state = await rawState(session.sessionId);
-    const { holderId } = (
-      JSON.parse(String(state.rolesJson)) as Record<
-        string,
-        { holderId: string }
-      >
-    )[session.teamIds[teamIndex]];
     await command(
       session.sessionId,
-      session.roster[teamIndex].find(
-        (member) => member.participantId === holderId,
-      )!,
+      await roleOf(session, teamIndex, 'holderId'),
       'lock-travel-call-pin',
       { roundIndex: Number(state.roundIndex), ...at },
     );
@@ -498,14 +541,14 @@ describe('رسالة من المسافر lifecycle integration', () => {
     const session = await startSession();
     await launch(session.sessionId);
     expect((await rawState(session.sessionId)).phase).toBe('preparing');
-    expect(await exposedCount()).toBe(0);
+    expect(await exposedCount(session.sessionId)).toBe(0);
 
     await present(session.sessionId);
     expect((await rawState(session.sessionId)).phase).toBe('gathering');
-    expect(await exposedCount()).toBe(0);
+    expect(await exposedCount(session.sessionId)).toBe(0);
 
     await passTime(session.sessionId, (state) => state.phase === 'playing');
-    expect(await exposedCount()).toBe(1);
+    expect(await exposedCount(session.sessionId)).toBe(1);
     const place = await currentPlace(session.sessionId);
     for (const clueIndex of [0, 1, 2]) {
       const state = await rawState(session.sessionId);
@@ -543,19 +586,20 @@ describe('رسالة من المسافر lifecycle integration', () => {
       (state) => state.roundIndex === 1,
     );
     expect(second.phase).toBe('playing');
-    expect(await exposedCount()).toBe(2);
+    expect(await exposedCount(session.sessionId)).toBe(2);
   }, 120_000);
 
   it('plays three rounds and gives the Match exactly one point', async () => {
-    const session = await startSession();
+    const session = await startSession([2, 2]);
     await launch(session.sessionId);
     const [teamA, teamB] = session.teamIds;
-    await open(session.sessionId);
-    for (const [a, b] of [
+    await openTraveller(session);
+    for (const [index, [a, b]] of [
       [ROME, PARIS],
       [ROME, ROME],
       [ROME, PARIS],
-    ]) {
+    ].entries()) {
+      if (index > 0) await photosReady(session);
       await lock(session, 0, a);
       await lock(session, 1, b);
       expect((await rawState(session.sessionId)).phase).toBe('revealed');
@@ -566,9 +610,9 @@ describe('رسالة من المسافر lifecycle integration', () => {
         round.teams.map((team) => team.points),
       ),
     ).toEqual([
-      [3, 0],
+      [3, 1],
       [3, 3],
-      [3, 0],
+      [3, 1],
     ]);
 
     const finished = await snapshot(session.sessionId);
@@ -576,7 +620,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
     expect(finished.match.challengeResult).toMatchObject({
       challengeKey: TRAVEL_CALL_SLUG,
       winnerTeamId: teamA,
-      details: { mechanicTotals: { [teamA]: 9, [teamB]: 3 } },
+      details: { mechanicTotals: { [teamA]: 9, [teamB]: 5 } },
     });
     expect(finished.match.challengeHistory).toHaveLength(1);
     const totals = (
@@ -587,8 +631,277 @@ describe('رسالة من المسافر lifecycle integration', () => {
     expect(
       totals.find((entry) => entry.teamId === teamB)?.signedTotal ?? 0,
     ).toBe(0);
-    expect(await exposedCount()).toBe(3);
+    expect(await exposedCount(session.sessionId)).toBe(3);
   }, 120_000);
+
+  it('shows the photo and the words to the two travellers’ real snapshots only', async () => {
+    const session = await startSession([3, 2]);
+    await launch(session.sessionId);
+    await openTraveller(session);
+    const place = await currentPlace(session.sessionId);
+    const roundIndex = 0;
+    const [travellerA, travellerB] = [
+      await roleOf(session, 0, 'travellerId'),
+      await roleOf(session, 1, 'travellerId'),
+    ];
+    const say = (actor: LiveSessionActor, text: string) =>
+      command(session.sessionId, actor, 'send-travel-call-message', {
+        roundIndex,
+        text,
+      });
+    const answer = await say(travellerA, 'برج مايل');
+    // What the sender's own phone gets back carries it too.
+    expect(JSON.stringify(answer)).toContain('برج مايل');
+    await say(travellerB, `أنا في ${place.forbidden[0].forms[0]} الحين`);
+
+    for (const actor of [controller(), ...session.roster.flat()]) {
+      const text = JSON.stringify(
+        await app.get(GetGameplayRuntime).execute(session.sessionId, actor),
+      );
+      const travels = [travellerA, travellerB].includes(actor);
+      const holds = (secret: string, may: boolean) =>
+        expect([secret, text.includes(secret)]).toEqual([secret, may]);
+      holds('secret-photo', travels);
+      holds(place.forbidden[0].label, travels);
+      holds('برج مايل', session.roster[0].includes(actor));
+      holds('الحين', actor === travellerB);
+      for (const secret of [
+        place.placeName,
+        place.country,
+        String(place.lat),
+        ...place.clues,
+      ])
+        holds(secret, false);
+    }
+  }, 60_000);
+
+  it('replaces a traveller who drops after 5 real seconds, with no command to wake it', async () => {
+    const session = await startSession([3, 2]);
+    await launch(session.sessionId);
+    await openTraveller(session);
+    const dropped = await roleOf(session, 0, 'travellerId');
+    const holder = await roleOf(session, 0, 'holderId');
+    const before = await rawState(session.sessionId);
+    const leave = Date.now();
+    await app
+      .get(UpdateParticipantPresence)
+      .disconnected(
+        session.sessionId,
+        dropped.participantId!,
+        `socket-${dropped.participantId}`,
+      );
+    expect((await rawState(session.sessionId)).rolesJson).toBe(
+      before.rolesJson,
+    );
+
+    // Nothing from here on but reading the database.
+    while (
+      (await rawState(session.sessionId)).rolesJson === before.rolesJson &&
+      Date.now() - leave < 15_000
+    )
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    const waited = Date.now() - leave;
+    expect(waited).toBeGreaterThanOrEqual(5_000);
+    expect(waited).toBeLessThan(9_000);
+
+    const after = await rawState(session.sessionId);
+    expect(after).toMatchObject({
+      phase: 'playing',
+      endsAt: before.endsAt,
+      deadlineAt: before.endsAt,
+    });
+    const replacement = await roleOf(session, 0, 'travellerId');
+    expect(replacement).not.toBe(dropped);
+    expect((await roleOf(session, 0, 'holderId')).participantId).toBe(
+      holder.participantId,
+    );
+    expect(
+      String((await projection(session.sessionId, replacement)).travellerJson),
+    ).toContain('secret-photo');
+  }, 60_000);
+
+  const wait = (ms: number) =>
+    new Promise((resolve) => setTimeout(resolve, ms));
+
+  /**
+   * One press on a phone, sent the way the phone sends it. The socket gives a
+   * stale refusal three sends on fresh revisions; then the challenge's screen
+   * waits 0.8 s and starts again. Always the same command id, always what was
+   * pressed. A lock gives up after five more goes, as its button does.
+   */
+  const press = async (
+    session: Session,
+    actor: LiveSessionActor,
+    commandType: string,
+    payload: Record<string, number | string>,
+    stillWanted: () => boolean = () => true,
+  ) => {
+    const commandId = uuid();
+    const locking = commandType === 'lock-travel-call-pin';
+    let sends = 0;
+    for (let goes = 0; !locking || goes <= 5; goes += 1) {
+      if (goes > 0) await wait(800);
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        if (!stillWanted()) return { sends, landed: false };
+        const current = await runtime(session.sessionId);
+        sends += 1;
+        try {
+          await app.get(SubmitGameplayCommand).execute({
+            sessionId: session.sessionId,
+            roundId: current.serialize().activeRound!.id,
+            actor,
+            commandId,
+            commandType,
+            payload,
+            expectedSessionRevision: await sessionRevision(session.sessionId),
+            expectedRuntimeRevision: current.revision,
+          });
+          return { sends, landed: true };
+        } catch (error) {
+          const code = String((error as { code?: unknown }).code);
+          if (!['STALE_RUNTIME_REVISION', 'STALE_REVISION'].includes(code))
+            throw error;
+        }
+      }
+    }
+    throw new Error(`${commandType} gave up after ${sends} sends`);
+  };
+
+  it.each(['time runs out', 'both teams lock'])(
+    'takes ten pins and five messages from each team at once, each exactly once, until %s',
+    async (ending) => {
+      const session = await startSession([2, 2]);
+      await launch(session.sessionId);
+      await openTraveller(session);
+      const roundIndex = 0;
+      const PINS = 10;
+      const words = ['أول', 'ثاني', 'ثالث', 'رابع', 'خامس'];
+      const text = (team: number, at: number) =>
+        `${['شمال', 'جنوب'][team]} ${words[at]}`;
+      // The last one is each team's own, and none of the others is near it.
+      const pin = (team: number, at: number) =>
+        at === PINS - 1
+          ? [ROME, PARIS][team]
+          : { lat: 50 + team + at / 10, lng: 20 + at / 10 };
+      const presses: { sends: number; landed: boolean }[] = [];
+
+      await Promise.all(
+        [0, 1].map(async (team) => {
+          const holder = await roleOf(session, team, 'holderId');
+          const traveller = await roleOf(session, team, 'travellerId');
+          // A finger does not wait for the last pin's answer; a pin that was
+          // moved again is not worth sending twice.
+          const pins = async () => {
+            const moves: Promise<{ sends: number; landed: boolean }>[] = [];
+            let latest = 0;
+            for (let at = 0; at < PINS; at += 1) {
+              latest = at;
+              moves.push(
+                press(
+                  session,
+                  holder,
+                  'place-travel-call-pin',
+                  { roundIndex, ...pin(team, at) },
+                  () => latest === at,
+                ),
+              );
+              await wait(200);
+            }
+            const moved = await Promise.all(moves);
+            expect(moved[PINS - 1].landed).toBe(true);
+            presses.push(...moved);
+          };
+          // The box waits for the answer before it takes the next message.
+          const messages = async () => {
+            for (let at = 0; at < words.length; at += 1) {
+              presses.push(
+                await press(session, traveller, 'send-travel-call-message', {
+                  roundIndex,
+                  text: text(team, at),
+                }),
+              );
+              await wait(200);
+            }
+          };
+          await Promise.all([pins(), messages()]);
+          // What the server holds before any lock could cover for a lost pin.
+          const state = await rawState(session.sessionId);
+          expect(
+            (JSON.parse(String(state.pinsJson)) as Record<string, unknown>)[
+              session.teamIds[team]
+            ],
+          ).toEqual(pin(team, PINS - 1));
+        }),
+      );
+      expect(presses).toHaveLength(2 * (PINS + words.length));
+      // Without a clash this would not have been a test of clashing.
+      expect(Math.max(...presses.map(({ sends }) => sends))).toBeGreaterThan(1);
+
+      if (ending === 'time runs out') {
+        await passTime(
+          session.sessionId,
+          (state) => state.phase === 'revealed',
+        );
+      } else {
+        const locks = await Promise.all(
+          [0, 1].map(async (team) =>
+            press(
+              session,
+              await roleOf(session, team, 'holderId'),
+              'lock-travel-call-pin',
+              { roundIndex, ...pin(team, PINS - 1) },
+            ),
+          ),
+        );
+        expect(locks.every(({ landed }) => landed)).toBe(true);
+        presses.push(...locks);
+        expect((await rawState(session.sessionId)).phase).toBe('revealed');
+      }
+      const results = await rounds(session.sessionId);
+      expect(results).toHaveLength(1);
+      for (const team of [0, 1]) {
+        expect(results[0].teams[team]).toMatchObject({
+          teamId: session.teamIds[team],
+          pin: pin(team, PINS - 1),
+          points: [3, 1][team],
+          messages: words.map((_, at) => text(team, at)),
+        });
+      }
+      process.stderr.write(
+        `SENDS ${JSON.stringify(presses.map((p) => p.sends))}\n`,
+      );
+    },
+    60_000,
+  );
+
+  it('counts a lock once when its answer is lost and it is sent again', async () => {
+    const session = await startSession([2, 2]);
+    await launch(session.sessionId);
+    await openTraveller(session);
+    const holder = await roleOf(session, 0, 'holderId');
+    const current = await runtime(session.sessionId);
+    const lockOnce = {
+      sessionId: session.sessionId,
+      roundId: current.serialize().activeRound!.id,
+      actor: holder,
+      commandId: uuid(),
+      commandType: 'lock-travel-call-pin',
+      payload: { roundIndex: 0, ...ROME },
+      expectedSessionRevision: await sessionRevision(session.sessionId),
+      expectedRuntimeRevision: current.revision,
+    };
+    await app.get(SubmitGameplayCommand).execute(lockOnce);
+    const locked = await rawState(session.sessionId);
+    await app.get(SubmitGameplayCommand).execute(lockOnce);
+    expect(await rawState(session.sessionId)).toEqual(locked);
+    // The round goes on, and the same press again cannot touch the next one.
+    await lock(session, 1, PARIS);
+    await command(session.sessionId, controller(), 'advance-travel-call');
+    await photosReady(session);
+    const next = await rawState(session.sessionId);
+    await app.get(SubmitGameplayCommand).execute(lockOnce);
+    expect(await rawState(session.sessionId)).toEqual(next);
+  }, 60_000);
 
   it('leaves the third place unused when the room stops in round 2', async () => {
     const session = await startSession();
@@ -606,7 +919,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
         expectedRuntimeRevision: (await runtime(session.sessionId)).revision,
       })
       .expect(201);
-    expect(await exposedCount()).toBe(2);
+    expect(await exposedCount(session.sessionId)).toBe(2);
     expect((await snapshot(session.sessionId)).match.stage.key).toBe(
       MatchStage.BOARD,
     );

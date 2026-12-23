@@ -32,7 +32,7 @@ export const REVEAL_ADAPTERS: Partial<Record<string, RevealAdapter>> = {
  */
 export const REVEAL_EXCEPTIONS: Record<string, string> = {
   "read-your-opponent":
-    "the after-question screen held by the server between items (ryo-tv-screen RyoTvAfter)",
+    "the after-question screen held by the server between items (ryo-round-tv RyoTvReveal)",
   bomb: "the bomb's own screen shows the answer as it flies and at the boom (redesign batch 2, owner 2026-12-18)",
   closest:
     "the reveal track held by the server between items (closest-tv-screen, redesign batch 2, owner 2026-12-18)",

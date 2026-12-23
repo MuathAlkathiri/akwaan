@@ -21,6 +21,7 @@ import {
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
 import {
   NavigatorCta,
+  PlayField,
   type FieldTeam,
 } from "../match/components/stage/play-field";
 import { usePlaySound } from "../match/components/stage/play-sound";
@@ -34,12 +35,14 @@ import {
   TRAVEL_CALL_CHALLENGE_NAME,
   TRAVEL_CALL_CLUE_MS,
   TRAVEL_CALL_LOCK_COMMAND,
+  TRAVEL_CALL_MAX_MESSAGES,
   TRAVEL_CALL_PLACE_COMMAND,
-  travelCallDistanceLine,
   travelCallKm,
   travelCallLockLabel,
   travelCallNextMessageLine,
   travelCallPointsLabel,
+  travelCallRoundMs,
+  travelCallScoreLine,
   type TravelCallView,
 } from "../match/travel-call.presentation";
 import type { MatchActor } from "../match/types";
@@ -58,12 +61,16 @@ import {
   TravelCallPhoneReveal,
   TravelCallStill,
 } from "./travel-call-phone-screen";
+import { TravelCallTravellerPhone } from "./travel-call-traveller-phone";
 import {
   SearchingPhone,
   TRAVEL_CALL_PHOTO_ROOM,
+  TravelCallTvMap,
   TravelCallTvMessages,
   TravelCallTvPlace,
   TravelCallTvScreen,
+  TravelCallTvStories,
+  WritingPhone,
 } from "./travel-call-tv-screen";
 
 /** Who sends the messages when a team has one player: an Akwaan character. */
@@ -71,6 +78,18 @@ const SENDER = PLAYER_CHARACTERS.astronaut!.label;
 
 /** How long a pin that did not arrive waits before it is sent again. */
 const RESEND_PIN_MS = 800;
+
+/** How many times a lock goes again before its button is given back. */
+const LOCK_RESENDS = 5;
+
+/** One press of the lock button, and everything sent for it. */
+interface LockPress {
+  commandId: string;
+  payload: { roundIndex: number; lat: number; lng: number };
+  /** The moment it was pressed in: past it, nothing more is sent. */
+  guard: string;
+  resends: number;
+}
 
 /** The room's screen: a new message, a team's lock, and a place that paid. */
 function useTravelCallTvSounds(enabled: boolean, view: TravelCallView) {
@@ -81,7 +100,11 @@ function useTravelCallTvSounds(enabled: boolean, view: TravelCallView) {
   const now = {
     round: view.roundIndex,
     phase: view.phase,
-    clue: view.clueIndex,
+    // A message from رائد, or one more from either traveller.
+    clue: Object.values(view.messageCounts).reduce(
+      (sum, count) => sum + count,
+      view.clueIndex,
+    ),
     locked,
   };
   const key = JSON.stringify(now);
@@ -117,11 +140,13 @@ function useTravelCallTvSounds(enabled: boolean, view: TravelCallView) {
 
 /**
  * «رسالة من المسافر» — both teams look for the same place at once, each on its
- * own map. In this form رائد sends three messages, hard to easy, and a team
- * locks once: the earlier, the more it pays.
+ * own map. One player in each writes to their team from a photo; where a team has
+ * one player, رائد writes to both instead, three messages from hard to easy, and
+ * the earlier a team locks the more it pays.
  *
- * The place, the photo and the other team's pin reach no screen before the
- * reveal, so this panel draws what it is handed and withholds nothing itself.
+ * The place and the other team's pin and words reach no screen before the
+ * reveal, and the photo only the two travellers' phones, so this panel draws
+ * what it is handed and withholds nothing itself.
  */
 export function TravelCallGameplayPanel({
   runtime,
@@ -160,10 +185,7 @@ export function TravelCallGameplayPanel({
     remainingMs !== undefined
       ? {
           seconds: Math.ceil(remainingMs / 1000),
-          fraction: Math.min(
-            1,
-            remainingMs / (TRAVEL_CALL_CLUE_MS * view.clueCount),
-          ),
+          fraction: Math.min(1, remainingMs / travelCallRoundMs(view)),
         }
       : undefined;
   const messagesLeft = view.clueCount - 1 - view.clueIndex;
@@ -177,12 +199,23 @@ export function TravelCallGameplayPanel({
 
   // ── This phone's own pin ─────────────────────────────────────────────────
   const [draft, setDraft] = useState<{ round: number; at: LatLng }>();
+  /** The pin the server says it has, and the revision that shows it. */
+  const [received, setReceived] = useState<{
+    draft: NonNullable<typeof draft>;
+    revision: number;
+  }>();
+  if (received && runtime.revision >= received.revision) {
+    // From here the server's pin is the one to show: a teammate may have held
+    // the map and moved it while this phone was away.
+    setReceived(undefined);
+    if (draft === received.draft) setDraft(undefined);
+  }
   const [pending, setPending] = useState<string>();
   const lockedNow = view.actorTeamId
     ? view.teamStatus[view.actorTeamId]?.locked === true
     : false;
   // The server's next word on the round is what releases a pressed button.
-  const guard = `${view.phase}:${view.roundIndex}:${String(lockedNow)}`;
+  const guard = `${view.phase}:${view.roundIndex}:${String(lockedNow)}:${String(view.isMapHolder)}`;
   const [guardedAt, setGuardedAt] = useState(guard);
   if (guardedAt !== guard) {
     setGuardedAt(guard);
@@ -198,12 +231,18 @@ export function TravelCallGameplayPanel({
 
   const send = (
     commandType: string,
-    payload: Record<string, number> = {},
+    payload: Record<string, number | string> = {},
     delivery?: Parameters<typeof gameplayCommand>[2],
+    commandId?: string,
   ) =>
     gameplayCommand(
       "gameplay-command",
-      { roundId: runtime.activeRound?.id, commandType, payload },
+      {
+        roundId: runtime.activeRound?.id,
+        commandType,
+        payload,
+        ...(commandId ? { commandId } : {}),
+      },
       delivery,
     );
   /** Whether the room is still where it was when this phone was pressed. */
@@ -214,34 +253,102 @@ export function TravelCallGameplayPanel({
       const now = readTravelCallView(latest.gameplay.modeState);
       return now.phase === phase && now.roundIndex === roundIndex;
     };
-  const press = (
-    name: "lock" | "advance",
-    commandType: string,
-    payload: Record<string, number>,
-  ) => {
+  const advance = () => {
     if (pending || !connected) return;
-    setPending(name);
+    setPending("advance");
     try {
-      send(commandType, payload, {
-        canResend: stillAt(view.phase, view.roundIndex),
-        onOutcome: (outcome) => {
-          if (outcome.status !== "accepted") setPending(undefined);
+      send(
+        TRAVEL_CALL_ADVANCE_COMMAND,
+        {},
+        {
+          canResend: stillAt(view.phase, view.roundIndex),
+          onOutcome: (outcome) => {
+            if (outcome.status !== "accepted") setPending(undefined);
+          },
         },
-      });
+      );
     } catch {
       // The connection went between the last render and the press.
       setPending(undefined);
     }
   };
-  const lock = () => {
-    if (!ownPin) return;
-    press("lock", TRAVEL_CALL_LOCK_COMMAND, {
-      roundIndex: view.roundIndex,
-      lat: ownPin.lat,
-      lng: ownPin.lng,
-    });
+
+  // A lock is one press, however many times it has to be sent: the same place,
+  // under the same id, for as long as this phone is where it was pressed. The
+  // button stays down until the server has it, refuses it, or this gives up.
+  const lockPress = useRef<LockPress>();
+  const lockTimer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(lockTimer.current), []);
+  useEffect(() => {
+    if (lockPress.current?.guard === guard) return;
+    lockPress.current = undefined;
+    window.clearTimeout(lockTimer.current);
+  }, [guard]);
+  const deliverLock = useRef<(pressed: LockPress) => void>();
+  deliverLock.current = (pressed) => {
+    const giveBack = () => {
+      if (lockPress.current !== pressed) return;
+      lockPress.current = undefined;
+      setPending(undefined);
+    };
+    const again = () => {
+      if (lockPress.current !== pressed) return;
+      if (pressed.resends >= LOCK_RESENDS) return giveBack();
+      pressed.resends += 1;
+      window.clearTimeout(lockTimer.current);
+      lockTimer.current = window.setTimeout(() => {
+        if (lockPress.current === pressed) deliverLock.current?.(pressed);
+      }, RESEND_PIN_MS);
+    };
+    const open = stillAt("playing", pressed.payload.roundIndex);
+    try {
+      send(
+        TRAVEL_CALL_LOCK_COMMAND,
+        pressed.payload,
+        {
+          canResend: (latest) => {
+            if (!open(latest)) return false;
+            const now = readTravelCallView(latest.gameplay!.modeState);
+            return (
+              now.isMapHolder &&
+              now.teamStatus[now.actorTeamId ?? ""]?.locked !== true
+            );
+          },
+          onOutcome: (outcome) => {
+            if (outcome.status === "accepted") return;
+            if (outcome.status === "unknown") return again();
+            if (outcome.status === "rejected") {
+              // Its own answer was lost: the team is locked, as was asked.
+              if (outcome.code === "TRAVEL_CALL_ALREADY_LOCKED") return;
+              if (STALE_REVISION_CODES.includes(outcome.code)) return again();
+            }
+            giveBack();
+          },
+        },
+        pressed.commandId,
+      );
+    } catch {
+      // No connection: at the press that is said at once, later it may be back.
+      if (pressed.resends === 0) giveBack();
+      else again();
+    }
   };
-  const advance = () => press("advance", TRAVEL_CALL_ADVANCE_COMMAND, {});
+  const lock = () => {
+    if (!ownPin || pending || !connected) return;
+    setPending("lock");
+    const pressed: LockPress = {
+      commandId: crypto.randomUUID(),
+      payload: {
+        roundIndex: view.roundIndex,
+        lat: ownPin.lat,
+        lng: ownPin.lng,
+      },
+      guard,
+      resends: 0,
+    };
+    lockPress.current = pressed;
+    deliverLock.current?.(pressed);
+  };
 
   // A pin on this screen is a pin the team is counting on: time may run out
   // with no lock. So each one is sent until the server has it or refuses it,
@@ -272,6 +379,12 @@ export function TravelCallGameplayPanel({
           // A place already moved again is not worth sending twice.
           canResend: (latest) => latestDraft.current === moved && open(latest),
           onOutcome: (outcome) => {
+            if (
+              outcome.status === "accepted" &&
+              outcome.runtimeRevision !== undefined
+            ) {
+              setReceived({ draft: moved, revision: outcome.runtimeRevision });
+            }
             if (
               outcome.status === "unknown" ||
               (outcome.status === "rejected" &&
@@ -371,7 +484,9 @@ export function TravelCallGameplayPanel({
         ]
       : [];
   const photo = getMediaUrl(reveal?.media?.url) || undefined;
-  const title = `وين ${SENDER}؟`;
+  const travelling = view.form === "traveller";
+  const travellerName = (teamId?: string | null) =>
+    person(view.roles[teamId ?? ""]?.travellerId)?.displayName;
 
   // ── The phone ────────────────────────────────────────────────────────────
   if (phone) {
@@ -408,7 +523,7 @@ export function TravelCallGameplayPanel({
           line={
             own
               ? own.pin
-                ? travelCallDistanceLine(own)
+                ? travelCallScoreLine(own, "لكم")
                 : "ما حطّيتوا الدبوس"
               : ""
           }
@@ -437,29 +552,76 @@ export function TravelCallGameplayPanel({
         />
       );
     }
-    if (view.phase !== "playing" || !mapKey || !ownTeamId) {
+    if (
+      view.isTraveller &&
+      view.traveller &&
+      (view.phase === "briefing" || view.phase === "playing")
+    ) {
+      const travellerPhoto =
+        getMediaUrl(view.traveller.media?.url) || undefined;
+      return (
+        <TravelCallTravellerPhone
+          key={view.roundIndex}
+          traveller={view.traveller}
+          {...(travellerPhoto ? { photo: travellerPhoto } : {})}
+          messages={view.messages}
+          slot={ownSlot}
+          {...(timer ? { timer } : {})}
+          phase={view.phase}
+          locked={lockedNow}
+          connected={connected}
+          revision={runtime.revision}
+          onCommand={(commandType, payload, onOutcome, commandId) =>
+            send(
+              commandType,
+              { roundIndex: view.roundIndex, ...payload },
+              { canResend: stillAt(view.phase, view.roundIndex), onOutcome },
+              commandId,
+            )
+          }
+        />
+      );
+    }
+    if (view.phase === "playing" && view.hasSeenPhoto) {
       return (
         <RyoPhoneWaiting testId="travel-call-phone-waiting">
-          عيونكم على الشاشة
+          شفت الصورة، والباقي على فريقك
         </RyoPhoneWaiting>
       );
     }
+    if (view.phase !== "playing" || !mapKey || !ownTeamId) {
+      return (
+        <RyoPhoneWaiting testId="travel-call-phone-waiting">
+          {view.phase === "briefing"
+            ? "ثواني وتوصلكم أول رسالة"
+            : "عيونكم على الشاشة"}
+        </RyoPhoneWaiting>
+      );
+    }
+    const sender = travelling
+      ? (travellerName(ownTeamId) ?? "المسافر")
+      : SENDER;
     const holder = person(view.roles[ownTeamId]?.holderId);
     const otherTeamId = stageTeamIds.find((id) => id !== ownTeamId);
     const line = lockedNow
       ? otherTeamId && !view.teamStatus[otherTeamId]?.locked
         ? `باقي ${teamName(otherTeamId)}`
         : "ننتظر الكشف"
-      : nextMessageSeconds !== undefined
-        ? travelCallNextMessageLine(nextMessageSeconds)
-        : "هذي آخر رسالة";
+      : travelling
+        ? holds
+          ? "حرّك الدبوس على الخريطة"
+          : "اتفقوا على المكان"
+        : nextMessageSeconds !== undefined
+          ? travelCallNextMessageLine(nextMessageSeconds)
+          : "هذي آخر رسالة";
     return (
       <TravelCallPhonePlay
         {...(timer ? { timer } : {})}
-        title={title}
+        title={`وين ${sender}؟`}
         line={line}
-        sender={SENDER}
-        messages={view.clues}
+        sender={sender}
+        messages={travelling ? view.messages : view.clues}
+        empty="ننتظر أول رسالة"
         map={
           <TravelCallMap
             mapKey={mapKey}
@@ -478,7 +640,7 @@ export function TravelCallGameplayPanel({
               onClick={lock}
               disabled={!ownPin || !connected || pending === "lock"}
             >
-              {travelCallLockLabel(view.clueIndex)}
+              {travelling ? "ثبّت المكان" : travelCallLockLabel(view.clueIndex)}
             </TravelCallButton>
           ) : (
             <TravelCallStill
@@ -527,6 +689,34 @@ export function TravelCallGameplayPanel({
     })) as [FieldTeam, FieldTeam];
 
   if (reveal && answer) {
+    const place = (
+      <TravelCallTvPlace
+        {...(photo ? { photo } : {})}
+        placeName={reveal.placeName}
+        map={
+          <TravelCallMap
+            mapKey={reveal.mapKey}
+            view={{
+              fit: revealPoints,
+              ...(photo ? { insetLeft: TRAVEL_CALL_PHOTO_ROOM } : {}),
+            }}
+            answer={answer}
+            pins={reveal.teams.flatMap((team) =>
+              team.pin && team.km !== null
+                ? [
+                    {
+                      slot: slotOf(team.teamId),
+                      at: team.pin,
+                      large: true,
+                      label: travelCallKm(team.km),
+                    },
+                  ]
+                : [],
+            )}
+          />
+        }
+      />
+    );
     return (
       <TravelCallTvScreen
         testId="travel-call-tv-reveal"
@@ -552,65 +742,86 @@ export function TravelCallGameplayPanel({
               : {})}
           />
         }
-        teams={field((teamId, index) => {
-          const team = reveal.teams.find((entry) => entry.teamId === teamId);
-          const points = team?.points ?? 0;
-          return {
-            status: team?.pin
-              ? travelCallDistanceLine(team)
-              : "ما حطّوا الدبوس",
-            phone: (
-              <DrawnPhone
-                slot={slotOf(teamId)}
-                state="points"
-                tilt={tilt(index)}
-                figure={points > 0 ? `+${points}` : "0"}
-                chipTone={points > 0 ? "mint" : "white"}
-              />
-            ),
-          };
-        })}
-        rayColor={rayColor}
-        center={
-          <TravelCallTvPlace
-            {...(photo ? { photo } : {})}
-            placeName={reveal.placeName}
-            map={
-              <TravelCallMap
-                mapKey={reveal.mapKey}
-                view={{
-                  fit: revealPoints,
-                  ...(photo ? { insetLeft: TRAVEL_CALL_PHOTO_ROOM } : {}),
-                }}
-                answer={answer}
-                pins={reveal.teams.flatMap((team) =>
-                  team.pin && team.km !== null
-                    ? [
-                        {
-                          slot: slotOf(team.teamId),
-                          at: team.pin,
-                          large: true,
-                          label: travelCallKm(team.km),
-                        },
-                      ]
-                    : [],
-                )}
-              />
-            }
+      >
+        {reveal.form === "traveller" ? (
+          <TravelCallTvStories
+            rayColor={rayColor}
+            center={place}
+            stories={stageTeamIds.map((teamId) => {
+              const team = reveal.teams.find(
+                (entry) => entry.teamId === teamId,
+              );
+              return {
+                id: teamId,
+                name: teamName(teamId),
+                slot: slotOf(teamId),
+                points: team?.points ?? 0,
+                line: team?.pin
+                  ? travelCallScoreLine(team, "لهم")
+                  : "ما حطّوا الدبوس",
+                author: `رسائل ${person(team?.travellerId)?.displayName ?? "المسافر"}`,
+                messages: team?.messages ?? [],
+                ...(team?.lastBlocked
+                  ? { blocked: team.lastBlocked.text }
+                  : {}),
+              };
+            })}
           />
-        }
-      />
+        ) : (
+          <PlayField
+            columns
+            rayColor={rayColor}
+            center={place}
+            teams={field((teamId, index) => {
+              const team = reveal.teams.find(
+                (entry) => entry.teamId === teamId,
+              );
+              const points = team?.points ?? 0;
+              return {
+                status: team?.pin
+                  ? travelCallScoreLine(team, "لهم")
+                  : "ما حطّوا الدبوس",
+                phone: (
+                  <DrawnPhone
+                    slot={slotOf(teamId)}
+                    state="points"
+                    tilt={tilt(index)}
+                    figure={points > 0 ? `+${points}` : "0"}
+                    chipTone={points > 0 ? "mint" : "white"}
+                  />
+                ),
+              };
+            })}
+          />
+        )}
+      </TravelCallTvScreen>
     );
   }
 
-  if (view.phase !== "playing" || !mapKey) return null;
+  // The count is over and somebody the round needs is not here yet.
+  const awaited = view.phase === "gathering" && !view.visibleFrom;
+  const open = view.phase === "playing";
+  if (!mapKey || !(open || view.phase === "briefing" || awaited)) return null;
+  const writing = travelling && !awaited;
   return (
     <TravelCallTvScreen
-      testId="travel-call-tv-play"
+      testId={awaited ? "travel-call-tv-awaited" : "travel-call-tv-play"}
       {...(scope ? { scope } : {})}
       round={round}
-      title={title}
-      subtitle="اللي يثبّت بدري ياخذ أكثر، بس ما يقدر يغيّر"
+      title={
+        awaited
+          ? "ننتظر لاعب يرجع"
+          : writing
+            ? "وين المسافر؟"
+            : `وين ${SENDER}؟`
+      }
+      subtitle={
+        awaited
+          ? "ثواني ونكمل"
+          : writing
+            ? "كل مسافر يكتب لفريقه، والفريق يدوّر مكانه"
+            : "اللي يثبّت بدري ياخذ أكثر، بس ما يقدر يغيّر"
+      }
       {...(timer
         ? {
             end: (
@@ -622,30 +833,55 @@ export function TravelCallGameplayPanel({
             ),
           }
         : {})}
-      teams={field((teamId, index) => {
-        const locked = view.teamStatus[teamId]?.locked === true;
-        return {
-          status: locked ? "ثبّتوا المكان" : "يدوّرون على الخريطة",
-          phone: locked ? (
-            <DrawnPhone
-              slot={slotOf(teamId)}
-              state="locked"
-              tilt={tilt(index)}
+    >
+      <PlayField
+        columns
+        rayColor={rayColor}
+        teams={field((teamId, index) => {
+          const slot = slotOf(teamId);
+          if (view.teamStatus[teamId]?.locked) {
+            return {
+              status: "ثبّتوا المكان",
+              phone: (
+                <DrawnPhone slot={slot} state="locked" tilt={tilt(index)} />
+              ),
+            };
+          }
+          if (writing) {
+            const sent = view.messageCounts[teamId] ?? 0;
+            return {
+              status:
+                sent >= TRAVEL_CALL_MAX_MESSAGES
+                  ? "وصلت كل الرسائل"
+                  : personPhrase(
+                      "writing",
+                      travellerName(teamId) ?? teamName(teamId),
+                    ),
+              phone: (
+                <WritingPhone slot={slot} tilt={tilt(index)} sent={sent} />
+              ),
+            };
+          }
+          return {
+            status: awaited ? "ينتظرون" : "يدوّرون على الخريطة",
+            phone: <SearchingPhone slot={slot} tilt={tilt(index)} />,
+          };
+        })}
+        center={
+          writing || awaited ? (
+            <TravelCallTvMap
+              map={<TravelCallMap mapKey={mapKey} view="tv" pins={[]} />}
             />
           ) : (
-            <SearchingPhone slot={slotOf(teamId)} tilt={tilt(index)} />
-          ),
-        };
-      })}
-      rayColor={rayColor}
-      center={
-        <TravelCallTvMessages
-          sender={SENDER}
-          messages={view.clues}
-          total={view.clueCount}
-          map={<TravelCallMap mapKey={mapKey} view="phone" pins={[]} />}
-        />
-      }
-    />
+            <TravelCallTvMessages
+              sender={SENDER}
+              messages={view.clues}
+              total={view.clueCount}
+              map={<TravelCallMap mapKey={mapKey} view="phone" pins={[]} />}
+            />
+          )
+        }
+      />
+    </TravelCallTvScreen>
   );
 }
