@@ -13,6 +13,7 @@ import {
   SAMPLE_MARHALA_TUTORIAL_SCENARIO,
   SAMPLE_ODD_PIECE_V2_TUTORIAL_SCENARIO,
   SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO,
+  SAMPLE_TRAVEL_CALL_TUTORIAL_SCENARIO,
   SAMPLE_TOP5_TUTORIAL_SCENARIO,
   usePublishedTutorial,
   type BombTutorialScenario,
@@ -53,6 +54,7 @@ const PREVIEW_ROUTES = [
   { slug: "la-tahriqha", label: "لا تحرقها" },
   { slug: "first-note", label: "من أول نغمة" },
   { slug: "qassa-athar", label: "خمّن المخفي" },
+  { slug: "travel-call", label: "رسالة من المسافر" },
 ] as const;
 
 // Dev-preview-only fallback scenarios for mechanics whose legacy demo files
@@ -87,7 +89,10 @@ const PREVIEW_RYO_SCENARIO: RyoTutorialScenario & {
       correctAnswer: "الأردن",
       decision: "steal",
       correct: true,
-      mechanicPoints: [{ teamId: "team-b", points: 1 }],
+      mechanicPoints: [
+        { teamId: "team-a", points: 1 },
+        { teamId: "team-b", points: 1 },
+      ],
     },
     {
       prompt: "ما أكبر جزيرة في العالم من حيث المساحة؟",
@@ -97,7 +102,7 @@ const PREVIEW_RYO_SCENARIO: RyoTutorialScenario & {
       correctAnswer: "غرينلاند",
       decision: "steal",
       correct: false,
-      mechanicPoints: [{ teamId: "team-a", points: -1 }],
+      mechanicPoints: [],
     },
     {
       prompt: "في أي مدينة يقع برج خليفة؟",
@@ -318,6 +323,7 @@ function buildSampleTutorial(
     "la-tahriqha": SAMPLE_LA_TAHRIQHA_TUTORIAL_SCENARIO,
     "first-note": PREVIEW_FIRST_NOTE_SCENARIO,
     "qassa-athar": SAMPLE_QASSA_ATHAR_TUTORIAL_SCENARIO,
+    "travel-call": SAMPLE_TRAVEL_CALL_TUTORIAL_SCENARIO,
   };
 
   if (mechanicKey === "moving-xo") {

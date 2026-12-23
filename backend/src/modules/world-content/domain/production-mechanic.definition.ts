@@ -15,6 +15,8 @@ import {
   EKSHIFNI_SLUG,
   LA_TAHRIQHA_SLUG,
   LA_TAHRIQHA_DEFAULT_DISH_SECONDS,
+  TRAVEL_CALL_ROUND_SECONDS,
+  TRAVEL_CALL_SLUG,
   MOVING_XO_SLUG,
   QASSA_ATHAR_SLUG,
 } from './world-content.constants';
@@ -75,7 +77,7 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
     answerMode: ChallengeAnswerMode.RYO,
     seed: {
       name: 'اقرأ خصمك',
-      description: 'فريق يجاوب، والفريق الثاني يقرأهم: متأكد منهم أو شاكك فيهم.',
+      description: 'واحد يجاوب، والخصم يتوقع: جوابه بيطلع صح أو لا؟',
       defaultPresentation: {
         inputType: 'phone-choice',
         timerSeconds: 60,
@@ -303,6 +305,25 @@ export const PRODUCTION_MECHANICS: readonly ProductionMechanicDefinition[] = [
         // The product baseline for one dish. Authors may give a harder dish its
         // own window; this is what a dish that says nothing gets.
         timerSeconds: LA_TAHRIQHA_DEFAULT_DISH_SECONDS,
+        soundPack: null,
+        revealStyle: null,
+      },
+    },
+  }),
+  definition({
+    // «رسالة من المسافر» — the Countries Signature (§16.12). Three hidden places;
+    // each round is one item, and its position is the answer.
+    slug: TRAVEL_CALL_SLUG,
+    family: ChallengeFamily.SIGNATURE,
+    itemStructure: ChallengeItemStructure.DISCRETE_TRIPLE,
+    answerMode: ChallengeAnswerMode.TRAVEL_CALL,
+    seed: {
+      name: 'رسالة من المسافر',
+      description:
+        'واحد مسافر يكتب لفريقه وين هو بدون الكلمات الممنوعة، وفريقه يحط الدبوس على الخريطة.',
+      defaultPresentation: {
+        inputType: 'phone-choice',
+        timerSeconds: TRAVEL_CALL_ROUND_SECONDS,
         soundPack: null,
         revealStyle: null,
       },

@@ -5,6 +5,7 @@ import {
   ArrayMinSize,
   IsArray,
   IsBoolean,
+  IsDefined,
   IsIn,
   IsNumber,
   IsOptional,
@@ -154,6 +155,57 @@ export class QassaAtharTutorialGuessDto {
   team: 'team-a' | 'team-b';
 
   @ApiProperty() @IsString() @MinLength(1) @MaxLength(80) animalId: string;
+}
+
+export class TravelCallTutorialPointDto {
+  @ApiProperty() @IsNumber() lat: number;
+  @ApiProperty() @IsNumber() lng: number;
+}
+
+export class TravelCallTutorialWordDto {
+  @ApiProperty() @IsString() @MinLength(1) @MaxLength(60) label: string;
+  @ApiProperty({ type: [String] })
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(20)
+  @IsString({ each: true })
+  @MaxLength(60, { each: true })
+  forms: string[];
+}
+
+export class TravelCallTutorialPlaceDto extends TravelCallTutorialPointDto {
+  @ApiProperty() @IsString() @MinLength(1) @MaxLength(40) mapKey: string;
+  @ApiProperty() @IsString() @MinLength(1) @MaxLength(120) name: string;
+  @ApiProperty() @IsString() @MinLength(1) @MaxLength(80) country: string;
+  @ApiProperty() @IsString() @MinLength(1) @MaxLength(500) photoUrl: string;
+  @ApiProperty({ type: [TravelCallTutorialWordDto] })
+  @IsArray()
+  @ArrayMaxSize(10)
+  @ValidateNested({ each: true })
+  @Type(() => TravelCallTutorialWordDto)
+  forbidden: TravelCallTutorialWordDto[];
+}
+
+export class TravelCallTutorialTravellerDto {
+  @ApiProperty({ enum: ['team-a', 'team-b'] })
+  @IsIn(['team-a', 'team-b'])
+  team: 'team-a' | 'team-b';
+  @ApiProperty({ type: [String] })
+  @IsArray()
+  @ArrayMaxSize(10)
+  @IsString({ each: true })
+  @MaxLength(200, { each: true })
+  messages: string[];
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  blocked?: string;
+  @ApiProperty({ type: TravelCallTutorialPointDto })
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => TravelCallTutorialPointDto)
+  pin: TravelCallTutorialPointDto;
 }
 
 export class LaTahriqhaTutorialIngredientDto {
@@ -360,6 +412,7 @@ export class TutorialScenarioDto {
       'odd-piece',
       'ekshifni',
       'qassa-athar',
+      'travel-call',
     ],
   })
   @IsOptional()
@@ -377,6 +430,7 @@ export class TutorialScenarioDto {
     'odd-piece',
     'ekshifni',
     'qassa-athar',
+    'travel-call',
   ])
   kind?:
     | 'ryo'
@@ -391,7 +445,8 @@ export class TutorialScenarioDto {
     | 'la-tahriqha'
     | 'odd-piece'
     | 'ekshifni'
-    | 'qassa-athar';
+    | 'qassa-athar'
+    | 'travel-call';
 
   @ApiPropertyOptional({ enum: [1, 2] })
   @IsOptional()
@@ -401,12 +456,30 @@ export class TutorialScenarioDto {
   @ApiPropertyOptional()
   @ValidateIf(
     (value: TutorialScenarioDto) =>
-      value.kind !== 'combo' && value.kind !== 'qassa-athar',
+      value.kind !== 'combo' &&
+      value.kind !== 'qassa-athar' &&
+      value.kind !== 'travel-call',
   )
   @IsString()
   @MinLength(1)
   @MaxLength(400)
   prompt?: string;
+
+  @ApiPropertyOptional({ type: TravelCallTutorialPlaceDto })
+  @ValidateIf((value: TutorialScenarioDto) => value.kind === 'travel-call')
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => TravelCallTutorialPlaceDto)
+  place?: TravelCallTutorialPlaceDto;
+
+  @ApiPropertyOptional({ type: [TravelCallTutorialTravellerDto] })
+  @ValidateIf((value: TutorialScenarioDto) => value.kind === 'travel-call')
+  @IsArray()
+  @ArrayMinSize(2)
+  @ArrayMaxSize(2)
+  @ValidateNested({ each: true })
+  @Type(() => TravelCallTutorialTravellerDto)
+  travellers?: TravelCallTutorialTravellerDto[];
 
   @ApiPropertyOptional()
   @ValidateIf((value: TutorialScenarioDto) => value.kind === 'qassa-athar')

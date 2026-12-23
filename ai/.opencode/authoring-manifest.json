@@ -94,6 +94,12 @@
       "status": "AUTHORABLE",
       "profile": "ai/.opencode/skills/challenge-types/qassa-athar/SKILL.md"
     },
+    "travel-call": {
+      "category": "SIGNATURE",
+      "boundWorld": "world",
+      "status": "AUTHORABLE",
+      "profile": "ai/.opencode/skills/challenge-types/travel-call/SKILL.md"
+    },
     "one-clue": {
       "category": "SHARED",
       "status": "LEGACY",
@@ -291,10 +297,14 @@
     "world": {
       "profile": "ai/.opencode/skills/worlds/world/WORLD.md",
       "scopes": [
-        "cities-landmarks",
-        "countries-flags",
-        "geography",
-        "peoples-cultures"
+        "africa",
+        "arab-countries",
+        "central-south-asia",
+        "east-asia",
+        "eastern-europe",
+        "north-america",
+        "south-america",
+        "western-europe"
       ]
     }
   },
@@ -821,29 +831,53 @@
       "knowledgePath": "ai/.opencode/skills/worlds/video-games/scopes/valorant/KNOWLEDGE.md",
       "exemplarsPath": "ai/.opencode/skills/worlds/video-games/scopes/valorant/EXEMPLARS.md"
     },
-    "world/cities-landmarks": {
+    "world/arab-countries": {
       "world": "world",
-      "scopePath": "ai/.opencode/skills/worlds/world/scopes/cities-landmarks/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/cities-landmarks/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/cities-landmarks/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/world/scopes/arab-countries/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/arab-countries/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/arab-countries/EXEMPLARS.md"
     },
-    "world/countries-flags": {
+    "world/western-europe": {
       "world": "world",
-      "scopePath": "ai/.opencode/skills/worlds/world/scopes/countries-flags/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/countries-flags/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/countries-flags/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/world/scopes/western-europe/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/western-europe/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/western-europe/EXEMPLARS.md"
     },
-    "world/geography": {
+    "world/eastern-europe": {
       "world": "world",
-      "scopePath": "ai/.opencode/skills/worlds/world/scopes/geography/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/geography/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/geography/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/world/scopes/eastern-europe/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/eastern-europe/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/eastern-europe/EXEMPLARS.md"
     },
-    "world/peoples-cultures": {
+    "world/east-asia": {
       "world": "world",
-      "scopePath": "ai/.opencode/skills/worlds/world/scopes/peoples-cultures/SCOPE.md",
-      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/peoples-cultures/KNOWLEDGE.md",
-      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/peoples-cultures/EXEMPLARS.md"
+      "scopePath": "ai/.opencode/skills/worlds/world/scopes/east-asia/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/east-asia/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/east-asia/EXEMPLARS.md"
+    },
+    "world/central-south-asia": {
+      "world": "world",
+      "scopePath": "ai/.opencode/skills/worlds/world/scopes/central-south-asia/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/central-south-asia/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/central-south-asia/EXEMPLARS.md"
+    },
+    "world/africa": {
+      "world": "world",
+      "scopePath": "ai/.opencode/skills/worlds/world/scopes/africa/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/africa/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/africa/EXEMPLARS.md"
+    },
+    "world/north-america": {
+      "world": "world",
+      "scopePath": "ai/.opencode/skills/worlds/world/scopes/north-america/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/north-america/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/north-america/EXEMPLARS.md"
+    },
+    "world/south-america": {
+      "world": "world",
+      "scopePath": "ai/.opencode/skills/worlds/world/scopes/south-america/SCOPE.md",
+      "knowledgePath": "ai/.opencode/skills/worlds/world/scopes/south-america/KNOWLEDGE.md",
+      "exemplarsPath": "ai/.opencode/skills/worlds/world/scopes/south-america/EXEMPLARS.md"
     }
   }
 }

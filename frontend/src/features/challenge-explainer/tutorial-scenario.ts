@@ -488,6 +488,45 @@ export interface QassaAtharTutorialScenario {
   };
 }
 
+/**
+ * «رسالة من المسافر» as a tutorial: one traveller round, where one team is told
+ * well and the other has a message stopped. The distances, the points and the
+ * word that stopped it are derived by the server from the real round's rules.
+ */
+export interface TravelCallTutorialScenario {
+  kind: "travel-call";
+  version: 1;
+  place: {
+    mapKey: string;
+    name: string;
+    country: string;
+    lat: number;
+    lng: number;
+    photoUrl: string;
+    forbidden: Array<{ label: string; forms: string[] }>;
+  };
+  /** One per team, team-a first. Only team-b has a stopped message. */
+  travellers: Array<{
+    team: "team-a" | "team-b";
+    messages: string[];
+    blocked?: string;
+    pin: { lat: number; lng: number };
+  }>;
+  caption?: string;
+  outcome: {
+    teams: Array<{
+      team: "team-a" | "team-b";
+      km: number;
+      basePoints: number;
+      penalty: number;
+      points: number;
+      blockedWord: string | null;
+    }>;
+    winnerTeam: "team-a" | "team-b" | null;
+    reason: "travel-call.closest-pin";
+  };
+}
+
 export type TutorialScenario =
   | RyoTutorialScenario
   | ClosestTutorialScenario
@@ -501,7 +540,8 @@ export type TutorialScenario =
   | LaTahriqhaTutorialScenario
   | OddPieceTutorialScenario
   | EkshifniTutorialScenario
-  | QassaAtharTutorialScenario;
+  | QassaAtharTutorialScenario
+  | TravelCallTutorialScenario;
 
 export interface PublishedTutorial {
   mechanicKey: string;
@@ -526,7 +566,8 @@ export function tutorialScenarioKind(
   | "la-tahriqha"
   | "odd-piece"
   | "ekshifni"
-  | "qassa-athar" {
+  | "qassa-athar"
+  | "travel-call" {
   if (scenario.kind === "closest") return "closest";
   if (scenario.kind === "bomb") return "bomb";
   if (scenario.kind === "one-clue") return "one-clue";
@@ -539,6 +580,7 @@ export function tutorialScenarioKind(
   if (scenario.kind === "odd-piece") return "odd-piece";
   if (scenario.kind === "ekshifni") return "ekshifni";
   if (scenario.kind === "qassa-athar") return "qassa-athar";
+  if (scenario.kind === "travel-call") return "travel-call";
   return "ryo";
 }
 
@@ -565,15 +607,3 @@ export const TUTORIAL_ROLES = {
 
 /** The real RYO question window, from `ChallengeCountdown`'s own contract. */
 export const TUTORIAL_WINDOW_MS = 10_000;
-
-/**
- * The payoff as the demo must present it: which *team* gains or loses.
- *
- * The rule already decided the role and the delta; this only maps the role onto
- * the two demonstration teams. No scoring decision is made here.
- */
-export function tutorialPayoffTeamId(outcome: RyoTutorialOutcome): string {
-  return outcome.teamRole === "answering"
-    ? TUTORIAL_ROLES.answeringTeamId
-    : TUTORIAL_ROLES.opposingTeamId;
-}

@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import {
   GAMEPLAY_RUNTIME_REPOSITORY,
   GameplayRuntimeRepository,
@@ -23,9 +23,21 @@ import {
   LIVE_SESSION_TRANSITION_PUBLISHER,
   LiveSessionTransitionPublisher,
 } from './live-session-transition.publisher';
+import { LiveGameSession } from '../domain/live-game-session';
 import { LiveSessionConcurrencyError } from '../domain/live-session.errors';
 import { eligibleParticipantsOf } from './start-top5.use-case';
 import { BOMB_MODE_KEY } from '../domain/bomb-gameplay.plugin';
+import { GameplayModeRegistry } from '../domain/gameplay-mode.registry';
+import { GameplayObserverRegistry } from './gameplay-observer.registry';
+import { RYO_MODE_KEY } from '../domain/ryo-gameplay.plugin';
+
+/**
+ * اقرأ خصمك: how long a dropped player's seat is kept before a teammate has it.
+ *
+ * A refreshed page comes back within this, to the same place. Handing over at
+ * once would end their turn and show a teammate what they had chosen.
+ */
+export const RYO_RETURN_GRACE_MS = 6_000;
 
 /**
  * Why a run is happening.
@@ -51,13 +63,16 @@ type ReassignmentPlan =
  * turn rather than interrupting whoever is acting now.
  *
  * Mechanic-agnostic on purpose. Anything that persists `teamActionJson` gets this
- * behaviour; anything that does not is left completely alone.
+ * behaviour; a mechanic that keeps its own roles answers `onRosterChanged`
+ * instead; anything else is left completely alone.
  */
 @Injectable()
-export class ReassignTeamActions {
+export class ReassignTeamActions implements OnModuleDestroy {
   private readonly logger = new Logger(ReassignTeamActions.name);
   /** Bounded: a handoff that keeps losing is a busy game, not a stuck one. */
   private static readonly MAX_ATTEMPTS = 3;
+  /** One look again per session, for a seat being kept. */
+  private readonly returnTimers = new Map<string, NodeJS.Timeout>();
 
   constructor(
     @Inject(LIVE_GAME_SESSION_REPOSITORY)
@@ -68,7 +83,14 @@ export class ReassignTeamActions {
     private readonly snapshots: LiveGameSessionSnapshotMapper,
     @Inject(LIVE_SESSION_TRANSITION_PUBLISHER)
     private readonly publisher: LiveSessionTransitionPublisher,
+    private readonly modes?: GameplayModeRegistry,
+    private readonly observers?: GameplayObserverRegistry,
   ) {}
+
+  onModuleDestroy(): void {
+    for (const timer of this.returnTimers.values()) clearTimeout(timer);
+    this.returnTimers.clear();
+  }
 
   /**
    * Hands every action held by an absent player to somebody who is here.
@@ -201,6 +223,47 @@ export class ReassignTeamActions {
         },
       ];
     }
+    const plugin = this.modes?.resolve(state.modeKey, state.modeVersion);
+    if (plugin?.onRosterChanged) {
+      // Paused on the board, it is asked again by the scan after it resumes.
+      if (state.activeRound?.status !== 'active' || state.suspendedAt) {
+        return [];
+      }
+      const now = this.clock.now();
+      const next = plugin.onRosterChanged(state.runtimeState, {
+        participants: eligibleParticipantsOf(session.serialize()),
+        now,
+        ...(plan.kind === 'captain'
+          ? { captain: { teamId: plan.teamId, captainId: plan.captainId } }
+          : {}),
+      });
+      if (!next) return [];
+      const previousRevision = runtime.revision;
+      runtime.applyModeState({
+        commandId: randomUUID(),
+        actorId: 'system',
+        runtimeState: next,
+        roundState: state.activeRound.modeState,
+        eventType: 'team-roles-changed',
+        eventPayload: {},
+        now,
+        sessionRevision: session.revision,
+      });
+      await this.runtimes.save(runtime, previousRevision);
+      this.publisher.publish(
+        'live-session:state-changed',
+        this.snapshots.toSnapshot(session, session.controllerActorId, now),
+        { reason: 'team-roles-changed' },
+      );
+      // The mechanic may have asked to be woken sooner, and no command follows
+      // to arm that: without this the takeover would wait for the next one.
+      await this.observers?.notifyRuntimeMutated({
+        sessionId,
+        runtimeId: runtime.id,
+        runtimeState: runtime.serialize(),
+      });
+      return [];
+    }
     // Only a mechanic that opted in, and only while it is actually running.
     if (
       typeof state.runtimeState.teamActionJson !== 'string' ||
@@ -208,12 +271,15 @@ export class ReassignTeamActions {
     ) {
       return [];
     }
-    const participants = eligibleParticipantsOf(session.serialize());
-    const reassigned = this.recompute(
-      parseTeamActionAssignments(state.runtimeState.teamActionJson),
-      participants,
-      plan,
+    const assignments = parseTeamActionAssignments(
+      state.runtimeState.teamActionJson,
     );
+    const eligible = eligibleParticipantsOf(session.serialize());
+    const participants =
+      plan.kind === 'absence' && state.modeKey === RYO_MODE_KEY
+        ? this.keepingSeats(sessionId, session, assignments, eligible)
+        : eligible;
+    const reassigned = this.recompute(assignments, participants, plan);
     if (!reassigned.changed.length) return [];
 
     const now = this.clock.now();
@@ -288,6 +354,55 @@ export class ReassignTeamActions {
       })),
     });
     return reassigned.changed;
+  }
+
+  /**
+   * Counts a holder who dropped a moment ago as still here, and looks again
+   * when that moment is over. Only holders: an absent teammate is still nobody
+   * to hand an action to. A restart loses the timer, and the periodic presence
+   * reconciliation makes the handoff instead.
+   */
+  private keepingSeats(
+    sessionId: string,
+    session: LiveGameSession,
+    { assignments }: TeamActionAssignmentState,
+    participants: EligibleParticipant[],
+  ): EligibleParticipant[] {
+    const now = this.clock.now().getTime();
+    const seen = new Map(
+      session
+        .serialize()
+        .participants.map(({ id, lastSeenAt }) => [id, lastSeenAt?.getTime()]),
+    );
+    let wait = 0;
+    const kept = participants.map((participant) => {
+      const { participantId, connected } = participant;
+      const left = (seen.get(participantId) ?? 0) + RYO_RETURN_GRACE_MS - now;
+      if (
+        connected ||
+        left <= 0 ||
+        !assignments.some((held) => held.participantId === participantId)
+      ) {
+        return participant;
+      }
+      wait = Math.max(wait, left);
+      return { ...participant, connected: true };
+    });
+    if (wait > 0 && !this.returnTimers.has(sessionId)) {
+      const timer = setTimeout(() => {
+        this.returnTimers.delete(sessionId);
+        this.forSession(sessionId).catch((error: unknown) =>
+          this.logger.error({
+            event: 'team_action_reassignment_failed',
+            sessionId,
+            message: error instanceof Error ? error.message : String(error),
+          }),
+        );
+      }, wait);
+      timer.unref();
+      this.returnTimers.set(sessionId, timer);
+    }
+    return kept;
   }
 
   /**

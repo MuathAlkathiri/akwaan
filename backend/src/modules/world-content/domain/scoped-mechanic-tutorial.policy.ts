@@ -21,6 +21,7 @@ export const SCOPED_TUTORIAL_MECHANIC_KEYS = [
   'ekshifni',
   'la-tahriqha',
   'qassa-athar',
+  'travel-call',
 ] as const;
 
 export type ScopedTutorialMechanicKey =
@@ -224,6 +225,13 @@ export const SCOPED_TUTORIAL_FIELD_CLASSIFICATION: Record<
       'rows',
       'clues',
     ],
+  },
+  'travel-call': {
+    // The place and what is said about it are the example; who is stopped, and
+    // that somebody wins, the shared validator already pins.
+    exampleEditable: ['place', 'travellers', 'caption'],
+    flowLocked: ['version'],
+    derivedOrValidated: ['outcome'],
   },
 };
 
@@ -539,6 +547,19 @@ export function validateScopedTutorialFlow(
         issue(
           'SCOPED_TUTORIAL_KIND_MISMATCH',
           'Qassa Athar scenario required.',
+        ),
+      );
+    } else {
+      locked(issues, 'version', input.version, 1);
+    }
+  }
+
+  if (mechanicKey === 'travel-call') {
+    if (kind !== 'travel-call') {
+      issues.push(
+        issue(
+          'SCOPED_TUTORIAL_KIND_MISMATCH',
+          'Travel Call scenario required.',
         ),
       );
     } else {

@@ -87,6 +87,9 @@ export const MECHANIC_ANSWER_MODES = {
   // shares الكومبو's answer mode and none of its contract
   // (`domain/qassa-athar-authoring.ts`).
   'qassa-athar': 'match',
+  // رسالة من المسافر: a place drawn from the Scope's checked list. The model
+  // writes its clues and forbidden words only (`domain/travel-call-places.ts`).
+  'travel-call': 'travel_call',
 } as const;
 
 export type GeneratorMechanicKey = keyof typeof MECHANIC_ANSWER_MODES;
@@ -111,6 +114,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
   top_5: 'top5-v1',
   odd_piece: 'odd-piece-v8',
   la_tahriqha: 'la-tahriqha-v1',
+  travel_call: 'travel-call-v1',
 };
 
 /**

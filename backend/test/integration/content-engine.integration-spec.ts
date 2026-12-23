@@ -1838,6 +1838,121 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
       expect((await review.publishReady('ready-human-review', saved!.reviewRevision, actor)).id).toBe(result.id);
     });
 
+    // Owner (2026-12-22): the owner's own accept publishes a question the
+    // automated search disagreed with. It overrides that search and nothing else.
+    const searchDisagrees = (state: 'CONTRADICTED' | 'UNRESOLVED') => ({
+      status: state === 'CONTRADICTED' ? 'fact_blocked' : 'awaiting_review',
+      factVerification: {
+        state,
+        automaticAdvance: false,
+        claims: [
+          {
+            claim: 'Mercy can heal allies',
+            state,
+            attempts: 1,
+            reason: 'RETRIEVED_EVIDENCE_CONTRADICTS_CLAIM',
+            evidence: [
+              {
+                sourceId: 'a',
+                sourceName: 'Example',
+                url: 'https://example.test/a',
+                excerpt: 'Another hero heals.',
+                retrievedAt: '2026-12-14T00:00:00.000Z',
+                relation: 'contradicts',
+              },
+            ],
+          },
+        ],
+      },
+    });
+    const oneTap = (candidateId: string, expectedRevision = 0) =>
+      review.bulkApproveAndPublish(
+        { candidates: [{ candidateId, expectedRevision }] },
+        actor,
+      );
+
+    it.each(['CONTRADICTED', 'UNRESOLVED'] as const)(
+      'one owner tap publishes a question the search disagrees with (%s)',
+      async (state) => {
+        const id = `direct-${state.toLowerCase()}`;
+        await seedReviewCandidate(id);
+        await database
+          .collection('engine_candidates')
+          .updateOne({ candidateId: id }, { $set: searchDisagrees(state) });
+        const { results } = await oneTap(id);
+        expect(results).toEqual([
+          { candidateId: id, status: 'approved', contentItemId: expect.any(String) },
+        ]);
+        const saved = await database
+          .collection('engine_candidates')
+          .findOne({ candidateId: id });
+        expect((await contentItems.findOne(saved!.publishedContentItemId)).status).toBe('ready');
+        expect(saved!.reviewDecision.automatedContradictionOverridden).toBe(true);
+        expect(saved!.reviewEvents.at(-1)).toMatchObject({
+          action: 'ready_published',
+          details: { automatedContradictionOverridden: true },
+        });
+      },
+    );
+
+    it('publishes on retry a question accepted under the old rule', async () => {
+      await seedReviewCandidate('direct-resumed');
+      await database
+        .collection('engine_candidates')
+        .updateOne({ candidateId: 'direct-resumed' }, { $set: searchDisagrees('CONTRADICTED') });
+      const approved = await review.approve(
+        'direct-resumed',
+        { expectedRevision: 0, assessmentBasis: 'HUMAN_DIRECT_REVIEW', readyPublicationAuthorized: true },
+        actor,
+      );
+      // As the old rule recorded it: a disagreeing source alone was not called an override.
+      await database
+        .collection('engine_candidates')
+        .updateOne({ candidateId: 'direct-resumed' }, { $set: { 'reviewDecision.automatedContradictionOverridden': false } });
+      expect((await oneTap('direct-resumed', approved.reviewRevision)).results[0].status).toBe('approved');
+      const saved = await database
+        .collection('engine_candidates')
+        .findOne({ candidateId: 'direct-resumed' });
+      expect(saved!.reviewEvents.at(-1)).toMatchObject({
+        action: 'ready_published',
+        details: { automatedContradictionOverridden: true },
+      });
+    });
+
+    it('still refuses a duplicate the search disagrees with, and names the finding', async () => {
+      const { jobId } = await seedReviewCandidate('direct-original');
+      expect((await oneTap('direct-original')).results[0].status).toBe('approved');
+      const original = await database
+        .collection('engine_candidates')
+        .findOne({ candidateId: 'direct-original' });
+      const { _id, ...copy } = original!;
+      await database.collection('engine_candidates').insertOne({
+        ...copy,
+        ...searchDisagrees('CONTRADICTED'),
+        candidateId: 'direct-duplicate',
+        jobId,
+        ordinal: 1,
+        reviewRevision: 0,
+        reviewStatus: 'pending',
+        reviewDecision: null,
+        reviewEvents: [],
+        publishedContentItemId: null,
+      });
+      expect((await oneTap('direct-duplicate')).results[0]).toMatchObject({
+        status: 'failed',
+        errorCode: 'DUPLICATE_HISTORICAL_CONTENT',
+      });
+      const saved = await database
+        .collection('engine_candidates')
+        .findOne({ candidateId: 'direct-duplicate' });
+      expect(saved).toMatchObject({
+        reviewStatus: 'pending',
+        publishedContentItemId: null,
+        publishFailure: { code: 'DUPLICATE_HISTORICAL_CONTENT' },
+      });
+      expect(await database.collection('content_items').countDocuments()).toBe(1);
+    });
+
     it('refuses publication of historical approvals without publication authorization', async () => {
       await seedReviewCandidate('ready-unauthorized');
       await assessSupported('ready-unauthorized');
@@ -1869,7 +1984,7 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
       await database.collection('content_items').updateOne({ _id: new Types.ObjectId(draft.contentItemId) }, { $set: { 'prompt.ar': 'محتوى مختلف بعد الاعتماد' } });
       await expect(review.publishReady('ready-tampered', approved.reviewRevision + 1, actor)).rejects.toThrow('changed since approval');
       await database.collection('content_items').updateOne({ _id: new Types.ObjectId(draft.contentItemId) }, { $set: { 'prompt.ar': 'أي بطل يملك قدرة الشفاء الجماعي؟' }, $push: { compatibleChallengeTypeIds: new Types.ObjectId() } });
-      await expect(review.publishReady('ready-tampered', approved.reviewRevision + 1, actor)).rejects.toThrow('changed since approval');
+      await expect(review.publishReady('ready-tampered', approved.reviewRevision + 1, actor)).rejects.toMatchObject({ message: 'Canonical content changed since approval', response: { code: 'APPROVED_CONTENT_CHANGED' } });
       expect((await contentItems.findOne(draft.contentItemId)).status).toBe('draft');
     });
 

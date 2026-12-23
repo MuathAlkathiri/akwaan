@@ -7,6 +7,7 @@ import * as api from "./api";
 import { answerOf } from "./batch-quick-review";
 import { messageOf } from "./publish-candidate";
 import { rejectionBody } from "./reject-reasons";
+import { SearchWarning } from "./search-warning";
 import type { CandidatePreparedClip, ReviewCandidate } from "./types";
 import { type VoiceReviewItem, voiceReviewQueue } from "./voice-clip-review-queue";
 import { YOUTUBE_PROVIDER, YoutubeAudioSuggestion } from "./youtube-audio-suggestion";
@@ -252,6 +253,8 @@ export function VoiceClipReview({
       return;
     }
     const key = event.key;
+    // Enter on a focused link opens it; it must not publish the question.
+    if (key === "Enter" && event.target instanceof Element && event.target.closest("a")) return;
     if (key === "Escape") {
       event.preventDefault();
       onClose();
@@ -316,6 +319,9 @@ export function VoiceClipReview({
             {current.candidate.draft?.prompt?.ar ?? "—"}
           </p>
           <p className="rounded bg-muted px-2 py-1 text-small">{answerOf(current.candidate)}</p>
+          {current.candidate.searchContradiction && (
+            <SearchWarning sources={current.candidate.searchContradiction.sources} />
+          )}
 
           {current.state === "preparing" && !clip ? (
             <p className="text-small text-muted-foreground">يتجهّز…</p>

@@ -560,12 +560,12 @@ describe("RYO result recap", () => {
     expect(within(recap).getAllByTestId(/^ryo-result-item-\d$/)).toHaveLength(3);
     const first = screen.getByTestId("ryo-result-item-0");
     expect(first.textContent).toContain("جاوبوا صح");
-    expect(first.textContent).toContain("شاكك فيهم");
+    expect(first.textContent).toContain("لا، ما بيطلع صح");
     expect(screen.getByTestId("ryo-result-points-0").textContent).toContain(
       "+1",
     );
     const second = screen.getByTestId("ryo-result-item-1");
-    expect(second.textContent).toContain("متأكد منهم");
+    expect(second.textContent).toContain("إيه، بيطلع صح");
     expect(second.textContent).toContain("جاوبوا غلط");
     expect(screen.getByTestId("ryo-result-winner").textContent).toContain(
       "كفو يا صقور الرياض!",

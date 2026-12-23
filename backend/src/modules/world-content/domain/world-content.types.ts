@@ -1,3 +1,4 @@
+import type { TravelCallMapKey } from './travel-call-maps';
 import {
   ChallengeAnswerMode,
   ChallengeFamily,
@@ -291,6 +292,10 @@ export type ContentAnswerPayload =
        * source of truth for what belongs in the dish.
        */
       mode: ChallengeAnswerMode.LA_TAHRIQHA;
+    }
+  | {
+      /** «رسالة من المسافر»: the answer is the place's position. */
+      mode: ChallengeAnswerMode.TRAVEL_CALL;
     };
 
 /**
@@ -548,6 +553,23 @@ export interface LaTahriqhaPayload {
   timerSeconds?: number;
 }
 
+/** «رسالة من المسافر» (Countries Signature) authoring: one hidden place. */
+export interface TravelCallPayload {
+  variant: 'travel-call';
+  mapKey: TravelCallMapKey;
+  placeName: LocalizedText;
+  country: LocalizedText;
+  lat: number;
+  lng: number;
+  /** The page the position was read from. */
+  positionSource: string;
+  /** 3–5. `label` is what the traveller sees; `forms` are what is compared. */
+  forbidden: { label: string; forms: string[] }[];
+  /** Exactly three, hard to easy, for the character form. */
+  clues: LocalizedText[];
+  clueSources: string[];
+}
+
 export interface ContentItemView {
   id: string;
   scopeId: string;
@@ -566,7 +588,8 @@ export interface ContentItemView {
     | OddPieceHotspotPayload
     | LaqathaPayload
     | EkshifniPayload
-    | LaTahriqhaPayload;
+    | LaTahriqhaPayload
+    | TravelCallPayload;
   isReusableAcrossSessions: boolean;
   /** «احتياطي»: drawn only after the non-reserve unseen pool runs short. */
   isFallback?: boolean;
@@ -1003,6 +1026,41 @@ export interface StoredQassaAtharTutorialScenario {
   };
 }
 
+/** «رسالة من المسافر»: one traveller round, and what the rules made of it. */
+export interface StoredTravelCallTutorialScenario {
+  kind: 'travel-call';
+  version: 1;
+  place: {
+    mapKey: string;
+    name: string;
+    country: string;
+    lat: number;
+    lng: number;
+    photoUrl: string;
+    forbidden: Array<{ label: string; forms: string[] }>;
+  };
+  travellers: Array<{
+    team: 'team-a' | 'team-b';
+    messages: string[];
+    /** The message a forbidden word stopped. */
+    blocked?: string;
+    pin: { lat: number; lng: number };
+  }>;
+  caption?: string;
+  outcome: {
+    teams: Array<{
+      team: 'team-a' | 'team-b';
+      km: number;
+      basePoints: number;
+      penalty: number;
+      points: number;
+      blockedWord: string | null;
+    }>;
+    winnerTeam: 'team-a' | 'team-b' | null;
+    reason: 'travel-call.closest-pin';
+  };
+}
+
 export type StoredTutorialScenario =
   | StoredRyoTutorialScenario
   | StoredClosestTutorialScenario
@@ -1016,7 +1074,8 @@ export type StoredTutorialScenario =
   | StoredFirstNoteTutorialScenario
   | StoredLaTahriqhaTutorialScenario
   | StoredOddPieceTutorialScenario
-  | StoredQassaAtharTutorialScenario;
+  | StoredQassaAtharTutorialScenario
+  | StoredTravelCallTutorialScenario;
 
 /** Uniform issue shape for every validation and readiness surface. */
 export interface WorldContentIssue {

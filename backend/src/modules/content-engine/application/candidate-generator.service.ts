@@ -47,6 +47,7 @@ import {
   MARHALA_SLUG,
   MOVING_XO_SLUG,
   QASSA_ATHAR_SLUG,
+  TRAVEL_CALL_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import {
   QASSA_ATHAR_CANDIDATE_SCHEMA,
@@ -89,6 +90,16 @@ import {
   LaTahriqhaDishUnavailableError,
 } from './la-tahriqha-dish.service';
 import { isLaTahriqhaDishFamily } from '../domain/la-tahriqha-dishes';
+import {
+  TRAVEL_CALL_CANDIDATE_SCHEMA,
+  TRAVEL_CALL_TASK_GUIDANCE,
+  formatTravelCallPlaces,
+  type TravelCallPlan,
+} from '../domain/travel-call-writing';
+import {
+  TravelCallPlaceService,
+  TravelCallPlaceUnavailableError,
+} from './travel-call-place.service';
 import { MinecraftCraftingQuestionService } from './minecraft-crafting-question.service';
 import {
   isRecipeSlot,
@@ -1927,6 +1938,8 @@ export interface BuildPromptOptions {
   openSongs?: OpenSongsBatch | null;
   /** من أول نغمة only: the Scope asks a closed list of cartoon themes. */
   themes?: ThemeBatch | null;
+  /** رسالة من المسافر only: the places drawn for the slots, in order. */
+  travelPlans?: readonly TravelCallPlan[] | null;
   /** Odd piece only: cars the owner's photo library can supply. */
   vehiclePhotoLibrary?: readonly VehiclePhotoHostSummary[];
   /** Combo only: the Scope's answer-library names; see `formatAnswerLibrary`. */
@@ -2050,6 +2063,12 @@ function taskGuidanceOf(
     }
     return always(FIRST_NOTE_TASK_GUIDANCE);
   }
+  if (answerMode === 'travel_call') {
+    return {
+      stable: [TRAVEL_CALL_TASK_GUIDANCE],
+      batch: [formatTravelCallPlaces(options?.travelPlans ?? [])],
+    };
+  }
   if (context.mechanicKey === MOVING_XO_SLUG) {
     return always(MOVING_XO_TASK_GUIDANCE);
   }
@@ -2116,6 +2135,8 @@ export function composeGenerationPromptParts(
           )
         : answerMode === 'odd_piece'
           ? resolveRequestedDifficulty('odd-piece', options?.difficulty)
+          : answerMode === 'travel_call'
+            ? resolveRequestedDifficulty(TRAVEL_CALL_SLUG, options?.difficulty)
           : // Three mechanics author in options. اقرأ خصمك and المرحلة each
           // take their own difficulty mix; إكس أو المتحرك has one level.
           resolveRequestedDifficulty(
@@ -2534,6 +2555,7 @@ export class CandidateGeneratorService {
     @Optional() private readonly dishes?: LaTahriqhaDishService,
     @Optional() private readonly recipes?: RecipeQuestionService,
     @Optional() private readonly bombPictures?: BombPictureService,
+    @Optional() private readonly travelPlaces?: TravelCallPlaceService,
   ) {}
   maxBatchSize(): number {
     return resolveMaxBatchSize(this.config);
@@ -2992,6 +3014,31 @@ export class CandidateGeneratorService {
         throw error;
       }
     }
+    // رسالة من المسافر: every slot's place comes from the Scope's checked
+    // list, with its article. A list the batch has used up is refused here,
+    // by name, before any spend.
+    let travelPlans: TravelCallPlan[] | null = null;
+    if (answerMode === 'travel_call') {
+      if (!this.travelPlaces) {
+        throw new CandidateParseError(
+          'TRAVEL_CALL_NOT_CONFIGURED',
+          'a travel-call batch was asked for and no places service is bound',
+        );
+      }
+      try {
+        travelPlans = await this.travelPlaces.planBatch({
+          seed: seedId,
+          scopeKey: input.context.scopeKey,
+          count,
+          usedEntityIds: input.existingEntityIds,
+        });
+      } catch (error) {
+        if (error instanceof TravelCallPlaceUnavailableError) {
+          throw new CandidateParseError(error.code, error.message);
+        }
+        throw error;
+      }
+    }
     // من أول نغمة: the songs come from the store's catalogue of the Scope's
     // chosen artists, read before the model is asked. A Scope with chosen
     // artists whose catalogue cannot be read fails here, before any spend,
@@ -3172,6 +3219,7 @@ export class CandidateGeneratorService {
       songCatalog,
       openSongs,
       themes,
+      travelPlans,
     };
     const { prompt, stable, cacheablePrefixLengths } =
       composeGenerationPromptParts(
@@ -3261,6 +3309,8 @@ export class CandidateGeneratorService {
               : COMBO_CANDIDATE_SCHEMA
           : answerMode === 'odd_piece'
             ? ODD_PIECE_CANDIDATE_SCHEMA
+            : answerMode === 'travel_call'
+              ? TRAVEL_CALL_CANDIDATE_SCHEMA
             : input.context.mechanicKey === MOVING_XO_SLUG
             ? MOVING_XO_CANDIDATE_SCHEMA
             : input.context.mechanicKey === MARHALA_SLUG
@@ -3430,18 +3480,50 @@ export class CandidateGeneratorService {
                     .concat([...sourced.plans.keys()])
                     .concat([...recipeSlots.plans.keys()])
                     .concat([...songLength.plans.keys()])
-                    .concat([...pinnedVoice.plans.keys()]),
+                    .concat([...pinnedVoice.plans.keys()])
+                    .concat([...(travelPlans ?? []).keys()]),
                 ),
                 rawOrdinals: new Set([
                   ...fc.plans.keys(),
                   ...sourced.plans.keys(),
                   ...recipeSlots.plans.keys(),
                   ...songLength.plans.keys(),
+                  ...(travelPlans ?? []).keys(),
                 ]),
                 bombTextCardOrdinals: bombTextCards,
                 providerDiagnostics,
                 providerUsage,
               });
+    const travelPlacesWritten =
+      travelPlans && this.travelPlaces
+        ? await this.travelPlaces.write({
+            jobId: input.jobId,
+            reservationKey: reservationId,
+            writer: {
+              model,
+              provider: providerName,
+              maxOutputTokens: (places) =>
+                generationMaxOutputTokens(
+                  places,
+                  perCandidateTokens,
+                  reasoningEffort,
+                ),
+              omitTemperature,
+              temperature,
+              reasoningEffort,
+            },
+            scopeKey: input.context.scopeKey,
+            plans: travelPlans,
+            raws: parsed.map((candidate) => candidate.raw),
+          })
+        : null;
+    // The checks above are calls of their own, and may outlive the lease.
+    if (
+      travelPlacesWritten &&
+      !(await this.jobs.holdsLease(input.jobId, input.leaseEpoch))
+    ) {
+      throw new LeaseLostError(input.jobId, input.leaseEpoch);
+    }
     if (songCatalog && this.songCatalogs) {
       await this.withArabicSongNames(parsed, this.songCatalogs);
     }
@@ -3626,6 +3708,12 @@ export class CandidateGeneratorService {
             mediaReviewRevision: built.mediaReviewRevision ?? 1,
           };
         }
+      }
+      const travelPlace = travelPlacesWritten?.[ordinal];
+      if (travelPlace) {
+        draft = travelPlace.draft;
+        factualClaims = travelPlace.factualClaims;
+        authoring = travelPlace.authoring as unknown as CandidateAuthoring;
       }
       const fcPlan = fc.plans.get(ordinal);
       if (fcPlan && this.fcCards) {
@@ -6197,6 +6285,15 @@ export class CandidateGeneratorService {
         'MECHANIC_NOT_AUTHORED_BY_MODEL',
         'لا تحرقها is composed from an approved dish record, never written by the model; a slot reached the parser, so its family is not one the engine composes',
       );
+    }
+    if (answerMode === 'travel_call') {
+      return orderedCandidates.map((item, ordinal) => {
+        if (composedOrdinals?.has(ordinal)) return discarded(item, ordinal);
+        throw new CandidateParseError(
+          'MECHANIC_NOT_AUTHORED_BY_MODEL',
+          'رسالة من المسافر takes its place from the Scope list; a slot reached the parser with no place drawn for it',
+        );
+      });
     }
     return orderedCandidates.map((item, ordinal) => {
       if (composedOrdinals?.has(ordinal)) return discarded(item, ordinal);

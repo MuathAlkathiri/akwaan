@@ -82,6 +82,9 @@ const MECHANIC_HEADER_MAP: Record<string, string> = {
   'la tahriqha': 'la-tahriqha',
   'la-tahriqha': 'la-tahriqha',
   'لا تحرقها': 'la-tahriqha',
+  'travel call': 'travel-call',
+  'travel-call': 'travel-call',
+  'رسالة من المسافر': 'travel-call',
   // Animals Signature (D-136). Shown as «خمّن المخفي» since 2026-12-11; the
   // key and the earlier name «قصّ الأثر» did not change. It draws no family,
   // but a Scope table may still carry its column.

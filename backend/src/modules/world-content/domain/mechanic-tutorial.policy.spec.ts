@@ -451,52 +451,52 @@ describe('tutorial outcome derivation', () => {
         correct,
       });
 
-      expect(outcome.delta).toBe(expected.delta);
-      expect(outcome.reason).toBe(expected.reason);
-      expect(outcome.teamRole).toBe(
-        expected.teamId === 'answering' ? 'answering' : 'opposing',
+      expect(outcome).toEqual(
+        expected
+          ? {
+              delta: expected.delta,
+              reason: expected.reason,
+              teamRole:
+                expected.teamId === 'answering' ? 'answering' : 'opposing',
+              correct,
+            }
+          : {
+              delta: 0,
+              reason: 'ryo.no-points',
+              teamRole: 'opposing',
+              correct,
+            },
       );
-      expect(outcome.correct).toBe(correct);
     },
   );
 
-  it('pays the read, and charges it just the same when it misses', () => {
-    // The point of the tutorial is to teach the rule the Match actually plays,
-    // and that rule asks one question: was the read right? Doubting a team that
-    // turned out to know costs exactly what a failed steal costs. It used to be
-    // free, which is what made doubting the move a counting player could press
-    // every round without ever risking anything.
-    const reads = [
-      { answeringSelectionOptionId: 'a', opposingDecision: 'STEAL' as const },
-      { answeringSelectionOptionId: 'b', opposingDecision: 'TRUST' as const },
-    ];
-    for (const read of reads) {
-      expect(
-        deriveTutorialOutcome({ correctOptionId: 'a', ...read }).delta,
-      ).toBe(1);
+  it('never teaches a point being taken away', () => {
+    for (const answeringSelectionOptionId of ['a', 'b']) {
+      for (const opposingDecision of ['STEAL', 'TRUST'] as const) {
+        expect(
+          deriveTutorialOutcome({
+            correctOptionId: 'a',
+            answeringSelectionOptionId,
+            opposingDecision,
+          }).delta,
+        ).toBeGreaterThanOrEqual(0);
+      }
     }
+  });
 
-    const misreads = [
-      {
-        read: {
-          answeringSelectionOptionId: 'b',
-          opposingDecision: 'STEAL' as const,
-        },
-        reason: 'ryo.steal.failed',
-      },
-      {
-        read: {
-          answeringSelectionOptionId: 'a',
-          opposingDecision: 'TRUST' as const,
-        },
-        reason: 'ryo.trust.wrong',
-      },
-    ];
-    for (const { read, reason } of misreads) {
-      expect(
-        deriveTutorialOutcome({ correctOptionId: 'a', ...read }),
-      ).toMatchObject({ delta: -1, reason });
-    }
+  it('is a scoreless example when a right answer was expected and it was wrong', () => {
+    expect(
+      deriveTutorialOutcome({
+        correctOptionId: 'a',
+        answeringSelectionOptionId: 'b',
+        opposingDecision: 'STEAL',
+      }),
+    ).toEqual({
+      teamRole: 'opposing',
+      delta: 0,
+      reason: 'ryo.no-points',
+      correct: false,
+    });
   });
 
   it('never names a competitive ContentItem', () => {

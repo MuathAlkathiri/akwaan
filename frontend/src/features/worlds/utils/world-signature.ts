@@ -29,6 +29,11 @@ const WORLD_SIGNATURES: ReadonlyArray<{
     label: "ركّبها",
     aliases: ["puzzles", "puzzle", "alghaz", "الغاز", "ألغاز", "لغز"],
   },
+  {
+    key: "travel-call",
+    label: "رسالة من المسافر",
+    aliases: ["countries", "الدول", "دول"],
+  },
   { key: "combo", label: "الكومبو", aliases: ["anime", "animé", "انمي", "أنمي"] },
 ];
 

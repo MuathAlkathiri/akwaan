@@ -2,6 +2,7 @@
 
 import { Check, X } from "lucide-react";
 import { hueColour } from "@/features/live-game-session/closest-colour";
+import { TravelCallMap } from "@/features/live-game-session/components/travel-call-map";
 import type { CandidateMediaSlot, ReviewCandidate } from "./types";
 
 /**
@@ -227,6 +228,57 @@ function qassaAtharAnimalOf(candidate: ReviewCandidate): AnimalView | null {
   };
 }
 
+/**
+ * رسالة من المسافر: everything the players will meet, and the point on the
+ * game's own map, since the owner cannot be asked to know where a place is.
+ */
+type PlaceView = {
+  name: string;
+  mapKey: string;
+  at: { lat: number; lng: number } | null;
+  forbidden: Array<{ label: string; others: string[] }>;
+  clues: string[];
+  article: string | null;
+  licence: string | null;
+  readableText: string | null;
+  /** A photo is attached and nothing says whose it is (a reviewer's upload). */
+  licenceMissing: boolean;
+};
+
+function travelCallPlaceOf(candidate: ReviewCandidate): PlaceView | null {
+  const payload = candidate.draft?.mechanicPayload as
+    | {
+        variant?: string;
+        mapKey?: string;
+        placeName?: { ar?: string };
+        country?: { ar?: string };
+        lat?: number;
+        lng?: number;
+        forbidden?: Array<{ label?: string; forms?: string[] }>;
+        clues?: Array<{ ar?: string }>;
+      }
+    | undefined;
+  if (payload?.variant !== "travel-call") return null;
+  const { lat, lng } = payload;
+  const slot = gameplaySlot(candidate);
+  const licence = slot?.provenance?.licenceNote?.trim() || null;
+  const article = candidate.authoring?.travelCallPlace?.article;
+  return {
+    name: [payload.placeName?.ar, payload.country?.ar].filter(Boolean).join("، ") || "—",
+    mapKey: payload.mapKey ?? "",
+    at: typeof lat === "number" && typeof lng === "number" ? { lat, lng } : null,
+    forbidden: (payload.forbidden ?? []).map(({ label = "—", forms = [] }) => ({
+      label,
+      others: forms.filter((form) => form !== label),
+    })),
+    clues: (payload.clues ?? []).map((clue) => clue.ar?.trim() || "—"),
+    article: article && /^https:\/\//.test(article) ? article : null,
+    licence,
+    licenceMissing: Boolean(slot?.asset?.url) && !licence,
+    readableText: slot?.visualCheck?.readableText?.trim() || null,
+  };
+}
+
 export function answerOf(candidate: ReviewCandidate): string {
   const payload = candidate.draft?.answerPayload;
   if (!payload) return "—";
@@ -236,6 +288,8 @@ export function answerOf(candidate: ReviewCandidate): string {
     const correct = dish.cards.filter((card) => card.correct).length;
     return `${correct} صحيحة · ${dish.cards.length - correct} فخ`;
   }
+  const place = travelCallPlaceOf(candidate);
+  if (place) return place.name;
   const top5 = top5CardOf(candidate);
   if (top5) return `${top5.ranked.length} مرتبة · ${top5.traps.length} فخ`;
   if (payload.acceptedAnswers?.length) return payload.acceptedAnswers.join(" · ");
@@ -455,6 +509,77 @@ export function CandidateQuestionView({
               </div>
             ))}
           </dl>
+        );
+      })()}
+      {(() => {
+        const place = travelCallPlaceOf(candidate);
+        if (!place) return null;
+        return (
+          <div className="space-y-2 text-small" data-testid="batch-card-travel-call">
+            {place.readableText && (
+              <p
+                className="rounded bg-brand-gold-tint px-2 py-1 font-semibold text-brand-bronze"
+                data-testid="travel-call-readable-text"
+              >
+                في الصورة كتابة: <bdi>{place.readableText}</bdi>
+              </p>
+            )}
+            {place.licenceMissing && (
+              <p
+                className="rounded bg-brand-gold-tint px-2 py-1 font-semibold text-brand-bronze"
+                data-testid="travel-call-licence-missing"
+              >
+                رخصة الصورة مو مكتوبة. تأكد منها قبل الاعتماد.
+              </p>
+            )}
+            {place.at && place.mapKey && (
+              <div className="aspect-[688/392] w-full overflow-hidden rounded-lg border">
+                <TravelCallMap mapKey={place.mapKey} view="tv" pins={[]} answer={place.at} />
+              </div>
+            )}
+            <div>
+              <p className="text-caption text-muted-foreground">الكلمات الممنوعة</p>
+              <ul className="space-y-1">
+                {place.forbidden.map((word) => (
+                  <li key={word.label} data-testid="travel-call-word">
+                    <span className="font-semibold">{word.label}</span>
+                    {word.others.length > 0 && (
+                      <span className="text-muted-foreground"> ({word.others.join("، ")})</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="text-caption text-muted-foreground">التلميحات، من الأصعب إلى الأسهل</p>
+              <ol className="list-inside list-decimal space-y-1">
+                {place.clues.map((clue, index) => (
+                  <li key={index} data-testid="travel-call-clue">
+                    {clue}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p className="text-caption text-muted-foreground">
+              {place.article && (
+                <a
+                  href={place.article}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="underline"
+                  data-testid="travel-call-source"
+                >
+                  مصدر التلميحات
+                </a>
+              )}
+              {place.licence && (
+                <span className="ms-2">
+                  رخصة الصورة:{" "}
+                  <bdi data-testid="travel-call-licence">{place.licence}</bdi>
+                </span>
+              )}
+            </p>
+          </div>
         );
       })()}
       {firstNoteClueOf(candidate) && (

@@ -37,7 +37,9 @@ import {
   type SceneWorldContext,
 } from "./scene-projection";
 import { BOMB_SKIP_PENALTY_SECONDS } from "../live-game-session/bomb-rules";
+import { RYO_DECISION_PRESENTATION } from "../live-game-session/match/ryo-decision.presentation";
 import { useBoundedAudio } from "../live-game-session/hooks/use-bounded-audio";
+import { TravelCallGameplayPanel } from "../live-game-session/components/travel-call-gameplay-panel";
 import { SceneTemplate } from "./scene-template";
 
 const captions = {
@@ -47,8 +49,8 @@ const captions = {
     "أول فريق يصف 3 علامات في خط واحد يفوز بالتحدي.",
   ],
   ryo: [
-    "فريق يجاوب، والخصم يقرر: متأكد منهم ولا شاكك فيهم؟",
-    "تنكشف الإجابة. القراءة الصح تعطيكم نقطة، والغلط تاخذ منكم وحدة.",
+    "واحد يجاوب ويقول سره، والخصم يتوقع: جوابه بيطلع صح؟",
+    "الجواب الصح نقطة، واللي يتوقع صح نقطة. ومحد يخسر شي.",
     "الأكثر نقاط بعد 3 أسئلة يفوز بالتحدي.",
   ],
   closest: [
@@ -101,6 +103,11 @@ const captions = {
     "اقرأوا الجدول. كل تخمين يطلع له صف: ✓ يطابق المخفي، ✕ ما يطابق، والسهم يقول المخفي أكبر أو أصغر. الأدلة للفريقين، فتخمين خصمكم يفيدكم.",
     "بدّروا تكسبون. عرفتوه في أول 3 تخمينات؟ 3 نقاط. من 4 إلى 6 نقطتين. 7 و8 نقطة. معكم 8 تخمينات بس في الجولة.",
   ],
+  "travel-call": [
+    "لكل فريق مسافر يشوف صورة المكان ويوصفه برسائل. الكلمة الممنوعة توقف الرسالة وتاخذ نقطة.",
+    "الفريق يقرأ الرسائل ويحط الدبوس على الخريطة، وما أحد يشوف دبوس الثاني.",
+    "ينكشف المكان. كل ما قرب الدبوس زادت النقاط لين 3، والأكثر نقاط بعد 3 جولات يفوز بالتحدي.",
+  ],
 } as const;
 
 /**
@@ -117,7 +124,7 @@ const deviceRoles = {
     ["يتابع الشاشة", "يتابع الشاشة"],
   ],
   ryo: [
-    ["يجاوب", "يقرأ الخصم"],
+    ["يجاوب", "يتوقع جواب الخصم"],
     ["يتابع الشاشة", "يتابع الشاشة"],
     ["يشوف النتيجة", "يشوف النتيجة"],
   ],
@@ -170,6 +177,11 @@ const deviceRoles = {
     ["يختار التخمين", "ينتظر دوره"],
     ["يقرأ الأدلة", "يقرأ الأدلة"],
     ["يشوف الحيوان", "يشوف الحيوان"],
+  ],
+  "travel-call": [
+    ["المسافر يكتب", "المسافر يكتب"],
+    ["معه الخريطة", "معه الخريطة"],
+    ["يشوف المكان", "يشوف المكان"],
   ],
 } as const;
 
@@ -244,18 +256,13 @@ function ryoExplainLine(
   answeringName: string,
   opposingName: string,
 ) {
-  const correct = example.outcome.correct;
-  const trusted = example.opposingDecision === "STEAL";
-  if (correct && trusted) {
-    return `${answeringName} جاوب صح، و${opposingName} قرأهم صح وسرق النقطة.`;
-  }
-  if (!correct && !trusted) {
-    return `${answeringName} جاوب غلط، و${opposingName} شكّ فيهم صح وأخذ النقطة.`;
-  }
-  if (correct && !trusted) {
-    return `${answeringName} جاوب صح، و${opposingName} شكّ فيهم غلط وخسر نقطة.`;
-  }
-  return `${answeringName} جاوب غلط، و${opposingName} وثق فيهم غلط وخسر نقطة.`;
+  const { correct } = example.outcome;
+  const said = example.opposingDecision === "STEAL";
+  const answer = correct
+    ? `جواب ${answeringName} صح، لهم نقطة.`
+    : `جواب ${answeringName} غلط.`;
+  const read = `كلمة ${opposingName} «${RYO_DECISION_PRESENTATION[said ? "steal" : "trust"].title}»`;
+  return `${answer} ${read}${said === correct ? "، وتوقعوها، لهم نقطة." : "، وما توقعوها."}`;
 }
 
 /**
@@ -341,6 +348,15 @@ function Surface({
     // winning row and the animal it found — on every device.
     if (example.kind === "qassa-athar") {
       return <QassaAtharGameplayPanel runtime={runtime} />;
+    }
+    // «رسالة من المسافر» ends on its reveal too: the place and both stories.
+    if (example.kind === "travel-call") {
+      return (
+        <TravelCallGameplayPanel
+          runtime={runtime}
+          actor={team ? "participant" : "shared-screen"}
+        />
+      );
     }
     if (step === 2) {
       const challengeResult = snapshot.match?.challengeResult;

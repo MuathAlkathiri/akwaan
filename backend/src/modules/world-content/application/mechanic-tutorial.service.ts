@@ -39,7 +39,16 @@ import {
   TutorialScenarioContext,
   validateMechanicTutorialScenario,
 } from '../domain/mechanic-tutorial.policy';
-import { StoredTutorialScenario } from '../domain/world-content.types';
+import {
+  composeTravelCallTutorial,
+  deriveTravelCallTutorialOutcome,
+  findTravelCallTutorialOverlap,
+  TravelCallTutorialScenarioInput,
+} from '../domain/travel-call-tutorial.policy';
+import {
+  StoredTutorialScenario,
+  TravelCallPayload,
+} from '../domain/world-content.types';
 import { WorldContentValidationError } from '../domain/world-content.errors';
 import {
   SCOPED_TUTORIAL_FLOW_CONTRACT_VERSION,
@@ -199,6 +208,10 @@ export class MechanicTutorialService {
                                     input as QassaAtharTutorialScenarioInput,
                                     context.qassaAtharDataset!,
                                   ).outcome
+                                : tutorialKind(input) === 'travel-call'
+                                  ? deriveTravelCallTutorialOutcome(
+                                      input as TravelCallTutorialScenarioInput,
+                                    )
                                 : deriveTutorialOutcome(
                                     input as RyoTutorialScenarioInput,
                                   ),
@@ -594,6 +607,11 @@ export class MechanicTutorialService {
         ...deriveQassaAtharTutorial(qassaAthar, context.qassaAtharDataset!),
       };
     }
+    if (tutorialKind(input) === 'travel-call') {
+      return composeTravelCallTutorial(
+        input as TravelCallTutorialScenarioInput,
+      );
+    }
     if (tutorialKind(input) === 'ekshifni') {
       const ekshifni = input as EkshifniTutorialScenarioInput;
       return {
@@ -916,11 +934,38 @@ export class MechanicTutorialService {
     );
   }
 
+  /** A place has no prompt to compare: its name and its spot are the question. */
+  private async travelCallOverlaps(input: TravelCallTutorialScenarioInput) {
+    const items = await this.contentItems
+      .find(
+        { 'mechanicPayload.variant': 'travel-call' },
+        { mechanicPayload: 1 },
+      )
+      .lean<
+        {
+          _id: unknown;
+          mechanicPayload: Pick<TravelCallPayload, 'placeName' | 'lat' | 'lng'>;
+        }[]
+      >();
+    return findTravelCallTutorialOverlap(
+      input,
+      items.map(({ _id, mechanicPayload: { placeName, lat, lng } }) => ({
+        contentItemId: String(_id),
+        name: placeName?.ar ?? '',
+        lat,
+        lng,
+      })),
+    );
+  }
+
   private async overlapsFor(input: TutorialScenarioInput) {
     if (tutorialKind(input) === 'qassa-athar') {
       // No prompt and no answer text: the explainer shows animals and verdict
       // cells from the shared list, which no catalog question can be.
       return [];
+    }
+    if (tutorialKind(input) === 'travel-call') {
+      return this.travelCallOverlaps(input as TravelCallTutorialScenarioInput);
     }
     if (tutorialKind(input) === 'ekshifni') {
       return this.overlaps((input as EkshifniTutorialScenarioInput).prompt);

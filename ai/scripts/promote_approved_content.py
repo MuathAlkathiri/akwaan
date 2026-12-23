@@ -636,6 +636,8 @@ CANONICAL_WORLD_ALIASES: dict[str, tuple[str, ...]] = {
     "food": ("food", "الأكل", "الاكل", "عالم الأكل", "عالم الاكل"),
     # Animals (owner, 2026-12-11) — no runtime World yet; expected on the canonical slug.
     "animals": ("animals", "الحيوانات", "عالم الحيوانات"),
+    # عالم الدول (owner, 2026-12-22) — no runtime World yet; expected on the canonical slug.
+    "world": ("world", "عالم الدول", "الدول"),
 }
 
 CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
@@ -699,6 +701,15 @@ CANONICAL_SCOPE_ALIASES: dict[str, tuple[str, ...]] = {
     "marine": ("marine", "البحر"),
     "birds": ("birds", "الطيور"),
     "desert": ("desert", "البادية", "الصحراء"),
+    # عالم الدول — the eight regions; mirrored in authoring-target-aliases.ts.
+    "arab-countries": ("arab-countries", "الدول العربية"),
+    "western-europe": ("western-europe", "غرب أوروبا", "غرب اوروبا"),
+    "eastern-europe": ("eastern-europe", "شرق أوروبا", "شرق اوروبا"),
+    "east-asia": ("east-asia", "شرق آسيا", "شرق اسيا"),
+    "central-south-asia": ("central-south-asia", "وسط وجنوب آسيا", "وسط وجنوب اسيا"),
+    "africa": ("africa", "أفريقيا", "افريقيا"),
+    "north-america": ("north-america", "أمريكا الشمالية", "امريكا الشمالية"),
+    "south-america": ("south-america", "أمريكا الجنوبية", "امريكا الجنوبية"),
 }
 
 CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {
@@ -713,6 +724,7 @@ CANONICAL_CHALLENGE_TYPE_ALIASES: dict[str, tuple[str, ...]] = {
     "read-your-opponent": ("read-your-opponent", "اقرأ خصمك"),
     "closest": ("closest", "مين اقرب", "مين أقرب"),
     "top-5": ("top-5", "أفضل 5", "افضل 5"),
+    "travel-call": ("travel-call", "رسالة من المسافر"),
     # The runtime's canonical slug is `first-note` (`FIRST_NOTE_SLUG`), which is
     # also the launcher key a Match resolves a board slot through. The generated
     # `mechanic-1788380928916` that Production carried is deliberately NOT an

@@ -832,6 +832,51 @@ describe('CandidateMediaReviewService', () => {
         actor,
       );
 
+    describe('for a رسالة من المسافر place', () => {
+      const trip = (over: Record<string, unknown>) => ({
+        ...bomb({
+          slotKey: 'place-photo',
+          suggestions: [
+            {
+              ...suggestion('two'),
+              licenceNote: 'CC BY 4.0 — by Someone — via wikimedia-commons',
+              ...over,
+            },
+          ],
+        }),
+        mechanicKey: 'travel-call',
+      });
+      const pick = async (over: Record<string, unknown>) => {
+        const { service, candidates } = build(trip(over));
+        await service.attachSuggestion(
+          'cand-1',
+          'place-photo',
+          {
+            expectedMediaReviewRevision: 1,
+            downloadUrl: 'https://img.example/two.jpg',
+          },
+          actor,
+        );
+        const [, update] = writeOf(candidates);
+        return (update.$set.mediaPlan as Array<Record<string, any>>)[0];
+      };
+
+      it.each([
+        { status: 'leaks', evidence: 'the name is on a sign' },
+        { status: 'clear', readableText: 'BUS 12' },
+      ])('keeps what the look found: %o', async (visualCheck) => {
+        expect((await pick({ visualCheck })).visualCheck).toEqual(visualCheck);
+      });
+
+      it('is refused without a stated licence', async () => {
+        await expect(
+          pick({ licenceNote: 'licence not stated — via wikimedia-commons' }),
+        ).rejects.toMatchObject({
+          response: { code: 'MEDIA_LICENCE_NOT_STATED' },
+        });
+      });
+    });
+
     it('fetches the chosen suggestion, replaces the slot and keeps the others on offer', async () => {
       const { service, candidates, ingestion } = build(bomb());
       await choose(service, 'https://img.example/two.jpg');

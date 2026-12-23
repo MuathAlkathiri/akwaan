@@ -110,6 +110,7 @@ import {
   StartGameplayRuntime,
 } from './application/gameplay-runtime.lifecycle';
 import { SubmitGameplayCommand } from './application/submit-gameplay-command.use-case';
+import { SaveRyoChoice } from './application/save-ryo-choice.use-case';
 import { ProbeBombAnswer } from './application/probe-bomb-answer.use-case';
 import { GameplayRuntimeSocketFacade } from './application/gameplay-runtime.socket-facade';
 import { GameplayRuntimeController } from './presentation/gameplay-runtime.controller';
@@ -160,6 +161,7 @@ import { StartLaqathaGameplay } from './application/start-laqatha-gameplay.use-c
 import { StartFirstNoteGameplay } from './application/start-first-note-gameplay.use-case';
 import { StartEkshifniGameplay } from './application/start-ekshifni-gameplay.use-case';
 import { StartLaTahriqhaGameplay } from './application/start-la-tahriqha-gameplay.use-case';
+import { StartTravelCallGameplay } from './application/start-travel-call-gameplay.use-case';
 import { SavedVoiceClipService } from './application/saved-voice-clip.service';
 import { SavedVoiceClipRepository } from './infrastructure/saved-voice-clip.repository';
 import {
@@ -223,6 +225,7 @@ const applicationProviders = [
   CancelGameplayRound,
   SubmitGameplayCommand,
   ProbeBombAnswer,
+  SaveRyoChoice,
   CompleteGameplayRuntime,
   CancelGameplayRuntime,
   SuspendGameplayRuntime,
@@ -246,6 +249,7 @@ const applicationProviders = [
   StartLaqathaGameplay,
   StartEkshifniGameplay,
   StartLaTahriqhaGameplay,
+  StartTravelCallGameplay,
   VoiceMimicClipStore,
   VoiceMimicJudgeService,
   VoiceMimicJudgingService,
@@ -390,6 +394,7 @@ const applicationProviders = [
     StartLaqathaGameplay,
     StartEkshifniGameplay,
     StartLaTahriqhaGameplay,
+    StartTravelCallGameplay,
     GAMEPLAY_RUNTIME_REPOSITORY,
     LIVE_GAME_SESSION_REPOSITORY,
     // The Match layer announces its transitions on the session's own channel.

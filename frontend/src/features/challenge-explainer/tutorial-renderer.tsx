@@ -17,6 +17,7 @@ export const SUPPORTED_TUTORIAL_KINDS = [
   "ekshifni",
   "la-tahriqha",
   "qassa-athar",
+  "travel-call",
 ] as const;
 
 export const SUPPORTED_TUTORIAL_MECHANIC_KEYS = SUPPORTED_TUTORIAL_KINDS.filter(

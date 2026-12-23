@@ -10,6 +10,7 @@ import {
 } from '../../../common/utils/arabic-text-similarity.util';
 import { WorldContentIssue } from './world-content.types';
 import { gradeClosestItem } from '../../live-game-sessions/domain/closest-gameplay.plugin';
+import type { ScoreEventDraft } from '../../scoring/domain/score-event';
 import { Top5ResultRule } from '../../scoring/application/top5-result.rule';
 import {
   COMBO_BREAK_SURVIVAL_BONUS,
@@ -28,6 +29,10 @@ import {
   LA_TAHRIQHA_MIN_SELECTION,
 } from './world-content.constants';
 import { scoreLaTahriqhaDish } from './la-tahriqha-content.policy';
+import {
+  TravelCallTutorialScenarioInput,
+  validateTravelCallTutorialScenario,
+} from './travel-call-tutorial.policy';
 import {
   MARHALA_FINISH_POSITION,
   MARHALA_MOVEMENT_RANGES,
@@ -363,9 +368,17 @@ export type TutorialScenarioInput =
   | FirstNoteTutorialScenarioInput
   | LaTahriqhaTutorialScenarioInput
   | OddPieceTutorialScenarioInput
-  | QassaAtharTutorialScenarioInput;
+  | QassaAtharTutorialScenarioInput
+  | TravelCallTutorialScenarioInput;
 
-/** The derived half — computed here, never accepted from a client. */
+/**
+ * The derived half — computed here, never accepted from a client.
+ *
+ * One item can pay both teams, one of them, or neither. This record names one
+ * side, so it carries the reading team's point first, the answering team's when
+ * only that was earned, and a zero when nothing was. The explainer shows both
+ * sides from the example's own facts (`correct` and the read).
+ */
 export interface TutorialOutcome {
   /** Which side the point moves to, by role rather than by team id. */
   teamRole: 'answering' | 'opposing';
@@ -398,7 +411,7 @@ export function deriveTutorialOutcome(
   >,
 ): TutorialOutcome {
   const correct = input.answeringSelectionOptionId === input.correctOptionId;
-  const [event] = payoffRule.calculate({
+  const [event]: (ScoreEventDraft | undefined)[] = payoffRule.calculate({
     answeringTeamId: DEMO_ANSWERING_TEAM,
     opposingTeamId: DEMO_OPPOSING_TEAM,
     // No ContentItem exists for a tutorial, and none is invented: the sentinel
@@ -411,6 +424,9 @@ export function deriveTutorialOutcome(
     correct,
   });
 
+  if (!event) {
+    return { teamRole: 'opposing', delta: 0, reason: 'ryo.no-points', correct };
+  }
   return {
     teamRole: event.teamId === DEMO_ANSWERING_TEAM ? 'answering' : 'opposing',
     delta: event.delta,
@@ -2023,7 +2039,8 @@ export function tutorialKind(
   | 'la-tahriqha'
   | 'odd-piece'
   | 'ekshifni'
-  | 'qassa-athar' {
+  | 'qassa-athar'
+  | 'travel-call' {
   if (input.kind === 'closest') return 'closest';
   if (input.kind === 'bomb') return 'bomb';
   if (input.kind === 'one-clue') return 'one-clue';
@@ -2036,6 +2053,7 @@ export function tutorialKind(
   if (input.kind === 'odd-piece') return 'odd-piece';
   if (input.kind === 'ekshifni') return 'ekshifni';
   if (input.kind === 'qassa-athar') return 'qassa-athar';
+  if (input.kind === 'travel-call') return 'travel-call';
   return 'ryo';
 }
 
@@ -2113,6 +2131,11 @@ export function validateMechanicTutorialScenario(
     return validateQassaAtharTutorialScenario(
       input as QassaAtharTutorialScenarioInput,
       context.qassaAtharDataset,
+    );
+  }
+  if (kind === 'travel-call') {
+    return validateTravelCallTutorialScenario(
+      input as TravelCallTutorialScenarioInput,
     );
   }
   return validateTutorialScenario(input as RyoTutorialScenarioInput);

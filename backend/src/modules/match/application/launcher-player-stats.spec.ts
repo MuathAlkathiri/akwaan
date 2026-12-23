@@ -12,6 +12,7 @@ import { OneClueChallengeLauncher } from './one-clue-challenge.launcher';
 import { QassaAtharChallengeLauncher } from './qassa-athar-challenge.launcher';
 import { RyoChallengeLauncher } from './ryo-challenge.launcher';
 import { Top5ChallengeLauncher } from './top5-challenge.launcher';
+import { TravelCallChallengeLauncher } from './travel-call-challenge.launcher';
 
 /**
  * Batch 7: every launcher writes `details.playerStats` (MVP) and, where the
@@ -219,6 +220,29 @@ describe('launcher player stats (batch 7)', () => {
       b1: { correct: 0 },
     });
     expect(details.titleStat).toEqual({ a1: 4, a2: 5, b1: 0 });
+  });
+
+  it('travel-call: a round that scored is a right answer for whoever held the map', () => {
+    const { details } = make(
+      TravelCallChallengeLauncher,
+    ).buildCompletionSummary(
+      runtime({
+        resultsJson: json([
+          {
+            resolvedAt: T1,
+            teams: [
+              { teamId: 'A', holderId: 'a1', travellerId: null, points: 3 },
+              { teamId: 'B', holderId: 'b1', travellerId: null, points: 0 },
+            ],
+          },
+        ]),
+      }),
+    );
+    expect(details.playerStats).toEqual({
+      a1: { correct: 1, lastCorrectAt: T1 },
+      b1: { correct: 0 },
+    });
+    expect(details.titleStat).toEqual({ a1: 3, b1: 0 });
   });
 
   it("combo: the longest run of one player's right answers is «بدون فرامل»", () => {

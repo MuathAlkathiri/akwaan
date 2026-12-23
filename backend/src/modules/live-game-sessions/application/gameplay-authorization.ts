@@ -42,6 +42,11 @@ import {
   laTahriqhaNavigator,
 } from '../domain/la-tahriqha-gameplay.plugin';
 import {
+  TRAVEL_CALL_MODE_KEY,
+  TRAVEL_CALL_REVEAL_PHASE,
+  travelCallNavigator,
+} from '../domain/travel-call-gameplay.plugin';
+import {
   ODD_PIECE_MODE_KEY,
   ODD_PIECE_REVEAL_PHASE,
   oddPieceNavigator,
@@ -139,6 +144,9 @@ export function navigatorPending(runtime: GameplayRuntimeState): boolean {
   if (runtime.modeKey === LA_TAHRIQHA_MODE_KEY) {
     return runtime.runtimeState.phase === LA_TAHRIQHA_REVEAL_PHASE;
   }
+  if (runtime.modeKey === TRAVEL_CALL_MODE_KEY) {
+    return runtime.runtimeState.phase === TRAVEL_CALL_REVEAL_PHASE;
+  }
   if (runtime.modeKey === FIRST_NOTE_MODE_KEY) {
     return runtime.runtimeState.phase === FIRST_NOTE_REVEAL_PHASE;
   }
@@ -178,6 +186,13 @@ export function currentNavigator(
   }
   if (runtime.modeKey === LA_TAHRIQHA_MODE_KEY) {
     return laTahriqhaNavigator({
+      runtimeState: runtime.runtimeState,
+      participants: rosterOf(session),
+      captains: captainsOf(session),
+    });
+  }
+  if (runtime.modeKey === TRAVEL_CALL_MODE_KEY) {
+    return travelCallNavigator({
       runtimeState: runtime.runtimeState,
       participants: rosterOf(session),
       captains: captainsOf(session),

@@ -88,6 +88,7 @@ describe('the duplicate rule', () => {
       'laqatha',
       'odd-piece',
       'qassa-athar',
+      'travel-call',
     ]);
     expect([...QUESTION_MECHANICS].sort()).toEqual([
       'closest',
@@ -381,6 +382,19 @@ describe('where a record’s challenge comes from', () => {
                     status: 'screened_reject',
                     draft: bomb('بومة'),
                   },
+                  {
+                    candidateId: 'c-unchecked',
+                    jobId: 'job-1',
+                    reviewStatus: 'pending',
+                    status: 'screened_reject',
+                    findings: [
+                      {
+                        code: 'TRAVEL_CALL_SOURCE_CHECK_FAILED',
+                        severity: 'blocking',
+                      },
+                    ],
+                    draft: bomb('حدأة'),
+                  },
                 ]
               : [],
           ),
@@ -408,6 +422,7 @@ describe('where a record’s challenge comes from', () => {
         mechanicKeys: entry.mechanicKeys,
         ownerRejected: entry.ownerRejected,
         engineDropped: entry.engineDropped,
+        serviceDropped: entry.serviceDropped,
         lesson: entry.ownerRejection?.familyKey,
         note: entry.ownerRejection?.note,
       })),
@@ -421,6 +436,12 @@ describe('where a record’s challenge comes from', () => {
         note: 'شفناه كثير',
       },
       { id: 'c-parked', mechanicKeys: ['combo'], engineDropped: true },
+      {
+        id: 'c-unchecked',
+        mechanicKeys: ['combo'],
+        engineDropped: true,
+        serviceDropped: true,
+      },
     ]);
   });
 });

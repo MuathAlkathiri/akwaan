@@ -24,6 +24,11 @@ export interface GameplayCommandOptions {
   submissionId?: string;
   accepted?: boolean;
   reasonCode?: string;
+  /**
+   * The press this send belongs to. A caller that sends one press again gives
+   * the same id, so the server applies it once; without one each send is new.
+   */
+  commandId?: string;
 }
 
 /**
@@ -76,6 +81,15 @@ export interface LiveSessionContextValue {
     heard: string;
     clientJson?: string;
   }) => void;
+  /**
+   * «اقرأ خصمك» only: keep a pick on the server without any other device being
+   * told that anything happened.
+   */
+  ryoChoice?: (input: {
+    itemIndex: number;
+    optionId?: string;
+    decision?: string;
+  }) => Promise<{ ok: true } | { ok: false; code: string }>;
   /**
    * Fair-start: acknowledge this surface can present the runtime at exactly these
    * revisions. The caller supplies the revisions from the snapshot it is looking

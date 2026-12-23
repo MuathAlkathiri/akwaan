@@ -30,7 +30,13 @@ describe('media requirements registry', () => {
           resolveMediaRequirements({ mechanicKey, scopeKey }).length > 0,
       ),
     );
-    expect(governed).toEqual(['bomb', 'moving-xo', 'odd-piece', 'first-note']);
+    expect(governed).toEqual([
+      'bomb',
+      'moving-xo',
+      'odd-piece',
+      'first-note',
+      'travel-call',
+    ]);
     expect(
       resolveMediaRequirements({
         mechanicKey: 'la-tahriqha',

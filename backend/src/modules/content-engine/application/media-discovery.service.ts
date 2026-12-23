@@ -78,6 +78,7 @@ export class MediaDiscoveryService {
             // the same file found again under another phrase.
             limit: Math.min(limit * 2, 50),
             ...(query.kind ? { kind: query.kind } : {}),
+            ...(query.article ? { article: query.article } : {}),
             signal: options.signal,
           });
         } catch (error) {

@@ -178,6 +178,8 @@ export interface CandidateMediaSuggestion {
 export interface MediaVisualCheck {
   status: "clear" | "leaks" | "unchecked" | "off-subject";
   evidence?: string;
+  /** On a `clear` place photo: writing in it that names nothing. */
+  readableText?: string;
 }
 
 export interface CandidateMediaFinding {
@@ -335,6 +337,8 @@ export interface ReviewCandidate {
   /** Authoring rationale. Never part of the ContentItem; review context only. */
   authoring: {
     concept?: string;
+    /** رسالة من المسافر: the article its clues were written from. */
+    travelCallPlace?: { article?: string };
     answerBasis?: "reasoning" | "knowledge-anchored";
     playerReasoningStrategy?: string;
     difficultyJustification?: string;
@@ -366,8 +370,12 @@ export interface ReviewCandidate {
     /** Slice 3C: Family compliance evaluation */
     familyCompliance?: FamilyComplianceStatus;
   } | null;
-  /** Why the owner's last accept was not published. */
-  publishFailure?: { code: string; message: string } | null;
+  /** Why the owner's last accept was not published; `retry` is false when trying again cannot help. */
+  publishFailure?: { code: string; message: string; retry?: boolean } | null;
+  /** What the automated search found against the answer: shown before every accept. */
+  searchContradiction?: {
+    sources: Array<{ name: string | null; url: string | null; excerpt: string }>;
+  } | null;
   factualClaims: string[];
   findings: ScreenFinding[];
   factVerification: Record<string, unknown> | null;

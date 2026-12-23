@@ -74,6 +74,8 @@ const DEADLINE_CONTRACT: Record<
   // The dish window itself: thirty seconds of choosing, armed at Fair-Start.
   // The dish (typed 60 s, cards 30 s) and the 20 s reveal hold.
   'la-tahriqha': { kind: 'runtime-state' },
+  // Wakes for the count's end, each clue and the round's end.
+  'travel-call': { kind: 'runtime-state' },
   'moving-xo': { kind: 'runtime-state' },
   // The sixty-second turn; a round's first turn is armed at Fair-Start.
   'qassa-athar': { kind: 'runtime-state' },
@@ -516,6 +518,13 @@ describe('a mechanic may own more than one deadline window', () => {
         });
         continue;
       }
+      if (plugin.key === 'read-your-opponent') {
+        // The confrontation ends by itself after its eight seconds.
+        expect(declaration.commandTypeByPhase).toEqual({
+          confronting: 'end-ryo-confrontation',
+        });
+        continue;
+      }
       if (plugin.key === 'closest') {
         // The held reveal moves on by itself when its hold ends.
         expect(declaration.commandTypeByPhase).toEqual({
@@ -542,6 +551,13 @@ describe('a mechanic may own more than one deadline window', () => {
         // A resolved dish moves on by itself when its hold ends.
         expect(declaration.commandTypeByPhase).toEqual({
           revealed: 'advance-la-tahriqha',
+        });
+        continue;
+      }
+      if (plugin.key === 'travel-call') {
+        // A resolved place moves on by itself when its hold ends.
+        expect(declaration.commandTypeByPhase).toEqual({
+          revealed: 'advance-travel-call',
         });
         continue;
       }

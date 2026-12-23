@@ -1140,7 +1140,7 @@ Games, Puzzles and the draft Worlds still need both (§C.1).
       2026-10-09; final Arabic name TBD — §23.11)*
 - [x] Movies / الأفلام → **One Clue / بدليل واحد** *(design approved)*
 - [x] Music / الأغاني → **من أول نغمة** *(design approved)*
-- [x] World / العالم → **على الخريطة** *(design approved)*
+- [x] World / عالم الدول → **رسالة من المسافر** *(concept and screens approved 2026-12-22; replaces على الخريطة — §16.12)*
 - [x] Series / المسلسلات → **وش صار بعدها؟** *(design approved)*
 - [x] Video Games / فيديو قيمز → **المرحلة** *(design approved and implemented — §17)*
 - [x] Anime / الأنمي → **الكومبو** *(design approved and implemented — §16.4)*
@@ -1154,7 +1154,7 @@ Design approval above does **not** imply any of these. Full matrix in §16.
 
 - [ ] Movies → One Clue as the Movies Signature (re-ownership + Movies-specific form)
 - [ ] Music → من أول نغمة *(depends on audio enrichment — checklist H)*
-- [ ] World → على الخريطة *(map interaction; no map primitive exists yet)*
+- [ ] World → رسالة من المسافر *(map pin and written messages; no map primitive exists yet — §16.12)*
 - [ ] Series → وش صار بعدها؟ *(sequential/ordering mechanic)*
 - [x] Video Games → المرحلة *(✅ mechanic implemented & verified; ✅ local/dev World rollout verified; ⚠️ production content outstanding; ⬜ not deployed — §17)*
 - [x] Anime → الكومبو *(✅ mechanic implemented & verified; local/dev World rollout verified; ⚠️ production content outstanding — §16.4)*
@@ -2427,7 +2427,7 @@ race) are unrelated pre-existing failures.
 | **Puzzles / عالم الالغاز — forward** | **Moving XO** *(working label; Arabic name TBD)* | ✅ backend plugin, launcher, board domain, on-demand supplier and lifecycle; ✅ shared-screen and phone frontend; ✅ provisioned and played end to end in the **local/dev** runtime (17/17 gameplay, 5/5 exposure, 2026-10-09) | 🚧 **local/dev only** — ChallengeType active and bound to Puzzles `slot_1` with 21 **temporary smoke** items; ⬜ no six-Scope reconciliation, no real content promotion, ⬜ not deployed | ✅ source milestones + ✅ provisioned LOCAL runtime gameplay / 🚧 overall in progress (§23.11) |
 | **Movies / الأفلام** | One Clue / بدليل واحد | ✅ mechanic exists (`one-clue`) | ⬜ not re-owned as the Movies Signature; Movies-specific form undefined | 🟡 design approved |
 | **Music / الأغاني** | من أول نغمة | ⬜ | ⬜ | 🟡 design approved |
-| **World / العالم** | على الخريطة | ⬜ | ⬜ | 🟡 design approved |
+| **World / عالم الدول** | رسالة من المسافر *(replaces على الخريطة, §16.12)* | ⬜ | ⬜ | 🟡 design approved |
 | **Series / المسلسلات** | وش صار بعدها؟ | ⬜ | ⬜ | 🟡 design approved |
 | **Video Games / فيديو قيمز** | المرحلة | ✅ `marhala` plugin, launcher, on-demand supplier, content policy, ChallengeType | ✅ `slot_4` bound to `marhala` in the **local/dev** runtime; ⚠️ content is 19 dev fixtures, not authored | ✅ mechanic / ✅ local rollout / ⚠️ content / ⬜ not deployed (§17) |
 | **Anime / الأنمي** | الكومبو | ✅ `combo` plugin, launcher, content policy, ChallengeType | ✅ `slot_2` bound to `combo` and ✅ **84 authored الكومبو items across all 7 Anime Scopes** in the **local/dev** runtime; ⬜ not deployed | ✅ mechanic / ✅ local rollout / ✅ local content (§16.4) |
@@ -2627,12 +2627,34 @@ Moving XO, Combo) or start as before (Bomb); this is covered by tests.
   Readiness changes (debt #37), not with this release.
 - ⚠️ **Physical-device QA is still outstanding** (real phones and a real room screen).
 
+### 16.12 رسالة من المسافر — عالم الدول Signature product design *(approved 2026-12-22)*
+
+🟡 **DESIGN APPROVED — NOT IMPLEMENTED.** Full design:
+`docs/superpowers/specs/2026-12-22-travel-call-design.md`. Challenge key: `travel-call`.
+
+- **World name:** «عالم الدول» (was «العالم»; the runtime draft World still carries the old name).
+- **Eight Scopes, each country in exactly one:** الدول العربية · غرب أوروبا · شرق أوروبا · شرق آسيا · وسط وجنوب آسيا ·
+  أفريقيا · أمريكا الشمالية · أمريكا الجنوبية. They replace the four authored ones (`countries-flags`,
+  `cities-landmarks`, `geography`, `peoples-cultures`), whose files are not yet changed.
+- **Play:** three random places; the same place for both teams at the same time; 45 seconds. The traveller writes at
+  most five messages of 60 characters; the team moves one pin and locks it. Points 3/2/1/0 by distance.
+- **The server judges.** A message with a forbidden word is blocked and costs the team one point of that round. No
+  player or host judges anything.
+- **One player in a team:** an Akwaan character sends the same three messages to both teams; an earlier lock pays more.
+- **Colour:** messages look the same for both teams; coral red is only for an error.
+- **Maps:** eight prepared maps, one per Scope, and a sourced places list the engine draws from. The model never
+  supplies a position. Borders follow the Saudi authority (GEOSA): Palestine whole.
+- **Content rule for every World (owner, 2026-12-22):** no question mentions Israel.
+- **Open:** opening with five Scopes first and adding شرق أوروبا، أفريقيا، أمريكا الجنوبية later (proposed, not
+  decided); whether GEOSA's map-drawing licence covers a game.
+
 ### 16.3 Approved Signature concepts — one line each
 
 - **من أول نغمة** (Music) — recognise the song or artist from a very short audio segment. Future direction:
   revealing more audio is possible at a cost / reduced reward. Depends on the audio enrichment pipeline (checklist H).
-- **على الخريطة** (World) — geography answered by placing or selecting a location on a map, rather than
-  ordinary text trivia. No map interaction primitive exists in the codebase today.
+- **رسالة من المسافر** (عالم الدول) — one player per team sees a photo of a place and texts clues without the
+  forbidden words; their team pins it on a map without names. Replaces **على الخريطة**. Full design in §16.12. No
+  map interaction primitive exists in the codebase today.
 - **وش صار بعدها؟** (Series) — exploits the sequential nature of series events/scenes: identify, order, or
   predict what happens next.
 - **المرحلة** (Video Games) — board race whose central decision is *which risk band to elect from this tile*;

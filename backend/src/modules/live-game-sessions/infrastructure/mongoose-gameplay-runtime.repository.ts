@@ -91,7 +91,12 @@ export class MongooseGameplayRuntimeRepository implements GameplayRuntimeReposit
     const state = runtime.serialize();
     const result = await this.model
       .replaceOne(
-        { runtimeId: runtime.id, revision: expectedRevision },
+        {
+          runtimeId: runtime.id,
+          revision: expectedRevision,
+          // `null` also matches a runtime that never had a private write.
+          'state.privateRevision': runtime.loadedPrivateRevision ?? null,
+        },
         this.toDocument(state),
       )
       .exec();

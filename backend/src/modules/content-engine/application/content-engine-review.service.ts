@@ -1,3 +1,5 @@
+import { travelCallContractProblems } from '../domain/travel-call-places';
+import type { TravelCallPayload } from '../../world-content/domain/world-content.types';
 import { top5PayloadProblems } from '../../live-game-sessions/domain/top5-content';
 import { validateLaTahriqhaPayload } from '../../world-content/domain/la-tahriqha-content.policy';
 import { qassaAtharPayloadProblems } from '../../live-game-sessions/domain/qassa-athar-content';
@@ -47,6 +49,7 @@ import { EngineCostEntryDocument } from '../schemas/engine-cost-entry.schema';
 import { EngineDraftPublicationDocument } from '../schemas/engine-draft-publication.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 import {
+  AUTHORING_BLOCKERS,
   AuthoringContextService,
   AuthoringContextUnavailableError,
 } from './authoring-context.service';
@@ -116,9 +119,13 @@ import {
 import {
   type InboxEntry,
   type InboxSection,
+  FIXED_OUTSIDE_THE_QUESTION,
+  currentPublishFailure,
   inboxSection,
+  retryCanSucceed,
   sortInbox,
 } from '../domain/review-inbox';
+import { searchContradictionOf } from '../domain/search-contradiction';
 import {
   standingParkedFindings,
   statusAfterRescreen,
@@ -356,6 +363,9 @@ const compatibleDraftAnswerModesForChallengeAnswerMode = (
     case 'odd_piece':
     case 'odd-piece':
       return ['odd_piece'];
+    case 'travel_call':
+    case 'travel-call':
+      return ['travel_call'];
     default:
       return [];
   }
@@ -547,10 +557,35 @@ export class ContentEngineReviewService {
     const byId = new Map(rows.map((row) => [row.candidateId, row]));
     return [...new Set(ids)].flatMap((id) => {
       const row = byId.get(id);
-      return row
-        ? [this.present(row, jobs.get(row.jobId), null, overlapTexts)]
-        : [];
+      if (!row) return [];
+      const failure = currentPublishFailure(
+        row.publishFailure,
+        row.reviewRevision ?? 0,
+      );
+      return [
+        {
+          ...this.present(row, jobs.get(row.jobId), null, overlapTexts),
+          publishFailure: failure && {
+            code: failure.code,
+            message: failure.message,
+            retry:
+              retryCanSucceed(failure.code) ||
+              (FIXED_OUTSIDE_THE_QUESTION.includes(failure.code) &&
+                this.acceptableNow(row, jobs.get(row.jobId)!)) ||
+              // A missing authoring profile is the server's fault.
+              (AUTHORING_BLOCKERS as readonly string[]).includes(failure.code),
+          },
+        },
+      ];
     });
+  }
+
+  /** Whether nothing the card can see still stands against accepting it. */
+  private acceptableNow(row: EngineCandidateDocument, job: PresentableJob) {
+    if (row.reviewStatus === 'approved')
+      return this.mediaReadiness(row, job).ready;
+    const { quickReview } = this.computeReviewEligibility(row, null, job);
+    return quickReview.eligible || quickReview.eligibleWithMediaSteps;
   }
 
   private async inboxRows(
@@ -1372,7 +1407,9 @@ export class ContentEngineReviewService {
     const isAutoContradicted =
       autoFactState === 'CONTRADICTED' || current.status === 'fact_blocked';
     const contradictionOverridden =
-      isAutoContradicted || assessment.factualState === 'CONTRADICTED';
+      isAutoContradicted ||
+      assessment.factualState === 'CONTRADICTED' ||
+      searchContradictionOf(current) !== null;
 
     const hasUnverifiedFamily = current.findings?.some(
       (f) => f.code === 'FAMILY_COMPLIANCE_UNVERIFIED',
@@ -1578,17 +1615,7 @@ export class ContentEngineReviewService {
             mechanicKey: job.mechanicKey,
             session: screeningSession,
           });
-          if (
-            directReview &&
-            (!screened.passed ||
-              screened.findings.some(
-                (finding) => finding.severity === 'blocking',
-              ))
-          ) {
-            throw new ConflictException(
-              'Fresh screening has blocking findings',
-            );
-          }
+          if (directReview) this.assertFreshScreening(screened);
           // R4-A: fresh evidence, derived inside this snapshot, decides what the
           // reviewer must have acknowledged; the submission is only compared.
           const gate = this.overlapGate(
@@ -2420,16 +2447,8 @@ export class ContentEngineReviewService {
 
           // `publishReady` refuses these. A draft made first would leave a
           // question that can be neither published nor rejected.
-          if (
-            this.hasReadyPublicationAuthorization(locked) &&
-            (!screened.passed ||
-              screened.findings.some(
-                (finding) => finding.severity === 'blocking',
-              ))
-          )
-            throw new ConflictException(
-              'Fresh screening has blocking findings',
-            );
+          if (this.hasReadyPublicationAuthorization(locked))
+            this.assertFreshScreening(screened);
 
           const contentItem = await this.contentItems.create(canonicalDto, {
             session,
@@ -2662,13 +2681,7 @@ export class ContentEngineReviewService {
             mechanicKey: job.mechanicKey,
             session: screeningSession,
           });
-          if (
-            !screened.passed ||
-            screened.findings.some((finding) => finding.severity === 'blocking')
-          )
-            throw new ConflictException(
-              'Fresh screening has blocking findings',
-            );
+          this.assertFreshScreening(screened);
           this.assertOverlapGate(
             this.overlapGate(
               this.mergeFindings(
@@ -2709,9 +2722,10 @@ export class ContentEngineReviewService {
             item.compatibleChallengeTypeIds[0] !==
               String(refs.challengeType._id)
           )
-            throw new ConflictException(
-              'Canonical content changed since approval',
-            );
+            throw new ConflictException({
+              code: 'APPROVED_CONTENT_CHANGED',
+              message: 'Canonical content changed since approval',
+            });
           if (
             item.status !== ContentItemStatus.DRAFT &&
             item.status !== ContentItemStatus.READY
@@ -2751,6 +2765,10 @@ export class ContentEngineReviewService {
                       details: {
                         contentItemId: link.contentItemId,
                         status: 'ready',
+                        // Approvals older than the rule did not record it.
+                        ...(searchContradictionOf(fresh)
+                          ? { automatedContradictionOverridden: true }
+                          : {}),
                       },
                     },
                   ),
@@ -3000,13 +3018,16 @@ export class ContentEngineReviewService {
           reasons?: unknown;
           error?: unknown;
           blockers?: unknown;
+          issues?: unknown;
         };
         // The canonical policy's own codes («DUPLICATE_ACCEPTED_ANSWER»): the
         // general message alone does not say what to fix.
-        const blockerCodes = Array.isArray(body.blockers)
+        // The READY gate calls the same list «issues», under one general code.
+        const named = body.blockers ?? body.issues;
+        const blockerCodes = Array.isArray(named)
           ? [
               ...new Set(
-                body.blockers
+                named
                   .map((blocker) => (blocker as { code?: unknown })?.code)
                   .filter(
                     (code): code is string =>
@@ -3016,7 +3037,12 @@ export class ContentEngineReviewService {
             ]
           : [];
         const errorCode =
-          typeof body.code === 'string' && body.code.trim()
+          typeof body.code === 'string' &&
+          body.code.trim() &&
+          !(
+            body.code === 'WORLD_CONTENT_VALIDATION_FAILED' &&
+            blockerCodes.length
+          )
             ? body.code
             : blockerCodes.length
               ? blockerCodes[0]
@@ -3082,6 +3108,7 @@ export class ContentEngineReviewService {
     });
     if (errors.length) {
       throw new BadRequestException({
+        code: 'CONTENT_SHAPE_INVALID',
         message: 'Candidate does not satisfy CreateContentItemDto',
         errors,
       });
@@ -3831,6 +3858,22 @@ export class ContentEngineReviewService {
     return liveCompatibility as unknown as Record<string, unknown>;
   }
 
+  /** Refuses blocking findings, and names the one that blocks. */
+  private assertFreshScreening(screened: {
+    passed: boolean;
+    findings: readonly ScreenFinding[];
+  }) {
+    const blocking = screened.findings.filter(
+      (finding) => finding.severity === 'blocking',
+    );
+    if (screened.passed && !blocking.length) return;
+    throw new ConflictException({
+      ...(blocking.length ? { code: blocking[0].code } : {}),
+      message: 'Fresh screening has blocking findings',
+      details: { findingCodes: blocking.map((finding) => finding.code) },
+    });
+  }
+
   private assertDraftCreationSafety(candidate: EngineCandidateDocument) {
     if (!hasTrustedCandidateApproval(candidate)) {
       throw new ConflictException({
@@ -3844,12 +3887,15 @@ export class ContentEngineReviewService {
         'Candidate has blocking deterministic findings and cannot create a draft',
       );
     }
-    if (
-      candidate.findings?.some((finding) => finding.severity === 'blocking')
-    ) {
-      throw new ConflictException(
-        'Candidate has blocking deterministic findings and cannot create a draft',
-      );
+    const blocking = candidate.findings?.find(
+      (finding) => finding.severity === 'blocking',
+    );
+    if (blocking) {
+      throw new ConflictException({
+        code: blocking.code,
+        message:
+          'Candidate has blocking deterministic findings and cannot create a draft',
+      });
     }
     if (hasIncompleteHistoricalVerification(candidate.findings)) {
       throw new ConflictException({
@@ -3933,26 +3979,9 @@ export class ContentEngineReviewService {
       (decision as { assessmentBasis?: string }).assessmentBasis ===
       'HUMAN_DIRECT_REVIEW'
     ) {
-      const fact = candidate.factVerification as {
-        state?: string;
-        claims?: Array<{
-          state?: string;
-          evidence?: Array<{ relation?: string }>;
-        }>;
-      } | null;
-      if (
-        candidate.status === 'fact_blocked' ||
-        fact?.state === 'CONTRADICTED' ||
-        fact?.claims?.some(
-          (claim) =>
-            claim.state === 'CONTRADICTED' ||
-            claim.evidence?.some((e) => e.relation === 'contradicts'),
-        )
-      ) {
-        throw new ConflictException(
-          'Contradictory factual evidence requires detailed review',
-        );
-      }
+      // Owner (2026-12-22): this approval is the owner's own judgment, taken
+      // with the search's disagreement in view, so that disagreement does not
+      // refuse the draft. Every gate above and after this still applies.
       return;
     }
     if (!assessment) {
@@ -4748,6 +4777,9 @@ export class ContentEngineReviewService {
         // source, and all ten entries with the five ranks and five traps
         // (owner, 2026-12-14: one tap, not a detailed review per card).
         'top-5',
+        // رسالة من المسافر: the batch card shows the photo, the point on the
+        // game's map, the forbidden words and the three clues.
+        'travel-call',
       ].includes(job.mechanicKey)
     )
       reasons.push('تتطلب الميكانيكية مراجعة تفصيلية.');
@@ -4762,6 +4794,16 @@ export class ContentEngineReviewService {
     )
       reasons.push(
         'بطاقات أفضل 5 غير مكتملة: عشر، خمس مرتبة من 1 إلى 5 وخمس فخ.',
+      );
+    if (
+      job?.mechanicKey === 'travel-call' &&
+      travelCallContractProblems(
+        candidate.draft?.mechanicPayload as
+          Partial<TravelCallPayload> | undefined,
+      ).length
+    )
+      reasons.push(
+        'بيانات المكان ناقصة: لازم نقطة على الخريطة وثلاث تلميحات ومن 3 إلى 5 كلمات ممنوعة.',
       );
     if (
       job?.mechanicKey === 'la-tahriqha' &&
@@ -5424,6 +5466,8 @@ export class ContentEngineReviewService {
       mediaPlan: withVoiceClipMarks(candidate.mediaPlan, candidate.authoring),
       mediaReviewRevision: candidate.mediaReviewRevision ?? 0,
       mediaEvents: candidate.mediaEvents ?? [],
+      // Every screen that can accept a question warns with it first.
+      searchContradiction: searchContradictionOf(candidate),
       reviewEligibility: this.computeReviewEligibility(
         candidate,
         targetResolutionError,

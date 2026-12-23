@@ -394,6 +394,32 @@ const FIXTURES: Record<string, Fixture> = {
       },
     }),
   },
+  'travel-call': {
+    count: 3,
+    item: (index) => ({
+      media: image(index),
+      answerPayload: { mode: ChallengeAnswerMode.TRAVEL_CALL },
+      mechanicPayload: {
+        variant: 'travel-call',
+        mapKey: 'western-europe',
+        // The clue carries the mark, and a clue may not say the place.
+        placeName: { ar: `place ${index}` },
+        country: ar(index),
+        lat: 41.9,
+        lng: 12.5,
+        positionSource: 'https://cdn.test/position',
+        forbidden: [0, 1, 2].map((word) => ({
+          label: `secret ${index} ${word}`,
+          forms: [`secret ${index} ${word}`],
+        })),
+        clues: [ar(index), ar(index), ar(index)],
+        clueSources: ['https://cdn.test/clues'],
+      },
+    }),
+    // The first place opens when the count's own clock ends.
+    open: [{ type: 'expire-travel-call', payload: {} }],
+    second: { runtime: { roundIndex: 1 } },
+  },
 };
 
 const participants = [

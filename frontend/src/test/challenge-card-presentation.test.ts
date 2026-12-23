@@ -20,6 +20,7 @@ const KEYS = [
   "first-note",
   "ekshifni",
   "la-tahriqha",
+  "travel-call",
   "marhala",
   "odd-piece",
   "qassa-athar",
@@ -45,10 +46,10 @@ describe("challenge card copy", () => {
 
   it("uses the approved copy", () => {
     expect(challengeCardCopy("read-your-opponent")).toEqual({
-      play: "فريق يجاوب، وأنتم تقرون وجيههم: يعرفونه ولا يتفلسفون؟",
-      answer: "من جوالكم تختارون: «متأكد منهم» أو «شاكك فيهم»",
-      win: "قريتوهم صح؟ نقطة لكم. غلطتوا؟ تنقص عليكم نقطة",
-      heads: "شكّيتوا فيهم وطلعوا عارفين؟ هم بعد ياخذون نقطة.",
+      play: "واحد يجاوب، والخصم يقرا وجهه: يعرفها ولا هبدة؟",
+      answer: "من الجوال: جوابه بيطلع صح؟ «إيه» أو «لا»، وبعدها 8 ثواني للي يبي يغيّر",
+      win: "الجواب صح؟ نقطة. توقعتوها؟ نقطة. والغلط ما ينقص شي",
+      heads: "السر «أعرفها» أو «بهبد» ينكشف في النهاية، وما يحرّك أي نقطة.",
     });
     expect(challengeCardCopy("combo")!.heads).toContain("كسر الكومبو");
     expect(challengeCardCopy("odd-piece")!.win).toBe(

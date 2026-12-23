@@ -16,26 +16,17 @@ import {
 } from "../match/components/stage/stage-context";
 import { ChallengeTvCount } from "../match/components/stage/challenge-count-screens";
 import {
-  DeciderHighlight,
-  useHasDeciderSlot,
-  type Decider,
-} from "../match/components/stage/decider-highlight";
-import { PlayerLine } from "../match/components/stage/player-badge";
-import {
   DrawnPhone,
-  NextArrow,
   OPTION_LETTERS,
-  type DrawnPhoneResult,
 } from "../match/components/stage/drawn-phone";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import {
-  PointChip,
   TeamsStage,
   type StageTeam,
 } from "../match/components/stage/teams-stage";
 import styles from "../match/components/stage/stage.module.css";
-import { personPhrase } from "../match/person-phrases";
-import type { RyoItem, RyoPoints } from "./ryo-view-model";
+import { RYO_STATUS } from "./ryo-round-copy";
+import type { RyoItem } from "./ryo-view-model";
 
 // Shared with every challenge on the phone stage; re-exported for the callers
 // that already import them from here.
@@ -50,6 +41,8 @@ export interface RyoTvTeam {
   role: "answering" | "opposing";
   /** Whether this team has sent its answer or read (never what it was). */
   locked: boolean;
+  /** Who plays this side of the question; the room watches a person. */
+  player?: string;
 }
 
 export function useRyoRayColor(): string {
@@ -94,7 +87,7 @@ export function CurrentChallengeRayColor({
 }
 
 /** The row above every RYO screen: the Scope, the challenge, and how far in. */
-function RyoTopRow({
+export function RyoTopRow({
   scope,
   itemNumber,
 }: {
@@ -186,7 +179,7 @@ export function RyoTvQuestion({
   audio?: ReactNode;
 }) {
   const prompt = authoredText(item.prompt);
-  const options = item.answerMode === "multiple_choice" ? (item.options ?? []) : [];
+  const options = item.options ?? [];
   const image =
     item.media?.type === "image" && item.media.url ? item.media : undefined;
   const side = Boolean(image || audio);
@@ -197,13 +190,16 @@ export function RyoTvQuestion({
 
   const stageTeams = teams.map((team, index) => ({
     id: team.id,
-    name: team.name,
+    name: team.player ?? team.name,
     slot: team.slot,
-    status: team.locked
-      ? "اختاروا"
-      : team.role === "answering"
-        ? "يختارون..."
-        : "يقرونهم...",
+    status:
+      team.role === "answering"
+        ? team.locked
+          ? RYO_STATUS.answered
+          : RYO_STATUS.answering
+        : team.locked
+          ? RYO_STATUS.read
+          : RYO_STATUS.reading,
     phone: (
       <div
         key={`${item.id}:${team.id}`}
@@ -376,162 +372,26 @@ function OptionsList({
   );
 }
 
-/** One team's side of after-tv. */
-export interface RyoTvAfterTeam extends RyoTvTeam {
-  delta: number;
-  result: DrawnPhoneResult;
-}
-
-/** after-tv: the answer, each team's choice and point, and the way on. */
-export function RyoTvAfter({
-  item,
-  itemIndex,
-  scope,
-  correctAnswer,
-  teams,
-  rayColor,
-  lastItem,
-  navigator,
-  onAdvance,
-  advancing,
-}: {
-  item?: RyoItem;
-  itemIndex: number;
-  scope?: string;
-  correctAnswer: string;
-  teams: readonly [RyoTvAfterTeam, RyoTvAfterTeam];
-  rayColor: string;
-  lastItem: boolean;
-  /** Whose phone moves the room on, by the server; absent when nobody's. */
-  navigator?: Decider;
-  /** Present only where the server lets this screen move the room on. */
-  onAdvance?: () => void;
-  advancing?: boolean;
-}) {
-  const said = useHasDeciderSlot();
-  const label = lastItem ? "شوفوا النتيجة" : `السؤال ${itemIndex + 2}`;
-  const stageTeams = teams.map((team, index) => ({
-    id: team.id,
-    name: team.name,
-    slot: team.slot,
-    status: <PointChip delta={team.delta} size="lg" />,
-    phone: (
-      <div
-        key={team.id}
-        className={cn(styles.resultRise, team.delta < 0 && styles.shake)}
-        style={{ animationDelay: `${index * 110}ms` }}
-      >
-        <DrawnPhone
-          slot={team.slot}
-          tilt={index === 0 ? 4 : -4}
-          state="result"
-          result={team.result}
-          style={{ marginTop: 20 }}
-        />
-      </div>
-    ),
-  })) as unknown as readonly [StageTeam, StageTeam];
-
-  const buttonClass =
-    "box-border flex h-[76px] items-center gap-3.5 whitespace-nowrap rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-[26px] font-play text-[31px] font-bold text-[hsl(var(--brand-navy))]";
-
-  return (
-    <div data-testid="ryo-tv-after" className="flex min-h-[635px] flex-1 flex-col">
-      <RyoTopRow {...(scope ? { scope } : {})} itemNumber={Math.min(3, itemIndex + 1)} />
-      <div className="mx-auto box-border flex w-full max-w-[1180px] flex-1 flex-col items-center justify-center gap-3.5 px-8 pb-[18px] pt-1.5">
-        {item && (
-          <p className="m-0 line-clamp-2 text-center font-question text-[22px] font-medium leading-[34px] text-brand-slate">
-            <BidiText>{authoredText(item.prompt)}</BidiText>
-          </p>
-        )}
-        <h1
-          data-testid="ryo-tv-answer"
-          className={cn(
-            "m-0 max-w-full break-words rounded-[22px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-14 pb-5 pt-0.5 text-center font-play font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-purple)),10px_12px_0_hsl(var(--lobby-shadow-2))] [overflow-wrap:anywhere]",
-            correctAnswer.length > 28
-              ? "text-[44px] leading-[62px]"
-              : "text-[64px] leading-[84px]",
-            styles.answerIn,
-          )}
-        >
-          <BidiText>{correctAnswer}</BidiText>
-        </h1>
-      </div>
-      <TeamsStage
-        teams={stageTeams}
-        rayColor={rayColor}
-        center={
-          <div className="-mt-3.5 flex w-[226px] flex-none flex-col items-center gap-3 text-center">
-            <span className="font-play text-[20px] font-medium leading-[26px] text-brand-slate">
-              اللي بعده
-            </span>
-            {onAdvance ? (
-              <button
-                type="button"
-                data-testid="ryo-tv-next"
-                disabled={advancing}
-                onClick={onAdvance}
-                className={cn(
-                  buttonClass,
-                  "-mt-1.5 transition-transform hover:-translate-y-0.5 disabled:opacity-60",
-                  styles.lit,
-                )}
-                style={{ "--lit-ring": "hsl(var(--brand-gold) / 0.45)" } as React.CSSProperties}
-              >
-                {label}
-                <NextArrow size={32} />
-              </button>
-            ) : (
-              <strong
-                data-testid="ryo-tv-next"
-                className={cn(buttonClass, "-mt-1.5", styles.lit)}
-                style={{ "--lit-ring": "hsl(var(--brand-gold) / 0.45)" } as React.CSSProperties}
-              >
-                {label}
-                <NextArrow size={32} />
-              </strong>
-            )}
-            {navigator && <DeciderHighlight {...navigator} />}
-            {navigator && !said && (
-              <PlayerLine
-                avatarKey={navigator.avatarKey}
-                slot={navigator.slot}
-                className="max-w-[300px] gap-[9px] font-play text-[20px] font-bold leading-[30px] text-[hsl(var(--brand-navy))]"
-              >
-                <bdi data-testid="ryo-tv-navigator" className="line-clamp-2">
-                  {personPhrase(navigator.kind, navigator.name)}
-                </bdi>
-              </PlayerLine>
-            )}
-          </div>
-        }
-      />
-    </div>
-  );
-}
-
 /** The two drawn phones' teams in stage order, from the round's two ids. */
 export function ryoTvTeams(
   teams: ReadonlyArray<{ id: string; name: string }>,
   roles: { answeringTeamId: string; opposingTeamId: string },
   locks: { answer: boolean; decision: boolean },
+  players: { answerer?: string; reader?: string } = {},
 ): readonly [RyoTvTeam, RyoTvTeam] {
   const pair = [0, 1].map((index) => {
     const team = teams[index];
     const id = team?.id ?? (index === 0 ? roles.answeringTeamId : roles.opposingTeamId);
     const answering = id === roles.answeringTeamId;
+    const player = answering ? players.answerer : players.reader;
     return {
       id,
       name: team?.name ?? "الفريق",
       slot: (index === 0 ? "1" : "2") as TeamSlot,
       role: answering ? ("answering" as const) : ("opposing" as const),
       locked: answering ? locks.answer : locks.decision,
+      ...(player ? { player } : {}),
     };
   });
   return [pair[0]!, pair[1]!];
-}
-
-/** The point chips' source: a team's delta, 0 when the record has none. */
-export function pointsFor(points: RyoPoints, teamId: string): number {
-  return points[teamId] ?? 0;
 }

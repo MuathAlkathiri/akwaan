@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import {
   FIRST_NOTE_SLUG,
   LA_TAHRIQHA_SLUG,
+  TRAVEL_CALL_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { isComposedFamily } from '../domain/composed-visuals';
 import {
@@ -126,6 +127,8 @@ export class EngineCreditCheckService {
     batch: CreditCheckBatch,
     { preview = false }: { preview?: boolean } = {},
   ): Promise<'serper' | 'brave' | null> {
+    // Its clues come from the place's article and its photo from open sources.
+    if (batch.mechanicKey === TRAVEL_CALL_SLUG) return null;
     const slots = batch.slots?.length ? batch.slots : null;
     const facts = slots?.some((slot) => searchesForFacts(slot, batch)) ?? true;
     const pictures = slots?.some(searchesForPicture) ?? true;
@@ -165,6 +168,7 @@ export class EngineCreditCheckService {
     batch: CreditCheckBatch,
     { preview = false }: { preview?: boolean } = {},
   ): Promise<boolean> {
+    if (batch.mechanicKey === TRAVEL_CALL_SLUG) return false;
     const pictures = batch.slots?.length
       ? batch.slots.some(searchesForPicture)
       : expectsGameplayPicture(batch);

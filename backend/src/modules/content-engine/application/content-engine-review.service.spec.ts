@@ -1,3 +1,4 @@
+import { WorldContentValidationError } from '../../world-content/domain/world-content.errors';
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { CandidateMediaReviewService } from './candidate-media-review.service';
 import { ContentEngineReviewService } from './content-engine-review.service';
@@ -160,7 +161,8 @@ const build = (
   const fence = { updateOne: jest.fn(() => chain({ matchedCount: 1 })) };
   const worldModel = {
     find: jest.fn(() =>
-      chain([{ _id: 'world-id', slug: 'world', name: 'World' }]),
+      // Not `world`: that is the key of عالم الدول.
+      chain([{ _id: 'world-id', slug: 'test-world', name: 'Test World' }]),
     ),
   };
   const scopeModel = {
@@ -267,6 +269,82 @@ describe('ContentEngineReviewService enforcement characterization', () => {
       expect(await reasons(typed(['  ']))).toContain(
         'الإجابات المقبولة غير مكتملة.',
       );
+    });
+  });
+
+  describe('quick review of a رسالة من المسافر place', () => {
+    const quickOf = async (payload: Record<string, unknown> = {}) =>
+      (
+        await build({
+          jobOverride: {
+            _id: 'job-travel',
+            mechanicKey: 'travel-call',
+            worldKey: 'world',
+            scopeKey: 'east-asia',
+            status: 'awaiting_review',
+          },
+          current: candidate({
+            humanAssessment: null,
+            factVerification: null,
+            qualityEvaluation: null,
+            mediaReviewRevision: 1,
+            mediaPlan: [
+              {
+                slotKey: 'place-photo',
+                purpose: 'gameplay',
+                required: true,
+                status: 'resolved',
+                asset: { url: 'https://cdn.example/fuji.jpg' },
+              },
+            ],
+            draft: {
+              prompt: { ar: 'وين هذا المكان؟' },
+              answerPayload: { mode: 'travel_call' },
+              media: {
+                type: 'image',
+                assets: [{ url: 'https://cdn.example/fuji.jpg' }],
+              },
+              mechanicPayload: {
+                variant: 'travel-call',
+                mapKey: 'east-asia',
+                placeName: { ar: 'جبل فوجي', en: 'Mount Fuji' },
+                country: { ar: 'اليابان', en: 'Japan' },
+                lat: 35.36,
+                lng: 138.73,
+                positionSource: 'https://en.wikipedia.org/wiki/Mount_Fuji',
+                forbidden: [
+                  { label: 'فوجي', forms: ['فوجي', 'Fuji'] },
+                  { label: 'اليابان', forms: ['اليابان', 'Japan'] },
+                  { label: 'بركان', forms: ['بركان', 'volcano'] },
+                ],
+                clues: [{ ar: 'أ' }, { ar: 'ب' }, { ar: 'ج' }],
+                clueSources: [
+                  'https://en.wikipedia.org/wiki/Mount_Fuji',
+                  'https://en.wikipedia.org/wiki/Mount_Fuji',
+                  'https://en.wikipedia.org/wiki/Mount_Fuji',
+                ],
+                ...payload,
+              },
+            },
+          }),
+        }).service.detail('candidate-1')
+      ).reviewEligibility.quickReview;
+
+    it('is decided on its card, not in a detailed review', async () => {
+      // The photo is approved by the same click, as a Bomb's is.
+      expect(await quickOf()).toMatchObject({
+        eligibleWithMediaSteps: true,
+        mediaSteps: [{ slotKey: 'place-photo', review: true }],
+      });
+    });
+
+    it('says what is missing from a broken one', async () => {
+      const { eligible, reasons } = await quickOf({ clues: [{ ar: 'أ' }] });
+      expect(eligible).toBe(false);
+      expect(reasons).toEqual([
+        'بيانات المكان ناقصة: لازم نقطة على الخريطة وثلاث تلميحات ومن 3 إلى 5 كلمات ممنوعة.',
+        'الوسائط أو حقوقها غير جاهزة.',
+      ]);
     });
   });
 
@@ -1355,6 +1433,110 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     expect(publications.findOne).toHaveBeenCalledWith({
       candidateId: 'candidate-1',
     });
+  });
+
+  it('a refusal names its rule: a READY issue, a stored finding', () => {
+    const { service } = build();
+    const codeOf = (error: unknown) =>
+      (
+        service as unknown as {
+          extractBulkError(e: unknown): { errorCode: string };
+        }
+      ).extractBulkError(error).errorCode;
+    expect(
+      codeOf(
+        new WorldContentValidationError([
+          { code: 'QASSA_ATHAR_WORLD_CONFLICT', message: 'x' },
+        ]),
+      ),
+    ).toBe('QASSA_ATHAR_WORLD_CONFLICT');
+    const refusal = (over: Record<string, unknown>) => {
+      try {
+        (
+          service as unknown as { assertDraftCreationSafety(c: unknown): void }
+        ).assertDraftCreationSafety(over);
+      } catch (error) {
+        return codeOf(error);
+      }
+      return null;
+    };
+    const approved = (over: Record<string, unknown>) =>
+      candidate({
+        reviewStatus: 'approved',
+        reviewRevision: 2,
+        reviewDecision: {
+          decision: 'approved',
+          reviewerId: 'reviewer-1',
+          reviewerEmail: 'reviewer@example.test',
+          revision: 2,
+          assessmentBasis: 'HUMAN_DIRECT_REVIEW',
+        },
+        reviewEvents: [
+          {
+            action: 'approved',
+            actorId: 'reviewer-1',
+            actorEmail: 'reviewer@example.test',
+            revision: 2,
+          },
+        ],
+        ...over,
+      }) as unknown as Record<string, unknown>;
+    expect(refusal(approved({}))).toBeNull();
+    expect(
+      refusal(
+        approved({
+          findings: [
+            { code: 'ANSWER_IN_PROMPT', severity: 'blocking', message: 'x' },
+          ],
+        }),
+      ),
+    ).toBe('ANSWER_IN_PROMPT');
+  });
+
+  it('the detailed path still needs evidence before a contradicted question gets a draft', async () => {
+    const detailed = (evidence: unknown[]) =>
+      build({
+        current: candidate({
+          status: 'fact_blocked',
+          factVerification: { state: 'CONTRADICTED' },
+          reviewStatus: 'approved',
+          reviewRevision: 2,
+          humanAssessment: {
+            factualState: 'CONTRADICTED',
+            assessedRevision: 1,
+            evidence,
+          },
+          reviewDecision: {
+            decision: 'approved',
+            factualOverrideCode: 'ACCEPTED_WITH_EVIDENCE',
+            factualOverrideExplanation: 'A newer source settles it.',
+            reviewerId: 'reviewer-1',
+            reviewerEmail: 'reviewer@example.test',
+            revision: 2,
+          },
+          reviewEvents: [
+            {
+              action: 'approved',
+              actorId: 'reviewer-1',
+              actorEmail: 'reviewer@example.test',
+              revision: 2,
+            },
+          ],
+        }),
+      });
+    for (const [evidence, message] of [
+      [[], 'requires recorded human evidence'],
+      [[{ url: 'https://a.test' }], 'requires claim-associated evidence'],
+    ] as const) {
+      const { service, contentItems } = detailed([...evidence]);
+      jest
+        .spyOn(service as never, 'canonicalDto' as never)
+        .mockResolvedValue({ scopeId: 'scope-id' } as never);
+      await expect(
+        service.createDraft('candidate-1', 2, actor),
+      ).rejects.toThrow(message);
+      expect(contentItems.create).not.toHaveBeenCalled();
+    }
   });
 
   it('creates no draft for a ready publication the fresh screening would refuse', async () => {
