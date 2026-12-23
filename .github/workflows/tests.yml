@@ -21,7 +21,7 @@ env:
   ONNXRUNTIME_NODE_INSTALL_CUDA: skip
 
 jobs:
-  # The slowest suite comes first: only about five jobs run at the same time.
+  # The slowest suite comes first, because GitHub may not start every job at once.
   backend-integration:
     name: Backend integration ${{ matrix.shard }}
     runs-on: ubuntu-latest
@@ -53,22 +53,25 @@ jobs:
       - name: Tests
         id: tests
         # Some tests are known to fail, so the next step decides.
-        continue-on-error: true
         env:
           NODE_ENV: test
           MONGODB_URI: mongodb://mongodb-test:27017/akwaan_integration_test?replicaSet=rs0
           TEST_MONGODB_URI: mongodb://mongodb-test:27017/akwaan_integration_test?replicaSet=rs0
           JWT_SECRET: github-integration-only-secret
+          # Tests that start several matches use the free ones of the launch month,
+          # which ends on 1 January 2027. Here it goes on.
+          LAUNCH_CAMPAIGN_ENDS_AT: "2099-01-01T00:00:00.000Z"
         run: >
           npm run test:integration --workspace backend --
           --forceExit --shard=${{ matrix.shard }}/${{ strategy.job-total }}
           --json --outputFile="$RUNNER_TEMP/$GITHUB_JOB-${{ matrix.shard }}.json"
+          || echo "outcome=failure" >> "$GITHUB_OUTPUT"
       - &check
         name: Check against the known failures
         run: >
           node .github/scripts/check-test-results.mjs job --suite "$GITHUB_JOB"
           --results "$RUNNER_TEMP/$GITHUB_JOB-${{ matrix.shard }}.json"
-          --outcome ${{ steps.tests.outcome }}
+          --outcome ${{ steps.tests.outputs.outcome || 'success' }}
       - &keep
         name: Keep the results for the report
         if: ${{ !cancelled() }}
@@ -98,11 +101,11 @@ jobs:
           sudo apt-get install --yes --quiet --no-install-recommends ffmpeg
       - name: Tests
         id: tests
-        continue-on-error: true
         run: >
           npm run test --workspace backend --
           --shard=${{ matrix.shard }}/${{ strategy.job-total }}
           --json --outputFile="$RUNNER_TEMP/$GITHUB_JOB-${{ matrix.shard }}.json"
+          || echo "outcome=failure" >> "$GITHUB_OUTPUT"
       - *check
       - *keep
 
@@ -120,12 +123,14 @@ jobs:
       - *install
       - name: Tests
         id: tests
-        continue-on-error: true
+        # A few tests fail once in a while, so a failing test gets two more tries.
+        # The report names the ones that needed them.
         run: >
           npm run test --workspace frontend --
-          --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+          --shard=${{ matrix.shard }}/${{ strategy.job-total }} --retry=2
           --reporter=default --reporter="$GITHUB_WORKSPACE/.github/scripts/vitest-json-reporter.mjs"
           --outputFile.json="$RUNNER_TEMP/$GITHUB_JOB-${{ matrix.shard }}.json"
+          || echo "outcome=failure" >> "$GITHUB_OUTPUT"
       - *check
       - *keep
 

@@ -121,7 +121,6 @@ backend/test/integration/la-tahriqha-lifecycle.integration-spec.ts › لا تح
 backend/test/integration/la-tahriqha-lifecycle.integration-spec.ts › لا تحرقها lifecycle integration › keeps a player who was still connecting at launch in the rotation
 backend/test/integration/la-tahriqha-lifecycle.integration-spec.ts › لا تحرقها lifecycle integration › quarantines a runtime whose team-action state is gone, instead of retrying it forever
 backend/test/integration/la-tahriqha-lifecycle.integration-spec.ts › لا تحرقها lifecycle integration › reports an equal three-dish total as a real tie
-backend/test/integration/la-tahriqha-typed.integration-spec.ts › لا تحرقها typed lifecycle integration › a typed challenge runs three dishes to a winner
 backend/test/integration/laqatha-lifecycle.integration-spec.ts › القطها lifecycle integration › plays three recurring movie questions with a claim race, wrong-answer handoff, and converges once
 backend/test/integration/match-top5.integration-spec.ts › Match Top 5 integration › gives RYO one authoritative answerer and one authoritative decider per item
 backend/test/integration/mechanic-tutorial.integration-spec.ts › Mechanic tutorial HTTP integration › publishes first-note through the real Admin/public HTTP lifecycle and keeps the previous revision live while editing
@@ -150,6 +149,7 @@ backend/test/integration/unified-match-preflight.integration-spec.ts › Unified
 backend/test/integration/unified-match-preflight.integration-spec.ts › Unified Match preflight integration › prepares without starting anything, then launches only once phones are ready
 
 # These also pass now and then, so one pass does not mean they are fixed.
+[sometimes] backend/test/integration/la-tahriqha-typed.integration-spec.ts › لا تحرقها typed lifecycle integration › a typed challenge runs three dishes to a winner
 [sometimes] backend/test/integration/match-api.integration-spec.ts › Match API integration › hides controller-only Match actions from participants
 
 # Every test in this file is skipped on purpose while ركّبها is retired.

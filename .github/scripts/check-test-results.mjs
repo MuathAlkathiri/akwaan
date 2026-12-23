@@ -7,11 +7,12 @@
 // purpose. The lists excuse nothing else: a file that could not run, a broken
 // hook, a worker that died and a missing report are always red.
 //
-//   check-test-results.mjs job --suite <suite> --results <file> --outcome <step outcome>
+//   check-test-results.mjs job --suite <suite> --results <file> --outcome <success or failure>
 //   check-test-results.mjs report --results <folder> --jobs <the `needs` context as JSON>
 //
 // `job` judges one job right after its tests. `report` judges the whole run,
-// checks that no test file was left out, and says which lines to take off a list.
+// checks that no test file was left out, says which lines to take off a list and
+// names the tests that passed only on another try.
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -115,6 +116,7 @@ function readReport(file, suite) {
         file: name,
         id: [name, ...titles.filter(Boolean)].join(" › "),
         status: test.status,
+        // A test that passed on another try keeps the errors of the first one.
         message: test.failureMessages?.join("\n"),
       };
     });
@@ -165,6 +167,9 @@ const asProblem = ({ id, file, message }) => ({
   detail: message,
 });
 
+/** A failed test, and not a file whose tests are all skipped. */
+const isTest = ({ status }) => status === "failed";
+
 const count = (tests, ...statuses) =>
   tests.filter(({ status }) => statuses.includes(status)).length;
 
@@ -206,7 +211,11 @@ function judgeJob({ suite, results, outcome }) {
   const problems = [...found.problems, ...fresh.map(asProblem)];
   if (outcome !== "success" && outcome !== "failure") {
     problems.push({ what: `The test step ended as «${outcome}»` });
-  } else if (outcome === "failure" && !problems.length && !listed.length) {
+  } else if (
+    outcome === "failure" &&
+    !problems.length &&
+    !listed.some(isTest)
+  ) {
     problems.push({
       what: "The test command failed although no test did",
       detail: "Its own output, in the step above, says why.",
@@ -257,10 +266,9 @@ function removable(suite, unused, { files, tests, problems }, allFiles) {
       );
     })
     .map(({ id, line }) => ({
-      id,
+      file: listOf(suite),
       line,
-      list: listOf(suite),
-      reason: reason(id),
+      text: `${reason(id)}: ${id}`,
     }));
 }
 
@@ -287,11 +295,13 @@ function judgeSuite(suite, folder) {
       detail: missing.join("\n"),
     });
   }
-  const isTest = ({ status }) => status === "failed";
   return {
     suite,
     problems,
     removable: removable(suite, unused, found, allFiles),
+    retried: found.tests
+      .filter(({ status, message }) => status === "passed" && message)
+      .map(({ file, id }) => ({ file, text: id })),
     row: [
       SUITES[suite].title,
       found.files.length,
@@ -318,7 +328,18 @@ function judgeRun({ results, jobs }) {
       problems.push({ what: `Job ${name}: ${result}` });
     }
   }
-  const lines = suites.flatMap((suite) => suite.removable);
+  const notes = [
+    {
+      title: "This line can go",
+      heading: "Lines that can come off the lists",
+      entries: suites.flatMap((suite) => suite.removable),
+    },
+    {
+      title: "Needed another try",
+      heading: "Tests that passed only on another try",
+      entries: suites.flatMap((suite) => suite.retried),
+    },
+  ].filter(({ entries }) => entries.length);
   const head = [
     "Suite",
     "Files",
@@ -334,31 +355,29 @@ function judgeRun({ results, jobs }) {
     i ? String(cell).padStart(head[i].length + 2) : cell.padEnd(20);
   console.log([head, ...rows].map((row) => row.map(pad).join("")).join("\n"));
   printProblems(problems, 8);
-  if (lines.length) {
-    console.log("\nThese lines can come off the lists:");
-    for (const { list, line, reason, id } of lines) {
-      console.log(`  ${list}:${line}  ${reason}: ${id}`);
-    }
+  for (const { heading, entries } of notes) {
+    console.log(`\n${heading}:`);
+    for (const entry of entries) console.log(`  ${withPlace(entry)}`);
   }
   verdict(problems, "no failure outside the lists, and every test file ran.");
-  annotate(
-    "warning",
-    lines.map(({ list, line, reason, id }) => ({
-      file: list,
-      line,
-      title: "This line can go",
-      text: `${reason}: ${id}`,
-    })),
-  );
+  for (const { title, entries } of notes) {
+    annotate(
+      "warning",
+      entries.map((entry) => ({ ...entry, title })),
+    );
+  }
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      summaryOf({ head, rows, ended, problems, lines }),
+      summaryOf({ head, rows, ended, problems, notes }),
     );
   }
 }
 
-function summaryOf({ head, rows, ended, problems, lines }) {
+const withPlace = ({ file, line, text }) =>
+  line ? `${file}:${line}  ${text}` : text;
+
+function summaryOf({ head, rows, ended, problems, notes }) {
   const table = [head, head.map((_, i) => (i ? "---:" : "---")), ...rows];
   const block = (texts) => ["````text", ...texts, "````"].join("\n");
   const parts = [
@@ -370,10 +389,8 @@ function summaryOf({ head, rows, ended, problems, lines }) {
       `${what}\n${excerpt(detail, 4).replace(/^(?=.)/gm, "    ")}`;
     parts.push("### What made it red", block(problems.map(text)));
   }
-  if (lines.length) {
-    const text = ({ list, line, reason, id }) =>
-      `${list}:${line}  ${reason}: ${id}`;
-    parts.push("### Lines that can come off the lists", block(lines.map(text)));
+  for (const { heading, entries } of notes) {
+    parts.push(`### ${heading}`, block(entries.map(withPlace)));
   }
   parts.push(ended.map(({ name, result }) => `${name}: ${result}`).join(" · "));
   return `${parts.join("\n\n")}\n`;

@@ -35,7 +35,8 @@ gh run view <run> --log-failed    # what made them red
 No run at all usually means that the branch conflicts with its base: merge the base
 into it and push. If a failure has nothing to do with your change, run the failed
 jobs once more with `gh run rerun <run> --failed`. A test that then passes is
-unstable: say so in the pull request.
+unstable: say so in the pull request. Frontend tests get two more tries on their own,
+and `Report` warns `Needed another try` with the name of a test that used one.
 
 ### Known failures
 

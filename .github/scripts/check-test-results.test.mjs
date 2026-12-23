@@ -54,6 +54,8 @@ const ENDINGS = {
     setTimeout(() => Promise.reject(new Error('late rejection')), 5);
     await new Promise((done) => setTimeout(done, 30));
   });`,
+  shaky: `let tries = 0;
+  it('needs another try', () => { tries += 1; expect(tries).toBe(2); });`,
   // Jest runs files in processes and Vitest in threads: each dies its own way.
   killed: "it('one', () => { process.kill(process.pid, 'SIGKILL'); });",
   memory: `it('one', () => {
@@ -117,6 +119,7 @@ const [jest, vitest] = await Promise.all([
     args: (output) => [
       "run",
       "--globals",
+      "--retry=2",
       `--reporter=${path.join(here, "vitest-json-reporter.mjs")}`,
       `--outputFile.json=${output}`,
     ],
@@ -339,6 +342,16 @@ test("a command that failed although every test passed fails the job", (t) => {
   );
 });
 
+test("a listed file of skipped tests does not explain a command that failed", (t) => {
+  assertRed(
+    job(t, "backend-unit", report("jest", "ok", "allskipped"), {
+      known: ["backend/src/allskipped.spec.ts"],
+      outcome: "failure",
+    }),
+    /although no test did/,
+  );
+});
+
 test("a test step that was cut off fails the job", (t) => {
   assertRed(
     job(t, "backend-unit", report("jest", "ok"), { outcome: "cancelled" }),
@@ -461,6 +474,21 @@ function adviceOn(t, line, options = {}) {
   assert.equal(ended.summary.includes(name), Boolean(advice), ended.summary);
   return { ...ended, advice };
 }
+
+test("the report names a test that passed only on another try", (t) => {
+  const name = "frontend/src/shaky.test.ts › needs another try";
+  const ended = whole(t, {
+    results: { "frontend-1.json": report("vitest", "ok", "shaky") },
+    testFiles: ["frontend/src/shaky.test.ts"],
+  });
+  assertGreen(ended);
+  assert.match(
+    ended.out,
+    /::warning file=frontend\/src\/shaky\.test\.ts,title=Needed another try::.*needs another try$/m,
+  );
+  assert.ok(ended.summary.includes(name), ended.summary);
+  assert.doesNotMatch(whole(t).out, /another try/);
+});
 
 test("the report asks to remove a listed test that passes again", (t) => {
   const ended = adviceOn(t, "backend/src/ok.spec.ts › fine");

@@ -2,7 +2,3 @@
 
 frontend/src/test/copy-standards.test.ts › one numeral system, everywhere › uses Western digits — no Arabic-Indic numerals in any surface
 frontend/src/test/unified-preflight.test.tsx › challenge preflight › renders the bomb card's numerals in an LTR bdi
-
-# These also pass now and then, so one pass does not mean they are fixed.
-[sometimes] frontend/src/features/payments/components/buy-panel.test.tsx › BuyPanel while selling: one field for every code › redeems a gift or campaign code typed into the same field
-[sometimes] frontend/src/test/content-engine-studio.test.tsx › Admin Content Generation Studio — Phase B UI › rebuilds shifted cursor boundaries and resets pages on filter changes
