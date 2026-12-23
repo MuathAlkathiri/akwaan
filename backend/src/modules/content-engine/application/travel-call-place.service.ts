@@ -8,6 +8,7 @@ import type { CandidateMediaIntent } from '../domain/candidate-media-intent';
 import {
   ENGINE_AI_PROVIDER,
   ENGINE_FACT_ASSESSMENT_MODEL,
+  GENERATION_REQUEST_TIMEOUT_MS,
 } from '../domain/content-engine.constants';
 import type { TokenUsage } from '../domain/engine-pricing.service';
 import type {
@@ -405,6 +406,7 @@ export class TravelCallPlaceService {
       omitTemperature: writer.omitTemperature,
       temperature: writer.temperature,
       reasoningEffort: writer.reasoningEffort,
+      timeoutMs: GENERATION_REQUEST_TIMEOUT_MS,
     });
     // By position, so a reply of another length answers nothing safely.
     return Array.isArray(reply?.candidates) &&
@@ -426,6 +428,7 @@ export class TravelCallPlaceService {
     omitTemperature?: boolean;
     temperature?: number;
     reasoningEffort?: WriterSettings['reasoningEffort'];
+    timeoutMs?: number;
   }): Promise<Record<string, unknown> | null> {
     if (!this.provider) return null;
     const { reservationId } = call;
@@ -457,7 +460,7 @@ export class TravelCallPlaceService {
           : {}),
         reasoningEffort: call.reasoningEffort ?? null,
         maxOutputTokens: call.maxOutputTokens,
-        timeoutMs: CALL_TIMEOUT_MS,
+        timeoutMs: call.timeoutMs ?? CALL_TIMEOUT_MS,
       });
     } catch (error) {
       const failure = error as {
