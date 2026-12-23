@@ -198,6 +198,7 @@ describe("voice review mode", () => {
     show([first, second]);
     fireEvent.keyDown(window, { key: "Enter" });
     expect(await screen.findByText(/فيه سؤال ثاني مثله\./)).toBeInTheDocument();
+    expect(screen.getByText(/كمّله من صندوق المراجعة/)).toBeInTheDocument();
     expect(screen.queryByText(/Fresh screening/)).toBeNull();
   });
 

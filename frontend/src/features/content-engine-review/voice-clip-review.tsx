@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { answerOf } from "./batch-quick-review";
-import { messageOf, NOT_REJECTED, refusalOfError, refusalOfResult } from "./publish-candidate";
+import { messageOf, NOT_REJECTED, refusalOfError, refusalOfResult, warningShown } from "./publish-candidate";
 import { rejectionBody } from "./reject-reasons";
 import { SearchWarning } from "./search-warning";
 import type { CandidatePreparedClip, ReviewCandidate } from "./types";
@@ -28,7 +28,7 @@ const OUTCOME_LABELS: Record<Outcome, string> = {
   approved: "انعتمد ✓",
   rejected: "انرفض",
   chosen: "اخترت نتيجة · بانتظار الجلب",
-  failed: "انربط المقطع وما انعتمد السؤال — كمّله من شاشة الدفعة",
+  failed: "انربط المقطع وما انعتمد السؤال — كمّله من صندوق المراجعة",
 };
 
 /** Where a key belongs to the field being typed in, never to the review. */
@@ -168,6 +168,7 @@ export function VoiceClipReview({
             expectedRevision: candidate.reviewRevision,
             mediaReviewRevision,
             approveComposerMedia: true,
+            ...warningShown(candidate),
           },
         ]);
         const result =

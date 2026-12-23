@@ -8,6 +8,9 @@ import type { ReviewCandidate } from "./types";
 /** How long the latest decision waits, so «تراجع» can still take it back. */
 export const UNDO_MS = 5_000;
 
+/** A tap this soon after a question appears was meant for the one before it. */
+export const SAME_TAP_MS = 500;
+
 export type InboxDecision =
   | { kind: "accept"; candidate: ReviewCandidate }
   | { kind: "reject"; candidate: ReviewCandidate; reason: OwnerRejectReason; note?: string };

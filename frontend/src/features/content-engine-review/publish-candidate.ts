@@ -38,6 +38,13 @@ interface RefusalBody {
   issues?: Array<{ code?: string }>;
 }
 
+/**
+ * Tells the server that this tap was made with what the search found in view.
+ * Only for a screen that draws `SearchWarning` from this same question.
+ */
+export const warningShown = (candidate: ReviewCandidate): { searchContradictionShown?: true } =>
+  candidate.searchContradiction ? { searchContradictionShown: true } : {};
+
 /** The question was decided or edited somewhere else since this card loaded. */
 class StaleDecisionError extends Error {}
 
@@ -122,7 +129,9 @@ const reasonOrThrow = (error: unknown, otherwise?: string): string => {
 /** Accepts one question. Resolves to null, or to why it was not published, in the owner's words. */
 export async function acceptCandidate(candidate: ReviewCandidate): Promise<string | null> {
   try {
-    const { results } = await api.bulkApproveAndPublishCandidates([await prepareBulkItem(candidate)]);
+    const { results } = await api.bulkApproveAndPublishCandidates([
+      { ...(await prepareBulkItem(candidate)), ...warningShown(candidate) },
+    ]);
     const result = results[0];
     if (result?.status === "approved") return null;
     if (typeof result?.currentRevision === "number") throw new StaleDecisionError(result.errorMessage);

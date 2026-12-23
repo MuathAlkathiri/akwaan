@@ -271,8 +271,8 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     expect(screen.queryByLabelText("factual state")).toBeNull();
     expect(screen.getByTestId("automated-assessment-summary")).toHaveTextContent("يتطلب حكمك البشري");
     fireEvent.click(button);
-    await waitFor(() => expect(draft).toHaveBeenCalledWith("cid-1", 2));
-    await waitFor(() => expect(publish).toHaveBeenCalledWith("cid-1", 3));
+    await waitFor(() => expect(draft).toHaveBeenCalledWith("cid-1", 2, {}));
+    await waitFor(() => expect(publish).toHaveBeenCalledWith("cid-1", 3, {}));
     expect(approve).toHaveBeenCalledWith("cid-1", { expectedRevision: 1, assessmentBasis: "HUMAN_DIRECT_REVIEW", readyPublicationAuthorized: true });
     expect(api.assessCandidate).not.toHaveBeenCalled();
   });
@@ -1159,6 +1159,17 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
     fireEvent.click(await screen.findByTestId("button-quick-approve-candidate"));
     expect(await screen.findByTestId("revision-conflict-banner")).toHaveTextContent("السؤال تغيّر من مكان ثاني.");
+  });
+
+  it("says the question moved on when that stopped the draft after the approval", async () => {
+    renderWorkspace([oneTap()]);
+    vi.spyOn(api, "approveCandidate").mockResolvedValue(oneTap({ reviewStatus: "approved", reviewRevision: 2 }));
+    vi.spyOn(api, "createCanonicalDraft").mockRejectedValue({ response: { status: 409, data: { statusCode: 409, error: "Conflict", message: "Candidate changed before draft creation" } } });
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    fireEvent.click(await screen.findByTestId("button-quick-approve-candidate"));
+    expect(await screen.findByTestId("review-action-error")).toHaveTextContent(
+      "حُفظ الاعتماد وتعذر إنشاء المسودة. السؤال تغيّر من مكان ثاني.",
+    );
   });
 
   it("reads the question again after any refusal, not only after a race", async () => {

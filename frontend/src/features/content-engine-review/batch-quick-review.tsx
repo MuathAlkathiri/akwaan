@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { type Dispatch, type SetStateAction, useEffect, useMemo, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { REVIEW_INBOX_HREF } from "@/config/admin-navigation";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { audioClipToWav } from "./audio-clip-to-wav";
@@ -756,12 +754,14 @@ export function BatchQuickReview({
                 <>
                   <SearchWarning sources={candidate.searchContradiction.sources} />
                   {eligible && !isRejected && (
-                    <Link
-                      href={REVIEW_INBOX_HREF}
+                    <button
+                      type="button"
                       className="inline-flex min-h-11 items-center text-small font-bold underline"
+                      disabled={busy}
+                      onClick={() => onOpenDetail(candidate.candidateId)}
                     >
-                      اقبله من صندوق المراجعة
-                    </Link>
+                      افتحه واقبله
+                    </button>
                   )}
                 </>
               )}

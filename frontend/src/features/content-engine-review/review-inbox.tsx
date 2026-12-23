@@ -29,7 +29,7 @@ import { CANDIDATE_URL_PARAM } from "./review-navigation";
 import { SearchWarning } from "./search-warning";
 import type { InboxEntry, ReviewCandidate } from "./types";
 import { INBOX_QUERY } from "./use-inbox-count";
-import { useInboxDecisions } from "./use-inbox-decisions";
+import { SAME_TAP_MS, useInboxDecisions } from "./use-inbox-decisions";
 
 /** Cards asked for at once, and how few may be left before asking again. */
 const CARDS_PER_LOAD = 5;
@@ -388,12 +388,19 @@ function InboxBar({
 }) {
   const [reasonsOpen, setReasonsOpen] = useState(false);
   const [note, setNote] = useState("");
+  const [shownAt] = useState(() => Date.now());
   if (!entry && !onUndo) return null;
+
+  /** The second tap of a double tap, meant for the question before this one. */
+  const isSameTap = () => Date.now() - shownAt < SAME_TAP_MS;
 
   const big = "min-h-14 flex-1 text-lead";
   const openIt = entry && (
     <Link
       href={`/admin/content-engine?surface=review&${CANDIDATE_URL_PARAM}=${encodeURIComponent(entry.candidateId)}`}
+      onClick={(event) => {
+        if (isSameTap()) event.preventDefault();
+      }}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-[10px] border-2 border-brand-navy bg-white px-3 font-bold text-brand-navy hover:bg-brand-lavender",
         big,
@@ -457,7 +464,13 @@ function InboxBar({
               {entry.section === "needs_work" || hopeless ? (
                 !hasDraft && openIt
               ) : (
-                <AdminButton variant="primary" className={big} onClick={onAccept}>
+                <AdminButton
+                  variant="primary"
+                  className={big}
+                  onClick={() => {
+                    if (!isSameTap()) onAccept();
+                  }}
+                >
                   {entry.section === "publish_failed" ? (
                     <>
                       <RotateCcw className="size-5" aria-hidden />
