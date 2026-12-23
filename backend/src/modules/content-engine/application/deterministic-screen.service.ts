@@ -40,6 +40,7 @@ import {
 import {
   audioIntentOf,
   mediaIntentOf,
+  questionPictureSubjectOf,
   unpicturableKindOf,
 } from '../domain/candidate-media-intent';
 import {
@@ -1192,6 +1193,7 @@ export class DeterministicScreenService {
               media: candDraft.media as any,
               revealMedia: candDraft.revealMedia as any,
               metadata: candMetadata as any,
+              pictureSubject: questionPictureSubjectOf(cand.authoring),
             });
 
             records.push({
@@ -1277,6 +1279,7 @@ export class DeterministicScreenService {
               media: candDraft.media as any,
               revealMedia: candDraft.revealMedia as any,
               metadata: candMetadata as any,
+              pictureSubject: questionPictureSubjectOf(cand.authoring),
             }),
             contentHash: contentVersionHash(candDraft, candMetadata),
             jobId: cand.jobId,
@@ -1440,6 +1443,7 @@ export class DeterministicScreenService {
           media: row.draft.media as any,
           revealMedia: row.draft.revealMedia as any,
           metadata: metadata as any,
+          pictureSubject: questionPictureSubjectOf(row.authoring),
         }),
         correctLabel:
           payload?.options?.find(
@@ -3518,6 +3522,7 @@ export class DeterministicScreenService {
       media: draft.media as any,
       revealMedia: draft.revealMedia as any,
       metadata: candidateIdentityMetadata(draft, authoring) as any,
+      pictureSubject: questionPictureSubjectOf(authoring),
     };
 
     const candidateIdentity = extractContentIdentity(candidateInput);
@@ -3692,6 +3697,7 @@ export class DeterministicScreenService {
       media: draft.media as any,
       revealMedia: draft.revealMedia as any,
       metadata: candidateIdentityMetadata(draft, authoring) as any,
+      pictureSubject: questionPictureSubjectOf(authoring),
     };
 
     const candidateIdentity = extractContentIdentity(candidateInput);

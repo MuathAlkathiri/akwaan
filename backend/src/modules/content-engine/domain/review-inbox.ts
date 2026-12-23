@@ -1,3 +1,5 @@
+import { PROVEN_HISTORICAL_DUPLICATE_PATTERN } from './overlap-acknowledgment';
+
 /**
  * The owner's review inbox: every engine question that still waits for a
  * decision, or was accepted and never reached the game.
@@ -56,12 +58,29 @@ export const FIXED_OUTSIDE_THE_QUESTION: readonly string[] = [
 ];
 
 /**
+ * Refusals about another question or a closed place. Rejecting the twin,
+ * reopening the Scope or mending the rule lifts them without a new revision;
+ * a try that comes too early only gets the same refusal again.
+ */
+const LIFTED_ELSEWHERE: readonly string[] = [
+  'HISTORICAL_DUPLICATE_OR_OVERLAP',
+  'DUPLICATE_IN_BATCH',
+  'CHALLENGE_TYPE_EXCLUDED_BY_SCOPE',
+  'COMPATIBLE_CHALLENGE_TYPE_ARCHIVED',
+  'CONTENT_SCOPE_ARCHIVED',
+  'CONTENT_WORLD_ARCHIVED',
+];
+
+/**
  * Whether accepting the unchanged question again could end differently. Every
  * rule that judges the question refuses with its own CODE; anything else (a
  * lost race, a database error) may pass next time.
  */
 export const retryCanSucceed = (code: string): boolean =>
-  !/^[A-Z0-9]+(_[A-Z0-9]+)+$/.test(code) || PASSING_REFUSALS.includes(code);
+  !/^[A-Z0-9]+(_[A-Z0-9]+)+$/.test(code) ||
+  PASSING_REFUSALS.includes(code) ||
+  LIFTED_ELSEWHERE.includes(code) ||
+  PROVEN_HISTORICAL_DUPLICATE_PATTERN.test(code);
 
 const SECTION_ORDER: readonly InboxSection[] = [
   'ready',

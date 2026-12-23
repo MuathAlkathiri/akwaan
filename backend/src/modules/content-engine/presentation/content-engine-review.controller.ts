@@ -173,7 +173,12 @@ export class ContentEngineReviewController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return envelope(
-      await this.review.createDraft(candidateId, dto.expectedRevision, user),
+      await this.review.createDraft(
+        candidateId,
+        dto.expectedRevision,
+        user,
+        dto.searchContradictionShown,
+      ),
     );
   }
 
@@ -184,7 +189,12 @@ export class ContentEngineReviewController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return envelope(
-      await this.review.publishReady(candidateId, dto.expectedRevision, user),
+      await this.review.publishReady(
+        candidateId,
+        dto.expectedRevision,
+        user,
+        dto.searchContradictionShown,
+      ),
     );
   }
 

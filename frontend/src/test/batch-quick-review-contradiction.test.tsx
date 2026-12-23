@@ -31,8 +31,9 @@ const against = question("against", {
   },
 });
 
+const openDetail = vi.fn();
 const show = (candidates: ReviewCandidate[]) =>
-  render(<BatchQuickReview candidates={candidates} onChanged={vi.fn()} onOpenDetail={vi.fn()} />);
+  render(<BatchQuickReview candidates={candidates} onChanged={vi.fn()} onOpenDetail={openDetail} />);
 const card = () => within(screen.getByTestId("batch-card-against"));
 const publishAll = () => screen.getByTestId("button-approve-batch");
 
@@ -55,13 +56,11 @@ describe("a question the search disagrees with, in the batch", () => {
     expect(bulk.mock.calls[0][0].map((item) => item.candidateId)).toEqual(["clean"]);
   });
 
-  it("shows what the search found and where to accept it alone", () => {
+  it("shows what the search found, and opens it alone to be accepted there", () => {
     show([against, clean]);
     expect(card().getByRole("region", { name: WARNING })).toHaveTextContent("in the 52nd minute");
-    expect(card().getByRole("link", { name: "اقبله من صندوق المراجعة" })).toHaveAttribute(
-      "href",
-      "/admin/content-engine/inbox",
-    );
+    fireEvent.click(card().getByRole("button", { name: "افتحه واقبله" }));
+    expect(openDetail).toHaveBeenCalledWith("against");
     expect(within(screen.getByTestId("batch-card-clean")).queryByText(WARNING)).toBeNull();
   });
 

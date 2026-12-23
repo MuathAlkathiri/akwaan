@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { answerOf } from "./batch-quick-review";
-import { messageOf } from "./publish-candidate";
+import { messageOf, NOT_REJECTED, refusalOfError, refusalOfResult, warningShown } from "./publish-candidate";
 import { rejectionBody } from "./reject-reasons";
 import { SearchWarning } from "./search-warning";
 import type { CandidatePreparedClip, ReviewCandidate } from "./types";
@@ -28,7 +28,7 @@ const OUTCOME_LABELS: Record<Outcome, string> = {
   approved: "انعتمد ✓",
   rejected: "انرفض",
   chosen: "اخترت نتيجة · بانتظار الجلب",
-  failed: "انربط المقطع وما انعتمد السؤال — كمّله من شاشة الدفعة",
+  failed: "انربط المقطع وما انعتمد السؤال — كمّله من صندوق المراجعة",
 };
 
 /** Where a key belongs to the field being typed in, never to the review. */
@@ -156,7 +156,7 @@ export function VoiceClipReview({
         });
         mediaReviewRevision = attached.mediaReviewRevision ?? (candidate.mediaReviewRevision ?? 0) + 2;
       } catch (error) {
-        setError(candidate.candidateId, messageOf(error));
+        setError(candidate.candidateId, refusalOfError(error, "ما انربط المقطع."));
         return;
       }
       // The clip is attached from here on: whatever the approval says, the
@@ -168,6 +168,7 @@ export function VoiceClipReview({
             expectedRevision: candidate.reviewRevision,
             mediaReviewRevision,
             approveComposerMedia: true,
+            ...warningShown(candidate),
           },
         ]);
         const result =
@@ -177,12 +178,12 @@ export function VoiceClipReview({
           decide(item, "approved");
           setIndex(at + 1);
         } else {
-          const note = result?.errorMessage || result?.errorCode || "تعذر التنفيذ";
+          const note = refusalOfResult(result);
           decide(item, "failed", note);
           setError(candidate.candidateId, note);
         }
       } catch (error) {
-        const note = messageOf(error);
+        const note = refusalOfError(error);
         decide(item, "failed", note);
         setError(candidate.candidateId, note);
       }
@@ -205,7 +206,7 @@ export function VoiceClipReview({
       setIndex(at + 1);
       reload();
     } catch (error) {
-      setError(candidate.candidateId, messageOf(error));
+      setError(candidate.candidateId, refusalOfError(error, NOT_REJECTED));
     } finally {
       finish();
     }

@@ -190,6 +190,25 @@ describe('writing the places', () => {
     expect(rewrite.maxOutputTokens).toBe(800);
   });
 
+  it('gives the second writing the time a batch gets, and a source check two minutes', async () => {
+    const context = setup([
+      supportAll(),
+      { text: JSON.stringify({ candidates: [goodReply] }), usage },
+      supportAll(),
+    ]);
+    await write(context, [badReply, goodReply]);
+    expect(
+      context.generateText.mock.calls.map(([call]) => [
+        call.model,
+        call.timeoutMs,
+      ]),
+    ).toEqual([
+      ['reader', 120_000],
+      ['writer', 280_000],
+      ['reader', 120_000],
+    ]);
+  });
+
   it('keeps the reason on a place that fails twice', async () => {
     const context = setup([
       { text: JSON.stringify({ candidates: [badReply] }), usage },

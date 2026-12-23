@@ -125,22 +125,31 @@ export const rescreenCandidate = (
 export const createCanonicalDraft = (
   candidateId: string,
   expectedRevision: number,
+  shown?: { searchContradictionShown?: boolean },
 ) =>
   unwrap<{ contentItemId: string; status: "draft"; alreadyCreated: boolean }>(
     apiClient.post(
       `/admin/content-engine/candidates/${candidateId}/create-draft`,
-      { expectedRevision },
+      { expectedRevision, ...shown },
     ),
   );
 
-export const publishCandidateReady = (candidateId: string, expectedRevision: number) =>
-  unwrap<ContentItem>(apiClient.post(`/admin/content-engine/candidates/${candidateId}/publish-ready`, { expectedRevision }));
+export const publishCandidateReady = (
+  candidateId: string,
+  expectedRevision: number,
+  shown?: { searchContradictionShown?: boolean },
+) =>
+  unwrap<ContentItem>(
+    apiClient.post(`/admin/content-engine/candidates/${candidateId}/publish-ready`, { expectedRevision, ...shown }),
+  );
 
 export interface BulkApproveAndPublishItem {
   candidateId: string;
   expectedRevision: number;
   mediaReviewRevision?: number;
   approveComposerMedia?: boolean;
+  /** Only from a screen that drew the search's disagreement beside this tap. */
+  searchContradictionShown?: boolean;
 }
 
 export interface BulkApproveAndPublishItemResult {

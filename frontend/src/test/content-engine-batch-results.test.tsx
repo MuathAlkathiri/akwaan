@@ -485,9 +485,42 @@ describe("the five rejection reasons", () => {
     fireEvent.click(card);
     fireEvent.click(within(card).getByRole("button", { name: "مكرر" }));
     fireEvent.click(screen.getByTestId("button-approve-batch"));
-    expect(await within(card).findByText(/فشل: offline/)).toBeInTheDocument();
+    expect(await within(card).findByText("فشل: ما انحفظ القرار. تأكد من النت وجرّب مرة ثانية.")).toBeInTheDocument();
     expect(screen.getByTestId("button-approve-batch")).toHaveTextContent("انشر 0 وارفض 1");
     expect(approve).not.toHaveBeenCalled();
+  });
+});
+
+describe("why a card did not go through", () => {
+  const show = (rows: ReviewCandidate[]) =>
+    render(<BatchQuickReview candidates={rows} onChanged={vi.fn()} onOpenDetail={vi.fn()} />);
+
+  it("says a refused accept in the owner's words", async () => {
+    vi.spyOn(api, "bulkApproveAndPublishCandidates").mockResolvedValue({
+      results: [
+        { candidateId: "c1", status: "failed", errorCode: "DUPLICATE_HISTORICAL_CONTENT", errorMessage: "Fresh screening has blocking findings" },
+        { candidateId: "c2", status: "failed", errorCode: "TOP5_RANKS_INVALID", errorMessage: "Fresh screening has blocking findings" },
+      ],
+      approvedCount: 0,
+      failedCount: 2,
+    });
+    show([candidate("c1"), candidate("c2")]);
+    fireEvent.click(screen.getByTestId("button-approve-batch"));
+    expect(await screen.findByText("فشل: فيه سؤال ثاني مثله.")).toBeInTheDocument();
+    expect(screen.getByText("فشل: ما عدّى الفحص الأخير قبل النشر.")).toBeInTheDocument();
+    expect(screen.queryByText(/Fresh|TOP5/)).toBeNull();
+  });
+
+  it("says a refused rejection as one, whatever the server's English", async () => {
+    vi.spyOn(api, "rejectCandidate").mockRejectedValue({
+      response: { status: 409, data: { message: "Candidate already created a canonical draft", error: "Conflict" } },
+    });
+    show([candidate("c1")]);
+    const card = screen.getByTestId("batch-card-c1");
+    fireEvent.click(card);
+    fireEvent.click(within(card).getByRole("button", { name: "ممل" }));
+    fireEvent.click(screen.getByTestId("button-approve-batch"));
+    expect(await within(card).findByText("فشل: ما انحفظ الرفض.")).toBeInTheDocument();
   });
 });
 
