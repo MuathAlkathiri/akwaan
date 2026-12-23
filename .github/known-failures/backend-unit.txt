@@ -14,6 +14,3 @@ backend/src/modules/content-engine/application/candidate-generator.wild-catalog.
 backend/src/modules/content-engine/application/candidate-generator.wild-catalog.spec.ts › a wild picture question takes the catalog’s names and difficulty › stamps an answer the catalog does not list, and keeps the model’s names
 backend/src/modules/content-engine/application/candidate-generator.wild-catalog.spec.ts › a wild picture question takes the catalog’s names and difficulty › writes the wolf’s line, each name once after normalization
 backend/src/modules/content-engine/application/slice-3c-generator-integration.spec.ts › Slice 3C — Generator Integration, Pinned Plans & Family Compliance › 4. Orchestrator Integration with Screening and Candidate Compliance Persistence › persists familyCompliance evaluation on candidate document during orchestrator screening
-
-# On purpose: this test passes, so the report must ask to remove the line.
-backend/src/modules/admin-audit/domain/audit-actions.spec.ts › audit action catalogue › names nothing that is not an admin-only write
