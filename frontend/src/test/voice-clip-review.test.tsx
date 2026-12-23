@@ -186,6 +186,21 @@ describe("voice review mode", () => {
     expect(screen.getByText("صوت مين هذا الأول؟")).toBeInTheDocument();
   });
 
+  it("says a refused approval in the owner's words", async () => {
+    vi.spyOn(api, "choosePreparedClip").mockResolvedValue({ ...first, mediaReviewRevision: 8 } as never);
+    vi.spyOn(api, "bulkApproveAndPublishCandidates").mockResolvedValue({
+      results: [
+        { candidateId: "c1", status: "failed", errorCode: "DUPLICATE_HISTORICAL_CONTENT", errorMessage: "Fresh screening has blocking findings" },
+      ],
+      approvedCount: 0,
+      failedCount: 1,
+    });
+    show([first, second]);
+    fireEvent.keyDown(window, { key: "Enter" });
+    expect(await screen.findByText(/فيه سؤال ثاني مثله\./)).toBeInTheDocument();
+    expect(screen.queryByText(/Fresh screening/)).toBeNull();
+  });
+
   it("a held Enter (key repeat) approves nothing", () => {
     const choose = vi.spyOn(api, "choosePreparedClip");
     show([first, second]);

@@ -23,6 +23,7 @@ import {
   sourcesOf,
 } from "./candidate-question-view";
 import { MISSING_DISPLAY_NAME, useEngineNames } from "./engine-names";
+import { refusalText } from "./refusal-texts";
 import { OWNER_REJECT_REASONS, type OwnerRejectReason } from "./reject-reasons";
 import { CANDIDATE_URL_PARAM } from "./review-navigation";
 import { SearchWarning } from "./search-warning";
@@ -35,33 +36,6 @@ const CARDS_PER_LOAD = 5;
 const CARDS_LEFT = 2;
 
 const LOAD_ERROR = "ما قدرنا نجيب الأسئلة.";
-
-const REFUSALS: Record<string, string> = {
-  HISTORICAL_DUPLICATE_OR_OVERLAP: "فيه سؤال ثاني مثله.",
-  DUPLICATE_IN_BATCH: "فيه سؤال ثاني مثله في نفس الدفعة.",
-  OVERLAP_ACKNOWLEDGMENT_REQUIRED: "يشبه سؤال ثاني.",
-  OVERLAP_EVIDENCE_UNVERIFIABLE: "يشبه سؤال ثاني.",
-  DUPLICATE_ACCEPTED_ANSWER: "فيه إجابة مقبولة مكررة.",
-  APPROVED_CONTENT_CHANGED: "السؤال تغيّر بعد ما قبلته.",
-  MEDIA_NOT_READY: "الصورة أو حقوقها مو جاهزة.",
-};
-
-/** One proven repeat or possible one, wherever the other question is. */
-const refusalOf = (code: string): string | undefined =>
-  REFUSALS[code] ??
-  (/^DUPLICATE_(HISTORICAL_|APPROVED_CANDIDATE)/.test(code)
-    ? "فيه سؤال ثاني مثله."
-    : code.startsWith("POTENTIAL_OVERLAP_")
-      ? "يشبه سؤال ثاني."
-      : undefined);
-
-/** A server refusal in the owner's words: no codes and no English sentences. */
-function refusalText(message: string | undefined, code?: string): string {
-  const known = code && refusalOf(code);
-  if (known) return known;
-  const plain = (message ?? "").replace(/\s*\([A-Z0-9_, ]+\)/g, "").trim();
-  return /^[^A-Za-z]*[\u0600-\u06FF]/.test(plain) ? plain : "ما عدّى الفحص الأخير قبل النشر.";
-}
 
 /**
  * صندوق المراجعة: every question that waits for the owner, one at a time
@@ -79,7 +53,7 @@ export function ReviewInbox() {
   const [cards, setCards] = useState<ReadonlyMap<string, ReviewCandidate>>(() => new Map());
   const [cardsFailed, setCardsFailed] = useState(false);
   const [asking, setAsking] = useState(false);
-  /** Why a decision taken here was not saved. */
+  /** Why a decision taken here was not saved, in the owner's words. */
   const [refusals, setRefusals] = useState<ReadonlyMap<string, string>>(() => new Map());
   const [worldKey, setWorldKey] = useState("");
   const [mechanicKey, setMechanicKey] = useState("");
@@ -309,13 +283,12 @@ export function ReviewInbox() {
 
 /** The one line that says why this question is not a plain «قبول». */
 function problemOf(entry: InboxEntry, card: ReviewCandidate, refusal?: string): string | null {
+  // What just happened here comes before the refusal stored with the question.
+  if (refusal) return refusal;
   if (entry.section === "publish_failed") {
     const failure = card.publishFailure;
-    // The stored code names the stored refusal, not a network error on top of it.
-    if (refusal && refusal !== failure?.message) return refusalText(refusal);
     return failure ? refusalText(failure.message, failure.code) : "قبلته قبل وما انتشر.";
   }
-  if (refusal) return refusalText(refusal);
   if (entry.section === "needs_work") {
     const reason = card.reviewEligibility?.quickReview?.reasons?.[0];
     return reason ? refusalText(reason) : null;
@@ -407,7 +380,7 @@ function InboxBar({
   entry: InboxEntry | undefined;
   /** Accepted, with a content item that is not published: the server refuses to reject it. */
   hasDraft: boolean;
-  /** Refused by a rule about the question itself: the same accept fails again. */
+  /** Refused by a rule that still holds: the same accept fails again. */
   hopeless: boolean;
   onAccept: () => void;
   onReject: (reason: OwnerRejectReason, note: string) => void;

@@ -49,8 +49,8 @@ const countsOf = (entries: InboxEntry[]) => {
 };
 
 const published = { results: [{ candidateId: "x", status: "approved" as const }], approvedCount: 1, failedCount: 0 };
-const refused = (errorMessage: string) => ({
-  results: [{ candidateId: "x", status: "failed" as const, errorCode: "X", errorMessage }],
+const refused = (errorMessage: string, errorCode = "X") => ({
+  results: [{ candidateId: "x", status: "failed" as const, errorCode, errorMessage }],
   approvedCount: 0,
   failedCount: 1,
 });
@@ -276,18 +276,31 @@ describe("the review inbox", () => {
       [
         card("1", {
           publishFailure: {
-            code: "DUPLICATE_HISTORICAL_CONTENT",
+            code: "MENTIONS_ISRAEL",
             message: "Fresh screening has blocking findings",
             retry: false,
           },
         }),
       ],
     );
-    expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
+    expect(screen.getByText("فيه ذكر إسرائيل، وهذا ممنوع في كل الأسئلة.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "جرّب مرة ثانية" })).toBeNull();
     expect(screen.queryByRole("button", { name: "قبول" })).toBeNull();
     expect(screen.getByRole("button", { name: "رفض" })).toBeEnabled();
     expect(screen.getByRole("link", { name: "افتحه وكمّله" })).toBeInTheDocument();
+  });
+
+  const repeat = {
+    code: "DUPLICATE_HISTORICAL_CONTENT",
+    message: "Fresh screening has blocking findings",
+    retry: true,
+  };
+
+  it("lets a repeat be tried again: the other question may be gone", async () => {
+    await open([entry("1", { section: "publish_failed" })], [card("1", { publishFailure: repeat })]);
+    expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "رفض" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "جرّب مرة ثانية" })).toBeEnabled();
   });
 
   it("offers one way out for a hopeless question with a draft", async () => {
@@ -307,20 +320,22 @@ describe("the review inbox", () => {
 
   it("shows the finding's reason after an accept that a duplicate refused", async () => {
     const { server } = await open([entry("1")]);
-    publish.mockResolvedValueOnce(refused("Fresh screening has blocking findings"));
+    publish.mockResolvedValueOnce(refused(repeat.message, repeat.code));
     tap("قبول");
-    server.rows = [
-      card("1", {
-        publishFailure: {
-          code: "DUPLICATE_HISTORICAL_CONTENT",
-          message: "Fresh screening has blocking findings",
-          retry: false,
-        },
-      }),
-    ];
+    server.rows = [card("1", { publishFailure: repeat })];
     await pass(UNDO_MS);
     expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "جرّب مرة ثانية" })).toBeNull();
+    expect(screen.getByRole("button", { name: "جرّب مرة ثانية" })).toBeEnabled();
+  });
+
+  it("says what just happened here before the refusal stored with the question", async () => {
+    const stored = { code: "Conflict", message: "Candidate changed", retry: true };
+    const { server } = await open([entry("1", { section: "publish_failed" })], [card("1", { publishFailure: stored })]);
+    publish.mockResolvedValueOnce(refused(repeat.message, repeat.code));
+    server.rows = [card("1", { publishFailure: stored })];
+    tap("جرّب مرة ثانية");
+    await pass(UNDO_MS);
+    expect(screen.getByText("فيه سؤال ثاني مثله.")).toBeInTheDocument();
   });
 
   it("sends a question that needs work to the review screen", async () => {

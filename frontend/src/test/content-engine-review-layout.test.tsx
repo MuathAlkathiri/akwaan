@@ -1115,6 +1115,63 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     expect(server.reviewStatus).toBe("pending");
   });
 
+  const oneTap = (over: Partial<ReviewCandidate> = {}) =>
+    mockCandidate("cid-1", "السؤال الأول", {
+      reviewEligibility: { assessmentCurrent: false, assessmentStale: false, evidenceCount: 0, requiresFactualOverride: false, allowedFactualOverrideCodes: [], canApprove: false, canCreateDraft: false, approvalBlockers: [], quickReview: { eligible: true, reasons: [], eligibleWithMediaSteps: false, mediaSteps: [] } },
+      ...over,
+    });
+
+  it("names the rule that refused, and calls it no revision conflict", async () => {
+    renderWorkspace([oneTap()]);
+    vi.spyOn(api, "approveCandidate").mockRejectedValue({ response: { status: 409, data: { code: "DUPLICATE_HISTORICAL_CONTENT", message: "Fresh screening has blocking findings", details: { findingCodes: ["DUPLICATE_HISTORICAL_CONTENT"] } } } });
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    fireEvent.click(await screen.findByTestId("button-quick-approve-candidate"));
+    expect(await screen.findByTestId("review-action-error")).toHaveTextContent(/^فيه سؤال ثاني مثله\.$/);
+    expect(screen.queryByTestId("revision-conflict-banner")).toBeNull();
+    await waitFor(() => expect(screen.getByTestId("button-quick-approve-candidate")).toBeEnabled());
+  });
+
+  it("names the rule that stopped the publication after the approval was saved", async () => {
+    const approved = oneTap({ reviewStatus: "approved", reviewRevision: 2 });
+    renderWorkspace([oneTap()]);
+    vi.spyOn(api, "approveCandidate").mockResolvedValue(approved);
+    vi.spyOn(api, "createCanonicalDraft").mockRejectedValue({ response: { status: 400, data: { message: "x", issues: [{ code: "MENTIONS_ISRAEL", message: "y" }] } } });
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    fireEvent.click(await screen.findByTestId("button-quick-approve-candidate"));
+    expect(await screen.findByTestId("review-action-error")).toHaveTextContent(
+      "حُفظ الاعتماد وتعذر إنشاء المسودة. فيه ذكر إسرائيل، وهذا ممنوع في كل الأسئلة.",
+    );
+  });
+
+  it("names a rule that refuses without a code, and locks nothing", async () => {
+    renderWorkspace([oneTap()]);
+    vi.spyOn(api, "approveCandidate").mockRejectedValue({ response: { status: 409, data: { statusCode: 409, error: "Conflict", message: "ACCEPTED_WITH_EVIDENCE requires at least one recorded evidence URL in the human assessment" } } });
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    fireEvent.click(await screen.findByTestId("button-quick-approve-candidate"));
+    expect(await screen.findByTestId("review-action-error")).toHaveTextContent(/^حط رابط المصدر وتوضيح قصير معه\.$/);
+    expect(screen.queryByTestId("revision-conflict-banner")).toBeNull();
+    await waitFor(() => expect(screen.getByTestId("button-quick-approve-candidate")).toBeEnabled());
+  });
+
+  it("still calls a question that moved on by its name", async () => {
+    renderWorkspace([oneTap()]);
+    vi.spyOn(api, "approveCandidate").mockRejectedValue({ response: { status: 409, data: { statusCode: 409, error: "Conflict", message: "Candidate changed; reload before reviewing" } } });
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    fireEvent.click(await screen.findByTestId("button-quick-approve-candidate"));
+    expect(await screen.findByTestId("revision-conflict-banner")).toHaveTextContent("السؤال تغيّر من مكان ثاني.");
+  });
+
+  it("reads the question again after any refusal, not only after a race", async () => {
+    renderWorkspace([oneTap()]);
+    vi.spyOn(api, "approveCandidate").mockRejectedValue({ response: { status: 400, data: { code: "MENTIONS_ISRAEL", message: "x" } } });
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    const button = await screen.findByTestId("button-quick-approve-candidate");
+    const reads = vi.mocked(api.getCandidate).mock.calls.length;
+    fireEvent.click(button);
+    await screen.findByTestId("review-action-error");
+    await waitFor(() => expect(vi.mocked(api.getCandidate).mock.calls.length).toBeGreaterThan(reads));
+  });
+
   it("requires acknowledgment of newly returned overlap evidence before retry", async () => {
     let server = { ...QUEUE[0], findings: [{ code: "POTENTIAL_OVERLAP_HISTORICAL_CONTENT", severity: "warning" as const, message: "old", fingerprint: FP_A, evidence: { candidateContentHash: "c".repeat(64), reasonCode: "UNCERTAIN_FACTUAL_RELATIONSHIP", reference: { kind: "CANONICAL_READY", id: "old-ref", contentHash: "r".repeat(64) } } }] };
     renderWorkspace(); vi.mocked(api.getCandidate).mockImplementation(async () => server);

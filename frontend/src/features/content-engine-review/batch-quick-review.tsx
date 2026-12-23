@@ -19,7 +19,14 @@ import {
   isAudioSlot,
   pictureOf,
 } from "./candidate-question-view";
-import { mediaStepsOf, messageOf, prepareBulkItem } from "./publish-candidate";
+import {
+  mediaStepsOf,
+  messageOf,
+  NOT_REJECTED,
+  prepareBulkItem,
+  refusalOfError,
+  refusalOfResult,
+} from "./publish-candidate";
 import {
   OWNER_REJECT_REASONS,
   type OwnerRejectReason,
@@ -267,7 +274,7 @@ export function BatchQuickReview({
         try {
           bulkItems.push(await prepareBulkItem(candidate));
         } catch (error) {
-          done[candidate.candidateId] = { outcome: "failed", note: messageOf(error) };
+          done[candidate.candidateId] = { outcome: "failed", note: refusalOfError(error) };
           setOutcomes((current) => ({ ...current, ...done }));
         }
       }
@@ -281,15 +288,11 @@ export function BatchQuickReview({
             if (result.status === "approved") {
               done[result.candidateId] = { outcome: "approved" };
             } else {
-              done[result.candidateId] = {
-                outcome: "failed",
-                note:
-                  result.errorMessage || result.errorCode || "تعذر التنفيذ",
-              };
+              done[result.candidateId] = { outcome: "failed", note: refusalOfResult(result) };
             }
           }
         } catch (error) {
-          const note = messageOf(error);
+          const note = refusalOfError(error);
           for (const item of chunk) {
             done[item.candidateId] = { outcome: "failed", note };
           }
@@ -309,7 +312,10 @@ export function BatchQuickReview({
         );
         done[candidate.candidateId] = { outcome: "rejected" };
       } catch (error) {
-        done[candidate.candidateId] = { outcome: "failed", note: messageOf(error) };
+        done[candidate.candidateId] = {
+          outcome: "failed",
+          note: refusalOfError(error, NOT_REJECTED),
+        };
       }
       setOutcomes((current) => ({ ...current, ...done }));
     }

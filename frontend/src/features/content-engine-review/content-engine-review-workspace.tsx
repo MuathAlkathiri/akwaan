@@ -40,6 +40,8 @@ import { getMediaUrl } from "@/lib/api/media-url";
 import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
 import { BatchQuickReview } from "./batch-quick-review";
+import { messageOf, NOT_REJECTED, refusalOfError } from "./publish-candidate";
+import { MOVED_ON } from "./refusal-texts";
 import { SearchWarning } from "./search-warning";
 import { BatchResults } from "./batch-results";
 import { ProductionList } from "./production-list";
@@ -390,6 +392,7 @@ const optionLabel = (
 
 const extractConflictDetails = (
   err: unknown,
+  otherwise?: string,
 ): {
   message: string;
   isConflict: boolean;
@@ -402,32 +405,24 @@ const extractConflictDetails = (
       response?: {
         status?: number;
         data?: {
-          message?: string | string[];
           currentRevision?: number;
           code?: string;
           details?: Record<string, unknown>;
         };
       };
-      message?: string;
     }
   )?.response;
-  const status = response?.status;
-  const rawMessage = response?.data?.message;
-  const message = Array.isArray(rawMessage)
-    ? rawMessage.join(" — ")
-    : typeof rawMessage === "string"
-      ? rawMessage
-      : err instanceof Error && err.message
-        ? err.message
-        : "تعذر تنفيذ العملية.";
+  const code = typeof response?.data?.code === "string" ? response.data.code : undefined;
+  // A rule refuses with a 409 too. Only these say that the question moved on.
   const isConflict =
-    status === 409 ||
-    /reload before|changed|revision|stale/i.test(message);
+    typeof response?.data?.currentRevision === "number" ||
+    (response?.status === 409 &&
+      (code ? code.endsWith("REVISION_CONFLICT") : /changed|reload|stale/i.test(messageOf(err))));
   return {
-    message,
+    message: refusalOfError(err, isConflict ? MOVED_ON : otherwise),
     isConflict,
     currentRevision: response?.data?.currentRevision,
-    code: typeof response?.data?.code === "string" ? response.data.code : undefined,
+    code,
     details:
       response?.data?.details && typeof response.data.details === "object"
         ? response.data.details
@@ -1057,17 +1052,16 @@ export function ContentEngineReviewWorkspace() {
       if (item.id !== fresh.publishedContentItemId || item.status !== "ready" || item.readiness.blockers.length) throw new Error("تعذر تأكيد جاهزية المحتوى القانوني.");
       return item;
     } catch (error) {
-      const status = (error as { response?: { status?: number; data?: { issues?: Array<{ message?: string }> } } })?.response?.status;
+      const status = (error as { response?: { status?: number } })?.response?.status;
       if (typeof status !== "number" || status === 408 || status === 429 || status >= 500) {
         unknownApprovalsRef.current = new Set(unknownApprovalsRef.current).add(approved.candidateId);
         rememberUnknownApprovals(client, unknownApprovalsRef.current);
         setUnknownApprovals(unknownApprovalsRef.current);
       }
-      const issues = (error as { response?: { data?: { issues?: Array<{ message?: string }> } } })?.response?.data?.issues?.map((issue) => issue.message).filter(Boolean).join('، ');
       await client.invalidateQueries({ queryKey: ["content-engine-review"] });
       await client.invalidateQueries({ queryKey: ["content-engine-review-detail", approved.candidateId] });
       await client.invalidateQueries({ queryKey: ["content-engine-canonical-item"] });
-      const failure = new Error(`${stage === "draft" ? "حُفظ الاعتماد وتعذر إنشاء المسودة" : "حُفظت المسودة وتعذر نشرها"}. ${issues ?? "تحقق من الحالة ثم أعد المحاولة."}`);
+      const failure = new Error(`${stage === "draft" ? "حُفظ الاعتماد وتعذر إنشاء المسودة" : "حُفظت المسودة وتعذر نشرها"}. ${typeof status === "number" ? refusalOfError(error) : "تحقق من الحالة ثم أعد المحاولة."}`);
       Object.assign(failure, { publicationStageFailure: true });
       throw failure;
     } finally { setPublicationStage(null); }
@@ -1081,7 +1075,7 @@ export function ContentEngineReviewWorkspace() {
       showToast({ message: `${elsewhere(target)}${(_data as { status?: string } | null)?.status === "ready" ? "تم نشر المحتوى وهو جاهز." : "تم حفظ قرار المراجعة."}` });
     },
     onError: (err, _run, target) => {
-      const parsed = extractConflictDetails(err);
+      const parsed = extractConflictDetails(err, lastActionKind.current === "other" ? NOT_REJECTED : undefined);
       if (err && typeof err === "object" && "approvalOutcomeUnknown" in err) {
         if (isOnScreen(target)) setActionError(null);
         return;
@@ -1139,7 +1133,8 @@ export function ContentEngineReviewWorkspace() {
           });
         }
       }
-      if (parsed.isConflict && target) {
+      // Read again after every refusal: a part of it may have been saved.
+      if (target) {
         void client.invalidateQueries({ queryKey: ["content-engine-review-detail", target.candidateId] });
         void client.invalidateQueries({ queryKey: ["content-engine-review"] });
       }
@@ -1168,7 +1163,7 @@ export function ContentEngineReviewWorkspace() {
       });
     },
     onError: (err, _variables, target) => {
-      const parsed = extractConflictDetails(err);
+      const parsed = extractConflictDetails(err, "تعذر إعادة فحص التكرار.");
       if (isOnScreen(target)) {
         setActionError(parsed.message);
         if (parsed.isConflict) {

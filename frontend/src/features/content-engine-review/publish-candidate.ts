@@ -1,6 +1,7 @@
 import * as api from "./api";
-import type { BulkApproveAndPublishItem } from "./api";
+import type { BulkApproveAndPublishItem, BulkApproveAndPublishItemResult } from "./api";
 import { type OwnerRejectReason, rejectionBody } from "./reject-reasons";
+import { MOVED_ON, NOT_SAVED, refusalText } from "./refusal-texts";
 import type { ReviewCandidate } from "./types";
 
 /**
@@ -9,10 +10,33 @@ import type { ReviewCandidate } from "./types";
  * what came back.
  */
 
+/**
+ * The server's words, or plain ones when this page is newer than its server:
+ * for the few minutes of a release the old one refuses the whole request.
+ */
+export const plainRefusal = (message: string): string =>
+  /property \S+ should not exist/.test(message)
+    ? "ما انحفظ القرار لأننا نحدّث الموقع. جرّب بعد دقيقتين."
+    : message;
+
 export const messageOf = (error: unknown): string => {
-  const data = (error as { response?: { data?: { message?: string; reasons?: string[] } } })?.response?.data;
-  return data?.reasons?.join("، ") || data?.message || (error as Error)?.message || "تعذر التنفيذ";
+  const data = (error as { response?: { data?: RefusalBody } } | null)?.response?.data;
+  // A validation error carries a list of messages.
+  const message = [data?.message ?? []].flat().join("، ");
+  return data?.reasons?.join("، ") || plainRefusal(message) || (error as Error)?.message || "تعذر التنفيذ";
 };
+
+/** A rejection the server refused: nothing was being published. */
+export const NOT_REJECTED = "ما انحفظ الرفض.";
+
+/** A refusal as the server sends it. The READY gate calls its blockers «issues». */
+interface RefusalBody {
+  code?: string;
+  message?: string | string[];
+  reasons?: string[];
+  blockers?: Array<{ code?: string }>;
+  issues?: Array<{ code?: string }>;
+}
 
 /** The question was decided or edited somewhere else since this card loaded. */
 class StaleDecisionError extends Error {}
@@ -69,19 +93,40 @@ export async function prepareBulkItem(candidate: ReviewCandidate): Promise<BulkA
   };
 }
 
-const reasonOrThrow = (error: unknown): string => {
+/** What a failed request means, in the owner's words. */
+export function refusalOfError(error: unknown, otherwise?: string): string {
+  if (isStaleDecision(error)) return MOVED_ON;
+  const { status, data } =
+    (error as { response?: { status?: number; data?: RefusalBody } } | null)?.response ?? {};
+  // Without an answer the message is the browser's own, or a sentence of ours.
+  if (isNetworkError(error)) return refusalText((error as Error)?.message, undefined, NOT_SAVED);
+  const listed = data?.blockers ?? data?.issues ?? [];
+  return refusalText(
+    [messageOf(error), ...listed.map((entry) => entry.code).filter(Boolean)].join(" "),
+    data?.code ?? (Number(status) >= 500 ? "UNKNOWN_ERROR" : undefined),
+    otherwise,
+  );
+}
+
+/** Why the server did not publish one question of a bulk accept, in the owner's words. */
+export const refusalOfResult = (result: BulkApproveAndPublishItemResult | undefined): string =>
+  typeof result?.currentRevision === "number"
+    ? MOVED_ON
+    : refusalText(result?.errorMessage, result?.errorCode);
+
+const reasonOrThrow = (error: unknown, otherwise?: string): string => {
   if (isStaleDecision(error) || isNetworkError(error)) throw error;
-  return messageOf(error);
+  return refusalOfError(error, otherwise);
 };
 
-/** Accepts one question. Resolves to null, or to the reason it was not published. */
+/** Accepts one question. Resolves to null, or to why it was not published, in the owner's words. */
 export async function acceptCandidate(candidate: ReviewCandidate): Promise<string | null> {
   try {
     const { results } = await api.bulkApproveAndPublishCandidates([await prepareBulkItem(candidate)]);
     const result = results[0];
     if (result?.status === "approved") return null;
     if (typeof result?.currentRevision === "number") throw new StaleDecisionError(result.errorMessage);
-    return result?.errorMessage || result?.errorCode || "تعذر التنفيذ";
+    return refusalOfResult(result);
   } catch (error) {
     return reasonOrThrow(error);
   }
@@ -100,6 +145,6 @@ export async function rejectWithReason(
     );
     return null;
   } catch (error) {
-    return reasonOrThrow(error);
+    return reasonOrThrow(error, NOT_REJECTED);
   }
 }
