@@ -4,7 +4,8 @@ The tests that fail on `main` are listed by name in `.github/known-failures/`, o
 file per suite, and every pull request is compared with those lists. `TESTING.md`,
 "Tests on GitHub", says how to read the result.
 
-Listed tests still run, and none had its expectations relaxed.
+A listed test still runs, unless its list says that it is skipped on purpose. None had
+its expectations relaxed.
 
 ## Rules for the lists
 
