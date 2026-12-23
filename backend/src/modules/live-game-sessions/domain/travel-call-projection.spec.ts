@@ -7,6 +7,7 @@ import {
   TEAM_B,
   travelCallPlace,
   TravelCallGame,
+  travelCallPlayers,
 } from './travel-call.fixture';
 import { travelCallNavigator } from './travel-call-gameplay.plugin';
 
@@ -148,7 +149,7 @@ describe('who moves the room on', () => {
           teamIdsJson: JSON.stringify([TEAM_A, TEAM_B]),
           roundIndex,
         },
-        participants: new TravelCallGame().participants,
+        participants: travelCallPlayers(2),
         captains: { [TEAM_B]: 'team-b-p2' },
       });
     expect(navigatorAt(0)).toMatchObject({ participantId: 'team-a-p1' });

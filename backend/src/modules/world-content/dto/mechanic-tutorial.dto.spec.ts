@@ -146,4 +146,47 @@ describe('TutorialScenarioDto publication compatibility', () => {
         .length,
     ).toBeGreaterThan(0);
   });
+
+  it('accepts a travel-call scenario without a prompt, and refuses a score', () => {
+    const scenario = {
+      kind: 'travel-call',
+      version: 1,
+      place: {
+        mapKey: 'western-europe',
+        name: 'برج إيفل',
+        country: 'فرنسا',
+        lat: 48.8584,
+        lng: 2.2945,
+        photoUrl: '/tutorial-media/travel-call/eiffel.svg',
+        forbidden: [{ label: 'باريس', forms: ['باريس'] }],
+      },
+      travellers: [
+        {
+          team: 'team-a',
+          messages: ['شي طويل كله حديد'],
+          pin: { lat: 48.4, lng: 2.7 },
+        },
+        {
+          team: 'team-b',
+          messages: ['بالليل كله أنوار'],
+          blocked: 'أنا في باريس',
+          pin: { lat: 50.85, lng: 4.35 },
+        },
+      ],
+    };
+    const check = (value: object) =>
+      validateSync(plainToInstance(TutorialScenarioDto, value), {
+        whitelist: true,
+        forbidNonWhitelisted: true,
+      }).length;
+    expect(check(scenario)).toBe(0);
+    expect(check({ ...scenario, outcome: { winnerTeam: 'team-b' } })).toBe(1);
+    expect(check({ ...scenario, place: undefined })).toBe(1);
+    expect(
+      check({
+        ...scenario,
+        travellers: [{ ...scenario.travellers[0], points: 3 }],
+      }),
+    ).toBeGreaterThan(0);
+  });
 });

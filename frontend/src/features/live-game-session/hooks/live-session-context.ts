@@ -24,6 +24,11 @@ export interface GameplayCommandOptions {
   submissionId?: string;
   accepted?: boolean;
   reasonCode?: string;
+  /**
+   * The press this send belongs to. A caller that sends one press again gives
+   * the same id, so the server applies it once; without one each send is new.
+   */
+  commandId?: string;
 }
 
 /**

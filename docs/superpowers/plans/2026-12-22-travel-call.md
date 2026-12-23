@@ -300,7 +300,7 @@ export function TravelCallMap(props: {
 
 **Interfaces — Produces:** command `ready-travel-call-photo` (`roundIndex`), sent by a traveller; state `photoReadyJson`.
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - two connected players in each team opens the traveller form;
   - 2 against 1 stays in `gathering`, re-checks every 3 s, opens the traveller form if the second player arrives by 15 s, and otherwise opens the character form at 15 s for both teams;
   - a character round is followed by a traveller round once both teams have two;
@@ -308,8 +308,8 @@ export function TravelCallMap(props: {
   - `briefing` gives the photo and forbidden words to the two travellers only; `playing` starts when both are ready, or at 10 s;
   - `endsAt` is 45 s after `playing` starts, and a late ready changes nothing;
   - the traveller rotates each round; the holder is the captain, or a teammate when the captain travels; the two are never the same player across 3 rounds with teams of 2, 3 and 5.
-- [ ] **Step 2: Run; expect failure. Step 3: Implement. Step 4: Run; expect pass.**
-- [ ] **Step 5: Commit** `feat(travel-call): traveller rounds and photo readiness`.
+- [x] **Step 2: Run; expect failure. Step 3: Implement. Step 4: Run; expect pass.**
+- [x] **Step 5: Commit** `feat(travel-call): traveller rounds and photo readiness`.
 
 ### Task 9: Messages and forbidden words
 
@@ -325,7 +325,7 @@ Command `send-travel-call-message` (`roundIndex`, `text`). State `messagesJson`,
 
 The check, in order: split on spaces; fold each word with `normalizeAnswer`; try it as it is, then without one leading و/ف/ب/ل/ك, then without ال or لل. Join a run of single letters, and join pieces separated only by dots, dashes or underscores with no space. A form of several words matches the same words in a row, or joined. Compare whole words only.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 const PISA = [{ label: 'بيزا', forms: ['بيزا', 'Pisa'] }, { label: 'إيطاليا', forms: ['إيطاليا', 'Italy'] }];
@@ -337,8 +337,8 @@ it.each(['أكلت بيتزا', 'برج مايل', 'كبي زاوية', 'إيط�
 
 And for the command: a blocked message changes nothing the team receives, adds one penalty and returns the word to its sender only; two blocks on 1 point give 0; the sixth accepted message is refused with `TRAVEL_CALL_NO_MESSAGES_LEFT`; blocks do not count towards five; 61 characters, or only spaces, is refused without a penalty; the same `commandId` twice acts once; the same text again within 3 s is ignored, for sent and for blocked; nothing is accepted from anyone but the traveller, after the team locked, or after `endsAt`; the TV receives message counts, never text; the other team receives neither.
 
-- [ ] **Step 2: Run; expect failure. Step 3: Implement. Step 4: Run; expect pass.**
-- [ ] **Step 5: Commit** `feat(travel-call): written clues and the forbidden-word check`.
+- [x] **Step 2: Run; expect failure. Step 3: Implement. Step 4: Run; expect pass.**
+- [x] **Step 5: Commit** `feat(travel-call): written clues and the forbidden-word check`.
 
 ### Task 10: When a player drops
 
@@ -353,7 +353,7 @@ onRosterChanged?(state: GameplayModeState, input: { participants: readonly Eligi
 
 `ReassignTeamActions` calls it for a plugin that has it, on the same two paths it serves today, with the same revision guard, save and publish. A plugin without it behaves exactly as before.
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - a dropped traveller is replaced after 5 s, not before, by a teammate who is not the holder; coming back within 5 s keeps the role;
   - with no such teammate the round goes on with the messages already there;
   - a dropped holder is replaced at once by a teammate who is not the traveller; with none, the pin stays and still counts;
@@ -361,15 +361,15 @@ onRosterChanged?(state: GameplayModeState, input: { participants: readonly Eligi
   - the replacement traveller has only the messages that were left;
   - a captain changed by the host applies from the next round;
   - every existing `reassign-team-actions` test passes unchanged.
-- [ ] **Step 2: Run; expect failure. Step 3: Implement**: the hook records `takeoverAt` and sets `deadlineAt` to the earlier of it and `endsAt`; the expiry command handles whichever is due. **`ReassignTeamActions` does not tell the deadline scheduler about its save today**, so the earlier wake-up would never be armed: after a hook save, report the runtime to `GameplayObserverRegistry` the way `SubmitGameplayCommand` does. The integration test must prove the takeover happens at 5 s with no other command in between.
-- [ ] **Step 4: Run** unit tests, then the integration test extended with a real traveller drop; **expect pass.**
-- [ ] **Step 5: Commit** `feat(travel-call): replace a dropped traveller or map holder`.
+- [x] **Step 2: Run; expect failure. Step 3: Implement**: the hook records `takeoverAt` and sets `deadlineAt` to the earlier of it and `endsAt`; the expiry command handles whichever is due. **`ReassignTeamActions` does not tell the deadline scheduler about its save today**, so the earlier wake-up would never be armed: after a hook save, report the runtime to `GameplayObserverRegistry` the way `SubmitGameplayCommand` does. The integration test must prove the takeover happens at 5 s with no other command in between.
+- [x] **Step 4: Run** unit tests, then the integration test extended with a real traveller drop; **expect pass.**
+- [x] **Step 5: Commit** `feat(travel-call): replace a dropped traveller or map holder`.
 
 ### Task 11: The traveller's screens, the explainer, and Stage 2's close
 
 **Files:** Modify the Task 6 files, `match-errors.ts`, and the explainer and tutorial files that `git grep -l "la-tahriqha" -- frontend/src/features/challenge-explainer frontend/src/app/dev/explainer backend/src/modules/world-content` lists.
 
-- [ ] **Step 1: Write the failing tests:**
+- [x] **Step 1: Write the failing tests:**
   - traveller: photo, «لا تكتب» with the words, text box, «باقي لك 5 رسائل», no map in the document;
   - a blocked message stays in the box; the hit word turns coral with ✕; copy «"ليفربول" ممنوعة، راحت عليكم نقطة» and «رسالتك ما وصلت. غيّرها وأرسلها»;
   - no penalty text says a point was lost when the round's score was already 0: «ممنوعة، ورسالتك ما وصلت»;
@@ -378,10 +378,10 @@ onRosterChanged?(state: GameplayModeState, input: { participants: readonly Eligi
   - a photo that fails shows the Review Focus copy and a retry, and the retry sends ready again;
   - reload in `playing` restores photo, messages and count, with the same clock;
   - TV: envelopes per team out of five and the locked mark, no text; at the reveal, both teams' messages and the last blocked one struck through with ✕.
-- [ ] **Step 2: Implement from the boards** `Main`, `Blocked`, `Holder`, `Teammate`, `TvPlay`, `TvReveal`. With the keyboard open at 360×640 the photo shrinks and the box and send button stay visible.
-- [ ] **Step 3: Add the explainer:** one traveller round on «برج إيفل», kept out of the trial list, showing a good message, a blocked one and the reveal.
-- [ ] **Step 4: Add the load test** to the integration suite: both teams send 10 pin moves and 5 messages at overlapping times; every message arrives once and each last pin is the one graded. If a phone runs out of its 3 tries, stop and report before changing the shared socket.
-- [ ] **Step 5: Check headlessly** at Task 6's sizes, run all suites, get an independent review, and open the PR to `staging`.
+- [x] **Step 2: Implement from the boards** `Main`, `Blocked`, `Holder`, `Teammate`, `TvPlay`, `TvReveal`. With the keyboard open at 360×640 the photo shrinks and the box and send button stay visible.
+- [x] **Step 3: Add the explainer:** one traveller round on «برج إيفل», kept out of the trial list, showing a good message, a blocked one and the reveal.
+- [x] **Step 4: Add the load test** to the integration suite: both teams send 10 pin moves and 5 messages at overlapping times; every message arrives once and each last pin is the one graded. If a phone runs out of its 3 tries, stop and report before changing the shared socket.
+- [x] **Step 5: Check headlessly** at Task 6's sizes, run all suites, get an independent review, and open the PR to `staging`.
 
 ---
 

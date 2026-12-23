@@ -550,8 +550,10 @@ function PinMark({
         <span
           dir="rtl"
           className={cn(
-            "absolute whitespace-nowrap rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2.5 font-play text-[20px] font-bold leading-[30px] text-white",
-            slot === "1" ? "bg-team-1-fill" : "bg-team-2-fill",
+            "absolute whitespace-nowrap rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2.5 font-play text-[20px] font-bold leading-[30px]",
+            slot === "1"
+              ? "bg-team-1-fill text-team-1-fill-foreground"
+              : "bg-team-2-fill text-team-2-fill-foreground",
           )}
           style={{
             top: headY - height - 17,

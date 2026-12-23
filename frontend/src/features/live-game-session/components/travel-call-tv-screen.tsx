@@ -5,19 +5,22 @@ import { BidiText } from "@/components/akwaan/bidi-text";
 import { cn } from "@/lib/utils";
 import type { TeamSlot } from "@/lib/team-identity";
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
-import {
-  PlayField,
-  PlayTopRow,
-  type FieldTeam,
-} from "../match/components/stage/play-field";
+import { PlayTopRow, TeamDot } from "../match/components/stage/play-field";
 import { TeamMascot } from "../match/components/stage/team-mascot";
+import { WorldRays } from "@/components/akwaan/world-rays";
 import {
   TRAVEL_CALL_CHALLENGE_NAME,
+  TRAVEL_CALL_MAX_MESSAGES,
   TRAVEL_CALL_MESSAGE_NAMES,
   travelCallPointsAt,
   travelCallPointsLabel,
 } from "../match/travel-call.presentation";
 import { PLAYER_CHARACTERS } from "./player-characters";
+import {
+  TravelCallBubble,
+  TravelCallEnvelope,
+  TravelCallStruck,
+} from "./travel-call-parts";
 
 const FRAME =
   "box-border rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]";
@@ -29,9 +32,7 @@ export function TravelCallTvScreen({
   title,
   subtitle,
   end,
-  teams,
-  center,
-  rayColor,
+  children,
   testId,
 }: {
   scope?: string;
@@ -39,9 +40,8 @@ export function TravelCallTvScreen({
   title: ReactNode;
   subtitle: ReactNode;
   end?: ReactNode;
-  teams: readonly [FieldTeam, FieldTeam];
-  center: ReactNode;
-  rayColor: string;
+  /** The two teams' field. */
+  children: ReactNode;
   testId: string;
 }) {
   return (
@@ -59,7 +59,7 @@ export function TravelCallTvScreen({
         sideWidth={270}
         {...(end ? { end } : {})}
       />
-      <PlayField columns teams={teams} rayColor={rayColor} center={center} />
+      {children}
     </section>
   );
 }
@@ -80,6 +80,166 @@ export function SearchingPhone({
         className="absolute left-1/2 top-[72px] w-24 -translate-x-1/2"
       />
     </span>
+  );
+}
+
+/**
+ * A team whose traveller is writing: how many of the five have gone out, on the
+ * lit phone. What they say is nobody's business here.
+ */
+export function WritingPhone({
+  slot,
+  tilt,
+  sent,
+}: {
+  slot: TeamSlot;
+  tilt: number;
+  sent: number;
+}) {
+  return (
+    <span
+      role="img"
+      aria-label={`${sent} من ${TRAVEL_CALL_MAX_MESSAGES} رسائل`}
+      className="relative block"
+    >
+      <DrawnPhone slot={slot} state="waiting" tilt={tilt} />
+      <span
+        className="absolute inset-x-0 top-10 flex flex-col items-center gap-[5px]"
+        style={{
+          transform: `rotate(${tilt}deg)`,
+          transformOrigin: "50% 110px",
+        }}
+      >
+        {Array.from({ length: TRAVEL_CALL_MAX_MESSAGES }, (_unused, index) => (
+          <TravelCallEnvelope
+            key={index}
+            slot={slot}
+            sent={index < sent}
+            width={52}
+          />
+        ))}
+      </span>
+    </span>
+  );
+}
+
+/** The region with nothing on it, filling the middle of the room's screen. */
+export function TravelCallTvMap({ map }: { map: ReactNode }) {
+  return (
+    <div className="box-border flex h-full w-full items-center justify-center px-1 py-5">
+      <div className={cn(FRAME, "h-full max-h-[540px] w-full")}>{map}</div>
+    </div>
+  );
+}
+
+/** What one team did in a traveller round, once the place is out. */
+export interface TravelCallStory {
+  id: string;
+  name: string;
+  slot: TeamSlot;
+  points: number;
+  line: string;
+  /** «رسائل سارة». */
+  author: string;
+  messages: readonly string[];
+  blocked?: string;
+}
+
+/** Both teams' messages at the sides, and the place between them. */
+export function TravelCallTvStories({
+  stories,
+  center,
+  rayColor,
+}: {
+  stories: readonly TravelCallStory[];
+  center: ReactNode;
+  rayColor: string;
+}) {
+  const [first, second] = stories.map((story) => (
+    <StoryColumn key={story.id} story={story} />
+  ));
+  return (
+    <section
+      aria-label="الفريقين"
+      className="relative isolate min-h-0 flex-1 overflow-hidden border-t-[2.5px] border-[hsl(var(--brand-navy))]"
+    >
+      <WorldRays color={rayColor} centerY="44%" className="-z-10" />
+      <div className="absolute inset-0 mx-auto box-border flex max-w-[1420px] gap-3.5 px-[22px]">
+        {first}
+        <div className="flex min-w-0 flex-1 items-center justify-center self-stretch">
+          {center}
+        </div>
+        {second}
+      </div>
+    </section>
+  );
+}
+
+function StoryColumn({ story }: { story: TravelCallStory }) {
+  const { name, slot, points, line, author, messages, blocked } = story;
+  // Five full messages and a blocked one still fit a laptop, set smaller.
+  const room =
+    messages.reduce((sum, message) => sum + message.length + 14, 0) +
+    (blocked ? blocked.length + 24 : 0);
+  const long = room > 150;
+  const size =
+    room > 370
+      ? "px-3 py-px text-[15px] leading-5"
+      : long
+        ? "px-3 py-[3px] text-[16px] leading-[22px]"
+        : "px-3.5 py-[5px] text-[20px] leading-[29px]";
+  return (
+    <div
+      data-testid={`travel-call-story-${slot}`}
+      className={cn(
+        "flex w-[308px] flex-none flex-col pb-3 pt-4",
+        room > 370 ? "gap-1" : long ? "gap-1.5" : "gap-2.5",
+      )}
+    >
+      <div className="flex items-center justify-between gap-2.5">
+        <strong
+          className={cn(
+            "flex min-w-0 items-center gap-[9px] font-bold",
+            name.length > 12
+              ? "text-[19px] leading-[25px]"
+              : "text-[26px] leading-[37px]",
+          )}
+        >
+          <TeamDot slot={slot} size={18} />
+          <bdi className="line-clamp-2 min-w-0 break-words">{name}</bdi>
+        </strong>
+        <span
+          className={cn(
+            "flex-none rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] px-[18px] text-[26px] font-bold leading-[42px] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+            points > 0 ? "bg-brand-mint" : "bg-white",
+          )}
+        >
+          {travelCallPointsLabel(points)}
+        </span>
+      </div>
+      <p className="m-0 text-[18px] font-bold leading-[27px]">{line}</p>
+      <p className="m-0 text-[17px] font-medium leading-6 text-brand-slate">
+        <bdi>{messages.length > 0 ? author : "ما وصلت ولا رسالة"}</bdi>
+      </p>
+      <ul
+        aria-label={author}
+        className={cn(
+          "m-0 flex list-none flex-col p-0",
+          room > 370 ? "gap-1" : long ? "gap-1.5" : "gap-2",
+        )}
+      >
+        {messages.map((message, index) => (
+          <TravelCallBubble key={index} className={size}>
+            {message}
+          </TravelCallBubble>
+        ))}
+      </ul>
+      {blocked && (
+        <TravelCallStruck size={long ? 22 : 26} className={size}>
+          {blocked}
+        </TravelCallStruck>
+      )}
+    </div>
   );
 }
 

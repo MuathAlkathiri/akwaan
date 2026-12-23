@@ -402,14 +402,15 @@ const FIXTURES: Record<string, Fixture> = {
       mechanicPayload: {
         variant: 'travel-call',
         mapKey: 'western-europe',
-        placeName: ar(index),
+        // The clue carries the mark, and a clue may not say the place.
+        placeName: { ar: `place ${index}` },
         country: ar(index),
         lat: 41.9,
         lng: 12.5,
         positionSource: 'https://cdn.test/position',
         forbidden: [0, 1, 2].map((word) => ({
-          label: `${mark(index)} ${word}`,
-          forms: [`${mark(index)} ${word}`],
+          label: `secret ${index} ${word}`,
+          forms: [`secret ${index} ${word}`],
         })),
         clues: [ar(index), ar(index), ar(index)],
         clueSources: ['https://cdn.test/clues'],

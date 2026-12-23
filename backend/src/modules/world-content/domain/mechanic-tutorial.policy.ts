@@ -30,6 +30,10 @@ import {
 } from './world-content.constants';
 import { scoreLaTahriqhaDish } from './la-tahriqha-content.policy';
 import {
+  TravelCallTutorialScenarioInput,
+  validateTravelCallTutorialScenario,
+} from './travel-call-tutorial.policy';
+import {
   MARHALA_FINISH_POSITION,
   MARHALA_MOVEMENT_RANGES,
   marhalaTileDestination,
@@ -364,7 +368,8 @@ export type TutorialScenarioInput =
   | FirstNoteTutorialScenarioInput
   | LaTahriqhaTutorialScenarioInput
   | OddPieceTutorialScenarioInput
-  | QassaAtharTutorialScenarioInput;
+  | QassaAtharTutorialScenarioInput
+  | TravelCallTutorialScenarioInput;
 
 /**
  * The derived half — computed here, never accepted from a client.
@@ -2034,7 +2039,8 @@ export function tutorialKind(
   | 'la-tahriqha'
   | 'odd-piece'
   | 'ekshifni'
-  | 'qassa-athar' {
+  | 'qassa-athar'
+  | 'travel-call' {
   if (input.kind === 'closest') return 'closest';
   if (input.kind === 'bomb') return 'bomb';
   if (input.kind === 'one-clue') return 'one-clue';
@@ -2047,6 +2053,7 @@ export function tutorialKind(
   if (input.kind === 'odd-piece') return 'odd-piece';
   if (input.kind === 'ekshifni') return 'ekshifni';
   if (input.kind === 'qassa-athar') return 'qassa-athar';
+  if (input.kind === 'travel-call') return 'travel-call';
   return 'ryo';
 }
 
@@ -2124,6 +2131,11 @@ export function validateMechanicTutorialScenario(
     return validateQassaAtharTutorialScenario(
       input as QassaAtharTutorialScenarioInput,
       context.qassaAtharDataset,
+    );
+  }
+  if (kind === 'travel-call') {
+    return validateTravelCallTutorialScenario(
+      input as TravelCallTutorialScenarioInput,
     );
   }
   return validateTutorialScenario(input as RyoTutorialScenarioInput);

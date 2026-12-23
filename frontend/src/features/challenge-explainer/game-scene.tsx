@@ -39,6 +39,7 @@ import {
 import { BOMB_SKIP_PENALTY_SECONDS } from "../live-game-session/bomb-rules";
 import { RYO_DECISION_PRESENTATION } from "../live-game-session/match/ryo-decision.presentation";
 import { useBoundedAudio } from "../live-game-session/hooks/use-bounded-audio";
+import { TravelCallGameplayPanel } from "../live-game-session/components/travel-call-gameplay-panel";
 import { SceneTemplate } from "./scene-template";
 
 const captions = {
@@ -101,6 +102,11 @@ const captions = {
     "خمّنوا حيوان. فيه حيوان مخفي، وكل فريق يخمّن في دوره من الجوال.",
     "اقرأوا الجدول. كل تخمين يطلع له صف: ✓ يطابق المخفي، ✕ ما يطابق، والسهم يقول المخفي أكبر أو أصغر. الأدلة للفريقين، فتخمين خصمكم يفيدكم.",
     "بدّروا تكسبون. عرفتوه في أول 3 تخمينات؟ 3 نقاط. من 4 إلى 6 نقطتين. 7 و8 نقطة. معكم 8 تخمينات بس في الجولة.",
+  ],
+  "travel-call": [
+    "لكل فريق مسافر يشوف صورة المكان ويوصفه برسائل. الكلمة الممنوعة توقف الرسالة وتاخذ نقطة.",
+    "الفريق يقرأ الرسائل ويحط الدبوس على الخريطة، وما أحد يشوف دبوس الثاني.",
+    "ينكشف المكان. كل ما قرب الدبوس زادت النقاط لين 3، والأكثر نقاط بعد 3 جولات يفوز بالتحدي.",
   ],
 } as const;
 
@@ -171,6 +177,11 @@ const deviceRoles = {
     ["يختار التخمين", "ينتظر دوره"],
     ["يقرأ الأدلة", "يقرأ الأدلة"],
     ["يشوف الحيوان", "يشوف الحيوان"],
+  ],
+  "travel-call": [
+    ["المسافر يكتب", "المسافر يكتب"],
+    ["معه الخريطة", "معه الخريطة"],
+    ["يشوف المكان", "يشوف المكان"],
   ],
 } as const;
 
@@ -337,6 +348,15 @@ function Surface({
     // winning row and the animal it found — on every device.
     if (example.kind === "qassa-athar") {
       return <QassaAtharGameplayPanel runtime={runtime} />;
+    }
+    // «رسالة من المسافر» ends on its reveal too: the place and both stories.
+    if (example.kind === "travel-call") {
+      return (
+        <TravelCallGameplayPanel
+          runtime={runtime}
+          actor={team ? "participant" : "shared-screen"}
+        />
+      );
     }
     if (step === 2) {
       const challengeResult = snapshot.match?.challengeResult;

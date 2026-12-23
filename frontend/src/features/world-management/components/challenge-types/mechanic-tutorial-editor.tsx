@@ -28,7 +28,13 @@ import {
   SAMPLE_LA_TAHRIQHA_TUTORIAL_SCENARIO,
   SAMPLE_QASSA_ATHAR_TUTORIAL_DRAFT,
   type QassaAtharTutorialDraft,
+  SAMPLE_TRAVEL_CALL_TUTORIAL_SCENARIO,
+  type TravelCallTutorialScenario,
 } from "@/features/challenge-explainer";
+import {
+  TravelCallTutorialFields,
+  type TravelCallTutorialDraft,
+} from "./travel-call-tutorial-fields";
 import {
   fetchAdminTutorial as fetchAdminTutorialRequest,
   publishTutorial as publishTutorialRequest,
@@ -314,6 +320,20 @@ export function MechanicTutorialEditor({
         worldId={scopeWorldId}
       />
     </TutorialEditorScope>
+  ) : mechanicKey === "travel-call" ? (
+    <TutorialEditorScope
+      mechanicKey={mechanicKey}
+      worldId={scopeWorldId}
+      worldOptions={worldOptions}
+      onWorldChange={setSelectedWorldId}
+      onLifecycleChange={() => setScopeRevision((value) => value + 1)}
+    >
+      <TravelCallTutorialEditor
+        key={`${mechanicKey}:${scopeWorldId ?? "generic"}:${scopeRevision}`}
+        mechanicKey={mechanicKey}
+        worldId={scopeWorldId}
+      />
+    </TutorialEditorScope>
   ) : mechanicKey === "la-tahriqha" ? (
     <TutorialEditorScope
       mechanicKey={mechanicKey}
@@ -489,6 +509,164 @@ function TutorialEditorScope({
       </div>
       {children}
     </div>
+  );
+}
+
+function TravelCallTutorialEditor({
+  mechanicKey,
+  worldId,
+}: {
+  mechanicKey: string;
+  worldId?: string;
+}) {
+  const [state, setState] = useState<AdminTutorialState | null>(null);
+  const [draft, setDraft] = useState<TravelCallTutorialDraft>();
+  const [validation, setValidation] = useState<TutorialValidation | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const open = (scenario?: TutorialScenario | null) => {
+      if (!active) return;
+      setDraft(
+        stripOutcome(
+          scenario?.kind === "travel-call"
+            ? scenario
+            : SAMPLE_TRAVEL_CALL_TUTORIAL_SCENARIO,
+        ) as TravelCallTutorialDraft,
+      );
+    };
+    fetchAdminTutorial(mechanicKey, worldId)
+      .then((next) => {
+        if (active) setState(next);
+        open(next.draft ?? next.published);
+      })
+      .catch(() => {
+        open();
+        if (active) toast.error("تعذّرت العملية. حاول مرة ثانية.");
+      });
+    return () => {
+      active = false;
+    };
+  }, [mechanicKey, worldId]);
+
+  const run = async (action: () => Promise<void>) => {
+    setBusy(true);
+    try {
+      await action();
+    } catch (error) {
+      const issues = extractIssues(error);
+      setValidation({
+        valid: false,
+        issues,
+        competitiveOverlap: extractOverlap(issues),
+        outcome: null,
+      });
+      toast.error(issues[0]?.message ?? "تعذّرت العملية. حاول مرة ثانية.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  if (!draft) return null;
+
+  /** What is sent: trimmed text, and no blocked message where there is none. */
+  const authored: TravelCallTutorialDraft = {
+    ...draft,
+    place: {
+      ...draft.place,
+      mapKey: draft.place.mapKey.trim(),
+      name: draft.place.name.trim(),
+      country: draft.place.country.trim(),
+      photoUrl: draft.place.photoUrl.trim(),
+    },
+    travellers: draft.travellers.map(({ blocked, ...traveller }) => ({
+      ...traveller,
+      ...(blocked?.trim() ? { blocked: blocked.trim() } : {}),
+    })),
+  };
+  const preview = validation?.outcome
+    ? ({
+        ...authored,
+        outcome: validation.outcome,
+      } as TravelCallTutorialScenario)
+    : state?.draft?.kind === "travel-call"
+      ? state.draft
+      : null;
+
+  return (
+    <section
+      data-testid="mechanic-tutorial-editor"
+      className="space-y-3 rounded-[var(--radius)] border-2 border-border p-3"
+    >
+      <header className="flex flex-wrap items-center justify-between gap-2">
+        <span>
+          <h3 className="text-small font-black">شرح رسالة من المسافر</h3>
+          <p className="text-caption leading-ui text-muted-foreground">
+            جولة وحدة: الفريق الأول توصله رسائل زينة، والثاني تنحجب له رسالة.
+            المسافات والنقاط يحسبها الخادم. مكان الشرح ما يدخل ضمن أماكن اللعب.
+          </p>
+        </span>
+        <PublishState state={state} />
+      </header>
+      <TravelCallTutorialFields
+        draft={draft}
+        onChange={(next) => {
+          setDraft(next);
+          // A score worked out for other pins is not this draft's score.
+          setValidation(null);
+        }}
+      />
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          data-testid="tutorial-save"
+          disabled={busy}
+          onClick={() =>
+            run(async () => {
+              setState(await saveTutorialDraft(mechanicKey, authored, worldId));
+              setValidation(null);
+            })
+          }
+        >
+          حفظ المسودة
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          data-testid="tutorial-validate"
+          disabled={busy}
+          onClick={() =>
+            run(async () =>
+              setValidation(
+                await validateTutorialDraft(mechanicKey, authored, worldId),
+              ),
+            )
+          }
+        >
+          <Eye className="size-4" /> فحص
+        </Button>
+        <Button
+          type="button"
+          data-testid="tutorial-publish"
+          disabled={busy || !state?.draft}
+          onClick={() =>
+            run(async () => {
+              setState(await publishTutorial(mechanicKey, worldId));
+              setValidation(null);
+            })
+          }
+        >
+          <Send className="size-4" /> نشر
+        </Button>
+      </div>
+      {validation && <ValidationReport validation={validation} />}
+      {preview && (
+        <div data-testid="tutorial-preview">
+          <MechanicTutorialRenderer scenario={preview} compact mode="preview" />
+        </div>
+      )}
+    </section>
   );
 }
 

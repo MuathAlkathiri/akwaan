@@ -137,6 +137,22 @@ describe('validateTravelCallPayload', () => {
     ]);
   });
 
+  it.each([
+    ['a forbidden word', { ar: 'أنا جنب كلمة' }],
+    ['a forbidden word with a letter in front', { ar: 'وصلت بالكلمة' }],
+    ['the place itself', { ar: 'أنا في انفيلد' }],
+    ['a forbidden word in its English text', { ar: 'أنا هنا', en: 'my WORD' }],
+  ])('refuses a clue that says %s', (_what, clue) => {
+    const said = { label: 'كلمة', forms: ['كلمة', 'word'] };
+    expect(
+      codes({
+        placeName: { ar: 'أنفيلد', en: 'Anfield' },
+        forbidden: [said, said, said],
+        clues: [{ ar: 'أ' }, clue, { ar: 'ب' }],
+      }),
+    ).toEqual(['TRAVEL_CALL_CLUE_SAYS_FORBIDDEN']);
+  });
+
   it('refuses an empty clue and a clue with no source', () => {
     expect(codes({ clues: [{ ar: 'أ' }, { ar: '' }, { ar: 'ب' }] })).toEqual([
       'TRAVEL_CALL_CLUE_REQUIRED',
