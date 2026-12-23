@@ -941,9 +941,12 @@ const promptNamesSourcedSubject = (
   return `-${sourcedSlug(prompt)}-`.includes(`-${subject}-`);
 };
 
-/** «هذا القميص …», «هالشعار …»: words that point at the picture shown. */
+/**
+ * «هذا القميص …», «هالشعار …»: words that point at the picture shown. «هذا
+ * الموسم» points at a time, and «هالاند» is a name. Read on a folded prompt.
+ */
 const POINTS_AT_PICTURE =
-  /(?:^|\s)(?:[وفبلك]?هذ(?:ا|ه|ي)|هال\p{L}{2,})(?=\s|$)/u;
+  /(?:^|\s)(?:[وفبلك]?هذ[اهي](?!\s+ال(?:موسم|سنه|عام|شهر|اسبوع|يوم)(?=\s|$))|هال(?!اند|يوود|وين|يبيل)\p{L}{2,})(?=\s|$)/u;
 
 /**
  * Whether a مين أقرب question asks for a number about a photograph, found or

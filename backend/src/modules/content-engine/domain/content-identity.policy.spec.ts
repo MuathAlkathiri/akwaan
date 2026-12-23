@@ -2049,6 +2049,19 @@ describe('مين أقرب about a picture: the picture is the question', () => {
       shirt({ ar: 'كم تبلغ سعة ملعب الجوهرة في جدة؟', value: 62000, file });
     expect(verdict(seats('a.jpg'), seats('b.jpg'))).toBe('DUPLICATE');
     expect(verdict(seats(), seats())).toBe('DUPLICATE');
+    // A name that opens with «هال», and «هذا» before a time, point at nothing.
+    const missed = [
+      'كم هدفًا سجل إيرلينغ هالاند في موسمه الأول؟',
+      'كم فيلمًا أنتجت هاليوود في عام 2019؟',
+      'كم هدفًا سجل الهلال هذا الموسم؟',
+      'كم بطولة أقيمت في جدة هذه السنة؟',
+      'كم مباراة لعب النصر في هذا الأسبوع؟',
+    ].filter(
+      (ar) =>
+        verdict(shirt({ ar, file: 'a.jpg' }), shirt({ ar, file: 'b.jpg' })) !==
+        'DUPLICATE',
+    );
+    expect(missed).toEqual([]);
     // Pointing at something in the words, with no picture at all.
     const words = shirt({ ar: 'فاز الهلال بالدوري، كم لقب له بعد هذا الفوز؟' });
     expect(verdict(words, words)).toBe('DUPLICATE');
