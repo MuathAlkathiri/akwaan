@@ -58,9 +58,6 @@ jobs:
           MONGODB_URI: mongodb://mongodb-test:27017/akwaan_integration_test?replicaSet=rs0
           TEST_MONGODB_URI: mongodb://mongodb-test:27017/akwaan_integration_test?replicaSet=rs0
           JWT_SECRET: github-integration-only-secret
-          # Tests that start several matches use the free ones of the launch month,
-          # which ends on 1 January 2027. Here it goes on.
-          LAUNCH_CAMPAIGN_ENDS_AT: "2099-01-01T00:00:00.000Z"
         run: >
           npm run test:integration --workspace backend --
           --forceExit --shard=${{ matrix.shard }}/${{ strategy.job-total }}
