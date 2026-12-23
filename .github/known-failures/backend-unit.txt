@@ -1,0 +1,16 @@
+# Backend unit tests that fail on `main`. TESTING.md, "Tests on GitHub", has the rules.
+
+backend/src/modules/admin-audit/domain/audit-actions.spec.ts › audit action catalogue › names every admin-only write, so the log never shows a raw key
+backend/src/modules/content-engine/application/authoring-context.parity.spec.ts › AuthoringContextService ↔ resolve_authoring_context.py parity › effective rules — R1 › leaves contextHash untouched for a context with no structured block
+backend/src/modules/content-engine/application/candidate-generator.subject-presentation.spec.ts › CandidateGeneratorService — the family presentation is the engine’s › overrides a presentation the model wrote itself
+backend/src/modules/content-engine/application/candidate-generator.subject-presentation.spec.ts › CandidateGeneratorService — the family presentation is the engine’s › stamps animal-close-up items with «close-up»
+backend/src/modules/content-engine/application/candidate-generator.subject-presentation.spec.ts › CandidateGeneratorService — the family presentation is the engine’s › stamps animal-full-photo items with «full-photo»
+backend/src/modules/content-engine/application/candidate-generator.subject-presentation.spec.ts › CandidateGeneratorService — the family presentation is the engine’s › writes nothing for a family that declares none
+backend/src/modules/content-engine/application/candidate-generator.wild-catalog.spec.ts › a banked picture question names its library subject › leaves an unbanked picture intent without library names
+backend/src/modules/content-engine/application/candidate-generator.wild-catalog.spec.ts › a banked picture question names its library subject › stamps the entry's names and other spellings on the media intent
+backend/src/modules/content-engine/application/candidate-generator.wild-catalog.spec.ts › a wild picture question takes the catalog’s names and difficulty › gives a full photo the catalog species to search after its own subject, and to confirm
+backend/src/modules/content-engine/application/candidate-generator.wild-catalog.spec.ts › a wild picture question takes the catalog’s names and difficulty › makes a very easy picture easy, and a model’s easy medium elsewhere
+backend/src/modules/content-engine/application/candidate-generator.wild-catalog.spec.ts › a wild picture question takes the catalog’s names and difficulty › no longer accepts «Alligator» for the crocodile
+backend/src/modules/content-engine/application/candidate-generator.wild-catalog.spec.ts › a wild picture question takes the catalog’s names and difficulty › stamps an answer the catalog does not list, and keeps the model’s names
+backend/src/modules/content-engine/application/candidate-generator.wild-catalog.spec.ts › a wild picture question takes the catalog’s names and difficulty › writes the wolf’s line, each name once after normalization
+backend/src/modules/content-engine/application/slice-3c-generator-integration.spec.ts › Slice 3C — Generator Integration, Pinned Plans & Family Compliance › 4. Orchestrator Integration with Screening and Candidate Compliance Persistence › persists familyCompliance evaluation on candidate document during orchestrator screening

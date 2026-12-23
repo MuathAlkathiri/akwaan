@@ -1,0 +1,172 @@
+# Runs the test suites of every pull request on GitHub's machines.
+# TESTING.md, "Tests on GitHub", says how to read the results.
+#
+# The repository is public and so are these logs. Nothing here may need a secret,
+# a staging or production address, or a live AI or picture service.
+name: Tests
+
+on:
+  pull_request:
+    branches: [staging, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+  ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+
+jobs:
+  # The slowest suite comes first: only about five jobs run at the same time.
+  backend-integration:
+    name: Backend integration ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+          cache: npm
+      - &install
+        id: install
+        run: npm ci --no-audit --no-fund
+      - name: Start MongoDB
+        # The replica set calls itself `mongodb-test`, so that name must work here.
+        run: |
+          docker compose -f docker-compose.test.yml up --detach --wait mongodb-test
+          container=$(docker compose -f docker-compose.test.yml ps --quiet mongodb-test)
+          address=$(docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$container")
+          echo "$address mongodb-test" | sudo tee -a /etc/hosts
+      - name: Tests
+        id: tests
+        # Some tests are known to fail, so the next step decides.
+        continue-on-error: true
+        env:
+          NODE_ENV: test
+          MONGODB_URI: mongodb://mongodb-test:27017/akwaan_integration_test?replicaSet=rs0
+          TEST_MONGODB_URI: mongodb://mongodb-test:27017/akwaan_integration_test?replicaSet=rs0
+          JWT_SECRET: github-integration-only-secret
+        run: >
+          npm run test:integration --workspace backend --
+          --forceExit --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+          --json --outputFile="$RUNNER_TEMP/$GITHUB_JOB-${{ matrix.shard }}.json"
+      - &check
+        name: Check against the known failures
+        run: >
+          node .github/scripts/check-test-results.mjs job --suite "$GITHUB_JOB"
+          --results "$RUNNER_TEMP/$GITHUB_JOB-${{ matrix.shard }}.json"
+          --outcome ${{ steps.tests.outcome }}
+      - &keep
+        name: Keep the results for the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ github.job }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/${{ github.job }}-${{ matrix.shard }}.json
+          retention-days: 14
+          overwrite: true
+
+  backend-unit:
+    name: Backend unit ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - name: Install ffmpeg
+        # Without it the audio trimmer's tests are skipped.
+        run: |
+          sudo apt-get update --quiet
+          sudo apt-get install --yes --quiet --no-install-recommends ffmpeg
+      - name: Tests
+        id: tests
+        continue-on-error: true
+        run: >
+          npm run test --workspace backend --
+          --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+          --json --outputFile="$RUNNER_TEMP/$GITHUB_JOB-${{ matrix.shard }}.json"
+      - *check
+      - *keep
+
+  frontend:
+    name: Frontend ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1]
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - name: Tests
+        id: tests
+        continue-on-error: true
+        run: >
+          npm run test --workspace frontend --
+          --shard=${{ matrix.shard }}/${{ strategy.job-total }}
+          --reporter=default --reporter="$GITHUB_WORKSPACE/.github/scripts/vitest-json-reporter.mjs"
+          --outputFile.json="$RUNNER_TEMP/$GITHUB_JOB-${{ matrix.shard }}.json"
+      - *check
+      - *keep
+
+  # `npm run lint:backend` is not here: it reports thousands of errors today.
+  checks:
+    name: Types, lint, API contract and builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      # Every check runs, so that one push shows everything there is to fix.
+      - run: npm run typecheck
+        if: &installed ${{ !cancelled() && steps.install.outcome == 'success' }}
+      - run: npm run lint:frontend
+        if: *installed
+      - run: npm run api:check
+        if: *installed
+      - run: npm run api:generate:check
+        if: *installed
+      - run: npm run build
+        if: *installed
+      - run: node --test .github/scripts/check-test-results.test.mjs
+        if: *installed
+
+  report:
+    name: Report
+    needs: [backend-integration, backend-unit, frontend, checks]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - *checkout
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/results
+          merge-multiple: true
+      - name: Judge the whole run
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: >
+          node .github/scripts/check-test-results.mjs report
+          --results "$RUNNER_TEMP/results" --jobs "$JOBS"
