@@ -1931,10 +1931,18 @@ describe('Bomb board lifecycle integration', () => {
         (await rawRuntime(sessionId))!.state.presentationActivatedAt ?? null,
       ).toBeNull();
       expect((await clocks(sessionId)).some((c) => c.running)).toBe(false);
-      // Only the host may start — or the phone that picked the challenge, here
-      // the picking team's captain A2 (owner rule 2026-12-18) — and only once.
-      // A teammate and the other team are refused.
-      for (const phone of [P1, A3, P2]) {
+      // Only the host may start — or the one phone that picked the challenge
+      // (owner rule 2026-12-18) — and only once. The coin toss is random, so
+      // the picker is team A's captain or team B's only player; every other
+      // phone is refused.
+      const { selectingTeamId } = (
+        (await matchSnapshot(sessionId)).match as unknown as {
+          unified: { selectingTeamId: string };
+        }
+      ).unified;
+      expect(setup.teams.map((team) => team.teamId)).toContain(selectingTeamId);
+      const picker = selectingTeamId === setup.teams[0].teamId ? A2 : P2;
+      for (const phone of [P1, A2, A3, P2].filter((p) => p !== picker)) {
         await expect(
           command(sessionId, participants[phone], 'start-bomb-challenge'),
         ).rejects.toBeDefined();
