@@ -58,6 +58,8 @@ jobs:
           MONGODB_URI: mongodb://mongodb-test:27017/akwaan_integration_test?replicaSet=rs0
           TEST_MONGODB_URI: mongodb://mongodb-test:27017/akwaan_integration_test?replicaSet=rs0
           JWT_SECRET: github-integration-only-secret
+          # Proof only, removed in the next commit: the launch month is over.
+          LAUNCH_CAMPAIGN_ENDS_AT: "2026-01-01T00:00:00.000Z"
         run: >
           npm run test:integration --workspace backend --
           --forceExit --shard=${{ matrix.shard }}/${{ strategy.job-total }}
