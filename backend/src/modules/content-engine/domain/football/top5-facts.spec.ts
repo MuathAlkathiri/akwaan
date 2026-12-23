@@ -14,6 +14,10 @@ import {
 } from '../../../world-content/domain/world-content.constants';
 import { ContentItemView } from '../../../world-content/domain/world-content.types';
 import { DeterministicScreenService } from '../../application/deterministic-screen.service';
+import {
+  compareContentIdentities,
+  extractContentIdentity,
+} from '../content-identity.policy';
 import { RANKED_TABLES } from './ranked-tables';
 import { SEASON_TABLES } from './season-tables';
 import {
@@ -169,6 +173,35 @@ describe('توب ٥ composed from a ranked table', () => {
     expect(a).toEqual(b);
   });
 
+  it('holds no two tables of a Scope that read as one question', () => {
+    const identities = ALL_TABLES.map((table) => ({
+      table,
+      identity: extractContentIdentity({
+        scopeKey: table.scopeKey,
+        prompt: table.title,
+        answerPayload: { mode: ChallengeAnswerMode.TOP_5 },
+        // No engine id: an item written by hand has none.
+        mechanicPayload: {
+          title: table.title,
+          entries: table.entries.slice(0, 10).map((entry, index) => ({
+            label: entry.label,
+            rank: index < 5 ? index + 1 : null,
+          })),
+        },
+      }),
+    }));
+    const alike: string[] = [];
+    identities.forEach((a, index) =>
+      identities.slice(index + 1).forEach((b) => {
+        if (a.table.scopeKey !== b.table.scopeKey) return;
+        const { result } = compareContentIdentities(a.identity, b.identity);
+        if (result !== 'DISTINCT')
+          alike.push(`${a.table.key} ~ ${b.table.key}: ${result}`);
+      }),
+    );
+    expect(alike).toEqual([]);
+  });
+
   it('carries the source and the date the table was read', () => {
     for (const { table, item } of built()) {
       expect(item!.payload.sourceUrl).toBe(table.source);
@@ -284,6 +317,76 @@ describe('a composed Top 5 card passes the screen', () => {
       )
       .findings.map((finding) => finding.code);
     expect(codes).not.toContain('ANSWER_MAY_BE_TIME_UNSTABLE');
+  });
+
+  describe('beside what the Scope already asks', () => {
+    const draftOf = (familyKey: string, scopeKey: string, seed: string) => {
+      const item = composeTop5Fact(familyKey, seed, scopeKey)!;
+      return {
+        prompt: { ar: item.payload.title },
+        answerPayload: { mode: 'top_5' },
+        mechanicPayload: item.payload as unknown as Record<string, unknown>,
+        metadata: { entityId: `composed:${item.concept}` } as Record<
+          string,
+          unknown
+        >,
+      };
+    };
+    const refusals = (
+      drafts: Array<ReturnType<typeof draftOf>>,
+      live: Array<Record<string, unknown>> = [],
+    ) => {
+      const service = new DeterministicScreenService({
+        get: () => undefined,
+      } as unknown as ConfigService);
+      const session = service.createSession({
+        worldKey: 'football',
+        scopeKey: 'champions-league',
+      });
+      service.registerHistoricalRecords(
+        live.map((draft, index) => ({
+          id: `live-${index}`,
+          sourceType: 'CANONICAL_READY' as const,
+          scopeKey: 'champions-league',
+          worldKey: 'football',
+          mechanicKeys: [TOP5_SLUG],
+          draft,
+        })),
+        session,
+      );
+      return drafts.map((draft, index) =>
+        service
+          .screen(draft, null, {
+            candidateId: `new-${index}`,
+            worldKey: 'football',
+            scopeKey: 'champions-league',
+            mechanicKey: TOP5_SLUG,
+            session,
+          })
+          .findings.filter((finding) => finding.severity === 'blocking')
+          .map((finding) => finding.code),
+      );
+    };
+    const wins = draftOf('top5-season-wins', 'champions-league', 'a');
+    const points = draftOf('top5-season-points', 'champions-league', 'a');
+
+    it('passes a new ranking beside an older one with no engine id', () => {
+      // The older items of a Scope have no id. Until 2026-12-23 the screen
+      // read every card as the same, so one of them refused every new card.
+      const older = { ...points, metadata: {} };
+      expect(refusals([wins], [older])).toEqual([[]]);
+      expect(refusals([points], [older])).toEqual([
+        ['DUPLICATE_HISTORICAL_CONTENT'],
+      ]);
+    });
+
+    it('drops a second copy of one table in a batch', () => {
+      expect(refusals([wins, points, wins])).toEqual([
+        [],
+        [],
+        ['DUPLICATE_IN_BATCH'],
+      ]);
+    });
   });
 
   // The negative controls: the screen has to actually bite.
