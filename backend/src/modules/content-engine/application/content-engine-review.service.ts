@@ -4996,9 +4996,8 @@ export class ContentEngineReviewService {
     )
       reasons.push('فحص التوافق ما اكتمل لهذا المرشح.');
     else if (compatibility.preDraft.blockers.length)
-      reasons.push(
-        `التوافق فيه موانع: ${(compatibility.preDraft.blockers as Array<{ code?: string; message?: string }>).map((blocker) => `${blocker.code ?? 'UNKNOWN'} (${blocker.message ?? ''})`).join('؛ ')}`,
-      );
+      // The question's page lists the blockers in their own panel.
+      reasons.push('التوافق فيه موانع.');
     const gate = this.overlapGate(
       (candidate.findings ?? []) as ScreenFinding[],
     );
