@@ -4,6 +4,7 @@ import {
   closestBankDirectReadings,
   familyBankClosestSlider,
   isClosestBankDirectEntry,
+  isRyoBankDirectEntry,
   familyBankBrief,
   familyBankClaims,
   familyBankLibraryNames,
@@ -1370,6 +1371,47 @@ describe('a closest entry with a plural unit, or its answer in words (عالم �
     const bare = entryOf({ ...line, answerLabel: undefined });
     expect(bare.slider).toStrictEqual(line.slider);
     expect(familyBankClosestSlider(bare.slider!)).toStrictEqual(line.slider);
+  });
+});
+
+describe('isRyoBankDirectEntry: an «اقرأ خصمك» question the bank fixes whole', () => {
+  const whole: FamilyBankEntry = {
+    key: 'cap-ma-rabat',
+    brief: 'الرباط عاصمة المغرب.',
+    subject: ['المغرب'],
+    prompt: 'وش عاصمة المغرب؟',
+    options: ['الرباط', 'الدار البيضاء', 'مراكش', 'طنجة'],
+    reasons: ['أكبر مدينة', 'مدينة سياحية', 'على المضيق'],
+    readings: [{ source: 'CIA World Factbook', quote: 'Rabat' }],
+  };
+
+  it('is one with its question, four options, three reasons, a reading and a subject', () => {
+    expect(isRyoBankDirectEntry(whole)).toBe(true);
+  });
+
+  it.each<[string, Partial<FamilyBankEntry>]>([
+    ['no question', { prompt: undefined }],
+    ['no options', { options: undefined, reasons: undefined }],
+    [
+      'three options',
+      {
+        options: whole.options!.slice(0, 3),
+        reasons: whole.reasons!.slice(0, 2),
+      },
+    ],
+    ['no reasons', { reasons: undefined }],
+    ['no reading', { readings: undefined }],
+    ['no subject', { subject: undefined }],
+    [
+      'a number on a slider',
+      {
+        correctValue: 7,
+        slider: { min: 0, max: 40, step: 1, unit: 'دولة' },
+      },
+    ],
+    ['typed answers', { accepted: ['الرباط'] }],
+  ])('is not one with %s', (_missing, over) => {
+    expect(isRyoBankDirectEntry({ ...whole, ...over })).toBe(false);
   });
 });
 

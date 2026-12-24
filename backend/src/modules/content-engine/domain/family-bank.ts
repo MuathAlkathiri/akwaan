@@ -1182,3 +1182,20 @@ export function isClosestBankDirectEntry(entry: FamilyBankEntry): boolean {
     (entry.readings?.length ?? 0) >= closestBankDirectReadings(entry.slider),
   );
 }
+
+/**
+ * Whether an entry fixes a whole «اقرأ خصمك» question on its own: the
+ * question, its four options with a reason for each wrong one, and what it is
+ * about with a source that says so. Such a slot needs no model (Bank-Direct).
+ */
+export function isRyoBankDirectEntry(entry: FamilyBankEntry): boolean {
+  return Boolean(
+    text(entry.prompt) &&
+    entry.options?.length === MAX_OPTIONS &&
+    entry.reasons?.length === MAX_OPTIONS - 1 &&
+    entry.readings?.length &&
+    entry.subject?.length &&
+    !entry.slider &&
+    !entry.accepted,
+  );
+}

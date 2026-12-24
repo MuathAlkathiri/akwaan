@@ -113,6 +113,7 @@ import {
   bankEntryCardText,
   familyBankSliderMode,
   isClosestBankDirectEntry,
+  isRyoBankDirectEntry,
   type FamilyBankEntry,
   familyBankBrief,
   familyBankClaims,
@@ -2894,6 +2895,20 @@ export class CandidateGeneratorService {
           familyBankSliderMode(banked.entry.slider!)
         );
       });
+    // «اقرأ خصمك» Bank-Direct: every slot of a text batch is a bank entry that
+    // fixes the whole question, its options and why each wrong one is wrong.
+    // Its wording was approved, so nobody is asked to word it again.
+    const bankDirectRyo =
+      !fullyComposed &&
+      input.context.mechanicKey === 'read-your-opponent' &&
+      count > 0 &&
+      fcSlots.length === count &&
+      fcSlots.every((slot, ordinal) => {
+        if (slot?.evidenceType !== 'none') return false;
+        if (isComposedFamily(slot.familyKey)) return false;
+        const banked = bank.plans.get(ordinal);
+        return Boolean(banked && isRyoBankDirectEntry(banked.entry));
+      });
     // «تقليد الصوت» from the Scope's pinned clips (voice-mimic-clips.data.ts):
     // a voice-mimic slot takes an unused clip a person chose and timed, and
     // its item is the engine's. A slot the Scope has no clip left for stays
@@ -3046,6 +3061,7 @@ export class CandidateGeneratorService {
       fullyComposed ||
       bankDirectBombTextCards ||
       bankDirectClosest ||
+      bankDirectRyo ||
       allPinnedVoice ||
       allPlacesReady;
     // من أول نغمة: the songs come from the store's catalogue of the Scope's
@@ -3439,10 +3455,13 @@ export class CandidateGeneratorService {
             draft: {},
             factualClaims: [],
           }))
-        : bankDirectClosest
-          ? fcSlots.map((_slot, ordinal) =>
-              this.bankDirectClosestCandidate(bank.plans.get(ordinal)!.entry),
-            )
+        : bankDirectClosest || bankDirectRyo
+          ? fcSlots.map((_slot, ordinal) => {
+              const { entry } = bank.plans.get(ordinal)!;
+              return bankDirectRyo
+                ? this.bankDirectRyoCandidate(entry, `${seedId}:${ordinal}`)
+                : this.bankDirectClosestCandidate(entry);
+            })
           : bankDirectBombTextCards
             ? fcSlots.map((slot, ordinal) => {
                 const entry = bank.plans.get(ordinal)!.entry;
@@ -5505,6 +5524,27 @@ export class CandidateGeneratorService {
     return {
       ...built,
       authoring: { ...(built.authoring ?? {}), bankDirect: true },
+    };
+  }
+
+  /**
+   * An «اقرأ خصمك» question written from a bank entry alone (Bank-Direct).
+   * `seed` is the one the bank step writes the entry over the draft with, so
+   * the options stand in one order throughout.
+   */
+  private bankDirectRyoCandidate(
+    entry: FamilyBankEntry,
+    seed: string,
+  ): ParsedCandidate {
+    const draft = applyFamilyBankEntry({}, entry, seed);
+    return {
+      draft,
+      factualClaims: familyBankClaims(entry),
+      authoring: {
+        concept: entry.brief,
+        distractorRationale: familyBankRationale(entry, draft),
+        bankDirect: true,
+      },
     };
   }
 
