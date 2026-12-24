@@ -1,0 +1,4 @@
+# Frontend tests that fail on `main`. TESTING.md, "Tests on GitHub", has the rules.
+
+frontend/src/test/copy-standards.test.ts › one numeral system, everywhere › uses Western digits — no Arabic-Indic numerals in any surface
+frontend/src/test/unified-preflight.test.tsx › challenge preflight › renders the bomb card's numerals in an LTR bdi

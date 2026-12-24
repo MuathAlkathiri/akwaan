@@ -1,4 +1,4 @@
-import { inboxSection, sortInbox } from './review-inbox';
+import { inboxSection, retryCanSucceed, sortInbox } from './review-inbox';
 import type { InboxEntry, InboxSection } from './review-inbox';
 
 describe('review inbox', () => {
@@ -80,4 +80,34 @@ describe('review inbox', () => {
       ]).map((x) => x.candidateId),
     ).toEqual(['a0', 'a1', 'a2', 'b1', 'failed', 'work']);
   });
+
+  it.each([
+    // Another question, or a closed place: lifted without a new revision.
+    ['DUPLICATE_HISTORICAL_CONTENT', true],
+    ['DUPLICATE_HISTORICAL_DRAFT', true],
+    ['DUPLICATE_APPROVED_CANDIDATE', true],
+    ['HISTORICAL_DUPLICATE_OR_OVERLAP', true],
+    ['DUPLICATE_IN_BATCH', true],
+    ['CHALLENGE_TYPE_EXCLUDED_BY_SCOPE', true],
+    ['COMPATIBLE_CHALLENGE_TYPE_ARCHIVED', true],
+    ['CONTENT_SCOPE_ARCHIVED', true],
+    ['CONTENT_WORLD_ARCHIVED', true],
+    // Needs the owner's «مو مكرر» on the question's page.
+    ['POTENTIAL_OVERLAP_HISTORICAL_CONTENT', false],
+    ['OVERLAP_ACKNOWLEDGMENT_REQUIRED', false],
+    ['OVERLAP_EVIDENCE_UNVERIFIABLE', false],
+    // About the question itself.
+    ['ANSWER_KEY_NOT_IN_LIBRARY', false],
+    ['ANSWER_KEY_AMBIGUOUS', false],
+    ['ANSWER_KIND_MISMATCH', false],
+    ['MENTIONS_ISRAEL', false],
+    ['ANSWER_LEAKAGE', false],
+    ['DUPLICATE_ACCEPTED_ANSWER', false],
+    ['DUPLICATE_ANSWER_OPTION_ID', false],
+  ])(
+    'whether the same accept can end differently after %s: %s',
+    (code, can) => {
+      expect(retryCanSucceed(code)).toBe(can);
+    },
+  );
 });

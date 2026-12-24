@@ -525,13 +525,14 @@ export function extractSemanticTarget(
   if (mode === ChallengeAnswerMode.TOP_5) {
     const mech = input.mechanicPayload as
       | {
-          entries?: Array<{ title?: string; rank?: number | null }>;
+          entries?: Array<{ label?: unknown; rank?: number | null }>;
         }
       | undefined;
     const ranked = (mech?.entries ?? [])
       .filter((e) => typeof e.rank === 'number' && e.rank >= 1 && e.rank <= 5)
       .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
-      .map((e) => normalizeAnswer(e.title ?? ''));
+      .map((e) => normalizeAnswer(extractText(e.label)))
+      .filter(Boolean);
 
     if (ranked.length > 0) {
       return {
@@ -592,6 +593,16 @@ export function closestReferenceIdentity(
   return null;
 }
 
+/** What each asset shows: its declared subject, or else its file. */
+const mediaKeysOf = (
+  assets: NonNullable<RawContentItemInput['media']>['assets'],
+): string[] =>
+  (assets ?? []).flatMap((asset) => {
+    const explicitSubject = asset.subject || asset.title || asset.label;
+    if (explicitSubject) return [normalizeAnswer(explicitSubject)];
+    return asset.url ? [cleanMediaSubjectKey(asset.url)] : [];
+  });
+
 /**
  * Extract the MechanicPayloadIdentity.
  */
@@ -602,19 +613,11 @@ export function extractMechanicPayloadIdentity(
   const mode = (answer?.mode ?? 'unknown') as ChallengeAnswerMode | string;
 
   // Media subjects extraction
-  const mediaSubjectKeys: string[] = [];
-  const assets = [
-    ...(input.media?.assets ?? []),
-    ...(input.revealMedia?.assets ?? []),
+  const questionPictureKeys = mediaKeysOf(input.media?.assets);
+  const mediaSubjectKeys = [
+    ...questionPictureKeys,
+    ...mediaKeysOf(input.revealMedia?.assets),
   ];
-  for (const asset of assets) {
-    const explicitSubject = asset.subject || asset.title || asset.label;
-    if (explicitSubject) {
-      mediaSubjectKeys.push(normalizeAnswer(explicitSubject));
-    } else if (asset.url) {
-      mediaSubjectKeys.push(cleanMediaSubjectKey(asset.url));
-    }
-  }
 
   if (mode === ChallengeAnswerMode.VOTE) {
     const rawOptions = answer?.options;
@@ -672,6 +675,10 @@ export function extractMechanicPayloadIdentity(
       numericSpec: { value: val, tolerance: tol },
       mediaSubjectKeys:
         mediaSubjectKeys.length > 0 ? mediaSubjectKeys : undefined,
+      questionPictureKeys: questionPictureKeys.length
+        ? questionPictureKeys
+        : undefined,
+      pictureSubject: normalizeAnswer(input.pictureSubject ?? '') || undefined,
     };
   }
 
@@ -753,6 +760,20 @@ export function extractMechanicPayloadIdentity(
       mediaSubjectKeys:
         mediaSubjectKeys.length > 0 ? mediaSubjectKeys : undefined,
     };
+  }
+
+  if (mode === ChallengeAnswerMode.TOP_5) {
+    const ranking = rankingWords(
+      (input.mechanicPayload as { title?: unknown } | undefined)?.title,
+    );
+    if (ranking) {
+      return {
+        answerMode: mode,
+        structureKey: `${TOP5_RANKING_KEY}${ranking}`,
+        mediaSubjectKeys:
+          mediaSubjectKeys.length > 0 ? mediaSubjectKeys : undefined,
+      };
+    }
   }
 
   return {
@@ -876,6 +897,23 @@ const fcCardEntityOf = (identity: ContentIdentity): string | null => {
     : null;
 };
 
+/**
+ * How an أفضل 5 card drawn from a ranked table is marked
+ * (`football/top5-facts.ts`): `composed:top5:<table>:<the day it was read>`.
+ */
+const TOP5_TABLE_ENTITY_PREFIX = `${COMPOSED_ENTITY_PREFIX}top5:`;
+
+/** The table alone: read again on another day, it asks the same question. */
+const top5TableOf = (identity: ContentIdentity): string | null => {
+  const entityId = identity.metadata?.entityId;
+  return typeof entityId === 'string' &&
+    entityId.startsWith(TOP5_TABLE_ENTITY_PREFIX)
+    ? entityId
+        .slice(TOP5_TABLE_ENTITY_PREFIX.length)
+        .replace(/:\d{4}-\d{2}-\d{2}$/, '')
+    : null;
+};
+
 /** Every answer an item accepts, folded: its accepted forms and its target. */
 const answerForms = (identity: ContentIdentity): Set<string> =>
   new Set(
@@ -903,6 +941,46 @@ const promptNamesSourcedSubject = (
   return `-${sourcedSlug(prompt)}-`.includes(`-${subject}-`);
 };
 
+/**
+ * «هذا القميص …», «هالشعار …»: words that point at the picture shown. «هذا
+ * الموسم» points at a time, and «هالاند» is a name. Read on a folded prompt.
+ */
+const POINTS_AT_PICTURE =
+  /(?:^|\s)(?:[وفبلك]?هذ[اهي](?!\s+ال(?:موسم|سنه|عام|شهر|اسبوع|يوم)(?=\s|$))|هال(?!اند|يوود|وين|يبيل)\p{L}{2,})(?=\s|$)/u;
+
+/**
+ * Whether a مين أقرب question asks for a number about a photograph, found or
+ * still to be found. Drawn pictures, bank entries and cards carry an entity,
+ * and voices and colours are read by their part: each has its own check.
+ */
+const asksNumberOfPicture = ({
+  mechanicPayload,
+  metadata,
+  cognitiveTask,
+}: ContentIdentity): boolean =>
+  mechanicPayload.answerMode === ChallengeAnswerMode.CLOSEST &&
+  !metadata?.entityId &&
+  !/^closest:(?:voice|colour):/.test(mechanicPayload.structureKey) &&
+  Boolean(
+    mechanicPayload.questionPictureKeys?.length ||
+    mechanicPayload.pictureSubject,
+  ) &&
+  POINTS_AT_PICTURE.test(cognitiveTask.normalizedStemPrompt ?? '');
+
+/** One file, or two requests for one subject. */
+const showsSamePicture = (a: ContentIdentity, b: ContentIdentity): boolean => {
+  const [left, right] = [a.mechanicPayload, b.mechanicPayload];
+  return (
+    (left.pictureSubject !== undefined &&
+      left.pictureSubject === right.pictureSubject) ||
+    Boolean(
+      left.questionPictureKeys?.some((key) =>
+        right.questionPictureKeys?.includes(key),
+      ),
+    )
+  );
+};
+
 /** Words of a question that say what it is about: no short particles. */
 const questionWords = (identity: ContentIdentity): Set<string> =>
   new Set(
@@ -910,6 +988,29 @@ const questionWords = (identity: ContentIdentity): Set<string> =>
       .split(/[^\p{L}\p{N}]+/u)
       .filter((word) => word.length >= 3),
   );
+
+/** «المنتخبات», «للأهداف» and «بالألقاب» are read as the word itself. */
+const withoutArticle = (word: string): string =>
+  word.replace(/^(?:[وفبك]?ال|لل)(?=\p{L}{3})/u, '');
+
+/** Opens the structure key of an أفضل 5 card whose title says what it ranks. */
+const TOP5_RANKING_KEY = 'top_5:';
+
+/** Words a ranking's title carries that say nothing about what it ranks. */
+const RANKING_FILLER = new Set(['في', 'من', 'على', '5'].map(normalizeAnswer));
+
+/**
+ * What an أفضل 5 card ranks: the words of the title players read, in no order.
+ * «في تاريخ …» is left out: a ranking that names no season is for all time.
+ */
+const rankingWords = (title: unknown): string => {
+  const words = normalizeAnswer(extractText(title))
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((word) => word && !RANKING_FILLER.has(word))
+    .map(withoutArticle)
+    .filter((word) => !word.startsWith('تاريخ'));
+  return [...new Set(words)].sort().join(' ');
+};
 
 /**
  * Words that say which quantity a مين أقرب question asks for. The film or game
@@ -923,7 +1024,7 @@ const quantityWords = (identity: ContentIdentity): Set<string> => {
     normalizeAnswer(raw.replace(/«[^»]*»|\([^)]*\)/g, ' '))
       .split(/[^\p{L}\p{N}]+/u)
       .filter((word) => word.length >= 3)
-      .map((word) => word.replace(/^(?:[وفبك]?ال|لل)(?=\p{L}{3})/u, '')),
+      .map(withoutArticle),
   );
 };
 
@@ -1130,6 +1231,34 @@ export function compareContentIdentities(
     };
   }
 
+  // أفضل 5: the question is the ranking, and the names on the card are only
+  // its answer. The same five clubs lead «النقاط», «الانتصارات» and «الأهداف»,
+  // and those are three questions (owner, ENGINE-OWNER-FLOW §3). One table is
+  // one ranking on whatever day it was read; so is one title.
+  const rankingA = a.mechanicPayload.structureKey;
+  const rankingB = b.mechanicPayload.structureKey;
+  if (
+    rankingA.startsWith(TOP5_RANKING_KEY) &&
+    rankingB.startsWith(TOP5_RANKING_KEY)
+  ) {
+    const table = top5TableOf(a);
+    const same =
+      (table !== null && table === top5TableOf(b)) || rankingA === rankingB;
+    return {
+      result: same ? 'DUPLICATE' : 'DISTINCT',
+      reasonCode: same ? 'SAME_RANKING' : 'DISTINCT_RANKING',
+      explanation: same
+        ? 'Both cards ask for the same ranking.'
+        : 'Two rankings are two questions, even with the same names.',
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask: 'MATCH',
+        mechanicPayload: same ? 'MATCH' : 'MISMATCH',
+      },
+      isCrossScope,
+    };
+  }
+
   // 1a. لا تحرقها (owner, Gate 1, 2026-12-10): a dish is its name and its
   // eight cards. Two different dishes are two questions. The same dish comes
   // back as a new question only when at least three of its eight cards
@@ -1254,6 +1383,29 @@ export function compareContentIdentities(
         semanticTarget: 'UNKNOWN',
         cognitiveTask: 'MISMATCH',
         mechanicPayload: 'UNKNOWN',
+      },
+      isCrossScope,
+    };
+  }
+
+  // 1b''. «هذا القميص لُبس في أي موسم؟» is asked of its picture, and a year is
+  // not its subject. Two pictures are two questions even when both answers are
+  // 2019: الهلال's home and away shirts (production, 2026-12-23: the second was
+  // accepted by the owner and refused here). The same picture twice goes on.
+  if (
+    asksNumberOfPicture(a) &&
+    asksNumberOfPicture(b) &&
+    !showsSamePicture(a, b)
+  ) {
+    return {
+      result: 'DISTINCT',
+      reasonCode: 'DISTINCT_PICTURE',
+      explanation:
+        'Each question asks for a number about its own picture, and the pictures differ.',
+      dimensions: {
+        semanticTarget: 'UNKNOWN',
+        cognitiveTask: 'MATCH',
+        mechanicPayload: 'MISMATCH',
       },
       isCrossScope,
     };

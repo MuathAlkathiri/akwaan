@@ -439,6 +439,13 @@ const mockJobStatus = (
   ...overrides,
 });
 
+/** The button shows up a render after the jobs do, and is disabled while a page loads. */
+const pressLoadMoreJobs = async () => {
+  const button = await screen.findByTestId("button-load-more-jobs");
+  await waitFor(() => expect(button).toBeEnabled());
+  fireEvent.click(button);
+};
+
 describe("Admin Content Generation Studio — Phase B UI", () => {
   beforeEach(() => {
     window.sessionStorage.clear();
@@ -841,16 +848,16 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     expect(screen.getByText("جاري تحميل سجل الدفعات...")).toBeInTheDocument();
     await act(async () => resolveFirst({ items: [first], nextCursor: "cursor-1" }));
     await screen.findByTestId("job-row-first");
-    fireEvent.click(screen.getByTestId("button-load-more-jobs"));
+    await pressLoadMoreJobs();
     await screen.findByTestId("jobs-feedback-banner");
     expect(screen.getByTestId("job-row-first")).toBeInTheDocument();
-    fireEvent.click(screen.getByTestId("button-load-more-jobs"));
+    await pressLoadMoreJobs();
     await screen.findByTestId("job-row-second");
     expect(screen.getAllByTestId("job-row-first")).toHaveLength(1);
     expect(list).toHaveBeenNthCalledWith(2, { limit: 20, cursor: "cursor-1", status: undefined });
     expect(list).toHaveBeenNthCalledWith(3, { limit: 20, cursor: "cursor-1", status: undefined });
     expect(screen.getByTestId("job-detail-inspector")).toHaveTextContent("overwatch");
-    fireEvent.click(screen.getByTestId("button-load-more-jobs"));
+    await pressLoadMoreJobs();
     await waitFor(() => expect(screen.queryByTestId("button-load-more-jobs")).not.toBeInTheDocument());
     expect(list).toHaveBeenNthCalledWith(4, { limit: 20, cursor: "cursor-2", status: undefined });
     expect(screen.getByTestId("job-row-first")).toBeInTheDocument();
@@ -917,7 +924,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     vi.spyOn(api, "getJobStatus").mockResolvedValue(first);
     render(<WithQueryClient><JobsHistoryPanel selectedJobId="first" onSelectJobId={vi.fn()} onHandoffToReview={vi.fn()} /></WithQueryClient>);
     await screen.findByTestId("job-row-first");
-    fireEvent.click(screen.getByTestId("button-load-more-jobs"));
+    await pressLoadMoreJobs();
     await screen.findByTestId("job-row-second");
     fireEvent.click(screen.getByTestId("button-refresh-jobs"));
     await waitFor(() => expect(list).toHaveBeenCalledTimes(4));
@@ -951,7 +958,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     vi.spyOn(api, "getJobStatus").mockResolvedValue(a);
     render(<WithQueryClient><JobsHistoryPanel selectedJobId="a" onSelectJobId={vi.fn()} onHandoffToReview={vi.fn()} /></WithQueryClient>);
     await screen.findByTestId("job-row-a");
-    fireEvent.click(screen.getByTestId("button-load-more-jobs"));
+    await pressLoadMoreJobs();
     await screen.findByTestId("job-row-b");
     refreshed = true;
     fireEvent.click(screen.getByTestId("button-refresh-jobs"));
@@ -978,7 +985,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     vi.spyOn(api, "getJobStatus").mockResolvedValue(a);
     render(<WithQueryClient><JobsHistoryPanel selectedJobId="a" onSelectJobId={vi.fn()} onHandoffToReview={vi.fn()} /></WithQueryClient>);
     await screen.findByTestId("job-row-a");
-    fireEvent.click(screen.getByTestId("button-load-more-jobs"));
+    await pressLoadMoreJobs();
     await screen.findByTestId("job-row-b");
     refreshed = true;
     fireEvent.click(screen.getByTestId("button-refresh-jobs"));
@@ -1019,7 +1026,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     vi.spyOn(api, "getJobStatus").mockResolvedValue(active);
     render(<WithQueryClient><JobsHistoryPanel selectedJobId="active" onSelectJobId={vi.fn()} onHandoffToReview={vi.fn()} /></WithQueryClient>);
     await screen.findByTestId("job-row-active");
-    fireEvent.click(screen.getByTestId("button-load-more-jobs"));
+    await pressLoadMoreJobs();
     await screen.findByTestId("job-row-older");
     await waitFor(() => expect(olderReads).toBeGreaterThanOrEqual(2), { timeout: 5000 });
     expect(list.mock.calls.filter(([params]) => !params?.cursor).length).toBeGreaterThanOrEqual(2);
@@ -1039,7 +1046,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     vi.spyOn(api, "getJobStatus").mockResolvedValue(active);
     render(<WithQueryClient><JobsHistoryPanel selectedJobId={active.jobId} onSelectJobId={vi.fn()} onHandoffToReview={vi.fn()} /></WithQueryClient>);
     await screen.findByTestId("job-row-active-slow-page");
-    fireEvent.click(screen.getByTestId("button-load-more-jobs"));
+    await pressLoadMoreJobs();
     await screen.findByTestId("job-row-older-slow-page");
     await waitFor(() => expect(pageReads).toBe(2), { timeout: 5000 });
     await waitFor(() => expect(screen.getByTestId("button-load-more-jobs")).toBeEnabled(), { timeout: 5500 });
@@ -1062,7 +1069,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     vi.spyOn(api, "getJobStatus").mockResolvedValue(active);
     render(<WithQueryClient><JobsHistoryPanel selectedJobId={active.jobId} onSelectJobId={vi.fn()} onHandoffToReview={vi.fn()} /></WithQueryClient>);
     await screen.findByTestId("job-row-before-filter");
-    fireEvent.click(screen.getByTestId("button-load-more-jobs"));
+    await pressLoadMoreJobs();
     await screen.findByTestId("job-row-old-page");
     fireEvent.click(screen.getByTestId("button-refresh-jobs"));
     await waitFor(() => expect(resolveRebuild).toBeTypeOf("function"));
@@ -1092,7 +1099,7 @@ describe("Admin Content Generation Studio — Phase B UI", () => {
     vi.spyOn(api, "getJobStatus").mockResolvedValue(a);
     render(<WithQueryClient><JobsHistoryPanel selectedJobId="a" onSelectJobId={vi.fn()} onHandoffToReview={vi.fn()} /></WithQueryClient>);
     await screen.findByTestId("job-row-a");
-    fireEvent.click(screen.getByTestId("button-load-more-jobs"));
+    await pressLoadMoreJobs();
     await screen.findByTestId("job-row-b");
     fireEvent.click(screen.getByTestId("button-refresh-jobs"));
     await waitFor(() => expect(resolveOld).toBeTypeOf("function"));

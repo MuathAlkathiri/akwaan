@@ -16,6 +16,7 @@ import {
 } from '../fixtures/integration.fixture';
 import { productionMechanicFixture } from '../fixtures/production-mechanic.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
@@ -126,6 +127,7 @@ describe('voice-mimic background judging integration', () => {
     });
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = await currentUserId();
+    await giveMatchTokens(app, controllerId);
     ({ worldId, scopeIds } = await seedWorld());
   }, 240_000);
 
@@ -140,7 +142,6 @@ describe('voice-mimic background judging integration', () => {
    */
   beforeEach(async () => {
     await database.collection('content_exposures').deleteMany({});
-    await database.collection('free_match_claims').deleteMany({});
     calls = [];
     app.get(ConfigService).set('VOICE_CLIP_SAVING_ENABLED', 'false');
   });

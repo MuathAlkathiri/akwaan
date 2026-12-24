@@ -152,6 +152,31 @@ describe('the Anthropic provider', () => {
     ).rejects.toBeInstanceOf(OpenRouterTimeoutError);
   });
 
+  it.each([
+    ['at the limit it names', { timeoutMs: 280_000 }, 280_000],
+    ['after two minutes when it names none', {}, 120_000],
+  ])('cuts a call nobody answers %s', async (_name, limit, cutAt) => {
+    jest.useFakeTimers();
+    try {
+      const silent = (_url: string, init: RequestInit) =>
+        new Promise((_resolve, reject) => {
+          init.signal!.addEventListener('abort', () =>
+            reject(new Error('aborted')),
+          );
+        });
+      let cut: unknown;
+      void new AnthropicAiProvider(config(), silent as never)
+        .generateText({ prompt: 'p', ...limit })
+        .catch((error: unknown) => (cut = error));
+      await jest.advanceTimersByTimeAsync(cutAt - 1);
+      expect(cut).toBeUndefined();
+      await jest.advanceTimersByTimeAsync(1);
+      expect(cut).toBeInstanceOf(OpenRouterTimeoutError);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('reports usage under the names the engine bills on', async () => {
     const f = answered(plain);
     const result = await new AnthropicAiProvider(

@@ -9,6 +9,7 @@ import { AiProvider } from '../../ai-agent/domain/ai-provider.interface';
 import {
   AmbiguousProviderOutcomeError,
   ENGINE_AI_PROVIDER,
+  GENERATION_REQUEST_TIMEOUT_MS,
   LeaseLostError,
   outputTokensExhaustion,
   ProviderOutputTokensExhaustedError,
@@ -3343,6 +3344,7 @@ export class CandidateGeneratorService {
           // provider may bill for more output than the budget committed, and the
           // cap is checked when money is reserved, not when it is settled.
           maxOutputTokens: outputTokenBudget,
+          timeoutMs: GENERATION_REQUEST_TIMEOUT_MS,
         });
         raw = result.text;
         providerDiagnostics = (

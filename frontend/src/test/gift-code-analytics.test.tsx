@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -98,7 +98,10 @@ describe.each(FIELDS)("counting a code redeemed in $name", (place) => {
     fireEvent.change(await screen.findByLabelText(place.field), {
       target: { value: "PRIZE" },
     });
-    fireEvent.click(screen.getByRole("button", { name: place.send }));
+    // The buy panel's button stays disabled while the first price loads.
+    const send = screen.getByRole("button", { name: place.send });
+    await waitFor(() => expect(send).toBeEnabled());
+    fireEvent.click(send);
   };
 
   it("sends one event, with no code or account in it", async () => {

@@ -14,6 +14,7 @@ import {
 } from '../fixtures/integration.fixture';
 import { productionMechanicFixture } from '../fixtures/production-mechanic.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
@@ -89,6 +90,7 @@ describe('match replay integration', () => {
     });
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = await currentUserId();
+    await giveMatchTokens(app, controllerId);
     ({ worldId, scopeIds } = await seedWorld());
   }, 240_000);
 
@@ -99,17 +101,10 @@ describe('match replay integration', () => {
    * account, so the per-account no-repeat rule would legitimately exhaust the
    * seeded content partway through. That rule has its own suite; this one is about
    * abort and launch-time recovery, so each scenario starts as a first-time
-   * account would. Tokens likewise: creating a Match spends one.
+   * account would.
    */
   beforeEach(async () => {
     await database.collection('content_exposures').deleteMany({});
-    await database
-      .collection('token_balances')
-      .updateOne(
-        { accountId: controllerId },
-        { $set: { balance: 10 } },
-        { upsert: true },
-      );
   });
 
   afterAll(async () => {

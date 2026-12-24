@@ -479,6 +479,11 @@ function namesOf(value: unknown): string[] | undefined {
   return names.length ? names : undefined;
 }
 
+/** What the question's picture is to show, found or still to be found. */
+export const questionPictureSubjectOf = (
+  authoring: unknown,
+): string | undefined => mediaIntentOf(authoring, 'item-image')?.subject;
+
 /** The intent recorded for a slot, if the authoring metadata carries one. */
 export function mediaIntentOf(
   authoring: unknown,

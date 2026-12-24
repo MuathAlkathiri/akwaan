@@ -1795,3 +1795,336 @@ describe('مين أقرب questions of one family with one number', () => {
     ).toBe('DUPLICATE');
   });
 });
+
+describe('أفضل 5: the ranking is the question, not the names on the card', () => {
+  const FIVE = ['الهلال', 'النصر', 'الاتحاد', 'الأهلي', 'الشباب'];
+  const card = (
+    title: string,
+    over: { names?: string[]; entityId?: string } = {},
+  ): RawContentItemInput => ({
+    scopeKey: 'saudi-league',
+    // Older items ask something else here. Players read the title.
+    prompt: 'أيٌّ من هذه الأندية يقع ضمن المراكز الأولى؟',
+    answerPayload: { mode: ChallengeAnswerMode.TOP_5 },
+    mechanicPayload: {
+      variant: 'keep-or-give',
+      title,
+      entries: [
+        ...(over.names ?? FIVE),
+        'ضمك',
+        'أبها',
+        'الحزم',
+        'الرائد',
+        'الفتح',
+      ].map((label, index) => ({
+        id: `e${index}`,
+        label,
+        rank: index < 5 ? index + 1 : null,
+      })),
+    },
+    ...(over.entityId ? { metadata: { entityId: over.entityId } } : {}),
+  });
+  const verdict = (a: RawContentItemInput, b: RawContentItemInput) => {
+    const left = extractContentIdentity(a);
+    const right = extractContentIdentity(b);
+    const read = (x: typeof left, y: typeof left) =>
+      applyDuplicateRule('top-5', x, y, compareContentIdentities(x, y)).result;
+    expect(read(left, right)).toBe(read(right, left));
+    return read(left, right);
+  };
+  const answer = (item: RawContentItemInput) =>
+    extractContentIdentity(item).semanticTarget.normalizedValue;
+  const POINTS = 'أفضل 5 أندية في تاريخ دوري المحترفين السعودي (مجموع النقاط)';
+
+  it('reads the five names from `label`, where every card keeps them', () => {
+    expect(answer(card(POINTS))).toBe('هلال > نصر > اتحاد > اهلي > شباب');
+    // A card nobody can read has no answer, not four separators.
+    expect(answer(card(POINTS, { names: ['', '', '', '', ''] }))).toBe('');
+  });
+
+  it('lets the same five answer another measure or another season', () => {
+    expect(
+      verdict(
+        card(POINTS),
+        card('أفضل 5 أندية في تاريخ دوري المحترفين السعودي (عدد الانتصارات)'),
+      ),
+    ).toBe('DISTINCT');
+    expect(
+      verdict(
+        card('أكثر ٥ أندية تسجيلًا للأهداف في الدوري السعودي موسم ٢٠١٧/١٨'),
+        card('أكثر ٥ أندية تسجيلًا للأهداف في الدوري السعودي موسم ٢٠١٨/١٩'),
+      ),
+    ).toBe('DISTINCT');
+  });
+
+  it('calls the same ranking a repeat, whatever the digits or the order now', () => {
+    expect(
+      verdict(
+        card('أكثر ٥ أندية تسجيلًا للأهداف في الدوري السعودي موسم ٢٠١٨/١٩'),
+        card('أكثر 5 أندية تسجيلًا للأهداف في الدوري السعودي موسم 2018/19', {
+          names: ['الهلال', 'النصر', 'الاتحاد', 'الشباب', 'الأهلي'],
+        }),
+      ),
+    ).toBe('DUPLICATE');
+  });
+
+  it('knows an engine table by its key, not by the day it was read', () => {
+    const table = (key: string, title: string, day = '2026-11-30') =>
+      card(title, { entityId: `composed:top5:${key}:${day}` });
+    const GOALS = 'أكثر ٥ أندية تسجيلًا للأهداف في الدوري السعودي موسم ٢٠١٨/١٩';
+    expect(
+      verdict(
+        table('saudi-2018-19-gf', GOALS),
+        // The engine's wording of a table may change; its question does not.
+        table('saudi-2018-19-gf', 'الأندية الأكثر تهديفًا', '2027-05-01'),
+      ),
+    ).toBe('DUPLICATE');
+    expect(
+      verdict(
+        table('saudi-2018-19-gf', GOALS),
+        table(
+          'saudi-2017-18-gf',
+          'أكثر ٥ أندية تسجيلًا للأهداف في الدوري السعودي موسم ٢٠١٧/١٨',
+        ),
+      ),
+    ).toBe('DISTINCT');
+    // Two tables that read as one question to a player are one question.
+    expect(
+      verdict(table('saudi-2018-19-gf', GOALS), table('another-key', GOALS)),
+    ).toBe('DUPLICATE');
+  });
+
+  it('reads «في تاريخ …» as no season, and any other word as another ranking', () => {
+    expect(
+      verdict(
+        card('أكثر المنتخبات تسجيلًا للأهداف في تاريخ كأس العالم', {
+          entityId: 'composed:top5:wc-team-goals:2026-12-15',
+        }),
+        card('أكثر منتخبات كأس العالم تسجيلًا للأهداف'),
+      ),
+    ).toBe('DUPLICATE');
+    expect(
+      verdict(
+        card('أكثر اللاعبين حصولًا على البطاقات الحمراء'),
+        card('أكثر اللاعبين حصولًا للبطاقات الحمراء تاريخيًا'),
+      ),
+    ).toBe('DUPLICATE');
+    expect(
+      verdict(
+        card('اللاعبون الأكثر خوضًا للمباريات في السيريا أي'),
+        card('اللاعبون الأجانب الأكثر خوضًا للمباريات في السيريا أي'),
+      ),
+    ).toBe('DISTINCT');
+  });
+
+  it('never reads a card without a title as a ranking', () => {
+    const compare = (a: RawContentItemInput, b: RawContentItemInput) =>
+      compareContentIdentities(
+        extractContentIdentity(a),
+        extractContentIdentity(b),
+      );
+    const OTHER_FIVE = ['ميسي', 'رونالدو', 'نيمار', 'مبابي', 'هالاند'];
+    // No title, or one that names nothing: «5», «في تاريخ».
+    for (const title of ['', '  ', '٥', 'في تاريخ']) {
+      const untitled = card(title);
+      expect(
+        extractContentIdentity(untitled).mechanicPayload.structureKey,
+      ).toBe('generic:top_5');
+      for (const other of [
+        card(title, { names: OTHER_FIVE }),
+        card(POINTS, { names: OTHER_FIVE }),
+      ]) {
+        for (const [a, b] of [
+          [untitled, other],
+          [other, untitled],
+        ]) {
+          const { result, reasonCode } = compare(a, b);
+          expect(result).not.toBe('DUPLICATE');
+          expect(['SAME_RANKING', 'DISTINCT_RANKING']).not.toContain(
+            reasonCode,
+          );
+        }
+      }
+      // The same card twice is still a repeat, by its names.
+      expect(verdict(untitled, card(title))).toBe('DUPLICATE');
+    }
+  });
+
+  it('compares a card with no entries without failing, by its title', () => {
+    const empty = (title: string): RawContentItemInput => ({
+      ...card(title),
+      mechanicPayload: { variant: 'keep-or-give', title },
+    });
+    expect(answer(empty(POINTS))).toBe('');
+    expect(verdict(empty(POINTS), card(POINTS))).toBe('DUPLICATE');
+    expect(
+      verdict(empty(''), { ...empty(''), prompt: 'مين هدافين كأس آسيا؟' }),
+    ).not.toBe('DUPLICATE');
+  });
+});
+
+describe('مين أقرب about a picture: the picture is the question', () => {
+  const shirt = (
+    over: { ar?: string; file?: string; subject?: string; value?: number } = {},
+  ): RawContentItemInput => ({
+    scopeKey: 'saudi-league',
+    prompt: {
+      ar: over.ar ?? 'هذا القميص الاحتياطي لُبس في أي موسم؟ (سنة بداية الموسم)',
+    },
+    answerPayload: {
+      mode: ChallengeAnswerMode.CLOSEST,
+      correctValue: over.value ?? 2019,
+    },
+    mechanicPayload: {
+      closestSlider: { mode: 'numeric-range', min: 2008, max: 2024, step: 1 },
+    },
+    ...(over.file
+      ? { media: { type: 'image', assets: [{ url: `/uploads/${over.file}` }] } }
+      : {}),
+    ...(over.subject ? { pictureSubject: over.subject } : {}),
+    metadata: { familyKey: 'kit-season' },
+  });
+  const verdict = (a: RawContentItemInput, b: RawContentItemInput) => {
+    const [left, right] = [
+      extractContentIdentity(a),
+      extractContentIdentity(b),
+    ];
+    const both = [
+      [left, right],
+      [right, left],
+    ].map(
+      ([x, y]) =>
+        applyDuplicateRule('closest', x, y, compareContentIdentities(x, y))
+          .result,
+    );
+    expect(both[0]).toBe(both[1]);
+    return both[0];
+  };
+  const HOME = 'هذا القميص الأساسي لُبس في أي موسم؟ (سنة بداية الموسم)';
+
+  it('tells two shirts of one season apart by their pictures', () => {
+    // Production, 2026-12-23: الهلال's home and away shirts of 2019. The owner
+    // accepted the second and the rule refused it.
+    expect(
+      verdict(
+        shirt({ ar: HOME, file: 'home.jpg' }),
+        shirt({ file: 'away.jpg' }),
+      ),
+    ).toBe('DISTINCT');
+    // Two clubs, one wording.
+    expect(
+      verdict(shirt({ file: 'hilal.jpg' }), shirt({ file: 'nassr.jpg' })),
+    ).toBe('DISTINCT');
+  });
+
+  it('does not call a shirt a repeat before its picture is found', () => {
+    expect(
+      verdict(
+        shirt({ subject: 'Al-Nassr FC 2019–20 away kit' }),
+        shirt({ file: 'hilal.jpg' }),
+      ),
+    ).toBe('DISTINCT');
+    expect(
+      verdict(
+        shirt({ subject: 'Al-Nassr FC 2019–20 away kit' }),
+        shirt({ subject: 'Al-Hilal SFC 2019–20 away kit' }),
+      ),
+    ).toBe('DISTINCT');
+  });
+
+  it('still calls one picture, or one subject asked for twice, a repeat', () => {
+    expect(
+      verdict(shirt({ ar: HOME, file: 'one.jpg' }), shirt({ file: 'one.jpg' })),
+    ).toBe('DUPLICATE');
+    expect(
+      verdict(
+        shirt({ subject: 'Al-Hilal SFC 2019–20 away kit' }),
+        shirt({ subject: 'Al-Hilal SFC 2019-20 away kit', file: 'x.jpg' }),
+      ),
+    ).toBe('DUPLICATE');
+  });
+
+  it('changes nothing for a question its picture only decorates', () => {
+    const seats = (file?: string) =>
+      shirt({ ar: 'كم تبلغ سعة ملعب الجوهرة في جدة؟', value: 62000, file });
+    expect(verdict(seats('a.jpg'), seats('b.jpg'))).toBe('DUPLICATE');
+    expect(verdict(seats(), seats())).toBe('DUPLICATE');
+    // A name that opens with «هال», and «هذا» before a time, point at nothing.
+    const missed = [
+      'كم هدفًا سجل إيرلينغ هالاند في موسمه الأول؟',
+      'كم فيلمًا أنتجت هاليوود في عام 2019؟',
+      'كم هدفًا سجل الهلال هذا الموسم؟',
+      'كم بطولة أقيمت في جدة هذه السنة؟',
+      'كم مباراة لعب النصر في هذا الأسبوع؟',
+    ].filter(
+      (ar) =>
+        verdict(shirt({ ar, file: 'a.jpg' }), shirt({ ar, file: 'b.jpg' })) !==
+        'DUPLICATE',
+    );
+    expect(missed).toEqual([]);
+    // Pointing at something in the words, with no picture at all.
+    const words = shirt({ ar: 'فاز الهلال بالدوري، كم لقب له بعد هذا الفوز؟' });
+    expect(verdict(words, words)).toBe('DUPLICATE');
+  });
+
+  it('does not read a picture shown with the answer as the question', () => {
+    // «هذا الفوز» is in the words; the picture only comes with the answer.
+    const words = (file: string): RawContentItemInput => ({
+      ...shirt({ ar: 'فاز الهلال بالدوري، كم لقب له بعد هذا الفوز؟' }),
+      revealMedia: { type: 'image', assets: [{ url: `/uploads/${file}` }] },
+    });
+    expect(verdict(words('a.jpg'), words('b.jpg'))).toBe('DUPLICATE');
+    // Two shirts stay two questions when one picture closes both.
+    const closing = (file: string): RawContentItemInput => ({
+      ...shirt({ file }),
+      revealMedia: { type: 'image', assets: [{ url: '/uploads/end.jpg' }] },
+    });
+    expect(verdict(closing('home.jpg'), closing('away.jpg'))).toBe('DISTINCT');
+  });
+
+  it('leaves questions with a key of their own to their own checks', () => {
+    const reason = (a: RawContentItemInput, b: RawContentItemInput) =>
+      compareContentIdentities(
+        extractContentIdentity(a),
+        extractContentIdentity(b),
+      ).reasonCode;
+    const marked = (entityId: string, file: string): RawContentItemInput => ({
+      ...shirt({ file, subject: file }),
+      metadata: { familyKey: 'kit-season', entityId },
+    });
+    const slid = (
+      closestSlider: Record<string, unknown>,
+      file: string,
+      notes?: string,
+    ): RawContentItemInput => ({
+      ...shirt({ file, subject: file }),
+      mechanicPayload: { closestSlider },
+      metadata: { familyKey: 'kit-season', ...(notes ? { notes } : {}) },
+    });
+    const voice = {
+      mode: 'voice-mimic',
+      characterOrSource: 'أبو سالم',
+      referenceTranscript: 'يا هلا والله',
+    };
+    const pairs = [
+      ['family-bank:kit-season:one', 'family-bank:kit-season:one'],
+      ['family-bank:kit-season:one', 'family-bank:kit-season:two'],
+      ['composed:fc:one', 'composed:fc:two'],
+      ['composed:one', 'composed:one'],
+      ['composed:one', 'composed:two'],
+    ].map(([one, two]) => [marked(one, 'a.jpg'), marked(two, 'b.jpg')]);
+    pairs.push(
+      [slid(voice, 'a.jpg'), slid(voice, 'b.jpg')],
+      [
+        slid({ mode: 'colour-hue' }, 'a.jpg', 'Colour target: شعار الهلال'),
+        slid({ mode: 'colour-hue' }, 'b.jpg', 'Colour target: شعار الهلال'),
+      ],
+      // One side alone is enough to stay out of the picture rule.
+      [marked('family-bank:kit-season:one', 'a.jpg'), shirt({ file: 'b.jpg' })],
+    );
+    for (const [a, b] of pairs) {
+      expect(reason(a, b)).not.toBe('DISTINCT_PICTURE');
+      expect(reason(b, a)).not.toBe('DISTINCT_PICTURE');
+    }
+  });
+});

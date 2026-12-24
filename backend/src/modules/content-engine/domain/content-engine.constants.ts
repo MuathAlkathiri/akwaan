@@ -195,6 +195,16 @@ export const isTerminal = (status: EngineJobStatus): boolean =>
 export const DEFAULT_LEASE_MS = 5 * 60_000;
 
 /**
+ * How long a call that writes questions may take: a batch of 30 can need about
+ * three minutes. Every other call keeps its own, shorter limit.
+ *
+ * Below 300 s on purpose. These calls do not stream, so the headers arrive only
+ * with the whole answer, and Node's fetch stops waiting for headers after 300 s.
+ * The run renews its lease while the call is in flight.
+ */
+export const GENERATION_REQUEST_TIMEOUT_MS = 280_000;
+
+/**
  * Hard retry ceiling. Every attempt reserves budget again, so an unbounded
  * retry loop is an unbounded bill — the cap and this number are one safety
  * mechanism, not two.

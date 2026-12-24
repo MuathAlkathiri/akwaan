@@ -212,3 +212,38 @@ describe('overlap acknowledgment fingerprints (R4-A)', () => {
     expect(overlap?.fingerprint).toBeUndefined();
   });
 });
+
+describe('a batch comparison made again reads the picture as the screen does', () => {
+  const shirt = (subject: string) => ({
+    draft: {
+      prompt: { ar: 'هذا القميص لُبس في أي موسم؟ (سنة بداية الموسم)' },
+      answerPayload: { mode: 'closest', correctValue: 2019 },
+      mechanicPayload: {
+        closestSlider: { mode: 'numeric-range', min: 2008, max: 2024, step: 1 },
+      },
+      metadata: { familyKey: 'kit-season' },
+    },
+    authoring: { mediaIntent: { slotKey: 'item-image', subject } },
+  });
+  const again = (one: string, two: string) => {
+    const [a, b] = [shirt(one), shirt(two)];
+    return compareBatchCandidates({
+      candidateDraft: a.draft,
+      candidateAuthoring: a.authoring,
+      referenceId: 'sibling',
+      referenceDraft: b.draft,
+      referenceAuthoring: b.authoring,
+      scopeKey: 'saudi-league',
+      mechanicKey: 'closest',
+    }).comparison.result;
+  };
+
+  it('tells two shirts apart, and one shirt asked for twice', () => {
+    expect(again('Al-Nassr 2019 away kit', 'Al-Hilal 2019 away kit')).toBe(
+      'DISTINCT',
+    );
+    expect(again('Al-Hilal 2019 away kit', 'Al-Hilal 2019 away kit')).toBe(
+      'DUPLICATE',
+    );
+  });
+});

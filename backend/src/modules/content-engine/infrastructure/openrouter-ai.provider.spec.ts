@@ -970,6 +970,31 @@ describe('provider billing ambiguity and error classification', () => {
     expect((thrown as OpenRouterTimeoutError).billingUnknown).toBe(true);
   });
 
+  it.each([
+    ['at the limit it names', { timeoutMs: 280_000 }, 280_000],
+    ['after two minutes when it names none', {}, 120_000],
+  ])('cuts a call nobody answers %s', async (_name, limit, cutAt) => {
+    jest.useFakeTimers();
+    try {
+      const silent = (_url: string, init: RequestInit) =>
+        new Promise((_resolve, reject) => {
+          init.signal!.addEventListener('abort', () =>
+            reject(new Error('aborted')),
+          );
+        });
+      let cut: unknown;
+      void new OpenRouterAiProvider(config(), silent as never)
+        .generateText({ ...request, ...limit })
+        .catch((error: unknown) => (cut = error));
+      await jest.advanceTimersByTimeAsync(cutAt - 1);
+      expect(cut).toBeUndefined();
+      await jest.advanceTimersByTimeAsync(1);
+      expect(cut).toBeInstanceOf(OpenRouterTimeoutError);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('classifies pre-dispatch UnclassifiedSchemaKeywordError as definitelyNotBilled: true without wrapping in OpenRouterTimeoutError or calling fetch', async () => {
     const fetchImpl = jest.fn() as unknown as typeof fetch;
     const provider = new OpenRouterAiProvider(config(), fetchImpl);

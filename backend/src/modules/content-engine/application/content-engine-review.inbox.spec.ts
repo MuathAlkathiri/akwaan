@@ -237,17 +237,15 @@ describe('the review inbox', () => {
         await build([candidate('c', over)]).service.inboxCards(['c'])
       )[0] as unknown as Row;
 
-    it('a real refusal of the question offers no retry; a passing one does', async () => {
-      expect(
-        await cardOf({
-          publishFailure: {
-            code: 'DUPLICATE_HISTORICAL_CONTENT',
-            message: 'x',
-            revision: 1,
-          },
-        }),
-      ).toMatchObject({
-        publishFailure: { code: 'DUPLICATE_HISTORICAL_CONTENT', retry: false },
+    it('a retry depends on what the refusal is about', async () => {
+      const refusal = (code: string) =>
+        cardOf({ publishFailure: { code, message: 'x', revision: 1 } });
+      expect(await refusal('MENTIONS_ISRAEL')).toMatchObject({
+        publishFailure: { code: 'MENTIONS_ISRAEL', retry: false },
+      });
+      // The other question can go; this one keeps its accept button.
+      expect(await refusal('DUPLICATE_HISTORICAL_CONTENT')).toMatchObject({
+        publishFailure: { code: 'DUPLICATE_HISTORICAL_CONTENT', retry: true },
       });
       for (const code of [
         'Conflict',
@@ -304,6 +302,22 @@ describe('the review inbox', () => {
         },
       };
       expect((await cardOf(edited)).publishFailure).toBeNull();
+    });
+  });
+
+  it('says only that compatibility has blockers, with no code and no English', async () => {
+    const { service } = await build([
+      candidate('c', {
+        compatibilityEvaluation: {
+          preDraft: {
+            blockers: [{ code: 'CONTENT_SCOPE_ARCHIVED', message: 'Archived' }],
+          },
+        },
+      }),
+    ]);
+    const [card] = (await service.inboxCards(['c'])) as unknown as Row[];
+    expect(card.reviewEligibility).toMatchObject({
+      quickReview: { reasons: ['التوافق فيه موانع.'] },
     });
   });
 

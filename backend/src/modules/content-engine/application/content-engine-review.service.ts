@@ -125,7 +125,13 @@ import {
   retryCanSucceed,
   sortInbox,
 } from '../domain/review-inbox';
-import { searchContradictionOf } from '../domain/search-contradiction';
+import {
+  type CheckingJob,
+  SEARCH_REFUSALS,
+  searchContradictionOf,
+  searchNotFinished,
+  searchRefusal,
+} from '../domain/search-contradiction';
 import {
   standingParkedFindings,
   statusAfterRescreen,
@@ -263,6 +269,7 @@ type PresentableJob = object & {
   worldKey: string;
   scopeKey: string;
   status: string;
+  cancellationRequested?: boolean;
   specVersion?: string | null;
   generationSpec?: unknown;
 };
@@ -1345,6 +1352,7 @@ export class ContentEngineReviewService {
     }
     if (directReview) {
       const refs = await this.references(current.jobId, current);
+      this.assertSearchSeen(current, refs.job, dto.searchContradictionShown);
       this.assertQuickReview(current, refs.job, { overlapAside: notDuplicate });
       await this.canonicalDto(current);
     } else {
@@ -1552,6 +1560,7 @@ export class ContentEngineReviewService {
               'Candidate target changed; reload before reviewing',
             );
           }
+          this.assertSearchSeen(fresh, job, dto.searchContradictionShown);
           if (directReview) {
             this.assertQuickReview(fresh, job, {
               overlapAside: notDuplicate,
@@ -2301,6 +2310,7 @@ export class ContentEngineReviewService {
     candidateId: string,
     expectedRevision: number,
     actor: AuthenticatedUser,
+    searchContradictionShown?: boolean,
   ) {
     const existing = await this.publications
       .findOne({ candidateId })
@@ -2379,6 +2389,7 @@ export class ContentEngineReviewService {
               'Candidate target changed; reload before creating a draft',
             );
           }
+          this.assertSearchSeen(locked, job, searchContradictionShown);
           const target = await resolveHistoricalTarget(
             this.connection.model<World>(World.name),
             this.connection.model<Scope>(Scope.name),
@@ -2551,6 +2562,7 @@ export class ContentEngineReviewService {
     candidateId: string,
     expectedRevision: number,
     actor: AuthenticatedUser,
+    searchContradictionShown?: boolean,
   ) {
     const current = await this.requireCandidate(candidateId);
     const publication = await this.publications
@@ -2632,6 +2644,7 @@ export class ContentEngineReviewService {
             job.mechanicKey !== refs.job.mechanicKey
           )
             throw new ConflictException('Candidate target changed');
+          this.assertSearchSeen(fresh, job, searchContradictionShown);
           await this.assertMediaReady(fresh, job);
           const target = await resolveHistoricalTarget(
             this.connection.model<World>(World.name),
@@ -2855,6 +2868,9 @@ export class ContentEngineReviewService {
               (!slot.review || slot.review.status === 'pending'),
           );
           if (composerPendingSlots.length > 0) {
+            // `approve` asks again; asked here so that a refusal leaves the picture as it was.
+            const { job } = await this.references(current.jobId, current);
+            this.assertSearchSeen(current, job, item.searchContradictionShown);
             if (!mediaReview) {
               throw new ServiceUnavailableException({
                 code: 'MEDIA_REVIEW_SERVICE_UNAVAILABLE',
@@ -2887,6 +2903,7 @@ export class ContentEngineReviewService {
                 expectedRevision: item.expectedRevision,
                 assessmentBasis: 'HUMAN_DIRECT_REVIEW',
                 readyPublicationAuthorized: true,
+                searchContradictionShown: item.searchContradictionShown,
               },
               actor,
             );
@@ -2896,6 +2913,7 @@ export class ContentEngineReviewService {
             item.candidateId,
             approved.reviewRevision,
             actor,
+            item.searchContradictionShown,
           );
         }
 
@@ -2904,6 +2922,7 @@ export class ContentEngineReviewService {
           item.candidateId,
           postDraft.reviewRevision,
           actor,
+          item.searchContradictionShown,
         );
 
         const publishedRecord = published as unknown as {
@@ -2928,7 +2947,13 @@ export class ContentEngineReviewService {
       } catch (error) {
         const { errorCode, errorMessage } = this.extractBulkError(error);
         const currentRevision = this.conflictRevision(error);
-        if (revisionChecked && currentRevision === undefined)
+        // About what the page showed, not about the question: kept beside it,
+        // the inbox would take «قبول» away from under the warning.
+        if (
+          revisionChecked &&
+          currentRevision === undefined &&
+          !(errorCode in SEARCH_REFUSALS)
+        )
           await this.recordPublishFailure(item.candidateId, {
             code: errorCode,
             message: errorMessage,
@@ -3874,6 +3899,24 @@ export class ContentEngineReviewService {
     });
   }
 
+  /**
+   * Owner (2026-12-22): a tap publishes a question the search disagrees with
+   * only when the page showed what it found, and no question before its own
+   * search has ended. Asked again at every step that leads to the game.
+   */
+  private assertSearchSeen(
+    candidate: Pick<EngineCandidateDocument, 'status' | 'factVerification'>,
+    job: CheckingJob,
+    contradictionShown: boolean | undefined,
+  ) {
+    const code = searchRefusal(candidate, job, contradictionShown);
+    if (!code) return;
+    const message = SEARCH_REFUSALS[code];
+    // Not a conflict: nothing about the question changed. The question's own
+    // page reads `issues` when a step after the approval fails.
+    throw new BadRequestException({ code, message, issues: [{ message }] });
+  }
+
   private assertDraftCreationSafety(candidate: EngineCandidateDocument) {
     if (!hasTrustedCandidateApproval(candidate)) {
       throw new ConflictException({
@@ -4741,6 +4784,8 @@ export class ContentEngineReviewService {
       reasons.push('المرشح ليس بانتظار المراجعة.');
     if (!job || targetResolutionError)
       reasons.push('تعذر التحقق من هدف المرشح.');
+    if (searchNotFinished(candidate, job))
+      reasons.push(SEARCH_REFUSALS.SEARCH_NOT_FINISHED);
     const draft = candidate.draft as {
       prompt?: { ar?: unknown };
       answerPayload?: unknown;
@@ -4954,9 +4999,8 @@ export class ContentEngineReviewService {
     )
       reasons.push('فحص التوافق ما اكتمل لهذا المرشح.');
     else if (compatibility.preDraft.blockers.length)
-      reasons.push(
-        `التوافق فيه موانع: ${(compatibility.preDraft.blockers as Array<{ code?: string; message?: string }>).map((blocker) => `${blocker.code ?? 'UNKNOWN'} (${blocker.message ?? ''})`).join('؛ ')}`,
-      );
+      // The question's page lists the blockers in their own panel.
+      reasons.push('التوافق فيه موانع.');
     const gate = this.overlapGate(
       (candidate.findings ?? []) as ScreenFinding[],
     );
@@ -5264,6 +5308,8 @@ export class ContentEngineReviewService {
     }
 
     const approvalBlockers: string[] = [];
+    if (searchNotFinished(candidate, job))
+      approvalBlockers.push(SEARCH_REFUSALS.SEARCH_NOT_FINISHED);
     if (
       job?.mechanicKey === 'marhala' &&
       !isMarhalaDifficulty(

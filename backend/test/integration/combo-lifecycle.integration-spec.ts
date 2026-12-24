@@ -14,6 +14,8 @@ import {
 } from '../fixtures/integration.fixture';
 import { productionMechanicFixture } from '../fixtures/production-mechanic.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
+import { waitForChallengeItemVisible } from '../helpers/ryo-reveal';
 import {
   COMBO_SLUG,
   ChallengeAnswerMode,
@@ -57,6 +59,10 @@ import {
   COMBO_RUN_HANDOVER_SECONDS,
   ComboPlannedQuestion,
 } from '../../src/modules/live-game-sessions/domain/combo-gameplay.plugin';
+import {
+  CHALLENGE_COUNT_LEAD_MS,
+  CHALLENGE_COUNT_MS,
+} from '../../src/modules/live-game-sessions/domain/challenge-count';
 
 /**
  * "الكومبو" on real replica-set Mongo.
@@ -104,6 +110,7 @@ describe('combo lifecycle integration', () => {
     });
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = await currentUserId();
+    await giveMatchTokens(app, controllerId);
     ({ worldId, scopeIds, foreignScopeId, foreignItemIds } = await seedWorld());
   }, 240_000);
 
@@ -117,6 +124,10 @@ describe('combo lifecycle integration', () => {
    * a real first-time account would have.
    */
   beforeEach(async () => {
+    // An earlier test's match is still running, and its next timer would record
+    // questions as shown in the middle of this one. Without its runtime the
+    // timer finds nothing to do.
+    await database.collection('gameplay_runtimes').deleteMany({});
     await database.collection('content_exposures').deleteMany({});
   });
 
@@ -729,12 +740,24 @@ describe('combo lifecycle integration', () => {
   };
 
   /**
-   * The normal path every gameplay test starts from: launched *and* presented,
-   * so the question is live and behaves exactly as it always has post-launch.
+   * Waits out the shared count before the first question: answers sent before
+   * the runtime's `visibleFrom` are refused, as on a real phone.
+   */
+  const firstQuestionUp = async (sessionId: string) => {
+    const { visibleFrom } = await runtimeStateOf(sessionId);
+    await waitForChallengeItemVisible(
+      typeof visibleFrom === 'string' ? visibleFrom : undefined,
+    );
+  };
+
+  /**
+   * The normal path every gameplay test starts from: launched, presented *and*
+   * past the opening count, so the question is live and takes answers.
    */
   const launchedCombo = async () => {
     const session = await launchCombo();
     await presentCombo(session.sessionId);
+    await firstQuestionUp(session.sessionId);
     return session;
   };
 
@@ -1396,9 +1419,15 @@ describe('combo lifecycle integration', () => {
       const activatedAt = new Date(
         activated.presentationActivatedAt as string,
       ).getTime();
-      // The full ~30s is measured from activation, never earlier than launch.
-      expect(deadline - activatedAt).toBeGreaterThanOrEqual(29_000);
-      expect(deadline - activatedAt).toBeLessThanOrEqual(31_000);
+      // The opening count runs from activation, and the full question clock
+      // starts when it ends: the count takes nothing from the players' time.
+      const visibleFrom = new Date(
+        activated.runtimeState.visibleFrom as string,
+      ).getTime();
+      expect(visibleFrom - activatedAt).toBe(
+        CHALLENGE_COUNT_LEAD_MS + CHALLENGE_COUNT_MS,
+      );
+      expect(deadline - visibleFrom).toBe(COMBO_QUESTION_SECONDS * 1000);
       expect(deadline).toBeGreaterThanOrEqual(launchDeadline);
       // Now the reducer arms it and the client sees the real question.
       expect(scheduler().armedKeyFor(sessionId)).toBeTruthy();
@@ -1467,6 +1496,7 @@ describe('combo lifecycle integration', () => {
       await createUnified(session.sessionId);
       await launch(session.sessionId);
       await presentCombo(session.sessionId);
+      await firstQuestionUp(session.sessionId);
       // [A1, A2, B1, B2]
       return session;
     };

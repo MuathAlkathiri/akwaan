@@ -1865,9 +1865,17 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
         ],
       },
     });
-    const oneTap = (candidateId: string, expectedRevision = 0) =>
+    const oneTap = (
+      candidateId: string,
+      expectedRevision = 0,
+      searchContradictionShown?: true,
+    ) =>
       review.bulkApproveAndPublish(
-        { candidates: [{ candidateId, expectedRevision }] },
+        {
+          candidates: [
+            { candidateId, expectedRevision, searchContradictionShown },
+          ],
+        },
         actor,
       );
 
@@ -1879,7 +1887,7 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
         await database
           .collection('engine_candidates')
           .updateOne({ candidateId: id }, { $set: searchDisagrees(state) });
-        const { results } = await oneTap(id);
+        const { results } = await oneTap(id, 0, true);
         expect(results).toEqual([
           { candidateId: id, status: 'approved', contentItemId: expect.any(String) },
         ]);
@@ -1895,6 +1903,26 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
       },
     );
 
+    it('refuses it, and writes nothing, when the page did not say it showed the warning', async () => {
+      await seedReviewCandidate('direct-unseen');
+      await database
+        .collection('engine_candidates')
+        .updateOne({ candidateId: 'direct-unseen' }, { $set: searchDisagrees('CONTRADICTED') });
+      const stored = () =>
+        database.collection('engine_candidates').findOne({ candidateId: 'direct-unseen' });
+      const before = await stored();
+      expect((await oneTap('direct-unseen')).results).toEqual([
+        {
+          candidateId: 'direct-unseen',
+          status: 'failed',
+          errorCode: 'SEARCH_CONTRADICTION_NOT_SHOWN',
+          errorMessage: expect.any(String),
+        },
+      ]);
+      expect(await stored()).toEqual(before);
+      expect(await database.collection('content_items').countDocuments()).toBe(0);
+    });
+
     it('publishes on retry a question accepted under the old rule', async () => {
       await seedReviewCandidate('direct-resumed');
       await database
@@ -1902,14 +1930,14 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
         .updateOne({ candidateId: 'direct-resumed' }, { $set: searchDisagrees('CONTRADICTED') });
       const approved = await review.approve(
         'direct-resumed',
-        { expectedRevision: 0, assessmentBasis: 'HUMAN_DIRECT_REVIEW', readyPublicationAuthorized: true },
+        { expectedRevision: 0, assessmentBasis: 'HUMAN_DIRECT_REVIEW', readyPublicationAuthorized: true, searchContradictionShown: true },
         actor,
       );
       // As the old rule recorded it: a disagreeing source alone was not called an override.
       await database
         .collection('engine_candidates')
         .updateOne({ candidateId: 'direct-resumed' }, { $set: { 'reviewDecision.automatedContradictionOverridden': false } });
-      expect((await oneTap('direct-resumed', approved.reviewRevision)).results[0].status).toBe('approved');
+      expect((await oneTap('direct-resumed', approved.reviewRevision, true)).results[0].status).toBe('approved');
       const saved = await database
         .collection('engine_candidates')
         .findOne({ candidateId: 'direct-resumed' });
@@ -1938,7 +1966,7 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
         reviewEvents: [],
         publishedContentItemId: null,
       });
-      expect((await oneTap('direct-duplicate')).results[0]).toMatchObject({
+      expect((await oneTap('direct-duplicate', 0, true)).results[0]).toMatchObject({
         status: 'failed',
         errorCode: 'DUPLICATE_HISTORICAL_CONTENT',
       });
@@ -5602,6 +5630,7 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
               factualOverrideCode: 'ACCEPTED_WITH_EVIDENCE',
               factualOverrideExplanation:
                 'Official Blizzard patch notes 2026 explicitly verify this character mechanic.',
+              searchContradictionShown: true,
             },
             actor,
           );
@@ -5646,6 +5675,7 @@ describe('Content Engine foundation (roadmap §30, Phase 1a)', () => {
             'safety-valid-override',
             2,
             actor,
+            true,
           );
           expect(draft.status).toBe('draft');
           expect(draft.alreadyCreated).toBe(false);

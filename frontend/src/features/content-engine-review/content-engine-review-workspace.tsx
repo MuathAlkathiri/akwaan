@@ -40,6 +40,7 @@ import { getMediaUrl } from "@/lib/api/media-url";
 import { CandidateMediaPanel } from "./candidate-media-panel";
 import { MediaLibraryPanel } from "./media-library-panel";
 import { BatchQuickReview } from "./batch-quick-review";
+import { isRevisionRace, NOT_REJECTED, refusalOfError, warningShown } from "./publish-candidate";
 import { SearchWarning } from "./search-warning";
 import { BatchResults } from "./batch-results";
 import { ProductionList } from "./production-list";
@@ -390,6 +391,7 @@ const optionLabel = (
 
 const extractConflictDetails = (
   err: unknown,
+  otherwise?: string,
 ): {
   message: string;
   isConflict: boolean;
@@ -402,32 +404,20 @@ const extractConflictDetails = (
       response?: {
         status?: number;
         data?: {
-          message?: string | string[];
           currentRevision?: number;
           code?: string;
           details?: Record<string, unknown>;
         };
       };
-      message?: string;
     }
   )?.response;
-  const status = response?.status;
-  const rawMessage = response?.data?.message;
-  const message = Array.isArray(rawMessage)
-    ? rawMessage.join(" — ")
-    : typeof rawMessage === "string"
-      ? rawMessage
-      : err instanceof Error && err.message
-        ? err.message
-        : "تعذر تنفيذ العملية.";
-  const isConflict =
-    status === 409 ||
-    /reload before|changed|revision|stale/i.test(message);
+  const code = typeof response?.data?.code === "string" ? response.data.code : undefined;
+  const isConflict = isRevisionRace(err);
   return {
-    message,
+    message: refusalOfError(err, otherwise),
     isConflict,
     currentRevision: response?.data?.currentRevision,
-    code: typeof response?.data?.code === "string" ? response.data.code : undefined,
+    code,
     details:
       response?.data?.details && typeof response.data.details === "object"
         ? response.data.details
@@ -1044,30 +1034,32 @@ export function ContentEngineReviewWorkspace() {
     });
   };
 
-  const completePublication = async (approved: ReviewCandidate) => {
+  /** `shown` is what the page showed at the tap, never what a later answer carries. */
+  const completePublication = async (approved: ReviewCandidate, shown: ReturnType<typeof warningShown>) => {
     let stage: "draft" | "ready" = "draft";
     try {
       setPublicationStage("draft");
-      if (!approved.publishedContentItemId) await api.createCanonicalDraft(approved.candidateId, approved.reviewRevision);
+      if (!approved.publishedContentItemId) await api.createCanonicalDraft(approved.candidateId, approved.reviewRevision, shown);
       const fresh = await api.getCandidate(approved.candidateId);
       if (fresh.reviewStatus !== "approved" || !fresh.publishedContentItemId || fresh.reviewDecision?.readyPublicationAuthorized !== true) throw new Error("تغيّر المرشح؛ راجع حالته قبل النشر.");
       stage = "ready";
       setPublicationStage("ready");
-      const item = await api.publishCandidateReady(fresh.candidateId, fresh.reviewRevision);
+      const item = await api.publishCandidateReady(fresh.candidateId, fresh.reviewRevision, shown);
       if (item.id !== fresh.publishedContentItemId || item.status !== "ready" || item.readiness.blockers.length) throw new Error("تعذر تأكيد جاهزية المحتوى القانوني.");
       return item;
     } catch (error) {
-      const status = (error as { response?: { status?: number; data?: { issues?: Array<{ message?: string }> } } })?.response?.status;
-      if (typeof status !== "number" || status === 408 || status === 429 || status >= 500) {
+      const status = (error as { response?: { status?: number } })?.response?.status;
+      // Unknown: the buttons stay locked until the state is checked.
+      const unknown = typeof status !== "number" || status === 408 || status === 429 || status >= 500;
+      if (unknown) {
         unknownApprovalsRef.current = new Set(unknownApprovalsRef.current).add(approved.candidateId);
         rememberUnknownApprovals(client, unknownApprovalsRef.current);
         setUnknownApprovals(unknownApprovalsRef.current);
       }
-      const issues = (error as { response?: { data?: { issues?: Array<{ message?: string }> } } })?.response?.data?.issues?.map((issue) => issue.message).filter(Boolean).join('، ');
       await client.invalidateQueries({ queryKey: ["content-engine-review"] });
       await client.invalidateQueries({ queryKey: ["content-engine-review-detail", approved.candidateId] });
       await client.invalidateQueries({ queryKey: ["content-engine-canonical-item"] });
-      const failure = new Error(`${stage === "draft" ? "حُفظ الاعتماد وتعذر إنشاء المسودة" : "حُفظت المسودة وتعذر نشرها"}. ${issues ?? "تحقق من الحالة ثم أعد المحاولة."}`);
+      const failure = new Error(`${stage === "draft" ? "حُفظ الاعتماد وتعذر إنشاء المسودة" : "حُفظت المسودة وتعذر نشرها"}. ${unknown ? "تحقق من الحالة ثم أعد المحاولة." : refusalOfError(error)}`);
       Object.assign(failure, { publicationStageFailure: true });
       throw failure;
     } finally { setPublicationStage(null); }
@@ -1081,7 +1073,7 @@ export function ContentEngineReviewWorkspace() {
       showToast({ message: `${elsewhere(target)}${(_data as { status?: string } | null)?.status === "ready" ? "تم نشر المحتوى وهو جاهز." : "تم حفظ قرار المراجعة."}` });
     },
     onError: (err, _run, target) => {
-      const parsed = extractConflictDetails(err);
+      const parsed = extractConflictDetails(err, lastActionKind.current === "other" ? NOT_REJECTED : undefined);
       if (err && typeof err === "object" && "approvalOutcomeUnknown" in err) {
         if (isOnScreen(target)) setActionError(null);
         return;
@@ -1139,7 +1131,8 @@ export function ContentEngineReviewWorkspace() {
           });
         }
       }
-      if (parsed.isConflict && target) {
+      // Read again after every refusal: a part of it may have been saved.
+      if (target) {
         void client.invalidateQueries({ queryKey: ["content-engine-review-detail", target.candidateId] });
         void client.invalidateQueries({ queryKey: ["content-engine-review"] });
       }
@@ -1168,7 +1161,7 @@ export function ContentEngineReviewWorkspace() {
       });
     },
     onError: (err, _variables, target) => {
-      const parsed = extractConflictDetails(err);
+      const parsed = extractConflictDetails(err, "تعذر إعادة فحص التكرار.");
       if (isOnScreen(target)) {
         setActionError(parsed.message);
         if (parsed.isConflict) {
@@ -1489,7 +1482,7 @@ export function ContentEngineReviewWorkspace() {
           candidates={list.data ?? []}
           marksState={rejectMarks}
           onChanged={() => client.invalidateQueries({ queryKey: ["content-engine-review"] })}
-          onOpenDetail={(candidateId) => setSelectedId(candidateId)}
+          onOpenDetail={selectCandidate}
         />
       )}
 
@@ -2797,6 +2790,7 @@ export function ContentEngineReviewWorkspace() {
                           expectedRevision: candidate.reviewRevision,
                           assessmentBasis: "HUMAN_DIRECT_REVIEW",
                           readyPublicationAuthorized: true,
+                          ...warningShown(candidate),
                           // «مو مكرر»: exactly the fingerprints the server offered.
                           ...(notDuplicateMode
                             ? { overlapAcknowledgments: notDuplicateSteps.map((step) => ({ fingerprint: step.fingerprint })) }
@@ -2813,7 +2807,7 @@ export function ContentEngineReviewWorkspace() {
                         throw error;
                       }
                       lastActionKind.current = "draft";
-                      return await completePublication(approved);
+                      return await completePublication(approved, warningShown(candidate));
                     } finally { decisionInFlight.current = false; setPublicationStage(null); }
                   });
                 }}><Check className="me-2 size-4" /> {action.isPending ? publicationStage === "ready" ? "جارٍ النشر…" : publicationStage === "draft" ? "جارٍ إنشاء المسودة…" : "جارٍ الاعتماد…" : notDuplicateMode ? "مو مكرر — اعتماد ونشر" : "اعتماد ونشر"}</Button> : <Button
@@ -2885,6 +2879,7 @@ export function ContentEngineReviewWorkspace() {
                         expectedRevision: saved.reviewRevision,
                         explanation: decisionExplanation.trim(),
                         readyPublicationAuthorized: true,
+                        ...warningShown(candidate),
                         ...(overlapAcknowledgments.length
                           ? { overlapAcknowledgments }
                           : {}),
@@ -2896,7 +2891,7 @@ export function ContentEngineReviewWorkspace() {
                               factualOverrideExplanation:
                                 overrideExplanation.trim(),
                             }),
-                      }); savedRetry.current = null; ownAssessmentRevision.current = { candidateId: candidate.candidateId, revision: approved.reviewRevision }; return await completePublication(approved); } catch (error) {
+                      }); savedRetry.current = null; ownAssessmentRevision.current = { candidateId: candidate.candidateId, revision: approved.reviewRevision }; return await completePublication(approved, warningShown(candidate)); } catch (error) {
                         if (error && typeof error === "object" && "publicationStageFailure" in error) throw error;
                         const status = (error as { response?: { status?: number } })?.response?.status;
                         const ambiguous = typeof status !== "number" || status === 408 || status === 429 || status >= 500;
@@ -2988,13 +2983,13 @@ export function ContentEngineReviewWorkspace() {
                     if (isReviewLocked(candidate.candidateId)) return;
                     lastActionKind.current = "draft";
                     action.mutate(() => candidate.reviewDecision?.readyPublicationAuthorized === true
-                      ? completePublication(candidate)
-                      : api.createCanonicalDraft(candidate.candidateId, candidate.reviewRevision));
+                      ? completePublication(candidate, warningShown(candidate))
+                      : api.createCanonicalDraft(candidate.candidateId, candidate.reviewRevision, warningShown(candidate)));
                   }}
                 >
                   <FilePlus2 className="me-2 size-4" /> {candidate.reviewStatus === "approved" ? "إعادة محاولة إنشاء المسودة" : "إنشاء مسودة المحتوى"}
                 </Button>
-                {candidate.reviewStatus === "approved" && candidate.publishedContentItemId && candidate.reviewDecision?.readyPublicationAuthorized === true && (canonicalItem.data?.status !== "ready" || canonicalItem.data.readiness.blockers.length > 0) && <Button variant="outline" className="order-5" data-testid="button-retry-ready" disabled={action.isPending || isReviewLocked(candidate.candidateId) || canonicalItem.isLoading} onClick={() => { if (decisionInFlight.current || isReviewLocked(candidate.candidateId)) return; decisionInFlight.current = true; action.mutate(async () => { try { return await completePublication(candidate); } finally { decisionInFlight.current = false; } }); }}>إعادة محاولة النشر</Button>}
+                {candidate.reviewStatus === "approved" && candidate.publishedContentItemId && candidate.reviewDecision?.readyPublicationAuthorized === true && (canonicalItem.data?.status !== "ready" || canonicalItem.data.readiness.blockers.length > 0) && <Button variant="outline" className="order-5" data-testid="button-retry-ready" disabled={action.isPending || isReviewLocked(candidate.candidateId) || canonicalItem.isLoading} onClick={() => { if (decisionInFlight.current || isReviewLocked(candidate.candidateId)) return; decisionInFlight.current = true; action.mutate(async () => { try { return await completePublication(candidate, warningShown(candidate)); } finally { decisionInFlight.current = false; } }); }}>إعادة محاولة النشر</Button>}
               </div>
           </div>
 

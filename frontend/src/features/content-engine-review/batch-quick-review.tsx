@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { type Dispatch, type SetStateAction, useEffect, useMemo, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { REVIEW_INBOX_HREF } from "@/config/admin-navigation";
 import { getMediaUrl } from "@/lib/api/media-url";
 import * as api from "./api";
 import { audioClipToWav } from "./audio-clip-to-wav";
@@ -19,7 +17,14 @@ import {
   isAudioSlot,
   pictureOf,
 } from "./candidate-question-view";
-import { mediaStepsOf, messageOf, prepareBulkItem } from "./publish-candidate";
+import {
+  mediaStepsOf,
+  messageOf,
+  NOT_REJECTED,
+  prepareBulkItem,
+  refusalOfError,
+  refusalOfResult,
+} from "./publish-candidate";
 import {
   OWNER_REJECT_REASONS,
   type OwnerRejectReason,
@@ -267,7 +272,7 @@ export function BatchQuickReview({
         try {
           bulkItems.push(await prepareBulkItem(candidate));
         } catch (error) {
-          done[candidate.candidateId] = { outcome: "failed", note: messageOf(error) };
+          done[candidate.candidateId] = { outcome: "failed", note: refusalOfError(error) };
           setOutcomes((current) => ({ ...current, ...done }));
         }
       }
@@ -281,15 +286,11 @@ export function BatchQuickReview({
             if (result.status === "approved") {
               done[result.candidateId] = { outcome: "approved" };
             } else {
-              done[result.candidateId] = {
-                outcome: "failed",
-                note:
-                  result.errorMessage || result.errorCode || "تعذر التنفيذ",
-              };
+              done[result.candidateId] = { outcome: "failed", note: refusalOfResult(result) };
             }
           }
         } catch (error) {
-          const note = messageOf(error);
+          const note = refusalOfError(error);
           for (const item of chunk) {
             done[item.candidateId] = { outcome: "failed", note };
           }
@@ -309,7 +310,10 @@ export function BatchQuickReview({
         );
         done[candidate.candidateId] = { outcome: "rejected" };
       } catch (error) {
-        done[candidate.candidateId] = { outcome: "failed", note: messageOf(error) };
+        done[candidate.candidateId] = {
+          outcome: "failed",
+          note: refusalOfError(error, NOT_REJECTED),
+        };
       }
       setOutcomes((current) => ({ ...current, ...done }));
     }
@@ -750,12 +754,14 @@ export function BatchQuickReview({
                 <>
                   <SearchWarning sources={candidate.searchContradiction.sources} />
                   {eligible && !isRejected && (
-                    <Link
-                      href={REVIEW_INBOX_HREF}
+                    <button
+                      type="button"
                       className="inline-flex min-h-11 items-center text-small font-bold underline"
+                      disabled={busy}
+                      onClick={() => onOpenDetail(candidate.candidateId)}
                     >
-                      اقبله من صندوق المراجعة
-                    </Link>
+                      افتحه واقبله
+                    </button>
                   )}
                 </>
               )}
