@@ -467,6 +467,16 @@ function containsInOrder(heard: string[], answer: string[]): boolean {
   return false;
 }
 
+/** What was heard with each of these names, said whole, taken out. */
+function withoutNames(heard: string[], names: string[][]): string[] {
+  const taken = new Set<number>();
+  for (const name of names)
+    for (let start = 0; start + name.length <= heard.length; start += 1)
+      if (name.every((word, offset) => heard[start + offset] === word))
+        name.forEach((_word, offset) => taken.add(start + offset));
+  return heard.filter((_word, index) => !taken.has(index));
+}
+
 function withinSpellingDifference(heard: string[], answer: string[]): boolean {
   if (heard.length !== answer.length) return false;
   let differs = 0;
@@ -482,6 +492,16 @@ function withinSpellingDifference(heard: string[], answer: string[]): boolean {
   return differs > 0;
 }
 
+/** The words of each name. A list is the same few hundred names every time. */
+const NAME_WORDS = new WeakMap<readonly string[], string[][]>();
+function wordsOfNames(names: readonly string[]): string[][] {
+  const known = NAME_WORDS.get(names);
+  if (known) return known;
+  const read = names.map((name) => words(normalizeSpokenAnswer(name)));
+  NAME_WORDS.set(names, read);
+  return read;
+}
+
 /**
  * The first of `heard` that matches, and which accepted answer it matched.
  * `heard` is the recogniser's ranked readings, best first; a typed answer is a
@@ -492,6 +512,7 @@ export function matchSpokenAnswer(
   acceptedAnswers: readonly string[],
   {
     otherAnswers = [],
+    rivalNames = [],
   }: {
     /**
      * Accepted answers of the other items in the same pool. A loose match is
@@ -499,6 +520,12 @@ export function matchSpokenAnswer(
      * one pool must never answer for each other.
      */
     otherAnswers?: readonly string[];
+    /**
+     * Every other name of the answer's kind (all countries, for a country).
+     * They refuse a loose match as `otherAnswers` do, and one of several words
+     * is that name and nothing else: «كوريا الشمالية» does not hold «كوريا».
+     */
+    rivalNames?: readonly string[];
   } = {},
 ): { heard: string; acceptedIndex: number } | undefined {
   const accepted = acceptedAnswers.map((answer) =>
@@ -513,9 +540,19 @@ export function matchSpokenAnswer(
   const joined = (value: string) =>
     normalizeSpokenAnswer(value).replace(/ /g, '');
   const own = new Set(acceptedAnswers.map(joined));
+  const rivals = wordsOfNames(rivalNames);
   // Another item's answer that this item also accepts blocks nothing.
-  const others = [...new Set(otherAnswers.map(joined))].filter(
-    (other) => other && !own.has(other),
+  const others = [
+    ...new Set([
+      ...otherAnswers.map(joined),
+      ...rivals.map((name) => name.join('')),
+    ]),
+  ].filter((other) => other && !own.has(other));
+  const longRivals = rivals.filter(
+    (name) =>
+      name.length > 1 &&
+      !own.has(name.join('')) &&
+      !acceptedWords.some((answer) => containsInOrder(answer, name)),
   );
   const isAnother = (window: string) => others.includes(window);
   const passes: Array<
@@ -551,9 +588,10 @@ export function matchSpokenAnswer(
   const readings = heard
     .map((raw) => ({
       raw,
-      said: words(normalizeSpokenAnswer(String(raw ?? '')))
-        .slice(-MAX_HEARD_WORDS)
-        .join(' '),
+      said: withoutNames(
+        words(normalizeSpokenAnswer(String(raw ?? ''))).slice(-MAX_HEARD_WORDS),
+        longRivals,
+      ).join(' '),
     }))
     .filter((reading) => reading.said);
   // Bare forms come after every reading as said, so an exact second reading

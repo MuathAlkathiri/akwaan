@@ -17,7 +17,14 @@ describe('StartBombGameplayFromContent reads a text card as publishing did', () 
     answerPayload: { mode: 'match', acceptedAnswers: [`جواب ${index}`] },
     ...over,
   });
-  const launch = (first: object) => {
+  const createRuntime = jest.fn(
+    (input: { initialState: { questionsJson: string } }) =>
+      Promise.reject(new Error(`launched ${input.initialState.questionsJson}`)),
+  );
+  const launch = (
+    first: object,
+    teams: Array<{ id: string; active: boolean }> = [],
+  ) => {
     const documents = Array.from({ length: 10 }, (_, index) =>
       document(index, index === 0 ? first : {}),
     );
@@ -25,8 +32,20 @@ describe('StartBombGameplayFromContent reads a text card as publishing did', () 
       {
         findById: async () => ({
           controllerActorId: 'host',
-          serialize: () => ({ status: 'active', teams: [], participants: [] }),
+          serialize: () => ({
+            status: 'active',
+            teams,
+            participants: teams.map(({ id }) => ({
+              id: `player-${id}`,
+              teamId: id,
+              role: 'team-player',
+              connected: true,
+            })),
+          }),
+          allocateChallengeTeamClocks: () => undefined,
+          completeCommand: () => undefined,
         }),
+        save: async () => undefined,
       } as never,
       {} as never,
       {
@@ -37,14 +56,14 @@ describe('StartBombGameplayFromContent reads a text card as publishing did', () 
       {
         findByWorldAndSlot: async () => ({ challengeTypeId: 'type-bomb' }),
       } as never,
-      ...(Array.from({ length: 6 }, () => ({})) as [
-        never,
-        never,
+      { execute: createRuntime } as never,
+      ...(Array.from({ length: 4 }, () => ({})) as [
         never,
         never,
         never,
         never,
       ]),
+      { now: () => new Date(0) } as never,
     );
     return start.execute({
       sessionId: 'session-1',
@@ -72,5 +91,24 @@ describe('StartBombGameplayFromContent reads a text card as publishing did', () 
 
   it('still refuses a picture that does', async () => {
     await expect(launch(many)).rejects.toThrow(/1–10 accepted answers/);
+  });
+
+  it('tells the run which cards are answered with a country', async () => {
+    await expect(
+      launch(
+        {
+          answerPayload: { mode: 'match', acceptedAnswers: ['أيرلندا'] },
+          mechanicPayload: { drawTags: ['country:ie'] },
+        },
+        [
+          { id: 'red', active: true },
+          { id: 'blue', active: true },
+        ],
+      ),
+    ).rejects.toThrow('launched');
+    const { questionsJson } = createRuntime.mock.calls[0][0].initialState;
+    const [{ items }] = JSON.parse(questionsJson);
+    expect(items[0].rivals).toBe('country');
+    expect(items[1]).not.toHaveProperty('rivals');
   });
 });

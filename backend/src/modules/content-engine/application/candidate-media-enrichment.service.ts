@@ -570,6 +570,9 @@ export class CandidateMediaEnrichmentService {
       // check is off; a missing entry always means "nobody looked".
       const looks = new Map<string, MediaVisualCheck>();
       const listedPhoto = Boolean(intent.photographOnly && intent.mustShow);
+      // A place's photo is always looked at for its own question's words,
+      // whoever approved it before and for whatever question.
+      const ownLook = Boolean(intent.placePhoto || listedPhoto);
       // `ownerChosen`: a picture the owner picked for this subject (pinned on
       // the record, or uploaded to the library) is not asked whether it shows
       // the subject; the owner already answered that.
@@ -741,8 +744,7 @@ export class CandidateMediaEnrichmentService {
         const clean =
           owned.approval &&
           !colourTargetPart &&
-          // Another question's look never read for this place's words.
-          !intent.placePhoto &&
+          !ownLook &&
           verdictStillHolds(owned.visualCheck, owned.approval.context, asked)
             ? owned.visualCheck
             : undefined;
@@ -755,7 +757,7 @@ export class CandidateMediaEnrichmentService {
             ? await lookAt(
                 url,
                 // Approved for a looser family, it is asked what this one asks.
-                !intent.placePhoto &&
+                !ownLook &&
                   (!owned.approval ||
                     owned.approval.context.photographOnly ||
                     !asked.photographOnly),
@@ -764,7 +766,7 @@ export class CandidateMediaEnrichmentService {
         const usableOwned =
           seen?.status !== 'leaks' &&
           seen?.status !== 'off-subject' &&
-          (!intent.placePhoto || seen?.status === 'clear') &&
+          (!ownLook || seen?.status === 'clear') &&
           (!colourTargetPart ||
             !isPublic ||
             typeof seen?.extractedHue === 'number');

@@ -32,6 +32,7 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parents[2]
 LISTS = Path("content-sources/world")
 CATALOGS = Path("ai/.opencode/skills/worlds/world/scopes")
+ANSWER_NAMES = Path("backend/src/common/utils/country-answer-names.data.ts")
 FLAG_CARDS = Path("backend/src/modules/content-engine/domain/country-flag-cards.data.ts")
 
 SCOPES = ("arab-countries", "western-europe", "east-asia", "central-south-asia", "north-america")
@@ -414,6 +415,22 @@ def flag_cards_text(rows: Iterable[Row]) -> str:
     )
 
 
+def answer_names_text(flags: Iterable[Row], currencies: Iterable[Row]) -> str:
+    def names(constant: str, rows: Iterable[Row]) -> str:
+        listed = dict.fromkeys(name for row in rows for name in row["accepted"])
+        return (f"// prettier-ignore\nexport const {constant}: readonly string[] = [\n"
+                + "".join(f"  {json.dumps(name, ensure_ascii=False)},\n" for name in listed) + "];\n")
+
+    return (
+        "/**\n"
+        " * Every country and currency of the lists, as players write and say it.\n"
+        " * Written by `ai/scripts/build_country_families.py` from `flags.json` and\n"
+        " * `currencies.json` in `content-sources/world/`. Do not edit: run it again.\n"
+        " */\n"
+        + names("COUNTRY_NAMES", flags) + "\n" + names("CURRENCY_NAMES", currencies)
+    )
+
+
 def build(root: Path) -> dict[Path, str]:
     """Every file this script owns, and what the lists say it holds."""
     def read(name: str) -> Any:
@@ -426,7 +443,11 @@ def build(root: Path) -> dict[Path, str]:
              and (row["level"] != SKIPPED_LEVEL or row["country_ar"] in FAIR_HARD_FLAGS)]
     named = named_tags()
     known: set[str] = set()
-    files = {root / FLAG_CARDS: flag_cards_text(flags)}
+    files = {
+        root / FLAG_CARDS: flag_cards_text(flags),
+        # All of them: the country a player names by mistake is in no question.
+        root / ANSWER_NAMES: answer_names_text(read("flags.json")["rows"], read("currencies.json")["rows"]),
+    }
     for scope in SCOPES:
         families = []
         for family in FAMILIES:

@@ -730,7 +730,12 @@ describeIf('عالم الدول question families', () => {
   async function photograph(
     scopeKey: string,
     row: Row,
-    offered: { found?: Photo[]; library?: Record<string, Photo> },
+    offered: {
+      found?: Photo[];
+      library?: Record<string, Photo>;
+      /** The library's photos were approved for another real-photo question. */
+      approved?: boolean;
+    },
   ) {
     const { found = [], library = {} } = offered;
     const [mechanicKey] = LISTED[row.authoring.assignedSlot.familyKey];
@@ -813,7 +818,27 @@ describeIf('عالم الدول question families', () => {
     const findAll = jest.fn(async (names: Array<string | undefined>) => {
       const name = names.find((one) => one && library[one]);
       return name
-        ? [{ id: name, name, asset: assetAt(urlOf(library[name])) }]
+        ? [
+            {
+              id: name,
+              name,
+              asset: assetAt(urlOf(library[name])),
+              ...(offered.approved
+                ? {
+                    visualCheck: { status: 'clear', extractedHue: 10 },
+                    approval: {
+                      subject: name,
+                      context: {
+                        purpose: 'gameplay',
+                        realm: null,
+                        framing: null,
+                        photographOnly: true,
+                      },
+                    },
+                  }
+                : {}),
+            },
+          ]
         : [];
     });
     const enrichment = new CandidateMediaEnrichmentService(
@@ -942,6 +967,41 @@ describeIf('عالم الدول question families', () => {
     expect(shown).toBe('tower');
     expect(searches).toBe(0);
   });
+
+  // شفشاون is a landmark question and a colour question: a photo the library
+  // holds from one of them was never looked at for the other's words.
+  it.each([
+    [LANDMARK, 'lan-chefchaouen'],
+    [COLOUR, 'col-ma-chefchaouen'],
+  ])(
+    'looks at a library photo again for its own list (%s)',
+    async (familyKey, key) => {
+      const scopeKey = 'arab-countries';
+      const { row, entry } = (await photoBatch(scopeKey, familyKey)).find(
+        (one) => one.entry.key === key,
+      )!;
+      const photo = (withA?: string): Photo => ({
+        name: 'held',
+        of: entry.pictureShows!,
+        ...(withA ? { withA } : {}),
+        ...(entry.colourTargetPart
+          ? { colours: { [entry.colourTargetPart]: '#1e5fbf' } }
+          : {}),
+      });
+      for (const approved of [true, false]) {
+        const from = (held: Photo) =>
+          photograph(scopeKey, row, { library: { شفشاون: held }, approved });
+        const spoiled = await from(photo(entry.pictureHides![0]));
+        expect([approved, spoiled.shown]).toEqual([approved, undefined]);
+        const clean = await from(photo());
+        expect([approved, clean.shown, clean.looks]).toEqual([
+          approved,
+          'held',
+          1,
+        ]);
+      }
+    },
+  );
 
   const PHOTO_CASES = SCOPES.flatMap((scopeKey) =>
     PHOTO.map((familyKey) => [scopeKey, familyKey] as const),

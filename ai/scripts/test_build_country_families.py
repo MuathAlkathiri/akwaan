@@ -27,6 +27,7 @@ import build_country_families as builder  # noqa: E402
 SCOPES = ("arab-countries", "western-europe", "east-asia", "central-south-asia", "north-america")
 LISTS = Path("content-sources/world")
 CATALOGS = Path("ai/.opencode/skills/worlds/world/scopes")
+ANSWER_NAMES = Path("backend/src/common/utils/country-answer-names.data.ts")
 FLAG_CARDS = Path("backend/src/modules/content-engine/domain/country-flag-cards.data.ts")
 
 #: Questions the reviewer keeps out of one challenge, copied from the review by
@@ -104,6 +105,8 @@ class BuildCountryFamiliesTests(unittest.TestCase):
         shutil.copytree(ROOT / CATALOGS, self.root / CATALOGS)
         (self.root / FLAG_CARDS).parent.mkdir(parents=True)
         shutil.copyfile(ROOT / FLAG_CARDS, self.root / FLAG_CARDS)
+        (self.root / ANSWER_NAMES).parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / ANSWER_NAMES, self.root / ANSWER_NAMES)
 
     def run_script(self, *argv: str) -> int:
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):

@@ -1,3 +1,7 @@
+import {
+  spokenRivalsOf,
+  type SpokenRivals,
+} from '../../../common/utils/spoken-rivals.util';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   ChallengeAnswerMode,
@@ -58,6 +62,8 @@ export interface BombAuthoredItem {
   status?: string;
   /** Its picture is a text the engine drew (`isTextCardPayload`). */
   textCard?: boolean;
+  /** `mechanicPayload.drawTags`: its family's bank is a checked list. */
+  drawTags?: readonly string[];
 }
 
 /**
@@ -92,6 +98,8 @@ export interface BombRuntimeItem {
   imageUrl: string;
   altText: string;
   acceptedAnswers: string[];
+  /** Answered with a country or a currency: no other one may win it. */
+  rivals?: SpokenRivals;
 }
 
 /** Every failure surfaces as a coded issue so the admin sees what to fix. */
@@ -250,6 +258,7 @@ export function readBombItem(
     );
   }
 
+  const rivals = spokenRivalsOf(acceptedAnswers, item.drawTags);
   return {
     problems: [],
     value: {
@@ -258,6 +267,7 @@ export function readBombItem(
       imageUrl: media.type === 'image' ? (media.url ?? '') : '',
       altText: media.altText ?? '',
       acceptedAnswers,
+      ...(rivals ? { rivals } : {}),
     },
   };
 }
