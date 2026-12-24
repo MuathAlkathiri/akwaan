@@ -67,6 +67,7 @@ import {
   TravelCallPayload,
   CLOSEST_COLOUR_HUE_MAX,
   CLOSEST_ANSWER_LABEL_MAX_LENGTH,
+  CLOSEST_UNIT_PLURAL_MAX_LENGTH,
   CLOSEST_COLOUR_REVEAL_MAX_SECONDS,
   CLOSEST_VOICE_MIMIC_MAX_SCORE,
   CLOSEST_VOICE_MIMIC_MIN_RECORD_SECONDS,
@@ -1226,6 +1227,21 @@ export class ContentItemCompatibilityPolicy {
           issue(
             'CLOSEST_SLIDER_UNIT_INVALID',
             'Closest slider unit must be at most 40 characters',
+          ),
+        );
+      // Optional: it stands in for the unit from 3 to 10, so it needs one.
+      if (
+        slider.unitPlural !== undefined &&
+        (typeof slider.unitPlural !== 'string' ||
+          !slider.unitPlural.trim() ||
+          slider.unitPlural.trim().length > CLOSEST_UNIT_PLURAL_MAX_LENGTH ||
+          typeof slider.unit !== 'string' ||
+          !slider.unit.trim())
+      )
+        issues.push(
+          issue(
+            'CLOSEST_SLIDER_UNIT_PLURAL_INVALID',
+            `The plural of a Closest unit goes beside its unit, in 1 to ${CLOSEST_UNIT_PLURAL_MAX_LENGTH} characters`,
           ),
         );
     } else if (slider.mode === 'between-anchors') {

@@ -81,6 +81,40 @@ describe("Closest estimate input", () => {
     });
   });
 
+  it("counts with the plural from 3 to 10 and the singular past it", () => {
+    render(
+      onPhone({
+        ...runtime,
+        modeState: {
+          ...runtime.modeState,
+          currentItemJson: JSON.stringify({
+            id: "item-1",
+            prompt: "كم دولة آخر اسمها «ستان»؟",
+            slider: {
+              mode: "numeric-range",
+              min: 0,
+              max: 40,
+              step: 1,
+              unit: "دولة",
+              unitPlural: "دول",
+            },
+          }),
+        },
+      }),
+    );
+    const slide = (value: string) =>
+      fireEvent.change(screen.getByTestId("closest-estimate-slider"), {
+        target: { value },
+      });
+
+    // The unit stands beside the number, in its own smaller size.
+    const written = () => screen.getByTestId("closest-value").parentElement;
+    slide("7");
+    expect(written()).toHaveTextContent(/^7\s*دول$/);
+    slide("11");
+    expect(written()).toHaveTextContent(/^11\s*دولة$/);
+  });
+
   it("does not carry a choice into another item with the same question number", () => {
     const view = render(onPhone(runtime));
     fireEvent.change(screen.getByTestId("closest-estimate-slider"), {

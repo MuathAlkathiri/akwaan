@@ -33,6 +33,7 @@ import { batchKeys, batchTitle, useEngineNames } from "./engine-names";
 import { EntityFormDialog } from "@/features/world-management/components/shared/entity-form-dialog";
 import { ContentItemForm } from "@/features/world-management/components/content-items/content-item-form";
 import type { ContentItem } from "@/features/world-management/types";
+import { closestUnitFor } from "@/features/live-game-session/closest-value";
 import * as api from "./api";
 import { DeduplicationPanel } from "./deduplication-panel";
 import { CreativeSlotInspector } from "./creative-slot-inspector";
@@ -3279,9 +3280,11 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
               max?: number;
               step?: number;
               unit?: string;
+              unitPlural?: string;
               displayFormat?: string;
               leftAnchor?: string;
               rightAnchor?: string;
+              answerLabel?: string;
             };
           }
         | undefined
@@ -3323,7 +3326,8 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
             <span className="text-caption text-muted-foreground">القيمة الصحيحة: </span>
             <strong className="font-mono">
               {answerPayload?.correctValue ?? "—"}
-              {slider?.unit ? ` ${slider.unit}` : ""}
+              {slider?.unit ? ` ${closestUnitFor(Number(answerPayload?.correctValue), slider)}` : ""}
+              {slider?.answerLabel ? ` (${slider.answerLabel})` : ""}
             </strong>
           </div>
           <div>

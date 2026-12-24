@@ -782,6 +782,42 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
     });
   });
 
+  it('accepts the plural of a unit, and refuses one with no unit or too long', () => {
+    const closest = challengeType({
+      id: 'closest',
+      family: ChallengeFamily.COOP,
+      answerMode: ChallengeAnswerMode.CLOSEST,
+    });
+    const counted = (slider: Record<string, unknown>) =>
+      codes({
+        item: contentItem({
+          compatibleChallengeTypeIds: ['closest'],
+          answerPayload: {
+            mode: ChallengeAnswerMode.CLOSEST,
+            correctValue: 7,
+          } as const,
+          mechanicPayload: {
+            closestSlider: {
+              mode: 'numeric-range',
+              min: 0,
+              max: 40,
+              step: 1,
+              ...slider,
+            },
+          },
+        }),
+        challengeTypes: typeMap(closest),
+      });
+    expect(counted({ unit: 'دولة', unitPlural: 'دول' })).toEqual([]);
+    expect(counted({ unitPlural: 'دول' })).toContain(
+      'CLOSEST_SLIDER_UNIT_PLURAL_INVALID',
+    );
+    for (const unitPlural of ['', 'س'.repeat(21), 7])
+      expect(counted({ unit: 'دولة', unitPlural })).toContain(
+        'CLOSEST_SLIDER_UNIT_PLURAL_INVALID',
+      );
+  });
+
   /**
    * A calendar year and a count can be the same number, so nothing about the
    * value decides how it is written. The author says, explicitly.

@@ -1,5 +1,9 @@
 import { createHash } from 'crypto';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import {
+  CLOSEST_ANSWER_LABEL_MAX_LENGTH,
+  CLOSEST_UNIT_PLURAL_MAX_LENGTH,
+} from '../../world-content/domain/world-content.types';
 import { TEXT_CARD_MAX_LENGTH } from './bomb-text-card';
 import { FAMILY_BANK_ENTITY_PREFIX } from './content-identity.policy';
 import type {
@@ -52,10 +56,17 @@ export interface FamilyBankSlider {
   step: number;
   /** Required on a numeric slider; a `between-anchors` line shows none. */
   unit?: string;
+  /** Beside `unit`: what 3 to 10 of it are called («7 دول», «11 دولة»). */
+  unitPlural?: string;
   /** `numeric-references` / `between-anchors`: the label at `min`. */
   leftAnchor?: string;
   /** `numeric-references` / `between-anchors`: the label at `max`. */
   rightAnchor?: string;
+  /**
+   * `between-anchors` only: the answer in words, shown on the reveal. The
+   * bank writes it on the entry, beside `correctValue`.
+   */
+  answerLabel?: string;
 }
 
 /** A slider whose two ends carry labels. */
@@ -354,6 +365,18 @@ export function parseFamilyBank(
       entry.reasons = reasons as string[];
     }
 
+    const answerLabel = text(value.answerLabel);
+    if (
+      value.answerLabel !== undefined &&
+      (!answerLabel ||
+        answerLabel.length > CLOSEST_ANSWER_LABEL_MAX_LENGTH ||
+        (value.slider as { mode?: unknown } | undefined)?.mode !==
+          'between-anchors')
+    )
+      return {
+        error: `${at} (${key}): an answerLabel is the answer in words of a between-anchors slider, at most ${CLOSEST_ANSWER_LABEL_MAX_LENGTH} characters`,
+      };
+
     if (value.correctValue !== undefined || value.slider !== undefined) {
       if (!closest)
         return {
@@ -373,6 +396,7 @@ export function parseFamilyBank(
       const anchored =
         mode === 'numeric-references' || mode === 'between-anchors';
       const unit = text(slider?.unit);
+      const unitPlural = text(slider?.unitPlural);
       if (
         !finite(value.correctValue) ||
         !slider ||
@@ -384,6 +408,16 @@ export function parseFamilyBank(
       )
         return {
           error: `${at} (${key}) needs a correctValue and a slider {min, max, step, unit}`,
+        };
+      if (
+        slider.unitPlural !== undefined &&
+        (!unit ||
+          !unitPlural ||
+          unitPlural.length > CLOSEST_UNIT_PLURAL_MAX_LENGTH ||
+          mode === 'between-anchors')
+      )
+        return {
+          error: `${at} (${key}): a unitPlural goes beside the unit of a number, in at most ${CLOSEST_UNIT_PLURAL_MAX_LENGTH} characters`,
         };
       // A position line shows no number at all; every other slider does.
       if (mode === 'between-anchors') {
@@ -423,7 +457,9 @@ export function parseFamilyBank(
         max: slider.max,
         step: slider.step,
         ...(unit && mode !== 'between-anchors' ? { unit } : {}),
+        ...(unitPlural ? { unitPlural } : {}),
         ...(anchored ? { leftAnchor, rightAnchor } : {}),
+        ...(answerLabel ? { answerLabel } : {}),
       };
       if (
         value.correctValue < checked.min ||
@@ -1100,6 +1136,7 @@ export function familyBankClosestSlider(
       step: slider.step,
       leftAnchor: slider.leftAnchor,
       rightAnchor: slider.rightAnchor,
+      ...(slider.answerLabel ? { answerLabel: slider.answerLabel } : {}),
     };
   }
   return {
@@ -1108,6 +1145,7 @@ export function familyBankClosestSlider(
     max: slider.max,
     step: slider.step,
     ...(slider.unit ? { unit: slider.unit } : {}),
+    ...(slider.unitPlural ? { unitPlural: slider.unitPlural } : {}),
     ...(slider.mode === 'numeric-references'
       ? { leftAnchor: slider.leftAnchor, rightAnchor: slider.rightAnchor }
       : {}),

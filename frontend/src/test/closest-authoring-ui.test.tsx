@@ -73,6 +73,29 @@ describe("the مين أقرب interaction control", () => {
     expect(screen.queryByTestId("closest-mode-required-hint")).toBeNull();
   });
 
+  it("offers the plural of the unit once there is a unit", () => {
+    const { rerender } = render(
+      <Harness
+        key="counted"
+        isNewItem={false}
+        initial={{
+          closestInteraction: "numeric-range",
+          closestUnit: "دولة",
+          closestUnitPlural: "دول",
+        }}
+      />,
+    );
+    expect(screen.getByLabelText("جمع الوحدة")).toHaveValue("دول");
+    rerender(
+      <Harness
+        key="bare"
+        isNewItem
+        initial={{ closestInteraction: "numeric-range" }}
+      />,
+    );
+    expect(screen.queryByLabelText("جمع الوحدة")).toBeNull();
+  });
+
   it("reveals the anchor fields only once that mode is chosen", () => {
     render(
       <Harness isNewItem initial={{ closestInteraction: "between-anchors" }} />,

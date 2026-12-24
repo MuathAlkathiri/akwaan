@@ -880,6 +880,8 @@ export interface AnswerFormState {
   closestMax: string;
   closestStep: string;
   closestUnit: string;
+  /** What 3 to 10 of the unit are called («7 دول»). Saved only beside a unit. */
+  closestUnitPlural: string;
   closestLeftAnchor: string;
   closestRightAnchor: string;
   /**
@@ -923,6 +925,7 @@ export function emptyAnswerState(
     closestMax: "",
     closestStep: "",
     closestUnit: "",
+    closestUnitPlural: "",
     closestLeftAnchor: "",
     closestRightAnchor: "",
     closestAnswerLabel: "",
@@ -1013,6 +1016,7 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
             targetTranscript?: string;
             clipSeconds?: number;
             unit?: string;
+            unitPlural?: string;
             displayFormat?: "number" | "calendar-year";
             leftAnchor?: string;
             rightAnchor?: string;
@@ -1108,6 +1112,7 @@ export function toContentItemForm(item: ContentItem): ContentItemFormValues {
           ? "calendar-year"
           : "number",
       closestUnit: closestSlider?.unit ?? "",
+      closestUnitPlural: closestSlider?.unitPlural ?? "",
       closestLeftAnchor: closestSlider?.leftAnchor ?? "",
       closestRightAnchor: closestSlider?.rightAnchor ?? "",
       closestAnswerLabel:
@@ -1577,7 +1582,15 @@ export function buildContentItemPayload(values: ContentItemFormValues) {
                             "calendar-year"
                             ? { displayFormat: "calendar-year" as const }
                             : values.answer.closestUnit.trim()
-                              ? { unit: values.answer.closestUnit.trim() }
+                              ? {
+                                  unit: values.answer.closestUnit.trim(),
+                                  ...(values.answer.closestUnitPlural.trim()
+                                    ? {
+                                        unitPlural:
+                                          values.answer.closestUnitPlural.trim(),
+                                      }
+                                    : {}),
+                                }
                               : {}
                           : values.answer.closestInteraction === "colour-hue"
                             ? toNumber(values.answer.closestRevealSeconds) ===

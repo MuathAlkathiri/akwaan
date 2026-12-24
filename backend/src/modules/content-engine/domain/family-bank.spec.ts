@@ -1253,6 +1253,126 @@ describe('«مين أقرب» bank sliders with two named ends (Music, 2026-12-1
   });
 });
 
+describe('a closest entry with a plural unit, or its answer in words (عالم الدول, 2026-12-24)', () => {
+  const COUNTRIES = {
+    answerModes: ['closest'],
+    variantKeys: ['count', 'area'],
+  };
+  const reading = (quote: string) => ({
+    source: 'CIA World Factbook archive',
+    url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/x.json',
+    quote,
+  });
+  const numbers = {
+    key: 'num-stan-countries',
+    variant: 'count',
+    brief: 'سبع دول آخر اسمها «ستان».',
+    prompt: 'كم دولة آخر اسمها «ستان»؟',
+    correctValue: 7,
+    slider: {
+      mode: 'numeric-range',
+      min: 0,
+      max: 40,
+      step: 1,
+      unit: 'دولة',
+      unitPlural: 'دول',
+    },
+    readings: [reading('7')],
+  };
+  const line = {
+    key: 'lin-kr-area',
+    variant: 'area',
+    brief: 'كوريا الجنوبية بين الكويت وعُمان بالمساحة.',
+    prompt: 'وين تجي كوريا الجنوبية بالمساحة بين الكويت وعُمان؟',
+    correctValue: 28,
+    answerLabel: 'عُمان قد كوريا الجنوبية 3 مرات',
+    slider: {
+      mode: 'between-anchors',
+      min: 0,
+      max: 100,
+      step: 1,
+      leftAnchor: 'الكويت',
+      rightAnchor: 'عُمان',
+    },
+    readings: [reading('99,720'), reading('17,818'), reading('309,500')],
+  };
+  const parse = (raw: unknown) => parseFamilyBank([raw], COUNTRIES);
+  const entryOf = (raw: unknown) => {
+    const result = parse(raw);
+    if ('error' in result) throw new Error(result.error);
+    return result.entries[0];
+  };
+  const errorOf = (raw: unknown) => {
+    const result = parse(raw);
+    return 'error' in result ? result.error : '';
+  };
+
+  it('reads the plural beside the unit and stores both on the item', () => {
+    const parsed = entryOf(numbers);
+    expect(parsed.slider).toMatchObject({ unit: 'دولة', unitPlural: 'دول' });
+    expect(familyBankClosestSlider(parsed.slider!)).toEqual({
+      mode: 'numeric-range',
+      min: 0,
+      max: 40,
+      step: 1,
+      unit: 'دولة',
+      unitPlural: 'دول',
+    });
+  });
+
+  it('reads the answer in words from beside the number and stores it on the line', () => {
+    const parsedLine = entryOf(line);
+    expect(parsedLine.slider!.answerLabel).toBe(
+      'عُمان قد كوريا الجنوبية 3 مرات',
+    );
+    expect(familyBankClosestSlider(parsedLine.slider!)).toEqual({
+      ...line.slider,
+      answerLabel: 'عُمان قد كوريا الجنوبية 3 مرات',
+    });
+  });
+
+  it('refuses answer words that are too long, or on a slider that shows its number', () => {
+    expect(errorOf({ ...line, answerLabel: 'س'.repeat(41) })).toContain(
+      'answerLabel',
+    );
+    expect(errorOf({ ...line, answerLabel: '  ' })).toContain('answerLabel');
+    expect(errorOf({ ...numbers, answerLabel: 'سبع دول' })).toContain(
+      'answerLabel',
+    );
+    // On an entry with no slider there is no line to say it of.
+    expect(
+      errorOf({ ...line, slider: undefined, correctValue: undefined }),
+    ).toContain('answerLabel');
+  });
+
+  it('refuses a plural with no unit, a long one, and one on a bare line', () => {
+    expect(
+      errorOf({ ...numbers, slider: { ...numbers.slider, unit: undefined } }),
+    ).toContain('unitPlural');
+    for (const unitPlural of ['', 'س'.repeat(21), 7])
+      expect(
+        errorOf({ ...numbers, slider: { ...numbers.slider, unitPlural } }),
+      ).toContain('unitPlural');
+    expect(
+      errorOf({ ...line, slider: { ...line.slider, unitPlural: 'دول' } }),
+    ).toContain('unitPlural');
+  });
+
+  it('leaves an entry without either exactly as it was', () => {
+    const slider = {
+      mode: 'numeric-range',
+      min: 0,
+      max: 40,
+      step: 1,
+      unit: 'دولة',
+    };
+    expect(entryOf({ ...numbers, slider }).slider).toStrictEqual(slider);
+    const bare = entryOf({ ...line, answerLabel: undefined });
+    expect(bare.slider).toStrictEqual(line.slider);
+    expect(familyBankClosestSlider(bare.slider!)).toStrictEqual(line.slider);
+  });
+});
+
 describe('planFamilyBank: another template of the family before FAMILY_BANK_EXHAUSTED (2026-12-14)', () => {
   const entry = (key: string, variant?: string): FamilyBankEntry =>
     ({ key, brief: key, ...(variant ? { variant } : {}) }) as FamilyBankEntry;

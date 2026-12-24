@@ -36,6 +36,43 @@ describe("Closest slider authoring", () => {
     });
   });
 
+  it("keeps the plural of the unit through an edit, and only beside a unit", () => {
+    const slider = {
+      mode: "numeric-range" as const,
+      min: 0,
+      max: 40,
+      step: 1,
+      unit: "دولة",
+      unitPlural: "دول",
+    };
+    const restored = toContentItemForm({
+      id: "item-1",
+      scopeId: "scope-1",
+      worldId: "world-1",
+      prompt: { ar: "كم دولة آخر اسمها «ستان»؟" },
+      compatibleChallengeTypeIds: [],
+      answerPayload: { mode: "closest", correctValue: 7 },
+      mechanicPayload: { closestSlider: slider },
+      status: "draft",
+      isReusableAcrossSessions: false,
+      readiness: { readiness: "not_ready", blockers: [], warnings: [] },
+      compatibleFamilies: [],
+      isSessionReuseExempt: false,
+    });
+    expect(restored.answer).toMatchObject({
+      closestUnit: "دولة",
+      closestUnitPlural: "دول",
+    });
+    expect(buildContentItemPayload(restored).mechanicPayload).toEqual({
+      closestSlider: slider,
+    });
+    // With the unit cleared there is nothing for it to be the plural of.
+    restored.answer.closestUnit = "";
+    expect(buildContentItemPayload(restored).mechanicPayload).toEqual({
+      closestSlider: { mode: "numeric-range", min: 0, max: 40, step: 1 },
+    });
+  });
+
   it("round-trips a between-anchors configuration", () => {
     const values = emptyContentItemForm("scope-1");
     values.answer.mode = "closest";
