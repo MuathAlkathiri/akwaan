@@ -357,7 +357,13 @@ export class EngineInventoryService {
     ]);
 
     const key = (w: string, s: string, m: string) => `${w}\u0000${s}\u0000${m}`;
+    // Each Scope's families are read here, with a turn for the live rooms in
+    // between: read in one stretch, 95 Scopes held them.
     const pausedFor = this.pausedLookup();
+    for (const { worldKey, scopeKey, mechanicKey } of targets) {
+      await new Promise((turn) => setImmediate(turn));
+      pausedFor(worldKey, scopeKey, mechanicKey);
+    }
     const rows: InventoryRow[] = targets.map((target) => {
       const { runtimeScopeId, challengeTypeId, ...cell } = target;
       const k = key(cell.worldKey, cell.scopeKey, cell.mechanicKey);

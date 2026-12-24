@@ -604,6 +604,27 @@ describe('EngineInventoryService reads', () => {
       pipeline.findIndex((stage) => stage.$group),
     );
   });
+
+  // The rooms being played run in this process, and 95 Scopes read in one
+  // stretch held them (production, 2026-12-24).
+  it('lets other work run between one Scope and the next', async () => {
+    const order: string[] = [];
+    const { service } = build({
+      families: (scopeKey) => {
+        order.push(scopeKey);
+        setImmediate(() => order.push('other work'));
+        return [];
+      },
+    });
+    await service.inventory({ now: NOW });
+    expect(order.slice(0, 5)).toEqual([
+      'saudi-league',
+      'other work',
+      'world-cup',
+      'other work',
+      'naruto',
+    ]);
+  });
 });
 
 describe('summarize', () => {
