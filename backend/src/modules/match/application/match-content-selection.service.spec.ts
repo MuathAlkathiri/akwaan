@@ -1511,6 +1511,27 @@ describe('subjectGuard — questions that share a draw tag', () => {
     }
   });
 
+  it('draws a text card that accepts many names, and no picture that does', async () => {
+    const many = Array.from({ length: 70 }, (_, index) => `اسم ${index}`);
+    const pool = [
+      item('dollar', 's0', {
+        answerPayload: {
+          mode: ChallengeAnswerMode.MATCH,
+          acceptedAnswers: many,
+        },
+        mechanicPayload: { bombTextCard: { text: 'دولار، غير أمريكا' } },
+      }),
+      typed('picture', 's1', many),
+      ...Array.from({ length: 9 }, (_, index) =>
+        typed(`flag-${index}`, POOL_0[index % 4], [`دولة ${index}`]),
+      ),
+    ];
+    const drawn = await select(pool, { requirements: bomb }).result;
+    expect(drawn).toHaveLength(10);
+    expect(drawn).toContain('dollar');
+    expect(drawn).not.toContain('picture');
+  });
+
   it('does not treat a shared accepted answer as a shared tag', async () => {
     // «دولار، غير أمريكا» takes «كندا», and so does the flag of كندا: two
     // questions, and the bomb needs both of them here.

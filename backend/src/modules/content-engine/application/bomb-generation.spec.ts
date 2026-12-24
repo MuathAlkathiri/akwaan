@@ -861,6 +861,40 @@ describe('القنبلة generation (bomb → match, one picture)', () => {
       ).toThrow(/BOMB_TEXT_CARD_TEXT_REQUIRED/);
     });
 
+    it('lets a text card accept up to 80 names, in the parse and in the screen', () => {
+      const accepting = (count: number) => ({
+        ...textCard,
+        acceptedAnswers: Array.from({ length: count }, (_, i) => `اسم ${i}`),
+      });
+      const [candidate] = parseBatch([accepting(70)], new Set([0]));
+      expect(candidate.draft.answerPayload).toMatchObject({
+        acceptedAnswers: accepting(70).acceptedAnswers,
+      });
+      expect(() => parseBatch([accepting(81)], new Set([0]))).toThrow(
+        /BOMB_ACCEPTED_ANSWERS_INVALID/,
+      );
+
+      const screened = (count: number, over: Record<string, unknown> = {}) =>
+        screen(
+          {
+            ...candidate.draft,
+            media: drawnPicture,
+            answerPayload: {
+              mode: 'match',
+              acceptedAnswers: accepting(count).acceptedAnswers,
+            },
+            ...over,
+          },
+          drawnAuthoring(candidate.authoring),
+        );
+      expect(screened(70)).not.toContain('ACCEPTED_ANSWERS_TOO_MANY');
+      expect(screened(81)).toContain('ACCEPTED_ANSWERS_TOO_MANY');
+      // A picture question keeps its ten.
+      expect(screened(11, { mechanicPayload: undefined })).toContain(
+        'ACCEPTED_ANSWERS_TOO_MANY',
+      );
+    });
+
     it('ignores card text on a photo slot', () => {
       const [pictured] = parseBatch([{ ...recognition, cardText: 'نص' }]);
       const [alone] = parse();

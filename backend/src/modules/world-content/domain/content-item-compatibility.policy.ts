@@ -41,7 +41,7 @@ import {
 import { issue } from './world-content.errors';
 import { COMBO_STAGES, isComboStage } from './combo-content.policy';
 import { answerKeyPayloadProblems } from './answer-autocomplete.policy';
-import { readBombItem } from './bomb-content.policy';
+import { isTextCardPayload, readBombItem } from './bomb-content.policy';
 import {
   isMarhalaDifficulty,
   MARHALA_DIFFICULTY_LABELS,
@@ -237,6 +237,7 @@ export class ContentItemCompatibilityPolicy {
           mode?: string;
           acceptedAnswers?: string[];
         },
+        textCard: isTextCardPayload(item.mechanicPayload),
         // Deliberately no `status`. This asks whether the item's *shape* could
         // be played; the launch path separately refuses items that are not
         // READY. Passing the status here made every draft a blocker of itself:

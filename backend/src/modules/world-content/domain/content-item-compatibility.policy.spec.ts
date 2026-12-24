@@ -1419,6 +1419,22 @@ describe('ContentItemCompatibilityPolicy (roadmap 12-15)', () => {
       ).toContain('BOMB_ITEM_ANSWERS_INVALID');
     });
 
+    it('lets a text card accept many names, and only a text card', () => {
+      const many = {
+        answerPayload: {
+          mode: ChallengeAnswerMode.MATCH,
+          acceptedAnswers: Array.from({ length: 70 }, (_, i) => `دولة ${i}`),
+        },
+      };
+      expect(bombCodes(many)).toContain('BOMB_ITEM_ANSWERS_INVALID');
+      expect(
+        bombCodes({
+          ...many,
+          mechanicPayload: { bombTextCard: { text: 'دولار، غير أمريكا' } },
+        }),
+      ).toEqual([]);
+    });
+
     it('rejects two spellings that normalize to the same answer', () => {
       expect(
         bombCodes({

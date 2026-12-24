@@ -60,6 +60,7 @@ import {
 } from '../domain/qassa-athar-authoring';
 import { CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS } from '../../world-content/domain/world-content.types';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
+import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
 import { withDrawTags } from '../../world-content/domain/draw-tags';
 import { withSubjectPresentation } from '../../world-content/domain/subject-presentation';
 import { TEXT_CARD_MAX_LENGTH } from '../domain/bomb-text-card';
@@ -4438,13 +4439,11 @@ export class CandidateGeneratorService {
       seen.add(key);
       acceptedAnswers.push(answer);
     }
-    if (
-      !acceptedAnswers.length ||
-      acceptedAnswers.length > COMBO_MAX_ACCEPTED_ANSWERS
-    ) {
+    const maxAnswers = bombMaxAnswers(textCard);
+    if (!acceptedAnswers.length || acceptedAnswers.length > maxAnswers) {
       throw new CandidateParseError(
         'BOMB_ACCEPTED_ANSWERS_INVALID',
-        `acceptedAnswers must hold 1 to ${COMBO_MAX_ACCEPTED_ANSWERS} distinct non-empty answers`,
+        `acceptedAnswers must hold 1 to ${maxAnswers} distinct non-empty answers`,
       );
     }
     const angle = text(value.angle);

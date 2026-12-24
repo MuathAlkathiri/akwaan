@@ -1,5 +1,6 @@
 import { createHash } from 'crypto';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
 import {
   DRAW_TAG_MAX_LENGTH,
   DRAW_TAGS_MAX,
@@ -155,8 +156,6 @@ export type FamilyBankDifficulty = (typeof FAMILY_BANK_DIFFICULTIES)[number];
 const KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_OPTIONS = 4;
 const MAX_UNIT_LENGTH = 40;
-/** `COMBO_MAX_ACCEPTED_ANSWERS` and the Bomb contract's 1–10 aliases. */
-const MAX_ACCEPTED = 10;
 const MAX_ACCEPTED_LENGTH = 120;
 /** The screen's limit on an anchor label (`CLOSEST_SLIDER_ANCHORS_INVALID`). */
 const MAX_ANCHOR_LENGTH = 80;
@@ -361,13 +360,14 @@ export function parseFamilyBank(
       const names = Array.isArray(value.accepted)
         ? value.accepted.map(text)
         : [];
+      const maxAccepted = bombMaxAnswers(Boolean(cardText));
       if (
         names.length < 1 ||
-        names.length > MAX_ACCEPTED ||
+        names.length > maxAccepted ||
         names.some((name) => !name || name.length > MAX_ACCEPTED_LENGTH)
       )
         return {
-          error: `${at} (${key}) needs 1 to ${MAX_ACCEPTED} accepted answers of at most ${MAX_ACCEPTED_LENGTH} characters`,
+          error: `${at} (${key}) needs 1 to ${maxAccepted} accepted answers of at most ${MAX_ACCEPTED_LENGTH} characters`,
         };
       if (new Set(names).size !== names.length)
         return { error: `${at} (${key}) lists an accepted answer twice` };

@@ -5,6 +5,7 @@ import { ChallengeTypeRepository } from '../../world-content/persistence/challen
 import { WorldChallengeConfigurationRepository } from '../../world-content/persistence/world-challenge-configuration.repository';
 import {
   buildBombRuntimeItems,
+  isTextCardPayload,
   type BombAuthoredItem,
 } from '../../world-content/domain/bomb-content.policy';
 import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
@@ -212,6 +213,7 @@ export class StartBombGameplayFromContent {
         prompt: item.prompt as BombAuthoredItem['prompt'],
         media: item.media as BombAuthoredItem['media'],
         answerPayload: item.answerPayload as BombAuthoredItem['answerPayload'],
+        textCard: isTextCardPayload(item.mechanicPayload),
       };
     });
 

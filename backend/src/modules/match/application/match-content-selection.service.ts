@@ -12,6 +12,7 @@ import {
 } from './content-exposure.service';
 import { MatchDomainError } from '../domain/match.errors';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
+import { isTextCardPayload } from '../../world-content/domain/bomb-content.policy';
 import { drawTagsOf } from '../../world-content/domain/draw-tags';
 import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
 import {
@@ -567,6 +568,7 @@ export function toMatchSelectable(
       ? { subjectPresentation: subjectPresentationOf(payload) }
       : {}),
     ...(drawTagsOf(payload).length ? { drawTags: drawTagsOf(payload) } : {}),
+    ...(isTextCardPayload(payload) ? { textCard: true } : {}),
     ...(payload.variant === 'travel-call' &&
     typeof payload.countryIso3 === 'string'
       ? { travelCallCountry: payload.countryIso3 }

@@ -1,5 +1,6 @@
 import { scopeQuestionBansOf } from '../domain/scope-question-bans';
 import { playerVisibleTextsOf } from '../../world-content/domain/banned-mentions.policy';
+import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
 import { Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
@@ -2458,7 +2459,11 @@ export class DeterministicScreenService {
     authoring?: Record<string, unknown> | null,
     cardText = '',
   ): ScreenFinding[] {
-    const findings = this.screenMatchAnswers(prompt, rawAnswers);
+    const findings = this.screenMatchAnswers(
+      prompt,
+      rawAnswers,
+      bombMaxAnswers(Boolean(cardText.trim())),
+    );
 
     // Bomb is answered out loud and the phone listens in Arabic: a name it
     // hears is written in Arabic letters. Answers in Latin letters only are
@@ -2795,6 +2800,7 @@ export class DeterministicScreenService {
   private screenMatchAnswers(
     prompt: string,
     rawAnswers: unknown,
+    maxAnswers = COMBO_MAX_ACCEPTED_ANSWERS,
   ): ScreenFinding[] {
     const findings: ScreenFinding[] = [];
 
@@ -2809,11 +2815,11 @@ export class DeterministicScreenService {
         ),
       );
     }
-    if (answers.length > COMBO_MAX_ACCEPTED_ANSWERS) {
+    if (answers.length > maxAnswers) {
       findings.push(
         blocking(
           'ACCEPTED_ANSWERS_TOO_MANY',
-          `at most ${COMBO_MAX_ACCEPTED_ANSWERS} accepted answers`,
+          `at most ${maxAnswers} accepted answers`,
         ),
       );
     }

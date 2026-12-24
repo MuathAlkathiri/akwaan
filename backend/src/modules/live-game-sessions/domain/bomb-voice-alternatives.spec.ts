@@ -201,3 +201,137 @@ describe('Bomb judges a spoken name against its own pool', () => {
     expect(matchBombAnswer(runtimeState, roundAt(0), ['جير'])).toBeUndefined();
   });
 });
+
+/**
+ * A text card can be right in many ways: «دولار، غير أمريكا» takes 26
+ * countries, each as our players write and say it (عالم الدول, 2026-12-24).
+ */
+describe('Bomb takes any of the many names of a text card', () => {
+  // prettier-ignore
+  const DOLLAR = [
+    'سنغافورة',
+    'بروناي',
+    'تيمور الشرقية',
+    'كندا',
+    'جامايكا',
+    'جزر البهاما',
+    'بليز',
+    'السلفادور',
+    'بنما',
+    'هايتي',
+    'ترينيداد وتوباغو',
+    'بربادوس',
+    'سانت لوسيا',
+    'سانت فنسنت',
+    'غرينادا',
+    'دومينيكا',
+    'أنتيغوا وباربودا',
+    'سانت كيتس ونيفيس',
+    'ناميبيا',
+    'ليبيريا',
+    'زيمبابوي',
+    'الإكوادور',
+    'غيانا',
+    'سورينام',
+    'أستراليا',
+    'نيوزيلندا',
+    'تيمور',
+    'تيمور ليشتي',
+    'جاميكا',
+    'البهاما',
+    'الباهاما',
+    'جزر الباهاما',
+    'هاييتي',
+    'ترينيداد',
+    'ترينيداد وتوباجو',
+    'باربادوس',
+    'سانت فنسنت وجزر غرينادين',
+    'جرينادا',
+    'قرينادا',
+    'أنتيغوا',
+    'سانت كيتس',
+    'زمبابوي',
+    'جويانا',
+    'نيوزلندا',
+    'Singapore',
+    'Brunei',
+    'Timor-Leste',
+    'Canada',
+    'Jamaica',
+    'Bahamas',
+    'Belize',
+    'El Salvador',
+    'Panama',
+    'Haiti',
+    'Trinidad & Tobago',
+    'Barbados',
+    'St. Lucia',
+    'St. Vincent & Grenadines',
+    'Grenada',
+    'Dominica',
+    'Antigua & Barbuda',
+    'St. Kitts & Nevis',
+    'Namibia',
+    'Liberia',
+    'Zimbabwe',
+    'Ecuador',
+    'Guyana',
+    'Suriname',
+    'Australia',
+    'New Zealand',
+  ];
+  const pool = [
+    { acceptedAnswers: DOLLAR },
+    { acceptedAnswers: ['المكسيك', 'Mexico'] },
+  ];
+  const runtimeState = {
+    phase: 'ready',
+    questionIndex: 0,
+    questionsJson: JSON.stringify([
+      { id: 'q1', prompt: 'عملة أي دولة؟', items: pool },
+    ]),
+  };
+  const roundState = {
+    phase: 'presenting',
+    questionId: 'q1',
+    prompt: 'عملة أي دولة؟',
+    itemIndex: 0,
+    itemCount: pool.length,
+    answersJson: JSON.stringify(DOLLAR),
+  };
+  const heard = (...said: string[]) =>
+    matchBombAnswer(runtimeState, roundState, said);
+
+  it('accepts every one of them, the 60th as the first', () => {
+    expect(DOLLAR).toHaveLength(70);
+    expect(DOLLAR.filter((name) => !heard(name))).toEqual([]);
+    expect(heard(DOLLAR[59])).toBe(DOLLAR[59]);
+    expect(heard('اه يمكن أستراليا')).toBeDefined();
+  });
+
+  it('refuses the country the card leaves out, and one with other money', () => {
+    expect(heard('أمريكا')).toBeUndefined();
+    expect(heard('الولايات المتحدة')).toBeUndefined();
+    expect(heard('المكسيك')).toBeUndefined();
+  });
+
+  it('tells the room one name, not seventy', () => {
+    const result = BOMB_GAMEPLAY_PLUGIN.handleCommand!(
+      {} as never,
+      {
+        type: 'submit-answer',
+        payload: { answer: 'أستراليا' },
+        runtimeState,
+        roundState,
+      } as never,
+    );
+    expect(
+      JSON.parse(String(result.runtimeState.lastOutcomeJson)),
+    ).toMatchObject({ outcome: 'correct', correctAnswer: DOLLAR[0] });
+    expect(
+      bombTerminalSummary({ ...result.runtimeState, resultJson: '{}' }),
+    ).toMatchObject([
+      { submittedAnswer: 'أستراليا', correctAnswer: DOLLAR[0] },
+    ]);
+  });
+});

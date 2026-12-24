@@ -835,6 +835,17 @@ describe('a typed answer the bank fixes (GTA القنبلة, 2026-12-12)', () =>
         MATCH,
       ),
     ).toEqual({ error: expect.stringContaining('1 to 10') });
+    // A text card can be right in many ways («دولار، غير أمريكا»).
+    const card = (names: number) => ({
+      key: 'except-dollar',
+      brief: 'دول عملتها الدولار غير أمريكا.',
+      cardText: 'دولار، غير أمريكا',
+      accepted: Array.from({ length: names }, (_, i) => `دولة ${i}`),
+    });
+    expect(parseFamilyBank([card(80)], MATCH)).toEqual({ entries: [card(80)] });
+    expect(parseFamilyBank([card(81)], MATCH)).toEqual({
+      error: expect.stringContaining('1 to 80'),
+    });
     expect(parseFamilyBank([{ ...cj, accepted: ['CJ', 'CJ'] }], MATCH)).toEqual(
       { error: expect.stringContaining('twice') },
     );
