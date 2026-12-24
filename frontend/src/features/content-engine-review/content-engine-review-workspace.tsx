@@ -43,6 +43,7 @@ import { BatchQuickReview } from "./batch-quick-review";
 import { isRevisionRace, NOT_REJECTED, refusalOfError, warningShown } from "./publish-candidate";
 import { SearchWarning } from "./search-warning";
 import { BatchResults } from "./batch-results";
+import { AutopilotPanel } from "./autopilot-panel";
 import { ProductionList } from "./production-list";
 import { useProductionSubmitter } from "./production-submitter";
 import { QUALITY_DETAILS, type RejectMarks, rejectionBody } from "./reject-reasons";
@@ -1421,6 +1422,7 @@ export function ContentEngineReviewWorkspace() {
 
       {activeSurface === "generate" && (
         <>
+        <AutopilotPanel />
         <ProductionList submitter={productionSubmitter} />
         <BatchSubmissionPanel
           initialJobId={activeJobId}

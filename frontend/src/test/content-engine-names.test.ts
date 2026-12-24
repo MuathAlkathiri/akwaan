@@ -79,6 +79,7 @@ describe("who acted on a batch", () => {
     expect(operatorLabel("admin-2", "b@x.test", { id: "admin-1" })).toBe("b@x.test");
     expect(operatorLabel("admin-2", null, { id: "admin-1" })).toBe("أدمن");
     expect(operatorLabel(null, null, null)).toBe("—");
+    expect(operatorLabel("autopilot", "autopilot", { id: "admin-1" })).toBe("تلقائي");
   });
 });
 

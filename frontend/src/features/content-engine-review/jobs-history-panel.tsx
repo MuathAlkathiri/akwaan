@@ -45,13 +45,17 @@ export interface JobsHistoryPanelProps {
   }) => void;
 }
 
-/** Who acted on a batch: «أنت» for the reader, else the operator's email. */
+/**
+ * Who acted on a batch: «أنت» for the reader, «تلقائي» for the hourly
+ * automatic generation, else the operator's email.
+ */
 export function operatorLabel(
   id: string | null | undefined,
   email: string | null | undefined,
   viewer: { id?: string; email?: string } | null | undefined,
 ): string {
   if (!id && !email) return "—";
+  if (id === "autopilot") return "تلقائي";
   if (viewer && ((id && id === viewer.id) || (email && email === viewer.email))) return "أنت";
   return email || "أدمن";
 }

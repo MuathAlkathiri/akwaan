@@ -665,6 +665,83 @@ export const getInventory = (query: { worldKey?: string; matches?: number } = {}
     }),
   );
 
+/** What the owner sets for the hourly automatic generation. */
+export interface AutopilotSettings {
+  enabled: boolean;
+  dailyMoneySar: number;
+  dailySearches: number;
+  maxWaiting: number;
+  stockTarget: number;
+  mechanicKeys: string[];
+  /** Worlds left out: a new one is in from its first day. */
+  excludedWorldKeys: string[];
+}
+
+/** Why its last round started nothing. */
+export type AutopilotStop =
+  | "waiting_full"
+  | "day_money"
+  | "day_searches"
+  | "busy"
+  | "engine_refused"
+  | "inbox_unreadable"
+  | "nothing_to_ask";
+
+export interface AutopilotRound {
+  startedAt: string;
+  /** Null while it runs, and for good if its server died. */
+  finishedAt: string | null;
+  stop: AutopilotStop | null;
+  batches: Array<{ worldKey: string; asked: number }>;
+  /** The engine's own refusal. */
+  problem: EngineExplanation | null;
+}
+
+/** One challenge in one Scope, or one family of it. */
+export interface AutopilotTarget {
+  worldKey: string;
+  scopeKey: string;
+  mechanicKey: string;
+  familyKey?: string;
+}
+
+/** What only the owner, or new families, can bring back to the rounds. */
+export interface AutopilotHold extends Omit<AutopilotTarget, "familyKey"> {
+  /** Null: the whole cell. */
+  familyKey: string | null;
+  familyName: string | null;
+  state: "stopped" | "needs_families";
+  reasonCode: string | null;
+  detail: { produced: number; asked: number } | { approved: number; decided: number } | null;
+  problem: EngineExplanation | null;
+}
+
+export interface AutopilotView {
+  /** The server's own switch. With it off nothing automatic runs. */
+  serverKey: boolean;
+  settings: AutopilotSettings;
+  limits: Record<"dailyMoneySar" | "dailySearches" | "maxWaiting" | "stockTarget", readonly [min: number, max: number]>;
+  /** What automatic batches used since midnight in Riyadh. */
+  today: { spentMicros: number; searches: number };
+  /** Questions that wait for a decision; null when they could not be counted. */
+  waiting: number | null;
+  lastRound: AutopilotRound | null;
+  holds: AutopilotHold[];
+  mechanicChoices: string[];
+}
+
+const AUTOPILOT_PATH = "/admin/content-engine/autopilot";
+
+export const getAutopilot = () => unwrap<AutopilotView>(apiClient.get(AUTOPILOT_PATH));
+
+/** Only what changed; the answer is the whole view. */
+export const updateAutopilot = (patch: Partial<AutopilotSettings>) =>
+  unwrap<AutopilotView>(apiClient.patch(AUTOPILOT_PATH, patch));
+
+/** «رجّعها»: back in the rounds, counted from now. */
+export const resumeAutopilot = (target: AutopilotTarget) =>
+  unwrap<AutopilotView>(apiClient.post(`${AUTOPILOT_PATH}/resume`, target));
+
 /** This month's engine money, in micros (millionths of a riyal). */
 export interface EngineBudget {
   periodKey: string;
