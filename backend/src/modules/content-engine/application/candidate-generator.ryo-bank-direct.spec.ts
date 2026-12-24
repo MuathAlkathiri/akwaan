@@ -130,6 +130,7 @@ type Row = {
       options: Array<{ id: string; label: { ar: string } }>;
       correctOptionId: string;
     };
+    mechanicPayload?: Record<string, unknown>;
   };
   authoring: Record<string, unknown> & {
     assignedSlot: { familyKey: string };
@@ -330,6 +331,19 @@ describe('«اقرأ خصمك» Bank-Direct', () => {
     }
     // The right answer is not always in one place.
     expect(places.size).toBeGreaterThan(1);
+  }, 60000);
+
+  it('writes the tags of the entry for the draw, and none where it has none', async () => {
+    const tags = ['pair:cap-ma-rabat+lan-hassan-ii-mosque'];
+    const { stored, blockers } = await run(
+      parseFamilies([
+        { ...FAMILIES[0], bank: [{ ...CAPITAL, tags }] },
+        FAMILIES[1],
+      ]),
+    );
+    expect(blockers).toEqual([[], []]);
+    expect(stored[0].draft.mechanicPayload).toEqual({ drawTags: tags });
+    expect(stored[1].draft.mechanicPayload).toBeUndefined();
   }, 60000);
 
   it('is not sent to the judge', async () => {

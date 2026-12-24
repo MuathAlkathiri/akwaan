@@ -1374,6 +1374,33 @@ describe('a closest entry with a plural unit, or its answer in words (عالم �
   });
 });
 
+describe('parseFamilyBank: tags of questions that must not meet', () => {
+  const entry = (tags: unknown) => ({
+    key: 'cap-ma-rabat',
+    brief: 'الرباط عاصمة المغرب.',
+    tags,
+  });
+
+  it('reads them', () => {
+    const tags = ['pair:cap-ma-rabat+lan-hassan-ii-mosque', 'country:ma'];
+    expect(parseFamilyBank([entry(tags)], MC)).toEqual({
+      entries: [entry(tags)],
+    });
+  });
+
+  it.each<[string, unknown]>([
+    ['no list', 'country:ma'],
+    ['an empty list', []],
+    ['an empty tag', ['country:ma', ' ']],
+    ['a tag past 80 characters', ['x'.repeat(81)]],
+    ['more than twelve', Array.from({ length: 13 }, (_, i) => `t${i}`)],
+  ])('refuses %s', (_what, tags) => {
+    expect(parseFamilyBank([entry(tags)], MC)).toEqual({
+      error: expect.stringContaining('tags') as string,
+    });
+  });
+});
+
 describe('isRyoBankDirectEntry: an «اقرأ خصمك» question the bank fixes whole', () => {
   const whole: FamilyBankEntry = {
     key: 'cap-ma-rabat',

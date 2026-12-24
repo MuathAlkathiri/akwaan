@@ -1,6 +1,10 @@
 import { createHash } from 'crypto';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
+  DRAW_TAG_MAX_LENGTH,
+  DRAW_TAGS_MAX,
+} from '../../world-content/domain/draw-tags';
+import {
   CLOSEST_ANSWER_LABEL_MAX_LENGTH,
   CLOSEST_UNIT_PLURAL_MAX_LENGTH,
 } from '../../world-content/domain/world-content.types';
@@ -129,6 +133,11 @@ export interface FamilyBankEntry {
    * question's answer is the bank's as much as a multiple choice's options.
    */
   accepted?: string[];
+  /**
+   * Shared by questions that must not meet in one challenge, of this family
+   * or another (`draw-tags.ts`): one of them would answer the other.
+   */
+  tags?: string[];
   /** «مين أقرب»: the answer on the slider. */
   correctValue?: number;
   slider?: FamilyBankSlider;
@@ -287,6 +296,19 @@ export function parseFamilyBank(
       return {
         error: `${at} (${key}) has a difficulty other than easy, medium or hard`,
       };
+    let tags: string[] | undefined;
+    if (value.tags !== undefined) {
+      const words = Array.isArray(value.tags) ? value.tags.map(text) : [];
+      if (
+        !words.length ||
+        words.length > DRAW_TAGS_MAX ||
+        words.some((tag) => !tag || tag.length > DRAW_TAG_MAX_LENGTH)
+      )
+        return {
+          error: `${at} (${key}) needs 1 to ${DRAW_TAGS_MAX} tags of at most ${DRAW_TAG_MAX_LENGTH} characters`,
+        };
+      tags = words as string[];
+    }
     const entry: FamilyBankEntry = {
       key,
       ...(variant ? { variant } : {}),
@@ -298,6 +320,7 @@ export function parseFamilyBank(
       ...(readings ? { readings } : {}),
       ...(text(value.prompt) ? { prompt: text(value.prompt) } : {}),
       ...(cardText ? { cardText } : {}),
+      ...(tags ? { tags } : {}),
     };
 
     if (value.options !== undefined) {

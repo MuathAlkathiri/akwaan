@@ -60,6 +60,7 @@ import {
 } from '../domain/qassa-athar-authoring';
 import { CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS } from '../../world-content/domain/world-content.types';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
+import { withDrawTags } from '../../world-content/domain/draw-tags';
 import { withSubjectPresentation } from '../../world-content/domain/subject-presentation';
 import { TEXT_CARD_MAX_LENGTH } from '../domain/bomb-text-card';
 import {
@@ -3892,6 +3893,8 @@ export class CandidateGeneratorService {
           },
         };
       }
+      // What keeps two questions out of one challenge is the bank's to say.
+      draft = withDrawTags(draft, banked?.entry.tags);
       // A picture family's names and difficulty are the catalog's
       // (catalog-answers.ts): the model only chose which animal.
       let catalogAnswer: CatalogAnswerStamp | undefined;

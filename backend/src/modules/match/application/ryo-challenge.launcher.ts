@@ -17,6 +17,7 @@ import { MATCH_CONTENT_CARDINALITY } from '../domain/match.constants';
 import { MatchDomainError } from '../domain/match.errors';
 import {
   ChallengeLauncherRegistry,
+  DRAW_TAG_GUARD,
   MatchChallengeCompletionSummary,
   MatchChallengeLaunchContext,
   MatchChallengeLauncher,
@@ -70,6 +71,7 @@ export class RyoChallengeLauncher
     isPlayableItem: (item: MatchSelectableContentItem) =>
       item.answerMode === ChallengeAnswerMode.MULTIPLE_CHOICE &&
       hasRyoChoices(item.answerPayload),
+    subjectGuard: DRAW_TAG_GUARD,
   };
 
   constructor(

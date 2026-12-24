@@ -21,6 +21,7 @@ import { ODD_PIECE_LAUNCHER_REQUIREMENTS } from './odd-piece-challenge.launcher'
 import { ClosestChallengeLauncher } from './closest-challenge.launcher';
 import { CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE } from '../../world-content/domain/world-content.types';
 import { BombChallengeLauncher } from './bomb-challenge.launcher';
+import { RyoChallengeLauncher } from './ryo-challenge.launcher';
 import { TravelCallChallengeLauncher } from './travel-call-challenge.launcher';
 
 const ANIME = 'world-anime';
@@ -1361,6 +1362,168 @@ describe('subjectGuard — one country once per travel call', () => {
     ).rejects.toMatchObject({
       response: { code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT' },
     });
+  });
+});
+
+/**
+ * Two questions fair on their own can spoil one another in one challenge: one
+ * states the other's answer, or both ask one thing. A bank marks them with a
+ * tag they share (draw-tags.ts), and the draw keeps them apart.
+ */
+describe('subjectGuard — questions that share a draw tag', () => {
+  const none = [{ register: () => undefined }, {}, {}] as unknown as [
+    never,
+    never,
+    never,
+  ];
+  const closest: MatchChallengeLaunchRequirements =
+    new ClosestChallengeLauncher(...none).launchRequirements;
+  const ryo: MatchChallengeLaunchRequirements = new RyoChallengeLauncher(
+    ...none,
+  ).launchRequirements;
+  const bomb: MatchChallengeLaunchRequirements = new BombChallengeLauncher(
+    ...none,
+  ).launchRequirements;
+
+  const tagged = (drawTags: string[]) =>
+    drawTags.length ? { mechanicPayload: { drawTags } } : {};
+  const number = (id: string, scopeId: string, ...drawTags: string[]) =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.CLOSEST },
+      ...tagged(drawTags),
+    });
+  const typed = (
+    id: string,
+    scopeId: string,
+    acceptedAnswers: string[],
+    ...drawTags: string[]
+  ) =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.MATCH, acceptedAnswers },
+      ...tagged(drawTags),
+    });
+  const both = (drawn: string[], first: string, second: string) =>
+    drawn.includes(first) && drawn.includes(second);
+
+  it('never draws two items that share a tag', async () => {
+    // «suez» is kept from both others, which may meet one another.
+    const pool = [
+      number('suez', 's0', 'pair:suez+tube', 'pair:suez+white-house'),
+      number('tube', 's1', 'pair:suez+tube'),
+      number('white-house', 's2', 'pair:suez+white-house'),
+      number('fuji-line', 's3', 'pair:fuji-line+fuji-number'),
+      number('fuji-number', 's0', 'pair:fuji-line+fuji-number'),
+      number('plain', 's1'),
+    ];
+    let met = 0;
+    for (let seed = 0; seed < 200; seed += 1) {
+      const drawn = await select(pool, {
+        matchId: `match-tags-${seed}`,
+        requirements: closest,
+      }).result;
+      expect(drawn).toHaveLength(3);
+      expect(both(drawn, 'suez', 'tube')).toBe(false);
+      expect(both(drawn, 'suez', 'white-house')).toBe(false);
+      expect(both(drawn, 'fuji-line', 'fuji-number')).toBe(false);
+      if (both(drawn, 'tube', 'white-house')) met += 1;
+    }
+    expect(met).toBeGreaterThan(0);
+  });
+
+  it('keeps them apart in «اقرأ خصمك» too', async () => {
+    const choice = (id: string, scopeId: string, ...drawTags: string[]) =>
+      item(id, scopeId, {
+        answerPayload: {
+          mode: ChallengeAnswerMode.MULTIPLE_CHOICE,
+          options: ['a', 'b', 'c', 'd'].map((option) => ({
+            id: option,
+            label: { ar: `خيار ${option}` },
+          })),
+          correctOptionId: 'a',
+        } as FakeItem['answerPayload'],
+        ...tagged(drawTags),
+      });
+    const pool = [
+      choice('capital', 's0', 'pair:capital+photo'),
+      choice('photo', 's1', 'pair:capital+photo'),
+      choice('border', 's2'),
+      choice('phrase', 's3'),
+    ];
+    for (let seed = 0; seed < 50; seed += 1) {
+      const drawn = await select(pool, {
+        matchId: `match-ryo-tags-${seed}`,
+        requirements: ryo,
+      }).result;
+      expect(drawn).toHaveLength(3);
+      expect(both(drawn, 'capital', 'photo')).toBe(false);
+    }
+  });
+
+  it('draws as before when no item has a tag', async () => {
+    const pool = POOL_0.flatMap((scopeId) => [
+      number(`${scopeId}-a`, scopeId),
+      number(`${scopeId}-b`, scopeId),
+    ]);
+    for (let seed = 0; seed < 25; seed += 1) {
+      const matchId = `match-no-tags-${seed}`;
+      expect(
+        await select(pool, { matchId, requirements: closest }).result,
+      ).toEqual(
+        await select(pool, {
+          matchId,
+          requirements: { ...closest, subjectGuard: undefined },
+        }).result,
+      );
+    }
+  });
+
+  it('fails with the insufficient-content error when only tagged twins are left', async () => {
+    await expect(
+      select(
+        [
+          number('a1', 's0', 'pair:a1+a2'),
+          number('a2', 's1', 'pair:a1+a2'),
+          number('b1', 's2', 'pair:b1+b2'),
+          number('b2', 's3', 'pair:b1+b2'),
+        ],
+        { requirements: closest },
+      ).result,
+    ).rejects.toMatchObject({
+      response: { code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT' },
+    });
+  });
+
+  it('keeps a country’s currency card and its flag out of one bomb', async () => {
+    const pool = [
+      typed('canada-money', 's0', ['دولار'], 'country:ca', 'currency:دولار'),
+      typed('canada-flag', 's1', ['كندا'], 'country:ca'),
+      ...Array.from({ length: 9 }, (_, index) =>
+        typed(`flag-${index}`, POOL_0[index % 4], [`دولة ${index}`]),
+      ),
+    ];
+    for (let seed = 0; seed < 25; seed += 1) {
+      const drawn = await select(pool, {
+        matchId: `match-bomb-tags-${seed}`,
+        requirements: bomb,
+      }).result;
+      expect(drawn).toHaveLength(10);
+      expect(both(drawn, 'canada-money', 'canada-flag')).toBe(false);
+    }
+  });
+
+  it('does not treat a shared accepted answer as a shared tag', async () => {
+    // «دولار، غير أمريكا» takes «كندا», and so does the flag of كندا: two
+    // questions, and the bomb needs both of them here.
+    const pool = [
+      typed('dollar', 's0', ['كندا', 'أستراليا'], 'currency:دولار'),
+      typed('canada-flag', 's1', ['كندا'], 'country:ca'),
+      ...Array.from({ length: 8 }, (_, index) =>
+        typed(`flag-${index}`, POOL_0[index % 4], [`دولة ${index}`]),
+      ),
+    ];
+    const drawn = await select(pool, { requirements: bomb }).result;
+    expect(drawn).toHaveLength(10);
+    expect(both(drawn, 'dollar', 'canada-flag')).toBe(true);
   });
 });
 
