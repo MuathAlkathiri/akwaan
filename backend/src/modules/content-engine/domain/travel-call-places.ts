@@ -31,9 +31,10 @@ import { countryWordsOf, placeKindOf, wordFamilyOf } from './travel-call-words';
  * Wikipedia article, and gives for each clue the article's own words behind it.
  */
 
+/** What the players' screens ask (`travel-call.presentation.ts`), word for word. */
 export const TRAVEL_CALL_PROMPT_AR: Record<TravelCallAnswer, string> = {
   country: 'المسافر في أي دولة؟',
-  landmark: 'وين هذا المكان؟',
+  landmark: 'وين المسافر بالضبط؟',
 };
 
 /** A clue is one text message. */

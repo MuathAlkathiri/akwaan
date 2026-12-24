@@ -368,7 +368,7 @@ describe('a ready place', () => {
       mechanicPayload: { answer: 'country', countryIso3: 'THA' },
     });
     expect(of('ready-landmark').draft).toMatchObject({
-      prompt: { ar: 'وين هذا المكان؟' },
+      prompt: { ar: 'وين المسافر بالضبط؟' },
       mechanicPayload: { answer: 'landmark', lat: 35.5, lng: 138.5 },
     });
   });
