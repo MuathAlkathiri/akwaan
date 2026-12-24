@@ -3,9 +3,14 @@
 import { createContext, useContext } from "react";
 import { Bell, BellOff } from "lucide-react";
 
+import look from "@/components/look/look.module.css";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { PhoneFrameHeader } from "./stage/phone-frame";
+import {
+  ChallengeTeamSlotContext,
+  ChallengeWorldNameContext,
+} from "./stage/stage-context";
 import { QuestionVerdict } from "../../components/question-verdict";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
@@ -146,7 +151,7 @@ const COUNTED_MODES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * The challenges played on the phone stage: a white controller under a thin
+ * The challenges played on the phone stage: a cream controller under a thin
  * bar in the team's colour, with «أنت مع …» and the score.
  */
 export const PHONE_STAGE_MODES: ReadonlySet<string> = new Set([
@@ -208,7 +213,7 @@ export function MobileGameplayShell({
           position.slotKey === snapshot.match!.currentChallenge!.slotKey,
       )
     : undefined;
-  // «اقرأ خصمك» plays on a white controller under a thin bar in the team's
+  // «اقرأ خصمك» plays on a cream controller under a thin bar in the team's
   // colour: the frame shared by every challenge built on the phone stage.
   // The frame stays through the challenge's own result, so the phone does not
   // fall back to the old header the moment the last question resolves.
@@ -254,6 +259,8 @@ export function MobileGameplayShell({
   return (
     <MobileSurfaceContext.Provider value={true}>
       <MobileParticipantContext.Provider value={participantId}>
+        <ChallengeTeamSlotContext.Provider value={identity?.slot}>
+        <ChallengeWorldNameContext.Provider value={challengeName?.worldName}>
         <div
           dir="rtl"
           data-testid="mobile-gameplay-shell"
@@ -263,7 +270,7 @@ export function MobileGameplayShell({
             // A play frame is the whole phone and never scrolls: its screens
             // give way (the picture first) instead of growing the page.
             framed
-              ? "h-[100dvh] overflow-hidden bg-white"
+              ? cn("h-[100dvh] overflow-hidden", look.phoneShell)
               : "min-h-[100dvh] bg-background",
             // A notch, a home indicator and a browser's disappearing chrome are all
             // the same problem, solved once here rather than in every mechanic.
@@ -280,7 +287,7 @@ export function MobileGameplayShell({
             <div
               data-testid="mobile-shell-team"
               data-team-id={team.id}
-              className="sticky top-[env(safe-area-inset-top)] z-20 shrink-0 bg-white"
+              className="sticky top-[env(safe-area-inset-top)] z-20 shrink-0"
             >
               <PhoneFrameHeader
                 teamName={team.name}
@@ -300,8 +307,8 @@ export function MobileGameplayShell({
               className={cn(
                 "flex shrink-0 items-center justify-between gap-2 px-3 py-2.5",
                 phase === "action" && identity
-                  ? cn(identity.solid, "border-x-0 border-t-0 shadow-none")
-                  : "border-b-[3px] border-[hsl(var(--brand-navy))] bg-white text-[hsl(var(--brand-navy))]",
+                  ? cn(identity.solid, "border-0 shadow-none")
+                  : "border-b border-[color:var(--look-line)] bg-[var(--look-cream)] text-[color:var(--look-ink)]",
               )}
             >
               <div className="min-w-0">
@@ -313,7 +320,7 @@ export function MobileGameplayShell({
                 >
                   {challengeName?.worldName ?? "أكوان"}
                 </p>
-                <p className="truncate font-display text-body font-extrabold">
+                <p className="truncate text-lead font-normal [font-family:var(--look-title-font)]">
                   {challengeName?.challengeName ?? "المباراة"}
                 </p>
               </div>
@@ -334,12 +341,12 @@ export function MobileGameplayShell({
               <div
                 data-testid="mobile-shell-team"
                 data-team-id={team.id}
-                className="flex items-center justify-center gap-2.5 border-b-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 py-2 font-display text-body font-extrabold text-[hsl(var(--brand-navy))]"
+                className="flex items-center justify-center gap-2.5 border-b border-[color:var(--look-line)] bg-[var(--look-lavender-soft)] px-3 py-2 text-lead font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)]"
               >
                 <span
                   aria-hidden
                   className={cn(
-                    "size-4 shrink-0 rounded-full border-2 border-[hsl(var(--brand-navy))]",
+                    "size-4 shrink-0 rounded-full border-2 border-[color:var(--look-line)]",
                     identity.dot,
                   )}
                 />
@@ -397,6 +404,8 @@ export function MobileGameplayShell({
             </div>
           )}
         </div>
+      </ChallengeWorldNameContext.Provider>
+        </ChallengeTeamSlotContext.Provider>
       </MobileParticipantContext.Provider>
     </MobileSurfaceContext.Provider>
   );
@@ -416,8 +425,8 @@ function TurnAlertSwitch({ compact = false }: { compact?: boolean }) {
         data-testid="turn-alert-switch"
         onClick={() => setEnabled(!enabled)}
         className={cn(
-          "inline-flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-[hsl(var(--brand-navy))]",
-          enabled ? "bg-white" : "bg-transparent text-brand-slate",
+          "inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[color:color-mix(in_srgb,var(--look-on)_22%,transparent)]",
+          enabled ? "" : "opacity-60",
         )}
       >
         <Icon className="size-4" aria-hidden />
@@ -432,7 +441,7 @@ function TurnAlertSwitch({ compact = false }: { compact?: boolean }) {
       data-testid="turn-alert-switch"
       onClick={() => setEnabled(!enabled)}
       className={cn(
-        "ms-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] px-3 font-sans text-small font-bold",
+        "ms-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-[color:var(--look-line)] px-3 font-sans text-small font-bold",
         enabled ? "bg-white" : "bg-transparent text-brand-slate",
       )}
     >
@@ -451,7 +460,7 @@ export function MobileStatus({ phase }: { phase: MobilePhase }) {
       role="status"
       aria-live="polite"
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full border-2 border-[hsl(var(--brand-navy))] px-2.5 py-1 text-small font-bold text-[hsl(var(--brand-navy))]",
+        "inline-flex shrink-0 items-center rounded-full border-2 border-[color:var(--look-line)] px-2.5 py-1 text-small font-bold text-[hsl(var(--brand-navy))]",
         phase === "action" ? "bg-[hsl(var(--brand-gold))]" : "bg-brand-wash",
       )}
     >

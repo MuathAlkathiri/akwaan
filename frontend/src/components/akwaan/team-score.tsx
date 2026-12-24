@@ -38,11 +38,10 @@ export function TeamScore({
       data-testid={`team-score-${identity.slot}`}
       data-active={active ? "true" : "false"}
       className={cn(
-        "flex items-center gap-3 rounded-[var(--radius)] border px-3 py-2 transition-colors duration-base ease-akwaan",
-        identity.surface,
+        "flex items-center gap-3 rounded-full border-2 bg-[var(--look-surface-2)] px-4 py-2 transition-colors duration-base ease-akwaan",
         identity.border,
         active &&
-          cn("ring-2 ring-offset-2 ring-offset-background", identity.ring),
+          cn("ring-2 ring-offset-2 ring-offset-transparent", identity.ring),
         className,
       )}
     >
@@ -53,19 +52,15 @@ export function TeamScore({
       <div className="min-w-0">
         <p
           className={cn(
-            "truncate font-black leading-heading",
-            identity.text,
-            size === "sm" ? "text-small" : "text-small",
+            "truncate font-normal leading-heading text-white [font-family:var(--look-title-font)]",
+            size === "lg" ? "text-lead" : "text-body",
           )}
         >
           {name}
         </p>
         {label && (
           <p
-            className={cn(
-              "text-small font-bold leading-heading",
-              identity.text,
-            )}
+            className="text-small font-bold leading-heading text-[color:var(--look-lavender-soft)]"
           >
             {label}
           </p>
@@ -73,7 +68,7 @@ export function TeamScore({
       </div>
       <span
         className={cn(
-          "akwaan-numeral ms-auto font-black leading-none text-foreground",
+          "akwaan-numeral ms-auto font-extrabold leading-none text-[color:var(--look-gold)] [font-family:var(--look-number-font)]",
           size === "lg" ? "text-h2" : size === "sm" ? "text-lead" : "text-h3",
         )}
       >

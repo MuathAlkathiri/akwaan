@@ -108,9 +108,10 @@ describe("the semantic typography experiment", () => {
     expect(read("tailwind.config.ts")).toContain('question: ["var(--font-question)"');
   });
 
-  it("gives Lalezar to the logo-style title and to nothing else", () => {
+  it("gives Lalezar to the logo-style title and the new look's titles only", () => {
     const css = read("src/app/globals.css");
-    expect(css.match(/var\(--font-lalezar\)/g)).toHaveLength(1);
+    expect(css.match(/var\(--font-lalezar\)/g)).toHaveLength(2);
+    expect(css).toContain("--look-title-font: var(--font-lalezar),");
     expect(css).toMatch(
       /\.akwaan-logo-title \{[^}]*font-family: var\(--font-lalezar\)/,
     );

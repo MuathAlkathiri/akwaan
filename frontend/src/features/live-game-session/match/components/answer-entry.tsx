@@ -59,7 +59,7 @@ export function AnswerEntry({
         autoComplete="off"
         disabled={disabled}
         data-testid={inputTestId}
-        className="min-h-[60px] min-w-0 flex-1 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] bg-white px-4 text-center text-lead font-bold text-[hsl(var(--brand-navy))] placeholder:text-brand-dash focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-gold))] disabled:opacity-60"
+        className="min-h-[60px] min-w-0 flex-1 rounded-2xl border border-[color:var(--look-line)] bg-white px-4 text-center text-lead font-bold text-[color:var(--look-ink)] placeholder:text-brand-dash focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)] disabled:opacity-60"
       />
       {mic && mic !== "unsupported" && (
         <button
@@ -76,9 +76,9 @@ export function AnswerEntry({
           }
           data-testid={micTestId}
           className={cn(
-            "grid size-[60px] shrink-0 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] text-[hsl(var(--brand-navy))] transition-colors disabled:opacity-60",
+            "grid size-[60px] shrink-0 place-items-center rounded-full border border-[color:var(--look-line)] text-[color:var(--look-ink)] transition-colors disabled:opacity-60",
             listening
-              ? "bg-[hsl(var(--brand-gold))] shadow-[0_0_0_6px_#F3E6C8]"
+              ? "bg-[var(--look-gold)] shadow-[0_0_0_6px_#F3E6C8]"
               : "bg-white",
           )}
         >
@@ -102,7 +102,7 @@ export function AnswerListeningPill({ className }: { className?: string }) {
       role="status"
       data-testid="answer-listening"
       className={cn(
-        "inline-flex min-h-[30px] items-center gap-2 self-center rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3 text-small font-bold text-[hsl(var(--brand-navy))]",
+        "inline-flex min-h-[30px] items-center gap-2 self-center rounded-full border border-[color:var(--look-line)] bg-[var(--look-lavender-soft)] px-3 text-small font-bold text-[color:var(--look-ink)]",
         className,
       )}
     >
@@ -141,8 +141,8 @@ export function AnswerNote({
       role="status"
       data-tone={tone}
       className={cn(
-        "rounded-[14px] border-2 border-[hsl(var(--brand-navy))] px-3.5 py-2 text-center text-small font-bold leading-prose text-[hsl(var(--brand-navy))]",
-        tone === "rejected" ? "bg-destructive-subtle" : "bg-brand-lavender",
+        "rounded-[14px] border border-[color:var(--look-line)] px-3.5 py-2 text-center text-small font-bold leading-prose text-[color:var(--look-ink)]",
+        tone === "rejected" ? "bg-destructive-subtle" : "bg-[var(--look-lavender-soft)]",
         className,
       )}
     >

@@ -69,7 +69,7 @@ export function FacePlanet({
  * One card for every state that is not the game itself: a missing page, a
  * stage that could not be drawn, a cancelled challenge.
  *
- * Lavender, not coral. It says what is safe before it says what to do, and a
+ * Cream, never red. It says what is safe before it says what to do, and a
  * raw technical message, where there is one, sits small and grey at the foot —
  * it is never the title.
  */
@@ -101,7 +101,7 @@ export function StateCard({
       dir="rtl"
       {...rest}
       className={cn(
-        "mx-auto flex w-full flex-col items-center gap-4 rounded-[26px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender text-center text-[hsl(var(--brand-navy))] shadow-[6px_7px_0_hsl(var(--brand-navy))]",
+        "mx-auto flex w-full flex-col items-center gap-4 rounded-[26px] border border-[color:var(--look-line)] bg-[var(--look-cream)] text-center text-[color:var(--look-ink)] shadow-[0_6px_24px_rgb(27_23_59/0.14)]",
         size === "screen" && "max-w-3xl px-10 py-12",
         size === "page" && "max-w-xl px-8 py-10",
         size === "phone" && "max-w-sm px-5 py-8",
@@ -111,7 +111,7 @@ export function StateCard({
       <FacePlanet className={size === "phone" ? "size-20" : "size-28"} />
       <h1
         className={cn(
-          "font-display font-black leading-heading",
+          "font-normal leading-heading [font-family:var(--look-title-font)]",
           size === "screen"
             ? "text-h2"
             : size === "phone"
@@ -149,7 +149,7 @@ export function StateCard({
 /** The gold primary and the white secondary every state offers. */
 export const STATE_ACTION = {
   primary:
-    "inline-flex min-h-12 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6 font-display text-body font-extrabold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
+    "inline-flex min-h-12 items-center justify-center rounded-full border-0 bg-[var(--look-gold)] px-6 text-lead font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)] transition-transform hover:-translate-y-0.5",
   secondary:
-    "inline-flex min-h-12 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white px-6 font-display text-body font-extrabold text-[hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5",
+    "inline-flex min-h-12 items-center justify-center rounded-full border border-[color:var(--look-line)] bg-white px-6 text-lead font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)] transition-transform hover:-translate-y-0.5",
 } as const;

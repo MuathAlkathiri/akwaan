@@ -29,7 +29,7 @@ import {
  *  - **Arabic word order.** "ثانية ٢٢" is backwards: the number comes first.
  *  - **Four states, never colour alone.** Calm, warning, critical, expired — each
  *    with its own icon as well as its colour, and critical with a restrained beat
- *    that `prefers-reduced-motion` turns off. `--sem-error` appears here because
+ *    that `prefers-reduced-motion` turns off. Red appears here because
  *    this is a transient state on a transient element.
  *  - **Where it is.** On the room's stage — the controller or shared screen, read
  *    from a sofa — the header timer is large and may sound. On a phone it stays a
@@ -79,13 +79,6 @@ export function ChallengeCountdown({
         className={cn("relative inline-flex items-center gap-2", className)}
         data-testid="challenge-countdown-stage"
       >
-        {/* The only purple on a question screen: two small stars by the clock. */}
-        {size === "lg" && (
-          <>
-            <CountdownStar className="absolute -top-3 end-10 size-9 rotate-12 lg:size-12" />
-            <CountdownStar className="absolute -bottom-1 -start-4 size-5 -rotate-12 lg:size-7" />
-          </>
-        )}
         <div
           data-testid="challenge-countdown"
           data-urgency={urgency}
@@ -98,7 +91,7 @@ export function ChallengeCountdown({
             // number. Its size lives in `.akwaan-stage-countdown` so a short
             // (720p) screen gets a smaller face; see globals.css.
             size === "md" && "akwaan-stage-countdown-md",
-            "akwaan-stage-countdown relative flex shrink-0 flex-col items-center justify-center rounded-full outline outline-4 outline-[hsl(var(--brand-navy))] transition-colors duration-fast ease-akwaan",
+            "akwaan-stage-countdown relative flex shrink-0 flex-col items-center justify-center rounded-full !shadow-none transition-colors duration-fast ease-akwaan",
             STAGE_TONE[urgency],
           )}
         >
@@ -116,7 +109,7 @@ export function ChallengeCountdown({
             <>
               <span
                 className={cn(
-                  "akwaan-numeral akwaan-stage-countdown-digits inline-block min-w-[2ch] text-center font-bold leading-none",
+                  "akwaan-numeral akwaan-stage-countdown-digits inline-block min-w-[2ch] text-center font-extrabold [font-family:var(--look-number-font)] leading-none",
                   urgency === "critical" && "akwaan-countdown-beat",
                 )}
               >
@@ -145,7 +138,7 @@ export function ChallengeCountdown({
           // stays out of the way; critical it grows and beats, so the last
           // seconds are seen from the corner of an eye that is on the answer
           // buttons.
-          "relative inline-flex size-[72px] shrink-0 flex-col items-center justify-center rounded-full outline outline-[3px] outline-[hsl(var(--brand-navy))] transition-all duration-base ease-akwaan",
+          "relative inline-flex size-[72px] shrink-0 flex-col items-center justify-center rounded-full transition-all duration-base ease-akwaan",
           CHIP_TONE[urgency],
           urgency === "critical" && "scale-110",
           className,
@@ -154,7 +147,7 @@ export function ChallengeCountdown({
         {urgency !== "calm" && (
           <UrgencyIcon
             urgency={urgency}
-            className="absolute -top-2 size-5 rounded-full bg-white p-0.5"
+            className="absolute -top-2 size-5 rounded-full bg-white p-0.5 text-[color:var(--look-wrong)]"
             data-testid="challenge-countdown-urgent-cue"
           />
         )}
@@ -166,7 +159,7 @@ export function ChallengeCountdown({
           <>
             <span
               className={cn(
-                "akwaan-numeral inline-block min-w-[2ch] text-center text-h2 font-bold leading-none",
+                "akwaan-numeral inline-block min-w-[2ch] text-center text-h2 font-extrabold [font-family:var(--look-number-font)] leading-none",
                 urgency === "critical" && "akwaan-countdown-beat",
               )}
             >
@@ -229,22 +222,21 @@ export function ChallengeCountdown({
 /**
  * The face in each state. Calm is the gold ring every challenge shares;
  * critical is a filled face, the one state that has to be seen from the far
- * end of a room; white on `--sem-error` clears 4.5:1.
+ * end of a room; white on `--look-wrong` clears 4.5:1.
  */
 const STAGE_TONE: Record<CountdownUrgency, string> = {
-  calm: "border-[hsl(var(--brand-gold))] bg-card text-foreground",
-  warning: "border-warning bg-warning-subtle text-foreground",
-  critical:
-    "border-[hsl(var(--brand-navy))] bg-sem-error text-sem-reveal-foreground",
-  expired: "border-brand-dash bg-brand-wash text-foreground",
+  calm: "border-[color:var(--look-gold)] bg-[var(--look-surface)] text-white",
+  warning:
+    "border-[color:var(--look-gold-deep)] bg-[var(--look-surface)] text-[color:var(--look-gold)]",
+  critical: "border-[color:var(--look-low)] bg-[var(--look-wrong)] text-white",
+  expired: "border-[color:var(--look-edge)] bg-[var(--look-surface)] text-white",
 };
 
 const CHIP_TONE: Record<CountdownUrgency, string> = {
-  calm: "border-[6px] border-[hsl(var(--brand-gold))] bg-card text-foreground",
-  warning: "border-[6px] border-warning bg-warning-subtle text-foreground",
-  critical:
-    "border-[6px] border-[hsl(var(--brand-navy))] bg-sem-error text-sem-reveal-foreground",
-  expired: "border-[6px] border-brand-dash bg-brand-wash text-foreground",
+  calm: `border-[6px] ${STAGE_TONE.calm}`,
+  warning: `border-[6px] ${STAGE_TONE.warning}`,
+  critical: `border-[6px] ${STAGE_TONE.critical}`,
+  expired: `border-[6px] ${STAGE_TONE.expired}`,
 };
 
 const PROMINENT_TONE: Record<CountdownUrgency, string> = {
@@ -253,20 +245,6 @@ const PROMINENT_TONE: Record<CountdownUrgency, string> = {
   critical: "text-foreground",
   expired: "text-foreground",
 };
-
-function CountdownStar({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden viewBox="-12 -12 24 24" className={className}>
-      <path
-        d="M0 -10 Q1.8 -1.8 10 0 Q1.8 1.8 0 10 Q-1.8 1.8 -10 0 Q-1.8 -1.8 0 -10Z"
-        fill="hsl(var(--brand-purple))"
-        stroke="hsl(var(--brand-navy))"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 function UrgencyIcon({
   urgency,

@@ -1,5 +1,6 @@
 "use client";
 
+import look from "@/components/look/look.module.css";
 import { cn } from "@/lib/utils";
 import styles from "./stage.module.css";
 
@@ -131,7 +132,7 @@ export function BombDial({
           />
         </svg>
         <strong
-          className="akwaan-numeral absolute -translate-x-1/2 -translate-y-1/2 text-[31cqw] font-bold leading-none text-white"
+          className="akwaan-numeral absolute -translate-x-1/2 -translate-y-1/2 text-[31cqw] font-extrabold leading-none text-white [font-family:var(--look-number-font)]"
           style={{ left: `${(62 / 120) * 100}%`, top: `${(72 / 120) * 100}%` }}
         >
           {seconds}
@@ -141,7 +142,27 @@ export function BombDial({
   );
 }
 
-/** «بوووم!»: a coral and gold burst where the bomb went off. */
+/** The burst's puffs around its middle: angle, distance and radius. */
+const PUFFS = [
+  [0, 92, 44],
+  [38, 96, 40],
+  [76, 90, 46],
+  [115, 96, 41],
+  [152, 92, 45],
+  [190, 97, 39],
+  [228, 91, 46],
+  [266, 96, 40],
+  [304, 92, 45],
+  [335, 97, 38],
+] as const;
+
+const puff = ([angle, far, radius]: (typeof PUFFS)[number], scale: number) => ({
+  cx: Math.round(150 + Math.cos((angle * Math.PI) / 180) * far * scale),
+  cy: Math.round(150 + Math.sin((angle * Math.PI) / 180) * far * scale),
+  r: Math.round(radius * scale),
+});
+
+/** «بوووم!»: a cloud of red and gold where the bomb went off. */
 export function BoomBurst({
   size = 330,
   className,
@@ -149,8 +170,6 @@ export function BoomBurst({
   size?: number;
   className?: string;
 }) {
-  const outer =
-    "M300.0 150.0L251.0 174.9L269.5 212.7L227.8 219.0L235.2 273.4L186.9 247.2L166.3 284.0L137.5 253.2L96.8 290.3L90.9 235.6L49.0 239.5L57.9 198.3L4.4 185.9L46.0 150.0L18.9 117.7L57.9 101.7L37.7 50.5L90.9 64.4L102.1 23.8L137.5 46.8L168.1 1.1L186.9 52.8L226.7 38.9L227.8 81.0L282.8 80.3L251.0 125.1Z";
   return (
     <div
       data-testid="bomb-boom"
@@ -162,25 +181,31 @@ export function BoomBurst({
         aria-hidden
         className="size-full overflow-visible"
       >
-        <path d={outer} transform="translate(7 9)" fill={NAVY} />
-        <path
-          d={outer}
-          fill={CORAL}
-          stroke={NAVY}
-          strokeWidth="5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M259.8 172.3L219.0 186.4L222.3 220.3L188.3 217.9L175.4 259.1L145.5 227.9L116.1 244.9L104.1 213.1L61.3 218.4L77.3 178.3L49.6 158.6L73.6 134.5L50.9 97.7L94.1 95.6L100.4 62.2L132.3 74.0L156.4 38.2L176.2 76.5L209.3 68.5L211.8 102.4L254.4 109.4L227.7 143.3Z"
-          fill={GOLD}
-          stroke={NAVY}
-          strokeWidth="4"
-          strokeLinejoin="round"
-        />
+        {/* The dark edge first, so the puffs read as one drawn cloud. */}
+        <g fill={NAVY} stroke={NAVY} strokeWidth="12">
+          {PUFFS.map((item) => (
+            <circle key={item[0]} {...puff(item, 1)} />
+          ))}
+        </g>
+        <g fill={CORAL}>
+          <circle cx="150" cy="150" r="96" />
+          {PUFFS.map((item) => (
+            <circle key={item[0]} {...puff(item, 1)} />
+          ))}
+        </g>
+        <g fill={GOLD}>
+          <circle cx="150" cy="150" r="74" />
+          {PUFFS.map((item) => (
+            <circle key={item[0]} {...puff(item, 0.74)} />
+          ))}
+        </g>
       </svg>
       <strong
-        className="absolute inset-0 flex -rotate-[7deg] items-center justify-center font-play font-bold leading-none text-[hsl(var(--brand-navy))]"
-        style={{ fontSize: Math.round(size * 0.19) }}
+        className={cn(
+          look.call,
+          "absolute inset-0 flex -rotate-[7deg] items-center justify-center leading-none",
+        )}
+        style={{ fontSize: Math.round(size * 0.23) }}
       >
         بوووم!
       </strong>
@@ -189,7 +214,7 @@ export function BoomBurst({
 }
 
 /**
- * The answer over the picture: a gold chip with two hard shadows, the way
+ * The answer over the picture: a gold chip, the way
  * the reveal of every phone challenge names the answer.
  */
 export function AnswerChip({
@@ -205,7 +230,7 @@ export function AnswerChip({
     <strong
       data-testid="answer-chip"
       className={cn(
-        "box-border inline-block max-w-full -rotate-[1.5deg] break-words rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-center font-play font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-purple)),10px_12px_0_hsl(var(--lobby-shadow-2))]",
+        "box-border inline-block max-w-full break-words rounded-[20px] bg-[var(--look-gold)] text-center font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)]",
         size === "lg"
           ? "px-10 pb-2 text-[46px] leading-[68px]"
           : "px-6 pb-1 text-[30px] leading-[46px]",

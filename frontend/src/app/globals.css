@@ -191,6 +191,38 @@
     --text-small: 0.9375rem;
     --tail-room: 0.15em;
 
+    /* ── The new look (2026-12-25) ──────────────────────────────────────── */
+    /* Whole colours, read as `var(--look-*)`. The charcoal page, its three
+       surfaces and their edge; then the inks and accents. */
+    --look-page: #1e1e22;
+    --look-surface: #25252a;
+    --look-surface-2: #2b2b31;
+    --look-surface-3: #323239;
+    --look-edge: #393941;
+    --look-ink: #1b173b;
+    --look-gold: #efcf8e;
+    --look-gold-deep: #d9a441;
+    --look-purple: #6a4fc9;
+    --look-cream: #f7f4ed;
+    --look-lavender: #cfc5f0;
+    --look-lavender-soft: #e4ddf7;
+    --look-right: #1c8a57;
+    --look-wrong: #c22645;
+    /* A clock in its last seconds, on its dark face. */
+    --look-low: #ff5c7c;
+    --look-track: #4b4b57;
+    /* A drawn phone: its frame, and its glass while it is off. */
+    --look-device: #0e0c22;
+    --look-device-off: #2c2650;
+    /* A hairline on a cream or white card. */
+    --look-line: rgb(27 23 59 / 0.14);
+    /* Text laid straight on the ground: ink on a light page, and turned light
+       by `LookStage` for everything inside it (look.module.css). */
+    --look-on: var(--look-ink);
+    --look-on-soft: #4a4668;
+    --look-title-font: var(--font-lalezar), var(--font-estedad), sans-serif;
+    --look-number-font: var(--font-changa), var(--font-estedad), sans-serif;
+
     /* ── Brand identity ────────────────────────────────────────────────── */
     --brand-navy: 247 44% 16%;
     --brand-purple: 254 58% 61%;

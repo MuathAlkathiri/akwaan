@@ -103,10 +103,10 @@ describe("1. normal → warning → critical → expired", () => {
   it("draws each state on the stage with its own icon, never colour alone", () => {
     const { rerender } = render(stage(25));
     expect(timer()).toHaveAttribute("data-urgency", "calm");
-    expect(timer().className).toMatch(/bg-card/);
+    expect(timer().className).toContain("--look-surface");
     for (const [seconds, urgency, tone] of [
-      [9, "warning", /bg-warning-subtle/],
-      [4, "critical", /bg-sem-error/],
+      [9, "warning", /--look-gold-deep/],
+      [4, "critical", /bg-\[var\(--look-wrong\)\]/],
     ] as const) {
       rerender(stage(seconds));
       expect(timer()).toHaveAttribute("data-urgency", urgency);

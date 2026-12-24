@@ -125,14 +125,12 @@ describe("the Match shell around the challenge lobby", () => {
     expect(backdrop.style.getPropertyValue("--world-ray")).toBe("#DAF1FF");
   });
 
-  it("draws the shared World rays, centred behind the ticket", () => {
+  it("draws the World's light, centred behind the ticket", () => {
     catalog = [{ id: "world-games", slug: "music" }];
     show();
     const rays = screen.getByTestId("challenge-lobby-rays");
     expect(rays).toHaveAttribute("data-world-ray", "#DAF1FF");
     expect(rays.style.backgroundImage).toContain("at 59% 62%");
-    expect(rays.style.backgroundImage).toContain("0deg 15deg");
-    expect(rays.style.backgroundImage).toContain("15deg 30deg");
   });
 
   it("draws a World with no colour of its own in the lavender", () => {

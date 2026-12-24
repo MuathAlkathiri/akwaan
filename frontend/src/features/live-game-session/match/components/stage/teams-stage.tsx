@@ -25,7 +25,7 @@ const SHORT_NAME = 12;
  * shared screen showing, without a word about it, that the game is played on
  * the phones. The first team stands on the right, the second on the left, and
  * whatever the challenge needs between them (a timer, the way on) sits in the
- * middle. The World's rays are behind them.
+ * middle. The World's light is behind them.
  *
  * Built for every challenge that is played on phones, not for one: the
  * challenge decides the phones' states and the centre, the stage only places
@@ -48,7 +48,7 @@ export function TeamsStage({
       aria-label="الفريقين"
       data-testid="teams-stage"
       className={cn(
-        "relative isolate box-border h-[304px] flex-none overflow-hidden rounded-t-[28px] border-[2.5px] border-b-0 border-[hsl(var(--brand-navy))] bg-white",
+        "relative isolate box-border h-[304px] flex-none overflow-hidden rounded-t-[28px]",
         className,
       )}
     >
@@ -80,20 +80,20 @@ function TeamPlate({ team }: { team: StageTeam }) {
     >
       <strong
         className={cn(
-          "flex max-w-full items-center justify-center gap-[9px] text-center font-play font-bold text-[hsl(var(--brand-navy))]",
+          "flex max-w-full items-center justify-center gap-[9px] text-center font-normal text-[color:var(--look-on)] [font-family:var(--look-title-font)]",
           long ? "text-[20px] leading-[26px]" : "text-[25px] leading-[34px]",
         )}
       >
         <span
           aria-hidden
           className={cn(
-            "box-border size-[17px] flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
+            "box-border size-[17px] flex-none rounded-full border-2 border-[color:var(--look-line)]",
             team.slot === "1" ? "bg-team-1-base" : "bg-team-2-base",
           )}
         />
         <bdi className="line-clamp-2 min-w-0 break-words">{team.name}</bdi>
       </strong>
-      <span className="mb-2 mt-1 whitespace-nowrap font-play text-[19px] font-medium leading-[28px] text-brand-slate">
+      <span className="mb-2 mt-1 whitespace-nowrap font-play text-[19px] font-medium leading-[28px] text-[color:var(--look-on-soft)]">
         {team.status}
       </span>
       {/* Whole, feet included: the phones bleed off the stage's foot, the
@@ -105,7 +105,7 @@ function TeamPlate({ team }: { team: StageTeam }) {
   );
 }
 
-/** A point on the stage: +1 in mint, −1 in coral, nothing moved in white. */
+/** A point on the stage: +1 in green, −1 in red, nothing moved in cream. */
 export function PointChip({
   delta,
   size = "md",
@@ -118,9 +118,13 @@ export function PointChip({
       data-testid="point-chip"
       data-delta={delta}
       className={cn(
-        "inline-block rounded-[10px] border-[2.5px] border-[hsl(var(--brand-navy))] px-3.5 font-play font-bold text-[hsl(var(--brand-navy))]",
+        "inline-block rounded-[10px] px-3.5 font-extrabold [font-family:var(--look-number-font)]",
         size === "lg" ? "text-[21px] leading-[30px]" : "text-[19px] leading-[26px]",
-        delta > 0 ? "bg-brand-mint" : delta < 0 ? "bg-brand-coral" : "bg-white",
+        delta > 0
+          ? "bg-[var(--look-right)] text-white"
+          : delta < 0
+            ? "bg-[var(--look-wrong)] text-white"
+            : "bg-[var(--look-cream)] text-[color:var(--look-ink)]",
       )}
     >
       <bdi dir="ltr">{signedPoint(delta)}</bdi>

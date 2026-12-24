@@ -30,7 +30,7 @@ export function useChallengeContext(): { eyebrow?: string; title?: string } {
 }
 
 /**
- * The navy context strip every challenge opens with on the shared screen: the
+ * The dark context strip every challenge opens with on the shared screen: the
  * world in gold, the challenge's name under it, and one slot on the other side
  * for whatever this challenge needs the room to know first.
  */
@@ -50,7 +50,7 @@ export function ChallengeContextStrip({
     <header
       data-testid="challenge-context-strip"
       className={cn(
-        "flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[20px] bg-[hsl(var(--brand-navy))] px-6 py-3 text-white",
+        "flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[20px] bg-[var(--look-surface-2)] px-6 py-3 text-white",
         className,
       )}
     >
@@ -63,11 +63,11 @@ export function ChallengeContextStrip({
         )}
       >
         {eyebrow && (
-          <p className="truncate text-body font-semibold text-[hsl(var(--brand-gold))]">
+          <p className="truncate text-body font-semibold text-[color:var(--look-gold)]">
             {eyebrow}
           </p>
         )}
-        <h1 className="break-words font-display text-h2 font-extrabold">
+        <h1 className="break-words text-h2 font-normal [font-family:var(--look-title-font)]">
           {title}
         </h1>
       </div>
@@ -81,7 +81,7 @@ export function ChallengeContextStrip({
           </span>
           <span className="inline-flex min-w-0">
             {PERSON_PHRASES[acting.choosing ? "decision" : "turn"]}&nbsp;
-            <bdi className="max-w-[16ch] truncate text-[hsl(var(--brand-gold))]">
+            <bdi className="max-w-[16ch] truncate text-[color:var(--look-gold)]">
               {acting.name}
             </bdi>
             ، من الجوال
@@ -124,7 +124,7 @@ export function TeamDot({
       aria-hidden
       style={{ width: size, height: size }}
       className={cn(
-        "inline-block flex-none rounded-full border-2 border-[hsl(var(--brand-navy))]",
+        "inline-block flex-none rounded-full border-2 border-white/70",
         className,
       )}
     />

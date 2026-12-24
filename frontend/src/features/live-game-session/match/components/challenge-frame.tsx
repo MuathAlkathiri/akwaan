@@ -9,7 +9,7 @@ import { ScopeTab, scopeHostClass } from "./scope-tab";
 /**
  * Where a challenge's progress goes when the shared screen has a context strip.
  *
- * The approved question screen puts «السؤال 1 من 3» and its dashes in the navy
+ * The approved question screen puts «السؤال 1 من 3» and its dashes in the dark
  * strip, beside the challenge's name. The strip belongs to the Match stage and
  * the progress belongs to the mechanic, so the stage lends the frame a place in
  * it. With no strip around it — an explainer, a test, a phone — the frame draws
@@ -41,7 +41,7 @@ export function ChallengeProgress({
   label: string;
   /** 0–100, drawn as a bar when the label is not a count. */
   value?: number;
-  /** `dark` on the navy strip, `light` on a card. */
+  /** `dark` on the dark strip, `light` on a card. */
   tone?: "light" | "dark";
   compact?: boolean;
   className?: string;
@@ -60,7 +60,7 @@ export function ChallengeProgress({
         className={cn(
           "whitespace-nowrap font-bold",
           compact
-            ? "font-display text-lead font-extrabold"
+            ? "text-lead font-normal [font-family:var(--look-title-font)]"
             : "text-lead lg:text-h3",
         )}
       >
@@ -78,12 +78,12 @@ export function ChallengeProgress({
             <span
               key={index}
               className={cn(
-                "h-2.5 rounded-full border-2 border-[hsl(var(--brand-navy))]",
+                "h-2.5 rounded-full",
                 "min-w-0 shrink",
                 compact ? "w-[30px]" : "w-8 lg:w-11",
                 index < count.current
-                  ? "bg-[hsl(var(--brand-gold))]"
-                  : "bg-brand-mist",
+                  ? "bg-[var(--look-gold-deep)]"
+                  : "bg-[color-mix(in_srgb,currentColor_20%,transparent)]",
               )}
             />
           ))}
@@ -97,12 +97,12 @@ export function ChallengeProgress({
             aria-valuemin={0}
             aria-valuemax={100}
             className={cn(
-              "h-2.5 w-28 overflow-hidden rounded-full border-2 border-[hsl(var(--brand-navy))]",
+              "h-2.5 w-28 overflow-hidden rounded-full",
               tone === "dark" ? "bg-white/20" : "bg-brand-mist",
             )}
           >
             <span
-              className="block h-full bg-[hsl(var(--brand-gold))]"
+              className="block h-full bg-[var(--look-gold-deep)]"
               style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
             />
           </span>
@@ -115,12 +115,12 @@ export function ChallengeProgress({
 /**
  * The card a challenge is played inside — one shell for every challenge.
  *
- * Shared where it helps and no further: every mechanic gets the same sticker
+ * Shared where it helps and no further: every mechanic gets the same cream
  * card, the same place for its heading, its progress and its clock, and then
  * owns everything below. Forcing two mechanics with different gameplay into one
  * identical body is how a shared system starts fighting the game it serves.
  *
- * On the shared screen the progress moves up into the Match's navy strip when
+ * On the shared screen the progress moves up into the Match's dark strip when
  * there is one. A phone renders the same card at thumb scale: progress and
  * dashes on one side, the clock on the other, the heading under them.
  */
@@ -170,7 +170,7 @@ export function ChallengeFrame({
           // A phone frame has to be able to fill the height it is given — that
           // is what lets a mechanic push its primary action down to the thumb
           // instead of stacking it under the question.
-          "flex min-h-0 flex-1 flex-col gap-3.5 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper p-4 text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+          "flex min-h-0 flex-1 flex-col gap-3.5 rounded-[22px] border border-[color:var(--look-line)] bg-[var(--look-cream)] p-4 text-[color:var(--look-ink)]",
           scopeHostClass(scopeName, true),
           className,
         )}
@@ -193,7 +193,7 @@ export function ChallengeFrame({
               />
             ) : (
               title && (
-                <h1 className="font-display text-lead font-extrabold leading-heading [text-wrap:pretty] line-clamp-3">
+                <h1 className="text-lead font-normal [font-family:var(--look-title-font)] leading-heading [text-wrap:pretty] line-clamp-3">
                   {title}
                 </h1>
               )
@@ -204,7 +204,7 @@ export function ChallengeFrame({
           )}
         </header>
         {progressLabel && title && (
-          <h1 className="text-center font-display text-lead font-extrabold leading-prose [text-wrap:pretty] line-clamp-3">
+          <h1 className="text-center text-lead font-normal [font-family:var(--look-title-font)] leading-prose [text-wrap:pretty] line-clamp-3">
             {title}
           </h1>
         )}
@@ -221,7 +221,7 @@ export function ChallengeFrame({
       className={cn(
         // The approved question card: the content on one side, the clock on the
         // other, centred against it. Below `lg` the clock moves above.
-        "flex flex-col-reverse gap-6 rounded-[28px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper px-6 py-6 text-[hsl(var(--brand-navy))] shadow-[7px_8px_0_hsl(var(--brand-navy))] sm:px-9 sm:py-7 lg:flex-row lg:items-center lg:gap-10",
+        "flex flex-col-reverse gap-6 rounded-[28px] border border-[color:var(--look-line)] bg-[var(--look-cream)] px-6 py-6 text-[color:var(--look-ink)] sm:px-9 sm:py-7 lg:flex-row lg:items-center lg:gap-10",
         scopeHostClass(scopeName),
         className,
       )}
@@ -242,7 +242,7 @@ export function ChallengeFrame({
         {(eyebrow || title || (progressLabel && !inStrip)) && (
           <header className="flex flex-col items-start gap-2">
             {eyebrow && (
-              <p className="inline-flex min-h-8 max-w-full items-center truncate rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 text-body font-semibold">
+              <p className="inline-flex min-h-8 max-w-full items-center truncate rounded-full bg-[var(--look-lavender-soft)] px-3.5 text-body font-semibold">
                 {eyebrow}
               </p>
             )}
@@ -252,7 +252,7 @@ export function ChallengeFrame({
                   // The full topic must stay readable: wrap naturally (RTL
                   // Arabic wraps by word) up to a three-line safety cap for
                   // extreme content, rather than ellipsizing a long topic.
-                  "font-display text-h2 font-extrabold leading-heading [text-wrap:pretty] line-clamp-3",
+                  "text-h2 font-normal [font-family:var(--look-title-font)] leading-heading [text-wrap:pretty] line-clamp-3",
                 )}
               >
                 {title}

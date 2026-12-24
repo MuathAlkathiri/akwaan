@@ -169,7 +169,7 @@ export function DrawnPhone({
         // Keyed by the state, so locking in replays the drop.
         key={state}
         className={cn(
-          "box-border h-full w-full rounded-[30px] bg-[hsl(var(--brand-navy))] p-[10px]",
+          "box-border h-full w-full rounded-[30px] bg-[var(--look-device)] p-[10px]",
           lit && styles.lit,
           state === "locked" && styles.lockDrop,
         )}
@@ -179,7 +179,7 @@ export function DrawnPhone({
           className={cn(
             "relative box-border h-full w-full overflow-hidden rounded-[21px] px-[14px] pb-[14px] pt-[30px]",
             dark
-              ? "bg-lobby-waiting"
+              ? "bg-[var(--look-device-off)]"
               : state === "result" ||
                   state === "right" ||
                   state === "wrong" ||
@@ -190,13 +190,13 @@ export function DrawnPhone({
                 : TINT[slot],
           )}
         >
-          <span className="absolute left-1/2 top-[9px] -ml-[22px] h-2 w-11 rounded-[9px] bg-[hsl(var(--brand-navy))]" />
+          <span className="absolute left-1/2 top-[9px] -ml-[22px] h-2 w-11 rounded-[9px] bg-[var(--look-device)]" />
           {state === "answering" && (
             <span className="grid grid-cols-2 gap-[10px] pt-1">
               {letters.slice(0, 4).map((letter) => (
                 <span
                   key={letter}
-                  className="box-border h-[74px] rounded-xl border-2 border-[hsl(var(--brand-navy))] bg-white text-center font-play text-[30px] font-bold leading-[68px] text-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+                  className="box-border h-[74px] rounded-xl border-2 border-[color:var(--look-line)] bg-white text-center text-[32px] font-normal leading-[68px] [font-family:var(--look-title-font)] text-[hsl(var(--brand-navy))]"
                 >
                   {letter}
                 </span>
@@ -212,7 +212,7 @@ export function DrawnPhone({
               {[62, 74].map((width) => (
                 <span
                   key={width}
-                  className="box-border flex h-[58px] items-center justify-center rounded-xl border-2 border-[hsl(var(--brand-navy))] bg-white shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+                  className="box-border flex h-[58px] items-center justify-center rounded-xl border-2 border-[color:var(--look-line)] bg-white"
                 >
                   <span
                     className="block h-2.5 rounded-[9px] bg-[hsl(var(--brand-navy))]"
@@ -226,7 +226,7 @@ export function DrawnPhone({
             <span className="flex h-[170px] items-center justify-center">
               <span
                 className={cn(
-                  "box-border flex size-[92px] items-center justify-center rounded-full bg-[hsl(var(--brand-gold))]",
+                  "box-border flex size-[92px] items-center justify-center rounded-full bg-[var(--look-gold)]",
                   styles.checkIn,
                 )}
               >
@@ -236,7 +236,7 @@ export function DrawnPhone({
           )}
           {state === "typing" && (
             <span className="flex h-full flex-col gap-3">
-              <span className="box-border flex h-[52px] items-center gap-1.5 rounded-xl border-2 border-[hsl(var(--brand-navy))] bg-white px-3">
+              <span className="box-border flex h-[52px] items-center gap-1.5 rounded-xl border-2 border-[color:var(--look-line)] bg-white px-3">
                 {[26, 38, 18].map((width) => (
                   <span
                     key={width}
@@ -290,7 +290,7 @@ export function DrawnPhone({
             <span className="flex justify-center pt-[22px]">
               <span
                 className={cn(
-                  "box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-brand-mint",
+                  "box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[color:var(--look-line)] bg-[var(--look-right)]",
                   styles.checkIn,
                 )}
               >
@@ -302,7 +302,7 @@ export function DrawnPhone({
             <span className="flex flex-col items-center pt-3.5">
               <span
                 className={cn(
-                  "box-border flex size-[122px] items-center justify-center rounded-full border-4 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] shadow-[0_7px_0_hsl(var(--brand-navy))]",
+                  "box-border flex size-[122px] items-center justify-center rounded-full border-4 border-[color:var(--look-line)] bg-[var(--look-gold)]",
                   styles.buz,
                 )}
               >
@@ -312,7 +312,7 @@ export function DrawnPhone({
           )}
           {state === "wrong" && (
             <span className="flex justify-center pt-[22px]">
-              <span className="box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral">
+              <span className="box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[color:var(--look-line)] bg-[var(--look-wrong)]">
                 <CrossIcon size={52} />
               </span>
             </span>
@@ -320,7 +320,7 @@ export function DrawnPhone({
           {state === "pointer" && (
             <span className="flex flex-col items-center gap-[30px] pt-5">
               {mark === "swatch" ? (
-                <span className="box-border block size-[74px] rounded-full border-[2.5px] border-dashed border-[hsl(var(--brand-navy))] bg-white text-center font-play text-[42px] font-bold leading-[68px] text-[hsl(var(--brand-navy))]">
+                <span className="box-border block size-[74px] rounded-full border-[2.5px] border-dashed border-[color:var(--look-line)] bg-white text-center font-play text-[42px] font-bold leading-[68px] text-[hsl(var(--brand-navy))]">
                   ؟
                 </span>
               ) : (
@@ -330,12 +330,12 @@ export function DrawnPhone({
               )}
               <span
                 dir="ltr"
-                className="relative box-border block h-[18px] w-32 rounded-full border-2 border-[hsl(var(--brand-navy))]"
+                className="relative box-border block h-[18px] w-32 rounded-full border-2 border-[color:var(--look-line)]"
                 style={{ background: track === "hue" ? HUE_TRACK : "white" }}
               >
                 <i
                   className={cn(
-                    "absolute -top-2.5 left-[40%] -ml-[17px] box-border block size-[34px] rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] shadow-[2px_3px_0_hsl(var(--brand-navy))]",
+                    "absolute -top-2.5 left-[40%] -ml-[17px] box-border block size-[34px] rounded-full border-[2.5px] border-[color:var(--look-line)] bg-[var(--look-gold)]",
                     styles.knob,
                   )}
                 />
@@ -347,7 +347,7 @@ export function DrawnPhone({
               {[1, 2, 3].map((dots) => (
                 <span
                   key={dots}
-                  className="box-border flex h-[58px] items-center justify-center gap-1.5 rounded-xl border-2 border-[hsl(var(--brand-navy))] bg-white shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+                  className="box-border flex h-[58px] items-center justify-center gap-1.5 rounded-xl border-2 border-[color:var(--look-line)] bg-white"
                 >
                   {Array.from({ length: dots }, (_unused, index) => (
                     <i
@@ -371,12 +371,11 @@ export function DrawnPhone({
             <span className="flex justify-center pt-[26px]">
               <strong
                 className={cn(
-                  "box-border min-w-[104px] rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] px-4 pb-2.5 pt-1 text-center font-play text-[50px] font-bold leading-[70px] text-[hsl(var(--brand-navy))]",
-                  chipTone !== "white" && "shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+                  "box-border min-w-[104px] rounded-3xl border-[3px] border-[color:var(--look-line)] px-4 pb-2.5 pt-1 text-center font-play text-[50px] font-bold leading-[70px] text-[hsl(var(--brand-navy))]",
                   chipTone === "mint"
-                    ? "bg-brand-mint"
+                    ? "bg-[var(--look-right)]"
                     : chipTone === "gold"
-                      ? "bg-[hsl(var(--brand-gold))]"
+                      ? "bg-[var(--look-gold)]"
                       : "bg-white",
                   styles.checkIn,
                 )}
@@ -413,7 +412,7 @@ export function DrawnPhone({
           )}
           {state === "recording" && (
             <span className="flex flex-col items-center gap-[18px] pt-3.5">
-              <span className="box-border flex size-[92px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-brand-coral">
+              <span className="box-border flex size-[92px] items-center justify-center rounded-full border-[3px] border-[color:var(--look-line)] bg-[var(--look-wrong)]">
                 <MicIcon size={50} />
               </span>
               <SoundBars heights={[16, 24, 34, 22, 30, 14, 26]} tone="live" height={44} />
@@ -422,13 +421,13 @@ export function DrawnPhone({
           {state === "deciding" && (
             <span className="flex flex-col gap-3.5 pt-2">
               {[
-                { width: 70, fill: "bg-[hsl(var(--brand-gold))]" },
+                { width: 70, fill: "bg-[var(--look-gold)]" },
                 { width: 56, fill: "bg-white" },
               ].map((button) => (
                 <span
                   key={button.width}
                   className={cn(
-                    "box-border flex h-[62px] items-center justify-center rounded-[14px] border-[2.5px] border-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]",
+                    "box-border flex h-[62px] items-center justify-center rounded-[14px] border-[2.5px] border-[color:var(--look-line)]",
                     button.fill,
                   )}
                 >
@@ -442,11 +441,11 @@ export function DrawnPhone({
           )}
           {state === "decide" && (
             <span className="flex flex-col gap-3.5 pt-3">
-              {["bg-brand-mint", "bg-[hsl(var(--brand-gold))]"].map((fill, index) => (
+              {["bg-[var(--look-right)]", "bg-[var(--look-gold)]"].map((fill, index) => (
                 <span
                   key={fill}
                   className={cn(
-                    "box-border flex h-[62px] items-center justify-center rounded-xl border-2 border-[hsl(var(--brand-navy))] shadow-[3px_4px_0_hsl(var(--brand-navy))]",
+                    "box-border flex h-[62px] items-center justify-center rounded-xl border-2 border-[color:var(--look-line)]",
                     fill,
                   )}
                   style={{ transform: `rotate(${index === 0 ? 3 : 4}deg)` }}
@@ -462,9 +461,9 @@ export function DrawnPhone({
                 <span
                   key={cell}
                   className={cn(
-                    "box-border aspect-square rounded-[10px] border-[2.5px] border-[hsl(var(--brand-navy))]",
+                    "box-border aspect-square rounded-[10px] border-[2.5px] border-[color:var(--look-line)]",
                     goldCells.includes(cell)
-                      ? "bg-[hsl(var(--brand-gold))]"
+                      ? "bg-[var(--look-gold)]"
                       : "bg-white",
                   )}
                 />
@@ -473,7 +472,7 @@ export function DrawnPhone({
           )}
           {state === "searching" && (
             <span className="flex flex-col gap-[9px]">
-              <span className="box-border flex h-11 items-center gap-2 rounded-[13px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-2.5">
+              <span className="box-border flex h-11 items-center gap-2 rounded-[13px] border-[2.5px] border-[color:var(--look-line)] bg-white px-2.5">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--brand-navy))" strokeWidth="3" strokeLinecap="round" aria-hidden>
                   <circle cx="10.5" cy="10.5" r="6.5" />
                   <path d="M16 16l4 4" />
@@ -482,13 +481,13 @@ export function DrawnPhone({
               </span>
               {[
                 { width: 74, fill: "bg-white" },
-                { width: 52, fill: "bg-[hsl(var(--brand-gold))]" },
+                { width: 52, fill: "bg-[var(--look-gold)]" },
                 { width: 88, fill: "bg-white" },
               ].map((row) => (
                 <span
                   key={row.width}
                   className={cn(
-                    "box-border flex h-9 items-center rounded-[11px] border-[2.5px] border-[hsl(var(--brand-navy))] px-3",
+                    "box-border flex h-9 items-center rounded-[11px] border-[2.5px] border-[color:var(--look-line)] px-3",
                     row.fill,
                   )}
                 >
@@ -502,7 +501,7 @@ export function DrawnPhone({
           )}
           {state === "spot" && (
             <span className="flex flex-col gap-3 pt-2.5">
-              <span className="box-border flex h-[88px] items-center justify-center rounded-[13px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white">
+              <span className="box-border flex h-[88px] items-center justify-center rounded-[13px] border-[2.5px] border-[color:var(--look-line)] bg-white">
                 <svg
                   width="78"
                   height="44"
@@ -521,7 +520,7 @@ export function DrawnPhone({
                   <circle cx="57" cy="33" r="7" fill="white" />
                 </svg>
               </span>
-              <span className="box-border flex h-[50px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] shadow-[0_4px_0_hsl(var(--brand-navy))]">
+              <span className="box-border flex h-[50px] items-center justify-center rounded-full border-[3px] border-[color:var(--look-line)] bg-[var(--look-gold)]">
                 <span className="block h-[9px] w-[58px] rounded-[9px] bg-[hsl(var(--brand-navy))]" />
               </span>
             </span>
@@ -530,7 +529,7 @@ export function DrawnPhone({
             <span className="flex justify-center pt-[26px]">
               <span
                 className={cn(
-                  "box-border flex size-[112px] items-center justify-center rounded-full border-4 border-dashed border-[hsl(var(--brand-navy))] bg-white",
+                  "box-border flex size-[112px] items-center justify-center rounded-full border-4 border-dashed border-[color:var(--look-line)] bg-white",
                   styles.buz,
                 )}
               >
@@ -540,7 +539,7 @@ export function DrawnPhone({
           )}
           {(state === "bolt" || state === "bolt-dark") && (
             <span className="flex justify-center pt-[22px]">
-              <span className="box-border flex size-[104px] items-center justify-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white">
+              <span className="box-border flex size-[104px] items-center justify-center rounded-full border-[3px] border-[color:var(--look-line)] bg-white">
                 <BoltIcon size={58} />
               </span>
             </span>
@@ -550,7 +549,7 @@ export function DrawnPhone({
               {[-14, 0, 14].map((turn) => (
                 <i
                   key={turn}
-                  className="-mx-2 box-border block h-[62px] w-11 rounded-[9px] border-[3px] border-[hsl(var(--brand-navy))] bg-lobby-line"
+                  className="-mx-2 box-border block h-[62px] w-11 rounded-[9px] border-[3px] border-[color:var(--look-line)] bg-lobby-line"
                   style={{ transform: `rotate(${turn}deg)` }}
                 />
               ))}
@@ -560,8 +559,8 @@ export function DrawnPhone({
             <span className="flex flex-col items-center gap-1.5 text-center">
               <span
                 className={cn(
-                  "box-border flex size-[58px] items-center justify-center rounded-full border-[2.5px] border-[hsl(var(--brand-navy))]",
-                  result.tone === "right" ? "bg-sem-success" : "bg-sem-error",
+                  "box-border flex size-[58px] items-center justify-center rounded-full border-[2.5px] border-[color:var(--look-line)]",
+                  result.tone === "right" ? "bg-[var(--look-right)]" : "bg-[var(--look-wrong)]",
                 )}
               >
                 {result.tone === "right" ? (

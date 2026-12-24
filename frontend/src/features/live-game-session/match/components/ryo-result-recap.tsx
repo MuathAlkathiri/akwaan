@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { WorldRays } from "@/components/akwaan/world-rays";
 import { teamIdentityOf, type TeamSlot } from "@/lib/team-identity";
@@ -16,12 +16,15 @@ import {
 } from "../../components/ryo-view-model";
 import { useRyoRayColor } from "../../components/ryo-tv-screen";
 import { CrossIcon, NextArrow, TickIcon } from "./stage/drawn-phone";
-import { usePlaySound } from "./stage/play-sound";
+import { Confetti, Crown, WinSound } from "./stage/celebration";
 import { TeamMascot } from "./stage/team-mascot";
 import { signedPoint } from "./stage/teams-stage";
 import styles from "./stage/stage.module.css";
 import type { LiveSessionSnapshot } from "../../model";
 import type { MatchChallengeResult } from "../types";
+
+// Moved to the stage folder; the recaps that import them from here still do.
+export { Confetti, Crown, WinSound };
 
 /**
  * One RYO item, as the server recorded it.
@@ -60,19 +63,6 @@ export interface RyoResultDetails {
   /** The challenge's own signed totals, e.g. `{ teamA: 2, teamB: -1 }`. */
   mechanicTotals?: Record<string, number>;
   tie?: boolean;
-}
-
-/** Results already cheered on this screen, so a re-render never cheers twice. */
-const cheered = new Set<string>();
-
-export function WinSound({ resultId }: { resultId: string }) {
-  const play = usePlaySound();
-  useEffect(() => {
-    if (cheered.has(resultId)) return;
-    cheered.add(resultId);
-    play("win");
-  }, [play, resultId]);
-  return null;
 }
 
 function Dot({ slot, size = 14 }: { slot: TeamSlot; size?: number }) {
@@ -385,61 +375,6 @@ export function RyoResultRecap({
           ) : null}
         </div>
       </div>
-    </div>
-  );
-}
-
-export function Crown() {
-  return (
-    <svg
-      width="76"
-      height="56"
-      viewBox="0 0 76 56"
-      aria-hidden
-      stroke="hsl(var(--brand-navy))"
-      strokeWidth="3.5"
-      strokeLinejoin="round"
-      fill="hsl(var(--brand-gold))"
-    >
-      <path d="M6 18l16 14L38 6l16 26 16-14-6 34H12z" />
-    </svg>
-  );
-}
-
-const CONFETTI = [
-  { left: 8, delay: 0, slot: "gold" },
-  { left: 17, delay: 380, slot: "1" },
-  { left: 26, delay: 120, slot: "mint" },
-  { left: 38, delay: 620, slot: "2" },
-  { left: 49, delay: 240, slot: "gold" },
-  { left: 61, delay: 500, slot: "coral" },
-  { left: 72, delay: 60, slot: "1" },
-  { left: 83, delay: 440, slot: "mint" },
-  { left: 92, delay: 200, slot: "2" },
-] as const;
-
-export function Confetti() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-[5]">
-      {CONFETTI.map((piece, index) => (
-        <i
-          key={index}
-          className={cn(
-            "absolute top-0 block h-[18px] w-[10px] rounded-[3px] border-2 border-[hsl(var(--brand-navy))]",
-            piece.slot === "gold"
-              ? "bg-[hsl(var(--brand-gold))]"
-              : piece.slot === "mint"
-                ? "bg-brand-mint"
-                : piece.slot === "coral"
-                  ? "bg-brand-coral"
-                  : piece.slot === "1"
-                    ? "bg-team-1-base"
-                    : "bg-team-2-base",
-            styles.confetti,
-          )}
-          style={{ left: `${piece.left}%`, animationDelay: `${piece.delay}ms` }}
-        />
-      ))}
     </div>
   );
 }

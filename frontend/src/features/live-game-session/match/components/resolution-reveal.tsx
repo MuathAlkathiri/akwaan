@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 /**
  * What the answer was, held for a beat before the challenge moves on.
  *
- * The round card of the approved result screen, used live: a sticker card with
+ * The round card of the approved result screen, used live: a cream card with
  * small labels, the answers in bold, and the verdict as a stamp. Presentation
  * only: callers supply already-authorized server result material.
  */
@@ -23,13 +23,13 @@ export function ResolutionReveal({
       aria-label={title}
       data-testid="resolution-reveal"
       className={cn(
-        "flex min-w-0 flex-col rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-paper text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+        "flex min-w-0 flex-col rounded-[20px] border border-[color:var(--look-line)] bg-[var(--look-cream)] text-[color:var(--look-ink)]",
         compact ? "gap-3 p-4" : "gap-4 p-5 sm:p-6",
       )}
     >
       <h3
         className={cn(
-          "break-words font-display font-extrabold",
+          "break-words font-normal [font-family:var(--look-title-font)]",
           compact ? "text-lead" : "text-h3",
         )}
       >
@@ -73,7 +73,7 @@ export function ResolutionOutcome({
     return (
       <p
         data-outcome-tone="neutral"
-        className="break-words rounded-[14px] border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 py-2 text-body font-bold"
+        className="break-words rounded-[14px] border border-[color:var(--look-line)] bg-[var(--look-lavender-soft)] px-3.5 py-2 text-body font-bold"
       >
         {children}
       </p>
@@ -83,8 +83,8 @@ export function ResolutionOutcome({
     <p
       data-outcome-tone={tone}
       className={cn(
-        "inline-flex min-h-9 -rotate-3 items-center self-start break-words rounded-[10px] border-[3px] border-brand-navy px-3.5 text-body font-extrabold text-sem-reveal-foreground",
-        tone === "correct" ? "bg-sem-success" : "bg-sem-error",
+        "inline-flex min-h-9 items-center self-start break-words rounded-[10px] px-3.5 text-body font-extrabold text-white",
+        tone === "correct" ? "bg-[var(--look-right)]" : "bg-[var(--look-wrong)]",
       )}
     >
       {children}

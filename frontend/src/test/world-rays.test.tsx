@@ -19,15 +19,14 @@ describe("WorldRays", () => {
     expect(rays.dataset.worldRay).toBe("#DAF1FF");
   });
 
-  it("turns twelve rays around the centre it is given", () => {
+  it("glows softly around the centre it is given, with no rays", () => {
     const { container } = render(
       <WorldRays color="#EFEAFC" centerX={212.5} centerY="40%" />,
     );
     const rays = container.firstElementChild as HTMLElement;
     const gradient = rays.getAttribute("style") ?? "";
-    expect(gradient).toContain(
-      "repeating-conic-gradient(from 0deg at 212.5px 40%, color-mix(in srgb, var(--world-ray) 62%, white) 0deg 15deg, var(--world-ray) 15deg 30deg)",
-    );
+    expect(gradient).toContain("radial-gradient(75% 85% at 212.5px 40%");
+    expect(gradient).not.toContain("conic");
   });
 
   it("defaults to the middle of its box", () => {

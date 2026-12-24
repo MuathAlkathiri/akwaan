@@ -1,20 +1,27 @@
 "use client";
 
 import { useContext } from "react";
-import { WorldRays } from "@/components/akwaan/world-rays";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import { ChallengeCount, type CountStep } from "./challenge-count";
-import { DrawnPhone } from "./drawn-phone";
+import { CountFace, useCountStep, type CountStep } from "./challenge-count";
 import { PhoneFrameBody } from "./phone-frame";
-import { ChallengeAbortSlotContext } from "./stage-context";
+import {
+  ChallengeAbortSlotContext,
+  ChallengeTeamSlotContext,
+  ChallengeWorldNameContext,
+  useStageGlow,
+} from "./stage-context";
+import { TeamMascot } from "./team-mascot";
 import styles from "./stage.module.css";
 
 /**
- * The count's screen on the room's TV, for every challenge that opens with
- * one: the challenge's name, the gold disc, and the two teams' phones rising
- * into the bottom. During the lead before «3» the disc is empty
- * (`ChallengeCount` draws it so), and no sound plays until a face appears.
+ * «المواجهة»: the count's screen on the room's TV, for every challenge that
+ * opens with one. The challenge's name and its World show from the first
+ * instant, the two teams' characters walk in from their own sides, step closer
+ * on every number, lean in on «1», and raise their arms on «يلا!». No sound
+ * plays until a face appears.
  */
 export function ChallengeTvCount({
   title,
@@ -28,50 +35,38 @@ export function ChallengeTvCount({
   title: string;
   teams: ReadonlyArray<{ id: string; slot: TeamSlot }>;
   startAt: number;
+  /** The World's colour, as the screen has it; it lights the page. */
   rayColor: string;
   onStep?: (step: CountStep) => void;
   testId?: string;
 }) {
   const abort = useContext(ChallengeAbortSlotContext);
+  const glow = useStageGlow(rayColor);
+  const step = useCountStep(startAt, onStep);
   return (
-    <div
-      data-testid={testId}
-      className="relative isolate flex min-h-[635px] flex-1 flex-col items-center overflow-hidden rounded-[28px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white"
+    <CountScene
+      testId={testId}
+      surface="tv"
+      title={title}
+      step={step}
+      glow={glow}
+      // The first team stands on the right, as everywhere in the Match.
+      figures={teams.slice(0, 2).map((team, index) => ({
+        slot: team.slot,
+        side: index === 0 ? 1 : -1,
+      }))}
+      className="min-h-[635px] flex-1 rounded-[28px]"
     >
-      <WorldRays color={rayColor} centerY="44%" className="-z-10" />
-      <div className="absolute end-4 top-4 flex items-center gap-3">
-        {abort}
-      </div>
-      <h1 className="akwaan-logo-title mt-[18px] text-[56px] leading-[78px]">
-        {title}
-      </h1>
-      <div className="absolute left-1/2 top-[116px] -translate-x-1/2">
-        <ChallengeCount
-          startAt={startAt}
-          size="tv"
-          {...(onStep ? { onStep } : {})}
-        />
-      </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto flex h-[300px] max-w-[1060px] justify-between">
-        {teams.slice(0, 2).map((team, index) => (
-          <div
-            key={team.id}
-            className={cn("-mb-[110px] self-end", styles.countRise)}
-            style={{ animationDelay: `${index * 120}ms` }}
-          >
-            <DrawnPhone
-              slot={team.slot}
-              state="waiting"
-              tilt={index === 0 ? 6 : -6}
-            />
-          </div>
-        ))}
-      </div>
-    </div>
+      {abort && (
+        <div className="absolute end-4 top-4 z-[5] flex items-center gap-3">
+          {abort}
+        </div>
+      )}
+    </CountScene>
   );
 }
 
-/** The same count on a phone, under the challenge's name and «جهزوا نفسكم». */
+/** The same count on a phone, with that phone's own team. */
 export function ChallengePhoneCount({
   title,
   startAt,
@@ -81,20 +76,94 @@ export function ChallengePhoneCount({
   startAt: number;
   testId?: string;
 }) {
+  const slot = useContext(ChallengeTeamSlotContext);
+  const glow = useStageGlow();
+  const step = useCountStep(startAt);
   return (
     <PhoneFrameBody>
-      <main
-        data-testid={testId}
-        className="flex flex-1 flex-col items-center justify-center gap-[clamp(20px,5dvh,44px)] overflow-hidden bg-[repeating-conic-gradient(from_0deg_at_50%_46%,hsl(var(--brand-lavender))_0deg_15deg,hsl(var(--lobby-panel))_15deg_30deg)]"
+      <CountScene
+        testId={testId}
+        surface="phone"
+        title={title}
+        step={step}
+        glow={glow}
+        figures={slot ? [{ slot, side: 0 }] : []}
+        className="flex-1"
       >
-        <h1 className="akwaan-logo-title m-0 text-[42px] leading-[58px]">
-          {title}
-        </h1>
-        <ChallengeCount startAt={startAt} size="phone" />
-        <span className="font-play text-[20px] font-medium leading-[30px] text-brand-slate">
+        <span className={styles.countReady} data-shown={step === undefined}>
           جهزوا نفسكم
         </span>
-      </main>
+      </CountScene>
     </PhoneFrameBody>
+  );
+}
+
+function CountScene({
+  testId,
+  surface,
+  title,
+  step,
+  glow,
+  figures,
+  className,
+  children,
+}: {
+  testId: string;
+  surface: "tv" | "phone";
+  title: string;
+  step: CountStep | undefined;
+  glow: string;
+  figures: ReadonlyArray<{ slot: TeamSlot; side: 1 | 0 | -1 }>;
+  className: string;
+  children?: React.ReactNode;
+}) {
+  const world = useContext(ChallengeWorldNameContext);
+  const beat = step ?? "before";
+  const Scene = surface === "phone" ? "main" : "div";
+  return (
+    <LookStage
+      glow={glow}
+      data-testid={testId}
+      data-step={beat}
+      data-surface={surface}
+      className={cn("relative overflow-hidden", styles.count, className)}
+    >
+      <div className={styles.countBox}>
+        <Scene className={styles.countScene}>
+          <div className={styles.countName}>
+            <h1 className={cn(look.title, styles.countTitle)}>{title}</h1>
+            {world && <p className={styles.countWorld}>{world}</p>}
+          </div>
+          <CountFace step={step} className={styles.countFace} />
+          {figures.map((figure) => (
+            <div
+              key={figure.slot}
+              data-count-team={figure.slot}
+              className={styles.countTeam}
+              style={{ "--side": figure.side } as React.CSSProperties}
+            >
+              <i aria-hidden className={styles.countShade} />
+              <span
+                // Keyed by the beat, so every number replays the step.
+                key={beat}
+                className={cn(
+                  styles.countBody,
+                  step === 3
+                    ? styles.countJump
+                    : step !== undefined && styles.countStep,
+                )}
+              >
+                <TeamMascot
+                  slot={figure.slot}
+                  pose={step === 3 ? "cheer" : "stand"}
+                  className="block w-full overflow-visible"
+                />
+              </span>
+            </div>
+          ))}
+          {children}
+        </Scene>
+      </div>
+    </LookStage>
   );
 }

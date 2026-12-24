@@ -25,52 +25,184 @@
   }
 }
 
-/* A number of the count: pops in large, settles, then leaves small. */
-.countNumber {
-  animation: pop 650ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+/* ── The count, «المواجهة» ─────────────────────────────────────────────── */
+/* One unit for the whole scene, from the box it is given, so a small laptop,
+   a TV and a phone on its side draw the same picture. The box measured is
+   inside the stage, not the stage: Chrome reads a container that has a
+   min-height as 0 tall. */
+.countBox {
+  position: absolute;
+  inset: 0;
+  container-type: size;
 }
-.countGo {
-  animation: popIn 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+.countScene {
+  position: absolute;
+  inset: 0;
+  --q: min(1cqw, 1.7cqh);
+  --x: 36;
+  --lean: 0deg;
 }
-/* «يلا!» stays up until the question takes the screen. */
-@keyframes popIn {
-  0% {
-    opacity: 0;
-    transform: scale(2.2);
+.count[data-surface="phone"] .countScene {
+  --q: min(2.15cqw, 1.05cqh);
+}
+.count[data-step="0"] .countScene {
+  --x: 31;
+}
+.count[data-step="1"] .countScene {
+  --x: 27;
+  --lean: 3deg;
+}
+.count[data-step="2"] .countScene {
+  --x: 22;
+  --lean: 7deg;
+}
+.count[data-step="3"] .countScene {
+  --x: 28;
+}
+.countName {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(3.2 * var(--q));
+  z-index: 4;
+  text-align: center;
+  animation: countName 500ms cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+}
+.count .countTitle {
+  font-size: max(26px, calc(5.4 * var(--q)));
+  line-height: 1.25;
+}
+.countWorld {
+  margin: 0;
+  font-size: max(15px, calc(2.3 * var(--q)));
+  line-height: 1.4;
+  color: var(--look-lavender-soft);
+}
+.count .countFace {
+  position: absolute;
+  inset-inline: 0;
+  top: 48%;
+  z-index: 3;
+  translate: 0 -50%;
+  font-size: calc(27 * var(--q));
+}
+.count[data-step="3"] .countFace {
+  font-size: calc(18 * var(--q));
+}
+.countReady {
+  position: absolute;
+  inset-inline: 0;
+  top: 40%;
+  translate: 0 -50%;
+  text-align: center;
+  font-size: 20px;
+  color: var(--look-lavender-soft);
+  visibility: hidden;
+}
+.countReady[data-shown="true"] {
+  visibility: visible;
+}
+.countTeam {
+  position: absolute;
+  bottom: calc(5.5 * var(--q));
+  left: 50%;
+  z-index: 2;
+  width: calc(27 * var(--q));
+  margin-left: calc(-13.5 * var(--q));
+  transform: translateX(calc(var(--side) * var(--x) * var(--q)));
+  transition: transform 500ms cubic-bezier(0.3, 1.35, 0.5, 1);
+  animation: countEnter 620ms cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.countBody {
+  position: relative;
+  display: block;
+  rotate: calc(var(--side) * -1 * var(--lean));
+  transform-origin: 50% 100%;
+}
+.countShade {
+  position: absolute;
+  inset-inline: 18%;
+  bottom: -3%;
+  height: 7%;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.35);
+}
+.count[data-surface="phone"] .countName {
+  top: 9cqh;
+}
+.count[data-surface="phone"] .countFace {
+  top: 41%;
+}
+.count[data-surface="phone"] .countTeam {
+  bottom: 7cqh;
+  width: calc(26 * var(--q));
+  margin-left: calc(-13 * var(--q));
+}
+/* A phone on its side: the name and the number share the height. */
+@container (max-height: 420px) {
+  .count[data-surface="phone"] .countName {
+    top: 4cqh;
   }
-  25% {
-    opacity: 1;
-    transform: scale(0.94);
+  .count[data-surface="phone"] .countFace {
+    top: 50%;
+    inset-inline: 38% 0;
   }
-  37%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
+  .count[data-surface="phone"] .countScene {
+    --q: 1.9cqh;
+  }
+  .count[data-surface="phone"] .countTeam {
+    left: 72%;
   }
 }
-@keyframes pop {
-  0% {
+@keyframes countName {
+  from {
+    transform: translateY(-120%);
     opacity: 0;
-    transform: scale(2.2);
   }
-  25% {
-    opacity: 1;
-    transform: scale(0.94);
-  }
-  37% {
-    transform: scale(1);
-  }
-  80% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
+}
+@keyframes countEnter {
+  from {
+    translate: calc(var(--side) * 30 * var(--q)) 0;
     opacity: 0;
-    transform: scale(0.5);
+  }
+}
+.countStep {
+  animation: countStep 450ms ease-out;
+}
+@keyframes countStep {
+  40% {
+    transform: translateY(-9%);
+  }
+}
+.countJump {
+  animation: countJump 340ms ease-in-out infinite alternate;
+}
+@keyframes countJump {
+  to {
+    transform: translateY(-7%);
   }
 }
 
-/* The count's two phones, rising into the bottom of the screen. */
+/* A number of the count lands large and stays until the next replaces it. */
+.countNumber {
+  animation: countNumber 500ms cubic-bezier(0.2, 1.35, 0.4, 1);
+}
+@keyframes countNumber {
+  from {
+    scale: 1.9;
+    opacity: 0;
+  }
+}
+.countGo {
+  animation: countGo 450ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+@keyframes countGo {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+
+/* Phones rising into the bottom of the screen. */
 .countRise {
   animation: countRise 760ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
@@ -152,7 +284,6 @@
   0% {
     transform: scale(1);
     box-shadow:
-      4px 5px 0 hsl(var(--brand-navy)),
       0 0 0 0 rgb(255 123 107 / 0.95);
   }
   12% {
@@ -165,7 +296,6 @@
   100% {
     transform: scale(1);
     box-shadow:
-      4px 5px 0 hsl(var(--brand-navy)),
       0 0 0 22px rgb(255 123 107 / 0);
   }
 }
@@ -301,15 +431,18 @@
   .confetti {
     animation: none;
   }
+  .countName,
+  .countTeam,
+  .countStep,
+  .countJump,
   .countNumber,
   .countGo {
     animation: none;
-    opacity: 1;
+    transition: none;
   }
   .tick {
     animation: none;
     box-shadow:
-      4px 5px 0 hsl(var(--brand-navy)),
       0 0 0 6px rgb(255 123 107 / 0.45);
   }
 }
@@ -525,16 +658,16 @@
 .pointer::-webkit-slider-runnable-track {
   box-sizing: border-box;
   height: 24px;
-  border: 3px solid hsl(var(--brand-navy));
+  border: 3px solid var(--look-line);
   border-radius: 99px;
-  background: var(--pointer-track, white);
+  background: var(--pointer-track, var(--look-lavender-soft));
 }
 .pointer::-moz-range-track {
   box-sizing: border-box;
   height: 24px;
-  border: 3px solid hsl(var(--brand-navy));
+  border: 3px solid var(--look-line);
   border-radius: 99px;
-  background: var(--pointer-track, white);
+  background: var(--pointer-track, var(--look-lavender-soft));
 }
 .pointer::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -543,27 +676,26 @@
   width: 50px;
   height: 50px;
   margin-top: -16px;
-  border: 3px solid hsl(var(--brand-navy));
+  border: 3px solid white;
   border-radius: 50%;
   background: var(--pointer-knob, hsl(var(--brand-gold)));
-  box-shadow: 3px 4px 0 hsl(var(--brand-navy));
+  box-shadow: 0 1px 4px rgb(27 23 59 / 0.35);
 }
 .pointer::-moz-range-thumb {
   box-sizing: border-box;
   width: 50px;
   height: 50px;
-  border: 3px solid hsl(var(--brand-navy));
+  border: 3px solid white;
   border-radius: 50%;
   background: var(--pointer-knob, hsl(var(--brand-gold)));
-  box-shadow: 3px 4px 0 hsl(var(--brand-navy));
+  box-shadow: 0 1px 4px rgb(27 23 59 / 0.35);
 }
 .pointer:focus-visible {
   outline: none;
 }
 .pointer:focus-visible::-webkit-slider-thumb {
   box-shadow:
-    0 0 0 5px hsl(var(--brand-gold) / 0.4),
-    3px 4px 0 hsl(var(--brand-navy));
+    0 0 0 5px hsl(var(--brand-gold) / 0.4);
 }
 
 /* A player arriving in the room: rises into their place (RoomFill's «inn»). */
@@ -589,13 +721,10 @@
   }
 }
 
-/* The room's lavender rays behind the teams and the QR (batch 3, RoomFill). */
+/* The room's quiet lavender light behind the teams and the QR. */
 .roomRays {
-  background: repeating-conic-gradient(
-    from 0deg at 50% 44%,
-    #f5f2fd 0deg 15deg,
-    #eae4fa 15deg 30deg
-  );
+  background:
+    radial-gradient(60% 70% at 50% 44%, #eae4fa, transparent 100%), #f9f7fe;
 }
 
 /* «القطها»: the grab button breathing, and a name stamped on the screen. */

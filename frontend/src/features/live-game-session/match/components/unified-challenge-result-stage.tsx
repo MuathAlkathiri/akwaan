@@ -18,6 +18,7 @@ import {
   ChallengeResultActionContext,
   type ChallengeResultContinueAction,
 } from "./challenge-result-action";
+import { ChallengeWorldNameContext } from "./stage/stage-context";
 import { RyoResultRecap } from "./ryo-result-recap";
 import { ClosestResultRecap } from "./closest-result-recap";
 import { Top5ResultReveal } from "./top5-result-reveal";
@@ -173,7 +174,9 @@ export function UnifiedChallengeResultStage({
           <ChallengeRayColorContext.Provider
             value={worldRayColor(resultWorld?.slug)}
           >
-            <ChallengeResultBody result={result} previewOnly={previewOnly} />
+            <ChallengeWorldNameContext.Provider value={resultWorld?.name}>
+              <ChallengeResultBody result={result} previewOnly={previewOnly} />
+            </ChallengeWorldNameContext.Provider>
           </ChallengeRayColorContext.Provider>
         </div>
       </ChallengeResultActionContext.Provider>

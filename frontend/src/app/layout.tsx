@@ -68,6 +68,15 @@ const logoTitleFont = localFont({
   ],
 });
 
+// Scores, timers and the count's numbers: Changa's ExtraBold digits and signs
+// only (`scripts/make-changa-cut.py`). Anything else falls back to Estedad.
+const numberFont = localFont({
+  src: "./fonts/Changa/Changa-ExtraBold-digits.woff2",
+  weight: "800",
+  variable: "--font-changa",
+  display: "swap",
+});
+
 // The admin's headings and its reading face, and nothing else's, so no public
 // page preloads them.
 const adminHeadingFont = localFont({
@@ -176,7 +185,7 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${estedadFont.variable} ${questionFont.variable} ${logoTitleFont.variable} ${adminHeadingFont.variable} ${adminFont.variable}`}
+      className={`${estedadFont.variable} ${questionFont.variable} ${logoTitleFont.variable} ${numberFont.variable} ${adminHeadingFont.variable} ${adminFont.variable}`}
     >
       {/* The boot script writes the host zoom onto <body> before React does. */}
       <body suppressHydrationWarning>

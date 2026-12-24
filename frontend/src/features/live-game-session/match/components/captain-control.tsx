@@ -52,13 +52,13 @@ export function CaptainControl({ compact = false }: { compact?: boolean }) {
           type="button"
           aria-label="تغيير قائد الفريق"
           className={cn(
-            "grid shrink-0 place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-white shadow-[3px_4px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]",
+            "grid shrink-0 place-items-center rounded-full bg-[var(--look-surface-3)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold-deep)]",
             compact ? "size-10" : "size-12",
           )}
         >
           <Crown
             className={cn(
-              "fill-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))]",
+              "fill-[var(--look-gold)] text-[color:var(--look-gold)]",
               compact ? "size-5" : "size-6",
             )}
             aria-hidden
