@@ -116,6 +116,7 @@ import {
 import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import {
   applyFamilyBankEntry,
+  colourTargetNote,
   bankEntryCardText,
   familyBankSliderMode,
   isClosestBankDirectEntry,
@@ -3867,9 +3868,12 @@ export class CandidateGeneratorService {
         // The concept is the entry's brief and the claims the fact check
         // reads are the sources' own words, never the model's paraphrase
         // («commonly cited as about 62 km/h»).
+        // The part of a photo whose colour is the answer is the entry's too.
+        const { colourTargetPart } = banked.entry;
         authoring = {
           ...(authoring ?? {}),
           concept: banked.entry.brief,
+          ...(colourTargetPart ? { colourTargetPart } : {}),
         } as typeof authoring;
         factualClaims = familyBankClaims(banked.entry);
         draft = applyFamilyBankEntry(
@@ -5753,7 +5757,7 @@ export class CandidateGeneratorService {
             },
           },
           metadata: {
-            notes: `Colour target: ${colourTargetPart}`,
+            notes: colourTargetNote(colourTargetPart),
           },
         },
         authoring: {

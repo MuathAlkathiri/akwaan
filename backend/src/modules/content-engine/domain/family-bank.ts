@@ -146,6 +146,12 @@ export interface FamilyBankEntry {
    */
   pictureShows?: string;
   pictureHides?: string[];
+  /**
+   * A colour question («تذكّر لون باص لندن»): the part of the photo whose
+   * colour is the answer. Given, that part is measured, whatever part the
+   * writer of the item named.
+   */
+  colourTargetPart?: string;
   /** «مين أقرب»: the answer on the slider. */
   correctValue?: number;
   slider?: FamilyBankSlider;
@@ -327,6 +333,11 @@ export function parseFamilyBank(
       return {
         error: `${at} (${key}) needs a sentence on what its picture shows and a list of what it must not`,
       };
+    const colourTargetPart = text(value.colourTargetPart);
+    if (value.colourTargetPart !== undefined && !colourTargetPart)
+      return {
+        error: `${at} (${key}) names no part of its picture to measure`,
+      };
     const entry: FamilyBankEntry = {
       key,
       ...(variant ? { variant } : {}),
@@ -343,6 +354,7 @@ export function parseFamilyBank(
       ...(pictureHides.length
         ? { pictureHides: pictureHides as string[] }
         : {}),
+      ...(colourTargetPart ? { colourTargetPart } : {}),
     };
 
     if (value.options !== undefined) {
@@ -1114,10 +1126,17 @@ export function familyBankRationale(
 }
 
 /**
+ * How a colour question's draft says which part of its photo is measured: the
+ * reviewer reads it, and the duplicate rule tells two such questions by it.
+ */
+export const colourTargetNote = (part: string): string =>
+  `Colour target: ${part}`;
+
+/**
  * The draft with what the entry fixes written over the model's: the prompt,
  * the options (in an order seeded by the slot, so the right one is not
  * always first) and the correct option, the accepted answers of a typed
- * answer, or the number and the slider.
+ * answer, the number and the slider, or the part of a photo to measure.
  */
 export function applyFamilyBankEntry(
   draft: Record<string, unknown>,
@@ -1163,6 +1182,11 @@ export function applyFamilyBankEntry(
       },
     };
   }
+  if (entry.colourTargetPart)
+    next.metadata = {
+      ...(next.metadata as Record<string, unknown> | undefined),
+      notes: colourTargetNote(entry.colourTargetPart),
+    };
   return next;
 }
 

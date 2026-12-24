@@ -1100,7 +1100,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "balloons above the cone rocks",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1133,7 +1134,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the lake with a mosque and green mountains",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1166,7 +1168,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the round stone tower with a cone roof",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1199,7 +1202,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the three flame-shaped towers",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "pair:cap-ge-batumi-not+lan-flame-towers",
@@ -1236,7 +1240,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the curved glass and steel footbridge over the river in Tbilisi, seen whole from the side",
           "pictureHides": [
-            "a sign with the bridge or city name, a Georgian flag, Georgian writing, the Peace Bridge of another city"
+            "a sign with the bridge or city name, a Georgian flag, Georgian writing, the Peace Bridge of another city",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1269,7 +1274,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the square with its three large tiled buildings and blue domes",
           "pictureHides": [
-            "a sign with the square or city name, an Uzbek flag"
+            "a sign with the square or city name, an Uzbek flag",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "pair:cap-uz-tashkent+lan-registan"
@@ -1305,7 +1311,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the snowy slopes with ski lifts",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1338,7 +1345,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the white dome and four minarets",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "place:تاج محل"
@@ -1374,7 +1382,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the whole pink-red honeycomb front with hundreds of small windows, seen from the street side",
           "pictureHides": [
-            "a sign or shop board in Hindi or English, an Indian flag, number plates, people in the foreground"
+            "a sign or shop board in Hindi or English, an Indian flag, number plates, people in the foreground",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1407,7 +1416,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the huge flat-topped rock above the forest",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1440,7 +1450,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the whole white tent-shaped mosque without a dome, its four thin pointed minarets, green hills behind",
           "pictureHides": [
-            "a sign with the mosque or city name, a Pakistani flag, Urdu writing"
+            "a sign with the mosque or city name, a Pakistani flag, Urdu writing",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1473,7 +1484,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the long square with its pool and the mosque with a tiled dome",
           "pictureHides": [
-            "a sign with the square or city name, an Iranian flag, portraits or banners"
+            "a sign with the square or city name, an Iranian flag, portraits or banners",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1506,7 +1518,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "a houseboat on the water between palm trees",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         }
       ]
@@ -2131,9 +2144,11 @@ changed in its list, then the script is run again.
               "quote": "Yellow (orange) taxis are the most affordable"
             }
           ],
+          "colourTargetPart": "the painted body of the taxi — هيكل التاكسي",
           "pictureShows": "one taxi, whole, in daylight",
           "pictureHides": [
-            "blue or black taxis, readable plates or faces"
+            "blue or black taxis, readable plates or faces",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2153,9 +2168,11 @@ changed in its list, then the script is run again.
               "quote": "known as the 'Blue City' due to the dominant colour scheme of its buildings in the old town"
             }
           ],
+          "colourTargetPart": "the painted walls of the houses — جدران البيوت",
           "pictureShows": "the old houses from above or a street of painted walls, by day",
           "pictureHides": [
-            "the brown fort as the subject, people close up"
+            "the brown fort as the subject, people close up",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2175,9 +2192,11 @@ changed in its list, then the script is run again.
               "quote": "impossibly clear turquoise water"
             }
           ],
+          "colourTargetPart": "the shallow water of the lagoon — الموية",
           "pictureShows": "shallow lagoon water filling at least half of the picture, in sunlight",
           "pictureHides": [
-            "deep blue sea only, sunset, people in swimwear"
+            "deep blue sea only, sunset, people in swimwear",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "place:المالديف"
@@ -2200,9 +2219,11 @@ changed in its list, then the script is run again.
               "quote": "a rhapsody of ornate Islamic architecture with turquoise domes"
             }
           ],
+          "colourTargetPart": "the tiles of the dome — بلاط القبة",
           "pictureShows": "one big ribbed dome filling much of the picture, by day",
           "pictureHides": [
-            "people praying, night lighting"
+            "people praying, night lighting",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2222,9 +2243,11 @@ changed in its list, then the script is run again.
               "quote": "Being sterile, the purple flowers of C."
             }
           ],
+          "colourTargetPart": "the petals, not the red threads — ورق الزهرة",
           "pictureShows": "open saffron flowers close up, petals clearly visible",
           "pictureHides": [
-            "only the dried red threads, a spice bowl, white or yellow crocuses"
+            "only the dried red threads, a spice bowl, white or yellow crocuses",
+            "the flag of Saudi Arabia"
           ]
         }
       ]

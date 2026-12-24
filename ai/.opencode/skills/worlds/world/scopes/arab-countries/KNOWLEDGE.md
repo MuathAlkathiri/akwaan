@@ -1116,7 +1116,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the mosque and its tall square minaret beside the sea",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "pair:cap-ma-rabat+lan-hassan-ii-mosque"
@@ -1152,7 +1153,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the carved rose rock front of the Treasury",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1185,7 +1187,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the mud-coloured old market buildings",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1218,7 +1221,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the two tall rocks with an arch in the sea",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1251,7 +1255,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "white houses with blue doors and windows",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1284,7 +1289,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the wide square with food stalls and crowds",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1317,7 +1323,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the pale stone fort beside the sea",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1350,7 +1357,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the single carved sandstone tomb in the desert",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1383,7 +1391,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "red sand and high rock mountains",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1416,7 +1425,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "a narrow street with blue walls",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1449,7 +1459,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "green hills with water and waterfalls",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1482,7 +1493,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the tall spiral minaret",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1515,7 +1527,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the huge Roman columns",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1548,7 +1561,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the whole white mosque in Abu Dhabi: many white marble domes and four tall white minarets, by day",
           "pictureHides": [
-            "a sign with the mosque or city name, a UAE flag, a Dubai or Abu Dhabi skyline, another mosque named after Sheikh Zayed"
+            "a sign with the mosque or city name, a UAE flag, a Dubai or Abu Dhabi skyline, another mosque named after Sheikh Zayed",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "pair:cap-ae-abu-dhabi+lan-sheikh-zayed-mosque"
@@ -1584,7 +1598,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the tall stone houses with white and coloured windows",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1617,7 +1632,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "a suspension bridge high over the deep gorge, with the city on the cliffs",
           "pictureHides": [
-            "a sign with the city or bridge name, an Algerian flag"
+            "a sign with the city or bridge name, an Algerian flag",
+            "the flag of Saudi Arabia"
           ]
         }
       ]
@@ -2561,9 +2577,11 @@ changed in its list, then the script is run again.
               "quote": "noted for its buildings in shades of blue"
             }
           ],
+          "colourTargetPart": "the painted walls of the houses — جدران البيوت",
           "pictureShows": "a street where painted walls fill most of the picture, by day",
           "pictureHides": [
-            "carpets or pots for sale filling the wall, people close up"
+            "carpets or pots for sale filling the wall, people close up",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2583,9 +2601,11 @@ changed in its list, then the script is run again.
               "quote": "celebrated for its distinctive blue-and-white architecture"
             }
           ],
+          "colourTargetPart": "the painted wooden door — الباب",
           "pictureShows": "one big studded door in a white wall, front view",
           "pictureHides": [
-            "a yellow or green door, people in front of the door"
+            "a yellow or green door, people in front of the door",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2605,9 +2625,11 @@ changed in its list, then the script is run again.
               "quote": "All taxis red in colour"
             }
           ],
+          "colourTargetPart": "the painted body of the small taxi — هيكل التاكسي",
           "pictureShows": "one small city taxi, whole, in daylight",
           "pictureHides": [
-            "the large white shared taxis, taxis of other Moroccan cities, readable plates or faces"
+            "the large white shared taxis, taxis of other Moroccan cities, readable plates or faces",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2627,9 +2649,11 @@ changed in its list, then the script is run again.
               "quote": "usually red, typically with a black tassel attached to the top"
             }
           ],
+          "colourTargetPart": "the felt of the hat, not the tassel — قماش الطربوش",
           "pictureShows": "one or more hats close up, with the black tassel",
           "pictureHides": [
-            "a face as the subject, hats of other colours"
+            "a face as the subject, hats of other colours",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2649,9 +2673,11 @@ changed in its list, then the script is run again.
               "quote": "The distinctive reddish-orange sands"
             }
           ],
+          "colourTargetPart": "the sand on the ground — الرمل",
           "pictureShows": "sand filling at least half of the picture, by day",
           "pictureHides": [
-            "sunset light, a filtered photo, cars or tents close up"
+            "sunset light, a filtered photo, cars or tents close up",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2671,9 +2697,11 @@ changed in its list, then the script is run again.
               "quote": "A lake of turquoise waters"
             }
           ],
+          "colourTargetPart": "the water in the sinkhole — الموية",
           "pictureShows": "the round rock hole with the water filling much of the picture",
           "pictureHides": [
-            "swimmers close up, the open sea, a drained or shaded pool"
+            "swimmers close up, the open sea, a drained or shaded pool",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2698,9 +2726,11 @@ changed in its list, then the script is run again.
               "quote": "Green Taxi in Riyadh, 2024"
             }
           ],
+          "colourTargetPart": "the painted body of the taxi — هيكل التاكسي",
           "pictureShows": "one city taxi of the new green kind, whole, in daylight",
           "pictureHides": [
-            "the old white taxis, readable plates or faces"
+            "the old white taxis, readable plates or faces",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2725,9 +2755,11 @@ changed in its list, then the script is run again.
               "quote": "اختارت المملكة العربية السعودية اللون البنفسجي لوناً معتمداً لسجاد مراسم استقبال ضيوف الدولة الرسميين"
             }
           ],
+          "colourTargetPart": "the long ceremonial carpet, not its border — السجاد",
           "pictureShows": "the long carpet on the ground filling much of the picture",
           "pictureHides": [
-            "a face as the subject, readable signs, the old red carpet"
+            "a face as the subject, readable signs, the old red carpet",
+            "the flag of Saudi Arabia"
           ]
         }
       ]

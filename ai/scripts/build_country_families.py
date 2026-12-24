@@ -259,6 +259,9 @@ GREETING = re.compile("يعني «(?:شكرًا|مرحبا)»")
 #: So are the «كم متر» questions.
 ONE_AT_A_TIME_UNIT = "متر"
 
+#: No picture of the World shows it, whether a list says so or not.
+IN_NO_PHOTO = "the flag of Saudi Arabia"
+
 BLOCK = re.compile(r"(?<=```akwaan-families\n).*?(?=\n```)", re.S)
 FAMILIES_HEADING = "\n## Families\n"
 BLOCK_HEADING = "\n## Machine-Readable Family Catalog\n"
@@ -295,8 +298,10 @@ def question_entry(row: Row, named: dict[str, list[str]]) -> Row:
         **{name: row[name] for name in ("key", "variant", "difficulty")},
         "brief": brief,
         **{name: row[name] for name in ("subject", "prompt", "options", "reasons", "correctValue",
-                                        "slider", "answerLabel", "readings") if name in row},
-        **({"pictureShows": photo["mustShow"], "pictureHides": [photo["mustNotShow"]]} if photo else {}),
+                                        "slider", "answerLabel", "readings", "colourTargetPart")
+           if name in row},
+        **({"pictureShows": photo["mustShow"],
+            "pictureHides": [photo["mustNotShow"], IN_NO_PHOTO]} if photo else {}),
         **({"tags": tags} if tags else {}),
     }
 

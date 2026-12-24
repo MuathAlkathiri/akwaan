@@ -1749,6 +1749,38 @@ describe('a real-photo animal picture (photographOnly)', () => {
     });
   });
 
+  // عالم الدول (2026-12-24): the live-animal rules refuse every building, so a
+  // photo its list describes is asked what a place's photo is asked.
+  it('asks none of the animal questions of a photo its list describes', async () => {
+    const { service, check, ingestRemote } = build({
+      found: [commons('tower', 'Some tower.jpg')],
+      looks: {},
+    });
+    await service.enrich(
+      whale({
+        subject: 'Leaning Tower of Pisa',
+        subjectAr: 'برج بيزا',
+        kind: 'place',
+        mustShow: 'the leaning white tower',
+        mustNotShow: ['a sign that names the country'],
+        species: undefined,
+        searchPhrases: undefined,
+      }),
+    );
+    const [asked] = check.mock.calls[0] as unknown as [
+      { subject: Record<string, unknown>; mustNotShow: string[] },
+    ];
+    expect(asked.subject).toEqual({
+      name: 'Leaning Tower of Pisa',
+      nameAr: 'برج بيزا',
+      description: 'the leaning white tower',
+      realPhoto: true,
+      writingByList: true,
+    });
+    expect(asked.mustNotShow).toEqual(['a sign that names the country']);
+    expect(ingestRemote).toHaveBeenCalledTimes(1);
+  });
+
   it('searches with a size floor for TV and more results to choose from', async () => {
     const { service, discover } = build({ found: [], looks: {} });
     await service.enrich(whale());

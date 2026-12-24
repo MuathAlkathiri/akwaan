@@ -569,6 +569,7 @@ export class CandidateMediaEnrichmentService {
       // What a model saw written in each image it was shown. Empty when the
       // check is off; a missing entry always means "nobody looked".
       const looks = new Map<string, MediaVisualCheck>();
+      const listedPhoto = Boolean(intent.photographOnly && intent.mustShow);
       // `ownerChosen`: a picture the owner picked for this subject (pinned on
       // the record, or uploaded to the library) is not asked whether it shows
       // the subject; the owner already answered that.
@@ -615,7 +616,14 @@ export class CandidateMediaEnrichmentService {
                     ...((intent.mustShow ?? intent.altText)
                       ? { description: intent.mustShow ?? intent.altText }
                       : {}),
-                    ...(intent.photographOnly ? { photographOnly: true } : {}),
+                    // The animal rules refuse every building, so a photo its
+                    // list describes (عالم الدول) is asked what a place's
+                    // photo is, and its list says which writing gives it away.
+                    ...(listedPhoto
+                      ? { realPhoto: true, writingByList: true }
+                      : intent.photographOnly
+                        ? { photographOnly: true }
+                        : {}),
                     ...(intent.placePhoto ? { realPhoto: true } : {}),
                     ...(intent.partFillsFrame ? { partFillsFrame: true } : {}),
                     ...(intent.closeUp ? { closeUp: true } : {}),

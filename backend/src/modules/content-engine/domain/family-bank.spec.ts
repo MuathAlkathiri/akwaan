@@ -1419,10 +1419,11 @@ describe('parseFamilyBank: what the picture of an entry must show (عالم ال
     ...over,
   });
 
-  it('keeps what must show and what must not', () => {
+  it('keeps what must show, what must not and the part to measure', () => {
     const photo = {
       pictureShows: 'the leaning white tower',
       pictureHides: ['a sign, caption or flag that names the country'],
+      colourTargetPart: 'the marble',
     };
     expect(parseFamilyBank([entry(photo)], MC)).toEqual({
       entries: [entry(photo)],
@@ -1435,6 +1436,7 @@ describe('parseFamilyBank: what the picture of an entry must show (عالم ال
     ['an empty list of things to hide', { pictureHides: [] }],
     ['a blank thing to hide', { pictureHides: ['a sign', ' '] }],
     ['a sentence to hide', { pictureHides: 'a sign' }],
+    ['a blank part to measure', { colourTargetPart: ' ' }],
   ])('refuses %s', (_what, photo) => {
     expect(parseFamilyBank([entry(photo)], MC)).toEqual({
       error: expect.stringContaining('picture') as string,

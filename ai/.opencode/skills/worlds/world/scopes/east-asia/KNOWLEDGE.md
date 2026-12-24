@@ -990,7 +990,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the snow-topped cone mountain",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "place:جبل فوجي"
@@ -1026,7 +1027,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the twin towers joined by a bridge",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1059,7 +1061,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the tall steel tree towers",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1092,7 +1095,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the green crater cliff beside the sea",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1125,7 +1129,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the white sand beach with palm trees and sail boats",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1158,7 +1163,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "a green bay with a beach and boats",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1191,7 +1197,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the curved bridge high above green mountains",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1224,7 +1231,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "boats between tall green rock islands",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1257,7 +1265,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "green tea hills",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1290,7 +1299,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the green stepped rice fields",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1323,7 +1333,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the red walls and golden roofs of the palace",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "place:المدينة المحرمة"
@@ -1359,7 +1370,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the tower with big pink balls",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1392,7 +1404,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the thin tower on the green hill above the city",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1425,7 +1438,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the crowd on the wide crossing from above",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1458,7 +1472,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the rows of clay soldiers",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         }
       ]
@@ -2228,9 +2243,11 @@ changed in its list, then the script is run again.
               "quote": "a pink taxi in Bangkok"
             }
           ],
+          "colourTargetPart": "the painted body of the taxi — هيكل التاكسي",
           "pictureShows": "one taxi, whole, in daylight",
           "pictureHides": [
-            "other coloured taxis, readable plates or faces"
+            "other coloured taxis, readable plates or faces",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2250,9 +2267,11 @@ changed in its list, then the script is run again.
               "quote": "The red taxi serves throughout Hong Kong Island and Kowloon."
             }
           ],
+          "colourTargetPart": "the painted body of the taxi, not the roof — هيكل التاكسي",
           "pictureShows": "one city taxi with a white roof, whole, by day",
           "pictureHides": [
-            "the green or blue taxis of the outer districts, readable plates or faces"
+            "the green or blue taxis of the outer districts, readable plates or faces",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2272,9 +2291,11 @@ changed in its list, then the script is run again.
               "quote": "The Stadthuys is known for its red exterior and nearby red clocktower."
             }
           ],
+          "colourTargetPart": "the painted walls of the old Dutch building — جدران المبنى",
           "pictureShows": "the long old town hall front, by day",
           "pictureHides": [
-            "the church as the subject, decorated trishaws in front, readable signs"
+            "the church as the subject, decorated trishaws in front, readable signs",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2294,9 +2315,11 @@ changed in its list, then the script is run again.
               "quote": "hung red lanterns and spring scrolls on windows and doors"
             }
           ],
+          "colourTargetPart": "the round lanterns — الفوانيس",
           "pictureShows": "many round lanterns hanging, filling much of the picture",
           "pictureHides": [
-            "a temple or shrine, lanterns of mixed colours, readable signs"
+            "a temple or shrine, lanterns of mixed colours, readable signs",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2316,9 +2339,11 @@ changed in its list, then the script is run again.
               "quote": "a one-kilometre-wide (0.62 mi) turquoise-coloured acidic crater lake"
             }
           ],
+          "colourTargetPart": "the water of the crater lake — موية البحيرة",
           "pictureShows": "the crater lake from above by day, water filling a good part of the picture",
           "pictureHides": [
-            "the night fire, heavy smoke over the water, workers close up"
+            "the night fire, heavy smoke over the water, workers close up",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2338,9 +2363,11 @@ changed in its list, then the script is run again.
               "quote": "is painted white and international orange"
             }
           ],
+          "colourTargetPart": "the coloured steel of the tower, not its white parts — حديد البرج",
           "pictureShows": "the steel tower close enough to fill much of the picture, by day",
           "pictureHides": [
-            "night lighting, the grey Tokyo Skytree"
+            "night lighting, the grey Tokyo Skytree",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2365,9 +2392,11 @@ changed in its list, then the script is run again.
               "quote": "The flowers are typically purple (lavender-coloured)"
             }
           ],
+          "colourTargetPart": "the flowering lavender rows — صفوف الزهور",
           "pictureShows": "lavender in bloom filling at least half of the picture, by day",
           "pictureHides": [
-            "the striped field of many colours, people posing"
+            "the striped field of many colours, people posing",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2387,9 +2416,11 @@ changed in its list, then the script is run again.
               "quote": "the blooming of 4.5 million of the translucent-petaled blue flowers in the spring"
             }
           ],
+          "colourTargetPart": "the flowers covering the hill — الزهور",
           "pictureShows": "the hill covered in flowers, flowers larger than the sky",
           "pictureHides": [
-            "the red autumn bushes, tulips, crowds close up"
+            "the red autumn bushes, tulips, crowds close up",
+            "the flag of Saudi Arabia"
           ]
         }
       ]

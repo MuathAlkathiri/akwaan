@@ -946,7 +946,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the red suspension bridge",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -979,7 +980,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the whole castle-like hotel with its tall central tower and green copper roofs",
           "pictureHides": [
-            "the hotel name or logo, a Canadian or Quebec flag, also not one on the roof, street signs"
+            "the hotel name or logo, a Canadian or Quebec flag, also not one on the roof, street signs",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1012,7 +1014,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the bright blue lake under rocky peaks",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1045,7 +1048,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the wide curved waterfall with mist",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "pair:bor-mx-usa+lan-niagara",
@@ -1083,7 +1087,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the whole stepped stone pyramid with a stairway in the middle and a square room on top",
           "pictureHides": [
-            "a sign or ticket board with the name, a Mexican flag, souvenir stalls with writing"
+            "a sign or ticket board with the name, a Mexican flag, souvenir stalls with writing",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1116,7 +1121,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the deep red layered canyon",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1149,7 +1155,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the tower with a flying-saucer top",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1182,7 +1189,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the white letters on the hill",
           "pictureHides": [
-            "any writing other than the sign itself"
+            "any writing other than the sign itself",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1215,7 +1223,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the bright billboards and crowd",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1248,7 +1257,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the very tall thin tower above the city",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1281,7 +1291,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the rainbow-coloured hot spring from above",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1314,7 +1325,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the turquoise sea and white beach with hotels",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "pair:cap-mx-cancun-not+lan-cancun"
@@ -1350,7 +1362,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "a big ship inside the narrow canal locks, with the lock gates or side locomotives visible",
           "pictureHides": [
-            "the words Panama or Miraflores on a building, ship or sign, a Panamanian flag"
+            "the words Panama or Miraflores on a building, ship or sign, a Panamanian flag",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1383,7 +1396,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the blue and white fairy castle",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         }
       ]
@@ -2130,9 +2144,11 @@ changed in its list, then the script is run again.
               "quote": "The color of the bridge is officially an orange vermilion called international orange."
             }
           ],
+          "colourTargetPart": "the painted steel of the bridge — حديد الجسر",
           "pictureShows": "the bridge tower and cables by day, close enough to fill much of the picture",
           "pictureHides": [
-            "fog over the towers, night, sunset light"
+            "fog over the towers, night, sunset light",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2152,9 +2168,11 @@ changed in its list, then the script is run again.
               "quote": "Taxis painted yellow (medallion taxis) are able to pick up passengers anywhere in the five boroughs."
             }
           ],
+          "colourTargetPart": "the painted body of the taxi — هيكل التاكسي",
           "pictureShows": "one taxi, whole, in daylight",
           "pictureHides": [
-            "a green taxi, readable plates or faces"
+            "a green taxi, readable plates or faces",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2174,9 +2192,11 @@ changed in its list, then the script is run again.
               "quote": "a color that was specifically formulated for use on school buses in North America in 1939"
             }
           ],
+          "colourTargetPart": "the painted body of the bus — هيكل الباص",
           "pictureShows": "one school bus, whole, by day",
           "pictureHides": [
-            "a repainted bus, children close up, readable plates"
+            "a repainted bus, children close up, readable plates",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2196,9 +2216,11 @@ changed in its list, then the script is run again.
               "quote": "changed mail collection boxes to the current USPS Dark Blue"
             }
           ],
+          "colourTargetPart": "the painted body of the street mail box — هيكل الصندوق",
           "pictureShows": "one street collection box, whole, by day",
           "pictureHides": [
-            "a private house mailbox, a box covered in stickers"
+            "a private house mailbox, a box covered in stickers",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2218,9 +2240,11 @@ changed in its list, then the script is run again.
               "quote": "It consists of a military pattern scarlet tunic tailored from serge fabric"
             }
           ],
+          "colourTargetPart": "the tunic — الجاكيت",
           "pictureShows": "one or more riders in the ceremonial tunic, by day, faces small",
           "pictureHides": [
-            "a face as the subject, the everyday grey uniform, a flag"
+            "a face as the subject, the everyday grey uniform, a flag",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2240,9 +2264,11 @@ changed in its list, then the script is run again.
               "quote": "The turquoise colour of the water comes from rock flour"
             }
           ],
+          "colourTargetPart": "the water of the lake — موية البحيرة",
           "pictureShows": "the lake in summer, water filling at least a third of the picture",
           "pictureHides": [
-            "the frozen lake, sunset, red canoes filling the front"
+            "the frozen lake, sunset, red canoes filling the front",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2262,9 +2288,11 @@ changed in its list, then the script is run again.
               "quote": "it stands out for its cobalt-blue walls"
             }
           ],
+          "colourTargetPart": "the painted walls of the house — جدران البيت",
           "pictureShows": "the outside or courtyard walls filling much of the picture, by day",
           "pictureHides": [
-            "a portrait of the painter, readable signs"
+            "a portrait of the painter, readable signs",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2284,9 +2312,11 @@ changed in its list, then the script is run again.
               "quote": "The pink lagoons have become a tourist attraction"
             }
           ],
+          "colourTargetPart": "the water of the salt ponds — موية البحيرة",
           "pictureShows": "the salt pond water filling at least half of the picture, by day",
           "pictureHides": [
-            "a dry or brown pond, sunset light, a strongly edited photo"
+            "a dry or brown pond, sunset light, a strongly edited photo",
+            "the flag of Saudi Arabia"
           ]
         }
       ]

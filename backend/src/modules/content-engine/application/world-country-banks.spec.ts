@@ -6,6 +6,8 @@ import {
   readBombItem,
 } from '../../world-content/domain/bomb-content.policy';
 import { drawTagsOf } from '../../world-content/domain/draw-tags';
+import type { CandidateMediaSlot } from '../domain/candidate-media-plan';
+import { planCandidateMedia } from '../domain/candidate-media-planning';
 import { BOMB_VARIANTS } from '../domain/composed-bomb';
 import {
   composeCountryFlag,
@@ -26,12 +28,21 @@ import {
   type FamilyBankEntry,
 } from '../domain/family-bank';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
+import {
+  familyImageAcquisitionOf,
+  familyModalityOf,
+} from '../domain/media-requirements';
 import { SvgRasterizer } from '../infrastructure/svg-rasterizer';
 import { AuthoringContextService } from './authoring-context.service';
 import { CandidateGeneratorService } from './candidate-generator.service';
+import { CandidateMediaEnrichmentService } from './candidate-media-enrichment.service';
 import { ComposedVisualService } from './composed-visual.service';
 import { DeterministicScreenService } from './deterministic-screen.service';
 import { GenerationPlannerService } from './generation-planner.service';
+import {
+  hexToChromaticHue,
+  MediaVisualCheckService,
+} from './media-visual-check.service';
 
 /**
  * The nine question families of «عالم الدول» (2026-12-24), read from the
@@ -67,7 +78,11 @@ const CURRENCY = 'country-currency';
 const CURRENCY_COUNTS = [21, 18, 13, 15, 6];
 const FLAG = 'country-flag';
 const FLAG_COUNTS = [17, 18, 11, 11, 6];
-const PHOTO = ['landmark-place', 'country-colour-recall'];
+const LANDMARK = 'landmark-place';
+const COLOUR = 'country-colour-recall';
+const PHOTO = [LANDMARK, COLOUR];
+/** Kept out of every photo, beside what its own list keeps out. */
+const SAUDI_FLAG = 'the flag of Saudi Arabia';
 const TEXT = [...Object.keys(LISTED), CURRENCY].filter(
   (key) => !PHOTO.includes(key),
 );
@@ -167,9 +182,10 @@ const listedEntry = (row: ListRow): FamilyBankEntry =>
     ...(row.photo
       ? {
           pictureShows: row.photo.mustShow,
-          pictureHides: [row.photo.mustNotShow],
+          pictureHides: [row.photo.mustNotShow, SAUDI_FLAG],
         }
       : {}),
+    ...(row.colourTargetPart ? { colourTargetPart: row.colourTargetPart } : {}),
   }) as FamilyBankEntry;
 
 const withoutTags = (entry: FamilyBankEntry) => ({
@@ -233,15 +249,37 @@ describeIf('عالم الدول question families', () => {
         correctValue?: number;
       };
       mechanicPayload?: { bombTextCard?: object; closestSlider?: object };
-      metadata?: { entityId?: string };
+      metadata?: { entityId?: string; notes?: string };
     };
     authoring: {
       assignedSlot: { familyKey: string };
       familyBankEntry?: string;
       distractorRationale?: Array<{ optionId: string; why: string }>;
       mediaIntent?: object;
+      colourTargetPart?: string;
     };
   };
+
+  /** What each option is: the answer, or why it tempts. */
+  const optionsOf = ({ draft, authoring }: Row) => {
+    const { options, correctOptionId } = draft.answerPayload;
+    const why = new Map(
+      authoring.distractorRationale!.map((one) => [one.optionId, one.why]),
+    );
+    return Object.fromEntries(
+      options!.map(({ id, label }) => [
+        label.ar,
+        id === correctOptionId ? 'correct' : why.get(id),
+      ]),
+    );
+  };
+  const listedOptions = ({ options, reasons }: FamilyBankEntry) =>
+    Object.fromEntries(
+      options!.map((option, index) => [
+        option,
+        index === 0 ? 'correct' : reasons![index - 1],
+      ]),
+    );
 
   /** One batch through the real generator, with a writer that is counted. */
   async function generate(input: {
@@ -563,32 +601,10 @@ describeIf('عالم الدول question families', () => {
         const entry = entries.get(authoring.familyBankEntry!)!;
         expect(drawTagsOf(draft.mechanicPayload)).toEqual(entry.tags ?? []);
         if (entry.prompt) expect(draft.prompt.ar).toBe(entry.prompt);
-        if (entry.options) {
-          // Wherever the options were moved to, the answer is still the list's
-          // first, and each wrong one keeps its own reason.
-          const { options, correctOptionId } = draft.answerPayload;
-          const why = new Map(
-            authoring.distractorRationale!.map((one) => [
-              one.optionId,
-              one.why,
-            ]),
-          );
-          expect(
-            Object.fromEntries(
-              options!.map(({ id, label }) => [
-                label.ar,
-                id === correctOptionId ? 'correct' : why.get(id),
-              ]),
-            ),
-          ).toEqual(
-            Object.fromEntries(
-              entry.options.map((option, index) => [
-                option,
-                index === 0 ? 'correct' : entry.reasons![index - 1],
-              ]),
-            ),
-          );
-        }
+        // Wherever the options were moved to, the answer is still the list's
+        // first, and each wrong one keeps its own reason.
+        if (entry.options)
+          expect(optionsOf({ draft, authoring })).toEqual(listedOptions(entry));
         if (entry.cardText) {
           expect(draft.mechanicPayload!.bombTextCard).toEqual({
             text: entry.cardText,
@@ -619,56 +635,365 @@ describeIf('عالم الدول question families', () => {
     120_000,
   );
 
-  /** What a writer answers for a landmark slot, in its own words. */
-  const landmarkDraft =
-    (scopeKey: string) => (entryKey: string, slotIndex: number) => ({
+  const WRITER = {
+    subject: 'A subject in the writer’s words',
+    part: 'a part the writer thought of',
+  };
+  /** What a writer answers for a photo slot, all of it in its own words. */
+  const photoDraft =
+    (scopeKey: string, familyKey: string) =>
+    (entryKey: string, slotIndex: number) => ({
       slotIndex,
-      concept: bankOf(scopeKey, 'landmark-place').find(
-        ({ key }) => key === entryKey,
-      )!.subject![0],
+      concept: bankOf(scopeKey, familyKey).find(({ key }) => key === entryKey)!
+        .subject![0],
       prompt: 'سؤال من الكاتب؟',
-      options: ['أول', 'ثاني', 'ثالث', 'رابع'].map((label, i) => ({
-        id: 'abcd'[i],
-        label,
-      })),
-      correctOptionId: 'b',
-      distractorRationale: ['a', 'c', 'd'].map((optionId) => ({
-        optionId,
-        why: 'سبب من الكاتب',
-      })),
-      estimatedConfidence: { band: 'even', why: 'رأي الكاتب' },
       factualClaims: ['كلام من الكاتب'],
-      imageSubject: 'A subject in the writer’s words',
+      imageSubject: WRITER.subject,
       imageSubjectAr: '',
       imageKind: 'place',
       imageMustNotShow: ['something the writer thought of'],
-      imageAltText: 'صورة معلم',
+      imageAltText: 'صورة من الكاتب',
       imageParts: [],
       imageAssemblyInstruction: '',
+      ...(familyKey === LANDMARK
+        ? {
+            options: ['أول', 'ثاني', 'ثالث', 'رابع'].map((label, i) => ({
+              id: 'abcd'[i],
+              label,
+            })),
+            correctOptionId: 'b',
+            distractorRationale: ['a', 'c', 'd'].map((optionId) => ({
+              optionId,
+              why: 'سبب من الكاتب',
+            })),
+            estimatedConfidence: { band: 'even', why: 'رأي الكاتب' },
+          }
+        : {
+            answerBasis: 'knowledge-anchored',
+            playerReasoningStrategy: 'تتذكر اللون',
+            domainDescription: 'لون من الكاتب',
+            sliderMode: 'colour-hue',
+            correctValue: 200,
+            colourTargetPart: WRITER.part,
+          }),
     });
+  /** A Scope's whole photo family as it is stored, before any photo. */
+  const written = new Map<string, ReturnType<typeof generate>>();
+  const photoBatch = async (scopeKey: string, familyKey: string) => {
+    const at = `${scopeKey}/${familyKey}`;
+    const [mechanicKey] = LISTED[familyKey];
+    if (!written.has(at))
+      written.set(
+        at,
+        generate({
+          scopeKey,
+          mechanicKey,
+          slots: plan(
+            scopeKey,
+            mechanicKey,
+            [familyKey],
+            familyOf(scopeKey, familyKey).capacity!,
+          ),
+          writes: photoDraft(scopeKey, familyKey),
+        }),
+      );
+    const { stored, error } = await written.get(at)!;
+    expect(error).toBeNull();
+    const questions = stored.map((row) => ({
+      row,
+      entry: bankOf(scopeKey, familyKey).find(
+        ({ key }) => key === row.authoring.familyBankEntry,
+      )!,
+    }));
+    expect(new Set(questions.map(({ entry }) => entry.key)).size).toBe(
+      bankOf(scopeKey, familyKey).length,
+    );
+    return questions;
+  };
 
-  it('gives a landmark’s picture the words of its list, whatever the writer wrote', async () => {
-    const scopeKey = 'western-europe';
-    const batch = await generate({
-      scopeKey,
-      mechanicKey: RYO,
-      slots: plan(scopeKey, RYO, ['landmark-place'], 3),
-      writes: landmarkDraft(scopeKey),
+  /** A photo on offer, as somebody who looks at it would tell it. */
+  interface Photo {
+    name: string;
+    /** What it is of, in the words of the list that asks for it. */
+    of: string;
+    /** Something else in it, that a list may not want. */
+    withA?: string;
+    /** The colour of each part of it. */
+    colours?: Record<string, string>;
+  }
+
+  /**
+   * One stored question through the real picture step and the real check.
+   * The photos are made up, and so is the model that looks at them: it answers
+   * what the check asks, from the photo, and says nothing it was not asked.
+   */
+  async function photograph(
+    scopeKey: string,
+    row: Row,
+    offered: { found?: Photo[]; library?: Record<string, Photo> },
+  ) {
+    const { found = [], library = {} } = offered;
+    const [mechanicKey] = LISTED[row.authoring.assignedSlot.familyKey];
+    const urlOf = ({ name }: Photo) => `https://img.example/${name}.jpg`;
+    const photos = new Map(
+      [...found, ...Object.values(library)].map((one) => [urlOf(one), one]),
+    );
+    const assetAt = (url: string) => ({
+      url,
+      mimetype: 'image/jpeg',
+      width: 1280,
+      height: 960,
+      sha256: url,
     });
-    expect(batch.error).toBeNull();
-    expect(batch.generateText).toHaveBeenCalledTimes(1);
-    expect(batch.stored).toHaveLength(3);
-    for (const { authoring } of batch.stored) {
-      const entry = bankOf(scopeKey, 'landmark-place').find(
-        ({ key }) => key === authoring.familyBankEntry,
-      )!;
-      expect(authoring.mediaIntent).toMatchObject({
-        mustShow: entry.pictureShows,
-        mustNotShow: entry.pictureHides,
-        photographOnly: true,
-      });
-    }
+    const model = jest.fn(
+      async (request: {
+        prompt: string;
+        images: string[];
+        responseSchema: { required: string[] };
+      }) => {
+        const { prompt, images, responseSchema } = request;
+        const photo = photos.get(images[0])!;
+        const part = /Look at "([^"]+)"/.exec(prompt)?.[1] ?? '';
+        const seen: Record<string, unknown> = {
+          readableText: '',
+          leaks: Boolean(photo.withA && prompt.includes(photo.withA)),
+          depictsSubject: prompt.includes(photo.of),
+          overlaidText: false,
+          claimedFraming: 'unstated',
+          shownFraming: 'whole',
+          medium: 'photograph',
+          placeInFrame: 'main',
+          descriptionMatches: true,
+          // Nearly everything photographed here is built, worn or driven.
+          sceneProblems: ['human-made-object'],
+          targetColourHex: photo.colours?.[part] ?? '',
+          reason: 'as seen',
+        };
+        return {
+          text: JSON.stringify(
+            Object.fromEntries(
+              responseSchema.required.map((field) => [field, seen[field]]),
+            ),
+          ),
+          usage: { promptTokens: 1, completionTokens: 1 },
+        };
+      },
+    );
+    const switches: Record<string, string> = {
+      CONTENT_ENGINE_ENABLED: 'true',
+      ENGINE_MEDIA_ENRICHMENT_ENABLED: 'true',
+      ENGINE_MEDIA_VISION_CHECK_ENABLED: 'true',
+      ENGINE_QUALITY_MODEL: 'test/vision',
+    };
+    const discover = jest.fn(async () => ({
+      candidates: found.map((photo) => ({
+        provider: 'wikimedia-commons',
+        rank: 0,
+        matchedPhrase: photo.name,
+        // A file's name says it is the right place; the photo may not be.
+        title: `${WRITER.subject} ${photo.name}.jpg`,
+        downloadUrl: urlOf(photo),
+        width: 1280,
+        height: 960,
+        originalUrl: urlOf(photo),
+        pageUrl: urlOf(photo),
+        originalMimetype: 'image/jpeg',
+        licence: { name: 'CC BY 4.0', url: null, attributionRequired: true },
+        author: 'Someone',
+        credit: null,
+      })),
+      reports: [],
+    }));
+    const ingestRemote = jest.fn(async ({ url }: { url: string }) => ({
+      status: 'resolved',
+      asset: assetAt(url),
+      provenance: { acquisition: 'retrieve', sourceUrl: url },
+      rights: { status: 'UNKNOWN', source: 'unrecorded' },
+    }));
+    const findAll = jest.fn(async (names: Array<string | undefined>) => {
+      const name = names.find((one) => one && library[one]);
+      return name
+        ? [{ id: name, name, asset: assetAt(urlOf(library[name])) }]
+        : [];
+    });
+    const enrichment = new CandidateMediaEnrichmentService(
+      { discover, isAvailable: () => true, hasFallback: () => false } as never,
+      { ingestRemote } as never,
+      new MediaVisualCheckService(
+        { reserve: async () => ({}), settle: async () => ({}) } as never,
+        { get: (key: string) => switches[key] } as never,
+        { generateText: model } as never,
+      ),
+      { findAll } as never,
+    );
+    const { mediaPlan } = planCandidateMedia({
+      mechanicKey,
+      scopeKey,
+      familyModality: familyModalityOf(row.authoring),
+      imageAcquisition: familyImageAcquisitionOf(row.authoring),
+      mediaPlan: null,
+      flags: { enrichment: true } as never,
+      acquisitionHeld: false,
+    });
+    expect(mediaPlan).toHaveLength(1);
+    const { set } = await enrichment.enrich({
+      mechanicKey,
+      scopeKey,
+      authoring: row.authoring,
+      mediaPlan,
+      mediaReviewRevision: null,
+      check: {
+        jobId: 'job-1',
+        candidateId: 'cand-1',
+        question: row.draft.prompt.ar,
+        // Neither kind has typed answers to tell the check of, so the list's
+        // own words are all it has to go by.
+        acceptedAnswers: [],
+      },
+    } as never);
+    const media = set['draft.media'] as
+      { assets: Array<{ url: string }> } | undefined;
+    const [slot] = set.mediaPlan as CandidateMediaSlot[];
+    return {
+      shown: media && photos.get(media.assets[0].url)?.name,
+      failureReason: slot.failureReason,
+      correctValue: set['draft.answerPayload.correctValue'],
+      searches: discover.mock.calls.length,
+      looks: model.mock.calls.length,
+      downloads: ingestRemote.mock.calls.length,
+      askedLibraryFor: findAll.mock.calls[0][0],
+    };
+  }
+
+  it.each(SCOPES)(
+    '%s keeps the approved landmark prompt and options whatever the model writes',
+    async (scopeKey) => {
+      const questions = await photoBatch(scopeKey, LANDMARK);
+      for (const { row, entry } of questions) {
+        expect(row.draft.prompt.ar).toBe(entry.prompt);
+        expect(optionsOf(row)).toEqual(listedOptions(entry));
+      }
+      const rows = questions.map(({ row }) => row);
+      expect(refusals(scopeKey, RYO, rows)).toEqual([]);
+    },
+  );
+
+  it.each(SCOPES)(
+    '%s writes the colour slider and measures the part its list names',
+    async (scopeKey) => {
+      const questions = await photoBatch(scopeKey, COLOUR);
+      for (const { row, entry } of questions) {
+        expect(row.draft.prompt.ar).toBe(entry.prompt);
+        expect(row.draft.mechanicPayload!.closestSlider).toEqual({
+          mode: 'colour-hue',
+          min: 0,
+          max: 360,
+          step: 1,
+          revealSeconds: 3,
+        });
+        expect(entry.colourTargetPart).toBeTruthy();
+        // The reviewer, and the duplicate rule, read the part from here.
+        expect(row.draft.metadata!.notes).toBe(
+          `Colour target: ${entry.colourTargetPart}`,
+        );
+        const { shown, correctValue } = await photograph(scopeKey, row, {
+          found: [
+            {
+              name: 'photo',
+              of: entry.pictureShows!,
+              colours: {
+                [entry.colourTargetPart!]: '#1e5fbf',
+                [WRITER.part]: '#c0392b',
+              },
+            },
+          ],
+        });
+        expect([entry.key, shown, correctValue]).toEqual([
+          entry.key,
+          'photo',
+          hexToChromaticHue('#1e5fbf')!.hue,
+        ]);
+      }
+      const rows = questions.map(({ row }) => row);
+      expect(refusals(scopeKey, 'closest', rows)).toEqual([]);
+    },
+  );
+
+  it('asks the library for the landmark by its own names first', async () => {
+    const scopeKey = 'western-europe';
+    const { row, entry } = (await photoBatch(scopeKey, LANDMARK)).find(
+      (one) => one.entry.key === 'lan-pisa-tower',
+    )!;
+    const { shown, searches, askedLibraryFor } = await photograph(
+      scopeKey,
+      row,
+      {
+        library: {
+          [WRITER.subject]: { name: 'other', of: 'another place' },
+          'Leaning Tower of Pisa': { name: 'tower', of: entry.pictureShows! },
+        },
+      },
+    );
+    expect(askedLibraryFor.slice(0, 3)).toEqual([
+      'برج بيزا',
+      'Leaning Tower of Pisa',
+      WRITER.subject,
+    ]);
+    expect(shown).toBe('tower');
+    expect(searches).toBe(0);
   });
+
+  const PHOTO_CASES = SCOPES.flatMap((scopeKey) =>
+    PHOTO.map((familyKey) => [scopeKey, familyKey] as const),
+  );
+
+  // A landmark is a building more often than not, and the rules for the
+  // Animals' photos refuse a picture with any building in it.
+  it.each(PHOTO_CASES)(
+    '%s / %s tells the picture check what must not be visible, and takes the first photo without it',
+    async (scopeKey, familyKey) => {
+      for (const { row, entry } of await photoBatch(scopeKey, familyKey)) {
+        const photo = (name: string, withA?: string): Photo => ({
+          name,
+          of: entry.pictureShows!,
+          ...(withA ? { withA } : {}),
+          ...(entry.colourTargetPart
+            ? { colours: { [entry.colourTargetPart]: '#1e5fbf' } }
+            : {}),
+        });
+        const { shown } = await photograph(scopeKey, row, {
+          found: [
+            photo('spoiled', entry.pictureHides![0]),
+            photo('flag', SAUDI_FLAG),
+            photo('clean'),
+          ],
+        });
+        expect([entry.key, shown]).toEqual([entry.key, 'clean']);
+      }
+    },
+  );
+
+  it.each(SCOPES)(
+    '%s leaves a landmark whose photo is refused with no picture, never with another place’s',
+    async (scopeKey) => {
+      const questions = await photoBatch(scopeKey, LANDMARK);
+      for (const [index, { row, entry }] of questions.entries()) {
+        const other = questions[(index + 1) % questions.length].entry;
+        const { shown, failureReason, looks, downloads } = await photograph(
+          scopeKey,
+          row,
+          { found: [{ name: 'other', of: other.pictureShows! }] },
+        );
+        expect([entry.key, shown, failureReason, looks, downloads]).toEqual([
+          entry.key,
+          undefined,
+          'MEDIA_DISCOVERY_NO_CONFIDENT_MATCH',
+          1,
+          0,
+        ]);
+      }
+    },
+  );
 
   // Two Scopes may ask alike (سوريا and تركيا both have a ليرة): the engine
   // notes that beside the question and refuses neither.
@@ -677,12 +1002,19 @@ describeIf('عالم الدول question families', () => {
       familyKey: string,
       draft: Record<string, unknown>,
       entityId: string,
+      colourTargetPart?: string,
     ) =>
       extractContentIdentity({
         worldKey: WORLD,
         scopeKey,
         ...draft,
-        metadata: { familyKey, entityId },
+        metadata: {
+          familyKey,
+          entityId,
+          ...(colourTargetPart
+            ? { notes: `Colour target: ${colourTargetPart}` }
+            : {}),
+        },
       } as never);
     const items = [
       ...Object.entries(LISTED).flatMap(([familyKey, [mechanicKey]]) =>
@@ -720,6 +1052,7 @@ describeIf('عالم الدول question families', () => {
                   }),
             },
             familyBankEntityId(familyKey, entry.key),
+            entry.colourTargetPart,
           ),
         })),
       ),

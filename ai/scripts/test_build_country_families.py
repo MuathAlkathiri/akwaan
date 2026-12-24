@@ -254,7 +254,8 @@ class BuildCountryFamiliesTests(unittest.TestCase):
         ) if row["key"] == "lan-pisa-tower")
         entry = bank["lan-pisa-tower"]
         shows, hides = landmark["photo"]["mustShow"], landmark["photo"]["mustNotShow"]
-        self.assertEqual((entry["pictureShows"], entry["pictureHides"]), (shows, [hides]))
+        self.assertEqual(entry["pictureShows"], shows)
+        self.assertEqual(entry["pictureHides"], [hides, "the flag of Saudi Arabia"])
         self.assertTrue(entry["brief"].endswith(f"لازم يبان في الصورة: {shows}؛ وما يبان: {hides}"))
         colour = next(row for row in json.loads(
             (ROOT / LISTS / "western-europe/colour.json").read_text(encoding="utf-8")
@@ -262,6 +263,7 @@ class BuildCountryFamiliesTests(unittest.TestCase):
         entry = bank[colour["key"]]
         self.assertTrue(entry["brief"].endswith(colour["colourTargetPart"]))
         self.assertEqual(entry["pictureShows"], colour["photo"]["mustShow"])
+        self.assertEqual(entry["colourTargetPart"], colour["colourTargetPart"])
         # The colour itself is the answer: it is measured in the photo, and the
         # list's own note of it never reaches the writer.
         self.assertNotIn("colourName", entry)

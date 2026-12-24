@@ -1233,7 +1233,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the leaning white tower",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "place:برج بيزا"
@@ -1269,7 +1270,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the red palace walls and towers on the hill",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1302,7 +1304,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the wooden houses and the church tower on the lake",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1335,7 +1338,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "a lake town with coloured houses under mountains",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1368,7 +1372,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the wide palace front or its gardens",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1401,7 +1406,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the lake with forest hills around it",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1434,7 +1440,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the town beside the lake under snowy mountains",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1467,7 +1474,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the whole white castle with pointed blue-grey towers on its hill, forest and mountains around it",
           "pictureHides": [
-            "a sign or caption with the castle name, a German or Bavarian flag, the smaller yellow Hohenschwangau castle as the main subject"
+            "a sign or caption with the castle name, a German or Bavarian flag, the smaller yellow Hohenschwangau castle as the main subject",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1500,7 +1508,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the town in a valley between two lakes",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1533,7 +1542,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "white houses with blue domes above the sea",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1566,7 +1576,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "rows of coloured tulips",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1599,7 +1610,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the round ancient arena",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ],
           "tags": [
             "place:الكولوسيوم"
@@ -1635,7 +1647,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the circle of standing stones",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1668,7 +1681,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the wide tree-lined walking street",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1701,7 +1715,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "the white stone arch bridge over the canal",
           "pictureHides": [
-            "a sign, caption or flag that names the city, state or region"
+            "a sign, caption or flag that names the city, state or region",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -1734,7 +1749,8 @@ changed in its list, then the script is run again.
           ],
           "pictureShows": "milky blue hot water among black rocks",
           "pictureHides": [
-            "a sign, caption or flag that names the country"
+            "a sign, caption or flag that names the country",
+            "the flag of Saudi Arabia"
           ]
         }
       ]
@@ -2468,9 +2484,11 @@ changed in its list, then the script is run again.
               "quote": "the best-known example being the red London bus"
             }
           ],
+          "colourTargetPart": "the painted body of the bus — هيكل الباص",
           "pictureShows": "one double-decker bus, whole, in daylight",
           "pictureHides": [
-            "a bus wrapped in advertising, readable plates"
+            "a bus wrapped in advertising, readable plates",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2490,9 +2508,11 @@ changed in its list, then the script is run again.
               "quote": "the traditional British red telephone kiosk"
             }
           ],
+          "colourTargetPart": "the painted frame of the box — هيكل الكشك",
           "pictureShows": "one telephone box, whole, by day",
           "pictureHides": [
-            "a repainted box of another colour, people posing in front"
+            "a repainted box of another colour, people posing in front",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2512,9 +2532,11 @@ changed in its list, then the script is run again.
               "quote": "the still contemporary Rhaetian Railway standard red"
             }
           ],
+          "colourTargetPart": "the painted body of the train — هيكل القطار",
           "pictureShows": "the train on a bridge or mountain line, close enough to fill a good part of the picture",
           "pictureHides": [
-            "a train wrapped in advertising, a blue or yellow train"
+            "a train wrapped in advertising, a blue or yellow train",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2534,9 +2556,11 @@ changed in its list, then the script is run again.
               "quote": "These distinctive yellow trams are one of the tourist icons of modern Lisbon"
             }
           ],
+          "colourTargetPart": "the painted side of the tram, below the windows — هيكل الترام",
           "pictureShows": "one old small tram, whole, in a street by day",
           "pictureHides": [
-            "a red or green tourist tram, a tram covered in advertising"
+            "a red or green tourist tram, a tram covered in advertising",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2556,9 +2580,11 @@ changed in its list, then the script is run again.
               "quote": "with a distinctive yellow livery and three-tone horn"
             }
           ],
+          "colourTargetPart": "the painted body of the bus — هيكل الباص",
           "pictureShows": "one bus, whole, by day",
           "pictureHides": [
-            "a bus covered in advertising, readable plates"
+            "a bus covered in advertising, readable plates",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2578,9 +2604,11 @@ changed in its list, then the script is run again.
               "quote": "giving the water a blue glow that illuminates the cavern"
             }
           ],
+          "colourTargetPart": "the glowing water inside the cave — الموية",
           "pictureShows": "the lit water inside the dark cave filling much of the picture",
           "pictureHides": [
-            "the cave entrance from outside, faces close up"
+            "the cave entrance from outside, faces close up",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2600,9 +2628,11 @@ changed in its list, then the script is run again.
               "quote": "The water in the Brienzersee is a beautiful shade of turquoise."
             }
           ],
+          "colourTargetPart": "the water of the lake — موية البحيرة",
           "pictureShows": "the lake water filling at least a third of the picture, in sunlight",
           "pictureHides": [
-            "sunset, fog, a view where the sky is larger than the water"
+            "sunset, fog, a view where the sky is larger than the water",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2627,9 +2657,11 @@ changed in its list, then the script is run again.
               "quote": "The flowers are typically purple (lavender-coloured)"
             }
           ],
+          "colourTargetPart": "the flowering lavender rows — صفوف الزهور",
           "pictureShows": "rows of lavender in bloom filling at least half of the picture, by day",
           "pictureHides": [
-            "harvested or green fields, sunset light, people posing"
+            "harvested or green fields, sunset light, people posing",
+            "the flag of Saudi Arabia"
           ]
         },
         {
@@ -2649,9 +2681,11 @@ changed in its list, then the script is run again.
               "quote": "the repainting of all post boxes in the new Free State in green instead of red"
             }
           ],
+          "colourTargetPart": "the painted body of the post box — هيكل الصندوق",
           "pictureShows": "one post box, whole, by day",
           "pictureHides": [
-            "a red British post box, a readable street name"
+            "a red British post box, a readable street name",
+            "the flag of Saudi Arabia"
           ]
         }
       ]
