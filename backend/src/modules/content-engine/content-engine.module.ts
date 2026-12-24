@@ -154,6 +154,7 @@ import { EngineAutopilotStore } from './application/engine-autopilot.store';
 import { EngineAutopilotSweeper } from './application/engine-autopilot.sweeper';
 import { EngineOverviewReaderService } from './application/engine-overview.reader';
 import { ENGINE_OVERVIEW_READER } from '../admin-overview/domain/overview';
+import { ContentEngineAutopilotController } from './presentation/content-engine-autopilot.controller';
 import { ContentEngineInventoryController } from './presentation/content-engine-inventory.controller';
 import { ContentEngineJobsController } from './presentation/content-engine-jobs.controller';
 import { ContentEngineReviewController } from './presentation/content-engine-review.controller';
@@ -266,6 +267,7 @@ import {
     ContentEngineReviewController,
     ContentEngineJobsController,
     ContentEngineInventoryController,
+    ContentEngineAutopilotController,
     ContentEngineMediaLibraryController,
     YoutubeProbeController,
     ContentEngineAnswerAliasController,

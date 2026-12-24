@@ -1,4 +1,9 @@
-import { ConflictException, Logger } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
 import type { ConfigService } from '@nestjs/config';
 import type { CanonicalFamily } from '../domain/canonical-family.types';
 import { HOLD_MS, holdId } from '../domain/autopilot-holds';
@@ -6,13 +11,18 @@ import { MAX_PRICE_CHECKS, type RoundRow } from '../domain/autopilot-round';
 import { DEFAULT_AUTOPILOT_SETTINGS } from '../domain/autopilot-settings';
 import type {
   AutopilotSettings,
+  AutopilotSettingsPatch,
   CellKey,
   EndedBatch,
   FamilyDecision,
   Hold,
+  RoundRecord,
   RoundResult,
 } from '../domain/autopilot.types';
-import type { AuthoringContextService } from './authoring-context.service';
+import {
+  AuthoringContextUnavailableError,
+  type AuthoringContextService,
+} from './authoring-context.service';
 import type { ContentEngineReviewService } from './content-engine-review.service';
 import { EngineAutopilotService } from './engine-autopilot.service';
 import type { EngineAutopilotStore } from './engine-autopilot.store';
@@ -75,6 +85,9 @@ interface State {
   decisions?: Record<string, FamilyDecision[]>;
   /** What a cell's price check answers, instead of its price. */
   price?: Record<string, (asked: number) => Price>;
+  lastRound?: RoundRecord;
+  /** The Worlds cannot be read. */
+  noWorlds?: boolean;
 }
 
 /** 30 missing in every cell, nothing waiting or spent, both switches on. */
@@ -93,6 +106,10 @@ function world(state: State = {}) {
 
   const store = {
     settings: async () => ({ ...settings }),
+    saveSettings: async (patch: AutopilotSettingsPatch) => {
+      Object.assign(settings, patch);
+    },
+    lastRound: async () => state.lastRound ?? null,
     claimHour: async (hour: string) => {
       if (rounds.has(hour)) return false;
       rounds.set(hour, null);
@@ -140,17 +157,24 @@ function world(state: State = {}) {
     },
   };
   const admin = {
-    options: async () => ({
-      worlds: [...new Set(cells.map((cell) => cell.worldKey))].map(
-        (worldKey) => ({
-          worldKey,
-          runtimeStatus: 'active',
-          scopes: cells
-            .filter((cell) => cell.worldKey === worldKey)
-            .map(({ scopeKey }) => ({ scopeKey, runtimeStatus: 'active' })),
-        }),
-      ),
-    }),
+    options: async () => {
+      if (state.noWorlds) {
+        throw new AuthoringContextUnavailableError(
+          'AUTHORING_MANIFEST_MISSING',
+        );
+      }
+      return {
+        worlds: [...new Set(cells.map((cell) => cell.worldKey))].map(
+          (worldKey) => ({
+            worldKey,
+            runtimeStatus: 'active',
+            scopes: cells
+              .filter((cell) => cell.worldKey === worldKey)
+              .map(({ scopeKey }) => ({ scopeKey, runtimeStatus: 'active' })),
+          }),
+        ),
+      };
+    },
     preflight: jest.fn(async (request: SubmitJobRequest): Promise<Price> =>
       (state.price?.[holdId(request)] ?? priceOf)(request.targetCount),
     ),
@@ -591,6 +615,186 @@ describe('EngineAutopilotService', () => {
       stop: 'engine_refused',
       reason: "SEARCH_CREDITS_EXHAUSTED: the engine's own words",
       batches: [],
+    });
+  });
+
+  describe('for the panel', () => {
+    const cellHold = (
+      state: Hold['state'],
+      over: Partial<Hold> = {},
+    ): Hold => ({
+      ...CELLS[0],
+      familyKey: null,
+      familyName: null,
+      state,
+      until: null,
+      reasonCode: null,
+      failures: 0,
+      judgedThrough: null,
+      clearedAt: null,
+      detail: null,
+      ...over,
+    });
+
+    it('shows the settings, the day, the last round and what is held', async () => {
+      const stopped = cellHold('stopped', {
+        reasonCode: 'FAMILY_BANK_EXHAUSTED',
+        failures: 2,
+        detail: { produced: 2, asked: 15 },
+      });
+      const lastRound: RoundRecord = {
+        hour: HOUR,
+        startedAt: ago(20),
+        finishedAt: ago(19),
+        stop: 'engine_refused',
+        reason: 'SEARCH_CREDITS_EXHAUSTED: Serper balance is spent',
+        batches: [],
+      };
+      const w = world({
+        ready: 12,
+        spentMicros: 1_400_000,
+        searches: 30,
+        lastRound,
+        holds: [
+          stopped,
+          stoppedFamily('x'),
+          cellHold('clear', CELLS[1]),
+          cellHold('paused', { ...CELLS[2], until: TOMORROW }),
+          cellHold('needs_families', {
+            ...CELLS[3],
+            reasonCode: 'NO_FAMILIES',
+          }),
+        ],
+      });
+      const view = await w.service.view(NOW);
+      expect(view).toMatchObject({
+        serverKey: true,
+        settings: { enabled: true, dailyMoneySar: 5 },
+        limits: { dailyMoneySar: [1, 50] },
+        today: { spentMicros: 1_400_000, searches: 30 },
+        waiting: 12,
+        lastRound: {
+          ...lastRound,
+          problem: { message: 'رصيد البحث خلص.' },
+        },
+        mechanicChoices: ['read-your-opponent', 'closest', 'bomb', 'marhala'],
+      });
+      // One that rests for a day comes back by itself: nothing to press.
+      expect(
+        view.holds.map((hold) => [holdId(hold), hold.problem?.message ?? null]),
+      ).toEqual([
+        [FIRST, 'خلصت أسئلة بنك العائلة.'],
+        [`${FIRST}/x`, null],
+        [holdId(CELLS[3]), expect.any(String)],
+      ]);
+    });
+
+    it('still opens when nothing ran yet and the inbox cannot be counted', async () => {
+      const w = world({ serverKey: '', ready: new Error('down') });
+      expect(await w.service.view(NOW)).toMatchObject({
+        serverKey: false,
+        waiting: null,
+        lastRound: null,
+        holds: [],
+      });
+    });
+
+    it('saves a change, and shows it', async () => {
+      const w = world();
+      const view = await w.service.update({
+        dailySearches: 300,
+        excludedWorldKeys: ['movies'],
+      });
+      expect(view.settings).toMatchObject({
+        enabled: true,
+        dailySearches: 300,
+        excludedWorldKeys: ['movies'],
+      });
+      expect(w.settings).toEqual(view.settings);
+      await w.service.runRound(NOW);
+      expect(w.asked()).toEqual([
+        ['animals', 15],
+        ['animals', 15],
+      ]);
+    });
+
+    it('refuses a World it does not know', async () => {
+      const w = world();
+      const before = { ...w.settings };
+      const refused = w.service.update({ excludedWorldKeys: ['nowhere'] });
+      await expect(refused).rejects.toBeInstanceOf(BadRequestException);
+      await expect(refused).rejects.toMatchObject({
+        response: {
+          code: 'AUTOPILOT_SETTINGS_INVALID',
+          message: 'فيه عالم غير معروف',
+        },
+      });
+      expect(w.settings).toEqual(before);
+    });
+
+    it('switching off cancels what is queued, even with no Worlds to read', async () => {
+      const w = world({
+        noWorlds: true,
+        open: [
+          { jobId: 'waits', running: false },
+          { jobId: 'began', running: true },
+        ],
+      });
+      await w.service.update({ dailySearches: 150 });
+      expect(w.jobs.requestCancellation).not.toHaveBeenCalled();
+      const view = await w.service.update({ enabled: false });
+      expect(view.settings.enabled).toBe(false);
+      expect(w.jobs.requestCancellation.mock.calls).toEqual([['waits']]);
+    });
+
+    it('«رجّعها» brings a stopped cell back, counted from now', async () => {
+      const w = world({
+        holds: [
+          cellHold('stopped', {
+            failures: 2,
+            reasonCode: 'failed_check',
+            detail: { produced: 2, asked: 15 },
+          }),
+        ],
+        // The batch that stopped it: it never counts again.
+        ended: [failed(ago(30))],
+      });
+      const view = await w.service.resume(CELLS[0], NOW);
+      expect(view.holds).toEqual([]);
+      expect(w.hold(FIRST)).toMatchObject({
+        state: 'clear',
+        failures: 0,
+        reasonCode: null,
+        clearedAt: NOW,
+      });
+      const next = await w.service.runRound(new Date(+NOW + 3_600_000));
+      expect(next?.batches[0]).toMatchObject(CELLS[0]);
+    });
+
+    it('«رجّعها» on a family leaves its cell as it is', async () => {
+      const w = world({
+        holds: [cellHold('stopped', { failures: 2 }), stoppedFamily('x')],
+      });
+      await w.service.resume({ ...CELLS[0], familyKey: 'x' }, NOW);
+      expect(w.hold(`${FIRST}/x`)).toMatchObject({
+        state: 'clear',
+        clearedAt: NOW,
+      });
+      expect(w.hold(FIRST)).toMatchObject({ state: 'stopped', failures: 2 });
+    });
+
+    it('«رجّعها» on something that is not held is a 404', async () => {
+      const w = world({ holds: [cellHold('clear')] });
+      for (const target of [
+        CELLS[0],
+        CELLS[1],
+        { ...CELLS[0], familyKey: 'x' },
+      ]) {
+        await expect(w.service.resume(target, NOW)).rejects.toBeInstanceOf(
+          NotFoundException,
+        );
+      }
+      expect(w.holds()).toEqual([cellHold('clear')]);
     });
   });
 });

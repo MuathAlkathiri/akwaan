@@ -105,6 +105,12 @@ export const AUDIT_ACTIONS: Record<string, AuditActionInfo> = {
   'ContentEngineJobsController.run': engine('شغّل الدفعات المنتظرة'),
   'ContentEngineJobsController.runById': engine('شغّل دفعة توليد'),
   'ContentEngineJobsController.cancel': engine('ألغى دفعة توليد'),
+  'ContentEngineAutopilotController.update': engine(
+    'غيّر إعدادات التوليد التلقائي',
+  ),
+  'ContentEngineAutopilotController.resume': engine(
+    'رجّع خانة للتوليد التلقائي',
+  ),
   'ContentEngineMediaLibraryController.suggestions': engine(
     'طلب صور مقترحة',
     SKIP,

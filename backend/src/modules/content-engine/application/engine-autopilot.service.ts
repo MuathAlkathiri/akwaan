@@ -1,9 +1,17 @@
-import { ConflictException, Inject, Injectable, Logger } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Inject,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHash } from 'crypto';
 import { WorldContentStatus } from '../../world-content/domain/world-content.constants';
 import {
   NEEDS_FAMILIES_CODES,
+  cleared,
   familyAcceptance,
   hasFamiliesAgain,
   holdId,
@@ -26,19 +34,28 @@ import {
 } from '../domain/autopilot-round';
 import {
   AUTOPILOT_ACTOR_ID,
+  AUTOPILOT_LIMITS,
+  AUTOPILOT_MECHANICS,
   autopilotKeyOn,
+  settingsProblem,
 } from '../domain/autopilot-settings';
 import type {
   AutopilotSettings,
+  AutopilotSettingsPatch,
   CellKey,
   Hold,
   RoundBatch,
+  RoundRecord,
   RoundResult,
   RoundStop,
 } from '../domain/autopilot.types';
 import { sarToMicros } from '../domain/content-engine.constants';
 import { familyDrawState } from '../domain/creative-slot-allocator';
-import { isSetupProblem } from '../domain/engine-job-explanation';
+import {
+  type EngineJobExplanation,
+  explainEngineReason,
+  isSetupProblem,
+} from '../domain/engine-job-explanation';
 import { AuthoringContextService } from './authoring-context.service';
 import { ContentEngineReviewService } from './content-engine-review.service';
 import { EngineAutopilotStore } from './engine-autopilot.store';
@@ -48,6 +65,20 @@ import {
   EngineJobAdminService,
 } from './engine-job-admin.service';
 import { GenerationJobService } from './generation-job.service';
+
+/** What the panel of the automatic generation shows. */
+export interface AutopilotView {
+  serverKey: boolean;
+  settings: AutopilotSettings;
+  limits: typeof AUTOPILOT_LIMITS;
+  today: { spentMicros: number; searches: number };
+  /** Questions that wait for the owner; null when they cannot be counted. */
+  waiting: number | null;
+  lastRound: (RoundRecord & { problem: EngineJobExplanation | null }) | null;
+  /** What only the owner, or new families, can bring back. */
+  holds: Array<Hold & { problem: EngineJobExplanation | null }>;
+  mechanicChoices: string[];
+}
 
 /** A round that has not finished after this long is taken for dead. */
 const ROUND_OVERDUE_MS = 10 * 60 * 1000;
@@ -114,6 +145,76 @@ export class EngineAutopilotService {
     private readonly jobs: GenerationJobService,
     private readonly contexts: AuthoringContextService,
   ) {}
+
+  async view(now = new Date()): Promise<AutopilotView> {
+    const [settings, today, waiting, lastRound, holds] = await Promise.all([
+      this.store.settings(),
+      this.store.today(now),
+      this.waiting(),
+      this.store.lastRound(),
+      this.store.holds(),
+    ]);
+    return {
+      serverKey: autopilotKeyOn(this.config),
+      settings,
+      limits: AUTOPILOT_LIMITS,
+      today,
+      waiting,
+      lastRound: lastRound && {
+        ...lastRound,
+        problem: explainEngineReason(lastRound.reason),
+      },
+      holds: holds
+        .filter(
+          ({ state }) => state === 'stopped' || state === 'needs_families',
+        )
+        .map((hold) => ({
+          ...hold,
+          problem: explainEngineReason(hold.reasonCode),
+        })),
+      mechanicChoices: [...AUTOPILOT_MECHANICS],
+    };
+  }
+
+  /**
+   * Saves what the owner changed. The Worlds are read only to check their
+   * names, so the switch goes off even when they cannot be read.
+   */
+  async update(patch: AutopilotSettingsPatch): Promise<AutopilotView> {
+    const worlds = patch.excludedWorldKeys
+      ? (await this.admin.options()).worlds
+      : [];
+    const problem = settingsProblem(
+      patch,
+      worlds.map(({ worldKey }) => worldKey),
+    );
+    if (problem) {
+      throw new BadRequestException({
+        code: 'AUTOPILOT_SETTINGS_INVALID',
+        message: problem,
+      });
+    }
+    await this.store.saveSettings(patch);
+    if (patch.enabled === false) await this.cancelOpen();
+    return this.view();
+  }
+
+  /** «رجّعها»: a cell, or a family in it, is back from the next round on. */
+  async resume(
+    target: CellKey & { familyKey?: string | null },
+    now = new Date(),
+  ): Promise<AutopilotView> {
+    const id = holdId(target);
+    const hold = (await this.store.holds()).find((one) => holdId(one) === id);
+    if (!hold || hold.state === 'clear') {
+      throw new NotFoundException({
+        code: 'AUTOPILOT_HOLD_NOT_FOUND',
+        message: 'هذي رجعت من قبل، حدّث الصفحة',
+      });
+    }
+    await this.store.saveHold(cleared(hold, now));
+    return this.view(now);
+  }
 
   /**
    * This hour's round. Null when another caller has the hour, or a switch is

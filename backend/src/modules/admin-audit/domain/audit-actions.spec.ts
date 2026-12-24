@@ -4,6 +4,7 @@ import { METHOD_METADATA } from '@nestjs/common/constants';
 import { ROLES_KEY } from '../../../common/decorators/roles.decorator';
 import { UserRole } from '../../users/schemas/user.schema';
 import { ContentEngineAnswerAliasController } from '../../content-engine/presentation/content-engine-answer-alias.controller';
+import { ContentEngineAutopilotController } from '../../content-engine/presentation/content-engine-autopilot.controller';
 import { ContentEngineJobsController } from '../../content-engine/presentation/content-engine-jobs.controller';
 import { ContentEngineMediaLibraryController } from '../../content-engine/presentation/content-engine-media-library.controller';
 import { ContentEngineReviewController } from '../../content-engine/presentation/content-engine-review.controller';
@@ -28,6 +29,7 @@ import { AUDIT_ACTIONS } from './audit-actions';
 /** Every controller that has an admin-only route today. */
 const CONTROLLERS = [
   ContentEngineAnswerAliasController,
+  ContentEngineAutopilotController,
   ContentEngineJobsController,
   ContentEngineMediaLibraryController,
   ContentEngineReviewController,
@@ -85,6 +87,15 @@ describe('audit action catalogue', () => {
     const writes = adminWrites();
     expect(writes.length).toBeGreaterThan(50);
     expect(writes.filter((key) => !AUDIT_ACTIONS[key])).toEqual([]);
+  });
+
+  it('names both writes of the automatic generation', () => {
+    const written = adminWrites().filter((key) => key.includes('Autopilot'));
+    expect(written.sort()).toEqual([
+      'ContentEngineAutopilotController.resume',
+      'ContentEngineAutopilotController.update',
+    ]);
+    for (const key of written) expect(AUDIT_ACTIONS[key]).toBeDefined();
   });
 
   it('names nothing that is not an admin-only write', () => {
