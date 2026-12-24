@@ -3,6 +3,16 @@ import { serperGateFor } from '../infrastructure/serper-http';
 import { CreativePlannerError } from '../domain/creative-plan.types';
 import { familyBankEntityId } from '../domain/family-bank';
 import { ConfigService } from '@nestjs/config';
+import {
+  appendFileSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  utimesSync,
+  writeFileSync,
+} from 'fs';
+import { tmpdir } from 'os';
+import { dirname, join } from 'path';
 import { TOP5_SLUG } from '../../world-content/domain/world-content.constants';
 import {
   ChallengeAnswerMode,
@@ -874,6 +884,284 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       expect(carsWorld).toMatchObject({
         eligible: false,
         blockedCode: 'WORLD_ARCHIVED',
+      });
+    });
+
+    describe('what the authoring files say is kept until they change', () => {
+      const SKILLS = 'ai/.opencode/skills';
+      const MANIFEST = 'ai/.opencode/authoring-manifest.json';
+      const CRAFT = 'ai/.opencode/knowledge/architecture/QUESTION-CRAFT.md';
+      const WORLD = `${SKILLS}/worlds/w/WORLD.md`;
+      const challenge = (key: string) =>
+        `${SKILLS}/challenge-types/${key}/SKILL.md`;
+      const inScope = (scope: string, file: string) =>
+        `${SKILLS}/worlds/w/scopes/${scope}/${file}.md`;
+      /** A rule nobody owns: the resolver reports it as a conflict. */
+      const RULE_CONFLICT = [
+        '```akwaan-rules',
+        '{"version":1,"rules":[{"id":"r","kind":"integer-range","min":1,"max":2}]}',
+        '```',
+      ].join('\n');
+
+      const IN_A = ['a/closest', 'a/read-your-opponent'];
+      const IN_B = ['b/closest', 'b/read-your-opponent'];
+      const ALL = [...IN_A, ...IN_B];
+
+      let root: string;
+      let service: EngineJobAdminService;
+      let resolve: jest.SpiedFunction<AuthoringContextService['resolve']>;
+      let reallyResolve: AuthoringContextService['resolve'];
+      let runtimeScopes: { slug: string; status: WorldContentStatus }[];
+
+      const write = (path: string, text: string) => {
+        mkdirSync(dirname(join(root, path)), { recursive: true });
+        writeFileSync(join(root, path), text);
+      };
+      /** The combinations read since the last look, as `scope/challenge`. */
+      const read = () => {
+        const calls = resolve.mock.calls.map(
+          ([one]) => `${one.scopeKey}/${one.mechanicKey}`,
+        );
+        resolve.mockClear();
+        return calls.sort();
+      };
+      /** Why each combination is blocked, by the same names. */
+      const blocked = async () =>
+        Object.fromEntries(
+          (await service.options()).scopes.flatMap((scope) =>
+            scope.mechanics.map((one) => [
+              `${scope.scopeKey}/${one.mechanicKey}`,
+              one.blockedCode,
+            ]),
+          ),
+        );
+
+      beforeEach(() => {
+        root = mkdtempSync(join(tmpdir(), 'akwaan-options-'));
+        write(
+          MANIFEST,
+          JSON.stringify({
+            mechanics: Object.fromEntries(
+              ['read-your-opponent', 'closest'].map((key) => [
+                key,
+                {
+                  category: 'SHARED',
+                  status: 'AUTHORABLE',
+                  profile: challenge(key),
+                },
+              ]),
+            ),
+            worlds: { w: { profile: WORLD, scopes: ['a', 'b'] } },
+            scopes: Object.fromEntries(
+              ['a', 'b'].map((key) => [
+                `w/${key}`,
+                {
+                  world: 'w',
+                  scopePath: inScope(key, 'SCOPE'),
+                  knowledgePath: inScope(key, 'KNOWLEDGE'),
+                  exemplarsPath: inScope(key, 'EXEMPLARS'),
+                },
+              ]),
+            ),
+          }),
+        );
+        for (const path of [
+          CRAFT,
+          WORLD,
+          challenge('read-your-opponent'),
+          challenge('closest'),
+          ...['a', 'b'].flatMap((key) => [
+            inScope(key, 'SCOPE'),
+            inScope(key, 'KNOWLEDGE'),
+          ]),
+        ]) {
+          write(path, `# ${path}`);
+        }
+
+        const config = makeConfig({ ENGINE_AUTHORING_ROOT: root });
+        const contexts = new AuthoringContextService(config);
+        reallyResolve = contexts.resolve.bind(contexts);
+        resolve = jest.spyOn(contexts, 'resolve');
+        runtimeScopes = ['a', 'b'].map((slug) => ({
+          _id: `s-${slug}`,
+          worldId: 'w-1',
+          slug,
+          name: slug,
+          status: WorldContentStatus.ACTIVE,
+          excludedChallengeTypeIds: [],
+        }));
+        const list = (rows: unknown[]) => ({ list: async () => rows }) as never;
+        service = new EngineJobAdminService(
+          {} as never,
+          {} as never,
+          {} as never,
+          contexts,
+          {} as never,
+          config,
+          list([
+            {
+              _id: 'w-1',
+              slug: 'w',
+              name: 'w',
+              status: WorldContentStatus.ACTIVE,
+            },
+          ]),
+          list(runtimeScopes),
+          list([]),
+          list([]),
+        );
+      });
+
+      afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+      it('answers a second call the same without reading anything', async () => {
+        const first = await service.options();
+        expect(read()).toEqual(ALL);
+        expect(first.scopes.map((scope) => scope.eligible)).toEqual([
+          true,
+          true,
+        ]);
+
+        expect(await service.options()).toEqual(first);
+        expect(read()).toEqual([]);
+      });
+
+      it('reads again only the Scope whose KNOWLEDGE.md changed, and shows the rule conflict written there', async () => {
+        await service.options();
+        read();
+
+        write(inScope('a', 'KNOWLEDGE'), RULE_CONFLICT);
+
+        expect(await blocked()).toEqual({
+          'a/closest': 'AUTHORING_RULE_CONFLICT',
+          'a/read-your-opponent': 'AUTHORING_RULE_CONFLICT',
+          'b/closest': null,
+          'b/read-your-opponent': null,
+        });
+        expect(read()).toEqual(IN_A);
+      });
+
+      it.each([
+        ['the manifest', MANIFEST, ALL],
+        ['QUESTION-CRAFT.md', CRAFT, ALL],
+        [
+          "a challenge's SKILL.md",
+          challenge('closest'),
+          ['a/closest', 'b/closest'],
+        ],
+        ['WORLD.md', WORLD, ALL],
+        ['SCOPE.md', inScope('b', 'SCOPE'), IN_B],
+        ['KNOWLEDGE.md', inScope('b', 'KNOWLEDGE'), IN_B],
+        ['a first EXEMPLARS.md', inScope('b', 'EXEMPLARS'), IN_B],
+      ])('reads again what stands on %s', async (_name, path, expected) => {
+        await service.options();
+        read();
+        await service.options();
+        expect(read()).toEqual([]);
+
+        appendFileSync(join(root, path), '\n');
+
+        await service.options();
+        expect(read()).toEqual(expected);
+      });
+
+      it.each([
+        ['size', '# longer than before', 1_000],
+        ['modified time', '# old', 2_000],
+      ])('notices a change of %s alone', async (_what, text, seconds) => {
+        const path = inScope('a', 'SCOPE');
+        write(path, '# old');
+        utimesSync(join(root, path), 1_000, 1_000);
+        await service.options();
+        read();
+        await service.options();
+        expect(read()).toEqual([]);
+
+        write(path, text);
+        utimesSync(join(root, path), seconds, seconds);
+
+        await service.options();
+        expect(read()).toEqual(IN_A);
+      });
+
+      it('reads again a file that changed while it was being read', async () => {
+        resolve.mockImplementationOnce((...args) => {
+          const before = reallyResolve(...args);
+          write(inScope('a', 'KNOWLEDGE'), RULE_CONFLICT);
+          return before;
+        });
+        await service.options();
+
+        expect(await blocked()).toMatchObject({
+          'a/closest': 'AUTHORING_RULE_CONFLICT',
+          'a/read-your-opponent': 'AUTHORING_RULE_CONFLICT',
+        });
+      });
+
+      it('keeps a refusal with its code and its message', async () => {
+        write(
+          inScope('a', 'EXEMPLARS'),
+          '<!-- AKWAAN_EXEMPLAR_META {oops} -->',
+        );
+        const first = await service.options();
+        expect(read()).toEqual(ALL);
+        expect(first.scopes[0].mechanics[0]).toMatchObject({
+          eligible: false,
+          blockedCode: 'EXEMPLAR_METADATA_INVALID',
+          blockedReason: expect.stringContaining('malformed metadata JSON'),
+        });
+
+        expect(await service.options()).toEqual(first);
+        expect(read()).toEqual([]);
+      });
+
+      it('throws any other error, and does not keep it', async () => {
+        resolve.mockImplementationOnce(() => {
+          throw new Error('disk');
+        });
+        await expect(service.options()).rejects.toThrow('disk');
+        read();
+
+        const { scopes } = await service.options();
+        expect(read()).toEqual(ALL);
+        expect(scopes.map((scope) => scope.eligible)).toEqual([true, true]);
+      });
+
+      it('lets a timer fire before the first call finishes', async () => {
+        resolve.mockImplementation((...args) => {
+          const until = performance.now() + 5;
+          while (performance.now() < until);
+          return reallyResolve(...args);
+        });
+        let fired = false;
+        setTimeout(() => (fired = true), 1);
+
+        await service.options();
+        expect(fired).toBe(true);
+      });
+
+      it('shares the work between two calls at once', async () => {
+        const [first, second] = await Promise.all([
+          service.options(),
+          service.options(),
+        ]);
+        expect(second).toEqual(first);
+        expect(read()).toEqual(ALL);
+      });
+
+      it('shows a Scope archived between two calls at once', async () => {
+        await service.options();
+        read();
+
+        runtimeScopes[0].status = WorldContentStatus.ARCHIVED;
+
+        expect(await blocked()).toEqual({
+          'a/closest': 'SCOPE_ARCHIVED',
+          'a/read-your-opponent': 'SCOPE_ARCHIVED',
+          'b/closest': null,
+          'b/read-your-opponent': null,
+        });
+        expect(read()).toEqual([]);
       });
     });
   });
