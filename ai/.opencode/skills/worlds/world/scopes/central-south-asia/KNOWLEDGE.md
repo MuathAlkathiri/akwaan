@@ -5,18 +5,20 @@
 See SCOPE.md for the countries.
 
 ## Strong Content Territories
-- مكان واحد محدد تعرفه عائلة سعودية من السفر أو الأفلام أو الكورة أو المقاطع.
+- دولة كاملة تعرفها عائلة سعودية من السفر أو الأكل أو الكورة أو المسلسلات، وفيها معلم واضح للصورة.
+- الدول المشهورة جداً تُسأل بمعلم واحد محدد فيها: تركيا، الهند.
 - صورة فيها أشياء تنوصف: شكل غريب، ألوان، ناس يسوون شي، أكل، جو.
 
 ## Weak / Boring Territories
 - مكان ما يعرفه إلا محب جغرافيا.
-- دولة كاملة أو منطقة واسعة: الدبوس يحتاج نقطة.
+- منطقة واسعة داخل دولة (صحراء، ساحل، سلسلة جبال): الجواب يا الدولة كلها يا نقطة وحدة.
 - صورة عامة (شارع، غابة، شاطئ) ما تفرق عن غيرها.
 
 ## Ambiguity Traps
-- Kashmir is drawn whole with no line through it (spec §10); no place is taken from it.
+- Kashmir is drawn whole with no line through it (spec §10); no place is taken from it, and a pin there is inside both India and Pakistan.
+- Iran is on the map and is not asked until the owner decides.
 - Trabzon, Uzungöl and Rize are one pin.
-- Two places closer than 300 km are one pin; the checker refuses the pair.
+- Two landmarks closer than 300 km are one pin; the checker refuses the pair.
 
 ## Families
 None declared yet. This Scope has no places list, so the engine has nothing to draw.

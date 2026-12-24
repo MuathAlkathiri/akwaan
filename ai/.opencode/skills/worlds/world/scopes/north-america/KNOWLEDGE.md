@@ -5,19 +5,20 @@
 See SCOPE.md for the countries.
 
 ## Strong Content Territories
-- مكان واحد محدد تعرفه عائلة سعودية من السفر أو الأفلام أو الكورة أو المقاطع.
+- دولة كاملة تعرفها عائلة سعودية من السفر أو الأكل أو الكورة أو المسلسلات، وفيها معلم واضح للصورة.
+- الدول المشهورة جداً تُسأل بمعلم واحد محدد فيها: أمريكا، كندا.
 - صورة فيها أشياء تنوصف: شكل غريب، ألوان، ناس يسوون شي، أكل، جو.
 
 ## Weak / Boring Territories
 - مكان ما يعرفه إلا محب جغرافيا.
-- دولة كاملة أو منطقة واسعة: الدبوس يحتاج نقطة.
+- منطقة واسعة داخل دولة (صحراء، ساحل، سلسلة جبال): الجواب يا الدولة كلها يا نقطة وحدة.
 - صورة عامة (شارع، غابة، شاطئ) ما تفرق عن غيرها.
 
 ## Ambiguity Traps
 - Hawaii is outside the frame.
 - Niagara sits on a border: use the Canadian or the American viewpoint by name.
 - A sign that is itself the landmark (Hollywood, Las Vegas) names the place, so its photo fails.
-- Two places closer than 300 km are one pin; the checker refuses the pair.
+- Two landmarks closer than 300 km are one pin; the checker refuses the pair.
 
 ## Families
 None declared yet. This Scope has no places list, so the engine has nothing to draw.

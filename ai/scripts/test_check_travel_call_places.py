@@ -31,7 +31,7 @@ MAP = {
                    "rotate": [-21.3, 0], "scale": 285.51, "translate": [177.13, 97.55]},
     "phoneBox": [0, 0, 354, 392],
 }
-RULES = checker.ScopeRules(countries={"JOR", "EGY"}, map_file=MAP, same_pin_km=200)
+RULES = checker.ScopeRules(countries={"JOR", "EGY", "PSE"}, map_file=MAP, same_pin_km=200, not_asked={"PSE"})
 
 
 def place(**over) -> dict:
@@ -51,13 +51,33 @@ def place(**over) -> dict:
 GIZA = dict(key="giza", nameAr="أهرامات الجيزة", nameEn="Pyramids of Giza",
             countryAr="مصر", countryIso3="EGY", lat=29.976, lng=31.1328,
             secondSource={"url": "https://www.openstreetmap.org/way/2", "lat": 29.98, "lng": 31.134})
-WRITTEN = dict(
-    forbidden=[{"label": "البتراء", "forms": ["البتراء", "Petra"]},
-               {"label": "الأردن", "forms": ["الأردن", "Jordan"]},
-               {"label": "وردي", "forms": ["وردي", "pink"]}],
-    clues=["مدينة منحوتة في الصخر", "تدخل لها من ممر ضيق", "الخزنة أشهر واجهة فيها"],
-    clueSources=["https://whc.unesco.org/en/list/326"],
+
+
+def clue(text: str, **over) -> dict:
+    return {"text": text, "source": "https://example.test/page", "quote": "the words of the page", **over}
+
+
+CLUES = [clue("مدينة منحوتة في الجبل"), clue("تدخل لها من ممر ضيق"), clue("الخزنة أشهر واجهة فيها")]
+#: A landmark that comes written: no model is asked for its words.
+READY = dict(
+    answer="landmark",
+    telling=["بترا"],
+    forbidden=[{"label": "البتراء", "forms": ["بترا", "Petra"]},
+               {"label": "الأردن", "forms": ["Jordan"]},
+               {"label": "وردي", "forms": ["pink"]}],
+    clues=CLUES,
+    photo={"nameAr": "البتراء", "nameEn": "Petra", "article": "https://en.wikipedia.org/wiki/Petra",
+           "mustShow": "its front", "mustNotShow": "a sign"},
 )
+
+
+def country(**over) -> dict:
+    """A whole country: no position, and its photo is a sight in it."""
+    return {
+        "key": "jordan", "answer": "country", "nameAr": "الأردن", "nameEn": "Jordan",
+        "countryAr": "الأردن", "countryIso3": "JOR", "article": "https://en.wikipedia.org/wiki/Jordan",
+        "forbidden": READY["forbidden"], "clues": CLUES, "photo": READY["photo"], **over,
+    }
 
 
 class CheckPlacesTests(unittest.TestCase):
@@ -67,7 +87,12 @@ class CheckPlacesTests(unittest.TestCase):
 
     def test_sound_places_pass(self):
         self.assertEqual(self.codes(place(), place(**GIZA)), set())
-        self.assertEqual(self.codes(place(**WRITTEN)), set())
+        self.assertEqual(self.codes(place(**READY)), set())
+        self.assertEqual(self.codes(country()), set())
+        # A ready record needs no date of its own: each clue has its page.
+        undated = place(**READY)
+        del undated["asOf"]
+        self.assertEqual(self.codes(undated), set())
 
     def test_position_in_another_country(self):
         self.assertIn("OUTSIDE_COUNTRY", self.codes(place(lat=30.0, lng=31.0)))
@@ -125,30 +150,118 @@ class CheckPlacesTests(unittest.TestCase):
     def test_any_mention_of_israel(self):
         for text in ("إسرائيل", "اسرائيلي", "إِسْرَائِيل", "إسـرائيل", "Israel", "ISRAELI", "اسراييل"):
             self.assertIn("MENTIONS_ISRAEL", self.codes(place(note=f"قرب {text}")), text)
-            self.assertIn("MENTIONS_ISRAEL", self.codes(place(**{**WRITTEN, "clues": [text, "ب", "ج"]})), text)
+            self.assertIn("MENTIONS_ISRAEL", self.codes(country(clues=[clue(text), *CLUES[1:]])), text)
         self.assertIn("MENTIONS_ISRAEL", self.codes(place(countryIso3="ISR")))
         self.assertNotIn("MENTIONS_ISRAEL", self.codes(place(note="Disraeli")))
 
     def test_clue_holding_a_forbidden_word(self):
         def with_clue(text):
-            return self.codes(place(**{**WRITTEN, "clues": [text, "ممر ضيق", "واجهة"]}))
+            return self.codes(country(clues=[clue(text), *CLUES[1:]]))
 
-        for text in ("في الأردن", "بالاردن", "والأُردن", "ا ل أ ر د ن", "PETRA", "لونها ورديّ", "و.ر.د.ي"):
+        for text in ("في الأردن", "بالاردن", "والأُردن", "ا ل أ ر د ن", "PETRA", "لونها ورديّ", "و.ر.د.ي",
+                     # Not in the record: the game adds these to the country's own word.
+                     "كلهم أردنيين", "Jordanian"):
             self.assertIn("CLUE_HOLDS_FORBIDDEN", with_clue(text), text)
         for text in ("ورديات الحراس", "petrarch"):
             self.assertNotIn("CLUE_HOLDS_FORBIDDEN", with_clue(text), text)
 
     def test_two_word_forbidden_phrase(self):
-        words = [{"label": "وادي موسى", "forms": ["وادي موسى"]}, *WRITTEN["forbidden"][:2]]
-        clue = {**WRITTEN, "forbidden": words, "clues": ["جنب وادي موسى", "ممر", "واجهة"]}
-        self.assertIn("CLUE_HOLDS_FORBIDDEN", self.codes(place(**clue)))
+        words = [{"label": "وادي موسى", "forms": ["Wadi Musa"]}, *READY["forbidden"][:2]]
+        said = [clue("جنب وادي موسى"), *CLUES[1:]]
+        self.assertIn("CLUE_HOLDS_FORBIDDEN", self.codes(country(forbidden=words, clues=said)))
 
-    def test_half_written_place(self):
-        half = copy.deepcopy(WRITTEN)
-        del half["clueSources"]
-        self.assertIn("CLUES_INCOMPLETE", self.codes(place(**half)))
-        self.assertIn("CLUES_INCOMPLETE", self.codes(place(**{**WRITTEN, "clues": ["واحد"]})))
-        self.assertIn("CLUES_INCOMPLETE", self.codes(place(**{**WRITTEN, "forbidden": []})))
+    def test_words_are_matched_as_the_game_matches_them(self):
+        for text, form in (
+            ("نطلع عالبرج", "برج"), ("وهالأردن حلوة", "الأردن"), ("وللأردن", "الأردن"), ("بي/زا", "بيزا"),
+            ("A'arif", "A'arif"), ("A'arif", "Aarif"), ("جبال ألمع", "ألمع"), ("The Treasury", "treasury"),
+        ):
+            self.assertTrue(checker.holds(text, form), f"{text} says {form}")
+        for text, form in (
+            # The «ال» of «ألمع» is its own, and what is left is an everyday word.
+            ("حدودها مع دولة وحدة", "ألمع"),
+            # Their first letter only looks like a prefix.
+            ("نروح بكرة", "كرة"), ("أكلنا كباب", "باب"),
+            ("بيتزا", "بيزا"), ("وادي", "وادي موسى"),
+        ):
+            self.assertFalse(checker.holds(text, form), f"{text} does not say {form}")
+
+    def test_every_spelling_of_a_word_the_game_knows(self):
+        words = [*READY["forbidden"][:2], {"label": "برج", "forms": ["tower"]}]
+        said = [clue("أبراج على البحر"), *CLUES[1:]]
+        self.assertIn("CLUE_HOLDS_FORBIDDEN", self.codes(country(forbidden=words, clues=said)))
+
+    def test_half_ready_place(self):
+        for field in ("forbidden", "clues"):
+            half = copy.deepcopy(READY)
+            del half[field]
+            self.assertIn("NOT_READY", self.codes(place(**half)), field)
+            self.assertIn("NOT_READY", self.codes(country(**{field: None})), field)
+        self.assertIn("NOT_READY", self.codes(country(forbidden=None, clues=None)))
+        for clues in (CLUES[:2], [*CLUES, clue("رابعة")], ["نص بس", *CLUES[1:]], [clue(""), *CLUES[1:]]):
+            self.assertIn("NOT_READY", self.codes(country(clues=clues)), clues)
+        for words in (READY["forbidden"][:2], READY["forbidden"] * 2, ["نص", *READY["forbidden"]]):
+            self.assertIn("NOT_READY", self.codes(country(forbidden=words)), words)
+
+    def test_clue_with_no_proof(self):
+        for bad in (dict(source="http://example.test"), dict(source=None), dict(quote="too short"), dict(quote=None)):
+            self.assertIn("CLUE_UNPROVED", self.codes(country(clues=[clue("نص", **bad), *CLUES[1:]])), bad)
+
+    def test_how_a_clue_is_written(self):
+        for text in ("م" * 91, "عمرها ٢٠٠ سنة", "أنا جالس قدامها", "واقفة عندها الحين", "تعالي شوفي"):
+            self.assertIn("CLUE_WORDING", self.codes(country(clues=[clue(text), *CLUES[1:]])), text)
+        for text in ("م" * 90, "عمرها 200 سنة", "مجالس قديمة", "نتمشى عندها"):
+            self.assertNotIn("CLUE_WORDING", self.codes(country(clues=[clue(text), *CLUES[1:]])), text)
+
+    def test_what_must_be_forbidden(self):
+        petra, jordan, pink = READY["forbidden"]
+        # The country, which is the first thing anybody would say.
+        self.assertIn("SAYABLE", self.codes(country(forbidden=[petra, pink, {"label": "خزنة", "forms": ["Treasury"]}])))
+        # The sight in a country's photo gives the country away.
+        self.assertIn("SAYABLE", self.codes(country(photo={**READY["photo"], "nameAr": "وادي رم"})))
+        # A word that gives a landmark away alone.
+        self.assertIn("SAYABLE", self.codes(place(**{**READY, "telling": ["بترا", "الخزنة"]})))
+        self.assertIn("SAYABLE", self.codes(place(**READY, city={"label": "وادي موسى", "forms": ["Wadi Musa"]})))
+        no_english = [petra, {"label": "الأردن", "forms": ["أردني"]}, {"label": "صخر وردي", "forms": ["وردي"]}]
+        self.assertIn("ENGLISH_SPELLING_MISSING", self.codes(country(forbidden=no_english)))
+        # The game knows the English of «الأردن» by itself.
+        self.assertNotIn("ENGLISH_SPELLING_MISSING", self.codes(country(forbidden=[*no_english[:2], pink])))
+
+    def test_photo_that_cannot_be_looked_for(self):
+        for field in ("nameAr", "nameEn", "article", "mustShow"):
+            self.assertIn("PHOTO_INCOMPLETE", self.codes(country(photo={**READY["photo"], field: " "})), field)
+        self.assertIn("PHOTO_INCOMPLETE", self.codes(country(photo=None)))
+        # The picture search reads a Wikipedia page and no other.
+        elsewhere = {**READY["photo"], "article": "https://example.test/petra"}
+        self.assertIn("PHOTO_INCOMPLETE", self.codes(country(photo=elsewhere)))
+        # A landmark is searched by its own name when it names no photo.
+        self.assertEqual(self.codes(place(**{**READY, "photo": None})), set())
+        # One sentence, as the search passes it on.
+        self.assertIn("PHOTO_INCOMPLETE", self.codes(country(photo={**READY["photo"], "mustNotShow": ["a sign"]})))
+
+    def test_what_is_asked(self):
+        self.assertIn("ANSWER_INVALID", self.codes(place(answer="city")))
+        # Ready or not, whole or by a landmark.
+        self.assertIn("NOT_ASKED", self.codes(country(countryIso3="PSE")))
+        self.assertIn("NOT_ASKED", self.codes(place(countryIso3="PSE")))
+        # Very famous countries are asked by a landmark in them (owner, 2026-12-24).
+        self.assertIn("LANDMARK_ONLY", self.codes(country(countryIso3="EGY")))
+        self.assertNotIn("LANDMARK_ONLY", self.codes(place(**GIZA)))
+        self.assertIn("ANSWER_INVALID", self.codes(country(nameAr="المملكة الأردنية")))
+        self.assertIn("OUTSIDE_SCOPE", self.codes(country(countryIso3="FRA")))
+
+    def test_a_country_asked_twice(self):
+        self.assertIn("COUNTRY_ASKED_TWICE", self.codes(country(), place(**READY)))
+        self.assertIn("COUNTRY_ASKED_TWICE", self.codes(country(), country(key="again", nameAr="أردن", countryAr="أردن")))
+        # Two landmarks of one country are two different spots.
+        self.assertNotIn("COUNTRY_ASKED_TWICE", self.codes(place(), place(key="wadi", nameAr="وادي", nameEn="Wadi")))
+
+    def test_one_clue_in_two_places(self):
+        other = dict(GIZA, answer="landmark", telling=["الجيزة"], photo=READY["photo"],
+                     forbidden=[{"label": "الجيزة", "forms": ["Giza"]}, {"label": "مصر", "forms": ["Egypt"]},
+                                {"label": "هرم", "forms": ["أهرامات", "pyramid"]}])
+        fresh = [clue(f"رسالة {n} من هنا") for n in ("أولى", "ثانية", "ثالثة")]
+        self.assertEqual(self.codes(country(), place(**{**other, "clues": fresh})), set())
+        self.assertIn("DUPLICATE_CLUE", self.codes(country(), place(**{**other, "clues": [CLUES[0], *fresh[1:]]})))
 
 
 class ReadingTests(unittest.TestCase):
@@ -156,7 +269,15 @@ class ReadingTests(unittest.TestCase):
         rules = checker.read_scope_rules()
         self.assertEqual(len(rules), 8)
         self.assertIn("PSE", rules["arab-countries"].countries)
+        self.assertEqual(rules["arab-countries"].not_asked, {"PSE", "IRN", "TWN"})
         self.assertEqual(rules["western-europe"].same_pin_km, 150)
+
+    def test_the_words_the_game_adds_by_itself(self):
+        families, countries = checker.read_known_words()
+        self.assertIn("أبراج", next(row for row in families if "برج" in row))
+        self.assertIn("Jordanian", countries["JOR"])
+        self.assertGreater(len(families), 15)
+        self.assertGreater(len(countries), 25)
 
     def test_projection_matches_d3(self):
         # Read off d3-geo itself, with each map's published numbers.
