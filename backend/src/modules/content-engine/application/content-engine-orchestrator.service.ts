@@ -538,12 +538,7 @@ export class ContentEngineOrchestratorService {
             existingEntityIds = usedEntityIds(job.mechanicKey, records, {
               automatic: Boolean(provenance.spec?.automatic),
             });
-            // An automatic batch never repeats an entry, so a refused place
-            // comes back only in a batch a person starts.
-            if (
-              job.mechanicKey === TRAVEL_CALL_SLUG &&
-              !provenance.spec?.automatic
-            )
+            if (job.mechanicKey === TRAVEL_CALL_SLUG)
               ({ used: existingEntityIds, tried: triedEntityIds } =
                 placeHistory(records));
             answerLibrary = (session?.answerLibrary ?? []).map((entry) => ({

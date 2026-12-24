@@ -304,30 +304,6 @@ describe('exemplar corpus wiring', () => {
   });
 });
 
-const completeSpec = (overrides: Record<string, unknown> = {}) => ({
-  specVersion: 'generation-spec-v1',
-  worldKey: 'w',
-  scopeKey: 's',
-  mechanicKey: 'read-your-opponent',
-  answerMode: 'multiple_choice',
-  targetCount: 3,
-  difficulty: 'mixed',
-  ryoDifficultyTargets: { easy: 25, medium: 50, relativelyDifficult: 25 },
-  batchGuidance: null,
-  promptVersion: 'mc-v4',
-  provider: 'pinned-provider',
-  generationModel: 'pinned-gen-model',
-  qualityModel: 'pinned-quality-model',
-  temperature: 0.8,
-  omitTemperature: false,
-  reasoningEffort: null,
-  outputTokensPerCandidate: 800,
-  maxOutputTokens: 2400,
-  contextHash: 'c'.repeat(64),
-  ruleSetDigest: 'd'.repeat(64),
-  ...overrides,
-});
-
 describe('legacy job provenance guard and exact-job execution', () => {
   it('fails closed before checkpoint or generation when a persisted job has incomplete generationSpec', async () => {
     const { service, generate, awaitReview, checkpoint } = build([]);
@@ -378,6 +354,30 @@ describe('legacy job provenance guard and exact-job execution', () => {
       executedByEmail: 'admin1@akwaan.test',
     });
     expect(leaseNext).not.toHaveBeenCalled();
+  });
+
+  const completeSpec = (overrides: Record<string, unknown> = {}) => ({
+    specVersion: 'generation-spec-v1',
+    worldKey: 'w',
+    scopeKey: 's',
+    mechanicKey: 'read-your-opponent',
+    answerMode: 'multiple_choice',
+    targetCount: 3,
+    difficulty: 'mixed',
+    ryoDifficultyTargets: { easy: 25, medium: 50, relativelyDifficult: 25 },
+    batchGuidance: null,
+    promptVersion: 'mc-v4',
+    provider: 'pinned-provider',
+    generationModel: 'pinned-gen-model',
+    qualityModel: 'pinned-quality-model',
+    temperature: 0.8,
+    omitTemperature: false,
+    reasoningEffort: null,
+    outputTokensPerCandidate: 800,
+    maxOutputTokens: 2400,
+    contextHash: 'c'.repeat(64),
+    ruleSetDigest: 'd'.repeat(64),
+    ...overrides,
   });
 
   it('fails closed before generation when generationSpec.promptVersion has drifted from active generator', async () => {
@@ -1123,7 +1123,7 @@ describe('Bank-Direct fast path in orchestrator (fact-check and judge bypass)', 
 });
 
 describe('places an earlier رسالة من المسافر batch refused', () => {
-  const ask = async (mechanicKey: string, over: object = {}) => {
+  const ask = async (mechanicKey: string) => {
     const { service, generate } = build([]);
     const record = (key: string, over: Record<string, unknown> = {}) => ({
       draft: { metadata: { entityId: key } },
@@ -1141,7 +1141,7 @@ describe('places an earlier رسالة من المسافر batch refused', () =>
       loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
     };
     generate.mockRejectedValue(new Error('stop here'));
-    await service.run({ ...job, mechanicKey, ...over } as never);
+    await service.run({ ...job, mechanicKey } as never);
     return generate.mock.calls[0][0] as Record<string, unknown>;
   };
 
@@ -1150,31 +1150,6 @@ describe('places an earlier رسالة من المسافر batch refused', () =>
       existingEntityIds: ['shown'],
       triedEntityIds: ['refused'],
     });
-  });
-
-  it('stay spent for an automatic batch, which never repeats an entry', async () => {
-    const asked = await ask('travel-call', {
-      generationSpec: completeSpec({
-        mechanicKey: 'travel-call',
-        answerMode: 'travel_call',
-        promptVersion: 'travel-call-v2',
-        difficulty: null,
-        ryoDifficultyTargets: null,
-        automatic: { leaveOutFamilyKeys: [] },
-      }),
-      stageCheckpoints: {
-        pending: {
-          approvedPlan: new GenerationPlannerService().plan({
-            worldKey: job.worldKey,
-            scopeKey: job.scopeKey,
-            mechanicKey: 'travel-call',
-            count: job.targetCount,
-          }),
-        },
-      },
-    });
-    expect(asked.existingEntityIds).toEqual(['shown', 'refused']);
-    expect(asked).not.toHaveProperty('triedEntityIds');
   });
 
   it('changes nothing for another challenge', async () => {
