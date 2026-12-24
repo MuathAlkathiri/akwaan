@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { riyadhDayStart } from '../../admin-overview/domain/overview';
+import { holdId } from '../domain/autopilot-holds';
 import {
   AUTOPILOT_ACTOR_ID,
   DEFAULT_AUTOPILOT_SETTINGS,
@@ -224,11 +225,9 @@ export class EngineAutopilotStore {
   }
 
   async saveHold(hold: Hold): Promise<void> {
-    const { worldKey, scopeKey, mechanicKey, familyKey } = hold;
-    const _id = [worldKey, scopeKey, mechanicKey, familyKey]
-      .filter(Boolean)
-      .join('/');
-    await this.held.replaceOne({ _id }, hold, { upsert: true }).exec();
+    await this.held
+      .replaceOne({ _id: holdId(hold) }, hold, { upsert: true })
+      .exec();
   }
 
   /**

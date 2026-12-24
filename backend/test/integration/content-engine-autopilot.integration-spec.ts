@@ -1,5 +1,15 @@
+import { ConfigService } from '@nestjs/config';
 import { Connection, createConnection, Types } from 'mongoose';
+import type { AuthoringContextService } from '../../src/modules/content-engine/application/authoring-context.service';
+import { EngineAutopilotService } from '../../src/modules/content-engine/application/engine-autopilot.service';
 import { EngineAutopilotStore } from '../../src/modules/content-engine/application/engine-autopilot.store';
+import type { EngineInventoryService } from '../../src/modules/content-engine/application/engine-inventory.service';
+import type {
+  EngineAdminActor,
+  EngineJobAdminService,
+  SubmitJobRequest,
+} from '../../src/modules/content-engine/application/engine-job-admin.service';
+import { GenerationJobService } from '../../src/modules/content-engine/application/generation-job.service';
 import { DEFAULT_AUTOPILOT_SETTINGS } from '../../src/modules/content-engine/domain/autopilot-settings';
 import type { Hold } from '../../src/modules/content-engine/domain/autopilot.types';
 import {
@@ -362,5 +372,86 @@ describe('Content Engine autopilot store', () => {
         },
       ]),
     );
+  });
+
+  describe('the round on top of it', () => {
+    /** One server: its own services over the shared database. */
+    const server = () => {
+      const config = { get: () => 'true' } as unknown as ConfigService;
+      const jobs = new GenerationJobService(
+        database.model(EngineJobDocument.name, EngineJobSchema),
+        config,
+      );
+      const rows = ['football', 'movies', 'food'].map((worldKey) => ({
+        worldKey,
+        scopeKey: 'any',
+        mechanicKey: 'closest',
+        ready: 0,
+        awaitingReview: 0,
+        paused: false,
+        latestJob: null,
+      }));
+      return new EngineAutopilotService(
+        config,
+        open(),
+        {
+          inventory: async () => ({ engine: { submissionReady: true }, rows }),
+        } as unknown as EngineInventoryService,
+        { inbox: async () => ({ entries: [], counts: { ready: 0 } }) } as never,
+        {
+          options: async () => ({ worlds: [] }),
+          preflight: async () => ({
+            submissionReady: true,
+            planDigest: 'plan',
+            totalEstimatedMicros: 1_000_000,
+            estimatedSearches: 10,
+          }),
+          submit: (request: SubmitJobRequest, actor: EngineAdminActor) =>
+            jobs.submit({
+              worldKey: request.worldKey,
+              scopeKey: request.scopeKey,
+              mechanicKey: request.mechanicKey,
+              targetCount: request.targetCount,
+              contextRevision: String(request.batchIntentId),
+              createdBy: actor.actorId,
+            }),
+        } as unknown as EngineJobAdminService,
+        jobs,
+        {
+          resolveCanonicalFamiliesForScope: () => ({ families: [] }),
+        } as unknown as AuthoringContextService,
+      );
+    };
+    const batches = () =>
+      database.collection('engine_jobs').countDocuments({
+        createdBy: 'autopilot',
+        status: 'queued',
+      });
+    beforeEach(() => store.saveSettings({ enabled: true }));
+
+    it('two instances, one hour: one pair of batches', async () => {
+      const results = await Promise.all(
+        [server(), server()].map((one) => one.runRound(at('09:00:30'))),
+      );
+      expect(results.filter(Boolean)).toEqual([
+        expect.objectContaining({ stop: null }),
+      ]);
+      expect(await batches()).toBe(2);
+      expect(await store.lastRound()).toMatchObject({
+        hour: HOUR,
+        finishedAt: expect.any(Date),
+        batches: [{ asked: 15 }, { asked: 15 }],
+      });
+    });
+
+    it('minute 59: the next hour starts nothing beside its batches', async () => {
+      const one = server();
+      expect(await one.runRound(at('09:59:30'))).toMatchObject({ stop: null });
+      expect(await one.runRound(at('10:00:30'))).toMatchObject({
+        stop: 'busy',
+        batches: [],
+      });
+      expect(await batches()).toBe(2);
+    });
   });
 });

@@ -149,6 +149,7 @@ import { EngineJobQueueService } from './application/engine-job-queue.service';
 import { EngineInventoryService } from './application/engine-inventory.service';
 import { LaunchRequirementsReader } from './application/launch-requirements.reader';
 import { EngineAcceptanceService } from './application/engine-acceptance.service';
+import { EngineAutopilotService } from './application/engine-autopilot.service';
 import { EngineAutopilotStore } from './application/engine-autopilot.store';
 import { EngineOverviewReaderService } from './application/engine-overview.reader';
 import { ENGINE_OVERVIEW_READER } from '../admin-overview/domain/overview';
@@ -352,6 +353,7 @@ import {
     EngineInventoryService,
     LaunchRequirementsReader,
     EngineAcceptanceService,
+    EngineAutopilotService,
     EngineAutopilotStore,
     { provide: ENGINE_OVERVIEW_READER, useClass: EngineOverviewReaderService },
     AuthoringContextService,

@@ -80,6 +80,15 @@ export const NEEDS_FAMILIES_CODES: ReadonlySet<string> = new Set([
   'ALL_FAMILIES_PAUSED',
 ]);
 
+/** Which cell a record is about, or which family of it. */
+export const holdId = ({
+  worldKey,
+  scopeKey,
+  mechanicKey,
+  familyKey,
+}: CellKey & { familyKey?: string | null }): string =>
+  [worldKey, scopeKey, mechanicKey, familyKey].filter(Boolean).join('/');
+
 const nothingYet = ({ worldKey, scopeKey, mechanicKey }: CellKey): Hold => ({
   worldKey,
   scopeKey,
@@ -151,6 +160,14 @@ export function needsFamilies(
   };
 }
 
+/** It can be asked again; what its batches gave before still counts. */
+export const hasFamiliesAgain = (hold: Hold): Hold => ({
+  ...hold,
+  state: 'clear',
+  until: null,
+  reasonCode: null,
+});
+
 /** «رجّعها»: back in the rounds, and counted from here on. */
 export function cleared(hold: Hold, now: Date): Hold {
   return {
@@ -198,3 +215,19 @@ export const isWeak = ({
   approved: number;
   decided: number;
 }): boolean => decided >= FAMILY_MIN_DECISIONS && approved * 2 < decided;
+
+/** A weak family stops in this cell alone, until the owner brings it back. */
+export function stopFamily(
+  hold: Hold | null,
+  cell: CellKey,
+  family: { familyKey: string; name: string },
+  acceptance: { approved: number; decided: number },
+): Hold {
+  return {
+    ...(hold ?? nothingYet(cell)),
+    familyKey: family.familyKey,
+    familyName: family.name,
+    state: 'stopped',
+    detail: acceptance,
+  };
+}
