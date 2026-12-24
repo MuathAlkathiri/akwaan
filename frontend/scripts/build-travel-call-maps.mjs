@@ -565,6 +565,20 @@ function bodyBox(draw, shape) {
   return [box[0], box[1], box[2] - box[0], box[3] - box[1]].map(round);
 }
 
+/**
+ * As much of a box as the phones' map shows: nobody can pin the rest of Russia,
+ * and no view is wide enough for it. One wholly past it stays as it is.
+ */
+function onPhones(box, frame) {
+  const [x, y] = [0, 1].map((i) => Math.max(box[i], frame[i]));
+  const [right, bottom] = [0, 1].map((i) =>
+    Math.min(box[i] + box[i + 2], frame[i] + frame[i + 2]),
+  );
+  return right > x && bottom > y
+    ? [x, y, right - x, bottom - y].map(round)
+    : box;
+}
+
 /** Whether a finger can be sure of landing in it: a spot 8 px wide on a phone. */
 function holdsAFinger(shape, projection) {
   const need = FINGER / 2;
@@ -713,7 +727,8 @@ function build(key) {
   const rest = countries.geometries.filter((g) => !mine.has(g.id));
   const each = [...mine].map((code) => {
     const shape = landOf(alone, code);
-    return { code, shape, outline: draw(shape), box: bodyBox(draw, shape) };
+    const box = onPhones(bodyBox(draw, shape), phoneBox);
+    return { code, shape, outline: draw(shape), box };
   });
 
   return {

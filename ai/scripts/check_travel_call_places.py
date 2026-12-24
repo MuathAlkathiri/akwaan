@@ -336,12 +336,20 @@ def check_place(place: dict, rules: ScopeRules, outlines: dict) -> Iterable[tupl
             yield "ANSWER_INVALID", "a country is named after itself: nameAr is not countryAr"
         if code in LANDMARK_ONLY:
             yield "LANDMARK_ONLY", f"{code} is asked by a landmark in it"
+        drawn = rules.map_file["countries"].get(code)
+        if drawn and not touch(drawn["box"], rules.map_file["phoneBox"]):
+            yield "OUTSIDE_MAP", f"no part of {code} is in the phone's frame"
     else:
         yield from check_landmark(place, rules, outlines)
     if ready:
         yield from check_words(place)
     if is_whole(place) or place.get("photo") is not None:
         yield from check_photo(place.get("photo"))
+
+
+def touch(one: list[float], other: list[float]) -> bool:
+    """Whether two boxes of x, y, width, height share any room."""
+    return all(one[i] < other[i] + other[i + 2] and other[i] < one[i] + one[i + 2] for i in (0, 1))
 
 
 def check_landmark(place: dict, rules: ScopeRules, outlines: dict) -> Iterable[tuple[str, str]]:

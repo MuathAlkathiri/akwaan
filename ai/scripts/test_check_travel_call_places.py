@@ -30,6 +30,7 @@ MAP = {
     "projection": {"type": "conicEqualArea", "parallels": [5, 32],
                    "rotate": [-21.3, 0], "scale": 285.51, "translate": [177.13, 97.55]},
     "phoneBox": [0, 0, 354, 392],
+    "countries": {},
 }
 RULES = checker.ScopeRules(countries={"JOR", "EGY", "PSE"}, map_file=MAP, same_pin_km=200, not_asked={"PSE"})
 
@@ -271,6 +272,12 @@ class ReadingTests(unittest.TestCase):
         self.assertIn("PSE", rules["arab-countries"].countries)
         self.assertEqual(rules["arab-countries"].not_asked, {"PSE", "IRN", "TWN"})
         self.assertEqual(rules["western-europe"].same_pin_km, 150)
+
+    def test_a_country_no_phone_can_pin(self):
+        africa = checker.read_scope_rules()["africa"]
+        codes = lambda code: {p.code for p in checker.check_places([country(countryIso3=code)], africa, OUTLINES)}  # noqa: E731
+        self.assertIn("OUTSIDE_MAP", codes("CPV"))  # its islands lie west of the frame
+        self.assertNotIn("OUTSIDE_MAP", codes("KEN"))
 
     def test_the_words_the_game_adds_by_itself(self):
         families, countries = checker.read_known_words()

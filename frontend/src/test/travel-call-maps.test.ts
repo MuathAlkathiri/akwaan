@@ -415,6 +415,20 @@ describe("travel-call map files", () => {
     expect(holds("GRC", [24.9, 35.2])).toBe(true);
   });
 
+  it.each(KEYS)("%s: a country's box is what a phone can pin of it", (key) => {
+    const { map } = load(key);
+    const [left, top, width, height] = map.phoneBox;
+    const past = Object.entries(map.countries).filter(
+      ([, { box }]) =>
+        box[0] < left ||
+        box[1] < top ||
+        box[0] + box[2] > left + width + 0.01 ||
+        box[1] + box[3] > top + height + 0.01,
+    );
+    // Cape Verde is off that map, so `check_travel_call_places.py` refuses it.
+    expect(past.map(([code]) => code)).toEqual(key === "africa" ? ["CPV"] : []);
+  });
+
   it.each([
     ["Srinagar", "central-south-asia", [74.8, 34.1], ["PAK", "IND"]],
     ["Gilgit", "central-south-asia", [74.3, 35.9], ["PAK", "IND"]],
