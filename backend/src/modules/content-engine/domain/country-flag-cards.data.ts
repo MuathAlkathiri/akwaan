@@ -10,7 +10,7 @@ export const COUNTRY_FLAG_CARDS: readonly CountryFlagCard[] = [
   { iso2: "kw", scope: "arab-countries", name: "الكويت", accepted: ["الكويت", "Kuwait"], level: "easy", tags: ["country:kw"] },
   { iso2: "qa", scope: "arab-countries", name: "قطر", accepted: ["قطر", "Qatar"], level: "easy", tags: ["country:qa"] },
   { iso2: "bh", scope: "arab-countries", name: "البحرين", accepted: ["البحرين", "مملكة البحرين", "Bahrain"], level: "easy", tags: ["country:bh"] },
-  { iso2: "om", scope: "arab-countries", name: "عمان", accepted: ["عمان", "سلطنة عمان", "Oman"], level: "easy", tags: ["country:om"] },
+  { iso2: "om", scope: "arab-countries", name: "عُمان", accepted: ["عُمان", "سلطنة عُمان", "Oman"], level: "easy", tags: ["country:om"] },
   { iso2: "ye", scope: "arab-countries", name: "اليمن", accepted: ["اليمن", "Yemen"], level: "medium", tags: ["country:ye"] },
   { iso2: "jo", scope: "arab-countries", name: "الأردن", accepted: ["الأردن", "Jordan"], level: "medium", tags: ["country:jo"] },
   { iso2: "ps", scope: "arab-countries", name: "فلسطين", accepted: ["فلسطين", "Palestine"], level: "easy", tags: ["country:ps"] },

@@ -2933,11 +2933,11 @@ changed in its list, then the script is run again.
           "key": "cur-om",
           "variant": "currency-of-country",
           "difficulty": "easy",
-          "brief": "عملة عمان: ريال عماني.",
+          "brief": "عملة عُمان: ريال عماني.",
           "subject": [
-            "عمان"
+            "عُمان"
           ],
-          "cardText": "عمان",
+          "cardText": "عُمان",
           "accepted": [
             "ريال",
             "ريال عماني",
@@ -3368,11 +3368,11 @@ changed in its list, then the script is run again.
           "cardText": "ريال، غير السعودية",
           "accepted": [
             "قطر",
-            "عمان",
+            "عُمان",
             "اليمن",
             "إيران",
             "البرازيل",
-            "سلطنة عمان",
+            "سلطنة عُمان",
             "Qatar",
             "Oman",
             "Yemen",

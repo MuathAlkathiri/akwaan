@@ -91,11 +91,11 @@
     },
     {
       "iso2": "OM",
-      "country_ar": "عمان",
+      "country_ar": "عُمان",
       "scope": "arab-countries",
       "accepted": [
-        "عمان",
-        "سلطنة عمان",
+        "عُمان",
+        "سلطنة عُمان",
         "Oman"
       ],
       "level": "easy",
