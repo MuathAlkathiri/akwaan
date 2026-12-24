@@ -2037,6 +2037,55 @@ describe('DeterministicScreenService — Content Engine V2 Slice 2C Deduplicatio
       );
     });
 
+    it('knows a published drawing whose place is now stored under another number', () => {
+      const question = (
+        drawing: string,
+        correctValue: number,
+        max: number,
+        [leftAnchor, rightAnchor]: string[],
+      ) => ({
+        prompt: { ar: 'في الصف حرف واحد مختلف عن الباقي. وين مكانه؟' },
+        answerPayload: { mode: 'closest', correctValue },
+        mechanicPayload: {
+          closestSlider: {
+            mode: 'between-anchors',
+            min: 0,
+            max,
+            step: 1,
+            leftAnchor,
+            rightAnchor,
+          },
+        },
+        metadata: { entityId: `composed:odd-letter-spot:${drawing}` },
+      });
+      const session = service.createSession({ scopeKey: 'wordplay-letters' });
+      service.registerHistoricalRecords(
+        [
+          {
+            id: 'published-letters',
+            sourceType: 'CANONICAL_READY',
+            scopeKey: 'wordplay-letters',
+            draft: question('9c1f', 16, 18, ['أول الصف', 'آخر الصف']),
+          },
+        ],
+        session,
+      );
+      const repeats = (draft: Record<string, unknown>) =>
+        service
+          .screen(draft, null, {
+            scopeKey: 'wordplay-letters',
+            mechanicKey: 'closest',
+            session,
+          })
+          .findings.map((f) => f.code)
+          .filter((code) => /DUPLICATE|OVERLAP|REPEAT/.test(code));
+      const ends = ['آخر الصف', 'أول الصف'];
+      expect(repeats(question('9c1f', 3, 36, ends))).toEqual([
+        'DUPLICATE_HISTORICAL_CONTENT',
+      ]);
+      expect(repeats(question('07ab', 3, 36, ends))).toEqual([]);
+    });
+
     it('blocks identical factual task even when distractors vary (DUPLICATE_HISTORICAL_CONTENT)', () => {
       service.registerHistoricalRecords([
         {
