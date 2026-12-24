@@ -18,12 +18,11 @@ export const FLORENCE = { lat: 43.7696, lng: 11.2558 };
 /** Over 1,000 km from Rome: outside it. */
 export const PARIS = { lat: 48.8566, lng: 2.3522 };
 
-export const travelCallPlace = (index: number): TravelCallRuntimePlace => ({
+const travelCallSecret = (index: number) => ({
   id: `place-${index}`,
-  mapKey: 'western-europe',
-  placeName: `المكان السري ${index}`,
+  mapKey: 'western-europe' as const,
   country: `الدولة السرية ${index}`,
-  ...ROME,
+  countryIso3: 'ITA',
   media: {
     type: 'image',
     assets: [
@@ -37,7 +36,26 @@ export const travelCallPlace = (index: number): TravelCallRuntimePlace => ({
     label: `ممنوعة${index}${word}`,
     forms: [`شكل${index}${word}`],
   })),
-  clues: [`دليل صعب ${index}`, `دليل متوسط ${index}`, `دليل سهل ${index}`],
+  clues: [
+    `دليل صعب ${index}`,
+    `دليل متوسط ${index}`,
+    `دليل سهل ${index}`,
+  ] as TravelCallRuntimePlace['clues'],
+});
+
+export const travelCallPlace = (index: number): TravelCallRuntimePlace => ({
+  ...travelCallSecret(index),
+  answer: 'landmark',
+  placeName: `المكان السري ${index}`,
+  ...ROME,
+});
+
+/** Italy whole, by a sight in it. */
+export const travelCallCountry = (index: number): TravelCallRuntimePlace => ({
+  ...travelCallSecret(index),
+  answer: 'country',
+  placeName: `الدولة السرية ${index}`,
+  sight: `المعلم السري ${index}`,
 });
 
 export const travelCallPlayers = (
@@ -58,8 +76,9 @@ export const travelCallPlayers = (
 export const travelCallLaunchState = (
   participants: readonly EligibleParticipant[],
   captains: Record<string, string> = {},
+  placeOf = travelCallPlace,
 ): GameplayModeState => ({
-  placesJson: JSON.stringify([1, 2, 3].map(travelCallPlace)),
+  placesJson: JSON.stringify([1, 2, 3].map((index) => placeOf(index))),
   teamIdsJson: JSON.stringify([TEAM_A, TEAM_B]),
   rosterJson: JSON.stringify(
     Object.fromEntries(
@@ -86,11 +105,12 @@ export class TravelCallGame {
   constructor(
     public participants = travelCallPlayers(2, 1),
     captains: Record<string, string> = {},
+    placeOf = travelCallPlace,
   ) {
     const context = {
       sessionId: 's',
       runtimeId: 'r',
-      initialState: travelCallLaunchState(participants, captains),
+      initialState: travelCallLaunchState(participants, captains, placeOf),
     };
     this.runtime = this.plugin.createInitialRuntimeState(context);
     this.round = this.plugin.createInitialRoundState({

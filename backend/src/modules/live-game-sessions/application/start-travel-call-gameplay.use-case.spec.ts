@@ -7,8 +7,10 @@ const MECHANIC = 'mechanic-travel-call';
 const placePayload = (overrides: Record<string, unknown> = {}) => ({
   variant: 'travel-call',
   mapKey: 'western-europe',
+  answer: 'landmark',
   placeName: { ar: ' الكولوسيوم ' },
   country: { ar: 'إيطاليا' },
+  countryIso3: 'ITA',
   lat: 41.8902,
   lng: 12.4922,
   positionSource: 'https://example.org/colosseum',
@@ -21,11 +23,29 @@ const placePayload = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
+/** A whole country, by the sight in its photo. */
+const countryPayload = (overrides: Record<string, unknown> = {}) =>
+  placePayload({
+    answer: 'country',
+    placeName: { ar: 'هولندا' },
+    country: { ar: 'هولندا' },
+    countryIso3: 'NLD',
+    sight: { ar: ' طواحين كيندردايك ' },
+    forbidden: ['هولندا', 'أمستردام', 'طواحين'].map((label) => ({
+      label,
+      forms: [label],
+    })),
+    lat: undefined,
+    lng: undefined,
+    positionSource: undefined,
+    ...overrides,
+  });
+
 function harness(
   payloads: Record<string, unknown>[] = [
     placePayload(),
-    placePayload(),
-    placePayload(),
+    placePayload({ countryIso3: 'FRA' }),
+    countryPayload(),
   ],
   slug = 'travel-call',
 ) {
@@ -114,11 +134,26 @@ describe('StartTravelCallGameplay', () => {
   it('refuses a place the content rules refuse, before a runtime exists', async () => {
     const { execute, created } = harness([
       placePayload(),
-      placePayload({ lat: 120 }),
-      placePayload(),
+      placePayload({ countryIso3: 'FRA', lat: 120 }),
+      countryPayload(),
     ]);
     await expect(execute()).rejects.toMatchObject({
       code: 'TRAVEL_CALL_CONTENT_INVALID',
+    });
+    expect(created).toHaveLength(0);
+  });
+
+  it.each([
+    ['by two landmarks', placePayload()],
+    ['whole and by a landmark', countryPayload({ countryIso3: 'ITA' })],
+  ])('refuses one country asked twice, %s', async (_how, again) => {
+    const { execute, created } = harness([
+      placePayload(),
+      placePayload({ countryIso3: 'FRA' }),
+      again,
+    ]);
+    await expect(execute()).rejects.toMatchObject({
+      code: 'TRAVEL_CALL_COUNTRY_REPEATED',
     });
     expect(created).toHaveLength(0);
   });
@@ -146,11 +181,21 @@ describe('StartTravelCallGameplay', () => {
       'item-2',
     ]);
     expect(places[0]).toMatchObject({
+      answer: 'landmark',
       placeName: 'الكولوسيوم',
       country: 'إيطاليا',
+      countryIso3: 'ITA',
       lat: 41.8902,
       clues: ['دليل صعب', 'دليل متوسط', 'دليل سهل'],
     });
+    expect(places[0]).not.toHaveProperty('sight');
+    expect(places[2]).toMatchObject({
+      answer: 'country',
+      placeName: 'هولندا',
+      countryIso3: 'NLD',
+      sight: 'طواحين كيندردايك',
+    });
+    expect(places[2]).not.toHaveProperty('lat');
     // A player who was still connecting is in the team, not left out of it.
     expect(JSON.parse(String(state.rosterJson))).toEqual({
       'team-a': ['p1', 'p3'],

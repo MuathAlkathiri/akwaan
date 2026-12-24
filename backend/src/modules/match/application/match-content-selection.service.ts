@@ -562,6 +562,10 @@ export function toMatchSelectable(
     ...(subjectPresentationOf(payload)
       ? { subjectPresentation: subjectPresentationOf(payload) }
       : {}),
+    ...(payload.variant === 'travel-call' &&
+    typeof payload.countryIso3 === 'string'
+      ? { travelCallCountry: payload.countryIso3 }
+      : {}),
     ...(document.isFallback === true ? { isFallback: true } : {}),
   };
 }

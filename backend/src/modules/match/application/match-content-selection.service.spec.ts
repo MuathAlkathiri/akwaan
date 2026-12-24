@@ -21,6 +21,7 @@ import { ODD_PIECE_LAUNCHER_REQUIREMENTS } from './odd-piece-challenge.launcher'
 import { ClosestChallengeLauncher } from './closest-challenge.launcher';
 import { CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE } from '../../world-content/domain/world-content.types';
 import { BombChallengeLauncher } from './bomb-challenge.launcher';
+import { TravelCallChallengeLauncher } from './travel-call-challenge.launcher';
 
 const ANIME = 'world-anime';
 const MATCH_ID = 'match-1';
@@ -1250,6 +1251,54 @@ describe('subjectGuard — one animal once per bomb', () => {
       }).result;
       expect(guarded).toEqual(plain);
     }
+  });
+});
+
+/**
+ * One play of «رسالة من المسافر» never asks about one country twice, whole or by
+ * a landmark in it (owner's design, 2026-12-24).
+ */
+describe('subjectGuard — one country once per travel call', () => {
+  const travelCall = new TravelCallChallengeLauncher(
+    { register: () => undefined } as never,
+    {} as never,
+    {} as never,
+  ).launchRequirements;
+  const place = (id: string, scopeId: string, countryIso3: string): FakeItem =>
+    item(id, scopeId, {
+      answerPayload: { mode: ChallengeAnswerMode.TRAVEL_CALL },
+      mechanicPayload: { variant: 'travel-call', countryIso3 },
+    });
+  const draw = (items: FakeItem[], matchId = MATCH_ID) =>
+    select(items, { matchId, requirements: travelCall }).result;
+
+  it('draws three countries, however many places one of them has', async () => {
+    const pool = [
+      ...['a', 'b', 'c', 'd', 'e'].map((n) => place(`FRA-${n}`, 's0', 'FRA')),
+      place('ITA-a', 's0', 'ITA'),
+      place('NLD-a', 's0', 'NLD'),
+    ];
+    for (let index = 0; index < 25; index += 1) {
+      const drawn = await draw(pool, `match-countries-${index}`);
+      expect(drawn.map((id) => id.slice(0, 3)).sort()).toEqual([
+        'FRA',
+        'ITA',
+        'NLD',
+      ]);
+    }
+  });
+
+  it('would rather not open than ask about one twice', async () => {
+    await expect(
+      draw([
+        place('FRA-a', 's0', 'FRA'),
+        place('FRA-b', 's1', 'FRA'),
+        place('ITA-a', 's2', 'ITA'),
+        place('ITA-b', 's3', 'ITA'),
+      ]),
+    ).rejects.toMatchObject({
+      response: { code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT' },
+    });
   });
 });
 

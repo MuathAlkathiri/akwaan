@@ -4,17 +4,22 @@ import {
   mentionsIsrael,
   playerVisibleTextsOf,
 } from './banned-mentions.policy';
+import { countryKm } from './travel-call-borders';
 import {
+  TRAVEL_CALL_COUNTRIES,
   TRAVEL_CALL_DISTANCES_KM,
   TRAVEL_CALL_MAP_KEYS,
+  TRAVEL_CALL_NOT_ASKED,
   TravelCallMapKey,
 } from './travel-call-maps';
 import { findForbidden } from './travel-call-forbidden.policy';
 import {
   ContentMediaType,
+  TRAVEL_CALL_ANSWERS,
   TRAVEL_CALL_CLUE_COUNT,
   TRAVEL_CALL_MAX_FORBIDDEN,
   TRAVEL_CALL_MIN_FORBIDDEN,
+  TravelCallAnswer,
 } from './world-content.constants';
 import {
   ContentItemMedia,
@@ -47,24 +52,50 @@ export function distanceKm(a: LatLng, b: LatLng): number {
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
+/** What a pin is measured against. */
+export interface TravelCallTarget {
+  mapKey: TravelCallMapKey;
+  answer: TravelCallAnswer;
+  countryIso3: string;
+  /** A landmark's spot. A country has none: all of it is right. */
+  lat?: number;
+  lng?: number;
+}
+
+/** From a landmark's spot, or from a country's border: 0 anywhere inside it. */
+export function travelCallKm(place: TravelCallTarget, pin: LatLng): number {
+  return place.answer === 'country'
+    ? countryKm(place.mapKey, place.countryIso3, pin)
+    : distanceKm(pin, place as LatLng);
+}
+
+type Asked = Pick<TravelCallTarget, 'mapKey' | 'answer'>;
+
+/** The farthest that pays 3, 2 and 1. A country pays 3 only inside it. */
+const payingKm = ({ mapKey, answer }: Asked): readonly number[] =>
+  answer === 'country'
+    ? [0, ...TRAVEL_CALL_DISTANCES_KM[mapKey]]
+    : TRAVEL_CALL_DISTANCES_KM[mapKey];
+
 /** Traveller form: the closer the pin, the more it pays. */
-export function travellerPoints(
-  mapKey: TravelCallMapKey,
-  km: number,
-): 0 | 1 | 2 | 3 {
-  const [near, middle, far] = TRAVEL_CALL_DISTANCES_KM[mapKey];
+export function travellerPoints(place: Asked, km: number): 0 | 1 | 2 | 3 {
+  const [near, middle, far] = payingKm(place);
   if (km <= near) return 3;
   if (km <= middle) return 2;
   return km <= far ? 1 : 0;
 }
 
-/** Character form: near enough is enough; what pays is locking early. */
+/**
+ * Character form: near enough is enough, and what pays is locking early. Near
+ * enough to a country is inside it.
+ */
 export function characterPoints(
-  mapKey: TravelCallMapKey,
+  place: Asked,
   km: number,
   clueIndex: 0 | 1 | 2,
 ): 0 | 1 | 2 | 3 {
-  if (km > TRAVEL_CALL_DISTANCES_KM[mapKey][1]) return 0;
+  const [near, middle] = payingKm(place);
+  if (km > (place.answer === 'country' ? near : middle)) return 0;
   return (3 - clueIndex) as 1 | 2 | 3;
 }
 
@@ -130,15 +161,35 @@ export function validateTravelCallPayload(
     'A place needs its country in Arabic',
   );
   check(
-    isPosition(payload.lat, payload.lng),
-    'TRAVEL_CALL_POSITION_INVALID',
-    'lat must be within ±90 and lng within ±180',
+    (TRAVEL_CALL_ANSWERS as readonly unknown[]).includes(payload.answer),
+    'TRAVEL_CALL_ANSWER_INVALID',
+    `answer must be one of ${TRAVEL_CALL_ANSWERS.join(', ')}`,
   );
-  check(
-    isUrl(payload.positionSource),
-    'TRAVEL_CALL_POSITION_SOURCE_REQUIRED',
-    'The position needs the address of the page it was read from',
-  );
+  if (TRAVEL_CALL_NOT_ASKED.includes(payload.countryIso3 ?? ''))
+    problems.push(
+      issue(
+        'TRAVEL_CALL_COUNTRY_NOT_ASKED',
+        'No question asks about this country or a place in it',
+      ),
+    );
+  else if (payload.mapKey && payload.mapKey in TRAVEL_CALL_COUNTRIES)
+    check(
+      TRAVEL_CALL_COUNTRIES[payload.mapKey].includes(payload.countryIso3 ?? ''),
+      'TRAVEL_CALL_COUNTRY_CODE_INVALID',
+      'countryIso3 must be the code of a country its map draws as its own',
+    );
+  if (payload.answer === 'landmark') {
+    check(
+      isPosition(payload.lat, payload.lng),
+      'TRAVEL_CALL_POSITION_INVALID',
+      'lat must be within ±90 and lng within ±180',
+    );
+    check(
+      isUrl(payload.positionSource),
+      'TRAVEL_CALL_POSITION_SOURCE_REQUIRED',
+      'The position needs the address of the page it was read from',
+    );
+  }
 
   const forbidden = listOf(payload.forbidden) as Partial<
     TravelCallPayload['forbidden'][number]
@@ -178,16 +229,34 @@ export function validateTravelCallPayload(
       'Every clue needs Arabic text',
     );
 
+  const words = forbidden.map((word) => ({
+    label: String(word?.label ?? ''),
+    forms: listOf(word?.forms).filter((form) => filled(form)) as string[],
+  }));
+  if (payload.answer === 'country') {
+    if (!arabic(payload.sight))
+      problems.push(
+        issue(
+          'TRAVEL_CALL_SIGHT_REQUIRED',
+          'A country needs the Arabic name of the sight in its photo',
+        ),
+      );
+    // The traveller is looking at it, and its name says the country.
+    else
+      check(
+        findForbidden(payload.sight!.ar, words) !== null,
+        'TRAVEL_CALL_SIGHT_NOT_FORBIDDEN',
+        'The sight in the photo must be one of the forbidden words',
+      );
+  }
+
   // رائد lives by the traveller's rule: no clue says the place or its words.
   const spoken = (value: unknown): string[] =>
     Object.values((value ?? {}) as Record<string, unknown>).filter(
       (text): text is string => filled(text),
     );
   const unsayable = [
-    ...forbidden.map((word) => ({
-      label: String(word?.label ?? ''),
-      forms: listOf(word?.forms).filter((form) => filled(form)) as string[],
-    })),
+    ...words,
     { label: 'the place', forms: spoken(payload.placeName) },
   ];
   check(

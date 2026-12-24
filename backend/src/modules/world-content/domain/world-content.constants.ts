@@ -387,6 +387,9 @@ export const LA_TAHRIQHA_NAME_KEY_MESSAGE_AR = 'مذكور في اسم الطب�
 export const TRAVEL_CALL_SLUG = 'travel-call';
 /** Three rounds per launch; one ContentItem is one place. */
 export const TRAVEL_CALL_ROUND_COUNT = 3;
+/** What a round asks for: a whole country, or one landmark in a famous one. */
+export const TRAVEL_CALL_ANSWERS = ['country', 'landmark'] as const;
+export type TravelCallAnswer = (typeof TRAVEL_CALL_ANSWERS)[number];
 /** The character's messages per place, hard to easy. */
 export const TRAVEL_CALL_CLUE_COUNT = 3;
 export const TRAVEL_CALL_MIN_FORBIDDEN = 3;

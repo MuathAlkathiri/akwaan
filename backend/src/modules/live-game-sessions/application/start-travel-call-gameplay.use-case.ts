@@ -129,10 +129,13 @@ export class StartTravelCallGameplay {
       return {
         id: String(item._id),
         mapKey: place.mapKey,
+        answer: place.answer,
         placeName: place.placeName.ar.trim(),
         country: place.country.ar.trim(),
-        lat: place.lat,
-        lng: place.lng,
+        countryIso3: place.countryIso3,
+        ...(place.answer === 'country'
+          ? { sight: place.sight?.ar.trim() }
+          : { lat: place.lat, lng: place.lng }),
         media: item.media ?? null,
         forbidden: place.forbidden.map((word) => ({
           label: word.label.trim(),
@@ -143,6 +146,15 @@ export class StartTravelCallGameplay {
         ) as TravelCallRuntimePlace['clues'],
       };
     });
+
+    if (
+      new Set(places.map((place) => place.countryIso3)).size !== places.length
+    ) {
+      throw new LiveSessionDomainError(
+        'TRAVEL_CALL_COUNTRY_REPEATED',
+        'One play never asks about one country twice, whole or by a landmark',
+      );
+    }
 
     const teams = sessionState.teams
       .filter((team) => team.active)

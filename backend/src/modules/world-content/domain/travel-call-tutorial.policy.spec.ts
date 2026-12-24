@@ -171,14 +171,17 @@ describe('travel-call tutorial contract', () => {
 
   it('finds the same place among the places a Match can still ask', () => {
     const places = [
-      { contentItemId: 'far', name: 'بيغ بن', lat: 51.5007, lng: -0.1246 },
-      { contentItemId: 'spot', name: 'الشانزليزيه', lat: 48.8585, lng: 2.2946 },
-      { contentItemId: 'name', name: 'برج ايفل', lat: 1, lng: 1 },
+      { contentItemId: 'far', names: ['بيغ بن'], lat: 51.5007, lng: -0.1246 },
+      { contentItemId: 'spot', names: ['ساحة'], lat: 48.8585, lng: 2.2946 },
+      { contentItemId: 'name', names: ['برج ايفل'], lat: 1, lng: 1 },
+      // A whole country has no spot, and its photo shows one sight in it.
+      { contentItemId: 'whole', names: ['بلجيكا', 'أتوميوم'] },
+      { contentItemId: 'photo', names: ['فرنسا', 'برج إيفل'] },
     ];
     expect(
       findTravelCallTutorialOverlap(scenario(), places).map(
         (match) => match.contentItemId,
       ),
-    ).toEqual(['spot', 'name']);
+    ).toEqual(['spot', 'name', 'photo']);
   });
 });
