@@ -845,6 +845,68 @@ describe('content already seen by the account', () => {
     });
   });
 
+  describe('one of each country (رسالة من المسافر)', () => {
+    const drawPlaces = (ids: string[], seen: string[]) =>
+      withHistory(
+        ids.map((id) =>
+          item(id, 'scope-1', {
+            answerPayload: { mode: ChallengeAnswerMode.TRAVEL_CALL },
+            mechanicPayload: {
+              variant: 'travel-call',
+              countryIso3: id.slice(0, 3),
+            },
+          }),
+        ),
+        seen,
+      )
+        .select({
+          matchId: 'match-1',
+          occurrenceIndex: 0,
+          worldId: ANIME,
+          selectedScopeIds: ['scope-1'],
+          slotKey: WorldChallengeSlotKey.SLOT_1,
+          challengeTypeId: 'type-travel-call',
+          requirements: new TravelCallChallengeLauncher(
+            { register: () => undefined } as never,
+            {} as never,
+            {} as never,
+          ).launchRequirements,
+          usedContentItemIds: [],
+          exposureScope: {
+            ownerAccountId: 'account-a',
+            challengeTypeKey: 'travel-call',
+            matchId: 'match-1',
+          },
+        })
+        .catch((cause: unknown) => cause);
+
+    it('blames the account when it has seen all but two countries', async () => {
+      // Four places left, three of them in Egypt.
+      const error = await drawPlaces(
+        ['EGY-a', 'EGY-b', 'EGY-c', 'KWT-a', 'OMN-a'],
+        ['OMN-a'],
+      );
+      expect(error).toBeInstanceOf(MatchContentExhaustedError);
+      expect((error as MatchContentExhaustedError).details).toEqual({
+        challengeTypeKey: 'travel-call',
+        required: 3,
+        unseenAvailable: 2,
+        alreadySeen: 1,
+      });
+    });
+
+    it('blames the catalogue when it never held three', async () => {
+      const error = await drawPlaces(
+        ['EGY-a', 'EGY-b', 'EGY-c', 'KWT-a', 'KWT-b'],
+        ['KWT-b'],
+      );
+      expect(error).not.toBeInstanceOf(MatchContentExhaustedError);
+      expect((error as MatchDomainError).getResponse()).toMatchObject({
+        code: 'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
+      });
+    });
+  });
+
   it('applies no history at all when no owner could be resolved', async () => {
     // A Match with no resolvable session must still be able to draw.
     const target = withHistory(SIX, ['i1', 'i2', 'i3', 'i4', 'i5', 'i6']);
