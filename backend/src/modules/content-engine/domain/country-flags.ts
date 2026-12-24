@@ -6,7 +6,8 @@ import { dirname, join } from 'path';
  *
  * The files are the `flag-icons` 1x1 set (MIT, licence beside them), vendored
  * rather than imported so that drawing never depends on a package being
- * installed on the host. Each is a square SVG on a 512 viewBox.
+ * installed on the host. Each is a square SVG on a 512 viewBox. The whole
+ * flags in `4x3/` are 640 by 480.
  *
  * Inlining several of them into one picture needs care: the files carry their
  * own element ids (`sa-a`, `br-b`), and two flags in one document would
@@ -46,6 +47,38 @@ function flagBody(code: string): string | null {
   const body = opening < 0 || closing < 0 ? null : raw.slice(opening + 1, closing);
   cache.set(key, body);
   return body;
+}
+
+/**
+ * The file's own ids behind a prefix, so two pictures on one page cannot
+ * collide. `flagCircleSvg` keeps its older copy of this: a football lineup is
+ * known by a hash of its drawing, so a changed byte would ask it again.
+ */
+const scopedIds = (body: string, prefix: string): string =>
+  body
+    .replace(/ id="/g, ` id="${prefix}-`)
+    .replace(/url\(#/g, `url(#${prefix}-`)
+    .replace(/href="#/g, `href="#${prefix}-`);
+
+/**
+ * The whole flag, four wide to three high, with a thin grey border so that a
+ * white edge is seen. Null when this host has no such file.
+ */
+export function wholeFlagSvg(
+  code: string,
+  { x, y, width }: { x: number; y: number; width: number },
+  uid: string,
+): string | null {
+  const body = flagBody(`4x3/${code}`);
+  if (body === null) return null;
+  const box = `x="${x}" y="${y}" width="${width}" height="${(width * 3) / 4}"`;
+  return [
+    // A nested <svg> crops what a file draws past its own edge.
+    `<svg ${box} viewBox="0 0 640 480" xmlns:xlink="http://www.w3.org/1999/xlink">`,
+    scopedIds(body, uid),
+    '</svg>',
+    `<rect ${box} data-part="border" fill="none" stroke="#8C8C8C" stroke-width="3"/>`,
+  ].join('');
 }
 
 export const hasFlag = (code: string): boolean => flagBody(code) !== null;

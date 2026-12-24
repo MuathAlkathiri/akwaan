@@ -30,6 +30,7 @@ const FIRST_LETTERS: Family = {
   variantKey: 'in-order',
 };
 const NUMBERS: Family = { familyKey: 'bomb-number-puzzles' };
+const FLAG: Family = { familyKey: 'country-flag', variantKey: 'whole-flag' };
 
 const modelItem = (slotIndex: number) => ({
   slotIndex,
@@ -50,6 +51,8 @@ function engine(options: {
   scopeKey?: string;
   /** Job ordinals the screen drops, so a replacement round has to run. */
   drop?: number[];
+  /** Entity ids of the Bomb questions the Scope already has. */
+  library?: string[];
 }) {
   const mechanicKey = options.mechanicKey ?? BOMB_SLUG;
   const worldKey = 'puzzles';
@@ -272,7 +275,12 @@ function engine(options: {
     } as never,
     generator,
     {
-      createSession: () => undefined,
+      createSession: () => ({
+        historicalRecords: (options.library ?? []).map((entityId) => ({
+          mechanicKeys: [BOMB_SLUG],
+          draft: { metadata: { entityId } },
+        })),
+      }),
       loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
       beginBatch: () => undefined,
       seedBatch: () => undefined,
@@ -387,6 +395,38 @@ describe('a question the engine composes whole makes no paid call', () => {
       'awaiting_review',
     ]);
     expectNothingPaid(job.paid);
+  });
+
+  it('draws the flags a Scope has left, each with what keeps it apart', async () => {
+    const flag = (code: string) => `composed:bomb:flag-${code}`;
+    const job = engine({
+      // Four flags are left, and their slots stand between another family's.
+      families: [NUMBERS, FLAG, NUMBERS, FLAG, NUMBERS, FLAG],
+      scopeKey: 'north-america',
+      library: ['us', 'ca'].map(flag),
+      // The first one is refused, so the fourth is drawn in its place.
+      drop: [1],
+    });
+    await job.run();
+
+    expectNothingPaid(job.paid);
+    expect(
+      job.rows
+        .filter(
+          (row) => row.authoring.assignedSlot.familyKey === 'country-flag',
+        )
+        .map((row) => [
+          row.draft.metadata.entityId,
+          row.draft.mechanicPayload.drawTags,
+          row.authoring.assignedSlot.difficulty,
+        ])
+        .sort(),
+    ).toEqual([
+      [flag('cu'), ['country:cu'], 'hard'],
+      [flag('jm'), ['country:jm'], 'medium'],
+      [flag('mx'), ['country:mx'], 'medium'],
+      [flag('pa'), ['country:pa'], 'hard'],
+    ]);
   });
 
   it('in a mixed batch, pays only for the question a model wrote', async () => {

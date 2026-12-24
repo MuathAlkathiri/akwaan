@@ -1,3 +1,6 @@
+`4x3/` holds the 83 flags «علم الدولة» asks about, unchanged, from the npm
+package flag-icons 7.9.0.
+
 The MIT License (MIT)
 
 Copyright (c) 2013 Panayiotis Lipiridis

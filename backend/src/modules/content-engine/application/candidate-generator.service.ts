@@ -78,7 +78,10 @@ import {
 } from '../domain/candidate-media-intent';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { ResolvedAuthoringContext } from './authoring-context.service';
-import { ComposedVisualService } from './composed-visual.service';
+import {
+  type ComposedCandidate,
+  ComposedVisualService,
+} from './composed-visual.service';
 import { FcCardQuestionService } from './fc-card-question.service';
 import { SourcedNumberQuestionService } from './sourced-number-question.service';
 import { BombPictureService } from './bomb-picture.service';
@@ -92,6 +95,7 @@ import {
   LaTahriqhaDishService,
   LaTahriqhaDishUnavailableError,
 } from './la-tahriqha-dish.service';
+import { COUNTRY_FLAG_FAMILY } from '../domain/composed-country-flags';
 import { isLaTahriqhaDishFamily } from '../domain/la-tahriqha-dishes';
 import {
   TRAVEL_CALL_CANDIDATE_SCHEMA,
@@ -3638,8 +3642,9 @@ export class CandidateGeneratorService {
       // same items.
       let composedMedia:
         { mediaPlan: unknown[]; mediaReviewRevision: number } | undefined;
+      let composed: ComposedCandidate | undefined;
       if (this.composedVisuals && isComposedFamily(assignedSlot?.familyKey)) {
-        const composed = await this.composedVisuals.compose(
+        composed = await this.composedVisuals.compose(
           assignedSlot.familyKey,
           `${seedId}:${ordinal}`,
           {
@@ -3652,11 +3657,17 @@ export class CandidateGeneratorService {
           // six run out — not five distinct ones and nine repeats.
           {
             seed: seedId,
-            ordinal,
-            // A dish already in the library is not drawn again.
-            ...(isLaTahriqhaDishFamily(assignedSlot.familyKey)
-              ? { usedEntityIds: input.existingEntityIds }
-              : {}),
+            // A flag is asked once and a Scope has few, so its place is among
+            // the batch's flags: by the whole batch's places one would repeat.
+            ordinal:
+              assignedSlot.familyKey === COUNTRY_FLAG_FAMILY
+                ? (input.generationPlan?.slots ?? [])
+                    .slice(0, ordinal)
+                    .filter((slot) => slot.familyKey === COUNTRY_FLAG_FAMILY)
+                    .length
+                : ordinal,
+            // A dish or a flag already in the library is not drawn again.
+            usedEntityIds: input.existingEntityIds,
           },
         );
         draft = composed.draft;
@@ -3894,15 +3905,19 @@ export class CandidateGeneratorService {
           },
         };
       }
-      // What keeps two questions out of one challenge is the bank's to say.
-      draft = withDrawTags(draft, banked?.entry.tags);
+      // What keeps two questions out of one challenge is the bank's to say, or
+      // the engine's own drawing's.
+      draft = withDrawTags(draft, banked?.entry.tags ?? composed?.drawTags);
       // A picture family's names and difficulty are the catalog's
       // (catalog-answers.ts): the model only chose which animal.
       let catalogAnswer: CatalogAnswerStamp | undefined;
       let catalogSearch: string | undefined;
       let catalogCloseUpPart: string | undefined;
       // A bank entry Data rated carries its own difficulty (family-bank.ts).
-      let slotDifficulty = banked?.entry.difficulty ?? assignedSlot?.difficulty;
+      let slotDifficulty =
+        banked?.entry.difficulty ??
+        composed?.difficulty ??
+        assignedSlot?.difficulty;
       const answerPayload = draft.answerPayload as
         { mode?: unknown; acceptedAnswers?: unknown } | undefined;
       if (slotFamily?.answers?.length && answerPayload?.mode === 'match') {
