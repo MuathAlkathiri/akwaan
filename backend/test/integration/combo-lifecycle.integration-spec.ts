@@ -124,6 +124,10 @@ describe('combo lifecycle integration', () => {
    * a real first-time account would have.
    */
   beforeEach(async () => {
+    // An earlier test's match is still running, and its next timer would record
+    // questions as shown in the middle of this one. Without its runtime the
+    // timer finds nothing to do.
+    await database.collection('gameplay_runtimes').deleteMany({});
     await database.collection('content_exposures').deleteMany({});
   });
 
