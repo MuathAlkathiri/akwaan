@@ -1,459 +1,1272 @@
 {
-  "version": 1,
-  "scope": "world.east-asia",
-  "places": [
+ "version": 2,
+ "scope": "world.east-asia",
+ "places": [
+  {
+   "key": "south-korea",
+   "answer": "country",
+   "nameAr": "كوريا الجنوبية",
+   "nameEn": "South Korea",
+   "countryAr": "كوريا الجنوبية",
+   "countryIso3": "KOR",
+   "article": "https://en.wikipedia.org/wiki/Kimchi_refrigerator",
+   "forbidden": [
     {
-      "key": "mount-fuji",
-      "nameAr": "جبل فوجي",
-      "nameEn": "Mount Fuji",
-      "telling": [
-        "فوجي",
-        "Fuji"
-      ],
-      "countryAr": "اليابان",
-      "countryIso3": "JPN",
-      "lat": 35.360556,
-      "lng": 138.7275,
-      "positionSource": "https://www.wikidata.org/wiki/Q39231",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/714354378",
-        "lat": 35.362838,
-        "lng": 138.730768
-      },
-      "article": "https://en.wikipedia.org/wiki/Mount_Fuji",
-      "asOf": "2026-12-22"
+     "label": "كوريا الجنوبية",
+     "forms": [
+      "كوريا",
+      "كوري",
+      "كورية",
+      "كوريين",
+      "Korea",
+      "Korean",
+      "South Korea"
+     ]
     },
     {
-      "key": "osaka-castle",
-      "nameAr": "قلعة أوساكا",
-      "nameEn": "Osaka Castle",
-      "telling": [
-        "قلعة أوساكا",
-        "Osaka Castle"
-      ],
-      "city": {
-        "label": "أوساكا",
-        "forms": [
-          "Osaka"
-        ]
-      },
-      "countryAr": "اليابان",
-      "countryIso3": "JPN",
-      "lat": 34.687222,
-      "lng": 135.525833,
-      "positionSource": "https://www.wikidata.org/wiki/Q321242",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/1550234049",
-        "lat": 34.687183,
-        "lng": 135.525396
-      },
-      "article": "https://en.wikipedia.org/wiki/Osaka_Castle",
-      "asOf": "2026-12-22"
+     "label": "سيول",
+     "forms": [
+      "Seoul"
+     ]
     },
     {
-      "key": "gyeongbokgung",
-      "nameAr": "قصر غيونغبوك، سيول",
-      "nameEn": "Gyeongbokgung Palace, Seoul",
-      "telling": [
-        "غيونغبوك",
-        "قيونغبوك",
-        "Gyeongbokgung"
-      ],
-      "city": {
-        "label": "سيول",
-        "forms": [
-          "Seoul"
-        ]
-      },
-      "countryAr": "كوريا الجنوبية",
-      "countryIso3": "KOR",
-      "lat": 37.579884,
-      "lng": 126.9768,
-      "positionSource": "https://www.wikidata.org/wiki/Q482485",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/5501517",
-        "lat": 37.579754,
-        "lng": 126.976682
-      },
-      "article": "https://en.wikipedia.org/wiki/Gyeongbokgung",
-      "asOf": "2026-12-22"
+     "label": "القصر",
+     "forms": [
+      "قصر",
+      "قيونغبوك",
+      "غيونغبوك",
+      "palace",
+      "Gyeongbokgung"
+     ]
     },
     {
-      "key": "jeju-seongsan",
-      "nameAr": "قمة سيونغسان، جزيرة جيجو",
-      "nameEn": "Seongsan Ilchulbong, Jeju Island",
-      "telling": [
-        "سيونغسان",
-        "Seongsan",
-        "Ilchulbong"
-      ],
-      "city": {
-        "label": "جيجو",
-        "forms": [
-          "Jeju"
-        ]
-      },
-      "countryAr": "كوريا الجنوبية",
-      "countryIso3": "KOR",
-      "lat": 33.458056,
-      "lng": 126.9425,
-      "positionSource": "https://www.wikidata.org/wiki/Q122225",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/330006952",
-        "lat": 33.458889,
-        "lng": 126.940818
-      },
-      "article": "https://en.wikipedia.org/wiki/Seongsan_Ilchulbong",
-      "asOf": "2026-12-22"
+     "label": "الكيمتشي",
+     "forms": [
+      "كيمتشي",
+      "Kimchi"
+     ]
     },
     {
-      "key": "forbidden-city",
-      "nameAr": "المدينة المحرّمة، بكين",
-      "nameEn": "Forbidden City, Beijing",
-      "kind": "قصر",
-      "telling": [
-        "المدينة المحرمة",
-        "المحرمة",
-        "Forbidden City"
-      ],
-      "city": {
-        "label": "بكين",
-        "forms": [
-          "بيجين",
-          "Beijing"
-        ]
-      },
-      "countryAr": "الصين",
-      "countryIso3": "CHN",
-      "lat": 39.915833,
-      "lng": 116.390833,
-      "positionSource": "https://www.wikidata.org/wiki/Q80290",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/9511883",
-        "lat": 39.917276,
-        "lng": 116.390769
-      },
-      "article": "https://en.wikipedia.org/wiki/Forbidden_City",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "oriental-pearl",
-      "nameAr": "برج لؤلؤة الشرق، شنغهاي",
-      "nameEn": "Oriental Pearl Tower, Shanghai",
-      "telling": [
-        "لؤلؤة",
-        "لؤلؤ",
-        "Oriental Pearl",
-        "Pearl"
-      ],
-      "city": {
-        "label": "شنغهاي",
-        "forms": [
-          "شانغهاي",
-          "Shanghai"
-        ]
-      },
-      "countryAr": "الصين",
-      "countryIso3": "CHN",
-      "lat": 31.241669,
-      "lng": 121.494717,
-      "positionSource": "https://www.wikidata.org/wiki/Q223207",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/40778038",
-        "lat": 31.241946,
-        "lng": 121.49526
-      },
-      "article": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "terracotta-army",
-      "nameAr": "جيش الطين، شيآن",
-      "nameEn": "Terracotta Army, Xi'an",
-      "kind": "تمثال",
-      "telling": [
-        "جيش الطين",
-        "الطين",
-        "تيراكوتا",
-        "Terracotta"
-      ],
-      "city": {
-        "label": "شيآن",
-        "forms": [
-          "Xi'an",
-          "Xian"
-        ]
-      },
-      "countryAr": "الصين",
-      "countryIso3": "CHN",
-      "lat": 34.385,
-      "lng": 109.273056,
-      "positionSource": "https://www.wikidata.org/wiki/Q47672",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/71235670",
-        "lat": 34.387362,
-        "lng": 109.27767
-      },
-      "article": "https://en.wikipedia.org/wiki/Terracotta_Army",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "zhangjiajie",
-      "nameAr": "جبال تشانغجياجيه (جبال أفاتار)",
-      "nameEn": "Zhangjiajie National Forest Park",
-      "telling": [
-        "تشانغجياجيه",
-        "أفاتار",
-        "Zhangjiajie",
-        "Avatar"
-      ],
-      "countryAr": "الصين",
-      "countryIso3": "CHN",
-      "lat": 29.3274,
-      "lng": 110.416,
-      "positionSource": "https://www.wikidata.org/wiki/Q3895620",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/3152586",
-        "lat": 29.346451,
-        "lng": 110.50513
-      },
-      "article": "https://en.wikipedia.org/wiki/Zhangjiajie_National_Forest_Park",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "ha-long-bay",
-      "nameAr": "خليج ها لونغ",
-      "nameEn": "Ha Long Bay",
-      "telling": [
-        "ها لونغ",
-        "Ha Long",
-        "Halong"
-      ],
-      "countryAr": "فيتنام",
-      "countryIso3": "VNM",
-      "lat": 20.9,
-      "lng": 107.2,
-      "positionSource": "https://www.wikidata.org/wiki/Q190128",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/2707025319",
-        "lat": 20.908438,
-        "lng": 107.068278
-      },
-      "article": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "angkor-wat",
-      "nameAr": "أنغكور وات",
-      "nameEn": "Angkor Wat",
-      "kind": "معبد",
-      "telling": [
-        "أنغكور",
-        "أنكور",
-        "Angkor"
-      ],
-      "city": {
-        "label": "سيام ريب",
-        "forms": [
-          "سيم ريب",
-          "Siem Reap"
-        ]
-      },
-      "countryAr": "كمبوديا",
-      "countryIso3": "KHM",
-      "lat": 13.4125,
-      "lng": 103.866667,
-      "positionSource": "https://www.wikidata.org/wiki/Q43473",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/1113380295",
-        "lat": 13.412521,
-        "lng": 103.866592
-      },
-      "article": "https://en.wikipedia.org/wiki/Angkor_Wat",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "bangkok-grand-palace",
-      "nameAr": "القصر الكبير، بانكوك",
-      "nameEn": "Grand Palace, Bangkok",
-      "telling": [
-        "القصر الكبير",
-        "Grand Palace"
-      ],
-      "city": {
-        "label": "بانكوك",
-        "forms": [
-          "Bangkok"
-        ]
-      },
-      "countryAr": "تايلند",
-      "countryIso3": "THA",
-      "lat": 13.750139,
-      "lng": 100.492028,
-      "positionSource": "https://www.wikidata.org/wiki/Q873769",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/23482754",
-        "lat": 13.749351,
-        "lng": 100.491864
-      },
-      "article": "https://en.wikipedia.org/wiki/Grand_Palace",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "james-bond-island",
-      "nameAr": "جزيرة جيمس بوند",
-      "nameEn": "James Bond Island (Khao Phing Kan)",
-      "telling": [
-        "جيمس بوند",
-        "بوند",
-        "James Bond",
-        "Bond",
-        "Khao Phing Kan"
-      ],
-      "countryAr": "تايلند",
-      "countryIso3": "THA",
-      "lat": 8.274444,
-      "lng": 98.500833,
-      "positionSource": "https://www.wikidata.org/wiki/Q1195730",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/23492416",
-        "lat": 8.274628,
-        "lng": 98.500923
-      },
-      "article": "https://en.wikipedia.org/wiki/Khao_Phing_Kan",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "petronas-towers",
-      "nameAr": "برجا بتروناس، كوالالمبور",
-      "nameEn": "Petronas Towers, Kuala Lumpur",
-      "telling": [
-        "بتروناس",
-        "Petronas"
-      ],
-      "city": {
-        "label": "كوالالمبور",
-        "forms": [
-          "Kuala Lumpur"
-        ]
-      },
-      "countryAr": "ماليزيا",
-      "countryIso3": "MYS",
-      "lat": 3.157778,
-      "lng": 101.711667,
-      "positionSource": "https://www.wikidata.org/wiki/Q83063",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/279944536",
-        "lat": 3.157968,
-        "lng": 101.711205
-      },
-      "article": "https://en.wikipedia.org/wiki/Petronas_Towers",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "marina-bay-sands",
-      "nameAr": "مارينا باي ساندز، سنغافورة",
-      "nameEn": "Marina Bay Sands, Singapore",
-      "kind": "فندق",
-      "telling": [
-        "مارينا باي",
-        "مارينا",
-        "ساندز",
-        "Marina Bay",
-        "Marina",
-        "Sands"
-      ],
-      "city": {
-        "label": "سنغافورة",
-        "forms": [
-          "Singapore"
-        ]
-      },
-      "countryAr": "سنغافورة",
-      "countryIso3": "SGP",
-      "lat": 1.2825,
-      "lng": 103.86,
-      "positionSource": "https://www.wikidata.org/wiki/Q548679",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/4302905987",
-        "lat": 1.283697,
-        "lng": 103.860723
-      },
-      "article": "https://en.wikipedia.org/wiki/Marina_Bay_Sands",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "ulun-danu-bratan",
-      "nameAr": "معبد أولون دانو، بالي",
-      "nameEn": "Pura Ulun Danu Bratan, Bali",
-      "telling": [
-        "أولون دانو",
-        "أولون",
-        "دانو",
-        "Ulun Danu",
-        "Bratan"
-      ],
-      "city": {
-        "label": "بالي",
-        "forms": [
-          "Bali"
-        ]
-      },
-      "countryAr": "إندونيسيا",
-      "countryIso3": "IDN",
-      "lat": -8.27061,
-      "lng": 115.16658,
-      "positionSource": "https://www.wikidata.org/wiki/Q2220851",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/9037048",
-        "lat": -8.275507,
-        "lng": 115.16626
-      },
-      "article": "https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "puncak-pass",
-      "nameAr": "بونشاك",
-      "nameEn": "Puncak Pass",
-      "telling": [
-        "بونشاك",
-        "بونتشاك",
-        "Puncak"
-      ],
-      "countryAr": "إندونيسيا",
-      "countryIso3": "IDN",
-      "lat": -6.704,
-      "lng": 106.994222,
-      "positionSource": "https://www.wikidata.org/wiki/Q2788344",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/12591689263",
-        "lat": -6.705014,
-        "lng": 106.994
-      },
-      "article": "https://en.wikipedia.org/wiki/Puncak",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "boracay",
-      "nameAr": "جزيرة بوراكاي",
-      "nameEn": "Boracay Island",
-      "telling": [
-        "بوراكاي",
-        "Boracay"
-      ],
-      "countryAr": "الفلبين",
-      "countryIso3": "PHL",
-      "lat": 11.975,
-      "lng": 121.9225,
-      "positionSource": "https://www.wikidata.org/wiki/Q855235",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/958902",
-        "lat": 11.969369,
-        "lng": 121.922734
-      },
-      "article": "https://en.wikipedia.org/wiki/Boracay",
-      "asOf": "2026-12-22"
+     "label": "الكيبوب",
+     "forms": [
+      "كيبوب",
+      "كي دراما",
+      "K-pop",
+      "Kpop",
+      "K-drama"
+     ]
     }
-  ]
+   ],
+   "clues": [
+    {
+     "text": "بيوتهم فيها ثلاجة خاصة للمخلل",
+     "source": "https://en.wikipedia.org/wiki/Kimchi_refrigerator",
+     "quote": "A kimchi refrigerator is a refrigerator designed specifically to meet the storage requirements of kimchi"
+    },
+    {
+     "text": "جوالات «سامسونج» أصلها من هنا",
+     "source": "https://en.wikipedia.org/wiki/Samsung",
+     "quote": "is a South Korean multinational manufacturing conglomerate headquartered in the Samsung Town office complex in Seoul."
+    },
+    {
+     "text": "مسلسل «لعبة الحبار» من عندهم",
+     "source": "https://en.wikipedia.org/wiki/Squid_Game",
+     "quote": "is a South Korean dystopian survival thriller drama television series"
+    }
+   ],
+   "photo": {
+    "nameAr": "قصر غيونغبوك، سيول",
+    "nameEn": "Gyeongbokgung",
+    "article": "https://en.wikipedia.org/wiki/Gyeongbokgung",
+    "mustShow": "a large traditional palace hall with curved dark tiled roofs and painted wooden eaves, mountains behind, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Chinese or Japanese palaces"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "mongolia",
+   "answer": "country",
+   "nameAr": "منغوليا",
+   "nameEn": "Mongolia",
+   "countryAr": "منغوليا",
+   "countryIso3": "MNG",
+   "article": "https://en.wikipedia.org/wiki/Mongolia",
+   "forbidden": [
+    {
+     "label": "منغوليا",
+     "forms": [
+      "منغولي",
+      "منغولية",
+      "منغوليين",
+      "المغول",
+      "مغولي",
+      "Mongolia",
+      "Mongolian",
+      "Mongol",
+      "Mongols"
+     ]
+    },
+    {
+     "label": "أولان باتور",
+     "forms": [
+      "اولانباتور",
+      "Ulaanbaatar",
+      "Ulan Bator"
+     ]
+    },
+    {
+     "label": "صحراء غوبي",
+     "forms": [
+      "غوبي",
+      "قوبي",
+      "جوبي",
+      "Gobi"
+     ]
+    },
+    {
+     "label": "جنكيز خان",
+     "forms": [
+      "جنكيز",
+      "جنكيزخان",
+      "Genghis Khan",
+      "Genghis"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "عندهم خيول أكثر من الناس",
+     "source": "https://en.wikipedia.org/wiki/Horse_culture_in_Mongolia",
+     "quote": "an equine population which outnumbers the country's human population"
+    },
+    {
+     "text": "جمالهم لها سنامين",
+     "source": "https://en.wikipedia.org/wiki/Bactrian_camel",
+     "quote": "also known as the Mongolian camel, domestic Bactrian camel, two-humped camel"
+    },
+    {
+     "text": "جيرانهم اثنين بس: روسيا والصين",
+     "source": "https://en.wikipedia.org/wiki/Mongolia",
+     "quote": "It is bordered by Russia to the north and China to the south"
+    }
+   ],
+   "photo": {
+    "nameAr": "كثبان صحراء غوبي",
+    "nameEn": "Khongoryn Els",
+    "article": "https://en.wikipedia.org/wiki/Khongoryn_Els",
+    "mustShow": "very large sand dunes with grass or a small stream at their foot and bare mountains behind, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Arabian or Saharan dunes, tour cars"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "vietnam",
+   "answer": "country",
+   "nameAr": "فيتنام",
+   "nameEn": "Vietnam",
+   "countryAr": "فيتنام",
+   "countryIso3": "VNM",
+   "article": "https://en.wikipedia.org/wiki/Vietnam",
+   "forbidden": [
+    {
+     "label": "فيتنام",
+     "forms": [
+      "فيتنامي",
+      "فيتنامية",
+      "فيتناميين",
+      "Vietnam",
+      "Vietnamese"
+     ]
+    },
+    {
+     "label": "هانوي",
+     "forms": [
+      "Hanoi"
+     ]
+    },
+    {
+     "label": "خليج ها لونغ",
+     "forms": [
+      "ها لونغ",
+      "Ha Long",
+      "Halong"
+     ]
+    },
+    {
+     "label": "الحرب",
+     "forms": [
+      "حرب",
+      "war"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "يخفقون صفار البيض ويحطونه على القهوة",
+     "source": "https://en.wikipedia.org/wiki/Egg_coffee",
+     "quote": "is a Vietnamese drink traditionally prepared with egg yolks"
+    },
+    {
+     "text": "قبعة القش المخروطية تشوفها بكل مكان",
+     "source": "https://en.wikipedia.org/wiki/N%C3%B3n_l%C3%A1",
+     "quote": "It is a common name for many types of hats in Vietnam, but now it is mainly used to refer to cones with pointed tips."
+    },
+    {
+     "text": "شكلها بالخريطة طويل ونحيف، كأنه حرف S",
+     "source": "https://en.wikipedia.org/wiki/Geography_of_Vietnam",
+     "quote": "The elongated roughly S shaped country"
+    }
+   ],
+   "photo": {
+    "nameAr": "خليج ها لونغ",
+    "nameEn": "Ha Long Bay",
+    "article": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay",
+    "mustShow": "many steep green limestone islands rising from calm sea, with a wooden tourist boat, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Thai islands, Guilin river hills"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "thailand",
+   "answer": "country",
+   "nameAr": "تايلند",
+   "nameEn": "Thailand",
+   "countryAr": "تايلند",
+   "countryIso3": "THA",
+   "article": "https://en.wikipedia.org/wiki/Floating_market",
+   "forbidden": [
+    {
+     "label": "تايلند",
+     "forms": [
+      "تايلاند",
+      "تايلندي",
+      "تايلندية",
+      "تايلنديين",
+      "Thailand",
+      "Thai"
+     ]
+    },
+    {
+     "label": "بانكوك",
+     "forms": [
+      "بانكوكي",
+      "Bangkok"
+     ]
+    },
+    {
+     "label": "جزيرة جيمس بوند",
+     "forms": [
+      "جيمس بوند",
+      "بوند",
+      "James Bond",
+      "Bond"
+     ]
+    },
+    {
+     "label": "بوكيت",
+     "forms": [
+      "Phuket"
+     ]
+    },
+    {
+     "label": "بتايا",
+     "forms": [
+      "باتايا",
+      "Pattaya"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "حلاهم: رز لزج ومعه مانجا",
+     "source": "https://en.wikipedia.org/wiki/Mango_sticky_rice",
+     "quote": "is a traditional Southeast Asian and South Asian dessert made with glutinous rice, fresh mango and coconut milk."
+    },
+    {
+     "text": "السوق هنا قوارب فوق المويه",
+     "source": "https://en.wikipedia.org/wiki/Floating_market",
+     "quote": "In Thailand, floating markets"
+    },
+    {
+     "text": "يضمّون كفوفهم ويقولون «سوادي كا»",
+     "source": "https://en.wikipedia.org/wiki/Wai_(gesture)",
+     "quote": "The word often spoken with the wai as a greeting or farewell is \"sawatdi\""
+    }
+   ],
+   "photo": {
+    "nameAr": "جزيرة جيمس بوند",
+    "nameEn": "James Bond Island",
+    "article": "https://en.wikipedia.org/wiki/Khao_Phing_Kan",
+    "mustShow": "the tall narrow limestone rock standing alone in green sea water, with cliffs around it, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Ha Long Bay, crowds"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "malaysia",
+   "answer": "country",
+   "nameAr": "ماليزيا",
+   "nameEn": "Malaysia",
+   "countryAr": "ماليزيا",
+   "countryIso3": "MYS",
+   "article": "https://en.wikipedia.org/wiki/Langkawi",
+   "forbidden": [
+    {
+     "label": "ماليزيا",
+     "forms": [
+      "ماليزي",
+      "ماليزية",
+      "ماليزيين",
+      "Malaysia",
+      "Malaysian"
+     ]
+    },
+    {
+     "label": "كوالالمبور",
+     "forms": [
+      "كوالا",
+      "Kuala Lumpur"
+     ]
+    },
+    {
+     "label": "البرجين",
+     "forms": [
+      "برجين",
+      "برج",
+      "أبراج",
+      "بتروناس",
+      "Petronas",
+      "towers",
+      "tower"
+     ]
+    },
+    {
+     "label": "بينانج",
+     "forms": [
+      "Penang"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "فاكهة ريحتها قوية، وبعض الفنادق تمنعها",
+     "source": "https://en.wikipedia.org/wiki/Durian",
+     "quote": "has led some hotels and public transportation services in Southeast Asia"
+    },
+    {
+     "text": "قرد «إنسان الغاب» البرتقالي عايش بغاباتهم",
+     "source": "https://en.wikipedia.org/wiki/Orangutan",
+     "quote": "Orangutans are great apes native to the rainforests of Indonesia and Malaysia."
+    },
+    {
+     "text": "خلصنا الرحلة بشواطئ «لنكاوي»",
+     "source": "https://en.wikipedia.org/wiki/Langkawi",
+     "quote": "Langkawi was developed as a tourist destination in the 1980s"
+    }
+   ],
+   "photo": {
+    "nameAr": "برجا بتروناس، كوالالمبور",
+    "nameEn": "Petronas Towers",
+    "article": "https://en.wikipedia.org/wiki/Petronas_Towers",
+    "mustShow": "the two identical pointed silver towers joined by a sky bridge, whole, by day or lit at dusk",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the Kuala Lumpur TV tower alone, Merdeka 118"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "singapore",
+   "answer": "country",
+   "nameAr": "سنغافورة",
+   "nameEn": "Singapore",
+   "countryAr": "سنغافورة",
+   "countryIso3": "SGP",
+   "article": "https://en.wikipedia.org/wiki/Gardens_by_the_Bay",
+   "forbidden": [
+    {
+     "label": "سنغافورة",
+     "forms": [
+      "سنغافوري",
+      "سنغافورية",
+      "سنغافوريين",
+      "Singapore",
+      "Singaporean"
+     ]
+    },
+    {
+     "label": "الأشجار العملاقة",
+     "forms": [
+      "الأشجار",
+      "شجرة",
+      "أشجار",
+      "Supertree",
+      "Supertrees",
+      "Gardens by the Bay",
+      "حدائق الخليج"
+     ]
+    },
+    {
+     "label": "مارينا باي",
+     "forms": [
+      "مارينا",
+      "Marina Bay",
+      "Marina"
+     ]
+    },
+    {
+     "label": "سنتوسا",
+     "forms": [
+      "Sentosa"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "وسط المطار شلال ينزل من السقف",
+     "source": "https://en.wikipedia.org/wiki/Jewel_Changi_Airport",
+     "quote": "Its centrepiece is the world's tallest indoor waterfall"
+    },
+    {
+     "text": "تمثالهم راسه أسد وجسمه سمكة",
+     "source": "https://en.wikipedia.org/wiki/Merlion",
+     "quote": "It is depicted as a mythical creature with the head of a lion and the body of a fish."
+    },
+    {
+     "text": "العلكة ممنوع تنباع هنا",
+     "source": "https://en.wikipedia.org/wiki/Chewing_gum_sales_ban_in_Singapore",
+     "quote": "The sale of chewing gum in Singapore has been illegal since 1992."
+    }
+   ],
+   "photo": {
+    "nameAr": "الأشجار العملاقة، حدائق الخليج",
+    "nameEn": "Supertree Grove",
+    "article": "https://en.wikipedia.org/wiki/Gardens_by_the_Bay",
+    "mustShow": "the giant tree-shaped steel towers covered in plants, seen from below or from a path, by day or lit at dusk",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the Marina Bay Sands hotel as the main subject"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "indonesia",
+   "answer": "country",
+   "nameAr": "إندونيسيا",
+   "nameEn": "Indonesia",
+   "countryAr": "إندونيسيا",
+   "countryIso3": "IDN",
+   "article": "https://en.wikipedia.org/wiki/Indonesia",
+   "forbidden": [
+    {
+     "label": "إندونيسيا",
+     "forms": [
+      "أندونيسيا",
+      "إندونيسي",
+      "إندونيسية",
+      "إندونيسيين",
+      "Indonesia",
+      "Indonesian"
+     ]
+    },
+    {
+     "label": "جاكرتا",
+     "forms": [
+      "Jakarta"
+     ]
+    },
+    {
+     "label": "بونشاك",
+     "forms": [
+      "بونتشاك",
+      "Puncak"
+     ]
+    },
+    {
+     "label": "بالي",
+     "forms": [
+      "Bali"
+     ]
+    },
+    {
+     "label": "جاوة",
+     "forms": [
+      "جاوا",
+      "جاوي",
+      "Java",
+      "Javanese"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "دولة كلها جزر، أكثر من 17 ألف",
+     "source": "https://en.wikipedia.org/wiki/Indonesia",
+     "quote": "Comprising more than 17,000 islands"
+    },
+    {
+     "text": "فيها سحلية ضخمة اسمها «تنين كومودو»",
+     "source": "https://en.wikipedia.org/wiki/Komodo_dragon",
+     "quote": "is endemic to the Indonesian islands of Komodo"
+    },
+    {
+     "text": "يجينا منها حجاج أكثر من أي دولة",
+     "source": "https://thehajj.guide/news/indonesia-begins-hajj-2026-departures-with-221000-pilgrim-quota-379b66",
+     "quote": "With a national quota of 221,000 pilgrims - the largest of any country in the world"
+    }
+   ],
+   "photo": {
+    "nameAr": "مزارع بونشاك",
+    "nameEn": "Puncak Bogor",
+    "article": "https://en.wikipedia.org/wiki/Puncak",
+    "mustShow": "green terraced tea fields on rolling hills with low clouds and a few houses, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, rice terraces, Sri Lankan or Malaysian tea estates"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "philippines",
+   "answer": "country",
+   "nameAr": "الفلبين",
+   "nameEn": "Philippines",
+   "countryAr": "الفلبين",
+   "countryIso3": "PHL",
+   "article": "https://en.wikipedia.org/wiki/Jeepney",
+   "forbidden": [
+    {
+     "label": "الفلبين",
+     "forms": [
+      "فلبيني",
+      "فلبينية",
+      "فلبينيين",
+      "Philippines",
+      "Filipino",
+      "Philippine"
+     ]
+    },
+    {
+     "label": "مانيلا",
+     "forms": [
+      "مانيلي",
+      "Manila"
+     ]
+    },
+    {
+     "label": "بوراكاي",
+     "forms": [
+      "Boracay"
+     ]
+    },
+    {
+     "label": "كبايان",
+     "forms": [
+      "Kabayan"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "المواصلات سيارة «جيب» طويلة وملونة",
+     "source": "https://en.wikipedia.org/wiki/Jeepney",
+     "quote": "is a type of public utility vehicle (PUV) that serves as the most popular means of public transportation in the Philippines."
+    },
+    {
+     "text": "تلال كأنها كرات شوكولاتة مرصوصة",
+     "source": "https://en.wikipedia.org/wiki/Chocolate_Hills",
+     "quote": "They are covered in green grass that turns a chocolate-brown during the dry season, hence the name."
+    },
+    {
+     "text": "الملاكم «باكياو» من هنا",
+     "source": "https://en.wikipedia.org/wiki/Manny_Pacquiao",
+     "quote": "is a Filipino professional boxer"
+    }
+   ],
+   "photo": {
+    "nameAr": "جزيرة بوراكاي",
+    "nameEn": "Boracay",
+    "article": "https://en.wikipedia.org/wiki/Boracay",
+    "mustShow": "a wide white sand beach with shallow turquoise water and a traditional outrigger sail boat, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Maldives water villas, crowds in swimwear"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "mount-fuji",
+   "answer": "landmark",
+   "nameAr": "جبل فوجي",
+   "nameEn": "Mount Fuji",
+   "telling": [
+    "فوجي",
+    "Fuji"
+   ],
+   "countryAr": "اليابان",
+   "countryIso3": "JPN",
+   "lat": 35.360556,
+   "lng": 138.7275,
+   "positionSource": "https://www.wikidata.org/wiki/Q39231",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/node/714354378",
+    "lat": 35.362838,
+    "lng": 138.730768
+   },
+   "article": "https://en.wikipedia.org/wiki/Mount_Fuji",
+   "forbidden": [
+    {
+     "label": "جبل فوجي",
+     "forms": [
+      "فوجي",
+      "Mount Fuji",
+      "Fuji"
+     ]
+    },
+    {
+     "label": "اليابان",
+     "forms": [
+      "ياباني",
+      "يابانية",
+      "يابانيين",
+      "Japan",
+      "Japanese"
+     ]
+    },
+    {
+     "label": "طوكيو",
+     "forms": [
+      "Tokyo"
+     ]
+    },
+    {
+     "label": "الساكورا",
+     "forms": [
+      "ساكورا",
+      "sakura"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "كثير يطلعونه بالليل عشان يلحقون الشروق فوق",
+     "source": "https://en.wikipedia.org/wiki/Mount_Fuji",
+     "quote": "Most Japanese climb the mountain at night to be in a position at or near the summit when the sun rises."
+    },
+    {
+     "text": "شكله مخروط مرتب وراسه أبيض بالثلج",
+     "source": "https://en.wikipedia.org/wiki/Mount_Fuji",
+     "quote": "It has an exceptionally symmetrical cone, which is covered in snow for about five months of the year."
+    },
+    {
+     "text": "هو رمز بلد الكابتن ماجد",
+     "source": "https://en.wikipedia.org/wiki/Mount_Fuji",
+     "quote": "It is a Japanese cultural icon"
+    }
+   ],
+   "photo": {
+    "nameAr": "جبل فوجي",
+    "nameEn": "Mount Fuji",
+    "article": "https://en.wikipedia.org/wiki/Mount_Fuji",
+    "mustShow": "the symmetrical snow-capped cone of the mountain, whole, with a lake or fields in front, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other snowy volcanoes"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "osaka-castle",
+   "answer": "landmark",
+   "nameAr": "قلعة أوساكا",
+   "nameEn": "Osaka Castle",
+   "telling": [
+    "قلعة أوساكا",
+    "Osaka Castle"
+   ],
+   "city": {
+    "label": "أوساكا",
+    "forms": [
+     "Osaka"
+    ]
+   },
+   "countryAr": "اليابان",
+   "countryIso3": "JPN",
+   "lat": 34.687222,
+   "lng": 135.525833,
+   "positionSource": "https://www.wikidata.org/wiki/Q321242",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/1550234049",
+    "lat": 34.687183,
+    "lng": 135.525396
+   },
+   "article": "https://en.wikipedia.org/wiki/Osaka_Castle",
+   "forbidden": [
+    {
+     "label": "قلعة أوساكا",
+     "forms": [
+      "قلعة",
+      "القلعة",
+      "Osaka Castle",
+      "castle"
+     ]
+    },
+    {
+     "label": "أوساكا",
+     "forms": [
+      "Osaka"
+     ]
+    },
+    {
+     "label": "اليابان",
+     "forms": [
+      "ياباني",
+      "يابانية",
+      "يابانيين",
+      "Japan",
+      "Japanese"
+     ]
+    },
+    {
+     "label": "الساموراي",
+     "forms": [
+      "ساموراي",
+      "samurai"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "حوالينا خندق مويه وجدران حجرها ضخم",
+     "source": "https://en.wikipedia.org/wiki/Osaka_Castle",
+     "quote": "each overlooking a moat."
+    },
+    {
+     "text": "كورات العجين بالأخطبوط انشهرت من هنا",
+     "source": "https://en.wikipedia.org/wiki/Takoyaki",
+     "quote": "Takoyaki was first popularized in Osaka"
+    },
+    {
+     "text": "المدينة فيها «عالم ماريو» بملاهي يونيفرسال",
+     "source": "https://en.wikipedia.org/wiki/Super_Nintendo_World",
+     "quote": "Super Nintendo World is a themed area at Universal Studios Japan"
+    }
+   ],
+   "photo": {
+    "nameAr": "قلعة أوساكا",
+    "nameEn": "Osaka Castle",
+    "article": "https://en.wikipedia.org/wiki/Osaka_Castle",
+    "mustShow": "the white tiered tower with green roofs and gold details on a high stone base, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Himeji Castle"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "forbidden-city",
+   "answer": "landmark",
+   "nameAr": "المدينة المحرّمة، بكين",
+   "nameEn": "Forbidden City, Beijing",
+   "telling": [
+    "المدينة المحرمة",
+    "المحرمة",
+    "Forbidden City"
+   ],
+   "city": {
+    "label": "بكين",
+    "forms": [
+     "بيجين",
+     "Beijing"
+    ]
+   },
+   "countryAr": "الصين",
+   "countryIso3": "CHN",
+   "lat": 39.915833,
+   "lng": 116.390833,
+   "positionSource": "https://www.wikidata.org/wiki/Q80290",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/9511883",
+    "lat": 39.917276,
+    "lng": 116.390769
+   },
+   "article": "https://en.wikipedia.org/wiki/Forbidden_City",
+   "forbidden": [
+    {
+     "label": "المدينة المحرّمة",
+     "forms": [
+      "المحرمة",
+      "Forbidden City"
+     ]
+    },
+    {
+     "label": "بكين",
+     "forms": [
+      "بيجين",
+      "Beijing",
+      "Peking"
+     ]
+    },
+    {
+     "label": "الصين",
+     "forms": [
+      "صيني",
+      "صينية",
+      "صينيين",
+      "China",
+      "Chinese"
+     ]
+    },
+    {
+     "label": "الإمبراطور",
+     "forms": [
+      "إمبراطور",
+      "أباطرة",
+      "emperor"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "يقولون فيه آلاف الغرف",
+     "source": "https://en.wikipedia.org/wiki/Forbidden_City",
+     "quote": "experts have shown in recent years that the number amounts to 8,886"
+    },
+    {
+     "text": "البط المشوي المشهور من هالمدينة",
+     "source": "https://en.wikipedia.org/wiki/Peking_duck",
+     "quote": "Peking duck is a dish from Beijing"
+    },
+    {
+     "text": "ومن نفس المدينة نطلع رحلة للسور العظيم",
+     "source": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+     "quote": "sections near the Ming capital of Beijing were especially strong."
+    }
+   ],
+   "photo": {
+    "nameAr": "المدينة المحرّمة",
+    "nameEn": "Forbidden City",
+    "article": "https://en.wikipedia.org/wiki/Forbidden_City",
+    "mustShow": "the wide red palace halls with golden-yellow tiled roofs around a huge stone courtyard, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the Temple of Heaven, Korean palaces, the portrait on Tiananmen gate"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "oriental-pearl",
+   "answer": "landmark",
+   "nameAr": "برج لؤلؤة الشرق، شنغهاي",
+   "nameEn": "Oriental Pearl Tower, Shanghai",
+   "telling": [
+    "لؤلؤة",
+    "لؤلؤ",
+    "Oriental Pearl",
+    "Pearl"
+   ],
+   "city": {
+    "label": "شنغهاي",
+    "forms": [
+     "شانغهاي",
+     "Shanghai"
+    ]
+   },
+   "countryAr": "الصين",
+   "countryIso3": "CHN",
+   "lat": 31.241669,
+   "lng": 121.494717,
+   "positionSource": "https://www.wikidata.org/wiki/Q223207",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/40778038",
+    "lat": 31.241946,
+    "lng": 121.49526
+   },
+   "article": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower",
+   "forbidden": [
+    {
+     "label": "برج لؤلؤة الشرق",
+     "forms": [
+      "لؤلؤة",
+      "لؤلؤ",
+      "برج",
+      "Oriental Pearl",
+      "Pearl",
+      "tower"
+     ]
+    },
+    {
+     "label": "شنغهاي",
+     "forms": [
+      "شانغهاي",
+      "Shanghai"
+     ]
+    },
+    {
+     "label": "الصين",
+     "forms": [
+      "صيني",
+      "صينية",
+      "صينيين",
+      "China",
+      "Chinese"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "كور ضخمة بقزاز أحمر، مشكوكة فوق بعض",
+     "source": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower",
+     "quote": "The spheres, which were constructed using an integral steel framework, are covered by concrete tiles and laminated red glass panes."
+    },
+    {
+     "text": "من المطار ركبنا قطار طاير على مغناطيس",
+     "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train",
+     "quote": "The Shanghai maglev is the world's first commercial high-speed maglev"
+    },
+    {
+     "text": "أغلب ألعاب العيال بالعالم تنصنع في هالبلد",
+     "source": "https://en.wikipedia.org/wiki/Toy#Economics",
+     "quote": "China manufactures about 70 percent of the world's toys"
+    }
+   ],
+   "photo": {
+    "nameAr": "برج لؤلؤة الشرق",
+    "nameEn": "Oriental Pearl Tower",
+    "article": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower",
+    "mustShow": "the TV tower made of large pink-red spheres on columns, by the river, by day or lit at dusk",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other TV towers, the Shanghai skyline without this tower"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "terracotta-army",
+   "answer": "landmark",
+   "nameAr": "جيش الطين، شيآن",
+   "nameEn": "Terracotta Army, Xi'an",
+   "telling": [
+    "جيش الطين",
+    "الطين",
+    "تيراكوتا",
+    "Terracotta"
+   ],
+   "city": {
+    "label": "شيآن",
+    "forms": [
+     "Xi'an",
+     "Xian"
+    ]
+   },
+   "countryAr": "الصين",
+   "countryIso3": "CHN",
+   "lat": 34.385,
+   "lng": 109.273056,
+   "positionSource": "https://www.wikidata.org/wiki/Q47672",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/71235670",
+    "lat": 34.387362,
+    "lng": 109.27767
+   },
+   "article": "https://en.wikipedia.org/wiki/Terracotta_Army",
+   "forbidden": [
+    {
+     "label": "جيش الطين",
+     "forms": [
+      "الطين",
+      "تيراكوتا",
+      "Terracotta"
+     ]
+    },
+    {
+     "label": "شيآن",
+     "forms": [
+      "Xi'an",
+      "Xian"
+     ]
+    },
+    {
+     "label": "الصين",
+     "forms": [
+      "صيني",
+      "صينية",
+      "صينيين",
+      "China",
+      "Chinese"
+     ]
+    },
+    {
+     "label": "المقبرة",
+     "forms": [
+      "قبر",
+      "مقبرة",
+      "tomb"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "فلاحين يحفرون بير ولقوا المفاجأة",
+     "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+     "quote": "who were digging a well"
+    },
+    {
+     "text": "خيول وعربات كاملة كانت مدفونة تحت الأرض",
+     "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+     "quote": "The figures include warriors, chariots and horses."
+    },
+    {
+     "text": "آلاف العساكر بطولنا، وكل وجه غير الثاني",
+     "source": "https://en.wikipedia.org/wiki/Terracotta_Army",
+     "quote": "assessments having found that no two figures share the exact same features"
+    }
+   ],
+   "photo": {
+    "nameAr": "جيش الطين",
+    "nameEn": "Terracotta Army",
+    "article": "https://en.wikipedia.org/wiki/Terracotta_Army",
+    "mustShow": "long rows of life-size clay soldier statues standing in an excavated earth pit under a museum roof",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, single replica statues in a shop"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "zhangjiajie",
+   "answer": "landmark",
+   "nameAr": "جبال تشانغجياجيه (جبال أفاتار)",
+   "nameEn": "Zhangjiajie National Forest Park",
+   "telling": [
+    "تشانغجياجيه",
+    "أفاتار",
+    "Zhangjiajie",
+    "Avatar"
+   ],
+   "countryAr": "الصين",
+   "countryIso3": "CHN",
+   "lat": 29.3274,
+   "lng": 110.416,
+   "positionSource": "https://www.wikidata.org/wiki/Q3895620",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/3152586",
+    "lat": 29.346451,
+    "lng": 110.50513
+   },
+   "article": "https://en.wikipedia.org/wiki/Zhangjiajie_National_Forest_Park",
+   "forbidden": [
+    {
+     "label": "تشانغجياجيه",
+     "forms": [
+      "Zhangjiajie"
+     ]
+    },
+    {
+     "label": "أفاتار",
+     "forms": [
+      "افتار",
+      "Avatar"
+     ]
+    },
+    {
+     "label": "الصين",
+     "forms": [
+      "صيني",
+      "صينية",
+      "صينيين",
+      "China",
+      "Chinese"
+     ]
+    },
+    {
+     "label": "هونان",
+     "forms": [
+      "Hunan"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "طلعنا بأسانسير قزاز لاصق بالجبل",
+     "source": "https://en.wikipedia.org/wiki/Bailong_Elevator",
+     "quote": "is a glass double-deck elevator built onto the side of a cliff"
+    },
+    {
+     "text": "مشينا على جسر أرضه قزاز بين جبلين",
+     "source": "https://en.wikipedia.org/wiki/Zhangjiajie_Glass_Bridge",
+     "quote": "The bridge, built as an attraction for tourists, is glass-bottomed and is transparent."
+    },
+    {
+     "text": "جبال فيلم «الناس الزرق» الطايرة مستوحاة منها",
+     "source": "https://en.wikipedia.org/wiki/Zhangjiajie_National_Forest_Park",
+     "quote": "they drew inspiration for the floating rocks from mountains from around the world, but mainly from Guilin, Huangshan, and Zhangjiajie"
+    }
+   ],
+   "photo": {
+    "nameAr": "جبال تشانغجياجيه",
+    "nameEn": "Zhangjiajie",
+    "article": "https://en.wikipedia.org/wiki/Zhangjiajie_National_Forest_Park",
+    "mustShow": "many tall thin sandstone pillars topped with trees, mist between them, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Huangshan peaks, Guilin river hills"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "canton-tower",
+   "answer": "landmark",
+   "nameAr": "برج كانتون، غوانزو",
+   "nameEn": "Canton Tower, Guangzhou",
+   "telling": [
+    "كانتون",
+    "Canton Tower",
+    "Canton"
+   ],
+   "city": {
+    "label": "غوانزو",
+    "forms": [
+     "قوانزو",
+     "كوانزو",
+     "Guangzhou",
+     "Canton"
+    ]
+   },
+   "countryAr": "الصين",
+   "countryIso3": "CHN",
+   "lat": 23.1092,
+   "lng": 113.319147,
+   "positionSource": "https://www.wikidata.org/wiki/Q168400",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/584204634",
+    "lat": 23.109015,
+    "lng": 113.319148
+   },
+   "article": "https://en.wikipedia.org/wiki/Canton_Tower",
+   "forbidden": [
+    {
+     "label": "برج كانتون",
+     "forms": [
+      "كانتون",
+      "برج",
+      "Canton Tower",
+      "Canton",
+      "tower"
+     ]
+    },
+    {
+     "label": "غوانزو",
+     "forms": [
+      "قوانزو",
+      "كوانزو",
+      "جوانزو",
+      "Guangzhou"
+     ]
+    },
+    {
+     "label": "الصين",
+     "forms": [
+      "صيني",
+      "صينية",
+      "صينيين",
+      "China",
+      "Chinese"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "خصره نحيف وجسمه ملتوي",
+     "source": "https://en.wikipedia.org/wiki/Canton_Tower",
+     "quote": "Local residents continued to refer to the tower by various nicknames including \"Slim Waist\""
+    },
+    {
+     "text": "فوق سطحه كباين قزاز تلف حوله",
+     "source": "https://en.wikipedia.org/wiki/Canton_Tower",
+     "quote": "travel on a track round the edge of the tower's roof"
+    },
+    {
+     "text": "هنا أشهر معرض يروح له تجارنا يشترون بضاعة",
+     "source": "https://en.wikipedia.org/wiki/Canton_Fair",
+     "quote": "It is the oldest, largest, and the most representative trade fair in China."
+    }
+   ],
+   "photo": {
+    "nameAr": "برج كانتون",
+    "nameEn": "Canton Tower",
+    "article": "https://en.wikipedia.org/wiki/Canton_Tower",
+    "mustShow": "the very tall twisted lattice tower with a narrow waist, whole, by the river, by day or lit at dusk",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other TV towers, Shanghai skyline"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "chengdu-pandas",
+   "answer": "landmark",
+   "nameAr": "محمية الباندا، تشنغدو",
+   "nameEn": "Chengdu Research Base of Giant Panda Breeding",
+   "telling": [
+    "الباندا",
+    "Panda"
+   ],
+   "city": {
+    "label": "تشنغدو",
+    "forms": [
+     "شينغدو",
+     "Chengdu"
+    ]
+   },
+   "countryAr": "الصين",
+   "countryIso3": "CHN",
+   "lat": 30.738611,
+   "lng": 104.141944,
+   "positionSource": "https://www.wikidata.org/wiki/Q1067861",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/941885688",
+    "lat": 30.743228,
+    "lng": 104.132931
+   },
+   "article": "https://en.wikipedia.org/wiki/Chengdu_Research_Base_of_Giant_Panda_Breeding",
+   "forbidden": [
+    {
+     "label": "الباندا",
+     "forms": [
+      "باندا",
+      "panda",
+      "pandas"
+     ]
+    },
+    {
+     "label": "تشنغدو",
+     "forms": [
+      "شينغدو",
+      "Chengdu"
+     ]
+    },
+    {
+     "label": "الصين",
+     "forms": [
+      "صيني",
+      "صينية",
+      "صينيين",
+      "China",
+      "Chinese"
+     ]
+    },
+    {
+     "label": "سيتشوان",
+     "forms": [
+      "Sichuan",
+      "Szechuan"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "بهالمنطقة فلفل يخدّر اللسان",
+     "source": "https://en.wikipedia.org/wiki/Sichuan_pepper",
+     "quote": "When eaten, Sichuan pepper produces a tingling, numbing effect"
+    },
+    {
+     "text": "دب ياكل خيزران طول يومه، وله هنا حضانة",
+     "source": "https://en.wikipedia.org/wiki/Giant_panda",
+     "quote": "is mostly herbivorous with a diet consisting almost entirely of bamboo and bamboo shoots."
+    },
+    {
+     "text": "الدب الأبيض والأسود أصله من هالبلد بس",
+     "source": "https://en.wikipedia.org/wiki/Giant_panda",
+     "quote": "is a bear species endemic to China."
+    }
+   ],
+   "photo": {
+    "nameAr": "الباندا",
+    "nameEn": "Giant panda",
+    "article": "https://en.wikipedia.org/wiki/Giant_panda",
+    "mustShow": "one or two giant pandas eating bamboo outdoors in a green enclosure, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, red pandas, stuffed toys"
+   },
+   "asOf": "2026-12-24"
+  }
+ ]
 }

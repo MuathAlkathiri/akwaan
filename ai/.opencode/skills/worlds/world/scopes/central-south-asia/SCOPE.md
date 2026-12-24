@@ -8,7 +8,7 @@
   `backend/src/modules/world-content/domain/travel-call-maps.ts`): TUR GEO ARM AZE IRN KAZ UZB TKM KGZ TJK AFG PAK IND NPL BTN BGD LKA MDV.
 - Map: `frontend/public/maps/travel-call/central-south-asia.json`. Points for a landmark: 3 within 300 km,
   2 within 900 km, 1 within 2000 km. For a country: 3 inside, 2 within 300 km of its border, 1 within 900 km.
-- Places: `content-sources/world/central-south-asia/places.json` (not started).
+- Places: `content-sources/world/central-south-asia/places.json` (18 places: 10 whole countries and 8 landmarks).
 - Challenges: رسالة من المسافر. The World's other three have no family yet.
 - `excludedChallengeTypeIds`: []
 - Pattern exclusions: none.

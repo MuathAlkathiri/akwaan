@@ -52,7 +52,7 @@ One family, drawn from the Scope's places list. The World's other three challeng
         "travel_call"
       ],
       "status": "active",
-      "capacity": 17
+      "capacity": 29
     }
   ]
 }

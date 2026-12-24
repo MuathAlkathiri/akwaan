@@ -14,9 +14,10 @@ runtime contract for authoring. The authority is the code:
   `docs/superpowers/specs/2026-12-24-travel-call-countries-design.md`.
 
 > **Engine status (2026-12-24):** the Content Engine generates this mechanic in the
-> three Scopes with a places list (arab-countries, western-europe, east-asia). It
-> draws the place. A record with `clues` is ready: its words are used as they are and
-> no model is asked to write. For any other, the model writes the clues and forbidden
+> five Scopes with a places list (arab-countries, western-europe, east-asia,
+> central-south-asia, north-america). It draws the place. A record with `clues` is
+> ready, as every record of the five lists is: its words are used as they are and no
+> model is asked to write. For any other, the model writes the clues and forbidden
 > words from the place's article. The photo comes from the library or an open source
 > with a licence.
 

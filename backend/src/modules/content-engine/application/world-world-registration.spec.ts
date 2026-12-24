@@ -7,7 +7,10 @@ import {
   resolveMediaRequirements,
   TRAVEL_CALL_IMAGE_SLOT,
 } from '../domain/media-requirements';
-import { travelCallPlacesPath } from '../domain/travel-call-places';
+import {
+  readPlaceRecords,
+  travelCallPlacesPath,
+} from '../domain/travel-call-places';
 import { TRAVEL_CALL_MAP_KEYS } from '../../world-content/domain/travel-call-maps';
 import {
   AuthoringContextService,
@@ -81,7 +84,22 @@ describeIf('عالم الدول registration', () => {
       existsSync(join(ROOT, travelCallPlacesPath(scopeKey))),
     );
     expect(open.sort()).toEqual(listed.sort());
-    expect(open.length).toBe(3);
+    expect(open.length).toBe(5);
+    // What the studio offers of a Scope is what its list holds.
+    for (const scopeKey of open)
+      expect({
+        scopeKey,
+        capacity: familiesOf(scopeKey).map((family) => family.capacity),
+      }).toEqual({
+        scopeKey,
+        capacity: [
+          readPlaceRecords(
+            JSON.parse(
+              readFileSync(join(ROOT, travelCallPlacesPath(scopeKey)), 'utf8'),
+            ),
+          ).length,
+        ],
+      });
   });
 
   it('gives every slot of a batch the one family and one required photo', () => {

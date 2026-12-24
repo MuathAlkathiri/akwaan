@@ -1,11 +1,17 @@
-import { readFileSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
+import { distanceKm } from '../../world-content/domain/travel-call-content.policy';
 import { findForbidden } from '../../world-content/domain/travel-call-forbidden.policy';
+import {
+  TRAVEL_CALL_DISTANCES_KM,
+  TRAVEL_CALL_MAP_KEYS,
+} from '../../world-content/domain/travel-call-maps';
 import { READY_COUNTRY, READY_LANDMARK } from './travel-call-ready.fixture';
 import { placeKindOf, wordFamilyOf } from './travel-call-words';
 import {
   TRAVEL_CALL_CLUE_MAX_CHARS,
   assembleTravelCallPlace,
+  isReady,
   placeDrawOrder,
   placeHistory,
   travelCallAnswers,
@@ -62,6 +68,16 @@ const reply = (over: Record<string, unknown> = {}) => ({
   ],
   ...over,
 });
+
+/** Whatever names the place, its city or its country, each on its own. */
+const namesOf = (record: TravelCallPlaceRecord): string[] =>
+  [
+    ...record.nameAr.split(/[،()]/),
+    ...record.nameEn.split(/[,()]/),
+    ...(record.telling ?? []),
+    ...(record.city ? [record.city.label, ...record.city.forms] : []),
+    record.countryAr,
+  ].filter((name) => name.trim());
 
 const codes = (raw: unknown, article = ARTICLE) =>
   travelCallPlaceProblems({
@@ -441,14 +457,93 @@ describe('a place that comes written', () => {
   });
 });
 
-/** What a clue may not say, however little the model wrote. */
-describe('the forbidden words of the real lists', () => {
+/** The lists the engine draws from: every record comes written. */
+describe('the real lists', () => {
+  const lists = TRAVEL_CALL_MAP_KEYS.flatMap((scope) => {
+    const file = join(
+      __dirname,
+      '../../../../../',
+      travelCallPlacesPath(scope),
+    );
+    if (!existsSync(file)) return [];
+    const { places } = JSON.parse(readFileSync(file, 'utf8')) as {
+      places: TravelCallPlaceRecord[];
+    };
+    return [{ scope, places, records: readPlaceRecords({ places }) }];
+  });
+
+  it.each(lists)(
+    '$scope: every record can be asked as it is',
+    ({ places, records }) =>
+      expect(records.filter(isReady).map(({ key }) => key)).toEqual(
+        places.map(({ key }) => key),
+      ),
+  );
+
+  it.each(
+    lists.flatMap(({ scope, records }) =>
+      records.map((record) => ({ scope, record, key: record.key })),
+    ),
+  )(
+    '$key: forbids its names in 3 to 5 words, and no clue says one',
+    ({ scope, record }) => {
+      const made = assembleTravelCallPlace(record, scope, undefined);
+      const { forbidden, clues } = made.payload;
+      expect(forbidden.length).toBeGreaterThanOrEqual(3);
+      expect(forbidden.length).toBeLessThanOrEqual(5);
+      expect(forbidden.map(({ label }) => label)).toContain(record.countryAr);
+      expect(
+        namesOf(record).filter(
+          (name) => !findForbidden(`أنا عند ${name} الحين`, forbidden),
+        ),
+      ).toEqual([]);
+      expect(clues.filter(({ ar }) => findForbidden(ar, forbidden))).toEqual(
+        [],
+      );
+      expect(
+        travelCallPlaceProblems({ record, article: null, ...made }),
+      ).toEqual([]);
+    },
+  );
+
+  it.each(lists)(
+    '$scope: no two landmarks inside one 3-point ring',
+    ({ scope, records }) => {
+      const landmarks = records
+        .filter(({ answer }) => answer !== 'country')
+        .map(({ key, lat, lng }) => ({ key, lat: lat!, lng: lng! }));
+      expect(landmarks.length).toBeGreaterThan(1);
+      expect(
+        landmarks.flatMap((one, index) =>
+          landmarks
+            .slice(index + 1)
+            .filter(
+              (two) =>
+                distanceKm(one, two) < TRAVEL_CALL_DISTANCES_KM[scope][0],
+            )
+            .map((two) => `${one.key} and ${two.key}`),
+        ),
+      ).toEqual([]);
+    },
+  );
+});
+
+/**
+ * What a clue may not say, however little the model wrote. These are the first
+ * lists (2026-12-22) as they were: their records came without clues, and the
+ * engine still takes one that does.
+ */
+describe('the forbidden words of a place the model writes', () => {
   const lists = ['arab-countries', 'east-asia', 'western-europe'].flatMap(
     (scope) =>
       readPlaceRecords(
         JSON.parse(
           readFileSync(
-            join(__dirname, '../../../../../', travelCallPlacesPath(scope)),
+            join(
+              __dirname,
+              '__fixtures__/travel-call-first-lists',
+              `${scope}.json`,
+            ),
             'utf8',
           ),
         ),
@@ -463,7 +558,10 @@ describe('the forbidden words of the real lists', () => {
     })),
   });
 
-  it('reads all 51 places', () => expect(lists).toHaveLength(51));
+  it('reads all 51 places, none of them written', () => {
+    expect(lists).toHaveLength(51);
+    expect(lists.filter(({ record }) => isReady(record))).toEqual([]);
+  });
 
   it.each(lists)(
     '$key: place, city and country stay forbidden, each word alone',
@@ -478,15 +576,8 @@ describe('the forbidden words of the real lists', () => {
           ...(record.city ? [record.city.label] : []),
         ]),
       );
-      const said = [
-        ...record.nameAr.split(/[،()]/),
-        ...record.nameEn.split(/[,()]/),
-        ...record.telling!,
-        ...(record.city ? [record.city.label, ...record.city.forms] : []),
-        record.countryAr,
-      ].filter((word) => word.trim());
       expect(
-        said.filter(
+        namesOf(record).filter(
           (word) => !findForbidden(`أنا عند ${word} الحين`, payload.forbidden),
         ),
       ).toEqual([]);

@@ -8,7 +8,7 @@
   `backend/src/modules/world-content/domain/travel-call-maps.ts`): SAU ARE KWT QAT BHR OMN YEM IRQ SYR LBN JOR PSE EGY SDN LBY TUN DZA MAR MRT SOM DJI COM.
 - Map: `frontend/public/maps/travel-call/arab-countries.json`. Points for a landmark: 3 within 200 km,
   2 within 400 km, 1 within 800 km. For a country: 3 inside, 2 within 200 km of its border, 1 within 400 km.
-- Places: `content-sources/world/arab-countries/places.json` (17 places, 13 countries).
+- Places: `content-sources/world/arab-countries/places.json` (29 places: 18 whole countries and 11 landmarks).
 - Challenges: رسالة من المسافر. The World's other three have no family yet.
 - `excludedChallengeTypeIds`: []
 - Pattern exclusions: none.
