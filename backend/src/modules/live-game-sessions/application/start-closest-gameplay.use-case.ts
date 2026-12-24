@@ -29,6 +29,7 @@ import {
   closestAnswerAction,
   closestItemTimerSeconds,
 } from '../domain/closest-gameplay.plugin';
+import { colourPartVersion } from '../domain/colour-part';
 import {
   assignNextTeamActionOrHold,
   buildTeamRotations,
@@ -71,6 +72,12 @@ export function normalizeRuntimeSlider(
         ? { clipSeconds: slider.clipSeconds }
         : {}),
     };
+  }
+  if (slider.mode === 'colour-hue') {
+    // Where the part is stays on the server; a player gets finished layers.
+    const { paint, ...rest } = slider;
+    void paint;
+    return rest;
   }
   if (slider.mode === 'between-anchors' || 'answerLabel' in slider) {
     // The answer in words, for the reveal only. Between anchors alone, and
@@ -209,6 +216,7 @@ export class StartClosestGameplay {
             { closestSlider?: ClosestSliderConfig } | undefined
         )?.closestSlider,
       );
+      const colourPart = colourPartVersion(item!);
       return {
         id: String(item!._id),
         prompt: item!.prompt,
@@ -220,6 +228,7 @@ export class StartClosestGameplay {
           }
         ).correctValue,
         ...(slider ? { slider } : {}),
+        ...(colourPart ? { colourPart } : {}),
       };
     });
     const firstItemTimerSeconds = closestItemTimerSeconds(runtimeItems[0]);

@@ -454,6 +454,29 @@ describe('Closest gameplay', () => {
         ),
       ) as { media: unknown };
 
+    it('points the phone at the layers of a colour part, and says nothing of the colour', () => {
+      const state = runtimeWithItemMedia(null);
+      const items = JSON.parse(state.itemsJson) as Record<string, unknown>[];
+      items[0] = {
+        id: 'colour-1',
+        prompt: 'وش لون القميص؟',
+        correctValue: 217,
+        slider: { mode: 'colour-hue', min: 0, max: 360 },
+        colourPart: 'abc123',
+      };
+      const view = CLOSEST_GAMEPLAY_PLUGIN.projectRuntimeState({
+        ...state,
+        itemsJson: JSON.stringify(items),
+      });
+      expect(JSON.parse(String(view.currentItemJson))).toMatchObject({
+        colourPart: {
+          picture: '/colour-parts/colour-1/abc123/picture.webp',
+          cover: '/colour-parts/colour-1/abc123/cover.webp',
+        },
+      });
+      expect(JSON.stringify(view)).not.toContain('217');
+    });
+
     it('projects a safe image media shape: type, playable url, no raw asset metadata', () => {
       const { media } = projectedItem({
         type: ContentMediaType.IMAGE,
