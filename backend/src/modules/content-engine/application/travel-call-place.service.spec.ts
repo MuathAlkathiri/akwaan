@@ -54,8 +54,7 @@ const supportAll = (n = 3) => ({
   text: JSON.stringify({
     clues: Array.from({ length: n }, (_, i) => ({
       index: i + 1,
-      supported: true,
-      missing: '',
+      added: [],
     })),
   }),
   usage,
@@ -124,6 +123,17 @@ describe('planning a batch of places', () => {
       service.planBatch({ seed: 's', scopeKey: 'africa', count: 1 }),
     ).rejects.toMatchObject({ code: 'TRAVEL_CALL_PLACES_EXHAUSTED' });
     expect(read).not.toHaveBeenCalled();
+  });
+
+  it('leaves a place that failed in an earlier batch for last', async () => {
+    const { service } = setup();
+    const plans = await service.planBatch({
+      seed: 's',
+      scopeKey: SCOPE,
+      count: 3,
+      triedEntityIds: [placeEntityId('b')],
+    });
+    expect(plans[2].record.key).toBe('b');
   });
 
   it('moves on to another place when an article cannot be read', async () => {
@@ -225,8 +235,8 @@ describe('writing the places', () => {
       text: JSON.stringify({
         clues: [1, 2, 3].map((index) => ({
           index,
-          supported: index !== 2,
-          missing: index === 2 ? 'the quote says five, not nine' : '',
+          added:
+            index === 2 ? [{ detail: 'nine, not five', kind: 'number' }] : [],
         })),
       }),
       usage,
@@ -237,12 +247,33 @@ describe('writing the places', () => {
       unsupported,
     ]);
     const [built] = await write(context, [goodReply]);
+    // Told which words to take out, not only that it failed.
     expect(context.generateText.mock.calls[1][0].prompt).toContain(
-      'the quote says five, not nine',
+      'clue 2: take out «nine, not five» (number)',
     );
     expect(built.authoring.travelCallPlace.problems).toEqual([
       expect.objectContaining({ code: 'TRAVEL_CALL_CLUE_NOT_IN_SOURCE' }),
     ]);
+  });
+
+  it('pays for no rewrite when all a clue adds is ordinary description', async () => {
+    const context = setup([
+      {
+        text: JSON.stringify({
+          clues: [1, 2, 3].map((index) => ({
+            index,
+            added: [
+              { detail: 'people take photos', kind: 'scene' },
+              { detail: 'it is tall', kind: 'follows' },
+            ],
+          })),
+        }),
+        usage,
+      },
+    ]);
+    const [built] = await write(context, [goodReply]);
+    expect(built.authoring.travelCallPlace.problems).toEqual([]);
+    expect(context.generateText).toHaveBeenCalledTimes(1);
   });
 
   it('never passes a clue nobody could check, and does not pay to rewrite it', async () => {
@@ -250,6 +281,7 @@ describe('writing the places', () => {
       new Error('down'),
       { text: 'not json', usage },
       { text: '{"clues":[]}', usage },
+      { text: '{"clues":[{"index":1},{"index":2},{"index":3}]}', usage },
     ]) {
       const context = setup([failure]);
       const [built] = await write(context, [goodReply]);

@@ -991,7 +991,7 @@ describe('buildPrompt', () => {
       la_tahriqha: 'la-tahriqha-v1',
       // رسالة من المسافر: the engine draws the place, the model writes the
       // clues and forbidden words from its article (2026-12-23).
-      travel_call: 'travel-call-v1',
+      travel_call: 'travel-call-v2',
     });
     expect(RYO_CANDIDATE_SCHEMA).toBeDefined();
     expect(CLOSEST_CANDIDATE_SCHEMA).toBeDefined();

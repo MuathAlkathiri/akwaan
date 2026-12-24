@@ -1,7 +1,4 @@
-import {
-  FIRST_NOTE_SLUG,
-  TRAVEL_CALL_SLUG,
-} from '../../world-content/domain/world-content.constants';
+import { FIRST_NOTE_SLUG } from '../../world-content/domain/world-content.constants';
 import { isOtherChallenge } from './duplicate-rule';
 
 /** What this reads of a Scope's history (`HistoricalContentRecord`). */
@@ -21,9 +18,10 @@ export interface UsedRecord {
  * Two kinds are given back. A song turned down with no clip attached was
  * rejected for its missing audio, not for itself: it may be asked again
  * (owner, 2026-12-11; five of nineteen pins were lost so). And a question a
- * service outage dropped was never really tried: the short list of «رسالة من
- * المسافر» gets it back always, any other list in an automatic batch, which
- * never repeats an entry and would lose it for good.
+ * service outage dropped was never really tried: an automatic batch gets it
+ * back, since it never repeats an entry and would lose it for good.
+ *
+ * «رسالة من المسافر» decides its own: `placeHistory`.
  */
 export function usedEntityIds(
   mechanicKey: string,
@@ -35,10 +33,7 @@ export function usedEntityIds(
       (record) =>
         !isOtherChallenge(mechanicKey, record.mechanicKeys) &&
         !(record.rejectedWithoutMedia && mechanicKey === FIRST_NOTE_SLUG) &&
-        !(
-          record.serviceDropped &&
-          (options.automatic || mechanicKey === TRAVEL_CALL_SLUG)
-        ),
+        !(record.serviceDropped && options.automatic),
     )
     .map(
       (record) =>

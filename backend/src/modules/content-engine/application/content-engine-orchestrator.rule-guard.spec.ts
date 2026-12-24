@@ -1121,3 +1121,40 @@ describe('Bank-Direct fast path in orchestrator (fact-check and judge bypass)', 
     expect(awaitReview).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('places an earlier رسالة من المسافر batch refused', () => {
+  const ask = async (mechanicKey: string) => {
+    const { service, generate } = build([]);
+    const record = (key: string, over: Record<string, unknown> = {}) => ({
+      draft: { metadata: { entityId: key } },
+      mechanicKeys: [mechanicKey],
+      ...over,
+    });
+    (service as any).screen = {
+      createSession: () => ({
+        historicalRecords: [
+          record('shown'),
+          record('refused', { engineDropped: true }),
+          record('unchecked', { engineDropped: true, serviceDropped: true }),
+        ],
+      }),
+      loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
+    };
+    generate.mockRejectedValue(new Error('stop here'));
+    await service.run({ ...job, mechanicKey } as never);
+    return generate.mock.calls[0][0] as Record<string, unknown>;
+  };
+
+  it('are open to the next batch, after the fresh ones', async () => {
+    expect(await ask('travel-call')).toMatchObject({
+      existingEntityIds: ['shown'],
+      triedEntityIds: ['refused'],
+    });
+  });
+
+  it('changes nothing for another challenge', async () => {
+    const asked = await ask('read-your-opponent');
+    expect(asked.existingEntityIds).toEqual(['shown', 'refused', 'unchecked']);
+    expect(asked).not.toHaveProperty('triedEntityIds');
+  });
+});

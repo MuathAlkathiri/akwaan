@@ -6,6 +6,7 @@
       "key": "big-ben",
       "nameAr": "بيق بن، لندن",
       "nameEn": "Big Ben, London",
+      "kind": "ساعة",
       "telling": [
         "بيق بن",
         "بيغ بن",
@@ -83,6 +84,7 @@
       "key": "colosseum",
       "nameAr": "الكولوسيوم، روما",
       "nameEn": "Colosseum, Rome",
+      "kind": "مدرج",
       "telling": [
         "الكولوسيوم",
         "الكولسيوم",
@@ -169,6 +171,7 @@
       "key": "sagrada-familia",
       "nameAr": "ساغرادا فاميليا، برشلونة",
       "nameEn": "Sagrada Familia, Barcelona",
+      "kind": "كنيسة",
       "telling": [
         "ساغرادا",
         "سقرادا",
@@ -345,6 +348,7 @@
       "key": "keukenhof",
       "nameAr": "حدائق كوكينهوف",
       "nameEn": "Keukenhof Gardens",
+      "kind": "ورد",
       "telling": [
         "كوكينهوف",
         "Keukenhof"
@@ -389,6 +393,7 @@
       "key": "acropolis",
       "nameAr": "أكروبوليس أثينا",
       "nameEn": "Acropolis of Athens",
+      "kind": "معبد",
       "telling": [
         "أكروبوليس",
         "Acropolis"

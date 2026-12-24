@@ -1813,6 +1813,8 @@ export interface GenerateInput {
    * from a dataset is not asked again in a later batch.
    */
   existingEntityIds?: readonly string[];
+  /** رسالة من المسافر: places an earlier batch refused, drawn last. */
+  triedEntityIds?: readonly string[];
   /** Recent «ممل» / «غامض» rejections; see `formatOwnerRejections`. */
   ownerRejections?: readonly OwnerRejection[];
   /**
@@ -3033,6 +3035,7 @@ export class CandidateGeneratorService {
           scopeKey: input.context.scopeKey,
           count,
           usedEntityIds: input.existingEntityIds,
+          triedEntityIds: input.triedEntityIds,
         });
       } catch (error) {
         if (error instanceof TravelCallPlaceUnavailableError) {

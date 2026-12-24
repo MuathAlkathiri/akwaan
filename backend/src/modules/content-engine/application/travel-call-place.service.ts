@@ -32,6 +32,7 @@ import {
 import {
   TRAVEL_CALL_CANDIDATE_SCHEMA,
   TRAVEL_CALL_SOURCE_CHECK_SCHEMA,
+  refusedAdditions,
   travelCallRewritePrompt,
   travelCallSourceCheckPrompt,
   type TravelCallPlan,
@@ -134,11 +135,14 @@ export class TravelCallPlaceService {
     scopeKey: string;
     count: number;
     usedEntityIds?: readonly string[];
+    /** Refused in an earlier batch: drawn once the fresh ones are used. */
+    triedEntityIds?: readonly string[];
   }): Promise<TravelCallPlan[]> {
     const open = placeDrawOrder(
       this.records(input.scopeKey),
       input.seed,
       input.usedEntityIds,
+      input.triedEntityIds,
     );
     if (open.length < input.count) {
       throw new TravelCallPlaceUnavailableError(
@@ -364,20 +368,19 @@ export class TravelCallPlaceService {
       : null;
     const verdicts = (Array.isArray(reply?.clues) ? reply.clues : []) as Array<{
       index?: unknown;
-      supported?: unknown;
-      missing?: unknown;
+      added?: unknown;
     }>;
     clues.forEach(({ entry, index }, position) => {
       const verdict = verdicts.find((row) => row?.index === position + 1);
-      if (verdict?.supported === true) return;
-      if (typeof verdict?.supported === 'boolean')
+      const refused = refusedAdditions(verdict?.added);
+      if (refused?.length === 0) return;
+      if (refused)
         entry.problems.push({
           code: 'TRAVEL_CALL_CLUE_NOT_IN_SOURCE',
-          detail: `clue ${index + 1}: ${
-            typeof verdict.missing === 'string' && verdict.missing.trim()
-              ? verdict.missing.trim().slice(0, 300)
-              : 'its quote does not say this'
-          }`,
+          // The writer gets one more try, so it is told what to take out.
+          detail: `clue ${index + 1}: take out ${refused
+            .map(({ detail, kind }) => `«${detail}» (${kind})`)
+            .join(', ')}: its quote does not say it`,
         });
       else if (
         !entry.problems.some(({ code }) => code === TRAVEL_CALL_UNCHECKED)

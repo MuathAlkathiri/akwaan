@@ -37,6 +37,7 @@
         "أهرامات",
         "الأهرام",
         "هرم",
+        "هرمين",
         "Pyramids",
         "Pyramid"
       ],
@@ -413,6 +414,7 @@
       "key": "samarra-minaret",
       "nameAr": "ملوية سامراء",
       "nameEn": "Malwiya Minaret, Samarra",
+      "kind": "منارة",
       "telling": [
         "الملوية",
         "Malwiya"

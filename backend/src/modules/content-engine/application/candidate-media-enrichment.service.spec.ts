@@ -2168,6 +2168,17 @@ describe('a place photo (placePhoto)', () => {
     expect(slotOf(outcome).provenance?.licenceNote).toContain('by Someone');
   });
 
+  it('goes on to the next photo when the place is small in the first', async () => {
+    const { service, ingestRemote } = build({
+      found: [fuji('wide'), fuji('close')],
+      looks: { wide: 'off-subject' },
+    });
+    const outcome = await service.enrich(trip());
+    expect(outcome.resolved).toEqual(['place-photo']);
+    expect(ingestRemote).toHaveBeenCalledTimes(1);
+    expect(ingestRemote.mock.calls[0][0].url).toContain('close');
+  });
+
   it('takes no photo whose licence or photographer is not stated', async () => {
     const { service, ingestRemote, check } = build({
       found: [
