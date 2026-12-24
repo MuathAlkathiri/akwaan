@@ -116,6 +116,10 @@ describe('World Content architecture', () => {
     // Everything left is the legacy question bridge or an existing challenge
     // launcher reading the content a mechanic is about to play.
     expect(legacyImporters.sort()).toEqual([
+      // «تذكّر اللون» reads the question's own picture and its approval to cut
+      // out the asked part. Read only.
+      'modules/live-game-sessions/application/colour-part.service.spec.ts',
+      'modules/live-game-sessions/application/colour-part.service.ts',
       // المرحلة's difficulty vocabulary is content metadata, so the runtime's
       // question port and supplier read it from World Content rather than
       // declaring a second copy of it.
@@ -149,6 +153,8 @@ describe('World Content architecture', () => {
       // from World Content rather than declaring a second copy.
       'modules/live-game-sessions/domain/closest-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/closest-gameplay.plugin.ts',
+      'modules/live-game-sessions/domain/colour-part.spec.ts',
+      'modules/live-game-sessions/domain/colour-part.ts',
       'modules/live-game-sessions/domain/ekshifni-captain.spec.ts',
       'modules/live-game-sessions/domain/ekshifni-gameplay.plugin.spec.ts',
       'modules/live-game-sessions/domain/ekshifni-gameplay.plugin.ts',
