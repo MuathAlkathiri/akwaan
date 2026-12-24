@@ -1384,6 +1384,50 @@ describe('ContentIdentityPolicy: an FC card question is its card', () => {
   });
 });
 
+describe('ContentIdentityPolicy: a question the engine drew is its drawing', () => {
+  const drawn = (
+    drawing: string,
+    correctValue: number,
+    prompt = 'في الصف حرف واحد مختلف عن الباقي. وين مكانه؟',
+    scopeKey = 'wordplay-letters',
+  ) =>
+    extractContentIdentity({
+      prompt,
+      familyKey: 'odd-letter-spot',
+      scopeKey,
+      answerPayload: { mode: ChallengeAnswerMode.CLOSEST, correctValue },
+      metadata: { entityId: `composed:odd-letter-spot:${drawing}` },
+    } as RawContentItemInput);
+
+  it('is the same question when its place is stored under another number', () => {
+    // One letter, counted from the right in cells and from the left in halves.
+    const same = compareContentIdentities(drawn('9c1f', 16), drawn('9c1f', 3));
+    expect(same.result).toBe('DUPLICATE');
+    expect(same.reasonCode).toBe('SAME_COMPOSED_DRAWING');
+  });
+
+  it('is only worth a word when the drawing is in another Scope', () => {
+    const elsewhere = drawn('9c1f', 3, undefined, 'visual-observation');
+    for (const place of [3, 16]) {
+      const match = compareContentIdentities(drawn('9c1f', place), elsewhere);
+      expect(match.result).toBe('POTENTIAL_OVERLAP');
+      expect(match.reasonCode).toBe('CROSS_SCOPE_ADVISORY');
+    }
+  });
+
+  it('is another question over another drawing, or with other words', () => {
+    expect(
+      compareContentIdentities(drawn('9c1f', 16), drawn('07ab', 16)).reasonCode,
+    ).toBe('DISTINCT_COMPOSED_DRAWING');
+    expect(
+      compareContentIdentities(
+        drawn('9c1f', 16),
+        drawn('9c1f', 18, 'كم حرف في الصف؟'),
+      ).result,
+    ).toBe('DISTINCT');
+  });
+});
+
 describe('Odd Piece V2 shared neutral prompt deduplication', () => {
   const sharedPrompt = 'في هالصورة قطعة دخيلة من سيارة ثانية، حدّدها.';
   const oddPiece = (

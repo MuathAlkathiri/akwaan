@@ -1,0 +1,253 @@
+[
+ {
+  "key": "num-us-states",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "في أمريكا 50 ولاية.",
+  "subject": [
+   "أمريكا",
+   "United States"
+  ],
+  "prompt": "كم ولاية في أمريكا؟",
+  "correctValue": 50,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 10,
+   "max": 70,
+   "step": 1,
+   "unit": "ولاية",
+   "unitPlural": "ولايات"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: United States",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json",
+    "quote": "50 states and 1 district"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/U.S._state",
+    "quote": "each of the 50 states"
+   }
+  ]
+ },
+ {
+  "key": "num-us-statue-of-liberty",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "طول تمثال الحرية مع القاعدة 93 متر، والتمثال لحاله 46.",
+  "subject": [
+   "تمثال الحرية",
+   "Statue of Liberty"
+  ],
+  "prompt": "كم متر طول تمثال الحرية مع القاعدة؟",
+  "correctValue": 93,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 20,
+   "max": 120,
+   "step": 1,
+   "unit": "متر"
+  },
+  "readings": [
+   {
+    "source": "US National Park Service",
+    "url": "https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm",
+    "quote": "Ground to tip of torch 305'1\" 92.99m"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+    "quote": "From ground level to torch: 305 feet 1 inch (93 meters)"
+   }
+  ]
+ },
+ {
+  "key": "num-us-white-house-rooms",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "في البيت الأبيض 132 غرفة.",
+  "subject": [
+   "البيت الأبيض",
+   "White House"
+  ],
+  "prompt": "كم غرفة في البيت الأبيض؟",
+  "correctValue": 132,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 80,
+   "max": 280,
+   "step": 1,
+   "unit": "غرفة"
+  },
+  "readings": [
+   {
+    "source": "The White House",
+    "url": "https://www.whitehouse.gov/about-the-white-house/the-white-house/",
+    "quote": "There are 132 rooms, 35 bathrooms, and 6 levels in the Residence"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/White_House",
+    "quote": "It has 132 rooms, 35 bathrooms"
+   }
+  ]
+ },
+ {
+  "key": "num-us-empire-state-floors",
+  "variant": "landmark",
+  "difficulty": "easy",
+  "brief": "في مبنى إمباير ستيت في نيويورك 102 دور.",
+  "subject": [
+   "إمباير ستيت",
+   "Empire State Building"
+  ],
+  "prompt": "كم دور في مبنى إمباير ستيت؟",
+  "correctValue": 102,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 60,
+   "max": 210,
+   "step": 1,
+   "unit": "دور"
+  },
+  "readings": [
+   {
+    "source": "Empire State Building",
+    "url": "https://www.esbnyc.com/about/facts-figures",
+    "quote": "a 102-floor Art Deco masterpiece"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Empire_State_Building",
+    "quote": "80th, 86th, and 102nd (top) floors"
+   }
+  ]
+ },
+ {
+  "key": "num-ca-cn-tower",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "طول برج تورنتو «سي إن» في كندا 553 متر.",
+  "subject": [
+   "برج تورنتو",
+   "CN Tower"
+  ],
+  "prompt": "كم متر طول برج تورنتو في كندا؟",
+  "correctValue": 553,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 400,
+   "max": 600,
+   "step": 1,
+   "unit": "متر"
+  },
+  "readings": [
+   {
+    "source": "CN Tower",
+    "url": "https://www.cntower.ca/history",
+    "quote": "At 553 metres (1,815 feet)"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/CN_Tower",
+    "quote": "is a 553.3-metre-high (1,815.3 ft)"
+   }
+  ]
+ },
+ {
+  "key": "num-us-flag-stripes",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "في علم أمريكا 13 خط، أحمر وأبيض.",
+  "subject": [
+   "علم أمريكا",
+   "Flag of the United States"
+  ],
+  "prompt": "كم خط في علم أمريكا؟",
+  "correctValue": 13,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "unit": "خط",
+   "unitPlural": "خطوط"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: United States",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json",
+    "quote": "13 equal horizontal stripes of red"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_the_United_States",
+    "quote": "Thirteen horizontal"
+   }
+  ]
+ },
+ {
+  "key": "num-ca-maple-leaf-points",
+  "variant": "count",
+  "difficulty": "medium",
+  "brief": "ورقة القيقب في علم كندا لها 11 طرف.",
+  "subject": [
+   "علم كندا",
+   "Flag of Canada"
+  ],
+  "prompt": "كم طرف في ورقة علم كندا؟",
+  "correctValue": 11,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "طرف",
+   "unitPlural": "أطراف"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Canada",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+    "quote": "a large 11-pointed red maple leaf"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_Canada",
+    "quote": "one stylized red 11-point maple leaf"
+   }
+  ]
+ },
+ {
+  "key": "num-mx-chichen-itza-steps",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "هرم تشيتشن إيتزا في المكسيك فيه 365 درجة بعدد أيام السنة، مع المنصة اللي فوق.",
+  "subject": [
+   "تشيتشن إيتزا",
+   "Chichen Itza"
+  ],
+  "prompt": "كم درجة في هرم تشيتشن إيتزا بالمكسيك؟",
+  "correctValue": 365,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 100,
+   "max": 450,
+   "step": 5,
+   "unit": "درجة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/El_Castillo,_Chichen_Itza",
+    "quote": "may produce a total of 365 steps"
+   },
+   {
+    "source": "Wikipedia (es)",
+    "url": "https://es.wikipedia.org/wiki/Templo_de_Kukulk%C3%A1n",
+    "quote": "suman 364 y considerando la plataforma superior del templo tenemos un total 365 unidades"
+   }
+  ]
+ }
+]

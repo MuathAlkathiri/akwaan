@@ -37,10 +37,11 @@ import {
   TRAVEL_CALL_LOCK_COMMAND,
   TRAVEL_CALL_MAX_MESSAGES,
   TRAVEL_CALL_PLACE_COMMAND,
-  travelCallKm,
   travelCallLockLabel,
   travelCallNextMessageLine,
+  travelCallPinLabel,
   travelCallPointsLabel,
+  travelCallQuestion,
   travelCallRoundMs,
   travelCallScoreLine,
   type TravelCallView,
@@ -54,7 +55,11 @@ import { STALE_REVISION_CODES } from "../realtime/live-session-socket";
 import { navigatorName, readNavigator } from "./closest-view-model";
 import { PLAYER_CHARACTERS } from "./player-characters";
 import { RyoPhoneWaiting } from "./ryo-phone-screen";
-import { preloadTravelCallMap, TravelCallMap } from "./travel-call-map";
+import {
+  preloadTravelCallMap,
+  TravelCallMap,
+  type TravelCallMapAnswer,
+} from "./travel-call-map";
 import {
   TravelCallButton,
   TravelCallPhonePlay,
@@ -64,10 +69,8 @@ import {
 import { TravelCallTravellerPhone } from "./travel-call-traveller-phone";
 import {
   SearchingPhone,
-  TRAVEL_CALL_PHOTO_ROOM,
   TravelCallTvMap,
   TravelCallTvMessages,
-  TravelCallTvPlace,
   TravelCallTvScreen,
   TravelCallTvStories,
   WritingPhone,
@@ -89,6 +92,24 @@ interface LockPress {
   /** The moment it was pressed in: past it, nothing more is sent. */
   guard: string;
   resends: number;
+}
+
+/** A phone with nothing to do this round still says what the round asks. */
+function WaitingLines({
+  question,
+  children,
+}: {
+  question: string;
+  children: string;
+}) {
+  return (
+    <span className="flex flex-col gap-1.5">
+      <strong className="text-[25px] leading-[37px] text-[hsl(var(--brand-navy))]">
+        {question}
+      </strong>
+      <span>{children}</span>
+    </span>
+  );
 }
 
 /** The room's screen: a new message, a team's lock, and a place that paid. */
@@ -475,16 +496,29 @@ export function TravelCallGameplayPanel({
   }
 
   const reveal = view.phase === "revealed" ? view.reveal : undefined;
-  const answer = reveal ? { lat: reveal.lat, lng: reveal.lng } : undefined;
-  const revealPoints =
-    reveal && answer
-      ? [
-          answer,
-          ...reveal.teams.flatMap((team) => (team.pin ? [team.pin] : [])),
-        ]
-      : [];
-  const photo = getMediaUrl(reveal?.media?.url) || undefined;
+  const country = view.answer === "country";
+  const answer: TravelCallMapAnswer | undefined =
+    reveal?.countryIso3 && country
+      ? { country: reveal.countryIso3 }
+      : reveal?.lat !== undefined && reveal.lng !== undefined
+        ? { lat: reveal.lat, lng: reveal.lng }
+        : undefined;
+  const photoUrl = getMediaUrl(reveal?.media?.url);
+  // A country's photo is of one sight in it, and the table will ask which.
+  const photo =
+    reveal && photoUrl
+      ? {
+          src: photoUrl,
+          alt: reveal.sight ?? reveal.placeName,
+          ...(reveal.sight ? { caption: `في الصورة: ${reveal.sight}` } : {}),
+        }
+      : undefined;
   const travelling = view.form === "traveller";
+  /** Each team has its own traveller, so a screen for both names neither. */
+  const question = travelCallQuestion(
+    view.answer,
+    travelling ? "المسافر" : SENDER,
+  );
   const travellerName = (teamId?: string | null) =>
     person(view.roles[teamId ?? ""]?.travellerId)?.displayName;
 
@@ -499,11 +533,15 @@ export function TravelCallGameplayPanel({
         <TravelCallPhoneReveal
           {...(photo ? { photo } : {})}
           placeName={reveal.placeName}
-          country={reveal.country}
+          {...(country
+            ? photo?.caption
+              ? { under: photo.caption }
+              : {}
+            : { under: reveal.country })}
           map={
             <TravelCallMap
               mapKey={reveal.mapKey}
-              view={{ fit: revealPoints }}
+              view="result"
               answer={answer}
               pins={reveal.teams.flatMap((team) =>
                 team.pin
@@ -523,7 +561,7 @@ export function TravelCallGameplayPanel({
           line={
             own
               ? own.pin
-                ? travelCallScoreLine(own, "لكم")
+                ? travelCallScoreLine(own, "لكم", view.answer)
                 : "ما حطّيتوا الدبوس"
               : ""
           }
@@ -562,6 +600,7 @@ export function TravelCallGameplayPanel({
       return (
         <TravelCallTravellerPhone
           key={view.roundIndex}
+          question={question}
           traveller={view.traveller}
           {...(travellerPhoto ? { photo: travellerPhoto } : {})}
           messages={view.messages}
@@ -585,16 +624,22 @@ export function TravelCallGameplayPanel({
     if (view.phase === "playing" && view.hasSeenPhoto) {
       return (
         <RyoPhoneWaiting testId="travel-call-phone-waiting">
-          شفت الصورة، والباقي على فريقك
+          <WaitingLines question={question}>
+            شفت الصورة، والباقي على فريقك
+          </WaitingLines>
         </RyoPhoneWaiting>
       );
     }
     if (view.phase !== "playing" || !mapKey || !ownTeamId) {
       return (
         <RyoPhoneWaiting testId="travel-call-phone-waiting">
-          {view.phase === "briefing"
-            ? "ثواني وتوصلكم أول رسالة"
-            : "عيونكم على الشاشة"}
+          {view.phase === "briefing" ? (
+            <WaitingLines question={question}>
+              ثواني وتوصلكم أول رسالة
+            </WaitingLines>
+          ) : (
+            "عيونكم على الشاشة"
+          )}
         </RyoPhoneWaiting>
       );
     }
@@ -617,7 +662,7 @@ export function TravelCallGameplayPanel({
     return (
       <TravelCallPhonePlay
         {...(timer ? { timer } : {})}
-        title={`وين ${sender}؟`}
+        title={travelCallQuestion(view.answer, sender)}
         line={line}
         sender={sender}
         messages={travelling ? view.messages : view.clues}
@@ -663,7 +708,9 @@ export function TravelCallGameplayPanel({
           ? {
               hint: ownPin
                 ? "إذا ثبّته ما تقدر تغيّره"
-                : "اسحب إصبعك على الخريطة وحط الدبوس",
+                : country
+                  ? "اسحب إصبعك، وأي مكان داخل الدولة صح"
+                  : "اسحب إصبعك على الخريطة وحط الدبوس",
               hintFirst: !ownPin,
             }
           : {})}
@@ -690,17 +737,13 @@ export function TravelCallGameplayPanel({
 
   if (reveal && answer) {
     const place = (
-      <TravelCallTvPlace
-        {...(photo ? { photo } : {})}
-        placeName={reveal.placeName}
+      <TravelCallTvMap
         map={
           <TravelCallMap
             mapKey={reveal.mapKey}
-            view={{
-              fit: revealPoints,
-              ...(photo ? { insetLeft: TRAVEL_CALL_PHOTO_ROOM } : {}),
-            }}
+            view="result"
             answer={answer}
+            {...(photo ? { photo } : {})}
             pins={reveal.teams.flatMap((team) =>
               team.pin && team.km !== null
                 ? [
@@ -708,7 +751,7 @@ export function TravelCallGameplayPanel({
                       slot: slotOf(team.teamId),
                       at: team.pin,
                       large: true,
-                      label: travelCallKm(team.km),
+                      label: travelCallPinLabel(team.km, view.answer),
                     },
                   ]
                 : [],
@@ -723,7 +766,9 @@ export function TravelCallGameplayPanel({
         {...(scope ? { scope } : {})}
         round={round}
         title={<BidiText>{reveal.placeName}</BidiText>}
-        subtitle={<BidiText>{reveal.country}</BidiText>}
+        {...(country
+          ? {}
+          : { subtitle: <BidiText>{reveal.country}</BidiText> })}
         end={
           <NavigatorCta
             label={nextLabel}
@@ -757,7 +802,7 @@ export function TravelCallGameplayPanel({
                 slot: slotOf(teamId),
                 points: team?.points ?? 0,
                 line: team?.pin
-                  ? travelCallScoreLine(team, "لهم")
+                  ? travelCallScoreLine(team, "لهم", view.answer)
                   : "ما حطّوا الدبوس",
                 author: `رسائل ${person(team?.travellerId)?.displayName ?? "المسافر"}`,
                 messages: team?.messages ?? [],
@@ -779,7 +824,7 @@ export function TravelCallGameplayPanel({
               const points = team?.points ?? 0;
               return {
                 status: team?.pin
-                  ? travelCallScoreLine(team, "لهم")
+                  ? travelCallScoreLine(team, "لهم", view.answer)
                   : "ما حطّوا الدبوس",
                 phone: (
                   <DrawnPhone
@@ -808,19 +853,17 @@ export function TravelCallGameplayPanel({
       testId={awaited ? "travel-call-tv-awaited" : "travel-call-tv-play"}
       {...(scope ? { scope } : {})}
       round={round}
-      title={
-        awaited
-          ? "ننتظر لاعب يرجع"
-          : writing
-            ? "وين المسافر؟"
-            : `وين ${SENDER}؟`
-      }
+      title={awaited ? "ننتظر لاعب يرجع" : question}
       subtitle={
         awaited
           ? "ثواني ونكمل"
           : writing
-            ? "كل مسافر يكتب لفريقه، والفريق يدوّر مكانه"
-            : "اللي يثبّت بدري ياخذ أكثر، بس ما يقدر يغيّر"
+            ? country
+              ? "كل مسافر يكتب لفريقه، وأي مكان داخل الدولة صح"
+              : "كل مسافر يكتب لفريقه، والفريق يدوّر مكانه"
+            : country
+              ? "أي مكان داخل الدولة صح، واللي يثبّت بدري ياخذ أكثر"
+              : "اللي يثبّت بدري ياخذ أكثر، بس ما يقدر يغيّر"
       }
       {...(timer
         ? {

@@ -12,6 +12,8 @@ import {
 } from './content-exposure.service';
 import { MatchDomainError } from '../domain/match.errors';
 import { ScopeRepository } from '../../world-content/persistence/scope.repository';
+import { isTextCardPayload } from '../../world-content/domain/bomb-content.policy';
+import { drawTagsOf } from '../../world-content/domain/draw-tags';
 import { subjectPresentationOf } from '../../world-content/domain/subject-presentation';
 import {
   MatchChallengeLaunchRequirements,
@@ -123,8 +125,13 @@ export class MatchContentSelector {
      * applied is reported as account exhaustion, with the numbers a product
      * surface would need, rather than being quietly topped up with seen content.
      */
-    const refuse = (need: number, have: number): never => {
-      if (spentByAccount > 0 && have + spentByAccount >= need) {
+    const refuse = (
+      need: number,
+      have: number,
+      /** What there would be if this account had seen nothing. */
+      unspent = have + spentByAccount,
+    ): never => {
+      if (spentByAccount > 0 && unspent >= need) {
         throw new MatchContentExhaustedError(
           `This account has already seen every remaining item for this mechanic in World occurrence ${input.occurrenceIndex}: ${have} unseen of ${need} needed, ${spentByAccount} already seen`,
           {
@@ -243,13 +250,20 @@ export class MatchContentSelector {
         playableCapacity,
       ),
     );
-    return this.draw(playable, target, positionKey, input.matchId, {
-      floor: required,
-      selectedScopeIds: input.selectedScopeIds,
-      scopeTurn: input.scopeTurn,
-      maxMatchingItems: cap,
-      subjectGuard: input.requirements.subjectGuard,
-    });
+    const draw = (items: MatchSelectableContentItem[]): string[] =>
+      this.draw(items, target, positionKey, input.matchId, {
+        selectedScopeIds: input.selectedScopeIds,
+        scopeTurn: input.scopeTurn,
+        maxMatchingItems: cap,
+        subjectGuard: input.requirements.subjectGuard,
+      });
+    const drawn = draw(playable);
+    // The subject guard can leave a draw short with items enough: three places
+    // left, all of them in one country.
+    if (drawn.length < required) {
+      refuse(required, drawn.length, draw(eligible).length);
+    }
+    return drawn;
   }
 
   /**
@@ -319,6 +333,8 @@ export class MatchContentSelector {
    * turn before taking a second from any. That is the whole balancing rule — a
    * challenge normally reaches three of the four Scopes rather than draining one —
    * and it is deliberately not a weighting engine.
+   *
+   * Under a subject guard it may return fewer than `required`; the caller says why.
    */
   private draw(
     playable: MatchSelectableContentItem[],
@@ -326,8 +342,6 @@ export class MatchContentSelector {
     positionKey: string,
     matchId: string,
     rotation?: {
-      /** Fewest items the draw may end with, when it aims higher. */
-      floor?: number;
       selectedScopeIds: string[];
       scopeTurn?: ScopeTurn;
       maxMatchingItems?: MatchChallengeLaunchRequirements['maxMatchingItems'];
@@ -481,15 +495,6 @@ export class MatchContentSelector {
         selected.splice(0, selected.length, ...ordered);
       }
     }
-    // The subject guard can leave a draw short of its target even when the pool
-    // is large enough; that is a failure only under the floor.
-    const floor = rotation?.floor ?? required;
-    if (selected.length < floor) {
-      throw new MatchDomainError(
-        'MATCH_INSUFFICIENT_PLAYABLE_CONTENT',
-        `Could only draw ${selected.length} of the ${floor} ContentItems this challenge needs`,
-      );
-    }
     return selected;
   }
 }
@@ -561,6 +566,12 @@ export function toMatchSelectable(
       : {}),
     ...(subjectPresentationOf(payload)
       ? { subjectPresentation: subjectPresentationOf(payload) }
+      : {}),
+    ...(drawTagsOf(payload).length ? { drawTags: drawTagsOf(payload) } : {}),
+    ...(isTextCardPayload(payload) ? { textCard: true } : {}),
+    ...(payload.variant === 'travel-call' &&
+    typeof payload.countryIso3 === 'string'
+      ? { travelCallCountry: payload.countryIso3 }
       : {}),
     ...(document.isFallback === true ? { isFallback: true } : {}),
   };

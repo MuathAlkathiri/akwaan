@@ -74,11 +74,16 @@ export class BombChallengeLauncher
     // both in one bomb (owner, animals/wild, 2026-12-11). Only items whose
     // Scope declared a presentation are guarded; every other bomb draws as
     // before.
+    //
+    // An item its bank tagged is held apart by its tags alone (draw-tags.ts):
+    // «دولار، غير أمريكا» and the flag of كندا share an answer and may meet.
     subjectGuard: {
       keysOf: (item: MatchSelectableContentItem) =>
-        answerSubjectKeys(item.answerPayload),
+        item.drawTags && !item.subjectPresentation
+          ? item.drawTags.map((tag) => `tag:${tag}`)
+          : answerSubjectKeys(item.answerPayload),
       guards: (item: MatchSelectableContentItem) =>
-        Boolean(item.subjectPresentation),
+        Boolean(item.subjectPresentation || item.drawTags),
     },
   };
 

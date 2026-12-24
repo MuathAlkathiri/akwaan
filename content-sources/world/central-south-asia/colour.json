@@ -1,0 +1,147 @@
+[
+ {
+  "key": "col-tr-istanbul-taxi",
+  "variant": "ride",
+  "prompt": "تذكّر لون تاكسي إسطنبول",
+  "colourTargetPart": "the painted body of the taxi — هيكل التاكسي",
+  "colourName": "أصفر",
+  "expectedHue": [
+   42,
+   56
+  ],
+  "photo": {
+   "search": "yellow taxi Istanbul",
+   "mustShow": "one taxi, whole, in daylight",
+   "mustNotShow": "blue or black taxis, readable plates or faces"
+  },
+  "brief": "تاكسي إسطنبول المشهور أصفر.",
+  "subject": [
+   "إسطنبول",
+   "Istanbul"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Istanbul",
+    "quote": "Yellow (orange) taxis are the most affordable"
+   }
+  ]
+ },
+ {
+  "key": "col-in-jodhpur-houses",
+  "variant": "building",
+  "prompt": "تذكّر لون بيوت جودبور في الهند",
+  "colourTargetPart": "the painted walls of the houses — جدران البيوت",
+  "colourName": "أزرق",
+  "expectedHue": [
+   200,
+   232
+  ],
+  "photo": {
+   "search": "Jodhpur blue houses old city",
+   "mustShow": "the old houses from above or a street of painted walls, by day",
+   "mustNotShow": "the brown fort as the subject, people close up"
+  },
+  "brief": "بيوت جودبور القديمة في الهند زرقا.",
+  "subject": [
+   "جودبور",
+   "Jodhpur"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jodhpur",
+    "quote": "known as the 'Blue City' due to the dominant colour scheme of its buildings in the old town"
+   }
+  ]
+ },
+ {
+  "key": "col-mv-maldives-water",
+  "variant": "nature",
+  "prompt": "تذكّر لون موية المالديف",
+  "colourTargetPart": "the shallow water of the lagoon — الموية",
+  "colourName": "فيروزي",
+  "expectedHue": [
+   168,
+   198
+  ],
+  "photo": {
+   "search": "Maldives lagoon turquoise water",
+   "mustShow": "shallow lagoon water filling at least half of the picture, in sunlight",
+   "mustNotShow": "deep blue sea only, sunset, people in swimwear"
+  },
+  "brief": "موية المالديف قريب من الشاطئ فيروزية.",
+  "subject": [
+   "المالديف",
+   "Maldives"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Maldives",
+    "quote": "impossibly clear turquoise water"
+   }
+  ]
+ },
+ {
+  "key": "col-uz-samarkand-domes",
+  "variant": "building",
+  "prompt": "تذكّر لون قبب سمرقند",
+  "colourTargetPart": "the tiles of the dome — بلاط القبة",
+  "colourName": "فيروزي",
+  "expectedHue": [
+   172,
+   200
+  ],
+  "photo": {
+   "search": "Samarkand turquoise dome Gur-e-Amir",
+   "mustShow": "one big ribbed dome filling much of the picture, by day",
+   "mustNotShow": "people praying, night lighting"
+  },
+  "brief": "قبب سمرقند في أوزبكستان فيروزية.",
+  "subject": [
+   "سمرقند",
+   "Samarkand"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Samarkand",
+    "quote": "a rhapsody of ornate Islamic architecture with turquoise domes"
+   }
+  ]
+ },
+ {
+  "key": "col-ir-saffron-flower",
+  "variant": "nature",
+  "prompt": "تذكّر لون زهرة الزعفران",
+  "colourTargetPart": "the petals, not the red threads — ورق الزهرة",
+  "colourName": "بنفسجي",
+  "expectedHue": [
+   258,
+   300
+  ],
+  "photo": {
+   "search": "saffron crocus flower field Iran",
+   "mustShow": "open saffron flowers close up, petals clearly visible",
+   "mustNotShow": "only the dried red threads, a spice bowl, white or yellow crocuses"
+  },
+  "brief": "زهرة الزعفران بنفسجية، وإيران أشهر بلد يزرعه.",
+  "subject": [
+   "الزعفران",
+   "Saffron"
+  ],
+  "difficulty": "hard",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Saffron",
+    "quote": "Being sterile, the purple flowers of C."
+   }
+  ]
+ }
+]

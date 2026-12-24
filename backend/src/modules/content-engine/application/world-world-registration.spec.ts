@@ -7,7 +7,10 @@ import {
   resolveMediaRequirements,
   TRAVEL_CALL_IMAGE_SLOT,
 } from '../domain/media-requirements';
-import { travelCallPlacesPath } from '../domain/travel-call-places';
+import {
+  readPlaceRecords,
+  travelCallPlacesPath,
+} from '../domain/travel-call-places';
 import { TRAVEL_CALL_MAP_KEYS } from '../../world-content/domain/travel-call-maps';
 import {
   AuthoringContextService,
@@ -75,13 +78,32 @@ describeIf('عالم الدول registration', () => {
 
   it('opens the family exactly where a places list exists', () => {
     const open = scopes.filter((scopeKey) =>
-      familiesOf(scopeKey).some((family) => family.status !== 'paused'),
+      familiesOf(scopeKey).some(
+        (family) => family.familyKey === FAMILY && family.status !== 'paused',
+      ),
     );
     const listed = scopes.filter((scopeKey) =>
       existsSync(join(ROOT, travelCallPlacesPath(scopeKey))),
     );
     expect(open.sort()).toEqual(listed.sort());
-    expect(open.length).toBe(3);
+    expect(open.length).toBe(5);
+    // What the studio offers of a Scope is what its list holds.
+    for (const scopeKey of open)
+      expect({
+        scopeKey,
+        capacity: familiesOf(scopeKey)
+          .filter((family) => family.familyKey === FAMILY)
+          .map((family) => family.capacity),
+      }).toEqual({
+        scopeKey,
+        capacity: [
+          readPlaceRecords(
+            JSON.parse(
+              readFileSync(join(ROOT, travelCallPlacesPath(scopeKey)), 'utf8'),
+            ),
+          ).length,
+        ],
+      });
   });
 
   it('gives every slot of a batch the one family and one required photo', () => {
@@ -112,17 +134,56 @@ describeIf('عالم الدول registration', () => {
     ).toEqual([{ slotKey: TRAVEL_CALL_IMAGE_SLOT, required: true }]);
   });
 
-  it('offers no other challenge in the World yet', () => {
-    for (const scopeKey of scopes)
-      for (const family of familiesOf(scopeKey))
-        for (const [mechanicKey, fit] of Object.entries(
-          family.mechanicFit ?? {},
-        ))
-          expect({ scopeKey, mechanicKey, fit }).toEqual({
-            scopeKey,
-            mechanicKey,
-            fit: mechanicKey === 'travel-call' ? 'EXCELLENT' : 'DO_NOT_FORCE',
-          });
+  it('gives each of the five Scopes its nine families', () => {
+    const fits: Record<string, string> = {
+      [FAMILY]: 'travel-call',
+      'country-capital': 'read-your-opponent',
+      'country-borders': 'read-your-opponent',
+      'country-phrase': 'read-your-opponent',
+      'landmark-place': 'read-your-opponent',
+      'country-numbers': 'closest',
+      'country-line': 'closest',
+      'country-colour-recall': 'closest',
+      'country-currency': 'bomb',
+      'country-flag': 'bomb',
+    };
+    const board = ['travel-call', 'read-your-opponent', 'closest', 'bomb'];
+    const five = scopes.filter((scopeKey) =>
+      existsSync(join(ROOT, travelCallPlacesPath(scopeKey))),
+    );
+    expect(five).toHaveLength(5);
+    for (const scopeKey of five) {
+      const families = familiesOf(scopeKey);
+      expect(families.map((family) => family.familyKey).sort()).toEqual(
+        Object.keys(fits).sort(),
+      );
+      // Each belongs to one challenge of the World's four, and is closed to
+      // the rest.
+      for (const family of families) {
+        expect(family.status).toBe('active');
+        expect({ scopeKey, ...family.mechanicFit }).toEqual({
+          scopeKey,
+          ...Object.fromEntries(
+            board.map((slug) => [
+              slug,
+              slug === fits[family.familyKey] ? 'EXCELLENT' : 'DO_NOT_FORCE',
+            ]),
+          ),
+        });
+      }
+    }
+  });
+
+  it('keeps the other three Scopes on رسالة من المسافر only', () => {
+    // They have no list of any kind yet, so nothing is open in them: neither
+    // the travel family, which waits for its places, nor a question family.
+    for (const scopeKey of ['eastern-europe', 'africa', 'south-america']) {
+      expect(scopes).toContain(scopeKey);
+      expect(familiesOf(scopeKey)).toEqual([]);
+      expect(existsSync(join(ROOT, 'content-sources/world', scopeKey))).toBe(
+        false,
+      );
+    }
   });
 
   it('ships the places with the server image', () => {

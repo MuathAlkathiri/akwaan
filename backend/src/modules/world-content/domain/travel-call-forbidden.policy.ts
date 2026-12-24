@@ -18,8 +18,16 @@ export interface ForbiddenWord {
 const withoutArticle = (word: string): string =>
   /^(ال|لل)./u.test(word) ? word.slice(2) : word;
 
+/**
+ * Everyday words, folded, whose first letter only looks like a prefix:
+ * «بكرة» (tomorrow) is not «ب» and «كرة», nor «كباب» «ك» and «باب».
+ */
+const NEVER_SPLIT: ReadonlySet<string> = new Set(['بكره', 'فكره', 'كباب']);
+
 /** A word as written, and with what Arabic hangs on its front taken off. */
 function readingsOf(word: string): ReadonlySet<string> {
+  if (NEVER_SPLIT.has(word.replace(/^[وف]?(?:ال)?(?=.{4})/u, '')))
+    return new Set([word]);
   const bases = [word];
   if (/^[وفبلك]./u.test(word)) bases.push(word.slice(1));
   // «وبالقاهرة»: joined to the sentence, then to the place.
@@ -30,8 +38,18 @@ function readingsOf(word: string): ReadonlySet<string> {
   return new Set(bases.flatMap((base) => [base, withoutArticle(base)]));
 }
 
+/**
+ * Folded words with their article still on. The folding takes «ال» off the
+ * front of a text, so a word goes in front of it and comes off again.
+ */
 const wordsOf = (text: string): string[] =>
-  normalizeAnswer(text).split(' ').filter(Boolean);
+  normalizeAnswer(`x ${text.replace(/^\s*the\s+/iu, '')}`)
+    .split(' ')
+    .slice(1)
+    .filter(Boolean);
+
+/** «ألمع», «ألمانيا»: that «ال» is the word's own. «مع» is another word. */
+const OWN_AL = /^[أإآ]ل/u;
 
 /** Any mark put inside a word: «ب.ي.ز.ا», «بي/زا», «بي،زا», «new_york». */
 const JOINERS = /[^\p{L}\p{M}\p{N}]/gu;
@@ -69,7 +87,13 @@ export function findForbidden(
   const says = (form: string): boolean => {
     const parts = wordsOf(form);
     if (!parts.length) return false;
-    const bare = parts.map(withoutArticle);
+    const own = form
+      .split(/[^\p{L}\p{M}\p{N}]+/u)
+      .filter(Boolean)
+      .map((word) => OWN_AL.test(word));
+    const bare = parts.map((part, index) =>
+      own[index] ? part : withoutArticle(part),
+    );
     const joined = [parts.join(''), bare.join('')];
     return (
       alone.some((readings) => joined.some((word) => readings.has(word))) ||

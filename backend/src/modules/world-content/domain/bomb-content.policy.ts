@@ -1,3 +1,7 @@
+import {
+  spokenRivalsOf,
+  type SpokenRivals,
+} from '../../../common/utils/spoken-rivals.util';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   ChallengeAnswerMode,
@@ -19,6 +23,12 @@ export const BOMB_MAX_ITEMS = 15;
 /** What a Match plays when the stock allows it (owner, 2026-12-16). */
 export const BOMB_ITEM_COUNT = 15;
 export const BOMB_MAX_ANSWERS = 10;
+/**
+ * A text card can be right in many ways: «دولار، غير أمريكا» takes 26
+ * countries, each with the spellings our players use. Every other item keeps
+ * `BOMB_MAX_ANSWERS`.
+ */
+export const BOMB_TEXT_CARD_MAX_ANSWERS = 80;
 export const BOMB_MAX_ANSWER_LENGTH = 120;
 
 /**
@@ -50,7 +60,26 @@ export interface BombAuthoredItem {
     acceptedAnswers?: string[];
   };
   status?: string;
+  /** Its picture is a text the engine drew (`isTextCardPayload`). */
+  textCard?: boolean;
+  /** `mechanicPayload.drawTags`: its family's bank is a checked list. */
+  drawTags?: readonly string[];
 }
+
+/**
+ * Whether an item is a text card (D-140): its picture is a text the Content
+ * Engine drew, kept as `mechanicPayload.bombTextCard.text`.
+ */
+export function isTextCardPayload(mechanicPayload: unknown): boolean {
+  const text = (
+    mechanicPayload as { bombTextCard?: { text?: unknown } } | null | undefined
+  )?.bombTextCard?.text;
+  return typeof text === 'string' && Boolean(text.trim());
+}
+
+/** The most names an item may accept: a text card's, or everyone else's. */
+export const bombMaxAnswers = (textCard: boolean | undefined): number =>
+  textCard ? BOMB_TEXT_CARD_MAX_ANSWERS : BOMB_MAX_ANSWERS;
 
 export interface BombRuntimeMedia {
   type: 'none' | 'image' | 'audio';
@@ -69,6 +98,8 @@ export interface BombRuntimeItem {
   imageUrl: string;
   altText: string;
   acceptedAnswers: string[];
+  /** Answered with a country or a currency: no other one may win it. */
+  rivals?: SpokenRivals;
 }
 
 /** Every failure surfaces as a coded issue so the admin sees what to fix. */
@@ -188,10 +219,11 @@ export function readBombItem(
   }
 
   const authored = item.answerPayload?.acceptedAnswers ?? [];
-  if (!authored.length || authored.length > BOMB_MAX_ANSWERS) {
+  const maxAnswers = bombMaxAnswers(item.textCard);
+  if (!authored.length || authored.length > maxAnswers) {
     return problem(
       'BOMB_ITEM_ANSWERS_INVALID',
-      `Item ${position} needs 1–${BOMB_MAX_ANSWERS} accepted answers.`,
+      `Item ${position} needs 1–${maxAnswers} accepted answers.`,
     );
   }
 
@@ -226,6 +258,7 @@ export function readBombItem(
     );
   }
 
+  const rivals = spokenRivalsOf(acceptedAnswers, item.drawTags);
   return {
     problems: [],
     value: {
@@ -234,6 +267,7 @@ export function readBombItem(
       imageUrl: media.type === 'image' ? (media.url ?? '') : '',
       altText: media.altText ?? '',
       acceptedAnswers,
+      ...(rivals ? { rivals } : {}),
     },
   };
 }

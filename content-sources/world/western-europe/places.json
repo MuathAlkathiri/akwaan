@@ -1,438 +1,2137 @@
 {
-  "version": 1,
-  "scope": "world.western-europe",
-  "places": [
+ "version": 2,
+ "scope": "world.western-europe",
+ "places": [
+  {
+   "key": "switzerland",
+   "answer": "country",
+   "nameAr": "سويسرا",
+   "nameEn": "Switzerland",
+   "countryAr": "سويسرا",
+   "countryIso3": "CHE",
+   "article": "https://en.wikipedia.org/wiki/Switzerland",
+   "forbidden": [
     {
-      "key": "big-ben",
-      "nameAr": "بيق بن، لندن",
-      "nameEn": "Big Ben, London",
-      "telling": [
-        "بيق بن",
-        "بيغ بن",
-        "بيج بن",
-        "Big Ben"
-      ],
-      "city": {
-        "label": "لندن",
-        "forms": [
-          "London"
-        ]
-      },
-      "countryAr": "بريطانيا",
-      "countryIso3": "GBR",
-      "lat": 51.50067,
-      "lng": -0.12457,
-      "positionSource": "https://www.wikidata.org/wiki/Q41225",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/1802652184",
-        "lat": 51.500704,
-        "lng": -0.124572
-      },
-      "article": "https://en.wikipedia.org/wiki/Big_Ben",
-      "asOf": "2026-12-22"
+     "label": "سويسرا",
+     "forms": [
+      "سويسري",
+      "سويسرية",
+      "سويسريين",
+      "Switzerland",
+      "Swiss"
+     ]
     },
     {
-      "key": "edinburgh-castle",
-      "nameAr": "قلعة إدنبرة",
-      "nameEn": "Edinburgh Castle",
-      "telling": [
-        "قلعة إدنبرة",
-        "Edinburgh Castle"
-      ],
-      "city": {
-        "label": "إدنبرة",
-        "forms": [
-          "Edinburgh"
-        ]
-      },
-      "countryAr": "بريطانيا",
-      "countryIso3": "GBR",
-      "lat": 55.9487,
-      "lng": -3.20073,
-      "positionSource": "https://www.wikidata.org/wiki/Q212065",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/4301292",
-        "lat": 55.948691,
-        "lng": -3.200432
-      },
-      "article": "https://en.wikipedia.org/wiki/Edinburgh_Castle",
-      "asOf": "2026-12-22"
+     "label": "برن",
+     "forms": [
+      "بيرن",
+      "Bern",
+      "Berne"
+     ]
     },
     {
-      "key": "versailles",
-      "nameAr": "قصر فرساي",
-      "nameEn": "Palace of Versailles",
-      "telling": [
-        "فرساي",
-        "Versailles"
-      ],
-      "countryAr": "فرنسا",
-      "countryIso3": "FRA",
-      "lat": 48.804722,
-      "lng": 2.120278,
-      "positionSource": "https://www.wikidata.org/wiki/Q2946",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/1149002",
-        "lat": 48.804425,
-        "lng": 2.120285
-      },
-      "article": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
-      "asOf": "2026-12-22"
+     "label": "الماترهورن",
+     "forms": [
+      "ماترهورن",
+      "Matterhorn"
+     ]
     },
     {
-      "key": "colosseum",
-      "nameAr": "الكولوسيوم، روما",
-      "nameEn": "Colosseum, Rome",
-      "telling": [
-        "الكولوسيوم",
-        "الكولسيوم",
-        "Colosseum",
-        "Coliseum"
-      ],
-      "city": {
-        "label": "روما",
-        "forms": [
-          "Rome",
-          "Roma"
-        ]
-      },
-      "countryAr": "إيطاليا",
-      "countryIso3": "ITA",
-      "lat": 41.890278,
-      "lng": 12.492222,
-      "positionSource": "https://www.wikidata.org/wiki/Q10285",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/1834818",
-        "lat": 41.890257,
-        "lng": 12.492384
-      },
-      "article": "https://en.wikipedia.org/wiki/Colosseum",
-      "asOf": "2026-12-22"
+     "label": "جنيف",
+     "forms": [
+      "Geneva",
+      "انترلاكن",
+      "إنترلاكن",
+      "Interlaken"
+     ]
     },
     {
-      "key": "pisa-tower",
-      "nameAr": "برج بيزا المائل",
-      "nameEn": "Leaning Tower of Pisa",
-      "telling": [
-        "برج بيزا",
-        "المائل",
-        "Leaning Tower"
-      ],
-      "city": {
-        "label": "بيزا",
-        "forms": [
-          "Pisa"
-        ]
-      },
-      "countryAr": "إيطاليا",
-      "countryIso3": "ITA",
-      "lat": 43.72301,
-      "lng": 10.396624,
-      "positionSource": "https://www.wikidata.org/wiki/Q39054",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/12982355",
-        "lat": 43.723016,
-        "lng": 10.396632
-      },
-      "article": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "venice-rialto",
-      "nameAr": "جسر ريالتو، البندقية",
-      "nameEn": "Rialto Bridge, Venice",
-      "telling": [
-        "ريالتو",
-        "Rialto"
-      ],
-      "city": {
-        "label": "البندقية",
-        "forms": [
-          "فينيسيا",
-          "Venice"
-        ]
-      },
-      "countryAr": "إيطاليا",
-      "countryIso3": "ITA",
-      "lat": 45.438008,
-      "lng": 12.335639,
-      "positionSource": "https://www.wikidata.org/wiki/Q52505",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/450089441",
-        "lat": 45.438136,
-        "lng": 12.33579
-      },
-      "article": "https://en.wikipedia.org/wiki/Rialto_Bridge",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "sagrada-familia",
-      "nameAr": "ساغرادا فاميليا، برشلونة",
-      "nameEn": "Sagrada Familia, Barcelona",
-      "telling": [
-        "ساغرادا",
-        "سقرادا",
-        "فاميليا",
-        "Sagrada",
-        "Familia"
-      ],
-      "city": {
-        "label": "برشلونة",
-        "forms": [
-          "Barcelona"
-        ]
-      },
-      "countryAr": "إسبانيا",
-      "countryIso3": "ESP",
-      "lat": 41.40369,
-      "lng": 2.17433,
-      "positionSource": "https://www.wikidata.org/wiki/Q48435",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/9194723",
-        "lat": 41.403505,
-        "lng": 2.174428
-      },
-      "article": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "alhambra",
-      "nameAr": "قصر الحمراء، غرناطة",
-      "nameEn": "Alhambra, Granada",
-      "telling": [
-        "الحمراء",
-        "Alhambra"
-      ],
-      "city": {
-        "label": "غرناطة",
-        "forms": [
-          "Granada"
-        ]
-      },
-      "countryAr": "إسبانيا",
-      "countryIso3": "ESP",
-      "lat": 37.17634,
-      "lng": -3.58821,
-      "positionSource": "https://www.wikidata.org/wiki/Q47476",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/92528618",
-        "lat": 37.176055,
-        "lng": -3.58811
-      },
-      "article": "https://en.wikipedia.org/wiki/Alhambra",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "brandenburg-gate",
-      "nameAr": "بوابة براندنبورغ، برلين",
-      "nameEn": "Brandenburg Gate, Berlin",
-      "telling": [
-        "براندنبورغ",
-        "براندنبورق",
-        "Brandenburg"
-      ],
-      "city": {
-        "label": "برلين",
-        "forms": [
-          "Berlin"
-        ]
-      },
-      "countryAr": "ألمانيا",
-      "countryIso3": "DEU",
-      "lat": 52.516272,
-      "lng": 13.377722,
-      "positionSource": "https://www.wikidata.org/wiki/Q82425",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/518071791",
-        "lat": 52.51627,
-        "lng": 13.377703
-      },
-      "article": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "neuschwanstein",
-      "nameAr": "قلعة نويشفانشتاين",
-      "nameEn": "Neuschwanstein Castle",
-      "telling": [
-        "نويشفانشتاين",
-        "Neuschwanstein"
-      ],
-      "countryAr": "ألمانيا",
-      "countryIso3": "DEU",
-      "lat": 47.557489,
-      "lng": 10.749442,
-      "positionSource": "https://www.wikidata.org/wiki/Q4152",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/221601969",
-        "lat": 47.557552,
-        "lng": 10.749696
-      },
-      "article": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "titisee",
-      "nameAr": "بحيرة تيتيزي",
-      "nameEn": "Titisee Lake",
-      "telling": [
-        "تيتيزي",
-        "Titisee"
-      ],
-      "countryAr": "ألمانيا",
-      "countryIso3": "DEU",
-      "lat": 47.893333,
-      "lng": 8.146111,
-      "positionSource": "https://www.wikidata.org/wiki/Q700097",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/1082712024",
-        "lat": 47.901172,
-        "lng": 8.151727
-      },
-      "article": "https://en.wikipedia.org/wiki/Titisee",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "geneva-fountain",
-      "nameAr": "نافورة جنيف",
-      "nameEn": "Jet d'Eau, Geneva",
-      "telling": [
-        "نافورة جنيف",
-        "Jet d'Eau"
-      ],
-      "city": {
-        "label": "جنيف",
-        "forms": [
-          "Geneva"
-        ]
-      },
-      "countryAr": "سويسرا",
-      "countryIso3": "CHE",
-      "lat": 46.207388,
-      "lng": 6.155904,
-      "positionSource": "https://www.wikidata.org/wiki/Q684661",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/60018172",
-        "lat": 46.207381,
-        "lng": 6.155889
-      },
-      "article": "https://en.wikipedia.org/wiki/Jet_d%27Eau",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "zell-am-see",
-      "nameAr": "زيلامسي",
-      "nameEn": "Zell am See",
-      "telling": [
-        "زيلامسي",
-        "زيلم سي",
-        "Zell am See"
-      ],
-      "countryAr": "النمسا",
-      "countryIso3": "AUT",
-      "lat": 47.323333,
-      "lng": 12.798056,
-      "positionSource": "https://www.wikidata.org/wiki/Q187572",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/945962",
-        "lat": 47.323964,
-        "lng": 12.796316
-      },
-      "article": "https://en.wikipedia.org/wiki/Zell_am_See",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "keukenhof",
-      "nameAr": "حدائق كوكينهوف",
-      "nameEn": "Keukenhof Gardens",
-      "telling": [
-        "كوكينهوف",
-        "Keukenhof"
-      ],
-      "countryAr": "هولندا",
-      "countryIso3": "NLD",
-      "lat": 52.268889,
-      "lng": 4.547222,
-      "positionSource": "https://www.wikidata.org/wiki/Q18769666",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/24463630",
-        "lat": 52.269873,
-        "lng": 4.547257
-      },
-      "article": "https://en.wikipedia.org/wiki/Keukenhof",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "santorini-oia",
-      "nameAr": "سانتوريني (قرية أويا)",
-      "nameEn": "Oia, Santorini",
-      "telling": [
-        "سانتوريني",
-        "أويا",
-        "Santorini",
-        "Oia"
-      ],
-      "countryAr": "اليونان",
-      "countryIso3": "GRC",
-      "lat": 36.46234,
-      "lng": 25.375694,
-      "positionSource": "https://www.wikidata.org/wiki/Q1655349",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/1842740560",
-        "lat": 36.462212,
-        "lng": 25.375726
-      },
-      "article": "https://en.wikipedia.org/wiki/Oia,_Greece",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "acropolis",
-      "nameAr": "أكروبوليس أثينا",
-      "nameEn": "Acropolis of Athens",
-      "telling": [
-        "أكروبوليس",
-        "Acropolis"
-      ],
-      "city": {
-        "label": "أثينا",
-        "forms": [
-          "Athens"
-        ]
-      },
-      "countryAr": "اليونان",
-      "countryIso3": "GRC",
-      "lat": 37.971667,
-      "lng": 23.726111,
-      "positionSource": "https://www.wikidata.org/wiki/Q131013",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/4423249",
-        "lat": 37.971689,
-        "lng": 23.72632
-      },
-      "article": "https://en.wikipedia.org/wiki/Acropolis_of_Athens",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "tromso",
-      "nameAr": "ترومسو",
-      "nameEn": "Tromsø",
-      "telling": [
-        "ترومسو",
-        "Tromsø",
-        "Tromso"
-      ],
-      "countryAr": "النرويج",
-      "countryIso3": "NOR",
-      "lat": 69.651667,
-      "lng": 18.955556,
-      "positionSource": "https://www.wikidata.org/wiki/Q42328401",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/407754",
-        "lat": 69.651635,
-        "lng": 18.955859
-      },
-      "article": "https://en.wikipedia.org/wiki/Troms%C3%B8",
-      "asOf": "2026-12-22"
+     "label": "الشوكولاتة",
+     "forms": [
+      "شوكولاتة",
+      "شوكلت",
+      "شوكولا",
+      "chocolate"
+     ]
     }
-  ]
+   ],
+   "clues": [
+    {
+     "text": "ركبنا قطار يطلع الجبل لين وصلنا الثلج",
+     "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway",
+     "quote": "well above the perennial snow line"
+    },
+    {
+     "text": "شريت سكينة حمرا فيها مقص ومفتاح علب",
+     "source": "https://en.wikipedia.org/wiki/Swiss_Army_knife",
+     "quote": "consumer versions mainly having red plastic handles"
+    },
+    {
+     "text": "رولكس تنصنع هنا",
+     "source": "https://en.wikipedia.org/wiki/Rolex",
+     "quote": "Rolex SA ( ) is a Swiss luxury watchmaker and manufacturer"
+    }
+   ],
+   "photo": {
+    "nameAr": "جبل الماترهورن",
+    "nameEn": "Matterhorn",
+    "article": "https://en.wikipedia.org/wiki/Matterhorn",
+    "mustShow": "the single pointed pyramid-shaped peak with snow, in daylight and clear sky",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other similar peaks"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "austria",
+   "answer": "country",
+   "nameAr": "النمسا",
+   "nameEn": "Austria",
+   "countryAr": "النمسا",
+   "countryIso3": "AUT",
+   "article": "https://en.wikipedia.org/wiki/Austria",
+   "forbidden": [
+    {
+     "label": "النمسا",
+     "forms": [
+      "نمساوي",
+      "نمساوية",
+      "نمساويين",
+      "Austria",
+      "Austrian"
+     ]
+    },
+    {
+     "label": "فيينا",
+     "forms": [
+      "ڤيينا",
+      "Vienna",
+      "Wien"
+     ]
+    },
+    {
+     "label": "هالشتات",
+     "forms": [
+      "هالستات",
+      "Hallstatt"
+     ]
+    },
+    {
+     "label": "سالزبورغ",
+     "forms": [
+      "سالزبورق",
+      "سالزبورج",
+      "Salzburg"
+     ]
+    },
+    {
+     "label": "زيلامسي",
+     "forms": [
+      "زيلامسى",
+      "زيل ام سي",
+      "زيلام سي",
+      "Zell am See"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "كريستال سواروفسكي يطلع من هنا",
+     "source": "https://en.wikipedia.org/wiki/Swarovski",
+     "quote": "is an Austrian luxury goods conglomerate"
+    },
+    {
+     "text": "أرنولد شوارزنيجر أصله من هنا",
+     "source": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger",
+     "quote": "was born on July 30, 1947, in Thal, Styria"
+    },
+    {
+     "text": "أسمهان غنّت «ليالي الأنس» لعاصمتهم",
+     "source": "https://ar.wikipedia.org/wiki/%D8%BA%D8%B1%D8%A7%D9%85_%D9%88%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%85_(%D9%81%D9%84%D9%85)",
+     "quote": "«ليالي الأنس في فيينا»"
+    }
+   ],
+   "photo": {
+    "nameAr": "قرية هالشتات على البحيرة",
+    "nameEn": "Hallstatt",
+    "article": "https://en.wikipedia.org/wiki/Hallstatt",
+    "mustShow": "the village of old houses on the lake shore under steep green mountains, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "netherlands",
+   "answer": "country",
+   "nameAr": "هولندا",
+   "nameEn": "Netherlands",
+   "countryAr": "هولندا",
+   "countryIso3": "NLD",
+   "article": "https://en.wikipedia.org/wiki/Netherlands",
+   "forbidden": [
+    {
+     "label": "هولندا",
+     "forms": [
+      "هولندي",
+      "هولندية",
+      "هولنديين",
+      "Netherlands",
+      "Holland",
+      "Dutch"
+     ]
+    },
+    {
+     "label": "أمستردام",
+     "forms": [
+      "امستردام",
+      "Amsterdam"
+     ]
+    },
+    {
+     "label": "الطواحين",
+     "forms": [
+      "طواحين",
+      "طاحونة",
+      "windmill",
+      "windmills"
+     ]
+    },
+    {
+     "label": "الجبنة",
+     "forms": [
+      "جبنة",
+      "جبن",
+      "cheese"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الدراجات هنا أكثر من الناس",
+     "source": "https://en.wikipedia.org/wiki/Netherlands",
+     "quote": "at least 18 million bicycles, which makes more than one per capita"
+    },
+    {
+     "text": "بالربيع حديقة فيها ملايين التوليب",
+     "source": "https://en.wikipedia.org/wiki/Keukenhof",
+     "quote": "approximately 7 million flower bulbs are planted in the gardens annually"
+    },
+    {
+     "text": "منتخبهم يلبس برتقالي من فوق لتحت",
+     "source": "https://en.wikipedia.org/wiki/Netherlands_national_football_team",
+     "quote": "The Netherlands national football team famously plays in bright orange shirts."
+    }
+   ],
+   "photo": {
+    "nameAr": "طواحين كيندردايك",
+    "nameEn": "Kinderdijk",
+    "article": "https://en.wikipedia.org/wiki/Kinderdijk",
+    "mustShow": "a row of old Dutch windmills along the water, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "belgium",
+   "answer": "country",
+   "nameAr": "بلجيكا",
+   "nameEn": "Belgium",
+   "countryAr": "بلجيكا",
+   "countryIso3": "BEL",
+   "article": "https://en.wikipedia.org/wiki/Belgium",
+   "forbidden": [
+    {
+     "label": "بلجيكا",
+     "forms": [
+      "بلجيكي",
+      "بلجيكية",
+      "بلجيكيين",
+      "Belgium",
+      "Belgian"
+     ]
+    },
+    {
+     "label": "بروكسل",
+     "forms": [
+      "Brussels"
+     ]
+    },
+    {
+     "label": "الساحة الكبرى",
+     "forms": [
+      "الساحة",
+      "ساحة",
+      "Grand Place",
+      "Grand-Place",
+      "square"
+     ]
+    },
+    {
+     "label": "الأتوميوم",
+     "forms": [
+      "أتوميوم",
+      "اتوميوم",
+      "Atomium"
+     ]
+    },
+    {
+     "label": "الشوكولاتة",
+     "forms": [
+      "شوكولاتة",
+      "شوكلت",
+      "شوكولا",
+      "chocolate"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "يقولون البطاطس المقلية اختراعهم، مو فرنسا",
+     "source": "https://en.wikipedia.org/wiki/French_fries",
+     "quote": "The Belgian journalist Jo Gérard claimed"
+    },
+    {
+     "text": "الوافل عندهم أنواع، أكثر من 12",
+     "source": "https://en.wikipedia.org/wiki/Waffle",
+     "quote": "Belgium, which has over a dozen regional varieties"
+    },
+    {
+     "text": "السنافر انرسموا أول مرة هنا",
+     "source": "https://en.wikipedia.org/wiki/The_Smurfs",
+     "quote": "created and introduced as a series of comic characters by the Belgian comics artist Peyo"
+    }
+   ],
+   "photo": {
+    "nameAr": "الساحة الكبرى، بروكسل",
+    "nameEn": "Grand-Place, Brussels",
+    "article": "https://en.wikipedia.org/wiki/Grand-Place",
+    "mustShow": "the wide old square surrounded by tall decorated guild houses and the town hall with its spire, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the Atomium, a flower carpet with words"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "luxembourg",
+   "answer": "country",
+   "nameAr": "لوكسمبورغ",
+   "nameEn": "Luxembourg",
+   "countryAr": "لوكسمبورغ",
+   "countryIso3": "LUX",
+   "article": "https://en.wikipedia.org/wiki/Luxembourg",
+   "forbidden": [
+    {
+     "label": "لوكسمبورغ",
+     "forms": [
+      "لوكسمبورق",
+      "لوكسمبورج",
+      "لكسمبورغ",
+      "لكسمبورق",
+      "Luxembourg",
+      "Luxemburg",
+      "لوكسمبورغي",
+      "لوكسمبورغية",
+      "لوكسمبورغيين",
+      "لوكسمبورقي",
+      "لوكسمبورجي"
+     ]
+    },
+    {
+     "label": "قلعة فياندن",
+     "forms": [
+      "فياندن",
+      "القلعة",
+      "قلعة",
+      "Vianden",
+      "castle"
+     ]
+    },
+    {
+     "label": "الدوقية",
+     "forms": [
+      "دوقية",
+      "Duchy",
+      "Grand Duchy"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الباص والقطار ببلاش للكل",
+     "source": "https://en.wikipedia.org/wiki/Luxembourg",
+     "quote": "became the first country in the world to provide free public transport at a national scale"
+    },
+    {
+     "text": "دولة صغيرة، ومن أغنى دول العالم",
+     "source": "https://en.wikipedia.org/wiki/Luxembourg",
+     "quote": "one of the world's highest PPP-adjusted GDPs per capita"
+    },
+    {
+     "text": "محشورة بين ألمانيا وفرنسا وبلجيكا",
+     "source": "https://en.wikipedia.org/wiki/Luxembourg",
+     "quote": "It is bordered by Belgium to the west and north, Germany to the east, and France to the south"
+    }
+   ],
+   "photo": {
+    "nameAr": "قلعة فياندن",
+    "nameEn": "Vianden Castle",
+    "article": "https://en.wikipedia.org/wiki/Vianden_Castle",
+    "mustShow": "the large pale stone castle on a wooded hill above a small town, whole, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other castles"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "portugal",
+   "answer": "country",
+   "nameAr": "البرتغال",
+   "nameEn": "Portugal",
+   "countryAr": "البرتغال",
+   "countryIso3": "PRT",
+   "article": "https://en.wikipedia.org/wiki/Portugal",
+   "forbidden": [
+    {
+     "label": "البرتغال",
+     "forms": [
+      "برتغالي",
+      "برتغالية",
+      "برتغاليين",
+      "Portugal",
+      "Portuguese"
+     ]
+    },
+    {
+     "label": "لشبونة",
+     "forms": [
+      "Lisbon",
+      "Lisboa"
+     ]
+    },
+    {
+     "label": "برج بيليم",
+     "forms": [
+      "بيليم",
+      "Belem",
+      "Belém"
+     ]
+    },
+    {
+     "label": "رونالدو",
+     "forms": [
+      "كريستيانو",
+      "الدون",
+      "Ronaldo",
+      "Cristiano",
+      "CR7"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "البيوت من برا ملبّسة بلاط مرسوم",
+     "source": "https://en.wikipedia.org/wiki/Azulejo",
+     "quote": "decorating the façades of their houses with azulejos"
+    },
+    {
+     "text": "البرازيل تتكلم لغتنا",
+     "source": "https://en.wikipedia.org/wiki/Portuguese_language",
+     "quote": "It is the official language of eight countries — Portugal, Brazil"
+    },
+    {
+     "text": "اللي يصيح «سيييو» بعد القول من هنا",
+     "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
+     "quote": "This trademark celebration has been dubbed the \"Siu\" or \"siuuu\" in the media."
+    }
+   ],
+   "photo": {
+    "nameAr": "برج بيليم",
+    "nameEn": "Belém Tower",
+    "article": "https://en.wikipedia.org/wiki/Bel%C3%A9m_Tower",
+    "mustShow": "the small white stone tower standing at the edge of the river, whole and in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "monaco",
+   "answer": "country",
+   "nameAr": "موناكو",
+   "nameEn": "Monaco",
+   "countryAr": "موناكو",
+   "countryIso3": "MCO",
+   "article": "https://en.wikipedia.org/wiki/Monaco",
+   "forbidden": [
+    {
+     "label": "موناكو",
+     "forms": [
+      "موناكوي",
+      "Monaco",
+      "موناكويين"
+     ]
+    },
+    {
+     "label": "مونت كارلو",
+     "forms": [
+      "مونتي كارلو",
+      "كارلو",
+      "Monte Carlo"
+     ]
+    },
+    {
+     "label": "ميناء هرقل",
+     "forms": [
+      "هرقل",
+      "الميناء",
+      "ميناء",
+      "Port Hercules",
+      "port",
+      "harbour"
+     ]
+    },
+    {
+     "label": "الريفييرا",
+     "forms": [
+      "ريفييرا",
+      "Riviera"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الدولة كلها كيلوين مربع",
+     "source": "https://en.wikipedia.org/wiki/Monaco",
+     "quote": "an area of 2.08 km2 (0.80 sq mi)"
+    },
+    {
+     "text": "ناديهم بالدوري الفرنسي، وهم مو فرنسا",
+     "source": "https://en.wikipedia.org/wiki/AS_Monaco_FC",
+     "quote": "Although not in France, due to the small size of Monaco"
+    },
+    {
+     "text": "سيارات الفورمولا تتسابق بشوارع المدينة",
+     "source": "https://en.wikipedia.org/wiki/Monaco_Grand_Prix",
+     "quote": "The race is held on a narrow course laid out in the streets of Monaco"
+    }
+   ],
+   "photo": {
+    "nameAr": "ميناء هرقل",
+    "nameEn": "Port Hercules",
+    "article": "https://en.wikipedia.org/wiki/Port_Hercules",
+    "mustShow": "the harbour full of white yachts with tall apartment buildings climbing the hill behind, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the casino, race barriers"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "greece",
+   "answer": "country",
+   "nameAr": "اليونان",
+   "nameEn": "Greece",
+   "countryAr": "اليونان",
+   "countryIso3": "GRC",
+   "article": "https://en.wikipedia.org/wiki/Greece",
+   "forbidden": [
+    {
+     "label": "اليونان",
+     "forms": [
+      "يوناني",
+      "يونانية",
+      "يونانيين",
+      "الإغريق",
+      "Greece",
+      "Greek",
+      "إغريقي"
+     ]
+    },
+    {
+     "label": "أثينا",
+     "forms": [
+      "اثينا",
+      "Athens"
+     ]
+    },
+    {
+     "label": "سانتوريني",
+     "forms": [
+      "Santorini",
+      "أويا",
+      "Oia"
+     ]
+    },
+    {
+     "label": "ميكونوس",
+     "forms": [
+      "Mykonos"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "من جزيرة لجزيرة بالعبّارة",
+     "source": "https://en.wikipedia.org/wiki/Santorini",
+     "quote": "Santorini is also connected by ferry with Piraeus on a daily basis all year long"
+    },
+    {
+     "text": "الزبادي حقهم ثخين مرة، قريب من اللبنة",
+     "source": "https://en.wikipedia.org/wiki/Strained_yogurt",
+     "quote": "Labneh is a strained yogurt thicker than Greek yogurt."
+    },
+    {
+     "text": "الأولمبياد أول ما بدت، بدت هنا",
+     "source": "https://en.wikipedia.org/wiki/Olympic_Games",
+     "quote": "the ancient Olympic Games, held in Olympia, Greece"
+    }
+   ],
+   "photo": {
+    "nameAr": "بيوت سانتوريني البيضا",
+    "nameEn": "Oia Santorini",
+    "article": "https://en.wikipedia.org/wiki/Oia,_Greece",
+    "mustShow": "white cube houses stepping down a cliff above the blue sea, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, close views of church domes with crosses"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "sweden",
+   "answer": "country",
+   "nameAr": "السويد",
+   "nameEn": "Sweden",
+   "countryAr": "السويد",
+   "countryIso3": "SWE",
+   "article": "https://en.wikipedia.org/wiki/Sweden",
+   "forbidden": [
+    {
+     "label": "السويد",
+     "forms": [
+      "سويدي",
+      "سويدية",
+      "سويديين",
+      "Sweden",
+      "Swedish"
+     ]
+    },
+    {
+     "label": "ستوكهولم",
+     "forms": [
+      "Stockholm"
+     ]
+    },
+    {
+     "label": "إيكيا",
+     "forms": [
+      "ايكيا",
+      "أيكيا",
+      "IKEA",
+      "Ikea"
+     ]
+    },
+    {
+     "label": "الفايكنج",
+     "forms": [
+      "فايكنج",
+      "Viking"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "كل شتا يبنون فندق كامل من الثلج",
+     "source": "https://en.wikipedia.org/wiki/Icehotel_(Jukkasj%C3%A4rvi)",
+     "quote": "It is rebuilt each year with snow and ice in the village of Jukkasjärvi"
+    },
+    {
+     "text": "إبراهيموفيتش انولد هنا",
+     "source": "https://en.wikipedia.org/wiki/Zlatan_Ibrahimovi%C4%87",
+     "quote": "Ibrahimović was born in Malmö, Sweden"
+    },
+    {
+     "text": "المحل الأزرق اللي تركّب أثاثه بنفسك من هنا",
+     "source": "https://en.wikipedia.org/wiki/IKEA",
+     "quote": "a multinational conglomerate founded in Sweden that designs and sells ready-to-assemble furniture"
+    }
+   ],
+   "photo": {
+    "nameAr": "مبنى دار بلدية ستوكهولم",
+    "nameEn": "Stockholm City Hall",
+    "article": "https://en.wikipedia.org/wiki/Stockholm_City_Hall",
+    "mustShow": "the red brick building with its tall square tower beside the water, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "norway",
+   "answer": "country",
+   "nameAr": "النرويج",
+   "nameEn": "Norway",
+   "countryAr": "النرويج",
+   "countryIso3": "NOR",
+   "article": "https://en.wikipedia.org/wiki/Norway",
+   "forbidden": [
+    {
+     "label": "النرويج",
+     "forms": [
+      "نرويجي",
+      "نرويجية",
+      "نرويجيين",
+      "Norway",
+      "Norwegian"
+     ]
+    },
+    {
+     "label": "أوسلو",
+     "forms": [
+      "اوسلو",
+      "Oslo"
+     ]
+    },
+    {
+     "label": "المضيق",
+     "forms": [
+      "مضيق",
+      "الفيورد",
+      "فيورد",
+      "fjord",
+      "Geiranger"
+     ]
+    },
+    {
+     "label": "الفايكنج",
+     "forms": [
+      "فايكنج",
+      "Viking"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "بالصيف فيه أماكن الشمس ما تغيب فيها أبد",
+     "source": "https://en.wikipedia.org/wiki/Midnight_sun",
+     "quote": "experience midnight sun from late May to mid-July"
+    },
+    {
+     "text": "سمك السلمون اللي بالسوشي يجي من هنا",
+     "source": "https://en.wikipedia.org/wiki/Salmon_as_food",
+     "quote": "with the introduction of parasite-free Norwegian salmon in the late 1980s"
+    },
+    {
+     "text": "هالاند من هنا، اللي ما يشبع أهداف",
+     "source": "https://en.wikipedia.org/wiki/Erling_Haaland",
+     "quote": "is a Norwegian professional footballer"
+    }
+   ],
+   "photo": {
+    "nameAr": "مضيق غايرانغر",
+    "nameEn": "Geirangerfjord",
+    "article": "https://en.wikipedia.org/wiki/Geirangerfjord",
+    "mustShow": "a narrow deep-blue arm of the sea between very steep green mountains, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "denmark",
+   "answer": "country",
+   "nameAr": "الدنمارك",
+   "nameEn": "Denmark",
+   "countryAr": "الدنمارك",
+   "countryIso3": "DNK",
+   "article": "https://en.wikipedia.org/wiki/Denmark",
+   "forbidden": [
+    {
+     "label": "الدنمارك",
+     "forms": [
+      "دنماركي",
+      "دنماركية",
+      "دنماركيين",
+      "الدانمارك",
+      "Denmark",
+      "Danish"
+     ]
+    },
+    {
+     "label": "كوبنهاجن",
+     "forms": [
+      "كوبنهاقن",
+      "كوبنهاغن",
+      "Copenhagen"
+     ]
+    },
+    {
+     "label": "نيهافن",
+     "forms": [
+      "البيوت الملونة",
+      "Nyhavn"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "مكعبات الليقو أصلها من هنا",
+     "source": "https://en.wikipedia.org/wiki/Lego",
+     "quote": "a privately held company based in Billund, Denmark"
+    },
+    {
+     "text": "زبدة لورباك شغلهم",
+     "source": "https://en.wikipedia.org/wiki/Lurpak",
+     "quote": "Lurpak is a Danish brand of butter owned by Arla Foods."
+    },
+    {
+     "text": "بسكوت العلبة الزرقا اللي تصير علبة خياطة",
+     "source": "https://en.wikipedia.org/wiki/Butter_cookie",
+     "quote": "frequent reuse as a household storage container, particularly for sewing supplies"
+    }
+   ],
+   "photo": {
+    "nameAr": "بيوت نيهافن الملونة",
+    "nameEn": "Nyhavn",
+    "article": "https://en.wikipedia.org/wiki/Nyhavn",
+    "mustShow": "the row of brightly coloured old townhouses along the canal with wooden boats, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "finland",
+   "answer": "country",
+   "nameAr": "فنلندا",
+   "nameEn": "Finland",
+   "countryAr": "فنلندا",
+   "countryIso3": "FIN",
+   "article": "https://en.wikipedia.org/wiki/Finland",
+   "forbidden": [
+    {
+     "label": "فنلندا",
+     "forms": [
+      "فنلندي",
+      "فنلندية",
+      "فنلنديين",
+      "Finland",
+      "Finnish"
+     ]
+    },
+    {
+     "label": "هلسنكي",
+     "forms": [
+      "Helsinki"
+     ]
+    },
+    {
+     "label": "قلعة أولافينلينا",
+     "forms": [
+      "القلعة",
+      "قلعة",
+      "castle",
+      "Olavinlinna"
+     ]
+    },
+    {
+     "label": "سانتا",
+     "forms": [
+      "بابا نويل",
+      "Santa"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "عندهم أكثر من مليونين ساونا",
+     "source": "https://en.wikipedia.org/wiki/Sauna",
+     "quote": "There are at least 2 million saunas in Finland"
+    },
+    {
+     "text": "لعبة الطيور الزعلانة طلعت من هنا",
+     "source": "https://en.wikipedia.org/wiki/Angry_Birds",
+     "quote": "created by Finnish game designer Jaakko Iisalo"
+    },
+    {
+     "text": "جوال أبو ثعبان القديم، شركته من هنا",
+     "source": "https://en.wikipedia.org/wiki/Nokia",
+     "quote": "Nokia Corporation is a Finnish multinational telecommunications"
+    }
+   ],
+   "photo": {
+    "nameAr": "قلعة أولافينلينا",
+    "nameEn": "Olavinlinna",
+    "article": "https://en.wikipedia.org/wiki/Olavinlinna",
+    "mustShow": "the grey stone castle with round towers on a rock in the middle of the water, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "iceland",
+   "answer": "country",
+   "nameAr": "آيسلندا",
+   "nameEn": "Iceland",
+   "countryAr": "آيسلندا",
+   "countryIso3": "ISL",
+   "article": "https://en.wikipedia.org/wiki/Iceland",
+   "forbidden": [
+    {
+     "label": "آيسلندا",
+     "forms": [
+      "ايسلندا",
+      "أيسلندا",
+      "آيسلندي",
+      "أيسلندي",
+      "Iceland",
+      "Icelandic",
+      "آيسلندية",
+      "آيسلنديين"
+     ]
+    },
+    {
+     "label": "ريكيافيك",
+     "forms": [
+      "ريكيافك",
+      "Reykjavik",
+      "Reykjavík"
+     ]
+    },
+    {
+     "label": "النافورة الحارة",
+     "forms": [
+      "الفوارة",
+      "فوارة",
+      "geyser",
+      "Strokkur"
+     ]
+    },
+    {
+     "label": "البراكين",
+     "forms": [
+      "بركان",
+      "براكين",
+      "volcano"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "مويه حارة تنفجر من الأرض كل كم دقيقة",
+     "source": "https://en.wikipedia.org/wiki/Strokkur",
+     "quote": "It typically erupts every 6–10 minutes."
+    },
+    {
+     "text": "نسبح ببركة زرقا حارة والجو برد",
+     "source": "https://en.wikipedia.org/wiki/Blue_Lagoon_(geothermal_spa)",
+     "quote": "The water temperature in the bathing and swimming area of the lagoon averages 37–39 °C"
+    },
+    {
+     "text": "حارسهم صد بلنتي ميسي بكأس العالم",
+     "source": "https://en.wikipedia.org/wiki/Hannes_%C3%9E%C3%B3r_Halld%C3%B3rsson",
+     "quote": "Hannes saved a penalty kick from Argentina's Lionel Messi"
+    }
+   ],
+   "photo": {
+    "nameAr": "فوارة ستروكور",
+    "nameEn": "Strokkur",
+    "article": "https://en.wikipedia.org/wiki/Strokkur",
+    "mustShow": "a tall column of boiling water shooting up from the ground, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "cyprus",
+   "answer": "country",
+   "nameAr": "قبرص",
+   "nameEn": "Cyprus",
+   "countryAr": "قبرص",
+   "countryIso3": "CYP",
+   "article": "https://en.wikipedia.org/wiki/Cyprus",
+   "forbidden": [
+    {
+     "label": "قبرص",
+     "forms": [
+      "قبرصي",
+      "قبرصية",
+      "قبارصة",
+      "Cyprus",
+      "Cypriot"
+     ]
+    },
+    {
+     "label": "نيقوسيا",
+     "forms": [
+      "Nicosia"
+     ]
+    },
+    {
+     "label": "صخرة أفروديت",
+     "forms": [
+      "الصخرة",
+      "صخرة",
+      "Petra tou Romiou",
+      "Aphrodite"
+     ]
+    },
+    {
+     "label": "ليماسول",
+     "forms": [
+      "لارنكا",
+      "Limassol",
+      "Larnaca"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "المقود هنا يمين، والسواقة على اليسار",
+     "source": "https://en.wikipedia.org/wiki/Cyprus",
+     "quote": "vehicles drive on the left-hand side of the road"
+    },
+    {
+     "text": "جزيرة قريبة من لبنان مرة",
+     "source": "https://en.wikipedia.org/wiki/Cyprus",
+     "quote": "an island country in the eastern Mediterranean Sea, located off the coast of the Levant mainland"
+    },
+    {
+     "text": "جبنة الحلوم أصلها من هنا",
+     "source": "https://en.wikipedia.org/wiki/Halloumi",
+     "quote": "Halloumi, or haloumi, is a cheese originating from Cyprus."
+    }
+   ],
+   "photo": {
+    "nameAr": "صخرة أفروديت بالبحر",
+    "nameEn": "Petra tou Romiou",
+    "article": "https://en.wikipedia.org/wiki/Petra_tou_Romiou",
+    "mustShow": "the big sea rock just off a pebble beach with blue water, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "malta",
+   "answer": "country",
+   "nameAr": "مالطا",
+   "nameEn": "Malta",
+   "countryAr": "مالطا",
+   "countryIso3": "MLT",
+   "article": "https://en.wikipedia.org/wiki/Malta",
+   "forbidden": [
+    {
+     "label": "مالطا",
+     "forms": [
+      "مالطي",
+      "مالطية",
+      "مالطيين",
+      "Malta",
+      "Maltese"
+     ]
+    },
+    {
+     "label": "فاليتا",
+     "forms": [
+      "فاليتّا",
+      "Valletta"
+     ]
+    },
+    {
+     "label": "مارساشلوك",
+     "forms": [
+      "مارساكسلوك",
+      "Marsaxlokk"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "بلكوناتهم خشب مقفلة، تذكرنا برواشين جدة",
+     "source": "https://en.wikipedia.org/wiki/Gallarija",
+     "quote": "consisting of an ornate closed wooden balcony"
+    },
+    {
+     "text": "ناس كثير يجون هنا يتعلمون إنجليزي",
+     "source": "https://businessnow.mt/80946-foreign-students-attended-english-language-courses-in-2024-nso/",
+     "quote": "80,946 foreign students attended English language courses in 2024"
+    },
+    {
+     "text": "لغتهم أصلها عربي، وتنكتب بحروف لاتينية",
+     "source": "https://en.wikipedia.org/wiki/Maltese_language",
+     "quote": "derived from late medieval Sicilian Arabic"
+    }
+   ],
+   "photo": {
+    "nameAr": "قوارب مارساشلوك",
+    "nameEn": "Marsaxlokk",
+    "article": "https://en.wikipedia.org/wiki/Marsaxlokk",
+    "mustShow": "small wooden fishing boats painted in bright blue, yellow and red in a calm harbour, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, a church as the main thing"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "big-ben",
+   "answer": "landmark",
+   "nameAr": "بيق بن، لندن",
+   "nameEn": "Big Ben, London",
+   "telling": [
+    "بيق بن",
+    "بيغ بن",
+    "بيج بن",
+    "Big Ben"
+   ],
+   "city": {
+    "label": "لندن",
+    "forms": [
+     "London"
+    ]
+   },
+   "countryAr": "بريطانيا",
+   "countryIso3": "GBR",
+   "lat": 51.50067,
+   "lng": -0.12457,
+   "positionSource": "https://www.wikidata.org/wiki/Q41225",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/node/1802652184",
+    "lat": 51.500704,
+    "lng": -0.124572
+   },
+   "article": "https://en.wikipedia.org/wiki/Big_Ben",
+   "forbidden": [
+    {
+     "label": "بيق بن",
+     "forms": [
+      "بيغ بن",
+      "بيج بن",
+      "Big Ben"
+     ]
+    },
+    {
+     "label": "لندن",
+     "forms": [
+      "London",
+      "لندني"
+     ]
+    },
+    {
+     "label": "بريطانيا",
+     "forms": [
+      "بريطاني",
+      "بريطانية",
+      "إنجلترا",
+      "انجلترا",
+      "انجليزي",
+      "Britain",
+      "British",
+      "England",
+      "English",
+      "UK",
+      "بريطانيين",
+      "إنجليزية",
+      "إنجليز",
+      "اسكتلندا",
+      "اسكتلندي",
+      "United Kingdom",
+      "Scotland",
+      "Scottish",
+      "انقليز",
+      "انقليزي"
+     ]
+    },
+    {
+     "label": "برج الساعة",
+     "forms": [
+      "الساعة",
+      "ساعة",
+      "برج",
+      "clock",
+      "tower",
+      "أبراج",
+      "برجين",
+      "برجان",
+      "برجا",
+      "بروج",
+      "ناطحة",
+      "ناطحات",
+      "towers",
+      "skyscraper"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "المترو هنا أقدم مترو تحت الأرض بالعالم",
+     "source": "https://en.wikipedia.org/wiki/London_Underground",
+     "quote": "the world's first underground passenger railway"
+    },
+    {
+     "text": "الباصات حمرا وبدورين",
+     "source": "https://en.wikipedia.org/wiki/Double-decker_bus",
+     "quote": "The red double-decker buses in London have become a national symbol of England."
+    },
+    {
+     "text": "هارودز قريب، وأمي ما تبي تطلع منه",
+     "source": "https://en.wikipedia.org/wiki/Harrods",
+     "quote": "Harrods is a luxury department store on Brompton Road in Knightsbridge, London"
+    }
+   ],
+   "photo": {
+    "nameAr": "بيق بن، لندن",
+    "nameEn": "Big Ben",
+    "article": "https://en.wikipedia.org/wiki/Big_Ben",
+    "mustShow": "the clock tower with its gilded clock face, whole, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "edinburgh-castle",
+   "answer": "landmark",
+   "nameAr": "قلعة إدنبرة",
+   "nameEn": "Edinburgh Castle",
+   "telling": [
+    "قلعة إدنبرة",
+    "Edinburgh Castle"
+   ],
+   "city": {
+    "label": "إدنبرة",
+    "forms": [
+     "Edinburgh"
+    ]
+   },
+   "countryAr": "بريطانيا",
+   "countryIso3": "GBR",
+   "lat": 55.9487,
+   "lng": -3.20073,
+   "positionSource": "https://www.wikidata.org/wiki/Q212065",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/4301292",
+    "lat": 55.948691,
+    "lng": -3.200432
+   },
+   "article": "https://en.wikipedia.org/wiki/Edinburgh_Castle",
+   "forbidden": [
+    {
+     "label": "قلعة إدنبرة",
+     "forms": [
+      "القلعة",
+      "قلعة",
+      "castle",
+      "Edinburgh Castle",
+      "قلاع",
+      "قلعتين",
+      "حصن",
+      "حصون",
+      "castles",
+      "citadel",
+      "fortress"
+     ]
+    },
+    {
+     "label": "إدنبرة",
+     "forms": [
+      "ادنبرة",
+      "Edinburgh"
+     ]
+    },
+    {
+     "label": "اسكتلندا",
+     "forms": [
+      "سكوتلندا",
+      "اسكتلندي",
+      "Scotland",
+      "Scottish"
+     ]
+    },
+    {
+     "label": "بريطانيا",
+     "forms": [
+      "بريطاني",
+      "بريطانية",
+      "إنجلترا",
+      "انجلترا",
+      "انجليزي",
+      "Britain",
+      "British",
+      "England",
+      "English",
+      "UK",
+      "بريطانيين",
+      "إنجليزية",
+      "إنجليز",
+      "United Kingdom",
+      "انقليز",
+      "انقليزي"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "بالشارع واحد يعزف على القربة",
+     "source": "https://en.wikipedia.org/wiki/Great_Highland_bagpipe",
+     "quote": "a type of bagpipe native to Scotland"
+    },
+    {
+     "text": "حنا فوق صخرة كانت بركان من ملايين السنين",
+     "source": "https://en.wikipedia.org/wiki/Edinburgh_Castle",
+     "quote": "The castle stands upon the plug of an extinct volcano"
+    },
+    {
+     "text": "اللي كتبت «هاري بوتر» عاشت وكتبت بهالمدينة",
+     "source": "https://en.wikipedia.org/wiki/J._K._Rowling",
+     "quote": "Rowling moved with her daughter to Edinburgh, Scotland"
+    }
+   ],
+   "photo": {
+    "nameAr": "قلعة إدنبرة",
+    "nameEn": "Edinburgh Castle",
+    "article": "https://en.wikipedia.org/wiki/Edinburgh_Castle",
+    "mustShow": "the castle on top of its dark volcanic rock above the city, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "versailles",
+   "answer": "landmark",
+   "nameAr": "قصر فرساي",
+   "nameEn": "Palace of Versailles",
+   "telling": [
+    "فرساي",
+    "Versailles"
+   ],
+   "countryAr": "فرنسا",
+   "countryIso3": "FRA",
+   "lat": 48.804722,
+   "lng": 2.120278,
+   "positionSource": "https://www.wikidata.org/wiki/Q2946",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/1149002",
+    "lat": 48.804425,
+    "lng": 2.120285
+   },
+   "article": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
+   "forbidden": [
+    {
+     "label": "قصر فرساي",
+     "forms": [
+      "فرساي",
+      "Versailles",
+      "قصور",
+      "قصرين",
+      "palaces"
+     ]
+    },
+    {
+     "label": "باريس",
+     "forms": [
+      "Paris"
+     ]
+    },
+    {
+     "label": "فرنسا",
+     "forms": [
+      "فرنسي",
+      "فرنسية",
+      "فرنسيين",
+      "France",
+      "French"
+     ]
+    },
+    {
+     "label": "القصر",
+     "forms": [
+      "قصر",
+      "palace"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "النوافير بالحديقة تشتغل كلها مع بعض",
+     "source": "https://en.wikipedia.org/wiki/Gardens_of_Versailles",
+     "quote": "during which all the fountains in the gardens are in full play"
+    },
+    {
+     "text": "قاعة طويلة كلها مرايا",
+     "source": "https://en.wikipedia.org/wiki/Hall_of_Mirrors",
+     "quote": "one of the most emblematic rooms in the royal Palace of Versailles"
+    },
+    {
+     "text": "خلصنا ورجعنا المدينة نشوف برج إيفل",
+     "source": "https://en.wikipedia.org/wiki/Hall_of_Mirrors",
+     "quote": "in the royal Palace of Versailles near Paris, France"
+    }
+   ],
+   "photo": {
+    "nameAr": "قصر فرساي",
+    "nameEn": "Versailles palace",
+    "article": "https://en.wikipedia.org/wiki/Palace_of_Versailles",
+    "mustShow": "the palace front with its gilded roofs or the palace seen across its formal gardens, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "colosseum",
+   "answer": "landmark",
+   "nameAr": "الكولوسيوم، روما",
+   "nameEn": "Colosseum, Rome",
+   "telling": [
+    "الكولوسيوم",
+    "الكولسيوم",
+    "Colosseum",
+    "Coliseum"
+   ],
+   "city": {
+    "label": "روما",
+    "forms": [
+     "Rome",
+     "Roma"
+    ]
+   },
+   "countryAr": "إيطاليا",
+   "countryIso3": "ITA",
+   "lat": 41.890278,
+   "lng": 12.492222,
+   "positionSource": "https://www.wikidata.org/wiki/Q10285",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/1834818",
+    "lat": 41.890257,
+    "lng": 12.492384
+   },
+   "article": "https://en.wikipedia.org/wiki/Colosseum",
+   "forbidden": [
+    {
+     "label": "مدرج الكولوسيوم",
+     "forms": [
+      "الكولوسيوم",
+      "الكولسيوم",
+      "المدرج",
+      "مدرج",
+      "Colosseum",
+      "Coliseum",
+      "مدرجات",
+      "مسرح",
+      "ملعب",
+      "ملاعب",
+      "stadium",
+      "arena",
+      "amphitheatre"
+     ]
+    },
+    {
+     "label": "روما",
+     "forms": [
+      "Rome",
+      "Roma"
+     ]
+    },
+    {
+     "label": "إيطاليا",
+     "forms": [
+      "ايطاليا",
+      "إيطالي",
+      "إيطالية",
+      "طليان",
+      "Italy",
+      "Italian",
+      "إيطاليين"
+     ]
+    },
+    {
+     "label": "بيتزا",
+     "forms": [
+      "pizza"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "خلصنا الجولة وأكلنا جيلاتو",
+     "source": "https://en.wikipedia.org/wiki/Gelato",
+     "quote": "a specific type of ice cream of Italian origin"
+    },
+    {
+     "text": "رمينا عملة بالنافورة عشان نرجع مرة ثانية",
+     "source": "https://en.wikipedia.org/wiki/Trevi_Fountain",
+     "quote": "throwing a coin into the fountain before leaving \"the eternal city\""
+    },
+    {
+     "text": "هنا كانوا المصارعين يتقاتلون والناس تتفرج",
+     "source": "https://en.wikipedia.org/wiki/Colosseum",
+     "quote": "it was used for gladiatorial contests and public spectacles"
+    }
+   ],
+   "photo": {
+    "nameAr": "الكولوسيوم، روما",
+    "nameEn": "Colosseum",
+    "article": "https://en.wikipedia.org/wiki/Colosseum",
+    "mustShow": "the whole broken oval wall of the ancient arena with its rows of arches, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "pisa-tower",
+   "answer": "landmark",
+   "nameAr": "برج بيزا المائل",
+   "nameEn": "Leaning Tower of Pisa",
+   "telling": [
+    "برج بيزا",
+    "المائل",
+    "Leaning Tower"
+   ],
+   "city": {
+    "label": "بيزا",
+    "forms": [
+     "Pisa"
+    ]
+   },
+   "countryAr": "إيطاليا",
+   "countryIso3": "ITA",
+   "lat": 43.72301,
+   "lng": 10.396624,
+   "positionSource": "https://www.wikidata.org/wiki/Q39054",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/12982355",
+    "lat": 43.723016,
+    "lng": 10.396632
+   },
+   "article": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+   "forbidden": [
+    {
+     "label": "برج بيزا",
+     "forms": [
+      "البرج",
+      "برج",
+      "المائل",
+      "tower",
+      "Leaning Tower",
+      "أبراج",
+      "برجين",
+      "برجان",
+      "برجا",
+      "بروج",
+      "ناطحة",
+      "ناطحات",
+      "towers",
+      "skyscraper"
+     ]
+    },
+    {
+     "label": "بيزا",
+     "forms": [
+      "Pisa"
+     ]
+    },
+    {
+     "label": "إيطاليا",
+     "forms": [
+      "ايطاليا",
+      "إيطالي",
+      "إيطالية",
+      "طليان",
+      "Italy",
+      "Italian",
+      "إيطاليين"
+     ]
+    },
+    {
+     "label": "مايل",
+     "forms": [
+      "يميل",
+      "ميلان",
+      "leaning",
+      "tilt"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الدرج يلف ويلف، قريب 300 عتبة",
+     "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+     "quote": "Number of steps to the top: 296"
+    },
+    {
+     "text": "جاليليو انولد بهالمدينة",
+     "source": "https://en.wikipedia.org/wiki/Galileo_Galilei",
+     "quote": "He was born in Pisa"
+    },
+    {
+     "text": "كان بيطيح، وسنين وهم يعدلون فيه",
+     "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+     "quote": "The structure was stabilized by remedial work between 1993 and 2001"
+    }
+   ],
+   "photo": {
+    "nameAr": "برج بيزا المائل",
+    "nameEn": "Leaning Tower of Pisa",
+    "article": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "mustShow": "the whole white tower with its visible tilt, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, people posing as if holding the tower"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "venice-rialto",
+   "answer": "landmark",
+   "nameAr": "جسر ريالتو، البندقية",
+   "nameEn": "Rialto Bridge, Venice",
+   "telling": [
+    "ريالتو",
+    "Rialto"
+   ],
+   "city": {
+    "label": "البندقية",
+    "forms": [
+     "فينيسيا",
+     "Venice"
+    ]
+   },
+   "countryAr": "إيطاليا",
+   "countryIso3": "ITA",
+   "lat": 45.438008,
+   "lng": 12.335639,
+   "positionSource": "https://www.wikidata.org/wiki/Q52505",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/450089441",
+    "lat": 45.438136,
+    "lng": 12.33579
+   },
+   "article": "https://en.wikipedia.org/wiki/Rialto_Bridge",
+   "forbidden": [
+    {
+     "label": "جسر ريالتو",
+     "forms": [
+      "ريالتو",
+      "جسر",
+      "Rialto",
+      "bridge",
+      "جسور",
+      "جسرين",
+      "كوبري",
+      "كباري",
+      "bridges"
+     ]
+    },
+    {
+     "label": "البندقية",
+     "forms": [
+      "فينيسيا",
+      "فينيس",
+      "Venice",
+      "Venezia"
+     ]
+    },
+    {
+     "label": "إيطاليا",
+     "forms": [
+      "ايطاليا",
+      "إيطالي",
+      "إيطالية",
+      "طليان",
+      "Italy",
+      "Italian",
+      "إيطاليين"
+     ]
+    },
+    {
+     "label": "الجندول",
+     "forms": [
+      "جندول",
+      "قوارب",
+      "قارب",
+      "gondola"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "المحلات مليانة أقنعة للحفلات",
+     "source": "https://en.wikipedia.org/wiki/Venice",
+     "quote": "\"City of Masks\""
+    },
+    {
+     "text": "ما فيه ولا سيارة، كل المشاوير على المويه",
+     "source": "https://en.wikipedia.org/wiki/Venice",
+     "quote": "Venice is Europe's largest urban car-free area"
+    },
+    {
+     "text": "سوّاق المركب لابس فانيلة مخططة ويجدّف",
+     "source": "https://en.wikipedia.org/wiki/Gondola",
+     "quote": "Gondoliers dress in a blue or red striped top"
+    }
+   ],
+   "photo": {
+    "nameAr": "جسر ريالتو، البندقية",
+    "nameEn": "Rialto Bridge",
+    "article": "https://en.wikipedia.org/wiki/Rialto_Bridge",
+    "mustShow": "the white stone arched bridge over the Grand Canal with boats below, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "sagrada-familia",
+   "answer": "landmark",
+   "nameAr": "ساغرادا فاميليا، برشلونة",
+   "nameEn": "Sagrada Familia, Barcelona",
+   "telling": [
+    "ساغرادا",
+    "سقرادا",
+    "فاميليا",
+    "Sagrada",
+    "Familia"
+   ],
+   "city": {
+    "label": "برشلونة",
+    "forms": [
+     "Barcelona"
+    ]
+   },
+   "countryAr": "إسبانيا",
+   "countryIso3": "ESP",
+   "lat": 41.40369,
+   "lng": 2.17433,
+   "positionSource": "https://www.wikidata.org/wiki/Q48435",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/9194723",
+    "lat": 41.403505,
+    "lng": 2.174428
+   },
+   "article": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+   "forbidden": [
+    {
+     "label": "ساغرادا فاميليا",
+     "forms": [
+      "ساغرادا",
+      "سقرادا",
+      "فاميليا",
+      "Sagrada",
+      "Familia"
+     ]
+    },
+    {
+     "label": "برشلونة",
+     "forms": [
+      "برشلونه",
+      "Barcelona",
+      "Barça"
+     ]
+    },
+    {
+     "label": "إسبانيا",
+     "forms": [
+      "اسبانيا",
+      "إسباني",
+      "إسبانية",
+      "أسبان",
+      "Spain",
+      "Spanish",
+      "إسبانيين"
+     ]
+    },
+    {
+     "label": "كنيسة",
+     "forms": [
+      "الكنيسة",
+      "كاتدرائية",
+      "church",
+      "basilica",
+      "كنائس",
+      "churches",
+      "cathedral"
+     ]
+    },
+    {
+     "label": "قاودي",
+     "forms": [
+      "غاودي",
+      "Gaudi",
+      "Gaudí"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "تمشينا بشارع «لا رامبلا»",
+     "source": "https://en.wikipedia.org/wiki/La_Rambla,_Barcelona",
+     "quote": "is considered the most well known street in central Barcelona"
+    },
+    {
+     "text": "بدوا يبنونه سنة 1882 وللحين يشتغلون فيه",
+     "source": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+     "quote": "construction of Sagrada Família began"
+    },
+    {
+     "text": "ملعب «الكامب نو» من هنا كم محطة مترو",
+     "source": "https://en.wikipedia.org/wiki/Camp_Nou",
+     "quote": "is a stadium in Barcelona"
+    }
+   ],
+   "photo": {
+    "nameAr": "ساغرادا فاميليا، برشلونة",
+    "nameEn": "Sagrada Familia",
+    "article": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia",
+    "mustShow": "the towers and carved front of the basilica, whole, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, crowds at prayer"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "alhambra",
+   "answer": "landmark",
+   "nameAr": "قصر الحمراء، غرناطة",
+   "nameEn": "Alhambra, Granada",
+   "telling": [
+    "الحمراء",
+    "Alhambra"
+   ],
+   "city": {
+    "label": "غرناطة",
+    "forms": [
+     "Granada"
+    ]
+   },
+   "countryAr": "إسبانيا",
+   "countryIso3": "ESP",
+   "lat": 37.17634,
+   "lng": -3.58821,
+   "positionSource": "https://www.wikidata.org/wiki/Q47476",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/92528618",
+    "lat": 37.176055,
+    "lng": -3.58811
+   },
+   "article": "https://en.wikipedia.org/wiki/Alhambra",
+   "forbidden": [
+    {
+     "label": "قصر الحمراء",
+     "forms": [
+      "الحمراء",
+      "القصر",
+      "قصر",
+      "Alhambra",
+      "palace",
+      "قصور",
+      "قصرين",
+      "palaces"
+     ]
+    },
+    {
+     "label": "غرناطة",
+     "forms": [
+      "Granada"
+     ]
+    },
+    {
+     "label": "إسبانيا",
+     "forms": [
+      "اسبانيا",
+      "إسباني",
+      "إسبانية",
+      "أسبان",
+      "Spain",
+      "Spanish",
+      "إسبانيين"
+     ]
+    },
+    {
+     "label": "الأندلس",
+     "forms": [
+      "أندلس",
+      "اندلس",
+      "Andalus",
+      "Andalusia"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الرمّان هو شعار هالمدينة",
+     "source": "https://en.wikipedia.org/wiki/Granada",
+     "quote": "The pomegranate (Spanish: granada) is the heraldic device of Granada."
+    },
+    {
+     "text": "نافورة شايلينها 12 أسد من رخام",
+     "source": "https://en.wikipedia.org/wiki/Court_of_the_Lions",
+     "quote": "twelve stylized lion sculptures, all carved from marble"
+    },
+    {
+     "text": "على الجدران منقوش «ولا غالب إلا الله»",
+     "source": "https://en.wikipedia.org/wiki/Alhambra",
+     "quote": "the repetition of the Nasrid motto"
+    }
+   ],
+   "photo": {
+    "nameAr": "قصر الحمراء، غرناطة",
+    "nameEn": "Alhambra",
+    "article": "https://en.wikipedia.org/wiki/Alhambra",
+    "mustShow": "the red fortress palace on its hill with mountains behind, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, close-ups of inscriptions"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "brandenburg-gate",
+   "answer": "landmark",
+   "nameAr": "بوابة براندنبورغ، برلين",
+   "nameEn": "Brandenburg Gate, Berlin",
+   "telling": [
+    "براندنبورغ",
+    "براندنبورق",
+    "Brandenburg"
+   ],
+   "city": {
+    "label": "برلين",
+    "forms": [
+     "Berlin"
+    ]
+   },
+   "countryAr": "ألمانيا",
+   "countryIso3": "DEU",
+   "lat": 52.516272,
+   "lng": 13.377722,
+   "positionSource": "https://www.wikidata.org/wiki/Q82425",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/518071791",
+    "lat": 52.51627,
+    "lng": 13.377703
+   },
+   "article": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+   "forbidden": [
+    {
+     "label": "بوابة براندنبورغ",
+     "forms": [
+      "البوابة",
+      "بوابة",
+      "براندنبورق",
+      "براندنبورغ",
+      "Brandenburg",
+      "gate",
+      "بوابات",
+      "باب",
+      "أبواب",
+      "بيبان",
+      "gates"
+     ]
+    },
+    {
+     "label": "برلين",
+     "forms": [
+      "Berlin"
+     ]
+    },
+    {
+     "label": "ألمانيا",
+     "forms": [
+      "المانيا",
+      "ألماني",
+      "ألمانية",
+      "ألمان",
+      "Germany",
+      "German",
+      "ألمانيين"
+     ]
+    },
+    {
+     "label": "الأعمدة",
+     "forms": [
+      "أعمدة",
+      "columns"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "فوقنا تمثال أربع خيول تسحب عربة",
+     "source": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+     "quote": "a quadriga—a chariot drawn by four horses"
+    },
+    {
+     "text": "رمز المدينة دب",
+     "source": "https://en.wikipedia.org/wiki/Coat_of_arms_of_Berlin",
+     "quote": "it shows a black bear on a white shield"
+    },
+    {
+     "text": "كان فيه جدار يقسم المدينة نصين، وشفنا بقاياه",
+     "source": "https://en.wikipedia.org/wiki/Berlin_Wall",
+     "quote": "Three long sections are still standing"
+    }
+   ],
+   "photo": {
+    "nameAr": "بوابة براندنبورغ، برلين",
+    "nameEn": "Brandenburg Gate",
+    "article": "https://en.wikipedia.org/wiki/Brandenburg_Gate",
+    "mustShow": "the whole stone gate with its columns and the four-horse chariot on top, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "neuschwanstein",
+   "answer": "landmark",
+   "nameAr": "قلعة نويشفانشتاين",
+   "nameEn": "Neuschwanstein Castle",
+   "telling": [
+    "نويشفانشتاين",
+    "Neuschwanstein"
+   ],
+   "countryAr": "ألمانيا",
+   "countryIso3": "DEU",
+   "lat": 47.557489,
+   "lng": 10.749442,
+   "positionSource": "https://www.wikidata.org/wiki/Q4152",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/221601969",
+    "lat": 47.557552,
+    "lng": 10.749696
+   },
+   "article": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
+   "forbidden": [
+    {
+     "label": "قلعة نويشفانشتاين",
+     "forms": [
+      "نويشفانشتاين",
+      "القلعة",
+      "قلعة",
+      "castle",
+      "Neuschwanstein",
+      "قلاع",
+      "قلعتين",
+      "حصن",
+      "حصون",
+      "castles",
+      "citadel",
+      "fortress"
+     ]
+    },
+    {
+     "label": "بافاريا",
+     "forms": [
+      "Bavaria",
+      "Bayern Land"
+     ]
+    },
+    {
+     "label": "ألمانيا",
+     "forms": [
+      "المانيا",
+      "ألماني",
+      "ألمانية",
+      "ألمان",
+      "Germany",
+      "German",
+      "ألمانيين"
+     ]
+    },
+    {
+     "label": "ميونخ",
+     "forms": [
+      "ميونيخ",
+      "Munich"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "تصورنا من فوق جسر حديد على وادي عميق",
+     "source": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
+     "quote": "the first wooden Marienbrücke over the Pöllat Gorge replaced by a steel construction"
+    },
+    {
+     "text": "بعدها بنروح ملعب بايرن",
+     "source": "https://en.wikipedia.org/wiki/Allianz_Arena",
+     "quote": "Bayern Munich have played their home games at the Allianz Arena"
+    },
+    {
+     "text": "ديزني أخذت منه فكرة قصر الأميرة النايمة",
+     "source": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
+     "quote": "It served as the inspiration for Disneyland's Sleeping Beauty Castle"
+    }
+   ],
+   "photo": {
+    "nameAr": "قلعة نويشفانشتاين",
+    "nameEn": "Neuschwanstein",
+    "article": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle",
+    "mustShow": "the white fairytale castle on its wooded hill, whole, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "titisee",
+   "answer": "landmark",
+   "nameAr": "بحيرة تيتيزي",
+   "nameEn": "Titisee Lake",
+   "telling": [
+    "تيتيزي",
+    "Titisee"
+   ],
+   "countryAr": "ألمانيا",
+   "countryIso3": "DEU",
+   "lat": 47.893333,
+   "lng": 8.146111,
+   "positionSource": "https://www.wikidata.org/wiki/Q700097",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/1082712024",
+    "lat": 47.901172,
+    "lng": 8.151727
+   },
+   "article": "https://en.wikipedia.org/wiki/Titisee",
+   "forbidden": [
+    {
+     "label": "تيتيزي",
+     "forms": [
+      "بحيرة تيتيزي",
+      "Titisee"
+     ]
+    },
+    {
+     "label": "الغابة السوداء",
+     "forms": [
+      "غابة سوداء",
+      "Black Forest",
+      "Schwarzwald"
+     ]
+    },
+    {
+     "label": "ألمانيا",
+     "forms": [
+      "المانيا",
+      "ألماني",
+      "ألمانية",
+      "ألمان",
+      "Germany",
+      "German",
+      "ألمانيين"
+     ]
+    },
+    {
+     "label": "البحيرة",
+     "forms": [
+      "بحيرة",
+      "lake"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "كيكة الكرز بالشوكولاتة مشهورة من هنا",
+     "source": "https://en.wikipedia.org/wiki/Black_Forest_gateau",
+     "quote": "cherries cultivated in the Black Forest region"
+    },
+    {
+     "text": "المحلات تبيع ساعات يطلع منها عصفور",
+     "source": "https://en.wikipedia.org/wiki/Cuckoo_clock",
+     "quote": "the region where the cuckoo clock was popularized"
+    },
+    {
+     "text": "ملاهي «أوروبا بارك» مو بعيدة عنا",
+     "source": "https://en.wikipedia.org/wiki/Europa-Park",
+     "quote": "Europa-Park is a theme park and resort in Rust, Baden-Württemberg, Germany."
+    }
+   ],
+   "photo": {
+    "nameAr": "بحيرة تيتيزي",
+    "nameEn": "Titisee",
+    "article": "https://en.wikipedia.org/wiki/Titisee",
+    "mustShow": "the lake with boats and dark forested hills around it, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  }
+ ]
 }

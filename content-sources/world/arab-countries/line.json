@@ -1,0 +1,402 @@
+[
+ {
+  "key": "lin-ly-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "ليبيا مساحتها 1.76 مليون كيلو مربع. (1,759,540 - 760) / (2,149,690 - 760) = 82%",
+  "subject": [
+   "ليبيا",
+   "Libya"
+  ],
+  "prompt": "وين تجي ليبيا بالمساحة بين البحرين والسعودية؟",
+  "correctValue": 82,
+  "answerLabel": "مساحة ليبيا 82% من مساحة السعودية",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البحرين",
+   "rightAnchor": "السعودية"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Libya, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ly.json",
+    "quote": "1,759,540 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Bahrain, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "760 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "2,149,690 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-iq-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "العراق مساحته 438 ألف كيلو مربع. (438,317 - 760) / (2,149,690 - 760) = 20%",
+  "subject": [
+   "العراق",
+   "Iraq"
+  ],
+  "prompt": "وين يجي العراق بالمساحة بين البحرين والسعودية؟",
+  "correctValue": 20,
+  "answerLabel": "العراق خُمس مساحة السعودية تقريبًا",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البحرين",
+   "rightAnchor": "السعودية"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Iraq, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/iz.json",
+    "quote": "438,317 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Bahrain, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "760 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "2,149,690 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-mr-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "موريتانيا مساحتها مليون و30 ألف كيلو مربع. (1,030,700 - 438,317) / (2,149,690 - 438,317) = 35%",
+  "subject": [
+   "موريتانيا",
+   "Mauritania"
+  ],
+  "prompt": "وين تجي موريتانيا بالمساحة بين العراق والسعودية؟",
+  "correctValue": 35,
+  "answerLabel": "موريتانيا أكبر من مصر",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "العراق",
+   "rightAnchor": "السعودية"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Mauritania, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mr.json",
+    "quote": "1,030,700 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Iraq, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/iz.json",
+    "quote": "438,317 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "2,149,690 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-so-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "الصومال مساحته 638 ألف كيلو مربع. (637,657 - 17,818) / (1,001,450 - 17,818) = 63%",
+  "subject": [
+   "الصومال",
+   "Somalia"
+  ],
+  "prompt": "وين يجي الصومال بالمساحة بين الكويت ومصر؟",
+  "correctValue": 63,
+  "answerLabel": "الصومال أكبر من العراق",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "الكويت",
+   "rightAnchor": "مصر"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Somalia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/so.json",
+    "quote": "637,657 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Kuwait, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ku.json",
+    "quote": "17,818 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Egypt, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/eg.json",
+    "quote": "1,001,450 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-eg-suez-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "قناة السويس افتتحت سنة 1869. (1869 - 1792) / (2010 - 1792) = 35%",
+  "subject": [
+   "قناة السويس",
+   "Suez Canal"
+  ],
+  "prompt": "وين تجي قناة السويس بالعمر؟",
+  "correctValue": 35,
+  "answerLabel": "افتتحت سنة 1869، قبل برج إيفل بعشرين سنة",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البيت الأبيض",
+   "rightAnchor": "برج خليفة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Suez_Canal",
+    "quote": "Inauguration (17 November 1869)"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Sueskanal",
+    "quote": "Am 17. November 1869 wurde der Suezkanal mit einer Länge von 164 km eröffnet"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/White_House",
+    "quote": "Construction startedOctober 13, 1792"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Opened4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "lin-sy-umayyad-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "الجامع الأموي في دمشق اكتمل سنة 715. (715 + 2600) / (2010 + 2600) = 72%",
+  "subject": [
+   "الجامع الأموي",
+   "Umayyad Mosque"
+  ],
+  "prompt": "وين يجي الجامع الأموي بالعمر بين الأهرامات وبرج خليفة؟",
+  "correctValue": 72,
+  "answerLabel": "اكتمل بناؤه سنة 715",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "الأهرامات",
+   "rightAnchor": "برج خليفة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Umayyad_Mosque",
+    "quote": "Completed715 CE"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Umayyaden-Moschee",
+    "quote": "zwischen den Jahren 708 und 715 in die heutige Moschee umgewandelt"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "quote": "Constructedc. 2600 BC"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Opened4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "lin-sa-taif-road",
+  "variant": "road",
+  "difficulty": "easy",
+  "brief": "الطائف على طريق الرياض جدة. المسافتين 171 و786 كيلو. 171 / 957 = 18%",
+  "subject": [
+   "الطائف",
+   "Taif"
+  ],
+  "prompt": "وين تجي الطائف على طريق الرياض جدة؟",
+  "correctValue": 18,
+  "answerLabel": "الطائف تبعد 790 كيلو عن الرياض",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "جدة",
+   "rightAnchor": "الرياض"
+  },
+  "readings": [
+   {
+    "source": "OpenStreetMap routing (OSRM), left end to the place",
+    "url": "https://router.project-osrm.org/route/v1/driving/39.19,21.54;40.42,21.27;46.70,24.68?overview=false",
+    "quote": "\"distance\":171281.4"
+   },
+   {
+    "source": "OpenStreetMap routing (OSRM), the place to the right end",
+    "url": "https://router.project-osrm.org/route/v1/driving/39.19,21.54;40.42,21.27;46.70,24.68?overview=false",
+    "quote": "\"distance\":785733.7"
+   },
+   {
+    "source": "OpenStreetMap routing (OSRM), whole road",
+    "url": "https://router.project-osrm.org/route/v1/driving/39.19,21.54;40.42,21.27;46.70,24.68?overview=false",
+    "quote": "\"distance\":957015.1"
+   }
+  ]
+ },
+ {
+  "key": "lin-sa-riyadh-road",
+  "variant": "road",
+  "difficulty": "easy",
+  "brief": "الرياض على طريق جدة الدمام. المسافتين 948 و410 كيلو. 948 / 1358 = 70%",
+  "subject": [
+   "الرياض",
+   "Riyadh"
+  ],
+  "prompt": "وين تجي الرياض على طريق جدة الدمام؟",
+  "correctValue": 70,
+  "answerLabel": "من جدة للرياض أكثر من ضعف الرياض للدمام",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "جدة",
+   "rightAnchor": "الدمام"
+  },
+  "readings": [
+   {
+    "source": "OpenStreetMap routing (OSRM), left end to the place",
+    "url": "https://router.project-osrm.org/route/v1/driving/39.19,21.54;46.70,24.68;50.10,26.42?overview=false",
+    "quote": "\"distance\":948017.2"
+   },
+   {
+    "source": "OpenStreetMap routing (OSRM), the place to the right end",
+    "url": "https://router.project-osrm.org/route/v1/driving/39.19,21.54;46.70,24.68;50.10,26.42?overview=false",
+    "quote": "\"distance\":409502.5"
+   },
+   {
+    "source": "OpenStreetMap routing (OSRM), whole road",
+    "url": "https://router.project-osrm.org/route/v1/driving/39.19,21.54;46.70,24.68;50.10,26.42?overview=false",
+    "quote": "\"distance\":1357519.7"
+   }
+  ]
+ },
+ {
+  "key": "lin-sa-riyadh-height",
+  "variant": "height",
+  "difficulty": "medium",
+  "brief": "الرياض ارتفاعها 612 متر. (612 - 12) / (2270 - 12) = 27%",
+  "subject": [
+   "الرياض",
+   "Riyadh"
+  ],
+  "prompt": "وين تجي الرياض بالارتفاع بين جدة وأبها؟",
+  "correctValue": 27,
+  "answerLabel": "الرياض أعلى من البحر بـ612 متر",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "جدة",
+   "rightAnchor": "أبها"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Riyadh",
+    "quote": "612 m (2,008 ft)"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Riad",
+    "quote": "Höhe 612 m"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jeddah",
+    "quote": "Elevation12 m (39 ft)"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Abha",
+    "quote": "It is situated 2,270 metres (7,450 feet) above sea level"
+   }
+  ]
+ },
+ {
+  "key": "lin-sa-soudah-height",
+  "variant": "height",
+  "difficulty": "medium",
+  "brief": "السودة ارتفاعها حول 3000 متر، والمصادر بين 2985 و3207. (3000 - 12) / (8849 - 12) = 34%",
+  "subject": [
+   "السودة",
+   "Jabal Sawda"
+  ],
+  "prompt": "وين تجي السودة بالارتفاع بين جدة وإفرست؟",
+  "correctValue": 34,
+  "answerLabel": "السودة ارتفاعها حول 3000 متر، ثلث إفرست",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "جدة",
+   "rightAnchor": "إفرست"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Elevation",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "As Sarawat range, 3,000 m"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Dschabal_Sauda",
+    "quote": "Höhe 2998,7 m"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jeddah",
+    "quote": "Elevation12 m (39 ft)"
+   },
+   {
+    "source": "CIA World Factbook archive: Nepal, Elevation",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "8,849 m"
+   }
+  ]
+ }
+]

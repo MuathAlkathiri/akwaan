@@ -181,6 +181,16 @@ export const offCentre = (value: number, cells: number): boolean =>
 export const placeable = (value: number, cells: number): boolean =>
   offCentre(value, cells) && value >= 2 && value <= cells - 2;
 
+/**
+ * What is drawn in a cell stands in the middle of it, so a row's line goes by
+ * half cells: a guess on either edge of the cell is then as near as the other.
+ */
+export const cellMiddle = (cell: number): number => cell * 2 + 1;
+
+/** `placeable`, for a thing drawn in a cell: its middle clears the fifth too. */
+export const cellPlaceable = (cell: number, cells: number): boolean =>
+  placeable(cell, cells) && offCentre(cell + 0.5, cells);
+
 // ---------------------------------------------------------------------------
 // «كم مرة ترتد؟» — a ball at 45° in a box, counted by simulation
 // ---------------------------------------------------------------------------

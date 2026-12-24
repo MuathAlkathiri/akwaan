@@ -7,7 +7,12 @@ import {
   seededRandom,
   shuffled,
 } from './composed-kit';
-import { ClosestSlider, dealt, placeable } from './composed-closest-paths';
+import {
+  ClosestSlider,
+  cellMiddle,
+  cellPlaceable,
+  dealt,
+} from './composed-closest-paths';
 
 /**
  * مين أقرب in «اكتشف الخطأ»: five families whose answer is the size of a
@@ -331,7 +336,7 @@ const PATTERN_STEPS: Record<string, number[]> = {
 export function brokenPlaces(): number[] {
   const places: number[] = [];
   for (let place = 2; place < PATTERN_CELLS - 1; place += 1)
-    if (placeable(place, PATTERN_CELLS)) places.push(place);
+    if (cellPlaceable(place, PATTERN_CELLS)) places.push(place);
   return places;
 }
 
@@ -357,16 +362,18 @@ function composePattern(seed: string, variantKey: string): ErrorReading {
     const shown = i === broken ? right + drift : right;
     numbers += text(`${shown}`, at(i) + cw / 2, y + 12, 30);
   }
+  const value = cellMiddle(broken);
+  const max = PATTERN_CELLS * 2;
   return {
     familyKey: 'pattern-break',
     variantKey,
     variant: `${variantKey}:${first}:${step}:${broken}`,
-    value: broken,
+    value,
     prompt: 'الأرقام ماشية على نمط، ورقم واحد كسره. وين هو؟',
     slider: {
       mode: 'between-anchors',
       min: 0,
-      max: PATTERN_CELLS,
+      max,
       step: 1,
       leftAnchor: 'أول الصف',
       rightAnchor: 'آخر الصف',
@@ -377,7 +384,7 @@ function composePattern(seed: string, variantKey: string): ErrorReading {
     strategy:
       'Work out the step from the first few numbers, then read along until one misses it.',
     domainDescription: 'a place along the run of numbers',
-    factualClaim: `The run starts at ${first} with step ${step}; place ${broken} is out by ${drift}.`,
+    factualClaim: `The run starts at ${first} with step ${step}; the number at place ${value} of ${max} along the row is out by ${drift}.`,
     svg: frame(
       text('الأرقام ماشية على نمط، ورقم واحد كسره. وين هو؟', W / 2, 116, 40) +
         body +
@@ -412,7 +419,7 @@ function composeShadow(seed: string, variantKey: string): ErrorReading {
   // landing twice on one by chance.
   const places: number[] = [];
   for (let place = 1; place < cells; place += 1) {
-    if (!placeable(place, cells)) continue;
+    if (!cellPlaceable(place, cells)) continue;
     if (setup.side === 'left' && place > cells / 2) continue;
     if (setup.side === 'right' && place < cells / 2) continue;
     places.push(place);
@@ -429,6 +436,8 @@ function composeShadow(seed: string, variantKey: string): ErrorReading {
       `<path d="M${round(cx)} ${round(y + 30)} L${round(cx + dir * 54)} ${round(y + 36)} L${round(cx + dir * 48)} ${round(y + 10)} L${round(cx)} ${round(y + 4)}Z" fill="${SHADOW}"/>` +
       `<rect x="${round(cx - 19)}" y="${round(y - 30)}" width="38" height="56" rx="6" fill="${GOLD}" stroke="${INK}" stroke-width="5"/>`;
   }
+  const value = cellMiddle(wrong);
+  const max = cells * 2;
   const sunX = setup.sunLeft ? 210 : W - 210;
   const sun =
     `<circle cx="${sunX}" cy="200" r="40" fill="${GOLD}" stroke="${INK}" stroke-width="6"/>` +
@@ -437,12 +446,12 @@ function composeShadow(seed: string, variantKey: string): ErrorReading {
     familyKey: 'shadow-break',
     variantKey,
     variant: `${variantKey}:${wrong}`,
-    value: wrong,
+    value,
     prompt: 'ظل واحد مخالف لاتجاه الشمس. وين هو؟',
     slider: {
       mode: 'between-anchors',
       min: 0,
-      max: cells,
+      max,
       step: 1,
       leftAnchor: 'يسار الصف',
       rightAnchor: 'يمين الصف',
@@ -453,7 +462,7 @@ function composeShadow(seed: string, variantKey: string): ErrorReading {
     strategy:
       'The sun throws every shadow away from itself: look for the one that leans back.',
     domainDescription: 'a place along the row',
-    factualClaim: `With the sun on the ${setup.sunLeft ? 'left' : 'right'}, place ${wrong} casts its shadow the wrong way.`,
+    factualClaim: `With the sun on the ${setup.sunLeft ? 'left' : 'right'}, the one at place ${value} of ${max} along the row casts its shadow the wrong way.`,
     svg: frame(
       text('ظل واحد مخالف لاتجاه الشمس. وين هو؟', W / 2, 112, 42) +
         sun +

@@ -1,0 +1,2997 @@
+{
+  "version": 1,
+  "asOf": "2026-12-24",
+  "sourceNote": "الرسوم من backend/assets/flags (flag-icons، MIT) وهي اللي تنعرض. lookalikeKind لكل رمز في lookalikes. level و accepted اجتهاد.",
+  "rows": [
+    {
+      "iso2": "SA",
+      "country_ar": "السعودية",
+      "scope": "arab-countries",
+      "accepted": [
+        "السعودية"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "علم أخضر عليه الشهادة وسيف",
+      "usable": false,
+      "reason": "نظام العلم ووزارة التجارة يمنعون استخدامه تجاريا",
+      "sources": []
+    },
+    {
+      "iso2": "AE",
+      "country_ar": "الإمارات",
+      "scope": "arab-countries",
+      "accepted": [
+        "الإمارات",
+        "الإمارات العربية المتحدة",
+        "دولة الإمارات",
+        "UAE",
+        "Emirates"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "طولي أحمر وأخضر وأبيض وأسود",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "KW",
+      "country_ar": "الكويت",
+      "scope": "arab-countries",
+      "accepted": [
+        "الكويت",
+        "Kuwait"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أخضر وأبيض وأحمر وشبه منحرف أسود",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "QA",
+      "country_ar": "قطر",
+      "scope": "arab-countries",
+      "accepted": [
+        "قطر",
+        "Qatar"
+      ],
+      "level": "easy",
+      "lookalikes": [
+        "BH"
+      ],
+      "lookalikeKind": {
+        "BH": "close"
+      },
+      "note": "عنابي وأبيض بحد مسنن",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BH",
+      "country_ar": "البحرين",
+      "scope": "arab-countries",
+      "accepted": [
+        "البحرين",
+        "مملكة البحرين",
+        "Bahrain"
+      ],
+      "level": "easy",
+      "lookalikes": [
+        "QA"
+      ],
+      "lookalikeKind": {
+        "QA": "close"
+      },
+      "note": "أحمر وأبيض بخمسة مثلثات",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Bahrain"
+      ]
+    },
+    {
+      "iso2": "OM",
+      "country_ar": "عُمان",
+      "scope": "arab-countries",
+      "accepted": [
+        "عُمان",
+        "سلطنة عُمان",
+        "Oman"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أبيض وأخضر وأحمر وخنجر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "YE",
+      "country_ar": "اليمن",
+      "scope": "arab-countries",
+      "accepted": [
+        "اليمن",
+        "Yemen"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "EG",
+        "IQ"
+      ],
+      "lookalikeKind": {
+        "EG": "close",
+        "IQ": "close"
+      },
+      "note": "أحمر وأبيض وأسود",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "IQ",
+      "country_ar": "العراق",
+      "scope": "arab-countries",
+      "accepted": [
+        "العراق"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "EG",
+        "YE"
+      ],
+      "lookalikeKind": {
+        "EG": "close",
+        "YE": "close"
+      },
+      "note": "أحمر وأبيض وأسود وكتابة خضراء",
+      "usable": false,
+      "reason": "العلم فيه كتابة دينية (التكبير)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Iraq"
+      ]
+    },
+    {
+      "iso2": "JO",
+      "country_ar": "الأردن",
+      "scope": "arab-countries",
+      "accepted": [
+        "الأردن",
+        "Jordan"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "SD",
+        "PS"
+      ],
+      "lookalikeKind": {
+        "SD": "close",
+        "PS": "close"
+      },
+      "note": "مثلث أحمر ونجمة سباعية",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "PS",
+      "country_ar": "فلسطين",
+      "scope": "arab-countries",
+      "accepted": [
+        "فلسطين",
+        "Palestine"
+      ],
+      "level": "easy",
+      "lookalikes": [
+        "JO",
+        "SD"
+      ],
+      "lookalikeKind": {
+        "JO": "close",
+        "SD": "close"
+      },
+      "note": "أسود وأبيض وأخضر ومثلث أحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SY",
+      "country_ar": "سوريا",
+      "scope": "arab-countries",
+      "accepted": [
+        "سوريا",
+        "سوريه",
+        "Syria"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أخضر وأبيض وأسود وثلاث نجوم حمراء",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Syria"
+      ]
+    },
+    {
+      "iso2": "LB",
+      "country_ar": "لبنان",
+      "scope": "arab-countries",
+      "accepted": [
+        "لبنان",
+        "Lebanon"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "شجرة أرز خضراء بين شريطين أحمرين",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "EG",
+      "country_ar": "مصر",
+      "scope": "arab-countries",
+      "accepted": [
+        "مصر",
+        "مصر العربية",
+        "جمهورية مصر",
+        "Egypt"
+      ],
+      "level": "easy",
+      "lookalikes": [
+        "YE",
+        "IQ"
+      ],
+      "lookalikeKind": {
+        "YE": "close",
+        "IQ": "close"
+      },
+      "note": "أحمر وأبيض وأسود ونسر ذهبي",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "MA",
+      "country_ar": "المغرب",
+      "scope": "arab-countries",
+      "accepted": [
+        "المغرب",
+        "المملكة المغربية",
+        "Morocco"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أحمر وفي وسطه نجمة خضراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SD",
+      "country_ar": "السودان",
+      "scope": "arab-countries",
+      "accepted": [
+        "السودان",
+        "Sudan"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "JO",
+        "PS"
+      ],
+      "lookalikeKind": {
+        "JO": "close",
+        "PS": "close"
+      },
+      "note": "أحمر وأبيض وأسود ومثلث أخضر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "TN",
+      "country_ar": "تونس",
+      "scope": "arab-countries",
+      "accepted": [
+        "تونس",
+        "Tunisia"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "TR"
+      ],
+      "lookalikeKind": {
+        "TR": "close"
+      },
+      "note": "أحمر وفيه دائرة بهلال ونجمة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "DZ",
+      "country_ar": "الجزائر",
+      "scope": "arab-countries",
+      "accepted": [
+        "الجزائر",
+        "Algeria"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أخضر وأبيض وهلال ونجمة حمراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "LY",
+      "country_ar": "ليبيا",
+      "scope": "arab-countries",
+      "accepted": [
+        "ليبيا",
+        "Libya"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أحمر وأسود وأخضر وهلال ونجمة",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Libya"
+      ]
+    },
+    {
+      "iso2": "MR",
+      "country_ar": "موريتانيا",
+      "scope": "arab-countries",
+      "accepted": [
+        "موريتانيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أخضر بهلال ونجمة وشريطين أحمرين",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Mauritania"
+      ]
+    },
+    {
+      "iso2": "SO",
+      "country_ar": "الصومال",
+      "scope": "arab-countries",
+      "accepted": [
+        "الصومال",
+        "Somalia"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أزرق فاتح ونجمة بيضاء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "DJ",
+      "country_ar": "جيبوتي",
+      "scope": "arab-countries",
+      "accepted": [
+        "جيبوتي"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وأخضر ومثلث أبيض ونجمة حمراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "KM",
+      "country_ar": "جزر القمر",
+      "scope": "arab-countries",
+      "accepted": [
+        "جزر القمر",
+        "القمر"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أربعة ألوان ومثلث أخضر بهلال",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_the_Comoros"
+      ]
+    },
+    {
+      "iso2": "GB",
+      "country_ar": "بريطانيا",
+      "scope": "western-europe",
+      "accepted": [
+        "بريطانيا",
+        "المملكة المتحدة",
+        "انجلترا",
+        "انكلترا",
+        "UK",
+        "Britain",
+        "England",
+        "يو كي"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "صلبان حمراء وبيضاء على أزرق",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CH",
+      "country_ar": "سويسرا",
+      "scope": "western-europe",
+      "accepted": [
+        "سويسرا",
+        "Switzerland"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أحمر وفي وسطه صليب أبيض",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "FR",
+      "country_ar": "فرنسا",
+      "scope": "western-europe",
+      "accepted": [
+        "فرنسا",
+        "France"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "طولي أزرق وأبيض وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "DE",
+      "country_ar": "ألمانيا",
+      "scope": "western-europe",
+      "accepted": [
+        "ألمانيا",
+        "Germany"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أسود وأحمر وذهبي",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "IT",
+      "country_ar": "إيطاليا",
+      "scope": "western-europe",
+      "accepted": [
+        "إيطاليا",
+        "Italy"
+      ],
+      "level": "easy",
+      "lookalikes": [
+        "IE",
+        "MX"
+      ],
+      "lookalikeKind": {
+        "IE": "close",
+        "MX": "close"
+      },
+      "note": "طولي أخضر وأبيض وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "ES",
+      "country_ar": "إسبانيا",
+      "scope": "western-europe",
+      "accepted": [
+        "إسبانيا",
+        "Spain"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أحمر وأصفر وشعار ملكي",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "NL",
+      "country_ar": "هولندا",
+      "scope": "western-europe",
+      "accepted": [
+        "هولندا",
+        "هولاندا",
+        "Netherlands",
+        "Holland",
+        "نذرلاند"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "LU",
+        "PY",
+        "HR",
+        "RU"
+      ],
+      "lookalikeKind": {
+        "LU": "close",
+        "PY": "close",
+        "HR": "close",
+        "RU": "close"
+      },
+      "note": "أحمر وأبيض وأزرق",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "AT",
+      "country_ar": "النمسا",
+      "scope": "western-europe",
+      "accepted": [
+        "النمسا",
+        "Austria"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "LV"
+      ],
+      "lookalikeKind": {
+        "LV": "close"
+      },
+      "note": "أحمر وأبيض وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "GR",
+      "country_ar": "اليونان",
+      "scope": "western-europe",
+      "accepted": [
+        "اليونان",
+        "Greece"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "خطوط زرقاء وبيضاء وصليب",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "PT",
+      "country_ar": "البرتغال",
+      "scope": "western-europe",
+      "accepted": [
+        "البرتغال",
+        "Portugal"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أخضر وأحمر وشعار دائري",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BE",
+      "country_ar": "بلجيكا",
+      "scope": "western-europe",
+      "accepted": [
+        "بلجيكا",
+        "Belgium"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "طولي أسود وأصفر وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "IE",
+      "country_ar": "أيرلندا",
+      "scope": "western-europe",
+      "accepted": [
+        "أيرلندا",
+        "Ireland"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "CI",
+        "IT"
+      ],
+      "lookalikeKind": {
+        "CI": "close",
+        "IT": "close"
+      },
+      "note": "طولي أخضر وأبيض وبرتقالي",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "FI",
+      "country_ar": "فنلندا",
+      "scope": "western-europe",
+      "accepted": [
+        "فنلندا",
+        "Finland"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أبيض وصليب أزرق",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "LU",
+      "country_ar": "لوكسمبورغ",
+      "scope": "western-europe",
+      "accepted": [
+        "لوكسمبورغ",
+        "لوكسمبورج",
+        "لكسمبورغ"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "NL"
+      ],
+      "lookalikeKind": {
+        "NL": "close"
+      },
+      "note": "أحمر وأبيض وأزرق فاتح",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "MC",
+      "country_ar": "موناكو",
+      "scope": "western-europe",
+      "accepted": [
+        "موناكو"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "ID",
+        "PL"
+      ],
+      "lookalikeKind": {
+        "ID": "same",
+        "PL": "close"
+      },
+      "note": "نصف أحمر ونصف أبيض",
+      "usable": false,
+      "reason": "يتطابق مع إندونيسيا",
+      "sources": []
+    },
+    {
+      "iso2": "MT",
+      "country_ar": "مالطا",
+      "scope": "western-europe",
+      "accepted": [
+        "مالطا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أبيض وأحمر وصليب في الزاوية",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CY",
+      "country_ar": "قبرص",
+      "scope": "western-europe",
+      "accepted": [
+        "قبرص",
+        "Cyprus"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "خريطة الجزيرة وغصنا زيتون",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "AD",
+      "country_ar": "أندورا",
+      "scope": "western-europe",
+      "accepted": [
+        "أندورا"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "RO",
+        "MD",
+        "TD"
+      ],
+      "lookalikeKind": {
+        "RO": "close",
+        "MD": "close",
+        "TD": "close"
+      },
+      "note": "أزرق وأصفر وأحمر وشعار",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SM",
+      "country_ar": "سان مارينو",
+      "scope": "western-europe",
+      "accepted": [
+        "سان مارينو"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أبيض وأزرق وشعار بثلاثة أبراج",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "VA",
+      "country_ar": "الفاتيكان",
+      "scope": "western-europe",
+      "accepted": [
+        "الفاتيكان"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أصفر وأبيض ومفتاحان وتاج",
+      "usable": false,
+      "sources": [],
+      "reason": "العلم فيه رمز ديني (المفاتيح والتاج البابوي)"
+    },
+    {
+      "iso2": "LI",
+      "country_ar": "ليختنشتاين",
+      "scope": "western-europe",
+      "accepted": [
+        "ليختنشتاين",
+        "ليشتنشتاين"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "HT"
+      ],
+      "lookalikeKind": {
+        "HT": "close"
+      },
+      "note": "أزرق وأحمر وتاج",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SE",
+      "country_ar": "السويد",
+      "scope": "western-europe",
+      "accepted": [
+        "السويد",
+        "Sweden"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أزرق وصليب أصفر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "NO",
+      "country_ar": "النرويج",
+      "scope": "western-europe",
+      "accepted": [
+        "النرويج",
+        "Norway"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "IS",
+        "DK"
+      ],
+      "lookalikeKind": {
+        "IS": "close",
+        "DK": "close"
+      },
+      "note": "أحمر وصليب أزرق بحواف بيضاء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "DK",
+      "country_ar": "الدنمارك",
+      "scope": "western-europe",
+      "accepted": [
+        "الدنمارك",
+        "الدانمارك",
+        "Denmark"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "NO"
+      ],
+      "lookalikeKind": {
+        "NO": "close"
+      },
+      "note": "أحمر وصليب أبيض",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "IS",
+      "country_ar": "آيسلندا",
+      "scope": "western-europe",
+      "accepted": [
+        "آيسلندا",
+        "Iceland"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "NO"
+      ],
+      "lookalikeKind": {
+        "NO": "close"
+      },
+      "note": "أزرق وصليب أحمر بحواف بيضاء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "JP",
+      "country_ar": "اليابان",
+      "scope": "east-asia",
+      "accepted": [
+        "اليابان",
+        "Japan"
+      ],
+      "level": "easy",
+      "lookalikes": [
+        "BD"
+      ],
+      "lookalikeKind": {
+        "BD": "close"
+      },
+      "note": "أبيض ودائرة حمراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CN",
+      "country_ar": "الصين",
+      "scope": "east-asia",
+      "accepted": [
+        "الصين",
+        "China"
+      ],
+      "level": "easy",
+      "lookalikes": [
+        "VN"
+      ],
+      "lookalikeKind": {
+        "VN": "close"
+      },
+      "note": "أحمر وخمس نجوم صفراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "KR",
+      "country_ar": "كوريا الجنوبية",
+      "scope": "east-asia",
+      "accepted": [
+        "كوريا الجنوبية",
+        "كوريا",
+        "South Korea",
+        "Korea"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أبيض ودائرة حمراء وزرقاء وخطوط",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "KP",
+      "country_ar": "كوريا الشمالية",
+      "scope": "east-asia",
+      "accepted": [
+        "كوريا الشمالية",
+        "North Korea"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وأحمر ونجمة حمراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "TH",
+      "country_ar": "تايلند",
+      "scope": "east-asia",
+      "accepted": [
+        "تايلاند",
+        "تايلند",
+        "Thailand"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "CR"
+      ],
+      "lookalikeKind": {
+        "CR": "close"
+      },
+      "note": "أحمر وأبيض وأزرق غامق",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "MY",
+      "country_ar": "ماليزيا",
+      "scope": "east-asia",
+      "accepted": [
+        "ماليزيا",
+        "Malaysia"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "US",
+        "LR"
+      ],
+      "lookalikeKind": {
+        "US": "close",
+        "LR": "close"
+      },
+      "note": "خطوط حمراء وبيضاء وهلال أصفر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "ID",
+      "country_ar": "إندونيسيا",
+      "scope": "east-asia",
+      "accepted": [
+        "إندونيسيا",
+        "Indonesia",
+        "موناكو",
+        "Monaco"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "MC",
+        "PL"
+      ],
+      "lookalikeKind": {
+        "MC": "same",
+        "PL": "close"
+      },
+      "note": "نصف أحمر ونصف أبيض",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "PH",
+      "country_ar": "الفلبين",
+      "scope": "east-asia",
+      "accepted": [
+        "الفلبين",
+        "Philippines"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "مثلث أبيض وشمس صفراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SG",
+      "country_ar": "سنغافورة",
+      "scope": "east-asia",
+      "accepted": [
+        "سنغافورة",
+        "Singapore"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأبيض وهلال وخمس نجوم",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "VN",
+      "country_ar": "فيتنام",
+      "scope": "east-asia",
+      "accepted": [
+        "فيتنام",
+        "Vietnam"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "CN"
+      ],
+      "lookalikeKind": {
+        "CN": "close"
+      },
+      "note": "أحمر ونجمة صفراء كبيرة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BN",
+      "country_ar": "بروناي",
+      "scope": "east-asia",
+      "accepted": [
+        "بروناي"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أصفر وشريطان وشعار أحمر بكتابة",
+      "usable": false,
+      "reason": "العلم فيه كتابة دينية بالعربي",
+      "sources": []
+    },
+    {
+      "iso2": "MN",
+      "country_ar": "منغوليا",
+      "scope": "east-asia",
+      "accepted": [
+        "منغوليا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأزرق ورمز ذهبي",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "KH",
+      "country_ar": "كمبوديا",
+      "scope": "east-asia",
+      "accepted": [
+        "كمبوديا",
+        "Cambodia"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وأحمر ومعبد أبيض",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "LA",
+      "country_ar": "لاوس",
+      "scope": "east-asia",
+      "accepted": [
+        "لاوس"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأزرق ودائرة بيضاء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "MM",
+      "country_ar": "ميانمار",
+      "scope": "east-asia",
+      "accepted": [
+        "ميانمار",
+        "بورما"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أصفر وأخضر وأحمر ونجمة بيضاء",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Myanmar"
+      ]
+    },
+    {
+      "iso2": "TL",
+      "country_ar": "تيمور الشرقية",
+      "scope": "east-asia",
+      "accepted": [
+        "تيمور الشرقية",
+        "تيمور",
+        "تيمور ليشتي"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر ومثلثان ونجمة بيضاء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "TR",
+      "country_ar": "تركيا",
+      "scope": "central-south-asia",
+      "accepted": [
+        "تركيا",
+        "Turkey"
+      ],
+      "level": "easy",
+      "lookalikes": [
+        "TN"
+      ],
+      "lookalikeKind": {
+        "TN": "close"
+      },
+      "note": "أحمر وهلال ونجمة بيضاء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "IN",
+      "country_ar": "الهند",
+      "scope": "central-south-asia",
+      "accepted": [
+        "الهند",
+        "India"
+      ],
+      "level": "easy",
+      "lookalikes": [
+        "NE"
+      ],
+      "lookalikeKind": {
+        "NE": "close"
+      },
+      "note": "برتقالي وأبيض وأخضر وعجلة زرقاء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "PK",
+      "country_ar": "باكستان",
+      "scope": "central-south-asia",
+      "accepted": [
+        "باكستان",
+        "Pakistan"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أخضر وهلال ونجمة وشريط أبيض",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "IR",
+      "country_ar": "إيران",
+      "scope": "central-south-asia",
+      "accepted": [
+        "إيران"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أخضر وأبيض وأحمر وشعار أحمر",
+      "usable": false,
+      "reason": "العلم فيه كتابة دينية (التكبير مكرر)",
+      "sources": []
+    },
+    {
+      "iso2": "NP",
+      "country_ar": "نيبال",
+      "scope": "central-south-asia",
+      "accepted": [
+        "نيبال",
+        "Nepal"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "مثلثان فوق بعض بشمس وقمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "LK",
+      "country_ar": "سريلانكا",
+      "scope": "central-south-asia",
+      "accepted": [
+        "سريلانكا",
+        "سيلان",
+        "سيرلانكا",
+        "Sri Lanka"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أسد يحمل سيف",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BD",
+      "country_ar": "بنغلاديش",
+      "scope": "central-south-asia",
+      "accepted": [
+        "بنغلاديش",
+        "بنجلاديش",
+        "بنقلاديش",
+        "بنغلادش",
+        "Bangladesh"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "JP"
+      ],
+      "lookalikeKind": {
+        "JP": "close"
+      },
+      "note": "أخضر ودائرة حمراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "AF",
+      "country_ar": "أفغانستان",
+      "scope": "central-south-asia",
+      "accepted": [
+        "أفغانستان"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أسود وأحمر وأخضر وشعار أبيض",
+      "usable": false,
+      "reason": "العلم فيه كتابة دينية، ووضعه متنازع عليه، والرسم مو العلم المستخدم اليوم",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Afghanistan"
+      ]
+    },
+    {
+      "iso2": "GE",
+      "country_ar": "جورجيا",
+      "scope": "central-south-asia",
+      "accepted": [
+        "جورجيا",
+        "Georgia"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أبيض وخمسة صلبان حمراء",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Georgia_(country)"
+      ]
+    },
+    {
+      "iso2": "AZ",
+      "country_ar": "أذربيجان",
+      "scope": "central-south-asia",
+      "accepted": [
+        "أذربيجان",
+        "Azerbaijan"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أزرق وأحمر وأخضر وهلال ونجمة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "MV",
+      "country_ar": "المالديف",
+      "scope": "central-south-asia",
+      "accepted": [
+        "المالديف",
+        "جزر المالديف",
+        "Maldives"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر ومستطيل أخضر بهلال",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "KZ",
+      "country_ar": "كازاخستان",
+      "scope": "central-south-asia",
+      "accepted": [
+        "كازاخستان",
+        "كازخستان",
+        "Kazakhstan"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق سماوي وشمس ونسر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "UZ",
+      "country_ar": "أوزبكستان",
+      "scope": "central-south-asia",
+      "accepted": [
+        "أوزبكستان",
+        "أوزباكستان"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وأبيض وأخضر وهلال ونجوم",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "KG",
+      "country_ar": "قيرغيزستان",
+      "scope": "central-south-asia",
+      "accepted": [
+        "قيرغيزستان",
+        "قرغيزستان",
+        "قيرغيزيا",
+        "قرقيزستان"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وشمس صفراء",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Kyrgyzstan"
+      ]
+    },
+    {
+      "iso2": "TJ",
+      "country_ar": "طاجيكستان",
+      "scope": "central-south-asia",
+      "accepted": [
+        "طاجيكستان",
+        "طاجكستان",
+        "طاجاكستان"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأبيض وأخضر وتاج ونجوم",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "TM",
+      "country_ar": "تركمانستان",
+      "scope": "central-south-asia",
+      "accepted": [
+        "تركمانستان",
+        "تركمنستان"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أخضر وشريط سجاد وهلال",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "AM",
+      "country_ar": "أرمينيا",
+      "scope": "central-south-asia",
+      "accepted": [
+        "أرمينيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأزرق وبرتقالي",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BT",
+      "country_ar": "بوتان",
+      "scope": "central-south-asia",
+      "accepted": [
+        "بوتان",
+        "Bhutan"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "تنين أبيض على أصفر وبرتقالي",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "US",
+      "country_ar": "أمريكا",
+      "scope": "north-america",
+      "accepted": [
+        "أمريكا",
+        "الولايات المتحدة",
+        "أميركا",
+        "الولايات المتحدة الأمريكية",
+        "USA",
+        "US",
+        "America",
+        "يو إس إي"
+      ],
+      "level": "easy",
+      "lookalikes": [
+        "LR",
+        "MY"
+      ],
+      "lookalikeKind": {
+        "LR": "close",
+        "MY": "close"
+      },
+      "note": "خطوط حمراء وبيضاء ونجوم كثيرة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CA",
+      "country_ar": "كندا",
+      "scope": "north-america",
+      "accepted": [
+        "كندا",
+        "Canada"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "ورقة قيقب حمراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "MX",
+      "country_ar": "المكسيك",
+      "scope": "north-america",
+      "accepted": [
+        "المكسيك",
+        "Mexico"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "IT"
+      ],
+      "lookalikeKind": {
+        "IT": "close"
+      },
+      "note": "أخضر وأبيض وأحمر ونسر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CU",
+      "country_ar": "كوبا",
+      "scope": "north-america",
+      "accepted": [
+        "كوبا",
+        "Cuba"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "خطوط زرقاء ومثلث أحمر بنجمة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "JM",
+      "country_ar": "جامايكا",
+      "scope": "north-america",
+      "accepted": [
+        "جامايكا",
+        "جاميكا",
+        "Jamaica"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "صليب مائل أصفر وأخضر وأسود",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BS",
+      "country_ar": "جزر البهاما",
+      "scope": "north-america",
+      "accepted": [
+        "جزر البهاما",
+        "البهاما",
+        "الباهاما",
+        "جزر الباهاما"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وأصفر ومثلث أسود",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "DO",
+      "country_ar": "الدومينيكان",
+      "scope": "north-america",
+      "accepted": [
+        "الدومينيكان",
+        "جمهورية الدومينيكان"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "صليب أبيض وأزرق وأحمر وشعار",
+      "usable": false,
+      "reason": "العلم فيه كتابة دينية صغيرة بالإسبانية (Dios) وإنجيل في الشعار",
+      "sources": []
+    },
+    {
+      "iso2": "GT",
+      "country_ar": "غواتيمالا",
+      "scope": "north-america",
+      "accepted": [
+        "غواتيمالا",
+        "قواتيمالا",
+        "جواتيمالا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق سماوي وأبيض وشعار",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BZ",
+      "country_ar": "بليز",
+      "scope": "north-america",
+      "accepted": [
+        "بليز"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وشعار دائري كبير",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "HN",
+      "country_ar": "هندوراس",
+      "scope": "north-america",
+      "accepted": [
+        "هندوراس"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وأبيض وخمس نجوم",
+      "usable": false,
+      "reason": "الرسم فيروزي، والمستخدم رسميا من 2026-01 كحلي (الوضع القانوني مختلف عليه: unverified)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Honduras",
+        "https://flagchronicle.com/2026/02/03/honduran-national-congress-reintroduces-navy-blue-flags/"
+      ]
+    },
+    {
+      "iso2": "NI",
+      "country_ar": "نيكاراغوا",
+      "scope": "north-america",
+      "accepted": [
+        "نيكاراغوا",
+        "نيكاراجوا"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "SV"
+      ],
+      "lookalikeKind": {
+        "SV": "same"
+      },
+      "note": "أزرق وأبيض ومثلث في الوسط",
+      "usable": false,
+      "reason": "يتطابق مع السلفادور",
+      "sources": []
+    },
+    {
+      "iso2": "CR",
+      "country_ar": "كوستاريكا",
+      "scope": "north-america",
+      "accepted": [
+        "كوستاريكا",
+        "كوستا ريكا"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "TH"
+      ],
+      "lookalikeKind": {
+        "TH": "close"
+      },
+      "note": "أزرق وأبيض وأحمر أفقي",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SV",
+      "country_ar": "السلفادور",
+      "scope": "north-america",
+      "accepted": [
+        "السلفادور"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "NI"
+      ],
+      "lookalikeKind": {
+        "NI": "same"
+      },
+      "note": "أزرق وأبيض وشعار",
+      "usable": false,
+      "reason": "العلم فيه كتابة دينية صغيرة بالإسبانية (Dios)، ويتطابق مع نيكاراغوا",
+      "sources": []
+    },
+    {
+      "iso2": "PA",
+      "country_ar": "بنما",
+      "scope": "north-america",
+      "accepted": [
+        "بنما",
+        "Panama"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أربع مربعات ونجمتان",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "HT",
+      "country_ar": "هايتي",
+      "scope": "north-america",
+      "accepted": [
+        "هايتي",
+        "هاييتي"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "LI"
+      ],
+      "lookalikeKind": {
+        "LI": "close"
+      },
+      "note": "أزرق وأحمر وشعار بالوسط",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "TT",
+      "country_ar": "ترينيداد وتوباغو",
+      "scope": "north-america",
+      "accepted": [
+        "ترينيداد وتوباغو",
+        "ترينيداد",
+        "ترينيداد وتوباجو"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وشريط أسود مائل",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BB",
+      "country_ar": "بربادوس",
+      "scope": "north-america",
+      "accepted": [
+        "بربادوس",
+        "باربادوس"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وأصفر ورمح ثلاثي أسود",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "LC",
+      "country_ar": "سانت لوسيا",
+      "scope": "north-america",
+      "accepted": [
+        "سانت لوسيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق فاتح ومثلثات",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "VC",
+      "country_ar": "سانت فنسنت",
+      "scope": "north-america",
+      "accepted": [
+        "سانت فنسنت",
+        "سانت فنسنت وجزر غرينادين"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "ثلاث معينات خضراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "GD",
+      "country_ar": "غرينادا",
+      "scope": "north-america",
+      "accepted": [
+        "غرينادا",
+        "جرينادا",
+        "قرينادا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "إطار أحمر ونجوم ومثلثات",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "DM",
+      "country_ar": "دومينيكا",
+      "scope": "north-america",
+      "accepted": [
+        "دومينيكا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "ببغاء في دائرة حمراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "AG",
+      "country_ar": "أنتيغوا وباربودا",
+      "scope": "north-america",
+      "accepted": [
+        "أنتيغوا وباربودا",
+        "أنتيغوا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "شمس صفراء ومثلث",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "KN",
+      "country_ar": "سانت كيتس ونيفيس",
+      "scope": "north-america",
+      "accepted": [
+        "سانت كيتس ونيفيس",
+        "سانت كيتس"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "شريط أسود مائل بنجمتين",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "RU",
+      "country_ar": "روسيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "روسيا",
+        "Russia"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "SK",
+        "SI",
+        "NL"
+      ],
+      "lookalikeKind": {
+        "SK": "close",
+        "SI": "close",
+        "NL": "close"
+      },
+      "note": "أبيض وأزرق وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "PL",
+      "country_ar": "بولندا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "بولندا",
+        "بولندة",
+        "Poland"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "ID",
+        "MC"
+      ],
+      "lookalikeKind": {
+        "ID": "close",
+        "MC": "close"
+      },
+      "note": "نصف أبيض ونصف أحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CZ",
+      "country_ar": "التشيك",
+      "scope": "eastern-europe",
+      "accepted": [
+        "التشيك",
+        "جمهورية التشيك"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أبيض وأحمر ومثلث أزرق",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "HU",
+      "country_ar": "المجر",
+      "scope": "eastern-europe",
+      "accepted": [
+        "المجر",
+        "هنغاريا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأبيض وأخضر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "RO",
+      "country_ar": "رومانيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "رومانيا"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "TD",
+        "MD",
+        "AD"
+      ],
+      "lookalikeKind": {
+        "TD": "same",
+        "MD": "close",
+        "AD": "close"
+      },
+      "note": "طولي أزرق وأصفر وأحمر",
+      "usable": false,
+      "reason": "يتطابق مع تشاد",
+      "sources": []
+    },
+    {
+      "iso2": "MD",
+      "country_ar": "مولدوفا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "مولدوفا",
+        "مولدافيا"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "RO",
+        "AD",
+        "TD"
+      ],
+      "lookalikeKind": {
+        "RO": "close",
+        "AD": "close",
+        "TD": "close"
+      },
+      "note": "أزرق وأصفر وأحمر ونسر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "UA",
+      "country_ar": "أوكرانيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "أوكرانيا",
+        "Ukraine"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "نصف أزرق ونصف أصفر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BY",
+      "country_ar": "بيلاروسيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "بيلاروسيا",
+        "روسيا البيضاء",
+        "بيلاروس"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأخضر وزخرفة جانبية",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "RS",
+      "country_ar": "صربيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "صربيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأزرق وأبيض ونسر",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Serbia"
+      ]
+    },
+    {
+      "iso2": "MK",
+      "country_ar": "مقدونيا الشمالية",
+      "scope": "eastern-europe",
+      "accepted": [
+        "مقدونيا الشمالية",
+        "مقدونيا",
+        "شمال مقدونيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "شمس صفراء بأشعة على أحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "AL",
+      "country_ar": "ألبانيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "ألبانيا",
+        "Albania"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "ME"
+      ],
+      "lookalikeKind": {
+        "ME": "close"
+      },
+      "note": "أحمر ونسر أسود برأسين",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BA",
+      "country_ar": "البوسنة والهرسك",
+      "scope": "eastern-europe",
+      "accepted": [
+        "البوسنة والهرسك",
+        "البوسنة",
+        "بوسنيا",
+        "Bosnia"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أزرق ومثلث أصفر ونجوم",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BG",
+      "country_ar": "بلغاريا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "بلغاريا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أبيض وأخضر وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "HR",
+      "country_ar": "كرواتيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "كرواتيا",
+        "Croatia"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "NL",
+        "PY"
+      ],
+      "lookalikeKind": {
+        "NL": "close",
+        "PY": "close"
+      },
+      "note": "مربعات حمراء وبيضاء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SK",
+      "country_ar": "سلوفاكيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "سلوفاكيا"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "RU",
+        "SI"
+      ],
+      "lookalikeKind": {
+        "RU": "close",
+        "SI": "close"
+      },
+      "note": "أبيض وأزرق وأحمر وصليب مزدوج",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SI",
+      "country_ar": "سلوفينيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "سلوفينيا"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "RU",
+        "SK"
+      ],
+      "lookalikeKind": {
+        "RU": "close",
+        "SK": "close"
+      },
+      "note": "أبيض وأزرق وأحمر وشعار جبل",
+      "usable": false,
+      "sources": [],
+      "reason": "نجوم سداسية في الشعار، ويتشابه مع روسيا وسلوفاكيا"
+    },
+    {
+      "iso2": "EE",
+      "country_ar": "إستونيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "إستونيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وأسود وأبيض",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "LV",
+      "country_ar": "لاتفيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "لاتفيا"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "AT"
+      ],
+      "lookalikeKind": {
+        "AT": "close"
+      },
+      "note": "عنابي وشريط أبيض",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "LT",
+      "country_ar": "ليتوانيا",
+      "scope": "eastern-europe",
+      "accepted": [
+        "ليتوانيا",
+        "لتوانيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أصفر وأخضر وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "ME",
+      "country_ar": "الجبل الأسود",
+      "scope": "eastern-europe",
+      "accepted": [
+        "الجبل الأسود",
+        "مونتينيغرو",
+        "مونتنيجرو"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "AL"
+      ],
+      "lookalikeKind": {
+        "AL": "close"
+      },
+      "note": "أحمر بإطار ذهبي ونسر",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Montenegro"
+      ]
+    },
+    {
+      "iso2": "ZA",
+      "country_ar": "جنوب أفريقيا",
+      "scope": "africa",
+      "accepted": [
+        "جنوب أفريقيا",
+        "South Africa"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "ألوان كثيرة بشكل حرف Y",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "KE",
+      "country_ar": "كينيا",
+      "scope": "africa",
+      "accepted": [
+        "كينيا",
+        "Kenya"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "درع ورمحان",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "TZ",
+      "country_ar": "تنزانيا",
+      "scope": "africa",
+      "accepted": [
+        "تنزانيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "شريط أسود مائل أخضر وأزرق",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "UG",
+      "country_ar": "أوغندا",
+      "scope": "africa",
+      "accepted": [
+        "أوغندا",
+        "Uganda"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "خطوط وطائر في دائرة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "NG",
+      "country_ar": "نيجيريا",
+      "scope": "africa",
+      "accepted": [
+        "نيجيريا",
+        "Nigeria"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "طولي أخضر وأبيض وأخضر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "GH",
+      "country_ar": "غانا",
+      "scope": "africa",
+      "accepted": [
+        "غانا",
+        "Ghana"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "BO"
+      ],
+      "lookalikeKind": {
+        "BO": "close"
+      },
+      "note": "أحمر وأصفر وأخضر ونجمة سوداء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "ET",
+      "country_ar": "إثيوبيا",
+      "scope": "africa",
+      "accepted": [
+        "إثيوبيا",
+        "الحبشة",
+        "Ethiopia"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "أخضر وأصفر وأحمر ونجمة بدائرة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "ER",
+      "country_ar": "إريتريا",
+      "scope": "africa",
+      "accepted": [
+        "إريتريا",
+        "إرتريا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "مثلثات وغصن زيتون",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "MU",
+      "country_ar": "موريشيوس",
+      "scope": "africa",
+      "accepted": [
+        "موريشيوس",
+        "موريشس"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أربعة خطوط ملونة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SC",
+      "country_ar": "سيشل",
+      "scope": "africa",
+      "accepted": [
+        "سيشل",
+        "سيشيل"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أشعة ملونة من الزاوية",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "MG",
+      "country_ar": "مدغشقر",
+      "scope": "africa",
+      "accepted": [
+        "مدغشقر"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أبيض وأحمر وأخضر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "MW",
+      "country_ar": "ملاوي",
+      "scope": "africa",
+      "accepted": [
+        "ملاوي",
+        "مالاوي"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "شمس حمراء تشرق على أسود",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Malawi"
+      ]
+    },
+    {
+      "iso2": "ZM",
+      "country_ar": "زامبيا",
+      "scope": "africa",
+      "accepted": [
+        "زامبيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أخضر ونسر برتقالي",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "MZ",
+      "country_ar": "موزمبيق",
+      "scope": "africa",
+      "accepted": [
+        "موزمبيق",
+        "موزنبيق"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "مثلث أحمر وسلاح وكتاب",
+      "usable": false,
+      "sources": [],
+      "reason": "رسمة سلاح (كلاشنكوف)"
+    },
+    {
+      "iso2": "AO",
+      "country_ar": "أنغولا",
+      "scope": "africa",
+      "accepted": [
+        "أنغولا",
+        "أنجولا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأسود وترس ومنجل",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BW",
+      "country_ar": "بوتسوانا",
+      "scope": "africa",
+      "accepted": [
+        "بوتسوانا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق فاتح وشريط أسود",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "GM",
+      "country_ar": "غامبيا",
+      "scope": "africa",
+      "accepted": [
+        "غامبيا",
+        "جامبيا",
+        "قامبيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأزرق وأخضر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SL",
+      "country_ar": "سيراليون",
+      "scope": "africa",
+      "accepted": [
+        "سيراليون"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "GA"
+      ],
+      "lookalikeKind": {
+        "GA": "close"
+      },
+      "note": "أخضر وأبيض وأزرق",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "RW",
+      "country_ar": "رواندا",
+      "scope": "africa",
+      "accepted": [
+        "رواندا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وأصفر وأخضر وشمس",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Rwanda"
+      ]
+    },
+    {
+      "iso2": "BI",
+      "country_ar": "بوروندي",
+      "scope": "africa",
+      "accepted": [
+        "بوروندي"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "صليب مائل أبيض وثلاث نجوم",
+      "usable": false,
+      "sources": [],
+      "reason": "ثلاث نجوم سداسية كبيرة تضايق العائلة"
+    },
+    {
+      "iso2": "GN",
+      "country_ar": "غينيا",
+      "scope": "africa",
+      "accepted": [
+        "غينيا",
+        "غينيا كوناكري"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "ML",
+        "SN"
+      ],
+      "lookalikeKind": {
+        "ML": "close",
+        "SN": "close"
+      },
+      "note": "طولي أحمر وأصفر وأخضر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SN",
+      "country_ar": "السنغال",
+      "scope": "africa",
+      "accepted": [
+        "السنغال",
+        "Senegal"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "ML",
+        "CM",
+        "GN"
+      ],
+      "lookalikeKind": {
+        "ML": "close",
+        "CM": "close",
+        "GN": "close"
+      },
+      "note": "أخضر وأصفر وأحمر ونجمة خضراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CI",
+      "country_ar": "ساحل العاج",
+      "scope": "africa",
+      "accepted": [
+        "ساحل العاج",
+        "كوت ديفوار"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "IE"
+      ],
+      "lookalikeKind": {
+        "IE": "close"
+      },
+      "note": "طولي برتقالي وأبيض وأخضر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "ML",
+      "country_ar": "مالي",
+      "scope": "africa",
+      "accepted": [
+        "مالي"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "SN",
+        "GN",
+        "CM"
+      ],
+      "lookalikeKind": {
+        "SN": "close",
+        "GN": "close",
+        "CM": "close"
+      },
+      "note": "طولي أخضر وأصفر وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BF",
+      "country_ar": "بوركينا فاسو",
+      "scope": "africa",
+      "accepted": [
+        "بوركينا فاسو",
+        "بوركينا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أحمر وأخضر ونجمة صفراء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "NE",
+      "country_ar": "النيجر",
+      "scope": "africa",
+      "accepted": [
+        "النيجر"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "IN"
+      ],
+      "lookalikeKind": {
+        "IN": "close"
+      },
+      "note": "برتقالي وأبيض وأخضر ودائرة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BJ",
+      "country_ar": "بنين",
+      "scope": "africa",
+      "accepted": [
+        "بنين"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "GW"
+      ],
+      "lookalikeKind": {
+        "GW": "close"
+      },
+      "note": "شريط أخضر وأصفر وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "TG",
+      "country_ar": "توغو",
+      "scope": "africa",
+      "accepted": [
+        "توغو",
+        "توجو"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "خطوط خضراء وصفراء ومربع بنجمة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "GW",
+      "country_ar": "غينيا بيساو",
+      "scope": "africa",
+      "accepted": [
+        "غينيا بيساو"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "BJ"
+      ],
+      "lookalikeKind": {
+        "BJ": "close"
+      },
+      "note": "شريط أحمر بنجمة سوداء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CM",
+      "country_ar": "الكاميرون",
+      "scope": "africa",
+      "accepted": [
+        "الكاميرون",
+        "Cameroon"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "SN",
+        "ML"
+      ],
+      "lookalikeKind": {
+        "SN": "close",
+        "ML": "close"
+      },
+      "note": "أخضر وأحمر وأصفر ونجمة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "TD",
+      "country_ar": "تشاد",
+      "scope": "africa",
+      "accepted": [
+        "تشاد"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "RO",
+        "MD",
+        "AD"
+      ],
+      "lookalikeKind": {
+        "RO": "same",
+        "MD": "close",
+        "AD": "close"
+      },
+      "note": "طولي كحلي وأصفر وأحمر",
+      "usable": false,
+      "reason": "يتطابق مع رومانيا",
+      "sources": []
+    },
+    {
+      "iso2": "CF",
+      "country_ar": "أفريقيا الوسطى",
+      "scope": "africa",
+      "accepted": [
+        "أفريقيا الوسطى",
+        "جمهورية أفريقيا الوسطى"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "خطوط ملونة يقطعها شريط أحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CG",
+      "country_ar": "الكونغو برازافيل",
+      "scope": "africa",
+      "accepted": [
+        "الكونغو برازافيل",
+        "الكونغو"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "شريط أصفر مائل",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "GA",
+      "country_ar": "الغابون",
+      "scope": "africa",
+      "accepted": [
+        "الغابون",
+        "الجابون",
+        "القابون"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "SL"
+      ],
+      "lookalikeKind": {
+        "SL": "close"
+      },
+      "note": "أخضر وأصفر وأزرق",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "GQ",
+      "country_ar": "غينيا الاستوائية",
+      "scope": "africa",
+      "accepted": [
+        "غينيا الاستوائية"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "مثلث أزرق وشجرة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CD",
+      "country_ar": "الكونغو الديمقراطية",
+      "scope": "africa",
+      "accepted": [
+        "الكونغو الديمقراطية",
+        "الكونغو"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق وشريط أحمر مائل ونجمة",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_the_Democratic_Republic_of_the_Congo"
+      ]
+    },
+    {
+      "iso2": "SS",
+      "country_ar": "جنوب السودان",
+      "scope": "africa",
+      "accepted": [
+        "جنوب السودان",
+        "السودان الجنوبي"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "مثلث أزرق بنجمة صفراء",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_South_Sudan"
+      ]
+    },
+    {
+      "iso2": "CV",
+      "country_ar": "الرأس الأخضر",
+      "scope": "africa",
+      "accepted": [
+        "الرأس الأخضر",
+        "كاب فيردي"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أزرق ودائرة نجوم",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "ST",
+      "country_ar": "ساو تومي وبرينسيبي",
+      "scope": "africa",
+      "accepted": [
+        "ساو تومي وبرينسيبي",
+        "ساو تومي"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "مثلث أحمر ونجمتان سوداوان",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "LS",
+      "country_ar": "ليسوتو",
+      "scope": "africa",
+      "accepted": [
+        "ليسوتو"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "قبعة سوداء على أبيض",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Lesotho"
+      ]
+    },
+    {
+      "iso2": "SZ",
+      "country_ar": "إسواتيني",
+      "scope": "africa",
+      "accepted": [
+        "إسواتيني",
+        "سوازيلاند"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "درع ورماح",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "NA",
+      "country_ar": "ناميبيا",
+      "scope": "africa",
+      "accepted": [
+        "ناميبيا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "شريط أحمر مائل وشمس",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "LR",
+      "country_ar": "ليبيريا",
+      "scope": "africa",
+      "accepted": [
+        "ليبيريا"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "US",
+        "MY"
+      ],
+      "lookalikeKind": {
+        "US": "close",
+        "MY": "close"
+      },
+      "note": "خطوط حمراء وبيضاء ونجمة واحدة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "ZW",
+      "country_ar": "زيمبابوي",
+      "scope": "africa",
+      "accepted": [
+        "زيمبابوي",
+        "زمبابوي"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "مثلث أبيض وطائر ونجمة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BR",
+      "country_ar": "البرازيل",
+      "scope": "south-america",
+      "accepted": [
+        "البرازيل",
+        "Brazil"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أخضر ومعين أصفر وكرة زرقاء",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "AR",
+      "country_ar": "الأرجنتين",
+      "scope": "south-america",
+      "accepted": [
+        "الأرجنتين",
+        "Argentina"
+      ],
+      "level": "easy",
+      "lookalikes": [],
+      "note": "أزرق سماوي وأبيض وشمس",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CL",
+      "country_ar": "تشيلي",
+      "scope": "south-america",
+      "accepted": [
+        "تشيلي",
+        "شيلي",
+        "Chile"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أبيض وأحمر ومربع أزرق بنجمة",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "CO",
+      "country_ar": "كولومبيا",
+      "scope": "south-america",
+      "accepted": [
+        "كولومبيا",
+        "Colombia"
+      ],
+      "level": "medium",
+      "lookalikes": [
+        "EC",
+        "VE"
+      ],
+      "lookalikeKind": {
+        "EC": "close",
+        "VE": "close"
+      },
+      "note": "أصفر عريض وأزرق وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "UY",
+      "country_ar": "الأوروغواي",
+      "scope": "south-america",
+      "accepted": [
+        "الأوروغواي",
+        "الأوروجواي",
+        "أورجواي",
+        "Uruguay"
+      ],
+      "level": "medium",
+      "lookalikes": [],
+      "note": "خطوط زرقاء وشمس",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "PE",
+      "country_ar": "بيرو",
+      "scope": "south-america",
+      "accepted": [
+        "بيرو"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "طولي أحمر وأبيض وأحمر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "BO",
+      "country_ar": "بوليفيا",
+      "scope": "south-america",
+      "accepted": [
+        "بوليفيا"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "GH"
+      ],
+      "lookalikeKind": {
+        "GH": "close"
+      },
+      "note": "أحمر وأصفر وأخضر وشعار",
+      "usable": false,
+      "sources": [],
+      "reason": "اسم البلد مكتوب داخل الشعار"
+    },
+    {
+      "iso2": "PY",
+      "country_ar": "باراغواي",
+      "scope": "south-america",
+      "accepted": [
+        "باراغواي",
+        "براغواي",
+        "الباراجواي"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "NL",
+        "HR"
+      ],
+      "lookalikeKind": {
+        "NL": "close",
+        "HR": "close"
+      },
+      "note": "أحمر وأبيض وأزرق وختم",
+      "usable": false,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Paraguay"
+      ],
+      "reason": "اسم البلد مكتوب على العلم"
+    },
+    {
+      "iso2": "VE",
+      "country_ar": "فنزويلا",
+      "scope": "south-america",
+      "accepted": [
+        "فنزويلا",
+        "Venezuela"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "CO",
+        "EC"
+      ],
+      "lookalikeKind": {
+        "CO": "close",
+        "EC": "close"
+      },
+      "note": "أصفر وأزرق وأحمر وقوس نجوم",
+      "usable": true,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Flag_of_Venezuela"
+      ]
+    },
+    {
+      "iso2": "EC",
+      "country_ar": "الإكوادور",
+      "scope": "south-america",
+      "accepted": [
+        "الإكوادور"
+      ],
+      "level": "hard",
+      "lookalikes": [
+        "CO",
+        "VE"
+      ],
+      "lookalikeKind": {
+        "CO": "close",
+        "VE": "close"
+      },
+      "note": "أصفر وأزرق وأحمر ونسر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "GY",
+      "country_ar": "غيانا",
+      "scope": "south-america",
+      "accepted": [
+        "غيانا",
+        "جويانا"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "مثلثات على أخضر",
+      "usable": true,
+      "sources": []
+    },
+    {
+      "iso2": "SR",
+      "country_ar": "سورينام",
+      "scope": "south-america",
+      "accepted": [
+        "سورينام"
+      ],
+      "level": "hard",
+      "lookalikes": [],
+      "note": "أخضر وأبيض وأحمر ونجمة صفراء",
+      "usable": true,
+      "sources": []
+    }
+  ]
+}

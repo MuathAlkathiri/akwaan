@@ -18,6 +18,17 @@ const TRAVELLER_ROUND_MS = 45_000;
 export const TRAVEL_CALL_MAX_MESSAGES = 5;
 export const TRAVEL_CALL_MESSAGE_CHARACTERS = 60;
 
+/** What a round asks for: the whole of a country, or one exact spot. */
+export type TravelCallAnswer = "country" | "landmark";
+
+/** What every screen opens a round with, so nobody hunts a spot for a country. */
+export function travelCallQuestion(
+  answer: TravelCallAnswer,
+  who: string,
+): string {
+  return answer === "country" ? `${who} في أي دولة؟` : `وين ${who} بالضبط؟`;
+}
+
 export const TRAVEL_CALL_MESSAGE_NAMES = [
   "الرسالة الأولى",
   "الرسالة الثانية",
@@ -59,19 +70,35 @@ export function travelCallKm(km: number): string {
   return `${Math.round(km).toLocaleString("en-US")} كم`;
 }
 
+/** Beside a pin on the result's map. A country is 0 km away only from inside. */
+export function travelCallPinLabel(
+  km: number,
+  answer: TravelCallAnswer,
+): string {
+  if (answer === "landmark") return travelCallKm(km);
+  return km === 0 ? "داخل البلد" : travelCallKm(Math.max(1, km));
+}
+
 /**
  * How far, and where a point went: «بعيدين 74 كم بس» when it paid in full,
- * «بعيدين 288 كم ولهم نقطتين، وراحت وحدة بكلمة ممنوعة» when it did not.
+ * «بعيدين 288 كم ولهم نقطتين، وراحت وحدة بكلمة ممنوعة» when it did not. For a
+ * country, «داخل البلد» or «بعيدين 140 كم عن حدوده».
  */
 export function travelCallScoreLine(
   team: TravelCallTeamRound,
   whose: "لهم" | "لكم",
+  answer: TravelCallAnswer,
 ): string {
   if (team.km === null) return "";
-  const far = `بعيدين ${travelCallKm(team.km)}`;
+  const country = answer === "country";
+  const label = travelCallPinLabel(team.km, answer);
+  const far =
+    country && team.km === 0
+      ? label
+      : `بعيدين ${label}${country ? " عن حدوده" : ""}`;
   const { basePoints = team.points, penalty = 0 } = team;
   if (basePoints <= 0) return far;
-  if (penalty <= 0) return `${far} بس`;
+  if (penalty <= 0) return country ? far : `${far} بس`;
   const lost =
     basePoints === 1
       ? "وراحت بكلمة ممنوعة"
@@ -141,11 +168,18 @@ export interface TravelCallTeamRound {
 export interface TravelCallReveal {
   roundIndex: number;
   form?: TravelCallView["form"];
+  answer?: TravelCallAnswer;
+  /** The landmark's name, or the country's own. */
   placeName: string;
   country: string;
   mapKey: string;
-  lat: number;
-  lng: number;
+  /** Which country to light, when one was asked for. */
+  countryIso3?: string;
+  /** What the photo of a country shows. */
+  sight?: string;
+  /** A landmark's spot. */
+  lat?: number;
+  lng?: number;
   teams: TravelCallTeamRound[];
   /** The place's photo; it travels with the reveal and never before it. */
   media?: { type: string; url: string; altText?: string } | null;
@@ -162,6 +196,8 @@ export interface TravelCallView {
     | "completed";
   /** A player writes to each team, or رائد writes to both. */
   form: "traveller" | "character";
+  /** All that is said of the place before the result. */
+  answer: TravelCallAnswer;
   roundIndex: number;
   roundCount: number;
   mapKey?: string;
@@ -208,6 +244,7 @@ export function readTravelCallView(
   return {
     phase: (text(state.phase) ?? "preparing") as TravelCallView["phase"],
     form: state.form === "traveller" ? "traveller" : "character",
+    answer: state.answer === "country" ? "country" : "landmark",
     roundIndex: Number(state.roundIndex ?? 0),
     roundCount: Number(state.roundCount ?? 3),
     mapKey: text(state.mapKey),

@@ -1,0 +1,1447 @@
+{
+ "version": 2,
+ "scope": "world.central-south-asia",
+ "places": [
+  {
+   "key": "pakistan",
+   "answer": "country",
+   "nameAr": "باكستان",
+   "nameEn": "Pakistan",
+   "countryAr": "باكستان",
+   "countryIso3": "PAK",
+   "article": "https://en.wikipedia.org/wiki/Truck_art_in_South_Asia",
+   "forbidden": [
+    {
+     "label": "باكستان",
+     "forms": [
+      "باكستاني",
+      "باكستانية",
+      "باكستانيين",
+      "Pakistan",
+      "Pakistani"
+     ]
+    },
+    {
+     "label": "إسلام آباد",
+     "forms": [
+      "اسلام اباد",
+      "Islamabad"
+     ]
+    },
+    {
+     "label": "منارة باكستان",
+     "forms": [
+      "منارة",
+      "المنارة",
+      "Minar-e-Pakistan",
+      "Minar"
+     ]
+    },
+    {
+     "label": "لاهور",
+     "forms": [
+      "Lahore"
+     ]
+    },
+    {
+     "label": "كراتشي",
+     "forms": [
+      "Karachi"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "شاحناتهم مرسومة وملونة من فوق لتحت",
+     "source": "https://en.wikipedia.org/wiki/Truck_art_in_South_Asia",
+     "quote": "It is especially common in Pakistan and India."
+    },
+    {
+     "text": "أغلب كور القدم بالعالم تنخاط هنا",
+     "source": "https://en.wikipedia.org/wiki/Sialkot",
+     "quote": "as it produces over 70% of all footballs manufactured in the world."
+    },
+    {
+     "text": "المانجا حقتهم مشهورة عندنا، وسووا لها مهرجان بجدة",
+     "source": "https://gulfnews.com/world/gulf/saudi/mango-festival-aimed-at-enhancing-trade-links-between-saudi-arabia-and-pakistan-1.73456659",
+     "quote": "A sumptuous range of Pakistani mangoes were featured at a festival held in the Saudi Red Sea city of Jeddah"
+    }
+   ],
+   "photo": {
+    "nameAr": "منارة باكستان، لاهور",
+    "nameEn": "Minar-e-Pakistan",
+    "article": "https://en.wikipedia.org/wiki/Minar-e-Pakistan",
+    "mustShow": "the tall tapering white-and-grey tower on a flower-shaped base in a green park, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, crowds, the Badshahi Mosque as the main subject"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "sri-lanka",
+   "answer": "country",
+   "nameAr": "سريلانكا",
+   "nameEn": "Sri Lanka",
+   "countryAr": "سريلانكا",
+   "countryIso3": "LKA",
+   "article": "https://en.wikipedia.org/wiki/Sigiriya",
+   "forbidden": [
+    {
+     "label": "سريلانكا",
+     "forms": [
+      "سيرلانكا",
+      "سريلانكي",
+      "سريلانكية",
+      "Sri Lanka",
+      "Sri Lankan",
+      "سريلانكيين",
+      "سيرلانكي",
+      "Sri Lankans"
+     ]
+    },
+    {
+     "label": "سيلان",
+     "forms": [
+      "سيلاني",
+      "Ceylon"
+     ]
+    },
+    {
+     "label": "كولومبو",
+     "forms": [
+      "Colombo"
+     ]
+    },
+    {
+     "label": "صخرة سيجيريا",
+     "forms": [
+      "سيجيريا",
+      "صخرة الأسد",
+      "Sigiriya",
+      "Lion Rock"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "القرفة الأصلية من عندهم",
+     "source": "https://en.wikipedia.org/wiki/Cinnamomum_verum",
+     "quote": "also known as true cinnamon or Ceylon cinnamon"
+    },
+    {
+     "text": "فيه دار أيتام خاصة للفيلة",
+     "source": "https://en.wikipedia.org/wiki/Pinnawala_Elephant_Orphanage",
+     "quote": "The orphanage was founded to care and protect the many orphaned unweaned wild elephants"
+    },
+    {
+     "text": "شاي العصر عندنا كثير منه من مزارعهم",
+     "source": "https://trendeconomy.com/data/h2/SaudiArabia/0902",
+     "quote": "Sri Lanka with a share of 20% (53 million US$)"
+    }
+   ],
+   "photo": {
+    "nameAr": "صخرة سيجيريا",
+    "nameEn": "Sigiriya",
+    "article": "https://en.wikipedia.org/wiki/Sigiriya",
+    "mustShow": "the huge flat-topped reddish rock rising alone above green jungle, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Uluru, Buddha statues"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "bangladesh",
+   "answer": "country",
+   "nameAr": "بنغلاديش",
+   "nameEn": "Bangladesh",
+   "countryAr": "بنغلاديش",
+   "countryIso3": "BGD",
+   "article": "https://en.wikipedia.org/wiki/Bangladesh",
+   "forbidden": [
+    {
+     "label": "بنغلاديش",
+     "forms": [
+      "بنقلاديش",
+      "بنجلاديش",
+      "بنغالي",
+      "بنغالية",
+      "بنقالي",
+      "بنقالية",
+      "بنغاليين",
+      "Bangladesh",
+      "Bangladeshi",
+      "Bengali",
+      "بنغلاديشي",
+      "بنغلاديشية",
+      "بنغلاديشيين",
+      "بنقلاديشي",
+      "بنقلاديشية",
+      "بنقلاديشيين",
+      "بنجلاديشي",
+      "بنقاليين"
+     ]
+    },
+    {
+     "label": "دكا",
+     "forms": [
+      "داكا",
+      "Dhaka"
+     ]
+    },
+    {
+     "label": "كوكس بازار",
+     "forms": [
+      "كوكس",
+      "Cox's Bazar",
+      "Cox Bazar"
+     ]
+    },
+    {
+     "label": "خليج البنغال",
+     "forms": [
+      "البنغال",
+      "Bay of Bengal",
+      "Bengal"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "عندهم شاطئ رمل طوله أكثر من 100 كيلو",
+     "source": "https://en.wikipedia.org/wiki/Cox's_Bazar",
+     "quote": "with a length of 120 km (75 mi)"
+    },
+    {
+     "text": "فيه نمور تسبح بالمويه بين الشجر",
+     "source": "https://en.wikipedia.org/wiki/Sundarbans",
+     "quote": "tigers live here and swim among the mangrove islands"
+    },
+    {
+     "text": "شوفوا تيكيت ملابسكم، كثير منها من عندهم",
+     "source": "https://en.wikipedia.org/wiki/Textile_industry_in_Bangladesh",
+     "quote": "Bangladesh was the world's second-largest apparel exporter in 2024"
+    }
+   ],
+   "photo": {
+    "nameAr": "شاطئ كوكس بازار",
+    "nameEn": "Cox's Bazar",
+    "article": "https://en.wikipedia.org/wiki/Cox's_Bazar_Beach",
+    "mustShow": "a very long flat sandy beach with curved wooden fishing boats, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, camps, crowds"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "nepal",
+   "answer": "country",
+   "nameAr": "نيبال",
+   "nameEn": "Nepal",
+   "countryAr": "نيبال",
+   "countryIso3": "NPL",
+   "article": "https://en.wikipedia.org/wiki/Flag_of_Nepal",
+   "forbidden": [
+    {
+     "label": "نيبال",
+     "forms": [
+      "النيبال",
+      "نيبالي",
+      "نيبالية",
+      "Nepal",
+      "Nepali",
+      "Nepalese",
+      "نيباليين"
+     ]
+    },
+    {
+     "label": "كاتماندو",
+     "forms": [
+      "Kathmandu"
+     ]
+    },
+    {
+     "label": "بحيرة فيوا",
+     "forms": [
+      "فيوا",
+      "Phewa"
+     ]
+    },
+    {
+     "label": "بوخارا",
+     "forms": [
+      "Pokhara"
+     ]
+    },
+    {
+     "label": "الهملايا",
+     "forms": [
+      "الهيمالايا",
+      "هملايا",
+      "Himalaya",
+      "Himalayas"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "بغاباتهم وحيد القرن، أبو قرن واحد",
+     "source": "https://en.wikipedia.org/wiki/Chitwan_National_Park",
+     "quote": "Chitwan has the largest population of Indian rhinoceros in Nepal"
+    },
+    {
+     "text": "علمهم مو مستطيل، مثلثين فوق بعض",
+     "source": "https://en.wikipedia.org/wiki/Flag_of_Nepal",
+     "quote": "It is the only non-rectangular national flag in the world"
+    },
+    {
+     "text": "من عندهم يطلعون قمة إيفرست، أعلى جبل بالعالم",
+     "source": "https://en.wikipedia.org/wiki/Mount_Everest",
+     "quote": "one approaching the summit from the southeast in Nepal (known as the standard route)"
+    }
+   ],
+   "photo": {
+    "nameAr": "بحيرة فيوا، بوخارا",
+    "nameEn": "Phewa Lake",
+    "article": "https://en.wikipedia.org/wiki/Phewa_Lake",
+    "mustShow": "colourful wooden rowing boats on a calm lake with green hills and a snowy peak behind, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Kashmir shikaras, temples as the main subject"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "maldives",
+   "answer": "country",
+   "nameAr": "المالديف",
+   "nameEn": "Maldives",
+   "countryAr": "المالديف",
+   "countryIso3": "MDV",
+   "article": "https://en.wikipedia.org/wiki/Maldives",
+   "forbidden": [
+    {
+     "label": "المالديف",
+     "forms": [
+      "مالديف",
+      "جزر المالديف",
+      "مالديفي",
+      "Maldives",
+      "Maldivian",
+      "مالديفية",
+      "مالديفيين"
+     ]
+    },
+    {
+     "label": "ماليه",
+     "forms": [
+      "Male city",
+      "Malé"
+     ]
+    },
+    {
+     "label": "شهر العسل",
+     "forms": [
+      "honeymoon"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "من المطار للفندق بطيارة تنزل على الموية",
+     "source": "https://en.wikipedia.org/wiki/Trans_Maldivian_Airways",
+     "quote": "providing seaplane transfer services to a large number of tourist resorts."
+    },
+    {
+     "text": "كل فندق ماخذ له جزيرة كاملة",
+     "source": "https://en.wikipedia.org/wiki/Tourism_in_the_Maldives",
+     "quote": "one island is one resort, meaning that one hotel occupies the whole island."
+    },
+    {
+     "text": "غرفتنا على عواميد فوق البحر، والسمك تحتنا",
+     "source": "https://en.wikivoyage.org/wiki/Maldives",
+     "quote": "built on stilts directly above a lagoon."
+    }
+   ],
+   "photo": {
+    "nameAr": "ماليه من الجو",
+    "nameEn": "Malé Maldives",
+    "article": "https://en.wikipedia.org/wiki/Mal%C3%A9",
+    "mustShow": "a small island completely covered with colourful buildings, surrounded by turquoise sea, seen from the air",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other island cities, empty resort islands"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "azerbaijan",
+   "answer": "country",
+   "nameAr": "أذربيجان",
+   "nameEn": "Azerbaijan",
+   "countryAr": "أذربيجان",
+   "countryIso3": "AZE",
+   "article": "https://en.wikipedia.org/wiki/Yanar_Dagh",
+   "forbidden": [
+    {
+     "label": "أذربيجان",
+     "forms": [
+      "اذربيجاني",
+      "أذربيجانية",
+      "أذري",
+      "Azerbaijan",
+      "Azerbaijani",
+      "Azeri",
+      "أذربيجانيين",
+      "أذرية",
+      "أذريين"
+     ]
+    },
+    {
+     "label": "باكو",
+     "forms": [
+      "Baku"
+     ]
+    },
+    {
+     "label": "برج العذراء",
+     "forms": [
+      "العذراء",
+      "البرج",
+      "برج",
+      "Maiden Tower",
+      "tower"
+     ]
+    },
+    {
+     "label": "أبراج اللهب",
+     "forms": [
+      "أبراج الشعلة",
+      "أبراج",
+      "Flame Towers",
+      "towers"
+     ]
+    },
+    {
+     "label": "بحر قزوين",
+     "forms": [
+      "قزوين",
+      "Caspian"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الأرض هنا تفوّر طين مثل البراكين",
+     "source": "https://en.wikipedia.org/wiki/Mud_volcano",
+     "quote": "home to nearly 400 mud volcanoes"
+    },
+    {
+     "text": "فيه تلّة تطلع منها نار ما تطفى",
+     "source": "https://en.wikipedia.org/wiki/Yanar_Dagh",
+     "quote": "is a natural gas fire that burns perpetually on a hillside"
+    },
+    {
+     "text": "عوايلنا تصيّف عندهم في «قبالا»",
+     "source": "https://almatar.com/blog/?p=24423",
+     "quote": "Many Gulf travelers add these cities to their itineraries, especially during the summer"
+    }
+   ],
+   "photo": {
+    "nameAr": "برج العذراء، باكو",
+    "nameEn": "Maiden Tower Baku",
+    "article": "https://en.wikipedia.org/wiki/Maiden_Tower_(Baku)",
+    "mustShow": "the thick round old stone tower with its ribbed wall, whole, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the modern flame-shaped towers"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "georgia",
+   "answer": "country",
+   "nameAr": "جورجيا",
+   "nameEn": "Georgia",
+   "countryAr": "جورجيا",
+   "countryIso3": "GEO",
+   "article": "https://en.wikipedia.org/wiki/Georgian_scripts",
+   "forbidden": [
+    {
+     "label": "جورجيا",
+     "forms": [
+      "جورجي",
+      "جورجية",
+      "جورجيين",
+      "Georgia",
+      "Georgian",
+      "Georgians"
+     ]
+    },
+    {
+     "label": "تبليسي",
+     "forms": [
+      "تفليس",
+      "Tbilisi"
+     ]
+    },
+    {
+     "label": "أبراج سفانيتي",
+     "forms": [
+      "سفانيتي",
+      "أبراج",
+      "برج",
+      "Svaneti",
+      "Svan towers",
+      "towers"
+     ]
+    },
+    {
+     "label": "القوقاز",
+     "forms": [
+      "قوقاز",
+      "Caucasus"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "خبزهم شكله قارب، بالنص جبن وبيضة",
+     "source": "https://en.wikipedia.org/wiki/Khachapuri",
+     "quote": "is a boat-shaped khachapuri, with cheese, butter, and an egg yolk in the middle."
+    },
+    {
+     "text": "حروفهم دواير ملفلفة، ما تشبه أي لغة",
+     "source": "https://en.wikipedia.org/wiki/Georgian_scripts",
+     "quote": "Georgian scripts are unique in their appearance"
+    },
+    {
+     "text": "أشهر مصيف عندهم «باتومي» على البحر",
+     "source": "https://ar.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B7%D9%88%D9%85",
+     "quote": "وتعد أهم وجهاتها السياحية."
+    }
+   ],
+   "photo": {
+    "nameAr": "أبراج سفانيتي",
+    "nameEn": "Svan towers",
+    "article": "https://en.wikipedia.org/wiki/Svan_towers",
+    "mustShow": "several square medieval stone towers among old houses with green or snowy mountains behind, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, churches as the main thing"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "armenia",
+   "answer": "country",
+   "nameAr": "أرمينيا",
+   "nameEn": "Armenia",
+   "countryAr": "أرمينيا",
+   "countryIso3": "ARM",
+   "article": "https://en.wikipedia.org/wiki/Armenia",
+   "forbidden": [
+    {
+     "label": "أرمينيا",
+     "forms": [
+      "أرمني",
+      "أرمنية",
+      "أرمن",
+      "Armenia",
+      "Armenian",
+      "Armenians"
+     ]
+    },
+    {
+     "label": "يريفان",
+     "forms": [
+      "يرفان",
+      "Yerevan"
+     ]
+    },
+    {
+     "label": "معبد غارني",
+     "forms": [
+      "غارني",
+      "قارني",
+      "معبد",
+      "Garni",
+      "temple"
+     ]
+    },
+    {
+     "label": "جبل أرارات",
+     "forms": [
+      "أرارات",
+      "Ararat"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الشطرنج مادة أساسية بمدارسهم",
+     "source": "https://en.wikipedia.org/wiki/Chess_in_Armenia",
+     "quote": "making it the first country in the world to make chess mandatory in schools"
+    },
+    {
+     "text": "جينا لها بالسيارة من جورجيا",
+     "source": "https://en.wikivoyage.org/wiki/Armenia",
+     "quote": "the following land border crossings: from Georgia"
+    },
+    {
+     "text": "أسماء عوايلهم تنتهي بـ«يان»، مثل «كارداشيان»",
+     "source": "https://en.wikipedia.org/wiki/Armenian_name",
+     "quote": "Typical modern Armenian last names (family names) end with"
+    }
+   ],
+   "photo": {
+    "nameAr": "معبد غارني",
+    "nameEn": "Garni temple",
+    "article": "https://en.wikipedia.org/wiki/Garni_Temple",
+    "mustShow": "the small ancient temple with a row of columns on every side at the edge of a gorge, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Greek temples, crowds at a ceremony"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "kazakhstan",
+   "answer": "country",
+   "nameAr": "كازاخستان",
+   "nameEn": "Kazakhstan",
+   "countryAr": "كازاخستان",
+   "countryIso3": "KAZ",
+   "article": "https://en.wikipedia.org/wiki/Kazakhstan",
+   "forbidden": [
+    {
+     "label": "كازاخستان",
+     "forms": [
+      "كازخستان",
+      "كازاخي",
+      "كازاخستاني",
+      "Kazakhstan",
+      "Kazakh",
+      "كازاخية",
+      "كازاخيين",
+      "كازاخ",
+      "كازاخستانية",
+      "كازاخستانيين"
+     ]
+    },
+    {
+     "label": "أستانا",
+     "forms": [
+      "استانة",
+      "Astana"
+     ]
+    },
+    {
+     "label": "ألماتي",
+     "forms": [
+      "الماتا",
+      "الماتي",
+      "Almaty"
+     ]
+    },
+    {
+     "label": "بحيرة ألماتي",
+     "forms": [
+      "البحيرة",
+      "بحيرة",
+      "Big Almaty Lake",
+      "lake"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "يقولون أصل التفاح من جبالهم",
+     "source": "https://en.wikipedia.org/wiki/Apple",
+     "quote": "found growing wild in the mountains of Central Asia in southern Kazakhstan"
+    },
+    {
+     "text": "أول رائد فضاء إماراتي طار من عندهم",
+     "source": "https://en.wikipedia.org/wiki/Hazza_Al_Mansouri",
+     "quote": "launched on 25 September 2019 from the Baikonur Cosmodrome"
+    },
+    {
+     "text": "ريال مدريد راح لعب عندهم ضد «كايرات»",
+     "source": "https://www.aljazeera.com/sports/2025/10/1/mbappe-scores-hat-trick-as-real-madrid-dominates-kairat-in-champions-league",
+     "quote": "to power past Kairat Almaty in Kazakhstan"
+    }
+   ],
+   "photo": {
+    "nameAr": "بحيرة ألماتي الكبيرة",
+    "nameEn": "Big Almaty Lake",
+    "article": "https://en.wikipedia.org/wiki/Big_Almaty_Lake",
+    "mustShow": "a turquoise mountain lake surrounded by steep slopes with spruce trees and snowy peaks, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Canadian and Swiss lakes"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "uzbekistan",
+   "answer": "country",
+   "nameAr": "أوزبكستان",
+   "nameEn": "Uzbekistan",
+   "countryAr": "أوزبكستان",
+   "countryIso3": "UZB",
+   "article": "https://en.wikipedia.org/wiki/Uzbekistan",
+   "forbidden": [
+    {
+     "label": "أوزبكستان",
+     "forms": [
+      "أوزبكي",
+      "أوزبكية",
+      "أوزبك",
+      "Uzbekistan",
+      "Uzbek",
+      "أوزبكيين",
+      "أوزباكستان"
+     ]
+    },
+    {
+     "label": "طشقند",
+     "forms": [
+      "Tashkent"
+     ]
+    },
+    {
+     "label": "ساحة ريجستان",
+     "forms": [
+      "ريجستان",
+      "ريغستان",
+      "Registan"
+     ]
+    },
+    {
+     "label": "سمرقند",
+     "forms": [
+      "Samarkand"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "عشان نوصل البحر لازم نعدّي دولتين",
+     "source": "https://en.wikipedia.org/wiki/Uzbekistan",
+     "quote": "Uzbekistan is a dry, doubly landlocked country."
+    },
+    {
+     "text": "منتخبهم تأهل لكأس العالم أول مرة في 2026",
+     "source": "https://en.wikipedia.org/wiki/Uzbekistan_national_football_team",
+     "quote": "They qualified for the FIFA World Cup for the first time in 2026"
+    },
+    {
+     "text": "الرز البخاري جابه لنا ناس من عندهم",
+     "source": "https://ar.wikipedia.org/wiki/%D8%A8%D9%8A%D9%84%D8%A7%D9%81",
+     "quote": "وسمي في السعودية بالبخاري نسبة لمن أتى به من الأوزبك البخاريين"
+    }
+   ],
+   "photo": {
+    "nameAr": "ساحة ريجستان، سمرقند",
+    "nameEn": "Registan Samarkand",
+    "article": "https://en.wikipedia.org/wiki/Registan",
+    "mustShow": "three huge buildings with blue tiled arches and turquoise domes around one open square, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, mosques in use with worshippers"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "galata-tower",
+   "answer": "landmark",
+   "nameAr": "برج غلطة، إسطنبول",
+   "nameEn": "Galata Tower, Istanbul",
+   "telling": [
+    "غلطة",
+    "جالاتا",
+    "Galata"
+   ],
+   "city": {
+    "label": "إسطنبول",
+    "forms": [
+     "اسطنبول",
+     "استنبول",
+     "Istanbul"
+    ]
+   },
+   "countryAr": "تركيا",
+   "countryIso3": "TUR",
+   "lat": 41.025632,
+   "lng": 28.974153,
+   "positionSource": "https://www.wikidata.org/wiki/Q91274",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/23236783",
+    "lat": 41.025641,
+    "lng": 28.974213
+   },
+   "article": "https://en.wikipedia.org/wiki/Galata_Tower",
+   "forbidden": [
+    {
+     "label": "برج غلطة",
+     "forms": [
+      "غلطة",
+      "جالاتا",
+      "برج",
+      "Galata",
+      "tower",
+      "أبراج",
+      "برجين",
+      "برجان",
+      "برجا",
+      "بروج",
+      "ناطحة",
+      "ناطحات",
+      "towers",
+      "skyscraper"
+     ]
+    },
+    {
+     "label": "إسطنبول",
+     "forms": [
+      "اسطنبول",
+      "استنبول",
+      "Istanbul"
+     ]
+    },
+    {
+     "label": "تركيا",
+     "forms": [
+      "تركي",
+      "تركية",
+      "أتراك",
+      "Turkey",
+      "Turkiye",
+      "Turkish",
+      "تركيين",
+      "Turks"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "بياع الآيسكريم يلعب فينا قبل ما يعطينا",
+     "source": "https://en.wikipedia.org/wiki/Dondurma",
+     "quote": "Vendors often perform magic tricks and practical jokes"
+    },
+    {
+     "text": "قريب من هنا شارع مشاة فيه ترام قديم",
+     "source": "https://en.wikipedia.org/wiki/Istanbul",
+     "quote": "İstiklal Avenue in Beyoğlu was completed and the nostalgic trams were reintroduced."
+    },
+    {
+     "text": "هالمدينة نصها بآسيا ونصها بأوروبا",
+     "source": "https://en.wikipedia.org/wiki/Istanbul",
+     "quote": "Geographically divided between two continents"
+    }
+   ],
+   "photo": {
+    "nameAr": "برج غلطة",
+    "nameEn": "Galata Tower",
+    "article": "https://ar.wikipedia.org/wiki/%D8%A8%D8%B1%D8%AC_%D8%BA%D9%84%D8%B7%D8%A9",
+    "mustShow": "the round stone tower with a cone roof standing above old city buildings, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other round towers, Maiden Tower"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "cappadocia",
+   "answer": "landmark",
+   "nameAr": "كابادوكيا",
+   "nameEn": "Cappadocia",
+   "telling": [
+    "كابادوكيا",
+    "كبادوكيا",
+    "قوريم",
+    "Cappadocia",
+    "Goreme"
+   ],
+   "countryAr": "تركيا",
+   "countryIso3": "TUR",
+   "lat": 38.643056,
+   "lng": 34.828889,
+   "positionSource": "https://www.wikidata.org/wiki/Q6710593",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/1774221",
+    "lat": 38.642089,
+    "lng": 34.829623
+   },
+   "article": "https://en.wikipedia.org/wiki/G%C3%B6reme",
+   "forbidden": [
+    {
+     "label": "كابادوكيا",
+     "forms": [
+      "كبادوكيا",
+      "قوريم",
+      "Cappadocia",
+      "Goreme"
+     ]
+    },
+    {
+     "label": "تركيا",
+     "forms": [
+      "تركي",
+      "تركية",
+      "أتراك",
+      "Turkey",
+      "Turkiye",
+      "Turkish",
+      "تركيين",
+      "Turks"
+     ]
+    },
+    {
+     "label": "المناطيد",
+     "forms": [
+      "منطاد",
+      "مناطيد",
+      "balloon",
+      "balloons",
+      "بالون",
+      "بالونات"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "ننام بفندق منحوت داخل كهف",
+     "source": "https://en.wikipedia.org/wiki/G%C3%B6reme",
+     "quote": "many boutique hotels created out of old cave homes"
+    },
+    {
+     "text": "صخور شكلها مثل الفطر، ويسمونها مداخن الجنيات",
+     "source": "https://en.wikipedia.org/wiki/Hoodoo_(geology)",
+     "quote": "can maintain a unique mushroom-like appearance"
+    },
+    {
+     "text": "نصحى قبل الشمس، نركب سلة ونطير",
+     "source": "https://en.wikipedia.org/wiki/G%C3%B6reme",
+     "quote": "in particular for its hot air balloon rides"
+    }
+   ],
+   "photo": {
+    "nameAr": "كابادوكيا",
+    "nameEn": "Cappadocia balloon",
+    "article": "https://en.wikipedia.org/wiki/Cappadocia",
+    "mustShow": "many colourful hot-air balloons over a valley of cone-shaped rock chimneys at sunrise",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, balloons over other landscapes"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "pamukkale",
+   "answer": "landmark",
+   "nameAr": "باموكالي",
+   "nameEn": "Pamukkale",
+   "telling": [
+    "باموكالي",
+    "باموق قلعة",
+    "Pamukkale"
+   ],
+   "city": {
+    "label": "دنيزلي",
+    "forms": [
+     "Denizli"
+    ]
+   },
+   "countryAr": "تركيا",
+   "countryIso3": "TUR",
+   "lat": 37.9236,
+   "lng": 29.1223,
+   "positionSource": "https://www.wikidata.org/wiki/Q105893254",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/15494594",
+    "lat": 37.924483,
+    "lng": 29.119012
+   },
+   "article": "https://en.wikipedia.org/wiki/Pamukkale",
+   "forbidden": [
+    {
+     "label": "باموكالي",
+     "forms": [
+      "باموق قلعة",
+      "Pamukkale"
+     ]
+    },
+    {
+     "label": "دنيزلي",
+     "forms": [
+      "Denizli"
+     ]
+    },
+    {
+     "label": "تركيا",
+     "forms": [
+      "تركي",
+      "تركية",
+      "أتراك",
+      "Turkey",
+      "Turkiye",
+      "Turkish",
+      "تركيين",
+      "Turks"
+     ]
+    },
+    {
+     "label": "القطن",
+     "forms": [
+      "قطن",
+      "قلعة القطن",
+      "cotton"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "هنا نمشي حافيين والنعال بيدينا",
+     "source": "https://en.wikivoyage.org/wiki/Pamukkale",
+     "quote": "where you have to go barefoot and carry your shoes."
+    },
+    {
+     "text": "فوق فيه مسبح دافي وأعمدة قديمة بوسط الموية",
+     "source": "https://en.wikivoyage.org/wiki/Pamukkale",
+     "quote": "leaving only this pool, with fluted column pieces sunk within it"
+    },
+    {
+     "text": "جبل أبيض كأنه ثلج، وأحواضه درج فوق بعض",
+     "source": "https://en.wikipedia.org/wiki/Pamukkale",
+     "quote": "snow-white limestone"
+    }
+   ],
+   "photo": {
+    "nameAr": "باموكالي",
+    "nameEn": "Pamukkale",
+    "article": "https://en.wikipedia.org/wiki/Pamukkale",
+    "mustShow": "white stepped terraces filled with light blue water, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Mammoth Hot Springs, snow fields"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "uzungol",
+   "answer": "landmark",
+   "nameAr": "أوزنجول، طرابزون",
+   "nameEn": "Uzungol, Trabzon",
+   "telling": [
+    "أوزنجول",
+    "أوزنغول",
+    "اوزنقول",
+    "Uzungol",
+    "Uzungöl"
+   ],
+   "city": {
+    "label": "طرابزون",
+    "forms": [
+     "ترابزون",
+     "Trabzon"
+    ]
+   },
+   "countryAr": "تركيا",
+   "countryIso3": "TUR",
+   "lat": 40.61929,
+   "lng": 40.29486,
+   "positionSource": "https://www.wikidata.org/wiki/Q1095336",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/5471859",
+    "lat": 40.619126,
+    "lng": 40.29481
+   },
+   "article": "https://ar.wikipedia.org/wiki/%D8%A3%D9%88%D8%B2%D9%86%D8%BA%D9%88%D9%84",
+   "forbidden": [
+    {
+     "label": "أوزنجول",
+     "forms": [
+      "أوزنغول",
+      "اوزنقول",
+      "Uzungol",
+      "Uzungöl"
+     ]
+    },
+    {
+     "label": "طرابزون",
+     "forms": [
+      "ترابزون",
+      "Trabzon"
+     ]
+    },
+    {
+     "label": "تركيا",
+     "forms": [
+      "تركي",
+      "تركية",
+      "أتراك",
+      "Turkey",
+      "Turkiye",
+      "Turkish",
+      "تركيين",
+      "Turks"
+     ]
+    },
+    {
+     "label": "الشمال التركي",
+     "forms": [
+      "شمال تركيا",
+      "Northern Turkey"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "بحيرة مخبّاة بين جبال خضرا عالية",
+     "source": "https://en.wikipedia.org/wiki/Uzung%C3%B6l",
+     "quote": "the lake and village at first appear inaccessible."
+    },
+    {
+     "text": "ننزل بمطار على البحر الأسود ونطلع لها",
+     "source": "https://en.wikipedia.org/wiki/Trabzon_Airport",
+     "quote": "near the city of Trabzon in the eastern Black Sea region"
+    },
+    {
+     "text": "من كثر الخليجيين، اللوحات هناك بالعربي",
+     "source": "https://ar.wikipedia.org/wiki/%D8%A3%D9%88%D8%B2%D9%86%D8%BA%D9%88%D9%84",
+     "quote": "انتشرت اللوحات الإعلانية باللغة العربية في القرية"
+    }
+   ],
+   "photo": {
+    "nameAr": "بحيرة أوزنجول",
+    "nameEn": "Uzungöl",
+    "article": "https://en.wikipedia.org/wiki/Uzung%C3%B6l",
+    "mustShow": "a lake with a mosque-and-wooden-house village on its shore between steep forested mountains, mist, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Alpine lakes in Austria or Switzerland"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "taj-mahal",
+   "answer": "landmark",
+   "nameAr": "تاج محل",
+   "nameEn": "Taj Mahal",
+   "telling": [
+    "تاج محل",
+    "Taj Mahal"
+   ],
+   "city": {
+    "label": "أغرا",
+    "forms": [
+     "أقرا",
+     "اجرا",
+     "Agra"
+    ]
+   },
+   "countryAr": "الهند",
+   "countryIso3": "IND",
+   "lat": 27.175,
+   "lng": 78.041944,
+   "positionSource": "https://www.wikidata.org/wiki/Q9141",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/375257537",
+    "lat": 27.175007,
+    "lng": 78.042101
+   },
+   "article": "https://en.wikipedia.org/wiki/Taj_Mahal",
+   "forbidden": [
+    {
+     "label": "تاج محل",
+     "forms": [
+      "Taj Mahal"
+     ]
+    },
+    {
+     "label": "أغرا",
+     "forms": [
+      "أقرا",
+      "اجرا",
+      "Agra"
+     ]
+    },
+    {
+     "label": "الهند",
+     "forms": [
+      "هندي",
+      "هندية",
+      "هنود",
+      "India",
+      "Indian",
+      "هنديين",
+      "هنديات",
+      "Indians"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "قدامه حوض موية طويل يعكس صورته",
+     "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
+     "quote": "a reflecting pool positioned on a north–south axis to reflect the image of the mausoleum."
+    },
+    {
+     "text": "رخام أبيض، وأربع منارات على أطرافه",
+     "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
+     "quote": "Four minarets flank the tomb building"
+    },
+    {
+     "text": "واحد بناه لزوجته من كثر ما يحبها",
+     "source": "https://en.wikipedia.org/wiki/Taj_Mahal",
+     "quote": "to house the tomb of his late wife, Mumtaz Mahal"
+    }
+   ],
+   "photo": {
+    "nameAr": "تاج محل",
+    "nameEn": "Taj Mahal",
+    "article": "https://en.wikipedia.org/wiki/Taj_Mahal",
+    "mustShow": "the white domed building with four minarets behind its long reflecting pool, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Bibi Ka Maqbara, models"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "gateway-of-india",
+   "answer": "landmark",
+   "nameAr": "بوابة الهند، مومباي",
+   "nameEn": "Gateway of India, Mumbai",
+   "telling": [
+    "بوابة الهند",
+    "Gateway of India"
+   ],
+   "city": {
+    "label": "مومباي",
+    "forms": [
+     "بومباي",
+     "بمبي",
+     "Mumbai",
+     "Bombay"
+    ]
+   },
+   "countryAr": "الهند",
+   "countryIso3": "IND",
+   "lat": 18.921836,
+   "lng": 72.834705,
+   "positionSource": "https://www.wikidata.org/wiki/Q864862",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/28845634",
+    "lat": 18.921966,
+    "lng": 72.834566
+   },
+   "article": "https://en.wikipedia.org/wiki/Gateway_of_India",
+   "forbidden": [
+    {
+     "label": "بوابة الهند",
+     "forms": [
+      "البوابة",
+      "بوابة",
+      "Gateway of India",
+      "gate",
+      "بوابات",
+      "باب",
+      "أبواب",
+      "بيبان",
+      "gates"
+     ]
+    },
+    {
+     "label": "مومباي",
+     "forms": [
+      "بومباي",
+      "بمبي",
+      "Mumbai",
+      "Bombay"
+     ]
+    },
+    {
+     "label": "الهند",
+     "forms": [
+      "هندي",
+      "هندية",
+      "هنود",
+      "India",
+      "Indian",
+      "هنديين",
+      "هنديات",
+      "Indians"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "من تحتها تطلع العبّارات للبحر",
+     "source": "https://en.wikipedia.org/wiki/Gateway_of_India",
+     "quote": "two are used for commercial ferry operations."
+    },
+    {
+     "text": "قوس حجر ضخم على شط البحر",
+     "source": "https://en.wikipedia.org/wiki/Gateway_of_India",
+     "quote": "is an arch-monument, completed in 1924, on the waterfront"
+    },
+    {
+     "text": "هنا مدينة أفلام «بوليوود»",
+     "source": "https://en.wikipedia.org/wiki/Mumbai",
+     "quote": "is the home of Bollywood"
+    }
+   ],
+   "photo": {
+    "nameAr": "بوابة الهند",
+    "nameEn": "Gateway of India",
+    "article": "https://en.wikipedia.org/wiki/Gateway_of_India",
+    "mustShow": "the large yellow-brown stone arch with small turrets on the sea front, boats nearby, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, India Gate in Delhi, Arc de Triomphe"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "charminar",
+   "answer": "landmark",
+   "nameAr": "تشارمينار، حيدر أباد",
+   "nameEn": "Charminar, Hyderabad",
+   "telling": [
+    "تشارمينار",
+    "شارمينار",
+    "جارمينار",
+    "Charminar"
+   ],
+   "city": {
+    "label": "حيدر أباد",
+    "forms": [
+     "حيدراباد",
+     "حيدر اباد",
+     "Hyderabad"
+    ]
+   },
+   "countryAr": "الهند",
+   "countryIso3": "IND",
+   "lat": 17.361607,
+   "lng": 78.474657,
+   "positionSource": "https://www.wikidata.org/wiki/Q1771696",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/238186115",
+    "lat": 17.361602,
+    "lng": 78.474642
+   },
+   "article": "https://en.wikipedia.org/wiki/Charminar",
+   "forbidden": [
+    {
+     "label": "تشارمينار",
+     "forms": [
+      "شارمينار",
+      "جارمينار",
+      "Charminar"
+     ]
+    },
+    {
+     "label": "حيدر أباد",
+     "forms": [
+      "حيدراباد",
+      "حيدر أبادي",
+      "حيدرابادي",
+      "Hyderabad",
+      "Hyderabadi"
+     ]
+    },
+    {
+     "label": "الهند",
+     "forms": [
+      "هندي",
+      "هندية",
+      "هنود",
+      "India",
+      "Indian",
+      "هنديين",
+      "هنديات",
+      "Indians"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "حواليه سوق أساور ما يخلص",
+     "source": "https://en.wikipedia.org/wiki/Charminar",
+     "quote": "It is known for its jewelry, especially bangles"
+    },
+    {
+     "text": "فيه ساعة على كل جهة من جهاته الأربع",
+     "source": "https://en.wikipedia.org/wiki/Charminar",
+     "quote": "The clock on the four cardinal directions was added in 1889"
+    },
+    {
+     "text": "أشهر برياني اسمه على اسم هالمدينة",
+     "source": "https://en.wikipedia.org/wiki/Hyderabadi_biryani",
+     "quote": "it is so famous that the dish is considered synonymous with the city of Hyderabad"
+    }
+   ],
+   "photo": {
+    "nameAr": "تشارمينار، حيدر أباد",
+    "nameEn": "Charminar",
+    "article": "https://en.wikipedia.org/wiki/Charminar",
+    "mustShow": "the square stone monument with four tall minarets and a big arch on each side, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the small shrine at its foot, crowds at prayer, other Indian gates"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "alappuzha-backwaters",
+   "answer": "landmark",
+   "nameAr": "مراكب أليبي، كيرالا",
+   "nameEn": "Alleppey houseboats, Kerala",
+   "telling": [
+    "أليبي",
+    "ألابوزا",
+    "كيرالا",
+    "Alleppey",
+    "Alappuzha",
+    "Kerala"
+   ],
+   "countryAr": "الهند",
+   "countryIso3": "IND",
+   "lat": 9.4981,
+   "lng": 76.3388,
+   "positionSource": "https://www.wikidata.org/wiki/Q585026",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/3743889",
+    "lat": 9.500334,
+    "lng": 76.412191
+   },
+   "article": "https://en.wikipedia.org/wiki/Alappuzha",
+   "forbidden": [
+    {
+     "label": "مراكب أليبي",
+     "forms": [
+      "أليبي",
+      "ألابوزا",
+      "Alleppey",
+      "Alappuzha"
+     ]
+    },
+    {
+     "label": "كيرالا",
+     "forms": [
+      "Kerala"
+     ]
+    },
+    {
+     "label": "الهند",
+     "forms": [
+      "هندي",
+      "هندية",
+      "هنود",
+      "India",
+      "Indian",
+      "هنديين",
+      "هنديات",
+      "Indians"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "بموسم الأمطار تصب علينا صب",
+     "source": "https://en.wikipedia.org/wiki/Kerala",
+     "quote": "heavy rains of the southwest summer monsoon"
+    },
+    {
+     "text": "ننام بقارب كبير سقفه من الخوص",
+     "source": "https://en.wikipedia.org/wiki/Kettuvallam",
+     "quote": "These have thatched roof covers over wooden hulls."
+    },
+    {
+     "text": "هيل القهوة يزرعونه بكثرة هنا",
+     "source": "https://en.wikipedia.org/wiki/Kerala",
+     "quote": "Around 90% of the total cardamom produced in India is from Kerala."
+    }
+   ],
+   "photo": {
+    "nameAr": "مراكب أليبي",
+    "nameEn": "Kerala houseboat",
+    "article": "https://en.wikipedia.org/wiki/Kettuvallam",
+    "mustShow": "a long houseboat with a curved woven roof on a calm canal lined with coconut palms, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Vietnam junks, Kashmir shikaras"
+   },
+   "asOf": "2026-12-24"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+[
+ {
+  "key": "num-mv-islands",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "في المالديف 1192 جزيرة، وفيه من يكتبها 1190.",
+  "subject": [
+   "المالديف",
+   "Maldives"
+  ],
+  "prompt": "كم جزيرة في المالديف؟",
+  "correctValue": 1192,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 200,
+   "max": 1600,
+   "step": 8,
+   "unit": "جزيرة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Maldives",
+    "quote": "The Maldives consists of 1,192 coral islands"
+   },
+   {
+    "source": "CIA World Factbook archive: Maldives",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/mv.json",
+    "quote": "archipelago of 1,190 coral islands"
+   }
+  ]
+ },
+ {
+  "key": "num-np-everest",
+  "variant": "record",
+  "difficulty": "easy",
+  "brief": "ارتفاع قمة إفرست في نيبال 8848 متر، وآخر قياس 8848.86.",
+  "subject": [
+   "إفرست",
+   "Mount Everest"
+  ],
+  "prompt": "كم متر ارتفاع قمة إفرست؟",
+  "correctValue": 8848,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 6000,
+   "max": 10000,
+   "step": 32,
+   "unit": "متر"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+    "quote": "8,848.86 m (29,031 ft"
+   },
+   {
+    "source": "CIA World Factbook archive: Nepal",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "8,849 m"
+   }
+  ]
+ },
+ {
+  "key": "num-tr-provinces",
+  "variant": "count",
+  "difficulty": "medium",
+  "brief": "في تركيا 81 محافظة.",
+  "subject": [
+   "تركيا",
+   "Turkey"
+  ],
+  "prompt": "كم محافظة في تركيا؟",
+  "correctValue": 81,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 60,
+   "max": 160,
+   "step": 1,
+   "unit": "محافظة"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Turkey",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+    "quote": "81 provinces"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Provinces_of_Turkey",
+    "quote": "Turkey is divided into 81 provinces"
+   }
+  ]
+ },
+ {
+  "key": "num-in-rupee-languages",
+  "variant": "record",
+  "difficulty": "hard",
+  "brief": "المبلغ مكتوب بـ17 لغة على ورقة الروبية الهندية.",
+  "subject": [
+   "الروبية الهندية",
+   "Indian rupee"
+  ],
+  "prompt": "كم لغة على ورقة الروبية الهندية؟",
+  "correctValue": 17,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "unit": "لغة",
+   "unitPlural": "لغات"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi_New_Series",
+    "quote": "Each banknote has its amount written in 17 languages"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Indian_rupee",
+    "quote": "Currency notes have 17 languages on the panel"
+   }
+  ]
+ },
+ {
+  "key": "num-stan-countries",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "سبع دول آخر اسمها «ستان»: باكستان وأفغانستان وكازاخستان وأوزبكستان وتركمانستان وطاجيكستان وقيرغيزستان.",
+  "subject": [
+   "ستان",
+   "باكستان"
+  ],
+  "prompt": "كم دولة آخر اسمها «ستان»؟",
+  "correctValue": 7,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "دولة",
+   "unitPlural": "دول"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/-stan",
+    "quote": "Kasachstan Kirgisistan (auch Kirgistan) Pakistan Tadschikistan Turkmenistan Usbekistan"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Central_Asia",
+    "quote": "as all have names ending with the Persian suffix \"-stan\""
+   }
+  ]
+ },
+ {
+  "key": "num-tr-neighbours",
+  "variant": "count",
+  "difficulty": "medium",
+  "brief": "8 دول لها حدود مع تركيا: اليونان وبلغاريا وجورجيا وأرمينيا وأذربيجان وإيران والعراق وسوريا.",
+  "subject": [
+   "تركيا",
+   "Turkey"
+  ],
+  "prompt": "كم دولة لها حدود مع تركيا؟",
+  "correctValue": 8,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "دولة",
+   "unitPlural": "دول"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Turkey",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+    "quote": "Armenia 311 km; Azerbaijan 17 km; Bulgaria 223 km; Georgia 273 km; Greece 192 km; Iran 534 km; Iraq 367 km; Syria 899 km"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Turkey",
+    "quote": "Turkey is bordered by Georgia, Armenia, Azerbaijan and Iran to the east."
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Turkey",
+    "quote": "To the south, it's bordered by Syria and Iraq."
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Turkey",
+    "quote": "its Thracian area is bordered by Greece and Bulgaria"
+   }
+  ]
+ }
+]

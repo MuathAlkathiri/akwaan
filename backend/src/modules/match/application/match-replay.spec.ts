@@ -235,12 +235,23 @@ const finishedMatch = (
   };
 };
 
+/** What a replay of `finishedMatch` shows as «غير متاح» with nothing stopped. */
+const NOTHING_TO_REPLAY = [
+  '0#slot_3',
+  '0#slot_4',
+  '1#slot_1',
+  '1#slot_4',
+  '2#slot_1',
+  '2#slot_2',
+  '2#slot_4',
+];
+
 describe('replaying a finished Match with the same questions (owner, 2026-12-21)', () => {
   const setup = (
     options: {
       source?: MatchState;
-      /** Makes the pool refuse the recorded questions, as an archived item would. */
-      recordedUnplayable?: boolean;
+      /** Questions stopped since the original: the pool refuses a set with one. */
+      stopped?: string[];
     } = {},
   ) => {
     const stored = new Map<string, MatchState>();
@@ -321,7 +332,7 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
       assertOccurrencePool: () => Promise.resolve(),
       assertPlayableItems: (input: { contentItemIds: string[] }) => {
         calls.checkedRecorded.push(input.contentItemIds);
-        return options.recordedUnplayable
+        return input.contentItemIds.some((id) => options.stopped?.includes(id))
           ? Promise.reject(
               new MatchDomainError('CONTENT_ITEM_NOT_READY', 'archived'),
             )
@@ -446,6 +457,18 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
       occurrenceIndex,
       slotKey,
     });
+
+  /** The positions the board of a replay shows as «غير متاح». */
+  const unavailableOn = async (
+    context: ReturnType<typeof setup>,
+    match: Match,
+  ) => {
+    const { short } = await context.availability.positionContentState(
+      match,
+      NEW_SESSION,
+    );
+    return [...short].sort();
+  };
 
   const codeOf = (error: unknown) =>
     (error as { getResponse(): { code?: string } }).getResponse().code;
@@ -704,7 +727,7 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
   });
 
   it('refuses a recorded question that can no longer be played, rather than drawing another', async () => {
-    const context = setup({ recordedUnplayable: true });
+    const context = setup({ stopped: ['p2'] });
     const replayed = await replay(context);
 
     const refused = await launchPosition(
@@ -726,19 +749,40 @@ describe('replaying a finished Match with the same questions (owner, 2026-12-21)
       NEW_SESSION,
     );
 
-    expect([...state.short].sort()).toEqual(
-      [
-        '0#slot_3',
-        '0#slot_4',
-        '1#slot_1',
-        '1#slot_4',
-        '2#slot_1',
-        '2#slot_2',
-        '2#slot_4',
-      ].sort(),
-    );
+    expect([...state.short].sort()).toEqual(NOTHING_TO_REPLAY);
     expect(state.spent.size).toBe(0);
     expect(context.calls.select).toBe(0);
+  });
+
+  it('a stopped question the original never showed closes nothing: the deck is open on the board and launches', async () => {
+    // Occurrence 2, slot_3 drew b1–b5 and boomed on b2.
+    const context = setup({ stopped: ['b4'] });
+    const replayed = await replay(context);
+
+    expect(await unavailableOn(context, replayed)).toEqual(NOTHING_TO_REPLAY);
+    const launched = await launchPosition(
+      context,
+      replayed,
+      WorldChallengeSlotKey.SLOT_3,
+      2,
+    );
+    expect(launched.currentChallenge?.contentItemIds).toEqual(['b1', 'b2']);
+  });
+
+  it('a stopped question the original showed makes its deck «غير متاح», on the board and at launch', async () => {
+    const context = setup({ stopped: ['b2'] });
+    const replayed = await replay(context);
+
+    expect(await unavailableOn(context, replayed)).toEqual(
+      [...NOTHING_TO_REPLAY, '2#slot_3'].sort(),
+    );
+    const refused = await launchPosition(
+      context,
+      replayed,
+      WorldChallengeSlotKey.SLOT_3,
+      2,
+    ).catch((error) => error);
+    expect(codeOf(refused)).toBe('MATCH_REPLAY_POSITION_UNAVAILABLE');
   });
 
   it('the Match itself refuses to bind anything its source did not play', async () => {

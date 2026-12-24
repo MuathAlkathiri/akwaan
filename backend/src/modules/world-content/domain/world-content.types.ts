@@ -6,6 +6,7 @@ import {
   ContentItemStatus,
   ContentMediaType,
   EkshifniRegionRole,
+  TravelCallAnswer,
   VoteConsensusRule,
   WorldChallengeSlotKey,
   WorldContentStatus,
@@ -144,6 +145,8 @@ export type ClosestValueDisplayFormat =
 
 /** Most characters of a between-anchors answer label. */
 export const CLOSEST_ANSWER_LABEL_MAX_LENGTH = 40;
+/** Most characters of the plural of a unit («دول»). */
+export const CLOSEST_UNIT_PLURAL_MAX_LENGTH = 20;
 
 export type ClosestSliderConfig =
   | {
@@ -152,6 +155,11 @@ export type ClosestSliderConfig =
       max: number;
       step?: number;
       unit?: string;
+      /**
+       * What 3 to 10 of the unit are called: «7 دول» beside «11 دولة». Only
+       * with `unit`; absent writes the unit as it is for every number.
+       */
+      unitPlural?: string;
       displayFormat?: ClosestValueDisplayFormat;
       /** Optional named examples at the numeric endpoints. Both are required together. */
       leftAnchor?: string;
@@ -553,16 +561,25 @@ export interface LaTahriqhaPayload {
   timerSeconds?: number;
 }
 
-/** «رسالة من المسافر» (Countries Signature) authoring: one hidden place. */
+/**
+ * «رسالة من المسافر» (Countries Signature) authoring: one hidden place, asked
+ * for as a whole country or as a landmark in a very famous one.
+ */
 export interface TravelCallPayload {
   variant: 'travel-call';
   mapKey: TravelCallMapKey;
+  answer: TravelCallAnswer;
+  /** What the answer is called: the country's name, or the landmark's. */
   placeName: LocalizedText;
   country: LocalizedText;
-  lat: number;
-  lng: number;
-  /** The page the position was read from. */
-  positionSource: string;
+  /** ISO 3166-1 alpha-3, one of the map's own countries. */
+  countryIso3: string;
+  /** Country only: the sight its photo shows, named at the reveal. */
+  sight?: LocalizedText;
+  /** Landmark only: its spot, and the page the spot was read from. */
+  lat?: number;
+  lng?: number;
+  positionSource?: string;
   /** 3–5. `label` is what the traveller sees; `forms` are what is compared. */
   forbidden: { label: string; forms: string[] }[];
   /** Exactly three, hard to easy, for the character form. */

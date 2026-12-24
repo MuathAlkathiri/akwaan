@@ -20,6 +20,10 @@ import { validate } from 'class-validator';
 import { ClientSession, Connection, FilterQuery, Model, Types } from 'mongoose';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import { withDistinctAcceptedAnswers } from '../domain/accepted-answers';
+import {
+  bombMaxAnswers,
+  isTextCardPayload,
+} from '../../world-content/domain/bomb-content.policy';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
 import { AuthenticatedUser } from '../../auth/auth.types';
 import { ContentItemService } from '../../world-content/application/content-item.service';
@@ -3549,11 +3553,14 @@ export class ContentEngineReviewService {
       const acceptedAnswers = Array.isArray(answerPayload?.acceptedAnswers)
         ? (answerPayload.acceptedAnswers as unknown[])
         : [];
-      if (acceptedAnswers.length < 1 || acceptedAnswers.length > 10) {
+      const maxAnswers = bombMaxAnswers(
+        isTextCardPayload(draft.mechanicPayload),
+      );
+      if (acceptedAnswers.length < 1 || acceptedAnswers.length > maxAnswers) {
         fieldErrors.push({
           field: 'answerPayload.acceptedAnswers',
           code: 'MATCH_ACCEPTED_ANSWERS_COUNT_INVALID',
-          message: 'Match questions require between 1 and 10 accepted answers',
+          message: `Match questions require between 1 and ${maxAnswers} accepted answers`,
         });
       }
       const seenNormalized = new Set<string>();
@@ -4822,8 +4829,8 @@ export class ContentEngineReviewService {
         // source, and all ten entries with the five ranks and five traps
         // (owner, 2026-12-14: one tap, not a detailed review per card).
         'top-5',
-        // رسالة من المسافر: the batch card shows the photo, the point on the
-        // game's map, the forbidden words and the three clues.
+        // رسالة من المسافر: the batch card shows the photo, the point or the
+        // whole country on the game's map, the forbidden words and the clues.
         'travel-call',
       ].includes(job.mechanicKey)
     )
@@ -4840,16 +4847,16 @@ export class ContentEngineReviewService {
       reasons.push(
         'بطاقات أفضل 5 غير مكتملة: عشر، خمس مرتبة من 1 إلى 5 وخمس فخ.',
       );
-    if (
-      job?.mechanicKey === 'travel-call' &&
-      travelCallContractProblems(
-        candidate.draft?.mechanicPayload as
-          Partial<TravelCallPayload> | undefined,
-      ).length
-    )
-      reasons.push(
-        'بيانات المكان ناقصة: لازم نقطة على الخريطة وثلاث تلميحات ومن 3 إلى 5 كلمات ممنوعة.',
-      );
+    if (job?.mechanicKey === 'travel-call') {
+      const place = candidate.draft?.mechanicPayload as
+        Partial<TravelCallPayload> | undefined;
+      if (travelCallContractProblems(place).length)
+        reasons.push(
+          place?.answer === 'country'
+            ? 'بيانات الدولة ناقصة: لازم اسم اللي في الصورة ويكون من الكلمات الممنوعة، وثلاث تلميحات ومن 3 إلى 5 كلمات ممنوعة.'
+            : 'بيانات المكان ناقصة: لازم نقطة على الخريطة وثلاث تلميحات ومن 3 إلى 5 كلمات ممنوعة.',
+        );
+    }
     if (
       job?.mechanicKey === 'la-tahriqha' &&
       validateLaTahriqhaPayload(

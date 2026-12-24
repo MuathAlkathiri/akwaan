@@ -5,7 +5,12 @@ import { dirname, join } from 'path';
 import {
   placeEntityId,
   travelCallPlacesPath,
+  type TravelCallPlaceRecord,
 } from '../domain/travel-call-places';
+import {
+  READY_COUNTRY,
+  READY_LANDMARK,
+} from '../domain/travel-call-ready.fixture';
 import type { WikipediaArticleReader } from '../infrastructure/wikipedia-article.reader';
 import { TravelCallPlaceService } from './travel-call-place.service';
 
@@ -54,19 +59,21 @@ const supportAll = (n = 3) => ({
   text: JSON.stringify({
     clues: Array.from({ length: n }, (_, i) => ({
       index: i + 1,
-      supported: true,
-      missing: '',
+      added: [],
     })),
   }),
   usage,
 });
 
 let root: string;
-beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'travel-call-'));
+const listPlaces = (places: unknown[]) => {
   const file = join(root, travelCallPlacesPath(SCOPE));
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, JSON.stringify({ places: ['a', 'b', 'c'].map(place) }));
+  writeFileSync(file, JSON.stringify({ places }));
+};
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), 'travel-call-'));
+  listPlaces(['a', 'b', 'c'].map(place));
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
@@ -112,7 +119,7 @@ describe('planning a batch of places', () => {
     const { service } = setup();
     const plans = await plan(service, 3);
     expect(new Set(plans.map((entry) => entry.record.key)).size).toBe(3);
-    expect(plans[0].article.text).toBe(TEXT);
+    expect(plans[0].article?.text).toBe(TEXT);
   });
 
   it('refuses by name, before anything is fetched, when the list is spent', async () => {
@@ -124,6 +131,17 @@ describe('planning a batch of places', () => {
       service.planBatch({ seed: 's', scopeKey: 'africa', count: 1 }),
     ).rejects.toMatchObject({ code: 'TRAVEL_CALL_PLACES_EXHAUSTED' });
     expect(read).not.toHaveBeenCalled();
+  });
+
+  it('leaves a place that failed in an earlier batch for last', async () => {
+    const { service } = setup();
+    const plans = await service.planBatch({
+      seed: 's',
+      scopeKey: SCOPE,
+      count: 3,
+      triedEntityIds: [placeEntityId('b')],
+    });
+    expect(plans[2].record.key).toBe('b');
   });
 
   it('moves on to another place when an article cannot be read', async () => {
@@ -225,8 +243,8 @@ describe('writing the places', () => {
       text: JSON.stringify({
         clues: [1, 2, 3].map((index) => ({
           index,
-          supported: index !== 2,
-          missing: index === 2 ? 'the quote says five, not nine' : '',
+          added:
+            index === 2 ? [{ detail: 'nine, not five', kind: 'number' }] : [],
         })),
       }),
       usage,
@@ -237,12 +255,33 @@ describe('writing the places', () => {
       unsupported,
     ]);
     const [built] = await write(context, [goodReply]);
+    // Told which words to take out, not only that it failed.
     expect(context.generateText.mock.calls[1][0].prompt).toContain(
-      'the quote says five, not nine',
+      'clue 2: take out «nine, not five» (number)',
     );
     expect(built.authoring.travelCallPlace.problems).toEqual([
       expect.objectContaining({ code: 'TRAVEL_CALL_CLUE_NOT_IN_SOURCE' }),
     ]);
+  });
+
+  it('pays for no rewrite when all a clue adds is ordinary description', async () => {
+    const context = setup([
+      {
+        text: JSON.stringify({
+          clues: [1, 2, 3].map((index) => ({
+            index,
+            added: [
+              { detail: 'people take photos', kind: 'scene' },
+              { detail: 'it is tall', kind: 'follows' },
+            ],
+          })),
+        }),
+        usage,
+      },
+    ]);
+    const [built] = await write(context, [goodReply]);
+    expect(built.authoring.travelCallPlace.problems).toEqual([]);
+    expect(context.generateText).toHaveBeenCalledTimes(1);
   });
 
   it('never passes a clue nobody could check, and does not pay to rewrite it', async () => {
@@ -250,6 +289,7 @@ describe('writing the places', () => {
       new Error('down'),
       { text: 'not json', usage },
       { text: '{"clues":[]}', usage },
+      { text: '{"clues":[{"index":1},{"index":2},{"index":3}]}', usage },
     ]) {
       const context = setup([failure]);
       const [built] = await write(context, [goodReply]);
@@ -279,5 +319,139 @@ describe('writing the places', () => {
     ).clues[0].ar = 'شي ثاني';
     expect(context.service.verify(reworded)!.state).toBe('UNSUPPORTED');
     expect(context.service.verify({ draft: {}, authoring: {} })).toBeNull();
+  });
+});
+
+/** Version 2 of the list: nobody is asked to write these, or to check them. */
+describe('a ready place', () => {
+  const build = async (
+    records: TravelCallPlaceRecord[],
+    context = setup(),
+    raws: unknown[] = [],
+  ) => {
+    listPlaces(records);
+    const plans = await plan(context.service, records.length);
+    const built = await context.service.write({
+      jobId: 'job',
+      reservationKey: 'job:generation:1',
+      writer,
+      scopeKey: SCOPE,
+      plans,
+      raws: plans.map((_, index) => raws[index]),
+    });
+    const of = (key: string) =>
+      built[plans.findIndex(({ record }) => record.key === key)];
+    return { ...context, plans, built, of };
+  };
+
+  it('is planned and built with no page read and no call paid for', async () => {
+    const { built, read, generateText, budget } = await build([
+      READY_COUNTRY,
+      READY_LANDMARK,
+    ]);
+    expect(read).not.toHaveBeenCalled();
+    expect(generateText).not.toHaveBeenCalled();
+    expect(budget.reserve).not.toHaveBeenCalled();
+    expect(
+      built.map(({ authoring }) => authoring.travelCallPlace.problems),
+    ).toEqual([[], []]);
+  });
+
+  it('asks for the country, or for the spot', async () => {
+    const { of } = await build([READY_COUNTRY, READY_LANDMARK]);
+    expect(of('ready-country').draft).toMatchObject({
+      prompt: { ar: 'المسافر في أي دولة؟' },
+      metadata: {
+        entityId: placeEntityId('ready-country'),
+        subject: 'تايلاند',
+      },
+      mechanicPayload: { answer: 'country', countryIso3: 'THA' },
+    });
+    expect(of('ready-landmark').draft).toMatchObject({
+      prompt: { ar: 'وين المسافر بالضبط؟' },
+      mechanicPayload: { answer: 'landmark', lat: 35.5, lng: 138.5 },
+    });
+  });
+
+  it('looks for the photo the record names, not for the country', async () => {
+    const { of } = await build([READY_COUNTRY]);
+    expect(of('ready-country').authoring.mediaIntent).toEqual({
+      slotKey: 'place-photo',
+      subject: 'Test Sight',
+      subjectAr: 'معلم الاختبار',
+      kind: 'place',
+      mustShow: 'the whole sight from the front',
+      mustNotShow: ['a board with its name'],
+      altText: 'صورة المكان',
+      placePhoto: true,
+      placeArticle: 'https://en.wikipedia.org/wiki/Test_Sight',
+    });
+  });
+
+  it('looks for a landmark by its own name when it names no photo', async () => {
+    const { of } = await build([{ ...READY_LANDMARK, photo: undefined }]);
+    const { mediaIntent } = of('ready-landmark').authoring;
+    expect(mediaIntent).toMatchObject({
+      subject: 'Test Observatory',
+      subjectAr: 'مرصد الاختبار',
+      mustNotShow: [],
+      placeArticle: READY_LANDMARK.article,
+    });
+    expect(mediaIntent).not.toHaveProperty('mustShow');
+  });
+
+  it('is not written again when it breaks a rule: the reason stays', async () => {
+    const { of, generateText } = await build([
+      { ...READY_COUNTRY, clues: READY_COUNTRY.clues!.slice(0, 2) },
+    ]);
+    expect(
+      of('ready-country').authoring.travelCallPlace.problems.map(
+        ({ code }) => code,
+      ),
+    ).toEqual(['TRAVEL_CALL_CLUE_COUNT_INVALID']);
+    expect(generateText).not.toHaveBeenCalled();
+  });
+
+  it('leaves the writing and the check to the places beside it', async () => {
+    const { of, read, generateText } = await build(
+      [READY_COUNTRY, place('a')],
+      setup([supportAll()]),
+      // The writer answers every slot; what it says of a ready one is dropped.
+      [goodReply, goodReply],
+    );
+    expect(read).toHaveBeenCalledTimes(1);
+    expect(generateText).toHaveBeenCalledTimes(1);
+    const { prompt } = generateText.mock.calls[0][0];
+    expect(prompt).toContain('Place a');
+    expect(prompt).not.toContain('Thailand');
+    expect(of('a').authoring.travelCallPlace.problems).toEqual([]);
+    expect(of('ready-country').draft.mechanicPayload).toMatchObject({
+      clues: READY_COUNTRY.clues!.map(({ text }) => ({ ar: text })),
+    });
+  });
+
+  it('proves a country by its record, and each clue by its own page', async () => {
+    const { of, service } = await build([READY_COUNTRY]);
+    const { draft, authoring } = of('ready-country');
+    const row = { draft, authoring };
+    const verdict = service.verify(row)!;
+    expect(verdict.state).toBe('SUPPORTED');
+    expect(
+      verdict.claims.map(({ claim, evidence }) => [claim, evidence[0].url]),
+    ).toEqual([
+      ['تايلاند: تايلاند، THA', READY_COUNTRY.article],
+      ['أول رسالة من هنا', 'https://example.test/one'],
+      ['ثاني رسالة من هنا', 'https://example.test/two'],
+      ['ثالث رسالة من هنا', 'https://example.test/three'],
+    ]);
+    expect(verdict.claims[1].evidence[0].excerpt).toBe('the words of page one');
+    // Nobody here read the page, and the record does not claim it.
+    expect(verdict.claims[1].reason).toBe('QUOTED_IN_PLACES_LIST');
+
+    for (const over of [{ countryIso3: 'VNM' }, { answer: 'landmark' }]) {
+      const changed = structuredClone(row);
+      Object.assign(changed.draft.mechanicPayload as object, over);
+      expect(service.verify(changed)!.state).toBe('CONTRADICTED');
+    }
   });
 });

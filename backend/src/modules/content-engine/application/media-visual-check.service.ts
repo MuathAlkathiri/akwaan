@@ -140,6 +140,13 @@ export const PHOTO_SCENE_PROBLEMS = [
   'several-animals',
 ] as const;
 
+/**
+ * How a place sits in its photo («رسالة من المسافر»). The traveller sees it on
+ * a phone and has to describe it: Kuwait Towers small at the end of a city
+ * skyline passed as `clear` in the first real batch (2026-12-23).
+ */
+const PLACE_IN_FRAME = ['main', 'small', 'hard-to-see'] as const;
+
 /** The plain-subject subject fields the questions below depend on. */
 interface PlainSubjectOptIns {
   photographOnly?: boolean;
@@ -189,7 +196,7 @@ function plainSubjectSchema(
         ...(subject.description?.trim() ? ['descriptionMatches'] : []),
       ]
     : subject.realPhoto
-      ? ['medium']
+      ? ['medium', 'placeInFrame']
       : [];
   return {
     ...base,
@@ -217,7 +224,10 @@ function plainSubjectSchema(
               : {}),
           }
         : subject.realPhoto
-          ? { medium: { type: 'string', enum: [...PICTURE_MEDIA] } }
+          ? {
+              medium: { type: 'string', enum: [...PICTURE_MEDIA] },
+              placeInFrame: { type: 'string', enum: [...PLACE_IN_FRAME] },
+            }
           : {}),
       ...(subject.partFillsFrame
         ? {
@@ -493,6 +503,12 @@ export interface MediaVisualCheckInput {
      * that names nothing. None of the live-animal questions.
      */
     realPhoto?: boolean;
+    /**
+     * With `realPhoto`: `mustNotShow` says which writing gives the answer
+     * away, and nothing else does. The question may name the place itself
+     * («لوحة هوليوود في أي مدينة؟»), whose own name is then no leak.
+     */
+    writingByList?: boolean;
     /** Refuse a whole head or face where one part must fill the frame. */
     partFillsFrame?: boolean;
     /**
@@ -780,6 +796,7 @@ export class MediaVisualCheckService {
         namedPartVisible?: unknown;
         requiredPartVisible?: unknown;
         sceneProblems?: unknown;
+        placeInFrame?: unknown;
         showsSpecies?: unknown;
         descriptionMatches?: unknown;
         showsDistinctive?: unknown;
@@ -808,7 +825,11 @@ export class MediaVisualCheckService {
           hasReadableText: true,
         };
       }
-      if (verdict.leaks && !input.colourTargetPart) {
+      // A real photo of a place is held to its must-not-show list even then.
+      if (
+        verdict.leaks &&
+        (!input.colourTargetPart || input.subject?.realPhoto)
+      ) {
         const evidence = evidenceOf([verdict.readableText, verdict.reason]);
         return {
           status: 'leaks',
@@ -906,7 +927,11 @@ export class MediaVisualCheckService {
           !claimed ||
           !shown ||
           (photo && (!medium || !sceneProblems)) ||
-          (input.subject.realPhoto && !medium) ||
+          (input.subject.realPhoto &&
+            (!medium ||
+              !(PLACE_IN_FRAME as readonly unknown[]).includes(
+                verdict.placeInFrame,
+              ))) ||
           (species && typeof verdict.showsSpecies !== 'boolean') ||
           (described && typeof verdict.descriptionMatches !== 'boolean') ||
           (strictPart &&
@@ -936,6 +961,14 @@ export class MediaVisualCheckService {
         ) {
           const evidence = evidenceOf([
             `not a real photograph (${medium})`,
+            verdict.reason,
+          ]);
+          return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
+        }
+        // The place itself, large enough to describe from a phone.
+        if (input.subject.realPhoto && verdict.placeInFrame !== 'main') {
+          const evidence = evidenceOf([
+            `${input.subject.name} is ${verdict.placeInFrame === 'small' ? 'only a small part of the photo' : 'hard to see in the photo'}`,
             verdict.reason,
           ]);
           return { status: 'off-subject', ...(evidence ? { evidence } : {}) };
@@ -1024,8 +1057,13 @@ export class MediaVisualCheckService {
         }
         // The author's written claim of what the picture shows (D-116): a
         // head portrait is not "the whole body in frame", and a whole animal
-        // is not "a close-up of its coat". Unstated framing claims nothing.
-        if (claimed !== 'unstated' && claimed !== shown) {
+        // is not "a close-up of its coat". Unstated framing claims nothing,
+        // and one side of a place is as much of it as a photo can hold.
+        if (
+          claimed !== 'unstated' &&
+          claimed !== shown &&
+          !(input.subject.realPhoto && claimed === 'part')
+        ) {
           const evidence = evidenceOf([
             claimed === 'whole'
               ? `the description says the whole ${input.subject.name} is in frame; the picture shows only part of it`
@@ -1700,7 +1738,12 @@ export class MediaVisualCheckService {
             ...(input.subject.realPhoto
               ? [
                   'This must be a real camera photograph of the place itself. Set "medium" to "photograph" only for that. Set "ai-generated" for a picture made by an image generator, even a photorealistic one; "illustration" for a drawing, a painting, an engraving, a map, a flag, a plan or a scanned print; "render" for a 3D image, a scale model or a screenshot. When unsure between a real photograph and a generated one, do not choose "photograph".',
-                  'Set "leaks" to true as well if any writing in the picture names the place, its city or its country, in any language or script.',
+                  `Players see this photo on a phone, about as wide as a hand, and must recognise and describe the place from it. Set "placeInFrame" to "main" only if ${input.subject.name} is what the photo is obviously of: the eye goes to it first, and its shape is clear at that size. It may be cropped, seen from inside or above, full of people, or lit at night; a square, a street, a market, a bay or a mountain that fills the view is "main". Set "small" if it is only a small part of a wider view: a city skyline or a coast with it somewhere in the distance, or a person, a car or another building in front as the real subject. Set "hard-to-see" if fog, darkness, glare, blur, scaffolding or something in front of it hides its shape.`,
+                  ...(input.subject.writingByList
+                    ? []
+                    : [
+                        'Set "leaks" to true as well if any writing in the picture names the place, its city or its country, in any language or script.',
+                      ]),
                 ]
               : []),
             ...(input.subject.photographOnly

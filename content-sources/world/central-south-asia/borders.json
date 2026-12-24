@@ -1,0 +1,318 @@
+[
+ {
+  "key": "bor-lk-not-india",
+  "variant": "no-border",
+  "difficulty": "easy",
+  "brief": "سريلانكا جزيرة، وما لها حدود برية مع الهند.",
+  "subject": [
+   "سريلانكا",
+   "الهند"
+  ],
+  "prompt": "أي دولة من هذي ما لها حدود مع الهند؟",
+  "options": [
+   "سريلانكا",
+   "باكستان",
+   "نيبال",
+   "بنغلاديش"
+  ],
+  "reasons": [
+   "جارة الهند من الغرب",
+   "جارة الهند من الشمال",
+   "الهند حولها من أغلب الجهات"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Sri Lanka, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/ce.json",
+    "quote": "Southern Asia, island in the Indian Ocean, south of India"
+   },
+   {
+    "source": "CIA World Factbook archive: India, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json",
+    "quote": "Bangladesh 4,142 km; Bhutan 659 km; Burma 1,468 km; China 2,659 km; Nepal 1,770 km; Pakistan 3,190 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-np-china-india",
+  "variant": "between",
+  "difficulty": "easy",
+  "brief": "نيبال بين الصين والهند، وفيها أعلى جبال العالم.",
+  "subject": [
+   "نيبال",
+   "Nepal"
+  ],
+  "prompt": "أي دولة من هذي بين الصين والهند؟",
+  "options": [
+   "نيبال",
+   "بنغلاديش",
+   "سريلانكا",
+   "تايلند"
+  ],
+  "reasons": [
+   "جارة الهند، مو الصين",
+   "جزيرة جنوب الهند",
+   "قريبة من الثنتين"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Nepal, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "Southern Asia, between China and India"
+   },
+   {
+    "source": "CIA World Factbook archive: Nepal, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "China 1,389 km; India 1,770 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-tr-iraq",
+  "variant": "has-border",
+  "difficulty": "easy",
+  "brief": "تركيا لها حدود مع العراق من الشمال.",
+  "subject": [
+   "تركيا",
+   "العراق"
+  ],
+  "prompt": "أي دولة من هذي لها حدود مع العراق؟",
+  "options": [
+   "تركيا",
+   "لبنان",
+   "أذربيجان",
+   "أرمينيا"
+  ],
+  "reasons": [
+   "قريب، وبينهم سوريا",
+   "جارة إيران وتركيا، مو العراق",
+   "جارة إيران وتركيا، مو العراق"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Iraq, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/iz.json",
+    "quote": "Iran 1,599 km; Jordan 179 km; Kuwait 254 km; Saudi Arabia 811 km; Syria 599 km; Turkey 367 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-ge-turkey",
+  "variant": "has-border",
+  "difficulty": "medium",
+  "brief": "جورجيا لها حدود مع تركيا، 273 كيلو.",
+  "subject": [
+   "جورجيا",
+   "تركيا"
+  ],
+  "prompt": "أي دولة من هذي لها حدود مع تركيا؟",
+  "options": [
+   "جورجيا",
+   "روسيا",
+   "رومانيا",
+   "لبنان"
+  ],
+  "reasons": [
+   "قبال تركيا على البحر الأسود",
+   "على البحر الأسود وفوق بلغاريا",
+   "قريب، وبينهم سوريا"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Turkey, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+    "quote": "Armenia 311 km; Azerbaijan 17 km; Bulgaria 223 km; Georgia 273 km; Greece 192 km; Iran 534 km; Iraq 367 km; Syria 899 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-ge-black-sea",
+  "variant": "on-sea",
+  "difficulty": "medium",
+  "brief": "جورجيا على البحر الأسود.",
+  "subject": [
+   "جورجيا",
+   "Georgia"
+  ],
+  "prompt": "أي دولة من هذي على البحر الأسود؟",
+  "options": [
+   "جورجيا",
+   "أرمينيا",
+   "أذربيجان",
+   "إيران"
+  ],
+  "reasons": [
+   "جارة جورجيا، وما لها بحر",
+   "على بحر قزوين، مو الأسود",
+   "على بحر قزوين والخليج"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Georgia, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/gg.json",
+    "quote": "bordering the Black Sea, between Turkey and Russia"
+   },
+   {
+    "source": "CIA World Factbook archive: Armenia, Coastline",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/am.json",
+    "quote": "0 km (landlocked)"
+   },
+   {
+    "source": "CIA World Factbook archive: Azerbaijan, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/aj.json",
+    "quote": "Southwestern Asia, bordering the Caspian Sea, between Iran and Russia, with a small European portion north of the Caucasus range"
+   },
+   {
+    "source": "CIA World Factbook archive: Iran, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ir.json",
+    "quote": "Middle East, bordering the Gulf of Oman, the Persian Gulf, and the Caspian Sea, between Iraq and Pakistan"
+   }
+  ]
+ },
+ {
+  "key": "bor-af-landlocked",
+  "variant": "landlocked",
+  "difficulty": "medium",
+  "brief": "أفغانستان ما لها بحر.",
+  "subject": [
+   "أفغانستان",
+   "Afghanistan"
+  ],
+  "prompt": "أي دولة من هذي ما لها بحر؟",
+  "options": [
+   "أفغانستان",
+   "باكستان",
+   "بنغلاديش",
+   "إيران"
+  ],
+  "reasons": [
+   "جارتها، وساحلها على بحر العرب",
+   "ساحلها على خليج البنغال",
+   "جارتها، ولها بحر من جهتين"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Afghanistan, Coastline",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/af.json",
+    "quote": "0 km (landlocked)"
+   },
+   {
+    "source": "CIA World Factbook archive: Pakistan, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/pk.json",
+    "quote": "bordering the Arabian Sea"
+   },
+   {
+    "source": "CIA World Factbook archive: Bangladesh, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/bg.json",
+    "quote": "Southern Asia, bordering the Bay of Bengal, between Burma and India"
+   },
+   {
+    "source": "CIA World Factbook archive: Iran, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ir.json",
+    "quote": "Middle East, bordering the Gulf of Oman, the Persian Gulf, and the Caspian Sea, between Iraq and Pakistan"
+   }
+  ]
+ },
+ {
+  "key": "bor-pk-iran",
+  "variant": "has-border",
+  "difficulty": "medium",
+  "brief": "باكستان لها حدود مع إيران، 959 كيلو.",
+  "subject": [
+   "باكستان",
+   "إيران"
+  ],
+  "prompt": "أي دولة من هذي لها حدود مع إيران؟",
+  "options": [
+   "باكستان",
+   "الهند",
+   "جورجيا",
+   "كازاخستان"
+  ],
+  "reasons": [
+   "بينهم باكستان",
+   "قريبة، وبينهم أرمينيا وأذربيجان",
+   "قبالها على بحر قزوين"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Iran, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ir.json",
+    "quote": "Afghanistan 921 km; Armenia 44 km; Azerbaijan 689 km; Iraq 1,599 km; Pakistan 959 km; Turkey 534 km; Turkmenistan 1,148 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-kz-russia-longest",
+  "variant": "longest",
+  "difficulty": "medium",
+  "brief": "أطول حدود لروسيا مع كازاخستان، 7644 كيلو.",
+  "subject": [
+   "كازاخستان",
+   "روسيا"
+  ],
+  "prompt": "أطول حدود لروسيا مع أي دولة؟",
+  "options": [
+   "كازاخستان",
+   "الصين",
+   "منغوليا",
+   "فنلندا"
+  ],
+  "reasons": [
+   "دولة كبيرة، وحدودها أقصر",
+   "كلها جنب روسيا، وحدودها أقصر",
+   "أول جارة أوروبية تجي في البال"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Russia, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
+    "quote": "Kazakhstan 7,644 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Russia, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
+    "quote": "China (southeast) 4,133 km and China (south) 46 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Russia, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/rs.json",
+    "quote": "Mongolia 3,452 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-tr-not-caspian",
+  "variant": "not-on-sea",
+  "difficulty": "medium",
+  "brief": "تركيا مو على بحر قزوين، بحورها الأسود وإيجة والمتوسط.",
+  "subject": [
+   "تركيا",
+   "Turkey"
+  ],
+  "prompt": "أي دولة من هذي مو على بحر قزوين؟",
+  "options": [
+   "تركيا",
+   "إيران",
+   "روسيا",
+   "أذربيجان"
+  ],
+  "reasons": [
+   "على بحر قزوين من الجنوب، ومشهورة بالخليج",
+   "على بحر قزوين من الشمال",
+   "عاصمتها باكو على بحر قزوين"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Caspian_Sea",
+    "quote": "It is bounded by Kazakhstan to the northeast, Russia to the northwest, Azerbaijan to the southwest, Iran to the south, and Turkmenistan to the southeast."
+   },
+   {
+    "source": "CIA World Factbook archive: Turkey, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+    "quote": "Southeastern Europe and Southwestern Asia (that portion of Turkey west of the Bosporus is geographically part of Europe), bordering the Black Sea, between Bulgaria and Georgia, and bordering the Aegean Sea and the Mediterranean Sea, between Greece and Syria"
+   }
+  ]
+ }
+]

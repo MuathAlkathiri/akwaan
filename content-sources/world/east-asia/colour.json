@@ -1,0 +1,239 @@
+[
+ {
+  "key": "col-th-bangkok-taxi",
+  "variant": "ride",
+  "prompt": "تذكّر لون تاكسي بانكوك",
+  "colourTargetPart": "the painted body of the taxi — هيكل التاكسي",
+  "colourName": "وردي",
+  "expectedHue": [
+   325,
+   350
+  ],
+  "photo": {
+   "search": "pink taxi Bangkok street",
+   "mustShow": "one taxi, whole, in daylight",
+   "mustNotShow": "other coloured taxis, readable plates or faces"
+  },
+  "brief": "تاكسي بانكوك في تايلند مشهور باللون الوردي.",
+  "subject": [
+   "بانكوك",
+   "Bangkok"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Pink_Bangkok_taxi.jpg",
+    "quote": "a pink taxi in Bangkok"
+   }
+  ]
+ },
+ {
+  "key": "col-hk-taxi",
+  "variant": "ride",
+  "prompt": "تذكّر لون تاكسي هونغ كونغ",
+  "colourTargetPart": "the painted body of the taxi, not the roof — هيكل التاكسي",
+  "colourName": "أحمر",
+  "expectedHue": [
+   350,
+   10
+  ],
+  "photo": {
+   "search": "red taxi Hong Kong",
+   "mustShow": "one city taxi with a white roof, whole, by day",
+   "mustNotShow": "the green or blue taxis of the outer districts, readable plates or faces"
+  },
+  "brief": "تاكسي هونغ كونغ في وسط المدينة أحمر.",
+  "subject": [
+   "هونغ كونغ",
+   "Hong Kong"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taxis_by_country",
+    "quote": "The red taxi serves throughout Hong Kong Island and Kowloon."
+   }
+  ]
+ },
+ {
+  "key": "col-my-malacca-square",
+  "variant": "building",
+  "prompt": "تذكّر لون مباني ساحة ملقا في ماليزيا",
+  "colourTargetPart": "the painted walls of the old Dutch building — جدران المبنى",
+  "colourName": "أحمر",
+  "expectedHue": [
+   352,
+   15
+  ],
+  "photo": {
+   "search": "Stadthuys Malacca red building",
+   "mustShow": "the long old town hall front, by day",
+   "mustNotShow": "the church as the subject, decorated trishaws in front, readable signs"
+  },
+  "brief": "مباني الساحة القديمة في ملقا في ماليزيا حمرا.",
+  "subject": [
+   "ملقا",
+   "Malacca"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Stadthuys",
+    "quote": "The Stadthuys is known for its red exterior and nearby red clocktower."
+   }
+  ]
+ },
+ {
+  "key": "col-cn-new-year-lanterns",
+  "variant": "thing",
+  "prompt": "تذكّر لون فوانيس السنة الصينية",
+  "colourTargetPart": "the round lanterns — الفوانيس",
+  "colourName": "أحمر",
+  "expectedHue": [
+   350,
+   12
+  ],
+  "photo": {
+   "search": "red lanterns Chinese New Year street",
+   "mustShow": "many round lanterns hanging, filling much of the picture",
+   "mustNotShow": "a temple or shrine, lanterns of mixed colours, readable signs"
+  },
+  "brief": "فوانيس السنة الصينية حمرا.",
+  "subject": [
+   "السنة الصينية",
+   "Chinese New Year"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chinese_New_Year",
+    "quote": "hung red lanterns and spring scrolls on windows and doors"
+   }
+  ]
+ },
+ {
+  "key": "col-id-ijen-lake",
+  "variant": "nature",
+  "prompt": "تذكّر لون بحيرة بركان إيجن في إندونيسيا",
+  "colourTargetPart": "the water of the crater lake — موية البحيرة",
+  "colourName": "فيروزي",
+  "expectedHue": [
+   162,
+   196
+  ],
+  "photo": {
+   "search": "Kawah Ijen crater lake",
+   "mustShow": "the crater lake from above by day, water filling a good part of the picture",
+   "mustNotShow": "the night fire, heavy smoke over the water, workers close up"
+  },
+  "brief": "بحيرة بركان إيجن في إندونيسيا لونها فيروزي.",
+  "subject": [
+   "إيجن",
+   "Ijen"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ijen",
+    "quote": "a one-kilometre-wide (0.62 mi) turquoise-coloured acidic crater lake"
+   }
+  ]
+ },
+ {
+  "key": "col-jp-tokyo-tower",
+  "variant": "building",
+  "prompt": "تذكّر لون برج طوكيو",
+  "colourTargetPart": "the coloured steel of the tower, not its white parts — حديد البرج",
+  "colourName": "برتقالي",
+  "expectedHue": [
+   12,
+   30
+  ],
+  "photo": {
+   "search": "Tokyo Tower daytime",
+   "mustShow": "the steel tower close enough to fill much of the picture, by day",
+   "mustNotShow": "night lighting, the grey Tokyo Skytree"
+  },
+  "brief": "برج طوكيو برتقالي وأبيض.",
+  "subject": [
+   "برج طوكيو",
+   "Tokyo Tower"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tokyo_Tower",
+    "quote": "is painted white and international orange"
+   }
+  ]
+ },
+ {
+  "key": "col-jp-furano-fields",
+  "variant": "nature",
+  "prompt": "تذكّر لون حقول فورانو في اليابان",
+  "colourTargetPart": "the flowering lavender rows — صفوف الزهور",
+  "colourName": "بنفسجي",
+  "expectedHue": [
+   252,
+   292
+  ],
+  "photo": {
+   "search": "Furano lavender field Farm Tomita",
+   "mustShow": "lavender in bloom filling at least half of the picture, by day",
+   "mustNotShow": "the striped field of many colours, people posing"
+  },
+  "brief": "حقول الخزامى في فورانو في اليابان بنفسجية بالصيف.",
+  "subject": [
+   "فورانو",
+   "Furano"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Furano",
+    "quote": "the Furano Basin has become more and more famous for its summertime lavender fields"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lavandula_angustifolia",
+    "quote": "The flowers are typically purple (lavender-coloured)"
+   }
+  ]
+ },
+ {
+  "key": "col-jp-hitachi-hill",
+  "variant": "nature",
+  "prompt": "تذكّر لون زهور تلة هيتاشي في اليابان",
+  "colourTargetPart": "the flowers covering the hill — الزهور",
+  "colourName": "أزرق",
+  "expectedHue": [
+   205,
+   235
+  ],
+  "photo": {
+   "search": "Hitachi Seaside Park nemophila",
+   "mustShow": "the hill covered in flowers, flowers larger than the sky",
+   "mustNotShow": "the red autumn bushes, tulips, crowds close up"
+  },
+  "brief": "زهور تلة هيتاشي في اليابان زرقا بالربيع.",
+  "subject": [
+   "هيتاشي",
+   "Hitachi"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hitachi_Seaside_Park",
+    "quote": "the blooming of 4.5 million of the translucent-petaled blue flowers in the spring"
+   }
+  ]
+ }
+]

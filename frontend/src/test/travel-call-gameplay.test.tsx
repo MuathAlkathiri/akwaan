@@ -236,7 +236,7 @@ describe("the map holder's phone", () => {
     async (clueIndex, label) => {
       await phone(holder({ clueIndex, ownPinJson: JSON.stringify(PARIS) }));
       expect(
-        screen.getByRole("heading", { name: "وين رائد؟" }),
+        screen.getByRole("heading", { name: "وين رائد بالضبط؟" }),
       ).toBeInTheDocument();
       const list = screen.getByRole("list", { name: "رسائل رائد" });
       expect(
@@ -541,7 +541,9 @@ describe("the room's screen", () => {
         }),
       }),
     );
-    expect(screen.getByTestId("play-title")).toHaveTextContent("وين رائد؟");
+    expect(screen.getByTestId("play-title")).toHaveTextContent(
+      "وين رائد بالضبط؟",
+    );
     expect(screen.getByText(CLUES[0]!)).toBeInTheDocument();
     expect(screen.getByText(CLUES[1]!)).toBeInTheDocument();
     expect(screen.getByText("الرسالة الثالثة")).toBeInTheDocument();

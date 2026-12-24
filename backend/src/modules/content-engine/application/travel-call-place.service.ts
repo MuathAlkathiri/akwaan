@@ -20,18 +20,21 @@ import { TRAVEL_CALL_IMAGE_SLOT } from '../domain/media-requirements';
 import {
   TRAVEL_CALL_PROMPT_AR,
   assembleTravelCallPlace,
+  isReady,
   placeDrawOrder,
   placeEntityId,
   readPlaceRecords,
   TRAVEL_CALL_UNCHECKED,
   travelCallPlaceProblems,
   travelCallPlacesPath,
+  type TravelCallPhoto,
   type TravelCallPlaceRecord,
   type TravelCallProblem,
 } from '../domain/travel-call-places';
 import {
   TRAVEL_CALL_CANDIDATE_SCHEMA,
   TRAVEL_CALL_SOURCE_CHECK_SCHEMA,
+  refusedAdditions,
   travelCallRewritePrompt,
   travelCallSourceCheckPrompt,
   type TravelCallPlan,
@@ -93,10 +96,11 @@ interface Written {
 }
 
 /**
- * «رسالة من المسافر»: draws places from the Scope's checked list, gives the
- * writer each one's Wikipedia article, and lets nothing through that the
- * article does not say. A place that fails is written again once; after that
- * its reason stays on it and the screen refuses it.
+ * «رسالة من المسافر»: draws places from the Scope's checked list. A ready one
+ * is used as the list wrote it. For any other the writer is given its Wikipedia
+ * article, and nothing passes that the article does not say; one that fails is
+ * written again once. After that the reason stays on it and the screen refuses
+ * it.
  */
 @Injectable()
 export class TravelCallPlaceService {
@@ -134,11 +138,14 @@ export class TravelCallPlaceService {
     scopeKey: string;
     count: number;
     usedEntityIds?: readonly string[];
+    /** Refused in an earlier batch: drawn once the fresh ones are used. */
+    triedEntityIds?: readonly string[];
   }): Promise<TravelCallPlan[]> {
     const open = placeDrawOrder(
       this.records(input.scopeKey),
       input.seed,
       input.usedEntityIds,
+      input.triedEntityIds,
     );
     if (open.length < input.count) {
       throw new TravelCallPlaceUnavailableError(
@@ -149,6 +156,10 @@ export class TravelCallPlaceService {
     const plans: TravelCallPlan[] = [];
     for (const record of open) {
       if (plans.length === input.count) break;
+      if (isReady(record)) {
+        plans.push({ record, article: null });
+        continue;
+      }
       const article = await this.articles.read(record.article);
       if (article) plans.push({ record, article });
     }
@@ -180,9 +191,10 @@ export class TravelCallPlaceService {
         problems: travelCallPlaceProblems({ ...plan, ...written }),
       };
     };
-    const written = input.plans.map((plan, index) =>
+    const places = input.plans.map((plan, index) =>
       assemble(plan, input.raws[index]),
     );
+    const written = places.filter(({ plan }) => plan.article);
     await this.checkSources(input, written, 'first');
 
     const failed = written.filter(
@@ -203,7 +215,7 @@ export class TravelCallPlaceService {
         'second',
       );
     }
-    return written.map((entry) => this.candidate(entry, input.scopeKey));
+    return places.map((entry) => this.candidate(entry, input.scopeKey));
   }
 
   /** The fact check of a place: its record and its article, already read. */
@@ -248,29 +260,46 @@ export class TravelCallPlaceService {
         },
       ],
     });
+    // A country is right anywhere inside its borders, which its code names.
+    const where = (
+      place?: Partial<
+        Pick<TravelCallPayload, 'answer' | 'countryIso3' | 'lat' | 'lng'>
+      >,
+    ) =>
+      place?.answer === 'country'
+        ? [place.countryIso3]
+        : [place?.lat, place?.lng];
     const placed =
       record !== undefined &&
-      payload?.lat === record.lat &&
+      payload?.answer === (record.answer ?? 'landmark') &&
+      payload.countryIso3 === record.countryIso3 &&
+      payload.lat === record.lat &&
       payload.lng === record.lng &&
       payload.placeName?.ar === record.nameAr &&
       payload.country?.ar === record.countryAr;
     const claims = [
       claim(
-        `${payload?.placeName?.ar ?? stamp.placeKey}: ${payload?.country?.ar ?? ''}، ${payload?.lat}، ${payload?.lng}`,
+        `${payload?.placeName?.ar ?? stamp.placeKey}: ${[payload?.country?.ar ?? '', ...where(payload)].join('، ')}`,
         placed ? 'SUPPORTED' : 'CONTRADICTED',
         record?.positionSource ?? stamp.article,
-        record ? `${record.nameEn}: ${record.lat}, ${record.lng}` : 'no record',
+        record ? `${record.nameEn}: ${where(record).join(', ')}` : 'no record',
         placed ? 'MATCHES_PLACES_LIST' : 'DIFFERS_FROM_PLACES_LIST',
       ),
       ...(payload?.clues ?? []).map((clue, index) => {
         const proof = stamp.clues[index];
         const proved = !stamp.problems.length && proof?.text === clue.ar;
+        // A ready clue was read by whoever wrote the list, on its own page.
+        const page = record?.clues?.[index]?.source;
         return claim(
           clue.ar,
           proved ? 'SUPPORTED' : 'UNSUPPORTED',
-          stamp.article,
+          page ?? stamp.article,
           proof?.quote || '—',
-          proved ? 'QUOTED_FROM_ARTICLE' : 'NOT_PROVED_BY_ARTICLE',
+          !proved
+            ? 'NOT_PROVED_BY_ARTICLE'
+            : page
+              ? 'QUOTED_IN_PLACES_LIST'
+              : 'QUOTED_FROM_ARTICLE',
         );
       }),
     ];
@@ -285,14 +314,15 @@ export class TravelCallPlaceService {
   }
 
   private candidate(entry: Written, scopeKey: string): BuiltTravelCallPlace {
-    const { record, article } = entry.plan;
+    const { record } = entry.plan;
+    const photo: TravelCallPhoto = record.photo ?? record;
     const clues = entry.payload.clues.map((clue, index) => ({
       text: clue.ar,
       quote: entry.quotes[index] ?? '',
     }));
     return {
       draft: {
-        prompt: { ar: TRAVEL_CALL_PROMPT_AR },
+        prompt: { ar: TRAVEL_CALL_PROMPT_AR[record.answer ?? 'landmark'] },
         answerPayload: { mode: 'travel_call' },
         mechanicPayload: entry.payload,
         isReusableAcrossSessions: false,
@@ -306,21 +336,22 @@ export class TravelCallPlaceService {
         concept: `${record.nameAr} (${record.nameEn})`,
         mediaIntent: {
           slotKey: TRAVEL_CALL_IMAGE_SLOT,
-          subject: record.nameEn,
-          subjectAr: record.nameAr,
+          subject: photo.nameEn,
+          subjectAr: photo.nameAr,
           kind: 'place',
+          ...(photo.mustShow ? { mustShow: photo.mustShow } : {}),
           // Its words are read for as answers are (`travelCallAnswers`): the
           // thing itself may be in the photo, only its written name may not.
-          mustNotShow: [],
+          mustNotShow: photo.mustNotShow ? [photo.mustNotShow] : [],
           // Read out to players before the reveal, so it says nothing.
           altText: 'صورة المكان',
           placePhoto: true,
-          placeArticle: article.url,
+          placeArticle: photo.article,
         },
         travelCallPlace: {
           scopeKey,
           placeKey: record.key,
-          article: article.url,
+          article: record.article,
           checkedAt: new Date().toISOString(),
           clues,
           problems: entry.problems,
@@ -364,20 +395,19 @@ export class TravelCallPlaceService {
       : null;
     const verdicts = (Array.isArray(reply?.clues) ? reply.clues : []) as Array<{
       index?: unknown;
-      supported?: unknown;
-      missing?: unknown;
+      added?: unknown;
     }>;
     clues.forEach(({ entry, index }, position) => {
       const verdict = verdicts.find((row) => row?.index === position + 1);
-      if (verdict?.supported === true) return;
-      if (typeof verdict?.supported === 'boolean')
+      const refused = refusedAdditions(verdict?.added);
+      if (refused?.length === 0) return;
+      if (refused)
         entry.problems.push({
           code: 'TRAVEL_CALL_CLUE_NOT_IN_SOURCE',
-          detail: `clue ${index + 1}: ${
-            typeof verdict.missing === 'string' && verdict.missing.trim()
-              ? verdict.missing.trim().slice(0, 300)
-              : 'its quote does not say this'
-          }`,
+          // The writer gets one more try, so it is told what to take out.
+          detail: `clue ${index + 1}: take out ${refused
+            .map(({ detail, kind }) => `«${detail}» (${kind})`)
+            .join(', ')}: its quote does not say it`,
         });
       else if (
         !entry.problems.some(({ code }) => code === TRAVEL_CALL_UNCHECKED)

@@ -1676,6 +1676,28 @@ export function compareContentIdentities(
       isCrossScope,
     };
   }
+  // And one drawing under the same words is one puzzle, whatever number its
+  // answer is stored under: a family may come to count its line another way.
+  if (
+    typeof composedA === 'string' &&
+    composedA.startsWith(COMPOSED_ENTITY_PREFIX) &&
+    composedA === composedB &&
+    a.mechanicPayload.answerMode === ChallengeAnswerMode.CLOSEST &&
+    b.mechanicPayload.answerMode === ChallengeAnswerMode.CLOSEST &&
+    a.cognitiveTask.normalizedStemPrompt ===
+      b.cognitiveTask.normalizedStemPrompt
+  ) {
+    return {
+      result: isCrossScope ? 'POTENTIAL_OVERLAP' : 'DUPLICATE',
+      reasonCode: isCrossScope
+        ? 'CROSS_SCOPE_ADVISORY'
+        : 'SAME_COMPOSED_DRAWING',
+      explanation:
+        'Both items ask the same words over the same drawing by the engine; only the number its answer is stored under can differ.',
+      dimensions,
+      isCrossScope,
+    };
+  }
 
   // 4.1 Distinct Cognitive Tasks / Different Factual Relationships
   if (taskMatch === 'MISMATCH') {

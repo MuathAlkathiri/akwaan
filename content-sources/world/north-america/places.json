@@ -1,0 +1,1620 @@
+{
+ "version": 2,
+ "scope": "world.north-america",
+ "places": [
+  {
+   "key": "mexico",
+   "answer": "country",
+   "nameAr": "المكسيك",
+   "nameEn": "Mexico",
+   "countryAr": "المكسيك",
+   "countryIso3": "MEX",
+   "article": "https://en.wikipedia.org/wiki/Mexico",
+   "forbidden": [
+    {
+     "label": "المكسيك",
+     "forms": [
+      "مكسيكي",
+      "مكسيكية",
+      "مكسيكيين",
+      "Mexico",
+      "Mexican",
+      "Mexicans"
+     ]
+    },
+    {
+     "label": "مكسيكو سيتي",
+     "forms": [
+      "مكسيكو",
+      "Mexico City"
+     ]
+    },
+    {
+     "label": "الهرم",
+     "forms": [
+      "هرم",
+      "أهرام",
+      "أهرامات",
+      "تشيتشن إيتزا",
+      "Chichen Itza",
+      "pyramid"
+     ]
+    },
+    {
+     "label": "التاكو",
+     "forms": [
+      "تاكو",
+      "تاكوس",
+      "taco",
+      "tacos"
+     ]
+    },
+    {
+     "label": "السمبريرو",
+     "forms": [
+      "سمبريرو",
+      "sombrero"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الذرة هنا عليها ملح وليمون وشطة",
+     "source": "https://en.wikipedia.org/wiki/Corn_on_the_cob",
+     "quote": "in the case of Mexico, chili powder, lemon juice, and salt"
+    },
+    {
+     "text": "أول بلد يستضيف كأس العالم ثلاث مرات",
+     "source": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup",
+     "quote": "Mexico became the first country to host the World Cup three times"
+    },
+    {
+     "text": "مسلسل «ماريمار» من عندهم",
+     "source": "https://en.wikipedia.org/wiki/Marimar_(Mexican_TV_series)",
+     "quote": "Marimar is a Mexican telenovela"
+    }
+   ],
+   "photo": {
+    "nameAr": "هرم تشيتشن إيتزا",
+    "nameEn": "Chichen Itza",
+    "article": "https://en.wikipedia.org/wiki/Chichen_Itza",
+    "mustShow": "the stepped stone pyramid, whole, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "cuba",
+   "answer": "country",
+   "nameAr": "كوبا",
+   "nameEn": "Cuba",
+   "countryAr": "كوبا",
+   "countryIso3": "CUB",
+   "article": "https://en.wikipedia.org/wiki/Cuba",
+   "forbidden": [
+    {
+     "label": "كوبا",
+     "forms": [
+      "كوبي",
+      "كوبية",
+      "كوبيين",
+      "Cuba",
+      "Cuban"
+     ]
+    },
+    {
+     "label": "هافانا",
+     "forms": [
+      "Havana",
+      "Habana"
+     ]
+    },
+    {
+     "label": "الكابيتول",
+     "forms": [
+      "كابيتوليو",
+      "Capitolio",
+      "Capitol"
+     ]
+    },
+    {
+     "label": "السيجار",
+     "forms": [
+      "سيجار",
+      "cigar",
+      "cigars"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الرياضة الأولى هنا البيسبول مو الكورة",
+     "source": "https://en.wikipedia.org/wiki/Baseball_in_Cuba",
+     "quote": "Baseball is the most popular sport in Cuba"
+    },
+    {
+     "text": "ملاكمينهم ياخذون ذهب كثير بالأولمبياد",
+     "source": "https://en.wikipedia.org/wiki/Cuba_at_the_Olympics",
+     "quote": "Cuba has won the second highest amount of Olympic medals in boxing"
+    },
+    {
+     "text": "سيارات من الخمسينات ملونة وللحين تمشي",
+     "source": "https://en.wikipedia.org/wiki/Yank_tank",
+     "quote": "1957 Chevrolet, 1953 Ford, 1958 Dodge"
+    }
+   ],
+   "photo": {
+    "nameAr": "مبنى الكابيتول في هافانا",
+    "nameEn": "Capitolio",
+    "article": "https://en.wikipedia.org/wiki/National_Capitol_of_Cuba",
+    "mustShow": "the large white domed building, whole, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, old cars filling the foreground"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "jamaica",
+   "answer": "country",
+   "nameAr": "جامايكا",
+   "nameEn": "Jamaica",
+   "countryAr": "جامايكا",
+   "countryIso3": "JAM",
+   "article": "https://en.wikipedia.org/wiki/Jamaica",
+   "forbidden": [
+    {
+     "label": "جامايكا",
+     "forms": [
+      "جمايكا",
+      "جامايكي",
+      "جامايكية",
+      "Jamaica",
+      "Jamaican",
+      "جامايكيين",
+      "جمايكي",
+      "Jamaicans"
+     ]
+    },
+    {
+     "label": "كينغستون",
+     "forms": [
+      "كينجستون",
+      "Kingston"
+     ]
+    },
+    {
+     "label": "شلالات دنز ريفر",
+     "forms": [
+      "الشلالات",
+      "شلال",
+      "شلالات",
+      "Dunn",
+      "waterfall"
+     ]
+    },
+    {
+     "label": "بوب مارلي",
+     "forms": [
+      "مارلي",
+      "Marley",
+      "Bob Marley"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "قهوة جبالها من أغلى القهوة بالعالم",
+     "source": "https://en.wikipedia.org/wiki/Jamaican_Blue_Mountain_Coffee",
+     "quote": "one of the world's most expensive and sought-after coffees"
+    },
+    {
+     "text": "ما عندهم ثلج، وعندهم فريق يتزلج عليه بالأولمبياد",
+     "source": "https://en.wikipedia.org/wiki/Jamaica_national_bobsleigh_team",
+     "quote": "represented by a nation with a tropical environment"
+    },
+    {
+     "text": "العدّاء بولت من هنا",
+     "source": "https://en.wikipedia.org/wiki/Usain_Bolt",
+     "quote": "is a Jamaican retired sprinter"
+    }
+   ],
+   "photo": {
+    "nameAr": "شلالات دنز ريفر",
+    "nameEn": "Dunn's River Falls",
+    "article": "https://en.wikipedia.org/wiki/Dunn%27s_River_Falls",
+    "mustShow": "the wide terraced waterfall among green trees, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, crowds of bathers"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "bahamas",
+   "answer": "country",
+   "nameAr": "البهاما",
+   "nameEn": "The Bahamas",
+   "countryAr": "البهاما",
+   "countryIso3": "BHS",
+   "article": "https://en.wikipedia.org/wiki/The_Bahamas",
+   "forbidden": [
+    {
+     "label": "البهاما",
+     "forms": [
+      "بهاما",
+      "الباهاما",
+      "باهاما",
+      "Bahamas",
+      "The Bahamas",
+      "Bahamian",
+      "بهامي",
+      "بهامية",
+      "بهاميين"
+     ]
+    },
+    {
+     "label": "ناساو",
+     "forms": [
+      "ناسو",
+      "Nassau"
+     ]
+    },
+    {
+     "label": "إكسوما",
+     "forms": [
+      "اكسوما",
+      "Exuma"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "فيه شاطئ رمله وردي",
+     "source": "https://en.wikipedia.org/wiki/Harbour_Island,_Bahamas",
+     "quote": "Harbour Island is known for its pink sand beaches"
+    },
+    {
+     "text": "انصوّر هنا جزء من «قراصنة الكاريبي»",
+     "source": "https://en.wikipedia.org/wiki/Pirates_of_the_Caribbean:_Dead_Man's_Chest",
+     "quote": "The crew moved to a small island in the Bahamas called White Cay"
+    },
+    {
+     "text": "فندق «أتلانتس» حق دبي له توأم هنا",
+     "source": "https://en.wikipedia.org/wiki/Atlantis,_The_Palm",
+     "quote": "one of three Atlantis resorts with one being located in Paradise Island, Bahamas"
+    }
+   ],
+   "photo": {
+    "nameAr": "جزر إكسوما",
+    "nameEn": "Exuma Cays",
+    "article": "https://en.wikipedia.org/wiki/Exuma_Cays_Land_and_Sea_Park",
+    "mustShow": "white sand or low rocky shore, bright turquoise water and low green islands, from the ground or from the air, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, pigs, the Maldives, hotels with a name"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "panama",
+   "answer": "country",
+   "nameAr": "بنما",
+   "nameEn": "Panama",
+   "countryAr": "بنما",
+   "countryIso3": "PAN",
+   "article": "https://en.wikipedia.org/wiki/Panama",
+   "forbidden": [
+    {
+     "label": "بنما",
+     "forms": [
+      "بنمي",
+      "بنمية",
+      "Panama",
+      "Panamanian",
+      "بنميين"
+     ]
+    },
+    {
+     "label": "القناة",
+     "forms": [
+      "قناة",
+      "canal"
+     ]
+    },
+    {
+     "label": "ميرافلوريس",
+     "forms": [
+      "الأهوسة",
+      "Miraflores",
+      "locks"
+     ]
+    },
+    {
+     "label": "القبعة",
+     "forms": [
+      "قبعة",
+      "برنيطة",
+      "hat"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "ندفع بالدولار وحنا مو بأمريكا",
+     "source": "https://en.wikipedia.org/wiki/Panamanian_balboa",
+     "quote": "the United States dollar (which is also legal tender in Panama)"
+    },
+    {
+     "text": "السفن ترتفع بالمويه كأنها تطلع درج",
+     "source": "https://en.wikipedia.org/wiki/Panama_Canal",
+     "quote": "Locks at each end lift ships up to Gatun Lake"
+    },
+    {
+     "text": "السفن تختصر من هنا لفة أمريكا الجنوبية كلها",
+     "source": "https://en.wikipedia.org/wiki/Panama_Canal",
+     "quote": "avoid the lengthy, hazardous route around the southernmost tip of South America"
+    }
+   ],
+   "photo": {
+    "nameAr": "قناة بنما",
+    "nameEn": "Panama Canal locks",
+    "article": "https://en.wikipedia.org/wiki/Panama_Canal",
+    "mustShow": "a large cargo ship inside the narrow lock chambers, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "costa-rica",
+   "answer": "country",
+   "nameAr": "كوستاريكا",
+   "nameEn": "Costa Rica",
+   "countryAr": "كوستاريكا",
+   "countryIso3": "CRI",
+   "article": "https://en.wikipedia.org/wiki/Costa_Rica",
+   "forbidden": [
+    {
+     "label": "كوستاريكا",
+     "forms": [
+      "كوستا ريكا",
+      "كوستاريكي",
+      "كوستاريكية",
+      "Costa Rica",
+      "Costa Rican",
+      "كوستاريكيين"
+     ]
+    },
+    {
+     "label": "سان خوسيه",
+     "forms": [
+      "سان خوزيه",
+      "San Jose",
+      "San José"
+     ]
+    },
+    {
+     "label": "بركان أرينال",
+     "forms": [
+      "أرينال",
+      "البركان",
+      "بركان",
+      "Arenal",
+      "volcano"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "نمشي على جسور معلقة وسط الغابة",
+     "source": "https://en.wikipedia.org/wiki/Monteverde_Cloud_Forest_Reserve",
+     "quote": "There are well-maintained trails that run through the reserve, as well as suspension bridges"
+    },
+    {
+     "text": "فوقنا حيوان الكسلان، معلّق بالشجرة",
+     "source": "https://en.wikipedia.org/wiki/National_symbols_of_Costa_Rica",
+     "quote": "The three-toed and two-toed sloths are the only species of sloths that inhabit Costa Rica"
+    },
+    {
+     "text": "«نافاس» حارس ريال مدريد السابق من هنا",
+     "source": "https://en.wikipedia.org/wiki/Keylor_Navas",
+     "quote": "Navas later joined Real Madrid in 2014"
+    }
+   ],
+   "photo": {
+    "nameAr": "بركان أرينال",
+    "nameEn": "Arenal volcano",
+    "article": "https://en.wikipedia.org/wiki/Arenal_Volcano",
+    "mustShow": "a nearly perfect cone-shaped volcano above green forest or a lake, whole, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other volcanoes, lava at night"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "guatemala",
+   "answer": "country",
+   "nameAr": "غواتيمالا",
+   "nameEn": "Guatemala",
+   "countryAr": "غواتيمالا",
+   "countryIso3": "GTM",
+   "article": "https://en.wikipedia.org/wiki/Guatemala",
+   "forbidden": [
+    {
+     "label": "غواتيمالا",
+     "forms": [
+      "جواتيمالا",
+      "قواتيمالا",
+      "غواتيمالي",
+      "Guatemala",
+      "Guatemalan",
+      "غواتيمالية",
+      "غواتيماليين"
+     ]
+    },
+    {
+     "label": "مدينة غواتيمالا",
+     "forms": [
+      "غواتيمالا سيتي",
+      "Guatemala City"
+     ]
+    },
+    {
+     "label": "تيكال",
+     "forms": [
+      "Tikal"
+     ]
+    },
+    {
+     "label": "المايا",
+     "forms": [
+      "مايا",
+      "Maya",
+      "Mayan"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "حولنا براكين، وبعضها للحين شغال",
+     "source": "https://en.wikipedia.org/wiki/Geography_of_Guatemala",
+     "quote": "All of Guatemala's 37 volcanoes (3 of them active"
+    },
+    {
+     "text": "أهرامات قديمة طالعة روسها من وسط الغابة",
+     "source": "https://en.wikipedia.org/wiki/Tikal",
+     "quote": "found in a rainforest in Guatemala"
+    },
+    {
+     "text": "كثير من هيل قهوتنا من هنا",
+     "source": "https://archive.aramcoworld.com/issue/199702/the.cardamom.connection.htm",
+     "quote": "is the source of much of the Arab world's cardamom"
+    }
+   ],
+   "photo": {
+    "nameAr": "معابد تيكال",
+    "nameEn": "Tikal",
+    "article": "https://en.wikipedia.org/wiki/Tikal",
+    "mustShow": "the tall steep stone temples rising above the rainforest, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "el-salvador",
+   "answer": "country",
+   "nameAr": "السلفادور",
+   "nameEn": "El Salvador",
+   "countryAr": "السلفادور",
+   "countryIso3": "SLV",
+   "article": "https://en.wikipedia.org/wiki/El_Salvador",
+   "forbidden": [
+    {
+     "label": "السلفادور",
+     "forms": [
+      "سلفادور",
+      "سلفادوري",
+      "سلفادورية",
+      "El Salvador",
+      "Salvador",
+      "Salvadoran",
+      "سلفادوريين"
+     ]
+    },
+    {
+     "label": "سان سلفادور",
+     "forms": [
+      "San Salvador"
+     ]
+    },
+    {
+     "label": "بركان سانتا آنا",
+     "forms": [
+      "سانتا آنا",
+      "البركان",
+      "بركان",
+      "Santa Ana",
+      "volcano"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "أكلتهم الشعبية خبزة محشية جبن",
+     "source": "https://en.wikipedia.org/wiki/Pupusa",
+     "quote": "stuffed with one or more ingredients including cheese"
+    },
+    {
+     "text": "ناس تجيهم عشان تركب الموج",
+     "source": "https://en.wikipedia.org/wiki/Tourism_in_El_Salvador",
+     "quote": "Beaches like El Tunco or El Sunzal are used for surfing"
+    },
+    {
+     "text": "أول دولة خلّت البيتكوين عملة رسمية",
+     "source": "https://en.wikipedia.org/wiki/Bitcoin_in_El_Salvador",
+     "quote": "El Salvador was the first country in the world to use bitcoin as legal tender"
+    }
+   ],
+   "photo": {
+    "nameAr": "بركان سانتا آنا",
+    "nameEn": "Santa Ana Volcano",
+    "article": "https://en.wikipedia.org/wiki/Santa_Ana_Volcano",
+    "mustShow": "the volcano with its wide round crater, seen from above or from the rim, by day",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other crater lakes"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "statue-of-liberty",
+   "answer": "landmark",
+   "nameAr": "تمثال الحرية، نيويورك",
+   "nameEn": "Statue of Liberty, New York",
+   "telling": [
+    "تمثال الحرية",
+    "Statue of Liberty"
+   ],
+   "city": {
+    "label": "نيويورك",
+    "forms": [
+     "New York"
+    ]
+   },
+   "countryAr": "أمريكا",
+   "countryIso3": "USA",
+   "lat": 40.689209,
+   "lng": -74.044425,
+   "positionSource": "https://www.wikidata.org/wiki/Q9202",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/32965412",
+    "lat": 40.689253,
+    "lng": -74.044548
+   },
+   "article": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+   "forbidden": [
+    {
+     "label": "تمثال الحرية",
+     "forms": [
+      "التمثال",
+      "تمثال",
+      "الحرية",
+      "Statue of Liberty",
+      "Liberty",
+      "statue",
+      "تماثيل",
+      "تمثالين",
+      "statues"
+     ]
+    },
+    {
+     "label": "نيويورك",
+     "forms": [
+      "New York"
+     ]
+    },
+    {
+     "label": "أمريكا",
+     "forms": [
+      "امريكا",
+      "أمريكي",
+      "أمريكية",
+      "الولايات المتحدة",
+      "America",
+      "American",
+      "USA",
+      "أمريكان",
+      "أمريكيين",
+      "أمريكاني",
+      "United States"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "التكاسي هنا لونها أصفر",
+     "source": "https://en.wikipedia.org/wiki/Taxis_of_New_York_City",
+     "quote": "Taxis painted yellow (medallion taxis)"
+    },
+    {
+     "text": "ركبنا العبّارة للجزيرة",
+     "source": "https://en.wikipedia.org/wiki/Liberty_Island",
+     "quote": "Two ferry slips are located at the southwestern side of Liberty Island."
+    },
+    {
+     "text": "هدية من فرنسا، وماسكة شعلة فوق",
+     "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+     "quote": "a gift to the United States from the people of France"
+    }
+   ],
+   "photo": {
+    "nameAr": "تمثال الحرية، نيويورك",
+    "nameEn": "Statue of Liberty",
+    "article": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+    "mustShow": "the whole statue on its pedestal from the water, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "golden-gate",
+   "answer": "landmark",
+   "nameAr": "جسر البوابة الذهبية، سان فرانسيسكو",
+   "nameEn": "Golden Gate Bridge, San Francisco",
+   "telling": [
+    "البوابة الذهبية",
+    "قولدن قيت",
+    "غولدن غيت",
+    "Golden Gate"
+   ],
+   "city": {
+    "label": "سان فرانسيسكو",
+    "forms": [
+     "سانفرانسيسكو",
+     "San Francisco"
+    ]
+   },
+   "countryAr": "أمريكا",
+   "countryIso3": "USA",
+   "lat": 37.819722,
+   "lng": -122.478611,
+   "positionSource": "https://www.wikidata.org/wiki/Q44440",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/21407754",
+    "lat": 37.818292,
+    "lng": -122.478384
+   },
+   "article": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+   "forbidden": [
+    {
+     "label": "جسر البوابة الذهبية",
+     "forms": [
+      "البوابة الذهبية",
+      "الجسر",
+      "جسر",
+      "Golden Gate",
+      "bridge",
+      "قولدن قيت",
+      "غولدن غيت",
+      "جسور",
+      "جسرين",
+      "كوبري",
+      "كباري",
+      "bridges",
+      "بوابة",
+      "بوابات",
+      "gate",
+      "gates"
+     ]
+    },
+    {
+     "label": "سان فرانسيسكو",
+     "forms": [
+      "سانفرانسيسكو",
+      "San Francisco"
+     ]
+    },
+    {
+     "label": "كاليفورنيا",
+     "forms": [
+      "California"
+     ]
+    },
+    {
+     "label": "أمريكا",
+     "forms": [
+      "امريكا",
+      "أمريكي",
+      "أمريكية",
+      "الولايات المتحدة",
+      "America",
+      "American",
+      "USA",
+      "أمريكان",
+      "أمريكيين",
+      "أمريكاني",
+      "United States"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الضباب يغطي المكان حتى بالصيف",
+     "source": "https://en.wikipedia.org/wiki/San_Francisco_fog",
+     "quote": "especially prevalent in the summer"
+    },
+    {
+     "text": "شوارع طلعات قوية، وفيها ترام نتعلق فيه",
+     "source": "https://en.wikipedia.org/wiki/San_Francisco_cable_car_system",
+     "quote": "last manually operated cable car system"
+    },
+    {
+     "text": "الشركة اللي سوت الآيفون قريبة من هنا",
+     "source": "https://en.wikipedia.org/wiki/Apple_Inc.",
+     "quote": "is an American multinational technology company headquartered in Cupertino, California"
+    }
+   ],
+   "photo": {
+    "nameAr": "جسر البوابة الذهبية، سان فرانسيسكو",
+    "nameEn": "Golden Gate Bridge",
+    "article": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+    "mustShow": "the whole orange suspension bridge with both towers over the water, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "grand-canyon",
+   "answer": "landmark",
+   "nameAr": "الأخدود العظيم (جراند كانيون)",
+   "nameEn": "Grand Canyon",
+   "telling": [
+    "الأخدود العظيم",
+    "الخانق العظيم",
+    "جراند كانيون",
+    "قراند كانيون",
+    "Grand Canyon"
+   ],
+   "city": {
+    "label": "أريزونا",
+    "forms": [
+     "Arizona"
+    ]
+   },
+   "countryAr": "أمريكا",
+   "countryIso3": "USA",
+   "lat": 36.0975,
+   "lng": -112.095278,
+   "positionSource": "https://www.wikidata.org/wiki/Q118841",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/node/150980731",
+    "lat": 36.098041,
+    "lng": -112.096279
+   },
+   "article": "https://en.wikipedia.org/wiki/Grand_Canyon",
+   "forbidden": [
+    {
+     "label": "الأخدود العظيم",
+     "forms": [
+      "الأخدود",
+      "أخدود",
+      "الخانق",
+      "جراند كانيون",
+      "قراند كانيون",
+      "Grand Canyon",
+      "canyon"
+     ]
+    },
+    {
+     "label": "أريزونا",
+     "forms": [
+      "اريزونا",
+      "Arizona"
+     ]
+    },
+    {
+     "label": "الوادي",
+     "forms": [
+      "وادي",
+      "valley"
+     ]
+    },
+    {
+     "label": "أمريكا",
+     "forms": [
+      "امريكا",
+      "أمريكي",
+      "أمريكية",
+      "الولايات المتحدة",
+      "America",
+      "American",
+      "USA",
+      "أمريكان",
+      "أمريكيين",
+      "أمريكاني",
+      "United States"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "صخور ملونة، ونطل ما نشوف آخرها",
+     "source": "https://en.wikipedia.org/wiki/Grand_Canyon",
+     "quote": "known for its visually overwhelming size and its intricate and colorful landscape"
+    },
+    {
+     "text": "النهر تحت يبان كأنه خيط",
+     "source": "https://en.wikipedia.org/wiki/Colorado_River",
+     "quote": "the river cuts up to one mile (1.6 km) into the Colorado Plateau"
+    },
+    {
+     "text": "جينا من لاس فيقاس بالهليكوبتر",
+     "source": "https://en.wikipedia.org/wiki/Grand_Canyon_West",
+     "quote": "provides access to air taxi flights from Las Vegas and is a base for sightseeing helicopters"
+    }
+   ],
+   "photo": {
+    "nameAr": "الأخدود العظيم (جراند كانيون)",
+    "nameEn": "Grand Canyon",
+    "article": "https://en.wikipedia.org/wiki/Grand_Canyon",
+    "mustShow": "the deep wide canyon with its layered red rock walls seen from the rim, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "magic-kingdom",
+   "answer": "landmark",
+   "nameAr": "قلعة سندريلا، ديزني أورلاندو",
+   "nameEn": "Cinderella Castle, Disney Orlando",
+   "telling": [
+    "سندريلا",
+    "ديزني",
+    "ديزني لاند",
+    "Cinderella",
+    "Disney"
+   ],
+   "city": {
+    "label": "أورلاندو",
+    "forms": [
+     "اورلندو",
+     "Orlando"
+    ]
+   },
+   "countryAr": "أمريكا",
+   "countryIso3": "USA",
+   "lat": 28.418611,
+   "lng": -81.581111,
+   "positionSource": "https://www.wikidata.org/wiki/Q1324340",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/121516748",
+    "lat": 28.4195,
+    "lng": -81.5812
+   },
+   "article": "https://en.wikipedia.org/wiki/Cinderella_Castle",
+   "forbidden": [
+    {
+     "label": "قلعة سندريلا",
+     "forms": [
+      "سندريلا",
+      "القلعة",
+      "قلعة",
+      "Cinderella",
+      "castle",
+      "قلاع",
+      "قلعتين",
+      "حصن",
+      "حصون",
+      "castles",
+      "citadel",
+      "fortress"
+     ]
+    },
+    {
+     "label": "ديزني",
+     "forms": [
+      "ديزني لاند",
+      "ديزني وورلد",
+      "Disney"
+     ]
+    },
+    {
+     "label": "أورلاندو",
+     "forms": [
+      "اورلندو",
+      "Orlando"
+     ]
+    },
+    {
+     "label": "أمريكا",
+     "forms": [
+      "امريكا",
+      "أمريكي",
+      "أمريكية",
+      "الولايات المتحدة",
+      "America",
+      "American",
+      "USA",
+      "أمريكان",
+      "أمريكيين",
+      "أمريكاني",
+      "United States"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "ركبنا قطار على سكة عالية بين الملاهي",
+     "source": "https://en.wikipedia.org/wiki/Walt_Disney_World",
+     "quote": "guests can board the monorail and travel between the Magic Kingdom and EPCOT"
+    },
+    {
+     "text": "ميكي ماوس هو المعزّب هنا",
+     "source": "https://en.wikipedia.org/wiki/Mickey_Mouse",
+     "quote": "Mickey has played a central role in the Disney parks"
+    },
+    {
+     "text": "قريب مننا تنطلق صواريخ ناسا",
+     "source": "https://en.wikipedia.org/wiki/Kennedy_Space_Center",
+     "quote": "Since 1968, KSC has been NASA's primary launch center"
+    }
+   ],
+   "photo": {
+    "nameAr": "قلعة سندريلا، ديزني أورلاندو",
+    "nameEn": "Cinderella Castle Magic Kingdom",
+    "article": "https://en.wikipedia.org/wiki/Magic_Kingdom",
+    "mustShow": "the whole fairytale castle of the theme park, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, fireworks at night"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "miami-beach",
+   "answer": "landmark",
+   "nameAr": "شاطئ ميامي (ساوث بيتش)",
+   "nameEn": "South Beach, Miami",
+   "telling": [
+    "ساوث بيتش",
+    "شاطئ ميامي",
+    "South Beach"
+   ],
+   "city": {
+    "label": "ميامي",
+    "forms": [
+     "Miami"
+    ]
+   },
+   "countryAr": "أمريكا",
+   "countryIso3": "USA",
+   "lat": 25.781875,
+   "lng": -80.136261,
+   "positionSource": "https://www.wikidata.org/wiki/Q186106",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/node/4226222889",
+    "lat": 25.774429,
+    "lng": -80.133241
+   },
+   "article": "https://en.wikipedia.org/wiki/South_Beach",
+   "forbidden": [
+    {
+     "label": "شاطئ ميامي",
+     "forms": [
+      "ساوث بيتش",
+      "الشاطئ",
+      "شاطئ",
+      "South Beach",
+      "beach"
+     ]
+    },
+    {
+     "label": "ميامي",
+     "forms": [
+      "Miami"
+     ]
+    },
+    {
+     "label": "فلوريدا",
+     "forms": [
+      "Florida"
+     ]
+    },
+    {
+     "label": "أمريكا",
+     "forms": [
+      "امريكا",
+      "أمريكي",
+      "أمريكية",
+      "الولايات المتحدة",
+      "America",
+      "American",
+      "USA",
+      "أمريكان",
+      "أمريكيين",
+      "أمريكاني",
+      "United States"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "بهالولاية مستنقعات فيها تماسيح",
+     "source": "https://en.wikipedia.org/wiki/Everglades",
+     "quote": "alligators choose these locations for nesting"
+    },
+    {
+     "text": "نطلب بالمطعم ويردون علينا بالإسباني",
+     "source": "https://en.wikipedia.org/wiki/Miami",
+     "quote": "city with a Spanish-speaking majority"
+    },
+    {
+     "text": "ميسي لعب لفريق المدينة، والقميص وردي",
+     "source": "https://en.wikipedia.org/wiki/Inter_Miami_CF",
+     "quote": "The club's colors are pink, white, black"
+    }
+   ],
+   "photo": {
+    "nameAr": "شاطئ ميامي (ساوث بيتش)",
+    "nameEn": "South Beach Miami",
+    "article": "https://en.wikipedia.org/wiki/South_Beach",
+    "mustShow": "the sandy beach with a colourful lifeguard tower and the low hotels behind, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "willis-tower",
+   "answer": "landmark",
+   "nameAr": "برج ويليس، شيكاغو",
+   "nameEn": "Willis Tower, Chicago",
+   "telling": [
+    "ويليس",
+    "سيرز",
+    "Willis",
+    "Sears"
+   ],
+   "city": {
+    "label": "شيكاغو",
+    "forms": [
+     "Chicago"
+    ]
+   },
+   "countryAr": "أمريكا",
+   "countryIso3": "USA",
+   "lat": 41.878611,
+   "lng": -87.635833,
+   "positionSource": "https://www.wikidata.org/wiki/Q29294",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/380868216",
+    "lat": 41.878738,
+    "lng": -87.635961
+   },
+   "article": "https://en.wikipedia.org/wiki/Willis_Tower",
+   "forbidden": [
+    {
+     "label": "برج ويليس",
+     "forms": [
+      "برج سيرز",
+      "ويليس",
+      "سيرز",
+      "البرج",
+      "برج",
+      "Willis",
+      "Sears",
+      "tower",
+      "أبراج",
+      "برجين",
+      "برجان",
+      "برجا",
+      "بروج",
+      "ناطحة",
+      "ناطحات",
+      "towers",
+      "skyscraper"
+     ]
+    },
+    {
+     "label": "شيكاغو",
+     "forms": [
+      "Chicago"
+     ]
+    },
+    {
+     "label": "إلينوي",
+     "forms": [
+      "Illinois"
+     ]
+    },
+    {
+     "label": "أمريكا",
+     "forms": [
+      "امريكا",
+      "أمريكي",
+      "أمريكية",
+      "الولايات المتحدة",
+      "America",
+      "American",
+      "USA",
+      "أمريكان",
+      "أمريكيين",
+      "أمريكاني",
+      "United States"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "بحيرة قدامنا كبيرة كأنها بحر",
+     "source": "https://en.wikipedia.org/wiki/Lake_Michigan",
+     "quote": "Ports along its shores include Chicago"
+    },
+    {
+     "text": "صندوق زجاج برا المبنى، والشارع تحت رجولنا",
+     "source": "https://en.wikipedia.org/wiki/Willis_Tower",
+     "quote": "Skydeck, the highest observation deck in the United States"
+    },
+    {
+     "text": "مايكل جوردن أخذ بطولاته مع فريق هالمدينة",
+     "source": "https://en.wikipedia.org/wiki/Michael_Jordan",
+     "quote": "winning six NBA championships with the Chicago Bulls"
+    }
+   ],
+   "photo": {
+    "nameAr": "برج ويليس، شيكاغو",
+    "nameEn": "Willis Tower",
+    "article": "https://en.wikipedia.org/wiki/Willis_Tower",
+    "mustShow": "the tall black stepped skyscraper standing above the city, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "space-needle",
+   "answer": "landmark",
+   "nameAr": "برج سبيس نيدل، سياتل",
+   "nameEn": "Space Needle, Seattle",
+   "telling": [
+    "سبيس نيدل",
+    "إبرة الفضاء",
+    "Space Needle"
+   ],
+   "city": {
+    "label": "سياتل",
+    "forms": [
+     "Seattle"
+    ]
+   },
+   "countryAr": "أمريكا",
+   "countryIso3": "USA",
+   "lat": 47.6204,
+   "lng": -122.3491,
+   "positionSource": "https://www.wikidata.org/wiki/Q5317",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/12903132",
+    "lat": 47.620513,
+    "lng": -122.349304
+   },
+   "article": "https://en.wikipedia.org/wiki/Space_Needle",
+   "forbidden": [
+    {
+     "label": "برج سبيس نيدل",
+     "forms": [
+      "سبيس نيدل",
+      "إبرة الفضاء",
+      "البرج",
+      "برج",
+      "Space Needle",
+      "tower",
+      "أبراج",
+      "برجين",
+      "برجان",
+      "برجا",
+      "بروج",
+      "ناطحة",
+      "ناطحات",
+      "towers",
+      "skyscraper"
+     ]
+    },
+    {
+     "label": "سياتل",
+     "forms": [
+      "Seattle"
+     ]
+    },
+    {
+     "label": "واشنطن",
+     "forms": [
+      "Washington"
+     ]
+    },
+    {
+     "label": "أمريكا",
+     "forms": [
+      "امريكا",
+      "أمريكي",
+      "أمريكية",
+      "الولايات المتحدة",
+      "America",
+      "American",
+      "USA",
+      "أمريكان",
+      "أمريكيين",
+      "أمريكاني",
+      "United States"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "المطر هنا ما يوقف",
+     "source": "https://en.wikipedia.org/wiki/Seattle",
+     "quote": "Seattle has a well-earned reputation for frequent rain"
+    },
+    {
+     "text": "بالسوق يرمون السمك لبعض بالهوا",
+     "source": "https://en.wikipedia.org/wiki/Pike_Place_Fish_Market",
+     "quote": "known for its tradition of fishmongers throwing the fish"
+    },
+    {
+     "text": "طيارات بوينق انولدت بهالمدينة",
+     "source": "https://en.wikipedia.org/wiki/Boeing",
+     "quote": "Boeing founded Pacific Aero Products Company in Seattle, Washington."
+    }
+   ],
+   "photo": {
+    "nameAr": "برج سبيس نيدل، سياتل",
+    "nameEn": "Space Needle",
+    "article": "https://en.wikipedia.org/wiki/Space_Needle",
+    "mustShow": "the whole tower with its flying-saucer top, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "santa-monica-pier",
+   "answer": "landmark",
+   "nameAr": "رصيف سانتا مونيكا، لوس أنجلوس",
+   "nameEn": "Santa Monica Pier, Los Angeles",
+   "telling": [
+    "سانتا مونيكا",
+    "Santa Monica"
+   ],
+   "city": {
+    "label": "لوس أنجلوس",
+    "forms": [
+     "لوس انجلس",
+     "Los Angeles"
+    ]
+   },
+   "countryAr": "أمريكا",
+   "countryIso3": "USA",
+   "lat": 34.008611,
+   "lng": -118.498611,
+   "positionSource": "https://www.wikidata.org/wiki/Q595439",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/22728853",
+    "lat": 34.008896,
+    "lng": -118.497402
+   },
+   "article": "https://en.wikipedia.org/wiki/Santa_Monica_Pier",
+   "forbidden": [
+    {
+     "label": "رصيف سانتا مونيكا",
+     "forms": [
+      "سانتا مونيكا",
+      "الرصيف",
+      "رصيف",
+      "Santa Monica",
+      "pier"
+     ]
+    },
+    {
+     "label": "لوس أنجلوس",
+     "forms": [
+      "لوس انجلس",
+      "Los Angeles",
+      "LA"
+     ]
+    },
+    {
+     "label": "كاليفورنيا",
+     "forms": [
+      "California"
+     ]
+    },
+    {
+     "label": "أمريكا",
+     "forms": [
+      "امريكا",
+      "أمريكي",
+      "أمريكية",
+      "الولايات المتحدة",
+      "America",
+      "American",
+      "USA",
+      "أمريكان",
+      "أمريكيين",
+      "أمريكاني",
+      "United States"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "ملاهي على خشب فوق البحر",
+     "source": "https://en.wikipedia.org/wiki/Santa_Monica_Pier",
+     "quote": "The pier contains Pacific Park, a family amusement park"
+    },
+    {
+     "text": "هنا آخر طريق 66 المشهور",
+     "source": "https://en.wikipedia.org/wiki/U.S._Route_66",
+     "quote": "The nearby Santa Monica Pier was labeled the route"
+    },
+    {
+     "text": "لافتة «هوليوود» مو بعيدة عنا",
+     "source": "https://en.wikipedia.org/wiki/Hollywood_Sign",
+     "quote": "an American landmark and cultural icon overlooking Hollywood, Los Angeles"
+    }
+   ],
+   "photo": {
+    "nameAr": "رصيف سانتا مونيكا، لوس أنجلوس",
+    "nameEn": "Santa Monica Pier",
+    "article": "https://en.wikipedia.org/wiki/Santa_Monica_Pier",
+    "mustShow": "the wooden pier with its Ferris wheel over the sea, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "old-faithful",
+   "answer": "landmark",
+   "nameAr": "نبع أولد فيثفول، يلوستون",
+   "nameEn": "Old Faithful, Yellowstone",
+   "telling": [
+    "أولد فيثفول",
+    "يلوستون",
+    "Old Faithful",
+    "Yellowstone"
+   ],
+   "countryAr": "أمريكا",
+   "countryIso3": "USA",
+   "lat": 44.460472,
+   "lng": -110.828139,
+   "positionSource": "https://www.wikidata.org/wiki/Q858794",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/node/356502828",
+    "lat": 44.460464,
+    "lng": -110.828146
+   },
+   "article": "https://en.wikipedia.org/wiki/Old_Faithful",
+   "forbidden": [
+    {
+     "label": "أولد فيثفول",
+     "forms": [
+      "يلوستون",
+      "Old Faithful",
+      "Yellowstone"
+     ]
+    },
+    {
+     "label": "وايومنغ",
+     "forms": [
+      "Wyoming"
+     ]
+    },
+    {
+     "label": "النافورة الحارة",
+     "forms": [
+      "النافورة",
+      "نافورة",
+      "فوارة",
+      "geyser",
+      "نوافير",
+      "نافورات",
+      "fountain",
+      "fountains"
+     ]
+    },
+    {
+     "label": "أمريكا",
+     "forms": [
+      "امريكا",
+      "أمريكي",
+      "أمريكية",
+      "الولايات المتحدة",
+      "America",
+      "American",
+      "USA",
+      "أمريكان",
+      "أمريكيين",
+      "أمريكاني",
+      "United States"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "ريحة كأنها بيض خربان",
+     "source": "https://en.wikipedia.org/wiki/Geothermal_areas_of_Yellowstone",
+     "quote": "hydrogen sulfide (rotten egg smell), which rises from deep within the earth"
+    },
+    {
+     "text": "مويه تغلي تنط لفوق كل ساعة ونص تقريباً",
+     "source": "https://en.wikipedia.org/wiki/Old_Faithful",
+     "quote": "erupting on average every 92 minutes"
+    },
+    {
+     "text": "فيه مسلسل كاوبوي مشهور بنفس اسم المكان",
+     "source": "https://en.wikipedia.org/wiki/Yellowstone_(American_TV_series)",
+     "quote": "Yellowstone is an American neo-Western drama television series"
+    }
+   ],
+   "photo": {
+    "nameAr": "نبع أولد فيثفول، يلوستون",
+    "nameEn": "Old Faithful",
+    "article": "https://en.wikipedia.org/wiki/Old_Faithful",
+    "mustShow": "the tall white column of erupting water and steam, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "niagara-falls",
+   "answer": "landmark",
+   "nameAr": "شلالات نياجارا",
+   "nameEn": "Niagara Falls",
+   "telling": [
+    "نياجارا",
+    "نياغارا",
+    "نياقرا",
+    "Niagara"
+   ],
+   "countryAr": "كندا",
+   "countryIso3": "CAN",
+   "lat": 43.077305,
+   "lng": -79.07562,
+   "positionSource": "https://www.wikidata.org/wiki/Q1373778",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/56539663",
+    "lat": 43.078413,
+    "lng": -79.074327
+   },
+   "article": "https://en.wikipedia.org/wiki/Niagara_Falls",
+   "forbidden": [
+    {
+     "label": "شلالات نياجارا",
+     "forms": [
+      "نياجارا",
+      "نياغارا",
+      "نياقرا",
+      "الشلالات",
+      "شلال",
+      "شلالات",
+      "Niagara",
+      "falls"
+     ]
+    },
+    {
+     "label": "تورنتو",
+     "forms": [
+      "Toronto"
+     ]
+    },
+    {
+     "label": "كندا",
+     "forms": [
+      "كندي",
+      "كندية",
+      "Canada",
+      "Canadian",
+      "كنديين",
+      "كنديات",
+      "Canadians"
+     ]
+    },
+    {
+     "label": "أونتاريو",
+     "forms": [
+      "Ontario"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "لبسنا كوت بلاستيك ورجعنا مبلولين",
+     "source": "https://en.wikipedia.org/wiki/Journey_Behind_the_Falls",
+     "quote": "visitors are provided with plastic raincoats"
+    },
+    {
+     "text": "المويه تنزل بشكل حدوة حصان",
+     "source": "https://en.wikipedia.org/wiki/Niagara_Falls",
+     "quote": "The largest of the three is Horseshoe Falls"
+    },
+    {
+     "text": "نصه هنا ونصه بأمريكا",
+     "source": "https://en.wikipedia.org/wiki/Niagara_Falls",
+     "quote": "spanning the border between the Canadian province of Ontario and the U.S."
+    }
+   ],
+   "photo": {
+    "nameAr": "شلالات نياجارا",
+    "nameEn": "Niagara Falls",
+    "article": "https://en.wikipedia.org/wiki/Niagara_Falls",
+    "mustShow": "the wide horseshoe waterfall with mist rising, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "moraine-lake",
+   "answer": "landmark",
+   "nameAr": "بحيرة مورين، بانف",
+   "nameEn": "Moraine Lake, Banff",
+   "telling": [
+    "مورين",
+    "بانف",
+    "Moraine",
+    "Banff"
+   ],
+   "countryAr": "كندا",
+   "countryIso3": "CAN",
+   "lat": 51.3225,
+   "lng": -116.185556,
+   "positionSource": "https://www.wikidata.org/wiki/Q1072342",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/356877446",
+    "lat": 51.321566,
+    "lng": -116.185985
+   },
+   "article": "https://en.wikipedia.org/wiki/Moraine_Lake",
+   "forbidden": [
+    {
+     "label": "بحيرة مورين",
+     "forms": [
+      "مورين",
+      "بانف",
+      "البحيرة",
+      "بحيرة",
+      "Moraine",
+      "Banff",
+      "lake"
+     ]
+    },
+    {
+     "label": "ألبرتا",
+     "forms": [
+      "Alberta"
+     ]
+    },
+    {
+     "label": "كندا",
+     "forms": [
+      "كندي",
+      "كندية",
+      "Canada",
+      "Canadian",
+      "كنديين",
+      "كنديات",
+      "Canadians"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "مويه لونها أزرق ما تصدقونه",
+     "source": "https://en.wikipedia.org/wiki/Moraine_Lake",
+     "quote": "reflects a distinctive shade of azure blue"
+    },
+    {
+     "text": "الغابة فيها دببة، فما نبعد",
+     "source": "https://en.wikipedia.org/wiki/Banff_National_Park",
+     "quote": "Grizzly bears and black bears inhabit the forested regions."
+    },
+    {
+     "text": "شراب القيقب حق البانكيك أغلبه من هالبلد",
+     "source": "https://en.wikipedia.org/wiki/Maple_syrup",
+     "quote": "Canada produces more than 75 per cent of the world's maple syrup"
+    }
+   ],
+   "photo": {
+    "nameAr": "بحيرة مورين، بانف",
+    "nameEn": "Moraine Lake",
+    "article": "https://en.wikipedia.org/wiki/Moraine_Lake",
+    "mustShow": "the turquoise lake with the row of sharp snowy peaks behind it, in daylight",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags"
+   },
+   "asOf": "2026-12-24"
+  }
+ ]
+}

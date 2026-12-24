@@ -1749,6 +1749,38 @@ describe('a real-photo animal picture (photographOnly)', () => {
     });
   });
 
+  // عالم الدول (2026-12-24): the live-animal rules refuse every building, so a
+  // photo its list describes is asked what a place's photo is asked.
+  it('asks none of the animal questions of a photo its list describes', async () => {
+    const { service, check, ingestRemote } = build({
+      found: [commons('tower', 'Some tower.jpg')],
+      looks: {},
+    });
+    await service.enrich(
+      whale({
+        subject: 'Leaning Tower of Pisa',
+        subjectAr: 'برج بيزا',
+        kind: 'place',
+        mustShow: 'the leaning white tower',
+        mustNotShow: ['a sign that names the country'],
+        species: undefined,
+        searchPhrases: undefined,
+      }),
+    );
+    const [asked] = check.mock.calls[0] as unknown as [
+      { subject: Record<string, unknown>; mustNotShow: string[] },
+    ];
+    expect(asked.subject).toEqual({
+      name: 'Leaning Tower of Pisa',
+      nameAr: 'برج بيزا',
+      description: 'the leaning white tower',
+      realPhoto: true,
+      writingByList: true,
+    });
+    expect(asked.mustNotShow).toEqual(['a sign that names the country']);
+    expect(ingestRemote).toHaveBeenCalledTimes(1);
+  });
+
   it('searches with a size floor for TV and more results to choose from', async () => {
     const { service, discover } = build({ found: [], looks: {} });
     await service.enrich(whale());
@@ -2166,6 +2198,57 @@ describe('a place photo (placePhoto)', () => {
       article: 'https://en.wikipedia.org/wiki/Mount_Fuji',
     });
     expect(slotOf(outcome).provenance?.licenceNote).toContain('by Someone');
+  });
+
+  // A country's photo is of a sight in it, named by the list with what the
+  // picture is wanted for and what must not be in it.
+  it('looks at a photo for what its record wants shown and not shown', async () => {
+    const { service, check, discover } = build({
+      found: [media('sight', 'Test Sight at noon.jpg')],
+      looks: {},
+    });
+    const authoring = {
+      mediaIntent: {
+        slotKey: 'place-photo',
+        subject: 'Test Sight',
+        subjectAr: 'معلم الاختبار',
+        kind: 'place',
+        mustShow: 'the whole sight from the front',
+        mustNotShow: ['a board with its name'],
+        altText: 'صورة المكان',
+        placePhoto: true,
+        placeArticle: 'https://en.wikipedia.org/wiki/Test_Sight',
+      },
+    };
+    const outcome = await service.enrich(trip({ authoring }));
+    expect(discover.mock.calls[0][0]).toMatchObject({
+      subject: 'Test Sight',
+      article: 'https://en.wikipedia.org/wiki/Test_Sight',
+    });
+    expect(check.mock.calls[0][0]).toMatchObject({
+      mustNotShow: ['a board with its name'],
+      subject: {
+        name: 'Test Sight',
+        nameAr: 'معلم الاختبار',
+        description: 'the whole sight from the front',
+      },
+    });
+    // Players can read a photo's description, so it still says nothing.
+    expect(JSON.stringify(outcome.set)).not.toContain('whole sight');
+    expect(outcome.set['draft.media']).toMatchObject({
+      assets: [{ altText: 'صورة المكان' }],
+    });
+  });
+
+  it('goes on to the next photo when the place is small in the first', async () => {
+    const { service, ingestRemote } = build({
+      found: [fuji('wide'), fuji('close')],
+      looks: { wide: 'off-subject' },
+    });
+    const outcome = await service.enrich(trip());
+    expect(outcome.resolved).toEqual(['place-photo']);
+    expect(ingestRemote).toHaveBeenCalledTimes(1);
+    expect(ingestRemote.mock.calls[0][0].url).toContain('close');
   });
 
   it('takes no photo whose licence or photographer is not stated', async () => {

@@ -16,6 +16,10 @@ import {
   placeEntityId,
   travelCallPlacesPath,
 } from '../domain/travel-call-places';
+import {
+  READY_COUNTRY,
+  READY_LANDMARK,
+} from '../domain/travel-call-ready.fixture';
 import type { WikipediaArticleReader } from '../infrastructure/wikipedia-article.reader';
 import type { ResolvedAuthoringContext } from './authoring-context.service';
 import { CandidateGeneratorService } from './candidate-generator.service';
@@ -70,19 +74,21 @@ const supported = (n: number) => ({
   text: JSON.stringify({
     clues: Array.from({ length: n * 3 }, (_, i) => ({
       index: i + 1,
-      supported: true,
-      missing: '',
+      added: [],
     })),
   }),
   usage,
 });
 
 let root: string;
-beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'travel-call-gen-'));
+const listPlaces = (places: unknown[]) => {
   const file = join(root, travelCallPlacesPath(SCOPE));
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, JSON.stringify({ places: ['a', 'b', 'c'].map(place) }));
+  writeFileSync(file, JSON.stringify({ places }));
+};
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), 'travel-call-gen-'));
+  listPlaces(['a', 'b', 'c'].map(place));
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
@@ -175,7 +181,7 @@ function setup(replies: unknown[]) {
 describe('travel-call is generatable', () => {
   it('has its own answer mode and prompt revision', () => {
     expect(generatorAnswerModeFor('travel-call')).toBe('travel_call');
-    expect(promptVersionFor('travel-call')).toBe('travel-call-v1');
+    expect(promptVersionFor('travel-call')).toBe('travel-call-v2');
   });
 
   it('is never read as another challenge by the parser', () => {
@@ -239,6 +245,37 @@ describe('a batch of places', () => {
     expect(budget.reserve).not.toHaveBeenCalled();
   });
 
+  it('tells the writer what is already forbidden and how many words are left', async () => {
+    const { generate, generateText } = setup([
+      { text: JSON.stringify({ candidates: [reply(0)] }), usage },
+      supported(1),
+    ]);
+    await generate(1, {
+      existingEntityIds: [placeEntityId('b'), placeEntityId('c')],
+    });
+    const { prompt } = generateText.mock.calls[0][0];
+    // The place, its city, its country and «جبل»: one word is left to write.
+    expect(prompt).toMatch(/Already forbidden: .*أوساكا.*يابانيين.*جبال/);
+    expect(prompt).toContain('Giveaways to write: 1');
+    expect(prompt).not.toContain('one fewer if you give a city');
+  });
+
+  it('writes a place refused in an earlier batch only after the fresh ones', async () => {
+    const { generate } = setup([
+      { text: JSON.stringify({ candidates: [reply(0), reply(1)] }), usage },
+      supported(2),
+    ]);
+    const saved = await generate(2, { triedEntityIds: [placeEntityId('a')] });
+    expect(
+      saved
+        .map(
+          ({ draft }) =>
+            (draft as { metadata: { entityId: string } }).metadata.entityId,
+        )
+        .sort(),
+    ).toEqual([placeEntityId('b'), placeEntityId('c')]);
+  });
+
   it('refuses a batch when the places service is not bound', async () => {
     const generator = new CandidateGeneratorService(
       {} as never,
@@ -256,6 +293,64 @@ describe('a batch of places', () => {
         count: 1,
       }),
     ).rejects.toThrow(/TRAVEL_CALL_NOT_CONFIGURED/);
+  });
+});
+
+describe('a batch of ready places', () => {
+  type Draft = {
+    prompt: { ar: string };
+    metadata: { entityId: string };
+    mechanicPayload: { answer: string; clues: { ar: string }[] };
+  };
+  const byPlace = (saved: { draft: unknown }[]) =>
+    new Map(
+      saved.map(({ draft }) => [
+        (draft as Draft).metadata.entityId,
+        draft as Draft,
+      ]),
+    );
+
+  it('becomes questions with no model asked and no money set aside', async () => {
+    listPlaces([READY_COUNTRY, READY_LANDMARK]);
+    const { generate, generateText, budget, updateOne } = setup([]);
+    const saved = byPlace(await generate(2));
+    expect(generateText).not.toHaveBeenCalled();
+    expect(budget.reserve).not.toHaveBeenCalled();
+    expect(budget.settle).not.toHaveBeenCalled();
+    expect(updateOne).toHaveBeenCalledTimes(2);
+
+    const country = saved.get(placeEntityId('ready-country'))!;
+    expect(country.prompt.ar).toBe('المسافر في أي دولة؟');
+    expect(country.mechanicPayload.answer).toBe('country');
+    expect(country.mechanicPayload.clues.map(({ ar }) => ar)).toEqual(
+      READY_COUNTRY.clues!.map(({ text }) => text),
+    );
+    expect(
+      saved.get(placeEntityId('ready-landmark'))!.mechanicPayload.answer,
+    ).toBe('landmark');
+  });
+
+  it('pays only for the places that still need writing', async () => {
+    listPlaces([READY_COUNTRY, place('a')]);
+    const { generate, generateText } = setup([
+      { text: JSON.stringify({ candidates: [reply(0), reply(1)] }), usage },
+      supported(1),
+    ]);
+    const saved = byPlace(await generate(2));
+    // One writing and one check of what was written.
+    expect(generateText).toHaveBeenCalledTimes(2);
+    const { prompt } = generateText.mock.calls[0][0];
+    expect(prompt).toMatch(/### PLACE [01]: DRAWN BY THE ENGINE/);
+    expect(prompt).toMatch(/### PLACE [01]: جبل فوجي/);
+    expect(prompt).not.toContain('تايلاند');
+    expect(
+      saved
+        .get(placeEntityId('ready-country'))!
+        .mechanicPayload.clues.map(({ ar }) => ar),
+    ).toEqual(READY_COUNTRY.clues!.map(({ text }) => text));
+    expect(
+      saved.get(placeEntityId('a'))!.mechanicPayload.clues.map(({ ar }) => ar),
+    ).toEqual(reply(0).clues.map(({ text }) => text));
   });
 });
 
@@ -313,14 +408,16 @@ describe('a clue that says what it may not', () => {
 });
 
 describe('the screen', () => {
-  const blockingOf = async (
+  const blockingOf = (
     candidate: Record<string, unknown>,
     replies: unknown[] = [supported(1)],
-  ) => {
-    const { generate, updateOne } = setup([
+  ) =>
+    blockingAfter([
       { text: JSON.stringify({ candidates: [candidate] }), usage },
       ...replies,
     ]);
+  const blockingAfter = async (replies: unknown[]) => {
+    const { generate, updateOne } = setup(replies);
     await generate(1);
     const saved = (
       updateOne.mock.calls[0][1] as {
@@ -360,6 +457,13 @@ describe('the screen', () => {
         { text: JSON.stringify({ candidates: [bad] }), usage },
       ]),
     ).toEqual(['TRAVEL_CALL_CLUE_QUOTE_MISSING']);
+  });
+
+  it('passes a ready country, and blocks one that breaks a rule', async () => {
+    listPlaces([READY_COUNTRY]);
+    expect(await blockingAfter([])).toEqual([]);
+    listPlaces([{ ...READY_COUNTRY, clues: READY_COUNTRY.clues!.slice(0, 2) }]);
+    expect(await blockingAfter([])).toEqual(['TRAVEL_CALL_CLUE_COUNT_INVALID']);
   });
 
   it('blocks a place nobody wrote a checked record for', () => {

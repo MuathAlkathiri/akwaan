@@ -9,23 +9,33 @@ import {
   findForbidden,
   type ForbiddenWord,
 } from '../../world-content/domain/travel-call-forbidden.policy';
-import type { TravelCallMapKey } from '../../world-content/domain/travel-call-maps';
+import {
+  TRAVEL_CALL_NOT_ASKED,
+  type TravelCallMapKey,
+} from '../../world-content/domain/travel-call-maps';
 import {
   TRAVEL_CALL_CLUE_COUNT,
   TRAVEL_CALL_MAX_FORBIDDEN,
+  type TravelCallAnswer,
 } from '../../world-content/domain/world-content.constants';
 import type { TravelCallPayload } from '../../world-content/domain/world-content.types';
+import { countryWordsOf, placeKindOf, wordFamilyOf } from './travel-call-words';
 
 /**
  * «رسالة من المسافر» places, drawn from the Scope's checked list
  * (`content-sources/world/<scope>/places.json`).
  *
- * The list owns the name, the country, the position and its source. A model
- * writes only the clues and the forbidden words, from the place's Wikipedia
- * article, and gives for each clue the article's own words behind it.
+ * The list owns the name, the country, the position and its source. A record
+ * with `clues` is ready: its words are the list's, and no model is asked. For
+ * any other a model writes the clues and the forbidden words, from the place's
+ * Wikipedia article, and gives for each clue the article's own words behind it.
  */
 
-export const TRAVEL_CALL_PROMPT_AR = 'وين هذا المكان؟';
+/** What the players' screens ask (`travel-call.presentation.ts`), word for word. */
+export const TRAVEL_CALL_PROMPT_AR: Record<TravelCallAnswer, string> = {
+  country: 'المسافر في أي دولة؟',
+  landmark: 'وين المسافر بالضبط؟',
+};
 
 /** A clue is one text message. */
 export const TRAVEL_CALL_CLUE_MAX_CHARS = 90;
@@ -36,19 +46,39 @@ const RESERVED_PLACES = ['برج إيفل', 'Eiffel Tower'].map(normalizeAnswer)
 
 export interface TravelCallPlaceRecord {
   key: string;
+  /** What is asked. The first lists do not say, and hold landmarks only. */
+  answer?: TravelCallAnswer;
   nameAr: string;
   nameEn: string;
-  /** What gives the place away on its own: «خليفة» of «برج خليفة، دبي». */
-  telling: string[];
-  /** Its city or area, when that is not the place itself. */
-  city?: { label: string; forms: string[] };
   countryAr: string;
   countryIso3: string;
-  lat: number;
-  lng: number;
-  positionSource: string;
-  /** The Wikipedia page the clues are written from. */
+  /** Its Wikipedia page: what a model writes the clues from, when one does. */
   article: string;
+
+  /** Landmark: what gives it away alone: «خليفة» of «برج خليفة، دبي». */
+  telling?: string[];
+  /** Landmark: what sort of thing it is, when its name does not start with it. */
+  kind?: string;
+  /** Landmark: its city or area, when that is not the place itself. */
+  city?: { label: string; forms: string[] };
+  lat?: number;
+  lng?: number;
+  positionSource?: string;
+
+  /** A ready record comes with its words, and no model is asked for them. */
+  forbidden?: ForbiddenWord[];
+  clues?: { text: string; source: string; quote: string }[];
+  photo?: TravelCallPhoto;
+}
+
+/** What to look for: a famous sight of the country, or the landmark itself. */
+export interface TravelCallPhoto {
+  nameAr: string;
+  nameEn: string;
+  /** Its Wikipedia page, which says which one of that name is meant. */
+  article: string;
+  mustShow?: string;
+  mustNotShow?: string;
 }
 
 export interface TravelCallArticle {
@@ -81,6 +111,10 @@ const recordOf = (value: unknown): Record<string, unknown> =>
     ? (value as Record<string, unknown>)
     : {};
 
+/** A ready record: its words are in the list, and no model is asked for them. */
+export const isReady = (record: TravelCallPlaceRecord): boolean =>
+  listOf(record.clues).length > 0;
+
 /** The records of a list that can become a question. */
 export function readPlaceRecords(raw: unknown): TravelCallPlaceRecord[] {
   return listOf(recordOf(raw).places)
@@ -94,12 +128,17 @@ export function readPlaceRecords(raw: unknown): TravelCallPlaceRecord[] {
           place?.countryAr,
           place?.countryIso3,
         ].every(text) &&
-        listOf(place.telling).some(text) &&
-        /^https:\/\//.test(text(place.positionSource)) &&
+        !TRAVEL_CALL_NOT_ASKED.includes(place.countryIso3) &&
         /^https:\/\/(ar|en)\.wikipedia\.org\/wiki\/\S+$/.test(
           text(place.article),
         ) &&
-        isPosition(place.lat, place.lng) &&
+        (place.answer === 'country'
+          ? // A model writes landmarks only.
+            isReady(place) &&
+            [place.photo?.nameAr, place.photo?.nameEn].every(text)
+          : listOf(place.telling).some(text) &&
+            /^https:\/\//.test(text(place.positionSource)) &&
+            isPosition(place.lat, place.lng)) &&
         ![place.nameAr, place.nameEn].some((name) =>
           RESERVED_PLACES.includes(normalizeAnswer(name)),
         ) &&
@@ -107,18 +146,55 @@ export function readPlaceRecords(raw: unknown): TravelCallPlaceRecord[] {
     );
 }
 
-/** The unused places, in an order the seed fixes. */
+/**
+ * Which places a new batch may not draw, and which it draws last.
+ *
+ * Only what the owner was shown is spent. A place the engine refused over its
+ * clues or its photo is still a good place, and the list is short: it comes
+ * back once the fresh ones are used. One that a failed service dropped was
+ * never tried at all.
+ */
+export function placeHistory(
+  records: ReadonlyArray<{
+    draft: Record<string, unknown>;
+    engineDropped?: boolean;
+    serviceDropped?: boolean;
+  }>,
+): { used: string[]; tried: string[] } {
+  const idsOf = (rows: typeof records) => [
+    ...new Set(
+      rows
+        .map((row) => text(recordOf(row.draft?.metadata).entityId))
+        .filter(Boolean),
+    ),
+  ];
+  const used = idsOf(records.filter((row) => !row.engineDropped));
+  return {
+    used,
+    tried: idsOf(
+      records.filter((row) => row.engineDropped && !row.serviceDropped),
+    ).filter((id) => !used.includes(id)),
+  };
+}
+
+/** The unused places, in an order the seed fixes; the ones tried before last. */
 export function placeDrawOrder(
   records: readonly TravelCallPlaceRecord[],
   seed: string,
   usedEntityIds: readonly string[] = [],
+  triedEntityIds: readonly string[] = [],
 ): TravelCallPlaceRecord[] {
   const used = new Set(usedEntityIds);
+  const tried = new Set(triedEntityIds);
+  const wasTried = (place: TravelCallPlaceRecord) =>
+    Number(tried.has(placeEntityId(place.key)));
   const rank = (place: TravelCallPlaceRecord) =>
     createHash('sha256').update(`${seed}:${place.key}`).digest('hex');
   return records
     .filter((place) => !used.has(placeEntityId(place.key)))
-    .sort((a, b) => rank(a).localeCompare(rank(b)));
+    .sort(
+      (a, b) => wasTried(a) - wasTried(b) || rank(a).localeCompare(rank(b)),
+    );
 }
 
 const uniqueWords = (words: unknown[]): string[] => {
@@ -131,78 +207,170 @@ const uniqueWords = (words: unknown[]): string[] => {
   });
 };
 
-/** The list's facts and the model's words, as the game stores them. */
-export function assembleTravelCallPlace(
+/**
+ * What is forbidden before the model writes anything: the place, its city, its
+ * country and its people, and what sort of thing it is.
+ */
+export function fixedForbiddenOf(
   record: TravelCallPlaceRecord,
-  scopeKey: string,
-  raw: unknown,
-): AssembledTravelCallPlace {
-  const reply = recordOf(raw);
-  const word = (value: unknown) => {
-    const entry = recordOf(value);
-    const label = text(entry.label);
-    return { label, forms: uniqueWords([label, ...listOf(entry.forms)]) };
-  };
-  // The list's city, not the model's: a thin reply must not leave it sayable.
-  const writtenCity = word(reply.city);
-  const city = record.city
-    ? {
-        label: record.city.label,
-        forms: uniqueWords([
-          record.city.label,
-          ...record.city.forms,
-          ...(normalizeAnswer(writtenCity.label) ===
-          normalizeAnswer(record.city.label)
-            ? writtenCity.forms
-            : []),
-        ]),
-      }
-    : writtenCity;
-  // The place, its city and its country come first, so the cap never drops them.
-  const forbidden = [
+): ForbiddenWord[] {
+  const kind = placeKindOf(record);
+  return [
     {
       label: record.nameAr,
       forms: uniqueWords([
         record.nameAr,
         record.nameEn,
-        ...record.telling,
-        ...listOf(reply.placeForms),
+        ...(record.telling ?? []),
       ]),
     },
-    city,
+    ...(record.city
+      ? [
+          {
+            label: record.city.label,
+            forms: uniqueWords([record.city.label, ...record.city.forms]),
+          },
+        ]
+      : []),
     {
       label: record.countryAr,
-      forms: uniqueWords([record.countryAr, ...listOf(reply.countryForms)]),
+      forms: uniqueWords([
+        record.countryAr,
+        ...countryWordsOf(record.countryIso3),
+      ]),
     },
-    ...listOf(reply.giveaways).map(word),
-  ]
-    .reduce<ForbiddenWord[]>((words, next) => {
-      const key = normalizeAnswer(next.label);
-      const same = words.find((word) => normalizeAnswer(word.label) === key);
-      // Singapore is its own country: one word, with the spellings of both.
-      if (same) same.forms = uniqueWords([...same.forms, ...next.forms]);
-      else if (key) words.push(next);
-      return words;
-    }, [])
-    .slice(0, TRAVEL_CALL_MAX_FORBIDDEN);
-  const clues = listOf(reply.clues).map(recordOf);
+    ...(kind ? [kind] : []),
+  ].reduce<ForbiddenWord[]>((words, next) => addTo(words, next), []);
+}
+
+/** A word that is there already gives its spellings and takes no slot. */
+function addTo(words: ForbiddenWord[], next: ForbiddenWord): ForbiddenWord[] {
+  const key = normalizeAnswer(next.label);
+  if (!key) return words;
+  // Singapore is its own country: one word, with the spellings of both.
+  const same = words.find((word) => normalizeAnswer(word.label) === key);
+  if (same) same.forms = uniqueWords([...same.forms, ...next.forms]);
+  else words.push(next);
+  return words;
+}
+
+/**
+ * A giveaway of the model's. «أبراج» is «برج»: a word we know every spelling
+ * of gets them all, and what is forbidden already takes no second slot.
+ */
+function addGiveaway(words: ForbiddenWord[], next: ForbiddenWord): void {
+  const parts = next.label.split(/\s+/u);
+  const families = parts.flatMap((part) => wordFamilyOf(part) ?? []);
+  // «برج الساعة» where «ساعة» is forbidden: «برج» is what is left to add.
+  const fresh = families.filter(
+    ({ label }) => !words.some((word) => word.label === label),
+  );
+  const covered =
+    parts.length === 1 && !families.length
+      ? findForbidden(next.label, words)
+      : null;
+  addTo(words, {
+    label: covered ?? (fresh[0] ?? families[0])?.label ?? next.label,
+    forms: uniqueWords([...fresh.flatMap(({ forms }) => forms), ...next.forms]),
+  });
+}
+
+/** A word as somebody listed it, with its label among its spellings. */
+const word = (value: unknown): ForbiddenWord => {
+  const entry = recordOf(value);
+  const label = text(entry.label);
+  return { label, forms: uniqueWords([label, ...listOf(entry.forms)]) };
+};
+
+/** The record's own words; what we know every spelling of gets them all. */
+const readyForbiddenOf = (record: TravelCallPlaceRecord): ForbiddenWord[] =>
+  listOf(record.forbidden)
+    .map(word)
+    .map(({ label, forms }) => ({
+      label,
+      forms: uniqueWords([
+        ...forms,
+        ...(label === record.countryAr
+          ? countryWordsOf(record.countryIso3)
+          : []),
+        ...(wordFamilyOf(label)?.forms ?? []),
+      ]),
+    }));
+
+/**
+ * The place as the game stores it: the list's facts, with a ready record's own
+ * words, and the model's reply for any other.
+ */
+export function assembleTravelCallPlace(
+  record: TravelCallPlaceRecord,
+  scopeKey: string,
+  raw: unknown,
+): AssembledTravelCallPlace {
+  const ready = isReady(record);
+  const clues = listOf(ready ? record.clues : recordOf(raw).clues).map(
+    recordOf,
+  );
   return {
     payload: {
       variant: 'travel-call',
       mapKey: scopeKey as TravelCallMapKey,
+      answer: record.answer ?? 'landmark',
       placeName: { ar: record.nameAr, en: record.nameEn },
       country: { ar: record.countryAr },
-      lat: record.lat,
-      lng: record.lng,
-      positionSource: record.positionSource,
-      forbidden,
+      countryIso3: record.countryIso3,
+      ...(record.answer === 'country'
+        ? {
+            sight: {
+              ar: text(record.photo?.nameAr),
+              en: text(record.photo?.nameEn),
+            },
+          }
+        : {
+            lat: record.lat,
+            lng: record.lng,
+            positionSource: record.positionSource,
+          }),
+      forbidden: ready
+        ? readyForbiddenOf(record)
+        : forbiddenFromReply(record, recordOf(raw)),
       clues: clues.map((clue) => ({
         ar: text(clue.text),
       })) as TravelCallPayload['clues'],
-      clueSources: [record.article],
+      clueSources: ready
+        ? clues.map((clue) => text(clue.source))
+        : [record.article],
     },
     quotes: clues.map((clue) => text(clue.quote)),
   };
+}
+
+/** The fixed words and the model's, at most five. */
+function forbiddenFromReply(
+  record: TravelCallPlaceRecord,
+  reply: Record<string, unknown>,
+): ForbiddenWord[] {
+  // The fixed words come first, so the cap never drops them.
+  const forbidden = fixedForbiddenOf(record);
+  const spell = (label: string, forms: unknown[]) => {
+    const own = forbidden.find((entry) => entry.label === label);
+    if (own) own.forms = uniqueWords([...own.forms, ...forms]);
+  };
+  spell(record.nameAr, listOf(reply.placeForms));
+  spell(record.countryAr, listOf(reply.countryForms));
+  // The list's city, not the model's: a thin reply must not leave it sayable.
+  const city = word(reply.city);
+  if (!record.city)
+    // «مدينة الكويت» is «الكويت» again.
+    addTo(forbidden, {
+      ...city,
+      label: findForbidden(city.label, forbidden) ?? city.label,
+    });
+  else if (normalizeAnswer(city.label) === normalizeAnswer(record.city.label))
+    spell(record.city.label, city.forms);
+  for (const giveaway of listOf(reply.giveaways))
+    addGiveaway(forbidden, word(giveaway));
+  forbidden.splice(TRAVEL_CALL_MAX_FORBIDDEN);
+  return forbidden;
 }
 
 const plain = (value: string): string =>
@@ -226,11 +394,14 @@ export const travelCallContractProblems = (
     .filter((issue) => issue.code !== 'TRAVEL_CALL_IMAGE_REQUIRED')
     .map((issue) => ({ code: issue.code, detail: issue.message }));
 
-/** What stops a written place, before anyone pays to check its facts. */
+/**
+ * What stops a written place, before anyone pays to check its facts. A ready
+ * record has no article here: whoever wrote it read the pages.
+ */
 export function travelCallPlaceProblems(
   input: AssembledTravelCallPlace & {
     record: TravelCallPlaceRecord;
-    article: TravelCallArticle;
+    article: TravelCallArticle | null;
   },
 ): TravelCallProblem[] {
   const { payload, quotes, record, article } = input;
@@ -260,7 +431,7 @@ export function travelCallPlaceProblems(
     });
 
   if (payload.clues.length !== TRAVEL_CALL_CLUE_COUNT) return problems;
-  const source = plain(article.text);
+  const source = article && plain(article.text);
   const seen = new Set<string>();
   payload.clues.forEach((clue, index) => {
     const name = `clue ${index + 1}`;
@@ -277,18 +448,25 @@ export function travelCallPlaceProblems(
       });
     seen.add(key);
     const quote = plain(quotes[index] ?? '');
-    if (quote.length < QUOTE_MIN_CHARS || !source.includes(quote))
+    if (
+      quote.length < QUOTE_MIN_CHARS ||
+      (source !== null && !source.includes(quote))
+    )
       problems.push({
         code: 'TRAVEL_CALL_CLUE_QUOTE_MISSING',
-        detail: `the quote of ${name} is not in the article, word for word`,
+        detail:
+          source === null
+            ? `${name} does not quote the page it was read from`
+            : `the quote of ${name} is not in the article, word for word`,
       });
   });
   return problems;
 }
 
 /**
- * What the photo must not say in writing: every spelling of every forbidden
- * word, which includes the place's own name. Empty for any other draft.
+ * What the photo must not say in writing: the names of the place and of the
+ * sight in it, and every spelling of the forbidden words, but for the sort of
+ * thing it is («فندق»): a HOTEL sign names no place. Empty for any other draft.
  */
 export function travelCallAnswers(draft: unknown): string[] {
   const { answerPayload, mechanicPayload } = (draft ?? {}) as {
@@ -296,9 +474,15 @@ export function travelCallAnswers(draft: unknown): string[] {
     mechanicPayload?: Partial<TravelCallPayload>;
   };
   if (answerPayload?.mode !== 'travel_call') return [];
+  const { forbidden, placeName, sight } = mechanicPayload ?? {};
   return [
     ...new Set(
-      (mechanicPayload?.forbidden ?? []).flatMap((word) => word.forms),
+      [
+        ...(forbidden ?? [])
+          .filter((entry) => !wordFamilyOf(entry.label))
+          .flatMap((entry) => entry.forms),
+        ...[placeName, sight].flatMap((name) => Object.values(name ?? {})),
+      ].filter(text),
     ),
   ];
 }

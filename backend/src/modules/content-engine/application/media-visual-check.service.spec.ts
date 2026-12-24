@@ -1713,6 +1713,7 @@ describe('a real photograph of a place (realPhoto)', () => {
     claimedFraming: 'unstated',
     shownFraming: 'whole',
     medium: 'photograph',
+    placeInFrame: 'main',
     reason: 'a snowy mountain',
     ...over,
   });
@@ -1742,6 +1743,49 @@ describe('a real photograph of a place (realPhoto)', () => {
     expect((await service.check(place)).status).toBe('unchecked');
   });
 
+  it('asks how large the place is in the photo', async () => {
+    const { service, provider } = build({ reply: verdict() });
+    await service.check(place);
+    const [sent] = provider.generateText.mock.calls[0] as unknown as [
+      Record<string, any>,
+    ];
+    expect(sent.responseSchema.required).toContain('placeInFrame');
+    expect(sent.prompt).toContain('phone');
+  });
+
+  // The first real batch: a wide view of Kuwait City with the towers tiny in
+  // it was attached, because the look only asked whether they were there.
+  it.each(['small', 'hard-to-see'])(
+    'refuses a photo whose place is %s, so the next one is tried',
+    async (placeInFrame) => {
+      const { service } = build({ reply: verdict({ placeInFrame }) });
+      const result = await service.check(place);
+      expect(result.status).toBe('off-subject');
+      expect(result.evidence).toContain('Mount Fuji');
+    },
+  );
+
+  // «the tall carved front of the Treasury»: one side of Petra, and all there
+  // is to photograph. How large it is in the photo is asked above.
+  it('keeps a photo of the side its author described', async () => {
+    const { service } = build({
+      reply: verdict({ claimedFraming: 'part', shownFraming: 'whole' }),
+    });
+    expect((await service.check(place)).status).toBe('clear');
+  });
+
+  it('refuses half of what its author wants whole', async () => {
+    const { service } = build({
+      reply: verdict({ claimedFraming: 'whole', shownFraming: 'part' }),
+    });
+    expect((await service.check(place)).status).toBe('off-subject');
+  });
+
+  it('does not pass a look that never said how large the place is', async () => {
+    const { service } = build({ reply: verdict({ placeInFrame: undefined }) });
+    expect((await service.check(place)).status).toBe('unchecked');
+  });
+
   it('keeps harmless writing it read, so the reviewer is told', async () => {
     const { service } = build({ reply: verdict({ readableText: ' BUS 12 ' }) });
     expect(await service.check(place)).toEqual({
@@ -1754,4 +1798,72 @@ describe('a real photograph of a place (realPhoto)', () => {
     const { service } = build({ reply: verdict({ readableText: 'ISRAEL' }) });
     expect((await service.check(place)).status).toBe('leaks');
   });
+});
+
+// عالم الدول (2026-12-24): a list says what each photo must show and must not.
+describe('a photo its list describes (realPhoto)', () => {
+  const sent = (provider: { generateText: jest.Mock }) =>
+    (provider.generateText.mock.calls[0] as [{ prompt: string }])[0].prompt;
+  const sign = {
+    ...request,
+    question: 'لوحة هوليوود في أي مدينة؟',
+    acceptedAnswers: [],
+    mustNotShow: ['any writing other than the sign itself'],
+    subject: { name: 'Hollywood Sign', realPhoto: true },
+  };
+  const OWN_NAME = 'any writing in the picture names the place';
+
+  it('lets the list say which writing gives the answer away', async () => {
+    const listed = build({ reply: {} });
+    await listed.service.check({
+      ...sign,
+      subject: { ...sign.subject, writingByList: true },
+    });
+    expect(sent(listed.provider)).toContain(sign.mustNotShow[0]);
+    expect(sent(listed.provider)).not.toContain(OWN_NAME);
+
+    // A place the players have to name keeps its name out of the photo.
+    const place = build({ reply: {} });
+    await place.service.check(sign);
+    expect(sent(place.provider)).toContain(OWN_NAME);
+  });
+
+  it.each([
+    [{ name: 'Lisbon tram', realPhoto: true }, 'leaks'],
+    // An animal's or a character's colour is asked as it always was.
+    [{ name: 'flamingo', photographOnly: true }, 'clear'],
+  ])(
+    'holds the colour of %o to what its list keeps out: %s',
+    async (subject, status) => {
+      const { service } = build({
+        reply: {
+          readableText: '',
+          leaks: true,
+          targetColourHex: '#ff7a00',
+          reason: 'a face fills half of it',
+        },
+      });
+      const seen = await service.check({
+        ...request,
+        acceptedAnswers: [],
+        mustNotShow: ['a face as the subject'],
+        subject,
+        colourTargetPart: 'the painted side',
+      });
+      expect(seen.status).toBe(status);
+    },
+  );
+});
+
+it('never asks another kind of picture how large the place is', async () => {
+  const { service, provider } = build({ reply: {} });
+  await service.check({
+    ...request,
+    subject: { name: 'lion', photographOnly: true },
+  });
+  const [sent] = provider.generateText.mock.calls[0] as unknown as [
+    Record<string, any>,
+  ];
+  expect(sent.responseSchema.required).not.toContain('placeInFrame');
+  expect(sent.prompt).not.toContain('placeInFrame');
 });

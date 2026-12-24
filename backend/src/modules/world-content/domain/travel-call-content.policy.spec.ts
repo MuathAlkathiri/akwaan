@@ -1,12 +1,14 @@
 import {
   characterPoints,
   distanceKm,
+  travelCallKm,
   travellerPoints,
   validateTravelCallPayload,
 } from './travel-call-content.policy';
 import {
   TRAVEL_CALL_DISTANCES_KM,
   TRAVEL_CALL_MAP_KEYS,
+  TRAVEL_CALL_NOT_ASKED,
 } from './travel-call-maps';
 import { ContentMediaType } from './world-content.constants';
 import { ContentItemMedia, TravelCallPayload } from './world-content.types';
@@ -19,8 +21,10 @@ const image: ContentItemMedia = {
 const anfield = (over: Partial<TravelCallPayload> = {}): TravelCallPayload => ({
   variant: 'travel-call',
   mapKey: 'western-europe',
+  answer: 'landmark',
   placeName: { ar: 'ملعب أنفيلد', en: 'Anfield' },
   country: { ar: 'إنجلترا', en: 'England' },
+  countryIso3: 'GBR',
   lat: 53.4308,
   lng: -2.9608,
   positionSource: 'https://www.wikidata.org/wiki/Q45671',
@@ -38,23 +42,74 @@ const anfield = (over: Partial<TravelCallPayload> = {}): TravelCallPayload => ({
   ...over,
 });
 
+/** A whole country. It has no spot of its own: all of it is right. */
+const jordan = (over: Partial<TravelCallPayload> = {}): TravelCallPayload => ({
+  variant: 'travel-call',
+  mapKey: 'arab-countries',
+  answer: 'country',
+  placeName: { ar: 'الأردن', en: 'Jordan' },
+  country: { ar: 'الأردن', en: 'Jordan' },
+  countryIso3: 'JOR',
+  sight: { ar: 'البتراء', en: 'Petra' },
+  forbidden: [
+    { label: 'الأردن', forms: ['أردني', 'Jordan'] },
+    { label: 'عمّان', forms: ['Amman'] },
+    { label: 'البتراء', forms: ['البترا', 'Petra'] },
+  ],
+  clues: [
+    { ar: 'سبحت في بحر ما تغرق فيه' },
+    { ar: 'أكلت منسف وشربت شاي بمريمية' },
+    { ar: 'مشيت بين جبلين لين طلعت لي خزنة منحوتة' },
+  ],
+  clueSources: ['https://en.wikipedia.org/wiki/Jordan'],
+  ...over,
+});
+
 const codes = (
   over: Partial<TravelCallPayload>,
   media: ContentItemMedia | undefined = image,
 ) => validateTravelCallPayload(anfield(over), media).map((i) => i.code);
+const countryCodes = (over: Partial<TravelCallPayload>) =>
+  validateTravelCallPayload(jordan(over), image).map((i) => i.code);
 
 describe('travel-call points', () => {
   it.each(TRAVEL_CALL_MAP_KEYS)(
-    '%s pays 3, 2, 1, 0 at its boundaries',
-    (key) => {
-      const [a, b, c] = TRAVEL_CALL_DISTANCES_KM[key];
+    '%s pays a landmark 3, 2, 1, 0 at its boundaries',
+    (mapKey) => {
+      const [a, b, c] = TRAVEL_CALL_DISTANCES_KM[mapKey];
       expect(
         [a, a + 0.1, b, b + 0.1, c, c + 0.1].map((km) =>
-          travellerPoints(key, km),
+          travellerPoints({ mapKey, answer: 'landmark' }, km),
         ),
       ).toEqual([3, 2, 2, 1, 1, 0]);
     },
   );
+
+  it.each(TRAVEL_CALL_MAP_KEYS)(
+    '%s pays a country 3 inside it only, then 2 and 1 by its border',
+    (mapKey) => {
+      const [a, b] = TRAVEL_CALL_DISTANCES_KM[mapKey];
+      expect(
+        [0, 0.1, a, a + 0.1, b, b + 0.1].map((km) =>
+          travellerPoints({ mapKey, answer: 'country' }, km),
+        ),
+      ).toEqual([3, 2, 2, 1, 1, 0]);
+    },
+  );
+
+  it('measures a landmark from its spot, and a country from its border', () => {
+    const riyadh = { lat: 24.7136, lng: 46.6753 };
+    // Petra, about 1,250 km away; the Kingdom's own border with Jordan is nearer.
+    const petra = { lat: 30.3285, lng: 35.4444 };
+    const place = { mapKey: 'arab-countries', countryIso3: 'JOR' } as const;
+    expect(
+      travelCallKm({ ...place, answer: 'landmark', ...petra }, riyadh),
+    ).toBeCloseTo(distanceKm(petra, riyadh), 6);
+    const toBorder = travelCallKm({ ...place, answer: 'country' }, riyadh);
+    expect(toBorder).toBeGreaterThan(900);
+    expect(toBorder).toBeLessThan(distanceKm(petra, riyadh) - 100);
+    expect(travelCallKm({ ...place, answer: 'country' }, petra)).toBe(0);
+  });
 
   it('measures across the 180° line', () =>
     expect(
@@ -73,18 +128,59 @@ describe('travel-call points', () => {
   });
 
   it('pays the character form by clue, inside the 2-point distance only', () => {
+    const place = { mapKey: 'western-europe', answer: 'landmark' } as const;
     expect(
-      [0, 1, 2].map((i) =>
-        characterPoints('western-europe', 500, i as 0 | 1 | 2),
-      ),
+      [0, 1, 2].map((i) => characterPoints(place, 500, i as 0 | 1 | 2)),
     ).toEqual([3, 2, 1]);
-    expect(characterPoints('western-europe', 501, 0)).toBe(0);
+    expect(characterPoints(place, 501, 0)).toBe(0);
+  });
+
+  it('pays the character form for a country only inside it', () => {
+    const place = { mapKey: 'western-europe', answer: 'country' } as const;
+    expect(
+      [0, 1, 2].map((i) => characterPoints(place, 0, i as 0 | 1 | 2)),
+    ).toEqual([3, 2, 1]);
+    expect(characterPoints(place, 0.1, 0)).toBe(0);
   });
 });
 
 describe('validateTravelCallPayload', () => {
-  it('accepts a complete place', () => {
+  it('accepts a complete landmark, and a complete country', () => {
     expect(validateTravelCallPayload(anfield(), image)).toEqual([]);
+    expect(validateTravelCallPayload(jordan(), image)).toEqual([]);
+  });
+
+  it('must say which of the two it asks for', () => {
+    for (const answer of [undefined, 'city' as never])
+      expect(codes({ answer })).toEqual(['TRAVEL_CALL_ANSWER_INVALID']);
+  });
+
+  it.each([undefined, 'المملكة المتحدة', 'gbr', 'POL'])(
+    'refuses the country code %s: not one the map draws as its own',
+    (countryIso3) => {
+      expect(codes({ countryIso3 })).toEqual([
+        'TRAVEL_CALL_COUNTRY_CODE_INVALID',
+      ]);
+    },
+  );
+
+  it('never asks about what the owner has not decided, either way', () => {
+    expect(TRAVEL_CALL_NOT_ASKED).toEqual(['PSE', 'IRN', 'TWN']);
+    expect(countryCodes({ countryIso3: 'PSE' })).toEqual([
+      'TRAVEL_CALL_COUNTRY_NOT_ASKED',
+    ]);
+    expect(codes({ mapKey: 'east-asia', countryIso3: 'TWN' })).toEqual([
+      'TRAVEL_CALL_COUNTRY_NOT_ASKED',
+    ]);
+  });
+
+  it('needs the name of the sight in a country’s photo, and forbids it', () => {
+    for (const sight of [undefined, { ar: ' ' }])
+      expect(countryCodes({ sight })).toEqual(['TRAVEL_CALL_SIGHT_REQUIRED']);
+    expect(countryCodes({ sight: { ar: 'وادي رم' } })).toEqual([
+      'TRAVEL_CALL_SIGHT_NOT_FORBIDDEN',
+    ]);
+    expect(countryCodes({ sight: { ar: 'خزنة البترا' } })).toEqual([]);
   });
 
   it('refuses an item with no payload, or another mechanic’s', () => {

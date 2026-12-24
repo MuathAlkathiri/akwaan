@@ -1,5 +1,14 @@
 import { createHash } from 'crypto';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
+import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
+import {
+  DRAW_TAG_MAX_LENGTH,
+  DRAW_TAGS_MAX,
+} from '../../world-content/domain/draw-tags';
+import {
+  CLOSEST_ANSWER_LABEL_MAX_LENGTH,
+  CLOSEST_UNIT_PLURAL_MAX_LENGTH,
+} from '../../world-content/domain/world-content.types';
 import { TEXT_CARD_MAX_LENGTH } from './bomb-text-card';
 import { FAMILY_BANK_ENTITY_PREFIX } from './content-identity.policy';
 import type {
@@ -52,10 +61,17 @@ export interface FamilyBankSlider {
   step: number;
   /** Required on a numeric slider; a `between-anchors` line shows none. */
   unit?: string;
+  /** Beside `unit`: what 3 to 10 of it are called («7 دول», «11 دولة»). */
+  unitPlural?: string;
   /** `numeric-references` / `between-anchors`: the label at `min`. */
   leftAnchor?: string;
   /** `numeric-references` / `between-anchors`: the label at `max`. */
   rightAnchor?: string;
+  /**
+   * `between-anchors` only: the answer in words, shown on the reveal. The
+   * bank writes it on the entry, beside `correctValue`.
+   */
+  answerLabel?: string;
 }
 
 /** A slider whose two ends carry labels. */
@@ -118,6 +134,24 @@ export interface FamilyBankEntry {
    * question's answer is the bank's as much as a multiple choice's options.
    */
   accepted?: string[];
+  /**
+   * Shared by questions that must not meet in one challenge, of this family
+   * or another (`draw-tags.ts`): one of them would answer the other.
+   */
+  tags?: string[];
+  /**
+   * A photo question: what its picture must show, and what must not be in
+   * it. Given, the photo check goes by these words, whatever the writer of
+   * the item wrote.
+   */
+  pictureShows?: string;
+  pictureHides?: string[];
+  /**
+   * A colour question («تذكّر لون باص لندن»): the part of the photo whose
+   * colour is the answer. Given, that part is measured, whatever part the
+   * writer of the item named.
+   */
+  colourTargetPart?: string;
   /** «مين أقرب»: the answer on the slider. */
   correctValue?: number;
   slider?: FamilyBankSlider;
@@ -135,8 +169,6 @@ export type FamilyBankDifficulty = (typeof FAMILY_BANK_DIFFICULTIES)[number];
 const KEY = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_OPTIONS = 4;
 const MAX_UNIT_LENGTH = 40;
-/** `COMBO_MAX_ACCEPTED_ANSWERS` and the Bomb contract's 1–10 aliases. */
-const MAX_ACCEPTED = 10;
 const MAX_ACCEPTED_LENGTH = 120;
 /** The screen's limit on an anchor label (`CLOSEST_SLIDER_ANCHORS_INVALID`). */
 const MAX_ANCHOR_LENGTH = 80;
@@ -276,6 +308,36 @@ export function parseFamilyBank(
       return {
         error: `${at} (${key}) has a difficulty other than easy, medium or hard`,
       };
+    let tags: string[] | undefined;
+    if (value.tags !== undefined) {
+      const words = Array.isArray(value.tags) ? value.tags.map(text) : [];
+      if (
+        !words.length ||
+        words.length > DRAW_TAGS_MAX ||
+        words.some((tag) => !tag || tag.length > DRAW_TAG_MAX_LENGTH)
+      )
+        return {
+          error: `${at} (${key}) needs 1 to ${DRAW_TAGS_MAX} tags of at most ${DRAW_TAG_MAX_LENGTH} characters`,
+        };
+      tags = words as string[];
+    }
+    const pictureShows = text(value.pictureShows);
+    const pictureHides = Array.isArray(value.pictureHides)
+      ? value.pictureHides.map(text)
+      : [];
+    if (
+      (value.pictureShows !== undefined && !pictureShows) ||
+      (value.pictureHides !== undefined &&
+        (!pictureHides.length || pictureHides.some((thing) => !thing)))
+    )
+      return {
+        error: `${at} (${key}) needs a sentence on what its picture shows and a list of what it must not`,
+      };
+    const colourTargetPart = text(value.colourTargetPart);
+    if (value.colourTargetPart !== undefined && !colourTargetPart)
+      return {
+        error: `${at} (${key}) names no part of its picture to measure`,
+      };
     const entry: FamilyBankEntry = {
       key,
       ...(variant ? { variant } : {}),
@@ -287,6 +349,12 @@ export function parseFamilyBank(
       ...(readings ? { readings } : {}),
       ...(text(value.prompt) ? { prompt: text(value.prompt) } : {}),
       ...(cardText ? { cardText } : {}),
+      ...(tags ? { tags } : {}),
+      ...(pictureShows ? { pictureShows } : {}),
+      ...(pictureHides.length
+        ? { pictureHides: pictureHides as string[] }
+        : {}),
+      ...(colourTargetPart ? { colourTargetPart } : {}),
     };
 
     if (value.options !== undefined) {
@@ -327,13 +395,14 @@ export function parseFamilyBank(
       const names = Array.isArray(value.accepted)
         ? value.accepted.map(text)
         : [];
+      const maxAccepted = bombMaxAnswers(Boolean(cardText));
       if (
         names.length < 1 ||
-        names.length > MAX_ACCEPTED ||
+        names.length > maxAccepted ||
         names.some((name) => !name || name.length > MAX_ACCEPTED_LENGTH)
       )
         return {
-          error: `${at} (${key}) needs 1 to ${MAX_ACCEPTED} accepted answers of at most ${MAX_ACCEPTED_LENGTH} characters`,
+          error: `${at} (${key}) needs 1 to ${maxAccepted} accepted answers of at most ${MAX_ACCEPTED_LENGTH} characters`,
         };
       if (new Set(names).size !== names.length)
         return { error: `${at} (${key}) lists an accepted answer twice` };
@@ -354,6 +423,18 @@ export function parseFamilyBank(
       entry.reasons = reasons as string[];
     }
 
+    const answerLabel = text(value.answerLabel);
+    if (
+      value.answerLabel !== undefined &&
+      (!answerLabel ||
+        answerLabel.length > CLOSEST_ANSWER_LABEL_MAX_LENGTH ||
+        (value.slider as { mode?: unknown } | undefined)?.mode !==
+          'between-anchors')
+    )
+      return {
+        error: `${at} (${key}): an answerLabel is the answer in words of a between-anchors slider, at most ${CLOSEST_ANSWER_LABEL_MAX_LENGTH} characters`,
+      };
+
     if (value.correctValue !== undefined || value.slider !== undefined) {
       if (!closest)
         return {
@@ -373,6 +454,7 @@ export function parseFamilyBank(
       const anchored =
         mode === 'numeric-references' || mode === 'between-anchors';
       const unit = text(slider?.unit);
+      const unitPlural = text(slider?.unitPlural);
       if (
         !finite(value.correctValue) ||
         !slider ||
@@ -384,6 +466,16 @@ export function parseFamilyBank(
       )
         return {
           error: `${at} (${key}) needs a correctValue and a slider {min, max, step, unit}`,
+        };
+      if (
+        slider.unitPlural !== undefined &&
+        (!unit ||
+          !unitPlural ||
+          unitPlural.length > CLOSEST_UNIT_PLURAL_MAX_LENGTH ||
+          mode === 'between-anchors')
+      )
+        return {
+          error: `${at} (${key}): a unitPlural goes beside the unit of a number, in at most ${CLOSEST_UNIT_PLURAL_MAX_LENGTH} characters`,
         };
       // A position line shows no number at all; every other slider does.
       if (mode === 'between-anchors') {
@@ -423,7 +515,9 @@ export function parseFamilyBank(
         max: slider.max,
         step: slider.step,
         ...(unit && mode !== 'between-anchors' ? { unit } : {}),
+        ...(unitPlural ? { unitPlural } : {}),
         ...(anchored ? { leftAnchor, rightAnchor } : {}),
+        ...(answerLabel ? { answerLabel } : {}),
       };
       if (
         value.correctValue < checked.min ||
@@ -1032,10 +1126,17 @@ export function familyBankRationale(
 }
 
 /**
+ * How a colour question's draft says which part of its photo is measured: the
+ * reviewer reads it, and the duplicate rule tells two such questions by it.
+ */
+export const colourTargetNote = (part: string): string =>
+  `Colour target: ${part}`;
+
+/**
  * The draft with what the entry fixes written over the model's: the prompt,
  * the options (in an order seeded by the slot, so the right one is not
  * always first) and the correct option, the accepted answers of a typed
- * answer, or the number and the slider.
+ * answer, the number and the slider, or the part of a photo to measure.
  */
 export function applyFamilyBankEntry(
   draft: Record<string, unknown>,
@@ -1081,6 +1182,11 @@ export function applyFamilyBankEntry(
       },
     };
   }
+  if (entry.colourTargetPart)
+    next.metadata = {
+      ...(next.metadata as Record<string, unknown> | undefined),
+      notes: colourTargetNote(entry.colourTargetPart),
+    };
   return next;
 }
 
@@ -1100,6 +1206,7 @@ export function familyBankClosestSlider(
       step: slider.step,
       leftAnchor: slider.leftAnchor,
       rightAnchor: slider.rightAnchor,
+      ...(slider.answerLabel ? { answerLabel: slider.answerLabel } : {}),
     };
   }
   return {
@@ -1108,6 +1215,7 @@ export function familyBankClosestSlider(
     max: slider.max,
     step: slider.step,
     ...(slider.unit ? { unit: slider.unit } : {}),
+    ...(slider.unitPlural ? { unitPlural: slider.unitPlural } : {}),
     ...(slider.mode === 'numeric-references'
       ? { leftAnchor: slider.leftAnchor, rightAnchor: slider.rightAnchor }
       : {}),
@@ -1142,5 +1250,22 @@ export function isClosestBankDirectEntry(entry: FamilyBankEntry): boolean {
     entry.correctValue !== undefined &&
     entry.slider &&
     (entry.readings?.length ?? 0) >= closestBankDirectReadings(entry.slider),
+  );
+}
+
+/**
+ * Whether an entry fixes a whole «اقرأ خصمك» question on its own: the
+ * question, its four options with a reason for each wrong one, and what it is
+ * about with a source that says so. Such a slot needs no model (Bank-Direct).
+ */
+export function isRyoBankDirectEntry(entry: FamilyBankEntry): boolean {
+  return Boolean(
+    text(entry.prompt) &&
+    entry.options?.length === MAX_OPTIONS &&
+    entry.reasons?.length === MAX_OPTIONS - 1 &&
+    entry.readings?.length &&
+    entry.subject?.length &&
+    !entry.slider &&
+    !entry.accepted,
   );
 }

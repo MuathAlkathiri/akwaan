@@ -16,6 +16,8 @@ export interface ClosestSlider {
   max: number;
   step?: number;
   unit?: string;
+  /** What 3 to 10 of the unit are called («7 دول»); only with `unit`. */
+  unitPlural?: string;
   /** Authored reading of the number; absent means an ordinary quantity. */
   displayFormat?: "number" | "calendar-year";
   leftAnchor?: string;
@@ -28,6 +30,24 @@ export interface ClosestSlider {
   targetTranscript?: string;
   /** `voice-mimic` only: measured length of the reference clip. */
   clipSeconds?: number;
+}
+
+/**
+ * The unit beside one number: «7 دول» but «11 دولة». Arabic counts 3 to 10 with
+ * the plural, so an item that authored one uses it for those whole numbers. An
+ * item that did not is written as before.
+ */
+export function closestUnitFor(
+  value: number,
+  slider?: Pick<ClosestSlider, "unit" | "unitPlural">,
+): string | undefined {
+  if (!slider?.unit) return undefined;
+  return slider.unitPlural &&
+    Number.isInteger(value) &&
+    value >= 3 &&
+    value <= 10
+    ? slider.unitPlural
+    : slider.unit;
 }
 
 /**
@@ -59,5 +79,6 @@ export function formatClosestValue(
   const number = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: 4,
   }).format(value);
-  return slider?.unit ? `${number} ${slider.unit}` : number;
+  const unit = closestUnitFor(value, slider);
+  return unit ? `${number} ${unit}` : number;
 }

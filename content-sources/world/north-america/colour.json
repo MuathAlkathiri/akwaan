@@ -1,0 +1,234 @@
+[
+ {
+  "key": "col-us-golden-gate",
+  "variant": "building",
+  "prompt": "تذكّر لون جسر سان فرانسيسكو",
+  "colourTargetPart": "the painted steel of the bridge — حديد الجسر",
+  "colourName": "برتقالي",
+  "expectedHue": [
+   12,
+   30
+  ],
+  "photo": {
+   "search": "Golden Gate Bridge daytime",
+   "mustShow": "the bridge tower and cables by day, close enough to fill much of the picture",
+   "mustNotShow": "fog over the towers, night, sunset light"
+  },
+  "brief": "جسر سان فرانسيسكو أحمر مايل للبرتقالي.",
+  "subject": [
+   "سان فرانسيسكو",
+   "Golden Gate Bridge"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+    "quote": "The color of the bridge is officially an orange vermilion called international orange."
+   }
+  ]
+ },
+ {
+  "key": "col-us-new-york-taxi",
+  "variant": "ride",
+  "prompt": "تذكّر لون تاكسي نيويورك",
+  "colourTargetPart": "the painted body of the taxi — هيكل التاكسي",
+  "colourName": "أصفر",
+  "expectedHue": [
+   42,
+   56
+  ],
+  "photo": {
+   "search": "yellow cab New York City street",
+   "mustShow": "one taxi, whole, in daylight",
+   "mustNotShow": "a green taxi, readable plates or faces"
+  },
+  "brief": "تاكسي نيويورك أصفر.",
+  "subject": [
+   "نيويورك",
+   "New York"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taxis_of_New_York_City",
+    "quote": "Taxis painted yellow (medallion taxis) are able to pick up passengers anywhere in the five boroughs."
+   }
+  ]
+ },
+ {
+  "key": "col-us-school-bus",
+  "variant": "ride",
+  "prompt": "تذكّر لون باص المدرسة الأمريكي",
+  "colourTargetPart": "the painted body of the bus — هيكل الباص",
+  "colourName": "أصفر",
+  "expectedHue": [
+   42,
+   56
+  ],
+  "photo": {
+   "search": "American yellow school bus",
+   "mustShow": "one school bus, whole, by day",
+   "mustNotShow": "a repainted bus, children close up, readable plates"
+  },
+  "brief": "باص المدرسة الأمريكي أصفر من سنة 1939.",
+  "subject": [
+   "باص المدرسة",
+   "school bus"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/School_bus_yellow",
+    "quote": "a color that was specifically formulated for use on school buses in North America in 1939"
+   }
+  ]
+ },
+ {
+  "key": "col-us-mail-box",
+  "variant": "thing",
+  "prompt": "تذكّر لون صندوق البريد الأمريكي",
+  "colourTargetPart": "the painted body of the street mail box — هيكل الصندوق",
+  "colourName": "أزرق",
+  "expectedHue": [
+   205,
+   240
+  ],
+  "photo": {
+   "search": "blue USPS collection mailbox street",
+   "mustShow": "one street collection box, whole, by day",
+   "mustNotShow": "a private house mailbox, a box covered in stickers"
+  },
+  "brief": "صندوق البريد في شوارع أمريكا أزرق.",
+  "subject": [
+   "صندوق البريد الأمريكي",
+   "USPS mailbox"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Post_box",
+    "quote": "changed mail collection boxes to the current USPS Dark Blue"
+   }
+  ]
+ },
+ {
+  "key": "col-ca-mounted-police",
+  "variant": "dress",
+  "prompt": "تذكّر لون جاكيت شرطة الخيالة الكندية",
+  "colourTargetPart": "the tunic — الجاكيت",
+  "colourName": "أحمر",
+  "expectedHue": [
+   350,
+   10
+  ],
+  "photo": {
+   "search": "RCMP Red Serge uniform horses",
+   "mustShow": "one or more riders in the ceremonial tunic, by day, faces small",
+   "mustNotShow": "a face as the subject, the everyday grey uniform, a flag"
+  },
+  "brief": "جاكيت شرطة الخيالة الكندية أحمر.",
+  "subject": [
+   "الخيالة الكندية",
+   "Royal Canadian Mounted Police"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Red_Serge",
+    "quote": "It consists of a military pattern scarlet tunic tailored from serge fabric"
+   }
+  ]
+ },
+ {
+  "key": "col-ca-lake-louise",
+  "variant": "nature",
+  "prompt": "تذكّر لون بحيرة لويز في كندا",
+  "colourTargetPart": "the water of the lake — موية البحيرة",
+  "colourName": "فيروزي",
+  "expectedHue": [
+   168,
+   200
+  ],
+  "photo": {
+   "search": "Lake Louise Banff summer",
+   "mustShow": "the lake in summer, water filling at least a third of the picture",
+   "mustNotShow": "the frozen lake, sunset, red canoes filling the front"
+  },
+  "brief": "بحيرة لويز في كندا فيروزية بالصيف.",
+  "subject": [
+   "بحيرة لويز",
+   "Lake Louise"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lake_Louise_(Alberta)",
+    "quote": "The turquoise colour of the water comes from rock flour"
+   }
+  ]
+ },
+ {
+  "key": "col-mx-frida-house",
+  "variant": "building",
+  "prompt": "تذكّر لون بيت الرسامة فريدا في المكسيك",
+  "colourTargetPart": "the painted walls of the house — جدران البيت",
+  "colourName": "أزرق",
+  "expectedHue": [
+   212,
+   245
+  ],
+  "photo": {
+   "search": "Casa Azul Frida Kahlo Museum wall",
+   "mustShow": "the outside or courtyard walls filling much of the picture, by day",
+   "mustNotShow": "a portrait of the painter, readable signs"
+  },
+  "brief": "بيت الرسامة فريدا في المكسيك أزرق.",
+  "subject": [
+   "فريدا",
+   "Frida Kahlo"
+  ],
+  "difficulty": "hard",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Frida_Kahlo_Museum",
+    "quote": "it stands out for its cobalt-blue walls"
+   }
+  ]
+ },
+ {
+  "key": "col-mx-coloradas-lake",
+  "variant": "nature",
+  "prompt": "تذكّر لون بحيرات لاس كولوراداس في المكسيك",
+  "colourTargetPart": "the water of the salt ponds — موية البحيرة",
+  "colourName": "وردي",
+  "expectedHue": [
+   325,
+   356
+  ],
+  "photo": {
+   "search": "Las Coloradas pink lake Yucatan",
+   "mustShow": "the salt pond water filling at least half of the picture, by day",
+   "mustNotShow": "a dry or brown pond, sunset light, a strongly edited photo"
+  },
+  "brief": "بحيرات لاس كولوراداس المالحة في المكسيك وردية.",
+  "subject": [
+   "كولوراداس",
+   "Las Coloradas"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Las_Coloradas,_Yucat%C3%A1n",
+    "quote": "The pink lagoons have become a tourist attraction"
+   }
+  ]
+ }
+]

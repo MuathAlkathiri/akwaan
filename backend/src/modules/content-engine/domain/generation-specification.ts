@@ -114,7 +114,7 @@ export const PROMPT_VERSIONS: Record<GeneratorAnswerMode, string> = {
   top_5: 'top5-v1',
   odd_piece: 'odd-piece-v8',
   la_tahriqha: 'la-tahriqha-v1',
-  travel_call: 'travel-call-v1',
+  travel_call: 'travel-call-v2',
 };
 
 /**

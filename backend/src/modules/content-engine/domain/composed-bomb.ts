@@ -64,6 +64,11 @@ import {
   SQUAD_EDITION_VARIANTS,
 } from './composed-football';
 
+import {
+  COUNTRY_FLAG_VARIANTS,
+  composeCountryFlag,
+} from './composed-country-flags';
+
 /**
  * القنبلة in عالم الألغاز: one drawing, one typed answer, read in a glance.
  * The answer is never a guess at what a player calls the thing: only
@@ -97,6 +102,7 @@ export const BOMB_VARIANTS = {
   'group-missing-side': GROUP_MISSING_VARIANTS,
   'squad-edition': SQUAD_EDITION_VARIANTS,
   'lineup-flags': LINEUP_FLAGS_VARIANTS,
+  'country-flag': COUNTRY_FLAG_VARIANTS,
 } as const;
 
 export type BombFamily = keyof typeof BOMB_VARIANTS;
@@ -127,6 +133,10 @@ export interface ComposedBombItem {
    * (وش الفرق؟): `svg` is then empty and nothing rasterises it.
    */
   difference?: DifferenceRequest;
+  /** What keeps two items out of one challenge (`draw-tags.ts`). */
+  drawTags?: readonly string[];
+  /** The item's own difficulty, where its list rates it. */
+  difficulty?: 'easy' | 'medium' | 'hard';
 }
 
 /** The drawings a Bomb item may ask the name of. */
@@ -655,6 +665,16 @@ function drawBomb(
         );
       }
       return flags as unknown as ComposedBombItem;
+    }
+    case 'country-flag': {
+      const flag = composeCountryFlag(
+        seed,
+        context.scopeKey,
+        chosen,
+        context.place,
+      );
+      if (!flag) throw new Error('country-flag has no flag for this Scope');
+      return flag;
     }
     case 'bomb-number-puzzles': {
       const puzzle = composeNumberBomb(seed, chosen);

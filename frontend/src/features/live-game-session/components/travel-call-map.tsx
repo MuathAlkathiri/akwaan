@@ -11,16 +11,23 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
+import { BidiText } from "@/components/akwaan/bidi-text";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import {
   fitView,
+  fitViewBesidePhoto,
   frameView,
+  MAP_CORNERS,
   mapProjection,
   type LatLng,
+  type MapBox,
+  type MapCorner,
   type MapPoint,
   type MapSize,
+  type MapView,
+  pointInView,
   type TravelCallMapFile,
 } from "../match/travel-call-map.geometry";
 
@@ -33,8 +40,18 @@ const MAGNIFIER_EDGE = 12;
 const MAGNIFIER_ZOOM = 2.1;
 /** One arrow key, in pixels; with Shift, one pixel. */
 const KEY_STEP = 6;
+/** The widest thing said beside a pin: «داخل البلد». */
+const LABEL_WIDTH = 108;
+/** The photo over the room's map, its caption, and the edge kept around it. */
+const PHOTO = { width: 280, height: 178, caption: 38, edge: 18 };
+/** On a narrow map it is drawn smaller: this share of the width, and no less. */
+const PHOTO_SHARE = 0.42;
+const PHOTO_LEAST = 0.64;
+/** How far a pin turns about its tip from another beside it: 24°. */
+const LEAN = 0.42;
 
 const NAVY = "hsl(var(--brand-navy))";
+const GOLD = "hsl(var(--brand-gold))";
 const SEA = "#CDEBF0";
 const TEAM_NAME: Record<TeamSlot, string> = {
   "1": "الفريق الأول",
@@ -141,11 +158,23 @@ export interface TravelCallPin {
   label?: string;
 }
 
+/** What was right: one spot, or the whole of a country by its code. */
+export type TravelCallMapAnswer = LatLng | { country: string };
+
+/** The place's photo, laid over a result's map where it hides the least. */
+export interface TravelCallMapPhoto {
+  src: string;
+  alt: string;
+  /** «في الصورة: البتراء». */
+  caption?: string;
+}
+
 /**
  * The challenge's map, on a phone and on the room's screen: the region's land,
  * the rest drawn faint, no names. With `onPin` the player drags a pin over it —
  * the pin stands above the finger and a magnifier shows the spot under its tip —
- * and the place is reported once, when the finger lifts.
+ * and the place is reported once, when the finger lifts. A `result` is drawn as
+ * near as its answer and its pins allow.
  *
  * Only a position leaves this component. The distance is the server's to say.
  */
@@ -154,14 +183,17 @@ export function TravelCallMap({
   view,
   pins,
   answer,
+  photo,
   onPin,
   slot = "1",
   className,
 }: {
   mapKey: string;
-  view: "phone" | "tv" | { fit: LatLng[]; insetLeft?: number };
+  view: "phone" | "tv" | "result";
   pins: readonly TravelCallPin[];
-  answer?: LatLng;
+  answer?: TravelCallMapAnswer;
+  /** Only read by a `result`. */
+  photo?: TravelCallMapPhoto;
   /** Absent: the map is read-only. */
   onPin?: (at: LatLng) => void;
   /** Whose pin `onPin` moves; only read with it. */
@@ -190,34 +222,82 @@ export function TravelCallMap({
     if (readOnly) setDrag(undefined);
   }, [readOnly]);
 
-  const fit = typeof view === "object" ? view : undefined;
+  const result = view === "result";
   const big = size.width >= 560;
-  const headOf = (large?: boolean) => (large ? (big ? 62 : 48) : fit ? 34 : 40);
-  const mapView = useMemo(() => {
+  const headOf = (large?: boolean) =>
+    large ? (big ? 62 : 48) : result ? 34 : 40;
+  const starSize = big ? 52 : 40;
+  const spot = answer && "lat" in answer ? answer : undefined;
+  // A map kept from before the countries were drawn has none to light.
+  const lit =
+    answer && "country" in answer
+      ? map?.countries?.[answer.country]
+      : undefined;
+  const photoArea = useMemo(
+    () => (result && photo ? photoAreaOn(size, photo) : undefined),
+    [result, photo, size],
+  );
+  const layout = useMemo(():
+    { view: MapView; corner?: MapCorner } | undefined => {
     if (!map || !project) return undefined;
-    if (!fit) return frameView(wide ? map.tvBox : map.phoneBox, size);
-    const points = fit.fit
-      .map(({ lat, lng }) => project([lng, lat]))
-      .filter((point): point is MapPoint => Boolean(point));
-    if (!points.length) return frameView(map.phoneBox, size);
-    const head = big ? 62 : 48;
-    return fitView(map, points, size, {
-      above: head * 2.1,
-      side: head,
-      ...(fit.insetLeft ? { insetLeft: fit.insetLeft } : {}),
+    if (!result) {
+      return { view: frameView(wide ? map.tvBox : map.phoneBox, size) };
+    }
+    const placeOf = ({ lat, lng }: LatLng) => project([lng, lat]) ?? undefined;
+    const tips = pins.flatMap(({ at }) => {
+      const tip = placeOf(at);
+      return tip ? [tip] : [];
     });
-  }, [map, project, fit, wide, size, big]);
+    const star = spot && placeOf(spot);
+    /** The answer on the map file: a spot is a box of no size. */
+    const target: MapBox | undefined = lit?.box ?? (star && [...star, 0, 0]);
+    const points: MapPoint[] = target
+      ? [
+          ...tips,
+          [target[0], target[1]],
+          [target[0] + target[2], target[1] + target[3]],
+        ]
+      : tips;
+    if (!points.length) return { view: frameView(map.phoneBox, size) };
+    const head = big ? 62 : 48;
+    const room = { above: head * 2.1, side: head };
+    if (!photoArea) return { view: fitView(map, points, size, room) };
+    return fitViewBesidePhoto(map, points, size, room, photoArea, (seen) => {
+      const shown = tips.map((tip): MapBox => {
+        const [x, y] = pointInView(tip, seen);
+        return [x - head / 2, y - head * 2.1, head, head * 2.1];
+      });
+      if (target) {
+        const [x, y] = pointInView([target[0], target[1]], seen);
+        shown.push([
+          x - starSize / 2,
+          y - starSize / 2,
+          target[2] * seen.scale + starSize,
+          target[3] * seen.scale + starSize,
+        ]);
+      }
+      return shown;
+    });
+  }, [
+    map,
+    project,
+    result,
+    wide,
+    size,
+    big,
+    starSize,
+    pins,
+    spot,
+    lit,
+    photoArea,
+  ]);
+  const mapView = layout?.view;
 
   /** A place, in pixels from this map's top left corner. */
   const toScreen = useCallback(
     (at: LatLng): MapPoint | undefined => {
       const point = project?.([at.lng, at.lat]);
-      return point && mapView
-        ? [
-            (point[0] - mapView.x) * mapView.scale,
-            (point[1] - mapView.y) * mapView.scale,
-          ]
-        : undefined;
+      return point && mapView ? pointInView(point, mapView) : undefined;
     },
     [project, mapView],
   );
@@ -304,16 +384,28 @@ export function TravelCallMap({
           } as (typeof placed)[number],
         ]
       : placed;
-  const star = answer ? toScreen(answer) : undefined;
+  const star = spot ? toScreen(spot) : undefined;
+  /** The middle of a country that would be a speck here. */
+  const speck =
+    lit &&
+    mapView &&
+    Math.max(lit.box[2], lit.box[3]) * mapView.scale < starSize * 0.6
+      ? pointInView(
+          [lit.box[0] + lit.box[2] / 2, lit.box[1] + lit.box[3] / 2],
+          mapView,
+        )
+      : undefined;
   const [one, two] = drawn;
   const close =
     one && two
       ? Math.abs(one.x - two.x) < headOf(true) * 1.7 &&
         Math.abs(one.y - two.y) < headOf(true) * 1.7
       : false;
-  /** Two pins on one spot lean their heads apart: −1 left, 1 right. */
-  const leanOf = (pin: (typeof drawn)[number]) =>
-    !close || !one || !two ? 0 : pin === (one.x <= two.x ? one : two) ? -1 : 1;
+  /** The way a pin turns when it has to: from the other, or to the middle. */
+  const awayOf = (pin: (typeof drawn)[number]) =>
+    (one && two ? pin === (one.x <= two.x ? one : two) : pin.x > size.width / 2)
+      ? -1
+      : 1;
 
   return (
     <div
@@ -349,7 +441,8 @@ export function TravelCallMap({
             className="block size-full"
             viewBox={`${mapView.x} ${mapView.y} ${size.width / mapView.scale} ${size.height / mapView.scale}`}
           >
-            <MapDrawing id={drawingId} map={map} big={big || Boolean(fit)} />
+            <MapDrawing id={drawingId} map={map} big={big || result} />
+            {lit && <LitCountry outline={lit.outline} big={big} />}
           </svg>
         )}
         {star &&
@@ -383,7 +476,15 @@ export function TravelCallMap({
             ))}
       </div>
 
-      {star && <AnswerStar x={star[0]} y={star[1]} size={big ? 52 : 40} />}
+      {photo && photoArea && (
+        <MapPhoto
+          photo={photo}
+          corner={layout?.corner ?? MAP_CORNERS[0]}
+          scale={photoArea.scale}
+        />
+      )}
+      {speck && <SpeckRing x={speck[0]} y={speck[1]} size={starSize} />}
+      {star && <AnswerStar x={star[0]} y={star[1]} size={starSize} />}
       {drawn
         .slice()
         .sort((a, b) => Number(a.large ?? false) - Number(b.large ?? false))
@@ -394,7 +495,9 @@ export function TravelCallMap({
             x={pin.x}
             y={pin.y}
             head={headOf(pin.large)}
-            lean={leanOf(pin)}
+            away={awayOf(pin)}
+            close={close}
+            under={result}
             width={size.width}
             {...(pin.label ? { label: pin.label } : {})}
           />
@@ -409,7 +512,10 @@ export function TravelCallMap({
         />
       )}
       {!map && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 font-play text-[18px] font-bold text-[hsl(var(--brand-navy))]">
+        <div
+          className="absolute inset-0 flex flex-col items-center justify-center gap-3 font-play text-[18px] font-bold text-[hsl(var(--brand-navy))]"
+          style={{ bottom: photoArea?.height }}
+        >
           {failed ? (
             <>
               <span role="alert">الخريطة ما فتحت</span>
@@ -472,12 +578,125 @@ function MapDrawing({
   );
 }
 
+/**
+ * The country that was right, lit over the rest. Its edge is drawn outside it,
+ * so an island a few pixels wide is still gold.
+ */
+function LitCountry({ outline, big }: { outline: string; big: boolean }) {
+  return (
+    <g strokeLinejoin="round">
+      <path
+        d={outline}
+        fill="none"
+        stroke={NAVY}
+        strokeWidth={big ? 9 : 7}
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        data-testid="travel-call-country"
+        d={outline}
+        fill={GOLD}
+        stroke={GOLD}
+        strokeWidth={big ? 4 : 3}
+        vectorEffect="non-scaling-stroke"
+      />
+    </g>
+  );
+}
+
+/** Around a lit country nobody would find by itself: البحرين on a whole map. */
+function SpeckRing({ x, y, size }: { x: number; y: number; size: number }) {
+  const middle = size / 2 + 5;
+  return (
+    <svg
+      aria-hidden
+      data-testid="travel-call-ring"
+      width={middle * 2}
+      height={middle * 2}
+      className="pointer-events-none absolute"
+      style={{ left: x - middle, top: y - middle }}
+    >
+      {[
+        { stroke: NAVY, strokeWidth: 9 },
+        { stroke: GOLD, strokeWidth: 4 },
+      ].map((line) => (
+        <circle
+          key={line.strokeWidth}
+          cx={middle}
+          cy={middle}
+          r={size / 2}
+          fill="none"
+          {...line}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** The photo's scale on a map, and how far in from its corner it covers it. */
+function photoAreaOn(map: MapSize, photo: TravelCallMapPhoto) {
+  const scale = Math.max(
+    PHOTO_LEAST,
+    Math.min(1, (map.width * PHOTO_SHARE) / PHOTO.width),
+  );
+  const height = PHOTO.height + (photo.caption ? PHOTO.caption : 0);
+  return {
+    scale,
+    width: PHOTO.width * scale + PHOTO.edge,
+    height: height * scale + PHOTO.edge,
+  };
+}
+
+function MapPhoto({
+  photo,
+  corner,
+  scale,
+}: {
+  photo: TravelCallMapPhoto;
+  corner: MapCorner;
+  scale: number;
+}) {
+  return (
+    <figure
+      dir="rtl"
+      data-side={corner.side}
+      data-end={corner.end}
+      className="pointer-events-none absolute m-0 box-border overflow-hidden rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+      style={{
+        width: PHOTO.width,
+        [corner.side]: PHOTO.edge,
+        [corner.end]: PHOTO.edge,
+        transform: `scale(${scale})`,
+        transformOrigin: `${corner.side} ${corner.end}`,
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- live media, any host */}
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        className="block w-full object-cover"
+        style={{ height: PHOTO.height - 6 }}
+      />
+      {photo.caption && (
+        <figcaption
+          className="px-2.5 py-1 text-center font-play text-[19px] font-bold leading-[30px] text-[hsl(var(--brand-navy))] [text-wrap:balance]"
+          style={{ minHeight: PHOTO.caption }}
+        >
+          <BidiText>{photo.caption}</BidiText>
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 function PinMark({
   slot,
   x,
   y,
   head,
-  lean,
+  away,
+  close,
+  under,
   width,
   label,
 }: {
@@ -485,7 +704,12 @@ function PinMark({
   x: number;
   y: number;
   head: number;
-  lean: number;
+  /** The way it turns when it has to: −1 left, 1 right. */
+  away: number;
+  /** Another pin stands beside it. */
+  close: boolean;
+  /** Its head stays under the map's top edge. */
+  under: boolean;
   width: number;
   label?: string;
 }) {
@@ -493,10 +717,31 @@ function PinMark({
   const boxWidth = head * 1.5;
   const height = head * 2.05;
   const centre = boxWidth / 2;
-  const headX = centre + lean * radius * 0.9;
-  const headY = radius + 4;
-  // Beside the head, on the side with the room for it.
+  /** From the tip to the middle of the head. */
+  const neck = height - radius - 4;
+  // The pin turns about its tip: a little from another beside it, and as far as
+  // it takes when there is no room for its head over it.
+  const turn = Math.max(
+    close ? LEAN : 0,
+    under ? Math.acos(Math.min(1, (y - radius - 2) / neck)) : 0,
+  );
+  const reaches = neck + radius;
+  const fits = away < 0 ? x >= reaches : x + reaches <= width;
+  const lean = turn * (fits ? away : -away);
+  const headX = centre + neck * Math.sin(lean);
+  const headY = height - neck * Math.cos(lean);
+  // Beside the head, on the side with the room for it. When two pins stand
+  // together at the map's side: over it, or under one that lies on its side.
   const right = lean !== 0 ? lean > 0 : x < width * 0.62;
+  const middle = headX - centre;
+  const reach = radius + 10 + LABEL_WIDTH;
+  const side = (right ? x + middle + reach <= width : x + middle - reach >= 0)
+    ? right
+      ? "right"
+      : "left"
+    : turn > LEAN
+      ? "under"
+      : "over";
   return (
     <div
       role="img"
@@ -520,21 +765,23 @@ function PinMark({
           fill={NAVY}
           opacity=".3"
         />
-        <path
-          d={`M${headX - radius * 0.62} ${headY + radius * 0.7}L${centre} ${height}L${headX + radius * 0.62} ${headY + radius * 0.7}z`}
-          fill={TEAM_FILL[slot]}
+        <g
+          transform={`rotate(${(lean * 180) / Math.PI} ${centre} ${height})`}
           stroke={NAVY}
           strokeWidth="3"
-          strokeLinejoin="round"
-        />
-        <circle
-          cx={headX}
-          cy={headY}
-          r={radius}
-          fill={TEAM_PALE[slot]}
-          stroke={NAVY}
-          strokeWidth="3"
-        />
+        >
+          <path
+            d={`M${centre - radius * 0.62} ${radius * 1.7 + 4}L${centre} ${height}L${centre + radius * 0.62} ${radius * 1.7 + 4}z`}
+            fill={TEAM_FILL[slot]}
+            strokeLinejoin="round"
+          />
+          <circle
+            cx={centre}
+            cy={radius + 4}
+            r={radius}
+            fill={TEAM_PALE[slot]}
+          />
+        </g>
       </svg>
       <span
         className="absolute"
@@ -549,6 +796,7 @@ function PinMark({
       {label && (
         <span
           dir="rtl"
+          data-at={side}
           className={cn(
             "absolute whitespace-nowrap rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2.5 font-play text-[20px] font-bold leading-[30px]",
             slot === "1"
@@ -556,10 +804,17 @@ function PinMark({
               : "bg-team-2-fill text-team-2-fill-foreground",
           )}
           style={{
-            top: headY - height - 17,
-            ...(right
-              ? { left: headX - centre + radius + 10 }
-              : { right: centre - headX + radius + 10 }),
+            top:
+              headY -
+              height +
+              { over: -radius - 42, under: radius + 6, left: -17, right: -17 }[
+                side
+              ],
+            ...(side === "over" || side === "under"
+              ? { left: middle, transform: "translateX(-50%)" }
+              : side === "right"
+                ? { left: middle + radius + 10 }
+                : { right: radius + 10 - middle }),
           }}
         >
           {label}

@@ -1,469 +1,2454 @@
 {
-  "version": 1,
-  "scope": "world.arab-countries",
-  "places": [
+ "version": 2,
+ "scope": "world.arab-countries",
+ "places": [
+  {
+   "key": "kuwait",
+   "answer": "country",
+   "nameAr": "الكويت",
+   "nameEn": "Kuwait",
+   "countryAr": "الكويت",
+   "countryIso3": "KWT",
+   "article": "https://en.wikipedia.org/wiki/Kuwait",
+   "forbidden": [
     {
-      "key": "burj-khalifa",
-      "nameAr": "برج خليفة، دبي",
-      "nameEn": "Burj Khalifa, Dubai",
-      "telling": [
-        "خليفة",
-        "Khalifa"
-      ],
-      "city": {
-        "label": "دبي",
-        "forms": [
-          "Dubai"
-        ]
-      },
-      "countryAr": "الإمارات",
-      "countryIso3": "ARE",
-      "lat": 25.197222,
-      "lng": 55.274167,
-      "positionSource": "https://www.wikidata.org/wiki/Q12495",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/446646206",
-        "lat": 25.197034,
-        "lng": 55.274133
-      },
-      "article": "https://en.wikipedia.org/wiki/Burj_Khalifa",
-      "asOf": "2026-12-22"
+     "label": "الكويت",
+     "forms": [
+      "كويتي",
+      "كويتية",
+      "كويتيين",
+      "Kuwait",
+      "Kuwaiti"
+     ]
     },
     {
-      "key": "giza-pyramids",
-      "nameAr": "أهرامات الجيزة",
-      "nameEn": "Pyramids of Giza",
-      "telling": [
-        "أهرامات",
-        "الأهرام",
-        "هرم",
-        "Pyramids",
-        "Pyramid"
-      ],
-      "city": {
-        "label": "الجيزة",
-        "forms": [
-          "Giza"
-        ]
-      },
-      "countryAr": "مصر",
-      "countryIso3": "EGY",
-      "lat": 29.976111,
-      "lng": 31.132778,
-      "positionSource": "https://www.wikidata.org/wiki/Q12508",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/4420397",
-        "lat": 29.979165,
-        "lng": 31.134213
-      },
-      "article": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
-      "asOf": "2026-12-22"
+     "label": "الأبراج",
+     "forms": [
+      "أبراج الكويت",
+      "أبراج",
+      "برج",
+      "Kuwait Towers",
+      "towers",
+      "tower"
+     ]
     },
     {
-      "key": "karnak-temple",
-      "nameAr": "معبد الكرنك، الأقصر",
-      "nameEn": "Karnak Temple, Luxor",
-      "telling": [
-        "الكرنك",
-        "Karnak"
-      ],
-      "city": {
-        "label": "الأقصر",
-        "forms": [
-          "Luxor"
-        ]
-      },
-      "countryAr": "مصر",
-      "countryIso3": "EGY",
-      "lat": 25.718333,
-      "lng": 32.658333,
-      "positionSource": "https://www.wikidata.org/wiki/Q522862",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/14358790",
-        "lat": 25.715917,
-        "lng": 32.657841
-      },
-      "article": "https://en.wikipedia.org/wiki/Karnak",
-      "asOf": "2026-12-22"
+     "label": "المسرحيات",
+     "forms": [
+      "مسرحية",
+      "مسرح",
+      "مسرحيات",
+      "play",
+      "plays",
+      "theatre"
+     ]
     },
     {
-      "key": "petra",
-      "nameAr": "البتراء",
-      "nameEn": "Petra",
-      "telling": [
-        "البتراء",
-        "البترا",
-        "Petra"
-      ],
-      "city": {
-        "label": "وادي موسى",
-        "forms": [
-          "Wadi Musa"
-        ]
-      },
-      "countryAr": "الأردن",
-      "countryIso3": "JOR",
-      "lat": 30.328889,
-      "lng": 35.440278,
-      "positionSource": "https://www.wikidata.org/wiki/Q5788",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/488848937",
-        "lat": 30.322076,
-        "lng": 35.451525
-      },
-      "article": "https://en.wikipedia.org/wiki/Petra",
-      "asOf": "2026-12-22"
+     "label": "درب الزلق",
+     "forms": [
+      "درب الزلق",
+      "Darb Al Zalag",
+      "Darb El Zalag"
+     ]
     },
     {
-      "key": "hegra",
-      "nameAr": "مدائن صالح، العلا",
-      "nameEn": "Hegra (Mada'in Salih), AlUla",
-      "telling": [
-        "مدائن صالح",
-        "مداين صالح",
-        "مدائن",
-        "Hegra",
-        "Mada'in",
-        "Madain Saleh"
-      ],
-      "city": {
-        "label": "العلا",
-        "forms": [
-          "AlUla",
-          "Al Ula"
-        ]
-      },
-      "countryAr": "السعودية",
-      "countryIso3": "SAU",
-      "lat": 26.814167,
-      "lng": 37.9475,
-      "positionSource": "https://www.wikidata.org/wiki/Q27356",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/849621507",
-        "lat": 26.791362,
-        "lng": 37.959889
-      },
-      "article": "https://en.wikipedia.org/wiki/Hegra",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "kingdom-centre",
-      "nameAr": "برج المملكة، الرياض",
-      "nameEn": "Kingdom Centre, Riyadh",
-      "telling": [
-        "المملكة",
-        "برج المملكة",
-        "Kingdom"
-      ],
-      "city": {
-        "label": "الرياض",
-        "forms": [
-          "Riyadh"
-        ]
-      },
-      "countryAr": "السعودية",
-      "countryIso3": "SAU",
-      "lat": 24.711389,
-      "lng": 46.674444,
-      "positionSource": "https://www.wikidata.org/wiki/Q656743",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/264745917",
-        "lat": 24.71138,
-        "lng": 46.674353
-      },
-      "article": "https://en.wikipedia.org/wiki/Kingdom_Centre",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "jeddah-fountain",
-      "nameAr": "نافورة جدة",
-      "nameEn": "King Fahd's Fountain, Jeddah",
-      "telling": [
-        "نافورة الملك فهد",
-        "King Fahd's Fountain"
-      ],
-      "city": {
-        "label": "جدة",
-        "forms": [
-          "Jeddah"
-        ]
-      },
-      "countryAr": "السعودية",
-      "countryIso3": "SAU",
-      "lat": 21.515556,
-      "lng": 39.145,
-      "positionSource": "https://www.wikidata.org/wiki/Q240426",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/3098654094",
-        "lat": 21.51566,
-        "lng": 39.145046
-      },
-      "article": "https://en.wikipedia.org/wiki/King_Fahd%27s_Fountain",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "rijal-almaa",
-      "nameAr": "رجال ألمع، عسير",
-      "nameEn": "Rijal Almaa, Asir",
-      "telling": [
-        "ألمع",
-        "Almaa"
-      ],
-      "city": {
-        "label": "عسير",
-        "forms": [
-          "Asir"
-        ]
-      },
-      "countryAr": "السعودية",
-      "countryIso3": "SAU",
-      "lat": 18.212,
-      "lng": 42.273,
-      "positionSource": "https://www.wikidata.org/wiki/Q12239256",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/7160717585",
-        "lat": 18.212459,
-        "lng": 42.273415
-      },
-      "article": "https://en.wikipedia.org/wiki/Rijal_Almaa",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "kuwait-towers",
-      "nameAr": "أبراج الكويت",
-      "nameEn": "Kuwait Towers",
-      "telling": [
-        "أبراج الكويت",
-        "Kuwait"
-      ],
-      "countryAr": "الكويت",
-      "countryIso3": "KWT",
-      "lat": 29.39,
-      "lng": 48.003056,
-      "positionSource": "https://www.wikidata.org/wiki/Q1335640",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/627399824",
-        "lat": 29.389921,
-        "lng": 48.003287
-      },
-      "article": "https://en.wikipedia.org/wiki/Kuwait_Towers",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "souq-waqif",
-      "nameAr": "سوق واقف، الدوحة",
-      "nameEn": "Souq Waqif, Doha",
-      "telling": [
-        "سوق واقف",
-        "Souq Waqif"
-      ],
-      "city": {
-        "label": "الدوحة",
-        "forms": [
-          "Doha"
-        ]
-      },
-      "countryAr": "قطر",
-      "countryIso3": "QAT",
-      "lat": 25.287384,
-      "lng": 51.533206,
-      "positionSource": "https://www.wikidata.org/wiki/Q4117959",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/43688092",
-        "lat": 25.288229,
-        "lng": 51.533217
-      },
-      "article": "https://en.wikipedia.org/wiki/Souq_Waqif",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "raouche-rock",
-      "nameAr": "صخرة الروشة، بيروت",
-      "nameEn": "Raouche Rock, Beirut",
-      "telling": [
-        "الروشة",
-        "Raouche"
-      ],
-      "city": {
-        "label": "بيروت",
-        "forms": [
-          "Beirut"
-        ]
-      },
-      "countryAr": "لبنان",
-      "countryIso3": "LBN",
-      "lat": 33.88986,
-      "lng": 35.47033,
-      "positionSource": "https://www.wikidata.org/wiki/Q12219879",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/7041296",
-        "lat": 33.890228,
-        "lng": 35.470043
-      },
-      "article": "https://ar.wikipedia.org/wiki/%D8%B5%D8%AE%D8%B1%D8%A9_%D8%A7%D9%84%D8%B1%D9%88%D8%B4%D8%A9",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "aleppo-citadel",
-      "nameAr": "قلعة حلب",
-      "nameEn": "Citadel of Aleppo",
-      "telling": [
-        "قلعة حلب",
-        "Citadel of Aleppo"
-      ],
-      "city": {
-        "label": "حلب",
-        "forms": [
-          "Aleppo"
-        ]
-      },
-      "countryAr": "سوريا",
-      "countryIso3": "SYR",
-      "lat": 36.199167,
-      "lng": 37.1625,
-      "positionSource": "https://www.wikidata.org/wiki/Q206231",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/311591335",
-        "lat": 36.199519,
-        "lng": 37.162919
-      },
-      "article": "https://en.wikipedia.org/wiki/Citadel_of_Aleppo",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "wadi-darbat",
-      "nameAr": "وادي دربات، صلالة",
-      "nameEn": "Wadi Darbat, Salalah",
-      "telling": [
-        "دربات",
-        "Darbat"
-      ],
-      "city": {
-        "label": "صلالة",
-        "forms": [
-          "Salalah"
-        ]
-      },
-      "countryAr": "عُمان",
-      "countryIso3": "OMN",
-      "lat": 17.03089,
-      "lng": 54.43666,
-      "positionSource": "https://www.wikidata.org/wiki/Q12250585",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/320844302",
-        "lat": 17.076145,
-        "lng": 54.43587
-      },
-      "article": "https://ar.wikipedia.org/wiki/%D9%88%D8%A7%D8%AF%D9%8A_%D8%AF%D8%B1%D8%A8%D8%A7%D8%AA",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "jemaa-el-fnaa",
-      "nameAr": "ساحة جامع الفنا، مراكش",
-      "nameEn": "Jemaa el-Fnaa, Marrakesh",
-      "telling": [
-        "الفنا",
-        "جامع الفنا",
-        "Fnaa",
-        "Fna"
-      ],
-      "city": {
-        "label": "مراكش",
-        "forms": [
-          "Marrakesh",
-          "Marrakech"
-        ]
-      },
-      "countryAr": "المغرب",
-      "countryIso3": "MAR",
-      "lat": 31.625971,
-      "lng": -7.989098,
-      "positionSource": "https://www.wikidata.org/wiki/Q258348",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/1132585098",
-        "lat": 31.62583,
-        "lng": -7.988919
-      },
-      "article": "https://en.wikipedia.org/wiki/Jemaa_el-Fnaa",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "sidi-bou-said",
-      "nameAr": "سيدي بوسعيد",
-      "nameEn": "Sidi Bou Said",
-      "telling": [
-        "بوسعيد",
-        "سيدي بو سعيد",
-        "Bou Said"
-      ],
-      "countryAr": "تونس",
-      "countryIso3": "TUN",
-      "lat": 36.869758,
-      "lng": 10.341014,
-      "positionSource": "https://www.wikidata.org/wiki/Q877391",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/relation/7116249",
-        "lat": 36.871094,
-        "lng": 10.349052
-      },
-      "article": "https://en.wikipedia.org/wiki/Sidi_Bou_Said",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "samarra-minaret",
-      "nameAr": "ملوية سامراء",
-      "nameEn": "Malwiya Minaret, Samarra",
-      "telling": [
-        "الملوية",
-        "Malwiya"
-      ],
-      "city": {
-        "label": "سامراء",
-        "forms": [
-          "Samarra"
-        ]
-      },
-      "countryAr": "العراق",
-      "countryIso3": "IRQ",
-      "lat": 34.206195,
-      "lng": 43.87985,
-      "positionSource": "https://www.wikidata.org/wiki/Q593115",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/way/1059875891",
-        "lat": 34.205771,
-        "lng": 43.879769
-      },
-      "article": "https://en.wikipedia.org/wiki/Great_Mosque_of_Samarra",
-      "asOf": "2026-12-22"
-    },
-    {
-      "key": "bab-al-yaman",
-      "nameAr": "باب اليمن، صنعاء القديمة",
-      "nameEn": "Bab al-Yaman, Old Sana'a",
-      "telling": [
-        "باب اليمن",
-        "Bab al-Yaman",
-        "Bab al-Yemen"
-      ],
-      "city": {
-        "label": "صنعاء",
-        "forms": [
-          "Sana'a",
-          "Sanaa"
-        ]
-      },
-      "countryAr": "اليمن",
-      "countryIso3": "YEM",
-      "lat": 15.352647,
-      "lng": 44.213042,
-      "positionSource": "https://www.wikidata.org/wiki/Q110156134",
-      "secondSource": {
-        "url": "https://www.openstreetmap.org/node/7669718692",
-        "lat": 15.351049,
-        "lng": 44.215926
-      },
-      "article": "https://en.wikipedia.org/wiki/Bab_al_Yemen",
-      "asOf": "2026-12-22"
+     "label": "سوق المباركية",
+     "forms": [
+      "المباركية",
+      "Souq Al-Mubarakiya",
+      "Mubarakiya",
+      "Mubarakeya"
+     ]
     }
-  ]
+   ],
+   "clues": [
+    {
+     "text": "عملتهم أغلى من الدولار",
+     "source": "https://en.wikipedia.org/wiki/Kuwaiti_dinar",
+     "quote": "with KD 1 equalling US$3.22"
+    },
+    {
+     "text": "أغلب المسلسلات الخليجية تتصور هنا",
+     "source": "https://en.wikipedia.org/wiki/Culture_of_Kuwait",
+     "quote": "Most Gulf television drama and comedy productions are filmed in Kuwait."
+    },
+    {
+     "text": "تذكرون «باي باي لندن»؟ أبطالها من هنا",
+     "source": "https://ar.wikipedia.org/wiki/%D8%A8%D8%A7%D9%8A_%D8%A8%D8%A7%D9%8A_%D9%84%D9%86%D8%AF%D9%86_(%D9%85%D8%B3%D8%B1%D8%AD%D9%8A%D8%A9)",
+     "quote": "باي باي لندن، مسرحية كويتية كوميدية اجتماعية"
+    }
+   ],
+   "photo": {
+    "nameAr": "سوق المباركية",
+    "nameEn": "Souq Al-Mubarakiya",
+    "article": "https://en.wikipedia.org/wiki/Souq_Al-Mubarakiya",
+    "mustShow": "the old covered market lane with its stalls and shoppers, clear and well lit",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, readable shop signs, portraits on the walls"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "bahrain",
+   "answer": "country",
+   "nameAr": "البحرين",
+   "nameEn": "Bahrain",
+   "countryAr": "البحرين",
+   "countryIso3": "BHR",
+   "article": "https://en.wikipedia.org/wiki/Bahrain",
+   "forbidden": [
+    {
+     "label": "البحرين",
+     "forms": [
+      "بحريني",
+      "بحرينية",
+      "بحرينيين",
+      "بحارنة",
+      "Bahrain",
+      "Bahraini"
+     ]
+    },
+    {
+     "label": "المنامة",
+     "forms": [
+      "منامة",
+      "Manama"
+     ]
+    },
+    {
+     "label": "شجرة الحياة",
+     "forms": [
+      "شجرة الحياة",
+      "Tree of Life"
+     ]
+    },
+    {
+     "label": "الجسر",
+     "forms": [
+      "جسر",
+      "جسر الملك فهد",
+      "كوبري",
+      "Causeway",
+      "bridge"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "زمان الكل كان يدوّر لؤلؤها",
+     "source": "https://en.wikipedia.org/wiki/Bahrain",
+     "quote": "It has been famed since antiquity for its pearl fisheries, which were considered the best in the world into the 19th century."
+    },
+    {
+     "text": "الدولة كلها جزر",
+     "source": "https://en.wikipedia.org/wiki/Bahrain",
+     "quote": "the country comprises a small archipelago of 33 natural islands"
+    },
+    {
+     "text": "تعالوا من الخبر بالسيارة، الطريق كله فوق البحر",
+     "source": "https://en.wikipedia.org/wiki/King_Fahd_Causeway",
+     "quote": "is a 25-kilometre (15.5-mile) link connecting Khobar, Saudi Arabia, with Jasra, Bahrain, across the Gulf of Bahrain"
+    }
+   ],
+   "photo": {
+    "nameAr": "شجرة الحياة",
+    "nameEn": "Tree of Life, Bahrain",
+    "article": "https://en.wikipedia.org/wiki/Tree_of_Life_(Bahrain)",
+    "mustShow": "one big wide green tree standing alone in open sandy desert",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other trees close to it, the information board, a crowd hiding the trunk"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "qatar",
+   "answer": "country",
+   "nameAr": "قطر",
+   "nameEn": "Qatar",
+   "countryAr": "قطر",
+   "countryIso3": "QAT",
+   "article": "https://en.wikipedia.org/wiki/Qatar",
+   "forbidden": [
+    {
+     "label": "قطر",
+     "forms": [
+      "قطري",
+      "قطرية",
+      "قطريين",
+      "Qatar",
+      "Qatari"
+     ]
+    },
+    {
+     "label": "الدوحة",
+     "forms": [
+      "دوحة",
+      "Doha"
+     ]
+    },
+    {
+     "label": "سوق واقف",
+     "forms": [
+      "سوق واقف",
+      "Souq Waqif",
+      "Souk Waqif"
+     ]
+    },
+    {
+     "label": "كأس العالم",
+     "forms": [
+      "المونديال",
+      "مونديال",
+      "World Cup"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الغدا مجبوس، مثل باقي الخليج",
+     "source": "https://en.wikipedia.org/wiki/Kabsa",
+     "quote": "It is commonly regarded as a national dish in all the countries of the Gulf Cooperation Council."
+    },
+    {
+     "text": "حدودها بالبر مع دولة وحدة بس",
+     "source": "https://en.wikipedia.org/wiki/Qatar",
+     "quote": "it shares its sole land border with Saudi Arabia to the south"
+    },
+    {
+     "text": "ميسي لبس البشت هنا",
+     "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+     "quote": "Messi was given a bisht to wear by the Emir prior to the trophy celebration"
+    }
+   ],
+   "photo": {
+    "nameAr": "سوق واقف",
+    "nameEn": "Souq Waqif",
+    "article": "https://en.wikipedia.org/wiki/Souq_Waqif",
+    "mustShow": "the old-style market lane of Souq Waqif: mud-coloured walls, wooden beams, stalls and people walking",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, shop signs that say Doha or Qatar, the modern skyline"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "oman",
+   "answer": "country",
+   "nameAr": "عُمان",
+   "nameEn": "Oman",
+   "countryAr": "عُمان",
+   "countryIso3": "OMN",
+   "article": "https://en.wikipedia.org/wiki/Oman",
+   "forbidden": [
+    {
+     "label": "عُمان",
+     "forms": [
+      "عماني",
+      "عمانية",
+      "عمانيين",
+      "Oman",
+      "Omani"
+     ]
+    },
+    {
+     "label": "مسقط",
+     "forms": [
+      "Muscat"
+     ]
+    },
+    {
+     "label": "صلالة",
+     "forms": [
+      "وادي دربات",
+      "دربات",
+      "ظفار",
+      "Salalah",
+      "Wadi Darbat",
+      "Darbat",
+      "Dhofar"
+     ]
+    },
+    {
+     "label": "السلطنة",
+     "forms": [
+      "سلطنة",
+      "سلطان",
+      "السلطان",
+      "Sultanate",
+      "Sultan"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "القهوة هنا ما تجي إلا ومعها حلوى",
+     "source": "https://en.wikipedia.org/wiki/Omani_cuisine",
+     "quote": "Kahwa is an Omani coffee mixed with cardamom powder, often served as a symbol of hospitality. It is typically served with dates and Omani halwa."
+    },
+    {
+     "text": "المعاريس يحطون خنجر بالحزام",
+     "source": "https://en.wikipedia.org/wiki/Khanjar",
+     "quote": "worn only for formal events and ceremonies – such as weddings, parades, meetings"
+    },
+    {
+     "text": "عز الصيف وعندنا ضباب ورذاذ! الخليج كله هنا",
+     "source": "https://en.wikipedia.org/wiki/Salalah",
+     "quote": "Salalah is very cloudy and foggy during the Monsoon of South Asia months of July and August"
+    }
+   ],
+   "photo": {
+    "nameAr": "وادي دربات",
+    "nameEn": "Wadi Darbat",
+    "article": "https://ar.wikipedia.org/wiki/%D9%88%D8%A7%D8%AF%D9%8A_%D8%AF%D8%B1%D8%A8%D8%A7%D8%AA",
+    "mustShow": "Wadi Darbat in the khareef season: green hills, waterfall or turquoise pools, camels or trees beside the water",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the dry brown valley outside the season"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "yemen",
+   "answer": "country",
+   "nameAr": "اليمن",
+   "nameEn": "Yemen",
+   "countryAr": "اليمن",
+   "countryIso3": "YEM",
+   "article": "https://en.wikipedia.org/wiki/Yemen",
+   "forbidden": [
+    {
+     "label": "اليمن",
+     "forms": [
+      "يمني",
+      "يمنية",
+      "يمنيين",
+      "Yemen",
+      "Yemeni"
+     ]
+    },
+    {
+     "label": "صنعاء",
+     "forms": [
+      "صنعاء القديمة",
+      "صنعا",
+      "صنعاني",
+      "Sanaa",
+      "Sana'a"
+     ]
+    },
+    {
+     "label": "المندي",
+     "forms": [
+      "مندي",
+      "Mandi"
+     ]
+    },
+    {
+     "label": "سقطرى",
+     "forms": [
+      "سوقطرى",
+      "سقطرا",
+      "Socotra"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "البيوت القديمة هنا عالية كأنها عماير، وكلها زخارف",
+     "source": "https://en.wikipedia.org/wiki/Old_City_of_Sanaa",
+     "quote": "Many of the houses resemble ancient skyscrapers, reaching several stories high"
+    },
+    {
+     "text": "قهوة الموكا ماخذة اسمها من ميناء هنا",
+     "source": "https://en.wikipedia.org/wiki/Mokha",
+     "quote": "the city gave its name to Mocha coffee"
+    },
+    {
+     "text": "الفحسة وصلت تغلي بقدر الحجر",
+     "source": "https://ar.wikipedia.org/wiki/%D9%81%D8%AD%D8%B3%D8%A9_(%D8%B7%D8%B9%D8%A7%D9%85)",
+     "quote": "حيث تقدم الوجبة وهي تفور (تغلي)"
+    }
+   ],
+   "photo": {
+    "nameAr": "صنعاء القديمة",
+    "nameEn": "Old City of Sana'a",
+    "article": "https://en.wikipedia.org/wiki/Sanaa",
+    "mustShow": "the tall brown brick tower houses of old Sanaa with white patterns around the windows",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, damaged or destroyed houses, soldiers, weapons, the mud towers of Shibam"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "iraq",
+   "answer": "country",
+   "nameAr": "العراق",
+   "nameEn": "Iraq",
+   "countryAr": "العراق",
+   "countryIso3": "IRQ",
+   "article": "https://en.wikipedia.org/wiki/Iraq",
+   "forbidden": [
+    {
+     "label": "العراق",
+     "forms": [
+      "عراقي",
+      "عراقية",
+      "عراقيين",
+      "Iraq",
+      "Iraqi"
+     ]
+    },
+    {
+     "label": "بغداد",
+     "forms": [
+      "بغدادي",
+      "بغدادية",
+      "Baghdad"
+     ]
+    },
+    {
+     "label": "الملوية",
+     "forms": [
+      "ملوية",
+      "سامراء",
+      "سامرا",
+      "Malwiya",
+      "Samarra"
+     ]
+    },
+    {
+     "label": "كاظم الساهر",
+     "forms": [
+      "كاظم",
+      "الساهر",
+      "القيصر",
+      "Kadim",
+      "Kazem",
+      "Al Saher"
+     ]
+    },
+    {
+     "label": "المسقوف",
+     "forms": [
+      "مسقوف",
+      "سمك مسقوف",
+      "Masgouf"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "العصر يقفلون الدكان عشان الشاي والسوالف",
+     "source": "https://en.wikipedia.org/wiki/Culture_of_Iraq",
+     "quote": "it is a common practice for shopkeepers to retreat into the back with close friends to sip tea over gossip"
+    },
+    {
+     "text": "دجلة والفرات، الاثنين يمرون من هنا",
+     "source": "https://en.wikipedia.org/wiki/Euphrates",
+     "quote": "the Euphrates flows through Syria and Iraq to join the Tigris in the Shatt al-Arab in Iraq"
+    },
+    {
+     "text": "أول سؤال جاني: شكو ماكو؟",
+     "source": "https://ar.wikipedia.org/wiki/%D9%84%D9%87%D8%AC%D8%A9_%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF%D9%8A%D8%A9",
+     "quote": "أكو: يوجد، وعكسها: ماكو: بمعنى لا يوجد."
+    }
+   ],
+   "photo": {
+    "nameAr": "الملوية",
+    "nameEn": "Samarra minaret",
+    "article": "https://en.wikipedia.org/wiki/Samarra",
+    "mustShow": "the whole sand-coloured spiral minaret with the ramp winding around it to the top",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, soldiers, the similar small spiral minaret of Ibn Tulun in Cairo or of the Fanar in Doha"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "syria",
+   "answer": "country",
+   "nameAr": "سوريا",
+   "nameEn": "Syria",
+   "countryAr": "سوريا",
+   "countryIso3": "SYR",
+   "article": "https://en.wikipedia.org/wiki/Syria",
+   "forbidden": [
+    {
+     "label": "سوريا",
+     "forms": [
+      "سورية",
+      "سوري",
+      "سوريين",
+      "Syria",
+      "Syrian"
+     ]
+    },
+    {
+     "label": "دمشق",
+     "forms": [
+      "الشام",
+      "شامي",
+      "شامية",
+      "شوام",
+      "دمشقي",
+      "Damascus",
+      "Sham"
+     ]
+    },
+    {
+     "label": "حلب",
+     "forms": [
+      "قلعة حلب",
+      "حلبي",
+      "حلبية",
+      "Aleppo",
+      "Citadel of Aleppo"
+     ]
+    },
+    {
+     "label": "باب الحارة",
+     "forms": [
+      "باب الحارة",
+      "Bab al-Hara",
+      "Bab Al Hara"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "ريحة الياسمين بكل زاوية",
+     "source": "https://en.wikipedia.org/wiki/Jasmine",
+     "quote": "The Syrian city Damascus is called the City of Jasmine."
+    },
+    {
+     "text": "البوظة هنا يدقونها بالمدقة لين تمط",
+     "source": "https://en.wikipedia.org/wiki/Booza",
+     "quote": "It is traditionally made through a process of pounding and stretching in a freezer drum"
+    },
+    {
+     "text": "العقيد أبو شهاب يسلّم عليكم",
+     "source": "https://en.wikipedia.org/wiki/Bab_Al-Hara",
+     "quote": "Abu Shehab – Samer al-Masry (He becomes the leader in Hara"
+    }
+   ],
+   "photo": {
+    "nameAr": "قلعة حلب",
+    "nameEn": "Aleppo citadel",
+    "article": "https://en.wikipedia.org/wiki/Citadel_of_Aleppo",
+    "mustShow": "the hilltop citadel with its big stone gate and the arched stone bridge leading up to it",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, war damage, soldiers, posters of leaders"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "lebanon",
+   "answer": "country",
+   "nameAr": "لبنان",
+   "nameEn": "Lebanon",
+   "countryAr": "لبنان",
+   "countryIso3": "LBN",
+   "article": "https://en.wikipedia.org/wiki/Lebanon",
+   "forbidden": [
+    {
+     "label": "لبنان",
+     "forms": [
+      "لبناني",
+      "لبنانية",
+      "لبنانيين",
+      "Lebanon",
+      "Lebanese"
+     ]
+    },
+    {
+     "label": "بيروت",
+     "forms": [
+      "بيروتي",
+      "بيروتية",
+      "Beirut"
+     ]
+    },
+    {
+     "label": "الروشة",
+     "forms": [
+      "صخرة الروشة",
+      "Raouche",
+      "Pigeon Rocks"
+     ]
+    },
+    {
+     "label": "فيروز",
+     "forms": [
+      "Fairuz",
+      "Fayrouz"
+     ]
+    },
+    {
+     "label": "شجرة الأرز",
+     "forms": [
+      "الأرزة",
+      "أرزة",
+      "Cedar",
+      "cedars"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الفطور مناقيش زعتر",
+     "source": "https://en.wikipedia.org/wiki/Manakish",
+     "quote": "is a popular Levantine pastry, consisting of dough topped with za'atar"
+    },
+    {
+     "text": "الصبح نتزلج على الثلج، والعصر عند البحر",
+     "source": "https://en.wikipedia.org/wiki/Skiing_in_Lebanon",
+     "quote": "it is sometimes possible to snow ski in the morning and drive to the coast in the afternoon to water ski"
+    },
+    {
+     "text": "سلّموا علي ثلاث مرات: هاي، كيفك، سافا؟",
+     "source": "https://en.wikipedia.org/wiki/Lebanese_Arabic",
+     "quote": "it is not uncommon for Lebanese people to code-switch between or mix Lebanese Arabic, French, and English in their daily speech"
+    }
+   ],
+   "photo": {
+    "nameAr": "صخرة الروشة",
+    "nameEn": "Raouche",
+    "article": "https://ar.wikipedia.org/wiki/%D8%B5%D8%AE%D8%B1%D8%A9_%D8%A7%D9%84%D8%B1%D9%88%D8%B4%D8%A9",
+    "mustShow": "the two tall sea rocks off the coast, the big one with the natural arch, seen from the seafront",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, a Lebanese flag or a banner on the rock"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "jordan",
+   "answer": "country",
+   "nameAr": "الأردن",
+   "nameEn": "Jordan",
+   "countryAr": "الأردن",
+   "countryIso3": "JOR",
+   "article": "https://en.wikipedia.org/wiki/Jordan",
+   "forbidden": [
+    {
+     "label": "الأردن",
+     "forms": [
+      "أردني",
+      "أردنية",
+      "أردنيين",
+      "أردنيات",
+      "Jordan",
+      "Jordanian"
+     ]
+    },
+    {
+     "label": "عمّان",
+     "forms": [
+      "عمان",
+      "Amman"
+     ]
+    },
+    {
+     "label": "البتراء",
+     "forms": [
+      "البترا",
+      "وادي موسى",
+      "Petra",
+      "Wadi Musa"
+     ]
+    },
+    {
+     "label": "المنسف",
+     "forms": [
+      "منسف",
+      "مناسف",
+      "جميد",
+      "الجميد",
+      "Mansaf"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الطاولة مليانة مقبلات: لبنة ومتبّل وزيتون",
+     "source": "https://en.wikipedia.org/wiki/Culture_of_Jordan",
+     "quote": "A successful mezze must of course have koubba maqliya, labaneh, baba ghanoush, tabbouleh, olives and pickles."
+    },
+    {
+     "text": "نزلت البحر وطفيت لحالي، ما حركت يد",
+     "source": "https://en.wikipedia.org/wiki/Dead_Sea",
+     "quote": "Anyone can easily float in the Dead Sea because of natural buoyancy."
+    },
+    {
+     "text": "منتخبهم اسمه النشامى",
+     "source": "https://ar.wikipedia.org/wiki/%D9%85%D9%86%D8%AA%D8%AE%D8%A8_%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86_%D9%84%D9%83%D8%B1%D8%A9_%D8%A7%D9%84%D9%82%D8%AF%D9%85",
+     "quote": "في تصفيات كأس العالم 2014 وصل النشامى لأول مرة إلى الملحق العالمي"
+    }
+   ],
+   "photo": {
+    "nameAr": "البتراء",
+    "nameEn": "Petra Treasury",
+    "article": "https://en.wikipedia.org/wiki/Petra",
+    "mustShow": "the Treasury of Petra: the tall pink carved front with columns, cut into the cliff",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the tombs of Hegra in AlUla, a sign with the name"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "sudan",
+   "answer": "country",
+   "nameAr": "السودان",
+   "nameEn": "Sudan",
+   "countryAr": "السودان",
+   "countryIso3": "SDN",
+   "article": "https://en.wikipedia.org/wiki/Sudan",
+   "forbidden": [
+    {
+     "label": "السودان",
+     "forms": [
+      "سوداني",
+      "سودانية",
+      "سودانيين",
+      "Sudan",
+      "Sudanese"
+     ]
+    },
+    {
+     "label": "الخرطوم",
+     "forms": [
+      "خرطوم",
+      "Khartoum"
+     ]
+    },
+    {
+     "label": "الأهرامات",
+     "forms": [
+      "أهرامات مروي",
+      "مروي",
+      "أهرام",
+      "هرم",
+      "الأهرام",
+      "Pyramids",
+      "pyramid",
+      "Meroe"
+     ]
+    },
+    {
+     "label": "الزول",
+     "forms": [
+      "زول",
+      "يا زول",
+      "Zol"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "وصلت العرس وعطوني كركديه",
+     "source": "https://en.wikipedia.org/wiki/Hibiscus_tea",
+     "quote": "In Egypt and Sudan, wedding celebrations are traditionally toasted with a glass of hibiscus tea."
+    },
+    {
+     "text": "النيل الأزرق والنيل الأبيض يلتقون هنا",
+     "source": "https://en.wikipedia.org/wiki/Nile",
+     "quote": "The two rivers meet at the Sudanese capital, Khartoum."
+    },
+    {
+     "text": "عندهم هلال بعد، بس غريمه المريخ مو النصر",
+     "source": "https://en.wikipedia.org/wiki/Al_Merrikh_SC",
+     "quote": "The club has a fierce rivalry with Al-Hilal"
+    }
+   ],
+   "photo": {
+    "nameAr": "أهرامات مروي",
+    "nameEn": "Meroe Sudan",
+    "article": "https://en.wikipedia.org/wiki/Pyramids_of_Mero%C3%AB",
+    "mustShow": "a group of small, narrow, steep pyramids on orange sand dunes, several with little entrance chapels",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the big pyramids of Giza, the Sphinx"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "libya",
+   "answer": "country",
+   "nameAr": "ليبيا",
+   "nameEn": "Libya",
+   "countryAr": "ليبيا",
+   "countryIso3": "LBY",
+   "article": "https://en.wikipedia.org/wiki/Libya",
+   "forbidden": [
+    {
+     "label": "ليبيا",
+     "forms": [
+      "ليبي",
+      "ليبية",
+      "ليبيين",
+      "Libya",
+      "Libyan"
+     ]
+    },
+    {
+     "label": "طرابلس",
+     "forms": [
+      "Tripoli"
+     ]
+    },
+    {
+     "label": "لبدة",
+     "forms": [
+      "لبدة الكبرى",
+      "Leptis Magna",
+      "Leptis",
+      "Lepcis"
+     ]
+    },
+    {
+     "label": "عمر المختار",
+     "forms": [
+      "المختار",
+      "Omar Mukhtar",
+      "Omar Al Mukhtar"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الشاي ثقيل، ومعه فول محمص",
+     "source": "https://en.wikipedia.org/wiki/Libyan_cuisine",
+     "quote": "the Libyan tea is a thick beverage served in a small glass, often accompanied by peanuts"
+    },
+    {
+     "text": "الغدا مكرونة حارة، كلها بقدر واحد",
+     "source": "https://en.wikipedia.org/wiki/Libyan_cuisine",
+     "quote": "Macarona imbakbaka, a one-pot pasta dish cooked in a spiced tomato-based sauce with meat, is widely consumed"
+    },
+    {
+     "text": "فيلم «أسد الصحراء» عن بطل من هنا",
+     "source": "https://en.wikipedia.org/wiki/Lion_of_the_Desert",
+     "quote": "starring Anthony Quinn as Libyan tribal leader Omar Mukhtar"
+    }
+   ],
+   "photo": {
+    "nameAr": "لبدة الكبرى",
+    "nameEn": "Leptis Magna",
+    "article": "https://en.wikipedia.org/wiki/Leptis_Magna",
+    "mustShow": "the Roman theatre of Leptis Magna with its half circle of stone seats and columns, the sea behind",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the Colosseum or other Roman theatres"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "tunisia",
+   "answer": "country",
+   "nameAr": "تونس",
+   "nameEn": "Tunisia",
+   "countryAr": "تونس",
+   "countryIso3": "TUN",
+   "article": "https://en.wikipedia.org/wiki/Tunisia",
+   "forbidden": [
+    {
+     "label": "تونس",
+     "forms": [
+      "تونسي",
+      "تونسية",
+      "تونسيين",
+      "توانسة",
+      "Tunisia",
+      "Tunisian",
+      "Tunis"
+     ]
+    },
+    {
+     "label": "سيدي بوسعيد",
+     "forms": [
+      "سيدي بو سعيد",
+      "بوسعيد",
+      "Sidi Bou Said"
+     ]
+    },
+    {
+     "label": "قرطاج",
+     "forms": [
+      "نسور قرطاج",
+      "قرطاجة",
+      "Carthage"
+     ]
+    },
+    {
+     "label": "الهريسة",
+     "forms": [
+      "هريسة",
+      "Harissa"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الغدا كسكسي",
+     "source": "https://en.wikipedia.org/wiki/Couscous",
+     "quote": "Couscous is a staple food throughout the Maghrebi cuisines of Algeria, Tunisia, Mauritania, Morocco, and Libya."
+    },
+    {
+     "text": "صوّروا أفلام «حرب النجوم» بصحراها",
+     "source": "https://en.wikipedia.org/wiki/Tunisia",
+     "quote": "Tunisia was a shooting location for five films of the Star Wars film franchise"
+    },
+    {
+     "text": "صابر الرباعي من هنا: سيدي منصور يا بابا",
+     "source": "https://en.wikipedia.org/wiki/Sidi_Mansour_(song)",
+     "quote": "is a traditional song from Tunisia with widespread recognition"
+    }
+   ],
+   "photo": {
+    "nameAr": "سيدي بوسعيد",
+    "nameEn": "Sidi Bou Said",
+    "article": "https://en.wikipedia.org/wiki/Sidi_Bou_Said",
+    "mustShow": "a street of white houses with bright blue doors and windows above the sea",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the all-blue streets of Chefchaouen, Santorini in Greece"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "algeria",
+   "answer": "country",
+   "nameAr": "الجزائر",
+   "nameEn": "Algeria",
+   "countryAr": "الجزائر",
+   "countryIso3": "DZA",
+   "article": "https://en.wikipedia.org/wiki/Algeria",
+   "forbidden": [
+    {
+     "label": "الجزائر",
+     "forms": [
+      "الجزاير",
+      "جزائري",
+      "جزايري",
+      "جزائرية",
+      "جزائريين",
+      "جزايريين",
+      "Algeria",
+      "Algerian",
+      "Algiers"
+     ]
+    },
+    {
+     "label": "مقام الشهيد",
+     "forms": [
+      "مقام الشهيد",
+      "Maqam Echahid",
+      "Martyrs' Memorial"
+     ]
+    },
+    {
+     "label": "محرز",
+     "forms": [
+      "رياض محرز",
+      "Mahrez",
+      "Riyad Mahrez"
+     ]
+    },
+    {
+     "label": "محاربي الصحراء",
+     "forms": [
+      "محاربو الصحراء",
+      "Desert Warriors",
+      "Fennecs"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "أتكلم عربي ويردون علي نصه فرنسي",
+     "source": "https://en.wikipedia.org/wiki/Algeria",
+     "quote": "French is also influential, although it has no official status"
+    },
+    {
+     "text": "أهل زيدان من هنا",
+     "source": "https://en.wikipedia.org/wiki/Zinedine_Zidane",
+     "quote": "He is the youngest of five siblings born to Algerian parents"
+    },
+    {
+     "text": "الشاب خالد من هنا: دي دي، دي دي",
+     "source": "https://en.wikipedia.org/wiki/Didi_(song)",
+     "quote": "is an Arabic raï song written and performed by Algerian singer and musician Khaled"
+    }
+   ],
+   "photo": {
+    "nameAr": "مقام الشهيد",
+    "nameEn": "Maqam Echahid",
+    "article": "https://en.wikipedia.org/wiki/Maqam_Echahid",
+    "mustShow": "the huge concrete monument of three standing palm leaves that meet at the top, seen whole",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, writing on the monument, a military ceremony"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "morocco",
+   "answer": "country",
+   "nameAr": "المغرب",
+   "nameEn": "Morocco",
+   "countryAr": "المغرب",
+   "countryIso3": "MAR",
+   "article": "https://en.wikipedia.org/wiki/Morocco",
+   "forbidden": [
+    {
+     "label": "المغرب",
+     "forms": [
+      "مغربي",
+      "مغربية",
+      "مغاربة",
+      "مغربيات",
+      "Morocco",
+      "Moroccan"
+     ]
+    },
+    {
+     "label": "الرباط",
+     "forms": [
+      "Rabat"
+     ]
+    },
+    {
+     "label": "مراكش",
+     "forms": [
+      "ساحة جامع الفنا",
+      "جامع الفنا",
+      "الفنا",
+      "مراكشي",
+      "Marrakesh",
+      "Marrakech",
+      "Jemaa el-Fnaa"
+     ]
+    },
+    {
+     "label": "الطاجين",
+     "forms": [
+      "طاجين",
+      "طجين",
+      "Tagine",
+      "Tajine"
+     ]
+    },
+    {
+     "label": "أسود الأطلس",
+     "forms": [
+      "الأطلس",
+      "Atlas Lions",
+      "Atlas"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "يصبون شاي النعناع من فوق وما ينكب",
+     "source": "https://en.wikipedia.org/wiki/Maghrebi_mint_tea",
+     "quote": "It is poured into glasses from high above"
+    },
+    {
+     "text": "فيها مدينة بيوتها كلها زرقا",
+     "source": "https://en.wikipedia.org/wiki/Chefchaouen",
+     "quote": "is noted for its buildings in shades of blue, for which it is nicknamed the \"Blue City\""
+    },
+    {
+     "text": "أول منتخب عربي يوصل نص نهائي كأس العالم",
+     "source": "https://en.wikipedia.org/wiki/Morocco_national_football_team",
+     "quote": "Morocco became the first African and first Arab team to reach a World Cup semi-final"
+    }
+   ],
+   "photo": {
+    "nameAr": "ساحة جامع الفنا",
+    "nameEn": "Jemaa el-Fnaa",
+    "article": "https://en.wikipedia.org/wiki/Jemaa_el-Fnaa",
+    "mustShow": "the big square at dusk full of food stalls, smoke, lights and crowds, seen from a roof",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, snake or monkey handling close up"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "mauritania",
+   "answer": "country",
+   "nameAr": "موريتانيا",
+   "nameEn": "Mauritania",
+   "countryAr": "موريتانيا",
+   "countryIso3": "MRT",
+   "article": "https://en.wikipedia.org/wiki/Mauritania",
+   "forbidden": [
+    {
+     "label": "موريتانيا",
+     "forms": [
+      "موريتاني",
+      "موريتانية",
+      "موريتانيين",
+      "Mauritania",
+      "Mauritanian"
+     ]
+    },
+    {
+     "label": "نواكشوط",
+     "forms": [
+      "نواكشوط",
+      "Nouakchott"
+     ]
+    },
+    {
+     "label": "شنقيط",
+     "forms": [
+      "مسجد شنقيط",
+      "شنقيطي",
+      "شناقطة",
+      "الشناقطة",
+      "Chinguetti"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الشاي هنا ثلاث كاسات، مو وحدة",
+     "source": "https://en.wikipedia.org/wiki/Maghrebi_mint_tea",
+     "quote": "Traditionally, the tea is served three times."
+    },
+    {
+     "text": "قطار حديد يقطع الصحراء، طوله يوصل 3 كيلو",
+     "source": "https://en.wikipedia.org/wiki/Mauritania_Railway",
+     "quote": "Trains on the railway are up to 3 km (1.9 mi) in length"
+    },
+    {
+     "text": "يسمونها بلد المليون شاعر",
+     "source": "https://ar.wikipedia.org/wiki/%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B1%D9%81%D9%8A%D8%B9_%D8%A7%D9%84%D8%B4%D9%86%D9%82%D9%8A%D8%B7%D9%8A",
+     "quote": "عائلة علم قدمت بلد المليون شاعر موريتانيا"
+    }
+   ],
+   "photo": {
+    "nameAr": "مسجد شنقيط",
+    "nameEn": "Chinguetti Mosque",
+    "article": "https://en.wikipedia.org/wiki/Chinguetti_Mosque",
+    "mustShow": "the old stone mosque with its square stone minaret, sand all around it",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, mud mosques of Mali such as Djenne and Timbuktu"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "somalia",
+   "answer": "country",
+   "nameAr": "الصومال",
+   "nameEn": "Somalia",
+   "countryAr": "الصومال",
+   "countryIso3": "SOM",
+   "article": "https://en.wikipedia.org/wiki/Somalia",
+   "forbidden": [
+    {
+     "label": "الصومال",
+     "forms": [
+      "صومالي",
+      "صومالية",
+      "صوماليين",
+      "Somalia",
+      "Somali"
+     ]
+    },
+    {
+     "label": "مقديشو",
+     "forms": [
+      "مقديشو",
+      "مقدشو",
+      "Mogadishu"
+     ]
+    },
+    {
+     "label": "القرن الأفريقي",
+     "forms": [
+      "القرن الافريقي",
+      "Horn of Africa"
+     ]
+    },
+    {
+     "label": "القراصنة",
+     "forms": [
+      "قراصنة",
+      "قرصان",
+      "قرصنة",
+      "pirates",
+      "pirate",
+      "piracy"
+     ]
+    },
+    {
+     "label": "شاطئ ليدو",
+     "forms": [
+      "ليدو",
+      "الليدو",
+      "Liido",
+      "Lido"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "اللبان يطلع من شجرها",
+     "source": "https://en.wikipedia.org/wiki/Frankincense",
+     "quote": "Boswellia frereana grows in northern Somalia."
+    },
+    {
+     "text": "الرز يجي ومعه موزة، وتنأكل معه",
+     "source": "https://en.wikipedia.org/wiki/Somali_cuisine",
+     "quote": "it is often served with a banana"
+    },
+    {
+     "text": "الخروف البربري اللي نعرفه أصله من هنا",
+     "source": "https://ar.wikipedia.org/wiki/%D8%AE%D8%B1%D9%88%D9%81_%D8%B5%D9%88%D9%85%D8%A7%D9%84%D9%8A",
+     "quote": "والمعروفة أحيانًا باسم البربري ذو الرأس الأسود، هو خروف شعر موطنه الأصلي الصومال"
+    }
+   ],
+   "photo": {
+    "nameAr": "شاطئ ليدو، مقديشو",
+    "nameEn": "Liido Beach",
+    "article": "https://en.wikipedia.org/wiki/Lido_Beach,_Mogadishu",
+    "mustShow": "a long flat sandy beach with white and yellow seafront buildings behind it and a few people walking, by day or at sunset",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, soldiers, weapons, damaged buildings, swimmers close up"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "djibouti",
+   "answer": "country",
+   "nameAr": "جيبوتي",
+   "nameEn": "Djibouti",
+   "countryAr": "جيبوتي",
+   "countryIso3": "DJI",
+   "article": "https://en.wikipedia.org/wiki/Djibouti",
+   "forbidden": [
+    {
+     "label": "جيبوتي",
+     "forms": [
+      "جيبوتية",
+      "جيبوتيين",
+      "Djibouti",
+      "Djiboutian"
+     ]
+    },
+    {
+     "label": "بحيرة عسل",
+     "forms": [
+      "عسل",
+      "العسل",
+      "Lake Assal",
+      "Assal"
+     ]
+    },
+    {
+     "label": "القرن الأفريقي",
+     "forms": [
+      "القرن الافريقي",
+      "Horn of Africa"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الملح مغطي الأرض كأنه ثلج",
+     "source": "https://en.wikipedia.org/wiki/Lake_Assal_(Djibouti)",
+     "quote": "which is a large expanse of salt"
+    },
+    {
+     "text": "العربي والفرنسي، الاثنين رسمي هنا",
+     "source": "https://en.wikipedia.org/wiki/Djibouti",
+     "quote": "French and Arabic are its two official languages"
+    },
+    {
+     "text": "باب المندب قدامنا، وحنا من جهة أفريقيا",
+     "source": "https://en.wikipedia.org/wiki/Bab_al-Mandab_Strait",
+     "quote": "between Yemen on the Arabian Peninsula and Djibouti and Eritrea in the Horn of Africa"
+    }
+   ],
+   "photo": {
+    "nameAr": "بحيرة عسل",
+    "nameEn": "Lake Assal",
+    "article": "https://en.wikipedia.org/wiki/Lake_Assal_(Djibouti)",
+    "mustShow": "the white salt shore and the bright turquoise water, dark hills behind",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the Dead Sea, a sign board"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "comoros",
+   "answer": "country",
+   "nameAr": "جزر القمر",
+   "nameEn": "Comoros",
+   "countryAr": "جزر القمر",
+   "countryIso3": "COM",
+   "article": "https://en.wikipedia.org/wiki/Comoros",
+   "forbidden": [
+    {
+     "label": "جزر القمر",
+     "forms": [
+      "القمر",
+      "قمري",
+      "قمرية",
+      "قمريين",
+      "Comoros",
+      "Comorian"
+     ]
+    },
+    {
+     "label": "موروني",
+     "forms": [
+      "Moroni"
+     ]
+    },
+    {
+     "label": "بركان كارتالا",
+     "forms": [
+      "بركان",
+      "البركان",
+      "براكين",
+      "كارتالا",
+      "القرطالة",
+      "Karthala",
+      "volcano"
+     ]
+    },
+    {
+     "label": "مدغشقر",
+     "forms": [
+      "Madagascar"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "ريحة القرنفل والفانيلا بالجو",
+     "source": "https://en.wikipedia.org/wiki/Comoros",
+     "quote": "ylang-ylang and other perfume plants, vanilla, cloves, coffee, cocoa beans, and sisal were introduced"
+    },
+    {
+     "text": "المحيط حولنا من كل جهة",
+     "source": "https://en.wikipedia.org/wiki/Comoros",
+     "quote": "The archipelago is situated in the Indian Ocean"
+    },
+    {
+     "text": "الدولة العربية الوحيدة اللي كلها تحت خط الاستواء",
+     "source": "https://en.wikipedia.org/wiki/Comoros",
+     "quote": "The Comoros is the only country of the Arab League which is entirely in the Southern Hemisphere."
+    }
+   ],
+   "photo": {
+    "nameAr": "بركان كارتالا",
+    "nameEn": "Karthala",
+    "article": "https://en.wikipedia.org/wiki/Mount_Karthala",
+    "mustShow": "the wide crater of the Karthala volcano seen from its rim or from the air",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the volcano of Reunion island, Mount Kilimanjaro"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "burj-khalifa",
+   "answer": "landmark",
+   "nameAr": "برج خليفة، دبي",
+   "nameEn": "Burj Khalifa, Dubai",
+   "telling": [
+    "خليفة",
+    "Khalifa"
+   ],
+   "city": {
+    "label": "دبي",
+    "forms": [
+     "Dubai"
+    ]
+   },
+   "countryAr": "الإمارات",
+   "countryIso3": "ARE",
+   "lat": 25.197222,
+   "lng": 55.274167,
+   "positionSource": "https://www.wikidata.org/wiki/Q12495",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/446646206",
+    "lat": 25.197034,
+    "lng": 55.274133
+   },
+   "article": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "forbidden": [
+    {
+     "label": "برج خليفة",
+     "forms": [
+      "خليفة",
+      "برج",
+      "أبراج",
+      "البرج",
+      "Burj Khalifa",
+      "Khalifa",
+      "tower",
+      "برجين",
+      "برجان",
+      "برجا",
+      "بروج",
+      "ناطحة",
+      "ناطحات",
+      "towers",
+      "skyscraper"
+     ]
+    },
+    {
+     "label": "دبي",
+     "forms": [
+      "Dubai"
+     ]
+    },
+    {
+     "label": "الإمارات",
+     "forms": [
+      "إماراتي",
+      "إماراتية",
+      "إماراتيين",
+      "UAE",
+      "Emirates",
+      "Emirati",
+      "إماراتيات"
+     ]
+    },
+    {
+     "label": "أطول مبنى",
+     "forms": [
+      "أطول",
+      "الأطول",
+      "tallest"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "المصعد هنا مشواره نص كيلو لفوق",
+     "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+     "quote": "longest travel distance elevators: 504 m"
+    },
+    {
+     "text": "المول اللي جنبنا فيه حوض أسماك أعلى من بيت",
+     "source": "https://en.wikipedia.org/wiki/Dubai_Aquarium_and_Underwater_Zoo",
+     "quote": "It has the largest glass tank viewing panel at 107 feet wide and 27 feet tall."
+    },
+    {
+     "text": "توم كروز تعلّق بهالمبنى من برا",
+     "source": "https://en.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Ghost_Protocol",
+     "quote": "he was securely attached to the Burj Khalifa at all times by multiple cables"
+    }
+   ],
+   "photo": {
+    "nameAr": "برج خليفة، دبي",
+    "nameEn": "Burj Khalifa",
+    "article": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "mustShow": "the whole tower from the ground to the tip, with the city below it",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, writing or pictures lit on the tower"
+   },
+   "asOf": "2026-12-22"
+  },
+  {
+   "key": "giza-pyramids",
+   "answer": "landmark",
+   "nameAr": "أهرامات الجيزة",
+   "nameEn": "Pyramids of Giza",
+   "telling": [
+    "أهرامات",
+    "الأهرام",
+    "هرم",
+    "Pyramids",
+    "Pyramid"
+   ],
+   "city": {
+    "label": "الجيزة",
+    "forms": [
+     "Giza"
+    ]
+   },
+   "countryAr": "مصر",
+   "countryIso3": "EGY",
+   "lat": 29.976111,
+   "lng": 31.132778,
+   "positionSource": "https://www.wikidata.org/wiki/Q12508",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/4420397",
+    "lat": 29.979165,
+    "lng": 31.134213
+   },
+   "article": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+   "forbidden": [
+    {
+     "label": "الأهرامات",
+     "forms": [
+      "أهرامات",
+      "الأهرام",
+      "هرم",
+      "هرمين",
+      "خوفو",
+      "Pyramids",
+      "Pyramid"
+     ]
+    },
+    {
+     "label": "الجيزة",
+     "forms": [
+      "القاهرة",
+      "Giza",
+      "Cairo"
+     ]
+    },
+    {
+     "label": "مصر",
+     "forms": [
+      "مصري",
+      "مصرية",
+      "مصريين",
+      "مصاروة",
+      "Egypt",
+      "Egyptian",
+      "مصراوي"
+     ]
+    },
+    {
+     "label": "أبو الهول",
+     "forms": [
+      "أبو الهول",
+      "Sphinx"
+     ]
+    },
+    {
+     "label": "الفراعنة",
+     "forms": [
+      "فرعون",
+      "فراعنة",
+      "فرعوني",
+      "فرعونية",
+      "Pharaoh",
+      "Pharaohs"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "عمره فوق الأربع آلاف سنة وباقي مكانه",
+     "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+     "quote": "It was built c. 2600 BC"
+    },
+    {
+     "text": "خلصنا الجولة ورحنا ناكل كشري",
+     "source": "https://en.wikipedia.org/wiki/Koshary",
+     "quote": "is Egypt's national dish and a widely popular street food"
+    },
+    {
+     "text": "عجايب الدنيا السبع القديمة، ما بقى منها إلا هذا",
+     "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+     "quote": "the only wonder that has remained largely intact"
+    }
+   ],
+   "photo": {
+    "nameAr": "أهرامات الجيزة",
+    "nameEn": "Giza pyramids",
+    "article": "https://en.wikipedia.org/wiki/Giza_pyramid_complex",
+    "mustShow": "the three big pyramids on the sand, camels or people small beside them",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the small steep pyramids of Sudan, the Louvre pyramid"
+   },
+   "asOf": "2026-12-22"
+  },
+  {
+   "key": "karnak-temple",
+   "answer": "landmark",
+   "nameAr": "معبد الكرنك، الأقصر",
+   "nameEn": "Karnak Temple, Luxor",
+   "telling": [
+    "الكرنك",
+    "Karnak"
+   ],
+   "city": {
+    "label": "الأقصر",
+    "forms": [
+     "Luxor"
+    ]
+   },
+   "countryAr": "مصر",
+   "countryIso3": "EGY",
+   "lat": 25.718333,
+   "lng": 32.658333,
+   "positionSource": "https://www.wikidata.org/wiki/Q522862",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/14358790",
+    "lat": 25.715917,
+    "lng": 32.657841
+   },
+   "article": "https://en.wikipedia.org/wiki/Karnak",
+   "forbidden": [
+    {
+     "label": "معبد الكرنك",
+     "forms": [
+      "الكرنك",
+      "معبد",
+      "معابد",
+      "Karnak",
+      "temple",
+      "معبدين",
+      "temples"
+     ]
+    },
+    {
+     "label": "الأقصر",
+     "forms": [
+      "أقصر",
+      "Luxor",
+      "طيبة"
+     ]
+    },
+    {
+     "label": "مصر",
+     "forms": [
+      "مصري",
+      "مصرية",
+      "مصريين",
+      "مصاروة",
+      "Egypt",
+      "Egyptian",
+      "مصراوي"
+     ]
+    },
+    {
+     "label": "الفراعنة",
+     "forms": [
+      "فرعون",
+      "فراعنة",
+      "فرعوني",
+      "فرعونية",
+      "Pharaoh",
+      "Pharaohs"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "134 عمود، وأنا نملة بينهم",
+     "source": "https://en.wikipedia.org/wiki/Karnak",
+     "quote": "with 134 massive columns arranged in 16 rows"
+    },
+    {
+     "text": "الصبح طلعنا بالمنطاد فوق النيل",
+     "source": "https://en.wikipedia.org/wiki/Luxor",
+     "quote": "known also for its famous hot air balloons"
+    },
+    {
+     "text": "توت عنخ آمون لقوه هنا، بالجهة الثانية من النيل",
+     "source": "https://en.wikipedia.org/wiki/Valley_of_the_Kings",
+     "quote": "garnered significant attention following the discovery of the tomb of Tutankhamun in 1922"
+    }
+   ],
+   "photo": {
+    "nameAr": "معبد الكرنك، الأقصر",
+    "nameEn": "Karnak",
+    "article": "https://en.wikipedia.org/wiki/Karnak",
+    "mustShow": "the forest of giant carved stone columns with people small between them, or the row of ram-headed sphinxes",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Abu Simbel, the smaller Luxor Temple"
+   },
+   "asOf": "2026-12-22"
+  },
+  {
+   "key": "hegra",
+   "answer": "landmark",
+   "nameAr": "مدائن صالح، العلا",
+   "nameEn": "Hegra (Mada'in Salih), AlUla",
+   "telling": [
+    "مدائن صالح",
+    "مداين صالح",
+    "مدائن",
+    "Hegra",
+    "Mada'in",
+    "Madain Saleh"
+   ],
+   "city": {
+    "label": "العلا",
+    "forms": [
+     "AlUla",
+     "Al Ula"
+    ]
+   },
+   "countryAr": "السعودية",
+   "countryIso3": "SAU",
+   "lat": 26.814167,
+   "lng": 37.9475,
+   "positionSource": "https://www.wikidata.org/wiki/Q27356",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/849621507",
+    "lat": 26.791362,
+    "lng": 37.959889
+   },
+   "article": "https://en.wikipedia.org/wiki/Hegra",
+   "forbidden": [
+    {
+     "label": "مدائن صالح",
+     "forms": [
+      "مدائن",
+      "مداين صالح",
+      "مداين",
+      "Hegra",
+      "Madain Saleh",
+      "Mada'in"
+     ]
+    },
+    {
+     "label": "العلا",
+     "forms": [
+      "AlUla",
+      "Al Ula"
+     ]
+    },
+    {
+     "label": "السعودية",
+     "forms": [
+      "سعودي",
+      "سعودية",
+      "سعوديين",
+      "سعوديات",
+      "Saudi",
+      "Saudi Arabia",
+      "KSA"
+     ]
+    },
+    {
+     "label": "الأنباط",
+     "forms": [
+      "نبطي",
+      "نبطية",
+      "نبط",
+      "Nabataean",
+      "Nabataeans"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "ناس قبل ألفين سنة حفروا الجبل ونقشوه",
+     "source": "https://en.wikipedia.org/wiki/Al-Ula",
+     "quote": "Built more than 2,000 years ago by the Nabataeans"
+    },
+    {
+     "text": "أول موقع عندنا دخل قائمة اليونسكو",
+     "source": "https://en.wikipedia.org/wiki/Hegra",
+     "quote": "becoming Saudi Arabia's first World Heritage Site"
+    },
+    {
+     "text": "وحنا راجعين مرينا على جبل شكله فيل",
+     "source": "https://en.wikipedia.org/wiki/Elephant_Rock_(Saudi_Arabia)",
+     "quote": "is a natural rock formation in Al-Ula, Northwestern Saudi Arabia"
+    }
+   ],
+   "photo": {
+    "nameAr": "مدائن صالح، العلا",
+    "nameEn": "Qasr al-Farid",
+    "article": "https://en.wikipedia.org/wiki/Qasr_al-Farid",
+    "mustShow": "the single big sandstone rock with a carved tomb front (Qasr al-Farid), alone in the desert",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the Treasury of Petra"
+   },
+   "asOf": "2026-12-22"
+  },
+  {
+   "key": "kingdom-centre",
+   "answer": "landmark",
+   "nameAr": "برج المملكة، الرياض",
+   "nameEn": "Kingdom Centre, Riyadh",
+   "telling": [
+    "المملكة",
+    "برج المملكة",
+    "Kingdom"
+   ],
+   "city": {
+    "label": "الرياض",
+    "forms": [
+     "Riyadh"
+    ]
+   },
+   "countryAr": "السعودية",
+   "countryIso3": "SAU",
+   "lat": 24.711389,
+   "lng": 46.674444,
+   "positionSource": "https://www.wikidata.org/wiki/Q656743",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/264745917",
+    "lat": 24.71138,
+    "lng": 46.674353
+   },
+   "article": "https://en.wikipedia.org/wiki/Kingdom_Centre",
+   "forbidden": [
+    {
+     "label": "برج المملكة",
+     "forms": [
+      "المملكة",
+      "برج",
+      "البرج",
+      "أبراج",
+      "Kingdom",
+      "Kingdom Tower",
+      "Kingdom Centre",
+      "tower",
+      "برجين",
+      "برجان",
+      "برجا",
+      "بروج",
+      "ناطحة",
+      "ناطحات",
+      "towers",
+      "skyscraper"
+     ]
+    },
+    {
+     "label": "الرياض",
+     "forms": [
+      "رياض",
+      "Riyadh"
+     ]
+    },
+    {
+     "label": "السعودية",
+     "forms": [
+      "سعودي",
+      "سعودية",
+      "سعوديين",
+      "سعوديات",
+      "Saudi",
+      "Saudi Arabia",
+      "KSA"
+     ]
+    },
+    {
+     "label": "العليا",
+     "forms": [
+      "شارع العليا",
+      "Olaya"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "السوق تحت، والفندق فوقه، وحنا فوق الكل",
+     "source": "https://en.wikipedia.org/wiki/Kingdom_Centre",
+     "quote": "houses a shopping mall, a Four Seasons hotel"
+    },
+    {
+     "text": "مشينا بجسر معلق بأعلى المبنى",
+     "source": "https://en.wikipedia.org/wiki/Kingdom_Centre",
+     "quote": "There is a 65m skybridge atop the skyscraper."
+    },
+    {
+     "text": "المبنى من بعيد كأنه فتاحة، وتحته العاصمة كلها",
+     "source": "https://en.wikipedia.org/wiki/Kingdom_Centre",
+     "quote": "features an inverted parabolic arch topped by a public skybridge"
+    }
+   ],
+   "photo": {
+    "nameAr": "برج المملكة، الرياض",
+    "nameEn": "Kingdom Centre",
+    "article": "https://en.wikipedia.org/wiki/Kingdom_Centre",
+    "mustShow": "the whole tower with the big curved opening at its top and the bridge across it",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the pointed Al Faisaliah tower with the glass ball, the Shanghai World Financial Center"
+   },
+   "asOf": "2026-12-22"
+  },
+  {
+   "key": "jeddah-fountain",
+   "answer": "landmark",
+   "nameAr": "نافورة جدة",
+   "nameEn": "King Fahd's Fountain, Jeddah",
+   "telling": [
+    "نافورة الملك فهد",
+    "King Fahd's Fountain"
+   ],
+   "city": {
+    "label": "جدة",
+    "forms": [
+     "Jeddah"
+    ]
+   },
+   "countryAr": "السعودية",
+   "countryIso3": "SAU",
+   "lat": 21.515556,
+   "lng": 39.145,
+   "positionSource": "https://www.wikidata.org/wiki/Q240426",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/node/3098654094",
+    "lat": 21.51566,
+    "lng": 39.145046
+   },
+   "article": "https://en.wikipedia.org/wiki/King_Fahd%27s_Fountain",
+   "forbidden": [
+    {
+     "label": "نافورة جدة",
+     "forms": [
+      "نافورة",
+      "النافورة",
+      "نافورة الملك فهد",
+      "نوافير",
+      "fountain",
+      "King Fahd's Fountain",
+      "نافورات",
+      "fountains"
+     ]
+    },
+    {
+     "label": "جدة",
+     "forms": [
+      "جداوي",
+      "جداوية",
+      "جداويين",
+      "Jeddah"
+     ]
+    },
+    {
+     "label": "السعودية",
+     "forms": [
+      "سعودي",
+      "سعودية",
+      "سعوديين",
+      "سعوديات",
+      "Saudi",
+      "Saudi Arabia",
+      "KSA"
+     ]
+    },
+    {
+     "label": "الكورنيش",
+     "forms": [
+      "كورنيش",
+      "Corniche"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "رذاذ مالح على وجهي، المويه جاية من البحر",
+     "source": "https://en.wikipedia.org/wiki/King_Fahd%27s_Fountain",
+     "quote": "it began pumping seawater at very high pressure"
+    },
+    {
+     "text": "رواشين خشب على بيوت البلد القديمة",
+     "source": "https://en.wikipedia.org/wiki/Al-Balad,_Jeddah",
+     "quote": "Traditional Hijazi houses are characterized by their wooden Roshan windows"
+    },
+    {
+     "text": "البيك بدأ من هنا قبل ما يوصل لكل مكان",
+     "source": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A8%D9%8A%D9%83",
+     "quote": "تأسست في منتصف السبعينات الميلادية في مدينة جدة السعودية"
+    }
+   ],
+   "photo": {
+    "nameAr": "نافورة الملك فهد",
+    "nameEn": "King Fahd's Fountain",
+    "article": "https://en.wikipedia.org/wiki/King_Fahd%27s_Fountain",
+    "mustShow": "the single very tall jet of white water rising from the sea, best lit in the evening",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the dancing fountains of Dubai, the Geneva fountain"
+   },
+   "asOf": "2026-12-22"
+  },
+  {
+   "key": "rijal-almaa",
+   "answer": "landmark",
+   "nameAr": "رجال ألمع، عسير",
+   "nameEn": "Rijal Almaa, Asir",
+   "telling": [
+    "ألمع",
+    "Almaa"
+   ],
+   "city": {
+    "label": "عسير",
+    "forms": [
+     "Asir"
+    ]
+   },
+   "countryAr": "السعودية",
+   "countryIso3": "SAU",
+   "lat": 18.212,
+   "lng": 42.273,
+   "positionSource": "https://www.wikidata.org/wiki/Q12239256",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/node/7160717585",
+    "lat": 18.212459,
+    "lng": 42.273415
+   },
+   "article": "https://en.wikipedia.org/wiki/Rijal_Almaa",
+   "forbidden": [
+    {
+     "label": "رجال ألمع",
+     "forms": [
+      "ألمع",
+      "رجال المع",
+      "Rijal Almaa",
+      "Rijal Alma",
+      "Almaa"
+     ]
+    },
+    {
+     "label": "عسير",
+     "forms": [
+      "عسيري",
+      "Asir",
+      "Aseer"
+     ]
+    },
+    {
+     "label": "السعودية",
+     "forms": [
+      "سعودي",
+      "سعودية",
+      "سعوديين",
+      "سعوديات",
+      "Saudi",
+      "Saudi Arabia",
+      "KSA"
+     ]
+    },
+    {
+     "label": "أبها",
+     "forms": [
+      "السودة",
+      "Abha",
+      "Soudah"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "الضباب نزل وما نشوف الطريق قدامنا",
+     "source": "https://en.wikipedia.org/wiki/Asir",
+     "quote": "fog can cut visibility to near zero percent"
+    },
+    {
+     "text": "حصون حجر عمرها مئات السنين، وفيها ست وسبع أدوار",
+     "source": "https://ar.wikipedia.org/wiki/%D8%B1%D8%AC%D8%A7%D9%84_%D8%A3%D9%84%D9%85%D8%B9",
+     "quote": "تضم القرية نحو 60 مبنىً متعدداً للطبقات، يصل ارتفاع بعضها إلى سبعة أو ثمانية طوابق"
+    },
+    {
+     "text": "هنا الشباب والشيبان يلبسون عصابة ورد على روسهم",
+     "source": "https://en.wikipedia.org/wiki/Habala",
+     "quote": "known as the \"flower men\"[1] because of their custom of wearing garlands of dried herbs and flowers in their hair"
+    }
+   ],
+   "photo": {
+    "nameAr": "رجال ألمع، عسير",
+    "nameEn": "Rijal Almaa",
+    "article": "https://en.wikipedia.org/wiki/Rijal_Almaa",
+    "mustShow": "the tall stone village houses with white quartz lines and coloured windows, against the mountain",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the tower houses of Sanaa or Shibam in Yemen"
+   },
+   "asOf": "2026-12-22"
+  },
+  {
+   "key": "jabal-al-qarah",
+   "answer": "landmark",
+   "nameAr": "جبل القارة، الأحساء",
+   "nameEn": "Al-Qarah Mountain, Al-Ahsa",
+   "telling": [
+    "جبل القارة",
+    "القارة",
+    "Al-Qarah",
+    "Qarah"
+   ],
+   "city": {
+    "label": "الأحساء",
+    "forms": [
+     "الحسا",
+     "الهفوف",
+     "Al-Ahsa",
+     "Ahsa",
+     "Hofuf"
+    ]
+   },
+   "countryAr": "السعودية",
+   "countryIso3": "SAU",
+   "lat": 25.409992,
+   "lng": 49.688549,
+   "positionSource": "https://www.wikidata.org/wiki/Q12204761",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/108128467",
+    "lat": 25.409475,
+    "lng": 49.687921
+   },
+   "article": "https://ar.wikipedia.org/wiki/%D8%AC%D8%A8%D9%84_%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A9_(%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9)",
+   "forbidden": [
+    {
+     "label": "جبل القارة",
+     "forms": [
+      "القارة",
+      "Qarah",
+      "Al-Qarah",
+      "جبل",
+      "جبال",
+      "جبلين",
+      "mountain",
+      "mountains"
+     ]
+    },
+    {
+     "label": "الأحساء",
+     "forms": [
+      "الحسا",
+      "حساوي",
+      "حساوية",
+      "الهفوف",
+      "Al-Ahsa",
+      "Ahsa",
+      "Hofuf"
+     ]
+    },
+    {
+     "label": "السعودية",
+     "forms": [
+      "سعودي",
+      "سعودية",
+      "سعوديين",
+      "سعوديات",
+      "Saudi",
+      "Saudi Arabia",
+      "KSA"
+     ]
+    },
+    {
+     "label": "المغارة",
+     "forms": [
+      "مغارة",
+      "مغارات",
+      "كهف",
+      "كهوف",
+      "cave",
+      "caves"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "برا حر، وجوّا بارد بدون مكيف",
+     "source": "https://ar.wikipedia.org/wiki/%D8%AC%D8%A8%D9%84_%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A9_(%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9)",
+     "quote": "وفيه مغارات واسعة مرتفعة باردة في أيام الصيف."
+    },
+    {
+     "text": "أكثر من مليونين نخلة حولنا",
+     "source": "https://en.wikipedia.org/wiki/Al-Ahsa_Oasis",
+     "quote": "There are more than 2.5 million palm trees including date palms in the oasis"
+    },
+    {
+     "text": "التمر الخلاص اللي مع قهوتكم من هنا",
+     "source": "https://ar.wikipedia.org/wiki/%D8%AE%D9%84%D8%A7%D8%B5_(%D8%AA%D9%85%D8%B1)",
+     "quote": "تشتهر به مناطق [القصيم، الخرج والأحساء ] في السعودية"
+    }
+   ],
+   "photo": {
+    "nameAr": "جبل القارة، الأحساء",
+    "nameEn": "Jabal Al Qara Cave",
+    "article": "https://ar.wikipedia.org/wiki/%D8%AC%D8%A8%D9%84_%D8%A7%D9%84%D9%82%D8%A7%D8%B1%D8%A9_(%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9)",
+    "mustShow": "the narrow passage between very high sand-coloured rock walls inside the mountain, people small at the bottom",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, the Siq of Petra"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "aarif-fort",
+   "answer": "landmark",
+   "nameAr": "قلعة أعيرف، حائل",
+   "nameEn": "A'arif Fort, Hail",
+   "telling": [
+    "أعيرف",
+    "عيرف",
+    "A'arif",
+    "Aarif"
+   ],
+   "city": {
+    "label": "حائل",
+    "forms": [
+     "Hail",
+     "Ha'il"
+    ]
+   },
+   "countryAr": "السعودية",
+   "countryIso3": "SAU",
+   "lat": 27.517092,
+   "lng": 41.703388,
+   "positionSource": "https://www.wikidata.org/wiki/Q22689273",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/787883229",
+    "lat": 27.51709,
+    "lng": 41.703364
+   },
+   "article": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D8%A9_%D8%B9%D9%8A%D8%B1%D9%81",
+   "forbidden": [
+    {
+     "label": "قلعة أعيرف",
+     "forms": [
+      "أعيرف",
+      "عيرف",
+      "قلعة",
+      "القلعة",
+      "حصن",
+      "Aarif",
+      "A'arif",
+      "fort",
+      "castle",
+      "قلاع",
+      "قلعتين",
+      "حصون",
+      "castles",
+      "citadel",
+      "fortress"
+     ]
+    },
+    {
+     "label": "حائل",
+     "forms": [
+      "حايل",
+      "حايلي",
+      "حائلي",
+      "Hail"
+     ]
+    },
+    {
+     "label": "السعودية",
+     "forms": [
+      "سعودي",
+      "سعودية",
+      "سعوديين",
+      "سعوديات",
+      "Saudi",
+      "Saudi Arabia",
+      "KSA"
+     ]
+    },
+    {
+     "label": "أجا وسلمى",
+     "forms": [
+      "أجا",
+      "سلمى",
+      "Aja",
+      "Salma"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "طلعنا فوق والمدينة كلها تحتنا",
+     "source": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D8%A9_%D8%B9%D9%8A%D8%B1%D9%81",
+     "quote": "تقع قلعة عيرف التاريخية في قلب مدينة حائل فوق قمة جبل يشرف على المدينة"
+    },
+    {
+     "text": "كل ليلة يولعون نار على الجبل عشان الضيوف",
+     "source": "https://en.wikipedia.org/wiki/Hail_(city)",
+     "quote": "which is turned on every night and can be seen from the center of the town"
+    },
+    {
+     "text": "حاتم الطائي من هنا، فالعشا أكيد عليهم",
+     "source": "https://en.wikipedia.org/wiki/Hail_(city)",
+     "quote": "it is the place where Hatim al-Tai lived"
+    }
+   ],
+   "photo": {
+    "nameAr": "قلعة عيرف",
+    "nameEn": "A'arif Fort",
+    "article": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D8%A9_%D8%B9%D9%8A%D8%B1%D9%81",
+    "mustShow": "the small mud-coloured fort with towers on top of its rocky hill, the city below",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other Najdi forts such as Al Masmak"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "marid-castle",
+   "answer": "landmark",
+   "nameAr": "قلعة مارد، الجوف",
+   "nameEn": "Marid Castle, Al-Jouf",
+   "telling": [
+    "مارد",
+    "قلعة مارد",
+    "Marid"
+   ],
+   "city": {
+    "label": "الجوف",
+    "forms": [
+     "دومة الجندل",
+     "سكاكا",
+     "Al-Jouf",
+     "Jouf",
+     "Dumat al-Jandal",
+     "Sakaka"
+    ]
+   },
+   "countryAr": "السعودية",
+   "countryIso3": "SAU",
+   "lat": 29.811333,
+   "lng": 39.867339,
+   "positionSource": "https://www.wikidata.org/wiki/Q4117141",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/way/758050816",
+    "lat": 29.811117,
+    "lng": 39.866991
+   },
+   "article": "https://en.wikipedia.org/wiki/Marid_Castle",
+   "forbidden": [
+    {
+     "label": "قلعة مارد",
+     "forms": [
+      "مارد",
+      "قلعة",
+      "القلعة",
+      "حصن",
+      "قصر مارد",
+      "Marid",
+      "castle",
+      "قلاع",
+      "قلعتين",
+      "حصون",
+      "castles",
+      "citadel",
+      "fortress",
+      "قصر",
+      "قصور",
+      "قصرين",
+      "palace",
+      "palaces"
+     ]
+    },
+    {
+     "label": "الجوف",
+     "forms": [
+      "جوفي",
+      "دومة الجندل",
+      "سكاكا",
+      "Al-Jouf",
+      "Jouf",
+      "Sakaka",
+      "Dumat al-Jandal"
+     ]
+    },
+    {
+     "label": "السعودية",
+     "forms": [
+      "سعودي",
+      "سعودية",
+      "سعوديين",
+      "سعوديات",
+      "Saudi",
+      "Saudi Arabia",
+      "KSA"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "طلعنا ألف درجة لين وصلنا فوق",
+     "source": "https://en.wikipedia.org/wiki/Marid_Castle",
+     "quote": "which is reached by a winding stair of approximately 1,000 steps"
+    },
+    {
+     "text": "الملكة زنوبيا حاولت تدخلها وما قدرت",
+     "source": "https://ar.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D8%A9_%D9%85%D8%A7%D8%B1%D8%AF",
+     "quote": "فشلت في اقتحام قلعة مارد"
+    },
+    {
+     "text": "أكثر زيت زيتون المملكة من هنا",
+     "source": "https://ar.wikipedia.org/wiki/%D9%85%D9%86%D8%B7%D9%82%D8%A9_%D8%A7%D9%84%D8%AC%D9%88%D9%81",
+     "quote": "تنتج 67% من زيت الزيتون في المملكة العربية السعودية"
+    }
+   ],
+   "photo": {
+    "nameAr": "قلعة مارد",
+    "nameEn": "Marid Castle",
+    "article": "https://en.wikipedia.org/wiki/Marid_Castle",
+    "mustShow": "the stone castle with its round towers on the hill, the old stone village under it",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other castles, aircraft, coloured smoke"
+   },
+   "asOf": "2026-12-24"
+  },
+  {
+   "key": "abu-simbel",
+   "answer": "landmark",
+   "nameAr": "أبو سمبل",
+   "nameEn": "Abu Simbel",
+   "telling": [
+    "أبو سمبل",
+    "سمبل",
+    "Abu Simbel",
+    "Simbel"
+   ],
+   "city": {
+    "label": "أسوان",
+    "forms": [
+     "Aswan"
+    ]
+   },
+   "countryAr": "مصر",
+   "countryIso3": "EGY",
+   "lat": 22.336944,
+   "lng": 31.625556,
+   "positionSource": "https://www.wikidata.org/wiki/Q134140",
+   "secondSource": {
+    "url": "https://www.openstreetmap.org/relation/18781682",
+    "lat": 22.33689,
+    "lng": 31.625317
+   },
+   "article": "https://en.wikipedia.org/wiki/Abu_Simbel",
+   "forbidden": [
+    {
+     "label": "معبد أبو سمبل",
+     "forms": [
+      "أبو سمبل",
+      "سمبل",
+      "أبو سنبل",
+      "معبد",
+      "معابد",
+      "Abu Simbel",
+      "temple",
+      "Simbel",
+      "معبدين",
+      "temples"
+     ]
+    },
+    {
+     "label": "أسوان",
+     "forms": [
+      "أسواني",
+      "Aswan"
+     ]
+    },
+    {
+     "label": "مصر",
+     "forms": [
+      "مصري",
+      "مصرية",
+      "مصريين",
+      "مصاروة",
+      "Egypt",
+      "Egyptian",
+      "مصراوي"
+     ]
+    },
+    {
+     "label": "رمسيس",
+     "forms": [
+      "Ramses",
+      "Ramesses"
+     ]
+    },
+    {
+     "label": "الفراعنة",
+     "forms": [
+      "فرعون",
+      "فراعنة",
+      "فرعوني",
+      "فرعونية",
+      "Pharaoh",
+      "Pharaohs"
+     ]
+    }
+   ],
+   "clues": [
+    {
+     "text": "زمان الرمل كان مغطي التماثيل لين الركبة",
+     "source": "https://en.wikipedia.org/wiki/Abu_Simbel",
+     "quote": "the sand already covered the statues of the main temple up to their knees"
+    },
+    {
+     "text": "المكان كله نقلوه لفوق عشان ما يغرق",
+     "source": "https://en.wikipedia.org/wiki/Abu_Simbel",
+     "quote": "The complex was relocated in its entirety in 1968 to higher ground to avoid it being submerged by Lake Nasser"
+    },
+    {
+     "text": "هنا بلاد النوبة، والبحيرة قدامي من السد العالي",
+     "source": "https://en.wikipedia.org/wiki/Abu_Simbel",
+     "quote": "the Aswan Dam reservoir"
+    }
+   ],
+   "photo": {
+    "nameAr": "أبو سمبل",
+    "nameEn": "Abu Simbel",
+    "article": "https://en.wikipedia.org/wiki/Abu_Simbel",
+    "mustShow": "the four giant seated statues cut in the cliff on both sides of the door, people small in front",
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, Karnak, the statues of Memnon"
+   },
+   "asOf": "2026-12-24"
+  }
+ ]
 }

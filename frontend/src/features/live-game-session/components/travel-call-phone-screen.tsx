@@ -185,16 +185,17 @@ export function TravelCallPhonePlay({
 export function TravelCallPhoneReveal({
   photo,
   placeName,
-  country,
+  under,
   map,
   points,
   scored,
   line,
   foot,
 }: {
-  photo?: string;
+  photo?: { src: string; alt: string };
   placeName: string;
-  country: string;
+  /** A landmark's country, or what the photo of a country shows. */
+  under?: string;
   map: ReactNode;
   points?: string;
   scored: boolean;
@@ -211,8 +212,8 @@ export function TravelCallPhoneReveal({
           {photo && (
             // eslint-disable-next-line @next/next/no-img-element -- live media, any host
             <img
-              src={photo}
-              alt={placeName}
+              src={photo.src}
+              alt={photo.alt}
               className="box-border h-[clamp(76px,11dvh,92px)] w-[clamp(112px,35vw,136px)] flex-none rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] object-cover"
             />
           )}
@@ -220,9 +221,11 @@ export function TravelCallPhoneReveal({
             <h1 className="m-0 line-clamp-2 break-words text-[clamp(21px,6.6vw,27px)] font-bold leading-[1.35]">
               <BidiText>{placeName}</BidiText>
             </h1>
-            <p className="m-0 text-[17px] font-medium leading-[25px] text-brand-slate">
-              <BidiText>{country}</BidiText>
-            </p>
+            {under && (
+              <p className="m-0 text-[17px] font-medium leading-[25px] text-brand-slate">
+                <BidiText>{under}</BidiText>
+              </p>
+            )}
           </div>
         </div>
         <div className="-mx-[3px] box-border max-h-[340px] min-h-[180px] flex-1 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))]">

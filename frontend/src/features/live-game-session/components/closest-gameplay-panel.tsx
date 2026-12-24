@@ -21,6 +21,7 @@ import { CLOSEST_COLOUR_MODE, hueColour } from "../closest-colour";
 import {
   CLOSEST_VOICE_MIMIC_MODE,
   CLOSEST_VOICE_MIMIC_PLAY_MAX_SECONDS,
+  closestUnitFor,
   formatClosestValue,
   type ClosestSlider,
 } from "../closest-value";
@@ -1302,7 +1303,9 @@ export function ClosestGameplayPanel({
             ? formatClosestValue(Number(estimate), { ...slider, unit: undefined })
             : ""
         }
-        {...(form === "number" && slider.unit ? { unit: slider.unit } : {})}
+        {...(form === "number" && slider.unit
+          ? { unit: closestUnitFor(Number(estimate), slider) }
+          : {})}
         {...(form === "hue"
           ? { hint: CLOSEST_COPY.colourHint }
           : form === "line" && slider.leftAnchor && slider.rightAnchor

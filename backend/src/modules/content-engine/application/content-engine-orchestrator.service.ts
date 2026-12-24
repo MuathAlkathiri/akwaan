@@ -39,6 +39,7 @@ import {
   BOMB_SLUG,
   ODD_PIECE_SLUG,
   QASSA_ATHAR_SLUG,
+  TRAVEL_CALL_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { QASSA_ATHAR_PAYLOAD_VARIANT } from '../../live-game-sessions/domain/qassa-athar-content';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
@@ -71,7 +72,7 @@ import {
 } from './engine-credit-check.service';
 import { FactVerificationService } from './fact-verification.service';
 import { TravelCallPlaceService } from './travel-call-place.service';
-import { travelCallAnswers } from '../domain/travel-call-places';
+import { placeHistory, travelCallAnswers } from '../domain/travel-call-places';
 import { LaTahriqhaDishService } from './la-tahriqha-dish.service';
 import {
   APPROVED_PLAN_CHECKPOINT_STAGE,
@@ -500,6 +501,8 @@ export class ContentEngineOrchestratorService {
       // the generator is shown the library it must not repeat.
       let existingPrompts: string[] = [];
       let existingEntityIds: string[] = [];
+      // رسالة من المسافر: places refused in an earlier batch, drawn last.
+      let triedEntityIds: string[] = [];
       let ownerRejections: OwnerRejection[] = [];
       // The Scope's answer-library names, read with the same inventory load,
       // so a Combo candidate can name its answer's key.
@@ -535,6 +538,9 @@ export class ContentEngineOrchestratorService {
             existingEntityIds = usedEntityIds(job.mechanicKey, records, {
               automatic: Boolean(provenance.spec?.automatic),
             });
+            if (job.mechanicKey === TRAVEL_CALL_SLUG)
+              ({ used: existingEntityIds, tried: triedEntityIds } =
+                placeHistory(records));
             answerLibrary = (session?.answerLibrary ?? []).map((entry) => ({
               key: entry.canonicalKey,
               label: answerChoiceLabel(entry.forms),
@@ -560,6 +566,7 @@ export class ContentEngineOrchestratorService {
             if (provenance.spec?.automatic) throw error;
             existingPrompts = [];
             existingEntityIds = [];
+            triedEntityIds = [];
             ownerRejections = [];
             answerLibrary = [];
           }
@@ -742,6 +749,7 @@ export class ContentEngineOrchestratorService {
           context,
           existingPrompts,
           existingEntityIds,
+          ...(triedEntityIds.length ? { triedEntityIds } : {}),
           ...(ownerRejections.length ? { ownerRejections } : {}),
           ...(answerLibrary.length ? { answerLibrary } : {}),
           ...(vehiclePhotoLibrary.length ? { vehiclePhotoLibrary } : {}),

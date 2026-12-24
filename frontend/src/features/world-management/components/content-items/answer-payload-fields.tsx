@@ -508,7 +508,7 @@ export function AnswerPayloadFields({
                           // A year takes no unit, so choosing it clears one the
                           // author may already have typed.
                           ...(next === "calendar-year"
-                            ? { closestUnit: "" }
+                            ? { closestUnit: "", closestUnitPlural: "" }
                             : {}),
                         })
                       }
@@ -533,6 +533,19 @@ export function AnswerPayloadFields({
                         onChange={(e) => set({ closestUnit: e.target.value })}
                       />
                     )}
+                    {/* «7 دول» beside «11 دولة»: written from 3 to 10. */}
+                    {value.closestDisplayFormat === "number" &&
+                      value.closestUnit.trim() && (
+                        <Input
+                          aria-label="جمع الوحدة"
+                          maxLength={20}
+                          placeholder="جمع الوحدة من 3 إلى 10 (اختياري)"
+                          value={value.closestUnitPlural}
+                          onChange={(e) =>
+                            set({ closestUnitPlural: e.target.value })
+                          }
+                        />
+                      )}
                   </div>
                 ) : (
                   <div className="grid gap-3 sm:grid-cols-2">

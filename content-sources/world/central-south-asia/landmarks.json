@@ -1,0 +1,457 @@
+[
+ {
+  "key": "lan-cappadocia",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "كابادوكيا مشهورة بالمناطيد وصخورها في تركيا.",
+  "subject": [
+   "كابادوكيا",
+   "Cappadocia"
+  ],
+  "prompt": "كابادوكيا في أي دولة؟",
+  "options": [
+   "تركيا",
+   "اليونان",
+   "جورجيا",
+   "إيران"
+  ],
+  "reasons": [
+   "اسمها قديم ويشبه اليوناني",
+   "جارة وفيها جبال",
+   "بلد طبيعة صخرية"
+  ],
+  "photo": {
+   "search": "Cappadocia hot air balloons",
+   "mustShow": "balloons above the cone rocks",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cappadocia",
+    "quote": "is a historical region in the Central Anatolia region in Turkey."
+   }
+  ]
+ },
+ {
+  "key": "lan-uzungol",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "أوزنجول بحيرة وقرية قريبة من طرابزون في تركيا.",
+  "subject": [
+   "أوزنجول",
+   "Uzungöl"
+  ],
+  "prompt": "أوزنجول في أي دولة؟",
+  "options": [
+   "تركيا",
+   "جورجيا",
+   "أذربيجان",
+   "البوسنة"
+  ],
+  "reasons": [
+   "جارة ونفس الطبيعة",
+   "لغتها قريبة من التركي",
+   "بلد جبال خضراء"
+  ],
+  "photo": {
+   "search": "Uzungol lake mosque Trabzon",
+   "mustShow": "the lake with a mosque and green mountains",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Uzung%C3%B6l",
+    "quote": "'Long Lake'), or in the local Romeyka language: Şeraho, is a lake situated to the south of the city of Trabzon, in the Çaykara district of Trabzon Province, Turkey."
+   }
+  ]
+ },
+ {
+  "key": "lan-galata-tower",
+  "variant": "city",
+  "difficulty": "easy",
+  "brief": "برج غلطة برج حجر قديم في إسطنبول.",
+  "subject": [
+   "برج غلطة",
+   "Galata Tower"
+  ],
+  "prompt": "برج غلطة في أي مدينة؟",
+  "options": [
+   "إسطنبول",
+   "أنقرة",
+   "بورصة",
+   "إزمير"
+  ],
+  "reasons": [
+   "العاصمة",
+   "مدينة عثمانية قديمة",
+   "مدينة على البحر"
+  ],
+  "photo": {
+   "search": "Galata Tower",
+   "mustShow": "the round stone tower with a cone roof",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Galata_Tower",
+    "quote": "is a tower located in the Beyoğlu district of Istanbul."
+   }
+  ]
+ },
+ {
+  "key": "lan-flame-towers",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "أبراج اللهب ثلاثة أبراج في باكو.",
+  "subject": [
+   "أبراج اللهب",
+   "Flame Towers"
+  ],
+  "prompt": "أبراج اللهب في أي مدينة؟",
+  "options": [
+   "باكو",
+   "تبليسي",
+   "أستانا",
+   "إسطنبول"
+  ],
+  "reasons": [
+   "عاصمة قريبة سياحية",
+   "عاصمة مباني غريبة",
+   "مدينة أبراج مشهورة"
+  ],
+  "photo": {
+   "search": "Flame Towers Baku",
+   "mustShow": "the three flame-shaped towers",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Flame_Towers",
+    "quote": "The Flame Towers (Azerbaijani: Alov qüllələri) are a landmark complex of three skyscrapers located in Baku, Azerbaijan."
+   }
+  ]
+ },
+ {
+  "key": "lan-bridge-of-peace",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "جسر السلام جسر مشاة زجاجي في تبليسي.",
+  "subject": [
+   "جسر السلام",
+   "Bridge of Peace"
+  ],
+  "prompt": "هالجسر في أي مدينة؟",
+  "options": [
+   "تبليسي",
+   "باكو",
+   "باتومي",
+   "سراييفو"
+  ],
+  "reasons": [
+   "عاصمة جنبها",
+   "مدينة جورجية سياحية",
+   "مدينة جسور مشهورة"
+  ],
+  "photo": {
+   "search": "Bridge of Peace Tbilisi river day",
+   "mustShow": "the curved glass and steel footbridge over the river in Tbilisi, seen whole from the side",
+   "mustNotShow": "a sign with the bridge or city name, a Georgian flag, Georgian writing, the Peace Bridge of another city"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bridge_of_Peace",
+    "quote": "is a bow-shaped pedestrian bridge, a steel and glass construction illuminated with numerous LEDs, over the Kura River, linking the Rike Park with Old town in central Tbilisi."
+   }
+  ]
+ },
+ {
+  "key": "lan-registan",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "سمرقند مدينة قديمة في أوزبكستان، وفيها ساحة ريجستان.",
+  "subject": [
+   "سمرقند",
+   "Samarkand"
+  ],
+  "prompt": "مدينة سمرقند في أي دولة؟",
+  "options": [
+   "أوزبكستان",
+   "إيران",
+   "تركيا",
+   "أفغانستان"
+  ],
+  "reasons": [
+   "نفس القباب الزرقاء، وأهلها كانوا يتكلمون فارسي",
+   "بلد مساجد وزخارف",
+   "جارة أوزبكستان ومدنها قديمة"
+  ],
+  "photo": {
+   "search": "Registan Samarkand",
+   "mustShow": "the square with its three large tiled buildings and blue domes",
+   "mustNotShow": "a sign with the square or city name, an Uzbek flag"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Samarkand",
+    "quote": "Samarkand is a major city in south-eastern Uzbekistan."
+   }
+  ]
+ },
+ {
+  "key": "lan-gudauri",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "قودوري مرتفعات ثلج وتزلج في جورجيا.",
+  "subject": [
+   "قودوري",
+   "Gudauri"
+  ],
+  "prompt": "مرتفعات قودوري في أي دولة؟",
+  "options": [
+   "جورجيا",
+   "أذربيجان",
+   "تركيا",
+   "أرمينيا"
+  ],
+  "reasons": [
+   "عندهم شاهداغ للثلج",
+   "عندهم أولوداغ للثلج",
+   "جارة وفيها جبال"
+  ],
+  "photo": {
+   "search": "Gudauri ski resort mountains",
+   "mustShow": "the snowy slopes with ski lifts",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gudauri",
+    "quote": "is a ski resort in Georgia, located on the south-facing plateau of the Greater Caucasus Mountain Range."
+   }
+  ]
+ },
+ {
+  "key": "lan-taj-mahal",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "تاج محل في أغرا، مو في دلهي.",
+  "subject": [
+   "تاج محل",
+   "Taj Mahal"
+  ],
+  "prompt": "تاج محل في أي مدينة؟",
+  "options": [
+   "أغرا",
+   "دلهي",
+   "مومباي",
+   "جايبور"
+  ],
+  "reasons": [
+   "العاصمة",
+   "أشهر مدينة هندية",
+   "مدينة القصور"
+  ],
+  "photo": {
+   "search": "Taj Mahal",
+   "mustShow": "the white dome and four minarets",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Taj_Mahal",
+    "quote": "'Crown of the Palace') is an ivory-white marble mausoleum on the right bank of the river Yamuna in Agra, Uttar Pradesh, India."
+   }
+  ]
+ },
+ {
+  "key": "lan-hawa-mahal",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "هوا محل، قصر الرياح، في جايبور في الهند.",
+  "subject": [
+   "هوا محل",
+   "Hawa Mahal"
+  ],
+  "prompt": "هالقصر في أي دولة؟",
+  "options": [
+   "الهند",
+   "باكستان",
+   "نيبال",
+   "إيران"
+  ],
+  "reasons": [
+   "بلد قصور قديمة ونفس الطراز",
+   "بلد مباني حمراء قديمة",
+   "بلد قصور وشبابيك مزخرفة"
+  ],
+  "photo": {
+   "search": "Hawa Mahal Jaipur",
+   "mustShow": "the whole pink-red honeycomb front with hundreds of small windows, seen from the street side",
+   "mustNotShow": "a sign or shop board in Hindi or English, an Indian flag, number plates, people in the foreground"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hawa_Mahal",
+    "quote": "The Hawa Mahal is a palace in the city of Jaipur, Rajasthan, India."
+   }
+  ]
+ },
+ {
+  "key": "lan-sigiriya",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "صخرة سيجيريا فوقها قلعة قديمة في سريلانكا.",
+  "subject": [
+   "صخرة سيجيريا",
+   "Sigiriya"
+  ],
+  "prompt": "صخرة سيجيريا في أي دولة؟",
+  "options": [
+   "سريلانكا",
+   "الهند",
+   "إندونيسيا",
+   "تايلند"
+  ],
+  "reasons": [
+   "جارتها وفيها قلاع",
+   "بلد غابات وآثار",
+   "بلد غابات وصخور"
+  ],
+  "photo": {
+   "search": "Sigiriya Lion Rock aerial",
+   "mustShow": "the huge flat-topped rock above the forest",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sigiriya",
+    "quote": "is an ancient rock fortress located in the northern Matale District near the town of Dambulla in the Central Province, Sri Lanka."
+   }
+  ]
+ },
+ {
+  "key": "lan-faisal-mosque",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "مسجد الملك فيصل الكبير في إسلام آباد في باكستان.",
+  "subject": [
+   "مسجد الملك فيصل",
+   "Faisal Mosque"
+  ],
+  "prompt": "هالمسجد في أي دولة؟",
+  "options": [
+   "باكستان",
+   "تركيا",
+   "ماليزيا",
+   "إندونيسيا"
+  ],
+  "reasons": [
+   "مناراته رفيعة مثل المنارات التركية",
+   "بلد مساجد حديثة وحولها خضرة",
+   "بلد مساجد كبيرة وجبال خضراء"
+  ],
+  "photo": {
+   "search": "Faisal Mosque Islamabad",
+   "mustShow": "the whole white tent-shaped mosque without a dome, its four thin pointed minarets, green hills behind",
+   "mustNotShow": "a sign with the mosque or city name, a Pakistani flag, Urdu writing"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Faisal_Mosque",
+    "quote": "The Faisal Mosque is the national mosque of Pakistan, located in Islamabad, the capital of the country."
+   }
+  ]
+ },
+ {
+  "key": "lan-naqsh-e-jahan",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "أصفهان مدينة قديمة في إيران، وفيها ساحة نقش جهان.",
+  "subject": [
+   "أصفهان",
+   "Isfahan"
+  ],
+  "prompt": "مدينة أصفهان في أي دولة؟",
+  "options": [
+   "إيران",
+   "أوزبكستان",
+   "تركيا",
+   "أفغانستان"
+  ],
+  "reasons": [
+   "بلد سمرقند وبخارى ونفس القباب",
+   "بلد مدن قديمة ومساجد",
+   "جارة إيران ولغتهم قريبة"
+  ],
+  "photo": {
+   "search": "Naqsh-e Jahan Square Isfahan",
+   "mustShow": "the long square with its pool and the mosque with a tiled dome",
+   "mustNotShow": "a sign with the square or city name, an Iranian flag, portraits or banners"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Isfahan",
+    "quote": "is a city in the Central District of Isfahan County, Isfahan Province, Iran."
+   }
+  ]
+ },
+ {
+  "key": "lan-kerala",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "كيرالا ولاية خضراء في جنوب الهند.",
+  "subject": [
+   "كيرالا",
+   "Kerala"
+  ],
+  "prompt": "كيرالا في أي دولة؟",
+  "options": [
+   "الهند",
+   "سريلانكا",
+   "بنغلاديش",
+   "المالديف"
+  ],
+  "reasons": [
+   "جزيرة خضراء جنبها",
+   "بلد أنهار ومراكب",
+   "قريبة منها بالبحر"
+  ],
+  "photo": {
+   "search": "Kerala backwaters houseboat",
+   "mustShow": "a houseboat on the water between palm trees",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kerala",
+    "quote": "is a state on the Malabar Coast of southern India."
+   }
+  ]
+ }
+]

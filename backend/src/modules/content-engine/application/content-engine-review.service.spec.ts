@@ -307,8 +307,10 @@ describe('ContentEngineReviewService enforcement characterization', () => {
               mechanicPayload: {
                 variant: 'travel-call',
                 mapKey: 'east-asia',
+                answer: 'landmark',
                 placeName: { ar: 'جبل فوجي', en: 'Mount Fuji' },
                 country: { ar: 'اليابان', en: 'Japan' },
+                countryIso3: 'JPN',
                 lat: 35.36,
                 lng: 138.73,
                 positionSource: 'https://en.wikipedia.org/wiki/Mount_Fuji',
@@ -330,12 +332,40 @@ describe('ContentEngineReviewService enforcement characterization', () => {
         }).service.detail('candidate-1')
       ).reviewEligibility.quickReview;
 
-    it('is decided on its card, not in a detailed review', async () => {
-      // The photo is approved by the same click, as a Bomb's is.
-      expect(await quickOf()).toMatchObject({
-        eligibleWithMediaSteps: true,
-        mediaSteps: [{ slotKey: 'place-photo', review: true }],
+    const indonesia = {
+      answer: 'country',
+      placeName: { ar: 'إندونيسيا' },
+      country: { ar: 'إندونيسيا' },
+      countryIso3: 'IDN',
+      sight: { ar: 'بركان برومو' },
+      lat: undefined,
+      lng: undefined,
+      positionSource: undefined,
+    };
+
+    it.each([
+      ['a landmark', {}],
+      ['a whole country', indonesia],
+    ])(
+      'is decided on its card, not in a detailed review: %s',
+      async (_, of) => {
+        // The photo is approved by the same click, as a Bomb's is.
+        expect(await quickOf(of)).toMatchObject({
+          eligibleWithMediaSteps: true,
+          mediaSteps: [{ slotKey: 'place-photo', review: true }],
+        });
+      },
+    );
+
+    it('asks for no point on the map when a whole country is broken', async () => {
+      const { eligible, reasons } = await quickOf({
+        ...indonesia,
+        sight: { ar: 'جزيرة كومودو' },
       });
+      expect(eligible).toBe(false);
+      expect(reasons[0]).toBe(
+        'بيانات الدولة ناقصة: لازم اسم اللي في الصورة ويكون من الكلمات الممنوعة، وثلاث تلميحات ومن 3 إلى 5 كلمات ممنوعة.',
+      );
     });
 
     it('says what is missing from a broken one', async () => {
@@ -1282,6 +1312,49 @@ describe('ContentEngineReviewService enforcement characterization', () => {
     ).rejects.toBeInstanceOf(BadRequestException);
 
     expect(candidates.findOneAndUpdate).not.toHaveBeenCalled();
+  });
+
+  it('lets an edited text card keep its many names, and no other typed answer', async () => {
+    const edited = (draft: Record<string, unknown>) => {
+      const current = candidate();
+      const { service } = build({ current, canonicalReferences: true });
+      return service.edit(
+        'candidate-1',
+        {
+          expectedRevision: 1,
+          draft: {
+            prompt: { ar: 'عملة أي دولة؟' },
+            answerPayload: {
+              mode: 'match',
+              acceptedAnswers: Array.from(
+                { length: 70 },
+                (_, i) => `دولة ${i}`,
+              ),
+            },
+            ...draft,
+          },
+          factualClaims: ['claim 1'],
+          explanation: 'one word',
+        } as never,
+        actor,
+      );
+    };
+    const codes = (write: Promise<unknown>) =>
+      write.then(
+        () => [],
+        (error: { getResponse?: () => { fieldErrors?: { code: string }[] } }) =>
+          (error.getResponse?.().fieldErrors ?? []).map(({ code }) => code),
+      );
+    expect(await codes(edited({}))).toContain(
+      'MATCH_ACCEPTED_ANSWERS_COUNT_INVALID',
+    );
+    expect(
+      await codes(
+        edited({
+          mechanicPayload: { bombTextCard: { text: 'دولار، غير أمريكا' } },
+        }),
+      ),
+    ).not.toContain('MATCH_ACCEPTED_ANSWERS_COUNT_INVALID');
   });
 
   it('rejects duplicate normalized multiple-choice options during edit validation', async () => {

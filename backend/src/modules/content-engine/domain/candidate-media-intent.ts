@@ -62,6 +62,11 @@ export interface CandidateMediaIntent {
   kind: BombImageKind;
   /** What would answer the question if it were readable in the picture. */
   mustNotShow: string[];
+  /**
+   * What the picture is wanted for, told to whoever looks at it before it is
+   * attached. Never `altText`, which players can read.
+   */
+  mustShow?: string;
   /** A description that does not state the answer. */
   altText?: string;
   /** Authentic source pictures, in display order, for a flattened composite. */
@@ -509,6 +514,9 @@ export function mediaIntentOf(
             typeof entry === 'string' && Boolean(entry.trim()),
         )
       : [],
+    ...(typeof intent.mustShow === 'string' && intent.mustShow.trim()
+      ? { mustShow: intent.mustShow.trim() }
+      : {}),
     ...(typeof intent.altText === 'string' && intent.altText.trim()
       ? { altText: intent.altText.trim() }
       : {}),
