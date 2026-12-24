@@ -24,16 +24,14 @@ import {
 } from './travel-call-roles';
 import {
   characterPoints,
-  distanceKm,
   isPosition,
   LatLng,
+  travelCallKm,
+  TravelCallTarget,
   travellerPoints,
 } from '../../world-content/domain/travel-call-content.policy';
 import { findForbidden } from '../../world-content/domain/travel-call-forbidden.policy';
-import {
-  TRAVEL_CALL_MAP_KEYS,
-  TravelCallMapKey,
-} from '../../world-content/domain/travel-call-maps';
+import { TRAVEL_CALL_COUNTRIES } from '../../world-content/domain/travel-call-maps';
 import {
   TRAVEL_CALL_BRIEFING_SECONDS,
   TRAVEL_CALL_CLUE_COUNT,
@@ -55,11 +53,13 @@ import { ContentItemMedia } from '../../world-content/domain/world-content.types
  * «رسالة من المسافر» — the Countries Signature.
  *
  * Three rounds. In each, both teams look for the same hidden place on the same
- * region map, and one player per team moves that team's pin. In the traveller
- * form one more player per team sees the photo and describes it to their own
- * team, and what pays is distance. In the character form — either team has one
- * player — the astronaut «رائد» gives three clues, hard to easy, and what pays
- * is locking a near-enough pin early.
+ * region map, and one player per team moves that team's pin. The place is a
+ * whole country, right anywhere inside its borders, or one landmark, and every
+ * screen says which of the two is asked. In the traveller form one more player
+ * per team sees the photo and describes it to their own team, and what pays is
+ * distance. In the character form — either team has one player — the astronaut
+ * «رائد» gives three clues, hard to easy, and what pays is locking a pin that is
+ * near enough, or inside the country, early.
  *
  * Two times, on purpose. `endsAt` is the clock players see and never moves
  * inside a round; `deadlineAt` is only the server's next wake-up — the next
@@ -69,9 +69,9 @@ import { ContentItemMedia } from '../../world-content/domain/world-content.types
  * moves those forward when it is picked up again, and nothing inside a JSON
  * string with them.
  *
- * Before the reveal no client receives the position or the name, and only the
- * two travellers receive the photo and the forbidden words: not another player,
- * not the TV, not an event. Only the server measures.
+ * Before the reveal no client receives the position, the name or the country,
+ * and only the two travellers receive the photo and the forbidden words: not
+ * another player, not the TV, not an event. Only the server measures.
  */
 
 export const TRAVEL_CALL_MODE_KEY = TRAVEL_CALL_SLUG;
@@ -88,13 +88,12 @@ const PHASES = [
 export type TravelCallPhase = (typeof PHASES)[number];
 export type TravelCallForm = 'traveller' | 'character';
 
-export interface TravelCallRuntimePlace {
+export interface TravelCallRuntimePlace extends TravelCallTarget {
   id: string;
-  mapKey: TravelCallMapKey;
   placeName: string;
   country: string;
-  lat: number;
-  lng: number;
+  /** A country's photo shows one sight in it, named at the reveal. */
+  sight?: string;
   media: unknown;
   forbidden: { label: string; forms: string[] }[];
   clues: [string, string, string];
@@ -105,6 +104,7 @@ export interface TravelCallTeamRound {
   travellerId: string | null;
   holderId: string;
   pin: LatLng | null;
+  /** From a landmark's spot or a country's border. 0 is inside the country. */
   km: number | null;
   basePoints: number;
   penalty: number;
@@ -114,15 +114,13 @@ export interface TravelCallTeamRound {
   lastBlocked: { text: string; word: string } | null;
 }
 
-export interface TravelCallRoundResult {
+export interface TravelCallRoundResult extends TravelCallTarget {
   roundIndex: number;
   form: TravelCallForm;
   contentItemId: string;
   placeName: string;
   country: string;
-  mapKey: TravelCallMapKey;
-  lat: number;
-  lng: number;
+  sight?: string;
   teams: TravelCallTeamRound[];
   resolvedAt: string;
 }
@@ -210,6 +208,12 @@ const isLocked = (locks: Record<string, unknown>, teamId: string): boolean =>
 const filled = (value: unknown): boolean =>
   typeof value === 'string' && value.trim().length > 0;
 
+/** A landmark needs its spot, and a country an outline: one its map draws. */
+const canBeScored = (place: TravelCallRuntimePlace): boolean =>
+  Boolean(TRAVEL_CALL_COUNTRIES[place.mapKey]?.includes(place.countryIso3)) &&
+  (place.answer === 'country' ||
+    (place.answer === 'landmark' && isPosition(place.lat, place.lng)));
+
 function validateRuntime(state: GameplayModeState): GameplayModeState {
   const places = placesOf(state);
   const teams = teamsOf(state);
@@ -222,8 +226,7 @@ function validateRuntime(state: GameplayModeState): GameplayModeState {
         !filled(place.id) ||
         !filled(place.placeName) ||
         !filled(place.country) ||
-        !TRAVEL_CALL_MAP_KEYS.includes(place.mapKey) ||
-        !isPosition(place.lat, place.lng) ||
+        !canBeScored(place) ||
         place.clues?.length !== TRAVEL_CALL_CLUE_COUNT ||
         !place.clues.every(filled),
     )
@@ -714,7 +717,7 @@ function resolve(runtime: GameplayModeState, now: Date): GameplayCommandResult {
   const travelling = runtime.form === 'traveller';
   const teams = teamsOf(runtime).map((teamId): TravelCallTeamRound => {
     const pin = pins[teamId] ?? null;
-    const km = pin ? distanceKm(pin, place) : null;
+    const km = pin ? travelCallKm(place, pin) : null;
     // A pin nobody locked stood until the end, so it earned the last clue.
     // With a traveller there are no clues, and only the distance pays.
     const lockedAtClue = pin && !travelling ? (locks[teamId] ?? 2) : null;
@@ -722,8 +725,8 @@ function resolve(runtime: GameplayModeState, now: Date): GameplayCommandResult {
       km === null
         ? 0
         : lockedAtClue === null
-          ? travellerPoints(place.mapKey, km)
-          : characterPoints(place.mapKey, km, lockedAtClue);
+          ? travellerPoints(place, km)
+          : characterPoints(place, km, lockedAtClue);
     const stopped = blocked[teamId] ?? [];
     const penalty = Math.min(stopped.length, basePoints);
     const last = stopped[stopped.length - 1];
@@ -745,11 +748,14 @@ function resolve(runtime: GameplayModeState, now: Date): GameplayCommandResult {
     roundIndex,
     form: runtime.form as TravelCallForm,
     contentItemId: place.id,
+    mapKey: place.mapKey,
+    answer: place.answer,
     placeName: place.placeName,
     country: place.country,
-    mapKey: place.mapKey,
-    lat: place.lat,
-    lng: place.lng,
+    countryIso3: place.countryIso3,
+    ...(place.answer === 'country'
+      ? { sight: place.sight }
+      : { lat: place.lat, lng: place.lng }),
     teams,
     resolvedAt: now.toISOString(),
   };
@@ -1172,6 +1178,8 @@ function publicState(
     roundIndex: valid.roundIndex,
     roundCount: TRAVEL_CALL_ROUND_COUNT,
     mapKey: place.mapKey,
+    // A country or a landmark: all a screen is told of the place itself.
+    answer: place.answer,
     teamIdsJson: JSON.stringify(teams),
     visibleFrom: valid.visibleFrom ?? null,
     endsAt: valid.endsAt ?? null,

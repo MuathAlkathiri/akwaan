@@ -944,14 +944,17 @@ export class MechanicTutorialService {
       .lean<
         {
           _id: unknown;
-          mechanicPayload: Pick<TravelCallPayload, 'placeName' | 'lat' | 'lng'>;
+          mechanicPayload: Pick<
+            TravelCallPayload,
+            'placeName' | 'sight' | 'lat' | 'lng'
+          >;
         }[]
       >();
     return findTravelCallTutorialOverlap(
       input,
-      items.map(({ _id, mechanicPayload: { placeName, lat, lng } }) => ({
+      items.map(({ _id, mechanicPayload: { placeName, sight, lat, lng } }) => ({
         contentItemId: String(_id),
-        name: placeName?.ar ?? '',
+        names: [placeName, sight].flatMap((name) => name?.ar ?? []),
         lat,
         lng,
       })),

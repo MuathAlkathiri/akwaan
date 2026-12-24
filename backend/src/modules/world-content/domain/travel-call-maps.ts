@@ -35,6 +35,12 @@ export const TRAVEL_CALL_DISTANCES_KM: Record<
   'south-america': [300, 900, 2000],
 };
 
+/**
+ * Drawn like any other, and never asked about, whole or by a landmark: the owner
+ * has not decided on the first two (2026-12-24), and the last one's is disputed.
+ */
+export const TRAVEL_CALL_NOT_ASKED: readonly string[] = ['PSE', 'IRN', 'TWN'];
+
 /** ISO 3166-1 alpha-3. `XKX` is Kosovo. Each country is in one map only. */
 export const TRAVEL_CALL_COUNTRIES: Record<
   TravelCallMapKey,

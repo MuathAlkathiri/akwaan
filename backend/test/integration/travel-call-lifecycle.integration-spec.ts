@@ -68,6 +68,21 @@ type MatchSnapshot = LiveGameSessionSnapshot & {
 const SLOT = WorldChallengeSlotKey.SLOT_1;
 const ROME = { lat: 41.8902, lng: 12.4922 };
 const PARIS = { lat: 48.8566, lng: 2.3522 };
+/** Every place has its own country, since no play asks about one twice. */
+const CAPITALS: Record<string, { lat: number; lng: number }> = {
+  ITA: ROME,
+  FRA: PARIS,
+  ESP: { lat: 40.42, lng: -3.7 },
+  PRT: { lat: 38.75, lng: -9.1 },
+  DEU: { lat: 52.52, lng: 13.4 },
+  NLD: { lat: 52.37, lng: 4.9 },
+  BEL: { lat: 50.85, lng: 4.35 },
+  CHE: { lat: 46.95, lng: 7.45 },
+  AUT: { lat: 48.21, lng: 16.37 },
+  NOR: { lat: 59.95, lng: 10.8 },
+  SWE: { lat: 59.35, lng: 17.9 },
+  FIN: { lat: 60.25, lng: 24.95 },
+};
 
 describe('رسالة من المسافر lifecycle integration', () => {
   let app: INestApplication;
@@ -76,6 +91,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
   let controllerId: string;
   let worldId: string;
   let scopeIds: string[];
+  let travelCallTypeId: string;
 
   const uuid = () => crypto.randomUUID();
 
@@ -92,7 +108,7 @@ describe('رسالة من المسافر lifecycle integration', () => {
         .id,
     );
     await giveMatchTokens(app, controllerId);
-    ({ worldId, scopeIds } = await seedWorld());
+    ({ worldId, scopeIds, travelCallTypeId } = await seedWorld());
   }, 240_000);
 
   beforeEach(async () => {
@@ -112,11 +128,13 @@ describe('رسالة من المسافر lifecycle integration', () => {
   const unwrap = <T>(response: request.Response): T =>
     (response.body?.data ?? response.body) as T;
 
-  const placePayload = (label: string) => ({
+  const placePayload = (label: string, countryIso3: string) => ({
     variant: 'travel-call',
     mapKey: 'western-europe',
+    answer: 'landmark',
     placeName: { ar: `المكان السري ${label}` },
     country: { ar: `الدولة السرية ${label}` },
+    countryIso3,
     ...ROME,
     positionSource: 'https://example.org/position',
     forbidden: [1, 2, 3].map((word) => ({
@@ -128,6 +146,42 @@ describe('رسالة من المسافر lifecycle integration', () => {
     })),
     clueSources: ['https://example.org/clues'],
   });
+  /** The whole country, by a sight in it. */
+  const countryPayload = (label: string, countryIso3: string) => ({
+    ...placePayload(label, countryIso3),
+    answer: 'country',
+    sight: { ar: `ممنوعة ${label} 3` },
+    lat: undefined,
+    lng: undefined,
+    positionSource: undefined,
+  });
+
+  /** Three places in each Scope, made the way the Admin makes them. */
+  const seedPlaces = async (
+    typeId: string,
+    scopes: string[],
+    payloadOf: typeof placePayload | typeof countryPayload,
+  ) => {
+    for (const [index, countryIso3] of Object.keys(CAPITALS).entries()) {
+      const label = `p${index % 4}-${Math.floor(index / 4)}`;
+      const created = await bearer(http().post('/admin/content-items')).send({
+        scopeId: scopes[index % 4],
+        prompt: { ar: `وين هالمكان؟ ${label}` },
+        compatibleChallengeTypeIds: [typeId],
+        media: {
+          type: ContentMediaType.IMAGE,
+          assets: [{ url: `https://cdn.test/secret-photo-${label}.webp` }],
+        },
+        answerPayload: { mode: ChallengeAnswerMode.TRAVEL_CALL },
+        mechanicPayload: payloadOf(label, countryIso3),
+        status: ContentItemStatus.READY,
+      });
+      if (created.status !== 201)
+        throw new Error(
+          `content item: ${created.status} ${JSON.stringify(created.body)}`,
+        );
+    }
+  };
 
   const seedWorld = async () => {
     const type = async (slug: string) => {
@@ -174,25 +228,10 @@ describe('رسالة من المسافر lifecycle integration', () => {
         .send({ challengeTypeId, slotKey, isEnabled: true, sortOrder: index })
         .expect(201);
     }
+    await seedPlaces(travelCall.id, scopes, placePayload);
     for (const [scopeIndex, scopeId] of scopes.entries()) {
       for (let copy = 0; copy < 3; copy += 1) {
         const label = `p${scopeIndex}-${copy}`;
-        const created = await bearer(http().post('/admin/content-items')).send({
-          scopeId,
-          prompt: { ar: `وين هالمكان؟ ${label}` },
-          compatibleChallengeTypeIds: [travelCall.id],
-          media: {
-            type: ContentMediaType.IMAGE,
-            assets: [{ url: `https://cdn.test/secret-photo-${label}.webp` }],
-          },
-          answerPayload: { mode: ChallengeAnswerMode.TRAVEL_CALL },
-          mechanicPayload: placePayload(label),
-          status: ContentItemStatus.READY,
-        });
-        if (created.status !== 201)
-          throw new Error(
-            `content item: ${created.status} ${JSON.stringify(created.body)}`,
-          );
         await bearer(http().post('/admin/content-items'))
           .send({
             scopeId,
@@ -246,7 +285,11 @@ describe('رسالة من المسافر lifecycle integration', () => {
     await bearer(http().patch(`/admin/worlds/${world.id}`))
       .send({ status: WorldContentStatus.ACTIVE })
       .expect(200);
-    return { worldId: String(world.id), scopeIds: scopes };
+    return {
+      worldId: String(world.id),
+      scopeIds: scopes,
+      travelCallTypeId: travelCall.id,
+    };
   };
 
   const sessionRevision = async (sessionId: string) =>
@@ -917,5 +960,49 @@ describe('رسالة من المسافر lifecycle integration', () => {
     expect((await snapshot(session.sessionId)).match.stage.key).toBe(
       MatchStage.BOARD,
     );
+  }, 60_000);
+
+  it('asks about whole countries as the Admin accepted them', async () => {
+    // Last on purpose: from here on the World holds no landmark.
+    await database
+      .collection('content_items')
+      .deleteMany({ 'mechanicPayload.variant': 'travel-call' });
+    await seedPlaces(travelCallTypeId, scopeIds, countryPayload);
+    const session = await startSession();
+    await launch(session.sessionId);
+    await open(session.sessionId);
+    const places = JSON.parse(
+      String((await rawState(session.sessionId)).placesJson),
+    ) as TravelCallRuntimePlace[];
+    expect(new Set(places.map((place) => place.countryIso3)).size).toBe(3);
+
+    const [place] = places;
+    const code = new RegExp(`\\b${place.countryIso3}\\b`);
+    for (const actor of [controller(), ...session.roster.flat()]) {
+      const view = await app
+        .get(GetGameplayRuntime)
+        .execute(session.sessionId, actor);
+      expect(view.gameplay!.modeState.answer).toBe('country');
+      const text = JSON.stringify(view);
+      for (const secret of [place.placeName, place.country, place.sight!])
+        expect(text).not.toContain(secret);
+      expect(text).not.toMatch(code);
+    }
+
+    await lock(session, 0, CAPITALS[place.countryIso3]);
+    // In the Atlantic, farther than pays from every one of them.
+    await lock(session, 1, { lat: 20, lng: -45 });
+    const [round] = await rounds(session.sessionId);
+    expect(round.teams).toMatchObject([
+      { points: 3, km: 0 },
+      { points: 0, lockedAtClue: 0 },
+    ]);
+    const reveal = await projection(session.sessionId, session.roster[0][0]);
+    expect(JSON.parse(String(reveal.revealJson))).toMatchObject({
+      answer: 'country',
+      placeName: place.placeName,
+      countryIso3: place.countryIso3,
+      sight: place.sight,
+    });
   }, 60_000);
 });

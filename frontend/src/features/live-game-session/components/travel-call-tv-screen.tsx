@@ -38,7 +38,7 @@ export function TravelCallTvScreen({
   scope?: string;
   round: { current: number; total: number };
   title: ReactNode;
-  subtitle: ReactNode;
+  subtitle?: ReactNode;
   end?: ReactNode;
   /** The two teams' field. */
   children: ReactNode;
@@ -55,7 +55,7 @@ export function TravelCallTvScreen({
         challengeName={TRAVEL_CALL_CHALLENGE_NAME}
         progress={round}
         title={title}
-        subtitle={subtitle}
+        {...(subtitle ? { subtitle } : {})}
         sideWidth={270}
         {...(end ? { end } : {})}
       />
@@ -123,7 +123,7 @@ export function WritingPhone({
   );
 }
 
-/** The region with nothing on it, filling the middle of the room's screen. */
+/** The region, filling the middle of the room's screen. */
 export function TravelCallTvMap({ map }: { map: ReactNode }) {
   return (
     <div className="box-border flex h-full w-full items-center justify-center px-1 py-5">
@@ -339,35 +339,6 @@ export function TravelCallTvMessages({
       </div>
       <div className={cn(FRAME, "h-full max-h-[530px] w-[426px] flex-none")}>
         {map}
-      </div>
-    </div>
-  );
-}
-
-/** The width the photo keeps clear of pins, at the map's left. */
-export const TRAVEL_CALL_PHOTO_ROOM = 300;
-
-export function TravelCallTvPlace({
-  photo,
-  placeName,
-  map,
-}: {
-  photo?: string;
-  placeName: string;
-  map: ReactNode;
-}) {
-  return (
-    <div className="box-border flex h-full w-full items-center justify-center px-1 py-5">
-      <div className={cn(FRAME, "relative h-full max-h-[540px] w-full")}>
-        {map}
-        {photo && (
-          // eslint-disable-next-line @next/next/no-img-element -- live media, any host
-          <img
-            src={photo}
-            alt={placeName}
-            className="absolute bottom-[18px] left-[18px] box-border h-[178px] w-[280px] rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] object-cover shadow-[4px_5px_0_hsl(var(--brand-navy))]"
-          />
-        )}
       </div>
     </div>
   );

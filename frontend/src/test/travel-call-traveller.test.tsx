@@ -522,7 +522,7 @@ describe("the phones that read", () => {
   it("give the map holder the messages, the map and a plain lock", async () => {
     await phone(holder(), { actions: PIN, participantId: "p-1" });
     expect(
-      screen.getByRole("heading", { name: "وين سارة؟" }),
+      screen.getByRole("heading", { name: "وين سارة بالضبط؟" }),
     ).toBeInTheDocument();
     expect(
       within(screen.getByRole("list", { name: "رسائل سارة" })).getByText(
@@ -592,7 +592,9 @@ describe("the room's screen", () => {
         }),
       }),
     );
-    expect(screen.getByTestId("play-title")).toHaveTextContent("وين المسافر؟");
+    expect(screen.getByTestId("play-title")).toHaveTextContent(
+      "وين المسافر بالضبط؟",
+    );
     const first = screen.getByTestId("play-field-team-1");
     expect(first).toHaveTextContent("الكتابة عند سارة");
     expect(
@@ -608,7 +610,9 @@ describe("the room's screen", () => {
 
   it("is not empty while a photo loads or a player is awaited", async () => {
     await tv(base({ phase: "briefing", endsAt: null }));
-    expect(screen.getByTestId("play-title")).toHaveTextContent("وين المسافر؟");
+    expect(screen.getByTestId("play-title")).toHaveTextContent(
+      "وين المسافر بالضبط؟",
+    );
     expect(screen.queryByRole("timer")).toBeNull();
   });
 
@@ -752,6 +756,7 @@ describe("around the traveller", () => {
           points: basePoints - penalty,
         } as never,
         "لهم",
+        "landmark",
       ),
     ).toBe(line);
   });

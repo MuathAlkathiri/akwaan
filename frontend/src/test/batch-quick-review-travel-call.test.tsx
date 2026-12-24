@@ -87,6 +87,45 @@ describe("a رسالة من المسافر candidate on the batch screen", () =>
     ]);
   });
 
+  it("shows a country lit on its map, once by name, and what its photo is of", () => {
+    const jordan = place();
+    const sources = [
+      "https://a.example/1",
+      "https://b.example/2",
+      "https://c.example/3",
+    ];
+    jordan.draft!.prompt = { ar: "المسافر في أي دولة؟", en: "" };
+    jordan.draft!.mechanicPayload = {
+      variant: "travel-call",
+      mapKey: "arab-countries",
+      answer: "country",
+      placeName: { ar: "الأردن", en: "Jordan" },
+      country: { ar: "الأردن", en: "Jordan" },
+      countryIso3: "JOR",
+      sight: { ar: "البتراء", en: "Petra" },
+      forbidden: [{ label: "الأردن", forms: ["الأردن", "Jordan"] }],
+      clues: [{ ar: "الصعب" }, { ar: "الوسط" }, { ar: "السهل" }],
+      clueSources: sources,
+    } as never;
+    const card = show(jordan);
+    expect(card.getByText("المسافر في أي دولة؟")).toBeInTheDocument();
+    expect(card.getByTestId("batch-card-answer")).toHaveTextContent(/^الأردن$/);
+    expect(map.mock.calls[0][0]).toMatchObject({
+      mapKey: "arab-countries",
+      answer: { country: "JOR" },
+    });
+    expect(card.getByTestId("travel-call-sight")).toHaveTextContent(
+      "في الصورة: البتراء",
+    );
+    // Its clues were written by hand, each from its own page.
+    expect(
+      card
+        .getAllByTestId("travel-call-clue-source")
+        .map((link) => link.getAttribute("href")),
+    ).toEqual(sources);
+    expect(card.queryByTestId("travel-call-source")).toBeNull();
+  });
+
   it("links the article and names the photo's licence", () => {
     const card = show(place());
     expect(card.getByTestId("travel-call-source")).toHaveAttribute("href", ARTICLE);

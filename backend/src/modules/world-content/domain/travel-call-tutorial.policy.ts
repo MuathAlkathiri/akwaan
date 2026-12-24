@@ -46,12 +46,14 @@ const SAME_PLACE_KM = 1;
 export function deriveTravelCallTutorialOutcome(
   input: TravelCallTutorialScenarioInput,
 ): TravelCallTutorialOutcome {
+  // The lesson's place is a landmark: how close is what it teaches.
+  const asked = {
+    mapKey: input.place.mapKey as TravelCallMapKey,
+    answer: 'landmark',
+  } as const;
   const teams = input.travellers.map((traveller) => {
     const km = distanceKm(input.place, traveller.pin);
-    const basePoints = travellerPoints(
-      input.place.mapKey as TravelCallMapKey,
-      km,
-    );
+    const basePoints = travellerPoints(asked, km);
     const blockedWord = traveller.blocked
       ? findForbidden(traveller.blocked, input.place.forbidden)
       : null;
@@ -232,9 +234,10 @@ export function composeTravelCallTutorial(
   return { ...clean, outcome: deriveTravelCallTutorialOutcome(clean) };
 }
 
-export interface PlayablePlace extends LatLng {
+export interface PlayablePlace extends Partial<LatLng> {
   contentItemId: string;
-  name: string;
+  /** What it is called and, for a whole country, the sight in its photo. */
+  names: string[];
 }
 
 /**
@@ -249,8 +252,9 @@ export function findTravelCallTutorialOverlap(
   return places
     .filter(
       (place) =>
-        normalizeArabicText(place.name) === name ||
-        distanceKm(place, input.place) <= SAME_PLACE_KM,
+        place.names.some((own) => normalizeArabicText(own) === name) ||
+        (isPosition(place.lat, place.lng) &&
+          distanceKm(place as LatLng, input.place) <= SAME_PLACE_KM),
     )
     .map((place) => ({ contentItemId: place.contentItemId, similarity: 1 }));
 }

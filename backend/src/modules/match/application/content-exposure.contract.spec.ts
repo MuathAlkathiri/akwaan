@@ -402,9 +402,12 @@ const FIXTURES: Record<string, Fixture> = {
       mechanicPayload: {
         variant: 'travel-call',
         mapKey: 'western-europe',
+        answer: 'landmark',
         // The clue carries the mark, and a clue may not say the place.
         placeName: { ar: `place ${index}` },
         country: ar(index),
+        // No play asks about one country twice.
+        countryIso3: ['ITA', 'FRA', 'ESP'][index],
         lat: 41.9,
         lng: 12.5,
         positionSource: 'https://cdn.test/position',

@@ -66,8 +66,8 @@ manifest = {
         # Animals Signature «خمّن المخفي» (D-136). Since D-138 (2026-12-12) each
         # animal is one Content Item the engine proposes and review approves.
         "qassa-athar": {"category": "SIGNATURE", "boundWorld": "animals", "status": "AUTHORABLE", "profile": "ai/.opencode/skills/challenge-types/qassa-athar/SKILL.md"},
-        # Countries Signature «رسالة من المسافر» (roadmap §16.12). Places come from
-        # content-sources/world/<scope>/places.json; the engine cannot draw it yet.
+        # Countries Signature «رسالة من المسافر» (roadmap §16.12). The engine draws its
+        # places from content-sources/world/<scope>/places.json, where a Scope has one.
         "travel-call": {"category": "SIGNATURE", "boundWorld": "world", "status": "AUTHORABLE", "profile": "ai/.opencode/skills/challenge-types/travel-call/SKILL.md"},
         
         "one-clue": {"category": "SHARED", "status": "LEGACY", "profile": "ai/.opencode/skills/challenge-types/one-clue/SKILL.md"},

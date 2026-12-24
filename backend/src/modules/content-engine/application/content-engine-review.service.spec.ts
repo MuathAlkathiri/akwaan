@@ -307,8 +307,10 @@ describe('ContentEngineReviewService enforcement characterization', () => {
               mechanicPayload: {
                 variant: 'travel-call',
                 mapKey: 'east-asia',
+                answer: 'landmark',
                 placeName: { ar: 'جبل فوجي', en: 'Mount Fuji' },
                 country: { ar: 'اليابان', en: 'Japan' },
+                countryIso3: 'JPN',
                 lat: 35.36,
                 lng: 138.73,
                 positionSource: 'https://en.wikipedia.org/wiki/Mount_Fuji',
@@ -330,12 +332,40 @@ describe('ContentEngineReviewService enforcement characterization', () => {
         }).service.detail('candidate-1')
       ).reviewEligibility.quickReview;
 
-    it('is decided on its card, not in a detailed review', async () => {
-      // The photo is approved by the same click, as a Bomb's is.
-      expect(await quickOf()).toMatchObject({
-        eligibleWithMediaSteps: true,
-        mediaSteps: [{ slotKey: 'place-photo', review: true }],
+    const indonesia = {
+      answer: 'country',
+      placeName: { ar: 'إندونيسيا' },
+      country: { ar: 'إندونيسيا' },
+      countryIso3: 'IDN',
+      sight: { ar: 'بركان برومو' },
+      lat: undefined,
+      lng: undefined,
+      positionSource: undefined,
+    };
+
+    it.each([
+      ['a landmark', {}],
+      ['a whole country', indonesia],
+    ])(
+      'is decided on its card, not in a detailed review: %s',
+      async (_, of) => {
+        // The photo is approved by the same click, as a Bomb's is.
+        expect(await quickOf(of)).toMatchObject({
+          eligibleWithMediaSteps: true,
+          mediaSteps: [{ slotKey: 'place-photo', review: true }],
+        });
+      },
+    );
+
+    it('asks for no point on the map when a whole country is broken', async () => {
+      const { eligible, reasons } = await quickOf({
+        ...indonesia,
+        sight: { ar: 'جزيرة كومودو' },
       });
+      expect(eligible).toBe(false);
+      expect(reasons[0]).toBe(
+        'بيانات الدولة ناقصة: لازم اسم اللي في الصورة ويكون من الكلمات الممنوعة، وثلاث تلميحات ومن 3 إلى 5 كلمات ممنوعة.',
+      );
     });
 
     it('says what is missing from a broken one', async () => {

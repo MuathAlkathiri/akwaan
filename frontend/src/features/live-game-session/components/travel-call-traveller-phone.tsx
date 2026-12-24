@@ -65,6 +65,7 @@ interface Sending {
  * One of these lives for one round, so a new round starts with an empty box.
  */
 export function TravelCallTravellerPhone({
+  question,
   traveller,
   photo,
   messages,
@@ -76,6 +77,8 @@ export function TravelCallTravellerPhone({
   revision,
   onCommand,
 }: {
+  /** What their team is asked: a country, or the exact spot in the photo. */
+  question: string;
   traveller: TravelCallTraveller;
   photo?: string;
   messages: readonly string[];
@@ -310,6 +313,15 @@ export function TravelCallTravellerPhone({
                 {photo ? "الصورة ما فتحت، حاول مرة ثانية" : "ما فيه صورة"}
               </button>
             )}
+            {/* On the photo, so it costs the messages and the box no height. */}
+            <h1
+              className={cn(
+                "pointer-events-none absolute right-2 top-2 m-0 rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-2.5 font-bold",
+                short ? "text-[15px] leading-6" : "text-[18px] leading-[30px]",
+              )}
+            >
+              {question}
+            </h1>
             {timer && (
               <span
                 className={cn(

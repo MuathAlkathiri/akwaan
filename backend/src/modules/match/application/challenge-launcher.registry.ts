@@ -50,6 +50,8 @@ export interface MatchSelectableContentItem {
    * `full-photo`). Absent on every other item.
    */
   subjectPresentation?: string;
+  /** «رسالة من المسافر» only: `mechanicPayload.countryIso3`. */
+  travelCallCountry?: string;
   /**
    * «احتياطي»: drawn only when this account's unseen non-reserve items cannot
    * fill the challenge. Absent means non-reserve.
@@ -153,7 +155,8 @@ export interface MatchChallengeLaunchRequirements {
    * an insufficient-content error.
    *
    * القنبلة: a close-up and a full photo of one animal are two questions, but
-   * never both in one bomb (owner, animals/wild, 2026-12-11).
+   * never both in one bomb (owner, animals/wild, 2026-12-11). «رسالة من
+   * المسافر»: one country, whole or by a landmark, once in a play.
    */
   subjectGuard?: {
     keysOf(item: MatchSelectableContentItem): string[];

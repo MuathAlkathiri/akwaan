@@ -50,6 +50,12 @@ export class TravelCallChallengeLauncher
     },
     isPlayableItem: (item: MatchSelectableContentItem) =>
       item.answerMode === ChallengeAnswerMode.TRAVEL_CALL,
+    // One play never asks about one country twice, whole or by a landmark.
+    subjectGuard: {
+      keysOf: ({ travelCallCountry }: MatchSelectableContentItem) =>
+        travelCallCountry ? [travelCallCountry] : [],
+      guards: () => true,
+    },
   };
 
   constructor(

@@ -1047,8 +1047,13 @@ export class MediaVisualCheckService {
         }
         // The author's written claim of what the picture shows (D-116): a
         // head portrait is not "the whole body in frame", and a whole animal
-        // is not "a close-up of its coat". Unstated framing claims nothing.
-        if (claimed !== 'unstated' && claimed !== shown) {
+        // is not "a close-up of its coat". Unstated framing claims nothing,
+        // and one side of a place is as much of it as a photo can hold.
+        if (
+          claimed !== 'unstated' &&
+          claimed !== shown &&
+          !(input.subject.realPhoto && claimed === 'part')
+        ) {
           const evidence = evidenceOf([
             claimed === 'whole'
               ? `the description says the whole ${input.subject.name} is in frame; the picture shows only part of it`
