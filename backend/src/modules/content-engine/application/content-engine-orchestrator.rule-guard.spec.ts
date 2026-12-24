@@ -1,5 +1,6 @@
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
 import { CandidateParseError } from './candidate-generator.service';
+import { GenerationPlannerService } from './generation-planner.service';
 import { EffectiveRuleSet, RuleConflict } from '../domain/effective-rules';
 
 const completeInventory = {
@@ -428,6 +429,97 @@ describe('legacy job provenance guard and exact-job execution', () => {
         reason: expect.stringContaining('JOB_RULESET_DRIFT'),
       }),
     );
+  });
+
+  describe('an automatic batch', () => {
+    const automaticJob = (over: object = {}) =>
+      ({
+        ...job,
+        generationSpec: completeSpec({ automatic: { leaveOutFamilyKeys: [] } }),
+        ...over,
+      }) as never;
+    const manualJob = { ...job, generationSpec: completeSpec() } as never;
+    const approved = {
+      stageCheckpoints: {
+        pending: {
+          approvedPlan: new GenerationPlannerService().plan({
+            worldKey: job.worldKey,
+            scopeKey: job.scopeKey,
+            mechanicKey: job.mechanicKey,
+            count: job.targetCount,
+          }),
+        },
+      },
+    };
+    const history = (session: object) => ({
+      beginBatch: jest.fn(),
+      seedBatch: jest.fn(),
+      createSession: () => session,
+      loadHistoricalScope: async () => ({ status: 'COMPLETE' }),
+    });
+    const unreadable = history({
+      get historicalRecords(): never {
+        throw new Error('unreadable');
+      },
+    });
+
+    it('ends without its approved plan instead of planning again', async () => {
+      const { service, generate, awaitReview } = build([]);
+      const planWithResolvedContext = jest.fn();
+      Object.assign(service, { planner: { planWithResolvedContext } });
+      await service.run(automaticJob());
+      expect(planWithResolvedContext).not.toHaveBeenCalled();
+      expect(generate).not.toHaveBeenCalled();
+      expect(awaitReview).toHaveBeenCalledWith(
+        expect.objectContaining({
+          reason: expect.stringMatching(
+            /^PLANNER_FAILURE: automatic batch without its approved plan/,
+          ),
+        }),
+      );
+    });
+
+    it('ends when what the Scope already asked cannot be read', async () => {
+      const { service, generate, awaitReview } = build([]);
+      Object.assign(service, { screen: unreadable });
+      await service.run(automaticJob(approved));
+      expect(generate).not.toHaveBeenCalled();
+      expect(awaitReview).toHaveBeenCalledWith(
+        expect.objectContaining({ reason: 'HISTORICAL_INVENTORY_INCOMPLETE' }),
+      );
+    });
+
+    it('leaves the unreadable library a lost hint for a manual batch', async () => {
+      const { service, generate } = build([]);
+      Object.assign(service, { screen: unreadable });
+      await service.run(manualJob);
+      expect(generate).toHaveBeenCalledWith(
+        expect.objectContaining({ existingEntityIds: [] }),
+      );
+    });
+
+    it('gets back the questions a service outage dropped', async () => {
+      const records = [
+        {
+          draft: { metadata: { entityId: 'lost' } },
+          mechanicKeys: [job.mechanicKey],
+          serviceDropped: true,
+        },
+        {
+          draft: { metadata: { entityId: 'made' } },
+          mechanicKeys: [job.mechanicKey],
+        },
+      ];
+      const { service, generate } = build([]);
+      Object.assign(service, {
+        screen: history({ historicalRecords: records }),
+      });
+      await service.run(automaticJob(approved));
+      await service.run(manualJob);
+      expect(
+        generate.mock.calls.map(([input]) => input.existingEntityIds),
+      ).toEqual([['made'], ['lost', 'made']]);
+    });
   });
 
   it('propagates pinned generationSpec to both CandidateGeneratorService and QualityJudgeService', async () => {

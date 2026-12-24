@@ -1,4 +1,8 @@
-import { EngineCreditCheckService } from './engine-credit-check.service';
+import { TRAVEL_CALL_SLUG } from '../../world-content/domain/world-content.constants';
+import {
+  EngineCreditCheckService,
+  estimatedSearches,
+} from './engine-credit-check.service';
 import {
   serperCreditsExhausted,
   serperGateFor,
@@ -177,5 +181,24 @@ describe('the OpenRouter balance behind picture cleaning', () => {
       false,
     );
     expect(google.fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe('the searches a batch may make', () => {
+  const banked = { familyKey: 'banked', evidenceType: 'none' as const };
+  const planned = batch([text, picture, banked], {
+    families: [
+      { familyKey: 'banked', bank: [{ readings: [{ source: 'x' }] }] },
+    ],
+  });
+
+  it('are two for every slot that searches, facts and pictures apart', () => {
+    // `text` searches its facts, `picture` its facts and a picture, and
+    // `banked` nothing: its entry carries the sources' own words.
+    expect(estimatedSearches(planned)).toBe(6);
+    expect(estimatedSearches(batch([composed]))).toBe(0);
+    expect(
+      estimatedSearches({ ...planned, mechanicKey: TRAVEL_CALL_SLUG }),
+    ).toBe(0);
   });
 });

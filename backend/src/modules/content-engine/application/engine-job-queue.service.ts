@@ -1,4 +1,9 @@
-import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy, Optional } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import {
+  AUTOPILOT_ACTOR_ID,
+  autopilotKeyOn,
+} from '../domain/autopilot-settings';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
 import { GenerationJobService } from './generation-job.service';
 
@@ -13,6 +18,10 @@ import { GenerationJobService } from './generation-job.service';
  *
  * It runs a job through the same lease and the same `orchestrator.run` as a
  * pressed «شغّل», so there is one execution path. One job per admin at a time.
+ *
+ * The hourly automatic generation queues under a name of its own, so its
+ * batches and an admin's never wait for each other, and they start only while
+ * its server key is on.
  */
 @Injectable()
 export class EngineJobQueueService implements OnModuleDestroy {
@@ -23,6 +32,7 @@ export class EngineJobQueueService implements OnModuleDestroy {
   constructor(
     private readonly jobs: GenerationJobService,
     private readonly orchestrator: ContentEngineOrchestratorService,
+    @Optional() private readonly config?: ConfigService,
   ) {}
 
   onModuleDestroy(): void {
@@ -43,6 +53,9 @@ export class EngineJobQueueService implements OnModuleDestroy {
    */
   async startNext(adminId: string | null | undefined): Promise<string | null> {
     if (!adminId || this.stopped || !this.jobs.enabled()) return null;
+    if (adminId === AUTOPILOT_ACTOR_ID && !autopilotKeyOn(this.config)) {
+      return null;
+    }
     try {
       // The oldest job is read before asking whether one is running. In the
       // other order two instances could each see "nothing running" and then

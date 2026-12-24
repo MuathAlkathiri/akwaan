@@ -26,7 +26,7 @@ import type { LineState, ProductionSubmitter } from "./production-submitter";
 /** Lines shown before «اعرض الباقي». */
 const FIRST_LINES = 10;
 
-const FIELD = "h-10 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-small font-normal text-brand-navy";
+export const FIELD = "h-10 rounded-[10px] border-2 border-brand-navy bg-white px-3 text-small font-normal text-brand-navy";
 
 const cellTitle = (row: EngineInventoryRow, names: EngineNames) =>
   [

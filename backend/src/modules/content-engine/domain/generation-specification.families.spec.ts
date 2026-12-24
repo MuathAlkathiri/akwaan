@@ -1,6 +1,8 @@
 import {
   MAX_SELECTED_FAMILY_KEYS,
+  buildGenerationSpecification,
   computeGenerationPlanSeed,
+  computeGenerationRequestHash,
   normalizeFamilyKeys,
   GenerationSpecValidationError,
   GenerationSpecification,
@@ -105,5 +107,49 @@ describe('the families a batch is held to', () => {
       'lineup-flags',
     ]);
     expect(spec().familyKeys).toBeUndefined();
+  });
+});
+
+describe('a batch the server started by itself', () => {
+  const hash = (over: Partial<GenerationSpecification> = {}) =>
+    computeGenerationRequestHash(spec(over));
+  const built = (automatic?: { leaveOutFamilyKeys: string[] } | null) =>
+    buildGenerationSpecification({
+      context: {
+        worldKey: 'football',
+        scopeKey: 'serie-a',
+        mechanicKey: 'read-your-opponent',
+        contextHash: 'ctx',
+        effectiveRules: { digest: 'rules' } as never,
+      },
+      targetCount: 5,
+      automatic,
+    });
+
+  it('leaves a manual batch’s identity alone', () => {
+    expect(hash({ automatic: null as never })).toBe(hash());
+    expect(built(null)).toEqual(built());
+    expect('automatic' in built(null)).toBe(false);
+  });
+
+  it('is its own request, whatever order its left-out families come in', () => {
+    expect(hash({ automatic: { leaveOutFamilyKeys: ['b', 'a'] } })).toBe(
+      hash({ automatic: { leaveOutFamilyKeys: ['a', 'b'] } }),
+    );
+    expect(hash({ automatic: { leaveOutFamilyKeys: [] } })).not.toBe(hash());
+    expect(hash({ automatic: { leaveOutFamilyKeys: ['a'] } })).not.toBe(
+      hash({ automatic: { leaveOutFamilyKeys: [] } }),
+    );
+  });
+
+  it('keeps the mark after a round trip through storage', () => {
+    const made = built({ leaveOutFamilyKeys: ['b', 'a'] });
+    const stored = freezeGenerationSpecification(
+      JSON.parse(JSON.stringify(made)) as GenerationSpecification,
+    );
+    expect(stored.automatic).toEqual({ leaveOutFamilyKeys: ['a', 'b'] });
+    expect(computeGenerationRequestHash(stored)).toBe(
+      computeGenerationRequestHash(made),
+    );
   });
 });

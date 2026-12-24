@@ -574,6 +574,28 @@ export function isBankDirectBatch(
   );
 }
 
+/**
+ * A template a batch may draw a bank entry of: declared, not paused, and open
+ * to the batch's challenge. An entry written for no template is always open.
+ */
+export function isBankTemplateOpen(
+  family: Pick<BankFamily, 'variants'>,
+  variantKey: string | undefined,
+  mechanicKey?: string,
+): boolean {
+  return (
+    !variantKey ||
+    Boolean(
+      family.variants?.some(
+        (variant) =>
+          variant.key === variantKey &&
+          variant.status !== 'paused' &&
+          !(mechanicKey && variant.pausedFor?.includes(mechanicKey)),
+      ),
+    )
+  );
+}
+
 export function planFamilyBank(input: {
   families: ReadonlyArray<BankFamily>;
   slots: ReadonlyArray<
@@ -585,6 +607,8 @@ export function planFamilyBank(input: {
   used?: ReadonlySet<string>;
   /** The batch's challenge: an entry of a template closed to it is never drawn. */
   mechanicKey?: string;
+  /** Never repeat: a slot with no unused entry left stays unplanned. */
+  freshOnly?: boolean;
 }): { plans: Map<number, FamilyBankPlan>; unplanned: number[] } {
   const plans = new Map<number, FamilyBankPlan>();
   const unplanned: number[] = [];
@@ -597,35 +621,27 @@ export function planFamilyBank(input: {
     if (!drawsFromBank(family, slot?.variantKey)) return;
     const serves = (entry: FamilyBankEntry) =>
       !entry.variant || !slot?.variantKey || entry.variant === slot.variantKey;
-    // A template the batch may draw an entry of: declared, not paused, and
-    // open to this challenge.
-    const open = (variantKey?: string) =>
-      !variantKey ||
-      Boolean(
-        family.variants?.some(
-          (variant) =>
-            variant.key === variantKey &&
-            variant.status !== 'paused' &&
-            !(
-              input.mechanicKey &&
-              variant.pausedFor?.includes(input.mechanicKey)
-            ),
-        ),
-      );
     const free = family.bank.filter((entry) => !taken.has(entry.key));
     const fresh = (entry: FamilyBankEntry) =>
       !input.used?.has(familyBankEntityId(family.familyKey, entry.key));
     const own = free.filter(serves);
-    const other = free.filter((entry) => !serves(entry) && open(entry.variant));
+    const other = free.filter(
+      (entry) =>
+        !serves(entry) &&
+        isBankTemplateOpen(family, entry.variant, input.mechanicKey),
+    );
     // The slot's own template first. When it has nothing left, another open
     // template of the family before giving up (a small template rotated more
     // often than it holds: FAMILY_BANK_EXHAUSTED, 2026-12-14). An entry the
     // library does not hold yet comes before one it does, in either: a
-    // reused entry is a duplicate of a published item.
+    // reused entry is a duplicate of a published item. `freshOnly` never
+    // draws one it does.
     const unseen =
-      [own.filter(fresh), other.filter(fresh), own, other].find(
-        (group) => group.length > 0,
-      ) ?? [];
+      [
+        own.filter(fresh),
+        other.filter(fresh),
+        ...(input.freshOnly ? [] : [own, other]),
+      ].find((group) => group.length > 0) ?? [];
     // Two entries about one animal (two rhino facts) are not drawn into one
     // batch while an entry about another is left.
     const otherSubject = unseen.filter(
