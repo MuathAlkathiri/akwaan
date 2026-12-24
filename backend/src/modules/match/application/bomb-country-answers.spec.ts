@@ -91,4 +91,19 @@ describe('Bomb never takes another country, or other money, for the answer', () 
   it('judges an item with no draw tag as before', () => {
     expect(judge(['كوريا الجنوبية', 'كوريا'])('كوريا الشمالية')).toBe(true);
   });
+
+  it('writes Oman as «عُمان» and takes it with or without the mark', () => {
+    const cards = [...countries, ...listed('currency-cards')].filter((row) =>
+      row.accepted.includes('Oman'),
+    );
+    expect(cards).toHaveLength(2);
+    for (const { accepted } of cards) {
+      expect(accepted).toEqual(
+        expect.arrayContaining(['عُمان', 'سلطنة عُمان']),
+      );
+      const wins = judge(accepted, ['country:om']);
+      const said = ['عمان', 'عُمان', 'سلطنة عمان', 'سلطنة عُمان'];
+      expect(said.filter((name) => !wins(name))).toEqual([]);
+    }
+  });
 });
