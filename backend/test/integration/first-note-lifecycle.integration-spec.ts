@@ -14,6 +14,7 @@ import {
 } from '../fixtures/integration.fixture';
 import { productionMechanicFixture } from '../fixtures/production-mechanic.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
@@ -75,6 +76,7 @@ describe('من أول نغمة lifecycle integration', () => {
       unwrap<{ id: string }>(await bearer(http().get('/auth/me')).expect(200))
         .id,
     );
+    await giveMatchTokens(app, controllerId);
     ({ worldId, scopeIds } = await seedWorld());
   }, 240_000);
 

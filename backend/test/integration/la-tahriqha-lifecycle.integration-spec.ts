@@ -15,6 +15,7 @@ import {
 } from '../fixtures/integration.fixture';
 import { productionMechanicFixture } from '../fixtures/production-mechanic.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
 import {
   ChallengeAnswerMode,
   ContentItemStatus,
@@ -107,10 +108,15 @@ describe('لا تحرقها lifecycle integration', () => {
       unwrap<{ id: string }>(await bearer(http().get('/auth/me')).expect(200))
         .id,
     );
+    await giveMatchTokens(app, controllerId);
     ({ worldId, scopeIds } = await seedWorld());
   }, 240_000);
 
   beforeEach(async () => {
+    // An earlier test's match is still running, and its next timer would record
+    // questions as shown in the middle of this one. Without its runtime the
+    // timer finds nothing to do.
+    await database.collection('gameplay_runtimes').deleteMany({});
     await database.collection('content_exposures').deleteMany({});
   });
 

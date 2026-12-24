@@ -12,10 +12,9 @@ import {
   LiveGameSessionRepository,
 } from '../../src/modules/live-game-sessions/domain/live-game-session.repository';
 import { LiveGameSession } from '../../src/modules/live-game-sessions/domain/live-game-session';
-import {
-  BOMB_TIMED_TURNS_MODE,
-  CORE_TIMED_TURNS_MODE,
-} from '../../src/modules/live-game-sessions/domain/live-game-mode.registry';
+import { CORE_TIMED_TURNS_MODE } from '../../src/modules/live-game-sessions/domain/live-game-mode.registry';
+import { CORE_ROUND_RUNTIME_PLUGIN } from '../../src/modules/live-game-sessions/domain/gameplay-mode.plugin';
+import { GameplayRuntime } from '../../src/modules/live-game-sessions/domain/gameplay-runtime';
 import { PresenceOwnershipService } from '../../src/modules/live-game-sessions/application/presence-ownership.service';
 import { PresenceConnectionRegistry } from '../../src/modules/live-game-sessions/application/presence-connection.registry';
 import { PresenceEffectsReconciler } from '../../src/modules/live-game-sessions/application/presence-effects.reconciler';
@@ -86,15 +85,13 @@ describe('presence instance ownership (multi-instance integration)', () => {
       []) as string[];
   const rnd = () => Math.random().toString(16).slice(2);
 
-  const seed = async (
-    sessions: LiveGameSessionRepository,
-    options: { bomb?: boolean } = {},
-  ) => {
+  const seed = async (sessions: LiveGameSessionRepository) => {
     const session = LiveGameSession.create({
       controllerActorId: `host-${rnd()}`,
       controllerDisplayName: 'Host',
+      teamNames: ['One', 'Two'],
       reconnectTokenHash: 'hash',
-      rules: options.bomb ? BOMB_TIMED_TURNS_MODE : CORE_TIMED_TURNS_MODE,
+      rules: CORE_TIMED_TURNS_MODE,
       now: NOW,
     });
     const teams = session.serialize().teams;
@@ -107,12 +104,6 @@ describe('presence instance ownership (multi-instance integration)', () => {
         now: NOW,
       }),
     );
-    if (options.bomb) {
-      for (const player of players) {
-        session.setParticipantReady(player.id, true, NOW);
-      }
-      session.beginCountdown(NOW, 60_000);
-    }
     await sessions.create(session);
     return { sessionId: session.id, players: players.map((p) => p.id) };
   };
@@ -148,8 +139,42 @@ describe('presence instance ownership (multi-instance integration)', () => {
     instance.registry.unregister(socketId, sessionId);
     await instance.presence.disconnected(sessionId, participantId, socketId);
   };
-  const statusOf = async (sessions: LiveGameSessionRepository, id: string) =>
-    (await sessions.findById(id))!.serialize().status;
+  const runtimesOf = (instance: Instance) =>
+    instance.app.get<GameplayRuntimeRepository>(GAMEPLAY_RUNTIME_REPOSITORY);
+  /**
+   * A challenge waiting for its screens, with these sockets counted as ready:
+   * the effect a departed connection owes. Its readiness must be withdrawn, or
+   * the challenge could start on a screen that is no longer there.
+   */
+  const awaitScreens = async (
+    instance: Instance,
+    sessionId: string,
+    socketIds: string[],
+  ) => {
+    const runtime = GameplayRuntime.create({
+      sessionId,
+      plugin: CORE_ROUND_RUNTIME_PLUGIN,
+      commandId: `create-${rnd()}`,
+      actorId: 'host',
+      now: NOW,
+      expiresAt: new Date(Date.now() + 3_600_000),
+    });
+    for (const socketId of socketIds) {
+      runtime.recordSurfaceReady(
+        'shared',
+        socketId,
+        `ready-${rnd()}`,
+        'host',
+        NOW,
+      );
+    }
+    await runtimesOf(instance).create(runtime);
+  };
+  const readySocketsOf = async (instance: Instance, sessionId: string) =>
+    (
+      (await runtimesOf(instance).findBySessionId(sessionId))!.serialize()
+        .presentationReady ?? []
+    ).map((entry) => entry.connectionId);
 
   beforeAll(async () => {
     database = await connectTestDatabase(SUITE);
@@ -195,43 +220,47 @@ describe('presence instance ownership (multi-instance integration)', () => {
   it("crash: the survivor sweeps exactly the dead owner's entries and recovers effects after a partial failure", async () => {
     const a = await boot();
     const b = await boot();
-    const { sessionId, players } = await seed(b.sessions, { bomb: true });
+    const { sessionId, players } = await seed(b.sessions);
     await attach(a, sessionId, players[0], 'sock-a1');
     await attach(b, sessionId, players[1], 'sock-b1');
-    expect(await statusOf(b.sessions, sessionId)).toBe('ready');
+    await awaitScreens(b, sessionId, ['sock-a1', 'sock-b1']);
 
     await crash(a);
     // The reconciliation after the sweep fails once (a lost revision race or a
     // database error) — the crash-between-pull-and-effects shape.
     const save = jest
-      .spyOn(b.sessions, 'save')
+      .spyOn(runtimesOf(b), 'save')
       .mockRejectedValueOnce(new Error('transient'));
 
     const first = await b.ownership.tick();
     expect(first.removed).toBe(0); // one stale observation is not proof
+    expect(await readySocketsOf(b, sessionId)).toEqual(['sock-a1', 'sock-b1']);
     const second = await b.ownership.tick();
     expect(second.deadOwners).toEqual([a.id]);
     expect(second.removed).toBe(1);
     expect(await entriesOf(sessionId, players[0])).toEqual([]);
     expect(await entriesOf(sessionId, players[1])).toEqual([`${b.id}:sock-b1`]);
-    expect(await statusOf(b.sessions, sessionId)).toBe('ready'); // effect failed
+    expect(save).toHaveBeenCalledTimes(1); // the effect ran, and failed
+    expect(await readySocketsOf(b, sessionId)).toEqual(['sock-a1', 'sock-b1']);
 
     // Retry uses the production backoff. Advance the injectable ownership
     // clock deterministically instead of depending on how fast this host runs.
     const retryAt = b.ownership.now() + b.ownership.options.retryBaseMs;
     b.ownership.now = () => retryAt;
     await b.ownership.tick(); // backoff elapsed: retried from persisted state
-    expect(await statusOf(b.sessions, sessionId)).toBe('waiting');
+    // Only the dead owner's screen stops counting; the survivor's still does.
+    expect(await readySocketsOf(b, sessionId)).toEqual(['sock-b1']);
     save.mockRestore();
   }, 120_000);
 
-  it('backstop: a countdown whose cancellation was lost with its process is still cancelled', async () => {
+  it('backstop: readiness whose withdrawal was lost with its process is still withdrawn', async () => {
     const b = await boot();
-    const { sessionId } = await seed(b.sessions, { bomb: true });
+    const { sessionId } = await seed(b.sessions);
+    await awaitScreens(b, sessionId, ['sock-gone']);
     // Nobody is connected and nothing is dirty in memory: the effect was owed
     // by a process that no longer exists.
     for (let i = 0; i < 3; i += 1) await b.ownership.tick();
-    expect(await statusOf(b.sessions, sessionId)).toBe('waiting');
+    expect(await readySocketsOf(b, sessionId)).toEqual([]);
   }, 120_000);
 
   it('two-device limit: preserved across instances; only provably dead slots are reclaimed', async () => {

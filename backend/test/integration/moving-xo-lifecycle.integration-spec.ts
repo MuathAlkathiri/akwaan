@@ -16,6 +16,7 @@ import {
 } from '../fixtures/integration.fixture';
 import { productionMechanicFixture } from '../fixtures/production-mechanic.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
 import {
   ChallengeAnswerMode,
   ChallengeFamily,
@@ -115,15 +116,13 @@ describe('moving xo lifecycle integration', () => {
     });
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = await currentUserId();
+    await giveMatchTokens(app, controllerId);
     ({ worldId, scopeIds, puzzleIds } = await seedWorld());
   }, 240_000);
 
   /** A first-time account's content history for every scenario. */
   beforeEach(async () => {
     await database.collection('content_exposures').deleteMany({});
-    // The launch campaign gives an account three free Matches a week; every
-    // scenario here starts its own, so each starts with the week unspent.
-    await database.collection('free_match_claims').deleteMany({});
   });
 
   /**
