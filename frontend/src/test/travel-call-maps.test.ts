@@ -1,5 +1,6 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import {
   geoConicConformal,
   geoConicEqualArea,
@@ -23,9 +24,39 @@ const NEAR_KM: Record<string, number> = {
 type Point = [number, number];
 type Box = [number, number, number, number];
 
+const SERVER = path.resolve(
+  __dirname,
+  "../../../backend/src/modules/world-content/domain",
+);
+/** The countries of each map, from the list the server scores with. */
+const COUNTRIES = Object.fromEntries(
+  [
+    ...readFileSync(path.join(SERVER, "travel-call-maps.ts"), "utf8").matchAll(
+      /^ {2}'?([a-z-]+)'?: \[\n((?: {4}'[^\]]+)+) {2}\]/gm,
+    ),
+  ].map(([, key, codes]) => [key!, codes!.match(/[A-Z]{3}/g)!]),
+);
+/** The outlines the server scores with, as rings of longitude and latitude. */
+const SCORED = new Map(
+  [
+    ...readFileSync(
+      path.join(SERVER, "travel-call-outlines.data.ts"),
+      "utf8",
+    ).matchAll(/^ {2}([A-Z]{3}): '([^']+)'/gm),
+  ].map(([, code, written]) => [
+    code!,
+    written!.split(";").map((ring) => {
+      let [lng, lat] = [0, 0];
+      return ring.split(" ").map((step): Point => {
+        const [dx, dy] = step.split(",").map(Number);
+        return [(lng += dx!) / 1000, (lat += dy!) / 1000];
+      });
+    }),
+  ]),
+);
+
 function load(key: string) {
-  const file = path.join(DIR, `${key}.json`);
-  const text = readFileSync(file, "utf8");
+  const text = readFileSync(path.join(DIR, `${key}.json`), "utf8");
   const map = JSON.parse(text) as {
     key: string;
     projection: {
@@ -40,6 +71,7 @@ function load(key: string) {
     land: string;
     faint: string;
     borders: string;
+    countries: Record<string, { outline: string; box: Box }>;
   };
   const { type, parallels, rotate, scale, translate } = map.projection;
   const projection =
@@ -50,7 +82,7 @@ function load(key: string) {
           : geoConicEqualArea()
         ).parallels(parallels!);
   projection.rotate(rotate).scale(scale).translate(translate);
-  return { map, text, projection, bytes: statSync(file).size };
+  return { map, text, projection };
 }
 
 const lines = (d: string): Point[][] =>
@@ -87,6 +119,33 @@ const crosses = (walk: Point[], paths: Point[][]) =>
         path_.slice(1).some((d, k) => cross(walk[i], b, path_[k], d)),
       ),
     );
+
+/** Whether a browser paints this spot: it counts how often a path turns round it. */
+function painted([x, y]: Point, rings: Point[][]) {
+  let turns = 0;
+  for (const ring of rings)
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [[ax, ay], [bx, by]] = [ring[j]!, ring[i]!];
+      if (ay > y === by > y) continue;
+      if (x < ((bx - ax) * (y - ay)) / (by - ay) + ax)
+        turns += by > ay ? 1 : -1;
+    }
+  return turns !== 0;
+}
+
+/** How far a spot is from the nearest side of any of these rings. */
+function reach([x, y]: Point, rings: Point[][]) {
+  let near = Infinity;
+  for (const ring of rings)
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [ax, ay] = ring[j]!;
+      const [dx, dy] = [ring[i]![0] - ax, ring[i]![1] - ay];
+      const t = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1);
+      const s = Math.max(0, Math.min(1, t));
+      near = Math.min(near, Math.hypot(x - ax - s * dx, y - ay - s * dy));
+    }
+  return near;
+}
 
 const KEYS = Object.keys(NEAR_KM);
 
@@ -152,8 +211,9 @@ describe("travel-call map files", () => {
   );
 
   it.each(KEYS)("%s: stays small and never names Israel", (key) => {
-    const { text, bytes } = load(key);
-    expect(bytes).toBeLessThanOrEqual(160 * 1024);
+    const { text } = load(key);
+    // What a phone downloads: the site sends these files compressed.
+    expect(gzipSync(text).length).toBeLessThanOrEqual(100 * 1024);
     expect(text).not.toMatch(/israel|إسرائيل|اسرائيل/i);
   });
 
@@ -302,4 +362,75 @@ describe("travel-call map files", () => {
       expect(gap).toBeLessThan(0.2);
     }
   });
+
+  it.each(KEYS)("%s: outlines each of its countries, and no other", (key) => {
+    const { map } = load(key);
+    expect(Object.keys(map.countries).sort()).toEqual(
+      [...COUNTRIES[key]!].sort(),
+    );
+    const [x, y, w, h] = map.tvBox;
+    for (const [code, { outline, box }] of Object.entries(map.countries)) {
+      expect(
+        lines(outline).some((ring) => ring.length > 2),
+        code,
+      ).toBe(true);
+      expect(outline, code).not.toMatch(/\d\.\d{3}|NaN/);
+      expect(box.every(Number.isFinite), code).toBe(true);
+      expect(Math.min(box[2], box[3]), code).toBeGreaterThan(0);
+      // Somewhere a room's screen shows: the reveal has to hold it.
+      expect(box[0], code).toBeLessThan(x + w);
+      expect(box[0] + box[2], code).toBeGreaterThan(x);
+      expect(box[1], code).toBeLessThan(y + h);
+      expect(box[1] + box[3], code).toBeGreaterThan(y);
+    }
+  });
+
+  it.each(KEYS)("%s: what is drawn is what the server scores", (key) => {
+    const { map, projection } = load(key);
+    const [x, y, w, h] = map.tvBox;
+    for (const [code, { outline }] of Object.entries(map.countries)) {
+      const scored = SCORED.get(code)!.map((ring) =>
+        ring.map((p) => projection(p) as Point),
+      );
+      const off = lines(outline)
+        .flat()
+        // The drawing stops a little past the room's screen.
+        .filter(([px, py]) => px > x && px < x + w && py > y && py < y + h)
+        .filter((_, i) => i % 7 === 0)
+        .map((p) => reach(p, scored));
+      // In map units, which are phone pixels.
+      expect(Math.max(0, ...off), code).toBeLessThan(0.6);
+    }
+  });
+
+  it("holds a country's body in its box, without an island far out at sea", () => {
+    const { map, projection } = load("western-europe");
+    const holds = (code: string, at: Point) => {
+      const [x, y, w, h] = map.countries[code]!.box;
+      const [px, py] = projection(at) as Point;
+      return px >= x && px <= x + w && py >= y && py <= y + h;
+    };
+    expect(holds("PRT", [-9.14, 38.72])).toBe(true);
+    expect(holds("PRT", [-25.5, 37.8])).toBe(false);
+    expect(holds("GRC", [24.9, 35.2])).toBe(true);
+  });
+
+  it.each([
+    ["Srinagar", "central-south-asia", [74.8, 34.1], ["PAK", "IND"]],
+    ["Gilgit", "central-south-asia", [74.3, 35.9], ["PAK", "IND"]],
+    ["Simferopol", "eastern-europe", [34.1, 44.95], ["RUS", "UKR"]],
+    ["Laayoune", "arab-countries", [-13, 27.1], ["MAR"]],
+    ["Maseru, inside South Africa", "africa", [28.3, -29.6], ["LSO"]],
+    ["Mariehamn", "western-europe", [19.95, 60.18], ["FIN"]],
+  ] as [string, string, Point, string[]][])(
+    "%s is drawn in every country that calls it its own",
+    (_name, key, at, codes) => {
+      const { map, projection } = load(key);
+      const spot = projection(at) as Point;
+      const owners = Object.entries(map.countries)
+        .filter(([, { outline }]) => painted(spot, lines(outline)))
+        .map(([code]) => code);
+      expect(owners.sort()).toEqual([...codes].sort());
+    },
+  );
 });

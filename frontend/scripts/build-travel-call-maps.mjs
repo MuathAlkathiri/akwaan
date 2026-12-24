@@ -1,6 +1,9 @@
 /**
  * Draws the eight region maps of «رسالة من المسافر» into
- * `public/maps/travel-call/<mapKey>.json`. Run from `frontend`:
+ * `public/maps/travel-call/<mapKey>.json`, and writes the outlines the server
+ * scores a whole country with into `backend/.../travel-call-outlines.data.ts`.
+ * Both come from the same repaired lines, so what a player sees and what pays
+ * cannot drift apart. Run from `frontend`:
  *
  *   node scripts/build-travel-call-maps.mjs
  *
@@ -18,6 +21,7 @@ import {
   geoArea,
   geoConicConformal,
   geoConicEqualArea,
+  geoContains,
   geoMercator,
   geoPath,
 } from "d3-geo";
@@ -29,6 +33,10 @@ import {
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, "../public/maps/travel-call");
+const SCORED = path.join(
+  here,
+  "../../backend/src/modules/world-content/domain/travel-call-outlines.data.ts",
+);
 const require = createRequire(import.meta.url);
 
 // ---------------------------------------------------------------- border lines
@@ -63,6 +71,18 @@ const KASHMIR_NORTH = [[75.981,36.445],[76.149,36.425],[76.239,36.32],[76.389,36
 // prettier-ignore
 const KASHMIR_EAST = [[77.52,35.477],[77.8,35.495],[77.89,35.482],[77.955,35.562],[78.102,35.538],[78.162,35.624],[78.276,35.695],[78.545,35.781],[78.665,35.853],[78.971,35.887],[79.133,35.836],[79.194,35.887],[79.184,35.941],[79.324,35.98],[79.4,35.962],[79.461,35.886],[79.738,35.802],[79.876,35.785],[80.005,35.839],[80.111,35.68],[80.292,35.607],[80.326,35.467],[80.284,35.446],[80.261,35.27],[80.188,35.151],[80.163,34.951],[80.078,34.837],[80.05,34.673],[79.996,34.647],[79.867,34.658],[79.813,34.565],[79.702,34.52],[79.737,34.463],[79.713,34.415],[79.523,34.426],[79.552,34.21],[79.488,34.182],[79.495,34.106],[79.406,34.022],[79.132,34.026],[78.903,33.983],[78.898,33.907],[78.991,33.752],[79.013,33.634],[78.896,33.62],[78.918,33.386]];
 
+/**
+ * The two sides of Kashmir that are no country's border, so the outlines do not
+ * have them: the Indian states south of it, and the Pakistani provinces west of
+ * it. Placed by hand to about 15 km, under half a phone pixel on that map.
+ */
+// prettier-ignore
+const KASHMIR_SOUTH = [[78.4,32.53],[78,32.6],[77.58,32.92],[77.2,32.9],[76.8,33.1],[76.4,33.17],[76.05,32.95],[75.93,32.88],[75.9,32.62],[75.72,32.45],[75.58,32.37],[75.36,32.27]];
+// prettier-ignore
+const KASHMIR_WEST = [[74.4,32.78],[74.1,32.86],[73.64,33.1],[73.6,33.4],[73.55,33.65],[73.48,34],[73.42,34.35],[73.5,34.6],[73.75,34.82],[74.05,35.15],[73.8,35.3],[73.45,35.52],[73.1,35.7],[72.75,35.9],[72.52,36.07],[72.6,36.35],[73,36.7],[73.6,36.9]];
+/** Where Afghanistan, Pakistan and China meet: Kashmir's far corner. */
+const KASHMIR_CORNER = [74.9, 37.23];
+
 /** Where no line may show: the control line in Kashmir, and Crimea's isthmus. */
 const NO_LINE = [
   { between: ["IND", "PAK"], box: [73.3, 32.45, 77.9, 35.8] },
@@ -77,6 +97,7 @@ const PART_OF = {
   "W. Sahara": "MAR",
   Somaliland: "SOM",
   "N. Cyprus": "CYP",
+  Åland: "FIN",
   "Siachen Glacier": "IND",
   Kosovo: "XKX",
 };
@@ -230,6 +251,12 @@ const EDGE = 5;
 const BLEED = 12;
 /** Coast detail kept, in map units: under a fifth of a phone pixel. */
 const DETAIL = 0.14;
+/** The same for the server, in kilometres: a sixth of that pixel at its finest. */
+const DETAIL_KM = 3;
+/** A country drawn on its own keeps a short border's shape: this share of it. */
+const SHORT_LINE = 0.03;
+/** A finger's spot, 8 px on a 360 px phone, whose map is 324 px wide. */
+const FINGER = (8 * PHONE[0]) / 324;
 
 // ------------------------------------------------------------- topology repair
 
@@ -260,7 +287,8 @@ const named = (name) => {
 };
 const arcsOf = (geometry) =>
   new Set(geometry.arcs.flat(Infinity).map((i) => (i < 0 ? ~i : i)));
-const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const gap = (a, b) =>
+  Math.hypot(a[0] - b[0], a[1] - b[1], (a[2] ?? 0) - (b[2] ?? 0));
 const same = (a, b) => gap(a, b) < 1e-9;
 const closest = (line, point) =>
   line.reduce(
@@ -298,10 +326,14 @@ function sharedChains(a, b) {
   return chains;
 }
 
-const chainLine = (chain) =>
-  chain.flatMap(({ i, flip }) =>
-    flip ? [...topology.arcs[i]].reverse() : topology.arcs[i],
-  );
+const chainLine = (chain, arcs = topology.arcs) =>
+  chain.flatMap(({ i, flip }) => (flip ? [...arcs[i]].reverse() : arcs[i]));
+const nearest = (chains, spot) =>
+  chains.sort(
+    (p, q) =>
+      Math.min(...chainLine(p).map((x) => gap(x, spot))) -
+      Math.min(...chainLine(q).map((x) => gap(x, spot))),
+  )[0];
 
 /**
  * Puts `redraw(old line)` in place of one border, and moves every other line
@@ -309,13 +341,7 @@ const chainLine = (chain) =>
  */
 function redrawBorder(a, b, redraw, near) {
   const chains = sharedChains(a, b);
-  const chain = near
-    ? chains.sort(
-        (p, q) =>
-          Math.min(...chainLine(p).map((x) => gap(x, near))) -
-          Math.min(...chainLine(q).map((x) => gap(x, near))),
-      )[0]
-    : chains[0];
+  const chain = near ? nearest(chains, near) : chains[0];
   if (!chain || (!near && chains.length !== 1))
     throw new Error(`${a}–${b}: expected one border, found ${chains.length}`);
   const old = chainLine(chain);
@@ -387,11 +413,66 @@ countries.geometries.push({
 });
 france.arcs = france.arcs.filter((polygon) => !inSouthAmerica(polygon));
 
+/**
+ * Kashmir in one piece, along the very lines its neighbours are drawn with, and
+ * its own two sides between them.
+ */
+function kashmir({ arcs }) {
+  const [north, east, south, west] = [
+    ["Pakistan", "China", KASHMIR_NORTH[0]],
+    ["India", "China", KASHMIR_EAST[0]],
+    ["India", "Pakistan", KASHMIR_SOUTH.at(-1)],
+    ["Afghanistan", "Pakistan", KASHMIR_CORNER],
+  ].map(([a, b, near]) => chainLine(nearest(sharedChains(a, b), near), arcs));
+  const along = (line, from, to) => {
+    const [i, j] = [closest(line, from), closest(line, to)];
+    return i <= j ? line.slice(i, j + 1) : line.slice(j, i + 1).reverse();
+  };
+  const ring = [
+    ...along(north, KASHMIR_CORNER, KASHMIR_NORTH.at(-1)),
+    ...along(east, KASHMIR_EAST[0], KASHMIR_SOUTH[0]),
+    ...KASHMIR_SOUTH,
+    ...along(south, KASHMIR_SOUTH.at(-1), KASHMIR_WEST[0]),
+    ...KASHMIR_WEST,
+    ...along(west, KASHMIR_WEST.at(-1), KASHMIR_CORNER),
+  ];
+  return [[...ring, ring[0]]];
+}
+
+/** Crimea is a piece of its own in the outlines, under Russia. */
+function crimea(topo) {
+  const { coordinates } = outline(topo, [named("Russia")]);
+  return coordinates.find((rings) =>
+    geoContains({ type: "Polygon", coordinates: rings }, [34.1, 45.2]),
+  );
+}
+
+/** Land two countries both call their own is inside either of them. */
+const SHARED_LAND = [
+  { between: ["IND", "PAK"], piece: kashmir },
+  { between: ["RUS", "UKR"], piece: crimea },
+];
+
+/** One country, whole: all its pieces, and land it shares with another. */
+function landOf(topo, code) {
+  const own = countries.geometries.filter((g) => g.id === code);
+  if (!own.length) throw new Error(`no outline for ${code}`);
+  return {
+    type: "MultiPolygon",
+    coordinates: [
+      ...outline(topo, own).coordinates,
+      ...SHARED_LAND.filter(({ between }) => between.includes(code)).map(
+        ({ piece }) => piece(topo),
+      ),
+    ],
+  };
+}
+
 // --------------------------------------------------------------------- drawing
 
 const round = (value) => Math.round(value * 100) / 100;
 
-/** Douglas–Peucker in map units; `keep` holds points that must survive. */
+/** Douglas–Peucker, in whatever units the line is in. */
 function thin(line, tolerance) {
   if (line.length < 3) return line;
   const [a, b] = [line[0], line.at(-1)];
@@ -403,10 +484,12 @@ function thin(line, tolerance) {
     let d = gap(p, a);
     if (length > 0) {
       const t =
-        ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) /
-        length ** 2;
+        a.reduce((sum, v, n) => sum + (p[n] - v) * (b[n] - v), 0) / length ** 2;
       const s = Math.max(0, Math.min(1, t));
-      d = gap(p, [a[0] + s * (b[0] - a[0]), a[1] + s * (b[1] - a[1])]);
+      d = gap(
+        p,
+        a.map((v, n) => v + s * (b[n] - v)),
+      );
     }
     if (d > far) [far, at] = [d, i];
   }
@@ -417,15 +500,21 @@ function thin(line, tolerance) {
   ];
 }
 
-/** Thins every arc once, so neighbours keep sharing exactly the same line. */
-function thinned(projection) {
+/**
+ * Thins every arc once, so neighbours keep sharing exactly the same line.
+ * `share` keeps more of a line that is itself short.
+ */
+function thinned(projection, detail, share = Infinity) {
   const arcs = topology.arcs.map((arc) => {
     const flat = arc.map((p, i) =>
       Object.assign(projection(p) ?? [NaN, NaN], { i }),
     );
-    if (flat.some((p) => !Number.isFinite(p[0]) || !Number.isFinite(p[1])))
-      return arc;
-    const kept = thin(flat, DETAIL);
+    if (flat.some((p) => !p.every(Number.isFinite))) return arc;
+    const length = flat.reduce(
+      (sum, p, i) => sum + gap(p, flat[i - 1] ?? p),
+      0,
+    );
+    const kept = thin(flat, Math.min(detail, share * (length || 1)));
     // A small island must stay an island, not fold into a line.
     if (same(arc[0], arc.at(-1)) && kept.length < 4) {
       const third = Math.max(1, Math.floor(arc.length / 3));
@@ -449,6 +538,80 @@ function outline(topo, geometries) {
     (rings) => geoArea({ type: "Polygon", coordinates: rings }) < 2 * Math.PI,
   );
   return { type: "MultiPolygon", coordinates: solid };
+}
+
+/** The bounds of a country without the specks that lie far from the rest of it. */
+function bodyBox(draw, shape) {
+  const pieces = shape.coordinates
+    .map((coordinates) => ({ type: "Polygon", coordinates }))
+    .map((piece) => ({ area: draw.area(piece), bounds: draw.bounds(piece) }))
+    .filter(({ area }) => area > 0)
+    .sort((a, b) => b.area - a.area);
+  const whole = pieces.reduce((sum, { area }) => sum + area, 0);
+  const box = pieces.reduce((held, { area, bounds: [low, high] }, i) => {
+    if (!i) return [...low, ...high];
+    const wider = [
+      Math.min(held[0], low[0]),
+      Math.min(held[1], low[1]),
+      Math.max(held[2], high[0]),
+      Math.max(held[3], high[1]),
+    ];
+    const grows = Math.max(
+      (wider[2] - wider[0]) / (held[2] - held[0]),
+      (wider[3] - wider[1]) / (held[3] - held[1]),
+    );
+    return area < whole * 0.04 && grows > 1.25 ? held : wider;
+  }, []);
+  return [box[0], box[1], box[2] - box[0], box[3] - box[1]].map(round);
+}
+
+/** Whether a finger can be sure of landing in it: a spot 8 px wide on a phone. */
+function holdsAFinger(shape, projection) {
+  const need = FINGER / 2;
+  return shape.coordinates.some((polygon) => {
+    const rings = polygon.map((ring) => ring.map((p) => projection(p)));
+    /** How deep a point is inside, or minus how far outside. */
+    const depth = ([x, y]) => {
+      let near = Infinity;
+      let within = false;
+      for (const ring of rings)
+        for (let i = 1; i < ring.length; i++) {
+          const [a, b] = [ring[i - 1], ring[i]];
+          const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+          const t =
+            ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1);
+          const s = Math.max(0, Math.min(1, t));
+          near = Math.min(near, gap([x, y], [a[0] + s * dx, a[1] + s * dy]));
+          if (a[1] > y !== b[1] > y && x < (dx * (y - a[1])) / dy + a[0])
+            within = !within;
+        }
+      return within ? near : -near;
+    };
+    const [xs, ys] = [0, 1].map((n) => rings[0].map((p) => p[n]));
+    const [left, top] = [Math.min(...xs), Math.min(...ys)];
+    const [width, height] = [Math.max(...xs) - left, Math.max(...ys) - top];
+    if (Math.min(width, height) < FINGER) return false;
+    // Squares over the piece, halved while one could still hold the spot.
+    let half = Math.min(width, height) / 2;
+    let squares = [];
+    for (let x = left + half; x < left + width + half; x += 2 * half)
+      for (let y = top + half; y < top + height + half; y += 2 * half)
+        squares.push([x, y]);
+    while (squares.length && half > 0.02) {
+      const quarter = half / 2;
+      const next = [];
+      for (const [x, y] of squares) {
+        const deep = depth([x, y]);
+        if (deep >= need) return true;
+        if (deep + half * Math.SQRT2 >= need)
+          for (const dx of [-quarter, quarter])
+            for (const dy of [-quarter, quarter]) next.push([x + dx, y + dy]);
+      }
+      squares = next;
+      half = quarter;
+    }
+    return false;
+  });
 }
 
 function hides([x, y], rule) {
@@ -542,34 +705,138 @@ function build(key) {
     .scale(projection.scale())
     .translate(projection.translate());
   if (parallels) flat.parallels(parallels);
-  const topo = thinned(flat);
+  const topo = thinned(flat, DETAIL);
+  const alone = thinned(flat, DETAIL, SHORT_LINE);
   const draw = geoPath(projection).digits(2);
   const mine = new Set(TRAVEL_CALL_COUNTRIES[key]);
   const own = countries.geometries.filter((g) => mine.has(g.id));
-  const missing = [...mine].filter((code) => !own.some((g) => g.id === code));
-  if (missing.length) throw new Error(`${key}: no outline for ${missing}`);
   const rest = countries.geometries.filter((g) => !mine.has(g.id));
+  const each = [...mine].map((code) => {
+    const shape = landOf(alone, code);
+    return { code, shape, outline: draw(shape), box: bodyBox(draw, shape) };
+  });
 
   return {
-    key,
-    projection: {
-      type,
-      ...(parallels ? { parallels } : {}),
-      rotate,
-      scale: projection.scale(),
-      translate: projection.translate(),
+    map: {
+      key,
+      projection: {
+        type,
+        ...(parallels ? { parallels } : {}),
+        rotate,
+        scale: projection.scale(),
+        translate: projection.translate(),
+      },
+      phoneBox,
+      tvBox,
+      land: draw(outline(topo, own)) ?? "",
+      faint: draw(outline(topo, rest)) ?? "",
+      borders: draw(innerBorders(topo, own)) ?? "",
+      countries: Object.fromEntries(
+        each.map(({ code, outline, box }) => [code, { outline, box }]),
+      ),
     },
-    phoneBox,
-    tvBox,
-    land: draw(outline(topo, own)) ?? "",
-    faint: draw(outline(topo, rest)) ?? "",
-    borders: draw(innerBorders(topo, own)) ?? "",
+    small: each
+      .filter(({ shape }) => !holdsAFinger(shape, flat))
+      .map(({ code }) => code),
   };
 }
 
-mkdirSync(OUT, { recursive: true });
-for (const key of TRAVEL_CALL_MAP_KEYS) {
-  const text = JSON.stringify(build(key));
-  writeFileSync(path.join(OUT, `${key}.json`), `${text}\n`);
-  console.log(key, `${Math.round(text.length / 1024)} KB`);
+// ------------------------------------------------------- the server's outlines
+
+/** On a globe of 6371 km, so a kilometre is one everywhere and 180° is no edge. */
+const onGlobe = ([lng, lat]) => {
+  const [x, y] = [(lng * Math.PI) / 180, (lat * Math.PI) / 180];
+  return [
+    6371 * Math.cos(y) * Math.cos(x),
+    6371 * Math.cos(y) * Math.sin(x),
+    6371 * Math.sin(y),
+  ];
+};
+
+/**
+ * Rings as text, in thousandths of a degree: a first «lng,lat», then the step to
+ * each next point. A ring that crosses 180° goes on past it instead of jumping.
+ */
+function written({ coordinates }) {
+  return coordinates
+    .flat()
+    .map((ring) => {
+      let turn = 0;
+      let last;
+      const steps = [];
+      ring.slice(0, -1).forEach(([lng, lat], i) => {
+        if (i && Math.abs(lng - ring[i - 1][0]) > 180)
+          turn += lng < ring[i - 1][0] ? 360 : -360;
+        const at = [lng + turn, lat].map((v) => Math.round(v * 1000));
+        const step = last ? [at[0] - last[0], at[1] - last[1]] : at;
+        if (!last || step[0] || step[1]) steps.push(step.join(","));
+        last = at;
+      });
+      return steps.length > 2 ? steps.join(" ") : "";
+    })
+    .filter(Boolean)
+    .join(";");
 }
+
+mkdirSync(OUT, { recursive: true });
+const small = [];
+for (const key of TRAVEL_CALL_MAP_KEYS) {
+  const built = build(key);
+  const text = JSON.stringify(built.map);
+  writeFileSync(path.join(OUT, `${key}.json`), `${text}\n`);
+  small.push(...built.small);
+  console.log(
+    key,
+    `${Math.round(text.length / 1024)} KB, too small for a finger:`,
+    built.small.join(" ") || "none",
+  );
+}
+
+const globe = thinned(onGlobe, DETAIL_KM, SHORT_LINE);
+const scored = [
+  "/**",
+  " * Written by `frontend/scripts/build-travel-call-maps.mjs`, the run that draws",
+  " * the maps players see. Do not edit: run it again.",
+  " */",
+  "",
+  "/**",
+  " * Every country's outline by its code. Rings are split by «;», in thousandths of",
+  " * a degree: a first «lng,lat», then the step to each next point. Land two",
+  " * countries both call their own is in both.",
+  " */",
+  "// prettier-ignore",
+  "export const TRAVEL_CALL_OUTLINES: Readonly<Record<string, string>> = {",
+  ...TRAVEL_CALL_MAP_KEYS.flatMap((key) => TRAVEL_CALL_COUNTRIES[key]).map(
+    (code) => `  ${code}: '${written(landOf(globe, code))}',`,
+  ),
+  "};",
+  "",
+  "/** Land that is in no map's list. A pin on it is not a pin in the sea. */",
+  "// prettier-ignore",
+  "export const TRAVEL_CALL_OTHER_LAND =",
+  `  '${written(
+    outline(
+      globe,
+      countries.geometries.filter(
+        // No map reaches it, and its outline goes round the pole.
+        (g) => !g.id && g.properties.name !== "Antarctica",
+      ),
+    ),
+  )}';`,
+  "",
+  "/** Countries with no spot 8 px wide on a 360 px phone's map. */",
+  "// prettier-ignore",
+  "export const TRAVEL_CALL_SMALL_COUNTRIES: readonly string[] = [",
+  ...Array.from(
+    { length: Math.ceil(small.length / 12) },
+    (_, row) =>
+      `  ${small
+        .slice(row * 12, row * 12 + 12)
+        .map((code) => `'${code}',`)
+        .join(" ")}`,
+  ),
+  "];",
+  "",
+].join("\n");
+writeFileSync(SCORED, scored);
+console.log("the server's outlines", `${Math.round(scored.length / 1024)} KB`);
