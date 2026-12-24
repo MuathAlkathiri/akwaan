@@ -38,8 +38,6 @@ import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import {
   BOMB_SLUG,
   ODD_PIECE_SLUG,
-  FIRST_NOTE_SLUG,
-  TRAVEL_CALL_SLUG,
   QASSA_ATHAR_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { QASSA_ATHAR_PAYLOAD_VARIANT } from '../../live-game-sessions/domain/qassa-athar-content';
@@ -134,6 +132,7 @@ import {
 import { replacementPlan } from './replacement-plan';
 import { avoidLineOf, libraryAvoidList } from '../domain/library-avoid-list';
 import { isOtherChallenge } from '../domain/duplicate-rule';
+import { usedEntityIds } from '../domain/used-entities';
 import type { OwnerRejection } from '../domain/owner-rejections';
 import {
   splitPictureIdentityClaims,
@@ -532,31 +531,7 @@ export class ContentEngineOrchestratorService {
             ownerRejections = records.flatMap((record) =>
               record.ownerRejection ? [record.ownerRejection] : [],
             );
-            existingEntityIds = records
-              // A song turned down with no clip attached was rejected for
-              // its missing audio, not for itself: it may be asked again
-              // (owner, 2026-12-11; five of nineteen pins were lost so).
-              .filter(
-                (record) =>
-                  !(
-                    record.rejectedWithoutMedia &&
-                    job.mechanicKey === FIRST_NOTE_SLUG
-                  ) &&
-                  // A short fixed list must not lose places to an outage.
-                  !(
-                    record.serviceDropped &&
-                    job.mechanicKey === TRAVEL_CALL_SLUG
-                  ),
-              )
-              .map(
-                (record) =>
-                  (record.draft as { metadata?: { entityId?: unknown } })
-                    ?.metadata?.entityId,
-              )
-              .filter(
-                (entityId): entityId is string =>
-                  typeof entityId === 'string' && entityId !== '',
-              );
+            existingEntityIds = usedEntityIds(job.mechanicKey, records);
             answerLibrary = (session?.answerLibrary ?? []).map((entry) => ({
               key: entry.canonicalKey,
               label: answerChoiceLabel(entry.forms),

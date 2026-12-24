@@ -549,6 +549,108 @@ describe('CreativeSlotAllocator (Slice 3A)', () => {
     });
   });
 
+  describe('8b. What each family has left (roomLeft, automatic batches)', () => {
+    const plan =
+      (
+        count: number,
+        scopeConstraints: SlotAllocationInput['scopeConstraints'],
+        over: Partial<SlotAllocationInput> = {},
+      ) =>
+      () =>
+        allocateCreativeSlots({
+          worldKey: 'puzzles',
+          scopeKey: 'wordplay-letters',
+          mechanicKey: 'read-your-opponent',
+          count,
+          difficultyQuotas: { medium: count },
+          catalog: createMockCatalog(1),
+          scopeConstraints,
+          ...over,
+        });
+
+    it('asks a family for no more than it has left', () => {
+      expect(plan(5, { roomLeft: { 'family-1': { total: 2 } } })).toThrow(
+        expect.objectContaining({
+          code: 'BATCH_EXCEEDS_FAMILY_ROOM',
+          details: expect.objectContaining({ maxTargetCount: 2 }),
+        }),
+      );
+      expect(
+        plan(2, { roomLeft: { 'family-1': { total: 2 } } })().slots,
+      ).toHaveLength(2);
+    });
+
+    it('names the families that are used up', () => {
+      expect(plan(5, { roomLeft: { 'family-1': { total: 0 } } })).toThrow(
+        expect.objectContaining({
+          code: 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC',
+          details: expect.objectContaining({
+            usedUpFamilyKeys: ['family-1'],
+          }),
+        }),
+      );
+    });
+
+    it('names them beside the full ones too', () => {
+      const catalog = createMockCatalog(2);
+      catalog.families[1].capacity = 1;
+      expect(
+        plan(
+          5,
+          { roomLeft: { 'family-1': { total: 0 } } },
+          {
+            catalog,
+            coverage: createMockCoverage({
+              'family-1': { human: 0 },
+              'family-2': { human: 1 },
+            }),
+          },
+        ),
+      ).toThrow(
+        expect.objectContaining({
+          code: 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC',
+          details: expect.objectContaining({
+            fullFamilyKeys: ['family-2'],
+            usedUpFamilyKeys: ['family-1'],
+          }),
+        }),
+      );
+    });
+
+    it('goes on with the families that still have something', () => {
+      const { slots } = plan(
+        5,
+        { roomLeft: { 'family-1': { total: 0 }, 'family-2': { total: 5 } } },
+        { catalog: createMockCatalog(2) },
+      )();
+      expect(slots.map((slot) => slot.familyKey)).toEqual(
+        Array(5).fill('family-2'),
+      );
+    });
+
+    it('gives a template no more slots than its own records', () => {
+      const catalog = createMockCatalog(1);
+      catalog.families[0].variants = ['a', 'b'].map((key) => ({
+        key,
+        name: key,
+        brief: key,
+      }));
+      for (const seed of ['one', 'two', 'three', 'four']) {
+        const { slots } = plan(
+          6,
+          {
+            roomLeft: {
+              'family-1': { total: 6, byVariant: { a: 1, b: 5 } },
+            },
+          },
+          { catalog, seed },
+        )();
+        expect(slots.filter((slot) => slot.variantKey === 'a')).toHaveLength(1);
+        expect(slots.filter((slot) => slot.variantKey === 'b')).toHaveLength(5);
+      }
+    });
+  });
+
   describe('9. 100% Deterministic Replayability and Seed Variation', () => {
     it('produces identical slots across multiple runs with identical seed', () => {
       const catalog = createMockCatalog(4);

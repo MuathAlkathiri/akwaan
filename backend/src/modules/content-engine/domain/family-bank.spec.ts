@@ -516,6 +516,22 @@ describe('planFamilyBank', () => {
     }
   });
 
+  it('freshOnly stops at the last unused entry instead of repeating', () => {
+    const twoSlots = {
+      families: [{ familyKey: 'stats', bank: bank.slice(0, 2) }],
+      slots: [
+        { familyKey: 'stats', variantKey: 'gestation' },
+        { familyKey: 'stats', variantKey: 'gestation' },
+      ],
+      seed: 'job',
+      used: new Set(['family-bank:stats:g1']),
+    };
+    expect(planFamilyBank(twoSlots).plans.size).toBe(2);
+    const fresh = planFamilyBank({ ...twoSlots, freshOnly: true });
+    expect([fresh.plans.size, fresh.unplanned]).toEqual([1, [1]]);
+    expect(fresh.plans.get(0)!.entry.key).toBe('g2');
+  });
+
   it('is the same plan for the same job', () => {
     const plan = (seed: string) =>
       planFamilyBank({
