@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { findForbidden } from '../../world-content/domain/travel-call-forbidden.policy';
+import { READY_COUNTRY, READY_LANDMARK } from './travel-call-ready.fixture';
 import { placeKindOf, wordFamilyOf } from './travel-call-words';
 import {
   TRAVEL_CALL_CLUE_MAX_CHARS,
@@ -143,8 +144,10 @@ describe('a place written by the model', () => {
     expect(payload).toMatchObject({
       variant: 'travel-call',
       mapKey: 'east-asia',
+      answer: 'landmark',
       placeName: { ar: 'جبل فوجي', en: 'Mount Fuji' },
       country: { ar: 'اليابان' },
+      countryIso3: 'JPN',
       lat: 35.360556,
       lng: 138.7275,
       positionSource: fuji.positionSource,
@@ -229,7 +232,11 @@ describe('a place written by the model', () => {
           reply({ countryForms: ['بلدي'] }),
         ),
       }).map((problem) => problem.code),
-    ).toEqual(['TRAVEL_CALL_ENGLISH_SPELLING_MISSING']);
+    ).toEqual([
+      // No map draws it either.
+      'TRAVEL_CALL_COUNTRY_CODE_INVALID',
+      'TRAVEL_CALL_ENGLISH_SPELLING_MISSING',
+    ]);
     expect(codes(reply({ countryForms: [] }))).toEqual([]);
   });
 
@@ -241,6 +248,196 @@ describe('a place written by the model', () => {
 
   it('never asks for the photo here: it is found later', () => {
     expect(codes(reply())).not.toContain('TRAVEL_CALL_IMAGE_REQUIRED');
+  });
+});
+
+/** Version 2 of the list: the words come with the record, and no model writes. */
+describe('a place that comes written', () => {
+  const made = (record: TravelCallPlaceRecord, raw?: unknown) =>
+    assembleTravelCallPlace(record, 'east-asia', raw);
+  const codesOf = (record: TravelCallPlaceRecord) =>
+    travelCallPlaceProblems({ record, article: null, ...made(record) }).map(
+      (problem) => problem.code,
+    );
+
+  it('is read whole, a country and a landmark, beside the old records', () => {
+    const rows = readPlaceRecords({
+      version: 2,
+      places: [READY_COUNTRY, READY_LANDMARK, fuji],
+    });
+    expect(rows.map((row) => row.key)).toEqual([
+      'ready-country',
+      'ready-landmark',
+      'mount-fuji',
+    ]);
+  });
+
+  it('is dropped when it cannot be a question', () => {
+    const { photo } = READY_COUNTRY;
+    const places = [
+      // The model writes landmarks only.
+      { ...READY_COUNTRY, key: 'no-clues', clues: undefined },
+      { ...READY_COUNTRY, key: 'empty-clues', clues: [] },
+      { ...READY_COUNTRY, key: 'no-photo', photo: undefined },
+      { ...READY_COUNTRY, key: 'no-sight', photo: { ...photo, nameAr: '' } },
+      { ...READY_LANDMARK, key: 'no-position', lat: undefined },
+      // The owner has not decided on these, or their land is disputed.
+      ...['PSE', 'IRN', 'TWN'].flatMap((countryIso3) => [
+        { ...READY_COUNTRY, key: `whole-${countryIso3}`, countryIso3 },
+        { ...READY_LANDMARK, key: `in-${countryIso3}`, countryIso3 },
+        { ...fuji, key: `old-${countryIso3}`, countryIso3 },
+      ]),
+    ];
+    expect(readPlaceRecords({ places })).toEqual([]);
+  });
+
+  it('gives a country its borders for an answer, and the photo its sight', () => {
+    expect(made(READY_COUNTRY)).toEqual({
+      payload: {
+        variant: 'travel-call',
+        mapKey: 'east-asia',
+        answer: 'country',
+        placeName: { ar: 'تايلاند', en: 'Thailand' },
+        country: { ar: 'تايلاند' },
+        countryIso3: 'THA',
+        sight: { ar: 'معلم الاختبار', en: 'Test Sight' },
+        forbidden: expect.any(Array),
+        clues: [
+          { ar: 'أول رسالة من هنا' },
+          { ar: 'ثاني رسالة من هنا' },
+          { ar: 'ثالث رسالة من هنا' },
+        ],
+        clueSources: ['one', 'two', 'three'].map(
+          (page) => `https://example.test/${page}`,
+        ),
+      },
+      quotes: ['one', 'two', 'three'].map(
+        (page) => `the words of page ${page}`,
+      ),
+    });
+    expect(codesOf(READY_COUNTRY)).toEqual([]);
+  });
+
+  it('gives a landmark its spot, with a source for each clue', () => {
+    const { payload } = made(READY_LANDMARK);
+    expect(payload).toMatchObject({
+      answer: 'landmark',
+      placeName: { ar: 'مرصد الاختبار', en: 'Test Observatory' },
+      lat: 35.5,
+      lng: 138.5,
+      positionSource: 'https://www.wikidata.org/wiki/Q1',
+      clueSources: ['four', 'five', 'six'].map(
+        (page) => `https://example.test/${page}`,
+      ),
+    });
+    expect(payload).not.toHaveProperty('sight');
+    expect(codesOf(READY_LANDMARK)).toEqual([]);
+  });
+
+  it('forbids its own words, each with every spelling we know', () => {
+    const { forbidden } = made(READY_COUNTRY).payload;
+    expect(forbidden.map(({ label }) => label)).toEqual([
+      'تايلاند',
+      'عاصمة الاختبار',
+      'معلم الاختبار',
+    ]);
+    // The label is what the traveller reads; only `forms` are read elsewhere.
+    expect(forbidden[1].forms).toEqual(['عاصمة الاختبار', 'Test Capital']);
+    expect(forbidden[0].forms).toEqual(
+      expect.arrayContaining(['تايلاند', 'Siam', 'تايلنديين', 'Thai']),
+    );
+    const temple = made(READY_LANDMARK).payload.forbidden[2];
+    expect(temple.label).toBe('معبد');
+    expect(temple.forms).toEqual(expect.arrayContaining(['معابد', 'temple']));
+  });
+
+  it('takes no word from a model', () => {
+    expect(made(READY_COUNTRY, reply())).toEqual(made(READY_COUNTRY));
+    expect(made(READY_LANDMARK, reply())).toEqual(made(READY_LANDMARK));
+  });
+
+  const [first, second, third] = READY_COUNTRY.clues!;
+  it.each<[string, Partial<TravelCallPlaceRecord>, string[]]>([
+    [
+      'has two clues',
+      { clues: [first, second] },
+      ['TRAVEL_CALL_CLUE_COUNT_INVALID'],
+    ],
+    [
+      'has a clue too long for one message',
+      { clues: [first, second, { ...third, text: 'م'.repeat(91) }] },
+      ['TRAVEL_CALL_CLUE_TOO_LONG'],
+    ],
+    [
+      'says one thing twice',
+      { clues: [first, second, { ...third, text: first.text }] },
+      ['TRAVEL_CALL_CLUE_REPEATED'],
+    ],
+    [
+      'proves a clue with nothing',
+      { clues: [first, second, { ...third, quote: 'yes' }] },
+      ['TRAVEL_CALL_CLUE_QUOTE_MISSING'],
+    ],
+    [
+      'does not say where a clue was read',
+      { clues: [first, second, { ...third, source: '' }] },
+      ['TRAVEL_CALL_CLUE_SOURCE_REQUIRED'],
+    ],
+    [
+      'says a forbidden word in a clue',
+      { clues: [first, second, { ...third, text: 'أكل تايلندي' }] },
+      ['TRAVEL_CALL_CLUE_SAYS_FORBIDDEN'],
+    ],
+    [
+      'leaves the sight in its photo sayable',
+      { photo: { ...READY_COUNTRY.photo!, nameAr: 'معبد ثاني' } },
+      ['TRAVEL_CALL_SIGHT_NOT_FORBIDDEN'],
+    ],
+    [
+      'does not forbid the country itself',
+      {
+        forbidden: ['واحد', 'اثنين', 'معلم الاختبار'].map((label) => ({
+          label,
+          forms: [],
+        })),
+      },
+      ['TRAVEL_CALL_ENGLISH_SPELLING_MISSING'],
+    ],
+    [
+      'holds a list that is not one',
+      { forbidden: 'no' as never, clues: ['no'] as never },
+      [
+        'TRAVEL_CALL_FORBIDDEN_COUNT_INVALID',
+        'TRAVEL_CALL_CLUE_COUNT_INVALID',
+        'TRAVEL_CALL_SIGHT_NOT_FORBIDDEN',
+        'TRAVEL_CALL_CLUE_SOURCE_REQUIRED',
+      ],
+    ],
+  ])('keeps the reason when it %s', (_name, over, expected) =>
+    expect(codesOf({ ...READY_COUNTRY, ...over })).toEqual(expected),
+  );
+
+  it('reads the photo of a country for the names of the sight too', () => {
+    const answers = travelCallAnswers({
+      answerPayload: { mode: 'travel_call' },
+      mechanicPayload: made(READY_COUNTRY).payload,
+    });
+    expect(answers).toEqual(
+      expect.arrayContaining([
+        'تايلاند',
+        'Thailand',
+        'عاصمة الاختبار',
+        'معلم الاختبار',
+        'Test Sight',
+      ]),
+    );
+    const named = { ...READY_COUNTRY.photo!, nameEn: 'Sight Of The Test' };
+    expect(
+      travelCallAnswers({
+        answerPayload: { mode: 'travel_call' },
+        mechanicPayload: made({ ...READY_COUNTRY, photo: named }).payload,
+      }),
+    ).toContain('Sight Of The Test');
   });
 });
 
@@ -284,7 +481,7 @@ describe('the forbidden words of the real lists', () => {
       const said = [
         ...record.nameAr.split(/[،()]/),
         ...record.nameEn.split(/[,()]/),
-        ...record.telling,
+        ...record.telling!,
         ...(record.city ? [record.city.label, ...record.city.forms] : []),
         record.countryAr,
       ].filter((word) => word.trim());

@@ -2168,6 +2168,46 @@ describe('a place photo (placePhoto)', () => {
     expect(slotOf(outcome).provenance?.licenceNote).toContain('by Someone');
   });
 
+  // A country's photo is of a sight in it, named by the list with what the
+  // picture is wanted for and what must not be in it.
+  it('looks at a photo for what its record wants shown and not shown', async () => {
+    const { service, check, discover } = build({
+      found: [media('sight', 'Test Sight at noon.jpg')],
+      looks: {},
+    });
+    const authoring = {
+      mediaIntent: {
+        slotKey: 'place-photo',
+        subject: 'Test Sight',
+        subjectAr: 'معلم الاختبار',
+        kind: 'place',
+        mustShow: 'the whole sight from the front',
+        mustNotShow: ['a board with its name'],
+        altText: 'صورة المكان',
+        placePhoto: true,
+        placeArticle: 'https://en.wikipedia.org/wiki/Test_Sight',
+      },
+    };
+    const outcome = await service.enrich(trip({ authoring }));
+    expect(discover.mock.calls[0][0]).toMatchObject({
+      subject: 'Test Sight',
+      article: 'https://en.wikipedia.org/wiki/Test_Sight',
+    });
+    expect(check.mock.calls[0][0]).toMatchObject({
+      mustNotShow: ['a board with its name'],
+      subject: {
+        name: 'Test Sight',
+        nameAr: 'معلم الاختبار',
+        description: 'the whole sight from the front',
+      },
+    });
+    // Players can read a photo's description, so it still says nothing.
+    expect(JSON.stringify(outcome.set)).not.toContain('whole sight');
+    expect(outcome.set['draft.media']).toMatchObject({
+      assets: [{ altText: 'صورة المكان' }],
+    });
+  });
+
   it('goes on to the next photo when the place is small in the first', async () => {
     const { service, ingestRemote } = build({
       found: [fuji('wide'), fuji('close')],

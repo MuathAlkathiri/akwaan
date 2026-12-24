@@ -2921,11 +2921,6 @@ export class CandidateGeneratorService {
       : { plans: new Map<number, PinnedVoiceMimicClip>(), unplanned: [] };
     const allPinnedVoice =
       count > 0 && fcSlots.length === count && pinnedVoice.plans.size === count;
-    const skipModel =
-      fullyComposed ||
-      bankDirectBombTextCards ||
-      bankDirectClosest ||
-      allPinnedVoice;
     // «كم مدة الأغنية؟»: the engine picks the store track and its duration
     // is the answer, before the model is asked; the question is the
     // engine's too, so the model's slot is a placeholder.
@@ -3044,6 +3039,15 @@ export class CandidateGeneratorService {
         throw error;
       }
     }
+    // Every place of the batch is ready: the list holds all of its words.
+    const allPlacesReady =
+      travelPlans !== null && travelPlans.every(({ article }) => !article);
+    const skipModel =
+      fullyComposed ||
+      bankDirectBombTextCards ||
+      bankDirectClosest ||
+      allPinnedVoice ||
+      allPlacesReady;
     // من أول نغمة: the songs come from the store's catalogue of the Scope's
     // chosen artists, read before the model is asked. A Scope with chosen
     // artists whose catalogue cannot be read fails here, before any spend,
@@ -3430,7 +3434,7 @@ export class CandidateGeneratorService {
         .filter((ordinal) => ordinal >= 0),
     );
     const parsed: ParsedCandidate[] =
-      fullyComposed || allPinnedVoice
+      fullyComposed || allPinnedVoice || allPlacesReady
         ? Array.from({ length: count }, () => ({
             draft: {},
             factualClaims: [],

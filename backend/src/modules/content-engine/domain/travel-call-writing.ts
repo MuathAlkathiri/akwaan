@@ -81,10 +81,13 @@ export const TRAVEL_CALL_CANDIDATE_SCHEMA = {
 
 export interface TravelCallPlan {
   record: TravelCallPlaceRecord;
-  article: TravelCallArticle;
+  /** What the model writes from; null for a ready record. */
+  article: TravelCallArticle | null;
 }
 
 const placeBlock = (plan: TravelCallPlan, index: number): string => {
+  if (!plan.article)
+    return `### PLACE ${index}: DRAWN BY THE ENGINE — return the shortest valid placeholder for this slot; it is discarded.`;
   const fixed = fixedForbiddenOf(plan.record);
   return [
     `### PLACE ${index}: ${plan.record.nameAr} (${plan.record.nameEn}) — ${plan.record.countryAr}`,

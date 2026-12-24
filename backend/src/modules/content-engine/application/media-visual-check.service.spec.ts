@@ -1765,6 +1765,22 @@ describe('a real photograph of a place (realPhoto)', () => {
     },
   );
 
+  // «the tall carved front of the Treasury»: one side of Petra, and all there
+  // is to photograph. How large it is in the photo is asked above.
+  it('keeps a photo of the side its author described', async () => {
+    const { service } = build({
+      reply: verdict({ claimedFraming: 'part', shownFraming: 'whole' }),
+    });
+    expect((await service.check(place)).status).toBe('clear');
+  });
+
+  it('refuses half of what its author wants whole', async () => {
+    const { service } = build({
+      reply: verdict({ claimedFraming: 'whole', shownFraming: 'part' }),
+    });
+    expect((await service.check(place)).status).toBe('off-subject');
+  });
+
   it('does not pass a look that never said how large the place is', async () => {
     const { service } = build({ reply: verdict({ placeInFrame: undefined }) });
     expect((await service.check(place)).status).toBe('unchecked');

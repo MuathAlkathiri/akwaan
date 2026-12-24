@@ -612,7 +612,9 @@ export class CandidateMediaEnrichmentService {
                   subject: {
                     name: intent.subject,
                     ...(intent.subjectAr ? { nameAr: intent.subjectAr } : {}),
-                    ...(intent.altText ? { description: intent.altText } : {}),
+                    ...((intent.mustShow ?? intent.altText)
+                      ? { description: intent.mustShow ?? intent.altText }
+                      : {}),
                     ...(intent.photographOnly ? { photographOnly: true } : {}),
                     ...(intent.placePhoto ? { realPhoto: true } : {}),
                     ...(intent.partFillsFrame ? { partFillsFrame: true } : {}),
