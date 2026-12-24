@@ -8,6 +8,11 @@ import {
   geoMercator,
 } from "d3-geo";
 import { describe, expect, it } from "vitest";
+import {
+  fitView,
+  mapProjection,
+  type TravelCallMapFile,
+} from "@/features/live-game-session/match/travel-call-map.geometry";
 
 const DIR = path.resolve(__dirname, "../../public/maps/travel-call");
 /** The 3-point distance of each map, from the server's travel-call-maps.ts. */
@@ -413,6 +418,29 @@ describe("travel-call map files", () => {
     expect(holds("PRT", [-9.14, 38.72])).toBe(true);
     expect(holds("PRT", [-25.5, 37.8])).toBe(false);
     expect(holds("GRC", [24.9, 35.2])).toBe(true);
+  });
+
+  it.each(KEYS)("%s: no pin on Earth pulls the result off the map", (key) => {
+    // The server takes any position, so a tampered phone can send these.
+    const map = load(key).map as unknown as TravelCallMapFile;
+    const project = mapProjection(map);
+    const [, , width, height] = map.tvBox;
+    const size = { width: 693, height: 447 };
+    const wholeMap = Math.min(
+      size.width / (width + 24),
+      size.height / (height + 24),
+    );
+    for (const lat of [-90, -45, 0, 45, 90]) {
+      for (const lng of [-150, -90, -30, 30, 90, 150]) {
+        const view = fitView(
+          map,
+          [[map.phoneBox[0], map.phoneBox[1]], project([lng, lat])!],
+          size,
+          { above: 130, side: 62 },
+        );
+        expect(view.scale).toBeGreaterThanOrEqual(wholeMap - 0.001);
+      }
+    }
   });
 
   it.each(KEYS)("%s: a country's box is what a phone can pin of it", (key) => {

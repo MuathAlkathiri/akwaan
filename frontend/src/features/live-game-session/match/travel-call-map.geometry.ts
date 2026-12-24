@@ -93,6 +93,8 @@ interface MapRoom {
 /**
  * The closest view holding every point, with room around it, and never past the
  * drawn land. On a map too narrow for that, every point comes before the rest.
+ * The server takes a pin from any place on Earth, so one past the drawn land
+ * counts from its edge.
  */
 export function fitView(
   map: TravelCallMapFile,
@@ -107,8 +109,10 @@ export function fitView(
     width: tw + 2 * DRAWN_PAST,
     height: th + 2 * DRAWN_PAST,
   };
-  const xs = points.map(([x]) => x);
-  const ys = points.map(([, y]) => y);
+  const onto = (at: number, from: number, length: number) =>
+    Math.max(from, Math.min(from + length, at));
+  const xs = points.map(([x]) => onto(x, drawn.x, drawn.width));
+  const ys = points.map(([, y]) => onto(y, drawn.y, drawn.height));
   const left = Math.min(...xs);
   const top = Math.min(...ys);
   const width = Math.max(...xs) - left;
