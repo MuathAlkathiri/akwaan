@@ -1,0 +1,562 @@
+[
+ {
+  "key": "lan-hassan-ii-mosque",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "مسجد الحسن الثاني في الدار البيضاء، على البحر.",
+  "subject": [
+   "مسجد الحسن الثاني",
+   "Hassan II Mosque"
+  ],
+  "prompt": "مسجد الحسن الثاني في أي مدينة؟",
+  "options": [
+   "الدار البيضاء",
+   "الرباط",
+   "طنجة",
+   "أغادير"
+  ],
+  "reasons": [
+   "العاصمة",
+   "مدينة على البحر",
+   "مدينة شواطئ"
+  ],
+  "photo": {
+   "search": "Hassan II Mosque Casablanca sea",
+   "mustShow": "the mosque and its tall square minaret beside the sea",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hassan_II_Mosque",
+    "quote": "is a mosque in Casablanca, Morocco."
+   }
+  ]
+ },
+ {
+  "key": "lan-petra",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "البتراء مدينة منحوتة في الصخر في الأردن.",
+  "subject": [
+   "البتراء",
+   "Petra"
+  ],
+  "prompt": "البتراء في أي دولة؟",
+  "options": [
+   "الأردن",
+   "سوريا",
+   "السعودية",
+   "مصر"
+  ],
+  "reasons": [
+   "بلد آثار جنبها",
+   "عندنا مدائن صالح وتشبهها",
+   "بلد الآثار المشهور"
+  ],
+  "photo": {
+   "search": "Petra Treasury Al-Khazneh",
+   "mustShow": "the carved rose rock front of the Treasury",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Petra",
+    "quote": "Petra is an ancient city and archaeological site in southern Jordan."
+   }
+  ]
+ },
+ {
+  "key": "lan-souq-waqif",
+  "variant": "city",
+  "difficulty": "easy",
+  "brief": "سوق واقف سوق شعبي في الدوحة في قطر.",
+  "subject": [
+   "سوق واقف",
+   "Souq Waqif"
+  ],
+  "prompt": "سوق واقف في أي مدينة؟",
+  "options": [
+   "الدوحة",
+   "المنامة",
+   "مسقط",
+   "الشارقة"
+  ],
+  "reasons": [
+   "مدينة خليجية فيها سوق قديم",
+   "عندهم سوق مطرح",
+   "عندهم أسواق تراثية"
+  ],
+  "photo": {
+   "search": "Souq Waqif Doha evening",
+   "mustShow": "the mud-coloured old market buildings",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Souq_Waqif",
+    "quote": "is a marketplace (souq) in Doha, the capital of Qatar."
+   }
+  ]
+ },
+ {
+  "key": "lan-raouche",
+  "variant": "city",
+  "difficulty": "easy",
+  "brief": "صخرة الروشة قدام ساحل بيروت في لبنان.",
+  "subject": [
+   "صخرة الروشة",
+   "Raouché"
+  ],
+  "prompt": "صخرة الروشة في أي مدينة؟",
+  "options": [
+   "بيروت",
+   "اللاذقية",
+   "الإسكندرية",
+   "صيدا"
+  ],
+  "reasons": [
+   "مدينة سورية على نفس البحر",
+   "أشهر مدينة على المتوسط",
+   "مدينة لبنانية على البحر"
+  ],
+  "photo": {
+   "search": "Raouche Pigeon Rocks Beirut",
+   "mustShow": "the two tall rocks with an arch in the sea",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Raouch%C3%A9",
+    "quote": "Raouché (Arabic: الروشة, romanized: ar-Rawše) is a residential and commercial neighborhood in Beirut, Lebanon"
+   }
+  ]
+ },
+ {
+  "key": "lan-sidi-bou-said",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "سيدي بوسعيد بلدة بيضاء وزرقاء على البحر في تونس.",
+  "subject": [
+   "سيدي بوسعيد",
+   "Sidi Bou Said"
+  ],
+  "prompt": "سيدي بوسعيد في أي دولة؟",
+  "options": [
+   "تونس",
+   "المغرب",
+   "اليونان",
+   "الجزائر"
+  ],
+  "reasons": [
+   "عندهم شفشاون الزرقاء",
+   "بيوتها بيضاء وزرقاء مثل سانتوريني",
+   "جارة تونس"
+  ],
+  "photo": {
+   "search": "Sidi Bou Said blue door white houses",
+   "mustShow": "white houses with blue doors and windows",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sidi_Bou_Said",
+    "quote": "is a town in northern Tunisia, located about 20 km northeast of the capital, Tunis."
+   }
+  ]
+ },
+ {
+  "key": "lan-jemaa-el-fnaa",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "ساحة جامع الفنا أشهر ساحة في مراكش.",
+  "subject": [
+   "ساحة جامع الفنا",
+   "Jemaa el-Fnaa"
+  ],
+  "prompt": "ساحة جامع الفنا في أي مدينة؟",
+  "options": [
+   "مراكش",
+   "فاس",
+   "الدار البيضاء",
+   "طنجة"
+  ],
+  "reasons": [
+   "مدينة أسواق قديمة",
+   "أكبر مدن المغرب",
+   "مدينة سياحية"
+  ],
+  "photo": {
+   "search": "Jemaa el-Fnaa square evening stalls",
+   "mustShow": "the wide square with food stalls and crowds",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jemaa_el-Fnaa",
+    "quote": "is a square and market place in the medina quarter (old city) of Marrakesh, Morocco."
+   }
+  ]
+ },
+ {
+  "key": "lan-qaitbay",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "قلعة قايتباي على البحر في الإسكندرية.",
+  "subject": [
+   "قلعة قايتباي",
+   "Citadel of Qaitbay"
+  ],
+  "prompt": "قلعة قايتباي في أي مدينة؟",
+  "options": [
+   "الإسكندرية",
+   "القاهرة",
+   "بورسعيد",
+   "الأقصر"
+  ],
+  "reasons": [
+   "فيها قلعة صلاح الدين",
+   "مدينة على نفس البحر",
+   "مدينة الآثار"
+  ],
+  "photo": {
+   "search": "Citadel of Qaitbay Alexandria sea",
+   "mustShow": "the pale stone fort beside the sea",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Citadel_of_Qaitbay",
+    "quote": "is a 15th-century defensive fortress located on the Mediterranean sea coast, on Pharos Island in Alexandria, Egypt."
+   }
+  ]
+ },
+ {
+  "key": "lan-hegra",
+  "variant": "city",
+  "difficulty": "easy",
+  "brief": "مدائن صالح في محافظة العلا.",
+  "subject": [
+   "مدائن صالح",
+   "Hegra"
+  ],
+  "prompt": "مدائن صالح في أي محافظة؟",
+  "options": [
+   "العلا",
+   "تيماء",
+   "ضباء",
+   "الوجه"
+  ],
+  "reasons": [
+   "محافظة آثار قريبة",
+   "شمال غرب المملكة بعد",
+   "على نفس الجهة"
+  ],
+  "photo": {
+   "search": "Hegra Madain Salih Qasr al-Farid",
+   "mustShow": "the single carved sandstone tomb in the desert",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hegra",
+    "quote": "'Cities of Salih'), is an archaeological site located in the area of Al-'Ula within Medina Province in the Hejaz region, Saudi Arabia."
+   }
+  ]
+ },
+ {
+  "key": "lan-wadi-rum",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "وادي رم صحراء وجبال حمراء في جنوب الأردن.",
+  "subject": [
+   "وادي رم",
+   "Wadi Rum"
+  ],
+  "prompt": "وادي رم في أي دولة؟",
+  "options": [
+   "الأردن",
+   "السعودية",
+   "مصر",
+   "عُمان"
+  ],
+  "reasons": [
+   "جباله تشبه العلا وتبوك",
+   "سيناء قريبة منه",
+   "بلد وديان مشهورة"
+  ],
+  "photo": {
+   "search": "Wadi Rum desert red sand mountains",
+   "mustShow": "red sand and high rock mountains",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Wadi_Rum",
+    "quote": "is a valley cut into the sandstone and granite rock in southern Jordan"
+   }
+  ]
+ },
+ {
+  "key": "lan-chefchaouen",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "شفشاون المدينة الزرقاء في شمال المغرب.",
+  "subject": [
+   "شفشاون",
+   "Chefchaouen"
+  ],
+  "prompt": "شفشاون في أي دولة؟",
+  "options": [
+   "المغرب",
+   "تونس",
+   "الجزائر",
+   "إسبانيا"
+  ],
+  "reasons": [
+   "عندهم سيدي بوسعيد الزرقاء",
+   "جارة المغرب",
+   "بلد قريب وفيه قرى ملونة"
+  ],
+  "photo": {
+   "search": "Chefchaouen blue street",
+   "mustShow": "a narrow street with blue walls",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chefchaouen",
+    "quote": "Chefchaouen is a city in northwest Morocco."
+   }
+  ]
+ },
+ {
+  "key": "lan-wadi-darbat",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "وادي دربات في صلالة في عُمان.",
+  "subject": [
+   "وادي دربات",
+   "Wadi Darbat"
+  ],
+  "prompt": "وادي دربات في أي دولة؟",
+  "options": [
+   "عُمان",
+   "اليمن",
+   "السعودية",
+   "الإمارات"
+  ],
+  "reasons": [
+   "جبال خضراء قريبة",
+   "عندنا عسير والباحة",
+   "جارة عُمان"
+  ],
+  "photo": {
+   "search": "Wadi Darbat Salalah khareef waterfall",
+   "mustShow": "green hills with water and waterfalls",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Khor_Rori",
+    "quote": "a bar-built estuary at the mouth of Wādī Darbāt in the Dhofar Governorate, Oman, near Taqah"
+   }
+  ]
+ },
+ {
+  "key": "lan-samarra",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "ملوية سامراء منارة حلزونية في العراق.",
+  "subject": [
+   "ملوية سامراء",
+   "Great Mosque of Samarra"
+  ],
+  "prompt": "ملوية سامراء في أي دولة؟",
+  "options": [
+   "العراق",
+   "سوريا",
+   "مصر",
+   "إيران"
+  ],
+  "reasons": [
+   "جارة وفيها آثار",
+   "عندهم جامع ابن طولون ويشبهها",
+   "بلد منارات قديمة"
+  ],
+  "photo": {
+   "search": "Malwiya Minaret Samarra spiral",
+   "mustShow": "the tall spiral minaret",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Great_Mosque_of_Samarra",
+    "quote": "'Mosque of the Spiral one'.) is a former congregational mosque, now in partial ruins, in Samarra, in the Saladin Governorate of Iraq."
+   }
+  ]
+ },
+ {
+  "key": "lan-baalbek",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "قلعة بعلبك آثار رومانية في لبنان.",
+  "subject": [
+   "قلعة بعلبك",
+   "Baalbek"
+  ],
+  "prompt": "قلعة بعلبك في أي دولة؟",
+  "options": [
+   "لبنان",
+   "سوريا",
+   "الأردن",
+   "العراق"
+  ],
+  "reasons": [
+   "عندهم تدمر",
+   "عندهم جرش الرومانية",
+   "بلد آثار قديمة"
+  ],
+  "photo": {
+   "search": "Baalbek Roman ruins columns",
+   "mustShow": "the huge Roman columns",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Baalbek",
+    "quote": "is a city located east of the Litani River in Lebanon's Beqaa Valley"
+   }
+  ]
+ },
+ {
+  "key": "lan-sheikh-zayed-mosque",
+  "variant": "city",
+  "difficulty": "easy",
+  "brief": "جامع الشيخ زايد الكبير في أبوظبي.",
+  "subject": [
+   "جامع الشيخ زايد",
+   "Sheikh Zayed Grand Mosque"
+  ],
+  "prompt": "هالجامع في أي مدينة؟",
+  "options": [
+   "أبوظبي",
+   "دبي",
+   "الشارقة",
+   "العين"
+  ],
+  "reasons": [
+   "أشهر مدينة في الإمارات",
+   "مدينة مساجد كثيرة",
+   "مدينة الشيخ زايد"
+  ],
+  "photo": {
+   "search": "Sheikh Zayed Grand Mosque Abu Dhabi exterior",
+   "mustShow": "the whole white mosque in Abu Dhabi: many white marble domes and four tall white minarets, by day",
+   "mustNotShow": "a sign with the mosque or city name, a UAE flag, a Dubai or Abu Dhabi skyline, another mosque named after Sheikh Zayed"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sheikh_Zayed_Grand_Mosque",
+    "quote": "is a mosque located in Abu Dhabi, the capital city of the United Arab Emirates."
+   }
+  ]
+ },
+ {
+  "key": "lan-rijal-almaa",
+  "variant": "region",
+  "difficulty": "medium",
+  "brief": "قرية رجال ألمع التراثية في منطقة عسير.",
+  "subject": [
+   "رجال ألمع",
+   "Rijal Almaa"
+  ],
+  "prompt": "قرية رجال ألمع في أي منطقة؟",
+  "options": [
+   "عسير",
+   "جازان",
+   "الباحة",
+   "نجران"
+  ],
+  "reasons": [
+   "منطقة لاصقة فيها",
+   "عندهم قرية ذي عين",
+   "بيوتها قديمة وعالية بعد"
+  ],
+  "photo": {
+   "search": "Rijal Almaa heritage village",
+   "mustShow": "the tall stone houses with white and coloured windows",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rijal_Almaa",
+    "quote": "is a village located in the Asir province, Saudi Arabia."
+   }
+  ]
+ },
+ {
+  "key": "lan-sidi-msid",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "قسنطينة مدينة الجسور المعلقة في شرق الجزائر.",
+  "subject": [
+   "قسنطينة",
+   "Constantine"
+  ],
+  "prompt": "مدينة قسنطينة في أي دولة؟",
+  "options": [
+   "الجزائر",
+   "تونس",
+   "المغرب",
+   "ليبيا"
+  ],
+  "reasons": [
+   "قريبة من حدودها، واسمها يشبه أسماء مدنهم",
+   "بلد مدن قديمة وجبال",
+   "جارة الجزائر"
+  ],
+  "photo": {
+   "search": "Sidi M'Cid Bridge Constantine",
+   "mustShow": "a suspension bridge high over the deep gorge, with the city on the cliffs",
+   "mustNotShow": "a sign with the city or bridge name, an Algerian flag"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Constantine,_Algeria",
+    "quote": "is a city and capital of Constantine Province in northeastern Algeria."
+   }
+  ]
+ }
+]

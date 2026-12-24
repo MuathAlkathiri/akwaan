@@ -2860,15 +2860,18 @@ export class CandidateGeneratorService {
     // backed by a fully specified catalog bank entry (fixed variantPrompt,
     // explicit cardText, accepted answers, >= 2 sourced readings, and subject),
     // the engine constructs the candidates deterministically without calling
-    // the LLM or reserving/settling budget. Mixed batches stay on the LLM path.
+    // the LLM or reserving/settling budget. A picture the engine draws itself
+    // («علم الدولة» beside «عملة الدولة») needs no writer either. Any other
+    // mixed batch stays on the LLM path.
     const bankDirectBombTextCards =
       !fullyComposed &&
       input.context.mechanicKey === BOMB_SLUG &&
       count > 0 &&
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
+        if (isComposedFamily(slot?.familyKey))
+          return Boolean(this.composedVisuals);
         if (slot?.evidenceType !== 'none') return false;
-        if (isComposedFamily(slot.familyKey)) return false;
         if (!slot.variantPrompt?.trim()) return false;
         const banked = bank.plans.get(ordinal);
         if (!banked) return false;
@@ -3470,6 +3473,9 @@ export class CandidateGeneratorService {
             })
           : bankDirectBombTextCards
             ? fcSlots.map((slot, ordinal) => {
+                // Drawn below, with its own answer.
+                if (isComposedFamily(slot.familyKey))
+                  return { draft: {}, factualClaims: [] };
                 const entry = bank.plans.get(ordinal)!.entry;
                 const cardText = bankEntryCardText(entry)!;
                 const slotPrompt = slot.variantPrompt!.trim();
@@ -4053,11 +4059,15 @@ export class CandidateGeneratorService {
         .mediaIntent;
       if (banked && bankIntent && typeof bankIntent === 'object') {
         const { names, aliases } = familyBankLibraryNames(banked.entry);
-        if (names.length || aliases.length) {
+        // What the picture must show, and must not, is the entry's to say.
+        const { pictureShows, pictureHides } = banked.entry;
+        if (names.length || aliases.length || pictureShows || pictureHides) {
           (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent = {
             ...(bankIntent as Record<string, unknown>),
             ...(names.length ? { libraryNames: names } : {}),
             ...(aliases.length ? { libraryAliases: aliases } : {}),
+            ...(pictureShows ? { mustShow: pictureShows } : {}),
+            ...(pictureHides ? { mustNotShow: pictureHides } : {}),
           };
         }
       }

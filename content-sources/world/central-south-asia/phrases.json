@@ -1,0 +1,118 @@
+[
+ {
+  "key": "phr-tr-yok",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«يوك» كلمة تركية معناها ما فيه.",
+  "subject": [
+   "يوك",
+   "تركيا"
+  ],
+  "prompt": "وين يقولون «يوك» يعني «ما فيه»؟",
+  "options": [
+   "تركيا",
+   "جورجيا",
+   "باكستان",
+   "اليونان"
+  ],
+  "reasons": [
+   "جارة تركيا",
+   "كلمات كثيرة مشتركة بينهم",
+   "جارة من الجهة الثانية"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/yok",
+    "quote": "absent, nonexistent, not there"
+   }
+  ]
+ },
+ {
+  "key": "phr-tr-tesekkur",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«تشكر إدريم» شكرًا بالتركي.",
+  "subject": [
+   "تشكر إدريم",
+   "تركيا"
+  ],
+  "prompt": "وين يقولون «تشكر إدريم» يعني «شكرًا»؟",
+  "options": [
+   "تركيا",
+   "باكستان",
+   "جورجيا",
+   "الهند"
+  ],
+  "reasons": [
+   "يقولون «شكريا»",
+   "جارة تركيا",
+   "يقولون «شكريا» بعد"
+  ],
+  "readings": [
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Turkish_phrasebook",
+    "quote": "Teşekkür ederim. (teh shek uer eh der eem)"
+   }
+  ]
+ },
+ {
+  "key": "phr-ir-kheili-mamnoon",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«خيلي ممنون» شكرًا بالفارسي.",
+  "subject": [
+   "خيلي ممنون",
+   "إيران"
+  ],
+  "prompt": "وين يقولون «خيلي ممنون» يعني «شكرًا»؟",
+  "options": [
+   "إيران",
+   "تركيا",
+   "باكستان",
+   "الهند"
+  ],
+  "reasons": [
+   "عندهم «ممنون» بعد",
+   "لغتهم فيها كلمات فارسية",
+   "لغتهم قريبة على السمع"
+  ],
+  "readings": [
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Persian_phrasebook",
+    "quote": "xeyli mamnun literally means \"many thanks\" but it's the common way of saying \"thank you\""
+   }
+  ]
+ },
+ {
+  "key": "phr-ge-gamarjoba",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«قمارجوبا» مرحبا بالجورجي.",
+  "subject": [
+   "قمارجوبا",
+   "جورجيا"
+  ],
+  "prompt": "وين يقولون «قمارجوبا» يعني «مرحبا»؟",
+  "options": [
+   "جورجيا",
+   "أذربيجان",
+   "أرمينيا",
+   "تركيا"
+  ],
+  "reasons": [
+   "جارة جورجيا",
+   "جارة ثانية",
+   "يقولون «مرحبا» مثلنا"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%A0%E1%83%AF%E1%83%9D%E1%83%91%E1%83%90",
+    "quote": "hello, how do you do, good afternoon"
+   }
+  ]
+ }
+]

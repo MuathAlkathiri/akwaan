@@ -1,0 +1,260 @@
+[
+ {
+  "key": "cap-cn-beijing",
+  "variant": "capital-of",
+  "difficulty": "easy",
+  "brief": "بكين عاصمة الصين، مو شنغهاي.",
+  "subject": [
+   "الصين",
+   "China"
+  ],
+  "prompt": "وش عاصمة الصين؟",
+  "options": [
+   "بكين",
+   "شنغهاي",
+   "هونغ كونغ",
+   "غوانزو"
+  ],
+  "reasons": [
+   "أكبر مدينة وأشهر أبراج",
+   "مدينة مشهورة لحالها",
+   "مدينة التجار والمعارض"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: China, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+    "quote": "Beijing"
+   }
+  ]
+ },
+ {
+  "key": "cap-th-bangkok",
+  "variant": "which-country",
+  "difficulty": "easy",
+  "brief": "بانكوك عاصمة تايلند.",
+  "subject": [
+   "بانكوك",
+   "Bangkok"
+  ],
+  "prompt": "بانكوك عاصمة أي دولة؟",
+  "options": [
+   "تايلند",
+   "ماليزيا",
+   "إندونيسيا",
+   "الفلبين"
+  ],
+  "reasons": [
+   "جارتها، وعاصمتها كوالالمبور",
+   "وجهة سياحية مشهورة في نفس المنطقة",
+   "في نفس المنطقة، وعاصمتها مانيلا"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Thailand, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json",
+    "quote": "Bangkok"
+   },
+   {
+    "source": "CIA World Factbook archive: Malaysia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/my.json",
+    "quote": "Kuala Lumpur"
+   },
+   {
+    "source": "CIA World Factbook archive: Philippines, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/rp.json",
+    "quote": "Manila"
+   }
+  ]
+ },
+ {
+  "key": "cap-ph-manila",
+  "variant": "capital-of",
+  "difficulty": "easy",
+  "brief": "مانيلا عاصمة الفلبين.",
+  "subject": [
+   "الفلبين",
+   "Philippines"
+  ],
+  "prompt": "وش عاصمة الفلبين؟",
+  "options": [
+   "مانيلا",
+   "سيبو",
+   "دافاو",
+   "باغيو"
+  ],
+  "reasons": [
+   "مدينة وجزيرة معروفة",
+   "من أكبر المدن",
+   "مدينة جبلية معروفة"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Philippines, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/rp.json",
+    "quote": "Manila"
+   }
+  ]
+ },
+ {
+  "key": "cap-vn-hanoi",
+  "variant": "is-capital",
+  "difficulty": "medium",
+  "brief": "هانوي عاصمة فيتنام.",
+  "subject": [
+   "هانوي",
+   "Hanoi"
+  ],
+  "prompt": "أي مدينة من هذي عاصمة دولة؟",
+  "options": [
+   "هانوي",
+   "ريو دي جانيرو",
+   "كراتشي",
+   "شنغهاي"
+  ],
+  "reasons": [
+   "أشهر مدينة في البرازيل",
+   "أكبر مدينة في باكستان",
+   "أشهر مدينة تجارية في الصين"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Vietnam, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/vm.json",
+    "quote": "Hanoi (Ha Noi)"
+   },
+   {
+    "source": "CIA World Factbook archive: Brazil, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json",
+    "quote": "Bras&iacute;lia"
+   },
+   {
+    "source": "CIA World Factbook archive: Pakistan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/pk.json",
+    "quote": "Islamabad"
+   },
+   {
+    "source": "CIA World Factbook archive: China, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+    "quote": "Beijing"
+   }
+  ]
+ },
+ {
+  "key": "cap-kh-phnom-penh",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "بنوم بنه عاصمة كمبوديا.",
+  "subject": [
+   "بنوم بنه",
+   "Phnom Penh"
+  ],
+  "prompt": "بنوم بنه عاصمة أي دولة؟",
+  "options": [
+   "كمبوديا",
+   "لاوس",
+   "فيتنام",
+   "تايلند"
+  ],
+  "reasons": [
+   "جارتها، وعاصمتها أقل شهرة",
+   "جارتها، وعاصمتها هانوي",
+   "جارتها، وعاصمتها بانكوك"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Cambodia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/cb.json",
+    "quote": "Phnom Penh"
+   },
+   {
+    "source": "CIA World Factbook archive: Laos, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/la.json",
+    "quote": "Vientiane (Viangchan)"
+   },
+   {
+    "source": "CIA World Factbook archive: Vietnam, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/vm.json",
+    "quote": "Hanoi (Ha Noi)"
+   },
+   {
+    "source": "CIA World Factbook archive: Thailand, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json",
+    "quote": "Bangkok"
+   }
+  ]
+ },
+ {
+  "key": "cap-mn-ulaanbaatar",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "أولان باتور عاصمة منغوليا.",
+  "subject": [
+   "أولان باتور",
+   "Ulaanbaatar"
+  ],
+  "prompt": "أولان باتور عاصمة أي دولة؟",
+  "options": [
+   "منغوليا",
+   "كازاخستان",
+   "نيبال",
+   "كوريا الشمالية"
+  ],
+  "reasons": [
+   "جارة قريبة منها",
+   "جارة الصين من الجنوب",
+   "جارة الصين من الشرق"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Mongolia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/mg.json",
+    "quote": "Ulaanbaatar"
+   }
+  ]
+ },
+ {
+  "key": "cap-jp-osaka-not",
+  "variant": "not-capital",
+  "difficulty": "medium",
+  "brief": "أوساكا مدينة كبيرة في اليابان، والعاصمة طوكيو.",
+  "subject": [
+   "أوساكا",
+   "Osaka"
+  ],
+  "prompt": "أي مدينة من هذي مو عاصمة دولة؟",
+  "options": [
+   "أوساكا",
+   "سيول",
+   "كاتماندو",
+   "مانيلا"
+  ],
+  "reasons": [
+   "عاصمة كوريا الجنوبية",
+   "عاصمة نيبال",
+   "عاصمة الفلبين"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Japan, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ja.json",
+    "quote": "Tokyo"
+   },
+   {
+    "source": "CIA World Factbook archive: South Korea, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ks.json",
+    "quote": "Seoul"
+   },
+   {
+    "source": "CIA World Factbook archive: Nepal, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "Kathmandu"
+   },
+   {
+    "source": "CIA World Factbook archive: Philippines, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/rp.json",
+    "quote": "Manila"
+   }
+  ]
+ }
+]

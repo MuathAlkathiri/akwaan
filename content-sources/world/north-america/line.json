@@ -1,0 +1,288 @@
+[
+ {
+  "key": "lin-us-empire-state-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "مبنى إمباير ستيت افتتح سنة 1931. (1931 - 1889) / (2010 - 1889) = 35%",
+  "subject": [
+   "إمباير ستيت",
+   "Empire State Building"
+  ],
+  "prompt": "وين يجي مبنى إمباير ستيت بالعمر؟",
+  "correctValue": 35,
+  "answerLabel": "افتتح سنة 1931",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "برج إيفل",
+   "rightAnchor": "برج خليفة"
+  },
+  "readings": [
+   {
+    "source": "Empire State Building",
+    "url": "https://www.esbnyc.com/about/facts-figures",
+    "quote": "Opened in 1931 as the world's tallest building"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Empire_State_Building",
+    "quote": "May 1, 1931"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "quote": "15 May 1889"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Opened4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "lin-us-subway-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "مترو نيويورك افتتح سنة 1904. (1904 - 1889) / (2010 - 1889) = 12%",
+  "subject": [
+   "مترو نيويورك",
+   "New York City Subway"
+  ],
+  "prompt": "وين يجي مترو نيويورك بالعمر؟",
+  "correctValue": 12,
+  "answerLabel": "أول خط تحت الأرض افتتح سنة 1904",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "برج إيفل",
+   "rightAnchor": "برج خليفة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/New_York_City_Subway",
+    "quote": "Began operation October 27, 1904"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/New_York_City_Subway",
+    "quote": "wurde am 27. Oktober 1904 eröffnet"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "quote": "15 May 1889"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Opened4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "lin-us-white-house-age",
+  "variant": "age",
+  "difficulty": "medium",
+  "brief": "البيت الأبيض بدأ بناؤه سنة 1792. (1792 - 1173) / (2010 - 1173) = 74%",
+  "subject": [
+   "البيت الأبيض",
+   "White House"
+  ],
+  "prompt": "وين يجي البيت الأبيض بالعمر؟",
+  "correctValue": 74,
+  "answerLabel": "بدأ بناؤه سنة 1792",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "برج بيزا",
+   "rightAnchor": "برج خليفة"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/White_House",
+    "quote": "Construction startedOctober 13, 1792"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Wei%C3%9Fes_Haus",
+    "quote": "Die Grundsteinlegung fand am 13. Oktober 1792 statt"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "quote": "On 9 August 1173, the foundations of the tower were laid."
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Opened4 January 2010"
+   }
+  ]
+ },
+ {
+  "key": "lin-mx-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "المكسيك مساحتها 1.96 مليون كيلو مربع. (1,964,375 - 760) / (2,381,740 - 760) = 82%",
+  "subject": [
+   "المكسيك",
+   "Mexico"
+  ],
+  "prompt": "وين تجي المكسيك بالمساحة بين البحرين والجزائر؟",
+  "correctValue": 82,
+  "answerLabel": "المكسيك أصغر من السعودية بشوي",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البحرين",
+   "rightAnchor": "الجزائر"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Mexico, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json",
+    "quote": "1,964,375 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Bahrain, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "760 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Algeria, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ag.json",
+    "quote": "2,381,740 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-us-alaska-area",
+  "variant": "area",
+  "difficulty": "medium",
+  "brief": "ألاسكا مساحتها 1.72 مليون كيلو مربع. (1,717,856 - 760) / (2,149,690 - 760) = 80%",
+  "subject": [
+   "ألاسكا",
+   "Alaska"
+  ],
+  "prompt": "وين تجي ألاسكا بالمساحة بين البحرين والسعودية؟",
+  "correctValue": 80,
+  "answerLabel": "ولاية وحدة، و80% من مساحة السعودية",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "البحرين",
+   "rightAnchor": "السعودية"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Alaska",
+    "quote": "At 663,268 square miles (1,717,856 km2) in total area"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Alaska",
+    "quote": "Fläche: 1.717.854 km²"
+   },
+   {
+    "source": "CIA World Factbook archive: Bahrain, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "760 sq km"
+   },
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Area",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "2,149,690 sq km"
+   }
+  ]
+ },
+ {
+  "key": "lin-mx-mexico-city-height",
+  "variant": "height",
+  "difficulty": "medium",
+  "brief": "مكسيكو سيتي ارتفاعها 2240 متر. (2240 - 12) / (8849 - 12) = 25%",
+  "subject": [
+   "مكسيكو سيتي",
+   "Mexico City"
+  ],
+  "prompt": "وين تجي مكسيكو سيتي بالارتفاع بين جدة وإفرست؟",
+  "correctValue": 25,
+  "answerLabel": "2240 متر، قريبة من ارتفاع أبها",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "جدة",
+   "rightAnchor": "إفرست"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mexico_City",
+    "quote": "the city sits at an altitude of 2,240 meters (7,350 feet)"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jeddah",
+    "quote": "Elevation12 m (39 ft)"
+   },
+   {
+    "source": "CIA World Factbook archive: Nepal, Elevation",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "8,849 m"
+   }
+  ]
+ },
+ {
+  "key": "lin-us-washington-road",
+  "variant": "road",
+  "difficulty": "medium",
+  "brief": "واشنطن على طريق نيويورك ميامي. المسافتين 366 و1695 كيلو. 366 / 2061 = 18%",
+  "subject": [
+   "واشنطن",
+   "Washington"
+  ],
+  "prompt": "وين تجي واشنطن على طريق نيويورك ميامي؟",
+  "correctValue": 18,
+  "answerLabel": "واشنطن تبعد 366 كيلو بس عن نيويورك",
+  "slider": {
+   "mode": "between-anchors",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "leftAnchor": "نيويورك",
+   "rightAnchor": "ميامي"
+  },
+  "readings": [
+   {
+    "source": "OpenStreetMap routing (OSRM), left end to the place",
+    "url": "https://router.project-osrm.org/route/v1/driving/-74.00,40.71;-77.04,38.90;-80.19,25.77?overview=false",
+    "quote": "\"distance\":365576.7"
+   },
+   {
+    "source": "OpenStreetMap routing (OSRM), the place to the right end",
+    "url": "https://router.project-osrm.org/route/v1/driving/-74.00,40.71;-77.04,38.90;-80.19,25.77?overview=false",
+    "quote": "\"distance\":1695436.1"
+   },
+   {
+    "source": "OpenStreetMap routing (OSRM), whole road",
+    "url": "https://router.project-osrm.org/route/v1/driving/-74.00,40.71;-77.04,38.90;-80.19,25.77?overview=false",
+    "quote": "\"distance\":2061012.8"
+   }
+  ]
+ }
+]

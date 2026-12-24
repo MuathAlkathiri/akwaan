@@ -1,0 +1,220 @@
+[
+ {
+  "key": "phr-jp-irasshaimase",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«إيراشاي ماسيه» ترحيب الموظفين في محلات اليابان.",
+  "subject": [
+   "إيراشاي ماسيه",
+   "اليابان"
+  ],
+  "prompt": "وين يقولون «إيراشاي ماسيه» يعني «يا هلا»؟",
+  "options": [
+   "اليابان",
+   "كوريا",
+   "الصين",
+   "تايلند"
+  ],
+  "reasons": [
+   "بلد يرحب بصوت عالي بعد",
+   "لغة قريبة على السمع",
+   "بلد مشهور بالترحيب"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E3%81%84%E3%82%89%E3%81%A3%E3%81%97%E3%82%83%E3%81%84%E3%81%BE%E3%81%9B",
+    "quote": "Used by a store person to greet a customer"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E3%81%84%E3%82%89%E3%81%A3%E3%81%97%E3%82%83%E3%81%84%E3%81%BE%E3%81%9B",
+    "quote": "please come on in"
+   }
+  ]
+ },
+ {
+  "key": "phr-jp-arigato",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«أريقاتو» شكرًا بالياباني.",
+  "subject": [
+   "أريقاتو",
+   "اليابان"
+  ],
+  "prompt": "وين يقولون «أريقاتو» يعني «شكرًا»؟",
+  "options": [
+   "اليابان",
+   "كوريا",
+   "الصين",
+   "فيتنام"
+  ],
+  "reasons": [
+   "يخلطون بين اللغتين",
+   "يخلطون بين اللغتين بعد",
+   "بلد من نفس الجهة"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86",
+    "quote": "an expression of thankfulness: thank you"
+   }
+  ]
+ },
+ {
+  "key": "phr-kr-annyeong",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«أنيونغ هاسيو» مرحبا بالكوري.",
+  "subject": [
+   "أنيونغ هاسيو",
+   "كوريا"
+  ],
+  "prompt": "وين يقولون «أنيونغ هاسيو» يعني «مرحبا»؟",
+  "options": [
+   "كوريا",
+   "اليابان",
+   "الصين",
+   "فيتنام"
+  ],
+  "reasons": [
+   "يخلطون بين اللغتين",
+   "بلد جنب كوريا",
+   "رنّة قريبة"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94",
+    "quote": "This phrase is the polite but informal version of the"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94",
+    "quote": "Hello"
+   }
+  ]
+ },
+ {
+  "key": "phr-kr-fighting",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«فايتنغ» تشجيع كوري معناه شد حيلك.",
+  "subject": [
+   "فايتنغ",
+   "كوريا"
+  ],
+  "prompt": "وين يقولون «فايتنغ» يعني «شد حيلك»؟",
+  "options": [
+   "كوريا",
+   "اليابان",
+   "تايلند",
+   "الفلبين"
+  ],
+  "reasons": [
+   "يشجعون بكلمات قريبة",
+   "بلد مسلسلات بعد",
+   "يتكلمون إنجليزي كثير"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%ED%8C%8C%EC%9D%B4%ED%8C%85",
+    "quote": "The term doesn't mean \"fighting\"; it's only used for encouragement."
+   }
+  ]
+ },
+ {
+  "key": "phr-cn-ni-hao",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«ني هاو» مرحبا بالصيني.",
+  "subject": [
+   "ني هاو",
+   "الصين"
+  ],
+  "prompt": "وين يقولون «ني هاو» يعني «مرحبا»؟",
+  "options": [
+   "الصين",
+   "اليابان",
+   "كوريا",
+   "تايلند"
+  ],
+  "reasons": [
+   "يقولون «كونيتشيوا»",
+   "يقولون «أنيونغ»",
+   "يقولون «ساواديكاب»"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%E4%BD%A0%E5%A5%BD",
+    "quote": "hello; hi"
+   }
+  ]
+ },
+ {
+  "key": "phr-th-sawadee",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«ساواديكاب» مرحبا بالتايلندي.",
+  "subject": [
+   "ساواديكاب",
+   "تايلند"
+  ],
+  "prompt": "وين يقولون «ساواديكاب» يعني «مرحبا»؟",
+  "options": [
+   "تايلند",
+   "الفلبين",
+   "إندونيسيا",
+   "فيتنام"
+  ],
+  "reasons": [
+   "بلد سياحي قريب",
+   "بلد سياحي يعرفه السعوديين",
+   "بلد قريب ورنّة تشبهها"
+  ],
+  "readings": [
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Thai_phrasebook",
+    "quote": "Hello. (polite, speaker is male)"
+   },
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Thai_phrasebook",
+    "quote": "สวัสดีครับ (sa-wat-dii, khráp)"
+   }
+  ]
+ },
+ {
+  "key": "phr-ph-salamat-po",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«سلامات بو» شكرًا بالفلبيني.",
+  "subject": [
+   "سلامات بو",
+   "الفلبين"
+  ],
+  "prompt": "وين يقولون «سلامات بو» يعني «شكرًا»؟",
+  "options": [
+   "الفلبين",
+   "إندونيسيا",
+   "ماليزيا",
+   "تايلند"
+  ],
+  "reasons": [
+   "عندهم «سلامات» بمعنى ثاني",
+   "عندهم «سلامات» بعد",
+   "بلد من نفس الجهة"
+  ],
+  "readings": [
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Tagalog_phrasebook",
+    "quote": "Salamat po (suh-LAH-muht poh') (formal)"
+   }
+  ]
+ }
+]

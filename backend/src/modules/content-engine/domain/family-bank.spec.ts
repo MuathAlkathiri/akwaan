@@ -1412,6 +1412,36 @@ describe('parseFamilyBank: tags of questions that must not meet', () => {
   });
 });
 
+describe('parseFamilyBank: what the picture of an entry must show (عالم الدول, 2026-12-24)', () => {
+  const entry = (over: Record<string, unknown>) => ({
+    key: 'lan-pisa-tower',
+    brief: 'برج بيزا في إيطاليا.',
+    ...over,
+  });
+
+  it('keeps what must show and what must not', () => {
+    const photo = {
+      pictureShows: 'the leaning white tower',
+      pictureHides: ['a sign, caption or flag that names the country'],
+    };
+    expect(parseFamilyBank([entry(photo)], MC)).toEqual({
+      entries: [entry(photo)],
+    });
+  });
+
+  it.each([
+    ['an empty pictureShows', { pictureShows: ' ' }],
+    ['a list of things to show', { pictureShows: ['a tower'] }],
+    ['an empty list of things to hide', { pictureHides: [] }],
+    ['a blank thing to hide', { pictureHides: ['a sign', ' '] }],
+    ['a sentence to hide', { pictureHides: 'a sign' }],
+  ])('refuses %s', (_what, photo) => {
+    expect(parseFamilyBank([entry(photo)], MC)).toEqual({
+      error: expect.stringContaining('picture') as string,
+    });
+  });
+});
+
 describe('isRyoBankDirectEntry: an «اقرأ خصمك» question the bank fixes whole', () => {
   const whole: FamilyBankEntry = {
     key: 'cap-ma-rabat',

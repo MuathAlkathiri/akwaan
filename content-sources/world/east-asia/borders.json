@@ -1,0 +1,241 @@
+[
+ {
+  "key": "bor-ph-islands",
+  "variant": "islands",
+  "difficulty": "easy",
+  "brief": "الفلبين كلها جزر.",
+  "subject": [
+   "الفلبين",
+   "Philippines"
+  ],
+  "prompt": "أي دولة من هذي كلها جزر؟",
+  "options": [
+   "الفلبين",
+   "ماليزيا",
+   "تايلند",
+   "فيتنام"
+  ],
+  "reasons": [
+   "نصها بر ونصها في جزيرة",
+   "مشهورة بجزرها، بس أغلبها بر",
+   "ساحلها طويل، بس أغلبها بر"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Philippines, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/rp.json",
+    "quote": "Southeastern Asia, archipelago between the Philippine Sea and the South China Sea, east of Vietnam"
+   },
+   {
+    "source": "CIA World Factbook archive: Malaysia, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/my.json",
+    "quote": "Southeastern Asia, peninsula bordering Thailand and northern one-third of the island of Borneo, bordering Indonesia, Brunei, and the South China Sea, south of Vietnam"
+   },
+   {
+    "source": "CIA World Factbook archive: Thailand, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json",
+    "quote": "Burma 2,416 km; Cambodia 817 km; Laos 1,845 km; Malaysia 595 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Vietnam, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/vm.json",
+    "quote": "Cambodia 1,158 km; China 1,297 km; Laos 2,161 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-cn-russia",
+  "variant": "has-border",
+  "difficulty": "easy",
+  "brief": "الصين لها حدود برية طويلة مع روسيا.",
+  "subject": [
+   "الصين",
+   "روسيا"
+  ],
+  "prompt": "أي دولة من هذي لها حدود برية مع روسيا؟",
+  "options": [
+   "الصين",
+   "اليابان",
+   "تركيا",
+   "الهند"
+  ],
+  "reasons": [
+   "جنب روسيا، وبينهم بحر",
+   "قبالها على البحر الأسود",
+   "دولة كبيرة في آسيا"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: China, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+    "quote": "Russia (northeast) 4,133 km and Russia (northwest) 46 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Turkey, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+    "quote": "Armenia 311 km; Azerbaijan 17 km; Bulgaria 223 km; Georgia 273 km; Greece 192 km; Iran 534 km; Iraq 367 km; Syria 899 km"
+   },
+   {
+    "source": "CIA World Factbook archive: India, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/in.json",
+    "quote": "Bangladesh 4,142 km; Bhutan 659 km; Burma 1,468 km; China 2,659 km; Nepal 1,770 km; Pakistan 3,190 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-mn-russia-china",
+  "variant": "only-border",
+  "difficulty": "medium",
+  "brief": "منغوليا حدودها مع روسيا والصين فقط.",
+  "subject": [
+   "منغوليا",
+   "Mongolia"
+  ],
+  "prompt": "أي دولة حدودها مع روسيا والصين بس؟",
+  "options": [
+   "منغوليا",
+   "كازاخستان",
+   "كوريا الشمالية",
+   "نيبال"
+  ],
+  "reasons": [
+   "جارة الثنتين، وعندها غيرهم",
+   "جارة الثنتين، وعندها كوريا الجنوبية",
+   "جارة الصين والهند"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Mongolia, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/mg.json",
+    "quote": "China 4,630 km; Russia 3,452 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Kazakhstan, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-asia/kz.json",
+    "quote": "China 1,765 km; Kyrgyzstan 1,212 km; Russia 7,644 km; Turkmenistan 413 km; Uzbekistan 2,330 km"
+   },
+   {
+    "source": "CIA World Factbook archive: North Korea, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/kn.json",
+    "quote": "China 1,352 km; South Korea 237 km; Russia 18 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Nepal, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "China 1,389 km; India 1,770 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-th-not-china",
+  "variant": "no-border",
+  "difficulty": "medium",
+  "brief": "تايلند ما لها حدود مع الصين، بينهم لاوس وميانمار.",
+  "subject": [
+   "تايلند",
+   "الصين"
+  ],
+  "prompt": "أي دولة من هذي ما لها حدود مع الصين؟",
+  "options": [
+   "تايلند",
+   "فيتنام",
+   "نيبال",
+   "روسيا"
+  ],
+  "reasons": [
+   "جارة الصين من الجنوب",
+   "جارة الصين عند جبال الهملايا",
+   "جارة الصين من الشمال"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Thailand, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json",
+    "quote": "Burma 2,416 km; Cambodia 817 km; Laos 1,845 km; Malaysia 595 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Vietnam, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/vm.json",
+    "quote": "Cambodia 1,158 km; China 1,297 km; Laos 2,161 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Nepal, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "China 1,389 km; India 1,770 km"
+   },
+   {
+    "source": "CIA World Factbook archive: China, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/ch.json",
+    "quote": "Russia (northeast) 4,133 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-my-indonesia",
+  "variant": "has-border",
+  "difficulty": "medium",
+  "brief": "ماليزيا لها حدود برية مع إندونيسيا في جزيرة بورنيو.",
+  "subject": [
+   "ماليزيا",
+   "إندونيسيا"
+  ],
+  "prompt": "أي دولة من هذي لها حدود برية مع إندونيسيا؟",
+  "options": [
+   "ماليزيا",
+   "سنغافورة",
+   "الفلبين",
+   "تايلند"
+  ],
+  "reasons": [
+   "قريبة مرة، وبينهم بحر",
+   "جزر جنب إندونيسيا",
+   "جارة ماليزيا، مو إندونيسيا"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Indonesia, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/id.json",
+    "quote": "Malaysia 1,881 km; Papua New Guinea 824 km; Timor-Leste 253 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Singapore, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/sn.json",
+    "quote": "Southeastern Asia, islands between Malaysia and Indonesia"
+   },
+   {
+    "source": "CIA World Factbook archive: Thailand, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/east-n-southeast-asia/th.json",
+    "quote": "Burma 2,416 km; Cambodia 817 km; Laos 1,845 km; Malaysia 595 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-cn-nepal",
+  "variant": "has-border",
+  "difficulty": "medium",
+  "brief": "الصين لها حدود مع نيبال عند جبال الهملايا.",
+  "subject": [
+   "الصين",
+   "نيبال"
+  ],
+  "prompt": "أي دولة من هذي لها حدود مع نيبال؟",
+  "options": [
+   "الصين",
+   "باكستان",
+   "بنغلاديش",
+   "سريلانكا"
+  ],
+  "reasons": [
+   "جارة الهند، مو نيبال",
+   "قريبة مرة، وبينهم الهند",
+   "جزيرة جنوب الهند"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Nepal, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-asia/np.json",
+    "quote": "China 1,389 km; India 1,770 km"
+   }
+  ]
+ }
+]

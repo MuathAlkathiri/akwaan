@@ -1,0 +1,333 @@
+[
+ {
+  "key": "bor-sa-not-syria",
+  "variant": "no-border",
+  "difficulty": "easy",
+  "brief": "سوريا ما لها حدود مع السعودية، بينهم الأردن والعراق.",
+  "subject": [
+   "السعودية",
+   "سوريا"
+  ],
+  "prompt": "أي دولة من هذي ما لها حدود مع السعودية؟",
+  "options": [
+   "سوريا",
+   "العراق",
+   "الأردن",
+   "عُمان"
+  ],
+  "reasons": [
+   "حدوده مع السعودية 811 كيلو",
+   "حدوده مع السعودية 731 كيلو",
+   "حدودها مع السعودية 658 كيلو"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "Iraq 811 km; Jordan 731 km; Kuwait 221 km; Oman 658 km; Qatar 87 km; UAE 457 km; Yemen 1,307 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-qa-only-saudi",
+  "variant": "only-border",
+  "difficulty": "medium",
+  "brief": "قطر حدودها البرية مع السعودية فقط.",
+  "subject": [
+   "قطر",
+   "Qatar"
+  ],
+  "prompt": "أي دولة خليجية حدودها البرية مع السعودية بس؟",
+  "options": [
+   "قطر",
+   "الكويت",
+   "الإمارات",
+   "عُمان"
+  ],
+  "reasons": [
+   "لها حدود مع العراق بعد",
+   "لها حدود مع عُمان بعد",
+   "لها حدود مع الإمارات واليمن بعد"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Qatar, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/qa.json",
+    "quote": "Saudi Arabia 87 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Kuwait, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ku.json",
+    "quote": "Iraq 254 km; Saudi Arabia 221 km"
+   },
+   {
+    "source": "CIA World Factbook archive: United Arab Emirates, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ae.json",
+    "quote": "Oman 609 km; Saudi Arabia 457 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Oman, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/mu.json",
+    "quote": "Saudi Arabia 658 km; UAE 609 km; Yemen 294 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-bh-islands",
+  "variant": "islands",
+  "difficulty": "easy",
+  "brief": "البحرين كلها جزر في الخليج العربي.",
+  "subject": [
+   "البحرين",
+   "Bahrain"
+  ],
+  "prompt": "أي دولة من هذي كلها جزر؟",
+  "options": [
+   "البحرين",
+   "قطر",
+   "الكويت",
+   "جيبوتي"
+  ],
+  "reasons": [
+   "شبه جزيرة، ولها حدود برية",
+   "عندها جزر، بس أغلبها بر",
+   "دولة صغيرة على البحر"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Bahrain, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ba.json",
+    "quote": "archipelago in the Persian Gulf, east of Saudi Arabia"
+   },
+   {
+    "source": "CIA World Factbook archive: Qatar, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/qa.json",
+    "quote": "Middle East, peninsula bordering the Persian Gulf and Saudi Arabia"
+   },
+   {
+    "source": "CIA World Factbook archive: Kuwait, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ku.json",
+    "quote": "Iraq 254 km; Saudi Arabia 221 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Djibouti, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/dj.json",
+    "quote": "Eritrea 125 km; Ethiopia 342 km; Somalia 61 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-sy-turkey",
+  "variant": "has-border",
+  "difficulty": "easy",
+  "brief": "سوريا لها حدود طويلة مع تركيا، 899 كيلو.",
+  "subject": [
+   "سوريا",
+   "تركيا"
+  ],
+  "prompt": "أي دولة من هذي جارة تركيا؟",
+  "options": [
+   "سوريا",
+   "لبنان",
+   "الأردن",
+   "مصر"
+  ],
+  "reasons": [
+   "قريب من تركيا على نفس البحر",
+   "جنوب سوريا على طول",
+   "قبالها على البحر المتوسط"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Turkey, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/tu.json",
+    "quote": "Armenia 311 km; Azerbaijan 17 km; Bulgaria 223 km; Georgia 273 km; Greece 192 km; Iran 534 km; Iraq 367 km; Syria 899 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-iq-iran",
+  "variant": "has-border",
+  "difficulty": "easy",
+  "brief": "العراق هو الدولة العربية اللي لها حدود برية مع إيران.",
+  "subject": [
+   "العراق",
+   "إيران"
+  ],
+  "prompt": "أي دولة عربية لها حدود برية مع إيران؟",
+  "options": [
+   "العراق",
+   "الكويت",
+   "قطر",
+   "البحرين"
+  ],
+  "reasons": [
+   "قبالها على الخليج، وبينهم بحر",
+   "قبالها على الخليج",
+   "قبالها على الخليج"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Iran, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ir.json",
+    "quote": "Afghanistan 921 km; Armenia 44 km; Azerbaijan 689 km; Iraq 1,599 km; Pakistan 959 km; Turkey 534 km; Turkmenistan 1,148 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Kuwait, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ku.json",
+    "quote": "Iraq 254 km; Saudi Arabia 221 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Qatar, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/qa.json",
+    "quote": "Saudi Arabia 87 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-ly-not-morocco",
+  "variant": "no-border",
+  "difficulty": "medium",
+  "brief": "المغرب ما له حدود مع ليبيا، بينهم الجزائر.",
+  "subject": [
+   "المغرب",
+   "ليبيا"
+  ],
+  "prompt": "أي دولة من هذي ما لها حدود مع ليبيا؟",
+  "options": [
+   "المغرب",
+   "مصر",
+   "تونس",
+   "الجزائر"
+  ],
+  "reasons": [
+   "جارة ليبيا من الشرق",
+   "جارة ليبيا من الغرب",
+   "جارة ليبيا من الغرب"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Libya, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ly.json",
+    "quote": "Algeria 989 km; Chad 1,050 km; Egypt 1,115 km; Niger 342 km; Sudan 382 km; Tunisia 461 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-mr-not-mediterranean",
+  "variant": "not-on-sea",
+  "difficulty": "medium",
+  "brief": "موريتانيا على المحيط الأطلسي، مو على البحر المتوسط.",
+  "subject": [
+   "موريتانيا",
+   "Mauritania"
+  ],
+  "prompt": "أي دولة من هذي مو على البحر المتوسط؟",
+  "options": [
+   "موريتانيا",
+   "ليبيا",
+   "تونس",
+   "الجزائر"
+  ],
+  "reasons": [
+   "على المتوسط بين مصر وتونس",
+   "على المتوسط بين الجزائر وليبيا",
+   "على المتوسط بين المغرب وتونس"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Mauritania, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/mr.json",
+    "quote": "bordering the North Atlantic Ocean"
+   },
+   {
+    "source": "CIA World Factbook archive: Libya, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ly.json",
+    "quote": "Northern Africa, bordering the Mediterranean Sea, between Egypt, Tunisia, and Algeria"
+   },
+   {
+    "source": "CIA World Factbook archive: Tunisia, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ts.json",
+    "quote": "Northern Africa, bordering the Mediterranean Sea, between Algeria and Libya"
+   },
+   {
+    "source": "CIA World Factbook archive: Algeria, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/ag.json",
+    "quote": "Northern Africa, bordering the Mediterranean Sea, between Morocco and Tunisia"
+   }
+  ]
+ },
+ {
+  "key": "bor-om-yemen",
+  "variant": "has-border",
+  "difficulty": "medium",
+  "brief": "عُمان لها حدود مع اليمن، 294 كيلو.",
+  "subject": [
+   "عُمان",
+   "اليمن"
+  ],
+  "prompt": "أي دولة من هذي لها حدود مع اليمن؟",
+  "options": [
+   "عُمان",
+   "الإمارات",
+   "قطر",
+   "البحرين"
+  ],
+  "reasons": [
+   "قريبة، وبينهم عُمان والسعودية",
+   "في الخليج، بعيدة عن اليمن",
+   "جزر في الخليج"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Yemen, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ym.json",
+    "quote": "Oman 294 km; Saudi Arabia 1,307 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-om-not-red-sea",
+  "variant": "not-on-sea",
+  "difficulty": "medium",
+  "brief": "عُمان على بحر العرب، مو على البحر الأحمر.",
+  "subject": [
+   "عُمان",
+   "Oman"
+  ],
+  "prompt": "أي دولة من هذي مو على البحر الأحمر؟",
+  "options": [
+   "عُمان",
+   "اليمن",
+   "السودان",
+   "جيبوتي"
+  ],
+  "reasons": [
+   "على البحر الأحمر وبحر العرب",
+   "قبال جدة على البحر الأحمر",
+   "عند مدخل البحر الأحمر"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Oman, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/mu.json",
+    "quote": "Middle East, bordering the Arabian Sea, Gulf of Oman, and Persian Gulf, between Yemen and the UAE"
+   },
+   {
+    "source": "CIA World Factbook archive: Yemen, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ym.json",
+    "quote": "Middle East, bordering the Arabian Sea, Gulf of Aden, and Red Sea, between Oman and Saudi Arabia"
+   },
+   {
+    "source": "CIA World Factbook archive: Sudan, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/su.json",
+    "quote": "north-eastern Africa, bordering the Red Sea, between Egypt and Eritrea"
+   },
+   {
+    "source": "CIA World Factbook archive: Djibouti, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/africa/dj.json",
+    "quote": "Eastern Africa, bordering the Gulf of Aden and the Red Sea, between Eritrea and Somalia"
+   }
+  ]
+ }
+]

@@ -1,0 +1,230 @@
+[
+ {
+  "key": "bor-mx-usa",
+  "variant": "border-count",
+  "difficulty": "easy",
+  "brief": "أمريكا لها حدود برية مع دولتين: كندا والمكسيك.",
+  "subject": [
+   "أمريكا",
+   "United States"
+  ],
+  "prompt": "أمريكا لها حدود برية مع كم دولة؟",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "4"
+  ],
+  "reasons": [
+   "ينسى كندا أو المكسيك",
+   "يزيد كوبا، وهي جزيرة",
+   "يحسب دول أمريكا الوسطى"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: United States, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json",
+    "quote": "Canada 8,891 km (including 2,475 km with Alaska); Mexico 3,111 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-jm-island",
+  "variant": "islands",
+  "difficulty": "easy",
+  "brief": "جامايكا جزيرة في البحر الكاريبي.",
+  "subject": [
+   "جامايكا",
+   "Jamaica"
+  ],
+  "prompt": "أي دولة من هذي جزيرة؟",
+  "options": [
+   "جامايكا",
+   "كوستاريكا",
+   "بنما",
+   "المكسيك"
+  ],
+  "reasons": [
+   "مشهورة بالشواطئ، بس مو جزيرة",
+   "بين بحرين، بس مو جزيرة",
+   "شواطئها كثيرة، بس مو جزيرة"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Jamaica, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/jm.json",
+    "quote": "Caribbean, island in the Caribbean Sea, south of Cuba"
+   },
+   {
+    "source": "CIA World Factbook archive: Costa Rica, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/cs.json",
+    "quote": "Nicaragua 313 km; Panama 348 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Panama, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/pm.json",
+    "quote": "Colombia 339 km; Costa Rica 348 km"
+   },
+   {
+    "source": "CIA World Factbook archive: Mexico, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json",
+    "quote": "Belize 276 km; Guatemala 958 km; US 3,155 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-ca-alaska",
+  "variant": "has-border",
+  "difficulty": "easy",
+  "brief": "ألاسكا ولاية أمريكية، وحدودها البرية مع كندا.",
+  "subject": [
+   "ألاسكا",
+   "Alaska"
+  ],
+  "prompt": "ألاسكا لها حدود برية مع أي دولة؟",
+  "options": [
+   "كندا",
+   "روسيا",
+   "النرويج",
+   "آيسلندا"
+  ],
+  "reasons": [
+   "قبال ألاسكا، وبينهم مضيق",
+   "بلد ثلج، بس في أوروبا",
+   "بلد ثلج، بس جزيرة بعيدة"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Canada, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+    "quote": "US 8,891 km (includes 2,475 km with Alaska)"
+   }
+  ]
+ },
+ {
+  "key": "bor-us-ca-longest",
+  "variant": "longest",
+  "difficulty": "medium",
+  "brief": "أطول حدود بين دولتين في العالم بين أمريكا وكندا.",
+  "subject": [
+   "أمريكا",
+   "كندا"
+  ],
+  "prompt": "وش أطول حدود بين دولتين في العالم؟",
+  "options": [
+   "أمريكا وكندا",
+   "روسيا وكازاخستان",
+   "الصين وروسيا",
+   "الهند والصين"
+  ],
+  "reasons": [
+   "ثاني أطول حدود بين دولتين",
+   "دولتين كبار جنب بعض",
+   "دولتين كبار جنب بعض"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Canada%E2%80%93United_States_border",
+    "quote": "It is the longest international border in the world by total length"
+   }
+  ]
+ },
+ {
+  "key": "bor-gt-mexico",
+  "variant": "has-border",
+  "difficulty": "medium",
+  "brief": "غواتيمالا جارة المكسيك من الجنوب.",
+  "subject": [
+   "غواتيمالا",
+   "المكسيك"
+  ],
+  "prompt": "أي دولة من هذي لها حدود مع المكسيك؟",
+  "options": [
+   "غواتيمالا",
+   "كوبا",
+   "بنما",
+   "كولومبيا"
+  ],
+  "reasons": [
+   "قريبة، وبينهم بحر",
+   "في نفس الجهة، بس أبعد",
+   "في القارة الثانية"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Mexico, Border countries",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json",
+    "quote": "Belize 276 km; Guatemala 958 km; US 3,155 km"
+   }
+  ]
+ },
+ {
+  "key": "bor-do-haiti",
+  "variant": "same-island",
+  "difficulty": "hard",
+  "brief": "الدومينيكان وهايتي في جزيرة وحدة.",
+  "subject": [
+   "الدومينيكان",
+   "هايتي"
+  ],
+  "prompt": "أي دولة تشارك هايتي نفس الجزيرة؟",
+  "options": [
+   "الدومينيكان",
+   "كوبا",
+   "جامايكا",
+   "جزر البهاما"
+  ],
+  "reasons": [
+   "جزيرة لحالها، قريبة من هايتي",
+   "جزيرة لحالها، قريبة من هايتي",
+   "جزر لحالها شمال كوبا"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: The Dominican, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/dr.json",
+    "quote": "Caribbean, eastern two-thirds of the island of Hispaniola, between the Caribbean Sea and the North Atlantic Ocean, east of Haiti"
+   },
+   {
+    "source": "CIA World Factbook archive: Haiti, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/ha.json",
+    "quote": "Caribbean, western one-third of the island of Hispaniola, between the Caribbean Sea and the North Atlantic Ocean, west of the Dominican Republic"
+   }
+  ]
+ },
+ {
+  "key": "bor-pa-costa-rica-colombia",
+  "variant": "links",
+  "difficulty": "medium",
+  "brief": "بنما تربط أمريكا الشمالية بالجنوبية.",
+  "subject": [
+   "بنما",
+   "Panama"
+  ],
+  "prompt": "أي دولة تربط أمريكا الشمالية بالجنوبية؟",
+  "options": [
+   "بنما",
+   "المكسيك",
+   "كوستاريكا",
+   "كولومبيا"
+  ],
+  "reasons": [
+   "جارة أمريكا، بس بعيدة عن القارة الثانية",
+   "جارة بنما من جهة الشمال",
+   "جارة بنما، وهي أول القارة الجنوبية"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Isthmus_of_Panama",
+    "quote": "linking North and South America. The country of Panama is located on the isthmus"
+   },
+   {
+    "source": "CIA World Factbook archive: Panama, Location",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/pm.json",
+    "quote": "Central America, bordering both the Caribbean Sea and the North Pacific Ocean, between Colombia and Costa Rica"
+   }
+  ]
+ }
+]

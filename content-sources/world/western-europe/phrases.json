@@ -1,0 +1,220 @@
+[
+ {
+  "key": "phr-it-mamma-mia",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«ماما ميا» كلمة تعجب إيطالية.",
+  "subject": [
+   "ماما ميا",
+   "إيطاليا"
+  ],
+  "prompt": "وين يقولون «ماما ميا»؟",
+  "options": [
+   "إيطاليا",
+   "إسبانيا",
+   "اليونان",
+   "فرنسا"
+  ],
+  "reasons": [
+   "لغتهم قريبة",
+   "بلد قريب ونفس الحماس",
+   "جارة إيطاليا"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/mamma_mia",
+    "quote": "A mild expression of surprise, supposedly used by Italians."
+   }
+  ]
+ },
+ {
+  "key": "phr-pt-obrigado",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«أوبريقادو» شكرًا بالبرتغالي.",
+  "subject": [
+   "أوبريقادو",
+   "البرتغال"
+  ],
+  "prompt": "وين يقولون «أوبريقادو» يعني «شكرًا»؟",
+  "options": [
+   "البرتغال",
+   "إسبانيا",
+   "إيطاليا",
+   "اليونان"
+  ],
+  "reasons": [
+   "جارة ولغتها قريبة",
+   "لغتها قريبة بعد",
+   "بلد سياحي على البحر"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/obrigado",
+    "quote": "thanks; thank you"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/obrigado",
+    "quote": "Obrigado por tudo. ― Thank you for everything."
+   }
+  ]
+ },
+ {
+  "key": "phr-de-danke",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«دانكي» شكرًا بالألماني.",
+  "subject": [
+   "دانكي",
+   "ألمانيا"
+  ],
+  "prompt": "وين يقولون «دانكي» يعني «شكرًا»؟",
+  "options": [
+   "ألمانيا",
+   "السويد",
+   "فرنسا",
+   "الدنمارك"
+  ],
+  "reasons": [
+   "كلمتهم «تاك»",
+   "جارة ألمانيا",
+   "جارة وكلمتهم «تاك»"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/danke",
+    "quote": "thanks, thank you"
+   }
+  ]
+ },
+ {
+  "key": "phr-fr-cest-la-vie",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«سي لا في» جملة فرنسية معناها هذي الحياة.",
+  "subject": [
+   "سي لا في",
+   "فرنسا"
+  ],
+  "prompt": "وين يقولون «سي لا في» يعني «هذي الحياة»؟",
+  "options": [
+   "فرنسا",
+   "إيطاليا",
+   "إسبانيا",
+   "البرتغال"
+  ],
+  "reasons": [
+   "لغتهم قريبة",
+   "عندهم «لا فيدا»",
+   "لغتهم قريبة من الإسباني"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/c'est_la_vie",
+    "quote": "An unadapted borrowing from French c'est la vie."
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/c'est_la_vie",
+    "quote": "that's life, such is life"
+   }
+  ]
+ },
+ {
+  "key": "phr-gr-kalimera",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«كاليميرا» صباح الخير باليوناني.",
+  "subject": [
+   "كاليميرا",
+   "اليونان"
+  ],
+  "prompt": "وين يقولون «كاليميرا» يعني «صباح الخير»؟",
+  "options": [
+   "اليونان",
+   "إيطاليا",
+   "البرتغال",
+   "إسبانيا"
+  ],
+  "reasons": [
+   "رنّتها إيطالية",
+   "تحسبها برتغالي",
+   "رنّتها إسبانية"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%CE%BA%CE%B1%CE%BB%CE%B7%CE%BC%CE%AD%CF%81%CE%B1",
+    "quote": "good morning, hello, good day"
+   }
+  ]
+ },
+ {
+  "key": "phr-es-vamos",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«فاموس» كلمة إسبانية معناها يلا.",
+  "subject": [
+   "فاموس",
+   "إسبانيا"
+  ],
+  "prompt": "وين يقولون «فاموس» يعني «يلا»؟",
+  "options": [
+   "إسبانيا",
+   "إيطاليا",
+   "فرنسا",
+   "اليونان"
+  ],
+  "reasons": [
+   "يقولون «أنديامو»",
+   "يقولون «أليه»",
+   "بلد على نفس البحر"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/vamos",
+    "quote": "come on! (not in the disbelief sense)"
+   }
+  ]
+ },
+ {
+  "key": "phr-fr-oh-la-la",
+  "variant": "who-says",
+  "difficulty": "easy",
+  "brief": "«أوه لا لا» كلمة تعجب فرنسية.",
+  "subject": [
+   "أوه لا لا",
+   "فرنسا"
+  ],
+  "prompt": "وين يقولون «أوه لا لا»؟",
+  "options": [
+   "فرنسا",
+   "إيطاليا",
+   "إسبانيا",
+   "اليونان"
+  ],
+  "reasons": [
+   "يقولون «ماما ميا»",
+   "بلد كلامه حماسي",
+   "بلد قريب ونفس الحماس"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/oh_l%C3%A0_l%C3%A0",
+    "quote": "Expression of surprise."
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/ooh_la_la",
+    "quote": "From French oh là là / ouh là là, an exclamation of surprise, concern, or dismay."
+   }
+  ]
+ }
+]

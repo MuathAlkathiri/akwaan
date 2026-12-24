@@ -139,6 +139,13 @@ export interface FamilyBankEntry {
    * or another (`draw-tags.ts`): one of them would answer the other.
    */
   tags?: string[];
+  /**
+   * A photo question: what its picture must show, and what must not be in
+   * it. Given, the photo check goes by these words, whatever the writer of
+   * the item wrote.
+   */
+  pictureShows?: string;
+  pictureHides?: string[];
   /** «مين أقرب»: the answer on the slider. */
   correctValue?: number;
   slider?: FamilyBankSlider;
@@ -308,6 +315,18 @@ export function parseFamilyBank(
         };
       tags = words as string[];
     }
+    const pictureShows = text(value.pictureShows);
+    const pictureHides = Array.isArray(value.pictureHides)
+      ? value.pictureHides.map(text)
+      : [];
+    if (
+      (value.pictureShows !== undefined && !pictureShows) ||
+      (value.pictureHides !== undefined &&
+        (!pictureHides.length || pictureHides.some((thing) => !thing)))
+    )
+      return {
+        error: `${at} (${key}) needs a sentence on what its picture shows and a list of what it must not`,
+      };
     const entry: FamilyBankEntry = {
       key,
       ...(variant ? { variant } : {}),
@@ -320,6 +339,10 @@ export function parseFamilyBank(
       ...(text(value.prompt) ? { prompt: text(value.prompt) } : {}),
       ...(cardText ? { cardText } : {}),
       ...(tags ? { tags } : {}),
+      ...(pictureShows ? { pictureShows } : {}),
+      ...(pictureHides.length
+        ? { pictureHides: pictureHides as string[] }
+        : {}),
     };
 
     if (value.options !== undefined) {
