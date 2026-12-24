@@ -19,6 +19,7 @@ import {
   itemsPerChallenge,
   matchesLeft,
 } from '../domain/production-need';
+import { askable } from '../domain/production-top';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { EngineJobDocument } from '../schemas/engine-job.schema';
 import { EngineJobAdminService } from './engine-job-admin.service';
@@ -74,6 +75,8 @@ export interface InventoryRow {
   need: number | null;
   /** `need` minus `ready`, never below zero; zero when either is unknown. */
   shortfall: number;
+  /** Of the shortfall, what is worth asking for now (`production-top.ts`). */
+  askable: number;
   /** Matches `ready` still serves, at most the target; null when unknown. */
   matchesLeft: number | null;
   /** No family is open for this challenge here: the engine will not generate. */
@@ -365,21 +368,26 @@ export class EngineInventoryService {
           ? readyOf(runtimeScopeId, challengeTypeId, cell.mechanicKey)
           : null;
       const need = perChallenge ? cellNeed(targetMatches, perChallenge) : null;
+      const shortfall =
+        need === null || ready === null ? 0 : Math.max(0, need - ready);
+      const state = {
+        paused: pausedFor(cell.worldKey, cell.scopeKey, cell.mechanicKey),
+        awaitingReview: awaiting.get(k) ?? 0,
+        latestJob: latestJobs.get(k) ?? null,
+      };
       return {
         ...cell,
         mechanicName: mechanics.get(cell.mechanicKey)?.name ?? null,
         ready,
         unreadableReason: ready === null ? 'RUNTIME_SCOPE_MISSING' : null,
         need,
-        shortfall:
-          need === null || ready === null ? 0 : Math.max(0, need - ready),
+        shortfall,
+        askable: askable(state, shortfall),
         matchesLeft:
           perChallenge && ready !== null
             ? matchesLeft(ready, perChallenge, targetMatches)
             : null,
-        paused: pausedFor(cell.worldKey, cell.scopeKey, cell.mechanicKey),
-        awaitingReview: awaiting.get(k) ?? 0,
-        latestJob: latestJobs.get(k) ?? null,
+        ...state,
       };
     });
 

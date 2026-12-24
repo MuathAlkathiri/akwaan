@@ -83,9 +83,10 @@ export const lineCount = (row: EngineInventoryRow, limits: BatchLimits): number 
 
 /**
  * What «ولّد الأهم» starts: the most urgent lines, one batch each, until the
- * budget is used; the last batch is trimmed to what is left. A line whose
- * questions are already being made, or wait for a decision, is left alone, so
- * a second press does not pay for the same gap twice.
+ * budget is used; the last batch is trimmed to what is left. The server says
+ * what each line is worth asking for: less what waits for a decision, and
+ * nothing while its questions are being made, so a second press does not pay
+ * for the same gap twice.
  */
 export function planTop(
   rows: EngineInventoryRow[],
@@ -97,8 +98,9 @@ export function planTop(
   let left = budget;
   for (const row of rows) {
     if (left < limits.minTargetCount) break;
-    if (row.latestJob?.phase === "running" || row.awaitingReview >= row.shortfall || isBusy(targetKey(row))) continue;
-    const count = Math.min(lineCount(row, limits), left);
+    const worth = row.askable ?? 0;
+    if (worth === 0 || isBusy(targetKey(row))) continue;
+    const count = Math.min(Math.max(limits.minTargetCount, worth), limits.maxTargetCount, left);
     batches.push({ row, count });
     left -= count;
   }

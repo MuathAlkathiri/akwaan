@@ -615,6 +615,12 @@ export interface EngineInventoryRow {
   /** Questions that serve the target Matches; null when nothing plays this challenge. */
   need: number | null;
   shortfall: number;
+  /**
+   * Of the shortfall, what is worth asking for now: less what waits for a
+   * decision, zero while paused or being made. Absent from a server older
+   * than the page.
+   */
+  askable?: number;
   /** Matches `ready` still serves, at most the target; null when unknown. */
   matchesLeft: number | null;
   /** No family is open here: the engine will not generate. */
