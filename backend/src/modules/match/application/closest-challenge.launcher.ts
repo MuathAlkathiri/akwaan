@@ -16,6 +16,7 @@ import { CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE } from '../../world-content/domai
 import { MatchDomainError } from '../domain/match.errors';
 import {
   ChallengeLauncherRegistry,
+  DRAW_TAG_GUARD,
   MatchChallengeCompletionSummary,
   MatchChallengeLaunchContext,
   MatchChallengeLauncher,
@@ -51,6 +52,7 @@ export class ClosestChallengeLauncher
       // desired.
       preferAtLeast: CLOSEST_VOICE_MIMIC_MAX_PER_CHALLENGE,
     },
+    subjectGuard: DRAW_TAG_GUARD,
   };
 
   constructor(

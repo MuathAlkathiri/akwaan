@@ -1,0 +1,318 @@
+[
+ {
+  "key": "num-sa-regions",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "في السعودية 13 منطقة إدارية.",
+  "subject": [
+   "السعودية",
+   "Saudi Arabia"
+  ],
+  "prompt": "كم منطقة في السعودية؟",
+  "correctValue": 13,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "unit": "منطقة",
+   "unitPlural": "مناطق"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "13 regions"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Provinces_of_Saudi_Arabia",
+    "quote": "the division of the kingdom into 13 provinces"
+   }
+  ]
+ },
+ {
+  "key": "num-ae-burj-khalifa",
+  "variant": "landmark",
+  "difficulty": "easy",
+  "brief": "طول برج خليفة 828 متر، ومع طرف الهوائي 829.8.",
+  "subject": [
+   "برج خليفة",
+   "Burj Khalifa"
+  ],
+  "prompt": "كم متر طول برج خليفة؟",
+  "correctValue": 828,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 300,
+   "max": 1100,
+   "step": 4,
+   "unit": "متر"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+    "quote": "Architectural828 m (2,717 ft)"
+   },
+   {
+    "source": "The Skyscraper Center",
+    "url": "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+    "quote": "828 m / 2,717 ft"
+   }
+  ]
+ },
+ {
+  "key": "num-sa-king-fahd-causeway",
+  "variant": "landmark",
+  "difficulty": "easy",
+  "brief": "طول جسر الملك فهد بين السعودية والبحرين 25 كيلو.",
+  "subject": [
+   "جسر الملك فهد",
+   "King Fahd Causeway"
+  ],
+  "prompt": "كم كيلو طول جسر الملك فهد؟",
+  "correctValue": 25,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 5,
+   "max": 85,
+   "step": 1,
+   "unit": "كيلو",
+   "unitPlural": "كيلو"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/King_Fahd_Causeway",
+    "quote": "The four-lane road is 25 km (16 mi) long"
+   },
+   {
+    "source": "Wikipedia (ar)",
+    "url": "https://ar.wikipedia.org/wiki/%D8%AC%D8%B3%D8%B1_%D8%A7%D9%84%D9%85%D9%84%D9%83_%D9%81%D9%87%D8%AF",
+    "quote": "25 كم"
+   }
+  ]
+ },
+ {
+  "key": "num-sa-kingdom-centre",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "طول برج المملكة في الرياض 302 متر.",
+  "subject": [
+   "برج المملكة",
+   "Kingdom Centre"
+  ],
+  "prompt": "كم متر طول برج المملكة في الرياض؟",
+  "correctValue": 302,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 100,
+   "max": 400,
+   "step": 2,
+   "unit": "متر"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kingdom_Centre",
+    "quote": "Standing 302.3 metres (992 ft) tall"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Kingdom_Centre",
+    "quote": "Es ist 302 m hoch"
+   }
+  ]
+ },
+ {
+  "key": "num-eg-suez-canal",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "طول قناة السويس 193 كيلو.",
+  "subject": [
+   "قناة السويس",
+   "Suez Canal"
+  ],
+  "prompt": "كم كيلو طول قناة السويس؟",
+  "correctValue": 193,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 140,
+   "max": 340,
+   "step": 1,
+   "unit": "كيلو"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Suez_Canal",
+    "quote": "193.3-kilometre (120.1-mile) canal"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Sueskanal",
+    "quote": "insgesamt 193,3 km lang"
+   }
+  ]
+ },
+ {
+  "key": "num-arab-league",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "في جامعة الدول العربية 22 دولة.",
+  "subject": [
+   "جامعة الدول العربية",
+   "Arab League"
+  ],
+  "prompt": "كم دولة في جامعة الدول العربية؟",
+  "correctValue": 22,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 10,
+   "max": 50,
+   "step": 1,
+   "unit": "دولة",
+   "unitPlural": "دول"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Arab_League",
+    "quote": "the League has 22 members"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/Arabische_Liga",
+    "quote": "Sie besteht aus 22 Mitgliedern"
+   }
+  ]
+ },
+ {
+  "key": "num-qa-flag-points",
+  "variant": "count",
+  "difficulty": "medium",
+  "brief": "في علم قطر 9 أسنان بيضاء.",
+  "subject": [
+   "علم قطر",
+   "Flag of Qatar"
+  ],
+  "prompt": "كم سن أبيض في علم قطر؟",
+  "correctValue": 9,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "سن",
+   "unitPlural": "أسنان"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Qatar",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/qa.json",
+    "quote": "a white serrated band with nine white points"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_Qatar",
+    "quote": "a broad white serrated band of nine points at the hoist"
+   }
+  ]
+ },
+ {
+  "key": "num-sa-jeddah-flagpole",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "طول سارية العلم في جدة 171 متر.",
+  "subject": [
+   "سارية العلم",
+   "Jeddah Flagpole"
+  ],
+  "prompt": "كم متر طول سارية العلم في جدة؟",
+  "correctValue": 171,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 140,
+   "max": 280,
+   "step": 1,
+   "unit": "متر"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jeddah_Flagpole",
+    "quote": "Standing 171 metres (561 ft) high"
+   },
+   {
+    "source": "Wikipedia (ar)",
+    "url": "https://ar.wikipedia.org/wiki/%D8%B3%D8%A7%D8%B1%D9%8A%D8%A9_%D8%AC%D8%AF%D8%A9",
+    "quote": "يبلغ طول السارية 171 متر"
+   }
+  ]
+ },
+ {
+  "key": "num-ae-emirates",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "في الإمارات 7 إمارات: أبوظبي ودبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة.",
+  "subject": [
+   "الإمارات",
+   "United Arab Emirates"
+  ],
+  "prompt": "كم إمارة في الإمارات؟",
+  "correctValue": 7,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "إمارة",
+   "unitPlural": "إمارات"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: United Arab Emirates",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/ae.json",
+    "quote": "7 emirates"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/United_Arab_Emirates",
+    "quote": "made up of seven emirates"
+   }
+  ]
+ },
+ {
+  "key": "num-sa-neighbours",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "7 دول لها حدود برية مع السعودية: الأردن والعراق والكويت وقطر والإمارات وعُمان واليمن. البحرين بيننا وبينها جسر.",
+  "subject": [
+   "السعودية",
+   "Saudi Arabia"
+  ],
+  "prompt": "كم دولة لها حدود برية مع السعودية؟",
+  "correctValue": 7,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "دولة",
+   "unitPlural": "دول"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Saudi Arabia",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/middle-east/sa.json",
+    "quote": "Iraq 811 km; Jordan 731 km; Kuwait 221 km; Oman 658 km; Qatar 87 km; UAE 457 km; Yemen 1,307 km"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Saudi_Arabia",
+    "quote": "On land, it borders Jordan, Iraq, and Kuwait to the north, Qatar and the United Arab Emirates to"
+   }
+  ]
+ }
+]

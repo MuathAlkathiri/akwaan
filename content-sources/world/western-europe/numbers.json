@@ -1,0 +1,256 @@
+[
+ {
+  "key": "num-it-pisa-tilt",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "برج بيزا مايل 4 درجات تقريبًا، بالضبط 3.97.",
+  "subject": [
+   "برج بيزا",
+   "Leaning Tower of Pisa"
+  ],
+  "prompt": "كم درجة يميل برج بيزا؟",
+  "correctValue": 4,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 20,
+   "step": 0.5,
+   "unit": "درجة",
+   "unitPlural": "درجات"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "quote": "which reduced the tilt to 3.97 degrees"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+    "quote": "Guinness World Records measured the Pisa and Suurhusen towers, finding Pisa's tilt to be 3.97 degrees"
+   }
+  ]
+ },
+ {
+  "key": "num-fr-eiffel",
+  "variant": "landmark",
+  "difficulty": "easy",
+  "brief": "طول برج إيفل 330 متر مع الهوائي.",
+  "subject": [
+   "برج إيفل",
+   "Eiffel Tower"
+  ],
+  "prompt": "كم متر طول برج إيفل؟",
+  "correctValue": 330,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 100,
+   "max": 400,
+   "step": 2,
+   "unit": "متر"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "quote": "The tower is 330 metres (1,083 ft) tall"
+   },
+   {
+    "source": "Wikipedia (fr)",
+    "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
+    "quote": "Hauteur 330 m en 2022"
+   }
+  ]
+ },
+ {
+  "key": "num-gb-london-eye",
+  "variant": "landmark",
+  "difficulty": "medium",
+  "brief": "في عين لندن 32 كبينة.",
+  "subject": [
+   "عين لندن",
+   "London Eye"
+  ],
+  "prompt": "كم كبينة في عين لندن؟",
+  "correctValue": 32,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 10,
+   "max": 90,
+   "step": 1,
+   "unit": "كبينة",
+   "unitPlural": "كباين"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/London_Eye",
+    "quote": "Each of the 32 ovoidal capsules"
+   },
+   {
+    "source": "Wikipedia (de)",
+    "url": "https://de.wikipedia.org/wiki/London_Eye",
+    "quote": "Das London Eye besitzt 32 bodentief verglaste und klimatisierte Gondeln"
+   }
+  ]
+ },
+ {
+  "key": "num-de-states",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "في ألمانيا 16 ولاية.",
+  "subject": [
+   "ألمانيا",
+   "Germany"
+  ],
+  "prompt": "كم ولاية في ألمانيا؟",
+  "correctValue": 16,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 5,
+   "max": 50,
+   "step": 1,
+   "unit": "ولاية",
+   "unitPlural": "ولايات"
+  },
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Germany",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gm.json",
+    "quote": "16 states"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/States_of_Germany",
+    "quote": "a federation consisting of sixteen states"
+   }
+  ]
+ },
+ {
+  "key": "num-gb-fr-channel-tunnel",
+  "variant": "landmark",
+  "difficulty": "easy",
+  "brief": "طول نفق المانش بين بريطانيا وفرنسا 50 كيلو.",
+  "subject": [
+   "نفق المانش",
+   "Channel Tunnel"
+  ],
+  "prompt": "كم كيلو طول نفق المانش؟",
+  "correctValue": 50,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 10,
+   "max": 70,
+   "step": 1,
+   "unit": "كيلو",
+   "unitPlural": "كيلو"
+  },
+  "readings": [
+   {
+    "source": "Getlink (Eurotunnel)",
+    "url": "https://www.getlinkgroup.com/en/our-group/eurotunnel/channel-tunnel/",
+    "quote": "each 50km long"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Channel_Tunnel",
+    "quote": "50.46"
+   }
+  ]
+ },
+ {
+  "key": "num-eu-flag-stars",
+  "variant": "count",
+  "difficulty": "easy",
+  "brief": "في علم الاتحاد الأوروبي 12 نجمة، وما لها علاقة بعدد الدول.",
+  "subject": [
+   "الاتحاد الأوروبي",
+   "European Union"
+  ],
+  "prompt": "كم نجمة في علم الاتحاد الأوروبي؟",
+  "correctValue": 12,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 50,
+   "step": 1,
+   "unit": "نجمة",
+   "unitPlural": "نجوم"
+  },
+  "readings": [
+   {
+    "source": "European Union",
+    "url": "https://european-union.europa.eu/principles-countries-history/symbols/european-flag_en",
+    "quote": "It features a circle of 12 gold stars on a blue background"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Flag_of_Europe",
+    "quote": "A circle of twelve five-pointed yellow stars on a blue field"
+   }
+  ]
+ },
+ {
+  "key": "num-gb-buckingham-rooms",
+  "variant": "landmark",
+  "difficulty": "easy",
+  "brief": "في قصر باكنغهام 775 غرفة.",
+  "subject": [
+   "قصر باكنغهام",
+   "Buckingham Palace"
+  ],
+  "prompt": "كم غرفة في قصر باكنغهام؟",
+  "correctValue": 775,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 100,
+   "max": 1000,
+   "step": 5,
+   "unit": "غرفة"
+  },
+  "readings": [
+   {
+    "source": "The Royal Family",
+    "url": "https://www.royal.uk/royal-residences-buckingham-palace",
+    "quote": "Buckingham Palace has 775 rooms"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Buckingham_Palace",
+    "quote": "The palace has 775 rooms"
+   }
+  ]
+ },
+ {
+  "key": "num-de-neighbours",
+  "variant": "count",
+  "difficulty": "medium",
+  "brief": "9 دول لها حدود مع ألمانيا: الدنمارك وبولندا والتشيك والنمسا وسويسرا وفرنسا ولوكسمبورغ وبلجيكا وهولندا.",
+  "subject": [
+   "ألمانيا",
+   "Germany"
+  ],
+  "prompt": "كم دولة لها حدود مع ألمانيا؟",
+  "correctValue": 9,
+  "slider": {
+   "mode": "numeric-range",
+   "min": 0,
+   "max": 40,
+   "step": 1,
+   "unit": "دولة",
+   "unitPlural": "دول"
+  },
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Geography_of_Germany",
+    "quote": "It shares borders with nine countries"
+   },
+   {
+    "source": "CIA World Factbook archive: Germany",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/europe/gm.json",
+    "quote": "Austria 801 km; Belgium 133 km; Czechia 704 km; Denmark 140 km; France 418 km; Luxembourg 128 km; Netherlands 575 km; Poland 447 km; Switzerland 348 km"
+   }
+  ]
+ }
+]

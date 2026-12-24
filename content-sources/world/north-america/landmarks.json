@@ -1,0 +1,492 @@
+[
+ {
+  "key": "lan-golden-gate",
+  "variant": "city",
+  "difficulty": "easy",
+  "brief": "جسر البوابة الذهبية في سان فرانسيسكو.",
+  "subject": [
+   "جسر البوابة الذهبية",
+   "Golden Gate Bridge"
+  ],
+  "prompt": "جسر البوابة الذهبية في أي مدينة؟",
+  "options": [
+   "سان فرانسيسكو",
+   "نيويورك",
+   "لوس أنجلوس",
+   "ميامي"
+  ],
+  "reasons": [
+   "عندهم جسر بروكلين",
+   "نفس الولاية",
+   "مدينة على البحر"
+  ],
+  "photo": {
+   "search": "Golden Gate Bridge",
+   "mustShow": "the red suspension bridge",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+    "quote": "The San Francisco Golden Gate Bridge is a suspension bridge"
+   }
+  ]
+ },
+ {
+  "key": "lan-chateau-frontenac",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "فندق شاتو فرونتناك في مدينة كيبيك في كندا.",
+  "subject": [
+   "شاتو فرونتناك",
+   "Château Frontenac"
+  ],
+  "prompt": "هالفندق في أي دولة؟",
+  "options": [
+   "كندا",
+   "فرنسا",
+   "بلجيكا",
+   "سويسرا"
+  ],
+  "reasons": [
+   "شكله قصر فرنسي",
+   "بلد مباني قديمة بنفس الشكل",
+   "بلد فنادق تشبه القلاع"
+  ],
+  "photo": {
+   "search": "Chateau Frontenac Quebec City",
+   "mustShow": "the whole castle-like hotel with its tall central tower and green copper roofs",
+   "mustNotShow": "the hotel name or logo, a Canadian or Quebec flag, also not one on the roof, street signs"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_Frontenac",
+    "quote": "The Fairmont Le Château Frontenac, commonly referred to as the Château Frontenac (French pronunciation: [ʃɑto fʁɔ̃tnak]), is a historic hotel in Quebec City, Quebec, Canada."
+   }
+  ]
+ },
+ {
+  "key": "lan-moraine-lake",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "بحيرة مورين الزرقاء في كندا.",
+  "subject": [
+   "بحيرة مورين",
+   "Moraine Lake"
+  ],
+  "prompt": "بحيرة مورين في أي دولة؟",
+  "options": [
+   "كندا",
+   "سويسرا",
+   "أمريكا",
+   "النرويج"
+  ],
+  "reasons": [
+   "بلد البحيرات والجبال",
+   "جارة ونفس الجبال",
+   "بلد بحيرات بين جبال"
+  ],
+  "photo": {
+   "search": "Moraine Lake Banff",
+   "mustShow": "the bright blue lake under rocky peaks",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Moraine_Lake",
+    "quote": "Moraine Lake is a snow and glacially fed alpine lake in Banff National Park, 14 kilometres (8.7 mi) outside the village of Lake Louise, Alberta, Canada."
+   }
+  ]
+ },
+ {
+  "key": "lan-niagara",
+  "variant": "between",
+  "difficulty": "easy",
+  "brief": "شلالات نياجارا على الحدود بين أمريكا وكندا.",
+  "subject": [
+   "شلالات نياجارا",
+   "Niagara Falls"
+  ],
+  "prompt": "شلالات نياجارا بين أي دولتين؟",
+  "options": [
+   "أمريكا وكندا",
+   "أمريكا والمكسيك",
+   "البرازيل والأرجنتين",
+   "المكسيك وغواتيمالا"
+  ],
+  "reasons": [
+   "الحدود الثانية لأمريكا",
+   "بينهم شلالات إجوازو",
+   "دولتين جنب بعض"
+  ],
+  "photo": {
+   "search": "Niagara Falls Horseshoe Falls",
+   "mustShow": "the wide curved waterfall with mist",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Niagara_Falls",
+    "quote": "Niagara Falls is a group of three waterfalls at the southern end of Niagara Gorge, spanning the border between the Canadian province of Ontario and the U.S. state of New York"
+   }
+  ]
+ },
+ {
+  "key": "lan-chichen-itza",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "هرم تشيتشن إيتزا من آثار المايا في المكسيك.",
+  "subject": [
+   "تشيتشن إيتزا",
+   "Chichen Itza"
+  ],
+  "prompt": "هالهرم في أي دولة؟",
+  "options": [
+   "المكسيك",
+   "بيرو",
+   "غواتيمالا",
+   "مصر"
+  ],
+  "reasons": [
+   "عندهم ماتشو بيتشو",
+   "عندهم أهرامات المايا بعد",
+   "بلد الأهرامات"
+  ],
+  "photo": {
+   "search": "Chichen Itza El Castillo pyramid",
+   "mustShow": "the whole stepped stone pyramid with a stairway in the middle and a square room on top",
+   "mustNotShow": "a sign or ticket board with the name, a Mexican flag, souvenir stalls with writing"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chichen_Itza",
+    "quote": "The archeological site is located in Tinúm Municipality, Yucatán, Mexico, between the cities of Valladolid and Mérida."
+   }
+  ]
+ },
+ {
+  "key": "lan-grand-canyon",
+  "variant": "state",
+  "difficulty": "medium",
+  "brief": "قراند كانيون وادي ضخم في ولاية أريزونا.",
+  "subject": [
+   "قراند كانيون",
+   "Grand Canyon"
+  ],
+  "prompt": "قراند كانيون في أي ولاية؟",
+  "options": [
+   "أريزونا",
+   "كاليفورنيا",
+   "نيفادا",
+   "تكساس"
+  ],
+  "reasons": [
+   "أشهر ولاية في الغرب",
+   "جارة وأغلب الرحلات تطلع منها",
+   "ولاية الصحراء والكاوبوي"
+  ],
+  "photo": {
+   "search": "Grand Canyon South Rim",
+   "mustShow": "the deep red layered canyon",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Grand_Canyon",
+    "quote": "The Grand Canyon is a steep-sided canyon carved by the Colorado River in Arizona, United States."
+   }
+  ]
+ },
+ {
+  "key": "lan-space-needle",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "برج سبيس نيدل في سياتل.",
+  "subject": [
+   "سبيس نيدل",
+   "Space Needle"
+  ],
+  "prompt": "برج سبيس نيدل في أي مدينة؟",
+  "options": [
+   "سياتل",
+   "تورنتو",
+   "شيكاغو",
+   "نيويورك"
+  ],
+  "reasons": [
+   "عندهم برج يشبهه",
+   "مدينة الأبراج",
+   "أشهر مدينة أبراج"
+  ],
+  "photo": {
+   "search": "Space Needle",
+   "mustShow": "the tower with a flying-saucer top",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Space_Needle",
+    "quote": "The Space Needle is an observation tower in Seattle, Washington, United States."
+   }
+  ]
+ },
+ {
+  "key": "lan-hollywood-sign",
+  "variant": "city",
+  "difficulty": "easy",
+  "brief": "لوحة هوليوود فوق تل في لوس أنجلوس.",
+  "subject": [
+   "لوحة هوليوود",
+   "Hollywood Sign"
+  ],
+  "prompt": "لوحة هوليوود في أي مدينة؟",
+  "options": [
+   "لوس أنجلوس",
+   "نيويورك",
+   "لاس فيغاس",
+   "سان فرانسيسكو"
+  ],
+  "reasons": [
+   "أشهر مدينة أمريكية",
+   "مدينة الأضواء",
+   "نفس الولاية"
+  ],
+  "photo": {
+   "search": "Hollywood Sign hill",
+   "mustShow": "the white letters on the hill",
+   "mustNotShow": "any writing other than the sign itself"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hollywood_Sign",
+    "quote": "The Hollywood Sign is an American landmark and cultural icon overlooking Hollywood, Los Angeles."
+   }
+  ]
+ },
+ {
+  "key": "lan-times-square",
+  "variant": "city",
+  "difficulty": "easy",
+  "brief": "تايمز سكوير ساحة اللوحات المضيئة في نيويورك.",
+  "subject": [
+   "تايمز سكوير",
+   "Times Square"
+  ],
+  "prompt": "تايمز سكوير في أي مدينة؟",
+  "options": [
+   "نيويورك",
+   "لندن",
+   "شيكاغو",
+   "لاس فيغاس"
+  ],
+  "reasons": [
+   "عندهم ساحة بيكاديللي ولوحاتها",
+   "مدينة أبراج كبيرة",
+   "مدينة الأضواء"
+  ],
+  "photo": {
+   "search": "Times Square night billboards",
+   "mustShow": "the bright billboards and crowd",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Times_Square",
+    "quote": "It is formed by the junction of Broadway, Seventh Avenue, and 42nd Street in Midtown Manhattan, New York City, United States."
+   }
+  ]
+ },
+ {
+  "key": "lan-cn-tower",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "برج سي إن أعلى برج في تورنتو.",
+  "subject": [
+   "برج سي إن",
+   "CN Tower"
+  ],
+  "prompt": "برج سي إن في أي مدينة؟",
+  "options": [
+   "تورنتو",
+   "فانكوفر",
+   "مونتريال",
+   "سياتل"
+  ],
+  "reasons": [
+   "أشهر مدينة كندية ثانية",
+   "مدينة كندية كبيرة",
+   "عندهم سبيس نيدل"
+  ],
+  "photo": {
+   "search": "CN Tower skyline",
+   "mustShow": "the very tall thin tower above the city",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/CN_Tower",
+    "quote": "is a 553.3-metre-high (1,815.3 ft) communications and observation tower in Toronto, Ontario, Canada."
+   }
+  ]
+ },
+ {
+  "key": "lan-yellowstone",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "حديقة يلوستون فيها ينابيع حارة ملونة في أمريكا.",
+  "subject": [
+   "يلوستون",
+   "Yellowstone National Park"
+  ],
+  "prompt": "حديقة يلوستون في أي دولة؟",
+  "options": [
+   "أمريكا",
+   "كندا",
+   "أستراليا",
+   "نيوزيلندا"
+  ],
+  "reasons": [
+   "جارة وفيها حدائق ودببة",
+   "بلد طبيعة واسعة",
+   "بلد ينابيع حارة"
+  ],
+  "photo": {
+   "search": "Yellowstone Grand Prismatic Spring",
+   "mustShow": "the rainbow-coloured hot spring from above",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Yellowstone_National_Park",
+    "quote": "Yellowstone National Park is a national park of the United States located mainly in the northwest corner of the state of Wyoming, with small portions extending into Montana and Idaho."
+   }
+  ]
+ },
+ {
+  "key": "lan-cancun",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "كانكون مدينة شواطئ في المكسيك.",
+  "subject": [
+   "كانكون",
+   "Cancún"
+  ],
+  "prompt": "شواطئ كانكون في أي دولة؟",
+  "options": [
+   "المكسيك",
+   "أمريكا",
+   "كوبا",
+   "البرازيل"
+  ],
+  "reasons": [
+   "سياحها أمريكان كثير",
+   "قريبة ونفس البحر",
+   "بلد الشواطئ المشهورة"
+  ],
+  "photo": {
+   "search": "Cancun beach hotel zone",
+   "mustShow": "the turquoise sea and white beach with hotels",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Canc%C3%BAn",
+    "quote": "Cancún is the most populous city in the state of Quintana Roo, located in southeast Mexico, on the northeast coast of the Yucatán Peninsula."
+   }
+  ]
+ },
+ {
+  "key": "lan-panama-canal",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "الصورة لقناة بنما في بنما.",
+  "subject": [
+   "قناة بنما",
+   "Panama Canal"
+  ],
+  "prompt": "هالقناة في أي دولة؟",
+  "options": [
+   "بنما",
+   "مصر",
+   "هولندا",
+   "تركيا"
+  ],
+  "reasons": [
+   "عندهم قناة السويس",
+   "بلد القنوات",
+   "عندهم مضيق إسطنبول"
+  ],
+  "photo": {
+   "search": "Panama Canal Miraflores Locks ship",
+   "mustShow": "a big ship inside the narrow canal locks, with the lock gates or side locomotives visible",
+   "mustNotShow": "the words Panama or Miraflores on a building, ship or sign, a Panamanian flag"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+    "quote": "is an artificial 82-kilometer (51-mile) waterway in Panama that connects the Caribbean Sea in the Atlantic Ocean with the Pacific Ocean."
+   }
+  ]
+ },
+ {
+  "key": "lan-disney-world",
+  "variant": "state",
+  "difficulty": "medium",
+  "brief": "ديزني وورلد في ولاية فلوريدا، وديزني لاند في كاليفورنيا.",
+  "subject": [
+   "ديزني وورلد",
+   "Walt Disney World"
+  ],
+  "prompt": "ديزني وورلد في أي ولاية؟",
+  "options": [
+   "فلوريدا",
+   "كاليفورنيا",
+   "تكساس",
+   "نيويورك"
+  ],
+  "reasons": [
+   "فيها ديزني لاند",
+   "ولاية كبيرة وفيها ملاهي",
+   "أشهر ولاية للسياح"
+  ],
+  "photo": {
+   "search": "Cinderella Castle Magic Kingdom",
+   "mustShow": "the blue and white fairy castle",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Walt_Disney_World",
+    "quote": "is an entertainment and vacation resort complex located about 20 miles (32 km) southwest of Orlando, Florida, United States."
+   }
+  ]
+ }
+]

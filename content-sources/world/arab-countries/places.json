@@ -1364,7 +1364,15 @@
       "البرج",
       "Burj Khalifa",
       "Khalifa",
-      "tower"
+      "tower",
+      "برجين",
+      "برجان",
+      "برجا",
+      "بروج",
+      "ناطحة",
+      "ناطحات",
+      "towers",
+      "skyscraper"
      ]
     },
     {
@@ -1381,7 +1389,8 @@
       "إماراتيين",
       "UAE",
       "Emirates",
-      "Emirati"
+      "Emirati",
+      "إماراتيات"
      ]
     },
     {
@@ -1477,7 +1486,8 @@
       "مصريين",
       "مصاروة",
       "Egypt",
-      "Egyptian"
+      "Egyptian",
+      "مصراوي"
      ]
     },
     {
@@ -1553,13 +1563,15 @@
    "article": "https://en.wikipedia.org/wiki/Karnak",
    "forbidden": [
     {
-     "label": "الكرنك",
+     "label": "معبد الكرنك",
      "forms": [
-      "معبد الكرنك",
+      "الكرنك",
       "معبد",
       "معابد",
       "Karnak",
-      "temple"
+      "temple",
+      "معبدين",
+      "temples"
      ]
     },
     {
@@ -1578,7 +1590,8 @@
       "مصريين",
       "مصاروة",
       "Egypt",
-      "Egyptian"
+      "Egyptian",
+      "مصراوي"
      ]
     },
     {
@@ -1756,7 +1769,15 @@
       "Kingdom",
       "Kingdom Tower",
       "Kingdom Centre",
-      "tower"
+      "tower",
+      "برجين",
+      "برجان",
+      "برجا",
+      "بروج",
+      "ناطحة",
+      "ناطحات",
+      "towers",
+      "skyscraper"
      ]
     },
     {
@@ -1847,7 +1868,9 @@
       "نافورة الملك فهد",
       "نوافير",
       "fountain",
-      "King Fahd's Fountain"
+      "King Fahd's Fountain",
+      "نافورات",
+      "fountains"
      ]
     },
     {
@@ -2035,7 +2058,12 @@
      "forms": [
       "القارة",
       "Qarah",
-      "Al-Qarah"
+      "Al-Qarah",
+      "جبل",
+      "جبال",
+      "جبلين",
+      "mountain",
+      "mountains"
      ]
     },
     {
@@ -2141,7 +2169,13 @@
       "Aarif",
       "A'arif",
       "fort",
-      "castle"
+      "castle",
+      "قلاع",
+      "قلعتين",
+      "حصون",
+      "castles",
+      "citadel",
+      "fortress"
      ]
     },
     {
@@ -2243,7 +2277,18 @@
       "حصن",
       "قصر مارد",
       "Marid",
-      "castle"
+      "castle",
+      "قلاع",
+      "قلعتين",
+      "حصون",
+      "castles",
+      "citadel",
+      "fortress",
+      "قصر",
+      "قصور",
+      "قصرين",
+      "palace",
+      "palaces"
      ]
     },
     {
@@ -2293,7 +2338,7 @@
     "nameEn": "Marid Castle",
     "article": "https://en.wikipedia.org/wiki/Marid_Castle",
     "mustShow": "the stone castle with its round towers on the hill, the old stone village under it",
-    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other castles"
+    "mustNotShow": "readable signs or plates with the name of the place or the country, flags, other castles, aircraft, coloured smoke"
    },
    "asOf": "2026-12-24"
   },
@@ -2327,15 +2372,18 @@
    "article": "https://en.wikipedia.org/wiki/Abu_Simbel",
    "forbidden": [
     {
-     "label": "أبو سمبل",
+     "label": "معبد أبو سمبل",
      "forms": [
+      "أبو سمبل",
       "سمبل",
       "أبو سنبل",
       "معبد",
       "معابد",
       "Abu Simbel",
       "temple",
-      "Simbel"
+      "Simbel",
+      "معبدين",
+      "temples"
      ]
     },
     {
@@ -2353,7 +2401,8 @@
       "مصريين",
       "مصاروة",
       "Egypt",
-      "Egyptian"
+      "Egyptian",
+      "مصراوي"
      ]
     },
     {

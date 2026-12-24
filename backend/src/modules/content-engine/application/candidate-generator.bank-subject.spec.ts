@@ -14,6 +14,11 @@ import type { FamilyBankEntry } from '../domain/family-bank';
  * `dp-mi-night` spelled the film another way.
  *
  * The real catalog, through the generator and then the screen.
+ *
+ * Since 2026-12-24 a text batch the bank fixes whole asks no model, so no side
+ * note is written for it at all (candidate-generator.ryo-bank-direct.spec.ts).
+ * A model still writes one where an entry leaves it the reasons, or the
+ * question is a picture's: `REASONS_OPEN` keeps those cases here.
  */
 const MECHANIC = 'read-your-opponent';
 const families = parseFamilyBlock(
@@ -153,6 +158,8 @@ async function generateOne(input: {
   return { entry, stored, codes };
 }
 
+const REASONS_OPEN: Array<keyof FamilyBankEntry> = ['reasons'];
+
 const WALLE_NOTE =
   'WALL-E keeps the little plant in an old boot, which players forget.';
 
@@ -165,6 +172,7 @@ describe('a bank question whose side note is about something else', () => {
     async (key, concept) => {
       const { entry, stored, codes } = await generateOne({
         key,
+        without: REASONS_OPEN,
         written: { concept },
       });
       expect(codes).toEqual([]);
@@ -186,6 +194,7 @@ describe('a bank question whose side note is about something else', () => {
   it('drops the picture the model asked for on a text question, so no wrong film is shown', async () => {
     const { stored, codes } = await generateOne({
       key: 'dp-sw-heart',
+      without: REASONS_OPEN,
       written: {
         concept: WALLE_NOTE,
         imageSubject: 'WALL-E robot',
@@ -217,7 +226,7 @@ describe('a bank question whose side note is about something else', () => {
     const { stored } = await generateOne({
       key: 'dp-sw-heart',
       written: { concept: WALLE_NOTE },
-      without: ['reasons'],
+      without: REASONS_OPEN,
     });
     expect(stored.authoring.distractorRationale).toBeUndefined();
   });
@@ -246,6 +255,7 @@ describe('a bank question whose side note is about something else', () => {
   it('keeps a matching note’s draft as before', async () => {
     const { stored, codes } = await generateOne({
       key: 'dp-sw-heart',
+      without: REASONS_OPEN,
       written: { concept: 'Snow White: the hunter brings a pig’s heart.' },
     });
     expect(codes).toEqual([]);

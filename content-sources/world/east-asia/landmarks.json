@@ -1,0 +1,527 @@
+[
+ {
+  "key": "lan-mount-fuji",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "جبل فوجي أعلى جبل في اليابان.",
+  "subject": [
+   "جبل فوجي",
+   "Mount Fuji"
+  ],
+  "prompt": "جبل فوجي في أي دولة؟",
+  "options": [
+   "اليابان",
+   "الصين",
+   "كوريا",
+   "إندونيسيا"
+  ],
+  "reasons": [
+   "بلد جبال مشهورة",
+   "بلد جنب اليابان",
+   "بلد البراكين"
+  ],
+  "photo": {
+   "search": "Mount Fuji snow lake",
+   "mustShow": "the snow-topped cone mountain",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mount_Fuji",
+    "quote": "is an active stratovolcano located on the Japanese island of Honshu"
+   }
+  ]
+ },
+ {
+  "key": "lan-petronas",
+  "variant": "city",
+  "difficulty": "easy",
+  "brief": "أبراج بتروناس في كوالالمبور في ماليزيا.",
+  "subject": [
+   "أبراج بتروناس",
+   "Petronas Towers"
+  ],
+  "prompt": "أبراج بتروناس في أي مدينة؟",
+  "options": [
+   "كوالالمبور",
+   "جاكرتا",
+   "سنغافورة",
+   "بانكوك"
+  ],
+  "reasons": [
+   "عاصمة جارة",
+   "مدينة أبراج جنبها",
+   "مدينة سياحية فيها أبراج"
+  ],
+  "photo": {
+   "search": "Petronas Towers",
+   "mustShow": "the twin towers joined by a bridge",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Petronas_Towers",
+    "quote": "are an interlinked pair of 88-storey supertall skyscrapers in Kuala Lumpur, Malaysia"
+   }
+  ]
+ },
+ {
+  "key": "lan-gardens-by-the-bay",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "قاردنز باي ذا باي حدائق فيها أشجار حديد عالية في سنغافورة.",
+  "subject": [
+   "قاردنز باي ذا باي",
+   "Gardens by the Bay"
+  ],
+  "prompt": "قاردنز باي ذا باي في أي دولة؟",
+  "options": [
+   "سنغافورة",
+   "ماليزيا",
+   "الإمارات",
+   "تايلند"
+  ],
+  "reasons": [
+   "جارة سنغافورة",
+   "بلد المشاريع الغريبة",
+   "بلد سياحي قريب"
+  ],
+  "photo": {
+   "search": "Gardens by the Bay Supertree Grove",
+   "mustShow": "the tall steel tree towers",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gardens_by_the_Bay",
+    "quote": "is an urban park spanning 105 hectares (260 acres) in the Central Region of Singapore, adjacent to the Marina Reservoir."
+   }
+  ]
+ },
+ {
+  "key": "lan-jeju",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "جزيرة جيجو أشهر جزيرة سياحية في كوريا.",
+  "subject": [
+   "جزيرة جيجو",
+   "Jeju Island"
+  ],
+  "prompt": "جزيرة جيجو في أي دولة؟",
+  "options": [
+   "كوريا",
+   "اليابان",
+   "الصين",
+   "الفلبين"
+  ],
+  "reasons": [
+   "بلد جزر جنبها",
+   "اسمها قريب من الصيني",
+   "بلد الجزر"
+  ],
+  "photo": {
+   "search": "Jeju Island Seongsan Ilchulbong",
+   "mustShow": "the green crater cliff beside the sea",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Jeju_Island",
+    "quote": "Jeju Island (Jeju and Korean: 제주도; pronounced [tɕeːdʑudo]) is South Korea's largest island, covering an area of 1,833.2 km2 (707.8 sq mi), which is 1.83% of the total area of the country."
+   }
+  ]
+ },
+ {
+  "key": "lan-boracay",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "بوراكاي جزيرة شواطئها بيضاء في الفلبين.",
+  "subject": [
+   "بوراكاي",
+   "Boracay"
+  ],
+  "prompt": "جزيرة بوراكاي في أي دولة؟",
+  "options": [
+   "الفلبين",
+   "تايلند",
+   "إندونيسيا",
+   "ماليزيا"
+  ],
+  "reasons": [
+   "أشهر بلد شواطئ",
+   "عندهم بالي",
+   "عندهم لنكاوي"
+  ],
+  "photo": {
+   "search": "Boracay White Beach",
+   "mustShow": "the white sand beach with palm trees and sail boats",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Boracay",
+    "quote": "is a resort island in the Western Visayas region of the Philippines, located 0.8 kilometers (0.50 mi) off the northwest coast of Panay Island."
+   }
+  ]
+ },
+ {
+  "key": "lan-phuket",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "بوكيت أكبر جزيرة في تايلند.",
+  "subject": [
+   "بوكيت",
+   "Phuket province"
+  ],
+  "prompt": "جزيرة بوكيت في أي دولة؟",
+  "options": [
+   "تايلند",
+   "إندونيسيا",
+   "ماليزيا",
+   "الفلبين"
+  ],
+  "reasons": [
+   "عندهم بالي",
+   "عندهم لنكاوي",
+   "بلد الجزر"
+  ],
+  "photo": {
+   "search": "Phuket beach bay",
+   "mustShow": "a green bay with a beach and boats",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Phuket_province",
+    "quote": "Phuket ( poo-KET; Thai: ภูเก็ต, [pʰūː.kèt] , Malay: Bukit or Tongkah) is one of the southern provinces (changwat) of Thailand."
+   }
+  ]
+ },
+ {
+  "key": "lan-langkawi",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "لنكاوي جزيرة سياحية في ماليزيا.",
+  "subject": [
+   "لنكاوي",
+   "Langkawi"
+  ],
+  "prompt": "جزيرة لنكاوي في أي دولة؟",
+  "options": [
+   "ماليزيا",
+   "إندونيسيا",
+   "تايلند",
+   "الفلبين"
+  ],
+  "reasons": [
+   "لغتهم قريبة وجزرهم كثيرة",
+   "الجزيرة قريبة من حدودها",
+   "بلد الجزر"
+  ],
+  "photo": {
+   "search": "Langkawi Sky Bridge",
+   "mustShow": "the curved bridge high above green mountains",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Langkawi",
+    "quote": "Langkawi, officially known as Langkawi, the Jewel of Kedah (Malay: Langkawi Permata Kedah), is a duty-free island and an archipelago of 99 islands (plus five small islands visible only at low tide in the Strait of Malacca) located some 30 kilometres (19 mi) off the coast of northwestern Malaysia and a few kilometres"
+   }
+  ]
+ },
+ {
+  "key": "lan-ha-long-bay",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "خليج ها لونغ فيه مئات الجزر الصخرية في فيتنام.",
+  "subject": [
+   "خليج ها لونغ",
+   "Hạ Long Bay"
+  ],
+  "prompt": "خليج ها لونغ في أي دولة؟",
+  "options": [
+   "فيتنام",
+   "تايلند",
+   "الصين",
+   "الفلبين"
+  ],
+  "reasons": [
+   "عندهم جزر صخرية تشبهه",
+   "اسمه قريب من الصيني",
+   "بلد جزر"
+  ],
+  "photo": {
+   "search": "Ha Long Bay boats",
+   "mustShow": "boats between tall green rock islands",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/H%E1%BA%A1_Long_Bay",
+    "quote": "is a bay located in Northeastern Vietnam, administered by the city of Quảng Ninh."
+   }
+  ]
+ },
+ {
+  "key": "lan-puncak",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "بونشاك مرتفعات خضراء قريبة من جاكرتا في إندونيسيا.",
+  "subject": [
+   "بونشاك",
+   "Puncak"
+  ],
+  "prompt": "بونشاك في أي دولة؟",
+  "options": [
+   "إندونيسيا",
+   "ماليزيا",
+   "تايلند",
+   "الفلبين"
+  ],
+  "reasons": [
+   "لغتهم قريبة وعندهم مرتفعات",
+   "بلد سياحي قريب",
+   "بلد جبال خضراء"
+  ],
+  "photo": {
+   "search": "Puncak tea plantation",
+   "mustShow": "green tea hills",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Puncak",
+    "quote": "'top' or 'peak') is a mountain pass in Cisarua District, Bogor Regency, West Java, Indonesia."
+   }
+  ]
+ },
+ {
+  "key": "lan-bali",
+  "variant": "country",
+  "difficulty": "easy",
+  "brief": "بالي أشهر جزيرة سياحية في إندونيسيا.",
+  "subject": [
+   "بالي",
+   "Bali"
+  ],
+  "prompt": "جزيرة بالي في أي دولة؟",
+  "options": [
+   "إندونيسيا",
+   "تايلند",
+   "ماليزيا",
+   "الهند"
+  ],
+  "reasons": [
+   "أشهر بلد شواطئ",
+   "لغتهم قريبة",
+   "عادات الجزيرة تشبهها"
+  ],
+  "photo": {
+   "search": "Bali rice terraces Tegallalang",
+   "mustShow": "the green stepped rice fields",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bali",
+    "quote": "is an Indonesian island and province and the westernmost of the Lesser Sunda Islands."
+   }
+  ]
+ },
+ {
+  "key": "lan-forbidden-city",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "المدينة المحرمة قصر قديم في بكين.",
+  "subject": [
+   "المدينة المحرمة",
+   "Forbidden City"
+  ],
+  "prompt": "وين المدينة المحرمة؟",
+  "options": [
+   "بكين",
+   "شنغهاي",
+   "طوكيو",
+   "هونغ كونغ"
+  ],
+  "reasons": [
+   "أشهر مدينة صينية بعد بكين",
+   "فيها قصر قديم",
+   "مدينة صينية مشهورة"
+  ],
+  "photo": {
+   "search": "Forbidden City palace view",
+   "mustShow": "the red walls and golden roofs of the palace",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Forbidden_City",
+    "quote": "The Forbidden City is the imperial palace complex in the center of the Imperial City in Beijing, China."
+   }
+  ]
+ },
+ {
+  "key": "lan-oriental-pearl",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "برج لؤلؤة الشرق في شنغهاي.",
+  "subject": [
+   "برج لؤلؤة الشرق",
+   "Oriental Pearl Tower"
+  ],
+  "prompt": "برج لؤلؤة الشرق في أي مدينة؟",
+  "options": [
+   "شنغهاي",
+   "بكين",
+   "هونغ كونغ",
+   "طوكيو"
+  ],
+  "reasons": [
+   "العاصمة",
+   "مدينة أبراج على الماء",
+   "عندهم برج مشهور"
+  ],
+  "photo": {
+   "search": "Oriental Pearl Tower",
+   "mustShow": "the tower with big pink balls",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Oriental_Pearl_Tower",
+    "quote": "The Oriental Pearl Tower is a futurist TV tower in Lujiazui, Shanghai."
+   }
+  ]
+ },
+ {
+  "key": "lan-namsan-tower",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "برج نامسان فوق جبل وسط سيول.",
+  "subject": [
+   "برج نامسان",
+   "N Seoul Tower"
+  ],
+  "prompt": "برج نامسان في أي مدينة؟",
+  "options": [
+   "سيول",
+   "طوكيو",
+   "بوسان",
+   "بكين"
+  ],
+  "reasons": [
+   "عندهم برج مشهور",
+   "ثاني أكبر مدينة كورية",
+   "عاصمة قريبة"
+  ],
+  "photo": {
+   "search": "N Seoul Tower Namsan",
+   "mustShow": "the thin tower on the green hill above the city",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Namsan_Seoul_Tower",
+    "quote": "is a communication and observation tower located on the summit of Namsan in central Seoul, South Korea"
+   }
+  ]
+ },
+ {
+  "key": "lan-shibuya",
+  "variant": "city",
+  "difficulty": "medium",
+  "brief": "تقاطع شيبويا أزحم تقاطع مشاة في طوكيو.",
+  "subject": [
+   "تقاطع شيبويا",
+   "Shibuya Crossing"
+  ],
+  "prompt": "تقاطع شيبويا في أي مدينة؟",
+  "options": [
+   "طوكيو",
+   "أوساكا",
+   "سيول",
+   "هونغ كونغ"
+  ],
+  "reasons": [
+   "ثاني مدينة يابانية مشهورة",
+   "مدينة زحمة ولوحات",
+   "مدينة زحمة وأنوار"
+  ],
+  "photo": {
+   "search": "Shibuya Crossing crowd",
+   "mustShow": "the crowd on the wide crossing from above",
+   "mustNotShow": "a sign, caption or flag that names the city, state or region"
+  },
+  "alsoInTravelCall": false,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shibuya_Crossing",
+    "quote": "is a scramble crossing in Shibuya, Tokyo, Japan."
+   }
+  ]
+ },
+ {
+  "key": "lan-terracotta-army",
+  "variant": "country",
+  "difficulty": "medium",
+  "brief": "جيش التيراكوتا آلاف التماثيل من الطين في الصين.",
+  "subject": [
+   "جيش التيراكوتا",
+   "Terracotta Army"
+  ],
+  "prompt": "جيش التيراكوتا في أي دولة؟",
+  "options": [
+   "الصين",
+   "اليابان",
+   "منغوليا",
+   "كوريا"
+  ],
+  "reasons": [
+   "بلد الساموراي",
+   "بلد المحاربين القدامى",
+   "بلد قصور قديمة"
+  ],
+  "photo": {
+   "search": "Terracotta Army pit",
+   "mustShow": "the rows of clay soldiers",
+   "mustNotShow": "a sign, caption or flag that names the country"
+  },
+  "alsoInTravelCall": true,
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Terracotta_Army",
+    "quote": "The Terracotta Army is a collection of terracotta sculptures depicting the armies of Qin Shi Huang, the first emperor of China."
+   }
+  ]
+ }
+]

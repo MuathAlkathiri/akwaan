@@ -82,6 +82,8 @@ export interface ClosestRuntimeItem {
     /** `colour-hue` only: seconds the picture stays in colour. */
     revealSeconds?: number;
     unit?: string;
+    /** What 3 to 10 of the unit are called («7 دول»); only with `unit`. */
+    unitPlural?: string;
     /** Authored reading of the number; absent means an ordinary quantity. */
     displayFormat?: 'number' | 'calendar-year';
     leftAnchor?: string;
@@ -484,6 +486,7 @@ export interface ClosestResultSlider {
   max: number;
   step?: number;
   unit?: string;
+  unitPlural?: string;
   displayFormat?: 'number' | 'calendar-year';
   leftAnchor?: string;
   rightAnchor?: string;
@@ -499,6 +502,7 @@ function resultSlider(
     max: slider.max,
     ...(slider.step !== undefined ? { step: slider.step } : {}),
     ...(slider.unit ? { unit: slider.unit } : {}),
+    ...(slider.unitPlural ? { unitPlural: slider.unitPlural } : {}),
     ...(slider.displayFormat ? { displayFormat: slider.displayFormat } : {}),
     ...(slider.leftAnchor ? { leftAnchor: slider.leftAnchor } : {}),
     ...(slider.rightAnchor ? { rightAnchor: slider.rightAnchor } : {}),

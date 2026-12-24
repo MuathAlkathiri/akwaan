@@ -36,6 +36,7 @@ const seeds = Array.from({ length: 40 }, (_, index) => `job:${index}`);
  */
 const SCOPE_FOR: Record<string, string> = {
   'lineup-flags': 'champions-league',
+  'country-flag': 'arab-countries',
 };
 
 const all = Object.entries(BOMB_VARIANTS).flatMap(([family, variants]) =>

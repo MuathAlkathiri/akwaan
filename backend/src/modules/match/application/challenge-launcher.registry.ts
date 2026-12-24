@@ -50,6 +50,13 @@ export interface MatchSelectableContentItem {
    * `full-photo`). Absent on every other item.
    */
   subjectPresentation?: string;
+  /**
+   * `mechanicPayload.drawTags`, written by the Content Engine from a family's
+   * bank: two items that share one never meet in a challenge (draw-tags.ts).
+   */
+  drawTags?: string[];
+  /** القنبلة only: the item is a text card, which may accept many names. */
+  textCard?: boolean;
   /** «رسالة من المسافر» only: `mechanicPayload.countryIso3`. */
   travelCallCountry?: string;
   /**
@@ -156,7 +163,8 @@ export interface MatchChallengeLaunchRequirements {
    *
    * القنبلة: a close-up and a full photo of one animal are two questions, but
    * never both in one bomb (owner, animals/wild, 2026-12-11). «رسالة من
-   * المسافر»: one country, whole or by a landmark, once in a play.
+   * المسافر»: one country, whole or by a landmark, once in a play. A bank's
+   * own pairs: `DRAW_TAG_GUARD`.
    */
   subjectGuard?: {
     keysOf(item: MatchSelectableContentItem): string[];
@@ -169,6 +177,14 @@ export interface MatchChallengeLaunchRequirements {
    */
   isPlayableItem?(item: MatchSelectableContentItem): boolean;
 }
+
+/** Two items that share a draw tag never meet (draw-tags.ts). */
+export const DRAW_TAG_GUARD: NonNullable<
+  MatchChallengeLaunchRequirements['subjectGuard']
+> = {
+  keysOf: (item) => item.drawTags ?? [],
+  guards: (item) => Boolean(item.drawTags?.length),
+};
 
 /** What a launcher needs in order to start a mechanic for one board slot. */
 export interface MatchChallengeLaunchContext {

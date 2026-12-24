@@ -423,7 +423,14 @@ describe('a wild myth takes its options from the bank', () => {
    * hyena claims. The concept and claims are the entry's now, and so are the
    * question and options, so a note about another animal is recorded and
    * ignored, and the model's remarks go with it (2026-12-22).
+   *
+   * An entry with its reasons too asks no model at all (2026-12-24), so these
+   * leave them out.
    */
+  const reasonsOpen = (catalog: CanonicalFamilyCatalog) => {
+    for (const family of catalog.families)
+      for (const entry of family.bank ?? []) delete entry.reasons;
+  };
   it('takes the concept and claims from the entry, and ignores a note about another animal', async () => {
     const offSubject = await run({
       mechanicKey: 'read-your-opponent',
@@ -433,6 +440,7 @@ describe('a wild myth takes its options from the bank', () => {
         factualClaims: ['Koalas sleep up to 20 hours a day.'],
       }),
       jobId: 'job-myth-2',
+      catalog: reasonsOpen,
     });
     const entry = wildCatalog()
       .families.find((f) => f.familyKey === 'myth-or-fact')!
@@ -458,6 +466,7 @@ describe('a wild myth takes its options from the bank', () => {
         ...(entry.prompt ? {} : { prompt: `سؤال عن ${entry.subject![0]}؟` }),
       }),
       jobId: 'job-myth-2',
+      catalog: reasonsOpen,
     });
     expect(onSubject.authoring.familyBankEntry).toBe(entry.key);
     expect(onSubject.authoring.familyBankSubject).toEqual({

@@ -145,6 +145,8 @@ export type ClosestValueDisplayFormat =
 
 /** Most characters of a between-anchors answer label. */
 export const CLOSEST_ANSWER_LABEL_MAX_LENGTH = 40;
+/** Most characters of the plural of a unit («دول»). */
+export const CLOSEST_UNIT_PLURAL_MAX_LENGTH = 20;
 
 export type ClosestSliderConfig =
   | {
@@ -153,6 +155,11 @@ export type ClosestSliderConfig =
       max: number;
       step?: number;
       unit?: string;
+      /**
+       * What 3 to 10 of the unit are called: «7 دول» beside «11 دولة». Only
+       * with `unit`; absent writes the unit as it is for every number.
+       */
+      unitPlural?: string;
       displayFormat?: ClosestValueDisplayFormat;
       /** Optional named examples at the numeric endpoints. Both are required together. */
       leftAnchor?: string;

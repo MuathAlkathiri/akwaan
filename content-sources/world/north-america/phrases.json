@@ -1,0 +1,94 @@
+[
+ {
+  "key": "phr-us-tx-howdy",
+  "variant": "which-state",
+  "difficulty": "easy",
+  "brief": "«هاودي» ترحيب مشهور في تكساس.",
+  "subject": [
+   "هاودي",
+   "تكساس"
+  ],
+  "prompt": "أي ولاية مشهورة بكلمة «هاودي»؟",
+  "options": [
+   "تكساس",
+   "نيويورك",
+   "فلوريدا",
+   "واشنطن"
+  ],
+  "reasons": [
+   "أشهر مدينة وولاية",
+   "ولاية جنوبية بعد",
+   "اسم يعرفه الكل من العاصمة"
+  ],
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Howdy",
+    "quote": "commonly associated in popular culture specifically with the state of Texas"
+   }
+  ]
+ },
+ {
+  "key": "phr-us-hi-aloha",
+  "variant": "which-state",
+  "difficulty": "easy",
+  "brief": "«ألوها» تحية هاواي.",
+  "subject": [
+   "ألوها",
+   "هاواي"
+  ],
+  "prompt": "أي ولاية أمريكية يقولون فيها «ألوها»؟",
+  "options": [
+   "هاواي",
+   "كاليفورنيا",
+   "فلوريدا",
+   "ألاسكا"
+  ],
+  "reasons": [
+   "ولاية شواطئ",
+   "ولاية شواطئ بعد",
+   "أهلها الأصليين لهم لغات"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/aloha",
+    "quote": "Borrowed from Hawaiian aloha"
+   },
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/aloha",
+    "quote": "(chiefly Hawaii) Expressing good wishes when greeting or parting from someone; hello; goodbye."
+   }
+  ]
+ },
+ {
+  "key": "phr-mx-andale",
+  "variant": "who-says",
+  "difficulty": "medium",
+  "brief": "«أندالي» كلمة مكسيكية معناها يلا.",
+  "subject": [
+   "أندالي",
+   "المكسيك"
+  ],
+  "prompt": "وين يقولون «أندالي» يعني «يلا»؟",
+  "options": [
+   "المكسيك",
+   "إسبانيا",
+   "كوبا",
+   "الأرجنتين"
+  ],
+  "reasons": [
+   "نفس اللغة، ويقولون «فاموس»",
+   "نفس اللغة",
+   "نفس اللغة، ويقولون «دالي»"
+  ],
+  "readings": [
+   {
+    "source": "Wiktionary",
+    "url": "https://en.wiktionary.org/wiki/%C3%A1ndale",
+    "quote": "(Mexico, Guatemala) hurry up! come on! let's go!"
+   }
+  ]
+ }
+]

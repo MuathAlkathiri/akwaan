@@ -1,0 +1,319 @@
+[
+ {
+  "key": "cap-ca-ottawa",
+  "variant": "capital-of",
+  "difficulty": "easy",
+  "brief": "أوتاوا عاصمة كندا، مو تورنتو.",
+  "subject": [
+   "كندا",
+   "Canada"
+  ],
+  "prompt": "وش عاصمة كندا؟",
+  "options": [
+   "أوتاوا",
+   "تورنتو",
+   "مونتريال",
+   "فانكوفر"
+  ],
+  "reasons": [
+   "أكبر مدينة وأشهرها",
+   "أشهر مدينة تتكلم فرنسي",
+   "مدينة سياحية معروفة"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Canada, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+    "quote": "Ottawa"
+   }
+  ]
+ },
+ {
+  "key": "cap-us-washington",
+  "variant": "capital-of",
+  "difficulty": "easy",
+  "brief": "واشنطن عاصمة أمريكا، مو نيويورك.",
+  "subject": [
+   "أمريكا",
+   "United States"
+  ],
+  "prompt": "وش عاصمة أمريكا؟",
+  "options": [
+   "واشنطن",
+   "نيويورك",
+   "لوس أنجلوس",
+   "شيكاغو"
+  ],
+  "reasons": [
+   "أشهر مدينة في العالم",
+   "مدينة هوليوود",
+   "من أكبر المدن"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: United States, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json",
+    "quote": "Washington, D.C."
+   }
+  ]
+ },
+ {
+  "key": "cap-mx-mexico-city",
+  "variant": "is-capital",
+  "difficulty": "easy",
+  "brief": "مكسيكو سيتي عاصمة المكسيك.",
+  "subject": [
+   "مكسيكو سيتي",
+   "Mexico City"
+  ],
+  "prompt": "أي مدينة من هذي عاصمة دولة؟",
+  "options": [
+   "مكسيكو سيتي",
+   "ميامي",
+   "تورنتو",
+   "ساو باولو"
+  ],
+  "reasons": [
+   "مدينة أمريكية مشهورة",
+   "أكبر مدينة في كندا",
+   "أكبر مدينة في البرازيل"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Mexico, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json",
+    "quote": "Mexico City (Ciudad de Mexico)"
+   },
+   {
+    "source": "CIA World Factbook archive: United States, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/us.json",
+    "quote": "Washington, D.C."
+   },
+   {
+    "source": "CIA World Factbook archive: Canada, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+    "quote": "Ottawa"
+   },
+   {
+    "source": "CIA World Factbook archive: Brazil, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/br.json",
+    "quote": "Bras&iacute;lia"
+   }
+  ]
+ },
+ {
+  "key": "cap-cu-havana",
+  "variant": "which-country",
+  "difficulty": "easy",
+  "brief": "هافانا عاصمة كوبا.",
+  "subject": [
+   "هافانا",
+   "Havana"
+  ],
+  "prompt": "هافانا عاصمة أي دولة؟",
+  "options": [
+   "كوبا",
+   "المكسيك",
+   "جامايكا",
+   "بنما"
+  ],
+  "reasons": [
+   "بلد كبير بنفس اللغة",
+   "جزيرة جنبها، وعاصمتها كينغستون",
+   "بلد قريب بنفس اللغة"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Cuba, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/cu.json",
+    "quote": "Havana"
+   },
+   {
+    "source": "CIA World Factbook archive: Mexico, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json",
+    "quote": "Mexico City (Ciudad de Mexico)"
+   },
+   {
+    "source": "CIA World Factbook archive: Jamaica, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/jm.json",
+    "quote": "Kingston"
+   },
+   {
+    "source": "CIA World Factbook archive: Panama, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/pm.json",
+    "quote": "Panama City"
+   }
+  ]
+ },
+ {
+  "key": "cap-mx-cancun-not",
+  "variant": "not-capital",
+  "difficulty": "medium",
+  "brief": "كانكون مدينة سياحية في المكسيك، والعاصمة مكسيكو سيتي.",
+  "subject": [
+   "كانكون",
+   "Cancun"
+  ],
+  "prompt": "أي مدينة من هذي مو عاصمة دولة؟",
+  "options": [
+   "كانكون",
+   "كينغستون",
+   "أوتاوا",
+   "سانتو دومينغو"
+  ],
+  "reasons": [
+   "عاصمة جامايكا",
+   "عاصمة كندا",
+   "عاصمة الدومينيكان"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Mexico, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json",
+    "quote": "Mexico City (Ciudad de Mexico)"
+   },
+   {
+    "source": "CIA World Factbook archive: Jamaica, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/jm.json",
+    "quote": "Kingston"
+   },
+   {
+    "source": "CIA World Factbook archive: Canada, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+    "quote": "Ottawa"
+   },
+   {
+    "source": "CIA World Factbook archive: The Dominican, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/dr.json",
+    "quote": "Santo Domingo"
+   }
+  ]
+ },
+ {
+  "key": "cap-jm-kingston",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "كينغستون عاصمة جامايكا.",
+  "subject": [
+   "كينغستون",
+   "Kingston"
+  ],
+  "prompt": "كينغستون عاصمة أي دولة؟",
+  "options": [
+   "جامايكا",
+   "كوبا",
+   "كندا",
+   "جزر البهاما"
+  ],
+  "reasons": [
+   "جزيرة جنبها، وعاصمتها هافانا",
+   "فيها مدينة بنفس الاسم",
+   "جزر قريبة، وعاصمتها ناساو"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Jamaica, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/jm.json",
+    "quote": "Kingston"
+   },
+   {
+    "source": "CIA World Factbook archive: Cuba, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/cu.json",
+    "quote": "Havana"
+   },
+   {
+    "source": "CIA World Factbook archive: Canada, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/ca.json",
+    "quote": "Ottawa"
+   },
+   {
+    "source": "CIA World Factbook archive: The Bahamas, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/bf.json",
+    "quote": "Nassau"
+   }
+  ]
+ },
+ {
+  "key": "cap-cr-san-jose",
+  "variant": "which-country",
+  "difficulty": "medium",
+  "brief": "سان خوسيه عاصمة كوستاريكا.",
+  "subject": [
+   "سان خوسيه",
+   "San José"
+  ],
+  "prompt": "سان خوسيه عاصمة أي دولة؟",
+  "options": [
+   "كوستاريكا",
+   "المكسيك",
+   "كولومبيا",
+   "بنما"
+  ],
+  "reasons": [
+   "أكبر بلد يتكلم إسباني",
+   "بلد يتكلم إسباني، وعاصمته بوغوتا",
+   "جارتها، وعاصمتها بنما سيتي"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: Costa Rica, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/cs.json",
+    "quote": "San Jos&eacute;"
+   },
+   {
+    "source": "CIA World Factbook archive: Mexico, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/north-america/mx.json",
+    "quote": "Mexico City (Ciudad de Mexico)"
+   },
+   {
+    "source": "CIA World Factbook archive: Colombia, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/south-america/co.json",
+    "quote": "Bogot&aacute;"
+   },
+   {
+    "source": "CIA World Factbook archive: Panama, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/pm.json",
+    "quote": "Panama City"
+   }
+  ]
+ },
+ {
+  "key": "cap-bs-nassau",
+  "variant": "which-country",
+  "difficulty": "hard",
+  "brief": "ناساو عاصمة جزر البهاما.",
+  "subject": [
+   "ناساو",
+   "Nassau"
+  ],
+  "prompt": "ناساو عاصمة أي دولة؟",
+  "options": [
+   "جزر البهاما",
+   "جامايكا",
+   "كوبا",
+   "كوستاريكا"
+  ],
+  "reasons": [
+   "جزيرة قريبة، وعاصمتها كينغستون",
+   "جزيرة قريبة، وعاصمتها هافانا",
+   "بلد في نفس المنطقة"
+  ],
+  "readings": [
+   {
+    "source": "CIA World Factbook archive: The Bahamas, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/bf.json",
+    "quote": "Nassau"
+   },
+   {
+    "source": "CIA World Factbook archive: Jamaica, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/jm.json",
+    "quote": "Kingston"
+   },
+   {
+    "source": "CIA World Factbook archive: Cuba, Capital",
+    "url": "https://raw.githubusercontent.com/factbook/factbook.json/master/central-america-n-caribbean/cu.json",
+    "quote": "Havana"
+   }
+  ]
+ }
+]

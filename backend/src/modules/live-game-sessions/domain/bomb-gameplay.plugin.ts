@@ -1,6 +1,10 @@
 import { nestedContentIdsIn } from './gameplay-content-ids';
 import { matchSpokenAnswer } from '../../../common/utils/spoken-answer-matching.util';
 import {
+  rivalNamesOf,
+  type SpokenRivals,
+} from '../../../common/utils/spoken-rivals.util';
+import {
   GameplayCommandPayload,
   GameplayModePlugin,
   GameplayModeState,
@@ -157,6 +161,7 @@ interface BombRuntimeQuestion {
     imageUrl?: string;
     altText?: string;
     acceptedAnswers: string[];
+    rivals?: SpokenRivals;
   }>;
 }
 
@@ -318,14 +323,20 @@ export function matchBombAnswer(
 ): string | undefined {
   const accepted = JSON.parse(String(roundState.answersJson)) as string[];
   const current = Number(roundState.itemIndex);
-  const otherAnswers = questions(runtimeState).flatMap((question) =>
+  const run = questions(runtimeState);
+  const rivals = run.find((question) => question.id === roundState.questionId)
+    ?.items[current]?.rivals;
+  const otherAnswers = run.flatMap((question) =>
     question.items.flatMap((item, index) =>
       question.id === roundState.questionId && index === current
         ? []
         : (item.acceptedAnswers ?? []),
     ),
   );
-  return matchSpokenAnswer(heard, accepted, { otherAnswers })?.heard;
+  return matchSpokenAnswer(heard, accepted, {
+    otherAnswers,
+    rivalNames: rivalNamesOf(rivals),
+  })?.heard;
 }
 
 function validateRuntime(state: GameplayModeState): GameplayModeState {

@@ -1,0 +1,268 @@
+[
+ {
+  "key": "col-gb-london-bus",
+  "variant": "ride",
+  "prompt": "تذكّر لون باص لندن",
+  "colourTargetPart": "the painted body of the bus — هيكل الباص",
+  "colourName": "أحمر",
+  "expectedHue": [
+   350,
+   10
+  ],
+  "photo": {
+   "search": "red London double-decker bus",
+   "mustShow": "one double-decker bus, whole, in daylight",
+   "mustNotShow": "a bus wrapped in advertising, readable plates"
+  },
+  "brief": "باص لندن أبو دورين أحمر.",
+  "subject": [
+   "باص لندن",
+   "London bus"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Double-decker_bus",
+    "quote": "the best-known example being the red London bus"
+   }
+  ]
+ },
+ {
+  "key": "col-gb-phone-box",
+  "variant": "thing",
+  "prompt": "تذكّر لون كشك التلفون في لندن",
+  "colourTargetPart": "the painted frame of the box — هيكل الكشك",
+  "colourName": "أحمر",
+  "expectedHue": [
+   350,
+   10
+  ],
+  "photo": {
+   "search": "red telephone box London",
+   "mustShow": "one telephone box, whole, by day",
+   "mustNotShow": "a repainted box of another colour, people posing in front"
+  },
+  "brief": "كشك التلفون في لندن أحمر.",
+  "subject": [
+   "كشك التلفون",
+   "telephone box"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Red_telephone_box",
+    "quote": "the traditional British red telephone kiosk"
+   }
+  ]
+ },
+ {
+  "key": "col-ch-mountain-train",
+  "variant": "ride",
+  "prompt": "تذكّر لون قطار جبال الألب السويسري",
+  "colourTargetPart": "the painted body of the train — هيكل القطار",
+  "colourName": "أحمر",
+  "expectedHue": [
+   350,
+   10
+  ],
+  "photo": {
+   "search": "Rhaetian Railway red train Landwasser viaduct",
+   "mustShow": "the train on a bridge or mountain line, close enough to fill a good part of the picture",
+   "mustNotShow": "a train wrapped in advertising, a blue or yellow train"
+  },
+  "brief": "قطار جبال الألب السويسري لونه أحمر.",
+  "subject": [
+   "قطار جبال الألب",
+   "Rhaetian Railway"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rhaetian_Railway_Ge_4/4_II",
+    "quote": "the still contemporary Rhaetian Railway standard red"
+   }
+  ]
+ },
+ {
+  "key": "col-pt-lisbon-tram",
+  "variant": "ride",
+  "prompt": "تذكّر لون ترام لشبونة",
+  "colourTargetPart": "the painted side of the tram, below the windows — هيكل الترام",
+  "colourName": "أصفر",
+  "expectedHue": [
+   42,
+   58
+  ],
+  "photo": {
+   "search": "yellow tram 28 Lisbon",
+   "mustShow": "one old small tram, whole, in a street by day",
+   "mustNotShow": "a red or green tourist tram, a tram covered in advertising"
+  },
+  "brief": "ترام لشبونة القديم أصفر.",
+  "subject": [
+   "لشبونة",
+   "Lisbon"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lisbon",
+    "quote": "These distinctive yellow trams are one of the tourist icons of modern Lisbon"
+   }
+  ]
+ },
+ {
+  "key": "col-ch-post-bus",
+  "variant": "ride",
+  "prompt": "تذكّر لون باص البريد السويسري",
+  "colourTargetPart": "the painted body of the bus — هيكل الباص",
+  "colourName": "أصفر",
+  "expectedHue": [
+   42,
+   58
+  ],
+  "photo": {
+   "search": "PostAuto Swiss yellow bus mountain road",
+   "mustShow": "one bus, whole, by day",
+   "mustNotShow": "a bus covered in advertising, readable plates"
+  },
+  "brief": "باص البريد السويسري أصفر، ويمشي في الجبال.",
+  "subject": [
+   "باص البريد السويسري",
+   "PostBus"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/PostBus_Switzerland",
+    "quote": "with a distinctive yellow livery and three-tone horn"
+   }
+  ]
+ },
+ {
+  "key": "col-it-capri-cave",
+  "variant": "nature",
+  "prompt": "تذكّر لون الموية في مغارة كابري",
+  "colourTargetPart": "the glowing water inside the cave — الموية",
+  "colourName": "أزرق",
+  "expectedHue": [
+   200,
+   230
+  ],
+  "photo": {
+   "search": "Blue Grotto Capri inside",
+   "mustShow": "the lit water inside the dark cave filling much of the picture",
+   "mustNotShow": "the cave entrance from outside, faces close up"
+  },
+  "brief": "موية مغارة كابري في إيطاليا تضوي أزرق.",
+  "subject": [
+   "مغارة كابري",
+   "Blue Grotto"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Blue_Grotto_(Capri)",
+    "quote": "giving the water a blue glow that illuminates the cavern"
+   }
+  ]
+ },
+ {
+  "key": "col-ch-brienz-lake",
+  "variant": "nature",
+  "prompt": "تذكّر لون بحيرة برينز في سويسرا",
+  "colourTargetPart": "the water of the lake — موية البحيرة",
+  "colourName": "فيروزي",
+  "expectedHue": [
+   168,
+   200
+  ],
+  "photo": {
+   "search": "Lake Brienz turquoise water Iseltwald",
+   "mustShow": "the lake water filling at least a third of the picture, in sunlight",
+   "mustNotShow": "sunset, fog, a view where the sky is larger than the water"
+  },
+  "brief": "بحيرة برينز جنب إنترلاكن في سويسرا لونها فيروزي.",
+  "subject": [
+   "بحيرة برينز",
+   "Brienz"
+  ],
+  "difficulty": "easy",
+  "readings": [
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Interlaken",
+    "quote": "The water in the Brienzersee is a beautiful shade of turquoise."
+   }
+  ]
+ },
+ {
+  "key": "col-fr-provence-fields",
+  "variant": "nature",
+  "prompt": "تذكّر لون حقول بروفانس في فرنسا",
+  "colourTargetPart": "the flowering lavender rows — صفوف الزهور",
+  "colourName": "بنفسجي",
+  "expectedHue": [
+   252,
+   290
+  ],
+  "photo": {
+   "search": "Valensole lavender field Provence",
+   "mustShow": "rows of lavender in bloom filling at least half of the picture, by day",
+   "mustNotShow": "harvested or green fields, sunset light, people posing"
+  },
+  "brief": "حقول الخزامى في بروفانس بنفسجية بالصيف.",
+  "subject": [
+   "بروفانس",
+   "Provence"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikivoyage",
+    "url": "https://en.wikivoyage.org/wiki/Provence-Alpes-C%C3%B4te_d%27Azur",
+    "quote": "lavender fields bloom from June to August"
+   },
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lavandula_angustifolia",
+    "quote": "The flowers are typically purple (lavender-coloured)"
+   }
+  ]
+ },
+ {
+  "key": "col-ie-post-box",
+  "variant": "thing",
+  "prompt": "تذكّر لون صندوق البريد في أيرلندا",
+  "colourTargetPart": "the painted body of the post box — هيكل الصندوق",
+  "colourName": "أخضر",
+  "expectedHue": [
+   120,
+   165
+  ],
+  "photo": {
+   "search": "green post box Ireland An Post",
+   "mustShow": "one post box, whole, by day",
+   "mustNotShow": "a red British post box, a readable street name"
+  },
+  "brief": "صندوق البريد في أيرلندا أخضر، وفي بريطانيا أحمر.",
+  "subject": [
+   "أيرلندا",
+   "Ireland"
+  ],
+  "difficulty": "medium",
+  "readings": [
+   {
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/General_Post_Office",
+    "quote": "the repainting of all post boxes in the new Free State in green instead of red"
+   }
+  ]
+ }
+]

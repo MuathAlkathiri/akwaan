@@ -812,6 +812,31 @@ describe("Content Engine Review — Phase 1 workspace layout", () => {
     });
   });
 
+  it("writes a مين أقرب answer as the game will: the plural, and a line's answer in words", async () => {
+    renderWorkspace([
+      mockCandidate("cid-1", "كم دولة آخر اسمها «ستان»؟", {
+        draft: {
+          prompt: { ar: "كم دولة آخر اسمها «ستان»؟" },
+          answerPayload: { mode: "closest", correctValue: 7 },
+          mechanicPayload: { closestSlider: { mode: "numeric-range", min: 0, max: 40, step: 1, unit: "دولة", unitPlural: "دول" } },
+        } as never,
+      }),
+      mockCandidate("cid-2", "وين تجي كوريا الجنوبية بالمساحة؟", {
+        draft: {
+          prompt: { ar: "وين تجي كوريا الجنوبية بالمساحة؟" },
+          answerPayload: { mode: "closest", correctValue: 28 },
+          mechanicPayload: { closestSlider: { mode: "between-anchors", min: 0, max: 100, step: 1, leftAnchor: "الكويت", rightAnchor: "عُمان", answerLabel: "عُمان قد كوريا الجنوبية 3 مرات" } },
+        } as never,
+      }),
+    ]);
+    await openReview(); fireEvent.click(screen.getByTestId("candidate-row-cid-1"));
+    expect(await screen.findByTestId("closest-answer-summary")).toHaveTextContent(/7 دول(?!ة)/);
+    fireEvent.click(screen.getByTestId("candidate-row-cid-2"));
+    await waitFor(() =>
+      expect(screen.getByTestId("closest-answer-summary")).toHaveTextContent("عُمان قد كوريا الجنوبية 3 مرات"),
+    );
+  });
+
   it("shows a مين أقرب question's own picture, and nothing when it has none", async () => {
     const closestDraft = (media?: unknown) => ({
       prompt: { ar: "كم نسبة شحن هذا الجوال؟" },

@@ -60,6 +60,8 @@ import {
 } from '../domain/qassa-athar-authoring';
 import { CLOSEST_VOICE_MIMIC_DEFAULT_MAX_RECORD_SECONDS } from '../../world-content/domain/world-content.types';
 import { isMarhalaDifficulty } from '../../world-content/domain/marhala-content.policy';
+import { bombMaxAnswers } from '../../world-content/domain/bomb-content.policy';
+import { withDrawTags } from '../../world-content/domain/draw-tags';
 import { withSubjectPresentation } from '../../world-content/domain/subject-presentation';
 import { TEXT_CARD_MAX_LENGTH } from '../domain/bomb-text-card';
 import {
@@ -76,7 +78,10 @@ import {
 } from '../domain/candidate-media-intent';
 import { EngineCandidateDocument } from '../schemas/engine-candidate.schema';
 import { ResolvedAuthoringContext } from './authoring-context.service';
-import { ComposedVisualService } from './composed-visual.service';
+import {
+  type ComposedCandidate,
+  ComposedVisualService,
+} from './composed-visual.service';
 import { FcCardQuestionService } from './fc-card-question.service';
 import { SourcedNumberQuestionService } from './sourced-number-question.service';
 import { BombPictureService } from './bomb-picture.service';
@@ -90,6 +95,7 @@ import {
   LaTahriqhaDishService,
   LaTahriqhaDishUnavailableError,
 } from './la-tahriqha-dish.service';
+import { COUNTRY_FLAG_FAMILY } from '../domain/composed-country-flags';
 import { isLaTahriqhaDishFamily } from '../domain/la-tahriqha-dishes';
 import {
   TRAVEL_CALL_CANDIDATE_SCHEMA,
@@ -110,9 +116,11 @@ import {
 import { sourcedNumberFamilyOf } from '../domain/sourced-numbers';
 import {
   applyFamilyBankEntry,
+  colourTargetNote,
   bankEntryCardText,
   familyBankSliderMode,
   isClosestBankDirectEntry,
+  isRyoBankDirectEntry,
   type FamilyBankEntry,
   familyBankBrief,
   familyBankClaims,
@@ -2853,15 +2861,18 @@ export class CandidateGeneratorService {
     // backed by a fully specified catalog bank entry (fixed variantPrompt,
     // explicit cardText, accepted answers, >= 2 sourced readings, and subject),
     // the engine constructs the candidates deterministically without calling
-    // the LLM or reserving/settling budget. Mixed batches stay on the LLM path.
+    // the LLM or reserving/settling budget. A picture the engine draws itself
+    // («علم الدولة» beside «عملة الدولة») needs no writer either. Any other
+    // mixed batch stays on the LLM path.
     const bankDirectBombTextCards =
       !fullyComposed &&
       input.context.mechanicKey === BOMB_SLUG &&
       count > 0 &&
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
+        if (isComposedFamily(slot?.familyKey))
+          return Boolean(this.composedVisuals);
         if (slot?.evidenceType !== 'none') return false;
-        if (isComposedFamily(slot.familyKey)) return false;
         if (!slot.variantPrompt?.trim()) return false;
         const banked = bank.plans.get(ordinal);
         if (!banked) return false;
@@ -2893,6 +2904,20 @@ export class CandidateGeneratorService {
           (slot.closestSliderMode ?? 'numeric-range') ===
           familyBankSliderMode(banked.entry.slider!)
         );
+      });
+    // «اقرأ خصمك» Bank-Direct: every slot of a text batch is a bank entry that
+    // fixes the whole question, its options and why each wrong one is wrong.
+    // Its wording was approved, so nobody is asked to word it again.
+    const bankDirectRyo =
+      !fullyComposed &&
+      input.context.mechanicKey === 'read-your-opponent' &&
+      count > 0 &&
+      fcSlots.length === count &&
+      fcSlots.every((slot, ordinal) => {
+        if (slot?.evidenceType !== 'none') return false;
+        if (isComposedFamily(slot.familyKey)) return false;
+        const banked = bank.plans.get(ordinal);
+        return Boolean(banked && isRyoBankDirectEntry(banked.entry));
       });
     // «تقليد الصوت» from the Scope's pinned clips (voice-mimic-clips.data.ts):
     // a voice-mimic slot takes an unused clip a person chose and timed, and
@@ -3046,6 +3071,7 @@ export class CandidateGeneratorService {
       fullyComposed ||
       bankDirectBombTextCards ||
       bankDirectClosest ||
+      bankDirectRyo ||
       allPinnedVoice ||
       allPlacesReady;
     // من أول نغمة: the songs come from the store's catalogue of the Scope's
@@ -3439,12 +3465,18 @@ export class CandidateGeneratorService {
             draft: {},
             factualClaims: [],
           }))
-        : bankDirectClosest
-          ? fcSlots.map((_slot, ordinal) =>
-              this.bankDirectClosestCandidate(bank.plans.get(ordinal)!.entry),
-            )
+        : bankDirectClosest || bankDirectRyo
+          ? fcSlots.map((_slot, ordinal) => {
+              const { entry } = bank.plans.get(ordinal)!;
+              return bankDirectRyo
+                ? this.bankDirectRyoCandidate(entry, `${seedId}:${ordinal}`)
+                : this.bankDirectClosestCandidate(entry);
+            })
           : bankDirectBombTextCards
             ? fcSlots.map((slot, ordinal) => {
+                // Drawn below, with its own answer.
+                if (isComposedFamily(slot.familyKey))
+                  return { draft: {}, factualClaims: [] };
                 const entry = bank.plans.get(ordinal)!.entry;
                 const cardText = bankEntryCardText(entry)!;
                 const slotPrompt = slot.variantPrompt!.trim();
@@ -3617,8 +3649,9 @@ export class CandidateGeneratorService {
       // same items.
       let composedMedia:
         { mediaPlan: unknown[]; mediaReviewRevision: number } | undefined;
+      let composed: ComposedCandidate | undefined;
       if (this.composedVisuals && isComposedFamily(assignedSlot?.familyKey)) {
-        const composed = await this.composedVisuals.compose(
+        composed = await this.composedVisuals.compose(
           assignedSlot.familyKey,
           `${seedId}:${ordinal}`,
           {
@@ -3631,11 +3664,17 @@ export class CandidateGeneratorService {
           // six run out — not five distinct ones and nine repeats.
           {
             seed: seedId,
-            ordinal,
-            // A dish already in the library is not drawn again.
-            ...(isLaTahriqhaDishFamily(assignedSlot.familyKey)
-              ? { usedEntityIds: input.existingEntityIds }
-              : {}),
+            // A flag is asked once and a Scope has few, so its place is among
+            // the batch's flags: by the whole batch's places one would repeat.
+            ordinal:
+              assignedSlot.familyKey === COUNTRY_FLAG_FAMILY
+                ? (input.generationPlan?.slots ?? [])
+                    .slice(0, ordinal)
+                    .filter((slot) => slot.familyKey === COUNTRY_FLAG_FAMILY)
+                    .length
+                : ordinal,
+            // A dish or a flag already in the library is not drawn again.
+            usedEntityIds: input.existingEntityIds,
           },
         );
         draft = composed.draft;
@@ -3829,9 +3868,12 @@ export class CandidateGeneratorService {
         // The concept is the entry's brief and the claims the fact check
         // reads are the sources' own words, never the model's paraphrase
         // («commonly cited as about 62 km/h»).
+        // The part of a photo whose colour is the answer is the entry's too.
+        const { colourTargetPart } = banked.entry;
         authoring = {
           ...(authoring ?? {}),
           concept: banked.entry.brief,
+          ...(colourTargetPart ? { colourTargetPart } : {}),
         } as typeof authoring;
         factualClaims = familyBankClaims(banked.entry);
         draft = applyFamilyBankEntry(
@@ -3873,13 +3915,19 @@ export class CandidateGeneratorService {
           },
         };
       }
+      // What keeps two questions out of one challenge is the bank's to say, or
+      // the engine's own drawing's.
+      draft = withDrawTags(draft, banked?.entry.tags ?? composed?.drawTags);
       // A picture family's names and difficulty are the catalog's
       // (catalog-answers.ts): the model only chose which animal.
       let catalogAnswer: CatalogAnswerStamp | undefined;
       let catalogSearch: string | undefined;
       let catalogCloseUpPart: string | undefined;
       // A bank entry Data rated carries its own difficulty (family-bank.ts).
-      let slotDifficulty = banked?.entry.difficulty ?? assignedSlot?.difficulty;
+      let slotDifficulty =
+        banked?.entry.difficulty ??
+        composed?.difficulty ??
+        assignedSlot?.difficulty;
       const answerPayload = draft.answerPayload as
         { mode?: unknown; acceptedAnswers?: unknown } | undefined;
       if (slotFamily?.answers?.length && answerPayload?.mode === 'match') {
@@ -4015,11 +4063,15 @@ export class CandidateGeneratorService {
         .mediaIntent;
       if (banked && bankIntent && typeof bankIntent === 'object') {
         const { names, aliases } = familyBankLibraryNames(banked.entry);
-        if (names.length || aliases.length) {
+        // What the picture must show, and must not, is the entry's to say.
+        const { pictureShows, pictureHides } = banked.entry;
+        if (names.length || aliases.length || pictureShows || pictureHides) {
           (mergedAuthoring as { mediaIntent?: unknown }).mediaIntent = {
             ...(bankIntent as Record<string, unknown>),
             ...(names.length ? { libraryNames: names } : {}),
             ...(aliases.length ? { libraryAliases: aliases } : {}),
+            ...(pictureShows ? { mustShow: pictureShows } : {}),
+            ...(pictureHides ? { mustNotShow: pictureHides } : {}),
           };
         }
       }
@@ -4416,13 +4468,11 @@ export class CandidateGeneratorService {
       seen.add(key);
       acceptedAnswers.push(answer);
     }
-    if (
-      !acceptedAnswers.length ||
-      acceptedAnswers.length > COMBO_MAX_ACCEPTED_ANSWERS
-    ) {
+    const maxAnswers = bombMaxAnswers(textCard);
+    if (!acceptedAnswers.length || acceptedAnswers.length > maxAnswers) {
       throw new CandidateParseError(
         'BOMB_ACCEPTED_ANSWERS_INVALID',
-        `acceptedAnswers must hold 1 to ${COMBO_MAX_ACCEPTED_ANSWERS} distinct non-empty answers`,
+        `acceptedAnswers must hold 1 to ${maxAnswers} distinct non-empty answers`,
       );
     }
     const angle = text(value.angle);
@@ -5509,6 +5559,27 @@ export class CandidateGeneratorService {
   }
 
   /**
+   * An «اقرأ خصمك» question written from a bank entry alone (Bank-Direct).
+   * `seed` is the one the bank step writes the entry over the draft with, so
+   * the options stand in one order throughout.
+   */
+  private bankDirectRyoCandidate(
+    entry: FamilyBankEntry,
+    seed: string,
+  ): ParsedCandidate {
+    const draft = applyFamilyBankEntry({}, entry, seed);
+    return {
+      draft,
+      factualClaims: familyBankClaims(entry),
+      authoring: {
+        concept: entry.brief,
+        distractorRationale: familyBankRationale(entry, draft),
+        bankDirect: true,
+      },
+    };
+  }
+
+  /**
    * «تقليد الصوت» from a pinned clip (voice-mimic-clips.data.ts): the prompt,
    * the voice and the line are the clip's, and its audio intent carries the
    * one source and window enrichment cuts, with nothing searched or located.
@@ -5686,7 +5757,7 @@ export class CandidateGeneratorService {
             },
           },
           metadata: {
-            notes: `Colour target: ${colourTargetPart}`,
+            notes: colourTargetNote(colourTargetPart),
           },
         },
         authoring: {

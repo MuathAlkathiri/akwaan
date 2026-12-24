@@ -36,6 +36,92 @@ describe("Closest slider authoring", () => {
     });
   });
 
+  /**
+   * The review page saves a whole draft built from this form, so a field the
+   * form does not show has to come back from it all the same: two questions
+   * kept apart by their tags would otherwise meet after a word is corrected.
+   */
+  it("gives back what the engine wrote and the form does not show", () => {
+    const edited = (
+      answerPayload: ContentItem["answerPayload"],
+      mechanicPayload: Record<string, unknown>,
+    ) =>
+      buildContentItemPayload(
+        toContentItemForm({
+          id: "item-1",
+          scopeId: "scope-1",
+          worldId: "world-1",
+          prompt: { ar: "سؤال" },
+          compatibleChallengeTypeIds: [],
+          answerPayload,
+          mechanicPayload,
+          status: "draft",
+          isReusableAcrossSessions: false,
+          readiness: { readiness: "not_ready", blockers: [], warnings: [] },
+          compatibleFamilies: [],
+          isSessionReuseExempt: false,
+        }),
+      ).mechanicPayload;
+
+    const line = {
+      closestSlider: { mode: "numeric-range", min: 0, max: 40, step: 1 },
+      drawTags: ["ends:الرياض|جدة"],
+    };
+    expect(edited({ mode: "closest", correctValue: 7 }, line)).toEqual(line);
+    const card = {
+      bombTextCard: { text: "كندا" },
+      drawTags: ["country:ca", "currency:دولار"],
+    };
+    expect(edited({ mode: "match", acceptedAnswers: ["دولار"] }, card)).toEqual(
+      card,
+    );
+    const picture = { subjectPresentation: "close-up" };
+    expect(
+      edited({ mode: "match", acceptedAnswers: ["الأسد"] }, picture),
+    ).toEqual(picture);
+    // Anything else it does not know is still not carried along.
+    expect(
+      edited({ mode: "match", acceptedAnswers: ["الأسد"] }, { other: 1 }),
+    ).toBeUndefined();
+  });
+
+  it("keeps the plural of the unit through an edit, and only beside a unit", () => {
+    const slider = {
+      mode: "numeric-range" as const,
+      min: 0,
+      max: 40,
+      step: 1,
+      unit: "دولة",
+      unitPlural: "دول",
+    };
+    const restored = toContentItemForm({
+      id: "item-1",
+      scopeId: "scope-1",
+      worldId: "world-1",
+      prompt: { ar: "كم دولة آخر اسمها «ستان»؟" },
+      compatibleChallengeTypeIds: [],
+      answerPayload: { mode: "closest", correctValue: 7 },
+      mechanicPayload: { closestSlider: slider },
+      status: "draft",
+      isReusableAcrossSessions: false,
+      readiness: { readiness: "not_ready", blockers: [], warnings: [] },
+      compatibleFamilies: [],
+      isSessionReuseExempt: false,
+    });
+    expect(restored.answer).toMatchObject({
+      closestUnit: "دولة",
+      closestUnitPlural: "دول",
+    });
+    expect(buildContentItemPayload(restored).mechanicPayload).toEqual({
+      closestSlider: slider,
+    });
+    // With the unit cleared there is nothing for it to be the plural of.
+    restored.answer.closestUnit = "";
+    expect(buildContentItemPayload(restored).mechanicPayload).toEqual({
+      closestSlider: { mode: "numeric-range", min: 0, max: 40, step: 1 },
+    });
+  });
+
   it("round-trips a between-anchors configuration", () => {
     const values = emptyContentItemForm("scope-1");
     values.answer.mode = "closest";

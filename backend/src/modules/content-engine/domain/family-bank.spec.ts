@@ -4,6 +4,7 @@ import {
   closestBankDirectReadings,
   familyBankClosestSlider,
   isClosestBankDirectEntry,
+  isRyoBankDirectEntry,
   familyBankBrief,
   familyBankClaims,
   familyBankLibraryNames,
@@ -834,6 +835,17 @@ describe('a typed answer the bank fixes (GTA القنبلة, 2026-12-12)', () =>
         MATCH,
       ),
     ).toEqual({ error: expect.stringContaining('1 to 10') });
+    // A text card can be right in many ways («دولار، غير أمريكا»).
+    const card = (names: number) => ({
+      key: 'except-dollar',
+      brief: 'دول عملتها الدولار غير أمريكا.',
+      cardText: 'دولار، غير أمريكا',
+      accepted: Array.from({ length: names }, (_, i) => `دولة ${i}`),
+    });
+    expect(parseFamilyBank([card(80)], MATCH)).toEqual({ entries: [card(80)] });
+    expect(parseFamilyBank([card(81)], MATCH)).toEqual({
+      error: expect.stringContaining('1 to 80'),
+    });
     expect(parseFamilyBank([{ ...cj, accepted: ['CJ', 'CJ'] }], MATCH)).toEqual(
       { error: expect.stringContaining('twice') },
     );
@@ -1250,6 +1262,226 @@ describe('«مين أقرب» bank sliders with two named ends (Music, 2026-12-1
     };
     expect(closestBankDirectReadings(plain.slider!)).toBe(1);
     expect(isClosestBankDirectEntry(plain)).toBe(true);
+  });
+});
+
+describe('a closest entry with a plural unit, or its answer in words (عالم الدول, 2026-12-24)', () => {
+  const COUNTRIES = {
+    answerModes: ['closest'],
+    variantKeys: ['count', 'area'],
+  };
+  const reading = (quote: string) => ({
+    source: 'CIA World Factbook archive',
+    url: 'https://raw.githubusercontent.com/factbook/factbook.json/master/x.json',
+    quote,
+  });
+  const numbers = {
+    key: 'num-stan-countries',
+    variant: 'count',
+    brief: 'سبع دول آخر اسمها «ستان».',
+    prompt: 'كم دولة آخر اسمها «ستان»؟',
+    correctValue: 7,
+    slider: {
+      mode: 'numeric-range',
+      min: 0,
+      max: 40,
+      step: 1,
+      unit: 'دولة',
+      unitPlural: 'دول',
+    },
+    readings: [reading('7')],
+  };
+  const line = {
+    key: 'lin-kr-area',
+    variant: 'area',
+    brief: 'كوريا الجنوبية بين الكويت وعُمان بالمساحة.',
+    prompt: 'وين تجي كوريا الجنوبية بالمساحة بين الكويت وعُمان؟',
+    correctValue: 28,
+    answerLabel: 'عُمان قد كوريا الجنوبية 3 مرات',
+    slider: {
+      mode: 'between-anchors',
+      min: 0,
+      max: 100,
+      step: 1,
+      leftAnchor: 'الكويت',
+      rightAnchor: 'عُمان',
+    },
+    readings: [reading('99,720'), reading('17,818'), reading('309,500')],
+  };
+  const parse = (raw: unknown) => parseFamilyBank([raw], COUNTRIES);
+  const entryOf = (raw: unknown) => {
+    const result = parse(raw);
+    if ('error' in result) throw new Error(result.error);
+    return result.entries[0];
+  };
+  const errorOf = (raw: unknown) => {
+    const result = parse(raw);
+    return 'error' in result ? result.error : '';
+  };
+
+  it('reads the plural beside the unit and stores both on the item', () => {
+    const parsed = entryOf(numbers);
+    expect(parsed.slider).toMatchObject({ unit: 'دولة', unitPlural: 'دول' });
+    expect(familyBankClosestSlider(parsed.slider!)).toEqual({
+      mode: 'numeric-range',
+      min: 0,
+      max: 40,
+      step: 1,
+      unit: 'دولة',
+      unitPlural: 'دول',
+    });
+  });
+
+  it('reads the answer in words from beside the number and stores it on the line', () => {
+    const parsedLine = entryOf(line);
+    expect(parsedLine.slider!.answerLabel).toBe(
+      'عُمان قد كوريا الجنوبية 3 مرات',
+    );
+    expect(familyBankClosestSlider(parsedLine.slider!)).toEqual({
+      ...line.slider,
+      answerLabel: 'عُمان قد كوريا الجنوبية 3 مرات',
+    });
+  });
+
+  it('refuses answer words that are too long, or on a slider that shows its number', () => {
+    expect(errorOf({ ...line, answerLabel: 'س'.repeat(41) })).toContain(
+      'answerLabel',
+    );
+    expect(errorOf({ ...line, answerLabel: '  ' })).toContain('answerLabel');
+    expect(errorOf({ ...numbers, answerLabel: 'سبع دول' })).toContain(
+      'answerLabel',
+    );
+    // On an entry with no slider there is no line to say it of.
+    expect(
+      errorOf({ ...line, slider: undefined, correctValue: undefined }),
+    ).toContain('answerLabel');
+  });
+
+  it('refuses a plural with no unit, a long one, and one on a bare line', () => {
+    expect(
+      errorOf({ ...numbers, slider: { ...numbers.slider, unit: undefined } }),
+    ).toContain('unitPlural');
+    for (const unitPlural of ['', 'س'.repeat(21), 7])
+      expect(
+        errorOf({ ...numbers, slider: { ...numbers.slider, unitPlural } }),
+      ).toContain('unitPlural');
+    expect(
+      errorOf({ ...line, slider: { ...line.slider, unitPlural: 'دول' } }),
+    ).toContain('unitPlural');
+  });
+
+  it('leaves an entry without either exactly as it was', () => {
+    const slider = {
+      mode: 'numeric-range',
+      min: 0,
+      max: 40,
+      step: 1,
+      unit: 'دولة',
+    };
+    expect(entryOf({ ...numbers, slider }).slider).toStrictEqual(slider);
+    const bare = entryOf({ ...line, answerLabel: undefined });
+    expect(bare.slider).toStrictEqual(line.slider);
+    expect(familyBankClosestSlider(bare.slider!)).toStrictEqual(line.slider);
+  });
+});
+
+describe('parseFamilyBank: tags of questions that must not meet', () => {
+  const entry = (tags: unknown) => ({
+    key: 'cap-ma-rabat',
+    brief: 'الرباط عاصمة المغرب.',
+    tags,
+  });
+
+  it('reads them', () => {
+    const tags = ['pair:cap-ma-rabat+lan-hassan-ii-mosque', 'country:ma'];
+    expect(parseFamilyBank([entry(tags)], MC)).toEqual({
+      entries: [entry(tags)],
+    });
+  });
+
+  it.each<[string, unknown]>([
+    ['no list', 'country:ma'],
+    ['an empty list', []],
+    ['an empty tag', ['country:ma', ' ']],
+    ['a tag past 80 characters', ['x'.repeat(81)]],
+    ['more than twelve', Array.from({ length: 13 }, (_, i) => `t${i}`)],
+  ])('refuses %s', (_what, tags) => {
+    expect(parseFamilyBank([entry(tags)], MC)).toEqual({
+      error: expect.stringContaining('tags') as string,
+    });
+  });
+});
+
+describe('parseFamilyBank: what the picture of an entry must show (عالم الدول, 2026-12-24)', () => {
+  const entry = (over: Record<string, unknown>) => ({
+    key: 'lan-pisa-tower',
+    brief: 'برج بيزا في إيطاليا.',
+    ...over,
+  });
+
+  it('keeps what must show, what must not and the part to measure', () => {
+    const photo = {
+      pictureShows: 'the leaning white tower',
+      pictureHides: ['a sign, caption or flag that names the country'],
+      colourTargetPart: 'the marble',
+    };
+    expect(parseFamilyBank([entry(photo)], MC)).toEqual({
+      entries: [entry(photo)],
+    });
+  });
+
+  it.each([
+    ['an empty pictureShows', { pictureShows: ' ' }],
+    ['a list of things to show', { pictureShows: ['a tower'] }],
+    ['an empty list of things to hide', { pictureHides: [] }],
+    ['a blank thing to hide', { pictureHides: ['a sign', ' '] }],
+    ['a sentence to hide', { pictureHides: 'a sign' }],
+    ['a blank part to measure', { colourTargetPart: ' ' }],
+  ])('refuses %s', (_what, photo) => {
+    expect(parseFamilyBank([entry(photo)], MC)).toEqual({
+      error: expect.stringContaining('picture') as string,
+    });
+  });
+});
+
+describe('isRyoBankDirectEntry: an «اقرأ خصمك» question the bank fixes whole', () => {
+  const whole: FamilyBankEntry = {
+    key: 'cap-ma-rabat',
+    brief: 'الرباط عاصمة المغرب.',
+    subject: ['المغرب'],
+    prompt: 'وش عاصمة المغرب؟',
+    options: ['الرباط', 'الدار البيضاء', 'مراكش', 'طنجة'],
+    reasons: ['أكبر مدينة', 'مدينة سياحية', 'على المضيق'],
+    readings: [{ source: 'CIA World Factbook', quote: 'Rabat' }],
+  };
+
+  it('is one with its question, four options, three reasons, a reading and a subject', () => {
+    expect(isRyoBankDirectEntry(whole)).toBe(true);
+  });
+
+  it.each<[string, Partial<FamilyBankEntry>]>([
+    ['no question', { prompt: undefined }],
+    ['no options', { options: undefined, reasons: undefined }],
+    [
+      'three options',
+      {
+        options: whole.options!.slice(0, 3),
+        reasons: whole.reasons!.slice(0, 2),
+      },
+    ],
+    ['no reasons', { reasons: undefined }],
+    ['no reading', { readings: undefined }],
+    ['no subject', { subject: undefined }],
+    [
+      'a number on a slider',
+      {
+        correctValue: 7,
+        slider: { min: 0, max: 40, step: 1, unit: 'دولة' },
+      },
+    ],
+    ['typed answers', { accepted: ['الرباط'] }],
+  ])('is not one with %s', (_missing, over) => {
+    expect(isRyoBankDirectEntry({ ...whole, ...over })).toBe(false);
   });
 });
 

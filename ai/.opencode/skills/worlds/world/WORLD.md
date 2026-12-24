@@ -45,15 +45,17 @@ its places list.
 - معلم واحد بدل الدولة، إذا الدولة مشهورة جداً. مين تُسأل بمعلم: ملف «رسالة من المسافر».
 - وجهات السفر المشهورة عند السعوديين، حتى لو صغيرة (بونشاك، زيلامسي).
 - أماكن الأفلام والكورة والأنمي.
+- الدولة نفسها بجملة وحدة قصيرة: عاصمتها، حدودها، عملتها، علمها (اعتمدت 2026-12-24).
 
 ## Weak / Meta Territories
-- عواصم وأعلام ومساحات تنحفظ من الكتاب.
+- معلومات عامة لابسة اسم دولة، أو شي ينحفظ من كتاب الجغرافيا.
 - أرقام سكان، وترتيب اقتصادي، وتواريخ تأسيس.
 - مكان يعرفه محب الجغرافيا بس.
 
 ## Natural Evidence Forms
 - صورة حقيقية مرخّصة للمكان، بدون كتابة تقول اسمه. لا صور مولّدة.
 - خريطتنا نحن، بدون أي أسماء.
+- في القنبلة: علم كامل، أو بطاقة عليها اسم دولة أو عملة. يرسمهم المحرك.
 
 ## Rules for every item
 1. **Nothing mentions Israel**: no question, option, clue, answer, place, flag or
@@ -80,8 +82,10 @@ its places list.
 
 ## Board
 Four slots (roadmap §3.1): the Signature plus `read-your-opponent`, `closest` and
-`bomb`. The other three have no design for this World yet; the World does not open
-before they do. Owner's note, 2026-12-22: currency questions go to القنبلة, not
-اقرأ خصمك.
+`bomb`. The nine families of those three were approved on 2026-12-24 and are in
+`arab-countries`, `western-europe`, `east-asia`, `central-south-asia` and
+`north-america`; the other three Scopes have the Signature only. Opening the World
+is a decision of its own. Owner's note, 2026-12-22: currency questions go to
+القنبلة, not اقرأ خصمك.
 
 This World supplies presentation context only.
