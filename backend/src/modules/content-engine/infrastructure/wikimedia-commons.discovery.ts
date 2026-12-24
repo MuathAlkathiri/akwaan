@@ -1,5 +1,6 @@
 import {
   DiscoveredMedia,
+  MEDIA_DISCOVERY_RETRY_WAIT_MS,
   MediaDiscoveryError,
   MediaDiscoveryProvider,
   MediaDiscoverySearchOptions,
@@ -19,6 +20,10 @@ const API_URL = 'https://commons.wikimedia.org/w/api.php';
  * live run asked for 1600 and one download in four came back HTTP 429.
  */
 const RENDITION_WIDTH = 1280;
+/** The pauses before a busy Commons is asked again; after them it has failed. */
+const BUSY_PAUSES_MS = [2_000, 5_000];
+/** The longest pause, whatever `Retry-After` asks for. */
+const LONGEST_PAUSE_MS = 10_000;
 /**
  * Originals we can end up with a usable raster of. SVG is listed because the
  * rendition Commons returns for it is a PNG; it is only accepted when that
@@ -30,6 +35,18 @@ const ACCEPTED_ORIGINALS = new Set([
   'image/webp',
   'image/svg+xml',
 ]);
+
+/** Resolves after `ms`, or as soon as the caller aborts. */
+const pause = (ms: number, signal?: AbortSignal): Promise<void> =>
+  new Promise((done) => {
+    const finish = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', finish);
+      done();
+    };
+    const timer = setTimeout(finish, ms);
+    signal?.addEventListener('abort', finish, { once: true });
+  });
 
 interface CommonsMetadataValue {
   value?: unknown;
@@ -99,7 +116,7 @@ export class WikimediaCommonsDiscoveryProvider implements MediaDiscoveryProvider
       iiurlwidth: String(RENDITION_WIDTH),
     }).toString();
 
-    const payload = await this.request(url, options.signal);
+    const payload = await this.request(url, options);
     const pages = (payload as { query?: { pages?: unknown } })?.query?.pages;
     // No hits is a normal answer: the API simply omits `query`.
     if (pages === undefined) return [];
@@ -127,7 +144,7 @@ export class WikimediaCommonsDiscoveryProvider implements MediaDiscoveryProvider
   async lookup(
     fileNames: string[],
     phrase: string,
-    signal?: AbortSignal,
+    options: Pick<MediaDiscoverySearchOptions, 'signal' | 'retryWait'> = {},
   ): Promise<DiscoveredMedia[]> {
     if (fileNames.length === 0) return [];
     const url = new URL(API_URL);
@@ -140,7 +157,7 @@ export class WikimediaCommonsDiscoveryProvider implements MediaDiscoveryProvider
       iiprop: 'url|size|mime|extmetadata',
       iiurlwidth: String(RENDITION_WIDTH),
     }).toString();
-    const payload = await this.request(url, signal);
+    const payload = await this.request(url, options);
     const pages = (payload as { query?: { pages?: unknown } })?.query?.pages;
     if (!Array.isArray(pages)) return [];
     const key = (name: string) => name.replace(/_/g, ' ').trim();
@@ -225,7 +242,35 @@ export class WikimediaCommonsDiscoveryProvider implements MediaDiscoveryProvider
     };
   }
 
-  private request(url: URL, outer?: AbortSignal): Promise<unknown> {
-    return discoveryJson(url, 'Wikimedia Commons', this.options, outer);
+  /** One request, asked again after a pause while Commons is only busy. */
+  private async request(
+    url: URL,
+    {
+      signal,
+      retryWait = { leftMs: MEDIA_DISCOVERY_RETRY_WAIT_MS },
+    }: Pick<MediaDiscoverySearchOptions, 'signal' | 'retryWait'>,
+  ): Promise<unknown> {
+    for (let retry = 0; ; retry++) {
+      try {
+        return await discoveryJson(
+          url,
+          'Wikimedia Commons',
+          this.options,
+          signal,
+        );
+      } catch (error) {
+        const busy =
+          error instanceof MediaDiscoveryError ? error.busy : undefined;
+        if (!busy || retry >= BUSY_PAUSES_MS.length) throw error;
+        const wait = Math.min(
+          Math.max(BUSY_PAUSES_MS[retry], busy.retryAfterMs),
+          LONGEST_PAUSE_MS,
+        );
+        if (signal?.aborted || wait > retryWait.leftMs) throw error;
+        retryWait.leftMs -= wait;
+        await pause(wait, signal);
+        if (signal?.aborted) throw error;
+      }
+    }
   }
 }

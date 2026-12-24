@@ -102,6 +102,8 @@ export class MediaDiscoveryError extends Error {
     readonly code: MediaDiscoveryErrorCode,
     message: string,
     readonly status?: number,
+    /** Set when the source is only busy, so asking again may work. */
+    readonly busy?: { retryAfterMs: number },
   ) {
     super(`${code}: ${message}`);
     this.name = 'MediaDiscoveryError';
@@ -113,7 +115,19 @@ export interface MediaDiscoverySearchOptions {
   kind?: string;
   article?: string;
   signal?: AbortSignal;
+  /** What one search may still spend waiting; every request draws from it. */
+  retryWait?: RetryWait;
 }
+
+export interface RetryWait {
+  leftMs: number;
+}
+
+/**
+ * All the waiting one search may do for a busy source, over every phrase and
+ * provider. A question looks at most twice, so a picture costs it 40 seconds.
+ */
+export const MEDIA_DISCOVERY_RETRY_WAIT_MS = 20_000;
 
 /**
  * `primary` providers state a licence and are asked first. `fallback` ones find
