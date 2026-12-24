@@ -7,7 +7,12 @@ import {
   seededRandom,
   shuffled,
 } from './composed-kit';
-import { ClosestSlider, dealt, placeable } from './composed-closest-paths';
+import {
+  ClosestSlider,
+  cellMiddle,
+  dealt,
+  placeable,
+} from './composed-closest-paths';
 
 /**
  * مين أقرب in «الملاحظة والخداع»: five families the engine draws and counts
@@ -398,16 +403,18 @@ function composeOdd(seed: string, variantKey: string): ObservationReading {
     if (special && variantKey === 'shape') shapes += disc(cx, y, size, fill);
     else shapes += square(cx, y, size, fill, turn);
   }
+  const value = cellMiddle(odd);
+  const max = ODD_CELLS * 2;
   return {
     familyKey: 'odd-one-place',
     variantKey,
     variant: `${variantKey}:${odd}`,
-    value: odd,
+    value,
     prompt: 'واحد من الأشكال مختلف عن الباقي. وين هو؟',
     slider: {
       mode: 'between-anchors',
       min: 0,
-      max: ODD_CELLS,
+      max,
       step: 1,
       leftAnchor: 'يسار الصف',
       rightAnchor: 'يمين الصف',
@@ -418,7 +425,7 @@ function composeOdd(seed: string, variantKey: string): ObservationReading {
     strategy:
       'Sweep the row once and stop where the rhythm of the shapes breaks.',
     domainDescription: 'a place along the row',
-    factualClaim: `The ${variantKey} odd one sits at place ${odd} of the row.`,
+    factualClaim: `The ${variantKey} odd one sits at place ${value} of ${max} along the row.`,
     svg: frame(
       text('واحد من الأشكال مختلف عن الباقي. وين هو؟', W / 2, 116, 42) +
         body +

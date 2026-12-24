@@ -293,11 +293,32 @@ const engineCompatibleItemModes = (
     ? MARHALA_CONSUMABLE_ITEM_MODES
     : (ANSWER_MODE_COMPATIBLE_ITEM_MODES[challengeAnswerMode] ?? []);
 
+/** `Array.map`, one at a time: each item waits for the one before it. */
+async function inTurn<T, R>(
+  items: readonly T[],
+  each: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results: R[] = [];
+  for (const item of items) results.push(await each(item));
+  return results;
+}
+
+/** Why the authoring files block a combination; nulls when they do not. */
+interface AuthoringVerdict {
+  blockedCode: string | null;
+  blockedReason: string | null;
+}
+
 @Injectable()
 export class EngineJobAdminService {
   private readonly logger = new Logger(EngineJobAdminService.name);
   /** In-flight `runJob` / `runNow` keys, so a double click cannot start two runs. */
   private readonly running = new Set<string>();
+  /** The last verdict on each combination, with the stamp of its files. */
+  private readonly verdicts = new Map<
+    string,
+    { stamp: string; verdict: Promise<AuthoringVerdict> }
+  >();
 
   constructor(
     @InjectModel(EngineCandidateDocument.name)
@@ -1210,6 +1231,55 @@ export class EngineJobAdminService {
     return { ...input, families };
   }
 
+  /**
+   * What the authoring files say about a combination, kept while its `stamp`
+   * says they are the same files.
+   *
+   * Reading them for every combination takes seconds on the server, and the
+   * same process runs the live rooms. So before each one, whatever else is
+   * waiting gets its turn, and calls that arrive together share one reading.
+   */
+  private authoringVerdict(
+    combination: { mechanicKey: string; worldKey: string; scopeKey: string },
+    stamp: string,
+  ): Promise<AuthoringVerdict> {
+    const { mechanicKey, worldKey, scopeKey } = combination;
+    const key = `${mechanicKey}/${worldKey}/${scopeKey}`;
+    const kept = this.verdicts.get(key);
+    if (kept?.stamp === stamp) return kept.verdict;
+
+    const verdict = new Promise((turn) => setImmediate(turn)).then(() =>
+      this.readAuthoringVerdict(combination),
+    );
+    this.verdicts.set(key, { stamp, verdict });
+    // Any other error is no verdict: the caller gets it, the next call retries.
+    verdict.catch(() => this.verdicts.delete(key));
+    return verdict;
+  }
+
+  private readAuthoringVerdict(combination: {
+    mechanicKey: string;
+    worldKey: string;
+    scopeKey: string;
+  }): AuthoringVerdict {
+    try {
+      const { conflicts } = this.contexts.resolve(combination, {
+        quiet: true,
+      }).effectiveRules;
+      return conflicts.length > 0
+        ? {
+            blockedCode: 'AUTHORING_RULE_CONFLICT',
+            blockedReason: new RuleConflictError(conflicts).message,
+          }
+        : { blockedCode: null, blockedReason: null };
+    } catch (error) {
+      if (error instanceof AuthoringContextUnavailableError) {
+        return { blockedCode: error.code, blockedReason: error.message };
+      }
+      throw error;
+    }
+  }
+
   async options() {
     const catalog = this.contexts.catalog();
     const [
@@ -1339,6 +1409,9 @@ export class EngineJobAdminService {
       };
     });
 
+    const mechanicStamps = new Map(
+      catalog.mechanics.map((m) => [m.mechanicKey, m.stamp]),
+    );
     const scopesByWorldKey = new Map<string, typeof catalog.scopes>();
     for (const scope of catalog.scopes) {
       const list = scopesByWorldKey.get(scope.worldKey) ?? [];
@@ -1346,7 +1419,7 @@ export class EngineJobAdminService {
       scopesByWorldKey.set(scope.worldKey, list);
     }
 
-    const worlds = catalog.worlds.map((world) => {
+    const worlds = await inTurn(catalog.worlds, async (world) => {
       const runtimeWorld = resolveWorldInList(runtimeWorlds, world.worldKey);
       let worldBlockedCode: string | null = null;
       let worldBlockedReason: string | null = null;
@@ -1363,8 +1436,9 @@ export class EngineJobAdminService {
         worldBlockedReason = `WORLD_ARCHIVED: World "${world.worldKey}" is archived`;
       }
 
-      const worldScopes = (scopesByWorldKey.get(world.worldKey) ?? []).map(
-        (scope) => {
+      const worldScopes = await inTurn(
+        scopesByWorldKey.get(world.worldKey) ?? [],
+        async (scope) => {
           const runtimeScope = runtimeWorld
             ? resolveScopeInList(
                 scopesByWorldId.get(String(runtimeWorld._id)) ?? [],
@@ -1394,7 +1468,7 @@ export class EngineJobAdminService {
             }
           }
 
-          const scopeMechanics = mechanics.map((mechanic) => {
+          const scopeMechanics = await inTurn(mechanics, async (mechanic) => {
             const runtimeCt =
               challengeTypeBySlug.get(mechanic.mechanicKey) ?? null;
             const boardSlotKeys =
@@ -1440,29 +1514,21 @@ export class EngineJobAdminService {
             } else {
               // Verify canonical context resolution and rule conflicts for
               // combinations that pass all static and runtime checks.
-              try {
-                const resolved = this.contexts.resolve(
-                  {
-                    mechanicKey: mechanic.mechanicKey,
-                    worldKey: world.worldKey,
-                    scopeKey: scope.scopeKey,
-                  },
-                  { quiet: true },
-                );
-                if (resolved.effectiveRules.conflicts.length > 0) {
-                  comboBlockedCode = 'AUTHORING_RULE_CONFLICT';
-                  comboBlockedReason = new RuleConflictError(
-                    resolved.effectiveRules.conflicts,
-                  ).message;
-                }
-              } catch (error) {
-                if (error instanceof AuthoringContextUnavailableError) {
-                  comboBlockedCode = error.code;
-                  comboBlockedReason = error.message;
-                } else {
-                  throw error;
-                }
-              }
+              const verdict = await this.authoringVerdict(
+                {
+                  mechanicKey: mechanic.mechanicKey,
+                  worldKey: world.worldKey,
+                  scopeKey: scope.scopeKey,
+                },
+                [
+                  catalog.stamp,
+                  world.stamp,
+                  scope.stamp,
+                  mechanicStamps.get(mechanic.mechanicKey),
+                ].join(' '),
+              );
+              comboBlockedCode = verdict.blockedCode;
+              comboBlockedReason = verdict.blockedReason;
             }
 
             const authorable =
