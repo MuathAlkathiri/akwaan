@@ -5,6 +5,7 @@ import {
   discoveryPhrases,
   ENGINE_MEDIA_DISCOVERY_PROVIDERS,
   MEDIA_DISCOVERY_MIN_SHORT_SIDE,
+  MEDIA_DISCOVERY_RETRY_WAIT_MS,
   MediaDiscoveryError,
   MediaDiscoveryProvider,
   MediaDiscoveryQuery,
@@ -66,6 +67,8 @@ export class MediaDiscoveryService {
     const seen = new Set<string>();
     const reports: MediaDiscoveryReport[] = [];
 
+    const retryWait = { leftMs: MEDIA_DISCOVERY_RETRY_WAIT_MS };
+
     const tier = query.tier ?? 'primary';
     for (const provider of this.providers) {
       if ((provider.tier ?? 'primary') !== tier) continue;
@@ -80,6 +83,7 @@ export class MediaDiscoveryService {
             ...(query.kind ? { kind: query.kind } : {}),
             ...(query.article ? { article: query.article } : {}),
             signal: options.signal,
+            retryWait,
           });
         } catch (error) {
           const known = error instanceof MediaDiscoveryError;

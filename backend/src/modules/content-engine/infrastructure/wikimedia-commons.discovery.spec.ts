@@ -221,7 +221,7 @@ describe('WikimediaCommonsDiscoveryProvider', () => {
   });
 
   it.each([
-    ['an HTTP error', respond({}, 503), 'DISCOVERY_HTTP_STATUS'],
+    ['an HTTP error', respond({}, 500), 'DISCOVERY_HTTP_STATUS'],
     [
       'a MediaWiki error sent with HTTP 200',
       respond({ error: { code: 'badvalue', info: 'x' } }),
@@ -267,5 +267,122 @@ describe('WikimediaCommonsDiscoveryProvider', () => {
         limit: 5,
       }),
     ).rejects.toMatchObject({ code: 'DISCOVERY_FAILED' });
+  });
+});
+
+describe('Wikimedia Commons, when it is busy', () => {
+  const tooBusy = { error: { code: 'cirrussearch-too-busy-error' } };
+  const answer = { query: { pages: [page()] } };
+  const reply = (body: unknown, status = 200, retryAfter?: string) => ({
+    ok: status >= 200 && status < 300,
+    status,
+    headers: new Headers(retryAfter ? { 'retry-after': retryAfter } : {}),
+    json: async () => body,
+  });
+  /** Answers in order; the last one is repeated. */
+  const answering = (...replies: ReturnType<typeof reply>[]) => {
+    let asked = 0;
+    return jest.fn(
+      async () => replies[Math.min(asked++, replies.length - 1)],
+    ) as unknown as typeof fetch & jest.Mock;
+  };
+  const search = (
+    fetchImpl: typeof fetch,
+    options: { signal?: AbortSignal; retryWait?: { leftMs: number } } = {},
+  ) => {
+    const result = new WikimediaCommonsDiscoveryProvider({ fetchImpl })
+      .search('Petra', { limit: 5, ...options })
+      .then(
+        (found) => ({ found, error: null }),
+        (error: MediaDiscoveryError) => ({ found: null, error }),
+      );
+    return result;
+  };
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it('asks again after a pause and returns the pictures', async () => {
+    const fetchImpl = answering(reply(tooBusy), reply(answer));
+    const result = search(fetchImpl);
+    await jest.advanceTimersByTimeAsync(1_999);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    await jest.advanceTimersByTimeAsync(1);
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    expect((await result).found).toHaveLength(1);
+  });
+
+  it('asks again for a named file too', async () => {
+    const fetchImpl = answering(reply({}, 503), reply(answer));
+    const result = new WikimediaCommonsDiscoveryProvider({ fetchImpl }).lookup(
+      ['Arsène Wenger 2015.jpg'],
+      'Arsène Wenger',
+    );
+    await jest.advanceTimersByTimeAsync(2_000);
+    expect(await result).toHaveLength(1);
+  });
+
+  it('waits as long as Retry-After asks', async () => {
+    const fetchImpl = answering(reply({}, 429, '7'), reply(answer));
+    const result = search(fetchImpl);
+    await jest.advanceTimersByTimeAsync(6_999);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    await jest.advanceTimersByTimeAsync(1);
+    expect((await result).found).toHaveLength(1);
+  });
+
+  it('never waits past the cap, whatever Retry-After asks', async () => {
+    const fetchImpl = answering(reply({}, 429, '3600'), reply(answer));
+    const result = search(fetchImpl);
+    await jest.advanceTimersByTimeAsync(10_000);
+    expect((await result).found).toHaveLength(1);
+  });
+
+  it('fails with the reason after the third busy answer', async () => {
+    const fetchImpl = answering(reply(tooBusy));
+    const result = search(fetchImpl);
+    await jest.advanceTimersByTimeAsync(2_000 + 5_000);
+    const { error } = await result;
+    expect(error).toBeInstanceOf(MediaDiscoveryError);
+    expect(error?.message).toContain('cirrussearch-too-busy-error');
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+  });
+
+  it('gives up when the search has no waiting time left', async () => {
+    const fetchImpl = answering(reply(tooBusy), reply(answer));
+    const { error } = await search(fetchImpl, { retryWait: { leftMs: 1_000 } });
+    expect(error?.code).toBe('DISCOVERY_BAD_RESPONSE');
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('takes an empty answer as empty, with one request', async () => {
+    const fetchImpl = answering(reply({ batchcomplete: true }));
+    expect((await search(fetchImpl)).found).toEqual([]);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['another API error', reply({ error: { code: 'badvalue' } })],
+    ['HTTP 500', reply({}, 500)],
+  ])('does not ask again after %s', async (_name, refusal) => {
+    const fetchImpl = answering(refusal);
+    expect((await search(fetchImpl)).error).toBeInstanceOf(MediaDiscoveryError);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it('stops waiting the moment the caller aborts', async () => {
+    const fetchImpl = answering(reply(tooBusy));
+    const controller = new AbortController();
+    const result = search(fetchImpl, { signal: controller.signal });
+    await jest.advanceTimersByTimeAsync(500);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    controller.abort();
+    expect((await result).error).toBeInstanceOf(MediaDiscoveryError);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(jest.getTimerCount()).toBe(0);
   });
 });
