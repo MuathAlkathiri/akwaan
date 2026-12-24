@@ -139,6 +139,16 @@ describe('how far a pin is from a country', () => {
       // Off Kuwait City, with Iraq's only shore 50 km to the north.
       expect(km('IRQ', 29.5, 48.4)).toBe(0);
     });
+
+    it.each<[...Spot, number, number]>([
+      ['Vietnam, at Da Nang', 'LAO', 16, 108.15, 16.3, 108.4],
+      ['Vietnam, at Vinh', 'LAO', 18.68, 105.68, 18.8, 106],
+      ['Palestine', 'JOR', 32, 34.9, 32, 34.5],
+    ])('is no nearer behind %s, than that land is to %s', (_p, code, ...at) => {
+      const [lat, lng, seaLat, seaLng] = at;
+      expect(km(code, lat, lng)).toBeGreaterThan(50);
+      expect(km(code, seaLat, seaLng)).toBeGreaterThan(km(code, lat, lng));
+    });
   });
 
   it.each<Spot>([

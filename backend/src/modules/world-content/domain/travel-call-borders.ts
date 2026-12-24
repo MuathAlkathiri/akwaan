@@ -12,6 +12,8 @@ import {
  */
 
 type Point = [lng: number, lat: number];
+/** One straight side of an outline, the way its ring walks it. */
+type Side = [from: Point, to: Point];
 type Vector = [number, number, number];
 
 const EARTH_RADIUS_KM = 6371;
@@ -36,7 +38,28 @@ function outlineOf(code: string): Point[][] {
   if (!rings) known.set(code, (rings = read(TRAVEL_CALL_OUTLINES[code])));
   return rings;
 }
-let otherLand: Point[][] | undefined;
+let unasked: Point[][] | undefined;
+/** The land no map asks about. */
+const otherLand = (): Point[][] => (unasked ??= read(TRAVEL_CALL_OTHER_LAND));
+
+const sidesOf = (rings: Point[][]): Side[] =>
+  rings.flatMap((ring) => ring.map((to, i): Side => [ring.at(i - 1)!, to]));
+
+let walked: Set<string> | undefined;
+/**
+ * A country's sides with the sea across them. Two neighbours walk the border
+ * between them in opposite directions, so a side nobody walks back is shore.
+ */
+function shoreOf(code: string): Side[] {
+  const everySide = (walked ??= new Set(
+    [...Object.keys(TRAVEL_CALL_OUTLINES).map(outlineOf), otherLand()]
+      .flatMap(sidesOf)
+      .map(([from, to]) => `${from}|${to}`),
+  ));
+  return sidesOf(outlineOf(code)).filter(
+    ([from, to]) => !everySide.has(`${to}|${from}`),
+  );
+}
 
 /**
  * Whether the rings go round a pin. They are counted by the way they turn, as a
@@ -60,7 +83,7 @@ function goRound(rings: Point[][], { lat, lng }: LatLng): boolean {
 }
 
 const isSea = (pin: LatLng): boolean =>
-  !goRound((otherLand ??= read(TRAVEL_CALL_OTHER_LAND)), pin) &&
+  !goRound(otherLand(), pin) &&
   !Object.keys(TRAVEL_CALL_OUTLINES).some((code) =>
     goRound(outlineOf(code), pin),
   );
@@ -79,27 +102,25 @@ const cross = (a: Vector, b: Vector): Vector => [
 const angle = (a: Vector, b: Vector): number =>
   Math.atan2(Math.hypot(...cross(a, b)), dot(a, b));
 
-/** From a pin to the nearest side of any ring, along the globe. */
-function reach(rings: Point[][], { lat, lng }: LatLng): number {
+/** From a pin to the nearest of these sides, along the globe. */
+function reach(sides: Side[], { lat, lng }: LatLng): number {
   const pin = onGlobe([lng, lat]);
   let near = Infinity;
-  for (const ring of rings) {
-    let a = onGlobe(ring[ring.length - 1]);
-    for (const corner of ring) {
-      const b = onGlobe(corner);
-      const side = cross(a, b);
-      const size = Math.hypot(...side);
-      // Straight across to the side when that lands between its two ends.
-      const across =
-        size > 0 &&
-        dot(cross(side, a), pin) >= 0 &&
-        dot(cross(b, side), pin) >= 0;
-      near = Math.min(
-        near,
-        across ? Math.abs(Math.asin(dot(side, pin) / size)) : angle(pin, b),
-      );
-      a = b;
-    }
+  for (const [from, to] of sides) {
+    const [a, b] = [onGlobe(from), onGlobe(to)];
+    const side = cross(a, b);
+    const size = Math.hypot(...side);
+    // Straight across to the side when that lands between its two ends.
+    const across =
+      size > 0 &&
+      dot(cross(side, a), pin) >= 0 &&
+      dot(cross(b, side), pin) >= 0;
+    near = Math.min(
+      near,
+      across
+        ? Math.abs(Math.asin(dot(side, pin) / size))
+        : Math.min(angle(pin, a), angle(pin, b)),
+    );
   }
   return near * EARTH_RADIUS_KM;
 }
@@ -116,10 +137,12 @@ export function countryKm(
 ): number {
   const rings = outlineOf(code);
   if (goRound(rings, pin)) return 0;
-  const km = reach(rings, pin);
+  const km = reach(sidesOf(rings), pin);
   if (km < ON_THE_LINE_KM) return 0;
   const slip = TRAVEL_CALL_DISTANCES_KM[mapKey][0] / 2;
   const forgiven =
-    km <= slip && (TRAVEL_CALL_SMALL_COUNTRIES.includes(code) || isSea(pin));
+    km <= slip &&
+    (TRAVEL_CALL_SMALL_COUNTRIES.includes(code) ||
+      (isSea(pin) && reach(shoreOf(code), pin) <= slip));
   return forgiven ? 0 : km;
 }
