@@ -313,6 +313,33 @@ describe("the result of a country", () => {
     );
   });
 
+  it("keeps the photo when the map does not open", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: false, status: 500 })),
+    );
+    await show(revealed());
+    expect(screen.getByText("الخريطة ما فتحت")).toBeInTheDocument();
+    const photo = screen.getByRole("figure");
+    expect(within(photo).getByRole("img")).toHaveAttribute(
+      "src",
+      "https://cdn.test/petra.webp",
+    );
+    expect(photo).toHaveTextContent("في الصورة: البتراء");
+  });
+
+  it("goes on with a map file from before the countries were drawn", async () => {
+    const old = { ...mapFile, countries: undefined };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, json: async () => old })),
+    );
+    await show(revealed());
+    expect(screen.getByTestId("play-title")).toHaveTextContent("الأردن");
+    expect(screen.getByTestId("travel-call-pin-1")).toBeInTheDocument();
+    expect(screen.queryByTestId("travel-call-country")).toBeNull();
+  });
+
   it("says the same to a phone", async () => {
     await show(revealed({ actorTeamId: B }), "p-4");
     expect(screen.getByRole("heading", { name: "الأردن" })).toBeInTheDocument();
@@ -387,20 +414,59 @@ describe("the map that shows a whole country", () => {
     return ([px, py]: [number, number]) =>
       [(px - x) * scale, (py - y) * scale] as [number, number];
   };
-  /** The result's map as measured on a 360 px phone and on a laptop. */
-  const PHONE: [number, number] = [330, 340];
-  const TV: [number, number] = [694, 446];
+  /** The result's map as measured on a 360 px phone and on the room's screens. */
+  const PHONE: [number, number] = [324, 334];
+  const TV: [number, number] = [693, 447];
+  const ROOM: [string, [number, number]][] = [
+    ["a TV", TV],
+    ["a 16:10 laptop", [522, 448]],
+    ["a tablet", [372, 448]],
+    ["an old tablet", [301, 449]],
+  ];
+  const PETRA = {
+    src: "https://cdn.test/petra.webp",
+    alt: "البتراء",
+    caption: "في الصورة: البتراء",
+  };
 
   const RABAT = { lat: 34, lng: -6.8 };
   const MUSCAT = { lat: 23.6, lng: 58.4 };
   const BAHRAIN = { lat: 26.1, lng: 50.5 };
+  /** In the far north of the map, near each other. */
+  const QAMISHLI = { lat: 37.05, lng: 41.22 };
+  const MOSUL = { lat: 36.34, lng: 43.13 };
   const PLACED: [string, LatLng[]][] = [
     ["JOR", [AMMAN, RAMADI]],
     ["DZA", [AMMAN]],
     ["BHR", [BAHRAIN, AMMAN]],
     ["MRT", [RABAT, MUSCAT]],
     ["SOM", []],
+    // From one corner of the map to the other.
+    ["SOM", [QAMISHLI, RABAT]],
   ];
+  /** The photo's own scale, and how far in from its corner it covers the map. */
+  const photoArea = () => {
+    const { dataset, style } = screen.getByRole("figure");
+    const scale = Number(/scale\((.+)\)/.exec(style.transform)?.[1] ?? 1);
+    return {
+      side: dataset.side,
+      end: dataset.end,
+      scale,
+      width: 280 * scale + 18,
+      height: 216 * scale + 18,
+    };
+  };
+  /** The middle of a pin's head, where its character stands, and its radius. */
+  const headOf = (slot: string) => {
+    const mark = screen.getByTestId(`travel-call-pin-${slot}`);
+    const { left, top, width } = mark.querySelector("span")!.style;
+    const head = parseFloat(width) / 0.84;
+    return {
+      x: parseFloat(mark.style.left) + parseFloat(left) + parseFloat(width) / 2,
+      y: parseFloat(mark.style.top) + parseFloat(top) + head * 0.46,
+      radius: head * 0.62,
+    };
+  };
   /** The country's two far corners, then the tips of the pins. */
   const seen = (
     at: (point: [number, number]) => [number, number],
@@ -431,20 +497,72 @@ describe("the map that shows a whole country", () => {
   it.each(PLACED)(
     "lays the photo on the room's screen over neither %s nor a pin",
     async (country, pins) => {
-      const at = await draw(country, pins, TV, {
-        src: "https://cdn.test/petra.webp",
-        alt: "البتراء",
-        caption: "في الصورة: البتراء",
-      });
-      const { side, end } = screen.getByRole("figure").dataset;
+      const at = await draw(country, pins, TV, PETRA);
+      const { side, end, width, height } = photoArea();
       const [near, far, ...tips] = seen(at, country, pins);
       const under = ([left, top]: number[], [right, bottom]: number[]) =>
-        (side === "left" ? left! < 298 : right! > TV[0] - 298) &&
-        (end === "top" ? top! < 232 : bottom! > TV[1] - 232);
+        (side === "left" ? left! < width : right! > TV[0] - width) &&
+        (end === "top" ? top! < height : bottom! > TV[1] - height);
       expect(under(near!, far!)).toBe(false);
       for (const tip of tips) expect(under(tip, tip)).toBe(false);
     },
   );
+
+  describe.each(ROOM)("on %s", (_name, size) => {
+    it.each(PLACED)(
+      "holds all of %s and every pin, and hides no pin's tip",
+      async (country, pins) => {
+        const at = await draw(country, pins, size, PETRA);
+        const { side, end, width, height } = photoArea();
+        const points = seen(at, country, pins);
+        for (const [x, y] of points) {
+          expect(x).toBeGreaterThanOrEqual(-0.5);
+          expect(x).toBeLessThanOrEqual(size[0] + 0.5);
+          expect(y).toBeGreaterThanOrEqual(-0.5);
+          expect(y).toBeLessThanOrEqual(size[1] + 0.5);
+        }
+        for (const [x, y] of points.slice(2)) {
+          const across = side === "left" ? x : size[0] - x;
+          const down = end === "top" ? y : size[1] - y;
+          expect(across < width && down < height).toBe(false);
+        }
+      },
+    );
+  });
+
+  it("gives the photo its share of a narrow map, and all its size on a TV", async () => {
+    await draw("JOR", [AMMAN], TV, PETRA);
+    expect(photoArea().scale).toBe(1);
+    cleanup();
+    await draw("JOR", [AMMAN], [522, 448], PETRA);
+    expect(photoArea().scale * 280).toBeLessThan(522 * 0.45);
+    cleanup();
+    // Never so small that nobody can tell what it shows.
+    await draw("JOR", [AMMAN], [301, 449], PETRA);
+    expect(photoArea().scale * 280).toBeGreaterThan(170);
+  });
+
+  it.each([["a phone", PHONE] as (typeof ROOM)[number], ...ROOM])(
+    "keeps the heads of the farthest pins on the map, on %s",
+    async (_name, size) => {
+      await draw("SOM", [QAMISHLI, RABAT], size);
+      for (const slot of ["1", "2"]) {
+        const { y, radius } = headOf(slot);
+        expect(y - radius).toBeGreaterThanOrEqual(0);
+      }
+    },
+  );
+
+  it("turns two pins at the map's edge away from each other", async () => {
+    await draw("SOM", [QAMISHLI, MOSUL], TV);
+    const [one, two] = [headOf("1"), headOf("2")];
+    expect(one.y - one.radius).toBeGreaterThanOrEqual(0);
+    expect(two.y - two.radius).toBeGreaterThanOrEqual(0);
+    expect(one.x).toBeLessThan(two.x);
+    expect(Math.hypot(one.x - two.x, one.y - two.y)).toBeGreaterThan(
+      one.radius * 1.7,
+    );
+  });
 
   it("keeps a pin's words on the map when two stand together at its edge", async () => {
     const photo = { src: "https://cdn.test/a.webp", alt: "a", caption: "a" };
