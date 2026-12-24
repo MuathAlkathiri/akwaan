@@ -74,6 +74,11 @@ import {
   type ClosestTeamDoing,
   type ClosestTvTeam,
 } from "./closest-tv-screen";
+import {
+  ColourPartPicture,
+  useColourPart,
+  type ColourPartUrls,
+} from "./closest-colour-part";
 import { ClosestPhoneLocked, ClosestPhonePointer } from "./closest-phone-screen";
 import { RyoPhoneAfter, RyoPhoneWaiting } from "./ryo-phone-screen";
 import { useRyoTvSounds } from "./use-ryo-tv-sounds";
@@ -100,6 +105,8 @@ interface ClosestItem {
     altText?: AuthoredText;
   } | null;
   slider?: ClosestSlider;
+  /** «تذكّر اللون»: what the phone needs to paint the asked part itself. */
+  colourPart?: ColourPartUrls;
 }
 
 interface ClosestResult {
@@ -502,6 +509,11 @@ export function ClosestGameplayPanel({
   // passes, read off the same corrected clock as the countdown. No moment yet
   // means grey — a screen that has not been told may not show the answer.
   const colourQuestion = item?.slider?.mode === CLOSEST_COLOUR_MODE;
+  // Asked for from the start of the question, so it is here when the picture
+  // goes grey. The shared screen never asks: it stays grey while teams choose.
+  const colourPart = useColourPart(
+    phone && colourQuestion && !revealed ? item?.colourPart : null,
+  );
   const voiceMimicQuestion =
     item?.slider?.mode === CLOSEST_VOICE_MIMIC_MODE ||
     result?.sliderMode === CLOSEST_VOICE_MIMIC_MODE;
@@ -1303,6 +1315,18 @@ export function ClosestGameplayPanel({
             : ""
         }
         {...(form === "number" && slider.unit ? { unit: slider.unit } : {})}
+        {...(form === "hue" && colourPart
+          ? {
+              picture: (
+                <ColourPartPicture
+                  part={colourPart}
+                  hue={chosen ? Number(estimate) : null}
+                  label={pictureAlt}
+                  className="box-border rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white"
+                />
+              ),
+            }
+          : {})}
         {...(form === "hue"
           ? { hint: CLOSEST_COPY.colourHint }
           : form === "line" && slider.leftAnchor && slider.rightAnchor
