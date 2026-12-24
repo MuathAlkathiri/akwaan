@@ -81,7 +81,8 @@ describe('مين أقرب in الكلمات والحروف', () => {
             variantKey,
           );
           const [, mark, odd, word] = reading.variant.split(':');
-          expect(reading.value).toBe(Number(odd));
+          // The middle of its cell, on a line of half cells.
+          expect(reading.value).toBe(Number(odd) * 2 + 1);
           expect(placeable(reading.value, reading.slider.max)).toBe(true);
           const keeps = (one: string): boolean => {
             if (variantKey === 'same-last') return one.endsWith(mark);
@@ -97,7 +98,7 @@ describe('مين أقرب in الكلمات والحروف', () => {
               /font-size="32" fill="#1B1F3B">([^<]+)<\/text>/g,
             ),
           ].map((found) => found[1]);
-          expect(row).toHaveLength(reading.slider.max);
+          expect(row).toHaveLength(reading.slider.max / 2);
           expect(row[Number(odd)]).toBe(word);
           // The row is the rule: one word off it, every other word on it.
           row.forEach((one, index) => {

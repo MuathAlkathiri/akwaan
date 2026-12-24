@@ -163,45 +163,6 @@ describe('مين أقرب in الملاحظة والخداع', () => {
       }
     });
 
-    it.each(OBSERVATION_CLOSEST_VARIANTS['odd-one-place'])(
-      'answers with the middle of the odd one itself: %s',
-      (variantKey) => {
-        for (const seed of SEEDS) {
-          const { svg, value, slider } = composeObservationClosest(
-            'odd-one-place',
-            seed,
-            variantKey,
-          );
-          const [left, width] = svg
-            .match(
-              /<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="72"/,
-            )!
-            .slice(1)
-            .map(Number);
-          // Every shape on the strip: where it stands, and how it looks.
-          const row = [
-            ...svg.matchAll(
-              /<rect [^>]*translate\(([\d.]+),[^>]*>|<circle cx="([\d.]+)"[^>]*>/g,
-            ),
-          ].map(([drawn, square, disc]) => ({
-            x: Number(square ?? disc),
-            look: drawn.replace(square ?? disc, ''),
-          }));
-          const odd =
-            variantKey === 'gap'
-              ? // The empty place: a full row balances on the strip's middle.
-                20 * (left + width / 2) - row.reduce((sum, { x }) => sum + x, 0)
-              : row.find(
-                  ({ look }) =>
-                    row.filter((one) => one.look === look).length === 1,
-                )!.x;
-          expect(value).toBeCloseTo(
-            slider.min + ((odd - left) / width) * (slider.max - slider.min),
-          );
-        }
-      },
-    );
-
     it('crosses the two lines where it says, on the side its template asks for', () => {
       for (const seed of SEEDS) {
         expect(

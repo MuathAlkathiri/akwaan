@@ -190,7 +190,8 @@ describe('مين أقرب in اكتشف الخطأ', () => {
             if (index === broken) expect(one).not.toBe(right);
             else expect(one).toBe(right);
           });
-          expect(reading.value).toBe(broken);
+          // The middle of its cell, on a line of half cells.
+          expect(reading.value).toBe(broken * 2 + 1);
         }
     });
 
@@ -198,7 +199,7 @@ describe('مين أقرب in اكتشف الخطأ', () => {
       for (const seed of SEEDS)
         for (const variantKey of ERROR_CLOSEST_VARIANTS['shadow-break']) {
           const reading = composeErrorClosest('shadow-break', seed, variantKey);
-          const cells = reading.slider.max;
+          const cells = reading.slider.max / 2;
           const shadows = (reading.svg.match(/fill="#9C9486"/g) ?? []).length;
           expect(shadows).toBe(cells);
           expect(reading.svg).toContain('الشمس');
