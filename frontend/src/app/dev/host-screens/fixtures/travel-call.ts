@@ -41,6 +41,7 @@ const state = (
 const playing = (clueIndex: number, over: ModeState = {}, clues = CLUES) => ({
   phase: "playing",
   form: "character",
+  answer: "landmark",
   roundIndex: 1,
   roundCount: 3,
   mapKey: "western-europe",
@@ -88,6 +89,7 @@ const result = (a: Team, b: Team, place: ModeState = {}) => ({
   roundIndex: 1,
   form: "character",
   contentItemId: "place-bench",
+  answer: "landmark",
   placeName: "ملعب أنفيلد",
   country: "إنجلترا",
   mapKey: "western-europe",
@@ -249,8 +251,18 @@ const story = (base: Team, over: ModeState) =>
     lockedAtClue: null,
     ...over,
   }) as unknown as Team;
-const travelled = (a: Team, b: Team, over: ModeState = {}) =>
-  revealed(a, b, { form: "traveller", ...over }, { form: "traveller" });
+const travelled = (
+  a: Team,
+  b: Team,
+  over: ModeState = {},
+  place: ModeState = {},
+) =>
+  revealed(
+    a,
+    b,
+    { form: "traveller", ...over },
+    { form: "traveller", ...place },
+  );
 const TOLD = story(NEAR, { messages: [...SENT, "مدينة فرقة البيتلز"] });
 const LOST = story(FAR, {
   basePoints: 2,
@@ -269,6 +281,104 @@ const CROWDED = story(FAR, {
     word: "ليفربول",
   },
 });
+
+// ── A whole country ────────────────────────────────────────────────────────
+/** What the server says of a country at the result: no spot, but its code. */
+const land = (
+  mapKey: string,
+  scope: string,
+  name: string,
+  countryIso3: string,
+  sight: string,
+) => ({
+  asked: { answer: "country", mapKey },
+  scope: { scope: { name: scope } },
+  place: {
+    answer: "country",
+    mapKey,
+    placeName: name,
+    country: name,
+    countryIso3,
+    sight,
+    lat: undefined,
+    lng: undefined,
+  },
+});
+const ALGERIA = land(
+  "arab-countries",
+  "الدول العربية",
+  "الجزائر",
+  "DZA",
+  "مقام الشهيد",
+);
+const BAHRAIN = land(
+  "arab-countries",
+  "الدول العربية",
+  "البحرين",
+  "BHR",
+  "شجرة الحياة",
+);
+const INDONESIA = land(
+  "east-asia",
+  "شرق آسيا",
+  "إندونيسيا",
+  "IDN",
+  "معبد بوروبودور",
+);
+/** At the edge of its map, where the photo usually lies. */
+const PORTUGAL = land(
+  "western-europe",
+  "غرب أوروبا",
+  "البرتغال",
+  "PRT",
+  "برج بيليم",
+);
+const said = (base: Team, messages: string[]) => story(base, { messages });
+const IN_ALGERIA = said(team("team-a", { lat: 28, lng: 2.6 }, 0, 3, null), [
+  "أكبر دولة في أفريقيا",
+  "منتخبهم أخضر وأبيض",
+  "جارة تونس والمغرب",
+]);
+const IN_NIGER = said(team("team-b", { lat: 17.6, lng: 8.1 }, 314.9, 1, null), [
+  "صحراء كبيرة",
+  "يتكلمون فرنسي وعربي",
+]);
+const IN_BAHRAIN = said(team("team-a", { lat: 26.1, lng: 50.5 }, 0, 3, null), [
+  "جزيرة صغيرة",
+  "نروح لها بجسر",
+]);
+const IN_KUWAIT = said(team("team-b", { lat: 29.3, lng: 47.8 }, 431, 0, null), [
+  "دولة خليجية صغيرة",
+]);
+const IN_THE_JAVA_SEA = said(
+  team("team-a", { lat: -5.2, lng: 111.5 }, 0, 3, null),
+  ["جزر كثيرة", "أكثر دولة فيها مسلمين"],
+);
+const IN_BANGKOK = said(
+  team("team-b", { lat: 13.75, lng: 100.5 }, 1003.7, 0, null),
+  ["معبد حجر قديم", "الجو حار ورطب"],
+);
+const IN_LISBON = said(team("team-a", { lat: 38.75, lng: -9.1 }, 0, 3, null), [
+  "بلد كريستيانو",
+]);
+const IN_ATHENS = said(
+  team("team-b", { lat: 37.98, lng: 23.73 }, 2576.6, 0, null),
+  ["برج أبيض على البحر"],
+);
+const COUNTRY_CLUES = [
+  "هنا جزيرة ما فيها ولا نهر",
+  "الجسر طوله 25 كيلو، والسيارات واقفة في آخر الأسبوع",
+  "سباق الفورمولا عندهم في الصحراء",
+];
+const COUNTRY_WORDS = ["البحرين", "المنامة", "شجرة الحياة", "الجسر"];
+const shown = (
+  { asked, scope, place }: ReturnType<typeof land>,
+  a: Team,
+  b: Team,
+  over: ModeState = {},
+  extra: Partial<BenchRuntime> = NEXT,
+) =>
+  state(travelled(a, b, { ...asked, ...over }, place), { ...scope, ...extra });
 
 /** One pin near the middle of each region, for looking at every map. */
 const onMap = (mapKey: string, lat: number, lng: number) => ({
@@ -296,6 +406,15 @@ export const travelCall: MechanicBenchFixture = {
       }),
     ),
     briefing: state(travelling({ phase: "briefing", endsAt: null })),
+    country: state(travelling(BAHRAIN.asked), BAHRAIN.scope),
+    "country-character": state(
+      playing(1, BAHRAIN.asked, COUNTRY_CLUES),
+      BAHRAIN.scope,
+    ),
+    "country-reveal": shown(ALGERIA, IN_ALGERIA, IN_NIGER),
+    "country-reveal-small": shown(BAHRAIN, IN_BAHRAIN, IN_KUWAIT),
+    "country-reveal-islands": shown(INDONESIA, IN_THE_JAVA_SEA, IN_BANGKOK),
+    "country-reveal-edge": shown(PORTUGAL, IN_LISBON, IN_ATHENS),
     awaited: state(
       travelling({
         phase: "gathering",
@@ -347,6 +466,70 @@ export const travelCall: MechanicBenchFixture = {
     "traveller-holder": reader(SENT, true),
     "traveller-holder-long": reader(FULL, true),
     "traveller-mate": reader(SENT, false),
+    "country-writer": writer(["جزيرة صغيرة"], {
+      forbidden: COUNTRY_WORDS,
+      ...BAHRAIN.asked,
+    }),
+    "country-briefing": {
+      participantId: "p-b2",
+      runtime: state(
+        travelling({
+          ...BAHRAIN.asked,
+          phase: "briefing",
+          endsAt: null,
+          actorTeamId: "team-b",
+        }),
+        BAHRAIN.scope,
+      ),
+    },
+    "country-holder": {
+      participantId: "p-b2",
+      runtime: state(
+        travelling({
+          ...BAHRAIN.asked,
+          actorTeamId: "team-b",
+          isMapHolder: true,
+          ownPinJson: "null",
+          messagesJson: JSON.stringify(["جزيرة صغيرة", "نروح لها بجسر"]),
+        }),
+        { ...BAHRAIN.scope, ...PLAY },
+      ),
+    },
+    "country-character": {
+      participantId: "p-b2",
+      runtime: holder(
+        1,
+        {
+          ...BAHRAIN.asked,
+          ownPinJson: JSON.stringify({ lat: 26, lng: 50.4 }),
+        },
+        COUNTRY_CLUES,
+      ),
+    },
+    "country-reveal": {
+      participantId: "p-b1",
+      runtime: shown(ALGERIA, IN_ALGERIA, IN_NIGER, { actorTeamId: "team-b" }),
+    },
+    "country-reveal-small": {
+      participantId: "p-a1",
+      runtime: shown(
+        BAHRAIN,
+        IN_BAHRAIN,
+        IN_KUWAIT,
+        { actorTeamId: "team-a" },
+        {},
+      ),
+    },
+    "country-reveal-islands": {
+      participantId: "p-a1",
+      runtime: shown(
+        INDONESIA,
+        IN_THE_JAVA_SEA,
+        IN_BANGKOK,
+        { actorTeamId: "team-a" },
+        {},
+      ),
+    },
     "traveller-reveal": {
       participantId: "p-b1",
       runtime: state(travelled(TOLD, LOST, { actorTeamId: "team-b" })),

@@ -229,15 +229,19 @@ function qassaAtharAnimalOf(candidate: ReviewCandidate): AnimalView | null {
 }
 
 /**
- * رسالة من المسافر: everything the players will meet, and the point on the
- * game's own map, since the owner cannot be asked to know where a place is.
+ * رسالة من المسافر: everything the players will meet, and the point or the
+ * country on the game's own map, since the owner cannot be asked to know where
+ * a place is.
  */
 type PlaceView = {
   name: string;
   mapKey: string;
-  at: { lat: number; lng: number } | null;
+  at: { lat: number; lng: number } | { country: string } | null;
+  /** What the photo of a country shows. */
+  sight: string | null;
   forbidden: Array<{ label: string; others: string[] }>;
-  clues: string[];
+  /** Each with its own page when it was written by hand. */
+  clues: Array<{ text: string; source: string | null }>;
   article: string | null;
   licence: string | null;
   readableText: string | null;
@@ -245,34 +249,56 @@ type PlaceView = {
   licenceMissing: boolean;
 };
 
+const httpsOnly = (url: string | undefined) =>
+  url && /^https:\/\//.test(url) ? url : null;
+
 function travelCallPlaceOf(candidate: ReviewCandidate): PlaceView | null {
   const payload = candidate.draft?.mechanicPayload as
     | {
         variant?: string;
         mapKey?: string;
+        answer?: string;
         placeName?: { ar?: string };
         country?: { ar?: string };
+        countryIso3?: string;
+        sight?: { ar?: string };
         lat?: number;
         lng?: number;
         forbidden?: Array<{ label?: string; forms?: string[] }>;
         clues?: Array<{ ar?: string }>;
+        clueSources?: string[];
       }
     | undefined;
   if (payload?.variant !== "travel-call") return null;
-  const { lat, lng } = payload;
+  const { lat, lng, countryIso3, clues = [], clueSources = [] } = payload;
+  const wholeCountry = payload.answer === "country";
+  const ownSources = clues.length > 0 && clueSources.length === clues.length;
   const slot = gameplaySlot(candidate);
   const licence = slot?.provenance?.licenceNote?.trim() || null;
   const article = candidate.authoring?.travelCallPlace?.article;
   return {
-    name: [payload.placeName?.ar, payload.country?.ar].filter(Boolean).join("، ") || "—",
+    name:
+      [payload.placeName?.ar, wholeCountry ? undefined : payload.country?.ar]
+        .filter(Boolean)
+        .join("، ") || "—",
     mapKey: payload.mapKey ?? "",
-    at: typeof lat === "number" && typeof lng === "number" ? { lat, lng } : null,
+    at: wholeCountry
+      ? countryIso3
+        ? { country: countryIso3 }
+        : null
+      : typeof lat === "number" && typeof lng === "number"
+        ? { lat, lng }
+        : null,
+    sight: payload.sight?.ar?.trim() || null,
     forbidden: (payload.forbidden ?? []).map(({ label = "—", forms = [] }) => ({
       label,
       others: forms.filter((form) => form !== label),
     })),
-    clues: (payload.clues ?? []).map((clue) => clue.ar?.trim() || "—"),
-    article: article && /^https:\/\//.test(article) ? article : null,
+    clues: clues.map((clue, index) => ({
+      text: clue.ar?.trim() || "—",
+      source: (ownSources && httpsOnly(clueSources[index])) || null,
+    })),
+    article: ownSources ? null : httpsOnly(article),
     licence,
     licenceMissing: Boolean(slot?.asset?.url) && !licence,
     readableText: slot?.visualCheck?.readableText?.trim() || null,
@@ -537,6 +563,11 @@ export function CandidateQuestionView({
                 <TravelCallMap mapKey={place.mapKey} view="tv" pins={[]} answer={place.at} />
               </div>
             )}
+            {place.sight && (
+              <p data-testid="travel-call-sight">
+                في الصورة: <span className="font-semibold">{place.sight}</span>
+              </p>
+            )}
             <div>
               <p className="text-caption text-muted-foreground">الكلمات الممنوعة</p>
               <ul className="space-y-1">
@@ -554,8 +585,19 @@ export function CandidateQuestionView({
               <p className="text-caption text-muted-foreground">التلميحات، من الأصعب إلى الأسهل</p>
               <ol className="list-inside list-decimal space-y-1">
                 {place.clues.map((clue, index) => (
-                  <li key={index} data-testid="travel-call-clue">
-                    {clue}
+                  <li key={index}>
+                    <span data-testid="travel-call-clue">{clue.text}</span>
+                    {clue.source && (
+                      <a
+                        href={clue.source}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="ms-2 text-caption text-muted-foreground underline"
+                        data-testid="travel-call-clue-source"
+                      >
+                        المصدر
+                      </a>
+                    )}
                   </li>
                 ))}
               </ol>

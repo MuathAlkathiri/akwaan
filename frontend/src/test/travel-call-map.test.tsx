@@ -166,7 +166,7 @@ describe("the travel-call map", () => {
     render(
       <TravelCallMap
         mapKey="western-europe"
-        view={{ fit: [LIVERPOOL, LONDON, ROME] }}
+        view="result"
         answer={LIVERPOOL}
         pins={[
           { slot: "1", at: LONDON, large: true },
