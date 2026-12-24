@@ -101,6 +101,23 @@ function searchesForFacts(slot: BatchSlot, batch: CreditCheckBatch): boolean {
   );
 }
 
+/** Measured 2026-12-24: 0.17 a question on average, 1.63 in the worst batch. */
+export const SEARCHES_PER_SLOT = 2;
+
+/**
+ * The paid searches a planned batch may make: `SEARCHES_PER_SLOT` for the
+ * facts of every slot that looks them up, and as many for its picture.
+ */
+export function estimatedSearches(batch: CreditCheckBatch): number {
+  if (batch.mechanicKey === TRAVEL_CALL_SLUG) return 0;
+  const slots = batch.slots ?? [];
+  return (
+    SEARCHES_PER_SLOT *
+    (slots.filter((slot) => searchesForFacts(slot, batch)).length +
+      slots.filter(searchesForPicture).length)
+  );
+}
+
 /**
  * Whether the services a batch will need have credit, asked before the paid
  * generation call. On 2026-12-21 a batch of twenty paid for its questions and

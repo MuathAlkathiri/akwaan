@@ -96,9 +96,18 @@ import { ContentEngineOrchestratorService } from './content-engine-orchestrator.
 import { EngineJobQueueService } from './engine-job-queue.service';
 import { EngineBudgetService } from './engine-budget.service';
 import { GenerationJobService } from './generation-job.service';
-import { DeterministicScreenService } from './deterministic-screen.service';
+import {
+  DeterministicScreenService,
+  type HistoricalContentRecord,
+} from './deterministic-screen.service';
 import { ComposedVisualService } from './composed-visual.service';
+import { SourcedNumberQuestionService } from './sourced-number-question.service';
 import { CreativePlannerError } from '../domain/creative-plan.types';
+import {
+  familyRoomLeft,
+  type FamilyRoomLeft,
+} from '../domain/family-room-left';
+import { usedEntityIds } from '../domain/used-entities';
 import {
   ENGINE_MEDIA_DISCOVERY_BRAVE_API_KEY,
   ENGINE_MEDIA_DISCOVERY_SERPER_API_KEY,
@@ -109,6 +118,7 @@ import { serperCreditsExhausted } from '../infrastructure/serper-http';
 import type { CreditNotice } from '../domain/service-credits';
 import {
   EngineCreditCheckService,
+  estimatedSearches,
   type CreditCheckBatch,
 } from './engine-credit-check.service';
 import { SEARCH_CREDITS_EXHAUSTED } from '../domain/search-request-budget';
@@ -147,6 +157,11 @@ export interface PreflightRequest {
    * same value to Preflight and Submit or the plan drifts between them.
    */
   familyKeys?: string[] | null;
+  /**
+   * A batch the server starts by itself; see `AutomaticBatch`. Never on the
+   * request DTOs, so no page can send it.
+   */
+  automatic?: { leaveOutFamilyKeys: string[] } | null;
 }
 
 export interface SubmitJobRequest extends PreflightRequest {
@@ -156,6 +171,9 @@ export interface SubmitJobRequest extends PreflightRequest {
 const BATCH_EXCEEDS_FAMILY_ROOM = 'BATCH_EXCEEDS_FAMILY_ROOM';
 const ALL_FAMILIES_PAUSED = 'ALL_FAMILIES_PAUSED';
 const ALL_FAMILIES_FULL = 'ALL_FAMILIES_FULL';
+/** Automatic batches only, as `NO_FAMILIES` is: a manual one may repeat. */
+const ALL_FAMILIES_USED_UP = 'ALL_FAMILIES_USED_UP';
+const NO_FAMILIES = 'NO_FAMILIES';
 
 /**
  * Every family that fits the chosen mechanic is paused (a product decision) or
@@ -164,7 +182,11 @@ const ALL_FAMILIES_FULL = 'ALL_FAMILIES_FULL';
  */
 class AllFamiliesUnavailableError extends Error {
   constructor(
-    readonly code: typeof ALL_FAMILIES_PAUSED | typeof ALL_FAMILIES_FULL,
+    readonly code:
+      | typeof ALL_FAMILIES_PAUSED
+      | typeof ALL_FAMILIES_FULL
+      | typeof ALL_FAMILIES_USED_UP
+      | typeof NO_FAMILIES,
     message: string,
   ) {
     super(message);
@@ -174,8 +196,8 @@ class AllFamiliesUnavailableError extends Error {
 
 function describeUnavailableFamilies(
   details: Record<string, unknown> | undefined,
-  rich: 'pausedFamilies' | 'fullFamilies',
-  plain: 'pausedFamilyKeys' | 'fullFamilyKeys',
+  rich: 'pausedFamilies' | 'fullFamilies' | 'usedUpFamilies',
+  plain: 'pausedFamilyKeys' | 'fullFamilyKeys' | 'usedUpFamilyKeys',
 ): string {
   const richList = details?.[rich];
   if (Array.isArray(richList) && richList.length) {
@@ -190,6 +212,36 @@ function describeUnavailableFamilies(
   }
   const keys = details?.[plain];
   return Array.isArray(keys) ? keys.join('، ') : '';
+}
+
+const allFamiliesFull = (details?: Record<string, unknown>) =>
+  new AllFamiliesUnavailableError(
+    ALL_FAMILIES_FULL,
+    `كل العوائل المناسبة لهذه الآلية في هذا السكوب ممتلئة، فما في مكان لأسئلة جديدة: ${describeUnavailableFamilies(details, 'fullFamilies', 'fullFamilyKeys')}. أضف قوالب أو عوائل قبل التوليد.`,
+  );
+
+const allFamiliesPaused = (details?: Record<string, unknown>) =>
+  new AllFamiliesUnavailableError(
+    ALL_FAMILIES_PAUSED,
+    `كل العوائل المناسبة لهذه الآلية في هذا السكوب موقوفة بقرار منتج، فما يمكن توليد أسئلة لها الحين: ${describeUnavailableFamilies(details, 'pausedFamilies', 'pausedFamilyKeys')}. اختر آلية أو سكوب ثاني، أو افتح الإيقاف من قرار المنتج.`,
+  );
+
+/** Why an automatic batch has no family to draw from, read from the planner's error. */
+function noFamilyForAutomaticBatch(details?: Record<string, unknown>) {
+  const some = (key: string) =>
+    Array.isArray(details?.[key]) && details[key].length > 0;
+  if (some('usedUpFamilyKeys')) {
+    return new AllFamiliesUnavailableError(
+      ALL_FAMILIES_USED_UP,
+      `كل العوائل المناسبة لهذه الآلية في هذا السكوب خلصت أسئلتها، وما بقى فيها شي ما انسأل قبل: ${describeUnavailableFamilies(details, 'usedUpFamilies', 'usedUpFamilyKeys')}. أضف لها أسئلة أو عوائل جديدة قبل التوليد.`,
+    );
+  }
+  if (some('fullFamilyKeys')) return allFamiliesFull(details);
+  if (some('pausedFamilyKeys')) return allFamiliesPaused(details);
+  return new AllFamiliesUnavailableError(
+    NO_FAMILIES,
+    'ما فيه عوائل مناسبة لهذه الآلية في هذا السكوب، فما يمكن توليد أسئلة لها الحين. أضف عوائل قبل التوليد.',
+  );
 }
 
 /** More questions were asked for than the Scope's families have answers left. */
@@ -280,6 +332,8 @@ export class EngineJobAdminService {
     @Optional() private readonly composedVisuals?: ComposedVisualService,
     @Optional() private readonly queue?: EngineJobQueueService,
     @Optional() private readonly credits?: EngineCreditCheckService,
+    /** The verified numbers an automatic batch counts what is left of. */
+    @Optional() private readonly sourcedNumbers?: SourcedNumberQuestionService,
   ) {}
 
   /**
@@ -291,7 +345,19 @@ export class EngineJobAdminService {
     worldKey: string,
     scopeKey: string,
   ): Promise<string | null> {
-    if (!this.historicalScreen) return 'UNAVAILABLE: screen not wired';
+    return (await this.loadScopeHistory(worldKey, scopeKey)).gap;
+  }
+
+  /** The questions a Scope has already asked, or why they cannot all be read. */
+  private async loadScopeHistory(
+    worldKey: string,
+    scopeKey: string,
+  ): Promise<{
+    gap: string | null;
+    records: readonly HistoricalContentRecord[];
+  }> {
+    const unread = (gap: string) => ({ gap, records: [] });
+    if (!this.historicalScreen) return unread('UNAVAILABLE: screen not wired');
     try {
       const session = this.historicalScreen.createSession({
         worldKey,
@@ -301,14 +367,59 @@ export class EngineJobAdminService {
         { worldKey, scopeKey },
         session,
       );
-      if (result.status === 'COMPLETE') return null;
+      if (result.status === 'COMPLETE') {
+        return { gap: null, records: session.historicalRecords };
+      }
       const detail = result.isTruncated
         ? `more than ${result.canonicalCount} items or ${result.candidateCount} approved candidates in this Scope`
         : (result.error ?? 'no detail');
-      return `${result.status}: ${detail}`;
+      return unread(`${result.status}: ${detail}`);
     } catch (error) {
-      return `UNAVAILABLE: ${error instanceof Error ? error.message : String(error)}`;
+      return unread(
+        `UNAVAILABLE: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
+  }
+
+  /** Only an automatic batch is planned from the questions themselves. */
+  private async historyFor(
+    input: PreflightRequest,
+    worldKey: string,
+    scopeKey: string,
+  ): ReturnType<EngineJobAdminService['loadScopeHistory']> {
+    return input.automatic
+      ? this.loadScopeHistory(worldKey, scopeKey)
+      : {
+          gap: await this.historicalInventoryGap(worldKey, scopeKey),
+          records: [],
+        };
+  }
+
+  /** What each family with a fixed list has never asked (`familyRoomLeft`). */
+  private roomLeft(
+    { mechanicKey, worldKey, scopeKey }: GenerationSpecification,
+    history: readonly HistoricalContentRecord[],
+  ): Record<string, FamilyRoomLeft> {
+    const used = new Set(
+      usedEntityIds(mechanicKey, history, { automatic: true }),
+    );
+    const sourcedNumbers = this.sourcedNumbers;
+    const left: Record<string, FamilyRoomLeft> = {};
+    for (const family of this.contexts.resolveCanonicalFamiliesForScope({
+      worldKey,
+      scopeKey,
+    }).families) {
+      const room = familyRoomLeft({
+        family,
+        mechanicKey,
+        scopeKey,
+        used,
+        sourcedRecords:
+          sourcedNumbers && ((path) => sourcedNumbers.records(path)),
+      });
+      if (room) left[family.familyKey] = room;
+    }
+    return left;
   }
 
   /** The spent search service this batch needs; see `EngineCreditCheckService`. */
@@ -347,9 +458,13 @@ export class EngineJobAdminService {
    * enough to price, but it is never persisted as the approved plan: Runtime
    * must keep failing closed on the same resolution error rather than inherit
    * a silently degraded plan.
+   *
+   * An automatic batch has no fallback: it is planned from `history`, the
+   * questions its Scope already asked, or not at all.
    */
   private async resolveGenerationPlan(
     generationSpec: GenerationSpecification,
+    history: readonly HistoricalContentRecord[],
   ): Promise<{ plan: GenerationPlan; resolved: boolean }> {
     const planner =
       this.planner ??
@@ -371,12 +486,24 @@ export class EngineJobAdminService {
             },
           }
         : {}),
+      ...(generationSpec.automatic
+        ? {
+            scopeDiversityConstraints: {
+              forbiddenFamilyKeys: [
+                ...generationSpec.automatic.leaveOutFamilyKeys,
+              ],
+              roomLeft: this.roomLeft(generationSpec, history),
+            },
+          }
+        : {}),
     };
     try {
-      return {
-        plan: await planner.planWithResolvedContext(input),
-        resolved: true,
-      };
+      const plan = await planner.planWithResolvedContext(input);
+      // A Scope that lists no families is planned without slots.
+      if (generationSpec.automatic && !plan.slots?.length) {
+        throw noFamilyForAutomaticBatch();
+      }
+      return { plan, resolved: true };
     } catch (error) {
       // Too many questions for what the families have left is an answer with
       // a number in it, not a planning failure: falling back to an unslotted
@@ -390,6 +517,12 @@ export class EngineJobAdminService {
           error.message,
           Number(error.details?.maxTargetCount ?? 0),
         );
+      }
+      if (generationSpec.automatic) {
+        throw error instanceof CreativePlannerError &&
+          error.code === 'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC'
+          ? noFamilyForAutomaticBatch(error.details)
+          : error;
       }
       // Every fitting family is paused or full: that is a product state, not a
       // plan to price. The V1 fallback below would happily price it and the
@@ -406,17 +539,9 @@ export class EngineJobAdminService {
           ? error.details.fullFamilyKeys
           : [];
         if (full.length > 0 && paused.length === 0) {
-          throw new AllFamiliesUnavailableError(
-            ALL_FAMILIES_FULL,
-            `كل العوائل المناسبة لهذه الآلية في هذا السكوب ممتلئة، فما في مكان لأسئلة جديدة: ${describeUnavailableFamilies(error.details, 'fullFamilies', 'fullFamilyKeys')}. أضف قوالب أو عوائل قبل التوليد.`,
-          );
+          throw allFamiliesFull(error.details);
         }
-        if (paused.length > 0) {
-          throw new AllFamiliesUnavailableError(
-            ALL_FAMILIES_PAUSED,
-            `كل العوائل المناسبة لهذه الآلية في هذا السكوب موقوفة بقرار منتج، فما يمكن توليد أسئلة لها الحين: ${describeUnavailableFamilies(error.details, 'pausedFamilies', 'pausedFamilyKeys')}. اختر آلية أو سكوب ثاني، أو افتح الإيقاف من قرار المنتج.`,
-          );
-        }
+        if (paused.length > 0) throw allFamiliesPaused(error.details);
       }
       // A named family the Scope does not carry is a mistake worth naming.
       // Left to the fallback it becomes an empty plan or a 500, and the owner
@@ -1466,6 +1591,8 @@ export class EngineJobAdminService {
     diagnostic?: PreflightDiagnostic;
     blockedCode?: string;
     blockedReason?: string;
+    /** Paid searches the batch may make, at most (`estimatedSearches`). */
+    estimatedSearches?: number;
     /** A balance the batch may need more of. It can still be submitted. */
     creditNotices?: CreditNotice[];
     /** With BATCH_EXCEEDS_FAMILY_ROOM: the most questions that fit now. */
@@ -1605,7 +1732,8 @@ export class EngineJobAdminService {
       };
     }
 
-    const inventoryGap = await this.historicalInventoryGap(
+    const { gap: inventoryGap, records: history } = await this.historyFor(
+      input,
       resolvedWorldKey!,
       resolvedScopeKey!,
     );
@@ -1650,6 +1778,7 @@ export class EngineJobAdminService {
         batchGuidance: input.batchGuidance,
         batchIntentId: input.batchIntentId,
         familyKeys: input.familyKeys,
+        automatic: input.automatic,
       });
     } catch (error) {
       if (error instanceof GenerationSpecValidationError) {
@@ -1677,8 +1806,10 @@ export class EngineJobAdminService {
     });
 
     try {
-      const { plan: generationPlan } =
-        await this.resolveGenerationPlan(generationSpec);
+      const { plan: generationPlan } = await this.resolveGenerationPlan(
+        generationSpec,
+        history,
+      );
       const costPlan = this.estimateBatchCost(
         resolvedContext!,
         generationSpec,
@@ -1785,6 +1916,7 @@ export class EngineJobAdminService {
         withinMonthlyBudget,
         budget,
         generatorSupported: true,
+        estimatedSearches: estimatedSearches(creditBatch),
         ...(blockedCode ? { blockedCode, blockedReason } : {}),
         ...(creditNotices.length ? { creditNotices } : {}),
       };
@@ -1968,6 +2100,7 @@ export class EngineJobAdminService {
         batchGuidance: input.batchGuidance,
         batchIntentId: input.batchIntentId,
         familyKeys: input.familyKeys,
+        automatic: input.automatic,
       });
     } catch (error) {
       if (error instanceof GenerationSpecValidationError) {
@@ -1992,7 +2125,8 @@ export class EngineJobAdminService {
       });
     }
 
-    const inventoryGap = await this.historicalInventoryGap(
+    const { gap: inventoryGap, records: history } = await this.historyFor(
+      input,
       resolvedWorldKey,
       resolvedScopeKey,
     );
@@ -2028,22 +2162,24 @@ export class EngineJobAdminService {
       }
 
       const { plan: generationPlan, resolved: planResolved } =
-        await this.resolveGenerationPlan(generationSpec).catch((error) => {
-          if (error instanceof BatchExceedsFamilyRoomError) {
-            throw new BadRequestException({
-              code: BATCH_EXCEEDS_FAMILY_ROOM,
-              message: error.message,
-              maxTargetCount: error.maxTargetCount,
-            });
-          }
-          if (error instanceof AllFamiliesUnavailableError) {
-            throw new BadRequestException({
-              code: error.code,
-              message: error.message,
-            });
-          }
-          throw error;
-        });
+        await this.resolveGenerationPlan(generationSpec, history).catch(
+          (error) => {
+            if (error instanceof BatchExceedsFamilyRoomError) {
+              throw new BadRequestException({
+                code: BATCH_EXCEEDS_FAMILY_ROOM,
+                message: error.message,
+                maxTargetCount: error.maxTargetCount,
+              });
+            }
+            if (error instanceof AllFamiliesUnavailableError) {
+              throw new BadRequestException({
+                code: error.code,
+                message: error.message,
+              });
+            }
+            throw error;
+          },
+        );
       const costPlan = this.estimateBatchCost(
         resolvedContext,
         generationSpec,

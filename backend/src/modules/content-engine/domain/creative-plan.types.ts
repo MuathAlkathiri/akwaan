@@ -6,6 +6,7 @@ import {
   FamilyRecipeImage,
   MechanicFitRating,
 } from './canonical-family.types';
+import type { FamilyRoomLeft } from './family-room-left';
 import { ScopeHistoricalCoverageReport } from './historical-coverage.types';
 
 export type SlotGenerationMode = 'exploitation' | 'exploration';
@@ -113,6 +114,11 @@ export interface ScopeDiversityConstraint {
   forbiddenFamilyKeys?: string[];
   maxSlotsPerFamily?: Record<string, number>;
   exactFamilyDistribution?: Record<string, number>;
+  /**
+   * What a family that draws from a fixed list has not made yet
+   * (`familyRoomLeft`), by family key. Automatic batches only.
+   */
+  roomLeft?: Readonly<Record<string, FamilyRoomLeft>>;
 }
 
 /**

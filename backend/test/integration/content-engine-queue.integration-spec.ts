@@ -54,13 +54,17 @@ describe('Content Engine job queue', () => {
   const instance = () => {
     const ends: Array<() => void> = [];
     const started: string[] = [];
-    const queue = new EngineJobQueueService(jobs, {
-      run: async (job: { jobId: string; leaseEpoch: number }) => {
-        started.push(job.jobId);
-        await new Promise<void>((resolve) => ends.push(resolve));
-        await jobs.awaitReview({ ...job, reason: 'done' });
-      },
-    } as unknown as ContentEngineOrchestratorService);
+    const queue = new EngineJobQueueService(
+      jobs,
+      {
+        run: async (job: { jobId: string; leaseEpoch: number }) => {
+          started.push(job.jobId);
+          await new Promise<void>((resolve) => ends.push(resolve));
+          await jobs.awaitReview({ ...job, reason: 'done' });
+        },
+      } as unknown as ContentEngineOrchestratorService,
+      { get: () => 'true' } as unknown as ConfigService,
+    );
     return {
       queue,
       started,
@@ -90,6 +94,20 @@ describe('Content Engine job queue', () => {
     await Promise.all([first.finishAll(), second.finishAll()]);
     expect(await model.countDocuments({ status: 'awaiting_review' })).toBe(6);
     expect([...first.started, ...second.started]).toEqual(ids);
+  });
+
+  it.each([
+    ['the owner’s batch', 'an automatic one', 'autopilot', 'owner'],
+    ['an automatic batch', 'the owner’s', 'owner', 'autopilot'],
+  ])('%s does not wait for %s', async (_waits, _runs, busy, waiting) => {
+    const { queue, started, finishAll } = instance();
+    const running = await submit('running', busy);
+    await jobs.leaseById({ jobId: running, owner: `admin:${busy}` });
+    const next = await submit('next', waiting);
+    expect(await queue.startNext(busy)).toBeNull();
+    expect(await queue.startNext(waiting)).toBe(next);
+    await finishAll();
+    expect(started).toEqual([next]);
   });
 
   it('says where each job stands in its own admin’s queue', async () => {

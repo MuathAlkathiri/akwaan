@@ -50,7 +50,7 @@ const BLOCKER_SENTENCES: Record<string, string> = {
 
 const GENERIC_BLOCKER = "المحرك ما يقدر يولّد هذي الدفعة الحين — السبب في «تفاصيل تقنية».";
 
-const ARABIC = /[؀-ۿ]/;
+export const ARABIC = /[؀-ۿ]/;
 
 const SERVICE_NAMES: Record<EngineCreditNotice["service"], string> = {
   serper: "Serper",
@@ -153,6 +153,19 @@ const EXPLAINS_LOSS: Record<EngineCreditNotice["service"], EngineJobShortfall["r
   openrouter: ["missing_picture", "service_down", "generation"],
 };
 
+/** What most of a batch's questions were dropped for. */
+export function shortfallWords(scopeName: string | null): Record<EngineJobShortfall["reason"], string> {
+  const of = scopeName ? ` ${scopeName}` : "";
+  return {
+    missing_picture: `صور${of} ناقصة`,
+    missing_audio: `أصوات${of} ناقصة`,
+    duplicate: "الباقي مكرر",
+    failed_check: "الباقي ما عدّى الفحص",
+    service_down: "خدمة البحث ما ترد",
+    generation: "النموذج ما كمّل الباقي",
+  };
+}
+
 /**
  * «ولّدنا 13 من 15 — صور الطيور ناقصة»: what a batch that ended short made, and
  * what most of the rest was dropped for. Null when it made all it was asked.
@@ -166,15 +179,7 @@ export function shortfallSentence(
   const spent = (notices ?? []).filter(
     ({ service, state }) => state === "spent" && EXPLAINS_LOSS[service].includes(shortfall.reason),
   );
-  const of = scopeName ? ` ${scopeName}` : "";
-  const dropped = {
-    missing_picture: `صور${of} ناقصة`,
-    missing_audio: `أصوات${of} ناقصة`,
-    duplicate: "الباقي مكرر",
-    failed_check: "الباقي ما عدّى الفحص",
-    service_down: "خدمة البحث ما ترد",
-    generation: "النموذج ما كمّل الباقي",
-  }[shortfall.reason];
+  const dropped = shortfallWords(scopeName)[shortfall.reason];
   // Without the balance the batch would have found them: that is the reason.
   const reason = spent.length
     ? `رصيد ${spent.map(({ service }) => SERVICE_NAMES[service]).join(" و")} خلص`

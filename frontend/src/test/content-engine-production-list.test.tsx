@@ -38,6 +38,7 @@ const row = (overrides: Partial<api.EngineInventoryRow> = {}): api.EngineInvento
   unreadableReason: null,
   need: 13,
   shortfall: 12,
+  askable: overrides.shortfall ?? 12,
   matchesLeft: 2,
   paused: false,
   awaitingReview: 0,
@@ -117,11 +118,20 @@ describe("«ولّد الأهم»", () => {
     expect(counts([cell("a", 12), cell("b", 60), cell("c", 20), cell("d", 5)])).toEqual([["a", 12], ["b", 25], ["c", 3]]);
   });
 
-  it("leaves out cells already covered: running, queued here, or waiting for a decision", () => {
-    const running = { latestJob: { phase: "running" } as api.EngineInventoryRow["latestJob"] };
+  it("asks for what the server says a line is worth, and passes over the rest", () => {
     expect(
-      counts([cell("a", 10, running), cell("b", 10), cell("c", 10, { awaitingReview: 10 }), cell("d", 10)], 40, ["animals/b/bomb"]),
-    ).toEqual([["d", 10]]);
+      counts(
+        [
+          cell("covered", 10, { askable: 0 }),
+          cell("half-covered", 20, { askable: 15 }),
+          cell("queued-here", 10),
+          cell("older-server", 10, { askable: undefined }),
+          cell("open", 10),
+        ],
+        40,
+        ["animals/queued-here/bomb"],
+      ),
+    ).toEqual([["half-covered", 15], ["open", 10]]);
   });
 });
 

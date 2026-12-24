@@ -106,8 +106,32 @@ const RUN_RULES: Rule[] = [
     message: 'انقطعت الدفعة أكثر من مرة ووصلت حد المحاولات.',
   },
   {
+    code: 'RUN_INTERRUPTED_ATTEMPTS_EXHAUSTED',
+    message: 'انقطعت الدفعة أكثر من مرة ووصلت حد المحاولات.',
+  },
+  {
     code: 'PLANNER_FAILURE',
     message: 'ما قدر المحرك يوزّع الدفعة على العائلات المتاحة.',
+  },
+  {
+    code: 'FAMILY_BANK_EXHAUSTED',
+    message: 'خلصت أسئلة بنك العائلة.',
+  },
+  {
+    code: 'SOURCED_NUMBERS_EXHAUSTED',
+    message: 'خلصت الأرقام الموثقة لهذي العائلة.',
+  },
+  {
+    code: 'SONG_LENGTH_CATALOG_EXHAUSTED',
+    message: 'خلصت الأغاني اللي نقدر نسأل عن طولها.',
+  },
+  {
+    code: 'FC_CARD_PLAN_UNAVAILABLE',
+    message: 'ما لقينا بطاقات تكفي للدفعة.',
+  },
+  {
+    code: 'SEARCH_CREDITS_EXHAUSTED',
+    message: 'رصيد البحث خلص.',
   },
   {
     code: 'PROVIDER_OUTPUT_TOKENS_EXHAUSTED',

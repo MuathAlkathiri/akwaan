@@ -540,6 +540,37 @@ describe('EngineInventoryService.inventory', () => {
     );
   });
 
+  it('says what each line is worth asking for: its shortfall, less what waits', async () => {
+    const waiting = new Types.ObjectId(JOB_STALLED);
+    const { service } = build({
+      pending: [{ _id: JOB_STALLED, count: 3 }],
+      pendingJobs: [
+        {
+          _id: waiting,
+          worldKey: 'football',
+          scopeKey: 'saudi-league',
+          mechanicKey: 'closest',
+        },
+      ],
+      families: (scopeKey) =>
+        scopeKey === 'world-cup' ? [{ familyKey: 'a', status: 'paused' }] : [],
+    });
+    const { rows } = await service.inventory({ now: NOW });
+    expect(
+      Object.fromEntries(
+        rows.map((row) => [
+          `${row.scopeKey}/${row.mechanicKey}`,
+          [row.shortfall, row.askable],
+        ]),
+      ),
+    ).toEqual({
+      'saudi-league/closest': [4, 1],
+      'saudi-league/read-your-opponent': [4, 4],
+      'world-cup/read-your-opponent': [4, 0],
+      'naruto/closest': [4, 4],
+    });
+  });
+
   it('says in Arabic why a new batch cannot be submitted', async () => {
     const { service } = build({
       engine: {

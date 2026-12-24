@@ -38,9 +38,8 @@ import type { OddPieceMediaIntent } from '../domain/media-acquisition.ports';
 import {
   BOMB_SLUG,
   ODD_PIECE_SLUG,
-  FIRST_NOTE_SLUG,
-  TRAVEL_CALL_SLUG,
   QASSA_ATHAR_SLUG,
+  TRAVEL_CALL_SLUG,
 } from '../../world-content/domain/world-content.constants';
 import { QASSA_ATHAR_PAYLOAD_VARIANT } from '../../live-game-sessions/domain/qassa-athar-content';
 import { OddPieceMediaEnrichmentService } from './odd-piece-media-enrichment.service';
@@ -134,6 +133,7 @@ import {
 import { replacementPlan } from './replacement-plan';
 import { avoidLineOf, libraryAvoidList } from '../domain/library-avoid-list';
 import { isOtherChallenge } from '../domain/duplicate-rule';
+import { usedEntityIds } from '../domain/used-entities';
 import type { OwnerRejection } from '../domain/owner-rejections';
 import {
   splitPictureIdentityClaims,
@@ -522,7 +522,8 @@ export class ContentEngineOrchestratorService {
               )
             ).status === 'COMPLETE';
           // Best effort: a library that cannot be read costs the generator
-          // a hint, never the batch.
+          // a hint, never the batch. An automatic batch ends instead: with
+          // no list of what was used, it would repeat a bank.
           try {
             // Only this challenge's: the same subject in another challenge is
             // another question (`duplicate-rule.ts`).
@@ -534,27 +535,15 @@ export class ContentEngineOrchestratorService {
             ownerRejections = records.flatMap((record) =>
               record.ownerRejection ? [record.ownerRejection] : [],
             );
-            existingEntityIds = records
-              // A song turned down with no clip attached was rejected for
-              // its missing audio, not for itself: it may be asked again
-              // (owner, 2026-12-11; five of nineteen pins were lost so).
-              .filter(
-                (record) =>
-                  !(
-                    record.rejectedWithoutMedia &&
-                    job.mechanicKey === FIRST_NOTE_SLUG
-                  ),
-              )
-              .map(
-                (record) =>
-                  (record.draft as { metadata?: { entityId?: unknown } })
-                    ?.metadata?.entityId,
-              )
-              .filter(
-                (entityId): entityId is string =>
-                  typeof entityId === 'string' && entityId !== '',
-              );
-            if (job.mechanicKey === TRAVEL_CALL_SLUG)
+            existingEntityIds = usedEntityIds(job.mechanicKey, records, {
+              automatic: Boolean(provenance.spec?.automatic),
+            });
+            // An automatic batch never repeats an entry, so a refused place
+            // comes back only in a batch a person starts.
+            if (
+              job.mechanicKey === TRAVEL_CALL_SLUG &&
+              !provenance.spec?.automatic
+            )
               ({ used: existingEntityIds, tried: triedEntityIds } =
                 placeHistory(records));
             answerLibrary = (session?.answerLibrary ?? []).map((entry) => ({
@@ -578,7 +567,8 @@ export class ContentEngineOrchestratorService {
                 ]),
               ];
             }
-          } catch {
+          } catch (error) {
+            if (provenance.spec?.automatic) throw error;
             existingPrompts = [];
             existingEntityIds = [];
             triedEntityIds = [];
@@ -675,6 +665,15 @@ export class ContentEngineOrchestratorService {
           return;
         }
         pinnedPlan = storedPlan.plan;
+      } else if (provenance.spec?.automatic) {
+        // Its plan is what kept it to unasked questions and open families.
+        await this.endInReview({
+          jobId: job.jobId,
+          leaseEpoch: job.leaseEpoch,
+          reason:
+            'PLANNER_FAILURE: automatic batch without its approved plan is not planned again',
+        });
+        return;
       } else if (this.planner) {
         pinnedPlan = await this.planner.planWithResolvedContext({
           worldKey: job.worldKey,
