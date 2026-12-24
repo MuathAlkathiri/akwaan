@@ -43,4 +43,25 @@ describe('wordplay-letters V2 Closest drawn families', () => {
       }
     },
   );
+
+  it.each(['alphabet-order', 'letter-subset'])(
+    'alphabet-position / %s: the letter stands between its two ends as the alphabet has it',
+    (variantKey) => {
+      const nth = (letter: string) =>
+        'أبتثجحخدذرزسشصضطظعغفقكلمنهوي'.indexOf(letter);
+      for (const seed of seeds) {
+        const { value, slider, variant } = composeWordplayV2Closest(
+          'alphabet-position',
+          seed,
+          variantKey,
+        );
+        if (slider.mode !== 'between-anchors') throw new Error(slider.mode);
+        const [, target] = /(.)@\d+$/.exec(variant)!;
+        const [left, right] = [slider.leftAnchor, slider.rightAnchor].map(nth);
+        expect((value - slider.min) / (slider.max - slider.min)).toBeCloseTo(
+          (nth(target) - left) / (right - left),
+        );
+      }
+    },
+  );
 });

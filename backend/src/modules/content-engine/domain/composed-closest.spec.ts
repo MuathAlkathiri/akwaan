@@ -67,6 +67,10 @@ const ODD_ONE_AT: Partial<
     pieces(svg, /<text x="([\d.]+)"[^>]*font-size="32"[^>]*>[^<]+</g).find(
       ({ look }) => look.endsWith(`>${variant.split(':').pop()}<`),
     )!.x,
+  'odd-letter-spot': ({ svg }) =>
+    unlikeTheRest(
+      pieces(svg, /<text x="([\d.]+)"[^>]*font-size="46"[^>]*>[^<]+</g),
+    ),
 };
 
 describe('مين أقرب, drawn by the engine', () => {
@@ -144,7 +148,37 @@ describe('مين أقرب, drawn by the engine', () => {
   });
 
   // The pointer runs from the left of the picture to its right, on the phone and
-  // on the TV, so the answer is as far along it as the odd one is drawn.
+  // on the TV: `leftAnchor` is what the picture has on the left, whichever end
+  // comes first in Arabic.
+  it.each(
+    all.filter(
+      ([family, variant]) =>
+        composeClosest(family, seeds[0], variant).slider.mode ===
+        'between-anchors',
+    ),
+  )(
+    '%s / %s: each end of the pointer is written on its own side of the picture',
+    (family, variant) => {
+      for (const seed of seeds) {
+        const { svg, slider } = composeClosest(family, seed, variant);
+        if (slider.mode !== 'between-anchors') continue;
+        const side = (anchor: string) => {
+          const end = [
+            ...svg.matchAll(/<text x="([\d.]+)"[^>]*>([^<]*)</g),
+          ].find(
+            ([, , written]) => written.replace(/[◄►]/g, '').trim() === anchor,
+          );
+          return end && (Number(end[1]) < 600 ? 'left' : 'right');
+        };
+        expect([side(slider.leftAnchor), side(slider.rightAnchor)]).toEqual(
+          // The one picture with no ends written on it.
+          family === 'robot-stop' ? [undefined, undefined] : ['left', 'right'],
+        );
+      }
+    },
+  );
+
+  // So the answer is as far along it as the odd one is drawn.
   it.each(all.filter(([family]) => family in ODD_ONE_AT))(
     '%s / %s: the answer is where the odd one stands in the picture',
     (family, variant) => {
