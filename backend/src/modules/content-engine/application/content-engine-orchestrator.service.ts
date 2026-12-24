@@ -519,7 +519,8 @@ export class ContentEngineOrchestratorService {
               )
             ).status === 'COMPLETE';
           // Best effort: a library that cannot be read costs the generator
-          // a hint, never the batch.
+          // a hint, never the batch. An automatic batch ends instead: with
+          // no list of what was used, it would repeat a bank.
           try {
             // Only this challenge's: the same subject in another challenge is
             // another question (`duplicate-rule.ts`).
@@ -531,7 +532,9 @@ export class ContentEngineOrchestratorService {
             ownerRejections = records.flatMap((record) =>
               record.ownerRejection ? [record.ownerRejection] : [],
             );
-            existingEntityIds = usedEntityIds(job.mechanicKey, records);
+            existingEntityIds = usedEntityIds(job.mechanicKey, records, {
+              automatic: Boolean(provenance.spec?.automatic),
+            });
             answerLibrary = (session?.answerLibrary ?? []).map((entry) => ({
               key: entry.canonicalKey,
               label: answerChoiceLabel(entry.forms),
@@ -553,7 +556,8 @@ export class ContentEngineOrchestratorService {
                 ]),
               ];
             }
-          } catch {
+          } catch (error) {
+            if (provenance.spec?.automatic) throw error;
             existingPrompts = [];
             existingEntityIds = [];
             ownerRejections = [];
@@ -649,6 +653,15 @@ export class ContentEngineOrchestratorService {
           return;
         }
         pinnedPlan = storedPlan.plan;
+      } else if (provenance.spec?.automatic) {
+        // Its plan is what kept it to unasked questions and open families.
+        await this.endInReview({
+          jobId: job.jobId,
+          leaseEpoch: job.leaseEpoch,
+          reason:
+            'PLANNER_FAILURE: automatic batch without its approved plan is not planned again',
+        });
+        return;
       } else if (this.planner) {
         pinnedPlan = await this.planner.planWithResolvedContext({
           worldKey: job.worldKey,

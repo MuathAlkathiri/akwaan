@@ -2808,6 +2808,7 @@ export class CandidateGeneratorService {
       seed: seedId,
       used: new Set(input.existingEntityIds ?? []),
       mechanicKey: input.context.mechanicKey,
+      freshOnly: Boolean(input.generationSpec?.automatic),
     });
     // A slot whose own template had no entry left drew one of another
     // template of its family: it is written in that template now — its fixed

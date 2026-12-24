@@ -1,6 +1,7 @@
 import { braveGateFor } from '../infrastructure/brave-rate-gate';
 import { serperGateFor } from '../infrastructure/serper-http';
 import { CreativePlannerError } from '../domain/creative-plan.types';
+import { familyBankEntityId } from '../domain/family-bank';
 import { ConfigService } from '@nestjs/config';
 import { TOP5_SLUG } from '../../world-content/domain/world-content.constants';
 import {
@@ -23,6 +24,7 @@ import {
   estimateGenerationPromptTokens,
 } from './candidate-generator.service';
 import { EngineJobAdminService } from './engine-job-admin.service';
+import { GenerationPlannerService } from './generation-planner.service';
 import { QUALITY_JUDGE_MAX_OUTPUT_TOKENS } from './quality-judge.service';
 
 // Other admin contract tests isolate authoring and budget behavior from MongoDB.
@@ -1971,5 +1973,234 @@ describe('Content Engine generator capability preflight & Generation Contract Fo
       expect(resultRecord.systemPrompt).toBeUndefined();
       expect(resultRecord.authorizationHeader).toBeUndefined();
     });
+  });
+});
+
+describe('automatic batches', () => {
+  const MECHANIC = 'read-your-opponent';
+  const family = (over: object = {}) => ({
+    familyKey: 'f',
+    name: 'عائلة لها بنك',
+    description: 'خمسة أسئلة ثابتة',
+    playerSolve: 'اعرف الجواب',
+    scopeKey: 'wordplay-letters',
+    worldKey: 'puzzles',
+    modality: 'text',
+    source: 'KNOWLEDGE.md',
+    mechanicFit: { [MECHANIC]: 'EXCELLENT' },
+    bank: ['a', 'b', 'c', 'd', 'e'].map((key) => ({ key, brief: key })),
+    ...over,
+  });
+  const made = (key: string, over: object = {}) => ({
+    draft: { metadata: { entityId: familyBankEntityId('f', key) } },
+    mechanicKeys: [MECHANIC],
+    ...over,
+  });
+  const automatic = (over: object = {}) => ({
+    ...request(MECHANIC),
+    automatic: { leaveOutFamilyKeys: ['x'] },
+    ...over,
+  });
+
+  /** The real planner over one Scope's families and history. */
+  const setUp = ({
+    families = [family()] as object[],
+    history = [made('a'), made('b')] as object[],
+    status = 'COMPLETE',
+  } = {}) => {
+    const { service, contexts } = build(MECHANIC);
+    Object.assign(contexts, {
+      resolveCanonicalFamiliesForScope: () => ({
+        version: 1,
+        worldKey: 'puzzles',
+        scopeKey: 'wordplay-letters',
+        digest: 'f'.repeat(64),
+        structuredSources: ['KNOWLEDGE.md'],
+        families,
+      }),
+    });
+    const planner = new GenerationPlannerService(
+      contexts as never,
+      {
+        getCoverage: async () => ({
+          worldKey: 'puzzles',
+          scopeKey: 'wordplay-letters',
+          totals: {},
+          families: {},
+          warnings: [],
+        }),
+      } as never,
+    );
+    const planned = jest.spyOn(planner, 'planWithResolvedContext');
+    const fallback = jest.spyOn(planner, 'plan');
+    const submit = jest.fn(async () => ({ jobId: 'job-1', created: true }));
+    Object.assign(service, {
+      planner,
+      jobs: { submit },
+      historicalScreen: {
+        createSession: () => ({ historicalRecords: history }),
+        loadHistoricalScope: async () => ({ status }),
+      },
+    });
+    return { service, contexts, planned, fallback, submit };
+  };
+
+  it('plans only what was never asked', async () => {
+    const { service, planned } = setUp();
+    const ready = await service.preflight(automatic());
+
+    expect(planned.mock.calls[0][0].scopeDiversityConstraints).toEqual({
+      forbiddenFamilyKeys: ['x'],
+      roomLeft: { f: { total: 3 } },
+    });
+    expect(ready).toMatchObject({
+      submissionReady: true,
+      generationSpec: { automatic: { leaveOutFamilyKeys: ['x'] } },
+      // Three slots, each searching for its facts.
+      estimatedSearches: 6,
+    });
+    expect(ready.generationPlan?.slots).toHaveLength(3);
+
+    expect(
+      await service.preflight(automatic({ targetCount: 4 })),
+    ).toMatchObject({
+      submissionReady: false,
+      blockedCode: 'BATCH_EXCEEDS_FAMILY_ROOM',
+      maxTargetCount: 3,
+    });
+  });
+
+  it('gives back what a service outage dropped', async () => {
+    const { service, planned } = setUp({
+      history: [made('a'), made('b', { serviceDropped: true })],
+    });
+    await service.preflight(automatic());
+    expect(
+      planned.mock.calls[0][0].scopeDiversityConstraints?.roomLeft,
+    ).toEqual({ f: { total: 4 } });
+  });
+
+  it('counts the verified numbers a family has left', async () => {
+    const { service, contexts, planned } = setUp({
+      families: [{ familyKey: 'gameplay-numbers' }],
+    });
+    contexts.resolve.mockReturnValue({
+      ...context('closest'),
+      worldKey: 'games',
+      scopeKey: 'gta',
+    });
+    planned.mockRejectedValue(new Error('seen enough'));
+    const records = jest.fn(() => [
+      { subject_en: 'Coquette', metric: 'store_price' },
+      { subject_en: 'Pariah', metric: 'store_price' },
+    ]);
+    Object.assign(service, { sourcedNumbers: { records } });
+
+    await expect(
+      service.preflight(automatic({ mechanicKey: 'closest' })),
+    ).rejects.toThrow('seen enough');
+    expect(records).toHaveBeenCalled();
+    expect(
+      planned.mock.calls[0][0].scopeDiversityConstraints?.roomLeft,
+    ).toEqual({ 'gameplay-numbers': { total: 2 } });
+  });
+
+  it('submits the plan it priced, and the job carries the mark', async () => {
+    const { service, submit } = setUp();
+    const { planDigest, generationPlan } = await service.preflight(automatic());
+    await service.submit(automatic({ planDigest }), {
+      actorId: 'autopilot',
+      actorEmail: 'autopilot',
+    });
+    expect(submit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        planDigest,
+        approvedPlan: generationPlan,
+        createdBy: 'autopilot',
+        generationSpec: expect.objectContaining({
+          automatic: { leaveOutFamilyKeys: ['x'] },
+        }),
+      }),
+    );
+  });
+
+  it.each([
+    ['says a Scope has no families', { families: [] }, 'NO_FAMILIES'],
+    [
+      'says its families are used up',
+      { history: ['a', 'b', 'c', 'd', 'e'].map((key) => made(key)) },
+      'ALL_FAMILIES_USED_UP',
+    ],
+    [
+      'says its history could not be read',
+      { status: 'PARTIAL' },
+      'HISTORICAL_INVENTORY_INCOMPLETE',
+    ],
+  ])('%s, before a submit is refused for it', async (_name, over, code) => {
+    const { service, submit } = setUp(over);
+    const refused = await service.preflight(automatic());
+    expect(refused).toMatchObject({
+      submissionReady: false,
+      blockedCode: code,
+    });
+    await expect(service.submit(automatic())).rejects.toMatchObject({
+      response: { code },
+    });
+    expect(submit).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [['usedUp', 'full', 'paused'], 'ALL_FAMILIES_USED_UP', 'usedUp-name'],
+    [['full', 'paused'], 'ALL_FAMILIES_FULL', 'full-name'],
+    [['paused'], 'ALL_FAMILIES_PAUSED', 'paused-name'],
+    [[], 'NO_FAMILIES', ''],
+  ])('names the first reason of %j in Arabic', async (states, code, name) => {
+    const { service, planned, fallback } = setUp();
+    planned.mockRejectedValue(
+      new CreativePlannerError(
+        'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC',
+        'raw english',
+        Object.fromEntries(
+          states.flatMap((state) => [
+            [`${state}FamilyKeys`, [`${state}-key`]],
+            [
+              `${state}Families`,
+              [{ familyKey: `${state}-key`, name: `${state}-name` }],
+            ],
+          ]),
+        ),
+      ),
+    );
+    const refused = await service.preflight(automatic());
+    expect(refused.blockedCode).toBe(code);
+    expect(refused.blockedReason).toMatch(/[؀-ۿ]/);
+    expect(refused.blockedReason).toContain(name);
+    expect(refused.blockedReason).not.toContain('raw english');
+    expect(fallback).not.toHaveBeenCalled();
+  });
+
+  it('never prices a plan it could not resolve', async () => {
+    const { service, planned, fallback } = setUp();
+    planned.mockRejectedValue(
+      new CreativePlannerError('HISTORICAL_COVERAGE_INCOMPLETE', 'unread'),
+    );
+    await expect(service.preflight(automatic())).rejects.toThrow(
+      'HISTORICAL_COVERAGE_INCOMPLETE',
+    );
+    expect(fallback).not.toHaveBeenCalled();
+  });
+
+  it('plans a manual request as before', async () => {
+    const { service, planned } = setUp();
+    const ready = await service.preflight({
+      ...request(MECHANIC),
+      targetCount: 5,
+    });
+    expect(planned.mock.calls[0][0]).not.toHaveProperty(
+      'scopeDiversityConstraints',
+    );
+    // Five asked of a bank with three unused: still the owner's to decide.
+    expect(ready.submissionReady).toBe(true);
+    expect(ready.generationSpec).not.toHaveProperty('automatic');
   });
 });
