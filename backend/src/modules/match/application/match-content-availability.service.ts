@@ -15,7 +15,10 @@ import { MatchContentExhaustedError } from './content-exposure.service';
 import { MatchContentSelector } from './match-content-selection.service';
 import { MatchWorldCatalog } from './match-world.catalog';
 import { MatchContentPool } from './match-content-pool.service';
-import { replayRecordOrUndefined } from './match-replay-content';
+import {
+  replayRecordOrUndefined,
+  replayShownDeck,
+} from './match-replay-content';
 
 /** Open positions that cannot be played, by why. No key is in both sets. */
 export interface PositionContentState {
@@ -190,7 +193,9 @@ export class MatchContentAvailability {
       await this.contentPool.assertPlayableItems({
         occurrenceIndex: position.occurrenceIndex,
         worldId: position.worldId,
-        contentItemIds: record.contentItemIds,
+        // What the launch checks: a question drawn but never shown can be
+        // stopped later without closing the position.
+        contentItemIds: replayShownDeck(record),
         selectedScopeIds: match.selectedScopeIds(position.occurrenceIndex),
         challengeTypeId: position.challengeTypeId,
         usedContentItemIds: match.usedContentItemIds(position.occurrenceIndex),
