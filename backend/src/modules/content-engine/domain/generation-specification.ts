@@ -242,6 +242,17 @@ export interface GenerationSpecification {
    * price one plan and Submit run another.
    */
   readonly familyKeys?: readonly string[];
+  /**
+   * Present on a batch the server started by itself, once an hour
+   * (`engine-autopilot.service.ts`). Such a batch asks only for what its
+   * families never made, and ends rather than repeat a question or plan again.
+   */
+  readonly automatic?: AutomaticBatch;
+}
+
+export interface AutomaticBatch {
+  /** Families it may not draw from: turned down too often, or never by itself. */
+  readonly leaveOutFamilyKeys: readonly string[];
 }
 
 /** At most this many families may be named for one batch. */
@@ -509,6 +520,12 @@ export const resolveOutputTokensPerCandidate = (
     : OUTPUT_TOKENS_PER_CANDIDATE;
 };
 
+/** Sorted for the hash, as `familyKeys` is: the order says nothing. */
+const automaticBatch = (automatic: AutomaticBatch): AutomaticBatch =>
+  Object.freeze({
+    leaveOutFamilyKeys: Object.freeze([...automatic.leaveOutFamilyKeys].sort()),
+  });
+
 export const freezeGenerationSpecification = (
   spec: GenerationSpecification,
 ): GenerationSpecification => {
@@ -547,6 +564,7 @@ export const freezeGenerationSpecification = (
     ...(spec.familyKeys?.length
       ? { familyKeys: Object.freeze([...spec.familyKeys].sort()) }
       : {}),
+    ...(spec.automatic ? { automatic: automaticBatch(spec.automatic) } : {}),
   });
 };
 
@@ -624,6 +642,7 @@ export const buildGenerationSpecification = (input: {
   generationModelOverride?: string;
   qualityModelOverride?: string | null;
   familyKeys?: unknown;
+  automatic?: AutomaticBatch | null;
 }): GenerationSpecification => {
   const maxBatchSize = resolveMaxBatchSize(input.config);
   const targetCount = validateTargetCount(input.targetCount, maxBatchSize);
@@ -703,6 +722,7 @@ export const buildGenerationSpecification = (input: {
     ),
     ...(batchIntentId ? { batchIntentId } : {}),
     ...(familyKeys ? { familyKeys } : {}),
+    ...(input.automatic ? { automatic: input.automatic } : {}),
   });
 };
 
@@ -887,6 +907,8 @@ const canonicalSpecPayload = (spec: GenerationSpecification) => ({
   ...(spec.familyKeys?.length
     ? { familyKeys: [...spec.familyKeys].sort() }
     : {}),
+  // Likewise: a batch a person asked for hashes as it always did.
+  ...(spec.automatic ? { automatic: automaticBatch(spec.automatic) } : {}),
 });
 
 export const computeGenerationRequestHash = (

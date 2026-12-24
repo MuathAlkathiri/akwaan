@@ -440,6 +440,7 @@ export function allocateCreativeSlots(
   const pausedFamilyKeys: string[] = [];
   const unsupportedEvidenceFamilyKeys: string[] = [];
   const fullFamilyKeys: string[] = [];
+  const usedUpFamilyKeys: string[] = [];
 
   for (const fam of allFamilies) {
     const state = familyDrawState(fam, input.mechanicKey);
@@ -477,6 +478,12 @@ export function allocateCreativeSlots(
       continue;
     }
 
+    // Used up: its fixed list holds nothing this challenge has not made.
+    if (input.scopeConstraints?.roomLeft?.[fam.familyKey]?.total === 0) {
+      usedUpFamilyKeys.push(fam.familyKey);
+      continue;
+    }
+
     eligibleFamilies.push(fam);
   }
 
@@ -487,6 +494,8 @@ export function allocateCreativeSlots(
       {
         fullFamilyKeys,
         fullFamilies: describeFamilies(allFamilies, fullFamilyKeys),
+        usedUpFamilyKeys,
+        usedUpFamilies: describeFamilies(allFamilies, usedUpFamilyKeys),
         mechanicKey: input.mechanicKey,
         scopeKey: input.scopeKey,
       },
@@ -496,12 +505,16 @@ export function allocateCreativeSlots(
   if (eligibleFamilies.length === 0) {
     throw new CreativePlannerError(
       'NO_COMPATIBLE_FAMILIES_FOR_MECHANIC',
-      pausedFamilyKeys.length
-        ? `Every canonical family that fits mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" is paused (${pausedFamilyKeys.join(', ')})`
-        : unsupportedEvidenceFamilyKeys.length
-          ? `No compatible family has authorable evidence for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" (${unsupportedEvidenceFamilyKeys.join(', ')})`
-          : `No compatible canonical families found for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}"`,
+      usedUpFamilyKeys.length
+        ? `Every family that fits mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" has made all the questions its list holds (${usedUpFamilyKeys.join(', ')})`
+        : pausedFamilyKeys.length
+          ? `Every canonical family that fits mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" is paused (${pausedFamilyKeys.join(', ')})`
+          : unsupportedEvidenceFamilyKeys.length
+            ? `No compatible family has authorable evidence for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}" (${unsupportedEvidenceFamilyKeys.join(', ')})`
+            : `No compatible canonical families found for mechanic "${input.mechanicKey}" in scope "${input.scopeKey}"`,
       {
+        usedUpFamilyKeys,
+        usedUpFamilies: describeFamilies(allFamilies, usedUpFamilyKeys),
         pausedFamilyKeys,
         pausedFamilies: describeFamilies(allFamilies, pausedFamilyKeys),
         unsupportedEvidenceFamilyKeys,
@@ -622,11 +635,16 @@ export function allocateCreativeSlots(
     // refused with FAMILY_BANK_EXHAUSTED before any spend (Music, levantine
     // «وين تقع على الخط؟», 3 entries: about half of all 10-slot batches,
     // 2026-12-14). So a batch never asks a bank for more than it holds.
+    //
+    // `roomLeft` is what an automatic batch may ask for: the part of a fixed
+    // list this challenge has not made yet.
     const room = Math.min(
       fam.capacity !== undefined
         ? Math.max(0, fam.capacity - humanApprovedCount)
         : Number.POSITIVE_INFINITY,
       familyBankRoom(fam, input.mechanicKey),
+      input.scopeConstraints?.roomLeft?.[fam.familyKey]?.total ??
+        Number.POSITIVE_INFINITY,
     );
     if (!input.scopeConstraints?.exactFamilyDistribution) {
       maxAllowedSlots = Math.min(maxAllowedSlots, room);
@@ -772,6 +790,8 @@ export function allocateCreativeSlots(
       rng,
       input.mechanicKey,
       input.count,
+      input.scopeConstraints?.roomLeft?.[selectedWf.family.familyKey]
+        ?.byVariant,
     );
     if (variant) {
       (variantsUsedInBatch[selectedWf.family.familyKey] ??= []).push(
@@ -819,6 +839,11 @@ export function allocateCreativeSlots(
   if (fullFamilyKeys.length > 0) {
     diagnostics.push(
       `FAMILIES_FULL: ${fullFamilyKeys.length} family(ies) hold all the approved items their templates can carry and were not drawn: ${fullFamilyKeys.join(', ')}`,
+    );
+  }
+  if (usedUpFamilyKeys.length > 0) {
+    diagnostics.push(
+      `FAMILIES_USED_UP: ${usedUpFamilyKeys.length} family(ies) made every question their fixed list holds and were not drawn: ${usedUpFamilyKeys.join(', ')}`,
     );
   }
   if (recentRuleRelaxed) {
@@ -1073,8 +1098,9 @@ function pickVariant(
   rng: () => number,
   mechanicKey: string,
   batchCount = 1,
+  roomLeft?: Readonly<Record<string, number>>,
 ): FamilyVariant | undefined {
-  const variants = (family.variants ?? []).filter(
+  const drawable = (family.variants ?? []).filter(
     (variant) =>
       !isVariantPausedFor(variant, mechanicKey) &&
       canAuthorFamilyEvidence(
@@ -1083,7 +1109,17 @@ function pickVariant(
         variant.closestSliderMode ?? family.closestSliderMode,
       ),
   );
-  if (variants.length === 0) return undefined;
+  if (drawable.length === 0) return undefined;
+  // A template whose own records are all taken by this batch is passed over,
+  // while another has some.
+  const withRecords = roomLeft
+    ? drawable.filter(
+        (variant) =>
+          usedInBatch.filter((key) => key === variant.key).length <
+          (roomLeft[variant.key] ?? Number.POSITIVE_INFINITY),
+      )
+    : drawable;
+  const variants = withRecords.length > 0 ? withRecords : drawable;
   // A template with a share takes its turn only when the draw lets it: the
   // rotation would otherwise give it an equal turn whatever its share.
   const rationed = variants.some((variant) => variant.share !== undefined);

@@ -12,6 +12,7 @@ import {
   seedIntegrationFixtures,
 } from '../fixtures/integration.fixture';
 import { loginForToken } from '../helpers/auth-helper';
+import { giveMatchTokens } from '../helpers/match-tokens';
 import { PresentationReady } from '../../src/modules/live-game-sessions/application/gameplay-runtime.lifecycle';
 import {
   ChallengeAnswerMode,
@@ -114,6 +115,7 @@ describe('Match Top 5 integration', () => {
     });
     token = await loginForToken(app, fixtureCredentials.admin);
     controllerId = await currentUserId();
+    await giveMatchTokens(app, controllerId);
     ({ worldId, contentItemId, scopeIds, classicWorldId, classicScopeIds } =
       await seedWorld());
   }, 60_000);

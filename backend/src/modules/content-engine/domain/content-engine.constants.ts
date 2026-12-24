@@ -70,6 +70,13 @@ export const ENGINE_FACT_ASSESSMENT_MODEL = 'ENGINE_FACT_ASSESSMENT_MODEL';
 export const CONTENT_ENGINE_ENABLED = 'CONTENT_ENGINE_ENABLED';
 
 /**
+ * The server's switch for the hourly automatic generation. Off by default, and
+ * not enough by itself: the owner's own switch in the engine page must be on
+ * too. With either off, no batch starts without a person.
+ */
+export const ENGINE_AUTOPILOT_ENABLED = 'ENGINE_AUTOPILOT_ENABLED';
+
+/**
  * Candidate media enrichment (roadmap §30.22 Track B). Off by default, and
  * nothing in Phase 1 reads it to spend: it exists so a later stage has one
  * switch that is already known to default closed.

@@ -149,11 +149,27 @@ import { EngineJobQueueService } from './application/engine-job-queue.service';
 import { EngineInventoryService } from './application/engine-inventory.service';
 import { LaunchRequirementsReader } from './application/launch-requirements.reader';
 import { EngineAcceptanceService } from './application/engine-acceptance.service';
+import { EngineAutopilotService } from './application/engine-autopilot.service';
+import { EngineAutopilotStore } from './application/engine-autopilot.store';
+import { EngineAutopilotSweeper } from './application/engine-autopilot.sweeper';
 import { EngineOverviewReaderService } from './application/engine-overview.reader';
 import { ENGINE_OVERVIEW_READER } from '../admin-overview/domain/overview';
+import { ContentEngineAutopilotController } from './presentation/content-engine-autopilot.controller';
 import { ContentEngineInventoryController } from './presentation/content-engine-inventory.controller';
 import { ContentEngineJobsController } from './presentation/content-engine-jobs.controller';
 import { ContentEngineReviewController } from './presentation/content-engine-review.controller';
+import {
+  EngineAutopilotHoldDocument,
+  EngineAutopilotHoldSchema,
+} from './schemas/engine-autopilot-hold.schema';
+import {
+  EngineAutopilotRoundDocument,
+  EngineAutopilotRoundSchema,
+} from './schemas/engine-autopilot-round.schema';
+import {
+  EngineAutopilotSettingsDocument,
+  EngineAutopilotSettingsSchema,
+} from './schemas/engine-autopilot-settings.schema';
 import {
   EngineBudgetDocument,
   EngineBudgetSchema,
@@ -227,6 +243,19 @@ import {
         name: EngineSearchCacheDocument.name,
         schema: EngineSearchCacheSchema,
       },
+      // The hourly automatic generation: its settings, its hours, its holds.
+      {
+        name: EngineAutopilotSettingsDocument.name,
+        schema: EngineAutopilotSettingsSchema,
+      },
+      {
+        name: EngineAutopilotRoundDocument.name,
+        schema: EngineAutopilotRoundSchema,
+      },
+      {
+        name: EngineAutopilotHoldDocument.name,
+        schema: EngineAutopilotHoldSchema,
+      },
     ]),
     // Explicit, though global in the app: the engine's media ingestion needs
     // the R2 mirror token even where the module is compiled on its own.
@@ -238,6 +267,7 @@ import {
     ContentEngineReviewController,
     ContentEngineJobsController,
     ContentEngineInventoryController,
+    ContentEngineAutopilotController,
     ContentEngineMediaLibraryController,
     YoutubeProbeController,
     ContentEngineAnswerAliasController,
@@ -326,6 +356,9 @@ import {
     EngineInventoryService,
     LaunchRequirementsReader,
     EngineAcceptanceService,
+    EngineAutopilotService,
+    EngineAutopilotStore,
+    EngineAutopilotSweeper,
     { provide: ENGINE_OVERVIEW_READER, useClass: EngineOverviewReaderService },
     AuthoringContextService,
     CandidateGeneratorService,

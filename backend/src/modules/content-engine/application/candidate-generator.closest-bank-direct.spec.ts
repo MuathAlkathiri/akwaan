@@ -7,7 +7,14 @@ import { DeterministicScreenService } from './deterministic-screen.service';
 import { GenerationPlannerService } from './generation-planner.service';
 import { parseFamilyBlock } from '../domain/canonical-families';
 import { evaluateFamilyCompliance } from '../domain/family-compliance.policy';
-import { verifyBankDirectCandidate } from '../domain/family-bank';
+import {
+  familyBankEntityId,
+  verifyBankDirectCandidate,
+} from '../domain/family-bank';
+import {
+  buildGenerationSpecification,
+  type AutomaticBatch,
+} from '../domain/generation-specification';
 import * as pinnedClips from '../domain/voice-mimic-clips.data';
 import {
   pinnedVoiceMimicEntityId,
@@ -299,6 +306,8 @@ async function run(input: {
   existingEntityIds?: string[];
   /** Absent: music / saudi-music. */
   target?: { worldKey: string; scopeKey: string };
+  /** Given (null for a manual batch): the batch carries its specification. */
+  automatic?: AutomaticBatch | null;
 }) {
   const target = input.target ?? { worldKey: 'music', scopeKey: SCOPE };
   const families = input.families ?? familiesOf();
@@ -344,6 +353,16 @@ async function run(input: {
     context,
     count: slots.length,
     existingEntityIds: input.existingEntityIds,
+    ...(input.automatic === undefined
+      ? {}
+      : {
+          generationSpec: buildGenerationSpecification({
+            config,
+            context,
+            targetCount: slots.length,
+            automatic: input.automatic,
+          }),
+        }),
     generationPlan: {
       ...new GenerationPlannerService().plan({
         worldKey: target.worldKey,
@@ -462,6 +481,21 @@ describe('«مين أقرب» Bank-Direct: a position line and a year between re
       rightAnchor: 'الحديثة',
     });
   }, 60000);
+
+  it('repeats a used-up bank for a person, and never by itself', async () => {
+    const batch = {
+      slots: [TIMELINE, TIMELINE],
+      existingEntityIds: ['song-a-on-the-line', 'song-b-on-the-line'].map(
+        (key) => familyBankEntityId('era-timeline', key),
+      ),
+    };
+    const { stored, generateText } = await run({ ...batch, automatic: null });
+    expect(stored).toHaveLength(2);
+    expect(generateText).not.toHaveBeenCalled();
+    await expect(
+      run({ ...batch, automatic: { leaveOutFamilyKeys: [] } }),
+    ).rejects.toMatchObject({ code: 'FAMILY_BANK_EXHAUSTED' });
+  });
 
   it('keeps a batch on the model when an entry lacks the readings an anchored slider needs', async () => {
     const { stored, generateText, reserve } = await run({

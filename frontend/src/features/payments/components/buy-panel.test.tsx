@@ -45,7 +45,10 @@ function renderPanel(catalogue: Record<string, unknown>) {
 async function submitCode(code: string) {
   const field = await screen.findByLabelText("كود خصم أو هدية");
   fireEvent.change(field, { target: { value: code } });
-  fireEvent.click(screen.getByRole("button", { name: "تطبيق" }));
+  // The button stays disabled while the first price loads, and ignores a press.
+  const apply = screen.getByRole("button", { name: "تطبيق" });
+  await waitFor(() => expect(apply).toBeEnabled());
+  fireEvent.click(apply);
 }
 
 const giftUnknown = Object.assign(new Error("404"), {
