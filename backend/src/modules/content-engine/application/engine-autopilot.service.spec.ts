@@ -465,6 +465,13 @@ describe('EngineAutopilotService', () => {
     });
     await w.service.cancelOpen();
     expect(w.jobs.requestCancellation.mock.calls).toEqual([['waits']]);
+    // The server key stops that one too.
+    await w.service.cancelOpen({ running: true });
+    expect(w.jobs.requestCancellation.mock.calls).toEqual([
+      ['waits'],
+      ['began'],
+      ['waits'],
+    ]);
   });
 
   it('a stopped family is left out', async () => {

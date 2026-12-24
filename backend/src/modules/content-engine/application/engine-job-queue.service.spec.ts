@@ -1,3 +1,4 @@
+import type { ConfigService } from '@nestjs/config';
 import { EngineLeaseRecoverySweeper } from './engine-lease-recovery.sweeper';
 import { EngineJobQueueService } from './engine-job-queue.service';
 import type { EngineBudgetService } from './engine-budget.service';
@@ -20,18 +21,18 @@ const flush = async () => {
   for (let i = 0; i < 20; i += 1) await Promise.resolve();
 };
 
-const setup = (rows: Row[], { enabled = true } = {}) => {
+const setup = (rows: Row[], { enabled = true, serverKey = '' } = {}) => {
   const ends = new Map<string, (status: string, reason?: string) => void>();
   const started: string[] = [];
   const row = (jobId: string) => rows.find((item) => item.jobId === jobId)!;
   const jobs = {
     enabled: () => enabled,
-    nextQueued: async (adminId: string) => {
+    nextQueued: jest.fn(async (adminId: string) => {
       const next = rows.find(
         (item) => item.admin === adminId && item.status === 'queued',
       );
       return next ? { jobId: next.jobId, createdByEmail: null } : null;
-    },
+    }),
     hasRunning: async (adminId: string) =>
       rows.some((item) => item.admin === adminId && item.status === 'leased'),
     adminsWithQueuedJobs: async () => [
@@ -65,6 +66,7 @@ const setup = (rows: Row[], { enabled = true } = {}) => {
     new EngineJobQueueService(
       jobs as unknown as GenerationJobService,
       orchestrator,
+      { get: () => serverKey } as unknown as ConfigService,
     );
   const end = async (jobId: string, status: string, reason?: string) => {
     ends.get(jobId)!(status, reason);
@@ -161,6 +163,17 @@ describe('EngineJobQueueService', () => {
     ]);
     expect(await queue.startAll()).toEqual([]);
     expect(started).toEqual([]);
+  });
+
+  it('the server key stops automatic batches only', async () => {
+    const rows = () => [queued('auto', 'autopilot'), queued('mine')];
+    const off = setup(rows());
+    expect(await off.queue.startNext('autopilot')).toBeNull();
+    expect(off.jobs.nextQueued).not.toHaveBeenCalled();
+    expect(await off.queue.startNext('owner')).toBe('mine');
+
+    const on = setup(rows(), { serverKey: 'true' });
+    expect(await on.queue.startAll()).toEqual(['auto', 'mine']);
   });
 
   it('starts nothing with the engine off, for no admin, or on the way out', async () => {

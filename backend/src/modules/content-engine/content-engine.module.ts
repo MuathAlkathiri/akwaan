@@ -151,6 +151,7 @@ import { LaunchRequirementsReader } from './application/launch-requirements.read
 import { EngineAcceptanceService } from './application/engine-acceptance.service';
 import { EngineAutopilotService } from './application/engine-autopilot.service';
 import { EngineAutopilotStore } from './application/engine-autopilot.store';
+import { EngineAutopilotSweeper } from './application/engine-autopilot.sweeper';
 import { EngineOverviewReaderService } from './application/engine-overview.reader';
 import { ENGINE_OVERVIEW_READER } from '../admin-overview/domain/overview';
 import { ContentEngineInventoryController } from './presentation/content-engine-inventory.controller';
@@ -355,6 +356,7 @@ import {
     EngineAcceptanceService,
     EngineAutopilotService,
     EngineAutopilotStore,
+    EngineAutopilotSweeper,
     { provide: ENGINE_OVERVIEW_READER, useClass: EngineOverviewReaderService },
     AuthoringContextService,
     CandidateGeneratorService,

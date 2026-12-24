@@ -134,10 +134,14 @@ export class EngineAutopilotService {
     return result;
   }
 
-  /** Takes back the automatic batches that have not begun. */
-  async cancelOpen(): Promise<void> {
+  /**
+   * Takes back the automatic batches that have not begun; with `running`, asks
+   * those that have to stop at their next step too.
+   */
+  async cancelOpen(options: { running?: boolean } = {}): Promise<void> {
     for (const { jobId, running } of await this.store.openBatches()) {
-      if (!running) await this.jobs.requestCancellation(jobId);
+      if (running && !options.running) continue;
+      await this.jobs.requestCancellation(jobId);
     }
   }
 
