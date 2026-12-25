@@ -1,0 +1,12 @@
+[
+  "features/live-game-session/components/first-note-clue.tsx",
+  "features/live-game-session/components/first-note.module.css",
+  "features/live-game-session/components/first-note-gameplay-panel.tsx",
+  "features/live-game-session/components/first-note-phone-screen.tsx",
+  "features/live-game-session/components/first-note-player.tsx",
+  "features/live-game-session/components/first-note-tv-screen.tsx",
+  "features/live-game-session/components/phone-look.ts",
+  "features/live-game-session/match/components/first-note-result-recap.tsx",
+  "features/live-game-session/match/components/podium-result.tsx",
+  "features/live-game-session/match/components/underlined-title.tsx"
+]
