@@ -62,6 +62,12 @@ export interface NotDuplicateStep {
 export type MediaRightsStatus =
   "UNKNOWN" | "PENDING" | "CLEARED" | "BLOCKED" | "EXPIRED";
 
+/** A part of a recording, in seconds. */
+export interface ClipWindow {
+  startSeconds: number;
+  durationSeconds: number;
+}
+
 export interface CandidateMediaSlot {
   slotKey: string;
   purpose: "gameplay" | "decorative";
@@ -86,6 +92,8 @@ export interface CandidateMediaSlot {
     byteSize?: number;
     actorId?: string;
     libraryEntryId?: string;
+    /** The part of the recording this clip is. */
+    clip?: ClipWindow;
   } | null;
   rights?: {
     status: MediaRightsStatus;
@@ -118,6 +126,9 @@ export interface CandidateMediaSlot {
     downloadUrl: string;
     title: string;
     startSeconds?: number;
+    durationSeconds?: number;
+    /** The admin who chose it, or `engine:listen`. */
+    chosenBy?: string;
     chosenAt: string;
   } | null;
   visualCheck?: MediaVisualCheck | null;

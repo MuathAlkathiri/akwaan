@@ -2,27 +2,36 @@
 """Bring the YouTube clips a reviewer chose in Admin, and send them up.
 
 The API host is refused YouTube's media, so the Content Engine only searches
-there. A reviewer picks a result on the candidate; this tool, run on the
-owner's machine, reads the waiting list, fetches each recording's sound with
-yt-dlp and uploads it to the candidate's slot. The server cuts the clip.
+there. The engine or a reviewer picks a result on the candidate; this tool, run
+on the owner's machine, reads the waiting list, fetches each recording's sound
+with yt-dlp and uploads it to the candidate's slot. The server cuts the clip.
+When the clip's exact start and length are known, the whole recording is kept
+here for a day and only a short window around the clip goes up, so moving a
+clip by a second takes a moment.
 
+    python3 ai/scripts/fetch_youtube_audio.py --link     # once: see below
     python3 ai/scripts/fetch_youtube_audio.py            # staging
     python3 ai/scripts/fetch_youtube_audio.py --dry-run  # list only
-    python3 ai/scripts/fetch_youtube_audio.py --api https://<host> --keychain-service <name>
     python3 ai/scripts/fetch_youtube_audio.py --install-service    # watch in the background
     python3 ai/scripts/fetch_youtube_audio.py --uninstall-service
     # production, beside staging's service (its own label, log and token):
-    python3 ai/scripts/fetch_youtube_audio.py --api https://akwaan-api.onrender.com \
-        --keychain-service akwaan-prod-admin-token --install-service
+    python3 ai/scripts/fetch_youtube_audio.py --api https://akwaan-api.onrender.com --link
+    python3 ai/scripts/fetch_youtube_audio.py --api https://akwaan-api.onrender.com --install-service
 
 Each API gets its own background service: staging keeps the original label
 and log, any other API's label and log carry its host, so installing or
 removing one never touches another.
 
-The admin token is read from the environment (AKWAAN_ADMIN_TOKEN) or the
-macOS Keychain (account `akwaan`) and is never printed. yt-dlp lives in its
-own virtualenv under ~/.cache/akwaan and is upgraded on every run, because an
-old yt-dlp stops working against YouTube within weeks. Needs ffmpeg and node.
+`--link` makes this machine's own token for one API, keeps it in the macOS
+Keychain (account `akwaan`) and prints a code to paste in Admin («خدمة
+المقاطع»). The code is not the token and opens nothing. The token does not
+expire, opens only the few routes this tool uses, and stops the moment an
+Admin revokes it. An Admin sign-in token also works, from AKWAAN_ADMIN_TOKEN or
+another Keychain item (`--keychain-service`). No token is ever printed.
+
+yt-dlp lives in its own virtualenv under ~/.cache/akwaan and is upgraded on
+every run, because an old yt-dlp stops working against YouTube within weeks.
+Needs ffmpeg and node.
 
 It also prepares voice clips. For each voice question waiting in Admin
 (`pending-voice-preparations`) it fetches the first 180 s of the top 3
@@ -46,9 +55,11 @@ production) to pick up the preparation.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -60,9 +71,12 @@ import uuid
 from pathlib import Path
 
 DEFAULT_API = "https://akwaan-api-staging.onrender.com"
-DEFAULT_KEYCHAIN_SERVICE = "akwaan-staging-admin-token"
 KEYCHAIN_ACCOUNT = "akwaan"
 VENV = Path.home() / ".cache" / "akwaan" / "yt-dlp-venv"
+#: Whole recordings, kept for a day so a clip can be moved without a new download.
+RECORDINGS = Path.home() / ".cache" / "akwaan" / "recordings"
+KEPT_RECORDINGS = 8
+KEEP_RECORDING_SECONDS = 24 * 3600
 VIDEO_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 #: With no start from the reviewer the server listens for the voice in this much.
 DEFAULT_SECONDS = 150
@@ -75,6 +89,15 @@ MAX_END_SECONDS = 600
 LATE_LEAD_SECONDS = 15
 #: Refusals of an upload that sending the same file again cannot change.
 FINAL_UPLOAD_STATUSES = (413, 422)
+#: The server turning this machine away: no clip is to blame.
+REFUSED_STATUSES = (401, 403)
+#: The candidate moved on while the clip was on its way: read again, send again.
+CONFLICT_TRIES = 3
+#: An outage is tried again after 1, 2, 4… minutes, this many times in all.
+MAX_TRIES = 6
+RETRY_SECONDS = 60
+#: An exact clip goes up with this much around it; the server makes the cut.
+WINDOW_ROOM_SECONDS = 1
 #: The upload route takes 5 MB.
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
@@ -123,6 +146,13 @@ def plan_section(start_seconds: int | None) -> tuple[int, int, int]:
     return 0, end, (96 if end <= 380 else 64)
 
 
+def plan_window(start_seconds: float, duration_seconds: float) -> tuple[int, int]:
+    """(first second, whole seconds) of the window that holds an exact clip."""
+    first = max(0, int(start_seconds) - WINDOW_ROOM_SECONDS)
+    last = -int(-(start_seconds + duration_seconds + WINDOW_ROOM_SECONDS) // 1)
+    return first, last - first
+
+
 class FetchFailure(RuntimeError):
     """The clip cannot be brought; `reason` is what the slot is told."""
 
@@ -156,6 +186,39 @@ def multipart(fields: dict[str, str], filename: str, data: bytes) -> tuple[bytes
     return b"".join(parts), f"multipart/form-data; boundary={boundary}"
 
 
+def host_slug(api: str) -> str:
+    host = re.sub(r"^https?://", "", api.rstrip("/")).split("/")[0]
+    return re.sub(r"[^a-z0-9]+", "-", host.lower()).strip("-")
+
+
+def keychain_service_of(api: str) -> str:
+    """The Keychain item that holds this machine's token for one API."""
+    name = "staging" if api.rstrip("/") == DEFAULT_API else host_slug(api)
+    return f"akwaan-{name}-fetch-token"
+
+
+def link(api: str, service: str) -> None:
+    """Make this machine's token for one API and print the code Admin needs."""
+    token = "akf_" + secrets.token_urlsafe(32)
+    # Typed to `security`, not passed to it: a command line is public here.
+    subprocess.run(
+        ["security", "-i"],
+        input=f"add-generic-password -U -a {KEYCHAIN_ACCOUNT} -s {service} -w {token}\n",
+        capture_output=True,
+        text=True,
+    )
+    kept = subprocess.run(
+        ["security", "find-generic-password", "-a", KEYCHAIN_ACCOUNT, "-s", service, "-w"],
+        capture_output=True,
+        text=True,
+    )
+    if kept.returncode != 0 or kept.stdout.strip() != token:
+        raise SystemExit("The Keychain did not keep the token; nothing was linked.")
+    print(f"Token kept in the Keychain as '{service}' for {api}.")
+    print("Paste this code in Admin, under «خدمة المقاطع»:")
+    print(hashlib.sha256(token.encode()).hexdigest())
+
+
 def read_token(service: str) -> str:
     token = os.environ.get("AKWAAN_ADMIN_TOKEN", "").strip()
     if token:
@@ -168,7 +231,7 @@ def read_token(service: str) -> str:
     token = found.stdout.strip()
     if found.returncode != 0 or not token:
         raise SystemExit(
-            f"No admin token: set AKWAAN_ADMIN_TOKEN or add Keychain item '{service}' (account {KEYCHAIN_ACCOUNT})."
+            f"No token in the Keychain as '{service}': run this script with --link and paste the code in Admin."
         )
     return token
 
@@ -311,6 +374,19 @@ def speech_segments(python: str, paths: list[Path]) -> dict[str, list[dict]]:
     return json.loads(lines[-1]) if lines else {}
 
 
+def duration_of(file: Path) -> float:
+    probed = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(file)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    try:
+        return float((probed.stdout or "").strip())
+    except ValueError:
+        return 0.0
+
+
 def cut_clip(source: Path, start: float, target: Path) -> float:
     """Cut CLIP_SECONDS from `start`; its length, or 0 when too short to use."""
     subprocess.run(
@@ -323,16 +399,7 @@ def cut_clip(source: Path, start: float, target: Path) -> float:
         check=True,
         timeout=120,
     )
-    probed = subprocess.run(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(target)],
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    try:
-        seconds = float((probed.stdout or "").strip())
-    except ValueError:
-        return 0
+    seconds = duration_of(target)
     return seconds if seconds >= MIN_CLIP_SECONDS else 0
 
 
@@ -389,8 +456,81 @@ def fetch_audio(
     return target, first
 
 
-def report_failure(api: str, token: str, item: dict, error: Exception) -> None:
-    """Take the slot out of waiting, so Admin says why and offers a new choice."""
+def forget_old_recordings() -> None:
+    """Keep the newest few of the last day; a part file of a dead run goes too."""
+    files = sorted(RECORDINGS.iterdir(), key=lambda file: file.stat().st_mtime, reverse=True)
+    for index, file in enumerate(files):
+        if index >= KEPT_RECORDINGS or time.time() - file.stat().st_mtime > KEEP_RECORDING_SECONDS:
+            file.unlink(missing_ok=True)
+
+
+def whole_recording(ytdlp: str, video_id: str) -> Path:
+    """The video's sound as YouTube has it, downloaded once and kept for a day."""
+    RECORDINGS.mkdir(parents=True, exist_ok=True)
+    for kept in RECORDINGS.glob(f"{video_id}.*"):
+        if time.time() - kept.stat().st_mtime <= KEEP_RECORDING_SECONDS:
+            return kept
+    # Beside the cache, then moved in: another service never sees half a file.
+    with tempfile.TemporaryDirectory(prefix="akwaan-rec-") as temp:
+        result = subprocess.run(
+            [
+                ytdlp,
+                "--no-warnings",
+                "--no-playlist",
+                "--js-runtimes",
+                "node",
+                "-f",
+                "bestaudio/best",
+                # A file's age here is how long ago it was fetched.
+                "--no-mtime",
+                "-o",
+                str(Path(temp) / f"{video_id}.%(ext)s"),
+                f"https://www.youtube.com/watch?v={video_id}",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=900,
+        )
+        found = [file for file in Path(temp).glob(f"{video_id}.*") if file.suffix != ".part"]
+        if result.returncode != 0 or not found:
+            last = (result.stderr.strip().splitlines() or ["no output"])[-1]
+            raise RuntimeError(f"yt-dlp: {last[:300]}")
+        target = RECORDINGS / found[0].name
+        shutil.move(str(found[0]), str(target))
+    forget_old_recordings()
+    return target
+
+
+def cut_window(source: Path, first: int, seconds: int, target: Path) -> float:
+    """Cut `seconds` from `first` as MP3; how long the cut really is."""
+    subprocess.run(
+        [
+            "ffmpeg", "-nostdin", "-v", "error", "-y",
+            "-ss", str(first), "-t", str(seconds), "-i", str(source),
+            "-vn", "-b:a", "160k", str(target),
+        ],
+        capture_output=True,
+        timeout=300,
+    )
+    return duration_of(target) if target.exists() else 0.0
+
+
+def fetch_exact(ytdlp: str, item: dict, folder: Path) -> tuple[Path, int]:
+    """(a short file that holds the clip, the second of the video it begins at)."""
+    start, duration = float(item["startSeconds"]), float(item["durationSeconds"])
+    first, seconds = plan_window(start, duration)
+    source = whole_recording(ytdlp, item["videoId"])
+    target = folder / f"{item['videoId']}-window.mp3"
+    if first + cut_window(source, first, seconds, target) <= start:
+        raise FetchFailure(f"start {start:g}s is past the end of the video", "START_BEYOND_RECORDING")
+    return target, first
+
+
+def report_failure(api: str, token: str, item: dict, error: Exception) -> bool:
+    """Take the slot out of waiting, so Admin says why and offers a new choice.
+
+    False when the server could not be told: the slot still waits.
+    """
     body = json.dumps(
         {
             "expectedMediaReviewRevision": item.get("expectedMediaReviewRevision"),
@@ -408,10 +548,13 @@ def report_failure(api: str, token: str, item: dict, error: Exception) -> None:
             body,
             "application/json",
         )
+        return True
     except Exception as unreported:
-        # 409: the slot already stopped waiting, or another clip was chosen.
-        if getattr(unreported, "status", None) != 409:
-            print(f"  could not tell the server: {str(unreported)[:200]}", flush=True)
+        # 409: the slot already stopped waiting, or it changed and is listed again.
+        if getattr(unreported, "status", None) == 409:
+            return True
+        print(f"  could not tell the server: {str(unreported)[:200]}", flush=True)
+        return False
 
 
 SERVICE_LABEL = "com.akwaan.youtube-fetch"
@@ -427,8 +570,7 @@ def service_paths(api: str) -> dict:
     an existing service is not orphaned. Any other API is told apart by its
     host, so a production service runs beside staging's instead of replacing it.
     """
-    host = re.sub(r"^https?://", "", api.rstrip("/")).split("/")[0]
-    suffix = "" if api.rstrip("/") == DEFAULT_API else "." + re.sub(r"[^a-z0-9]+", "-", host.lower()).strip("-")
+    suffix = "" if api.rstrip("/") == DEFAULT_API else "." + host_slug(api)
     label = SERVICE_LABEL + suffix
     tail = suffix.replace(".", "-")
     return {
@@ -442,14 +584,60 @@ UPGRADE_EVERY_SECONDS = 6 * 3600
 
 
 def attempt_key(item: dict) -> tuple:
-    """What was tried: choosing again, or another start, is a new attempt."""
-    return (item.get("candidateId"), item.get("slotKey"), item.get("downloadUrl"), item.get("startSeconds"))
+    """What was tried: choosing again, or another start or end, is a new attempt."""
+    return tuple(item.get(key) for key in ("candidateId", "slotKey", "downloadUrl", "startSeconds", "durationSeconds"))
 
 
-def run_pass(api: str, token: str, ytdlp_of, skipped: set, quiet: bool) -> tuple[int, int]:
-    """Fetch and upload everything waiting once. Returns (attached, failed)."""
-    waiting = call(api, token, "GET", "/admin/content-engine/pending-media-fetches").get("data", [])
-    waiting = [item for item in waiting if attempt_key(item) not in skipped]
+def waiting_fetches(api: str, token: str) -> list:
+    return call(api, token, "GET", "/admin/content-engine/pending-media-fetches").get("data", [])
+
+
+class NoLongerWaiting(Exception):
+    """The slot was filled, decided or given another choice meanwhile."""
+
+
+def send_recording(api: str, token: str, item: dict, audio: Path, section_start: int) -> None:
+    """Upload to the slot. Refused as out of date, look at the slot again and resend."""
+    revision = item["expectedMediaReviewRevision"]
+    for attempt in range(1, CONFLICT_TRIES + 1):
+        fields = {"expectedMediaReviewRevision": str(revision), "derivedFromUrl": item["downloadUrl"]}
+        if section_start:
+            fields["sectionStartSeconds"] = str(section_start)
+        body, content_type = multipart(fields, audio.name, audio.read_bytes())
+        path = f"/admin/content-engine/candidates/{item['candidateId']}/media/{item['slotKey']}/asset"
+        try:
+            call(api, token, "POST", path, body, content_type)
+            return
+        except ApiError as error:
+            if error.status != 409 or attempt == CONFLICT_TRIES:
+                raise
+        now = next((one for one in waiting_fetches(api, token) if attempt_key(one) == attempt_key(item)), None)
+        if now is None:
+            raise NoLongerWaiting()
+        revision = now["expectedMediaReviewRevision"]
+
+
+def try_later(retries: dict, key: tuple) -> bool:
+    """Books another try, each after a longer wait; False when they are used up."""
+    tries = retries.get(key, (0, 0.0))[0] + 1
+    retries[key] = (tries, time.time() + RETRY_SECONDS * 2 ** (tries - 1))
+    return tries < MAX_TRIES
+
+
+def run_pass(
+    api: str, token: str, ytdlp_of, skipped: set, quiet: bool, retries: dict | None = None
+) -> tuple[int, int]:
+    """Fetch and upload everything waiting once. Returns (attached, failed).
+
+    A clip ends in one of three ways: it is attached, the slot is told why not,
+    or it is tried again later (`retries`). It never just stops.
+    """
+    retries = {} if retries is None else retries
+    waiting = [
+        item
+        for item in waiting_fetches(api, token)
+        if attempt_key(item) not in skipped and retries.get(attempt_key(item), (0, 0.0))[1] <= time.time()
+    ]
     if not waiting:
         if not quiet:
             print("Nothing is waiting.")
@@ -459,43 +647,38 @@ def run_pass(api: str, token: str, ytdlp_of, skipped: set, quiet: bool) -> tuple
     with tempfile.TemporaryDirectory(prefix="akwaan-yt-") as temp:
         for item in waiting:
             label = item.get("song") or item.get("title") or item.get("candidateId")
-            video_id = item.get("videoId")
+            key = attempt_key(item)
             uploading = False
             try:
-                if not is_video_id(video_id):
+                if not is_video_id(item.get("videoId")):
                     raise RuntimeError("not a YouTube video id")
-                audio, section_start = fetch_audio(ytdlp_of(), video_id, item.get("startSeconds"), Path(temp))
-                fields = {
-                    "expectedMediaReviewRevision": str(item["expectedMediaReviewRevision"]),
-                    "derivedFromUrl": item["downloadUrl"],
-                }
-                if section_start:
-                    fields["sectionStartSeconds"] = str(section_start)
-                body, content_type = multipart(
-                    fields,
-                    audio.name,
-                    audio.read_bytes(),
-                )
+                start = item.get("startSeconds")
+                if start is not None and item.get("durationSeconds") is not None:
+                    audio, section_start = fetch_exact(ytdlp_of(), item, Path(temp))
+                else:
+                    audio, section_start = fetch_audio(
+                        ytdlp_of(), item["videoId"], None if start is None else int(start), Path(temp)
+                    )
                 uploading = True
-                call(
-                    api,
-                    token,
-                    "POST",
-                    f"/admin/content-engine/candidates/{item['candidateId']}/media/{item['slotKey']}/asset",
-                    body,
-                    content_type,
-                )
+                send_recording(api, token, item, audio, section_start)
                 audio.unlink(missing_ok=True)
+                retries.pop(key, None)
                 done += 1
                 print(f"  ok      {label}", flush=True)
+            except NoLongerWaiting:
+                print(f"  left    {label} (chosen or decided meanwhile)", flush=True)
             except Exception as error:  # one bad clip never stops the rest
+                status = getattr(error, "status", None)
+                if status in REFUSED_STATUSES:
+                    raise
                 failed += 1
-                # Not sent again as it is: the same recording fails the same way.
-                skipped.add(attempt_key(item))
                 print(f"  FAILED  {label}: {error}", flush=True)
                 # An upload lost to a deploy or the network is not the clip's fault.
-                if not uploading or getattr(error, "status", None) in FINAL_UPLOAD_STATUSES:
-                    report_failure(api, token, item, error)
+                if uploading and status not in FINAL_UPLOAD_STATUSES and try_later(retries, key):
+                    continue
+                # Not sent again as it is: the same recording fails the same way.
+                if report_failure(api, token, item, error) or not try_later(retries, key):
+                    skipped.add(key)
     return done, failed
 
 
@@ -700,7 +883,8 @@ def uninstall_service(api: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--api", default=DEFAULT_API, help="API origin (default: staging)")
-    parser.add_argument("--keychain-service", default=DEFAULT_KEYCHAIN_SERVICE)
+    parser.add_argument("--keychain-service", help="Keychain item with the token (default: the one --link makes)")
+    parser.add_argument("--link", action="store_true", help="make this machine's token and print its code for Admin")
     parser.add_argument("--dry-run", action="store_true", help="list what is waiting; fetch nothing")
     parser.add_argument("--watch", type=int, metavar="SECONDS", help="keep running, checking this often")
     parser.add_argument("--install-service", action="store_true", help="watch in the background from now on (macOS)")
@@ -715,13 +899,17 @@ def main(argv: list[str] | None = None) -> int:
     if args.uninstall_service:
         uninstall_service(api)
         return 0
-    token = read_token(args.keychain_service)
+    keychain_service = args.keychain_service or keychain_service_of(api)
+    if args.link:
+        link(api, keychain_service)
+        return 0
+    token = read_token(keychain_service)
     if args.install_service:
-        install_service(api, args.keychain_service, max(10, args.watch or 15))
+        install_service(api, keychain_service, max(10, args.watch or 15))
         return 0
 
     if args.dry_run:
-        waiting = call(api, token, "GET", "/admin/content-engine/pending-media-fetches").get("data", [])
+        waiting = waiting_fetches(api, token)
         print(f"{len(waiting)} clip(s) waiting on {api}")
         for item in waiting:
             print(f"  - {item.get('song') or item.get('title')}  [{item.get('videoId')}]")
@@ -763,18 +951,21 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if failed or unprepared else 0
 
     interval = max(10, args.watch)
+    retries: dict = {}
     print(f"Watching {api} every {interval}s", flush=True)
     while True:
         try:
             # Read each pass: a renewed token in the Keychain is picked up.
-            token = read_token(args.keychain_service)
+            token = read_token(keychain_service)
         except (Exception, SystemExit) as error:  # no token yet: try again
             print(f"  pass failed: {str(error)[:200]}", flush=True)
             time.sleep(interval)
             continue
         try:
-            run_pass(api, token, ytdlp_of, skipped, quiet=True)
+            run_pass(api, token, ytdlp_of, skipped, quiet=True, retries=retries)
         except (Exception, SystemExit) as error:  # offline, a deploy: try again
+            if getattr(error, "status", None) in REFUSED_STATUSES:
+                print("  the server refuses this machine: run --link and paste the code in Admin", flush=True)
             print(f"  pass failed: {str(error)[:200]}", flush=True)
         try:
             # After the chosen clips, which the owner is waiting for.

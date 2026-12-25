@@ -213,7 +213,12 @@ export function VoiceClipReview({
   };
 
   /** Today's YouTube choice, as the batch card makes it; the fetch tool brings it. */
-  const chooseResult = async (item: VoiceReviewItem, downloadUrl: string, startSeconds?: number) => {
+  const chooseResult = async (
+    item: VoiceReviewItem,
+    downloadUrl: string,
+    startSeconds?: number,
+    durationSeconds?: number,
+  ) => {
     const { candidate, slot } = item;
     if (!begin()) return;
     setError(candidate.candidateId, null);
@@ -222,6 +227,7 @@ export function VoiceClipReview({
         expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
         downloadUrl,
         ...(startSeconds !== undefined ? { startSeconds } : {}),
+        ...(durationSeconds !== undefined ? { durationSeconds } : {}),
       });
       decide(item, "chosen");
       setIndex(at + 1);
@@ -391,8 +397,8 @@ export function VoiceClipReview({
                   disabled={busy}
                   waiting={current.slot.pendingFetch?.downloadUrl === suggestion.downloadUrl}
                   waitingStart={current.slot.pendingFetch?.startSeconds}
-                  onChoose={(startSeconds) =>
-                    void chooseResult(current, suggestion.downloadUrl, startSeconds)
+                  onChoose={(startSeconds, durationSeconds) =>
+                    void chooseResult(current, suggestion.downloadUrl, startSeconds, durationSeconds)
                   }
                 />
               ))}

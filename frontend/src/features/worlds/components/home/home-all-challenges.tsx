@@ -20,8 +20,8 @@ const ChallengeStory = dynamic(() => import("./challenge-story"), {
 const PRESS_HOLD_MS = 1_200;
 
 /**
- * «كل التحديات»: every challenge that can be played now, and a short drawn
- * story of the one being read. Scrolling down the list turns the stories.
+ * «كل التحديات»: every challenge that can be played now, then those on their
+ * way marked «قريب», and a short drawn story of the one being read. Scrolling down the list turns the stories.
  */
 export function HomeAllChallenges({
   challenges,
@@ -89,6 +89,11 @@ export function HomeAllChallenges({
             className={styles.panel}
             style={{ "--panel": challengeColour(active) } as CSSProperties}
           >
+            {active.soon && (
+              <em data-testid="story-soon" className={styles.soon}>
+                قريب
+              </em>
+            )}
             {near && (
               <ChallengeStory
                 key={active.slug}
@@ -104,6 +109,7 @@ export function HomeAllChallenges({
               <button
                 type="button"
                 data-slug={challenge.slug}
+                data-soon={challenge.soon}
                 aria-current={challenge === active || undefined}
                 onClick={() => {
                   heldUntil.current = Date.now() + PRESS_HOLD_MS;
@@ -114,7 +120,8 @@ export function HomeAllChallenges({
                   { "--panel": challengeColour(challenge) } as CSSProperties
                 }
               >
-                {challenge.world ? (
+                {/* An announced World's own picture waits for its opening. */}
+                {challenge.world && !challenge.soon ? (
                   <WorldPlanet
                     world={challenge.world}
                     className={styles.picture}
@@ -123,6 +130,7 @@ export function HomeAllChallenges({
                   <i className={styles.picture} />
                 )}
                 <b>{challenge.name}</b>
+                {challenge.soon && <em className={styles.soon}>قريب</em>}
                 <span>
                   {challenge.world
                     ? worldTitle(challenge.world.name)

@@ -186,6 +186,22 @@ describe('evaluateCandidateMedia', () => {
       expect(codes(result.blockers)).toEqual(['MEDIA_REVIEW_REQUIRED']);
     });
 
+    it('blocks an approved asset that is about to be replaced', () => {
+      const result = evaluate([
+        heroSlot({
+          review: review('approved'),
+          pendingFetch: {
+            provider: 'youtube',
+            downloadUrl: 'https://www.youtube.com/watch?v=officialoff',
+            title: 't',
+            chosenBy: 'admin-1',
+            chosenAt: '2026-12-25T10:00:00.000Z',
+          },
+        }),
+      ]);
+      expect(codes(result.blockers)).toEqual(['MEDIA_FETCH_PENDING']);
+    });
+
     it('blocks a rejected asset', () => {
       const result = evaluate([heroSlot({ review: review('rejected') })]);
       expect(codes(result.blockers)).toEqual(['MEDIA_REVIEW_REJECTED']);
