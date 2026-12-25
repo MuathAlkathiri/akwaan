@@ -40,6 +40,7 @@ const LOOK_CHALLENGE_KEYS: ReadonlySet<string> = new Set([
   "read-your-opponent",
   "moving-xo",
   "combo",
+  "top-5",
 ]);
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */

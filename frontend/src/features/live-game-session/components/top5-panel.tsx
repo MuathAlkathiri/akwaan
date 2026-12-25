@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { LookStage } from "@/components/look/look-stage";
 import { runtimeScopeName } from "../match/components/scope-tab";
 import {
   useMobileParticipantId,
   useMobileSurface,
 } from "../match/components/mobile-gameplay-shell";
 import { useCountdownSurface } from "../match/components/countdown-presentation";
-import { useStageRayColor } from "../match/components/stage/stage-context";
+import {
+  useStageGlow,
+  useStageRayColor,
+} from "../match/components/stage/stage-context";
 import {
   challengeCountWindow,
   countStartOnDevice,
@@ -16,6 +20,7 @@ import {
   ChallengePhoneCount,
   ChallengeTvCount,
 } from "../match/components/stage/challenge-count-screens";
+import { TeamMascot } from "../match/components/stage/team-mascot";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { getMediaUrl } from "@/lib/api/media-url";
 import { useLiveSession } from "../hooks/live-session-context";
@@ -58,6 +63,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
   const phone = useMobileSurface();
   const participantId = useMobileParticipantId();
   const rayColor = useStageRayColor();
+  const glow = useStageGlow(rayColor);
   const countdownSurface = useCountdownSurface();
   const nowMs = useLiveSessionClock();
   // Presentational only: closes the window in which a decider could tap
@@ -87,6 +93,9 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
     play.cardNumber === 1 && !completed && serverNowMs !== undefined
       ? challengeCountWindow({ visibleFrom: play.visibleFrom, serverNowMs })
       : undefined;
+  // The count was seen here, so the first card comes in after it.
+  const sawCount = useRef(false);
+  if (countWindow) sawCount.current = true;
   // One team is full: «امتلأت أماكن …» until the server's `placingFrom`, then
   // the names left, one at a time, to the other team.
   const placingFromMs = play.placingFrom
@@ -190,8 +199,12 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
 
   // ── The phone ────────────────────────────────────────────────────────────
   if (phone) {
-    if (completed) return <Top5PhoneDone />;
     const own = personOf(participantId);
+    const ownSlot = own?.teamId
+      ? teamIdentityOf(own.teamId, allTeams).slot
+      : undefined;
+    const done = <Top5PhoneDone {...(ownSlot ? { slot: ownSlot } : {})} />;
+    if (completed) return done;
     const decidingTeam = allTeams.find((team) => team.id === play.activeTeamId);
     const ownTeamId = own?.teamId;
     const places = play.teamPlaces;
@@ -217,7 +230,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
         />
       );
     }
-    if (!play.card) return <Top5PhoneDone />;
+    if (!play.card) return done;
     const held = cardsOf(play.activeTeamId).length;
     return (
       <Top5PhoneDecide
@@ -256,18 +269,27 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
   if (stageTeams.length !== 2) return null;
   if (completed) {
     return (
-      <section
-        dir="rtl"
+      <LookStage
+        glow={glow}
         data-testid="top5-panel"
-        className="flex min-h-[635px] flex-1 items-center justify-center bg-white font-play text-[hsl(var(--brand-navy))]"
+        className="relative isolate flex min-h-[635px] flex-1 flex-col items-center justify-center gap-10 overflow-hidden rounded-[28px] font-play"
       >
         <p
           data-testid="top5-awaiting-result"
-          className="m-0 text-[34px] font-bold leading-[48px]"
+          className="m-0 px-8 text-center text-[44px] font-normal leading-[62px] text-[color:var(--look-on)] [font-family:var(--look-title-font)]"
         >
           {TOP5_COPY.doneTv}
         </p>
-      </section>
+        <span aria-hidden className="flex gap-16">
+          {stageTeams.map((team) => (
+            <TeamMascot
+              key={team.id}
+              slot={teamIdentityOf(team.id, allTeams).slot}
+              className="size-[190px]"
+            />
+          ))}
+        </span>
+      </LookStage>
     );
   }
   const teams = stageTeams.map(
@@ -332,6 +354,7 @@ export function Top5Panel({ runtime }: { runtime: GameplayRuntimeSnapshot }) {
           }
         : {})}
       rayColor={rayColor}
+      arrives={sawCount.current}
     />
   );
 }

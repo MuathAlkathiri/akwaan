@@ -11,5 +11,11 @@
   "features/live-game-session/components/combo-tower.tsx",
   "features/live-game-session/components/combo-tv-screen.tsx",
   "features/live-game-session/components/combo.module.css",
-  "features/live-game-session/match/components/combo-result-recap.tsx"
+  "features/live-game-session/match/components/combo-result-recap.tsx",
+  "features/live-game-session/components/top5-panel.tsx",
+  "features/live-game-session/components/top5-phone-screen.tsx",
+  "features/live-game-session/components/top5-phone.module.css",
+  "features/live-game-session/components/top5-tv-screen.tsx",
+  "features/live-game-session/components/top5.module.css",
+  "features/live-game-session/match/components/top5-result-reveal.tsx"
 ]
