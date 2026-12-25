@@ -357,7 +357,7 @@ describe("a refused microphone does not stay dead", () => {
     expect(result.current.state).not.toBe("permission-denied");
   });
 
-  it("comes back when the player taps the mic off and on", () => {
+  it("asks again, from the tap itself, when the player taps a refused mic", () => {
     const { result } = setup();
     act(() =>
       FakeRecognition.latest().results([{ transcript: "ميسي", isFinal: true }]),
@@ -367,11 +367,24 @@ describe("a refused microphone does not stay dead", () => {
     hearThenRefuse(4);
     const before = FakeRecognition.instances.length;
 
+    // One tap, no timer: a phone may allow the mic only in answer to a touch.
     act(() => result.current.toggleMute());
-    act(() => result.current.toggleMute());
-    act(() => void vi.advanceTimersByTime(RESTART));
 
     expect(FakeRecognition.instances.length).toBe(before + 1);
+    expect(result.current.muted).toBe(false);
+  });
+
+  it("starts on one tap when the phone refused the very first, untouched start", () => {
+    const { result } = setup();
+    act(() => FakeRecognition.latest().fail("not-allowed"));
+    act(() => FakeRecognition.latest().onend?.());
+    expect(result.current.state).toBe("permission-denied");
+
+    act(() => result.current.toggleMute());
+
+    expect(FakeRecognition.instances).toHaveLength(2);
+    expect(result.current.muted).toBe(false);
+    expect(result.current.state).toBe("listening");
   });
 
   it("still does not hammer a microphone that was never allowed", () => {
