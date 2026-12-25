@@ -53,6 +53,26 @@ export const PUBLIC_PAGES = {
     description:
       "أجوبة سريعة عن أكوان: كم لاعب تحتاج اللعبة، هل كل واحد يحتاج حساب، هل تشتغل على أي جوال، وش يصير لو انقطع أحد، وكم تطول المباراة.",
   },
+  // The three pages for people who search without knowing the name. Their
+  // titles carry it already.
+  "/group-games": {
+    title: "ألعاب جماعية للجمعات بالجوال | لعبة أكوان",
+    named: true,
+    description:
+      "12 تحدي مختلف في لعبة وحدة: فريق ضد فريق، شاشة وحدة وكل واحد بجواله. بدون تطبيق، وأول مباراة مجانية.",
+  },
+  "/guess-the-song": {
+    title: "خمّن الأغنية من أول نغمة | لعبة أكوان",
+    named: true,
+    description:
+      "تراهنون كم ثانية تكفيكم، وتسمعون بداية الأغنية وتجاوبون. أغاني سعودية وخليجية ومصرية وأجنبية وسبيستون.",
+  },
+  "/anime-quiz": {
+    title: "أسئلة أنمي مع الأجوبة: ناروتو وون بيس وأكثر | أكوان",
+    named: true,
+    description:
+      "10 أسئلة أنمي مع أجوبتها من ناروتو وون بيس وهجوم العمالقة وقاتل الشياطين، وبعدها تحدّوا أصحابكم على الشاشة.",
+  },
   "/shop": {
     title: "المتجر",
     // No figures here: the prices live in one place (the backend catalogue),

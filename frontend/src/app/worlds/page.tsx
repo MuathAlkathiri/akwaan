@@ -3,6 +3,7 @@ import { SitePage } from "@/components/akwaan/site-page";
 import { Spark } from "@/components/akwaan/sticker";
 import { LookButton } from "@/components/look/look-button";
 import { LookTitle } from "@/components/look/look-title";
+import { SearchPageLinks } from "@/features/search-pages/search-page-links";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata("/worlds");
@@ -165,6 +166,7 @@ export default function WorldsIndexPage() {
             </Link>
           </div>
         </section>
+        <SearchPageLinks />
       </div>
     </SitePage>
   );
