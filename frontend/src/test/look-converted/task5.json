@@ -1,0 +1,10 @@
+[
+  "features/live-game-session/components/bomb-gameplay-panel.tsx",
+  "features/live-game-session/components/bomb-holder-setup.tsx",
+  "features/live-game-session/components/bomb-phone-screen.tsx",
+  "features/live-game-session/components/bomb-tv-screen.tsx",
+  "features/live-game-session/components/bomb-view-model.ts",
+  "features/live-game-session/match/components/bomb-result-recap.tsx",
+  "features/live-game-session/match/components/stage/bomb-dial.tsx",
+  "features/live-game-session/match/components/stage/bomb-stage.module.css"
+]
