@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import look from "@/components/look/look.module.css";
+import own from "@/features/live-game-session/components/bomb-look.module.css";
 import { PHONE_GOLD_BUTTON } from "@/features/live-game-session/components/bomb-phone-screen";
 
 /**
@@ -124,6 +125,15 @@ describe("the bomb and its clock", () => {
   });
 });
 
+describe("a long team name", () => {
+  it("keeps where the bomb went on one line", () => {
+    open("screen=challenge&variant=pass&long=20");
+    const side = screen.getByTestId("bomb-stage-side");
+    expect(side).toHaveTextContent(/راحت ل/);
+    expect(side).not.toHaveTextContent(/القنبلة راحت/);
+  });
+});
+
 describe("no screen says more than the released one", () => {
   it.each(["image", "hurry", "text-long"])(
     "the answer is nowhere on the big screen while it is asked, %s",
@@ -140,6 +150,17 @@ describe("no screen says more than the released one", () => {
 });
 
 describe("the phone's controls", () => {
+  // A team of six is taller than a sideways phone: the names scroll, so the
+  // Start button under them is never pushed off the screen.
+  it("lets a long team's names scroll beside the title", () => {
+    phone("holder-start");
+    const list = within(screen.getByTestId("bomb-holder-picker")).getByRole(
+      "list",
+    );
+    expect(list.className).toContain("overflow-y-auto");
+    expect(list.parentElement).toHaveClass(own.names!);
+  });
+
   it("skips with one full-width button that says what it costs", () => {
     phone("holder");
     const skip = screen.getByTestId("bomb-phone-skip");

@@ -14,5 +14,6 @@
   "features/live-game-session/components/closest-tv-screen.tsx",
   "features/live-game-session/components/closest-view-model.ts",
   "features/live-game-session/components/voice-mimic-recorder.tsx",
-  "features/live-game-session/match/components/closest-result-recap.tsx"
+  "features/live-game-session/match/components/closest-result-recap.tsx",
+  "features/live-game-session/components/bomb-look.module.css"
 ]

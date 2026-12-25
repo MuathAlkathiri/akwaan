@@ -1,0 +1,11 @@
+/* «القنبلة» on a phone held sideways: a team of six is taller than the
+   screen, so the names scroll and the Start button under them stays in reach. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .names.names.names {
+    grid-row: 1;
+    align-self: stretch;
+    justify-content: center;
+    min-height: 0;
+    margin-top: 0;
+  }
+}

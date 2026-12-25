@@ -102,6 +102,10 @@ describe("a reload in the middle lands on the current step", () => {
 describe("the four shapes on the big screen", () => {
   it("a number waits behind the ring, with a picture when it has one", () => {
     tv("number-picture");
+    // A clear drawing needs a light ground on the dark page.
+    expect(screen.getByTestId("closest-question-image").className).toContain(
+      "bg-[var(--look-cream)]",
+    );
     const stage = screen.getByTestId("closest-tv-question");
     expect(within(stage).getByRole("timer")).toBeInTheDocument();
     expect(screen.getByTestId("closest-question-image")).not.toHaveAttribute(

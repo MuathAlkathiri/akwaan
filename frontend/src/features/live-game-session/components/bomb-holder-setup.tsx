@@ -15,6 +15,7 @@ import { BombMark } from "../match/components/stage/bomb-dial";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { useStageGlow } from "../match/components/stage/stage-context";
 import styles from "../match/components/stage/stage.module.css";
+import own from "./bomb-look.module.css";
 import { PHONE_GOLD_BUTTON } from "./bomb-phone-screen";
 import { BOMB_COPY } from "./bomb-view-model";
 import { PHONE_SOFT, PHONE_TITLE } from "./phone-look";
@@ -194,6 +195,7 @@ export function BombHolderSetup({
               className={cn(
                 "mt-auto flex min-h-0 w-full flex-col gap-[clamp(8px,1.6dvh,14px)]",
                 sideways.press,
+                own.names,
               )}
             >
               <ul className="m-0 flex min-h-0 list-none flex-col gap-2 overflow-y-auto p-0">

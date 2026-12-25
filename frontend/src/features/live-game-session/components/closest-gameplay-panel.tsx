@@ -1162,7 +1162,7 @@ export function ClosestGameplayPanel({
                       ? { "data-colour": pictureGrey ? "grey" : "shown" }
                       : {})}
                     className={cn(
-                      "box-border block w-full rounded-[26px]",
+                      "box-border block w-full rounded-[26px] bg-[var(--look-cream)]",
                       form === "hue" ? "max-h-[400px]" : "max-h-[330px]",
                       "object-contain transition-[filter] duration-500 motion-reduce:transition-none",
                       form === "hue" && pictureGrey && "grayscale",
