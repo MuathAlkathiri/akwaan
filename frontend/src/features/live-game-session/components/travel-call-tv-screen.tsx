@@ -241,7 +241,7 @@ function StoryColumn({ story }: { story: TravelCallStory }) {
             "flex-none rounded-full px-[18px] text-[24px] font-normal leading-[40px] [font-family:var(--look-title-font)]",
             points > 0
               ? "bg-[var(--look-right)] text-white"
-              : "bg-[var(--look-surface-3)] text-[color:var(--look-on-soft)]",
+              : "bg-[color-mix(in_srgb,var(--look-on)_14%,transparent)] text-[color:var(--look-on-soft)]",
           )}
         >
           {travelCallPointsLabel(points)}
@@ -348,7 +348,7 @@ export function TravelCallTvMessages({
               return (
                 <li
                   key={index}
-                  className="flex items-center justify-between rounded-[20px_5px_20px_20px] bg-[color-mix(in_srgb,var(--look-on)_9%,transparent)] px-[18px] py-2 text-[21px] font-medium leading-[38px] text-[color:var(--look-on-soft)]"
+                  className="flex items-center justify-between rounded-[20px_5px_20px_20px] bg-[color-mix(in_srgb,var(--look-on)_14%,transparent)] px-[18px] py-2 text-[21px] font-medium leading-[38px] text-[color:var(--look-on-soft)]"
                 >
                   <span>
                     {TRAVEL_CALL_MESSAGE_NAMES[index] ?? "رسالة ثانية"}

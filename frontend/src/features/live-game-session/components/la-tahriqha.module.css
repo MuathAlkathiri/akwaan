@@ -59,12 +59,6 @@
   animation: no 0.35s ease-out both;
 }
 
-/* The burnt pot is drawn in ink for a light page: on the dark one it is drawn
-   in smoke grey. */
-.pot {
-  --brand-navy: 250 14% 60%;
-}
-
 /* A phone held sideways: the dish on the right, what to press on the left. */
 @media (orientation: landscape) and (max-height: 500px) {
   .play {

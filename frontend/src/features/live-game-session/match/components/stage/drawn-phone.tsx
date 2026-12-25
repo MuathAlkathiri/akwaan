@@ -72,7 +72,7 @@ export type DrawnPhoneState =
   | "dice"
   /** White, a points chip showing `figure` (`chipTone` fill): a dish's score («لا تحرقها»). */
   | "points"
-  /** White, a smoking pot: this team's dish burnt («لا تحرقها»). */
+  /** Black, a smoking pot: this team's dish burnt («لا تحرقها»). */
   | "burnt";
 
 export interface DrawnPhoneResult {
@@ -184,10 +184,11 @@ export function DrawnPhone({
                   state === "right" ||
                   state === "wrong" ||
                   state === "dice" ||
-                  state === "points" ||
-                  state === "burnt"
+                  state === "points"
                 ? "bg-white"
-                : TINT[slot],
+                : state === "burnt"
+                  ? "bg-[var(--look-page)]"
+                  : TINT[slot],
           )}
         >
           <span className="absolute left-1/2 top-[9px] -ml-[22px] h-2 w-11 rounded-[9px] bg-[var(--look-device)]" />
@@ -226,7 +227,7 @@ export function DrawnPhone({
             <span className="flex h-[170px] items-center justify-center">
               <span
                 className={cn(
-                  "box-border flex size-[92px] items-center justify-center rounded-full bg-[var(--look-gold)]",
+                  "box-border flex size-[92px] items-center justify-center rounded-full bg-[var(--look-gold)] text-[color:var(--look-ink)]",
                   styles.checkIn,
                 )}
               >
@@ -290,7 +291,7 @@ export function DrawnPhone({
             <span className="flex justify-center pt-[22px]">
               <span
                 className={cn(
-                  "box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[color:var(--look-line)] bg-[var(--look-right)]",
+                  "box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[color:var(--look-line)] bg-[var(--look-right)] text-white",
                   styles.checkIn,
                 )}
               >
@@ -312,7 +313,7 @@ export function DrawnPhone({
           )}
           {state === "wrong" && (
             <span className="flex justify-center pt-[22px]">
-              <span className="box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[color:var(--look-line)] bg-[var(--look-wrong)]">
+              <span className="box-border flex size-24 items-center justify-center rounded-full border-[3px] border-[color:var(--look-line)] bg-[var(--look-wrong)] text-white">
                 <CrossIcon size={52} />
               </span>
             </span>
@@ -371,12 +372,12 @@ export function DrawnPhone({
             <span className="flex justify-center pt-[26px]">
               <strong
                 className={cn(
-                  "box-border min-w-[104px] rounded-3xl border-[3px] border-[color:var(--look-line)] px-4 pb-2.5 pt-1 text-center font-play text-[50px] font-bold leading-[70px] text-[hsl(var(--brand-navy))]",
+                  "box-border min-w-[104px] rounded-3xl border-[3px] border-[color:var(--look-line)] px-4 pb-2.5 pt-1 text-center font-play text-[50px] font-bold leading-[70px]",
                   chipTone === "mint"
-                    ? "bg-[var(--look-right)]"
+                    ? "bg-[var(--look-right)] text-white"
                     : chipTone === "gold"
-                      ? "bg-[var(--look-gold)]"
-                      : "bg-white",
+                      ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+                      : "bg-white text-[color:var(--look-ink)]",
                   styles.checkIn,
                 )}
               >
@@ -559,7 +560,7 @@ export function DrawnPhone({
             <span className="flex flex-col items-center gap-1.5 text-center">
               <span
                 className={cn(
-                  "box-border flex size-[58px] items-center justify-center rounded-full border-[2.5px] border-[color:var(--look-line)]",
+                  "box-border flex size-[58px] items-center justify-center rounded-full border-[2.5px] border-[color:var(--look-line)] text-white",
                   result.tone === "right" ? "bg-[var(--look-right)]" : "bg-[var(--look-wrong)]",
                 )}
               >
@@ -583,6 +584,7 @@ export function DrawnPhone({
   );
 }
 
+/** Drawn in the colour of the text it stands in. */
 export function TickIcon({ size }: { size: number }) {
   return (
     <svg
@@ -590,7 +592,7 @@ export function TickIcon({ size }: { size: number }) {
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="hsl(var(--brand-navy))"
+      stroke="currentColor"
       strokeWidth="3.2"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -601,6 +603,7 @@ export function TickIcon({ size }: { size: number }) {
   );
 }
 
+/** Drawn in the colour of the text it stands in. */
 export function CrossIcon({ size }: { size: number }) {
   return (
     <svg
@@ -608,7 +611,7 @@ export function CrossIcon({ size }: { size: number }) {
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="hsl(var(--brand-navy))"
+      stroke="currentColor"
       strokeWidth="3.2"
       strokeLinecap="round"
       aria-hidden
@@ -818,7 +821,8 @@ export function DieFace({
   );
 }
 
-/** A burnt pot, smoke rising: a dish that one wrong pick burnt («لا تحرقها»). */
+/** A burnt pot, smoke rising: a dish that one wrong pick burnt («لا تحرقها»), in
+    smoke greys for a dark ground. */
 export function BurntPot({
   size = 116,
   className,
@@ -835,7 +839,7 @@ export function BurntPot({
       aria-label="طبق محروق"
       className={className}
     >
-      <g fill="none" stroke="hsl(var(--brand-navy) / 0.4)" strokeWidth="6" strokeLinecap="round">
+      <g fill="none" stroke="color-mix(in srgb, var(--look-lavender) 75%, var(--look-page))" strokeWidth="6" strokeLinecap="round">
         <path className={styles.smoke} d="M42 46c-8-8 8-14 0-24" />
         <path
           className={styles.smoke}
@@ -850,14 +854,14 @@ export function BurntPot({
       </g>
       <path
         d="M20 60h82v28a18 18 0 0 1-18 18H38a18 18 0 0 1-18-18z"
-        fill="hsl(var(--brand-navy) / 0.78)"
-        stroke="hsl(var(--brand-navy))"
+        fill="color-mix(in srgb, var(--look-lavender) 38%, var(--look-page))"
+        stroke="color-mix(in srgb, var(--look-lavender) 60%, var(--look-page))"
         strokeWidth="5"
         strokeLinejoin="round"
       />
       <path
         d="M20 70H8M102 70h12"
-        stroke="hsl(var(--brand-navy))"
+        stroke="color-mix(in srgb, var(--look-lavender) 60%, var(--look-page))"
         strokeWidth="7"
         strokeLinecap="round"
       />

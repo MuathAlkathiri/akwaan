@@ -233,9 +233,11 @@ export function OddPieceResultRecap({
 
         <section className="flex min-w-0 flex-1 basis-0 flex-col items-end self-center">
           <div className="flex flex-col items-center gap-3">
-            <span className="text-[21px] font-medium leading-7 text-brand-slate">
-              اللي بعده
-            </span>
+            {continueAction && (
+              <span className="text-[21px] font-medium leading-7 text-brand-slate">
+                اللي بعده
+              </span>
+            )}
             {continueAction ? (
               <button
                 type="button"
