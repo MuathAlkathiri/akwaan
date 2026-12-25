@@ -125,13 +125,14 @@ export function pinnedSongTitleKeys(song: FirstNotePinnedSong): string[] {
 
 /**
  * The Scope that owns a song another Scope's catalog is about to offer, or
- * null. A song lives in one Scope only: matched by the store track, or by the
+ * null; with no asking Scope, whichever Scope pins it. A song lives in one
+ * Scope only: matched by the store track, or by the
  * artist and any of the song's titles, so another recording of the same song
  * (a reissue, a second album) is caught too.
  */
 export function reservedSongOwner(
   song: { trackId?: number; artistId: number; trackName: string },
-  askingScopeKey: string,
+  askingScopeKey: string | null,
   registry: FirstNoteSongRegistry = FIRST_NOTE_SONG_REGISTRY,
 ): string | null {
   const key = songTitleKey(song.trackName);

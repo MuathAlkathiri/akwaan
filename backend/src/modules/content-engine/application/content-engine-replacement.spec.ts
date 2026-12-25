@@ -3,6 +3,7 @@ import {
   LeaseLostError,
 } from '../domain/content-engine.constants';
 import { ContentEngineOrchestratorService } from './content-engine-orchestrator.service';
+import { CandidateParseError } from './candidate-generator.service';
 import { GenerationJobService } from './generation-job.service';
 import { computeGenerationPlanDigest } from './generation-planner.service';
 
@@ -340,6 +341,24 @@ describe('replacement rounds', () => {
       produced: 2,
       reason: 'missing_picture',
       stoppedBy: 'budget',
+    });
+  });
+
+  it('says the real songs ran out, and that nothing was dropped', async () => {
+    const job = world({
+      batches: [['صقر', 'نسر']],
+      onGenerate: (call) => {
+        if (call === 2)
+          throw new CandidateParseError('FIRST_NOTE_SONGS_EXHAUSTED', 'none');
+      },
+    });
+    await job.run();
+    expect(job.reviewable()).toEqual(['صقر', 'نسر']);
+    expect(job.ended().shortfall).toEqual({
+      target: 3,
+      produced: 2,
+      reason: 'used_up',
+      stoppedBy: 'used_up',
     });
   });
 

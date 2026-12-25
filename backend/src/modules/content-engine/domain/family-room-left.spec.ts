@@ -3,6 +3,7 @@ import { resolve } from 'path';
 import type { FamilyVariant } from './canonical-family.types';
 import { familyBankEntityId, planFamilyBank } from './family-bank';
 import { familyRoomLeft } from './family-room-left';
+import { firstNoteSongsOf } from './first-note-songs';
 import {
   planSourcedNumberItem,
   SOURCED_NUMBER_FAMILIES,
@@ -198,5 +199,37 @@ describe('familyRoomLeft, a family of verified numbers', () => {
         })?.byVariant,
       ).toEqual(drawable);
     }
+  });
+});
+
+describe('familyRoomLeft, من أول نغمة', () => {
+  const songs = (
+    scopeKey: string,
+    used: string[] = [],
+    mechanicKey = 'first-note',
+  ) =>
+    familyRoomLeft({
+      family: {
+        familyKey: 'song-opening',
+        variants: [template('icon-artist')],
+      },
+      mechanicKey,
+      scopeKey,
+      used: new Set(used),
+    });
+  const pins = firstNoteSongsOf('zaman-al-tayyibin')!.songs.map(
+    (song) => `itunes:track:${song.trackId}`,
+  );
+
+  it('is the unasked pins, where pins are all the Scope has', () => {
+    expect(songs('zaman-al-tayyibin')).toEqual({ total: pins.length });
+    expect(songs('zaman-al-tayyibin', pins.slice(2))).toEqual({ total: 2 });
+    expect(songs('zaman-al-tayyibin', pins)).toEqual({ total: 0 });
+  });
+
+  it('is not bounded where the store adds songs, or for another challenge', () => {
+    expect(songs('iraqi-music')).toBeNull();
+    expect(songs('zaman-al-tayyibin', [], 'closest')).toBeNull();
+    expect(songs('spacetoon')).toBeNull();
   });
 });

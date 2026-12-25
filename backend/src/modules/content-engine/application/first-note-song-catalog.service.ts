@@ -22,6 +22,7 @@ import {
   type FirstNoteSongRegistry,
   type FirstNoteSongScope,
 } from '../domain/first-note-songs';
+import { askedSongs, unusedPins } from '../domain/first-note-asked-songs';
 import { showsLatinSingers } from '../domain/first-note-latin-singers';
 import { FIRST_NOTE_SONG_REGISTRY } from '../domain/first-note-songs.data';
 import type {
@@ -49,6 +50,8 @@ export interface FirstNoteCatalogSong {
 
 export interface FirstNoteSongCatalog {
   songs: readonly FirstNoteCatalogSong[];
+  /** The store did not answer for all of it: more songs may be there. */
+  storeRefused?: boolean;
 }
 
 export interface FirstNoteSongCatalogOptions {
@@ -59,9 +62,9 @@ export interface FirstNoteSongCatalogOptions {
   now?: () => number;
   random?: () => number;
   /**
-   * The pinned songs to read; absent, the real registry. Since 2026-12-14
-   * every Scope with chosen artists also pins its songs, so the artist path
-   * is reached only through a Scope with no pins — which a test states here.
+   * The pinned songs to read; absent, the real registry. Every Scope with
+   * chosen artists also pins its songs, so a test of the artist path alone
+   * states a Scope with no pins here.
    */
   pinnedSongs?: FirstNoteSongRegistry;
 }
@@ -70,13 +73,24 @@ export interface FirstNoteSongCatalogOptions {
 const SONGS_PER_ARTIST = 6;
 /** Pinned songs offered beyond what a fame's slots need, so the model can choose. */
 const PINNED_SPARE_PER_FAME = 4;
-/** Store calls one batch may make, cache misses only. */
+/** Store calls one batch may make once it has a song, cache misses only. */
 const MAX_LOOKUPS_PER_BATCH = 14;
 
+/** A refusal, not an answer: the store throttles with 403 as well as 429. */
+const STORE_REFUSED = /\b(403|429)\b/;
+
+interface StoreCalls {
+  lookups: number;
+  /** It refused, so nothing more is asked of it for this batch. */
+  refused: boolean;
+  /** Some singer went unread: what was found is not all there is. */
+  incomplete: boolean;
+}
+
 /**
- * Builds the list a من أول نغمة batch picks its songs from: the store's own
- * songs of the Scope's chosen artists, tier by tier, each with the exact
- * preview its clip will be cut from.
+ * Builds the list a من أول نغمة batch picks its songs from: the Scope's own
+ * pinned songs, then the store's songs of its chosen artists, tier by tier,
+ * each with the exact preview its clip will be cut from.
  */
 export class FirstNoteSongCatalogService {
   private readonly logger = new Logger(FirstNoteSongCatalogService.name);
@@ -125,9 +139,13 @@ export class FirstNoteSongCatalogService {
   }
 
   /**
-   * The catalog for one batch, or null when the Scope has no chosen artists
-   * or the store gave nothing. Best effort per artist: one that fails is
-   * skipped, and a refusal (429) stops further calls for this batch.
+   * The catalog for one batch, or null when no song is left: the Scope's
+   * unused pins, and the store songs of its chosen artists for the slots the
+   * pins cannot fill. From 2026-12-14 a pinned Scope read its pins only, and
+   * the model named the rest; it never does now (owner, 2026-12-25).
+   *
+   * Best effort per artist: one that fails is skipped, and a refusal stops
+   * further calls for this batch. `storeRefused` says songs may be missing.
    */
   async build(input: {
     scopeKey: string;
@@ -136,13 +154,42 @@ export class FirstNoteSongCatalogService {
     usedEntityIds?: readonly string[];
   }): Promise<FirstNoteSongCatalog | null> {
     const pinned = firstNoteSongsOf(input.scopeKey, this.pinnedSongs);
-    if (pinned) return this.buildFromPins(input, pinned);
+    const fromPins = pinned
+      ? await this.buildFromPins(input, pinned)
+      : { songs: [] };
+    const songs: FirstNoteCatalogSong[] = [...fromPins.songs];
+    const state: StoreCalls = {
+      lookups: 0,
+      refused: false,
+      incomplete: Boolean(fromPins.storeRefused),
+    };
+    const missing = input.count - songs.length;
+    if (missing > 0 && !state.incomplete && takesStoreSongs(pinned)) {
+      await this.addStoreSongs({ ...input, count: missing }, songs, state);
+    }
+    if (!songs.length && !state.incomplete) return null;
+    return { songs, ...(state.incomplete ? { storeRefused: true } : {}) };
+  }
+
+  /** The store songs of the Scope's chosen artists, for `count` slots. */
+  private async addStoreSongs(
+    input: {
+      scopeKey: string;
+      count: number;
+      variantKeys: readonly (string | undefined)[];
+      usedEntityIds?: readonly string[];
+    },
+    songs: FirstNoteCatalogSong[],
+    state: StoreCalls,
+  ): Promise<void> {
     const registry = firstNoteArtistsOf(input.scopeKey);
-    if (!registry) return null;
-    const used = new Set(input.usedEntityIds ?? []);
+    if (!registry) return;
+    const asked = askedSongs(
+      input.scopeKey,
+      input.usedEntityIds ?? [],
+      this.pinnedSongs,
+    );
     const needed = this.neededPerTier(input.count, input.variantKeys, registry);
-    const songs: FirstNoteCatalogSong[] = [];
-    const state = { lookups: 0, refused: false };
     const tried = new Set<FirstNoteFameTier>();
     let unmet = 0;
     for (const tier of FIRST_NOTE_FAME_TIERS) {
@@ -153,10 +200,10 @@ export class FirstNoteSongCatalogService {
         tier,
         want,
         registry,
-        input,
-        used,
+        asked,
         songs,
         state,
+        input.scopeKey,
       );
       if (!added) unmet += want;
     }
@@ -172,14 +219,13 @@ export class FirstNoteSongCatalogService {
           tier,
           unmet,
           registry,
-          input,
-          used,
+          asked,
           songs,
           state,
+          input.scopeKey,
         );
       }
     }
-    return songs.length ? { songs } : null;
   }
 
   /**
@@ -191,10 +237,10 @@ export class FirstNoteSongCatalogService {
     tier: FirstNoteFameTier,
     want: number,
     registry: NonNullable<ReturnType<typeof firstNoteArtistsOf>>,
-    input: { scopeKey: string },
-    used: ReadonlySet<string>,
+    asked: ReturnType<typeof askedSongs>,
     songs: FirstNoteCatalogSong[],
-    state: { lookups: number; refused: boolean },
+    state: StoreCalls,
+    scopeKey: string,
   ): Promise<number> {
     const artists = registry[tier] ?? [];
     const floor = FIRST_NOTE_TIER_MIN_YEAR[tier];
@@ -204,7 +250,13 @@ export class FirstNoteSongCatalogService {
       if (artistsTaken >= want + 2) break;
       let found = this.cached(artist.artistId);
       if (!found) {
-        if (state.refused || state.lookups >= MAX_LOOKUPS_PER_BATCH) continue;
+        // With no song at all yet, the cap waits: "used up" must be true.
+        const capped =
+          songs.length > 0 && state.lookups >= MAX_LOOKUPS_PER_BATCH;
+        if (state.refused || capped) {
+          state.incomplete = true;
+          continue;
+        }
         state.lookups += storeIdsOf(artist).length;
         try {
           found = await this.lookup(artist);
@@ -214,7 +266,8 @@ export class FirstNoteSongCatalogService {
           this.logger.warn(
             `song catalog: ${artist.itunesName} unavailable (${message})`,
           );
-          if (/\b429\b/.test(message)) state.refused = true;
+          state.incomplete = true;
+          if (STORE_REFUSED.test(message)) state.refused = true;
           continue;
         }
       }
@@ -224,8 +277,8 @@ export class FirstNoteSongCatalogService {
             floor === null ||
             (track.releaseYear !== undefined && track.releaseYear >= floor),
         )
-        .filter((track) => !used.has(firstNoteEntityId(track.trackId)))
-        // A song another Scope pinned lives there only (زمن الطيبين).
+        .filter((track) => !asked({ ...track, titles: [track.trackName] }))
+        // A pinned song is asked as its pin, in the one Scope that pins it.
         .filter(
           (track) =>
             reservedSongOwner(
@@ -234,7 +287,7 @@ export class FirstNoteSongCatalogService {
                 artistId: track.artistId,
                 trackName: track.trackName,
               },
-              input.scopeKey,
+              null,
               this.pinnedSongs,
             ) === null,
         )
@@ -247,7 +300,7 @@ export class FirstNoteSongCatalogService {
           tier,
           artist,
           track,
-          ...latinSingerOf(input.scopeKey, artist),
+          ...latinSingerOf(scopeKey, artist),
         });
       }
     }
@@ -255,9 +308,9 @@ export class FirstNoteSongCatalogService {
   }
 
   /**
-   * The catalog of a Scope that pins its songs: the pinned recordings only,
-   * fame by fame, read from the store by id in one call. A pin the store no
-   * longer carries is skipped and logged.
+   * The pinned songs of a batch, fame by fame, read from the store by id in
+   * one call. A pin the store no longer carries is skipped and logged. Once
+   * a fame runs short, its slots take the pins left of the other.
    */
   private async buildFromPins(
     input: {
@@ -267,8 +320,8 @@ export class FirstNoteSongCatalogService {
       usedEntityIds?: readonly string[];
     },
     scope: FirstNoteSongScope,
-  ): Promise<FirstNoteSongCatalog | null> {
-    const used = new Set(input.usedEntityIds ?? []);
+  ): Promise<FirstNoteSongCatalog> {
+    const unused = unusedPins(input.scopeKey, scope, input.usedEntityIds ?? []);
     const needed: Partial<Record<FirstNoteSongFame, number>> = {};
     let untiered = 0;
     for (let ordinal = 0; ordinal < input.count; ordinal += 1) {
@@ -285,18 +338,23 @@ export class FirstNoteSongCatalogService {
       if (!want) continue;
       chosen.push(
         ...singersFirst(
-          this.shuffle(
-            scope.songs.filter(
-              (song) =>
-                song.fame === fame &&
-                !used.has(firstNoteEntityId(song.trackId)),
-            ),
-          ),
+          this.shuffle(unused.filter((song) => song.fame === fame)),
         ).slice(0, want + PINNED_SPARE_PER_FAME),
       );
     }
-    if (!chosen.length) return null;
-    const tracks = await this.lookupPinned(chosen.map((song) => song.trackId));
+    if (chosen.length < input.count) {
+      const rest = unused.filter((song) => !chosen.includes(song));
+      chosen.push(
+        ...singersFirst(this.shuffle(rest)).slice(
+          0,
+          input.count - chosen.length,
+        ),
+      );
+    }
+    if (!chosen.length) return { songs: [] };
+    const { tracks, storeRefused } = await this.lookupPinned(
+      chosen.map((song) => song.trackId),
+    );
     const songs: FirstNoteCatalogSong[] = [];
     for (const pin of chosen) {
       const track = tracks.get(pin.trackId);
@@ -315,12 +373,12 @@ export class FirstNoteSongCatalogService {
         pinned: pin,
       });
     }
-    return songs.length ? { songs } : null;
+    return { songs, ...(storeRefused ? { storeRefused } : {}) };
   }
 
   private async lookupPinned(
     trackIds: readonly number[],
-  ): Promise<Map<number, ArtistSong>> {
+  ): Promise<{ tracks: Map<number, ArtistSong>; storeRefused: boolean }> {
     const found = new Map<number, ArtistSong>();
     const missing: number[] = [];
     for (const id of trackIds) {
@@ -329,10 +387,10 @@ export class FirstNoteSongCatalogService {
         found.set(id, hit.song);
       else missing.push(id);
     }
-    if (!missing.length) return found;
+    if (!missing.length) return { tracks: found, storeRefused: false };
     if (!this.store.lookupTracks) {
       this.logger.warn('song catalog: the store cannot look tracks up by id');
-      return found;
+      return { tracks: found, storeRefused: true };
     }
     const wait = this.lastCallAt + this.spacingMs - this.now();
     if (this.lastCallAt && wait > 0) await this.sleep(wait);
@@ -346,8 +404,9 @@ export class FirstNoteSongCatalogService {
       this.logger.warn(
         `song catalog: track lookup failed (${error instanceof Error ? error.message : String(error)})`,
       );
+      return { tracks: found, storeRefused: true };
     }
-    return found;
+    return { tracks: found, storeRefused: false };
   }
 
   /**
@@ -459,6 +518,15 @@ export class FirstNoteSongCatalogService {
   }
 }
 
+/**
+ * Whether the store may add songs to a Scope. Not where the pins carry an era
+ * cut («زمن الطيبين»): the store dates a classic by its reissue, so nothing
+ * there says whether a song belongs.
+ */
+export const takesStoreSongs = (
+  pinned: Pick<FirstNoteSongScope, 'maxOriginalYear'> | null,
+): boolean => pinned?.maxOriginalYear === undefined;
+
 const latinSingerOf = (
   scopeKey: string,
   artist: FirstNoteArtist,
@@ -494,7 +562,9 @@ export function formatFirstNoteSongCatalog(
 ): string {
   if (!catalog?.songs.length) return '';
   if (catalog.songs.some((song) => song.pinned)) {
-    return formatPinnedSongCatalog(catalog);
+    return [formatPinnedSongCatalog(catalog), formatStoreTopUp(catalog)]
+      .filter(Boolean)
+      .join('\n');
   }
   const lines: string[] = [
     '## SONG CATALOG (id | artist | store title | album | year)',
@@ -558,4 +628,22 @@ function formatPinnedSongCatalog(catalog: FirstNoteSongCatalog): string {
     }
   }
   return lines.join('\n');
+}
+
+/** The store songs that fill the slots the pins of a batch cannot. */
+function formatStoreTopUp(catalog: FirstNoteSongCatalog): string {
+  const songs = catalog.songs.filter((song) => !song.pinned);
+  if (!songs.length) return '';
+  return [
+    '### STORE SONGS (id | singer | store title | year)',
+    "Only for the slots left once every song above is in the batch, whatever fame or tier the slot's Direction names. Songs of this Scope's own singers, as the store lists them, in Latin letters: write the title in Arabic as fans write it in songTitleAr. One song per singer, the best known first; skip any you do not recognise. Clue: artist, or other.",
+    ...songs.map((song) =>
+      [
+        song.id,
+        `${song.artist.nameAr} (${song.artist.itunesName})`,
+        song.track.trackName,
+        song.track.releaseYear ?? '',
+      ].join(' | '),
+    ),
+  ].join('\n');
 }

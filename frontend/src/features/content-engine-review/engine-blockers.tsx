@@ -163,6 +163,7 @@ export function shortfallWords(scopeName: string | null): Record<EngineJobShortf
     failed_check: "الباقي ما عدّى الفحص",
     service_down: "خدمة البحث ما ترد",
     generation: "النموذج ما كمّل الباقي",
+    used_up: "خلصت الأغاني الحقيقية",
   };
 }
 

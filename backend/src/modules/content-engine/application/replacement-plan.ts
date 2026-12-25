@@ -11,7 +11,7 @@ import {
  */
 export function replacementPlan(
   plan: GenerationPlan,
-  round: ReplacementRound,
+  round: Pick<ReplacementRound, 'count' | 'slotIndexes'>,
 ): GenerationPlan {
   const slots = round.slotIndexes.flatMap((slotIndex, position) => {
     const slot = plan.slots?.find((entry) => entry.slotIndex === slotIndex);

@@ -1,6 +1,5 @@
 import { ConfigService } from '@nestjs/config';
 import { firstNoteSongsOf } from '../domain/first-note-songs';
-import { openSongGuidance } from '../domain/first-note-open-songs';
 import { CandidateGeneratorService } from './candidate-generator.service';
 import {
   FirstNoteSongCatalogService,
@@ -100,27 +99,6 @@ const pick = (catalog: FirstNoteSongCatalog, over = {}) =>
     'match',
     { mechanicKey: 'first-note', songCatalog: catalog },
   )[0];
-
-const open = (
-  scopeKey: string,
-  items: unknown[],
-  spares: unknown[] = [],
-  pins?: FirstNoteSongCatalog['songs'],
-) =>
-  generator().parse(
-    JSON.stringify({ candidates: items, spares }),
-    items.length,
-    'match',
-    {
-      mechanicKey: 'first-note',
-      openSongs: {
-        scopeKey,
-        scope: firstNoteSongsOf(scopeKey)!,
-        usedEntityIds: [],
-        ...(pins ? { pins } : {}),
-      },
-    },
-  );
 
 describe.each([
   ['pinned', true],
@@ -229,88 +207,5 @@ describe('an album hint that falls back to the singer', () => {
       'الفنان',
       saudi.artist.nameAr,
     ]);
-  });
-});
-
-describe('the singer hint of a song the model names', () => {
-  it('is the Latin name, whatever the model wrote as the hint', () => {
-    expect(hint(open(LATIN, [item()])[0])).toEqual(['الفنان', 'Dua Lipa']);
-  });
-
-  it("is spelt as the engine's lists spell a singer they hold", () => {
-    const [fromArabic, fromLowerCase] = open(LATIN, [
-      item({ artist: 'أديل', artistAr: 'أديل', contextualClue: 'أديل' }),
-      item({
-        songTitle: 'Other',
-        songTitleAr: 'Other',
-        acceptedAnswers: ['Other'],
-        artist: 'billie eilish',
-        artistAr: 'بيلي ايليش',
-      }),
-    ]);
-    expect(hint(fromArabic)[1]).toBe('Adele');
-    expect(hint(fromLowerCase)[1]).toBe('Billie Eilish');
-  });
-
-  it('is the Latin name for a pin the model named', async () => {
-    const pin = firstNoteSongsOf(LATIN)!.songs[0];
-    const named = item({
-      songTitle: pin.titleStore,
-      songTitleAr: pin.titleAr,
-      acceptedAnswers: [pin.titleAr],
-      artist: pin.artist.name,
-      artistAr: pin.artist.nameAr,
-    });
-    // With the store's recording, and with a pin the store could not read.
-    const songs = (await catalogOf(LATIN, true)).songs.map((song) => ({
-      ...song,
-      pinned: pin,
-      artist: pin.artist,
-      track: { ...song.track, trackId: pin.trackId },
-    }));
-    expect(hint(open(LATIN, [named], [], songs.slice(0, 1))[0])[1]).toBe(
-      pin.artist.name,
-    );
-    expect(hint(open(LATIN, [named])[0])[1]).toBe(pin.artist.name);
-  });
-
-  it('replaces a free hint that spells the singer in Arabic', () => {
-    const [candidate] = open(LATIN, [
-      item({ clueKind: 'other', contextualClue: 'نجمة البوب دوا ليبا' }),
-    ]);
-    expect(hint(candidate)).toEqual(['الفنان', 'Dua Lipa']);
-  });
-
-  it('holds back a singer with no Latin name, and a spare takes the slot', () => {
-    const unknown = item({ artist: 'مغنّ مجهول', artistAr: 'مغنّ مجهول' });
-    expect(open(LATIN, [unknown])[0].authoring?.songCatalogMiss).toContain(
-      'no Latin singer name',
-    );
-    const [filled] = open(
-      LATIN,
-      [unknown],
-      [{ fame: 'icon', ...item({ songTitleAr: 'Spare', songTitle: 'Spare' }) }],
-    );
-    expect(hint(filled)).toEqual(['الفنان', 'Dua Lipa']);
-  });
-
-  it('stays the Arabic name in another Scope', () => {
-    const [candidate] = open('saudi-music', [
-      item({ artist: 'New Singer', artistAr: 'مطرب جديد' }),
-    ]);
-    expect(hint(candidate)).toEqual(['الفنان', 'مطرب جديد']);
-  });
-
-  it('is asked of the model in Latin letters, in that Scope only', () => {
-    const ask = (latinSingers?: boolean) =>
-      openSongGuidance({
-        maxBidSeconds: 15,
-        singers: [],
-        used: [],
-        ...(latinSingers ? { latinSingers } : {}),
-      });
-    expect(ask(true)).toContain("the singer's name in English letters");
-    expect(ask(true)).not.toContain("the singer's Arabic name");
-    expect(ask()).toContain("the singer's Arabic name");
   });
 });
