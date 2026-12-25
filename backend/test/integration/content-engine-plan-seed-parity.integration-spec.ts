@@ -45,6 +45,9 @@ describe('C-9 approved generation plan — persistence across restart and retry 
     worldKey: 'puzzles',
     scopeKey: 'wordplay-letters',
     targetCount: 3,
+    // The one family here a model still writes: the others are drawn or fixed
+    // in the catalog, and a batch of those never calls the provider.
+    familyKeys: ['synonym'],
   };
 
   /** Slots the fake model answers for; set from the plan under test. */
@@ -411,6 +414,7 @@ describe('C-9 approved generation plan — persistence across restart and retry 
       count: TARGET.targetCount,
       difficulty: preflight.generationSpec!.difficulty,
       seed: jobId,
+      scopeDiversityConstraints: { allowedFamilyKeys: TARGET.familyKeys },
     });
     const legacyPinned: GenerationPlan = { ...jobIdPlan };
     delete legacyPinned.seed;
