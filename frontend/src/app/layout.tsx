@@ -139,9 +139,8 @@ export const metadata: Metadata = {
     "لعبة عائلية",
     "ألعاب جماعية للجوال",
   ],
-  alternates: {
-    canonical: "/",
-  },
+  // No canonical, no `openGraph.url` and no `robots` here: every page would
+  // inherit them. `lib/page-metadata.ts` gives each public page its own.
   // Proves to Search Console that this site is ours, so the sitemap can be
   // submitted and indexing requested. Google keeps checking for it, so it stays
   // after verification rather than being removed as a one-off.
@@ -152,7 +151,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_SA",
     siteName,
-    url: siteUrl,
     title: siteTitle,
     description: siteDescription,
   },
@@ -160,16 +158,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
 };
 

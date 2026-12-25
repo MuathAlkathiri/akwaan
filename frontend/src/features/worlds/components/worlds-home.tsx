@@ -44,8 +44,13 @@ function scrollToWorlds() {
     ?.scrollIntoView?.({ behavior: motionAllowed() ? "smooth" : "auto" });
 }
 
-export function WorldsHome() {
-  const query = usePlayableWorlds();
+export function WorldsHome({
+  firstWorlds,
+}: {
+  /** The catalogue as the server read it, so the HTML names the Worlds. */
+  firstWorlds?: PlayableWorld[];
+}) {
+  const query = usePlayableWorlds(true, firstWorlds);
   // One catalog response, partitioned. The page holds no opinion about which
   // Worlds are open — that was the bug: الأغاني shipped and the hardcoded
   // roadmap below kept calling it «قريبًا» on the same screen.

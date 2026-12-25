@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME } from "@/lib/site";
+import { ownPage } from "@/lib/page-metadata";
 import type { TrialPack } from "./pack";
 
 /**
@@ -13,31 +13,15 @@ const IMAGE = {
   alt: "تقدر على مقمق؟ 3 تحديات من أكوان، بدون تسجيل",
 };
 
-/** What a shared link says. Names the dare, never a game. */
+/** What a shared link says. Names أكوان and the dare, never what a pack is about. */
 export function trialMetadata(
   pack: TrialPack,
   path = `/try/${pack.id}`,
 ): Metadata {
   const title = `تقدر على ${pack.opponent.name}؟`;
-  const description = `${pack.challenges.length} تحديات سريعة على جوالك، بدون تسجيل.`;
+  const description = `جرّب لعبة أكوان مجانًا: ${pack.challenges.length} تحديات سريعة على جوالك ضد ${pack.opponent.name}، بدون تسجيل.`;
   return {
     title,
-    description,
-    alternates: { canonical: path },
-    openGraph: {
-      type: "website",
-      locale: "ar_SA",
-      siteName: SITE_NAME,
-      url: path,
-      title,
-      description,
-      images: [IMAGE],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [IMAGE],
-    },
+    ...ownPage(path, { title, description, image: IMAGE }),
   };
 }

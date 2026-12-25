@@ -1,5 +1,12 @@
 import { siteStructuredData, websiteStructuredData } from "@/lib/site";
 import { WorldsHome } from "@/features/worlds";
+import { worldsForFirstHtml } from "@/features/worlds/api/server-catalog";
+import { pageMetadata } from "@/lib/page-metadata";
+
+export const metadata = pageMetadata("/");
+
+// Also when the API was down at the build, so its Worlds arrive after it.
+export const revalidate = 300;
 
 /**
  * Worlds are the product, so the home page is the World browser for everyone.
@@ -9,7 +16,8 @@ import { WorldsHome } from "@/features/worlds";
  * a game, not the children's toy shop that shares the Arabic name. See
  * `lib/site.ts`.
  */
-export default function Home() {
+export default async function Home() {
+  const firstWorlds = await worldsForFirstHtml();
   return (
     <>
       <script
@@ -26,7 +34,7 @@ export default function Home() {
           __html: JSON.stringify(websiteStructuredData()),
         }}
       />
-      <WorldsHome />
+      <WorldsHome firstWorlds={firstWorlds} />
     </>
   );
 }
