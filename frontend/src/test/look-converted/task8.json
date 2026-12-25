@@ -1,4 +1,9 @@
 [
+  "features/live-game-session/components/la-tahriqha-gameplay-panel.tsx",
+  "features/live-game-session/components/la-tahriqha-phone-screen.tsx",
+  "features/live-game-session/components/la-tahriqha-tv-screen.tsx",
+  "features/live-game-session/components/la-tahriqha.module.css",
+  "features/live-game-session/match/components/la-tahriqha-result-recap.tsx",
   "features/live-game-session/components/qassa-athar-gameplay-panel.tsx",
   "features/live-game-session/components/qassa-athar-phone-screen.tsx",
   "features/live-game-session/components/qassa-athar-tv-screen.tsx",

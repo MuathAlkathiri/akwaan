@@ -2,6 +2,8 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import {
@@ -10,6 +12,7 @@ import {
   TeamDot,
   type FieldTeam,
 } from "../match/components/stage/play-field";
+import { useStageGlow } from "../match/components/stage/stage-context";
 import {
   LA_TAHRIQHA_CHALLENGE_NAME,
   LA_TAHRIQHA_FLIP_STAGGER_MS,
@@ -21,10 +24,12 @@ import {
 import { FitLabel, type LabelSizes } from "./fit-label";
 import styles from "./la-tahriqha.module.css";
 
-const NAVY = "hsl(var(--brand-navy))";
-const MINT_TINT = "#DDF7EA";
-const CORAL = "#FF7B6B";
-const CORAL_TINT = "#FFE4DF";
+/** The drawings' own line, as on every character. */
+const LINE = "var(--look-ink)";
+/** What a burn costs, on a pale card. */
+const BURN_TINT = "color-mix(in srgb, var(--look-wrong) 20%, white)";
+/** A name on the dark page stands on its own card. */
+const CARD = "bg-[var(--look-cream)] text-[color:var(--look-ink)]";
 
 /**
  * «لا تحرقها» on the room's screen: the top row (the Scope, the dish or the
@@ -34,7 +39,6 @@ const CORAL_TINT = "#FFE4DF";
 export function LaTahriqhaTvScreen({
   scope,
   title,
-  question = false,
   titleSize = "xl",
   subtitle,
   end,
@@ -45,8 +49,6 @@ export function LaTahriqhaTvScreen({
 }: {
   scope?: string;
   title: ReactNode;
-  /** The title is the question itself, so it wears the question face. */
-  question?: boolean;
   titleSize?: "xl" | "lg" | "md";
   subtitle?: ReactNode;
   end?: ReactNode;
@@ -56,16 +58,15 @@ export function LaTahriqhaTvScreen({
   testId: string;
 }) {
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={useStageGlow(rayColor)}
       data-testid={testId}
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       <PlayTopRow
         {...(scope ? { scope } : {})}
         challengeName={LA_TAHRIQHA_CHALLENGE_NAME}
         title={title}
-        question={question}
         titleSize={titleSize}
         {...(subtitle ? { subtitle } : {})}
         sideWidth={210}
@@ -84,7 +85,7 @@ export function LaTahriqhaTvScreen({
           </div>
         }
       />
-    </section>
+    </LookStage>
   );
 }
 
@@ -100,18 +101,21 @@ export function DishCover({ compact = false }: { compact?: boolean }) {
       style={{ height: compact ? 170 : 236, width: compact ? 340 : 472 }}
     >
       <g
-        stroke={NAVY}
+        stroke={LINE}
         strokeWidth="6"
         strokeLinejoin="round"
         strokeLinecap="round"
       >
         <g className={styles.lid}>
-          <circle cx="190" cy="24" r="13" fill="hsl(var(--brand-gold))" />
-          <path d="M72 146c0-64 50-108 118-108s118 44 118 108z" fill="#EAE4FA" />
+          <circle cx="190" cy="24" r="13" fill="var(--look-gold-deep)" />
+          <path
+            d="M72 146c0-64 50-108 118-108s118 44 118 108z"
+            fill="var(--look-lavender)"
+          />
           <path
             d="M102 122c6-30 26-50 52-58"
             fill="none"
-            stroke="#FFF"
+            stroke="white"
             strokeWidth="9"
           />
         </g>
@@ -121,16 +125,16 @@ export function DishCover({ compact = false }: { compact?: boolean }) {
           width="300"
           height="22"
           rx="11"
-          fill="hsl(var(--brand-gold))"
+          fill="var(--look-gold-deep)"
         />
       </g>
       <text
         x="194"
         y="126"
         textAnchor="middle"
-        fontWeight="700"
+        fontWeight="800"
         fontSize="62"
-        fill={NAVY}
+        fill={LINE}
       >
         ؟
       </text>
@@ -160,7 +164,7 @@ export function HiddenSlots({ count }: { count: number }) {
         <li
           key={index}
           className={cn(
-            "box-border flex items-center justify-center rounded-[20px] border-[3px] border-dashed border-[hsl(var(--brand-navy))] bg-white/70 text-[36px] font-bold",
+            "box-border flex items-center justify-center rounded-[18px] bg-[color-mix(in_srgb,var(--look-on)_13%,transparent)] text-[36px] font-extrabold text-[color:var(--look-on-soft)]",
             two ? "h-[60px]" : "h-[78px]",
           )}
         >
@@ -177,10 +181,7 @@ function FlameIcon({ size = 20 }: { size?: number }) {
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill={CORAL}
-      stroke={NAVY}
-      strokeWidth="2"
-      strokeLinejoin="round"
+      fill="var(--look-low)"
       aria-hidden
       className="flex-none"
     >
@@ -194,9 +195,9 @@ export { FlameIcon as LaTahriqhaFlame };
 /** What a dish pays: 3، 4، the gold 7 for all five, and the burn. */
 export function PointsLegend() {
   const items: Array<{ top: string; bottom: ReactNode; fill: string }> = [
-    { top: "3 نقاط", bottom: "3 صح", fill: "white" },
-    { top: "4 نقاط", bottom: "4 صح", fill: "white" },
-    { top: "7 نقاط", bottom: "5 صح", fill: "hsl(var(--brand-gold))" },
+    { top: "3 نقاط", bottom: "3 صح", fill: "var(--look-cream)" },
+    { top: "4 نقاط", bottom: "4 صح", fill: "var(--look-cream)" },
+    { top: "7 نقاط", bottom: "5 صح", fill: "var(--look-gold)" },
     {
       top: "ينحرق",
       bottom: (
@@ -205,7 +206,7 @@ export function PointsLegend() {
           وحدة غلط
         </>
       ),
-      fill: CORAL_TINT,
+      fill: BURN_TINT,
     },
   ];
   return (
@@ -217,10 +218,10 @@ export function PointsLegend() {
       {items.map((item) => (
         <li
           key={item.top}
-          className="min-w-0 flex-1 rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] px-2 pb-1.5 pt-1 text-center"
+          className="min-w-0 flex-1 rounded-[18px] px-2 pb-2 pt-1.5 text-center text-[color:var(--look-ink)]"
           style={{ background: item.fill }}
         >
-          <strong className="block whitespace-nowrap text-[25px] leading-9">
+          <strong className="block whitespace-nowrap text-[27px] font-normal leading-9 [font-family:var(--look-title-font)]">
             {item.top}
           </strong>
           <span className="flex items-center justify-center gap-[5px] whitespace-nowrap text-[18px] font-medium leading-[26px]">
@@ -247,7 +248,10 @@ export function CardBoard({ cards }: { cards: readonly LaTahriqhaCardView[] }) {
         <li
           key={card.localId}
           data-testid={`la-tahriqha-card-${card.localId}`}
-          className="box-border flex h-[78px] items-center justify-center rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-3 font-question text-[24px] font-bold leading-[30px]"
+          className={cn(
+            CARD,
+            "box-border flex h-[84px] items-center justify-center rounded-[18px] px-3 font-question text-[24px] font-bold leading-[30px]",
+          )}
         >
           <span className="line-clamp-2 break-words">
             <BidiText>{card.label}</BidiText>
@@ -276,52 +280,52 @@ export function DishPicture({
       aria-label={`طبق ${dishName}`}
       data-testid="la-tahriqha-dish-picture"
       className={cn(
-        "box-border flex max-w-full flex-none flex-col items-center overflow-hidden rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#FFD98A] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+        "box-border flex max-w-full flex-none flex-col items-center",
         styles.flip,
       )}
       style={{ height: compact ? 170 : 216, width: compact ? 340 : 432 }}
     >
       <svg viewBox="30 2 320 182" aria-hidden className="min-h-0 w-full flex-1">
         <g
-          stroke={NAVY}
+          stroke={LINE}
           strokeWidth="6"
           strokeLinejoin="round"
           strokeLinecap="round"
         >
           <g transform="translate(272 62) rotate(20) scale(.6)" strokeWidth="10">
-            <circle cx="0" cy="-68" r="13" fill="hsl(var(--brand-gold))" />
+            <circle cx="0" cy="-68" r="13" fill="var(--look-gold-deep)" />
             <path
               d="M-118 54c0-64 50-108 118-108s118 44 118 108z"
-              fill="#EAE4FA"
+              fill="var(--look-lavender)"
             />
             <path
               d="M-88 30c6-30 26-50 52-58"
               fill="none"
-              stroke="#FFF"
+              stroke="white"
               strokeWidth="11"
             />
           </g>
-          <g fill="none">
+          <g fill="none" stroke="var(--look-cream)">
             <path d="M92 106c-13-13 13-25 0-42" />
             <path d="M130 102c-15-16 15-32 0-56" />
             <path d="M168 106c-13-13 13-25 0-42" />
           </g>
-          <path d="M44 124h292c-10 22-36 32-66 32H110c-30 0-56-10-66-32z" fill="#FFF" />
-          <path d="M92 140h120" fill="none" stroke="#CFC5F0" />
+          <path d="M44 124h292c-10 22-36 32-66 32H110c-30 0-56-10-66-32z" fill="white" />
+          <path d="M92 140h120" fill="none" stroke="var(--look-lavender)" />
           <rect
             x="40"
             y="156"
             width="300"
             height="20"
             rx="10"
-            fill="hsl(var(--brand-gold))"
+            fill="var(--look-gold-deep)"
           />
         </g>
       </svg>
       <strong
         data-testid="la-tahriqha-dish-picture-name"
         className={cn(
-          "line-clamp-2 max-w-full flex-none break-words px-3 pb-1.5 text-center font-bold",
+          "line-clamp-2 max-w-full flex-none break-words px-3 text-center font-normal [font-family:var(--look-title-font)]",
           dishName.length > 24
             ? "text-[20px] leading-[25px]"
             : dishName.length > 15 || compact
@@ -383,27 +387,32 @@ export function RevealSlots({
               data-testid={`la-tahriqha-slot-${index}`}
               data-written={written ? "true" : "false"}
               className={cn(
-                "box-border flex flex-col items-center justify-center rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] px-2",
+                "box-border flex flex-col items-center justify-center rounded-[18px] px-2",
+                written
+                  ? "bg-[var(--look-right)] text-white"
+                  : cn(look.light, CARD),
                 two ? "h-[74px]" : "h-[92px] gap-[5px]",
                 animate && styles.flip,
               )}
-              style={{
-                background: written ? MINT_TINT : "white",
-                ...delay(index * LA_TAHRIQHA_FLIP_STAGGER_MS),
-              }}
+              style={delay(index * LA_TAHRIQHA_FLIP_STAGGER_MS)}
             >
               <FitLabel
                 text={slot.label}
                 sizes={two ? REVEAL_LABEL_TWO_ROWS : REVEAL_LABEL}
                 height={two ? 44 : 57}
               />
-              <span className="flex h-6 items-center gap-1.5">
+              <span
+                className={cn(
+                  "flex h-6 items-center gap-1.5",
+                  written && "rounded-full bg-white px-1.5",
+                )}
+              >
                 {written ? (
                   slot.teamIds.map((teamId) => (
                     <TeamDot key={teamId} slot={slotOf(teamId)} size={18} />
                   ))
                 ) : (
-                  <span className="whitespace-nowrap text-[17px] font-medium text-brand-slate">
+                  <span className="whitespace-nowrap text-[17px] font-medium text-[color:var(--look-on-soft)]">
                     محد كتبه
                   </span>
                 )}
@@ -423,17 +432,14 @@ export function RevealSlots({
               key={`${pick.teamId}:${pick.key}`}
               data-testid={`la-tahriqha-outside-${index}`}
               className={cn(
-                "flex items-center gap-2.5 rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] px-4 text-[24px] font-bold leading-[48px]",
+                "flex items-center gap-2.5 rounded-2xl bg-[var(--look-wrong)] px-4 text-[24px] font-bold leading-[52px] text-white",
                 animate && styles.flip,
               )}
-              style={{
-                background: CORAL,
-                ...delay(
-                  slots.length * LA_TAHRIQHA_FLIP_STAGGER_MS +
-                    LA_TAHRIQHA_OUTSIDE_GAP_MS +
-                    index * LA_TAHRIQHA_FLIP_STAGGER_MS,
-                ),
-              }}
+              style={delay(
+                slots.length * LA_TAHRIQHA_FLIP_STAGGER_MS +
+                  LA_TAHRIQHA_OUTSIDE_GAP_MS +
+                  index * LA_TAHRIQHA_FLIP_STAGGER_MS,
+              )}
             >
               <TeamDot slot={slotOf(pick.teamId)} size={18} />
               <BidiText>{pick.label}</BidiText>
@@ -442,7 +448,7 @@ export function RevealSlots({
                 height="20"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke={NAVY}
+                stroke="currentColor"
                 strokeWidth="3.2"
                 strokeLinecap="round"
                 aria-hidden

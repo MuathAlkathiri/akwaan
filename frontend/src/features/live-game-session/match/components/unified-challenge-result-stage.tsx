@@ -53,7 +53,6 @@ const DRAWN_AT_READING_WIDTH: ReadonlySet<string> = new Set([
   "combo",
   "odd-piece",
   "moving-xo",
-  "la-tahriqha",
 ]);
 
 export function UnifiedChallengeResultStage({
