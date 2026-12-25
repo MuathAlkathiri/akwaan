@@ -21,15 +21,35 @@ env:
   ONNXRUNTIME_NODE_INSTALL_CUDA: skip
 
 jobs:
+  # Says whether the backend's jobs may be skipped: only for a pull request to
+  # `staging` that changes nothing outside `frontend/`. The script has the rules.
+  scope:
+    name: Scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      backend: ${{ steps.decide.outputs.backend }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The merge and its parents, so that git can say what changed.
+          fetch-depth: 2
+      - id: decide
+        run: node .github/scripts/check-test-results.mjs scope --base "$GITHUB_BASE_REF"
+
   # The slowest suite comes first, because GitHub may not start every job at once.
   backend-integration:
     name: Backend integration ${{ matrix.shard }}
+    needs: scope
+    # Without a clear «skip» it runs, also when `scope` itself broke.
+    if: &backend ${{ !cancelled() && needs.scope.outputs.backend != 'skip' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3]
     steps:
       - &checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -82,6 +102,8 @@ jobs:
 
   backend-unit:
     name: Backend unit ${{ matrix.shard }}
+    needs: scope
+    if: *backend
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -157,7 +179,7 @@ jobs:
 
   report:
     name: Report
-    needs: [backend-integration, backend-unit, frontend, checks]
+    needs: [scope, backend-integration, backend-unit, frontend, checks]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

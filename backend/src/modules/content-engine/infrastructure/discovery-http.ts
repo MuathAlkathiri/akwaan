@@ -7,6 +7,19 @@ import { MediaDiscoveryError } from '../domain/media-discovery';
 export const DEFAULT_DISCOVERY_USER_AGENT =
   'Akwaan/1.0 (https://playakwaan.com; content engine media discovery)';
 const DEFAULT_TIMEOUT_MS = 10_000;
+/** MediaWiki's search says this with HTTP 200 when it has no room. */
+const TOO_BUSY = 'cirrussearch-too-busy-error';
+const BUSY_STATUSES: ReadonlySet<number> = new Set([429, 503]);
+
+/** `Retry-After` is a number of seconds or a date; 0 when absent or unreadable. */
+const retryAfterMs = (response: Response): number => {
+  const value = response.headers?.get('retry-after')?.trim();
+  if (!value) return 0;
+  const ms = /^\d+$/.test(value)
+    ? Number(value) * 1_000
+    : Date.parse(value) - Date.now();
+  return Math.max(0, ms || 0);
+};
 
 export interface DiscoveryHttpOptions {
   fetchImpl?: typeof fetch;
@@ -52,6 +65,9 @@ export async function discoveryJson(
         'DISCOVERY_HTTP_STATUS',
         `${source} responded ${response.status}`,
         response.status,
+        BUSY_STATUSES.has(response.status)
+          ? { retryAfterMs: retryAfterMs(response) }
+          : undefined,
       );
     }
     const payload = (await response.json().catch(() => {
@@ -65,6 +81,10 @@ export async function discoveryJson(
       throw new MediaDiscoveryError(
         'DISCOVERY_BAD_RESPONSE',
         `${source} API error: ${String(payload.error.code ?? 'unknown')}`,
+        undefined,
+        payload.error.code === TOO_BUSY
+          ? { retryAfterMs: retryAfterMs(response) }
+          : undefined,
       );
     }
     return payload;

@@ -62,6 +62,23 @@ describe('MediaDiscoveryService', () => {
     expect(commons.search).not.toHaveBeenCalled();
   });
 
+  it('gives every request of one search the same waiting time to share', async () => {
+    const wikidata = provider('wikidata', {});
+    const commons = provider('commons', {});
+    const service = new MediaDiscoveryService([wikidata, commons]);
+    await service.discover({ subject: 'x', alternatives: ['y'] });
+    const shared = [
+      ...wikidata.search.mock.calls,
+      ...commons.search.mock.calls,
+    ].map(([, options]) => options.retryWait);
+    expect(shared).toHaveLength(4);
+    expect(shared[0]).toEqual({ leftMs: 20_000 });
+    expect(new Set(shared).size).toBe(1);
+
+    await service.discover({ subject: 'x' });
+    expect(commons.search.mock.lastCall?.[1].retryWait).not.toBe(shared[0]);
+  });
+
   it('stops at the first phrase when it already fills the limit', async () => {
     const commons = provider('commons', {
       'Arsène Wenger': [media('a.jpg'), media('b.jpg')],
