@@ -166,6 +166,11 @@ import {
   pinnedSlotsCovered,
   usedSongLabels,
 } from '../domain/first-note-open-songs';
+import {
+  clueNamesSinger,
+  latinSingerName,
+  showsLatinSingers,
+} from '../domain/first-note-latin-singers';
 import { EngineBudgetService } from './engine-budget.service';
 import {
   FirstNoteSongCatalogService,
@@ -2056,6 +2061,7 @@ function taskGuidanceOf(
               options.openSongs.scope,
               options.openSongs.usedEntityIds,
             ),
+            latinSingers: showsLatinSingers(options.openSongs.scopeKey),
             spares: OPEN_SONG_SPARES,
             pinned: (options.openSongs.pins ?? []).map((song) => song.pinned!),
           }),
@@ -3567,7 +3573,7 @@ export class CandidateGeneratorService {
       throw new LeaseLostError(input.jobId, input.leaseEpoch);
     }
     if (songCatalog && this.songCatalogs) {
-      await this.withArabicSongNames(parsed, this.songCatalogs);
+      await this.withArabicSongNames(parsed, this.songCatalogs, songCatalog);
     }
     if (input.context.mechanicKey === MARHALA_SLUG) {
       // A replacement round fills the bands the dropped questions left, not a
@@ -4598,6 +4604,12 @@ export class CandidateGeneratorService {
     };
     const year = authoring.releaseYear;
     const ceiling = open.scope.maxOriginalYear;
+    const registryPin = openSongPin(open.scope, entityId);
+    const latin = showsLatinSingers(open.scopeKey);
+    const latinSinger = latin
+      ? (registryPin?.artist.name ??
+        latinSingerName(open.scopeKey, open.scope, artists))
+      : undefined;
     const miss = open.usedEntityIds.includes(entityId)
       ? `${titles[0]} (already asked)`
       : picked.has(entityId)
@@ -4606,7 +4618,9 @@ export class CandidateGeneratorService {
           ? `${titles[0]} (singer twice)`
           : ceiling && typeof year === 'number' && year > ceiling
             ? `${titles[0]} (${year}, after ${ceiling})`
-            : '';
+            : latin && !latinSinger
+              ? `${titles[0]} (no Latin singer name)`
+              : '';
     if (!miss) {
       picked.add(entityId);
       picked.add(singer);
@@ -4617,10 +4631,11 @@ export class CandidateGeneratorService {
     // The model's year is a claim, not a source: it guards the ceiling above
     // and is never shown as an era or kept as the original year.
     const shown = openSongClue({
-      pin: openSongPin(open.scope, entityId),
+      pin: registryPin,
       asked: text(value.clueKind),
       modelClue: withoutClueLabel(text(value.contextualClue)),
       artistAr: artists[0] ?? '',
+      latinSinger,
     });
     const mechanicPayload = (parsed.draft.mechanicPayload ?? {}) as Record<
       string,
@@ -5201,9 +5216,15 @@ export class CandidateGeneratorService {
       !modelClue
     )
       clueKind = 'artist';
+    if (
+      clueKind === 'other' &&
+      song.latinSinger &&
+      clueNamesSinger(modelClue!, artist.nameAr)
+    )
+      clueKind = 'artist';
     const clue =
       clueKind === 'artist'
-        ? artist.nameAr
+        ? (song.latinSinger ?? artist.nameAr)
         : clueKind === 'year'
           ? String(track.releaseYear)
           : modelClue!;
@@ -5287,7 +5308,9 @@ export class CandidateGeneratorService {
     const clueKind: FirstNoteClueKind =
       asked === 'era' && decade
         ? 'era'
-        : asked === 'other' && modelClue
+        : asked === 'other' &&
+            modelClue &&
+            !(song.latinSinger && clueNamesSinger(modelClue, artist.nameAr))
           ? 'other'
           : 'artist';
     const clue =
@@ -5295,7 +5318,7 @@ export class CandidateGeneratorService {
         ? decade!
         : clueKind === 'other'
           ? modelClue!
-          : artist.nameAr;
+          : (song.latinSinger ?? artist.nameAr);
     // Everything the question states is then the registry's own; only a clue
     // the model wrote («other») still has a fact to look up.
     const factsFromBank = clueKind !== 'other';
@@ -5368,6 +5391,7 @@ export class CandidateGeneratorService {
   private async withArabicSongNames(
     parsed: ParsedCandidate[],
     catalogs: FirstNoteSongCatalogService,
+    songCatalog: FirstNoteSongCatalog,
   ): Promise<void> {
     for (const candidate of parsed) {
       const intent = candidate.authoring?.audioIntent;
@@ -5402,18 +5426,18 @@ export class CandidateGeneratorService {
           }
         | undefined;
       if (mechanicPayload?.clueLabel?.ar === FIRST_NOTE_CLUE_LABELS.album) {
-        const artistAr = (intent.subjectAr ?? '')
-          .split(' - ')
-          .slice(1)
-          .join(' - ');
+        const singer =
+          songCatalog.songs.find((song) => song.track.trackId === track.trackId)
+            ?.latinSinger ??
+          (intent.subjectAr ?? '').split(' - ').slice(1).join(' - ');
         const isSingle =
           album &&
           (/-\s*(single|ep)\s*$/i.test(album) ||
             (title && normalizeAnswer(album) === normalizeAnswer(title)));
         if (album && !isSingle) {
           mechanicPayload.contextualClue = { ar: album };
-        } else if (artistAr) {
-          mechanicPayload.contextualClue = { ar: artistAr };
+        } else if (singer) {
+          mechanicPayload.contextualClue = { ar: singer };
           mechanicPayload.clueLabel = { ar: FIRST_NOTE_CLUE_LABELS.artist };
         }
       }

@@ -24,6 +24,23 @@ tracks unknown outside one city.
 - Tunisia: صابر الرباعي, لطيفة, بلطي (Balti), أنور براهم, يسرا محنوش.
 - Signature songs and albums widely recognizable and stably attributed.
 
+## Songs for «من أول نغمة» (owner, 2026-12-25)
+
+The table is Saudi. The pinned songs are asked first; a song you name yourself
+once they run out meets the same bar, all of it:
+
+- Famous in Saudi Arabia: a Saudi table has heard it at weddings, on the radio
+  or on TikTok. Famous in Morocco, Algeria or Tunisia alone is not enough.
+- A title a Saudi player can say and type from memory, in plain Arabic letters:
+  «لمعلم», «إنتي», «سيدي منصور», «يوم ورا يوم», «ديدي».
+- Never a hard Moroccan-dialect title («عندو الزين», «أنا ماشي ساهل», «نية») and
+  never a French one («Décapotable»). «سي لا في» is the one exception: every
+  Saudi player knows it by that name.
+- An older song is welcome when it is that famous («عايشة», «يا رايح»).
+- Among the songs you name yourself, one per singer. سعد لمجرد, alone or in a
+  duet, never twice.
+- When you are not sure Saudi players know the song, choose another.
+
 ## Stable Classifications
 
 Artist-to-song, artist-to-country (Morocco / Algeria / Tunisia),
@@ -1588,7 +1605,7 @@ for flagship material.
     {
       "familyKey": "song-opening",
       "name": "من أول نغمة",
-      "description": "أغنية مغاربية من 2015 وطالع يعرفها المتابع من أول ثواني منها (أمثلة لفنانين حاليين: سعد لمجرد، حاتم عمور، منال بنشليخة، إل غراندي طوطو، بلطي، زهير بهاوي، أسماء لمنور). المحرك يجيب المقطع من أول المعاينة الرسمية للأغنية (أقصاه 15 ثانية)، والمزاد يحدد كم ثانية تنسمع. قبل المزاد يظهر تلميح واحد بس (الفنان أو سنة الإصدار أو الألبوم أو الحقبة) وما يكشف اسم الأغنية. الأغاني ثلاث شرائح: ترند (من 2024)، ضربات مشهورة، وأغاني شهرتها متوسطة؛ ولا أغنية قبل 2015. التسجيل الأصلي فقط؛ لا ريمكس ولا كوفر ولا لايف.",
+      "description": "أغنية مغاربية مشهورة في السعودية، واسمها سهل على اللاعب السعودي ينطقه ويكتبه (أمثلة: سعد لمجرد، سميرة سعيد، الشاب خالد، صابر الرباعي، بلطي). لا اسم بلهجة مغربية صعبة ولا اسم فرنسي (قرار المالك 2026-12-25). الأغاني المثبتة أول، وإذا خلصت يختار النموذج بنفس الشرط. المقطع أقصاه 15 ثانية، والمزاد يحدد كم ثانية تنسمع. قبل المزاد يظهر تلميح واحد بس (الفنان أو سنة الإصدار أو الألبوم أو الحقبة) وما يكشف اسم الأغنية. الأغاني ثلاث شرائح: ترند (من 2024)، ضربات مشهورة، وأغاني شهرتها أقل شوي؛ والقديمة المشهورة مقبولة. التسجيل الأصلي فقط؛ لا ريمكس ولا كوفر ولا لايف.",
       "playerSolve": "اسمع أقل عدد ثواني تقدر تعرف منها الأغنية، وزايد على قد ثقتك.",
       "modality": "text",
       "evidenceType": "none",
@@ -1607,17 +1624,17 @@ for flagship material.
         {
           "key": "trend",
           "name": "ترند",
-          "brief": "TREND: أغنية من 2024 وطالع منتشرة الحين (تيك توك، الإذاعة، الأعراس هالموسم)"
+          "brief": "TREND: أغنية من 2024 وطالع منتشرة الحين في السعودية (تيك توك، الإذاعة، الأعراس هالموسم)، واسمها سهل"
         },
         {
           "key": "big-hit",
           "name": "ضربة مشهورة",
-          "brief": "BIG HIT: أغنية من 2015 وطالع يعرفها تقريبًا كل متابع للسكوب"
+          "brief": "BIG HIT: أغنية يعرفها تقريبًا كل السعوديين، من أي سنة، واسمها سهل"
         },
         {
           "key": "mid-fame",
           "name": "شهرة متوسطة",
-          "brief": "MID FAME: أغنية من 2015 وطالع يعرفها المتابعون زين لكنها ما كانت أكبر أغنية في سنتها"
+          "brief": "MID FAME: أغنية معروفة في السعودية لكنها مو أشهر أغاني صاحبها، واسمها سهل"
         }
       ],
       "capacity": 100
@@ -1650,7 +1667,7 @@ for flagship material.
         }
       ],
       "capacity": 100,
-      "pausedReason": "pool too thin to be fair: Data verified two artists only (DYSTINCT, Warda), below FIRST_NOTE_MIN_RECENT_ARTISTS; every length would be one singer's"
+      "pausedReason": "أوقفها المالك 2026-12-14: مدد الأغاني العادية متقاربة (3–5 دقايق) فالتخمين ممل. تبقى في زمن الطيبين بس، حيث تمتد التسجيلات من 3 إلى 45 دقيقة وأكثر."
     },
     {
       "familyKey": "lyric-missing-word",

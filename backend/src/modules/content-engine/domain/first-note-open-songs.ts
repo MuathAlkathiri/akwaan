@@ -1,3 +1,4 @@
+import { clueNamesSinger } from './first-note-latin-singers';
 import {
   decadeLabelAr,
   firstNoteSongFameOfVariant,
@@ -179,6 +180,8 @@ export function openSongClue(input: {
   asked?: string;
   modelClue?: string;
   artistAr: string;
+  /** The singer as a Scope of Latin hints shows them; absent, Arabic. */
+  latinSinger?: string;
 }): {
   kind: 'artist' | 'era' | 'other';
   clue: string;
@@ -191,7 +194,8 @@ export function openSongClue(input: {
   if (
     input.asked === 'other' &&
     input.modelClue &&
-    !clueDatesTheSong(input.modelClue)
+    !clueDatesTheSong(input.modelClue) &&
+    !(input.latinSinger && clueNamesSinger(input.modelClue, input.artistAr))
   )
     return {
       kind: 'other',
@@ -200,7 +204,7 @@ export function openSongClue(input: {
     };
   return {
     kind: 'artist',
-    clue: input.pin?.artist.nameAr ?? input.artistAr,
+    clue: input.latinSinger ?? input.pin?.artist.nameAr ?? input.artistAr,
     ...(sourced ? { originalYear: sourced } : {}),
   };
 }
@@ -218,6 +222,8 @@ export function openSongGuidance(input: {
   maxOriginalYear?: number;
   singers: readonly string[];
   used: readonly string[];
+  /** «الأغاني الأجنبية»: the singer hint is the Latin name. */
+  latinSingers?: boolean;
   spares?: number;
   /**
    * The unused pins this batch must spend before the model names a song
@@ -257,7 +263,11 @@ export function openSongGuidance(input: {
     input.singers.length
       ? `Singers this Scope has asked so far, as a guide to its voice (others of the same kind are welcome). Their famous songs are mostly in ALREADY ASKED: choose another of their songs, or another singer: ${input.singers.join('، ')}.`
       : '',
-    "Clues: artist (the singer's Arabic name) or other (the colour and country of the song, e.g. «طرب كويتي», «طرب حضرمي»). Where a slot asks for an era clue, give an other clue: the decade of a song you name cannot be checked, so it is never shown. Never a year or a decade, never an album, never a word of the title or a lyric, never a label like «الفنان:».",
+    `Clues: artist (${
+      input.latinSingers
+        ? "the singer's name in English letters, spelt and capitalised as the singer writes it: «Billie Eilish», never in Arabic letters"
+        : "the singer's Arabic name"
+    }) or other (the colour and country of the song, e.g. «طرب كويتي», «طرب حضرمي»). Where a slot asks for an era clue, give an other clue: the decade of a song you name cannot be checked, so it is never shown. Never a year or a decade, never an album, never a word of the title or a lyric, never a label like «الفنان:».`,
     pinned.length
       ? 'Among the songs you name yourself, spares included, one song per singer, and never a singer of the PINNED SONGS list.'
       : 'One song per singer in the batch, spares included.',

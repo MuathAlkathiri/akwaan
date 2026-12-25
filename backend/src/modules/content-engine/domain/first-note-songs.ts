@@ -165,7 +165,7 @@ const KEY_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
  * `titleAr` is still required, as the title players type; it need not be
  * written in Arabic letters.
  */
-const LATIN_TITLE_SCOPES: ReadonlySet<string> = new Set([
+export const LATIN_TITLE_SCOPES: ReadonlySet<string> = new Set([
   'international-music',
 ]);
 
