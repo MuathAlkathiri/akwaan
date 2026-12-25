@@ -7,6 +7,8 @@ import { buildJoinInvite, shareOrCopy } from "@/lib/share";
 import { cn, getApiErrorMessage } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { InviteCodeContext } from "../../components/invite-friends";
+import { MicAsk } from "../../components/mic-ask";
+import { useMicPermission } from "../../mic-permission";
 import { playersInRoom } from "../../participants";
 import look from "@/components/look/look.module.css";
 import { LookCharacter, type LookPose } from "@/components/look/look-character";
@@ -82,6 +84,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
   const { chooseOwnTeam } = useLiveSession();
   const joinCode = useContext(InviteCodeContext);
   const [switching, setSwitching] = useState(false);
+  const mic = useMicPermission();
   if (!seat) return null;
   const { snapshot, me, team, other, slot } = seat;
   const mates = playersInRoom(snapshot).filter(
@@ -109,6 +112,9 @@ export function JoinWait({ participantId }: { participantId?: string }) {
   // Four and five teammates stand on one line, so nobody ends up under the
   // button on a short phone.
   const crowded = mates.length > 3;
+  // The line about the microphone takes its room from the player's own
+  // character on a short phone, never from the teammates under it.
+  const micLine = mic === "unasked" || mic === "blocked";
   return (
     <LookStage
       data-testid="phone-frame-body"
@@ -128,7 +134,15 @@ export function JoinWait({ participantId }: { participantId?: string }) {
             avatarKey={me.avatarKey}
             slot={slot}
             pose="cheer"
-            className={crowded ? "h-[min(19cqh,150px)]" : "h-[min(29cqh,226px)]"}
+            className={
+              micLine
+                ? crowded
+                  ? "h-[clamp(44px,calc(75cqh_-_400px),150px)]"
+                  : "h-[clamp(44px,calc(75cqh_-_360px),226px)]"
+                : crowded
+                  ? "h-[min(19cqh,150px)]"
+                  : "h-[min(29cqh,226px)]"
+            }
           />
           <LookTitle
             mark={
@@ -140,7 +154,14 @@ export function JoinWait({ participantId }: { participantId?: string }) {
           >
             حيّاك يا{" "}
           </LookTitle>
-          <p className="m-0 mb-[min(4.361cqh,34px)] mt-3 text-[20px] leading-[31px] text-[color:var(--look-on-soft)]">
+          <p
+            className={cn(
+              "m-0 mt-3 text-[20px] leading-[31px] text-[color:var(--look-on-soft)]",
+              micLine
+                ? "mb-[clamp(8px,calc(12cqh_-_52px),34px)]"
+                : "mb-[min(4.361cqh,34px)]",
+            )}
+          >
             ننتظر الباقين، والمباراة تبدأ من الشاشة
           </p>
           {mates.length > 0 && (
@@ -179,6 +200,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
             </>
           )}
         </div>
+        <MicAsk explainBlocked className="mt-2 mb-[min(1.797cqh,14px)] flex-none" />
         {joinCode && (
           <button
             type="button"
