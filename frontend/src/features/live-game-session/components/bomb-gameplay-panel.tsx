@@ -342,7 +342,7 @@ export function BombGameplayPanel({
   const submitAnswerRef = useRef<
     (value: string, alternatives?: string[], spoken?: boolean) => void
   >(() => {});
-  const skipByVoiceRef = useRef<() => void>(() => {});
+  const skipItemRef = useRef<(via: "voice" | "button") => void>(() => {});
   // What the mic measured about the reading it last handed over. Read through
   // a ref because the voice hook is created below the senders that use it.
   const voiceMetaRef = useRef<() => VoiceAttemptMeta | undefined>(
@@ -525,7 +525,7 @@ export function BombGameplayPanel({
           const queued = queuedRef.current;
           queuedRef.current = undefined;
           if (queued && "skip" in queued) {
-            skipByVoiceRef.current();
+            skipItemRef.current("voice");
           } else if (queued) {
             submitAnswerRef.current(queued.value, queued.alternatives, true);
           }
@@ -631,7 +631,12 @@ export function BombGameplayPanel({
       if (sendingRef.current) {
         // A second tap of the same typed answer is not a second try; a new
         // spoken one is.
-        if (spoken && trimmed !== pendingRef.current?.text) {
+        // Nor does the room's talk take back a «تخطي» already waiting.
+        if (
+          spoken &&
+          trimmed !== pendingRef.current?.text &&
+          !(queuedRef.current && "skip" in queuedRef.current)
+        ) {
           queuedRef.current = { value: trimmed, alternatives };
         }
         return;
@@ -722,10 +727,9 @@ export function BombGameplayPanel({
     [canSkip, connection, follow, gameplayCommand, itemIndex, roundId, release],
   );
 
-  const skipByVoice = useCallback(() => skipItem("voice"), [skipItem]);
   useEffect(() => {
-    skipByVoiceRef.current = skipByVoice;
-  }, [skipByVoice]);
+    skipItemRef.current = skipItem;
+  }, [skipItem]);
 
   // A reading still being spoken is offered to the server, which alone knows
   // whether the answer is in it. A hit passes the bomb at once — without
@@ -740,7 +744,7 @@ export function BombGameplayPanel({
     interimProbeRef.current = createBombInterimProbe((heard) => {
       const target = probeTargetRef.current;
       if (!target.answerEnabled || !target.roundId) return;
-      bombProbeRef.current?.({
+      return bombProbeRef.current?.({
         roundId: target.roundId,
         itemIndex: target.itemIndex,
         heard,
@@ -755,6 +759,24 @@ export function BombGameplayPanel({
     (reading: string) => interimProbeRef.current?.offer(reading),
     [],
   );
+
+  // Some skip words are also names («باص», «عدي»), and only the server knows
+  // the answer. What was heard is judged first: if it is the answer the bomb
+  // has already passed, and if the question moved meanwhile nothing is skipped.
+  const skipByVoice = useCallback(async (heard: string) => {
+    const asked = probeTargetRef.current;
+    const isAnswer = await interimProbeRef.current?.ask(heard);
+    const now = probeTargetRef.current;
+    if (
+      isAnswer ||
+      !now.answerEnabled ||
+      now.roundId !== asked.roundId ||
+      now.itemIndex !== asked.itemIndex
+    ) {
+      return;
+    }
+    skipItemRef.current("voice");
+  }, []);
 
   const voice = useBombVoiceInput({
     enabled: answerEnabled,

@@ -26,6 +26,7 @@ const io = vi.hoisted(() => {
     disconnect: vi.fn(),
     connect: vi.fn(),
     io: { on: vi.fn() },
+    timeout: vi.fn(),
   };
   return { handlers, sent, socket, io: vi.fn(() => socket) };
 });
@@ -399,5 +400,34 @@ describe("F2 — the countdown follows server time whatever the phone's clock sa
         delivered,
       ),
     ).toBe(25_000);
+  });
+});
+
+/** A spoken skip word can be the answer, so its verdict must come back. */
+describe("asking whether a reading holds the answer", () => {
+  const PROBE = "live-session:bomb-probe";
+  const probe = { sessionId: "s", roundId: "round-1", itemIndex: 0, heard: "باص" };
+
+  beforeEach(() => {
+    // Socket.IO's own `timeout(ms).emit`: the ack gains an error first.
+    io.socket.timeout.mockImplementation((ms: number) => ({
+      emit: (event: string, payload: Record<string, unknown>, ack: Handler) => {
+        const reply = server[event]?.(payload);
+        if (reply === undefined) setTimeout(() => ack(new Error("late")), ms);
+        else setTimeout(() => ack(null, reply), 50);
+      },
+    }));
+  });
+
+  it.each([
+    ["a hit", { ok: true, matched: true }, true],
+    ["a miss", { ok: true, matched: false }, false],
+    ["a refusal", { ok: false, code: "COMMAND_RATE_EXCEEDED" }, false],
+    ["no reply", undefined, false],
+  ])("reads %s", async (_name, reply, expected) => {
+    server[PROBE] = () => reply;
+    const verdict = connected().probeBombAnswer(probe);
+    await vi.advanceTimersByTimeAsync(1_000);
+    await expect(verdict).resolves.toBe(expected);
   });
 });

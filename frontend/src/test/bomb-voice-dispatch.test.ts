@@ -4,10 +4,8 @@ import {
   isSpokenSkip,
   useBombVoiceInput,
   VOICE_SKIP_COOLDOWN_MS,
-  VOICE_SKIP_ENABLED,
   VOICE_SKIP_MIN_ITEM_AGE_MS,
   VOICE_SKIP_SETTLE_MS,
-  VOICE_SKIP_WORDS,
 } from "@/features/live-game-session/hooks/use-bomb-voice-input";
 
 /**
@@ -208,68 +206,62 @@ describe("a reading still being spoken", () => {
     expect(onAnswer).not.toHaveBeenCalled();
   });
 
-  it("is not offered when it is only a skip word or a hesitation", () => {
-    const { onReading, onSkip } = setup();
-    act(() => FakeRecognition.latest().emit("تخطي", false));
+  it("is not offered when it is only a hesitation", () => {
+    const { onReading } = setup();
     act(() => FakeRecognition.latest().emit("اممم", false));
     act(() => FakeRecognition.latest().emit("اممم هذا", false));
     expect(onReading).not.toHaveBeenCalled();
-    // A half-heard "تخطي" does not skip either: only the finished word does.
-    expect(onSkip).not.toHaveBeenCalled();
+  });
+
+  it("is offered even when it is a skip word: «باص» can be the answer", () => {
+    const { onReading } = setup();
+    act(() => FakeRecognition.latest().emit("باص", false));
+    expect(onReading).toHaveBeenCalledWith("باص");
   });
 });
 
 describe("a spoken skip", () => {
-  it("exports VOICE_SKIP_WORDS and VOICE_SKIP_ENABLED", () => {
-    expect(VOICE_SKIP_ENABLED).toBe(true);
-    expect(VOICE_SKIP_WORDS.has("تخطي")).toBe(true);
-    expect(VOICE_SKIP_WORDS.has("عدي")).toBe(false);
-    expect(VOICE_SKIP_WORDS.has("باس")).toBe(false);
-    expect(VOICE_SKIP_WORDS.has("غيره")).toBe(false);
-  });
-
   it.each([
-    "تخطي",
-    "تخطى",
-    "تجاوز",
-    "سكيب",
-    "سكيپ",
-    "سكب",
-    "skip",
-    "Skip",
-    "PASS",
+    ..."تخطي تخطى أتخطى اتخطاه أتخطاه خطي تجاوز".split(" "),
+    ..."سكيب سكيپ سكب اسكب سكايب باس باص".split(" "),
+    ..."عدي عدّي عديها مرر التالي غيره غيرها".split(" "),
+    ..."skip Skip PASS next".split(" "),
     "اللي بعده",
     "الي بعده",
-    "سكيب سكيب",
-    "ياخي سكيب",
-    "يلا تخطى",
+    "تخطي السؤال",
+    "غير السؤال",
     "سكيب!",
+    // Said again, or with the words people put around it.
+    "سكيب سكيب سكيب",
+    "ياخي ياخي سكيب",
+    "خلاص سكب",
+    "طيب تخطي",
+    "يلا خلاص باس",
+    "ما أدري تخطي",
+    "اممم سكب",
   ])("skips on «%s»", (text) => {
     expect(isSpokenSkip(text)).toBe(true);
     const { onAnswer, onSkip } = setup();
     speak(text);
     expect(onSkip).toHaveBeenCalledTimes(1);
+    expect(onSkip).toHaveBeenCalledWith(text);
     expect(onAnswer).not.toHaveBeenCalled();
   });
 
   it.each([
-    // Removed room-chatter words no longer skip.
-    "عدي",
-    "عدى",
-    "باس",
-    "غيره",
-    // More than 2 words no longer skips.
-    "سكيب سكيب سكيب",
     // Beside something that could be the answer.
     "عدي الدوسري",
+    "باص المدرسة",
+    "محطة التالي",
     "ميسي سكيب",
     // Buried in the room's own talk.
     "قال لي سكيب بس انا عارفها",
     "لا تسوي سكيب يا رجال",
-    "ياخي ياخي سكيب",
-    // A phrase is the whole utterance, or nothing.
     "اللي بعده ميسي",
+    // The most common word in the room, and half a phrase.
+    "بس",
     "بعده",
+    "خلاص",
   ])("treats «%s» as an answer, not a skip", (text) => {
     expect(isSpokenSkip(text)).toBe(false);
     const { onAnswer, onSkip } = setup();
@@ -278,24 +270,32 @@ describe("a spoken skip", () => {
     expect(onAnswer).toHaveBeenCalledWith(text, []);
   });
 
-  it("ignores a voice skip inside the first 1500 ms of a picture", () => {
-    const { onAnswer, onSkip, rerender } = setup({ mature: false });
+  it("holds a skip said in a picture's first 1.5 s, and never loses it", () => {
+    const { onAnswer, onSkip } = setup({ mature: false });
     act(() => FakeRecognition.latest().say("تخطي"));
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_MIN_ITEM_AGE_MS - 1));
     expect(onSkip).not.toHaveBeenCalled();
+    act(() => void vi.advanceTimersByTime(1));
+    expect(onSkip).toHaveBeenCalledTimes(1);
     expect(onAnswer).not.toHaveBeenCalled();
+  });
 
-    act(() => void vi.advanceTimersByTime(VOICE_SKIP_MIN_ITEM_AGE_MS));
+  it("drops a held skip when the question moves on", () => {
+    const { onSkip, rerender } = setup({ mature: false });
     act(() => FakeRecognition.latest().say("تخطي"));
-    expect(onSkip).toHaveBeenCalledTimes(1);
-
-    // Changing lifecycleKey resets the 1500 ms minimum age window.
-    act(() => void vi.advanceTimersByTime(VOICE_SKIP_COOLDOWN_MS));
     rerender({ lifecycleKey: "item-2" });
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_MIN_ITEM_AGE_MS * 2));
+    expect(onSkip).not.toHaveBeenCalled();
+  });
+
+  it("does not skip the next picture for the same word reported again", () => {
+    const { onSkip, rerender } = setup();
     act(() => FakeRecognition.latest().say("تخطي"));
+    rerender({ lifecycleKey: "item-2" });
+    act(() => void vi.advanceTimersByTime(300));
+    act(() => FakeRecognition.latest().say("تخطي"));
+    act(() => void vi.advanceTimersByTime(5_000));
     expect(onSkip).toHaveBeenCalledTimes(1);
-    act(() => void vi.advanceTimersByTime(VOICE_SKIP_MIN_ITEM_AGE_MS));
-    act(() => FakeRecognition.latest().say("تخطي"));
-    expect(onSkip).toHaveBeenCalledTimes(2);
   });
 
   it("turns voice skip off completely when voiceSkipEnabled is false", () => {
@@ -319,12 +319,37 @@ describe("a spoken skip", () => {
     expect(onSkip).toHaveBeenCalledTimes(2);
   });
 
-  it("never skips from a reading still being spoken, and never offers it", () => {
-    const { onReading, onSkip } = setup();
-    act(() => FakeRecognition.latest().emit("سكيب", false));
-    act(() => FakeRecognition.latest().emit("ياخي سكيب", false));
+  it("does not skip while the reading is still changing", () => {
+    const { onSkip } = setup();
+    act(() => FakeRecognition.latest().emit("عدي", false));
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS - 50));
+    act(() => FakeRecognition.latest().emit("عدي الدوسري", false));
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS * 3));
     expect(onSkip).not.toHaveBeenCalled();
-    expect(onReading).not.toHaveBeenCalled();
+  });
+
+  it("hears a skip said after a pause in the same sentence", () => {
+    const { onAnswer, onSkip } = setup();
+    act(() => FakeRecognition.latest().emit("ميسي", false));
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS));
+    act(() => FakeRecognition.latest().emit("ميسي سكب", false));
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS));
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    expect(onSkip).toHaveBeenCalledWith("ميسي سكب");
+    act(() => FakeRecognition.latest().emit("ميسي سكب", true));
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    expect(onAnswer).not.toHaveBeenCalled();
+  });
+
+  it("does not hear one in a name said in one breath", () => {
+    const { onAnswer, onSkip } = setup();
+    act(() => FakeRecognition.latest().emit("خالد", false));
+    act(() => void vi.advanceTimersByTime(200));
+    act(() => FakeRecognition.latest().emit("خالد باص", false));
+    act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS * 2));
+    act(() => FakeRecognition.latest().emit("خالد باص", true));
+    expect(onSkip).not.toHaveBeenCalled();
+    expect(onAnswer).toHaveBeenCalledWith("خالد باص", []);
   });
 
   it("still recognises skip and hesitation words carrying invisible format marks", () => {
@@ -414,17 +439,15 @@ describe("«تخطي» on an iPhone", () => {
     expect(result.current.state).toBe("listening");
   });
 
-  it("asks the engine to finish a sentence that is only «تخطي», and skips on its final", () => {
+  it("does not wait for a final that a talking room never gives", () => {
     const { onSkip } = setup();
     const engine = FakeRecognition.latest();
-    const stop = stopSpy();
     act(() => engine.emit("تخطي", false));
     act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS - 50));
-    expect(stop).not.toHaveBeenCalled();
-    act(() => void vi.advanceTimersByTime(50));
-    expect(stop).toHaveBeenCalledTimes(1);
-    // Still only the engine's own last word skips.
     expect(onSkip).not.toHaveBeenCalled();
+    act(() => void vi.advanceTimersByTime(50));
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    // Its own late final is the same request.
     act(() => engine.emit("تخطي", true));
     expect(onSkip).toHaveBeenCalledTimes(1);
   });
@@ -440,22 +463,11 @@ describe("«تخطي» on an iPhone", () => {
     expect(stop).not.toHaveBeenCalled();
     expect(onSkip).not.toHaveBeenCalled();
   });
-
-  it("leaves the first 1.5 s of a picture closed to a finished «تخطي» too", () => {
-    const { onSkip } = setup({ mature: false });
-    const engine = FakeRecognition.latest();
-    act(() => engine.emit("تخطي", false));
-    act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS));
-    act(() => engine.emit("تخطي", true));
-    expect(onSkip).not.toHaveBeenCalled();
-  });
 });
 
-it("never stops an engine that stays open (Android, desktop) for a half-heard «تخطي»", () => {
-  const stop = vi.spyOn(FakeRecognition.prototype, "stop");
-  setup();
-  act(() => FakeRecognition.latest().emit("تخطي", false));
-  act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS * 2));
-  expect(stop).not.toHaveBeenCalled();
-  stop.mockRestore();
+it("skips on an engine that stays open (Android, desktop) and never calls it final", () => {
+  const { onSkip } = setup();
+  act(() => FakeRecognition.latest().emit("سكب", false));
+  act(() => void vi.advanceTimersByTime(VOICE_SKIP_SETTLE_MS));
+  expect(onSkip).toHaveBeenCalledTimes(1);
 });
