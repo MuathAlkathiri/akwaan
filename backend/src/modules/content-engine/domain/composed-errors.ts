@@ -386,9 +386,9 @@ function composeBrokenGrid(
     marked.forEach(([r, c], k) => {
       body += letterBadge(
         LETTERS[k],
-        x0 + c * cell + cell - 27,
-        y0 + r * cell + 27,
-        25,
+        x0 + c * cell + cell - 26,
+        y0 + r * cell + 26,
+        32,
       );
     });
     return {
