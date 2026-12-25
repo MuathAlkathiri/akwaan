@@ -5,19 +5,21 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useAuth } from "@/components/auth/auth-provider";
-import {
-  CoinPile,
-  PAGE_PILL,
-  PAGE_RAYS,
-  PageBanner,
-} from "@/components/akwaan/page-banner";
+import { CoinPile } from "@/components/akwaan/page-banner";
+import { SitePage } from "@/components/akwaan/site-page";
+import { LookButton } from "@/components/look/look-button";
+import { LookTitle } from "@/components/look/look-title";
 import {
   tokenBalanceQueryKey,
   useTokenBalance,
 } from "@/features/entitlements/api/token-balance";
 import { spokenMatches } from "@/features/entitlements/spoken-matches";
 import { cn } from "@/lib/utils";
-import { useSettlePurchase, useShopCatalogue, useStartCheckout } from "../api/shop";
+import {
+  useSettlePurchase,
+  useShopCatalogue,
+  useStartCheckout,
+} from "../api/shop";
 import { PackCard, riyals } from "./pack-card";
 import { ShopBanner } from "./shop-banner";
 import { freeUntilLabel, shopState, type ShopState } from "./shop-state";
@@ -58,19 +60,10 @@ export function Shop() {
   const featuredIndex = packs.length >= 2 ? Math.floor(packs.length / 2) : -1;
 
   return (
-    <div dir="rtl" className="flex flex-1 flex-col font-body text-[#1B173B]">
-      <PageBanner
-        className="md:gap-4 md:pb-[74px] md:pt-10"
-        title={
-          single ? (
-            <>
-              المباراة بـ<span className="font-body font-bold">{riyals(single.priceRiyals)}</span> ريال
-            </>
-          ) : (
-            "الأسعار"
-          )
-        }
-        lead="في كل مباراة 3 عوالم. واحد يدفع، والشلة كلها تلعب"
+    <SitePage>
+      <div
+        dir="rtl"
+        className="flex flex-col items-center gap-4 px-[18px] pt-7 text-center sm:px-6 sm:pt-11"
       >
         <ShopNotice
           state={state}
@@ -79,13 +72,33 @@ export function Shop() {
           inviteOnly={catalogue.data?.inviteOnly}
           weeklyFreeMatches={catalogue.data?.weeklyFreeMatches}
         />
-      </PageBanner>
+        <LookTitle
+          mark={
+            single ? (
+              <>
+                <span className="[font-family:var(--look-number-font)]">
+                  {riyals(single.priceRiyals)}
+                </span>{" "}
+                ريال
+              </>
+            ) : (
+              "الأسعار"
+            )
+          }
+          className="text-[34px] sm:text-[44px]"
+        >
+          {single ? "المباراة بـ" : null}
+        </LookTitle>
+        <p className="m-0 text-balance text-[17px] leading-[1.7] text-[color:var(--look-on-soft)] sm:text-[19px]">
+          في كل مباراة 3 عوالم. واحد يدفع، والشلة كلها تلعب
+        </p>
+      </div>
 
       <div className="mx-auto box-border w-full max-w-[1120px] px-[18px] pb-[34px] sm:px-6 sm:pb-14">
         <ul
           aria-label="الباقات"
           className={cn(
-            "m-0 mt-[30px] grid list-none grid-cols-1 gap-[34px] p-0 md:-mt-[34px] md:gap-7",
+            "m-0 mt-[38px] grid list-none grid-cols-1 gap-[30px] p-0 md:mt-12 md:gap-6",
             packs.length === 2
               ? "md:grid-cols-2"
               : packs.length >= 4
@@ -109,13 +122,18 @@ export function Shop() {
                     // not on a day anybody can promise.
                     "قريب"
               }
-              busy={checkout.isPending && checkout.variables?.packId === pack.id}
+              busy={
+                checkout.isPending && checkout.variables?.packId === pack.id
+              }
               onBuy={() =>
-                checkout.mutate({ packId: pack.id }, {
-                  onSuccess: (url) => {
-                    window.location.href = url;
+                checkout.mutate(
+                  { packId: pack.id },
+                  {
+                    onSuccess: (url) => {
+                      window.location.href = url;
+                    },
                   },
-                })
+                )
               }
             />
           ))}
@@ -129,7 +147,7 @@ export function Shop() {
 
         <Assurances />
       </div>
-    </div>
+    </SitePage>
   );
 }
 
@@ -162,7 +180,7 @@ function ShopNotice({
       <p
         role="status"
         data-testid="shop-soon"
-        className="m-0 mb-1.5 max-w-full rounded-[18px] border-[2.5px] border-[#1B173B] bg-[#D9B168] px-6 pb-[11px] pt-2 text-base font-bold leading-[30px] shadow-[4px_5px_0_#1B173B] sm:text-lg"
+        className="m-0 mb-1.5 max-w-full rounded-[18px] bg-[var(--look-gold)] px-6 py-2 text-base font-bold leading-[30px] text-[color:var(--look-ink)] sm:text-lg"
       >
         {line}
       </p>
@@ -190,44 +208,48 @@ function PaidScreen({
   tokensAdded?: number;
 }) {
   return (
-    <div
-      dir="rtl"
-      data-testid="shop-paid"
-      role="status"
-      style={{ backgroundImage: PAGE_RAYS() }}
-      className="box-border flex flex-1 flex-col items-center justify-center gap-3 bg-[#F5F2FD] px-[18px] pb-10 pt-[30px] text-center font-body text-[#1B173B]"
-    >
-      <CoinPile count={tokensAdded && tokensAdded > 1 ? Math.min(tokensAdded, 3) : 1} />
-      <h1 className="m-0 mt-3 text-balance font-display text-[30px] font-extrabold leading-[1.5] sm:text-[40px]">
-        {balance === undefined ? (
-          "وصلت!"
-        ) : (
-          <>
-            وصلت! صار عندك{" "}
-            {balance >= 3 ? (
+    <SitePage className="justify-center">
+      <div
+        dir="rtl"
+        data-testid="shop-paid"
+        role="status"
+        className="flex flex-col items-center gap-3 px-[18px] pb-10 pt-[30px] text-center"
+      >
+        <CoinPile
+          count={tokensAdded && tokensAdded > 1 ? Math.min(tokensAdded, 3) : 1}
+        />
+        <LookTitle
+          className="text-[30px] sm:text-[40px]"
+          mark={
+            balance === undefined ? (
+              "وصلت!"
+            ) : balance >= 3 ? (
               <>
-                <span className="font-body font-bold">{balance}</span>{" "}
+                <span className="[font-family:var(--look-number-font)]">
+                  {balance}
+                </span>{" "}
                 {spokenMatches(balance).replace(/^\d+\s/, "")}
               </>
             ) : (
               spokenMatches(balance)
-            )}
-          </>
-        )}
-      </h1>
-      <p className="m-0 mb-5 text-[19px] text-[#4A5468]">
-        {tokensAdded ? `زدناك ${spokenMatches(tokensAdded)}، يلا نادِ الشلة` : "يلا نادِ الشلة"}
-      </p>
-      <Link
-        href="/"
-        className={cn(
-          PAGE_PILL,
-          "h-[66px] w-[300px] max-w-full bg-[#D9B168] text-[22px]",
-        )}
-      >
-        ابدأ مباراة
-      </Link>
-    </div>
+            )
+          }
+        >
+          {balance === undefined ? null : "وصلت! صار عندك "}
+        </LookTitle>
+        <p className="m-0 mb-5 text-[19px] text-[color:var(--look-on-soft)]">
+          {tokensAdded
+            ? `زدناك ${spokenMatches(tokensAdded)}، يلا نادِ الشلة`
+            : "يلا نادِ الشلة"}
+        </p>
+        <LookButton
+          asChild
+          className="min-h-[62px] w-[300px] max-w-full text-[24px]"
+        >
+          <Link href="/">ابدأ مباراة</Link>
+        </LookButton>
+      </div>
+    </SitePage>
   );
 }
 
@@ -235,7 +257,7 @@ function PaidScreen({
 function Assurances() {
   return (
     <>
-      <ul className="m-0 mt-[30px] flex list-none flex-wrap justify-center gap-x-[34px] gap-y-2.5 p-0 text-[17px] md:mt-10">
+      <ul className="m-0 mt-[30px] flex list-none flex-wrap justify-center gap-x-[34px] gap-y-2.5 p-0 text-[17px] text-white md:mt-10">
         {[
           "تدفعون مرة وحدة، ما فيه اشتراك",
           "المباريات ما تنتهي",
@@ -249,11 +271,11 @@ function Assurances() {
               aria-hidden="true"
               className="flex-none"
             >
-              <circle cx="12" cy="12" r="10.5" fill="#5FD6A0" stroke="#1B173B" strokeWidth="2" />
+              <circle cx="12" cy="12" r="10.5" fill="var(--look-right)" />
               <path
                 d="M7.5 12.5l3 3 6-6.5"
                 fill="none"
-                stroke="#1B173B"
+                stroke="#fff"
                 strokeWidth="2.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -271,7 +293,7 @@ function Assurances() {
           <li
             key={method}
             dir="ltr"
-            className="rounded-[10px] border-2 border-[#CFC5EC] bg-white px-3.5 text-[15px] font-bold leading-[34px]"
+            className="rounded-[10px] bg-[var(--look-cream)] px-3.5 text-[15px] text-[color:var(--look-ink)] font-bold leading-[34px]"
           >
             {method}
           </li>
@@ -280,9 +302,9 @@ function Assurances() {
       {/* The name on the bank statement is the business, not the game. A
           player who does not recognise it opens a dispute with their bank
           instead of writing to us, and that costs far more than this line. */}
-      <p className="m-0 mt-[18px] text-center text-[15px] leading-[26px] text-[#4A5468]">
+      <p className="m-0 mt-[18px] text-center text-[15px] leading-[26px] text-[color:var(--look-on-soft)]">
         اسم النشاط في كشف حسابك غير «أكوان».{" "}
-        <Link href="/refund" className="text-[#57429F]">
+        <Link href="/refund" className="text-[color:var(--look-gold)]">
           سياسة الاسترجاع
         </Link>
       </p>

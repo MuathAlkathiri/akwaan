@@ -24,7 +24,7 @@ export function GiftCodeForm({ className }: { className?: string }) {
     >
       <label
         htmlFor="gift-code"
-        className="mb-1.5 block text-small font-bold text-brand-navy"
+        className="mb-1.5 block text-small font-bold text-[color:var(--look-ink)]"
       >
         عندك كود؟
       </label>
@@ -38,12 +38,12 @@ export function GiftCodeForm({ className }: { className?: string }) {
           autoCapitalize="characters"
           maxLength={GIFT_CODE_MAX_LENGTH}
           placeholder="CODE"
-          className="h-11 min-w-0 flex-1 rounded-xl border-[3px] border-brand-navy bg-white px-3 text-small font-bold uppercase tracking-wider text-brand-navy placeholder:font-semibold placeholder:tracking-normal placeholder:text-brand-dash focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-purple))]"
+          className="h-11 min-w-0 flex-1 rounded-2xl border-2 border-[#8a84a8] bg-white px-3 text-small font-bold uppercase tracking-wider text-[color:var(--look-ink)] placeholder:font-semibold placeholder:tracking-normal placeholder:text-[#6b6688] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-purple)]"
         />
         <button
           type="submit"
           disabled={!typed || isPending}
-          className="h-11 shrink-0 rounded-xl border-[3px] border-brand-navy bg-brand-gold px-4 text-small font-bold text-brand-navy disabled:border-brand-dash disabled:bg-brand-wash disabled:text-brand-plum"
+          className="h-11 shrink-0 rounded-full bg-[var(--look-gold)] px-5 text-small font-bold text-[color:var(--look-ink)] disabled:bg-[var(--look-lavender-soft)] disabled:text-[#4a4668]"
         >
           {isPending ? "لحظة…" : "فعّل"}
         </button>
@@ -52,7 +52,7 @@ export function GiftCodeForm({ className }: { className?: string }) {
         <p
           role="status"
           data-testid="gift-code-success"
-          className="mt-2 rounded-xl border-2 border-brand-navy bg-brand-gold px-3 py-2 text-small font-bold text-brand-navy"
+          className="mt-2 rounded-xl bg-[var(--look-gold)] px-3 py-2 text-small font-bold text-[color:var(--look-ink)]"
         >
           انضافت {spokenMatches(added)} لرصيدك.
         </p>
@@ -61,7 +61,7 @@ export function GiftCodeForm({ className }: { className?: string }) {
         <p
           role="alert"
           data-testid="gift-code-error"
-          className="mt-2 rounded-xl border-2 border-brand-navy bg-brand-lavender px-3 py-2 text-small font-bold text-brand-navy"
+          className="mt-2 rounded-xl bg-[var(--look-lavender-soft)] px-3 py-2 text-small font-bold text-[color:var(--look-ink)]"
         >
           {error}
         </p>

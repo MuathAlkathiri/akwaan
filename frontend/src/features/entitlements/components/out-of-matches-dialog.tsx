@@ -38,13 +38,13 @@ export function OutOfMatchesDialog({
       <DialogContent
         dir="rtl"
         data-testid="out-of-matches"
-        className="max-h-[calc(100dvh/var(--host-zoom,1)_-_2rem)] overflow-y-auto sm:max-w-md"
+        className="max-h-[calc(100dvh/var(--host-zoom,1)_-_2rem)] overflow-y-auto border-0 bg-[var(--look-cream)] text-[color:var(--look-ink)] sm:max-w-md"
       >
         <DialogHeader className="text-right sm:text-right">
-          <DialogTitle className="font-display text-h3 font-extrabold text-brand-navy">
+          <DialogTitle className="text-h2 font-normal [font-family:var(--look-title-font)]">
             {left > 0 ? `عندك ${spokenMatches(left)}` : "خلصت مبارياتك"}
           </DialogTitle>
-          <DialogDescription className="text-body text-brand-slate">
+          <DialogDescription className="text-body text-[#4a4668]">
             {left > 0 ? "اضغط «العب الحين» وابدأ." : wayToMore(account)}
           </DialogDescription>
         </DialogHeader>

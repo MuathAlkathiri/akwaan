@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SitePage } from "@/components/akwaan/site-page";
+import { LookTitle } from "@/components/look/look-title";
 import { FaqPriceAnswer } from "@/features/payments/components/faq-price-answer";
 import { priceAnswer } from "@/features/payments/components/price-answer";
 
@@ -90,79 +92,74 @@ export default function FaqPage() {
   };
 
   const link =
-    "font-bold text-brand-navy underline decoration-2 underline-offset-4 hover:text-brand-bronze";
+    "font-bold text-[color:var(--look-gold)] underline decoration-2 underline-offset-4 hover:text-white";
 
   return (
-    <div className="relative z-10 mx-auto w-full max-w-[1180px] px-4 pb-20 pt-8 sm:px-8 sm:pt-12">
-      <script
-        type="application/ld+json"
-        // eslint-disable-next-line react/no-danger
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+    <SitePage>
+      <div className="mx-auto w-full max-w-[1180px] px-4 pb-32 pt-8 sm:px-8 sm:pt-12">
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
 
-      <h1 className="font-display text-display font-black text-brand-navy">
-        الأسئلة <span className="text-brand-purple">الشائعة</span>
-      </h1>
-      <p className="mt-4 max-w-2xl text-lead text-brand-slate">
-        كل اللي يسأل عنه أي أحد قبل أول مباراة، بأقصر جواب ممكن. وإذا تبغى
-        الشرح الكامل من الصفر، فيه صفحة{" "}
-        <Link href="/how-to-play" className={link}>
-          كيف تلعب
-        </Link>
-        .
-      </p>
+        <LookTitle mark="الشائعة">الأسئلة </LookTitle>
+        <p className="mt-5 max-w-2xl text-lead text-[color:var(--look-on-soft)]">
+          كل اللي يسأل عنه أي أحد قبل أول مباراة، بأقصر جواب ممكن. وإذا تبغى
+          الشرح الكامل من الصفر، فيه صفحة{" "}
+          <Link href="/how-to-play" className={link}>
+            كيف تلعب
+          </Link>
+          .
+        </p>
 
-      <div className="mt-10 flex flex-col items-start gap-8 lg:flex-row">
-        <div className="flex w-full min-w-0 flex-1 flex-col gap-5">
-          {FAQ.map(({ question, answer }, index) => (
-            // Native disclosure: it opens with a keyboard, a screen reader
-            // announces its state, and it needs no script to work.
-            <details
-              key={question}
-              open={index === 0}
-              className="group rounded-[20px] border-[3px] border-brand-navy bg-brand-paper open:bg-brand-lavender open:shadow-[6px_7px_0_hsl(var(--brand-navy))]"
+        <div className="mt-10 flex flex-col items-start gap-8 lg:flex-row">
+          <div className="flex w-full min-w-0 flex-1 flex-col gap-5">
+            {FAQ.map(({ question, answer }, index) => (
+              // Native disclosure: it opens with a keyboard, a screen reader
+              // announces its state, and it needs no script to work.
+              <details
+                key={question}
+                open={index === 0}
+                className="group rounded-[20px] bg-[var(--look-surface-3)]"
+              >
+                <summary className="flex min-h-[4.25rem] cursor-pointer list-none items-center justify-between gap-4 px-5 rounded-[20px] py-3 text-h3 font-extrabold text-white sm:px-6 [&::-webkit-details-marker]:hidden">
+                  {question}
+                  <span
+                    aria-hidden
+                    className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--look-track)] text-h3 font-bold leading-none group-open:bg-[var(--look-gold)] group-open:text-[color:var(--look-ink)]"
+                  >
+                    <span className="group-open:hidden">+</span>
+                    <span className="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p className="m-0 px-5 pb-6 text-body text-[#d9d9e0] sm:px-6">
+                  {question === PRICE_QUESTION ? <FaqPriceAnswer /> : answer}
+                </p>
+              </details>
+            ))}
+          </div>
+
+          <aside className="w-full shrink-0 rounded-[24px] bg-[var(--look-surface-3)] p-6 text-white lg:sticky lg:top-28 lg:w-[320px]">
+            <h2 className="text-h3 font-extrabold">باقي سؤال؟</h2>
+            <p className="mt-2 text-body text-[#d9d9e0]">راسلنا ونرد عليك.</p>
+            <a
+              href="mailto:support@playakwaan.com"
+              dir="ltr"
+              className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--look-gold)] px-3 text-small font-bold text-[color:var(--look-ink)] no-underline"
             >
-              <summary className="flex min-h-[4.25rem] cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-display text-h3 font-extrabold text-brand-navy sm:px-6 [&::-webkit-details-marker]:hidden">
-                {question}
-                <span
-                  aria-hidden
-                  className="grid size-9 shrink-0 place-items-center rounded-full border-[3px] border-brand-navy bg-white text-h3 font-bold leading-none group-open:bg-brand-gold"
-                >
-                  <span className="group-open:hidden">+</span>
-                  <span className="hidden group-open:inline">−</span>
-                </span>
-              </summary>
-              <p className="px-5 pb-6 text-body text-brand-navy sm:px-6">
-                {question === PRICE_QUESTION ? <FaqPriceAnswer /> : answer}
-              </p>
-            </details>
-          ))}
+              support@playakwaan.com
+            </a>
+            <p className="mt-4 text-body text-[#d9d9e0]">
+              وتبغى تعرف العوالم وتحدياتها؟ شوف{" "}
+              <Link href="/worlds" className={link}>
+                صفحة العوالم
+              </Link>
+              .
+            </p>
+          </aside>
         </div>
-
-        <aside className="w-full shrink-0 rounded-3xl border-[3px] border-brand-navy bg-brand-navy p-6 text-white shadow-[6px_7px_0_hsl(var(--brand-gold))] lg:sticky lg:top-28 lg:w-[320px]">
-          <h2 className="font-display text-h3 font-extrabold">باقي سؤال؟</h2>
-          <p className="mt-2 text-body text-white/85">
-            راسلنا ونرد عليك.
-          </p>
-          <a
-            href="mailto:support@playakwaan.com"
-            dir="ltr"
-            className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full border-[3px] border-brand-navy bg-brand-gold px-3 text-small font-bold text-brand-navy no-underline"
-          >
-            support@playakwaan.com
-          </a>
-          <p className="mt-4 text-body text-white/85">
-            وتبغى تعرف العوالم وتحدياتها؟ شوف{" "}
-            <Link
-              href="/worlds"
-              className="font-bold text-brand-gold underline decoration-2 underline-offset-4"
-            >
-              صفحة العوالم
-            </Link>
-            .
-          </p>
-        </aside>
       </div>
-    </div>
+    </SitePage>
   );
 }

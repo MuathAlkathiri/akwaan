@@ -105,9 +105,9 @@ export function OtpCodeInput({
           aria-label={`الرقم ${index + 1} من ${LENGTH}`}
           data-testid={`otp-digit-${index}`}
           className={[
-            "box-border h-[70px] min-w-0 flex-1 basis-0 rounded-[18px] border-[3px] border-[#1B173B] bg-white p-0 text-center font-body text-[30px] font-bold text-[#1B173B]",
+            "box-border h-[70px] min-w-0 flex-1 basis-0 rounded-[18px] border-0 bg-[var(--look-cream)] p-0 text-center font-body text-[30px] font-bold text-[color:var(--look-ink)]",
             "focus:outline-none focus:ring-4 focus:ring-offset-0",
-            invalid ? "focus:ring-[#FF7B6B]" : "focus:ring-[#D9B168]",
+            invalid ? "focus:ring-[var(--look-low)]" : "focus:ring-[var(--look-gold-deep)]",
             disabled ? "opacity-50" : "",
           ].join(" ")}
         />
