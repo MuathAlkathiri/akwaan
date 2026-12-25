@@ -194,7 +194,7 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
                     {abortError && (
                       <p
                         role="alert"
-                        className="max-w-[220px] text-small font-bold text-foreground"
+                        className="max-w-[220px] text-small font-bold text-[color:var(--look-on)]"
                       >
                         {abortError}
                       </p>
@@ -233,7 +233,7 @@ export function UnifiedChallengeStage({ actor }: { actor: MatchActor }) {
         <div className="flex flex-col items-end gap-2">
           {abortButton(false)}
           {abortError && (
-            <p role="alert" className="text-small font-bold text-foreground">
+            <p role="alert" className="text-small font-bold text-[color:var(--look-on)]">
               {abortError}
             </p>
           )}

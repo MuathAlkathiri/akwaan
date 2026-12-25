@@ -404,6 +404,7 @@ function Counter({
       // On a phone the front of the counter then follows the player down the
       // page, so the count and the way on stay in sight.
       data-pinned={chosen > 0}
+      data-ready={ready}
       className={styles.counter}
     >
       <p className={styles.count}>

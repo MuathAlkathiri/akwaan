@@ -34,11 +34,8 @@ export function MatchScoreHud({
   pending,
   onScore,
   onArmDouble,
-  onNavy = false,
 }: {
   teams: HudTeam[];
-  /** The bar lies over the challenge lobby's light page: VS reads on it. */
-  onNavy?: boolean;
   activeTeamId?: string;
   doubles?: ReadonlyArray<{ teamId: string; status: DoubleStatus }>;
   canScore: boolean;
@@ -183,10 +180,7 @@ export function MatchScoreHud({
         aria-hidden
         dir="ltr"
         // On a phone the two pills fill the row; VS would push them over each other.
-        className={cn(
-          "order-2 shrink-0 px-0.5 text-small font-extrabold max-sm:hidden sm:text-lead",
-          onNavy ? "text-[#7A5E1E]" : "text-[color:var(--look-on-soft)]",
-        )}
+        className="order-2 shrink-0 px-0.5 text-small font-extrabold text-[color:var(--look-on-soft)] max-sm:hidden sm:text-lead"
       >
         VS
       </span>

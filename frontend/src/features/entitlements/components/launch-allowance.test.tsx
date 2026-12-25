@@ -409,6 +409,21 @@ describe("«إطلاق تجريبي» beside the logo", () => {
     view.rerender(<LaunchBadge />);
     expect(screen.queryByTestId("launch-badge")).toBeNull();
   });
+
+  it("lies flat on the dark header, as the ticket under it does", () => {
+    state.catalogue = LAUNCH;
+    render(
+      <>
+        <LaunchBadge />
+        <LaunchAllowance />
+      </>,
+    );
+    for (const id of ["launch-badge", "launch-ticket"]) {
+      const { className } = screen.getByTestId(id);
+      expect(className).toMatch(/bg-\[var\(--look-surface/);
+      expect(className).not.toMatch(/shadow|rotate|(^| )border/);
+    }
+  });
 });
 
 describe("counting Matches out loud", () => {

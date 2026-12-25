@@ -4,6 +4,7 @@ import { createContext, useContext } from "react";
 import { Bell, BellOff } from "lucide-react";
 
 import look from "@/components/look/look.module.css";
+import shellStyles from "./mobile-gameplay-shell.module.css";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
 import { PhoneFrameHeader } from "./stage/phone-frame";
@@ -267,6 +268,7 @@ export function MobileGameplayShell({
           data-mobile-phase={phase}
           className={cn(
             "flex flex-col text-foreground",
+            shellStyles.shell,
             // A play frame is the whole phone and never scrolls: its screens
             // give way (the picture first) instead of growing the page.
             framed
@@ -308,14 +310,15 @@ export function MobileGameplayShell({
                 "flex shrink-0 items-center justify-between gap-2 px-3 py-2.5",
                 phase === "action" && identity
                   ? cn(identity.solid, "border-0 shadow-none")
-                  : "border-b border-[color:var(--look-line)] bg-[var(--look-cream)] text-[color:var(--look-ink)]",
+                  : "border-b border-[color:var(--shell-line)] bg-[var(--shell-strip)] text-[color:var(--look-on)]",
               )}
             >
               <div className="min-w-0">
                 <p
                   className={cn(
                     "truncate text-small font-bold",
-                    !(phase === "action" && identity) && "text-brand-slate",
+                    !(phase === "action" && identity) &&
+                      "text-[color:var(--look-on-soft)]",
                   )}
                 >
                   {challengeName?.worldName ?? "أكوان"}
@@ -341,12 +344,12 @@ export function MobileGameplayShell({
               <div
                 data-testid="mobile-shell-team"
                 data-team-id={team.id}
-                className="flex items-center justify-center gap-2.5 border-b border-[color:var(--look-line)] bg-[var(--look-lavender-soft)] px-3 py-2 text-lead font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)]"
+                className="flex items-center justify-center gap-2.5 border-b border-[color:var(--shell-line)] bg-[var(--shell-team)] px-3 py-2 text-lead font-normal text-[color:var(--look-on)] [font-family:var(--look-title-font)]"
               >
                 <span
                   aria-hidden
                   className={cn(
-                    "size-4 shrink-0 rounded-full border-2 border-[color:var(--look-line)]",
+                    "size-4 shrink-0 rounded-full border-2 border-white/70",
                     identity.dot,
                   )}
                 />
@@ -378,6 +381,7 @@ export function MobileGameplayShell({
             data-testid="mobile-shell-main"
             className={cn(
               "flex min-h-0 flex-1 flex-col",
+              shellStyles.main,
               framed ? "p-0" : "px-3 py-3",
               // The Match router renders its own `<main>` in here, and it is a block.
               // Stretching it from this side keeps the flex chain intact all the way
@@ -441,8 +445,10 @@ function TurnAlertSwitch({ compact = false }: { compact?: boolean }) {
       data-testid="turn-alert-switch"
       onClick={() => setEnabled(!enabled)}
       className={cn(
-        "ms-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-[color:var(--look-line)] px-3 font-sans text-small font-bold",
-        enabled ? "bg-white" : "bg-transparent text-brand-slate",
+        "ms-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-[color:var(--shell-line)] px-3 font-sans text-small font-bold",
+        enabled
+          ? "bg-[var(--shell-chip)]"
+          : "bg-transparent text-[color:var(--look-on-soft)]",
       )}
     >
       <Icon className="size-4" aria-hidden />
@@ -460,8 +466,10 @@ export function MobileStatus({ phase }: { phase: MobilePhase }) {
       role="status"
       aria-live="polite"
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full border-2 border-[color:var(--look-line)] px-2.5 py-1 text-small font-bold text-[hsl(var(--brand-navy))]",
-        phase === "action" ? "bg-[hsl(var(--brand-gold))]" : "bg-brand-wash",
+        "inline-flex shrink-0 items-center rounded-full border-2 border-[color:var(--shell-line,var(--look-line))] px-2.5 py-1 text-small font-bold",
+        phase === "action"
+          ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+          : "bg-[var(--shell-chip,#fff)] text-[color:var(--look-on)]",
       )}
     >
       {PHASE_LABEL[phase]}

@@ -85,6 +85,29 @@ describe("the shared challenge result", () => {
     );
   });
 
+  it("draws the gold line under the winner's name, or under the tie", () => {
+    const line = (word: string) => {
+      const mark = screen
+        .getByTestId("challenge-result-winner")
+        .querySelector("svg")!.parentElement!;
+      expect(mark.textContent).toBe(word);
+    };
+    const { unmount } = show(bomb(5, B));
+    line("صقور الرياض!");
+    unmount();
+    show(bomb(5, null));
+    line("تعادل!");
+  });
+
+  it("lets the confetti land scattered, never in one line along the top", () => {
+    const { container } = show(bomb(5, B));
+    const pieces = Array.from(container.querySelectorAll<HTMLElement>("i[style]"));
+    expect(pieces).toHaveLength(9);
+    expect(new Set(pieces.map((piece) => piece.style.top)).size).toBeGreaterThan(3);
+    // Between the sides' edges and clear of the podiums at the foot.
+    for (const piece of pieces) expect(parseFloat(piece.style.top)).toBeLessThan(45);
+  });
+
   it("keeps a long challenge on one screen: two columns, then the latest sixteen", () => {
     const { unmount } = show(bomb(15, B));
     const rows = () =>

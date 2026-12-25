@@ -428,6 +428,13 @@
   .counter {
     display: contents;
   }
+  /* Until all three are in, «اختره» is the way on: the counter keeps a box of
+     its own under it, and what is pinned never leaves that box to cover it. */
+  .counter[data-pinned="true"][data-ready="false"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
   .count {
     margin-bottom: -10px;
   }

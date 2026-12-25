@@ -54,5 +54,8 @@
   "features/live-game-session/components/session-connection-status.tsx",
   "features/live-game-session/components/gameplay-interaction-panel.tsx",
   "features/live-game-session/components/gameplay-runtime-panel.tsx",
-  "features/live-game-session/components/next-session-follower.tsx"
+  "features/live-game-session/components/next-session-follower.tsx",
+  "features/live-game-session/components/question-verdict.tsx",
+  "features/entitlements/components/launch-allowance.tsx",
+  "features/entitlements/components/launch-badge.tsx"
 ]
