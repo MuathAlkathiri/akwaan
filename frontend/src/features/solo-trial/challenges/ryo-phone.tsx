@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import { OPTION_LETTERS } from "@/features/live-game-session/match/components/stage/drawn-phone";
 import { PhoneFrameBody } from "@/features/live-game-session/match/components/stage/phone-frame";
 import { RingTimer } from "@/features/live-game-session/match/components/stage/ring-timer";
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
@@ -22,13 +21,33 @@ interface Clock {
   urgentFrom: number;
 }
 
-const PRESS =
-  "transition-transform active:translate-x-[2px] active:translate-y-[2px] active:bg-[hsl(var(--brand-gold))] active:shadow-[1px_2px_0_hsl(var(--brand-navy))]";
+const CARD =
+  "box-border w-full rounded-[20px] bg-white font-normal text-[color:var(--look-ink)] transition-[transform,background-color] [font-family:var(--look-title-font)] active:scale-[0.98] active:bg-[var(--look-gold)] motion-reduce:transition-none motion-reduce:active:scale-100";
 
-function Timer(clock: Clock) {
+/** Two columns while every option fits half a narrow phone on one line. */
+const SHORT_OPTION = 11;
+
+/** The question beside its clock, as on the Match's own phone. */
+function Asked({
+  clock,
+  className,
+  children,
+}: {
+  clock: Clock;
+  className: string;
+  children: string;
+}) {
   return (
-    <div className="flex shrink-0 justify-center pt-1">
-      <RingTimer size="phone" {...clock} />
+    <div className="flex items-center gap-3">
+      <h1
+        className={cn(
+          "m-0 min-w-0 flex-1 text-center font-normal [font-family:var(--look-title-font)] [text-wrap:balance]",
+          className,
+        )}
+      >
+        <BidiText>{children}</BidiText>
+      </h1>
+      <RingTimer size="phone-sm" {...clock} />
     </div>
   );
 }
@@ -43,43 +62,46 @@ export function TrialRyoAnswer({
   clock: Clock;
   onPick: (optionId: string) => void;
 }) {
+  const twoColumns = question.options.every(
+    (option) => option.label.length <= SHORT_OPTION,
+  );
   return (
     <PhoneFrameBody>
-      <Timer {...clock} />
       <main
         data-testid="ryo-phone-choose"
-        className="box-border flex min-h-0 flex-1 flex-col justify-between gap-[clamp(10px,2.2dvh,18px)] px-[18px] pb-[clamp(14px,3dvh,26px)] pt-[clamp(10px,2.2dvh,18px)]"
+        className="box-border flex min-h-0 flex-1 flex-col justify-between gap-[clamp(10px,2.2dvh,18px)] px-[18px] pb-[clamp(14px,3dvh,26px)] pt-1"
       >
-        <h1 className="m-auto text-center font-question text-[clamp(20px,3.4dvh,26px)] font-bold leading-[1.5] [text-wrap:balance]">
-          <BidiText>{question.prompt}</BidiText>
-        </h1>
+        <div className="flex min-h-0 flex-1 flex-col justify-center">
+          <Asked
+            clock={clock}
+            className="text-[clamp(23px,3.9dvh,31px)] leading-[1.45]"
+          >
+            {question.prompt}
+          </Asked>
+        </div>
         <div
-          className="flex flex-col gap-[clamp(8px,1.9dvh,15px)]"
+          className={cn(
+            "grid",
+            twoColumns
+              ? "grid-cols-2 gap-[clamp(9px,1.8dvh,14px)]"
+              : "gap-[clamp(8px,1.6dvh,13px)]",
+          )}
           data-testid="ryo-phone-answer-controls"
         >
-          {question.options.map((option, index) => (
+          {question.options.map((option) => (
             <button
               key={option.id}
               type="button"
               onClick={() => onPick(option.id)}
               className={cn(
-                "box-border flex min-h-[clamp(54px,9.6dvh,78px)] w-full items-center gap-4 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-lobby-panel px-4 py-1 font-question text-[clamp(20px,3.2dvh,25px)] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                PRESS,
+                CARD,
+                "flex items-center justify-center px-3 py-1 text-center leading-tight [overflow-wrap:anywhere]",
+                twoColumns
+                  ? "min-h-[clamp(64px,12dvh,92px)] text-[clamp(21px,3.3dvh,27px)]"
+                  : "min-h-[clamp(54px,9.2dvh,74px)] text-[clamp(19px,3dvh,24px)]",
               )}
             >
-              <span
-                aria-hidden
-                className="size-11 flex-none rounded-xl bg-lobby-card-2 text-center text-[25px] leading-[42px] text-white"
-              >
-                {OPTION_LETTERS[index] ?? index + 1}
-              </span>
-              <span
-                className={cn(
-                  "min-w-0 text-start [overflow-wrap:anywhere]",
-                  option.label.length > 18 &&
-                    "text-[clamp(16px,2.5dvh,19px)] leading-tight",
-                )}
-              >
+              <span className="min-w-0">
                 <BidiText>{option.label}</BidiText>
               </span>
             </button>
@@ -112,31 +134,31 @@ export function TrialRyoRead({
 }) {
   return (
     <PhoneFrameBody>
-      <Timer {...clock} />
       <main
         data-testid="ryo-phone-read"
-        className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-[clamp(10px,2.2dvh,18px)]"
+        className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-1"
       >
-        <h1
+        <Asked
+          clock={clock}
           className={cn(
-            "m-0 text-center font-question text-[clamp(18px,3dvh,23px)] font-bold leading-[1.55] [text-wrap:balance]",
+            "text-[clamp(20px,3.2dvh,25px)] leading-[1.45]",
             compact && "[@media(max-height:720px)]:leading-[1.35]",
           )}
         >
-          <BidiText>{question.prompt}</BidiText>
-        </h1>
+          {question.prompt}
+        </Asked>
         <div className="mt-2">{options}</div>
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5 text-center">
           <div className="flex flex-col items-center gap-1.5 [@media(max-height:720px)]:flex-row">
             <span className="block h-[clamp(44px,calc(14dvh-40px),104px)] w-[clamp(44px,13dvh,104px)]">
               <TeamMascot slot="2" className="size-full" />
             </span>
-            <strong className="font-play text-[clamp(20px,3.4dvh,26px)] font-bold leading-9">
+            <strong className="text-[clamp(23px,3.9dvh,30px)] font-normal leading-[1.4] [font-family:var(--look-title-font)]">
               جواب <bdi>{opponentName}</bdi> بيطلع صح؟
             </strong>
           </div>
           {line}
-          <span className="font-play text-[17px] font-bold leading-7 text-brand-slate">
+          <span className="font-play text-[17px] font-bold leading-7 text-[color:var(--look-on-soft)]">
             توقعتها؟ لك نقطة
           </span>
         </div>
@@ -151,8 +173,8 @@ export function TrialRyoRead({
               data-decision={read}
               onClick={() => onDecide(read)}
               className={cn(
-                "box-border h-[clamp(70px,13dvh,104px)] w-full rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-white font-play text-[clamp(30px,5.2dvh,40px)] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]",
-                PRESS,
+                CARD,
+                "h-[clamp(70px,13dvh,104px)] text-[clamp(32px,5.6dvh,42px)] leading-none",
               )}
             >
               {RYO_DECISION_PRESENTATION[read].title}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { ClosestPhonePointer } from "@/features/live-game-session/components/closest-phone-screen";
+import { KeyWordTitle } from "@/features/live-game-session/match/components/key-word-title";
 import { cn } from "@/lib/utils";
 import { closestResult, scoreClosestRound } from "../closest-rules";
 import type { ClosestRound, NumberItem, TrialChallengeOf } from "../pack";
@@ -183,17 +184,20 @@ function NumberReveal({
     return gap === 0 ? "بالضبط!" : `الفرق ${gap}`;
   };
   const dot =
-    "absolute top-1/2 box-border size-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-brand-navy";
+    "absolute top-1/2 box-border size-[22px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white";
   return (
-    <main className="flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play text-brand-navy">
+    <main className="flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play">
       <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-[2.8dvh]">
-        <h1 className="m-0 text-[32px] font-bold leading-[46px]">
-          {winner === "player"
-            ? "أنت الأقرب!"
-            : winner === "opponent"
-              ? `${opponentName} أقرب`
-              : "نفس القرب!"}
-        </h1>
+        <KeyWordTitle
+          text={
+            winner === "player"
+              ? "أنت الأقرب!"
+              : winner === "opponent"
+                ? `${opponentName} أقرب`
+                : "نفس القرب!"
+          }
+          className="text-[36px]"
+        />
         <p className="m-0 max-w-[340px] font-question text-[19px] font-bold leading-[30px] [text-wrap:balance]">
           <BidiText>{item.prompt}</BidiText>
         </p>
@@ -202,9 +206,9 @@ function NumberReveal({
           dir="ltr"
           className="w-full px-4 py-[clamp(10px,2.4dvh,22px)]"
         >
-          <div className="relative h-3.5 rounded-full border-[2.5px] border-brand-navy bg-white">
+          <div className="relative h-3.5 rounded-full bg-[var(--look-lavender)]">
             <span
-              className="absolute top-1/2 h-10 w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-navy"
+              className="absolute top-1/2 h-10 w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--look-ink)]"
               style={place(item.answer)}
             />
             <span
@@ -242,7 +246,7 @@ function NumberReveal({
             near={winner === "opponent"}
           />
         </div>
-        <p className="m-0 text-[19px] leading-[30px] text-brand-slate">
+        <p className="m-0 text-[19px] leading-[30px] text-[color:var(--look-on-soft)]">
           {value === null ? "ما اخترت رقم" : `جبت ${points} من 10`}
         </p>
         {taunt && <OpponentSays opponentName={opponentName} line={taunt} />}
@@ -272,18 +276,18 @@ function NumberTile({
     <p
       data-testid={`trial-number-${id}`}
       className={cn(
-        "m-0 box-border flex min-w-0 flex-1 flex-col items-center rounded-[20px] border-[2.5px] border-brand-navy px-1 py-[min(1.4dvh,11px)]",
+        "m-0 box-border flex min-w-0 flex-1 flex-col items-center rounded-[20px] px-1 py-[min(1.4dvh,11px)]",
         answer
-          ? "bg-[hsl(var(--brand-gold))] shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+          ? "bg-[var(--look-gold)]"
           : near
-            ? "bg-brand-mint"
-            : "bg-white",
+            ? "bg-[var(--look-right)] text-white"
+            : "bg-[var(--look-lavender-soft)]",
       )}
     >
       <span className="text-[16px] font-bold leading-6">
         {label}
       </span>
-      <strong className="akwaan-numeral text-[36px] font-bold leading-[46px]">
+      <strong className="text-[38px] font-extrabold leading-[46px] [font-family:var(--look-number-font)]">
         {value}
       </strong>
       <span className="min-h-6 text-[16px] font-medium leading-6">{line}</span>

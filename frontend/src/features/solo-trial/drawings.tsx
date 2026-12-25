@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import type { TrialDrawingName } from "./pack";
 
 /**
- * Drawings whose colour is remembered when a picture will not load. Our own, in the game's style
- * (navy outline, hard shadow): no make, no kit and no console is copied.
+ * Drawings whose colour is remembered when a picture will not load. Our own, in the hand that draws the
+ * characters: no make, no kit and no console is copied.
  */
 
 const NAVY = "#1B173B";
@@ -28,11 +28,6 @@ const line = {
 function Car({ fill }: { fill: string }) {
   return (
     <>
-      <g transform="translate(6 7)" fill={NAVY} {...line}>
-        <path d={CAR} />
-        <circle cx={62} cy={116} r={21} />
-        <circle cx={184} cy={116} r={21} />
-      </g>
       {/* The two seats and the wheel, above the open cabin. */}
       <path
         d="M112 64C110 48 114 40 124 40C132 40 134 48 134 64Z"
@@ -87,9 +82,6 @@ function Car({ fill }: { fill: string }) {
 function Boot({ fill }: { fill: string }) {
   return (
     <>
-      <g transform="translate(6 7)" fill={NAVY} {...line}>
-        <path d={BOOT} />
-      </g>
       {[64, 92, 158, 186, 212].map((x) => (
         <path
           key={x}
@@ -131,9 +123,6 @@ function Boot({ fill }: { fill: string }) {
 function Controller({ fill }: { fill: string }) {
   return (
     <>
-      <g transform="translate(6 7)" fill={NAVY} {...line}>
-        <path d={PAD} />
-      </g>
       <path
         d="M50 34C52 22 62 18 78 20L82 32M190 34C188 22 178 18 162 20L158 32"
         fill={PALE}
@@ -191,9 +180,6 @@ function Controller({ fill }: { fill: string }) {
 function Shirt({ fill }: { fill: string }) {
   return (
     <>
-      <g transform="translate(6 7)" fill={NAVY} {...line}>
-        <path d={SHIRT} />
-      </g>
       <path d={SHIRT} fill={fill} {...line} data-part="body" />
       <path
         d="M92 14C98 42 146 42 152 14"

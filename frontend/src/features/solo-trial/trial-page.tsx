@@ -12,16 +12,17 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { Home } from "lucide-react";
-import { WorldRays } from "@/components/akwaan/world-rays";
+import { LookTitle } from "@/components/look/look-title";
 import { cn } from "@/lib/utils";
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
+import { prepareResultCard } from "@/features/live-game-session/match/result-card-image";
 import { briefSteps, TrialBrief } from "./brief";
 import { ClosestChallenge } from "./challenges/closest-challenge";
 import { ColourChallenge } from "./challenges/colour-challenge";
 import { RaceChallenge } from "./challenges/race-challenge";
 import { RyoChallenge } from "./challenges/ryo-challenge";
 import {
-  TapGuard,
+  TRIAL_TEXT_BUTTON,
   TrialButton,
   useScreen,
   type ChallengeProps,
@@ -38,6 +39,7 @@ import {
   type TrialEvent,
   type TrialSource,
 } from "./track";
+import { RESULT_GLOW, TrialFrame } from "./trial-frame";
 import { preloadTrialMedia } from "./trial-media";
 
 /** Everything the page needs to know about a kind of challenge. */
@@ -68,11 +70,6 @@ const CHALLENGES: {
     play: Top5Challenge,
   },
 };
-
-// The cream of the shared phone screens inside it, so no seam shows under the
-// header. Below the shortest phone it is drawn for, the page scrolls instead of cutting.
-export const TRIAL_FRAME =
-  "relative isolate mx-auto flex h-[100dvh] min-h-[600px] w-full max-w-[430px] flex-col overflow-hidden bg-[var(--look-cream)]";
 
 /**
  * The solo trial: one person, one phone, no account. Everything happens here in
@@ -126,6 +123,11 @@ export function TrialPage({
   const upcoming =
     state.step === "brief" ? pack.challenges[state.index] : undefined;
   useEffect(() => preloadTrialMedia(upcoming), [upcoming]);
+  useEffect(() => {
+    // Ready before the result, so «انشر نتيجتك» waits for nothing. If it
+    // fails, the picture asks for it again.
+    if (upcoming) prepareResultCard().catch(() => undefined);
+  }, [upcoming]);
 
   const start = () => {
     saveProgress(pack, null);
@@ -159,7 +161,7 @@ export function TrialPage({
 
   if (state.step === "intro") {
     return (
-      <TapGuard className={TRIAL_FRAME}>
+      <TrialFrame>
         <Intro pack={pack}>
           {saved ? (
             <>
@@ -171,7 +173,7 @@ export function TrialPage({
               <button
                 type="button"
                 onClick={start}
-                className="min-h-[44px] px-3 text-[18px] font-bold text-brand-navy underline decoration-2 underline-offset-[6px]"
+                className={TRIAL_TEXT_BUTTON}
               >
                 من البداية
               </button>
@@ -180,13 +182,14 @@ export function TrialPage({
             <TrialButton onClick={start}>ابدأ</TrialButton>
           )}
         </Intro>
-      </TapGuard>
+      </TrialFrame>
     );
   }
 
   if (state.step === "result") {
+    const winner = final?.result.winner;
     return (
-      <TapGuard className={TRIAL_FRAME}>
+      <TrialFrame {...(winner ? { glow: RESULT_GLOW[winner] } : {})}>
         {final && (
           <ResultScreen
             pack={pack}
@@ -200,7 +203,7 @@ export function TrialPage({
             onEvent={count}
           />
         )}
-      </TapGuard>
+      </TrialFrame>
     );
   }
 
@@ -211,7 +214,7 @@ export function TrialPage({
   const Play = play as ComponentType<ChallengeProps<TrialChallenge>>;
 
   return (
-    <TapGuard className={TRIAL_FRAME}>
+    <TrialFrame>
       {state.step === "brief" ? (
         <TrialBrief
           tag={`التحدي ${index + 1} من ${pack.challenges.length}`}
@@ -229,7 +232,7 @@ export function TrialPage({
           onFinish={(result) => finish(index, result)}
         />
       )}
-    </TapGuard>
+    </TrialFrame>
   );
 }
 
@@ -247,12 +250,14 @@ export function Intro({
   const { name } = pack.opponent;
   useScreen("intro");
   return (
-    <main className="flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-5 text-center font-play text-brand-navy">
-      <WorldRays color="#EAE4FA" centerY="42%" className="-z-10" />
+    <main
+      data-trial-page="dark"
+      className="flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-5 text-center font-play"
+    >
       <div className="relative flex flex-none justify-center">
         <Link href="/" aria-label="أكوان، الصفحة الرئيسية">
           <Image
-            src="/brand/logo-header.svg"
+            src="/brand/logo-header-dark.svg"
             alt="أكوان"
             width={132}
             height={62}
@@ -264,7 +269,7 @@ export function Intro({
         {/* Two short lines, so it stays clear of the logo on a narrow phone. */}
         <Link
           href="/"
-          className="absolute start-0 top-1/2 flex h-[46px] -translate-y-1/2 items-center gap-1.5 rounded-[14px] border-[2.5px] border-brand-navy bg-white px-2 text-start text-[14px] font-bold leading-[17px] text-brand-navy shadow-[2px_3px_0_hsl(var(--brand-navy))] active:shadow-none"
+          className="absolute start-0 top-1/2 flex h-[46px] -translate-y-1/2 items-center gap-1.5 rounded-[16px] bg-[var(--look-surface-3)] px-2.5 text-start text-[14px] font-bold leading-[17px] text-white hover:bg-[var(--look-edge)]"
         >
           <Home aria-hidden className="h-5 w-5 flex-none" strokeWidth={2.5} />
           <span>
@@ -277,27 +282,37 @@ export function Intro({
         <div className="flex items-end justify-center gap-6" aria-hidden>
           <TeamMascot
             slot="1"
-            className={cn("w-auto", compact ? "h-[clamp(40px,calc(18.6dvh-73px),15dvh)]" : "h-[15dvh]")}
+            className={cn(
+              "w-auto",
+              compact ? "h-[clamp(48px,calc(18.6dvh-73px),15dvh)]" : "h-[17dvh]",
+            )}
           />
           <TeamMascot
             slot="2"
-            className={cn("w-auto", compact ? "h-[clamp(56px,calc(26dvh-102px),21dvh)]" : "h-[21dvh]")}
+            pose="cheer"
+            className={cn(
+              "w-auto",
+              compact ? "h-[clamp(62px,calc(26dvh-102px),21dvh)]" : "h-[23dvh]",
+            )}
           />
         </div>
-        <h1 className="akwaan-logo-title m-0 text-[46px] leading-[64px]">
-          تقدر على {name}؟
-        </h1>
+        <LookTitle
+          mark={<>{name}؟</>}
+          className="text-[clamp(40px,11.8vw,48px)]"
+        >
+          تقدر على{" "}
+        </LookTitle>
         <p className="m-0 max-w-[330px] text-[21px] font-bold leading-[34px] [text-wrap:balance]">
           أنت ضده في {pack.challenges.length} تحديات قصيرة، واللي يفوز بتحديات
           أكثر يكسب.
         </p>
-        <p className="m-0 rounded-full border-[2.5px] border-brand-navy bg-brand-mint px-5 text-[18px] font-bold leading-[34px]">
+        <p className="m-0 rounded-full bg-[var(--look-surface-3)] px-5 text-[18px] font-bold leading-[36px]">
           بدون تسجيل
         </p>
       </div>
       <div className="flex flex-none flex-col items-center gap-2">
         {children}
-        <p className="m-0 mt-1 text-[16px] leading-6 text-brand-slate">
+        <p className="m-0 mt-1 text-[16px] leading-6 text-[color:var(--look-on-soft)]">
           {name} خصم تجريبي، وحركاته نفسها للكل
         </p>
       </div>

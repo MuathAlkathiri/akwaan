@@ -84,7 +84,7 @@ function Dot({ className }: { className: string }) {
     <span
       aria-hidden
       className={cn(
-        "box-border size-3.5 flex-none rounded-full border-2 border-brand-navy",
+        "box-border size-4 flex-none rounded-full border-2 border-white/70",
         className,
       )}
     />
@@ -106,7 +106,7 @@ export function TrialHeader({
   tag?: string;
 }) {
   return (
-    <header className="grid flex-none grid-cols-[1fr_auto_1fr] items-center gap-2 px-[18px] pb-1 pt-3 font-play text-[18px] font-bold leading-7 text-brand-navy">
+    <header className="grid flex-none grid-cols-[1fr_auto_1fr] items-center gap-2 px-[18px] pb-1 pt-3 text-[19px] font-normal leading-7 [font-family:var(--look-title-font)]">
       <span className="flex min-w-0 items-center gap-2">
         <Dot className="bg-team-1-base" />
         أنت
@@ -114,7 +114,7 @@ export function TrialHeader({
       <strong
         dir="rtl"
         data-testid="trial-score"
-        className="rounded-full border-[2.5px] border-brand-navy bg-brand-lavender px-4 text-[19px] leading-8"
+        className="px-2 text-[23px] font-extrabold leading-8 [font-family:var(--look-number-font)]"
       >
         <bdi dir="ltr">{score.player}</bdi> :{" "}
         <bdi dir="ltr">{score.opponent}</bdi>
@@ -126,7 +126,7 @@ export function TrialHeader({
       {tag && (
         <span
           data-testid="trial-tag"
-          className="col-span-3 mt-0.5 text-center text-[16px] font-medium leading-6 text-brand-slate"
+          className="col-span-3 mt-0.5 text-center font-play text-[16px] font-medium leading-6 text-[color:var(--look-on-soft)]"
         >
           <bdi>{tag}</bdi>
         </span>
@@ -134,6 +134,10 @@ export function TrialHeader({
     </header>
   );
 }
+
+/** A second thing to press, in words alone. */
+export const TRIAL_TEXT_BUTTON =
+  "min-h-[44px] px-3 text-[18px] font-bold underline decoration-2 underline-offset-[6px]";
 
 /** The gold button at the foot of a screen. */
 export function TrialButton({
@@ -171,10 +175,10 @@ export function OpponentSays({
       className="m-0 flex max-w-full flex-none items-center justify-center gap-2 font-play"
     >
       <span aria-hidden className="flex-none">
-        <TeamMascot slot="2" className="block h-9 w-auto" />
+        <TeamMascot slot="2" className="block h-12 w-auto" />
       </span>
       <span className="sr-only">{opponentName}: </span>
-      <span className="rounded-2xl border-[2.5px] border-brand-navy whitespace-nowrap bg-brand-lavender px-3 text-[clamp(15px,4.15vw,17px)] font-medium leading-8">
+      <span className="whitespace-nowrap rounded-2xl bg-[var(--look-lavender-soft)] px-3 text-[color:var(--look-ink)] text-[clamp(15px,4.15vw,17px)] font-medium leading-8">
         «{line}»
       </span>
     </p>
@@ -198,12 +202,12 @@ export function RevealLine({
     <div
       data-testid={testId}
       className={cn(
-        "box-border flex w-full items-center justify-between gap-3 rounded-[20px] border-[2.5px] border-brand-navy px-4 py-[min(1.4dvh,11px)]",
+        "box-border flex w-full items-center justify-between gap-3 rounded-[20px] px-4 py-[min(1.6dvh,13px)]",
         mark === "right"
-          ? "bg-brand-mint"
+          ? "bg-[var(--look-right)] text-white"
           : mark === "wrong"
-            ? "bg-brand-coral"
-            : "bg-white",
+            ? "bg-[var(--look-wrong)] text-white"
+            : "bg-[var(--look-lavender-soft)]",
       )}
     >
       <span className="flex-none text-[17px] font-medium leading-7">
@@ -233,7 +237,7 @@ export function TrialReveal({
   return (
     <main
       data-testid="trial-reveal"
-      className="flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play text-brand-navy"
+      className="flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play"
     >
       <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-[2.4dvh]">
         <Stamp tone={tone} size={36}>
