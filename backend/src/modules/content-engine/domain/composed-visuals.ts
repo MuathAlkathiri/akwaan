@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import { BombFamily, isComposedBombFamily } from './composed-bomb';
 import { ClosestFamily, isComposedClosestFamily } from './composed-closest';
+import { isFunClosestFamily } from './composed-closest-fun';
 import {
   ComposedPuzzleFamily,
   isComposedPuzzleFamily,
@@ -123,6 +124,10 @@ export const isComposedFamily = (
   // لا تحرقها: one dish from a verified record; draws nothing either.
   isLaTahriqhaDishFamily(familyKey) ||
   isComposedBombFamily(familyKey);
+
+/** A family whose templates each walk a list, once a batch (`nextOf`). */
+export const isWalkedFamily = (familyKey: string | null | undefined): boolean =>
+  isFunClosestFamily(familyKey);
 
 export const COMPOSED_VISUAL_WIDTH = 1200;
 export const COMPOSED_VISUAL_HEIGHT = 675;

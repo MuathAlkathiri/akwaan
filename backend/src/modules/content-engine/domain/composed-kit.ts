@@ -32,6 +32,8 @@ export interface ComposedPuzzleDrawing {
   variantKey: string;
   /** The template plus what was drawn, for the reviewer and the tests. */
   variant: string;
+  /** One question however it is drawn: the library's memory of it. */
+  itemKey?: string;
   prompt: string;
   options: Array<{ id: string; label: string }>;
   correctOptionId: string;

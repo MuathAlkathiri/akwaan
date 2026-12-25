@@ -384,6 +384,7 @@
 | 22 | `balance-missing` | كم ناقص عشان يتعادل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (كيلو) |
 | 23 | `pattern-break` | وين انكسر النمط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 24 | `shadow-break` | وين الظل الغلط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 25 | `how-tilted` | كم مايل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 
 ---
 
@@ -1193,6 +1194,41 @@ form: with four choices it is too easy.
         }
       ],
       "capacity": 120
+    },
+    {
+      "familyKey": "how-tilted",
+      "name": "كم مايل؟",
+      "description": "بيت أو شجرة أو شي المفروض يوقف سيدا وهو مايل. الجواب كم درجة، من 0 إلى 45، وخط متقطع يوري الوقفة الصح.",
+      "playerSolve": "الواقف 0، ونص الطريق للأرض 45.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "buildings",
+          "name": "مباني",
+          "brief": "A house, a castle or a door leans."
+        },
+        {
+          "key": "nature",
+          "name": "طبيعة",
+          "brief": "A tree, a palm, a snowman or a cactus leans."
+        },
+        {
+          "key": "things",
+          "name": "أشياء",
+          "brief": "A trophy, a chair, an extinguisher or a penguin leans."
+        }
+      ],
+      "capacity": 90
     }
   ]
 }

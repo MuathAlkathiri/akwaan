@@ -36,6 +36,8 @@ export interface DrawnThing {
    * balls, a kiwi and an olive). Worked out when the library is built.
    */
   twins: string[];
+  /** Where its ink is on the 32-unit square: x, y, width, height. */
+  box: [number, number, number, number];
 }
 
 const LIBRARY_FILE = 'things.json';

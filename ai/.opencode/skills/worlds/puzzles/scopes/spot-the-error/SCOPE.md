@@ -56,6 +56,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 22 | `balance-missing` | كم ناقص عشان يتعادل؟ | Composed picture | `closest` |
 | 23 | `pattern-break` | وين انكسر النمط؟ | Composed picture | `closest` |
 | 24 | `shadow-break` | وين الظل الغلط؟ | Composed picture | `closest` |
+| 25 | `how-tilted` | كم مايل؟ | Composed picture | `closest` |
 
 ---
 

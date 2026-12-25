@@ -470,8 +470,11 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'copy-the-mark',
           'everyday-quantities',
           'gathering-pairs',
+          'how-many-fill',
+          'how-much-left',
           'occurrence-count',
           'quick-total',
+          'stack-height',
           'tournament-matches',
         ]);
       });
@@ -562,6 +565,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
               'ball-bounce-count',
               'ball-drop-floor',
               'gear-turns',
+              'hidden-line-exit',
               'key-door-route',
               'meeting-point',
               'pipe-flow-litres',
@@ -589,6 +593,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           bomb: ['bomb-odd-one-out'],
           closest: [
             'balance-missing',
+            'how-tilted',
             'mirrored-count',
             'pattern-break',
             'shadow-break',

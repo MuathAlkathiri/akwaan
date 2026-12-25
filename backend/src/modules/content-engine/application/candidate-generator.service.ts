@@ -147,7 +147,7 @@ import {
   matchCatalogAnswer,
 } from '../domain/catalog-answers';
 import { isFcCardFamily } from '../domain/fc-card-angles';
-import { isComposedFamily } from '../domain/composed-visuals';
+import { isComposedFamily, isWalkedFamily } from '../domain/composed-visuals';
 import {
   formatVehiclePhotoLibrary,
   VehiclePhotoHostSummary,
@@ -3672,7 +3672,16 @@ export class CandidateGeneratorService {
                     .slice(0, ordinal)
                     .filter((slot) => slot.familyKey === COUNTRY_FLAG_FAMILY)
                     .length
-                : ordinal,
+                : isWalkedFamily(assignedSlot.familyKey)
+                  ? // Each of its templates walks a list of its own.
+                    (input.generationPlan?.slots ?? [])
+                      .slice(0, ordinal)
+                      .filter(
+                        (slot) =>
+                          slot.familyKey === assignedSlot.familyKey &&
+                          slot.variantKey === assignedSlot.variantKey,
+                      ).length
+                  : ordinal,
             // A dish or a flag already in the library is not drawn again.
             usedEntityIds: input.existingEntityIds,
           },

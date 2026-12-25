@@ -381,6 +381,7 @@ All puzzles in this Scope must be self-contained in the visible diagram. The pla
 | 21 | `meeting-point` | وين يلتقون؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 22 | `robot-stop` | وين يوقف الروبوت؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 23 | `ball-drop-floor` | وين تطيح الكورة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 24 | `hidden-line-exit` | وين بيطلع الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 
 ---
 
@@ -1360,6 +1361,41 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         }
       ],
       "capacity": 120
+    },
+    {
+      "familyKey": "hidden-line-exit",
+      "name": "وين بيطلع الخط؟",
+      "description": "خط مستقيم يدخل ورا جدار، والجواب وين يطلع على المسطرة من 0 إلى 20.",
+      "playerSolve": "كمّل ميلان الخط بعينك من ورا الجدار.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "rising",
+          "name": "طالع",
+          "brief": "The line climbs behind the wall."
+        },
+        {
+          "key": "falling",
+          "name": "نازل",
+          "brief": "The line drops behind the wall."
+        },
+        {
+          "key": "wide-wall",
+          "name": "جدار عريض",
+          "brief": "A wider wall hides more of the line."
+        }
+      ],
+      "capacity": 90
     }
   ]
 }

@@ -36,6 +36,7 @@ import {
   isComposedPuzzleFamily,
 } from '../domain/composed-puzzles';
 import { ComposedFamily, composeVisual } from '../domain/composed-visuals';
+import { onceEntityId } from '../domain/composed-fun-kit';
 import { COMPOSED_ENTITY_PREFIX } from '../domain/content-identity.policy';
 import { resolveMediaRequirements } from '../domain/media-requirements';
 import { EngineImageIngestionService } from '../infrastructure/engine-image-ingestion.service';
@@ -549,7 +550,7 @@ export class ComposedVisualService {
     }
 
     const puzzle = isComposedPuzzleFamily(familyKey)
-      ? composePuzzle(familyKey, seed, variantKey)
+      ? composePuzzle(familyKey, seed, variantKey, batch)
       : undefined;
     const bomb =
       !puzzle && isComposedBombFamily(familyKey)
@@ -561,7 +562,7 @@ export class ComposedVisualService {
         : undefined;
     const reading =
       !puzzle && !bomb && isComposedClosestFamily(familyKey)
-        ? composeClosest(familyKey, seed, variantKey)
+        ? composeClosest(familyKey, seed, variantKey, batch)
         : undefined;
     const visual =
       puzzle || reading || bomb
@@ -605,9 +606,13 @@ export class ComposedVisualService {
     // duplicate check reads identity from the draft.
     // A Bomb item that names a drawing is that drawing: a second item about
     // the same thing is a repeat however it is drawn.
+    // An entry of a list is that entry, however it is drawn.
+    const itemKey = puzzle?.itemKey ?? reading?.itemKey;
     const entityId = bomb?.answerKey
       ? `${COMPOSED_ENTITY_PREFIX}bomb:${bomb.answerKey}`
-      : `${COMPOSED_ENTITY_PREFIX}${drawing.familyKey}:${createHash('sha256')
+      : itemKey
+        ? onceEntityId(drawing.familyKey, itemKey)
+        : `${COMPOSED_ENTITY_PREFIX}${drawing.familyKey}:${createHash('sha256')
           .update(drawing.svg)
           .digest('hex')
           .slice(0, 16)}`;

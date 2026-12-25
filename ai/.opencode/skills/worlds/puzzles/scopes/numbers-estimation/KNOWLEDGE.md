@@ -395,6 +395,9 @@
 | 30 | `copy-the-mark` | انقل العلامة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Slider (Between Anchors) |
 | 31 | `colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Colour Slider |
 | 32 | `bomb-number-puzzles` | ألغاز الأرقام | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 33 | `stack-height` | كم واحد بطوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 34 | `how-much-left` | كم باقي؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 35 | `how-many-fill` | كم واحد يعبّيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 
 ---
 
@@ -1841,6 +1844,116 @@ out of generation; `pausedReason` says why.
         }
       ],
       "capacity": 500
+    },
+    {
+      "familyKey": "stack-height",
+      "name": "كم واحد بطوله؟",
+      "description": "شي طويل وجنبه شي صغير على نفس الأرض. كم واحد من الصغير فوق بعض يوصل لطول الكبير؟ المحرك يرسم الاثنين بمقاس محسوب من حبر الرسمة نفسها.",
+      "playerSolve": "مشّ الصغير على طول الكبير بعينك.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "tall-animals",
+          "name": "حيوان طويل",
+          "brief": "A small thing beside a tall animal."
+        },
+        {
+          "key": "tall-plants",
+          "name": "شجرة أو نبتة",
+          "brief": "A small thing beside a tree, a palm, a cactus or a sunflower."
+        },
+        {
+          "key": "tall-things",
+          "name": "مبنى أو شي طويل",
+          "brief": "A small thing beside a castle, a house, a snowman, a door or a trophy."
+        }
+      ],
+      "capacity": 150
+    },
+    {
+      "familyKey": "how-much-left",
+      "name": "كم باقي؟",
+      "description": "شي نعرفه كلنا ناقص منه جزء، والجواب كم بالمية باقي. النسب السهلة 25 و50 و75 وجيرانها ما تنرسم.",
+      "playerSolve": "قارن الباقي بالشكل الكامل حوله.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "pizza",
+          "name": "بيتزا",
+          "brief": "A pizza with a wedge left."
+        },
+        {
+          "key": "fuel",
+          "name": "بنزين",
+          "brief": "A fuel gauge between empty and full."
+        },
+        {
+          "key": "juice",
+          "name": "عصير",
+          "brief": "A glass of juice part drunk."
+        },
+        {
+          "key": "chocolate",
+          "name": "شوكولاتة",
+          "brief": "A chocolate bar part eaten."
+        }
+      ],
+      "capacity": 80
+    },
+    {
+      "familyKey": "how-many-fill",
+      "name": "كم واحد يعبّيه؟",
+      "description": "مرمى أو صندوق فاضي وجنبه شي واحد بمقاسه. كم واحد منه يعبّيه صفوف؟ المساحة مقسومة على مقاس الشي بالضبط.",
+      "playerSolve": "قدّر كم واحد تحت، وكم صف.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "goal",
+          "name": "المرمى",
+          "brief": "Balls that fill a football goal."
+        },
+        {
+          "key": "food-box",
+          "name": "صندوق فواكه",
+          "brief": "Fruit or cookies that fill a box."
+        },
+        {
+          "key": "animal-box",
+          "name": "صندوق حيوانات",
+          "brief": "Small animals that fill a box."
+        }
+      ],
+      "capacity": 90
     }
   ]
 }

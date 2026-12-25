@@ -113,6 +113,7 @@ import {
   NumbersFamily,
   composeNumbers,
 } from './composed-numbers';
+import { DrawPlace } from './composed-fun-kit';
 import { CUBE_NETS, Cell, cubeNetNormals, cubeNetOpposites } from './cube-nets';
 
 export { CUBE_NETS, cubeNetNormals, cubeNetOpposites };
@@ -1611,6 +1612,8 @@ export function composePuzzle(
   familyKey: ComposedPuzzleFamily,
   seed: string,
   variantKey?: string,
+  /** Where it sits in its batch, for a family walked through a list. */
+  place?: DrawPlace,
 ): ComposedPuzzle {
   const variant = chooseVariant(familyKey, seed, variantKey);
   if (familyKey in NUMBERS_VARIANTS) {

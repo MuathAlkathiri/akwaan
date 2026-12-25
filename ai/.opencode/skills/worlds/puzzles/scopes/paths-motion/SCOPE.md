@@ -55,6 +55,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 21 | `meeting-point` | وين يلتقون؟ | Composed picture | `closest` |
 | 22 | `robot-stop` | وين يوقف الروبوت؟ | Composed picture | `closest` |
 | 23 | `ball-drop-floor` | وين تطيح الكورة؟ | Composed picture | `closest` |
+| 24 | `hidden-line-exit` | وين بيطلع الخط؟ | Composed picture | `closest` |
 
 ---
 

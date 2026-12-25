@@ -64,6 +64,9 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 30 | `copy-the-mark` | انقل العلامة | Composed picture | `closest` |
 | 31 | `colour-recall` | تذكّر اللون | Composed picture | `closest` |
 | 32 | `bomb-number-puzzles` | ألغاز الأرقام | Composed picture | `match` |
+| 33 | `stack-height` | كم واحد بطوله؟ | Composed picture | `closest` |
+| 34 | `how-much-left` | كم باقي؟ | Composed picture | `closest` |
+| 35 | `how-many-fill` | كم واحد يعبّيه؟ | Composed picture | `closest` |
 
 > Rows 13–23 were approved by the owner on 2026-11-24. Which families the engine generates today — and which are paused — is recorded in KNOWLEDGE.md §11–12. A row whose only answer mode is `closest` is answered on the مين أقرب slider and is not a Moving XO family.
 

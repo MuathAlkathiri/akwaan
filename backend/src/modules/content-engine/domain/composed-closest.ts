@@ -41,6 +41,12 @@ import {
   isWordplayV2ClosestFamily,
 } from './composed-closest-wordplay-v2';
 import {
+  FUN_CLOSEST_VARIANTS,
+  composeFunClosest,
+  isFunClosestFamily,
+} from './composed-closest-fun';
+import { DrawPlace } from './composed-fun-kit';
+import {
   ClosestSlider,
   PATH_CLOSEST_VARIANTS,
   PathClosestFamily,
@@ -61,6 +67,7 @@ export const CLOSEST_VARIANTS = {
   ...ERROR_CLOSEST_VARIANTS,
   ...WORD_CLOSEST_VARIANTS,
   ...WORDPLAY_V2_CLOSEST_VARIANTS,
+  ...FUN_CLOSEST_VARIANTS,
   'key-door-route': ['key-door', 'star-first'],
   'cube-pile-count': ['square', 'long', 'tall'],
   'length-illusion-ratio': ['arrows', 'rails', 'circles'],
@@ -82,6 +89,8 @@ export interface ComposedReading {
   familyKey: ClosestFamily;
   variantKey: string;
   variant: string;
+  /** One question however it is drawn: the library's memory of it. */
+  itemKey?: string;
   value: number;
   prompt: string;
   slider: ClosestSlider;
@@ -663,6 +672,8 @@ export function composeClosest(
   familyKey: ClosestFamily,
   seed: string,
   variantKey?: string,
+  /** Where it sits in its batch, for a family walked through a list. */
+  place?: DrawPlace,
 ): ComposedReading {
   const variants = CLOSEST_VARIANTS[familyKey] as readonly string[];
   const chosen =
@@ -673,6 +684,8 @@ export function composeClosest(
             seededRandom(`${familyKey}:variant:${seed}`)() * variants.length,
           )
         ];
+  if (isFunClosestFamily(familyKey))
+    return composeFunClosest(familyKey, seed, chosen, place);
   if (isWordplayV2ClosestFamily(familyKey))
     return composeWordplayV2Closest(
       familyKey as WordplayV2ClosestFamily,
