@@ -19,6 +19,7 @@ import {
 import { PlayerJoinPage } from "@/features/live-game-session/components/player-join-page";
 import JoinLiveSessionRoute from "@/app/join/live-session/[joinCode]/page";
 import { buildJoinInvite } from "@/lib/share";
+import { resetMicPermission } from "@/features/live-game-session/mic-permission";
 import { participantCredentialStorage } from "@/features/live-game-session/storage/participant-credential-storage";
 
 const api = vi.hoisted(() => ({
@@ -210,6 +211,44 @@ describe("the player's phone", () => {
     mount();
     await toTeams();
     expect(document.querySelectorAll("[data-smaller-team]")).toHaveLength(0);
+  });
+
+  describe("and the microphone", () => {
+    const getUserMedia = vi.fn();
+    const w = window as unknown as Record<string, unknown>;
+    beforeEach(() => {
+      resetMicPermission();
+      w.webkitSpeechRecognition = class {};
+      vi.spyOn(navigator, "vendor", "get").mockReturnValue("Google Inc.");
+      Object.defineProperty(navigator, "mediaDevices", {
+        configurable: true,
+        value: { getUserMedia },
+      });
+      api.joinLiveSession.mockResolvedValue(JOINED);
+    });
+    afterEach(() => {
+      delete w.webkitSpeechRecognition;
+      vi.restoreAllMocks();
+    });
+
+    it("asks on the join tap, and joins while the question is still open", async () => {
+      getUserMedia.mockReturnValue(new Promise(() => undefined));
+      mount();
+      const user = await toTeams();
+      expect(getUserMedia).not.toHaveBeenCalled();
+      await user.click(team("team-red"));
+      expect(getUserMedia).toHaveBeenCalledTimes(1);
+      await waitFor(() => expect(api.joinLiveSession).toHaveBeenCalledTimes(1));
+    });
+
+    it("joins just the same when it is refused", async () => {
+      getUserMedia.mockRejectedValue({ name: "NotAllowedError" });
+      mount();
+      const user = await toTeams();
+      await user.click(team("team-red"));
+      expect(getUserMedia).toHaveBeenCalled();
+      await waitFor(() => expect(api.joinLiveSession).toHaveBeenCalledTimes(1));
+    });
   });
 
   it("joins with the name, the side and the character on one tap", async () => {

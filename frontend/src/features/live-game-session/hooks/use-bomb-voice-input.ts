@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import type { LiveSessionConnectionState } from "../model";
+import { noteMicAnswer, useMicPermission } from "../mic-permission";
 import { useVoiceInput, type VoiceInputState } from "./use-voice-input";
 
 /**
@@ -378,8 +379,12 @@ export function useBombVoiceInput({
     [onReading],
   );
 
-  return useVoiceInput({
-    enabled,
+  // A player who joined straight into the bomb may still have the browser's
+  // question open; a second engine beside it would be refused.
+  const asking = useMicPermission() === "asking";
+
+  const voice = useVoiceInput({
+    enabled: enabled && !asking,
     connection,
     lifecycleKey,
     onSentenceProgress,
@@ -390,4 +395,13 @@ export function useBombVoiceInput({
     autoListen: true,
     onFinalTranscript,
   });
+  const { state } = voice;
+  useEffect(() => {
+    if (state === "processing" || state === "recognized") {
+      noteMicAnswer("allowed");
+    } else if (state === "permission-denied") {
+      noteMicAnswer("blocked");
+    }
+  }, [state]);
+  return voice;
 }
