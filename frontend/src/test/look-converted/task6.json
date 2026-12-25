@@ -8,5 +8,14 @@
   "features/live-game-session/components/phone-look.ts",
   "features/live-game-session/match/components/first-note-result-recap.tsx",
   "features/live-game-session/match/components/podium-result.tsx",
-  "features/live-game-session/match/components/underlined-title.tsx"
+  "features/live-game-session/match/components/underlined-title.tsx",
+  "features/live-game-session/components/marhala-die.tsx",
+  "features/live-game-session/components/marhala-phone-panel.tsx",
+  "features/live-game-session/components/marhala-phone-screen.tsx",
+  "features/live-game-session/components/marhala-question-media.tsx",
+  "features/live-game-session/components/marhala-screen.tsx",
+  "features/live-game-session/components/marhala-tv-screen.tsx",
+  "features/live-game-session/match/components/marhala-board.tsx",
+  "features/live-game-session/match/components/marhala-stage.module.css",
+  "features/live-game-session/match/components/marhala-result-recap.tsx"
 ]

@@ -5,15 +5,16 @@ import { Loader2, Mic, Square } from "lucide-react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
-import {
-  DieFace,
-  OPTION_LETTERS,
-} from "../match/components/stage/drawn-phone";
+import sideways from "../match/components/phone-sideways.module.css";
+import { OPTION_LETTERS } from "../match/components/stage/drawn-phone";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import marhalaStyles from "../match/components/marhala-stage.module.css";
+import { MarhalaDie } from "./marhala-die";
+import { MarhalaStationChip, type MarhalaLevelChip } from "./marhala-tv-screen";
+import { PHONE_FIELD, PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 
 /** The row under the header: the clock, and a line beside it. */
 function TimerRow({
@@ -30,7 +31,10 @@ function TimerRow({
   return (
     <div
       data-testid="marhala-phone-timer-row"
-      className="flex items-center gap-3.5 px-[18px] pt-1"
+      className={cn(
+        "flex flex-none items-center gap-3.5 px-[18px] pt-1",
+        marhalaStyles.timerRow,
+      )}
     >
       {timer && (
         <RingTimer
@@ -43,15 +47,17 @@ function TimerRow({
       <div className="min-w-0 flex-1 font-play">
         <strong
           className={cn(
-            "block font-bold",
+            "block font-normal [font-family:var(--look-title-font)]",
             titleSize === 24
-              ? "text-[24px] leading-[35px]"
-              : "text-[22px] leading-[33px]",
+              ? "text-[25px] leading-[35px]"
+              : "text-[23px] leading-[33px]",
           )}
         >
           {title}
         </strong>
-        <span className="text-[18px] leading-[27px] text-brand-slate">
+        <span
+          className={cn("text-[17px] font-medium leading-[26px]", PHONE_SOFT)}
+        >
           {line}
         </span>
       </div>
@@ -65,22 +71,7 @@ export interface MarhalaPhoneLevel {
   dice: string;
   available: boolean;
   /** The stations this level could reach, with what each one does. */
-  stations: ReadonlyArray<{ position: number; kind: "plain" | "up" | "down" }>;
-}
-
-function UpArrow({ down = false }: { down?: boolean }) {
-  return (
-    <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden>
-      <path
-        d={down ? "M6 1v12M1.5 8.5 6 13l4.5-4.5" : "M6 13V1M1.5 5.5 6 1l4.5 4.5"}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  stations: MarhalaLevelChip["stations"];
 }
 
 /** The Match speaks to a team; the solo trial passes its own words. */
@@ -122,7 +113,7 @@ export function MarhalaPhoneLevel({
   copy?: MarhalaPhoneLevelCopy;
 }) {
   return (
-    <PhoneFrameBody>
+    <PhoneFrameBody className={sideways.frame}>
       <TimerRow
         {...(timer ? { timer } : {})}
         title={copy.standing(position)}
@@ -130,17 +121,27 @@ export function MarhalaPhoneLevel({
       />
       <main
         data-testid="marhala-phone-level"
-        className="box-border flex flex-1 flex-col px-[18px] pb-[min(3.3dvh,26px)] pt-[min(2dvh,16px)]"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(3.3dvh,26px)] pt-[min(2dvh,16px)]",
+          sideways.page,
+        )}
       >
         <div className="my-auto text-center">
-          <h1 className="m-0 font-play text-[30px] font-bold leading-[44px]">
+          <h1 className="m-0 text-[32px] font-normal leading-[44px] [font-family:var(--look-title-font)]">
             {copy.question}
           </h1>
-          <p className="m-0 mt-1 font-play text-[18px] leading-7 text-brand-slate">
+          <p
+            className={cn(
+              "m-0 mt-1 text-[17px] font-medium leading-7",
+              PHONE_SOFT,
+            )}
+          >
             {holderLine ?? copy.hint}
           </p>
         </div>
-        <div className="flex flex-col gap-[min(2.3dvh,18px)]">
+        <div
+          className={cn("flex flex-col gap-[min(1.9dvh,14px)]", sideways.press)}
+        >
           {levels.map((level) => {
             const inert = !onChoose || !level.available;
             return (
@@ -150,40 +151,37 @@ export function MarhalaPhoneLevel({
                 data-testid={`marhala-difficulty-${level.difficulty}`}
                 disabled={inert || disabled}
                 aria-disabled={inert || disabled}
-                onClick={onChoose ? () => onChoose(level.difficulty) : undefined}
+                onClick={
+                  onChoose ? () => onChoose(level.difficulty) : undefined
+                }
                 className={cn(
-                  "box-border flex w-full items-center justify-between gap-3 rounded-3xl border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-[18px] pb-[min(1.8dvh,14px)] pt-[min(1.5dvh,12px)] font-play text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_3px_0_hsl(var(--brand-navy))]",
+                  "box-border flex w-full items-center justify-between gap-3 rounded-[20px] bg-[var(--look-lavender-soft)] px-[18px] py-[min(1.7dvh,13px)] font-play text-[color:var(--look-ink)] transition-transform active:scale-[0.98] motion-reduce:active:scale-100",
                   !level.available && "opacity-45",
-                  !onChoose && level.available && "cursor-default",
+                  !onChoose &&
+                    level.available &&
+                    "cursor-default active:scale-100",
                 )}
               >
                 <span className="text-right">
-                  <strong className="block text-[29px] font-bold leading-[42px]">
+                  <strong className="block text-[29px] font-normal leading-[38px] [font-family:var(--look-title-font)]">
                     {level.label}
                   </strong>
-                  <span className="text-[18px] font-medium leading-[27px] text-brand-slate">
+                  <span
+                    className={cn(
+                      "text-[17px] font-medium leading-6",
+                      PHONE_SOFT,
+                    )}
+                  >
                     {level.available ? level.dice : "خلصت أسئلته"}
                   </span>
                 </span>
                 <span className="flex flex-wrap justify-end gap-1.5">
                   {level.stations.map((station) => (
-                    <span
+                    <MarhalaStationChip
                       key={station.position}
-                      data-kind={station.kind}
-                      className={cn(
-                        "box-border flex h-[min(5.4dvh,42px)] min-w-[42px] items-center justify-center gap-[5px] rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2 text-[21px] font-bold",
-                        station.kind === "up"
-                          ? "bg-brand-mint"
-                          : station.kind === "down"
-                            ? "bg-brand-coral"
-                            : "bg-white",
-                      )}
-                    >
-                      {station.position}
-                      {station.kind !== "plain" && (
-                        <UpArrow down={station.kind === "down"} />
-                      )}
-                    </span>
+                      size="phone"
+                      {...station}
+                    />
                   ))}
                 </span>
               </button>
@@ -225,7 +223,7 @@ export function MarhalaPhoneAnswer({
   compact?: boolean;
 }) {
   return (
-    <PhoneFrameBody>
+    <PhoneFrameBody className={sideways.frame}>
       <TimerRow
         {...(timer ? { timer } : {})}
         title={levelLabel}
@@ -234,7 +232,10 @@ export function MarhalaPhoneAnswer({
       />
       <main
         data-testid="marhala-answer-form"
-        className="box-border flex min-h-0 flex-1 flex-col gap-3 px-[18px] pb-[min(3.3dvh,26px)] pt-[min(2dvh,16px)]"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col gap-3 px-[18px] pb-[min(3.3dvh,26px)] pt-[min(2dvh,16px)]",
+          sideways.page,
+        )}
       >
         {media && (
           <div className="mx-auto w-full max-w-[min(100%,36dvh)] [&_[data-testid=marhala-question-image]]:max-w-none">
@@ -256,6 +257,7 @@ export function MarhalaPhoneAnswer({
             className={cn(
               "flex flex-col gap-[min(1.9dvh,15px)]",
               compact && "gap-[min(1.5dvh,12px)]",
+              sideways.press,
             )}
             data-testid="marhala-options"
           >
@@ -267,11 +269,11 @@ export function MarhalaPhoneAnswer({
                 disabled={!onPick || disabled}
                 onClick={onPick ? () => onPick(option.id) : undefined}
                 className={cn(
-                  "box-border flex h-[clamp(48px,10dvh,78px)] w-full items-center gap-4 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[#EAE4FA] px-4 text-right font-question text-[25px] font-bold text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:cursor-default",
+                  "box-border flex h-[clamp(48px,10dvh,78px)] w-full items-center gap-4 rounded-[20px] bg-[var(--look-lavender-soft)] px-4 text-right font-question text-[25px] font-bold text-[color:var(--look-ink)] transition-transform active:scale-[0.98] disabled:cursor-default disabled:active:scale-100 motion-reduce:active:scale-100",
                   compact && "h-[clamp(46px,7.4dvh,64px)]",
                 )}
               >
-                <span className="size-[min(5.6dvh,44px)] flex-none rounded-xl bg-[#57429F] text-center text-[25px] leading-[min(5.4dvh,42px)] text-white">
+                <span className="grid size-[clamp(34px,5.6dvh,44px)] flex-none place-items-center rounded-xl bg-[var(--look-purple)] text-[24px] font-normal leading-none text-white [font-family:var(--look-title-font)]">
                   {OPTION_LETTERS[index]}
                 </span>
                 <span
@@ -287,7 +289,7 @@ export function MarhalaPhoneAnswer({
             ))}
           </div>
         ) : (
-          typed
+          typed && <div className={sideways.press}>{typed}</div>
         )}
       </main>
     </PhoneFrameBody>
@@ -334,7 +336,10 @@ export function MarhalaTypedAnswer({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder="اكتبوا الجواب"
-          className="box-border h-[clamp(48px,9.2dvh,72px)] w-full rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 text-center font-play text-[23px] font-bold text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))]"
+          className={cn(
+            PHONE_FIELD,
+            "h-[clamp(48px,9.2dvh,72px)] text-center text-[23px]",
+          )}
         />
       </label>
       <div className="flex items-center gap-2.5">
@@ -342,7 +347,10 @@ export function MarhalaTypedAnswer({
           type="submit"
           data-testid="marhala-answer-submit"
           disabled={disabled || !value.trim()}
-          className="box-border h-[clamp(48px,9.7dvh,76px)] flex-1 rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[26px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:opacity-60"
+          className={cn(
+            PHONE_GOLD,
+            "h-[clamp(48px,9.7dvh,72px)] min-w-0 !flex-1 text-[26px]",
+          )}
         >
           أرسل الجواب
         </button>
@@ -356,8 +364,10 @@ export function MarhalaTypedAnswer({
               voice.state === "listening" ? "إيقاف الاستماع" : "الإجابة بالصوت"
             }
             className={cn(
-              "box-border grid size-[clamp(48px,9.7dvh,76px)] flex-none place-items-center rounded-full border-[3px] border-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:opacity-55",
-              voice.state === "listening" ? "bg-brand-coral" : "bg-white",
+              "box-border grid size-[clamp(48px,9.7dvh,76px)] flex-none place-items-center rounded-full text-[color:var(--look-ink)] disabled:opacity-55",
+              voice.state === "listening"
+                ? "bg-[var(--look-wrong)] !text-white"
+                : "bg-white",
             )}
           >
             {voice.state === "listening" ? (
@@ -374,7 +384,7 @@ export function MarhalaTypedAnswer({
         <p
           role="status"
           data-testid="marhala-voice-state"
-          className="m-0 text-center font-play text-[17px] font-bold text-brand-slate"
+          className={cn("m-0 text-center text-[17px] font-bold", PHONE_SOFT)}
         >
           {voice.note}
         </p>
@@ -395,9 +405,11 @@ export function Stamp({
   return (
     <strong
       className={cn(
-        "inline-block whitespace-nowrap rounded-2xl border-[3.5px] border-[hsl(var(--brand-navy))] px-[26px] pb-[min(1dvh,8px)] pt-0.5 font-play font-bold shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-        tone === "green" ? "bg-brand-mint" : "bg-brand-coral",
-        size === 44 ? "text-[44px] leading-[68px]" : "text-[36px] leading-[56px]",
+        "inline-block whitespace-nowrap rounded-2xl px-[26px] pb-1 pt-2 font-normal text-white [font-family:var(--look-title-font)]",
+        tone === "green" ? "bg-[var(--look-right)]" : "bg-[var(--look-wrong)]",
+        size === 44
+          ? "text-[42px] leading-[58px]"
+          : "text-[35px] leading-[48px]",
         marhalaStyles.stamp,
       )}
       style={{ "--r": "-4deg", transform: "rotate(-4deg)" } as CSSProperties}
@@ -452,7 +464,10 @@ export function MarhalaPhoneThrow({
       <main
         data-testid="marhala-phone-throw"
         data-rolled={rolled ?? ""}
-        className="box-border flex flex-1 flex-col overflow-hidden px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1.5dvh,12px)]"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1.5dvh,12px)]",
+          sideways.page,
+        )}
       >
         <div className="flex flex-1 flex-col items-center justify-center gap-[min(3.3dvh,26px)] text-center">
           <Stamp tone="green" size={36}>
@@ -462,19 +477,21 @@ export function MarhalaPhoneThrow({
             className={cn(
               "block",
               !reducedMotion &&
-                (sending ? marhalaStyles.shake : rolled ? undefined : marhalaStyles.sway),
+                (sending
+                  ? marhalaStyles.shake
+                  : rolled
+                    ? undefined
+                    : marhalaStyles.sway),
             )}
           >
-            <DieFace
-              value={rolled ?? 5}
-              size={150}
-              style={{ width: "min(19dvh,150px)", height: "min(19dvh,150px)" }}
+            {/* Before the throw it shows a number this level can roll. */}
+            <MarhalaDie
+              value={rolled || range.max}
+              className="size-[clamp(80px,19dvh,150px)]"
             />
           </span>
-          <p className="m-0 font-play text-[21px] font-medium leading-[33px]">
-            {rolled
-              ? copy.rolled(rolled)
-              : copy.range(range.min, range.max)}
+          <p className="m-0 text-[22px] font-bold leading-[33px]">
+            {rolled ? copy.rolled(rolled) : copy.range(range.min, range.max)}
           </p>
         </div>
         {onThrow && !rolled ? (
@@ -483,14 +500,22 @@ export function MarhalaPhoneThrow({
             data-testid="marhala-roll"
             disabled={disabled}
             onClick={onThrow}
-            className="box-border h-[clamp(48px,12.8dvh,100px)] w-full flex-none rounded-[26px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[34px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:opacity-70"
+            className={cn(
+              PHONE_GOLD,
+              "h-[clamp(64px,12.4dvh,96px)] rounded-[26px] text-[36px]",
+              sideways.press,
+            )}
           >
             {sending ? "لحظة…" : copy.throw}
           </button>
         ) : holderLine && !rolled ? (
           <p
             data-testid="marhala-roll-holder"
-            className="m-0 flex-none text-center font-play text-[20px] font-bold leading-8 text-brand-slate"
+            className={cn(
+              sideways.press,
+              "m-0 flex-none text-center text-[20px] font-bold leading-8",
+              PHONE_SOFT,
+            )}
           >
             {holderLine}
           </p>
@@ -523,26 +548,36 @@ export function MarhalaPhoneWait({
     <PhoneFrameBody tone="lavender">
       <main
         data-testid={testId}
-        className="box-border flex flex-1 flex-col items-center px-[18px] pb-[min(3.8dvh,30px)] pt-[min(1.5dvh,12px)] text-center"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[min(3.8dvh,30px)] pt-[min(1.5dvh,12px)] text-center",
+          position !== undefined && sideways.page,
+        )}
       >
         <div className="flex flex-1 flex-col items-center justify-center gap-[min(1.8dvh,14px)]">
-          <span className="block h-[min(16.7dvh,130px)] w-[120px]">
+          <span className="block size-[clamp(76px,17dvh,136px)]">
             <TeamMascot slot={slot} className="size-full" />
           </span>
-          <h1 className="m-0 break-words font-play text-[32px] font-bold leading-[46px]">
+          <h1
+            className={cn(
+              PHONE_TITLE,
+              "text-[clamp(26px,4.2dvh,33px)] leading-[1.4]",
+            )}
+          >
             {title}
           </h1>
-          <span className="font-play text-[20px] leading-[31px] text-brand-slate">
+          <span
+            className={cn("text-[19px] font-medium leading-[30px]", PHONE_SOFT)}
+          >
             {line}
           </span>
         </div>
         {position !== undefined && remaining !== undefined && (
           <div
             data-testid="marhala-phone-position"
-            className="box-border flex w-full items-center justify-between rounded-[20px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-5 py-[min(1.8dvh,14px)] font-play text-[20px] font-bold"
+            className="box-border flex w-full items-center justify-between rounded-[18px] bg-white px-5 py-[min(1.6dvh,12px)] text-[20px] font-bold"
           >
             <span>أنتم على {position}</span>
-            <span className="font-medium text-brand-slate">
+            <span className={cn("font-medium", PHONE_SOFT)}>
               باقي {remaining} للنهاية
             </span>
           </div>
@@ -588,12 +623,12 @@ export function MarhalaPhoneMoved({
   const tile = (value: number, tone: "white" | "green" | "coral") => (
     <span
       className={cn(
-        "box-border size-[min(11.8dvh,92px)] rounded-[26px] border-[3px] border-[hsl(var(--brand-navy))] text-center font-play text-[44px] font-bold leading-[min(10.8dvh,84px)] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+        "grid size-[clamp(64px,11.8dvh,92px)] place-items-center rounded-[24px] text-[44px] font-extrabold leading-none [font-family:var(--look-number-font)]",
         tone === "green"
-          ? "bg-brand-mint"
+          ? "bg-[var(--look-right)] text-white"
           : tone === "coral"
-            ? "bg-brand-coral"
-            : "bg-white",
+            ? "bg-[var(--look-wrong)] text-white"
+            : "bg-[var(--look-lavender-soft)]",
       )}
     >
       {value}
@@ -608,19 +643,29 @@ export function MarhalaPhoneMoved({
         className="box-border flex flex-1 flex-col overflow-hidden px-[18px] pb-[min(3.8dvh,30px)] pt-[min(1.5dvh,12px)] text-center"
       >
         <div className="flex flex-1 flex-col items-center justify-center gap-[min(2.6dvh,20px)]">
-          <Stamp tone={kind === "down" || kind === "miss" ? "coral" : "green"} size={44}>
+          <Stamp
+            tone={kind === "down" || kind === "miss" ? "coral" : "green"}
+            size={44}
+          >
             {stamp}
           </Stamp>
           {to !== undefined && (
             <div className="mt-[min(1.8dvh,14px)] flex items-center gap-3.5">
               {from !== undefined && from !== to && (
                 <>
-                  {tile(from, kind === "up" ? "green" : kind === "down" ? "coral" : "white")}
+                  {tile(
+                    from,
+                    kind === "up"
+                      ? "green"
+                      : kind === "down"
+                        ? "coral"
+                        : "white",
+                  )}
                   <svg width="40" height="24" viewBox="0 0 40 24" aria-hidden>
                     <path
                       d="M37 12H5M14 4l-9 8 9 8"
                       fill="none"
-                      stroke="hsl(var(--brand-navy))"
+                      stroke="var(--look-ink)"
                       strokeWidth={4.5}
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -631,10 +676,20 @@ export function MarhalaPhoneMoved({
               {tile(to, "white")}
             </div>
           )}
-          <h1 className="m-0 font-play text-[32px] font-bold leading-[46px]">
+          <h1
+            className={cn(
+              PHONE_TITLE,
+              "text-[clamp(26px,4.2dvh,33px)] leading-[1.4]",
+            )}
+          >
             {title}
           </h1>
-          <p className="m-0 font-play text-[20px] leading-[31px] text-brand-slate">
+          <p
+            className={cn(
+              "m-0 text-[20px] font-medium leading-[31px]",
+              PHONE_SOFT,
+            )}
+          >
             {line}
           </p>
         </div>
