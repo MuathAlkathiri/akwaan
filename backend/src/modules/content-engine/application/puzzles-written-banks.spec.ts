@@ -16,6 +16,7 @@ const KNOWLEDGE = resolve(
 const describeIf = existsSync(KNOWLEDGE) ? describe : describe.skip;
 
 const FAMILIES: Array<[string, number, RegExp]> = [
+  ['antonym', 47, /^وش عكس «.+»؟$/],
   ['classic-riddle', 60, /^وش الشي اللي .+؟$/],
   ['proverb-completion', 60, /^كمّل المثل: «.+…»$/],
 ];

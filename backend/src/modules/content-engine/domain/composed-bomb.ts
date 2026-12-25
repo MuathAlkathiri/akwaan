@@ -1,3 +1,4 @@
+import { CLOSE_UPS } from './close-ups';
 import { normalizeAnswer } from '../../../common/utils/answer-normalization.util';
 import {
   INK,
@@ -309,7 +310,9 @@ function whatIsIt(seed: string, variantKey: string): ComposedBombItem {
   const random = seededRandom(`bomb-what-is-it:${variantKey}:${seed}`);
   const thing = dealtThing(
     seed,
-    (entry) => variantKey !== 'shadow' || entry.twins.length <= 2,
+    (entry) =>
+      (variantKey !== 'shadow' || entry.twins.length <= 2) &&
+      (variantKey !== 'close-up' || entry.key in CLOSE_UPS),
     random,
   );
   const detail = Math.floor(random() * 20);
@@ -689,7 +692,7 @@ function drawBomb(
       return flag;
     }
     case 'bomb-number-puzzles': {
-      const puzzle = composeNumberBomb(seed, chosen);
+      const puzzle = composeNumberBomb(seed, chosen, context.place);
       return {
         familyKey,
         variantKey: puzzle.variantKey,

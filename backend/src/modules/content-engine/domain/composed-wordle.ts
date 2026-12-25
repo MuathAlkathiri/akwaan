@@ -61,8 +61,17 @@ const WORDS = `
       new Set(word).size === word.length,
   );
 
+/** Written forms nobody says, or words a player has to think about. */
+const HARD = new Set(
+  `ملعق جزير موجه رمح قوس سهم درع كبد تبن طين فحم حطب لحن حقل خشب صوف قطن حكم
+خيل بوم نحل حوت قرش كهف صخر غيم سلم ربح عظم ركن درب عرش قصر وطن متجر سيوف
+نمور فهود صقور نسور تمور لحوم كهوف ثلوج رياح سحاب خيول غراب ضيوف كاتب تاجر
+قاضي راعي قارب شراع ساحل صخور سهول وادي رمال سلاح بريد مركب مفرش ملوك وزير
+عجيب عميق قلوب بحار جبال نجوم حاسب`.split(/\s+/),
+);
+
 export const WORDLE_WORDS: readonly string[] = [...new Set(WORDS)].filter(
-  (word) => !['ملعق', 'جزير', 'موجه'].includes(word),
+  (word) => !HARD.has(word),
 );
 
 /** The colours a guess earns against a word. Letters never repeat here. */
@@ -125,17 +134,19 @@ export function wordleSvg(
         `</g>`;
     });
   });
-  // The key: what each colour says, in the words of the game.
+  // The key: what each colour shown says, in the words of the game.
+  const used = new Set(rows.flatMap((row) => row.colours));
   const key: Array<[TileColour, string]> = [
     ['green', 'في مكانه'],
     ['yellow', 'موجود ومكانه غلط'],
     ['grey', 'مو موجود'],
   ];
-  const widths = [250, 400, 250];
+  const shown = key.filter(([colour]) => used.has(colour));
+  const widths = shown.map(([colour]) => (colour === 'yellow' ? 400 : 270));
   const total = widths.reduce((sum, width) => sum + width, 0);
   let right = (W + total) / 2;
   const keyY = H - 104;
-  key.forEach(([colour, label], index) => {
+  shown.forEach(([colour, label], index) => {
     body +=
       `<g data-key="${colour}"><rect x="${round(right - 56)}" y="${keyY}" width="56" height="56" rx="12" fill="${TILE[colour]}" stroke="${INK}" stroke-width="6"/>` +
       text(label, right - 72, keyY + 40, 32, 'end') +
@@ -179,6 +190,8 @@ function buildRound(
       pool.filter((guess) => {
         if (guess === word) return false;
         const colours = colourGuess(guess, word);
+        // One guess is green and grey alone: the question explains those two.
+        if (guesses === 1 && colours.includes('yellow')) return false;
         const lit = colours.filter((colour) => colour !== 'grey').length;
         // A row that says enough to work with, and does not hand the word over.
         return lit >= (guesses === 1 ? 2 : 1) && lit < length;
@@ -280,7 +293,7 @@ export function composeWordle(
     prompt:
       guesses === 2
         ? 'تخمينتين لكلمة مخفية، ولون كل حرف يقول لك عنه. أي كلمة هي المخفية؟'
-        : 'هذي تخمينة لكلمة مخفية، ولون كل حرف يقول لك عنه. أي كلمة هي المخفية؟',
+        : 'الأخضر صح، والرمادي مو موجود. وش الكلمة؟',
     options,
     correctOptionId,
     distractorRationale: options

@@ -8,7 +8,12 @@ import {
 } from './composed-kit';
 import {
   DrawPlace,
+  card,
   cardRow,
+  drawn,
+  goldPill,
+  label,
+  letterTiles,
   nextOf,
   onceEntityId,
   thing,
@@ -22,6 +27,15 @@ export const FUN_RYO_VARIANTS = {
   'odd-one-among': ['animals', 'things'],
   'odd-mover': ['how-they-move'],
   'count-the-legs': ['three-animals', 'four-animals'],
+  'symbol-arithmetic': ['two-fruits', 'price-list'],
+  'word-completion': [
+    'places',
+    'food',
+    'animals',
+    'jobs',
+    'household',
+    'school-and-office',
+  ],
 } as const;
 
 export type FunRyoFamily = keyof typeof FUN_RYO_VARIANTS;
@@ -328,13 +342,194 @@ function composeLegs(
   };
 }
 
+// ---------------------------------------------------------------------------
+// «بكم البرجر؟» — two sums, two things
+// ---------------------------------------------------------------------------
+
+const PRICED: Record<string, readonly string[]> = {
+  'two-fruits': [
+    ...['banana', 'apple', 'strawberry', 'orange', 'watermelon'],
+    ...['pineapple', 'mango', 'lemon', 'peach', 'pear'],
+  ],
+  'price-list': [
+    ...['burger', 'pizza', 'fries', 'ice-cream', 'doughnut', 'sandwich'],
+    ...['popcorn', 'cupcake', 'taco', 'cookie'],
+  ],
+};
+
+/** [the thing added to itself, the thing asked about], never the same. */
+export const PRICES: ReadonlyArray<readonly [number, number]> = [
+  2, 3, 4, 5, 6, 7, 8, 9, 10,
+].flatMap((known) =>
+  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    .filter((asked) => asked !== known)
+    .map((asked) => [known, asked] as const),
+);
+
+function composePrices(
+  seed: string,
+  variantKey: string,
+  place?: DrawPlace,
+): ComposedPuzzleDrawing {
+  const random = seededRandom(`symbol-arithmetic:${variantKey}:${seed}`);
+  const [known, asked] = nextOf(PRICES, `prices:${variantKey}`, seed, place);
+  const wanted = nextOf(PRICED[variantKey], `asked:${variantKey}`, seed, place);
+  const other = shuffled(
+    PRICED[variantKey].filter((key) => key !== wanted),
+    random,
+  )[0];
+  const sums = [2 * known, known + asked];
+  // The price of the other thing, and the first sum, are the honest slips.
+  const wrong = [known, asked + 1, asked - 1, asked + 2, asked + 3]
+    .filter((value) => value > 0 && value !== asked)
+    .filter((value, at, all) => all.indexOf(value) === at)
+    .slice(0, 3);
+  const chosen = asOptions(
+    [asked, ...wrong].map(String),
+    String(asked),
+    random,
+  );
+  const row = (keys: readonly string[], sum: number | string, cy: number) =>
+    drawn(keys[0], 1010, cy, 170) +
+    (keys.length > 1
+      ? label('+', 860, cy, 90) + drawn(keys[1], 710, cy, 170)
+      : '') +
+    label('=', 545, cy, 90) +
+    goldPill(String(sum), 270, cy - 75, 180, 150, 96);
+  const money = variantKey === 'price-list';
+  return {
+    familyKey: 'symbol-arithmetic',
+    variantKey,
+    variant: `${variantKey}:${other}=${known},${wanted}=${asked}`,
+    prompt: `${money ? 'بكم' : 'كم قيمة'} ${thing(wanted).the}؟`,
+    ...chosen,
+    distractorRationale: sameReason(
+      chosen.options,
+      chosen.correctOptionId,
+      `${thing(other).ar} ${known}، و${known} + ${asked} = ${sums[1]}`,
+    ),
+    altText: `سطرين: ${thing(other).ar} مرتين، ثم ${thing(other).ar} مع ${thing(wanted).ar}`,
+    concept: 'Halve the first sum, then take it from the second.',
+    factualClaim: `${other} + ${other} = ${sums[0]}; ${other} + ${wanted} = ${sums[1]}; ${wanted} = ${asked}.`,
+    svg: frame(
+      card(60, 40, 1080, 595) +
+        row([other, other], sums[0], 190) +
+        `<path d="M 110 337 H 1090" stroke="#D9D3C6" stroke-width="6"/>` +
+        row([other, wanted], sums[1], 485),
+    ),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// «كمّلها وتطلع مهنة» — a word with letters missing
+// ---------------------------------------------------------------------------
+
+const KINDS: Record<string, { ask: string; words: string }> = {
+  places: {
+    ask: 'مكان',
+    words:
+      'مطار مطعم ملعب مسجد مكتبة مدرسة مستشفى متحف مقهى مخبز فندق حديقة صيدلية سوق شاطئ مسبح',
+  },
+  food: {
+    ask: 'أكلة',
+    words:
+      'كبسة شاورما برجر بيتزا سمبوسة مندي فلافل كنافة مكرونة سلطة حمص جريش مرقوق كباب شوربة لقيمات',
+  },
+  animals: {
+    ask: 'حيوان',
+    words:
+      'زرافة سلحفاة تمساح ببغاء خروف أرنب غزال حصان ثعلب بطريق فراشة عنكبوت دجاجة دولفين قنفذ خفاش',
+  },
+  jobs: {
+    ask: 'مهنة',
+    words:
+      'طبيب مهندس محامي معلم طباخ طيار ممرض نجار سباك حلاق خباز مصور شرطي محاسب مذيع سائق',
+  },
+  household: {
+    ask: 'شي في البيت',
+    words:
+      'ثلاجة غسالة مخدة سجادة كنبة مروحة مكنسة ملعقة طاولة ستارة مراية لمبة صابون سرير دولاب مفتاح',
+  },
+  'school-and-office': {
+    ask: 'شي في المدرسة',
+    words:
+      'سبورة مسطرة ممحاة دفتر حقيبة مقلمة براية كتاب كرسي طباشير جدول مختبر فصل مقصف جرس طابور',
+  },
+};
+
+export const GAP_WORDS: Record<string, readonly string[]> = Object.fromEntries(
+  Object.entries(KINDS).map(([key, { words }]) => [key, words.split(' ')]),
+);
+
+/** Whether a word fills the shown letters: an empty one takes any letter. */
+export const fitsGaps = (word: string, shown: readonly string[]): boolean =>
+  word.length === shown.length &&
+  shown.every((letter, at) => !letter || word[at] === letter);
+
+function composeGaps(
+  seed: string,
+  variantKey: string,
+  place?: DrawPlace,
+): ComposedPuzzleDrawing {
+  const random = seededRandom(`word-completion:${variantKey}:${seed}`);
+  const words = GAP_WORDS[variantKey];
+  const word = nextOf(words, `gaps:${variantKey}`, seed, place, (one) =>
+    onceEntityId('word-completion', one),
+  );
+  const letters = [...word];
+  // The first letter always shows, and no other word of the list may fit.
+  let shown: string[];
+  do {
+    const hidden = shuffled(letters.map((_, at) => at).slice(1), random).slice(
+      0,
+      letters.length > 4 ? 3 : letters.length > 3 ? 2 : 1,
+    );
+    shown = letters.map((letter, at) => (hidden.includes(at) ? '' : letter));
+  } while (words.some((one) => one !== word && fitsGaps(one, shown)));
+  // The nearest words: as many of the shown letters, then as long.
+  const far = (one: string) =>
+    shown.filter((letter, at) => letter && one[at] !== letter).length * 2 +
+    Math.abs(one.length - word.length);
+  const wrong = shuffled(
+    words.filter((one) => one !== word),
+    random,
+  )
+    .sort((a, b) => far(a) - far(b))
+    .slice(0, 3);
+  const chosen = asOptions([word, ...wrong], word, random);
+  return {
+    familyKey: 'word-completion',
+    variantKey,
+    variant: `${variantKey}:${shown.map((letter) => letter || '_').join('')}`,
+    itemKey: word,
+    prompt: `كمّلها وتطلع ${KINDS[variantKey].ask}`,
+    ...chosen,
+    distractorRationale: sameReason(
+      chosen.options,
+      chosen.correctOptionId,
+      'ما تركب على الحروف الظاهرة',
+    ),
+    altText: `كلمة ناقصة حروف: ${shown.map((letter) => letter || 'فراغ').join('، ')}`,
+    concept: 'Fill the missing letters of an everyday word.',
+    factualClaim: `The word is «${word}».`,
+    svg: frame(letterTiles(shown)),
+  };
+}
+
 export function composeFunRyo(
   familyKey: FunRyoFamily,
   seed: string,
   variantKey: string,
   place?: DrawPlace,
 ): ComposedPuzzleDrawing {
-  return familyKey === 'count-the-legs'
-    ? composeLegs(seed, variantKey, place)
-    : composeOdd(familyKey, seed, variantKey, place);
+  switch (familyKey) {
+    case 'count-the-legs':
+      return composeLegs(seed, variantKey, place);
+    case 'symbol-arithmetic':
+      return composePrices(seed, variantKey, place);
+    case 'word-completion':
+      return composeGaps(seed, variantKey, place);
+    default:
+      return composeOdd(familyKey, seed, variantKey, place);
+  }
 }

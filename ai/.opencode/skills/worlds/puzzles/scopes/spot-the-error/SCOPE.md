@@ -48,7 +48,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 14 | `lying-guard` | الشاهد الكذاب | Composed picture | `multiple_choice` |
 | 15 | `false-scale` | الميزان الكذاب | Composed picture | `multiple_choice` |
 | 16 | `broken-rule-step` | أي خطوة كسرت القانون؟ | Composed picture | `multiple_choice` |
-| 17 | `broken-grid-pattern` | وين الخلل في النمط؟ | Composed picture | `multiple_choice` |
+| 17 | `broken-grid-pattern` | مين خرّب المراية؟ | Composed picture | `multiple_choice` |
 | 18 | `bomb-odd-one-out` | وين الغلط؟ | Composed picture | `match` |
 | 19 | `bomb-spot-difference` | وش الفرق؟ | Generated picture (image model) | `match` |
 | 20 | `mirrored-count` | كم شكل مقلوب؟ | Composed picture | `closest` |

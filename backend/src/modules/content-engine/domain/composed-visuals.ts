@@ -128,8 +128,19 @@ export const isComposedFamily = (
   isLaTahriqhaDishFamily(familyKey) ||
   isComposedBombFamily(familyKey);
 
+/** Older families that walk a list since they were eased (2026-12-25). */
+const EASED_WALKED = new Set([
+  'visual-closure-fragment',
+  'reflection-fidelity',
+  'cube-pile-count',
+  'length-illusion-ratio',
+  'thread-length',
+  'bomb-number-puzzles',
+]);
+
 /** A family whose templates each walk a list, once a batch (`nextOf`). */
 export const isWalkedFamily = (familyKey: string | null | undefined): boolean =>
+  EASED_WALKED.has(familyKey ?? '') ||
   isFunClosestFamily(familyKey) ||
   isFunBombFamily(familyKey) ||
   isFunXoFamily(familyKey) ||

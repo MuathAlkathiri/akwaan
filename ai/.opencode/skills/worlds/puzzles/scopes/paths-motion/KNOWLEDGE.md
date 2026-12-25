@@ -1212,7 +1212,7 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Many medium segments."
         }
       ],
-      "capacity": 120
+      "capacity": 49
     },
     {
       "familyKey": "meeting-point",

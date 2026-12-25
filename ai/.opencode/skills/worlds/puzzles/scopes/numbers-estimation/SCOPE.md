@@ -53,7 +53,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 19 | `must-be-true` | لازم يكون صح | Text only | `multiple_choice` |
 | 20 | `deceptive-ratio` | النسبة الخادعة | Text only | `multiple_choice` |
 | 21 | `age-trap` | فخ العمر | Text only | `multiple_choice` |
-| 22 | `symbol-arithmetic` | حساب بالرموز | Emoji in text | `multiple_choice` |
+| 22 | `symbol-arithmetic` | بكم البرجر؟ | Composed picture | `multiple_choice` |
 | 23 | `colour-pattern-position` | النمط الملوّن | Composed picture | `multiple_choice` |
 | 24 | `mental-arithmetic` | حساب ذهني | Text only | `multiple_choice` |
 | 25 | `sequence-next` | كمّل السلسلة | Text only | `multiple_choice` |

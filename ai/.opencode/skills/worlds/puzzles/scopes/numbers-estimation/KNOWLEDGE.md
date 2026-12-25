@@ -384,7 +384,7 @@
 | 19 | `must-be-true` | لازم يكون صح | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (3 statements) |
 | 20 | `deceptive-ratio` | النسبة الخادعة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
 | 21 | `age-trap` | فخ العمر | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
-| 22 | `symbol-arithmetic` | حساب بالرموز | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Emoji in text | Multiple Choice (4 numbers) |
+| 22 | `symbol-arithmetic` | بكم البرجر؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 numbers) |
 | 23 | `colour-pattern-position` | النمط الملوّن | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 colours/numbers) |
 | 24 | `mental-arithmetic` | حساب ذهني | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 25 | `sequence-next` | كمّل السلسلة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
@@ -560,8 +560,8 @@ Per-family notes:
   discard. Keep the numbers small enough to reason about without paper.
 - `deceptive-ratio` and `age-trap` — the instinctive wrong answer must be one of
   the options. That is the whole point of the family.
-- `symbol-arithmetic` — two or three equations, whole-number values, solvable in
-  the head. Not a system of equations to work through on paper.
+- `symbol-arithmetic` — since 2026-12-25 a drawn اقرأ خصمك family: two things,
+  two sums, whole numbers up to 10. إكس أو no longer uses it.
 - `colour-pattern-position` — show at least two full cycles so the pattern is
   discoverable, and ask for a position beyond what is shown.
 
@@ -1412,52 +1412,54 @@ out of generation; `pausedReason` says why.
     },
     {
       "familyKey": "symbol-arithmetic",
-      "name": "حساب بالرموز",
-      "description": "معادلتان أو ثلاث قصيرة تستخدم رموزاً (إيموجي) بدل الأرقام، والمطلوب قيمة رمز واحد.",
-      "playerSolve": "استنتاج قيمة كل رمز خطوة خطوة من المعادلة الأبسط إلى الأعقد.",
-      "modality": "symbol-deduction",
+      "name": "بكم البرجر؟",
+      "description": "سطرين مرسومين: شي مع نفسه، ثم معه شي ثاني. المطلوب قيمة الثاني. رقمين بس.",
+      "playerSolve": "نص الأول، واطرحه من الثاني.",
+      "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
-        "moving-xo": "EXCELLENT",
-        "read-your-opponent": "GOOD",
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
         "multiple_choice"
       ],
-      "pausedFor": [
-        "read-your-opponent"
-      ],
-      "status": "paused",
-      "pausedReason": "Owner decision 2026-12-16: numbers-estimation Moving XO uses drawn visual puzzles only.",
       "variants": [
         {
           "key": "two-fruits",
           "name": "فاكهتين",
-          "brief": "Two emoji, two equations, ask for one of them."
+          "brief": "Two fruits: one added to itself, then the other added to it."
         },
         {
           "key": "three-in-a-chain",
           "name": "ثلاثة بالتسلسل",
-          "brief": "Three emoji where each equation unlocks the next, then ask for the last."
+          "brief": "Three emoji where each equation unlocks the next, then ask for the last.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: two numbers only."
         },
         {
           "key": "final-sum",
           "name": "احسب الأخير",
-          "brief": "Two or three emoji found from equations, then ask for a new sum of them."
+          "brief": "Two or three emoji found from equations, then ask for a new sum of them.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: two numbers only."
         },
         {
           "key": "doubles",
           "name": "المضاعف",
-          "brief": "An emoji added to itself, then combined with another; whole-number values in the head."
+          "brief": "An emoji added to itself, then combined with another; whole-number values in the head.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: two numbers only."
         },
         {
           "key": "price-list",
-          "name": "قائمة أسعار",
-          "brief": "Emoji as items with a stated total for two orders; what does one item cost?"
+          "name": "بكم؟",
+          "brief": "Two foods: the price of two of one, then of one of each."
         }
-      ]
+      ],
+      "capacity": 150
     },
     {
       "familyKey": "colour-pattern-position",
@@ -1789,8 +1791,8 @@ out of generation; `pausedReason` says why.
     {
       "familyKey": "bomb-number-puzzles",
       "name": "ألغاز الأرقام",
-      "description": "لغز أرقام صغير مرسوم وجوابه رقم مكتوب: الرمز السري، الميزان المجهول، الدومينو الناقص، أقل عدد من القطع، الرقم المفقود، الآلة الغامضة، السلسلة المتناوبة. خمسة أشكال سريعة وثلاثة تاخذ ٥ إلى ٨ ثواني، فتصير ثلث الدفعة تقريبًا (قرار المالك 2026-11-27). المحرك يثبت الجواب ويتأكد إن ما فيه قراءة ثانية معقولة.",
-      "playerSolve": "استنتاج الرقم من التلميحات أو القاعدة.",
+      "description": "رقم أو نقاط تنشاف من نظرة: الرقم الجاي، النقاط اللي تزيد، والدومينو الناقص. الأقفال والمعادلات موقوفة (مراجعة المالك 2026-12-25).",
+      "playerSolve": "شوف كم تزيد كل مرة، وزدها مرة.",
       "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -1806,17 +1808,23 @@ out of generation; `pausedReason` says why.
         {
           "key": "secret-code",
           "name": "الرمز السري",
-          "brief": "A two-digit lock; the sum of its digits and their difference."
+          "brief": "A two-digit lock; the sum of its digits and their difference.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "secret-code-product",
           "name": "الرمز السري بالضرب",
-          "brief": "A two-digit lock; the product of its digits and their difference."
+          "brief": "A two-digit lock; the product of its digits and their difference.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "hidden-symbol",
           "name": "الميزان المجهول",
-          "brief": "Two cards of symbols with totals; the value of the second symbol."
+          "brief": "Two cards of symbols with totals; the value of the second symbol.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "domino-gap",
@@ -1826,25 +1834,43 @@ out of generation; `pausedReason` says why.
         {
           "key": "fewest-coins",
           "name": "أقل عدد من القطع",
-          "brief": "Three coin values and a sum; the fewest coins, mostly where biggest-first is wrong."
+          "brief": "Three coin values and a sum; the fewest coins, mostly where biggest-first is wrong.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "number-grid",
           "name": "الرقم المفقود",
-          "brief": "A 4×4 grid of 1 to 4; a square neither its row nor its column fixes alone. Slow."
+          "brief": "A 4×4 grid of 1 to 4; a square neither its row nor its column fixes alone. Slow.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "mystery-machine",
           "name": "الآلة الغامضة",
-          "brief": "Three numbers in and out of a machine; the fourth out. Every rule that fits must agree. Slow."
+          "brief": "Three numbers in and out of a machine; the fourth out. Every rule that fits must agree. Slow.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "alternating-sequence",
           "name": "السلسلة المتناوبة",
-          "brief": "Five numbers built by two steps in turn; the sixth. Slow."
+          "brief": "Five numbers built by two steps in turn; the sixth. Slow.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
+        },
+        {
+          "key": "next-number",
+          "name": "وش الرقم الجاي؟",
+          "brief": "Four numbers with one step between them; the fifth."
+        },
+        {
+          "key": "growing-dots",
+          "name": "النقاط تزيد",
+          "brief": "Three cards of dots that grow or shrink by one step; the fourth."
         }
       ],
-      "capacity": 500
+      "capacity": 90
     },
     {
       "familyKey": "stack-height",

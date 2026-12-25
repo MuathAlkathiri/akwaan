@@ -1337,10 +1337,12 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         {
           "key": "true-mirror",
           "name": "أي صف في المراية",
-          "brief": "Which of three rows is what a mirror beside the row would show."
+          "brief": "Which of three rows is what a mirror beside the row would show.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the clock, at easy times."
         }
       ],
-      "capacity": 200,
+      "capacity": 44,
       "pausedFor": [
         "bomb",
         "read-your-opponent",
@@ -1502,7 +1504,7 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
           "brief": "Two discs ringed by big or small circles."
         }
       ],
-      "capacity": 150
+      "capacity": 39
     },
     {
       "familyKey": "count-changes",

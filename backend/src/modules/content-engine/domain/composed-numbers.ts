@@ -815,7 +815,7 @@ function composeSubitizing(
   const colour = pick(NAMED_COLOURS, random);
 
   if (variantKey === 'dice-clusters') {
-    const numDice = pick([4, 5, 6] as const, random);
+    const numDice = pick([3, 4] as const, random);
     const faces = Array.from({ length: numDice }, () =>
       pick([2, 3, 4, 5, 6] as const, random),
     );
@@ -825,8 +825,8 @@ function composeSubitizing(
       [total - 3, total - 2, total - 1, total + 1, total + 2, total + 3],
       random,
     );
-    const size = 148;
-    const gap = 30;
+    const size = 230;
+    const gap = 40;
     const cols = numDice <= 4 ? numDice : 3;
     const rows = Math.ceil(numDice / cols);
     const totalW = cols * size + (cols - 1) * gap;
@@ -852,7 +852,7 @@ function composeSubitizing(
       familyKey: 'structured-subitizing-count',
       variantKey,
       variant: `${variantKey}:${faces.join('+')}=${total}`,
-      prompt: 'كم مجموع النقاط في كل وجوه النرد الظاهرة؟',
+      prompt: 'كم نقطة على النرد؟',
       options,
       correctOptionId,
       distractorRationale: sameReason(
@@ -867,8 +867,8 @@ function composeSubitizing(
     };
   }
 
-  const groups = pick([3, 4, 5, 6] as const, random);
-  const perGroup = pick([4, 5, 6] as const, random);
+  const groups = pick([3, 4] as const, random);
+  const perGroup = pick([3, 4, 5] as const, random);
   const extra =
     variantKey === 'groups-plus-extra'
       ? pick([1, 2, 3] as const, random)
@@ -891,8 +891,8 @@ function composeSubitizing(
     ...Array.from({ length: groups }, () => ({ count: perGroup, dashed: false })),
     ...(extra > 0 ? [{ count: extra, dashed: true }] : []),
   ];
-  const size = 142;
-  const gap = 28;
+  const size = 230;
+  const gap = 40;
   const cols = allCards.length <= 4 ? allCards.length : Math.ceil(allCards.length / 2);
   const rows = Math.ceil(allCards.length / cols);
   const totalW = cols * size + (cols - 1) * gap;
@@ -919,7 +919,7 @@ function composeSubitizing(
     familyKey: 'structured-subitizing-count',
     variantKey,
     variant: `${variantKey}:${groups}x${perGroup}+${extra}=${total}`,
-    prompt: 'كم العدد الإجمالي للنقاط في هذه المجموعات المنظمة؟',
+    prompt: 'كم نقطة في الصورة؟',
     options,
     correctOptionId,
     distractorRationale: sameReason(

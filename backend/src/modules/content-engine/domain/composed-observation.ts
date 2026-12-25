@@ -14,6 +14,7 @@ import {
   seededRandom,
   shuffled,
 } from './composed-kit';
+import { DrawPlace, nextOf } from './composed-fun-kit';
 import {
   DrawnThing,
   drawnThings,
@@ -255,20 +256,21 @@ export function mirrorRowsSvg(
   return frame(body);
 }
 
+/** Hours, halves and quarters whose mirror image is an hour or more away. */
+export const MIRROR_TIMES: readonly number[] = Array.from(
+  { length: 48 },
+  (_, index) => index * 15,
+).filter((minutes) => Math.abs(mirroredMinutes(minutes) - minutes) >= 60);
+
 function composeReflection(
   seed: string,
   variantKey: string,
+  place?: DrawPlace,
 ): ComposedPuzzleDrawing {
   const random = seededRandom(`reflection-fidelity:${variantKey}:${seed}`);
   if (variantKey === 'mirror-clock') {
     // A true time whose mirror image reads as another time.
-    const real = pick(
-      Array.from({ length: 72 }, (_, index) => index * 10).filter(
-        (minutes) =>
-          minutes >= 60 && Math.abs(mirroredMinutes(minutes) - minutes) >= 60,
-      ),
-      random,
-    );
+    const real = nextOf(MIRROR_TIMES, 'mirror-clock', seed, place);
     const shown = mirroredMinutes(real);
     const near = shuffled([60, 660, 120, 600], random)
       .map((shift) => (real + shift) % 720)
@@ -283,7 +285,7 @@ function composeReflection(
       familyKey: 'reflection-fidelity',
       variantKey,
       variant: `${variantKey}:${real}:${shown}`,
-      prompt: 'هذي ساعة تشوفها في المراية. كم الساعة الحقيقية؟',
+      prompt: 'هذي ساعة في المراية. كم الوقت؟',
       options,
       correctOptionId,
       distractorRationale: sameReason(options, correctOptionId, (id) =>
@@ -577,12 +579,13 @@ export function composeObservation(
   familyKey: ObservationFamily,
   seed: string,
   variantKey: string,
+  place?: DrawPlace,
 ): ComposedPuzzleDrawing {
   if (familyKey === 'visual-asymmetry-detection') {
     return composeAsymmetry(seed, variantKey);
   }
   if (familyKey === 'reflection-fidelity') {
-    return composeReflection(seed, variantKey);
+    return composeReflection(seed, variantKey, place);
   }
   if (familyKey === 'overlapping-boundary-trace') {
     return composePile(seed, variantKey);

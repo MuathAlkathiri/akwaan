@@ -50,7 +50,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 18 | `alphabet-position` | وين في الترتيب؟ | Text only | `closest` |
 | 19 | `classic-riddle` | فوازير | Text only | `multiple_choice` |
 | 20 | `proverb-completion` | كمّل المثل | Text only | `multiple_choice` |
-| 21 | `word-completion` | كمّل الكلمة | Text only | `multiple_choice` |
+| 21 | `word-completion` | كمّل الكلمة | Composed picture | `multiple_choice` |
 | 22 | `antonym` | وش عكسها؟ | Text only | `multiple_choice` |
 | 23 | `picture-initials` | أول حرف | Image (drawn) | `match` |
 | 24 | `bomb-first-letters` | ألعاب الحروف | Composed picture | `match` |

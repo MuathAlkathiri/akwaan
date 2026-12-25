@@ -376,7 +376,7 @@
 | 14 | `lying-guard` | الشاهد الكذاب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 doors) |
 | 15 | `false-scale` | الميزان الكذاب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 scales) |
 | 16 | `broken-rule-step` | أي خطوة كسرت القانون؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 steps) |
-| 17 | `broken-grid-pattern` | وين الخلل في النمط؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 squares) |
+| 17 | `broken-grid-pattern` | مين خرّب المراية؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 squares) |
 | 18 | `bomb-odd-one-out` | وين الغلط؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 | 19 | `bomb-spot-difference` | وش الفرق؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Generated picture (image model) | Match (typed) |
 | 20 | `mirrored-count` | كم شكل مقلوب؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (شكل) |
@@ -843,7 +843,7 @@ form: with four choices it is too easy.
     },
     {
       "familyKey": "broken-grid-pattern",
-      "name": "وين الخلل في النمط؟",
+      "name": "مين خرّب المراية؟",
       "description": "لوحة ٤×٤ من أشكال ملونة ماشية على نمط (صفوف وأعمدة، قطري، أو مراية)، ومربع واحد كاسره، وأربع مربعات عليها حروف. المحرك يتأكد إن مربع واحد بس ممكن يكون الغلط.",
       "playerSolve": "قراءة النمط من المربعات السليمة وإيجاد اللي خالفه.",
       "modality": "composed-visual",
@@ -861,12 +861,16 @@ form: with four choices it is too easy.
         {
           "key": "rows-and-columns",
           "name": "صفوف وأعمدة",
-          "brief": "Shape by column, colour by row."
+          "brief": "Shape by column, colour by row.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the mirror board only."
         },
         {
           "key": "diagonal",
           "name": "قطري",
-          "brief": "Shape and colour repeat along the diagonals."
+          "brief": "Shape and colour repeat along the diagonals.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the mirror board only."
         },
         {
           "key": "mirror",

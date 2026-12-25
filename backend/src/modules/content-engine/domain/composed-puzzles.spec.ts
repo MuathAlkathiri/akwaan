@@ -149,16 +149,20 @@ describe('composed puzzles answered by choosing', () => {
         JSON.parse(block) as {
           families: Array<{
             familyKey: string;
-            variants?: Array<{ key: string }>;
+            variants?: Array<{ key: string; status?: string }>;
           }>;
         }
       ).families;
     });
     for (const familyKey of COMPOSED_PUZZLE_FAMILIES) {
       const family = catalog.find((entry) => entry.familyKey === familyKey)!;
-      expect((family.variants ?? []).map((variant) => variant.key)).toEqual([
-        ...COMPOSED_PUZZLE_VARIANTS[familyKey],
-      ]);
+      // A paused template may be one the composer never learned; every one the
+      // composer draws is in the catalog, and every open one can be drawn.
+      const drawn: readonly string[] = COMPOSED_PUZZLE_VARIANTS[familyKey];
+      const offered = (family.variants ?? []).filter(
+        ({ key, status }) => status !== 'paused' || drawn.includes(key),
+      );
+      expect(offered.map(({ key }) => key)).toEqual([...drawn]);
     }
   });
 

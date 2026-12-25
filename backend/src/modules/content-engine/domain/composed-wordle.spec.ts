@@ -34,7 +34,7 @@ describe('«ووردل», drawn', () => {
   });
 
   it('plays only words of plain, different letters', () => {
-    expect(WORDLE_WORDS.length).toBeGreaterThan(200);
+    expect(WORDLE_WORDS.length).toBeGreaterThan(180);
     for (const word of WORDLE_WORDS) {
       expect(new Set(word).size).toBe(word.length);
     }

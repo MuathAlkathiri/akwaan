@@ -460,7 +460,7 @@
 | 18 | `alphabet-position` | وين في الترتيب؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Text only | 1D Slider (Between Anchors) |
 | 19 | `classic-riddle` | فوازير | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 20 | `proverb-completion` | كمّل المثل | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
-| 21 | `word-completion` | كمّل الكلمة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
+| 21 | `word-completion` | كمّل الكلمة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 | 22 | `antonym` | وش عكسها؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 23 | `picture-initials` | أول حرف | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Image (drawn) | Match (typed word) |
 | 24 | `bomb-first-letters` | ألعاب الحروف | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
@@ -1028,10 +1028,12 @@ The block below is the structured form of the 15 canonical families approved for
         {
           "key": "two-guesses",
           "name": "تخمينتين",
-          "brief": "Two drawn guesses of four letters; the answer agrees with both."
+          "brief": "Two drawn guesses of four letters; the answer agrees with both.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: one guess, green and grey only."
         }
       ],
-      "capacity": 400
+      "capacity": 140
     },
     {
       "familyKey": "alphabet-counts",
@@ -4607,9 +4609,9 @@ The block below is the structured form of the 15 canonical families approved for
     {
       "familyKey": "word-completion",
       "name": "كمّل الكلمة",
-      "description": "كلمة شائعة ناقصة بعض حروفها مكتوبة بفراغات، والمطلوب الكلمة كاملة.",
+      "description": "كلمة على مربعات ناقصة حروف، ونوعها مكتوب في السؤال. كلمة وحدة بس تركب.",
       "playerSolve": "تمييز كلمة مألوفة من حروفها الظاهرة.",
-      "modality": "word-gap-recognition",
+      "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
         "moving-xo": "DO_NOT_FORCE",
@@ -4652,7 +4654,7 @@ The block below is the structured form of the 15 canonical families approved for
           "brief": "Something found in a school or an office."
         }
       ],
-      "capacity": 60
+      "capacity": 96
     },
     {
       "familyKey": "antonym",
@@ -4674,25 +4676,1348 @@ The block below is the structured form of the 15 canonical families approved for
         {
           "key": "describing-words",
           "name": "صفات",
-          "brief": "The opposite of an everyday describing word."
+          "brief": "The opposite of an everyday describing word.",
+          "capacity": 20
         },
         {
           "key": "doing-words",
           "name": "أفعال",
-          "brief": "The opposite of an everyday verb."
+          "brief": "The opposite of an everyday verb.",
+          "capacity": 14
         },
         {
           "key": "feelings",
           "name": "مشاعر",
-          "brief": "The opposite of a feeling."
+          "brief": "The opposite of a feeling.",
+          "capacity": 8
         },
         {
           "key": "place-and-time",
           "name": "مكان ووقت",
-          "brief": "The opposite of a word of place or time."
+          "brief": "The opposite of a word of place or time.",
+          "capacity": 5
         }
       ],
-      "capacity": 50
+      "capacity": 47,
+      "evidenceType": "none",
+      "bank": [
+        {
+          "key": "opposite-stingy",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «بخيل» هو «كريم».",
+          "subject": [
+            "بخيل",
+            "كريم"
+          ],
+          "prompt": "وش عكس «بخيل»؟",
+          "options": [
+            "كريم",
+            "فقير",
+            "ذكي",
+            "طويل"
+          ],
+          "reasons": [
+            "«فقير» مو عكس «بخيل»",
+            "«ذكي» مو عكس «بخيل»",
+            "«طويل» مو عكس «بخيل»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "بخيل: عكسها كريم"
+            }
+          ]
+        },
+        {
+          "key": "opposite-brave",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «شجاع» هو «جبان».",
+          "subject": [
+            "شجاع",
+            "جبان"
+          ],
+          "prompt": "وش عكس «شجاع»؟",
+          "options": [
+            "جبان",
+            "ضعيف",
+            "كبير",
+            "سريع"
+          ],
+          "reasons": [
+            "«ضعيف» مو عكس «شجاع»",
+            "«كبير» مو عكس «شجاع»",
+            "«سريع» مو عكس «شجاع»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "شجاع: عكسها جبان"
+            }
+          ]
+        },
+        {
+          "key": "opposite-lazy",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «كسول» هو «نشيط».",
+          "subject": [
+            "كسول",
+            "نشيط"
+          ],
+          "prompt": "وش عكس «كسول»؟",
+          "options": [
+            "نشيط",
+            "نايم",
+            "جوعان",
+            "قصير"
+          ],
+          "reasons": [
+            "«نايم» مو عكس «كسول»",
+            "«جوعان» مو عكس «كسول»",
+            "«قصير» مو عكس «كسول»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "كسول: عكسها نشيط"
+            }
+          ]
+        },
+        {
+          "key": "opposite-rough",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «خشن» هو «ناعم».",
+          "subject": [
+            "خشن",
+            "ناعم"
+          ],
+          "prompt": "وش عكس «خشن»؟",
+          "options": [
+            "ناعم",
+            "قاسي",
+            "بارد",
+            "ثقيل"
+          ],
+          "reasons": [
+            "«قاسي» مو عكس «خشن»",
+            "«بارد» مو عكس «خشن»",
+            "«ثقيل» مو عكس «خشن»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "خشن: عكسها ناعم"
+            }
+          ]
+        },
+        {
+          "key": "opposite-chatty",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «ثرثار» هو «قليل الكلام».",
+          "subject": [
+            "ثرثار",
+            "قليل الكلام"
+          ],
+          "prompt": "وش عكس «ثرثار»؟",
+          "options": [
+            "قليل الكلام",
+            "مزعج",
+            "كذاب",
+            "فضولي"
+          ],
+          "reasons": [
+            "«مزعج» مو عكس «ثرثار»",
+            "«كذاب» مو عكس «ثرثار»",
+            "«فضولي» مو عكس «ثرثار»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "ثرثار: عكسها قليل الكلام"
+            }
+          ]
+        },
+        {
+          "key": "opposite-humble",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «متواضع» هو «مغرور».",
+          "subject": [
+            "متواضع",
+            "مغرور"
+          ],
+          "prompt": "وش عكس «متواضع»؟",
+          "options": [
+            "مغرور",
+            "فقير",
+            "هادي",
+            "طيب"
+          ],
+          "reasons": [
+            "«فقير» مو عكس «متواضع»",
+            "«هادي» مو عكس «متواضع»",
+            "«طيب» مو عكس «متواضع»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "متواضع: عكسها مغرور"
+            }
+          ]
+        },
+        {
+          "key": "opposite-mysterious",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «غامض» هو «واضح».",
+          "subject": [
+            "غامض",
+            "واضح"
+          ],
+          "prompt": "وش عكس «غامض»؟",
+          "options": [
+            "واضح",
+            "غريب",
+            "مخيف",
+            "بعيد"
+          ],
+          "reasons": [
+            "«غريب» مو عكس «غامض»",
+            "«مخيف» مو عكس «غامض»",
+            "«بعيد» مو عكس «غامض»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "غامض: عكسها واضح"
+            }
+          ]
+        },
+        {
+          "key": "opposite-rare",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «نادر» هو «منتشر».",
+          "subject": [
+            "نادر",
+            "منتشر"
+          ],
+          "prompt": "وش عكس «نادر»؟",
+          "options": [
+            "منتشر",
+            "غالي",
+            "قديم",
+            "صغير"
+          ],
+          "reasons": [
+            "«غالي» مو عكس «نادر»",
+            "«قديم» مو عكس «نادر»",
+            "«صغير» مو عكس «نادر»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "نادر: عكسها منتشر"
+            }
+          ]
+        },
+        {
+          "key": "opposite-fresh",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «طازج» هو «بايت».",
+          "subject": [
+            "طازج",
+            "بايت"
+          ],
+          "prompt": "وش عكس «طازج»؟",
+          "options": [
+            "بايت",
+            "حار",
+            "مالح",
+            "نيّ"
+          ],
+          "reasons": [
+            "«حار» مو عكس «طازج»",
+            "«مالح» مو عكس «طازج»",
+            "«نيّ» مو عكس «طازج»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "طازج: عكسها بايت"
+            }
+          ]
+        },
+        {
+          "key": "opposite-stubborn",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «عنيد» هو «مطيع».",
+          "subject": [
+            "عنيد",
+            "مطيع"
+          ],
+          "prompt": "وش عكس «عنيد»؟",
+          "options": [
+            "مطيع",
+            "عصبي",
+            "قوي",
+            "ذكي"
+          ],
+          "reasons": [
+            "«عصبي» مو عكس «عنيد»",
+            "«قوي» مو عكس «عنيد»",
+            "«ذكي» مو عكس «عنيد»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "عنيد: عكسها مطيع"
+            }
+          ]
+        },
+        {
+          "key": "opposite-crooked",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «أعوج» هو «مستقيم».",
+          "subject": [
+            "أعوج",
+            "مستقيم"
+          ],
+          "prompt": "وش عكس «أعوج»؟",
+          "options": [
+            "مستقيم",
+            "قصير",
+            "مكسور",
+            "خفيف"
+          ],
+          "reasons": [
+            "«قصير» مو عكس «أعوج»",
+            "«مكسور» مو عكس «أعوج»",
+            "«خفيف» مو عكس «أعوج»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "أعوج: عكسها مستقيم"
+            }
+          ]
+        },
+        {
+          "key": "opposite-famous",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «مشهور» هو «مجهول».",
+          "subject": [
+            "مشهور",
+            "مجهول"
+          ],
+          "prompt": "وش عكس «مشهور»؟",
+          "options": [
+            "مجهول",
+            "غني",
+            "محبوب",
+            "كبير"
+          ],
+          "reasons": [
+            "«غني» مو عكس «مشهور»",
+            "«محبوب» مو عكس «مشهور»",
+            "«كبير» مو عكس «مشهور»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "مشهور: عكسها مجهول"
+            }
+          ]
+        },
+        {
+          "key": "opposite-original",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «أصلي» هو «مقلّد».",
+          "subject": [
+            "أصلي",
+            "مقلّد"
+          ],
+          "prompt": "وش عكس «أصلي»؟",
+          "options": [
+            "مقلّد",
+            "رخيص",
+            "جديد",
+            "مكسور"
+          ],
+          "reasons": [
+            "«رخيص» مو عكس «أصلي»",
+            "«جديد» مو عكس «أصلي»",
+            "«مكسور» مو عكس «أصلي»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "أصلي: عكسها مقلّد"
+            }
+          ]
+        },
+        {
+          "key": "opposite-loose",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «فضفاض» هو «ضيّق».",
+          "subject": [
+            "فضفاض",
+            "ضيّق"
+          ],
+          "prompt": "وش عكس «فضفاض»؟",
+          "options": [
+            "ضيّق",
+            "قصير",
+            "خفيف",
+            "قديم"
+          ],
+          "reasons": [
+            "«قصير» مو عكس «فضفاض»",
+            "«خفيف» مو عكس «فضفاض»",
+            "«قديم» مو عكس «فضفاض»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "فضفاض: عكسها ضيّق"
+            }
+          ]
+        },
+        {
+          "key": "opposite-crowded",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «مزدحم» هو «فاضي».",
+          "subject": [
+            "مزدحم",
+            "فاضي"
+          ],
+          "prompt": "وش عكس «مزدحم»؟",
+          "options": [
+            "فاضي",
+            "واسع",
+            "بعيد",
+            "مظلم"
+          ],
+          "reasons": [
+            "«واسع» مو عكس «مزدحم»",
+            "«بعيد» مو عكس «مزدحم»",
+            "«مظلم» مو عكس «مزدحم»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "مزدحم: عكسها فاضي"
+            }
+          ]
+        },
+        {
+          "key": "opposite-noisy",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «مزعج» هو «هادي».",
+          "subject": [
+            "مزعج",
+            "هادي"
+          ],
+          "prompt": "وش عكس «مزعج»؟",
+          "options": [
+            "هادي",
+            "بعيد",
+            "حزين",
+            "سريع"
+          ],
+          "reasons": [
+            "«بعيد» مو عكس «مزعج»",
+            "«حزين» مو عكس «مزعج»",
+            "«سريع» مو عكس «مزعج»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "مزعج: عكسها هادي"
+            }
+          ]
+        },
+        {
+          "key": "opposite-deep",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «عميق» هو «ضحل».",
+          "subject": [
+            "عميق",
+            "ضحل"
+          ],
+          "prompt": "وش عكس «عميق»؟",
+          "options": [
+            "ضحل",
+            "عريض",
+            "بارد",
+            "نظيف"
+          ],
+          "reasons": [
+            "«عريض» مو عكس «عميق»",
+            "«بارد» مو عكس «عميق»",
+            "«نظيف» مو عكس «عميق»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "عميق: عكسها ضحل"
+            }
+          ]
+        },
+        {
+          "key": "opposite-clumsy",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «أخرق» هو «ماهر».",
+          "subject": [
+            "أخرق",
+            "ماهر"
+          ],
+          "prompt": "وش عكس «أخرق»؟",
+          "options": [
+            "ماهر",
+            "سريع",
+            "طويل",
+            "ضعيف"
+          ],
+          "reasons": [
+            "«سريع» مو عكس «أخرق»",
+            "«طويل» مو عكس «أخرق»",
+            "«ضعيف» مو عكس «أخرق»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "أخرق: عكسها ماهر"
+            }
+          ]
+        },
+        {
+          "key": "opposite-wasteful",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «مسرف» هو «موفّر».",
+          "subject": [
+            "مسرف",
+            "موفّر"
+          ],
+          "prompt": "وش عكس «مسرف»؟",
+          "options": [
+            "موفّر",
+            "غني",
+            "كريم",
+            "فقير"
+          ],
+          "reasons": [
+            "«غني» مو عكس «مسرف»",
+            "«كريم» مو عكس «مسرف»",
+            "«فقير» مو عكس «مسرف»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "مسرف: عكسها موفّر"
+            }
+          ]
+        },
+        {
+          "key": "opposite-spicy-tongue",
+          "variant": "describing-words",
+          "difficulty": "easy",
+          "brief": "عكس «وقح» هو «مؤدب».",
+          "subject": [
+            "وقح",
+            "مؤدب"
+          ],
+          "prompt": "وش عكس «وقح»؟",
+          "options": [
+            "مؤدب",
+            "عصبي",
+            "ذكي",
+            "فضولي"
+          ],
+          "reasons": [
+            "«عصبي» مو عكس «وقح»",
+            "«ذكي» مو عكس «وقح»",
+            "«فضولي» مو عكس «وقح»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "وقح: عكسها مؤدب"
+            }
+          ]
+        },
+        {
+          "key": "opposite-melt",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يذوب» هو «يتجمد».",
+          "subject": [
+            "يذوب",
+            "يتجمد"
+          ],
+          "prompt": "وش عكس «يذوب»؟",
+          "options": [
+            "يتجمد",
+            "يغلي",
+            "ينكسر",
+            "يطفو"
+          ],
+          "reasons": [
+            "«يغلي» مو عكس «يذوب»",
+            "«ينكسر» مو عكس «يذوب»",
+            "«يطفو» مو عكس «يذوب»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يذوب: عكسها يتجمد"
+            }
+          ]
+        },
+        {
+          "key": "opposite-build",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يبني» هو «يهدم».",
+          "subject": [
+            "يبني",
+            "يهدم"
+          ],
+          "prompt": "وش عكس «يبني»؟",
+          "options": [
+            "يهدم",
+            "يرسم",
+            "ينقل",
+            "يسكن"
+          ],
+          "reasons": [
+            "«يرسم» مو عكس «يبني»",
+            "«ينقل» مو عكس «يبني»",
+            "«يسكن» مو عكس «يبني»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يبني: عكسها يهدم"
+            }
+          ]
+        },
+        {
+          "key": "opposite-win",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يكسب» هو «يخسر».",
+          "subject": [
+            "يكسب",
+            "يخسر"
+          ],
+          "prompt": "وش عكس «يكسب»؟",
+          "options": [
+            "يخسر",
+            "يلعب",
+            "يتعب",
+            "يشارك"
+          ],
+          "reasons": [
+            "«يلعب» مو عكس «يكسب»",
+            "«يتعب» مو عكس «يكسب»",
+            "«يشارك» مو عكس «يكسب»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يكسب: عكسها يخسر"
+            }
+          ]
+        },
+        {
+          "key": "opposite-remember",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يتذكر» هو «ينسى».",
+          "subject": [
+            "يتذكر",
+            "ينسى"
+          ],
+          "prompt": "وش عكس «يتذكر»؟",
+          "options": [
+            "ينسى",
+            "يفكر",
+            "يحلم",
+            "يسأل"
+          ],
+          "reasons": [
+            "«يفكر» مو عكس «يتذكر»",
+            "«يحلم» مو عكس «يتذكر»",
+            "«يسأل» مو عكس «يتذكر»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يتذكر: عكسها ينسى"
+            }
+          ]
+        },
+        {
+          "key": "opposite-pull",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يسحب» هو «يدفع».",
+          "subject": [
+            "يسحب",
+            "يدفع"
+          ],
+          "prompt": "وش عكس «يسحب»؟",
+          "options": [
+            "يدفع",
+            "يرفع",
+            "يمسك",
+            "يربط"
+          ],
+          "reasons": [
+            "«يرفع» مو عكس «يسحب»",
+            "«يمسك» مو عكس «يسحب»",
+            "«يربط» مو عكس «يسحب»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يسحب: عكسها يدفع"
+            }
+          ]
+        },
+        {
+          "key": "opposite-praise",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يمدح» هو «يذم».",
+          "subject": [
+            "يمدح",
+            "يذم"
+          ],
+          "prompt": "وش عكس «يمدح»؟",
+          "options": [
+            "يذم",
+            "يشكر",
+            "يسأل",
+            "ينصح"
+          ],
+          "reasons": [
+            "«يشكر» مو عكس «يمدح»",
+            "«يسأل» مو عكس «يمدح»",
+            "«ينصح» مو عكس «يمدح»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يمدح: عكسها يذم"
+            }
+          ]
+        },
+        {
+          "key": "opposite-hide",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يخبّي» هو «يظهر».",
+          "subject": [
+            "يخبّي",
+            "يظهر"
+          ],
+          "prompt": "وش عكس «يخبّي»؟",
+          "options": [
+            "يظهر",
+            "يسرق",
+            "يشيل",
+            "ينسى"
+          ],
+          "reasons": [
+            "«يسرق» مو عكس «يخبّي»",
+            "«يشيل» مو عكس «يخبّي»",
+            "«ينسى» مو عكس «يخبّي»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يخبّي: عكسها يظهر"
+            }
+          ]
+        },
+        {
+          "key": "opposite-float",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يطفو» هو «يغرق».",
+          "subject": [
+            "يطفو",
+            "يغرق"
+          ],
+          "prompt": "وش عكس «يطفو»؟",
+          "options": [
+            "يغرق",
+            "يسبح",
+            "يذوب",
+            "يطير"
+          ],
+          "reasons": [
+            "«يسبح» مو عكس «يطفو»",
+            "«يذوب» مو عكس «يطفو»",
+            "«يطير» مو عكس «يطفو»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يطفو: عكسها يغرق"
+            }
+          ]
+        },
+        {
+          "key": "opposite-whisper",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يهمس» هو «يصرخ».",
+          "subject": [
+            "يهمس",
+            "يصرخ"
+          ],
+          "prompt": "وش عكس «يهمس»؟",
+          "options": [
+            "يصرخ",
+            "يسكت",
+            "يغني",
+            "يضحك"
+          ],
+          "reasons": [
+            "«يسكت» مو عكس «يهمس»",
+            "«يغني» مو عكس «يهمس»",
+            "«يضحك» مو عكس «يهمس»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يهمس: عكسها يصرخ"
+            }
+          ]
+        },
+        {
+          "key": "opposite-save-money",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يوفّر» هو «يصرف».",
+          "subject": [
+            "يوفّر",
+            "يصرف"
+          ],
+          "prompt": "وش عكس «يوفّر»؟",
+          "options": [
+            "يصرف",
+            "يبيع",
+            "يشتغل",
+            "يربح"
+          ],
+          "reasons": [
+            "«يبيع» مو عكس «يوفّر»",
+            "«يشتغل» مو عكس «يوفّر»",
+            "«يربح» مو عكس «يوفّر»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يوفّر: عكسها يصرف"
+            }
+          ]
+        },
+        {
+          "key": "opposite-agree",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يوافق» هو «يرفض».",
+          "subject": [
+            "يوافق",
+            "يرفض"
+          ],
+          "prompt": "وش عكس «يوافق»؟",
+          "options": [
+            "يرفض",
+            "يفكر",
+            "ينتظر",
+            "يسأل"
+          ],
+          "reasons": [
+            "«يفكر» مو عكس «يوافق»",
+            "«ينتظر» مو عكس «يوافق»",
+            "«يسأل» مو عكس «يوافق»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يوافق: عكسها يرفض"
+            }
+          ]
+        },
+        {
+          "key": "opposite-tie",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يربط» هو «يفك».",
+          "subject": [
+            "يربط",
+            "يفك"
+          ],
+          "prompt": "وش عكس «يربط»؟",
+          "options": [
+            "يفك",
+            "يسحب",
+            "يقص",
+            "يلف"
+          ],
+          "reasons": [
+            "«يسحب» مو عكس «يربط»",
+            "«يقص» مو عكس «يربط»",
+            "«يلف» مو عكس «يربط»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يربط: عكسها يفك"
+            }
+          ]
+        },
+        {
+          "key": "opposite-rush",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يستعجل» هو «يتأنى».",
+          "subject": [
+            "يستعجل",
+            "يتأنى"
+          ],
+          "prompt": "وش عكس «يستعجل»؟",
+          "options": [
+            "يتأنى",
+            "يتعب",
+            "يسافر",
+            "يركض"
+          ],
+          "reasons": [
+            "«يتعب» مو عكس «يستعجل»",
+            "«يسافر» مو عكس «يستعجل»",
+            "«يركض» مو عكس «يستعجل»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يستعجل: عكسها يتأنى"
+            }
+          ]
+        },
+        {
+          "key": "opposite-raise",
+          "variant": "doing-words",
+          "difficulty": "easy",
+          "brief": "عكس «يرفع» هو «ينزّل».",
+          "subject": [
+            "يرفع",
+            "ينزّل"
+          ],
+          "prompt": "وش عكس «يرفع»؟",
+          "options": [
+            "ينزّل",
+            "يمسك",
+            "يفتح",
+            "يدور"
+          ],
+          "reasons": [
+            "«يمسك» مو عكس «يرفع»",
+            "«يفتح» مو عكس «يرفع»",
+            "«يدور» مو عكس «يرفع»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "يرفع: عكسها ينزّل"
+            }
+          ]
+        },
+        {
+          "key": "opposite-excited",
+          "variant": "feelings",
+          "difficulty": "easy",
+          "brief": "عكس «متحمس» هو «محبط».",
+          "subject": [
+            "متحمس",
+            "محبط"
+          ],
+          "prompt": "وش عكس «متحمس»؟",
+          "options": [
+            "محبط",
+            "خجول",
+            "مستعجل",
+            "فضولي"
+          ],
+          "reasons": [
+            "«خجول» مو عكس «متحمس»",
+            "«مستعجل» مو عكس «متحمس»",
+            "«فضولي» مو عكس «متحمس»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "متحمس: عكسها محبط"
+            }
+          ]
+        },
+        {
+          "key": "opposite-shy",
+          "variant": "feelings",
+          "difficulty": "easy",
+          "brief": "عكس «خجول» هو «جريء».",
+          "subject": [
+            "خجول",
+            "جريء"
+          ],
+          "prompt": "وش عكس «خجول»؟",
+          "options": [
+            "جريء",
+            "حزين",
+            "هادي",
+            "طيب"
+          ],
+          "reasons": [
+            "«حزين» مو عكس «خجول»",
+            "«هادي» مو عكس «خجول»",
+            "«طيب» مو عكس «خجول»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "خجول: عكسها جريء"
+            }
+          ]
+        },
+        {
+          "key": "opposite-optimist",
+          "variant": "feelings",
+          "difficulty": "easy",
+          "brief": "عكس «متفائل» هو «متشائم».",
+          "subject": [
+            "متفائل",
+            "متشائم"
+          ],
+          "prompt": "وش عكس «متفائل»؟",
+          "options": [
+            "متشائم",
+            "متحمس",
+            "حزين",
+            "واثق"
+          ],
+          "reasons": [
+            "«متحمس» مو عكس «متفائل»",
+            "«حزين» مو عكس «متفائل»",
+            "«واثق» مو عكس «متفائل»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "متفائل: عكسها متشائم"
+            }
+          ]
+        },
+        {
+          "key": "opposite-hungry",
+          "variant": "feelings",
+          "difficulty": "easy",
+          "brief": "عكس «جوعان» هو «شبعان».",
+          "subject": [
+            "جوعان",
+            "شبعان"
+          ],
+          "prompt": "وش عكس «جوعان»؟",
+          "options": [
+            "شبعان",
+            "عطشان",
+            "تعبان",
+            "زعلان"
+          ],
+          "reasons": [
+            "«عطشان» مو عكس «جوعان»",
+            "«تعبان» مو عكس «جوعان»",
+            "«زعلان» مو عكس «جوعان»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "جوعان: عكسها شبعان"
+            }
+          ]
+        },
+        {
+          "key": "opposite-sure",
+          "variant": "feelings",
+          "difficulty": "easy",
+          "brief": "عكس «واثق» هو «متردد».",
+          "subject": [
+            "واثق",
+            "متردد"
+          ],
+          "prompt": "وش عكس «واثق»؟",
+          "options": [
+            "متردد",
+            "زعلان",
+            "مغرور",
+            "مستعجل"
+          ],
+          "reasons": [
+            "«زعلان» مو عكس «واثق»",
+            "«مغرور» مو عكس «واثق»",
+            "«مستعجل» مو عكس «واثق»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "واثق: عكسها متردد"
+            }
+          ]
+        },
+        {
+          "key": "opposite-hot-tempered",
+          "variant": "feelings",
+          "difficulty": "easy",
+          "brief": "عكس «عصبي» هو «رايق».",
+          "subject": [
+            "عصبي",
+            "رايق"
+          ],
+          "prompt": "وش عكس «عصبي»؟",
+          "options": [
+            "رايق",
+            "خايف",
+            "حزين",
+            "كسول"
+          ],
+          "reasons": [
+            "«خايف» مو عكس «عصبي»",
+            "«حزين» مو عكس «عصبي»",
+            "«كسول» مو عكس «عصبي»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "عصبي: عكسها رايق"
+            }
+          ]
+        },
+        {
+          "key": "opposite-relaxed",
+          "variant": "feelings",
+          "difficulty": "easy",
+          "brief": "عكس «مرتاح» هو «متوتر».",
+          "subject": [
+            "مرتاح",
+            "متوتر"
+          ],
+          "prompt": "وش عكس «مرتاح»؟",
+          "options": [
+            "متوتر",
+            "نعسان",
+            "جوعان",
+            "زعلان"
+          ],
+          "reasons": [
+            "«نعسان» مو عكس «مرتاح»",
+            "«جوعان» مو عكس «مرتاح»",
+            "«زعلان» مو عكس «مرتاح»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "مرتاح: عكسها متوتر"
+            }
+          ]
+        },
+        {
+          "key": "opposite-love",
+          "variant": "feelings",
+          "difficulty": "easy",
+          "brief": "عكس «الحب» هو «الكره».",
+          "subject": [
+            "الحب",
+            "الكره"
+          ],
+          "prompt": "وش عكس «الحب»؟",
+          "options": [
+            "الكره",
+            "الخوف",
+            "الحزن",
+            "الغيرة"
+          ],
+          "reasons": [
+            "«الخوف» مو عكس «الحب»",
+            "«الحزن» مو عكس «الحب»",
+            "«الغيرة» مو عكس «الحب»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "الحب: عكسها الكره"
+            }
+          ]
+        },
+        {
+          "key": "opposite-sunrise",
+          "variant": "place-and-time",
+          "difficulty": "easy",
+          "brief": "عكس «الشروق» هو «الغروب».",
+          "subject": [
+            "الشروق",
+            "الغروب"
+          ],
+          "prompt": "وش عكس «الشروق»؟",
+          "options": [
+            "الغروب",
+            "الظهر",
+            "الفجر",
+            "العصر"
+          ],
+          "reasons": [
+            "«الظهر» مو عكس «الشروق»",
+            "«الفجر» مو عكس «الشروق»",
+            "«العصر» مو عكس «الشروق»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "الشروق: عكسها الغروب"
+            }
+          ]
+        },
+        {
+          "key": "opposite-peak",
+          "variant": "place-and-time",
+          "difficulty": "easy",
+          "brief": "عكس «القمة» هو «القاع».",
+          "subject": [
+            "القمة",
+            "القاع"
+          ],
+          "prompt": "وش عكس «القمة»؟",
+          "options": [
+            "القاع",
+            "الوسط",
+            "الجانب",
+            "الجبل"
+          ],
+          "reasons": [
+            "«الوسط» مو عكس «القمة»",
+            "«الجانب» مو عكس «القمة»",
+            "«الجبل» مو عكس «القمة»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "القمة: عكسها القاع"
+            }
+          ]
+        },
+        {
+          "key": "opposite-temporary",
+          "variant": "place-and-time",
+          "difficulty": "easy",
+          "brief": "عكس «مؤقت» هو «دايم».",
+          "subject": [
+            "مؤقت",
+            "دايم"
+          ],
+          "prompt": "وش عكس «مؤقت»؟",
+          "options": [
+            "دايم",
+            "قصير",
+            "متأخر",
+            "قديم"
+          ],
+          "reasons": [
+            "«قصير» مو عكس «مؤقت»",
+            "«متأخر» مو عكس «مؤقت»",
+            "«قديم» مو عكس «مؤقت»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "مؤقت: عكسها دايم"
+            }
+          ]
+        },
+        {
+          "key": "opposite-past-time",
+          "variant": "place-and-time",
+          "difficulty": "easy",
+          "brief": "عكس «الماضي» هو «المستقبل».",
+          "subject": [
+            "الماضي",
+            "المستقبل"
+          ],
+          "prompt": "وش عكس «الماضي»؟",
+          "options": [
+            "المستقبل",
+            "الحاضر",
+            "التاريخ",
+            "أمس"
+          ],
+          "reasons": [
+            "«الحاضر» مو عكس «الماضي»",
+            "«التاريخ» مو عكس «الماضي»",
+            "«أمس» مو عكس «الماضي»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "الماضي: عكسها المستقبل"
+            }
+          ]
+        },
+        {
+          "key": "opposite-arrival",
+          "variant": "place-and-time",
+          "difficulty": "easy",
+          "brief": "عكس «الوصول» هو «المغادرة».",
+          "subject": [
+            "الوصول",
+            "المغادرة"
+          ],
+          "prompt": "وش عكس «الوصول»؟",
+          "options": [
+            "المغادرة",
+            "الانتظار",
+            "الحجز",
+            "السفر"
+          ],
+          "reasons": [
+            "«الانتظار» مو عكس «الوصول»",
+            "«الحجز» مو عكس «الوصول»",
+            "«السفر» مو عكس «الوصول»"
+          ],
+          "readings": [
+            {
+              "source": "كلام متداول، كتبه المحرّر من المعرفة العامة",
+              "quote": "الوصول: عكسها المغادرة"
+            }
+          ]
+        }
+      ]
     },
     {
       "familyKey": "synonym",

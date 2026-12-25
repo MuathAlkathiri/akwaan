@@ -113,6 +113,8 @@ describe('مين أقرب, drawn by the engine', () => {
       for (const seed of seeds) {
         const item = composeClosest('cube-pile-count', seed, variant);
         expect(item.svg.match(/data-cube=/g)!.length).toBe(item.value);
+        expect(item.value).toBeGreaterThanOrEqual(8);
+        expect(item.value).toBeLessThanOrEqual(20);
       }
     }
   });
@@ -128,7 +130,8 @@ describe('مين أقرب, drawn by the engine', () => {
         const asked = Number(
           /data-line="asked" data-length="([\d.]+)"/.exec(item.svg)![1],
         );
-        expect(Math.round((asked / reference) * 100)).toBe(item.value);
+        // The red one is 10, and the answer is read against it.
+        expect((asked / reference) * 10).toBeCloseTo(item.value, 1);
       }
     }
   });

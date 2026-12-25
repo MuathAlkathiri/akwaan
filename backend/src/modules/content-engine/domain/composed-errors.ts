@@ -219,14 +219,14 @@ const N = 4;
 
 type Grid = Tile[][];
 
-const tileSvg = (tile: Tile, cx: number, cy: number): string =>
+const tileSvg = (tile: Tile, cx: number, cy: number, scale = 1): string =>
   tile.shape === 0
-    ? `<circle cx="${round(cx)}" cy="${round(cy)}" r="34" fill="${COLOURS[tile.colour]}" stroke="${INK}" stroke-width="6"/>`
+    ? `<circle cx="${round(cx)}" cy="${round(cy)}" r="${round(34 * scale)}" fill="${COLOURS[tile.colour]}" stroke="${INK}" stroke-width="6"/>`
     : polygon(
         tile.shape,
         cx,
         cy,
-        38,
+        38 * scale,
         tile.shape === 4 ? 45 : 0,
         COLOURS[tile.colour],
       );
@@ -369,26 +369,26 @@ function composeBrokenGrid(
     ).slice(0, 3);
     const marked = shuffled([[br, bc] as [number, number], ...others], random);
     const correct = marked.findIndex(([r, c]) => r === br && c === bc);
-    const cell = 118;
+    const cell = 146;
     const x0 = (W - N * cell) / 2;
-    const y0 = 70;
+    const y0 = 46;
     let body = `<rect x="${x0 - 12}" y="${y0 - 12}" width="${N * cell + 24}" height="${N * cell + 24}" rx="24" fill="#FFFFFF" stroke="${INK}" stroke-width="8"/>`;
     if (variantKey === 'mirror') {
-      body += `<line x1="${W / 2}" y1="${y0 - 30}" x2="${W / 2}" y2="${y0 + N * cell + 30}" stroke="${RED}" stroke-width="6" stroke-dasharray="14 10"/>`;
+      body += `<line x1="${W / 2}" y1="${y0 - 30}" x2="${W / 2}" y2="${y0 + N * cell + 30}" stroke="${RED}" stroke-width="8" stroke-dasharray="14 10"/>`;
     }
     grid.forEach((row, r) =>
       row.forEach((tile, c) => {
         const cx = x0 + c * cell + cell / 2;
         const cy = y0 + r * cell + cell / 2;
-        body += `<g data-square="${r},${c}">${tileSvg(tile, cx, cy)}</g>`;
+        body += `<g data-square="${r},${c}">${tileSvg(tile, cx, cy, 1.25)}</g>`;
       }),
     );
     marked.forEach(([r, c], k) => {
       body += letterBadge(
         LETTERS[k],
-        x0 + c * cell + cell - 16,
-        y0 + r * cell + 18,
-        20,
+        x0 + c * cell + cell - 27,
+        y0 + r * cell + 27,
+        25,
       );
     });
     return {
@@ -397,7 +397,7 @@ function composeBrokenGrid(
       variant: `${variantKey}:${br},${bc}`,
       prompt:
         variantKey === 'mirror'
-          ? 'نص اللوحة مراية للنص الثاني إلا مربع واحد. أي واحد؟'
+          ? 'أي مربع خرّب المراية؟'
           : 'اللوحة ماشية على نمط إلا مربع واحد. أي واحد؟',
       options: LETTERS.map((label, k) => ({
         id: ['a', 'b', 'c', 'd'][k],

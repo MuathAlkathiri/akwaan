@@ -623,6 +623,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
           'mental-arithmetic',
           'number-riddle',
           'sequence-next',
+          'symbol-arithmetic',
         ]);
         expect(ryoWords).toEqual([
           'antonym',
@@ -678,7 +679,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
             scopeKey,
           }).canonicalFamilies;
           const paused = families.filter((f) => f.status === 'paused');
-          expect(paused.length).toBeGreaterThan(10);
+          expect(paused.length).toBeGreaterThanOrEqual(10);
           for (const family of paused) expect(family.pausedReason).toBeTruthy();
         }
       });

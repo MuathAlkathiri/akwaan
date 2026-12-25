@@ -4,7 +4,10 @@ import {
   FUN_RYO_VARIANTS,
   FunRyoFamily,
   LEGS,
+  GAP_WORDS,
   ODD_GROUPS,
+  PRICES,
+  fitsGaps,
   legSets,
   oddItems,
 } from './composed-ryo-fun';
@@ -42,8 +45,13 @@ describe('the funny families of اقرأ خصمك', () => {
       expect(item.options).toHaveLength(4);
       expect(new Set(item.options.map(({ label }) => label)).size).toBe(4);
       expect(item.distractorRationale).toHaveLength(3);
-      // The picture has no words at all, so it cannot tell the answer.
-      expect(item.svg).not.toContain('<text');
+      // What is written in the picture never tells the answer.
+      const written = [...item.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(
+        (found) => found[1],
+      );
+      if (family === 'word-completion')
+        expect(written.join('')).not.toBe(rightOf(item));
+      else if (family !== 'symbol-arithmetic') expect(written).toEqual([]);
       expect(item.svg).not.toContain('NaN');
     }
   });
@@ -53,7 +61,9 @@ describe('the funny families of اقرأ خصمك', () => {
       const batch = Array.from({ length: 10 }, (_, ordinal) =>
         composePuzzle(family, `${seed}:${ordinal}`, key, { seed, ordinal }),
       );
-      expect(new Set(batch.map(({ itemKey }) => itemKey)).size).toBe(10);
+      expect(
+        new Set(batch.map((item) => item.itemKey ?? item.variant)).size,
+      ).toBe(10);
     }
   });
 });
@@ -116,5 +126,51 @@ describe('«كم رجل عندهم كلهم؟»', () => {
         for (const { label } of item.options) expect(Number(label) % 2).toBe(0);
       }
     }
+  });
+});
+
+describe('«بكم البرجر؟»', () => {
+  it('the two sums drawn give the answer, and only one option fits them', () => {
+    expect(PRICES).toHaveLength(81);
+    for (const variant of FUN_RYO_VARIANTS['symbol-arithmetic'])
+      for (const seed of SEEDS) {
+        const item = composePuzzle('symbol-arithmetic', seed, variant);
+        const [first, , , last] = shownIn(item.svg);
+        const [twice, both] = [...item.svg.matchAll(/<text[^>]*>(\d+)</g)].map(
+          (found) => Number(found[1]),
+        );
+        expect(first).not.toBe(last);
+        expect(item.prompt).toContain(thing(last).the);
+        expect(both - twice / 2).toBe(Number(rightOf(item)));
+        for (const { label } of item.options)
+          expect(Number(label)).toBeGreaterThan(0);
+      }
+  });
+});
+
+describe('«كمّلها وتطلع مهنة»', () => {
+  it('has sixteen different words in every list', () => {
+    for (const words of Object.values(GAP_WORDS))
+      expect(new Set(words).size).toBe(16);
+  });
+
+  it('fits the answer and no other word of its list or its options', () => {
+    for (const variant of FUN_RYO_VARIANTS['word-completion'])
+      for (const seed of SEEDS) {
+        const item = composePuzzle('word-completion', seed, variant);
+        const shown = item.variant
+          .split(':')[1]
+          .split('')
+          .map((letter) => (letter === '_' ? '' : letter));
+        const right = rightOf(item);
+        expect(shown[0]).toBe(right![0]);
+        expect(shown).toContain('');
+        expect(GAP_WORDS[variant].filter((w) => fitsGaps(w, shown))).toEqual([
+          right,
+        ]);
+        expect(
+          item.options.filter(({ label }) => fitsGaps(label, shown)),
+        ).toHaveLength(1);
+      }
   });
 });
