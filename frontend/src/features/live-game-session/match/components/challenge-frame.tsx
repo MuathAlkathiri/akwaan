@@ -3,6 +3,7 @@
 import { createContext, useContext } from "react";
 import { createPortal } from "react-dom";
 
+import look from "@/components/look/look.module.css";
 import { cn } from "@/lib/utils";
 import { ScopeTab, scopeHostClass } from "./scope-tab";
 
@@ -167,6 +168,7 @@ export function ChallengeFrame({
         data-testid="challenge-frame"
         data-frame-surface="phone"
         className={cn(
+          look.light,
           // A phone frame has to be able to fill the height it is given — that
           // is what lets a mechanic push its primary action down to the thumb
           // instead of stacking it under the question.
@@ -219,6 +221,7 @@ export function ChallengeFrame({
       data-testid="challenge-frame"
       data-frame-surface="screen"
       className={cn(
+        look.light,
         // The approved question card: the content on one side, the clock on the
         // other, centred against it. Below `lg` the clock moves above.
         "flex flex-col-reverse gap-6 rounded-[28px] border border-[color:var(--look-line)] bg-[var(--look-cream)] px-6 py-6 text-[color:var(--look-ink)] sm:px-9 sm:py-7 lg:flex-row lg:items-center lg:gap-10",

@@ -98,6 +98,10 @@ export function ChallengePhoneCount({
   );
 }
 
+/** «عالم كرة القدم»: some Worlds are stored with «عالم», some without. */
+const worldLabel = (name: string) =>
+  `عالم ${name.trim().replace(/^عالم\s+/, "")}`;
+
 function CountScene({
   testId,
   surface,
@@ -132,7 +136,7 @@ function CountScene({
         <Scene className={styles.countScene}>
           <div className={styles.countName}>
             <h1 className={cn(look.title, styles.countTitle)}>{title}</h1>
-            {world && <p className={styles.countWorld}>{world}</p>}
+            {world && <p className={styles.countWorld}>{worldLabel(world)}</p>}
           </div>
           <CountFace step={step} className={styles.countFace} />
           {figures.map((figure) => (

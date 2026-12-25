@@ -16,7 +16,8 @@ export function LookStage({
   className,
   ...rest
 }: {
-  glow: string;
+  /** The World's colour; the games' purple when there is none. */
+  glow?: string;
   children: ReactNode;
   className?: string;
   /** `data-testid`, `data-step`…: marks for tests and for CSS. */

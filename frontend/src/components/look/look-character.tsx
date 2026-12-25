@@ -243,7 +243,8 @@ const FIGURES: Record<string, Figure> = {
     anchor: [60, 60],
     behind: (
       <>
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+        {/* None below: a ray there would show between the legs. */}
+        {[0, 45, 90, 270, 315].map((angle) => (
           <g key={angle} fill="none" transform={`rotate(${angle} 60 60)`}>
             <path d="M60 14v10" strokeWidth="11" />
             <path d="M60 14v10" stroke={GOLD} strokeWidth="4.8" />
@@ -497,7 +498,8 @@ function Drawing({
     <svg
       viewBox="-140 -306 280 310"
       aria-hidden="true"
-      data-character={characterKey}
+      // A player's mark; a team's character is nobody's own.
+      data-character={colours ? undefined : characterKey}
       data-pose={pose}
       className={className}
     >

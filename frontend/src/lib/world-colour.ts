@@ -20,6 +20,9 @@ const BY_NAME: Readonly<Record<string, string>> = {
 
 /** The same, by the slug the server sends; a name can change in the admin. */
 const BY_SLUG: Readonly<Record<string, string>> = {
+  // Football kept its first, temporary slug.
+  test: "#1F6B35",
+  world: "#0F6F86",
   music: "#14496B",
   "world-1785784447249": FALLBACK,
   "world-1787503885931": "#7A1F28",

@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import look from "@/components/look/look.module.css";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 
@@ -93,6 +94,7 @@ export function PhoneFrameBody({
     <div
       data-testid="phone-frame-body"
       className={cn(
+        look.light,
         "flex min-h-0 flex-1 flex-col font-play text-[hsl(var(--brand-navy))]",
         tone === "lavender"
           ? "bg-[var(--look-lavender-soft)]"

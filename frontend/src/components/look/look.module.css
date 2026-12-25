@@ -5,19 +5,31 @@
  */
 
 .stage {
+  --look-glow: #4a2a9e;
   /* Text laid straight on the page turns light for everything inside. */
   --look-on: #ffffff;
   --look-on-soft: var(--look-lavender-soft);
   color: var(--look-on);
-  background:
+  /* On its own line: a browser without color-mix() loses the glow, never the
+     dark ground under light text. */
+  background-color: var(--look-page);
+  background-image:
     radial-gradient(
       75% 75% at 50% 48%,
-      color-mix(in srgb, var(--look-glow, #4a2a9e) 82%, transparent),
+      color-mix(in srgb, var(--look-glow) 82%, transparent),
       transparent 100%
     ),
-    radial-gradient(rgb(255 255 255 / 0.055) 1.5px, transparent 1.7px) 0 0 /
-      22px 22px,
-    var(--look-page);
+    radial-gradient(rgb(255 255 255 / 0.055) 1.5px, transparent 1.7px);
+  background-size:
+    auto,
+    22px 22px;
+}
+
+/* A cream or lavender surface: text laid on it is ink again, whatever page the
+   surface stands on. */
+.light {
+  --look-on: var(--look-ink);
+  --look-on-soft: #4a4668;
 }
 
 /* A screen that still draws its own World backdrop shows the page's glow. */
@@ -32,12 +44,6 @@
   line-height: 1.35;
   color: var(--look-on);
   text-wrap: balance;
-}
-h1.title {
-  font-size: clamp(30px, 4.4vw, 62px);
-}
-h2.title {
-  font-size: clamp(22px, 2.4vw, 34px);
 }
 .mark {
   position: relative;

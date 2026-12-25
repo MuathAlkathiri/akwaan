@@ -1,8 +1,8 @@
-import type { ComponentProps } from "react";
+import { forwardRef, type ComponentPropsWithoutRef } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type ButtonProps = ComponentProps<typeof Button>;
+type ButtonProps = ComponentPropsWithoutRef<typeof Button>;
 
 const TONE = {
   /** The one thing to press. */
@@ -16,13 +16,13 @@ const TONE = {
 } as const;
 
 /** The new look's button: a flat pill, no outline and no hard shadow. */
-export function LookButton({
-  tone = "gold",
-  className,
-  ...props
-}: ButtonProps & { tone?: "gold" | "quiet" | "cream" }) {
+export const LookButton = forwardRef<
+  HTMLButtonElement,
+  ButtonProps & { tone?: "gold" | "quiet" | "cream" }
+>(function LookButton({ tone = "gold", className, ...props }, ref) {
   return (
     <Button
+      ref={ref}
       type={props.asChild ? undefined : "button"}
       {...props}
       data-tone={tone}
@@ -33,4 +33,4 @@ export function LookButton({
       )}
     />
   );
-}
+});

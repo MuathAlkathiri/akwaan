@@ -1,5 +1,9 @@
+import { readFileSync } from "node:fs";
+import { createRef } from "react";
 import { act, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { PageBanner } from "@/components/akwaan/page-banner";
+import look from "@/components/look/look.module.css";
 import { LookButton } from "@/components/look/look-button";
 import { LookCharacter } from "@/components/look/look-character";
 import { LookStage } from "@/components/look/look-stage";
@@ -13,11 +17,17 @@ import {
   ChallengePhoneCount,
   ChallengeTvCount,
 } from "@/features/live-game-session/match/components/stage/challenge-count-screens";
+import { PhoneFrameBody } from "@/features/live-game-session/match/components/stage/phone-frame";
 import {
   ChallengeTeamSlotContext,
   ChallengeWorldNameContext,
 } from "@/features/live-game-session/match/components/stage/stage-context";
 
+const CSS_LOOK = readFileSync("src/components/look/look.module.css", "utf8");
+const CSS_STAGE = readFileSync(
+  "src/features/live-game-session/match/components/stage/stage.module.css",
+  "utf8",
+);
 const POSES = ["stand", "cheer", "sad", "phone"] as const;
 
 describe("world colour", () => {
@@ -31,6 +41,11 @@ describe("world colour", () => {
     expect(worldColour("music")).toBe("#14496B");
     expect(worldColour("world-1787503885931")).toBe("#7A1F28");
     expect(worldColour("#FAEBD2")).toBe("#7A5520");
+  });
+
+  it("knows football and the countries by slug too", () => {
+    expect(worldColour("test")).toBe("#1F6B35");
+    expect(worldColour("world")).toBe("#0F6F86");
   });
 
   it("falls back to the games' purple", () => {
@@ -51,6 +66,64 @@ describe("look stage", () => {
     expect(stage.style.getPropertyValue("--look-glow")).toBe("#A34E12");
     expect(stage).toHaveClass("extra");
     expect(screen.getByText("داخل")).toBeInTheDocument();
+  });
+});
+
+describe("what the review of the shared pieces found", () => {
+  it("LookStage works without a glow", () => {
+    const { container } = render(<LookStage>داخل</LookStage>);
+    const stage = container.firstElementChild as HTMLElement;
+    expect(stage.style.getPropertyValue("--look-glow")).toBe("");
+    expect(CSS_LOOK).toMatch(/--look-glow: #4a2a9e;/);
+  });
+
+  it("the page stays dark in a browser that cannot mix the glow", () => {
+    const stage = CSS_LOOK.match(/\.stage \{[^}]*\}/)![0];
+    expect(stage).toMatch(/background-color: var\(--look-page\);/);
+    expect(stage).not.toMatch(/\bbackground:/);
+  });
+
+  it("the count has a size in a browser without container units", () => {
+    for (const line of CSS_STAGE.match(/--q: [^;]*;/g) ?? [])
+      if (!/cq/.test(line)) return;
+    throw new Error("every --q needs container units");
+  });
+
+  it("LookTitle takes another size from its caller", () => {
+    render(<LookTitle mark="الأسعار" className="text-[34px]" />);
+    const title = screen.getByRole("heading");
+    expect(title).toHaveClass("text-[34px]");
+    expect(title.className).not.toMatch(/clamp/);
+    expect(CSS_LOOK).not.toMatch(/h[12]\.title/);
+  });
+
+  it("LookButton passes its ref on, so a dialog can return focus to it", () => {
+    const ref = createRef<HTMLButtonElement>();
+    render(<LookButton ref={ref}>كمّلوا</LookButton>);
+    expect(ref.current).toBe(screen.getByRole("button"));
+  });
+
+  it("PageBanner keeps a caller's notice off the dark page", () => {
+    render(
+      <PageBanner title="الأسعار" lead="سطر">
+        <p>والشراء يفتح قريب</p>
+      </PageBanner>,
+    );
+    expect(
+      screen.getByText("والشراء يفتح قريب").closest("[data-look-stage]"),
+    ).toBeNull();
+    expect(
+      screen.getByRole("heading").closest("[data-look-stage]"),
+    ).not.toBeNull();
+  });
+
+  it("a cream surface turns its own text back to ink on a dark page", () => {
+    render(
+      <LookStage>
+        <PhoneFrameBody>داخل</PhoneFrameBody>
+      </LookStage>,
+    );
+    expect(screen.getByTestId("phone-frame-body")).toHaveClass(look.light!);
   });
 });
 
@@ -177,6 +250,20 @@ describe("the count", () => {
     expect(stage.style.getPropertyValue("--look-glow")).toBe("#A34E12");
     // No empty disc: before «3» the clock is there for a screen reader only.
     expect(screen.getByRole("timer")).toHaveTextContent("");
+  });
+
+  it.each([
+    ["كرة القدم", "عالم كرة القدم"],
+    ["عالم كرة القدم", "عالم كرة القدم"],
+    [" عالم الأكل ", "عالم الأكل"],
+    ["العالمية", "عالم العالمية"],
+  ])("writes the World «%s» as «%s»", (stored, shown) => {
+    render(
+      <ChallengeWorldNameContext.Provider value={stored}>
+        <ChallengePhoneCount title="القنبلة" startAt={Date.now() + 1200} />
+      </ChallengeWorldNameContext.Provider>,
+    );
+    expect(screen.getByText(shown, { exact: true })).toBeInTheDocument();
   });
 
   it("moves the characters with the server's step and raises their arms on «يلا!»", () => {

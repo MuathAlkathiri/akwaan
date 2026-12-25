@@ -11,8 +11,8 @@ export const PAGE_RAYS = (at = "50% 100%") =>
 
 /**
  * The head of a public page (مبارياتي, الأسعار): its name underlined
- * in gold on the charcoal page, and a line under it. `children` stand above the
- * name (the shop's «قريب» notice).
+ * in gold on the charcoal page, and a line under it. `children` (the shop's
+ * notices) stand above it on the page's own light ground, not on the dark one.
  */
 export function PageBanner({
   title,
@@ -26,20 +26,24 @@ export function PageBanner({
   className?: string;
 }) {
   return (
-    <LookStage
-      data-testid="page-banner"
-      glow="#4a2a9e"
-      className={cn(
-        "box-border flex flex-col items-center gap-[18px] overflow-x-clip px-[18px] py-7 text-center sm:px-6 sm:pb-10 sm:pt-11",
-        className,
-      )}
-    >
-      {children}
-      <LookTitle mark={title} className="text-[34px] sm:text-[44px]" />
-      <p className="m-0 text-balance text-[17px] leading-[1.7] text-[color:var(--look-on-soft)] sm:text-[19px]">
-        {lead}
-      </p>
-    </LookStage>
+    <>
+      <div className="flex flex-col items-center px-[18px] pb-4 pt-5 text-center empty:hidden sm:px-6">
+        {children}
+      </div>
+      <LookStage
+        data-testid="page-banner"
+        glow="#4a2a9e"
+        className={cn(
+          "box-border flex flex-col items-center gap-[18px] overflow-x-clip px-[18px] py-7 text-center sm:px-6 sm:pb-10 sm:pt-11",
+          className,
+        )}
+      >
+        <LookTitle mark={title} className="text-[34px] sm:text-[44px]" />
+        <p className="m-0 text-balance text-[17px] leading-[1.7] text-[color:var(--look-on-soft)] sm:text-[19px]">
+          {lead}
+        </p>
+      </LookStage>
+    </>
   );
 }
 

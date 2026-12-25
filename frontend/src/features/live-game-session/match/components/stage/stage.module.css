@@ -38,12 +38,21 @@
 .countScene {
   position: absolute;
   inset: 0;
-  --q: min(1cqw, 1.7cqh);
+  --q: min(1vw, 1.2vh);
   --x: 36;
   --lean: 0deg;
 }
 .count[data-surface="phone"] .countScene {
-  --q: min(2.15cqw, 1.05cqh);
+  --q: min(2.15vw, 0.95vh);
+}
+/* Measured from the box itself wherever the browser can (2022 on). */
+@supports (width: 1cqw) {
+  .countScene {
+    --q: min(1cqw, 1.7cqh);
+  }
+  .count[data-surface="phone"] .countScene {
+    --q: min(2.15cqw, 1.05cqh);
+  }
 }
 .count[data-step="0"] .countScene {
   --x: 31;
