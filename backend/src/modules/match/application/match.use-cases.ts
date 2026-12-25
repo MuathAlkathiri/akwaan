@@ -20,12 +20,15 @@ import {
   MatchSlotLaunchability,
   MatchStage,
   MatchStatus,
+  isRoomWaiting,
 } from '../domain/match.constants';
 import {
   MatchDomainError,
   MatchForbiddenError,
   MatchNotFoundError,
   MatchPickForbiddenError,
+  MatchReplayScopesFixedError,
+  MatchScopesLockedError,
 } from '../domain/match.errors';
 import { EVERY_TEAM_NEEDS_A_PLAYER } from '../domain/match-challenge-readiness';
 import { matchPicker, PickerSessionView } from './match-picker';
@@ -341,6 +344,77 @@ export class MatchUseCases {
             replayedPositionCount: replay.positions.length,
           }
         : {}),
+    });
+    return match;
+  }
+
+  /**
+   * Replaces the four Scopes of one World while everybody is still in the
+   * waiting room (owner, 2026-12-25: Scopes are chosen in the room).
+   *
+   * Refused as creation refuses, under the same fence, and only for the World
+   * that changes. Nothing is charged, and nothing is given back either: no
+   * question is drawn before a launch, so the old four cost nothing.
+   *
+   * A resent command is answered before its revision is looked at, so a host
+   * whose first answer was lost is not told somebody else changed the room.
+   */
+  async changeOccurrenceScopes(
+    command: MatchCommand & {
+      occurrenceIndex: number;
+      selectedScopeIds: string[];
+    },
+  ): Promise<Match> {
+    const match = await this.load(command);
+    if (match.isDuplicate(command.commandId)) return match;
+    match.assertRevision(command.expectedMatchRevision);
+    if (match.isReplay) throw new MatchReplayScopesFixedError();
+    const session = await this.requireControlledSession(
+      command.sessionId,
+      command.actorId,
+    );
+    if (!isRoomWaiting(session.serialize().status) || !match.canChangeScopes) {
+      throw new MatchScopesLockedError();
+    }
+    const configuration = match.configurationWith(
+      command.occurrenceIndex,
+      command.selectedScopeIds,
+    );
+    const setup = await this.unifiedSetup.validate(configuration);
+    const now = this.clock.now();
+    const changed = setup.occurrences.filter(
+      (occurrence) => occurrence.occurrenceIndex === command.occurrenceIndex,
+    );
+    await this.setupContentCheck?.assertOccurrences(
+      session.controllerActorId,
+      changed,
+      now,
+    );
+    const revision = match.revision;
+    match.replaceOccurrenceScopes({
+      commandId: command.commandId,
+      now,
+      occurrenceIndex: command.occurrenceIndex,
+      selectedScopeIds: command.selectedScopeIds,
+    });
+    const persist = async (transaction?: ClientSession) => {
+      if (transaction) await this.unifiedSetup.validate(configuration);
+      await this.matches.save(match, revision, transaction);
+    };
+    if (this.creationFence) {
+      await this.creationFence.run(
+        changed.map((occurrence) => occurrence.worldId),
+        persist,
+      );
+    } else {
+      await persist();
+    }
+    this.transitions.publish(match, 'scopes-changed');
+    this.logger.log({
+      event: 'match_scopes_changed',
+      matchId: match.id,
+      sessionId: command.sessionId,
+      occurrenceIndex: command.occurrenceIndex,
     });
     return match;
   }

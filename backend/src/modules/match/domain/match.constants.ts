@@ -156,3 +156,8 @@ export const MATCH_SLOT_ORDER: readonly WorldChallengeSlotKey[] = [
  */
 export const MATCH_UNIFIED_BOARD_POSITION_COUNT =
   MATCH_WORLD_OCCURRENCE_COUNT * MATCH_SLOT_ORDER.length;
+
+/** Whether the room is still gathering: `begin` is what ends this. */
+export function isRoomWaiting(sessionStatus: string): boolean {
+  return sessionStatus === 'waiting' || sessionStatus === 'ready';
+}

@@ -71,6 +71,29 @@ export class CreateUnifiedMatchDto {
   occurrences!: ConfiguredWorldOccurrenceDto[];
 }
 
+/** Replacing one World's four Scopes while the room is still waiting. */
+export class ChangeOccurrenceScopesDto extends MatchCommandDto {
+  @ApiProperty({
+    description: 'Which of the three World occurrences changes',
+    minimum: 0,
+    maximum: MATCH_WORLD_OCCURRENCE_COUNT - 1,
+  })
+  @IsInt()
+  @Min(0)
+  @Max(MATCH_WORLD_OCCURRENCE_COUNT - 1)
+  occurrenceIndex!: number;
+
+  @ApiProperty({
+    description: `Exactly ${MATCH_SCOPES_PER_OCCURRENCE} distinct Scope ids of that World, replacing its current ones`,
+    type: [String],
+  })
+  @IsArray()
+  @ArrayMinSize(MATCH_SCOPES_PER_OCCURRENCE)
+  @ArrayMaxSize(MATCH_SCOPES_PER_OCCURRENCE)
+  @IsString({ each: true })
+  selectedScopeIds!: string[];
+}
+
 /** Playing a finished Match again with the same questions (owner, 2026-12-21). */
 export class ReplayFinishedMatchDto {
   @ApiProperty({ description: 'The finished Match to play again' })

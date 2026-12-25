@@ -20,6 +20,26 @@ export class MatchStaleRevisionError extends ConflictException {
   }
 }
 
+/** A World's Scopes are settled once the room begins or a challenge is chosen. */
+export class MatchScopesLockedError extends MatchDomainError {
+  constructor() {
+    super(
+      'MATCH_SCOPES_LOCKED',
+      "A World's Scopes can only be changed before the room begins",
+    );
+  }
+}
+
+/** A replay plays the questions it was played with, so its Scopes are fixed. */
+export class MatchReplayScopesFixedError extends MatchDomainError {
+  constructor() {
+    super(
+      'MATCH_REPLAY_SCOPES_FIXED',
+      'A replayed match keeps the Scopes it was played with',
+    );
+  }
+}
+
 export class MatchNotFoundError extends NotFoundException {
   constructor(message = 'This live session has no match') {
     super({ code: 'MATCH_NOT_FOUND', message });
