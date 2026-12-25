@@ -104,18 +104,21 @@ function ColourSubject({
   item,
   address,
   grey = false,
+  chosen = null,
   className,
 }: {
   item: ColourItem;
   address?: string;
   grey?: boolean;
+  /** The colour being chosen: a drawing takes it, a picture cannot. */
+  chosen?: number | null;
   className: string;
 }) {
   if (item.drawing) {
     return (
       <TrialDrawing
         drawing={item.drawing}
-        fill={grey ? GREY : hueColour(item.hue)}
+        fill={!grey ? hueColour(item.hue) : chosen === null ? GREY : hueColour(chosen)}
         className={cn("mx-auto w-full flex-none", className)}
       />
     );
@@ -202,6 +205,7 @@ export function ColourRound({
         item={item}
         address={address}
         grey
+        chosen={hue}
         className={item.drawing ? DRAWN_SIZE : "h-[clamp(112px,24dvh,230px)]"}
       />
       <ClosestPhonePointer

@@ -40,6 +40,7 @@ export function ClosestPhonePointer({
   prompt,
   chosen,
   display,
+  picture,
   unit,
   hint,
   slider,
@@ -59,6 +60,8 @@ export function ClosestPhonePointer({
   chosen: boolean;
   /** The number as written, or the hue for a colour. */
   display: string;
+  /** The asked picture taking the colour; the circle stands in without it. */
+  picture?: ReactNode;
   unit?: string;
   /** «حرّك المؤشر ولوّنها», «حطوا المؤشر في مكانه بين … و…». */
   hint?: string;
@@ -111,7 +114,7 @@ export function ClosestPhonePointer({
         <h1 className="m-0 mt-[clamp(6px,1.6dvh,12px)] flex-none font-question text-[24px] font-bold leading-[36px] [overflow-wrap:anywhere] [text-wrap:balance]">
           <BidiText>{prompt}</BidiText>
         </h1>
-        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2">
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2">
           {form === "number" && (
             <p
               className="m-0 flex items-baseline justify-center gap-2"
@@ -130,7 +133,12 @@ export function ClosestPhonePointer({
               )}
             </p>
           )}
-          {form === "hue" && (
+          {form === "hue" && picture && (
+            <div className="flex min-h-0 w-full flex-1 items-center justify-center pt-2">
+              {picture}
+            </div>
+          )}
+          {form === "hue" && !picture && (
             <span
               data-testid="closest-colour-swatch"
               className={cn(
@@ -145,7 +153,7 @@ export function ClosestPhonePointer({
           {hint && (
             <p
               data-testid="closest-hint"
-              className="m-0 font-play text-[19px] font-medium leading-[30px] text-brand-slate [text-wrap:balance]"
+              className="m-0 flex-none font-play text-[19px] font-medium leading-[30px] text-brand-slate [text-wrap:balance]"
             >
               <BidiText>{hint}</BidiText>
             </p>
