@@ -3,11 +3,8 @@
   scroll-margin-top: 66px;
   padding: 40px 0 56px;
   background-image:
-    var(--dots),
+    var(--look-grain-soft),
     linear-gradient(var(--look-surface-2), var(--look-surface-3) 240px);
-  background-size:
-    22px 22px,
-    auto;
 }
 .section > div:first-child {
   text-align: center;
@@ -26,7 +23,7 @@
   z-index: 5;
   margin-inline: -14px;
   padding: 10px 14px 12px;
-  background: var(--look-surface-3);
+  background: var(--look-grain-soft) var(--look-surface-3);
 }
 .panel {
   position: relative;

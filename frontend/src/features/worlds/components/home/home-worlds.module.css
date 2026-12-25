@@ -9,6 +9,12 @@
   overflow: hidden;
   pointer-events: none;
 }
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--look-grain);
+}
 .glow i {
   position: absolute;
   inset: 0;
