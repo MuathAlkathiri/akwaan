@@ -12,6 +12,7 @@ import {
   resolveJoinCode,
 } from "../api/live-session-api";
 import type { ParticipantCredential } from "../model";
+import { askForMic, useMicPermission } from "../mic-permission";
 import { participantCredentialStorage } from "../storage/participant-credential-storage";
 import { InviteFriendsProvider } from "./invite-friends";
 import { LiveSessionProvider } from "./live-session-provider";
@@ -96,6 +97,8 @@ export function PlayerJoinPage({
   const [avatarKey, setAvatarKey] = useState<string>();
   const [notice, setNotice] = useState<string>();
   const restoredCodeRef = useRef<string>();
+  // Read before the join tap, so a phone that already allowed it is not asked.
+  useMicPermission();
   const reconnect = useMutation({
     mutationFn: reconnectLiveParticipant,
     onSuccess: (value) => {
@@ -323,6 +326,7 @@ export function PlayerJoinPage({
           setNotice(undefined);
           // Back at the first screen (a taken character), it is still theirs.
           if (linked) setChangedTeamId(teamId);
+          askForMic();
           join.mutate(teamId);
         }}
         onBack={() => {
@@ -378,6 +382,7 @@ export function PlayerJoinPage({
         if (requiresTeam && !joinsLinked) {
           setStep(2);
         } else {
+          askForMic();
           join.mutate(linked?.id);
         }
       }}
