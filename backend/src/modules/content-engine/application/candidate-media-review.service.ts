@@ -22,6 +22,7 @@ import {
   CandidateMediaSlot,
   CandidateMediaSuggestion,
   CandidateMediaTransitionError,
+  ENGINE_LISTEN,
   recordMediaReview,
   replaceMediaSlotAsset,
   requestMediaSlotFetch,
@@ -38,8 +39,12 @@ import {
   isVoiceClipIntent,
   mediaIntentOf,
 } from '../domain/candidate-media-intent';
+import { isMediaFetchService } from '../domain/media-fetch-actor';
 import { REVIEWABLE_PIPELINE_STATUSES } from '../domain/content-engine.constants';
-import { AudioTrimmerService } from '../infrastructure/audio-trimmer.service';
+import {
+  AudioTrimmerService,
+  SilentClipError,
+} from '../infrastructure/audio-trimmer.service';
 import {
   YOUTUBE_AUDIO_PROVIDER,
   YOUTUBE_LICENCE_NOTE,
@@ -91,6 +96,9 @@ const FETCHED_CLIP_SECONDS = 20;
  * recognise, short enough not to run into the next line.
  */
 const GAME_SOUND_CLIP_SECONDS = 8;
+/** How far past a recording's real end a chosen window may reach. */
+const RECORDING_END_SLACK_SECONDS = 0.75;
+const hundredth = (seconds: number): number => Math.round(seconds * 100) / 100;
 /** A prepared voice clip is cut to 8 s; anything much longer is not one. */
 const PREPARED_CLIP_MAX_SECONDS = 12;
 /** YouTube results the fetch tool prepares clips from, per slot. */
@@ -175,6 +183,20 @@ export class CandidateMediaReviewService {
       });
     }
     this.assertExpectedRevision(candidate, dto.expectedMediaReviewRevision);
+
+    // The fetch service answers a request; it never fills a slot by itself.
+    if (
+      isMediaFetchService(actor) &&
+      (!dto.derivedFromUrl ||
+        this.state(candidate).mediaPlan.find(
+          (entry) => entry.slotKey === slotKey,
+        )?.pendingFetch?.downloadUrl !== dto.derivedFromUrl)
+    ) {
+      throw new ConflictException({
+        code: 'MEDIA_FETCH_NOT_PENDING',
+        message: 'This slot is not waiting for that recording',
+      });
+    }
 
     // A crop keeps its origin. The reviewer cuts a crest away from the club
     // name printed beside it, and what reaches here is new bytes — anonymous
@@ -265,6 +287,10 @@ export class CandidateMediaReviewService {
                 provider: YOUTUBE_AUDIO_PROVIDER,
                 sourceUrl: derivedFrom,
                 licenceNote: `${YOUTUBE_LICENCE_NOTE} · ${fetched.title} · from ${fetched.startSeconds}s, ${fetched.seconds}s`,
+                clip: {
+                  startSeconds: fetched.startSeconds,
+                  durationSeconds: fetched.seconds,
+                },
               }
             : {}),
           actorId: actor.id,
@@ -303,7 +329,7 @@ export class CandidateMediaReviewService {
     };
     // The reviewer listened on YouTube and said where the clip starts: that
     // was the decision, so the clip is approved as it lands (owner,
-    // 2026-12-11). A start the server found still waits for a listen.
+    // 2026-12-11). A start the server or the model found waits for a listen.
     if (fetched?.reviewerChoseStart) {
       attached = this.transition(() =>
         recordMediaReview(attached, {
@@ -311,7 +337,8 @@ export class CandidateMediaReviewService {
           expectedMediaReviewRevision: attached.mediaReviewRevision,
           status: 'approved',
           explanation: `Chosen on YouTube with a start of ${fetched.startSeconds}s`,
-          actorId: actor.id,
+          // The decision is whoever chose the start, not who carried the file.
+          actorId: isMediaFetchService(actor) ? fetched.chosenBy : actor.id,
           actorEmail: actor.email,
           at: new Date(),
         }),
@@ -518,6 +545,25 @@ export class CandidateMediaReviewService {
     dto: CandidateMediaSuggestionDto,
     actor: AuthenticatedUser,
   ) {
+    if (dto.durationSeconds !== undefined) {
+      if (dto.startSeconds === undefined) {
+        throw new BadRequestException({
+          code: 'CLIP_START_REQUIRED',
+          message: 'اكتب بداية المقطع مع نهايته.',
+        });
+      }
+      // من أول نغمة: a team can win with the longest bid, and hears that long.
+      const least = audioIntentOf(
+        candidate.authoring,
+        slotKey,
+      )?.openingClipSeconds;
+      if (least && dto.durationSeconds < least) {
+        throw new BadRequestException({
+          code: 'CLIP_TOO_SHORT',
+          message: `مقطع هذا التحدي ما يقل عن ${least} ثانية.`,
+        });
+      }
+    }
     const next = this.transition(() =>
       requestMediaSlotFetch(this.state(candidate), {
         slotKey,
@@ -528,6 +574,9 @@ export class CandidateMediaReviewService {
           title: chosen.title,
           ...(dto.startSeconds !== undefined
             ? { startSeconds: dto.startSeconds }
+            : {}),
+          ...(dto.durationSeconds !== undefined
+            ? { durationSeconds: dto.durationSeconds }
             : {}),
           chosenBy: actor.id,
           chosenAt: new Date().toISOString(),
@@ -545,6 +594,7 @@ export class CandidateMediaReviewService {
           provider: chosen.provider,
           pageUrl: chosen.pageUrl,
           startSeconds: dto.startSeconds ?? null,
+          durationSeconds: dto.durationSeconds ?? null,
         },
       }),
     });
@@ -569,7 +619,7 @@ export class CandidateMediaReviewService {
       .exec();
     const pending = candidates.flatMap((candidate) =>
       ((candidate.mediaPlan ?? []) as unknown as CandidateMediaSlot[])
-        .filter((slot) => slot.pendingFetch?.downloadUrl && !slot.asset?.url)
+        .filter((slot) => slot.pendingFetch?.downloadUrl)
         .map((slot) => {
           const fetch = slot.pendingFetch!;
           const intent = audioIntentOf(candidate.authoring, slot.slotKey);
@@ -583,7 +633,7 @@ export class CandidateMediaReviewService {
             title: fetch.title,
             song: intent?.subjectAr || intent?.subject || null,
             startSeconds: fetch.startSeconds ?? null,
-            // A pinned clip's exact length; null, the server's default.
+            // The clip's exact length; null, the server's default.
             durationSeconds: fetch.durationSeconds ?? null,
             chosenAt: fetch.chosenAt,
             expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
@@ -1047,6 +1097,8 @@ export class CandidateMediaReviewService {
     startSeconds: number;
     seconds: number;
     reviewerChoseStart: boolean;
+    /** Who chose this recording; only read when `reviewerChoseStart`. */
+    chosenBy: string;
   }> {
     if (!this.trimmer?.isAvailable()) {
       throw new ServiceUnavailableException({
@@ -1083,10 +1135,16 @@ export class CandidateMediaReviewService {
       });
     }
     const startSeconds =
-      chosenStart === undefined ? undefined : chosenStart - sectionStartSeconds;
-    // A pinned «تقليد الصوت» clip (voice-mimic-clips.data.ts) carries its own
-    // length: the window a person timed is cut exactly as it is.
-    const pinnedSeconds =
+      chosenStart === undefined
+        ? undefined
+        : hundredth(chosenStart - sectionStartSeconds);
+    const engineListened =
+      chosenStart !== undefined &&
+      slot?.pendingFetch?.chosenBy === ENGINE_LISTEN;
+    // A pinned «تقليد الصوت» clip (voice-mimic-clips.data.ts), a clip whose
+    // end the reviewer set, and one the model heard carry their own length:
+    // the window is cut exactly as it is.
+    const exactSeconds =
       slot?.pendingFetch?.downloadUrl === sourceUrl &&
       startSeconds !== undefined
         ? slot.pendingFetch.durationSeconds
@@ -1096,19 +1154,30 @@ export class CandidateMediaReviewService {
       // The recording is used as it came: re-encoding minutes of sound to
       // cut fifteen seconds timed out on this host (staging, 2026-12-11).
       const sourceSeconds = await this.trimmer.durationSeconds(bytes);
-      if (pinnedSeconds !== undefined) {
-        // Nothing is listened for and nothing is moved: a window that does
-        // not fit inside the recording is the wrong recording.
-        if (startSeconds! + pinnedSeconds <= sourceSeconds) {
-          cut = {
-            status: 'cut',
-            clip: await this.trimmer.cutMp3(bytes, {
-              startSeconds: startSeconds!,
-              durationSeconds: pinnedSeconds,
-            }),
+      if (exactSeconds !== undefined) {
+        // Nothing is moved: a window that does not fit inside the recording
+        // is the wrong recording. Its last moment may be missing, since
+        // YouTube rounds a length up.
+        if (
+          startSeconds! + exactSeconds <=
+          sourceSeconds + RECORDING_END_SLACK_SECONDS
+        ) {
+          cut = await this.cutExactWindow({
+            bytes,
             startSeconds: startSeconds!,
-            seconds: pinnedSeconds,
-          };
+            seconds: hundredth(
+              Math.min(exactSeconds, sourceSeconds - startSeconds!),
+            ),
+            // A person's window is their decision; the model's is heard again.
+            avoidSungTitles: engineListened
+              ? intent?.avoidSungTitles
+              : undefined,
+            clipTitle: chosen?.title ?? songTitle,
+            songTitle,
+            artist: artist.join(' - '),
+            jobId: String(candidate.jobId),
+            reservationKey: `${candidate.candidateId}:${slotKey}:heard:${youtubeVideoIdOf(sourceUrl)}:${chosenStart}`,
+          });
         }
       } else if (
         // A window that ends before the chosen start: the video is shorter.
@@ -1175,10 +1244,66 @@ export class CandidateMediaReviewService {
     return {
       clip: cut.clip,
       title: chosen?.title ?? songTitle,
-      startSeconds: cut.startSeconds + sectionStartSeconds,
-      seconds: Math.round(cut.seconds),
-      reviewerChoseStart: chosenStart !== undefined,
+      startSeconds: hundredth(cut.startSeconds + sectionStartSeconds),
+      seconds: Math.round(cut.seconds * 10) / 10,
+      reviewerChoseStart: chosenStart !== undefined && !engineListened,
+      chosenBy: slot?.pendingFetch?.chosenBy ?? actor.id,
     };
+  }
+
+  /** A window whose start and length are already decided, cut as it is. */
+  private async cutExactWindow(input: {
+    bytes: Buffer;
+    startSeconds: number;
+    seconds: number;
+    avoidSungTitles?: readonly string[];
+    clipTitle: string;
+    songTitle: string;
+    artist: string;
+    jobId: string;
+    reservationKey: string;
+  }): Promise<Awaited<ReturnType<typeof cutSongOpening>>> {
+    const { startSeconds, seconds } = input;
+    let clip: Buffer;
+    try {
+      clip = await this.trimmer!.cutMp3(input.bytes, {
+        startSeconds,
+        durationSeconds: seconds,
+      });
+    } catch (error) {
+      if (error instanceof SilentClipError) {
+        return { status: 'failed', failureReason: 'SONG_CLIP_SILENT' };
+      }
+      throw error;
+    }
+    if (input.avoidSungTitles?.length) {
+      const heard = this.audioCheck?.isAvailable()
+        ? await this.audioCheck.locateTitleFreeWindow({
+            jobId: input.jobId,
+            reservationKey: input.reservationKey,
+            audioBytes: clip,
+            mimetype: 'audio/mpeg',
+            clipTitle: input.clipTitle,
+            songTitle: input.songTitle,
+            artist: input.artist,
+            previewSeconds: seconds,
+            titles: [...input.avoidSungTitles],
+            windowSeconds: seconds,
+          })
+        : null;
+      if (heard?.status !== 'located') {
+        return {
+          status: 'failed',
+          failureReason:
+            heard?.status === 'title-in-clip'
+              ? 'SONG_TITLE_IN_CLIP'
+              : heard?.status === 'silent'
+                ? 'SONG_NO_VOCALS'
+                : 'VOCALS_NOT_LOCATED',
+        };
+      }
+    }
+    return { status: 'cut', clip, startSeconds, seconds };
   }
 
   /**

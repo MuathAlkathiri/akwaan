@@ -341,6 +341,16 @@ export class CandidateMediaAttachDto {
   sectionStartSeconds?: number;
 }
 
+/** The pairing code `--link` prints: the SHA-256 of the service's token. */
+export class MediaFetchLinkDto {
+  @Transform(trimString)
+  @IsString()
+  @Matches(/^[a-f0-9]{64}$/, {
+    message: 'رمز الربط غير صحيح؛ انسخه كامل من الجهاز.',
+  })
+  code!: string;
+}
+
 /**
  * The fetch tool saying it could not bring a chosen clip. `downloadUrl` names
  * the choice it tried, so a report cannot cancel a newer one.
@@ -456,8 +466,15 @@ export class CandidateMediaSuggestionDto {
    * when the reviewer wants a part other than the one the server would find.
    */
   @IsOptional()
-  @IsInt()
+  @IsNumber({ maxDecimalPlaces: 1 })
   @Min(0)
   @Max(3600)
   startSeconds?: number;
+
+  /** How long the clip is, when the reviewer set its end as well. */
+  @IsOptional()
+  @IsNumber({ maxDecimalPlaces: 1 })
+  @Min(1)
+  @Max(30)
+  durationSeconds?: number;
 }

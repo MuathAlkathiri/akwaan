@@ -1,4 +1,5 @@
 import contextlib
+import hashlib
 import io
 import json
 import tempfile
@@ -134,7 +135,7 @@ class FetchYoutubeAudioTest(unittest.TestCase):
         refused = FakeApi(upload_error=tool.ApiError(422, "AUDIO_CUT_FAILED"))
         run(refused, fetched)
         self.assertTrue(refused.posts[-1][0].endswith("/fetch-failure"))
-        for status in (409, 500, 502, 503):
+        for status in (500, 502, 503):
             outage = FakeApi(upload_error=tool.ApiError(status, "no"))
             run(outage, fetched)
             self.assertEqual(len(outage.posts), 1, status)
@@ -160,6 +161,210 @@ class FetchYoutubeAudioTest(unittest.TestCase):
         self.assertEqual(attempt_key(item), attempt_key(dict(item, expectedMediaReviewRevision=9)))
         self.assertNotEqual(attempt_key(item), attempt_key(dict(item, startSeconds=95)))
         self.assertNotEqual(attempt_key(item), attempt_key(dict(item, downloadUrl="v")))
+        self.assertNotEqual(attempt_key(item), attempt_key(dict(item, durationSeconds=16.2)))
+
+
+class ChangingApi:
+    """A server whose list moves on: each GET answers the next of `lists`."""
+
+    def __init__(self, lists, answers):
+        self.lists = list(lists)
+        self.answers = list(answers)
+        self.posts = []
+
+    def __call__(self, api, token, method, path, body=None, content_type=None):
+        if method == "GET":
+            return {"data": self.lists.pop(0) if len(self.lists) > 1 else self.lists[0]}
+        self.posts.append((path, body))
+        answer = self.answers.pop(0) if self.answers else {}
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+
+def one_pass(api, fetch=fetched, skipped=None, retries=None):
+    out = io.StringIO()
+    with mock.patch.object(tool, "call", api), mock.patch.object(tool, "fetch_audio", fetch):
+        with contextlib.redirect_stdout(out):
+            result = tool.run_pass(
+                "https://api", "t", lambda: "yt-dlp", skipped if skipped is not None else set(), True, retries
+            )
+    return result, out.getvalue()
+
+
+CONFLICT = tool.ApiError(409, "MEDIA_REVISION_CONFLICT")
+
+
+class RefusedUploadTest(unittest.TestCase):
+    def test_a_moved_revision_is_read_again_and_the_same_file_sent(self):
+        fetches = []
+
+        def fetch(*args):
+            fetches.append(args)
+            return fetched(*args)
+
+        api = ChangingApi([[ITEM], [dict(ITEM, expectedMediaReviewRevision=5)]], [CONFLICT, {}])
+        result, _ = one_pass(api, fetch)
+        self.assertEqual(result, (1, 0))
+        self.assertEqual(len(fetches), 1)
+        self.assertEqual([fields_of(body)["expectedMediaReviewRevision"] for _, body in api.posts], ["4", "5"])
+
+    def test_a_question_that_no_longer_waits_is_left_with_a_word(self):
+        skipped = set()
+        api = ChangingApi([[ITEM], []], [CONFLICT])
+        result, printed = one_pass(api, skipped=skipped)
+        self.assertEqual(result, (0, 0))
+        self.assertEqual(len(api.posts), 1)
+        self.assertIn("left", printed)
+        self.assertEqual(skipped, set())
+
+    def test_another_choice_made_meanwhile_is_not_given_the_old_clip(self):
+        for change in ({"startSeconds": 700}, {"downloadUrl": "v"}, {"durationSeconds": 12}):
+            api = ChangingApi([[ITEM], [dict(ITEM, expectedMediaReviewRevision=5, **change)]], [CONFLICT, {}])
+            one_pass(api)
+            self.assertEqual(len(api.posts), 1, change)
+
+    def test_endless_conflicts_come_back_next_pass_instead_of_vanishing(self):
+        skipped, retries = set(), {}
+        api = ChangingApi([[ITEM]], [CONFLICT] * 9)
+        with mock.patch.object(tool.time, "time", return_value=1000.0):
+            result, _ = one_pass(api, skipped=skipped, retries=retries)
+        self.assertEqual(result, (0, 1))
+        self.assertEqual(len(api.posts), tool.CONFLICT_TRIES)
+        self.assertEqual(skipped, set())
+        self.assertIn(attempt_key(ITEM), retries)
+
+    def test_an_outage_is_tried_later_and_told_to_the_slot_in_the_end(self):
+        skipped, retries, clock = set(), {}, [1000.0]
+        outage = tool.ApiError(503, "deploying")
+        api = ChangingApi([[ITEM]], [outage] * (tool.MAX_TRIES) + [{}])
+        with mock.patch.object(tool.time, "time", side_effect=lambda: clock[0]):
+            one_pass(api, skipped=skipped, retries=retries)
+            one_pass(api, skipped=skipped, retries=retries)
+            self.assertEqual(len(api.posts), 1, "not again at once")
+            for _ in range(tool.MAX_TRIES - 1):
+                clock[0] += 24 * 3600
+                one_pass(api, skipped=skipped, retries=retries)
+        self.assertTrue(api.posts[-1][0].endswith("/fetch-failure"))
+        self.assertEqual(len(api.posts), tool.MAX_TRIES + 1)
+        self.assertIn(attempt_key(ITEM), skipped)
+
+    def test_a_failure_nobody_heard_about_is_not_forgotten(self):
+        skipped, retries = set(), {}
+        api = ChangingApi([[ITEM]], [tool.ApiError(503, "deploying")])
+        with mock.patch.object(tool.time, "time", return_value=1000.0):
+            one_pass(api, broken(RuntimeError("yt-dlp: no")), skipped, retries)
+        self.assertEqual(skipped, set())
+        self.assertIn(attempt_key(ITEM), retries)
+
+    def test_a_refused_token_stops_the_pass_and_blames_no_clip(self):
+        api = ChangingApi([[ITEM]], [tool.ApiError(401, "Unauthorized")])
+        skipped = set()
+        with self.assertRaises(tool.ApiError):
+            one_pass(api, skipped=skipped)
+        self.assertEqual(skipped, set())
+        self.assertEqual(len(api.posts), 1)
+
+
+EXACT = dict(ITEM, startSeconds=41.5, durationSeconds=16.2)
+
+
+class ExactWindowTest(unittest.TestCase):
+    def test_an_exact_clip_is_cut_here_and_sent_small_with_room_around_it(self):
+        cuts = []
+
+        def cut(source, first, seconds, target):
+            cuts.append((source.name, first, seconds))
+            target.write_bytes(b"ID3small")
+            return seconds
+
+        api = ChangingApi([[EXACT]], [{}])
+        with mock.patch.object(tool, "whole_recording", lambda ytdlp, video_id: Path(f"/cache/{video_id}.m4a")), \
+                mock.patch.object(tool, "cut_window", cut):
+            result, _ = one_pass(api, broken(AssertionError("the whole recording is enough")))
+        self.assertEqual(result, (1, 0))
+        self.assertEqual(cuts, [("dQw4w9WgXcQ.m4a", 40, 19)])
+        self.assertEqual(fields_of(api.posts[0][1])["sectionStartSeconds"], "40")
+        self.assertIn(b"ID3small", api.posts[0][1])
+
+    def test_a_clip_at_the_very_start_begins_at_zero(self):
+        self.assertEqual(tool.plan_window(0.4, 15), (0, 17))
+
+    def test_a_start_past_the_end_has_its_own_reason(self):
+        api = ChangingApi([[EXACT]], [{}])
+        with mock.patch.object(tool, "whole_recording", lambda *_: Path("/cache/x.m4a")), \
+                mock.patch.object(tool, "cut_window", lambda *_: 0.0):
+            one_pass(api)
+        self.assertEqual(json.loads(api.posts[0][1])["reason"], "START_BEYOND_RECORDING")
+
+    def test_a_recording_is_downloaded_once_and_old_ones_go(self):
+        runs = []
+
+        def fake_run(command, **_):
+            runs.append(command)
+            Path(command[command.index("-o") + 1].replace("%(ext)s", "m4a")).write_bytes(b"sound")
+            return mock.Mock(returncode=0, stdout="", stderr="")
+
+        with tempfile.TemporaryDirectory() as temp, \
+                mock.patch.object(tool, "RECORDINGS", Path(temp)), \
+                mock.patch.object(tool.subprocess, "run", fake_run):
+            first = tool.whole_recording("yt-dlp", "dQw4w9WgXcQ")
+            self.assertEqual(tool.whole_recording("yt-dlp", "dQw4w9WgXcQ"), first)
+            self.assertEqual(len(runs), 1)
+            self.assertNotIn("--download-sections", runs[0])
+            for index in range(tool.KEPT_RECORDINGS + 2):
+                tool.whole_recording("yt-dlp", f"aaaaaaaaaa{index:x}")
+            self.assertEqual(len(list(Path(temp).iterdir())), tool.KEPT_RECORDINGS)
+
+    def test_a_failed_download_leaves_nothing_behind(self):
+        def fake_run(command, **_):
+            Path(command[command.index("-o") + 1].replace("%(ext)s", "m4a.part")).write_bytes(b"half")
+            return mock.Mock(returncode=1, stdout="", stderr="ERROR: Video unavailable")
+
+        with tempfile.TemporaryDirectory() as temp, \
+                mock.patch.object(tool, "RECORDINGS", Path(temp)), \
+                mock.patch.object(tool.subprocess, "run", fake_run):
+            with self.assertRaisesRegex(RuntimeError, "Video unavailable"):
+                tool.whole_recording("yt-dlp", "dQw4w9WgXcQ")
+            self.assertEqual(list(Path(temp).iterdir()), [])
+
+
+class LinkTest(unittest.TestCase):
+    def link(self, stored=True):
+        calls = []
+
+        def fake_run(command, **kwargs):
+            calls.append((command, kwargs.get("input")))
+            if "find-generic-password" in command:
+                token = calls[0][1].split(" -w ")[1].split()[0] if stored else ""
+                return mock.Mock(returncode=0 if stored else 44, stdout=token + "\n", stderr="")
+            return mock.Mock(returncode=0, stdout="", stderr="")
+
+        out = io.StringIO()
+        with mock.patch.object(tool.subprocess, "run", fake_run), contextlib.redirect_stdout(out):
+            tool.link("https://api", "akwaan-test-fetch-token")
+        return calls, out.getvalue()
+
+    def test_only_the_code_is_printed_and_the_token_is_never_on_a_command_line(self):
+        calls, printed = self.link()
+        command, typed = calls[0]
+        token = typed.split(" -w ")[1].split()[0]
+        self.assertRegex(token, r"^akf_[A-Za-z0-9_-]{43}$")
+        self.assertEqual(command, ["security", "-i"])
+        self.assertNotIn(token, " ".join(" ".join(one) for one, _ in calls))
+        self.assertNotIn(token, printed)
+        self.assertIn(hashlib.sha256(token.encode()).hexdigest(), printed)
+
+    def test_a_token_that_was_not_stored_gives_no_code(self):
+        with self.assertRaises(SystemExit):
+            self.link(stored=False)
+
+    def test_each_api_has_its_own_token(self):
+        self.assertEqual(tool.keychain_service_of(tool.DEFAULT_API), "akwaan-staging-fetch-token")
+        self.assertEqual(
+            tool.keychain_service_of("https://akwaan-api.onrender.com"),
+            "akwaan-akwaan-api-onrender-com-fetch-token",
+        )
 
 
 FIRST = "aaaaaaaaaaa"

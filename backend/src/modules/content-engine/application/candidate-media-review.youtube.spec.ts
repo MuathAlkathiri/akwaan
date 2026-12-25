@@ -4,7 +4,9 @@ import { validate } from 'class-validator';
 import {
   CandidateMediaAttachDto,
   CandidateMediaFetchFailureDto,
+  CandidateMediaSuggestionDto,
 } from '../presentation/content-engine-review.dto';
+import { MEDIA_FETCH_ACTOR } from '../domain/media-fetch-actor';
 import { CandidateMediaReviewService } from './candidate-media-review.service';
 
 const actor = { id: 'admin-1', email: 'admin@example.test' } as never;
@@ -99,6 +101,10 @@ const build = (current = candidate(), trimmerAvailable = true) => {
     locateVocalStart: jest.fn(async () => ({
       status: 'located',
       startSeconds: 31.2,
+    })),
+    locateTitleFreeWindow: jest.fn(async () => ({
+      status: 'located',
+      startSeconds: 0,
     })),
   };
   const service = new CandidateMediaReviewService(
@@ -643,5 +649,261 @@ describe('CandidateMediaReviewService — YouTube game sounds', () => {
     });
     const [, update] = writeOf(candidates);
     expect(update.$set.mediaPlan[0].review?.status).not.toBe('approved');
+  });
+});
+
+describe('CandidateMediaReviewService — a clip the engine chose by listening', () => {
+  const heard = (over: Record<string, unknown> = {}) => ({
+    failureReason: 'AWAITING_LOCAL_FETCH',
+    pendingFetch: {
+      provider: 'youtube',
+      downloadUrl: WATCH,
+      title: 't',
+      startSeconds: 41.5,
+      durationSeconds: 16.2,
+      chosenBy: 'engine:listen',
+      chosenAt: '2026-12-25T10:00:00.000Z',
+      ...over,
+    },
+  });
+  const titled = () => {
+    const current = candidate(heard());
+    (
+      current.authoring.audioIntent as { avoidSungTitles?: string[] }
+    ).avoidSungTitles = ['القناص'];
+    return current;
+  };
+  const send = (service: CandidateMediaReviewService, section = 40) =>
+    service.attachUpload(
+      'cand-1',
+      'song-audio',
+      {
+        expectedMediaReviewRevision: 1,
+        derivedFromUrl: WATCH,
+        sectionStartSeconds: section,
+      },
+      mp3,
+      actor,
+    );
+
+  it('cuts exactly what was heard and leaves the approval to the owner', async () => {
+    const { service, candidates, trimmer } = build(candidate(heard()));
+    await send(service);
+    expect(trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
+      startSeconds: 1.5,
+      durationSeconds: 16.2,
+    });
+    const [, update] = writeOf(candidates);
+    const [slot] = update.$set.mediaPlan;
+    expect(slot.review).toBeNull();
+    expect(slot.provenance.clip).toEqual({
+      startSeconds: 41.5,
+      durationSeconds: 16.2,
+    });
+    expect(slot.suggestions).toHaveLength(2);
+  });
+
+  it('forgives the last moments of a recording, and no more', async () => {
+    const near = build(candidate(heard()));
+    near.trimmer.durationSeconds.mockResolvedValueOnce(17.2);
+    await send(near.service);
+    expect(near.trimmer.cutMp3).toHaveBeenCalledWith(mp3.buffer, {
+      startSeconds: 1.5,
+      durationSeconds: 15.7,
+    });
+    const far = build(candidate(heard()));
+    far.trimmer.durationSeconds.mockResolvedValueOnce(12);
+    await expect(send(far.service)).rejects.toMatchObject({
+      response: { code: 'START_BEYOND_RECORDING' },
+    });
+  });
+
+  it('hears the cut clip again when the title must not be sung', async () => {
+    const { service, audioCheck, candidates } = build(titled());
+    await send(service);
+    expect(audioCheck.locateTitleFreeWindow).toHaveBeenCalledWith(
+      expect.objectContaining({
+        audioBytes: Buffer.from('cut-clip'),
+        titles: ['القناص'],
+        previewSeconds: 16.2,
+        windowSeconds: 16.2,
+      }),
+    );
+    expect(writeOf(candidates)[1].$set.mediaPlan[0].asset.url).toBe(URL_MP3);
+  });
+
+  it.each([
+    ['title-in-clip', 'SONG_TITLE_IN_CLIP'],
+    ['unchecked', 'VOCALS_NOT_LOCATED'],
+  ])('gives the slot back when that clip is %s', async (status, reason) => {
+    const { service, audio, audioCheck, candidates } = build(titled());
+    audioCheck.locateTitleFreeWindow.mockResolvedValueOnce({
+      status,
+    } as never);
+    await expect(send(service)).rejects.toMatchObject({
+      response: { code: reason },
+    });
+    expect(audio.ingestBytes).not.toHaveBeenCalled();
+    const [slot] = writeOf(candidates)[1].$set.mediaPlan;
+    expect(slot.pendingFetch).toBeNull();
+    expect(slot.failureReason).toBe(reason);
+  });
+
+  it('does not question a window a person timed', async () => {
+    const current = titled();
+    (
+      current.mediaPlan[0] as unknown as { pendingFetch: { chosenBy: string } }
+    ).pendingFetch.chosenBy = 'admin-1';
+    const { service, audioCheck, candidates } = build(current);
+    await send(service);
+    expect(audioCheck.locateTitleFreeWindow).not.toHaveBeenCalled();
+    expect(writeOf(candidates)[1].$set.mediaPlan[0].review).toMatchObject({
+      status: 'approved',
+    });
+  });
+});
+
+describe('CandidateMediaReviewService — moving a clip', () => {
+  const filled = (over: Record<string, unknown> = {}) =>
+    candidate({
+      status: 'resolved',
+      failureReason: null,
+      asset: { url: URL_MP3 },
+      review: { status: 'approved', assetUrl: URL_MP3 },
+      ...over,
+    });
+  const move = (
+    service: CandidateMediaReviewService,
+    dto: Record<string, unknown>,
+  ) =>
+    service.attachSuggestion(
+      'cand-1',
+      'song-audio',
+      { expectedMediaReviewRevision: 1, downloadUrl: WATCH, ...dto },
+      actor,
+    );
+
+  it('asks for the new window and withdraws the old approval', async () => {
+    const { service, candidates } = build(filled());
+    await move(service, { startSeconds: 40.5, durationSeconds: 17 });
+    const [slot] = writeOf(candidates)[1].$set.mediaPlan;
+    expect(slot.pendingFetch).toMatchObject({
+      startSeconds: 40.5,
+      durationSeconds: 17,
+      chosenBy: 'admin-1',
+    });
+    // The clip there stays playable until the new one lands.
+    expect(slot.asset.url).toBe(URL_MP3);
+    expect(slot.review).toBeNull();
+  });
+
+  it('lists a filled slot that waits for another cut', async () => {
+    const { service } = build(
+      filled({
+        pendingFetch: {
+          provider: 'youtube',
+          downloadUrl: WATCH,
+          title: 't',
+          startSeconds: 40.5,
+          durationSeconds: 17,
+          chosenBy: 'admin-1',
+          chosenAt: '2026-12-25T10:00:00.000Z',
+        },
+      }),
+    );
+    await expect(service.pendingFetches()).resolves.toEqual([
+      expect.objectContaining({ startSeconds: 40.5, durationSeconds: 17 }),
+    ]);
+  });
+
+  it('refuses an end without a start, and a clip shorter than the game plays', async () => {
+    const { service, candidates } = build(filled());
+    await expect(move(service, { durationSeconds: 17 })).rejects.toMatchObject({
+      response: { code: 'CLIP_START_REQUIRED' },
+    });
+    await expect(
+      move(service, { startSeconds: 3, durationSeconds: 9 }),
+    ).rejects.toMatchObject({ response: { code: 'CLIP_TOO_SHORT' } });
+    expect(candidates.updateOne).not.toHaveBeenCalled();
+  });
+
+  it('takes times to a tenth of a second, within reason', async () => {
+    const errorsOf = async (over: object) =>
+      (
+        await validate(
+          plainToInstance(CandidateMediaSuggestionDto, {
+            expectedMediaReviewRevision: 1,
+            downloadUrl: WATCH,
+            ...over,
+          }),
+        )
+      ).map((error) => error.property);
+    await expect(
+      errorsOf({ startSeconds: 40.5, durationSeconds: 16.2 }),
+    ).resolves.toEqual([]);
+    await expect(errorsOf({ startSeconds: 40.55 })).resolves.toEqual([
+      'startSeconds',
+    ]);
+    for (const durationSeconds of [0.5, 31, 4.25]) {
+      await expect(
+        errorsOf({ startSeconds: 1, durationSeconds }),
+      ).resolves.toEqual(['durationSeconds']);
+    }
+  });
+});
+
+describe('CandidateMediaReviewService — the fetch service as the uploader', () => {
+  const pending = (over: Record<string, unknown> = {}) => ({
+    pendingFetch: {
+      provider: 'youtube',
+      downloadUrl: WATCH,
+      title: 't',
+      startSeconds: 42,
+      chosenBy: 'admin-7',
+      chosenAt: '2026-12-25T10:00:00.000Z',
+      ...over,
+    },
+  });
+  const send = (
+    service: CandidateMediaReviewService,
+    derivedFromUrl?: string,
+  ) =>
+    service.attachUpload(
+      'cand-1',
+      'song-audio',
+      { expectedMediaReviewRevision: 1, derivedFromUrl },
+      mp3,
+      MEDIA_FETCH_ACTOR,
+    );
+
+  it('fills only the slot that asked for that recording', async () => {
+    for (const [slot, url] of [
+      [{}, WATCH],
+      [pending(), OTHER],
+      [pending(), undefined],
+    ] as const) {
+      const { service, audio } = build(candidate(slot));
+      await expect(send(service, url)).rejects.toMatchObject({
+        response: { code: 'MEDIA_FETCH_NOT_PENDING' },
+      });
+      expect(audio.ingestBytes).not.toHaveBeenCalled();
+    }
+  });
+
+  it('records the approval as the person who chose the start', async () => {
+    const { service, candidates } = build(candidate(pending()));
+    await send(service, WATCH);
+    expect(writeOf(candidates)[1].$set.mediaPlan[0].review).toMatchObject({
+      status: 'approved',
+      actorId: 'admin-7',
+    });
+  });
+
+  it('approves nothing the engine chose', async () => {
+    const { service, candidates } = build(
+      candidate(pending({ durationSeconds: 16, chosenBy: 'engine:listen' })),
+    );
+    await send(service, WATCH);
+    expect(writeOf(candidates)[1].$set.mediaPlan[0].review).toBeNull();
   });
 });

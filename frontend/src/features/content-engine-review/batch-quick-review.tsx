@@ -32,11 +32,14 @@ import {
   rejectionBody,
 } from "./reject-reasons";
 import { SearchWarning } from "./search-warning";
-import type { CandidateMediaSlot, ReviewCandidate } from "./types";
+import type { CandidateMediaSlot, CandidateMediaSuggestion, ReviewCandidate } from "./types";
 import { VoiceClipReview } from "./voice-clip-review";
 import { voiceReviewQueue } from "./voice-clip-review-queue";
 import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
 import {
+  clipKey,
+  clipOf,
+  clipOnItsWay,
   YOUTUBE_PROVIDER,
   YoutubeAudioSuggestion,
 } from "@/features/content-engine-review/youtube-audio-suggestion";
@@ -195,7 +198,7 @@ export function BatchQuickReview({
   // A chosen YouTube clip arrives from the fetch service a little later:
   // the batch looks again by itself until every such clip lands or fails.
   const awaitingFetch = pending.some((candidate) =>
-    candidate.mediaPlan?.some((entry) => entry.pendingFetch && !entry.asset?.url),
+    candidate.mediaPlan?.some((entry) => entry.pendingFetch),
   );
   const refresh = useRef(onChanged);
   useEffect(() => {
@@ -340,6 +343,7 @@ export function BatchQuickReview({
     title: string,
     provider?: string,
     startSeconds?: number,
+    durationSeconds?: number,
   ) => {
     const slot = gameplaySlot(candidate);
     if (!slot) return;
@@ -351,6 +355,7 @@ export function BatchQuickReview({
           expectedMediaReviewRevision: candidate.mediaReviewRevision ?? 0,
           downloadUrl,
           ...(startSeconds !== undefined ? { startSeconds } : {}),
+          ...(durationSeconds !== undefined ? { durationSeconds } : {}),
         });
       } else {
         const wav = await audioClipToWav(downloadUrl, title);
@@ -371,6 +376,35 @@ export function BatchQuickReview({
     } finally {
       setChoosing(null);
     }
+  };
+
+  /** One YouTube result of an audio card, to choose or to cut differently. */
+  const youtubeRow = (
+    candidate: ReviewCandidate,
+    slot: CandidateMediaSlot,
+    suggestion: CandidateMediaSuggestion,
+  ) => {
+    const clip = clipOf(slot, suggestion.downloadUrl);
+    return (
+      <YoutubeAudioSuggestion
+        key={clipKey(suggestion.downloadUrl, clip)}
+        suggestion={suggestion}
+        disabled={running !== null || choosing === candidate.candidateId}
+        clip={clip}
+        waiting={slot.pendingFetch?.downloadUrl === suggestion.downloadUrl}
+        waitingStart={slot.pendingFetch?.startSeconds}
+        onChoose={(startSeconds, durationSeconds) =>
+          void chooseAudio(
+            candidate,
+            suggestion.downloadUrl,
+            suggestion.title,
+            suggestion.provider,
+            startSeconds,
+            durationSeconds,
+          )
+        }
+      />
+    );
   };
 
   const uploadAudioFile = async (candidate: ReviewCandidate, file: File) => {
@@ -626,13 +660,52 @@ export function BatchQuickReview({
                   </p>
                 </div>
               ) : picture && audio ? (
-                <audio
-                  controls
-                  preload="none"
-                  src={getMediaUrl(picture)}
-                  className="w-full"
-                  data-testid="batch-card-audio"
-                />
+                <div className="space-y-2">
+                  <audio
+                    controls
+                    preload="none"
+                    src={getMediaUrl(picture)}
+                    className="w-full"
+                    data-testid="batch-card-audio"
+                  />
+                  {clipOnItsWay(slot) && (
+                    <p className="text-caption text-muted-foreground" data-testid="batch-card-clip-waiting">
+                      {clipOnItsWay(slot)} اللي تسمعه الحين هو القديم.
+                    </p>
+                  )}
+                  {slot && suggestions.some(({ provider }) => provider === YOUTUBE_PROVIDER) && (
+                    <>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        aria-expanded={changingPicture === candidate.candidateId}
+                        disabled={busy || choosing === candidate.candidateId}
+                        onClick={() =>
+                          setChangingPicture((current) =>
+                            current === candidate.candidateId ? null : candidate.candidateId,
+                          )
+                        }
+                      >
+                        {changingPicture === candidate.candidateId ? "خلّه" : "عدّل المقطع"}
+                      </Button>
+                      {changingPicture === candidate.candidateId && (
+                        <ul className="space-y-2">
+                          {suggestions
+                            .filter(({ provider }) => provider === YOUTUBE_PROVIDER)
+                            // The recording it was cut from comes first.
+                            .sort(
+                              (a, b) =>
+                                Number(Boolean(clipOf(slot, b.downloadUrl))) -
+                                Number(Boolean(clipOf(slot, a.downloadUrl))),
+                            )
+                            .slice(0, 6)
+                            .map((suggestion) => youtubeRow(candidate, slot, suggestion))}
+                        </ul>
+                      )}
+                    </>
+                  )}
+                </div>
               ) : !picture && slot && audio ? (
                 <div className="space-y-2" data-testid="batch-card-audio-suggestions">
                   {suggestions.length > 0 ? (
@@ -642,26 +715,17 @@ export function BatchQuickReview({
                           {FAILURE_REASON_LABELS[slot.failureReason ?? ""]}
                         </p>
                       )}
-                      <p className="text-caption text-muted-foreground">ما فيه صوت. اسمع واختر واحد:</p>
+                      {clipOnItsWay(slot) ? (
+                        <p className="text-small" data-testid="batch-card-clip-waiting">
+                          {clipOnItsWay(slot)}
+                        </p>
+                      ) : (
+                        <p className="text-caption text-muted-foreground">ما فيه صوت. اسمع واختر واحد:</p>
+                      )}
                       <ul className="space-y-2">
                         {suggestions.slice(0, 6).map((suggestion) =>
                           suggestion.provider === YOUTUBE_PROVIDER ? (
-                            <YoutubeAudioSuggestion
-                              key={suggestion.downloadUrl}
-                              suggestion={suggestion}
-                              disabled={busy || choosing === candidate.candidateId}
-                              waiting={slot.pendingFetch?.downloadUrl === suggestion.downloadUrl}
-                              waitingStart={slot.pendingFetch?.startSeconds}
-                  onChoose={(startSeconds) =>
-                                void chooseAudio(
-                                  candidate,
-                                  suggestion.downloadUrl,
-                                  suggestion.title,
-                                  suggestion.provider,
-                                  startSeconds,
-                                )
-                              }
-                            />
+                            youtubeRow(candidate, slot, suggestion)
                           ) : (
                           <li key={suggestion.downloadUrl} className="space-y-1 rounded border p-2">
                             <p className="truncate text-caption" title={suggestion.title}>

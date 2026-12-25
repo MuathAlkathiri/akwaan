@@ -23,6 +23,9 @@ import type {
 } from "./types";
 import { RemoteAudioPlayer } from "@/features/content-engine-review/remote-audio-player";
 import {
+  clipKey,
+  clipOf,
+  clipOnItsWay,
   YOUTUBE_PROVIDER,
   YoutubeAudioSuggestion,
 } from "@/features/content-engine-review/youtube-audio-suggestion";
@@ -67,7 +70,7 @@ const RIGHTS_LABELS: Record<string, string> = {
 
 export const FAILURE_REASON_LABELS: Record<string, string> = {
   AWAITING_LOCAL_FETCH:
-    "اخترت مقطع من اليوتيوب. يوصل هنا بعد ما تشغّل أمر الجلب على جهازك.",
+    "مقطع من اليوتيوب في الطريق. جهازك يجيبه ويوصل هنا لحاله.",
   LOCAL_FETCH_FAILED:
     "جهازك ما قدر يجيب المقطع من اليوتيوب. اختر نتيجة ثانية أو جرّب مرة ثانية، أو ارفع المقطع من عندك.",
   START_BEYOND_RECORDING:
@@ -378,7 +381,7 @@ function MediaSlotCard({
   // A chosen YouTube clip arrives from the fetch service a little later:
   // the card looks again by itself until it lands or fails.
   const awaitingFetch = Boolean(
-    candidate.mediaPlan?.some((entry) => entry.pendingFetch && !entry.asset?.url),
+    candidate.mediaPlan?.some((entry) => entry.pendingFetch),
   );
   const candidateId = candidate.candidateId;
   useEffect(() => {
@@ -424,6 +427,7 @@ function MediaSlotCard({
             title: string;
             provider?: string;
             startSeconds?: number;
+            durationSeconds?: number;
           }
         | { kind: "approve" }
         | { kind: "reject"; reasonCode: string; explanation: string }
@@ -451,6 +455,9 @@ function MediaSlotCard({
                 downloadUrl: action.downloadUrl,
                 ...(action.startSeconds !== undefined
                   ? { startSeconds: action.startSeconds }
+                  : {}),
+                ...(action.durationSeconds !== undefined
+                  ? { durationSeconds: action.durationSeconds }
                   : {}),
               },
             );
@@ -705,6 +712,15 @@ function MediaSlotCard({
         </p>
       )}
 
+      {assetUrl && clipOnItsWay(slot) && (
+        <p
+          className="mt-2 rounded-md bg-muted p-2 text-small"
+          data-testid="media-clip-waiting"
+        >
+          {clipOnItsWay(slot)} اللي تسمعه الحين هو القديم.
+        </p>
+      )}
+
       {assetUrl && <VisualCheckNote check={slot?.visualCheck} attached />}
 
       {!locked && audioSuggestions.length > 0 && (
@@ -719,22 +735,23 @@ function MediaSlotCard({
             {audioSuggestions.map((suggestion) =>
               suggestion.provider === YOUTUBE_PROVIDER ? (
                 <YoutubeAudioSuggestion
-                  key={suggestion.downloadUrl}
+                  key={clipKey(suggestion.downloadUrl, clipOf(slot, suggestion.downloadUrl))}
                   suggestion={suggestion}
                   disabled={busy}
+                  clip={clipOf(slot, suggestion.downloadUrl)}
                   waiting={
-                    !assetUrl &&
                     slot?.pendingFetch?.downloadUrl === suggestion.downloadUrl
                   }
                   waitingStart={slot?.pendingFetch?.startSeconds}
                   defaultStartSeconds={defaultYoutubeStartSeconds}
-                  onChoose={(startSeconds) =>
+                  onChoose={(startSeconds, durationSeconds) =>
                     mutation.mutate({
                       kind: "audioSuggestion",
                       downloadUrl: suggestion.downloadUrl,
                       title: suggestion.title,
                       provider: suggestion.provider,
                       startSeconds,
+                      durationSeconds,
                     })
                   }
                 />
@@ -906,7 +923,7 @@ function MediaSlotCard({
             )}
           </div>
 
-          {assetUrl && !reviewIsCurrent && rightsStatus !== "BLOCKED" && (
+          {assetUrl && !slot?.pendingFetch && !reviewIsCurrent && rightsStatus !== "BLOCKED" && (
             <div className="flex flex-wrap items-end gap-2">
               <Button
                 type="button"

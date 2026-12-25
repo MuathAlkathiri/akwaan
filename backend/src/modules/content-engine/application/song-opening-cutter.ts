@@ -67,7 +67,7 @@ export async function cutSongOpening(
     startSeconds = Math.max(
       0,
       Math.min(
-        Math.floor(input.startSeconds),
+        input.startSeconds,
         Math.floor(sourceSeconds - Math.min(input.seconds, sourceSeconds)),
       ),
     );

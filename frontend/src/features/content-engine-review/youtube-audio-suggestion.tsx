@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import type { CandidateMediaSuggestion } from "./types";
+import type { CandidateMediaSlot, CandidateMediaSuggestion, ClipWindow } from "./types";
 
 export const YOUTUBE_PROVIDER = "youtube";
 
@@ -15,25 +15,71 @@ const videoIdOf = (url: string): string | null =>
  * The start a reviewer typed: seconds ("95") or minutes and seconds ("1:35"),
  * in Latin or Arabic digits. Anything else is `undefined`, and the card says
  * so: a start that was silently dropped left the server to guess (staging,
- * 2026-12-11).
+ * 2026-12-11). Tenths are read only after a colon ("0:41.5"): a dot alone
+ * stands between minutes and seconds.
  */
 export const parseStartSeconds = (raw: string): number | undefined => {
   const text = raw
     .trim()
     .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
     .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
-    .replace(/[٫،.]/g, ":");
+    .replace(/[٫،]/g, ".");
   const plain = /^(\d{1,4})$/.exec(text);
   if (plain) return Number(plain[1]);
-  const clocked = /^(\d{1,2}):([0-5]?\d)$/.exec(text);
+  const clocked = /^(\d{1,2})[:.]([0-5]?\d)$/.exec(text) ?? /^(\d{1,2}):([0-5]?\d\.\d)$/.exec(text);
   if (clocked) return Number(clocked[1]) * 60 + Number(clocked[2]);
   return undefined;
 };
 
 export const START_TIME_PRESETS = [0, 15, 30, 45, 60] as const;
 
-export const clock = (seconds: number): string =>
-  `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
+export const clock = (seconds: number): string => {
+  const whole = Math.round(seconds);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+};
+
+const tenth = (seconds: number): number => Math.round(seconds * 10) / 10;
+
+/** `clock`, with the tenths a clip's edges need: 41.5 is «0:41.5». */
+export const clipClock = (seconds: number): string => {
+  const tenths = Math.round(seconds * 10);
+  const rest = tenths % 10;
+  return clock((tenths - rest) / 10) + (rest ? `.${rest}` : "");
+};
+
+/** What the server takes for one clip. */
+const MIN_CLIP_SECONDS = 1;
+const MAX_CLIP_SECONDS = 30;
+
+/** Marks a clip the engine heard and chose by itself. */
+const ENGINE_LISTEN = "engine:listen";
+
+/** The part of this result the slot plays, or waits for; the newest choice first. */
+export const clipOf = (
+  slot: Pick<CandidateMediaSlot, "pendingFetch" | "provenance"> | null | undefined,
+  downloadUrl: string,
+): ClipWindow | undefined => {
+  const pending = slot?.pendingFetch;
+  if (pending) {
+    const { startSeconds, durationSeconds } = pending;
+    return pending.downloadUrl === downloadUrl && startSeconds !== undefined && durationSeconds !== undefined
+      ? { startSeconds, durationSeconds }
+      : undefined;
+  }
+  return slot?.provenance?.sourceUrl === downloadUrl ? slot.provenance.clip : undefined;
+};
+
+/** Changes with the clip, so the fields open again on the new one. */
+export const clipKey = (downloadUrl: string, clip?: ClipWindow): string =>
+  clip ? `${downloadUrl}#${clip.startSeconds}+${clip.durationSeconds}` : downloadUrl;
+
+/** One line for a slot whose clip is on its way; null when none is. */
+export const clipOnItsWay = (slot: Pick<CandidateMediaSlot, "pendingFetch"> | null | undefined): string | null =>
+  !slot?.pendingFetch
+    ? null
+    : slot.pendingFetch.chosenBy === ENGINE_LISTEN
+      ? "المحرك سمع النتائج واختار مقطع، وهو في الطريق من جهازك."
+      : "المقطع اللي اخترته في الطريق من جهازك.";
 
 export const initialStartInput = (
   defaultStartSeconds?: number,
@@ -76,6 +122,7 @@ export function YoutubeAudioSuggestion({
   waiting,
   waitingStart,
   defaultStartSeconds,
+  clip,
   onChoose,
 }: {
   suggestion: CandidateMediaSuggestion;
@@ -86,19 +133,41 @@ export function YoutubeAudioSuggestion({
   waitingStart?: number;
   /** Optional default start time in seconds (used when `waitingStart` is unset). */
   defaultStartSeconds?: number;
-  onChoose: (startSeconds?: number) => void;
+  /** The part of this result the question plays or waits for (`clipOf`). */
+  clip?: ClipWindow;
+  onChoose: (startSeconds?: number, durationSeconds?: number) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [start, setStart] = useState(() =>
-    initialStartInput(defaultStartSeconds, waitingStart),
+    clip ? clipClock(clip.startSeconds) : initialStartInput(defaultStartSeconds, waitingStart),
+  );
+  const [end, setEnd] = useState(() =>
+    clip ? clipClock(clip.startSeconds + clip.durationSeconds) : "",
   );
   const [embedStart, setEmbedStart] = useState<number | undefined>(() =>
-    waitingStart === undefined ? defaultStartSeconds : undefined,
+    clip ? clip.startSeconds : waitingStart === undefined ? defaultStartSeconds : undefined,
   );
   const [embedNonce, setEmbedNonce] = useState(0);
   const id = videoIdOf(suggestion.downloadUrl);
   const startSeconds = parseStartSeconds(start);
   const unread = start.trim() !== "" && startSeconds === undefined;
+  const endSeconds = parseStartSeconds(end);
+  const duration =
+    startSeconds === undefined || endSeconds === undefined ? undefined : tenth(endSeconds - startSeconds);
+  const endProblem =
+    end.trim() === ""
+      ? null
+      : endSeconds === undefined
+        ? "اكتب النهاية 95 أو 1:35"
+        : unread
+          ? null
+          : duration === undefined
+            ? "اكتب البداية مع النهاية"
+            : duration < MIN_CLIP_SECONDS
+              ? "النهاية لازم تكون بعد البداية"
+              : duration > MAX_CLIP_SECONDS
+                ? `المقطع ما يزيد عن ${MAX_CLIP_SECONDS} ثانية`
+                : null;
 
   const handleOpenPlayer = () => {
     setEmbedStart(startSeconds);
@@ -159,11 +228,29 @@ export function YoutubeAudioSuggestion({
             dir="ltr"
           />
           {startSeconds !== undefined ? (
-            <span dir="ltr">= {clock(startSeconds)}</span>
+            <span dir="ltr">= {clipClock(startSeconds)}</span>
           ) : unread ? (
             <span className="text-destructive">اكتبها 95 أو 1:35</span>
           ) : null}
         </label>
+        <label className="flex items-center gap-1 text-caption text-muted-foreground">
+          ينتهي عند
+          <input
+            inputMode="numeric"
+            value={end}
+            onChange={(event) => setEnd(event.target.value)}
+            placeholder="تلقائي"
+            aria-invalid={Boolean(endProblem)}
+            className={`w-16 rounded border bg-background px-1.5 py-0.5 text-center text-caption ${endProblem ? "border-destructive" : ""}`}
+            dir="ltr"
+          />
+          {duration !== undefined && !endProblem ? <span>{`${duration} ثانية`}</span> : null}
+        </label>
+        {endProblem ? (
+          <span role="alert" className="text-caption text-destructive">
+            {endProblem}
+          </span>
+        ) : null}
         <div
           className="flex flex-wrap items-center gap-1"
           role="group"
@@ -195,12 +282,14 @@ export function YoutubeAudioSuggestion({
           type="button"
           size="sm"
           variant={waiting ? "secondary" : "outline"}
-          disabled={disabled || unread}
-          onClick={() => onChoose(startSeconds)}
+          disabled={disabled || unread || Boolean(endProblem)}
+          onClick={() => onChoose(startSeconds, duration)}
         >
           {waiting
-            ? `مختار · بانتظار الجلب${waitingStart !== undefined ? ` · من ${clock(waitingStart)}` : " · بدون بداية"}`
-            : "اختر هذا"}
+            ? `مختار · بانتظار الجلب${waitingStart !== undefined ? ` · من ${clipClock(waitingStart)}` : " · بدون بداية"}${clip ? ` إلى ${clipClock(clip.startSeconds + clip.durationSeconds)}` : ""}`
+            : clip
+              ? "اقطعه من جديد"
+              : "اختر هذا"}
         </Button>
         <a
           href={suggestion.pageUrl}
