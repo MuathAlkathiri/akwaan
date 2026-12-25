@@ -114,7 +114,7 @@ function WorldChoiceCard({
       data-used-up={usedUp ? "true" : undefined}
       onClick={() => onChoose(world.id)}
       className={cn(
-        "group relative flex h-full w-full flex-col overflow-hidden rounded-[28px] bg-[var(--look-surface-2)] text-right text-white transition-transform duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)] motion-reduce:transition-none",
+        "group relative flex h-full w-full flex-col overflow-hidden rounded-[28px] bg-[var(--look-surface-3)] text-right text-white transition-transform duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)] motion-reduce:transition-none",
         usedUp
           ? "cursor-not-allowed opacity-60"
           : selected
@@ -125,7 +125,7 @@ function WorldChoiceCard({
       {/* The same pending plate the home grid uses. A World waiting for artwork
           must not look like two different problems on two screens. */}
       <span
-        className="relative mb-3 block h-32 w-full overflow-hidden bg-[var(--look-surface-3)]"
+        className="relative mb-3 block h-32 w-full overflow-hidden bg-[var(--look-edge)]"
         data-has-artwork={cover ? "true" : "false"}
       >
         {cover ? (
@@ -152,7 +152,7 @@ function WorldChoiceCard({
             {world.name}
           </span>
           {repeated && (
-            <span className="rounded-full bg-[var(--look-surface-3)] px-3 py-0.5 text-small font-bold text-[color:var(--look-lavender-soft)]">
+            <span className="rounded-full bg-[var(--look-edge)] px-3 py-0.5 text-small font-bold text-[color:var(--look-lavender-soft)]">
               مُختار في محطة أخرى
             </span>
           )}
@@ -203,8 +203,14 @@ export function StepFooter({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[28px] bg-[var(--look-surface-2)] px-6 py-4">
-      <LookButton tone="quiet" disabled={backDisabled} onClick={onBack}>
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[28px] bg-[var(--look-surface-3)] px-6 py-4">
+      {/* One step above the bar it lies on. */}
+      <LookButton
+        tone="quiet"
+        disabled={backDisabled}
+        onClick={onBack}
+        className="bg-[var(--look-edge)] hover:bg-[var(--look-track)]"
+      >
         رجوع
       </LookButton>
       <div className="flex flex-wrap items-center gap-3">{children}</div>

@@ -25,7 +25,7 @@
   --look-on: #ffffff;
   --look-on-soft: var(--look-lavender-soft);
   isolation: isolate;
-  background: var(--look-page);
+  background: var(--look-ground);
 }
 
 .page[data-look-page] > header {
@@ -59,7 +59,7 @@
   --look-on: #ffffff;
   --look-on-soft: var(--look-lavender-soft);
   isolation: isolate;
-  background: var(--look-page);
+  background: var(--look-ground);
 }
 
 .page:has([data-testid="fit-stage"] [data-look-stage], [data-preparing="initial"]) > header {
