@@ -1147,6 +1147,32 @@ describe("a reading still being spoken is offered to the server", () => {
   });
 });
 
+describe("typing while the mic hears the room", () => {
+  const type = (value: string) =>
+    fireEvent.change(screen.getByTestId("bomb-phone-answer"), {
+      target: { value },
+    });
+
+  it("keeps the field open and what is in it when a spoken try goes out", () => {
+    const { cmd } = renderPhone();
+    type("طوك");
+
+    act(() => voiceMock.onAnswer?.("كلام المجلس", []));
+
+    expect(cmd).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("bomb-phone-answer")).toBeEnabled();
+    expect(screen.getByTestId("bomb-phone-answer")).toHaveValue("طوك");
+  });
+
+  it("still closes and empties the field for the typed answer itself", () => {
+    renderPhone();
+    type("طوكيو");
+    fireEvent.click(screen.getByTestId("bomb-phone-submit"));
+    expect(screen.getByTestId("bomb-phone-answer")).toBeDisabled();
+    expect(screen.getByTestId("bomb-phone-answer")).toHaveValue("");
+  });
+});
+
 describe("a spoken skip is judged before it skips", () => {
   const say = async (heard: string, verdict: boolean | Promise<boolean>) => {
     const cmd = vi.fn();

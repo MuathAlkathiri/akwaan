@@ -58,6 +58,7 @@ import type { MechanicBenchFixture } from "./fixtures/types";
  *   count stays on one face for a screenshot.
  * `?screen=waiting[&room=empty|one|four|full][&long=20]` — the room on the TV
  *   (batch 3): nobody, one player, two a side (default), six a side
+ * `&captain=none|<id>` — no captains, or another player as the first team's
  * `?screen=waiting&surface=phone&as=p-a2[&room=…]` — that player's phone in
  *   the room (JoinWait); `&offline=1` — the same phone with its connection gone
  * `?screen=join&step=name|taken|team|full|code` — the phone's way in
@@ -126,6 +127,8 @@ interface PreflightOptions {
   as?: string;
   /** Players in the room, for the waiting screen. */
   roomSize?: number;
+  /** The first team's captain; `null` = neither team has one. */
+  captain?: string | null;
 }
 
 const SCOPES = [
@@ -133,6 +136,33 @@ const SCOPES = [
   ["ون بيس", "ناروتو", "هجوم العمالقة", "كونان"],
   ["ماينكرافت", "جي تي أيه", "ريزدنت إيفل", "فالورانت"],
 ];
+
+/** Each World's Scopes in the catalog: football has more to swap in. */
+const catalogScopes = (occurrenceIndex: number): PlayableScope[] =>
+  [
+    ...SCOPES[occurrenceIndex]!,
+    ...[
+      ["منتخبات", "ملاعب", "انتقالات", "حراس مرمى", "مدربين"],
+      ["دراغون بول", "بليتش"],
+      [],
+    ][occurrenceIndex]!,
+  ].map((name, index) => ({
+    id: `scope-${occurrenceIndex}-${index}`,
+    worldId: WORLDS[occurrenceIndex]!.id,
+    name,
+    slug: `scope-${occurrenceIndex}-${index}`,
+    sortOrder: index,
+    readyContentItemCount: 30,
+    usableSlots: [
+      {
+        slotKey: "slot_1",
+        challengeTypeSlug: "bomb",
+        family: "shared",
+        displayName: "القنبلة",
+        sortOrder: 0,
+      },
+    ],
+  }));
 
 /** The board's named states, laid over the default one. */
 function boardVariant(
@@ -513,6 +543,7 @@ function buildSnapshot(
       "match:continue",
       "match:adjust-score",
       "match:switch-turn",
+      ...(screen === "waiting" ? ["match:change-scopes"] : []),
       ],
   } as unknown as LiveSessionMatchSnapshot;
 
@@ -546,6 +577,14 @@ function buildSnapshot(
     };
   };
 
+  const captainOf = (usual: string) =>
+    options.captain === null
+      ? {}
+      : {
+          captainParticipantId:
+            usual === "p-a1" ? (options.captain ?? usual) : usual,
+        };
+
   return {
     sessionId: "session-bench",
     mode: { key: "unified-match", version: 1 },
@@ -556,14 +595,11 @@ function buildSnapshot(
     round: { number: 1 },
     teams: [
       // The bomb draws from the team clocks: one running, one waiting.
-      { id: "team-a", name: teamAName, active: true, colorId: "gold", captainParticipantId: "p-a1", clock: teamClock("team-a", clocks.a) },
-      { id: "team-b", name: teamBName, active: true, colorId: "mint", captainParticipantId: "p-b1", clock: teamClock("team-b", clocks.b) },
+      { id: "team-a", name: teamAName, active: true, colorId: "gold", ...captainOf("p-a1"), clock: teamClock("team-a", clocks.a) },
+      { id: "team-b", name: teamBName, active: true, colorId: "mint", ...captainOf("p-b1"), clock: teamClock("team-b", clocks.b) },
     ],
     ...(extras?.bombResult ? { bombResult: extras.bombResult } : {}),
-    participants:
-      screen === "waiting"
-        ? PARTICIPANTS.slice(0, options.roomSize ?? 4)
-        : PARTICIPANTS.slice(0, 4),
+    participants: PARTICIPANTS.slice(0, options.roomSize ?? 4),
     readiness: {
       canMarkSessionReady: true,
       readyPlayers: 4,
@@ -710,6 +746,7 @@ function MatchBench({ screen }: { screen: string }) {
   const asParam =
     params.get("surface") === "phone" ? (params.get("as") ?? undefined) : undefined;
   const roomSize = ROOM_SIZE[params.get("room") ?? "four"] ?? 4;
+  const captainParam = params.get("captain");
   const offline = params.get("offline") === "1";
   // `&refuse=<CODE>`: every gameplay command is refused with that code, so a
   // phone's refusal copy can be looked at without a server.
@@ -736,6 +773,9 @@ function MatchBench({ screen }: { screen: string }) {
       staleTime: Number.POSITIVE_INFINITY,
     });
     queryClient.setQueryData(playerCatalogKeys.worlds, BENCH_CATALOG);
+    WORLDS.forEach(({ id }, index) =>
+      queryClient.setQueryData(playerCatalogKeys.scopes(id), catalogScopes(index)),
+    );
     // The room's door, so the waiting room draws its QR and code.
     queryClient.setQueryData(["live-game-session", "session-bench", "join-access"], {
       joinCode: "AKW4N7Q",
@@ -758,11 +798,14 @@ function MatchBench({ screen }: { screen: string }) {
         twenty,
         turn,
         ...(picker !== undefined ? { picker } : {}),
+        ...(captainParam
+          ? { captain: captainParam === "none" ? null : captainParam }
+          : {}),
         ...(asParam ? { as: asParam } : {}),
         ...(phoneState ? { phoneRuntime: phoneState.runtime } : {}),
         roomSize,
       }),
-    [screen, mechanic, variant, lobby, world, longName, twenty, turn, phoneState, picker, asParam, roomSize],
+    [screen, mechanic, variant, lobby, world, longName, twenty, turn, phoneState, picker, asParam, roomSize, captainParam],
   );
   // The bench's clock stands still at the snapshot's own instant, so a
   // countdown reads the same in every screenshot.

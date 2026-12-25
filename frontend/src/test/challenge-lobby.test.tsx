@@ -145,9 +145,11 @@ describe("the challenge lobby while a player is missing", () => {
     expect(
       screen.getByRole("button", { name: /باركود الانضمام/ }),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("challenge-lobby-join-code")).toHaveTextContent(
-      "KX42QZ",
-    );
+    const code = screen.getByTestId("challenge-lobby-join-code");
+    expect(code).toHaveTextContent("KX42QZ");
+    // The numbers' face has no letters: a code in it is drawn in two faces.
+    expect(code.className).toContain("font-question");
+    expect(code.className).not.toContain("look-number-font");
   });
 
   it("tells the challenge's three pictures by its own captions", () => {

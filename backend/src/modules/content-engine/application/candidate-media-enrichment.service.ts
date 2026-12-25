@@ -12,6 +12,7 @@ import {
   CandidateMediaPendingFetch,
   CandidateMediaSlot,
   CandidateMediaSuggestion,
+  ENGINE_LISTEN,
   MEDIA_AWAITING_LOCAL_FETCH,
   MediaVisualCheck,
   replaceMediaSlotAsset,
@@ -78,6 +79,11 @@ import {
   GeminiImageTextCleanerProvider,
 } from '../infrastructure/gemini-image-text-cleaner.provider';
 import { EngineBudgetService } from './engine-budget.service';
+import {
+  listenBriefOf,
+  type YoutubeListenResult,
+  YoutubeListenService,
+} from './youtube-listen.service';
 
 /** One image attached and up to three more to choose from. */
 export const ENRICHMENT_DISCOVERY_LIMIT = 4;
@@ -303,6 +309,7 @@ export class CandidateMediaEnrichmentService {
     @Optional()
     private readonly imageTextCleaner?: GeminiImageTextCleanerProvider,
     @Optional() private readonly budget?: EngineBudgetService,
+    @Optional() private readonly youtubeListen?: YoutubeListenService,
   ) {}
 
   /**
@@ -1406,7 +1413,7 @@ export class CandidateMediaEnrichmentService {
       // A song the model named for a Scope of classics: the store's top
       // result is not trusted, so only the reviewer's YouTube pick counts.
       return (
-        (await this.youtubeOffer(intent)) ?? {
+        (await this.youtubeOffer(input, intent)) ?? {
           suggestions: [],
           failureReason: 'AUDIO_NOT_FOUND',
         }
@@ -1425,7 +1432,7 @@ export class CandidateMediaEnrichmentService {
       // The store has no usable recording of this song (a cartoon theme, an
       // old tape, a sheila): YouTube results go to the reviewer, who listens
       // and picks, unless one of them clearly leads.
-      return (await this.youtubeOffer(intent)) ?? offered;
+      return (await this.youtubeOffer(input, intent)) ?? offered;
     }
     const found = await this.offerWikiAudio(
       input,
@@ -1442,10 +1449,15 @@ export class CandidateMediaEnrichmentService {
     // pick and start second; the local fetch service brings the clip.
     const videos = await this.gameSoundSuggestions(intent);
     if (!videos.length) return found;
-    return {
-      suggestions: [...(found?.suggestions ?? []), ...videos],
-      failureReason: 'AUDIO_PICK_REQUIRED',
-    };
+    const suggestions = [...(found?.suggestions ?? []), ...videos];
+    const heard = await this.listenToResults(input, intent, videos);
+    return heard.pendingFetch
+      ? {
+          suggestions,
+          failureReason: MEDIA_AWAITING_LOCAL_FETCH,
+          pendingFetch: heard.pendingFetch,
+        }
+      : { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' };
   }
 
   /**
@@ -2148,6 +2160,7 @@ export class CandidateMediaEnrichmentService {
    * this host cannot fetch the sound, so the choice waits for the fetch tool.
    */
   private async youtubeOffer(
+    input: MediaEnrichmentInput,
     intent: NonNullable<ReturnType<typeof audioIntentOf>>,
   ): Promise<{
     suggestions: CandidateMediaSuggestion[];
@@ -2203,7 +2216,22 @@ export class CandidateMediaEnrichmentService {
           ({ downloadUrl }) => downloadUrl === youtubeWatchUrl(lead.id),
         )
       : undefined;
-    if (!chosen) return { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' };
+    const heard = await this.listenToResults(
+      input,
+      intent,
+      chosen ? [chosen] : suggestions,
+    );
+    if (heard.pendingFetch) {
+      return {
+        suggestions,
+        failureReason: MEDIA_AWAITING_LOCAL_FETCH,
+        pendingFetch: heard.pendingFetch,
+      };
+    }
+    // A lead is read from its title and channel; an ear that says it is not
+    // the original outranks both.
+    if (!chosen || heard.notOriginal)
+      return { suggestions, failureReason: 'AUDIO_PICK_REQUIRED' };
     // Exactly what the owner's own pick writes (`requestFetch`). The list
     // stays on the slot, so the card still lets them change it.
     return {
@@ -2214,6 +2242,55 @@ export class CandidateMediaEnrichmentService {
         downloadUrl: chosen.downloadUrl,
         title: chosen.title,
         chosenBy: ENGINE_CLEAR_LEAD,
+        chosenAt: new Date().toISOString(),
+      },
+    };
+  }
+
+  /**
+   * The model listens to the results by link and names the recording, the
+   * start and the length. What it writes is what a reviewer's own pick writes,
+   * so the clip comes the same way; whatever goes wrong leaves the results to
+   * the reviewer. A second look does not pay for a second listen.
+   */
+  private async listenToResults(
+    input: MediaEnrichmentInput,
+    intent: NonNullable<ReturnType<typeof audioIntentOf>>,
+    results: readonly CandidateMediaSuggestion[],
+  ): Promise<{
+    pendingFetch?: CandidateMediaPendingFetch;
+    notOriginal?: boolean;
+  }> {
+    if (!input.check || input.retryAfter || !this.youtubeListen?.isAvailable())
+      return {};
+    let heard: YoutubeListenResult;
+    try {
+      heard = await this.youtubeListen.listen({
+        jobId: input.check.jobId,
+        reservationKey: `${input.check.candidateId}:${intent.slotKey}`,
+        recordings: results,
+        brief: listenBriefOf(intent),
+        avoidTitles: intent.avoidSungTitles,
+      });
+    } catch (error) {
+      this.logger.warn(
+        `youtube listening failed (${intent.subject}): ${error instanceof Error ? error.message : String(error)}`,
+      );
+      return {};
+    }
+    if (heard.status === 'not-original') return { notOriginal: true };
+    if (heard.status !== 'chosen') return {};
+    const { downloadUrl, startSeconds, durationSeconds } = heard;
+    const chosen = results.find((result) => result.downloadUrl === downloadUrl);
+    if (!chosen) return {};
+    return {
+      pendingFetch: {
+        provider: chosen.provider,
+        downloadUrl,
+        title: chosen.title,
+        startSeconds,
+        durationSeconds,
+        chosenBy: ENGINE_LISTEN,
         chosenAt: new Date().toISOString(),
       },
     };

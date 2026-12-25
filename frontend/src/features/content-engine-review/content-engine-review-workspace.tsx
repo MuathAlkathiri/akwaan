@@ -45,6 +45,7 @@ import { isRevisionRace, NOT_REJECTED, refusalOfError, warningShown } from "./pu
 import { SearchWarning } from "./search-warning";
 import { BatchResults } from "./batch-results";
 import { AutopilotPanel } from "./autopilot-panel";
+import { MediaFetchServiceNotice, MediaFetchServicePanel } from "./media-fetch-service";
 import { ProductionList } from "./production-list";
 import { useProductionSubmitter } from "./production-submitter";
 import { QUALITY_DETAILS, type RejectMarks, rejectionBody } from "./reject-reasons";
@@ -1424,6 +1425,7 @@ export function ContentEngineReviewWorkspace() {
       {activeSurface === "generate" && (
         <>
         <AutopilotPanel />
+        <MediaFetchServicePanel />
         <ProductionList submitter={productionSubmitter} />
         <BatchSubmissionPanel
           initialJobId={activeJobId}
@@ -1461,6 +1463,8 @@ export function ContentEngineReviewWorkspace() {
           onHandoffToReview={handleCandidateHandoff}
         />
       )}
+
+      {activeSurface === "review" && <MediaFetchServiceNotice />}
 
       {activeSurface === "review" && ownerDetail && (
         <div

@@ -21,6 +21,7 @@ import { MatchCommandDto } from './match.dto';
 import {
   AdjustMatchScoreDto,
   ArmBoardDoubleDto,
+  ChangeOccurrenceScopesDto,
   CreateUnifiedMatchDto,
   LaunchUnifiedChallengeDto,
   PickUnifiedChallengeDto,
@@ -107,6 +108,30 @@ export class UnifiedMatchController {
         worldId: occurrence.worldId,
         selectedScopeIds: occurrence.selectedScopeIds,
       })),
+    });
+    return this.getSession.execute(sessionId, user.id);
+  }
+
+  /**
+   * Replaces one World's four Scopes before the room begins. Free, validated
+   * as creation is, and refused for a replay or once anything is prepared.
+   */
+  @Post('unified/occurrences/scopes')
+  @ApiOperation({
+    summary: "Change one World's Scopes in the waiting room",
+  })
+  async changeOccurrenceScopes(
+    @Param('sessionId') sessionId: string,
+    @Body() body: ChangeOccurrenceScopesDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<LiveGameSessionSnapshot> {
+    await this.matches.changeOccurrenceScopes({
+      sessionId,
+      actorId: user.id,
+      commandId: body.commandId,
+      expectedMatchRevision: body.expectedMatchRevision,
+      occurrenceIndex: body.occurrenceIndex,
+      selectedScopeIds: body.selectedScopeIds,
     });
     return this.getSession.execute(sessionId, user.id);
   }

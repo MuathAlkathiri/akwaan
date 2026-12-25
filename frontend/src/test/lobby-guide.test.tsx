@@ -61,21 +61,60 @@ beforeEach(() => {
   copy.mockClear();
 });
 
-// Batch 3 («مرجع باقي الدفعات», RoomEmpty/RoomFill): no steps and no share
-// buttons on the TV — the QR card says «امسحوا وادخلوا», and the header says
-// «افتحها على شاشة ثانية».
+// No steps and no share buttons on the TV: a title, a line, and a small code
+// for whoever cannot scan.
 describe("the join card", () => {
-  it("asks the room to scan, then whoever is left", async () => {
-    const view = render(room([]));
-    expect(await screen.findByRole("heading", { name: "امسحوا وادخلوا" })).toBeInTheDocument();
-    view.rerender(room([{ teamId: "blue" }]));
-    expect(screen.getByRole("heading", { name: "باقي أحد؟ امسحوا" })).toBeInTheDocument();
+  it.each([
+    ["nobody in", []],
+    ["somebody in", [{ teamId: "blue" }]],
+    ["only a removed player", [{ teamId: "blue", presence: "removed" }]],
+  ])("says the same with %s", async (_, players) => {
+    render(room(players as Player[]));
+    expect(
+      await screen.findByRole("heading", { name: "يلا ادخلوا" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("كل واحد يمسح باركود فريقه")).toBeInTheDocument();
+    expect(screen.queryByText(/باقي أحد|امسحوا/)).not.toBeInTheDocument();
   });
 
-  it("does not count a removed player", async () => {
-    render(room([{ teamId: "blue", presence: "removed" }]));
-    expect(await screen.findByRole("heading", { name: "امسحوا وادخلوا" })).toBeInTheDocument();
+  it("words the line for the one QR that asks for the team", async () => {
+    render(room([]));
+    const card = await screen.findByRole("region", { name: "الانضمام" });
+    expect(card).toHaveTextContent("كل واحد يمسح الباركود ويختار فريقه");
   });
+
+  it("never writes the site's address", async () => {
+    render(room([]));
+    await screen.findByTestId("waiting-room-code");
+    expect(screen.getByTestId("waiting-room")).not.toHaveTextContent(
+      /playakwaan|افتحوا|واكتبوا/,
+    );
+  });
+
+  it("keeps the code small beside the start button, in one font", async () => {
+    render(room([]));
+    const code = await screen.findByTestId("waiting-room-code");
+    const bar = screen.getByTestId("waiting-room-start").closest(
+      "[data-testid=waiting-room-bar]",
+    );
+    expect(bar).toContainElement(code);
+    expect(bar).toHaveTextContent("ما ضبط الباركود؟");
+    // The numbers' face has no letters, so a code in it is drawn in two.
+    expect(code.className).toContain("font-question");
+    expect(code.className).not.toContain("look-number-font");
+    expect(code.className).toContain("min-h-11");
+  });
+
+  it.each(["waiting-room-code", "waiting-room-code-phone"])(
+    "a tap on %s copies the code",
+    async (id) => {
+      render(room([]));
+      const code = await screen.findByTestId(id);
+      expect(code).toHaveAccessibleName("انسخ كود الغرفة YQ6WBTN");
+      fireEvent.click(code);
+      await waitFor(() => expect(copy).toHaveBeenCalledWith("YQ6WBTN"));
+    },
+  );
 
   it("has no share buttons and no guide", async () => {
     render(room([]));

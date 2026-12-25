@@ -163,6 +163,11 @@ services:
       # Questions of a batch judged, or looking for media, at a time (4).
       - key: ENGINE_CANDIDATE_CONCURRENCY
         sync: false
+      # Hears YouTube results and picks the clip. Unset, a reviewer picks.
+      - key: ENGINE_YOUTUBE_LISTEN_API_KEY
+        sync: false
+      - key: ENGINE_YOUTUBE_LISTEN_MODEL
+        sync: false
       - key: ENGINE_MODEL_PRICING
         sync: false
       - key: ENGINE_MONTHLY_CAP_SAR

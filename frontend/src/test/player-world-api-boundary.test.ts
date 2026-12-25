@@ -182,6 +182,9 @@ describe("player World API boundary", () => {
       // «العبوها من جديد» names the finished Match only; the server copies its
       // board and questions, so no content id travels (owner, 2026-12-21).
       "/live-game-sessions/${sessionId}/match/unified/replay",
+      // Changing a World's Scopes in the waiting room names Scopes only; the
+      // questions are still drawn at launch (owner, 2026-12-25).
+      "/live-game-sessions/${sessionId}/match/unified/occurrences/scopes",
       // Preparing holds a position; launching starts it. Both name a position
       // only — the server chooses the content.
       "/live-game-sessions/${input.sessionId}/match/unified/challenges/prepare",

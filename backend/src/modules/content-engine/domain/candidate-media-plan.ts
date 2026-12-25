@@ -64,6 +64,8 @@ export interface CandidateMediaProvenance {
   actorId?: string;
   /** Library entry id when the asset was selected from `engine_media_library`. */
   libraryEntryId?: string;
+  /** Where in its recording a clip was cut, so a reviewer can move it. */
+  clip?: { startSeconds: number; durationSeconds: number };
 }
 
 /**
@@ -254,6 +256,12 @@ export interface CandidateVoicePreparation {
 export const MAX_PREPARED_CLIPS = 3;
 
 /**
+ * `chosenBy` of a clip the model chose by listening. Its start was not a
+ * person's decision, so the clip waits for a person like any other.
+ */
+export const ENGINE_LISTEN = 'engine:listen';
+
+/**
  * Adds a prepared clip: one per video (a newer cut replaces the older), best
  * rank first, at most `MAX_PREPARED_CLIPS`.
  */
@@ -279,9 +287,10 @@ export interface CandidateMediaPendingFetch {
   /** Where the reviewer said the clip starts; absent, the server listens for it. */
   startSeconds?: number;
   /**
-   * A pinned clip's exact length (`voice-mimic-clips.data.ts`): the server
-   * cuts `startSeconds` to `startSeconds + durationSeconds` as it is, and
-   * listens for nothing. Absent, the clip's length is the server's default.
+   * The clip's exact length, when a pinned clip (`voice-mimic-clips.data.ts`),
+   * the reviewer or the model that listened gave one: the server cuts
+   * `startSeconds` to `startSeconds + durationSeconds` as it is. Absent, the
+   * clip's length is the server's default.
    */
   durationSeconds?: number;
   chosenBy: string;
@@ -301,7 +310,9 @@ export type MediaFetchFailureReason =
 
 /**
  * Records the reviewer's choice of a suggestion that must be fetched
- * elsewhere. Nothing is attached: the slot stays unfilled and says so.
+ * elsewhere. Nothing is attached: an empty slot stays empty and says so, and a
+ * filled one keeps its clip to play, no longer approved, until the new one
+ * replaces it.
  */
 export function requestMediaSlotFetch(
   state: MediaState,
@@ -331,6 +342,7 @@ export function requestMediaSlotFetch(
     pendingFetch: input.pendingFetch,
     failureReason: MEDIA_AWAITING_LOCAL_FETCH,
     failureDetail: null,
+    review: null,
   };
   return { mediaPlan: plan, mediaReviewRevision: revision + 1 };
 }
@@ -338,6 +350,7 @@ export function requestMediaSlotFetch(
 export type MediaFindingCode =
   | 'MEDIA_REQUIRED_SLOT_MISSING'
   | 'MEDIA_REQUIRED_SLOT_UNRESOLVED'
+  | 'MEDIA_FETCH_PENDING'
   | 'MEDIA_REVIEW_REQUIRED'
   | 'MEDIA_REVIEW_REJECTED'
   | 'MEDIA_REVIEW_STALE'
@@ -575,6 +588,12 @@ function gameplayBlockers(
     return blocking(
       'MEDIA_REQUIRED_SLOT_UNRESOLVED',
       `Required gameplay media is ${slot.status}${slot.failureReason ? ` (${slot.failureReason})` : ''}; an asset must be resolved or provided manually.`,
+    );
+  }
+  if (slot.pendingFetch) {
+    return blocking(
+      'MEDIA_FETCH_PENDING',
+      'Another clip was chosen for this slot and is on its way; the one here is about to be replaced.',
     );
   }
   const review = slot.review;

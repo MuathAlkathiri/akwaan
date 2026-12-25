@@ -196,12 +196,17 @@ export class MongooseMatchRepository implements MatchRepository {
    * Replaces the document only while the stored revision still matches, so two
    * concurrent commands cannot both win.
    */
-  async save(match: Match, expectedRevision: number): Promise<void> {
+  async save(
+    match: Match,
+    expectedRevision: number,
+    session?: ClientSession,
+  ): Promise<void> {
     const state = match.serialize();
     const result = await this.model
       .replaceOne(
         { matchId: state.id, revision: expectedRevision },
         this.toDocument(state),
+        session ? { session } : {},
       )
       .exec();
     if (result.modifiedCount !== 1) throw new MatchConcurrencyError();

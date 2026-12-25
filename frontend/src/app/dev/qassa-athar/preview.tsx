@@ -333,7 +333,7 @@ export function QassaAtharPreview() {
           className="fixed left-0 top-0 z-[9999] box-border flex h-[900px] w-[1600px] flex-col gap-[18px] overflow-hidden bg-white px-[60px] pb-[26px] pt-[22px]"
         >
           <div className="flex h-[60px] shrink-0 items-center justify-center rounded-full border-2 border-dashed border-brand-dash text-small text-brand-slate">
-            هيدر الماتش (الشعار · النتيجة · الكابتن)
+            هيدر الماتش (الشعار · النتيجة · القائد)
           </div>
           <div
             data-testid="qassa-athar-bench-stage"

@@ -24,7 +24,7 @@ const LINK_CLASS =
  */
 export function Footer() {
   return (
-    <footer className="relative z-10 mt-auto bg-[linear-gradient(var(--look-edge),var(--look-page)_200px)] text-white">
+    <footer className="relative z-10 mt-auto bg-[image:var(--look-grain),linear-gradient(var(--look-edge),var(--look-page)_200px)] text-white">
       <div className="mx-auto grid max-w-[1312px] justify-items-center gap-x-10 gap-y-4 px-4 pb-8 pt-9 text-center sm:px-8 lg:grid-cols-[auto_1fr] lg:items-center lg:pt-11 lg:text-start">
         <div className="relative h-11 w-[7.8rem]">
           <Image

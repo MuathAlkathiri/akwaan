@@ -59,6 +59,12 @@ export type MatchSetupAction =
   | { type: "choose-world"; occurrenceIndex: number; worldId: string }
   | { type: "toggle-scope"; occurrenceIndex: number; scopeId: string }
   | { type: "clear-occurrence"; occurrenceIndex: number }
+  /** The four drawn for a World that was put in its place without any. */
+  | { type: "fill-scopes"; worldId: string; scopeIds: string[] }
+  /** Its Scopes will not do: keep the World and wait for another four. */
+  | { type: "redraw-scopes"; occurrenceIndex: number; message: string }
+  /** Four could not be drawn, so the World gives its place back. */
+  | { type: "drop-world"; worldId: string; message: string }
   | { type: "edit-world"; occurrenceIndex: number }
   | { type: "confirm-scopes" }
   | { type: "back" }
@@ -187,6 +193,40 @@ export function matchSetupReducer(
             selectedScopeIds: [...occurrence.selectedScopeIds, action.scopeId],
           };
         }),
+      };
+
+    // Both answer a draw that took a moment. A World taken out meanwhile, or
+    // already filled, is left as the host has it.
+    case "fill-scopes":
+    case "drop-world": {
+      const waits = (occurrence: DraftOccurrence) =>
+        occurrence.worldId === action.worldId &&
+        !isOccurrenceComplete(occurrence);
+      if (!draft.occurrences.some(waits)) return draft;
+      const filled = action.type === "fill-scopes";
+      return {
+        ...draft,
+        ...(filled ? {} : { issue: { message: action.message } }),
+        occurrences: draft.occurrences.map((occurrence) =>
+          waits(occurrence)
+            ? {
+                ...occurrence,
+                worldId: filled ? occurrence.worldId : null,
+                selectedScopeIds: filled ? [...action.scopeIds] : [],
+              }
+            : occurrence,
+        ),
+      };
+    }
+
+    case "redraw-scopes":
+      return {
+        ...draft,
+        issue: { message: action.message },
+        occurrences: replaceOccurrence(draft, action.occurrenceIndex, (occurrence) => ({
+          ...occurrence,
+          selectedScopeIds: [],
+        })),
       };
 
     case "clear-occurrence":

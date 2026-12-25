@@ -7,7 +7,7 @@ import {
   WorldChallengeSlotKey,
 } from '../../world-content/domain/world-content.constants';
 import { ConfiguredWorldOccurrence } from './configured-world-occurrence';
-import { Match } from './match';
+import { Match, MatchState } from './match';
 import { MatchBoardPositionKey } from './match-board-position-key';
 import {
   MATCH_SLOT_ORDER,
@@ -1163,5 +1163,109 @@ describe('finishing a Match with its last result (owner, 2026-12-21)', () => {
     expect(
       match.continueFromChallengeResult({ commandId: 'continue', now: LATER }),
     ).toEqual({ stage: MatchStage.MATCH_COMPLETE });
+  });
+});
+
+describe('replacing the Scopes of one World occurrence', () => {
+  const NEW = ['gintama', 'naruto', 'monster', 'haikyuu'];
+  const replace = (match: Match, commandId = 'change') =>
+    match.replaceOccurrenceScopes({
+      commandId,
+      now: NOW,
+      occurrenceIndex: 0,
+      selectedScopeIds: NEW,
+    });
+  const codeOf = (run: () => void): unknown => {
+    try {
+      run();
+    } catch (error) {
+      return (error as MatchDomainError).getResponse();
+    }
+    return undefined;
+  };
+
+  it('moves the pool of all four positions and leaves the board as it was', () => {
+    const match = unifiedMatch();
+    const before = match.unifiedBoard();
+
+    replace(match);
+
+    expect(match.canChangeScopes).toBe(true);
+    expect(match.unifiedBoard()).toEqual(
+      before.map((position) =>
+        position.occurrenceIndex === 0
+          ? { ...position, selectedScopeIds: NEW }
+          : position,
+      ),
+    );
+    // The other occurrence of the same World keeps its own four.
+    expect(match.selectedScopeIds(2)).toEqual(ANIME_POOL_2);
+  });
+
+  it('applies a command once', () => {
+    const match = unifiedMatch();
+    replace(match);
+    replace(match);
+    expect(match.revision).toBe(1);
+  });
+
+  it('refuses once a challenge is prepared', () => {
+    const match = unifiedMatch();
+    match.prepareChallenge({
+      commandId: 'prepare',
+      now: NOW,
+      occurrenceIndex: 1,
+      slotKey: WorldChallengeSlotKey.SLOT_2,
+      challengeTypeId: 'type',
+      challengeTypeSlug: 'read-your-opponent',
+      requiresPhones: false,
+    });
+    expect(match.canChangeScopes).toBe(false);
+    expect(codeOf(() => replace(match))).toMatchObject({
+      code: 'MATCH_SCOPES_LOCKED',
+    });
+  });
+
+  it.each<[string, (state: MatchState) => void]>([
+    [
+      'a challenge has been played',
+      (state) => {
+        state.occurrences[1].slots[WorldChallengeSlotKey.SLOT_1] = {
+          status: MatchSlotStatus.COMPLETED,
+        };
+      },
+    ],
+    [
+      'a challenge is paused',
+      (state) => {
+        state.pausedChallenge = {
+          occurrenceIndex: 1,
+          slotKey: WorldChallengeSlotKey.SLOT_1,
+        } as MatchState['pausedChallenge'];
+      },
+    ],
+  ])('refuses once %s, though the Match is back on its board', (_, change) => {
+    const state = unifiedMatch().serialize();
+    change(state);
+    const match = Match.restore(state, []);
+    expect(match.stage).toBe(MatchStage.BOARD);
+    expect(match.canChangeScopes).toBe(false);
+    expect(codeOf(() => replace(match))).toMatchObject({
+      code: 'MATCH_SCOPES_LOCKED',
+    });
+  });
+
+  it('refuses a replay, which keeps the questions it was played with', () => {
+    const match = Match.restore(
+      {
+        ...unifiedMatch().serialize(),
+        replay: { sourceMatchId: 'finished', positions: [] },
+      },
+      [],
+    );
+    expect(match.canChangeScopes).toBe(false);
+    expect(codeOf(() => replace(match))).toMatchObject({
+      code: 'MATCH_REPLAY_SCOPES_FIXED',
+    });
   });
 });

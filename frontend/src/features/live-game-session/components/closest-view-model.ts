@@ -163,7 +163,7 @@ export function readNavigator(raw: unknown): StageNavigator | null | undefined {
 }
 
 /**
- * How a line names the person: the player's own name, or «كابتن معذه» when
+ * How a line names the person: the player's own name, or «قائد معذه» when
  * this screen does not know it.
  */
 export function navigatorName(

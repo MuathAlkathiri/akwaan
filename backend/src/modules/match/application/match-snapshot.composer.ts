@@ -39,6 +39,7 @@ import {
   MatchSlotStatus,
   MatchStage,
   MatchStatus,
+  isRoomWaiting,
 } from '../domain/match.constants';
 import { unifiedMatchBoardPolicy } from '../domain/unified-match-board.policy';
 import {
@@ -120,6 +121,7 @@ export class MatchSnapshotComposer
         participants: snapshot.participants ?? [],
         teams: snapshot.teams ?? [],
       },
+      isRoomWaiting(snapshot.status),
     );
   }
 
@@ -187,6 +189,7 @@ export class MatchSnapshotComposer
     liveTeamNames: ReadonlyMap<string, string> = new Map(),
     sessionId?: string,
     roster?: MatchTitlesRoster,
+    roomWaiting = false,
   ): Promise<LiveSessionMatchProjection> {
     const presentation = MATCH_STAGE_PRESENTATION[match.stage];
     const isController = actor.kind === 'user';
@@ -259,7 +262,12 @@ export class MatchSnapshotComposer
         : {}),
       titles: this.titles(match, roster),
       availableActions: isController
-        ? this.controllerActions(match)
+        ? [
+            ...this.controllerActions(match),
+            ...(roomWaiting && match.canChangeScopes
+              ? ['match:change-scopes']
+              : []),
+          ]
         : this.pickerActions(match, actor, unified),
     };
   }

@@ -20,7 +20,7 @@ describe('OTP email — the code', () => {
       markup.lastIndexOf('<td', markup.indexOf(CODE)),
       markup.indexOf(CODE),
     );
-    expect(cell).toContain('bgcolor="#D6B36B"');
+    expect(cell).toContain('bgcolor="#EFCF8E"');
     expect(cell).toContain('dir="ltr"');
     expect(cell).toContain('white-space:nowrap');
     expect(cell).toContain('letter-spacing');
@@ -36,39 +36,53 @@ describe('OTP email — the code', () => {
   });
 });
 
-describe('OTP email — the approved identity (2026-11-23)', () => {
+describe('OTP email — the new look', () => {
   it('is an RTL Arabic document laid out in tables', () => {
     const markup = html();
     expect(markup).toContain('<html lang="ar" dir="rtl">');
     expect(markup).toContain('role="presentation"');
   });
 
-  it('sits a white card with a navy border on a lavender page', () => {
+  it('lays a flat card on the charcoal page, with no outline or shadow', () => {
     const markup = html();
-    expect(markup).toContain('bgcolor="#F6F3FC"');
-    expect(markup).toContain('border:3px solid #1B173B');
+    expect(markup).toContain('bgcolor="#2B2B31"');
+    expect(markup).toContain('bgcolor="#393941"');
+    expect(markup).not.toMatch(/box-shadow/);
+    expect(markup).not.toMatch(/border(-top)?:\s*[1-9]/);
   });
 
-  it('shows the header logo from playakwaan.com, with the brand as alt text', () => {
+  it('shows the logo and the characters from playakwaan.com', () => {
     const markup = html();
     expect(markup).toContain(`src="${OTP_EMAIL_ASSETS.logo}"`);
-    expect(markup).toContain('alt="أكوان"');
+    expect(markup).toContain(`src="${OTP_EMAIL_ASSETS.team}"`);
     for (const url of Object.values(OTP_EMAIL_ASSETS))
       expect(url.startsWith('https://playakwaan.com/brand/')).toBe(true);
   });
 
-  it('declares light and dark, and swaps to the dark card and logo in dark mode', () => {
-    const markup = html();
-    expect(markup).toContain('content="light dark"');
-    expect(markup).toContain('@media (prefers-color-scheme: dark)');
-    expect(markup).toContain(`src="${OTP_EMAIL_ASSETS.logoDark}"`);
-    expect(markup).toContain('#211C47');
+  it('never reuses a file name an older email loads', () => {
+    for (const url of Object.values(OTP_EMAIL_ASSETS))
+      expect(url).not.toMatch(/email-logo(-dark)?\.png$/);
   });
 
-  it('carries the live copy unchanged, with the expiry as a chip', () => {
+  it('reads the same with images blocked: the brand is the logo alt', () => {
+    const images = html().match(/<img[^>]*>/g) ?? [];
+    expect(images).toHaveLength(2);
+    expect(images.filter((tag) => tag.includes('alt="أكوان"'))).toHaveLength(1);
+    // The characters are decoration: no alt text, and no height to leave a hole.
+    const team = images.find((tag) => tag.includes(OTP_EMAIL_ASSETS.team));
+    expect(team).toContain('alt=""');
+    expect(team).not.toMatch(/ height="/);
+  });
+
+  it('is dark in every mode, so no client has colours to swap', () => {
+    const markup = html();
+    expect(markup).toContain('content="light dark"');
+    expect(markup).not.toContain('prefers-color-scheme');
+  });
+
+  it('says the code, when it ends and what to do if it was not asked for', () => {
     const markup = html();
     expect(markup).toContain('رمز الدخول الخاص بك');
-    expect(markup).toContain('استخدم هذا الرمز لإكمال تسجيل الدخول إلى أكوان.');
     expect(markup).toContain('ينتهي هذا الرمز خلال 5 دقائق');
     expect(markup).toContain(
       'إذا لم تطلب هذا الرمز، يمكنك تجاهل هذه الرسالة بأمان.',

@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type MouseEvent,
   type PointerEvent,
 } from "react";
 import { Trophy } from "lucide-react";
@@ -16,6 +17,7 @@ import { LookTitle } from "@/components/look/look-title";
 import look from "@/components/look/look.module.css";
 import {
   OCCURRENCE_COUNT,
+  isDraftComplete,
   type MatchSetupDraft,
 } from "@/features/match-setup/state/match-setup-draft";
 import { ARABIC_NOUNS, arabicCount } from "@/lib/arabic-plural";
@@ -45,6 +47,9 @@ const REACH = 4;
 /** A shorter sideways move than this is a tap. */
 const DRAG_PX = 40;
 
+/** The second half of a double click comes sooner than this. */
+const DOUBLE_CLICK_MS = 350;
+
 /** How far round the wheel a World stands: 0 in the middle, 1 to its left. */
 function placeOf(index: number, middle: number, count: number): number {
   const ahead = (index - middle + count) % count;
@@ -58,7 +63,7 @@ interface Selection {
   /** Something is open over the page, so nothing may move under it. */
   covered: boolean;
   submitting: boolean;
-  onOpen: (world: PlayableWorld, occurrenceIndex?: number) => void;
+  onPick: (world: PlayableWorld) => void;
   onRemove: (occurrenceIndex: number) => void;
   onStart: () => void;
 }
@@ -79,7 +84,7 @@ export function HomeWorldsHeading() {
 
 /**
  * «اختر 3 عوالم»: every open World on a wheel. The one in the middle is
- * described underneath and opened from there; three picks fill the three
+ * described underneath and picked from there; three picks fill the three
  * places on the counter, whose front is the way into the Match.
  */
 export function HomeWorlds({
@@ -95,7 +100,7 @@ export function HomeWorlds({
   remaining?: ReadonlyMap<string, number>;
   onSignature: (worldId: string, signature: WorldSignature) => void;
 }) {
-  const { draft, covered, onOpen, restored } = selection;
+  const { draft, covered, onPick, onRemove, restored } = selection;
   const count = worlds.length;
   const [middle, setMiddle] = useState(count > 1 ? 1 : 0);
   const [spoken, setSpoken] = useState("");
@@ -107,6 +112,18 @@ export function HomeWorlds({
   const placeFor = (worldId: string) =>
     draft.occurrences.find((item) => item.worldId === worldId);
   const full = draft.occurrences.every((item) => item.worldId);
+
+  // The second half of a double click would take the World straight back out,
+  // or pick the one the wheel has just turned to.
+  const pressedAt = useRef(0);
+  const pickOrRemove = (event: MouseEvent, entry: PlayableWorld) => {
+    const since = event.timeStamp - pressedAt.current;
+    if (event.detail > 1 && since < DOUBLE_CLICK_MS) return;
+    pressedAt.current = event.timeStamp;
+    const picked = placeFor(entry.id);
+    if (picked) onRemove(picked.occurrenceIndex);
+    else onPick(entry);
+  };
 
   const turnTo = (index: number, focus = false) => {
     const next = (index + count) % count;
@@ -196,10 +213,8 @@ export function HomeWorlds({
                 if (element) buttons.current.set(entry.id, element);
                 else buttons.current.delete(entry.id);
               }}
-              onPress={() =>
-                index === at
-                  ? onOpen(entry, occurrence?.occurrenceIndex)
-                  : turnTo(index)
+              onPress={(event) =>
+                index === at ? pickOrRemove(event, entry) : turnTo(index)
               }
               onSignature={onSignature}
             />
@@ -216,6 +231,7 @@ export function HomeWorlds({
           remaining={remaining?.get(world.id)}
           occurrenceIndex={placeFor(world.id)?.occurrenceIndex}
           full={full}
+          onPress={pickOrRemove}
           {...selection}
         />
         <Counter
@@ -246,7 +262,7 @@ function WheelWorld({
   finished: boolean;
   disabled: boolean;
   buttonRef: (element: HTMLButtonElement | null) => void;
-  onPress: () => void;
+  onPress: (event: MouseEvent) => void;
   onSignature: (worldId: string, signature: WorldSignature) => void;
 }) {
   const signature = signatureOf(usePlayableScopes(world.id).data);
@@ -303,9 +319,9 @@ function WorldInfo({
   occurrenceIndex,
   full,
   submitting,
-  onOpen,
-  onRemove,
+  onPress,
 }: Selection & {
+  onPress: (event: MouseEvent, world: PlayableWorld) => void;
   world: PlayableWorld;
   signature: WorldSignature;
   remaining?: number;
@@ -362,9 +378,7 @@ function WorldInfo({
         tone={full || picked ? "quiet" : "gold"}
         disabled={submitting || (full && !picked)}
         aria-label={picked ? `إزالة ${world.name}` : `اختره: ${title}`}
-        onClick={() =>
-          picked ? onRemove(occurrenceIndex) : onOpen(world, occurrenceIndex)
-        }
+        onClick={(event) => onPress(event, world)}
         className={cn(styles.pick, picked && styles.unpick)}
       >
         {picked ? "شيله" : "اختره"}
@@ -383,7 +397,6 @@ function Counter({
   landed,
   sockets,
   submitting,
-  onOpen,
   onRemove,
   onStart,
 }: Selection & {
@@ -450,7 +463,8 @@ function Counter({
       <LookButton
         data-testid="worlds-home-start"
         tone={ready ? "gold" : "quiet"}
-        disabled={!ready || submitting}
+        // Picked is not yet ready: the last World may still be getting its Scopes.
+        disabled={!isDraftComplete(draft) || submitting}
         onClick={onStart}
         className={styles.start}
       >
@@ -474,66 +488,11 @@ function Counter({
           {draft.issue.message}
         </p>
       )}
-      {chosen > 0 && (
-        <ul className={styles.edits}>
-          {picked.map(
-            ({ occurrence, world }) =>
-              world && (
-                <li key={world.id}>
-                  <button
-                    type="button"
-                    disabled={submitting}
-                    aria-label={`تعديل ${world.name}`}
-                    onClick={() => onOpen(world, occurrence.occurrenceIndex)}
-                  >
-                    <b>
-                      {occurrence.occurrenceIndex + 1}. {world.name}
-                    </b>
-                    <SelectedScopeNames
-                      worldId={world.id}
-                      selectedScopeIds={occurrence.selectedScopeIds}
-                    />
-                  </button>
-                </li>
-              ),
-          )}
-        </ul>
-      )}
     </aside>
   );
 }
 
 const ORDINALS = ["الأول", "الثاني", "الثالث"];
-
-/**
- * The Scopes picked for a World, as one quiet line under its name: «تركيب
- * وتدوير · اكتشف الخطأ · …». Always one line: it ends in «…» when it runs out
- * of room, and the full list is the line's title.
- */
-function SelectedScopeNames({
-  worldId,
-  selectedScopeIds,
-}: {
-  worldId: string;
-  selectedScopeIds: string[];
-}) {
-  const scopes = usePlayableScopes(worldId).data ?? [];
-  const names = selectedScopeIds.flatMap((id) => {
-    const name = scopes.find((scope) => scope.id === id)?.name;
-    return name ? [name] : [];
-  });
-  if (names.length === 0) return null;
-  const line = names.join(" · ");
-  return (
-    <span
-      data-testid="selected-scope-names"
-      title={line}
-      className="block w-full truncate"
-    >
-      {line}
-    </span>
-  );
-}
 
 /** Two lights, so one World's colour fades into the next one's. */
 function Glow({ colour }: { colour: string }) {

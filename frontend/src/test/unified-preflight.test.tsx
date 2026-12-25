@@ -447,13 +447,13 @@ describe("challenge preflight", () => {
       </QueryClientProvider>,
     );
 
-    // Each team card says who decides for it, or that it rotates.
+    // Each team card says who decides for it; one without a captain does not.
     expect(
-      screen.getByTestId("preflight-team-captain-team-a"),
+      screen.getByTestId("captain-name-team-a"),
     ).toHaveTextContent("أحمد");
     expect(
-      screen.getByTestId("preflight-team-captain-team-b"),
-    ).toHaveTextContent("بالتناوب");
+      screen.queryByTestId("captain-name-team-b"),
+    ).toBeNull();
     // Without the shell's permission, no one can change the captain.
     expect(screen.queryByTestId("preflight-make-captain-p2")).toBeNull();
 

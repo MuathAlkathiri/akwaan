@@ -201,6 +201,11 @@
     --look-edge: #393941;
     /* What a lit page stands on: the grey of the home page's «اختر 3 عوالم». */
     --look-ground: var(--look-surface-2);
+    /* The film grain over every charcoal ground: a 220px tile with its strength
+       (.2, and .13 for the home's lighter sections) already in its alpha, so it
+       is a plain background layer and never a blend over the page. */
+    --look-grain: url("../components/look/grain.webp");
+    --look-grain-soft: url("../components/look/grain-soft.webp");
     --look-ink: #1b173b;
     --look-gold: #efcf8e;
     --look-gold-deep: #d9a441;

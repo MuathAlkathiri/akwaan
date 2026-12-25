@@ -26,10 +26,7 @@ import { SELF_FRAMED_MODES } from "./unified-challenge-stage";
 import { useChallengeLobby } from "../lobby-challenges";
 import { ChallengeLobbyBackdrop, LookPageBackdrop } from "./challenge-lobby-backdrop";
 import { BoardBackdropSlotContext } from "./unified-board";
-import {
-  OpenOnSecondScreen,
-  RoomWorlds,
-} from "../../components/room-header";
+import { OpenOnSecondScreen } from "../../components/room-header";
 
 /**
  * Challenges in the new look from their count to their result: their page stays
@@ -116,7 +113,7 @@ export function MatchShell({
       match?.stage.key === "challenge_result" ||
       match?.stage.key === "preflight");
   // The room before the first challenge, on the big screen: its header carries
-  // the Match's Worlds and «افتحها على شاشة ثانية».
+  // «افتحها على شاشة ثانية».
   const inRoom =
     Boolean(snapshot) && !started && actor !== "participant";
   // The end of the Match stands on the same charcoal page, and lights it in the
@@ -198,9 +195,8 @@ export function MatchShell({
   };
 
   const ScoreHud = atEnd ? EndScoreHud : MatchScoreHud;
-  const hud = inRoom ? (
-    <RoomWorlds />
-  ) : teams.length === 2 ? (
+  // No score in the room yet, and its Worlds stand under the two sides.
+  const hud = !inRoom && teams.length === 2 ? (
       <ScoreHud
         teams={teams}
         activeTeamId={activeTeamId}

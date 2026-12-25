@@ -345,7 +345,11 @@ describe("the player's phone", () => {
     mount();
     expect(await screen.findByRole("heading", { name: "الكود ما ضبط" })).toBeInTheDocument();
     expect(screen.getByText("يمكن انتهى، أو فيه حرف غلط")).toBeInTheDocument();
-    expect(screen.getByLabelText("كود الغرفة")).toHaveAttribute("maxLength", "7");
+    const code = screen.getByLabelText("كود الغرفة");
+    expect(code).toHaveAttribute("maxLength", "7");
+    // Letters and digits in one face, as the big screen draws the code.
+    expect(code.className).toContain("font-question");
+    expect(code.className).not.toContain("look-number-font");
     expect(screen.getByRole("button", { name: "ادخل" })).toBeInTheDocument();
   });
 

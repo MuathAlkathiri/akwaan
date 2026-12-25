@@ -27,14 +27,9 @@
      dark ground under light text. */
   background-color: var(--look-ground);
   background-image:
+    var(--look-grain),
     var(--look-light),
-    radial-gradient(rgb(255 255 255 / 0.055) 1.5px, transparent 1.7px),
     var(--look-join, none);
-  background-size:
-    auto,
-    22px 22px,
-    auto,
-    auto;
 }
 
 /* A page of the site starts in its header's grey, and ends in the grey its
