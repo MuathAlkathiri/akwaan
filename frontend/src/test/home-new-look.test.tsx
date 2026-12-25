@@ -54,6 +54,7 @@ vi.mock("@/components/auth/auth-provider", () => ({
 }));
 
 import { WorldsHome } from "@/features/worlds";
+import { CHALLENGE_STORIES } from "@/features/worlds/components/home/challenge-stories";
 import { JoinByCodeLink } from "@/features/worlds/components/home/join-by-code-link";
 import { HomeHero } from "@/features/worlds/components/home/home-hero";
 import type { HomeChallenge } from "@/features/worlds/components/home/home-challenges";
@@ -327,6 +328,85 @@ describe("the list of challenges", () => {
     renderHome();
     expect(names()).not.toContain(name);
     expect(document.body.textContent).not.toContain(name);
+  });
+
+  describe("of a World that is only announced", () => {
+    const FOOD = "world-1796835723444";
+    const COUNTRIES = "world";
+    const announce = (food: string, countries: string) => {
+      mocks.worlds = [
+        world(FOOD, "عالم الأكل", 0, food),
+        world(COUNTRIES, "عالم الدول", 1, countries),
+        world("music", "عالم الأغاني", 2),
+      ];
+      mocks.signatures = {
+        "id-music": ["first-note", "من أول نغمة"],
+        [`id-${FOOD}`]: ["la-tahriqha", "لا تحرقها"],
+        [`id-${COUNTRIES}`]: ["travel-call", "رسالة من المسافر"],
+      };
+    };
+    const row = (name: RegExp) =>
+      within(screen.getByTestId("home-challenges")).getByRole("button", {
+        name,
+      });
+
+    it("comes last, marked «قريب» on its row and on its story", () => {
+      announce("upcoming", "upcoming");
+      renderHome();
+      expect(names()).toEqual([
+        "اقرأ خصمك",
+        "القنبلة",
+        "مين أقرب",
+        "من أول نغمة",
+        "لا تحرقها",
+        "رسالة من المسافر",
+      ]);
+      expect(row(/لا تحرقها/)).toHaveTextContent(/قريب.*عالم الأكل/);
+      expect(row(/رسالة من المسافر/)).toHaveTextContent(/قريب.*عالم الدول/);
+      expect(row(/من أول نغمة/)).not.toHaveTextContent("قريب");
+      expect(screen.queryByTestId("story-soon")).toBeNull();
+      fireEvent.click(row(/لا تحرقها/));
+      expect(screen.getByTestId("story-soon")).toHaveTextContent("قريب");
+      fireEvent.click(row(/من أول نغمة/));
+      expect(screen.queryByTestId("story-soon")).toBeNull();
+    });
+
+    it("stays out of the hero's TV", () => {
+      announce("upcoming", "upcoming");
+      renderHome();
+      const list = screen.getByTestId("home-challenges");
+      for (const name of ["لا تحرقها", "رسالة من المسافر"])
+        for (const found of screen.getAllByText(name))
+          expect(list).toContainElement(found);
+    });
+
+    it("stays out while its World is hidden or missing", () => {
+      announce("hidden", "upcoming");
+      mocks.worlds = mocks.worlds.filter(({ slug }) => slug !== COUNTRIES);
+      renderHome();
+      expect(names()).toEqual([
+        "اقرأ خصمك",
+        "القنبلة",
+        "مين أقرب",
+        "من أول نغمة",
+      ]);
+    });
+
+    it("is listed once and without the tag when its World opens", () => {
+      announce("available", "upcoming");
+      renderHome();
+      expect(names().filter((name) => name === "لا تحرقها")).toHaveLength(1);
+      expect(row(/لا تحرقها/)).not.toHaveTextContent("قريب");
+      expect(names().at(-1)).toBe("رسالة من المسافر");
+    });
+  });
+
+  it("draws both teams in the stories of the two on their way", () => {
+    for (const slug of ["la-tahriqha", "travel-call"]) {
+      const drawn = CHALLENGE_STORIES[slug].map((beat) => beat.drawing).join();
+      expect(drawn).toContain("--team-1-base");
+      expect(drawn).toContain("--team-2-base");
+    }
   });
 
   it("plays the story of the one pressed", async () => {
