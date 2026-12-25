@@ -379,7 +379,7 @@ export function ChallengePreflight({
             {cancelling ? "نرجع للوحة…" : "ارجع للوحة"}
           </button>
         </div>
-        <div className="flex flex-col items-center gap-1.5 max-sm:sticky max-sm:bottom-0 max-sm:z-10 max-sm:bg-[linear-gradient(transparent,var(--look-page)_24%)] max-sm:pb-3 max-sm:pt-6">
+        <div className="flex flex-col items-center gap-1.5 max-sm:sticky max-sm:bottom-0 max-sm:z-10 max-sm:bg-[linear-gradient(transparent,var(--look-ground)_24%)] max-sm:pb-3 max-sm:pt-6">
           <span
             data-testid="preflight-start-status"
             className="text-small font-bold text-[color:var(--look-on-soft)]"

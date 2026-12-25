@@ -22,7 +22,7 @@
   --shell-team: var(--look-surface);
   --shell-line: transparent;
   --shell-chip: var(--look-surface-3);
-  background: var(--look-page);
+  background: var(--look-ground);
 }
 
 /* Under the strips the stage is the page itself, not a card laid on it. */

@@ -1,9 +1,15 @@
 "use client";
 
-import { useRef, type PointerEvent, type ReactNode } from "react";
+import {
+  useRef,
+  type CSSProperties,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import type { TeamSlot } from "@/lib/team-identity";
 import { knownWorldColour } from "@/lib/world-colour";
 import { cn } from "@/lib/utils";
+import look from "@/components/look/look.module.css";
 import sideways from "../match/components/phone-sideways.module.css";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { TeamMascot } from "../match/components/stage/team-mascot";
@@ -38,10 +44,11 @@ function PhonePanel({ children }: { children: ReactNode }) {
   const glow = knownWorldColour("الأغاني");
   return (
     <div
-      className="box-border w-full flex-none rounded-[20px] px-4 pb-[clamp(6px,1.2dvh,12px)] pt-[clamp(4px,0.9dvh,10px)]"
-      style={{
-        background: `radial-gradient(80% 90% at 50% 50%, ${glow}, transparent) var(--look-page)`,
-      }}
+      className={cn(
+        look.glow,
+        "box-border w-full flex-none rounded-[20px] bg-[color:var(--look-ground)] [background-image:var(--look-light)] px-4 pb-[clamp(6px,1.2dvh,12px)] pt-[clamp(4px,0.9dvh,10px)]",
+      )}
+      style={{ "--look-glow": glow } as CSSProperties}
     >
       {children}
     </div>

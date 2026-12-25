@@ -69,6 +69,25 @@ describe("look stage", () => {
   });
 });
 
+describe("one light for every page", () => {
+  const read = (path: string) =>
+    readFileSync(`src/${path}`, "utf8");
+
+  it("the home page and the stage draw the same definition", () => {
+    expect(CSS_LOOK.match(/--look-light:/g)).toHaveLength(1);
+    expect(CSS_LOOK).toMatch(/\.stage,\s*\.glow \{\s*--look-light:/);
+    const stage = CSS_LOOK.match(/\n\.stage \{[^}]*\}/)![0];
+    expect(stage).toMatch(/background-image:\s*var\(--look-light\)/);
+    const home = read("features/worlds/components/home/home-worlds.module.css");
+    expect(home).toContain("background: var(--look-light)");
+    expect(home).not.toContain("radial-gradient");
+  });
+
+  it("stays behind the top of a long page instead of stretching down it", () => {
+    expect(CSS_LOOK).toMatch(/closest-side at 50% min\(44%, \d+px\)/);
+  });
+});
+
 describe("what the review of the shared pieces found", () => {
   it("LookStage works without a glow", () => {
     const { container } = render(<LookStage>داخل</LookStage>);
@@ -79,7 +98,7 @@ describe("what the review of the shared pieces found", () => {
 
   it("the page stays dark in a browser that cannot mix the glow", () => {
     const stage = CSS_LOOK.match(/\.stage \{[^}]*\}/)![0];
-    expect(stage).toMatch(/background-color: var\(--look-page\);/);
+    expect(stage).toMatch(/background-color: var\(--look-ground\);/);
     expect(stage).not.toMatch(/\bbackground:/);
   });
 

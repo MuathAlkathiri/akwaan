@@ -355,7 +355,7 @@ export function ChallengeResultCanvas({
               <div
                 data-testid="challenge-result-match-score"
                 className={cn(
-                  "box-border flex flex-col items-center gap-1 rounded-[22px] bg-[var(--look-surface-2)] px-6 pb-3 pt-2",
+                  "box-border flex flex-col items-center gap-1 rounded-[22px] bg-[var(--look-surface-3)] px-6 pb-3 pt-2",
                   styles.resultRise,
                 )}
                 style={{ animationDelay: "420ms" }}

@@ -50,7 +50,7 @@ export function ChallengeContextStrip({
     <header
       data-testid="challenge-context-strip"
       className={cn(
-        "flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[20px] bg-[var(--look-surface-2)] px-6 py-3 text-white",
+        "flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-[20px] bg-[var(--look-surface-3)] px-6 py-3 text-white",
         className,
       )}
     >
