@@ -198,8 +198,6 @@ interface EngineController {
   phase: EnginePhase;
   recognition?: SpeechRecognitionLike;
   skip?: () => void;
-  /** Ask a one-sentence engine to end now; see `endSentenceEngine`. */
-  finish?: () => void;
   retired: boolean;
   pendingStart: boolean;
   stopSafetyTimer?: number;
@@ -258,12 +256,6 @@ export function useVoiceInput({
   start: () => void;
   stop: (nextState?: VoiceInputState) => void;
   toggleMute: () => void;
-  /**
-   * Ask the engine to call the sentence in progress finished. Its own result
-   * still arrives through `onFinalTranscript`. Only an engine that hears one
-   * sentence at a time (iPhone) is asked; one that stays open is left alone.
-   */
-  finishSentence: () => void;
   /** Measurements of the last reading handed over; see `VoiceAttemptMeta`. */
   meta: () => VoiceAttemptMeta | undefined;
   /** The mic as it stands now; see `VoiceMicStatus`. */
@@ -396,7 +388,6 @@ export function useVoiceInput({
       ctrl.phase = "off";
       ctrl.recognition = undefined;
       ctrl.skip = undefined;
-      ctrl.finish = undefined;
       ctrl.retired = false;
       const shouldStart = ctrl.pendingStart;
       ctrl.pendingStart = false;
@@ -443,8 +434,7 @@ export function useVoiceInput({
         ctrl.phase = "stopping";
         ctrl.retired = true;
         ctrl.skip = undefined;
-        ctrl.finish = undefined;
-        // Ignore future results/errors from the retiring engine, but KEEP
+          // Ignore future results/errors from the retiring engine, but KEEP
         // `onend` attached so we know when the browser has released the mic.
         recognition.onresult = null;
         recognition.onerror = null;
@@ -636,7 +626,6 @@ export function useVoiceInput({
         forgetSentence();
         if (midSentence) endSentenceEngine();
       };
-      ctrl.finish = endSentenceEngine;
     }
 
     recognition.onaudiostart = () => {
@@ -749,7 +738,6 @@ export function useVoiceInput({
         ctrl.retired = true;
       }
       ctrl.skip = undefined;
-      ctrl.finish = undefined;
       recognition.onresult = null;
       recognition.onerror = null;
       recognition.onaudiostart = null;
@@ -977,7 +965,6 @@ export function useVoiceInput({
       const rec = ctrl.recognition;
       ctrl.recognition = undefined;
       ctrl.skip = undefined;
-      ctrl.finish = undefined;
       ctrl.phase = "off";
       if (rec) {
         rec.onresult = null;
@@ -996,14 +983,21 @@ export function useVoiceInput({
   const toggleMute = useCallback(() => {
     // A tap on the mic is the player asking for it: every count of past
     // failures starts again, including a refusal that had been believed.
-    const retry = !mutedRef.current && gaveUp();
+    const retry =
+      !mutedRef.current &&
+      (gaveUp() ||
+        (autoListenRef.current && stateRef.current === "permission-denied"));
     refusalsRef.current = 0;
     emptyEndsRef.current = 0;
     transientErrorsRef.current = 0;
     stop("idle");
-    // A mic that gave up after engine errors is not listening, so muting it
-    // would mean nothing: the tap asks it to try again, and listening resumes.
-    if (retry) return;
+    // A mic that gave up or was refused is not listening, so muting it would
+    // mean nothing: the tap asks it to try again. It starts from the tap itself,
+    // because a phone may allow the microphone only in answer to a touch.
+    if (retry) {
+      startRef.current();
+      return;
+    }
     setMuted((current) => !current);
     // `gaveUp` reads refs only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1049,7 +1043,6 @@ export function useVoiceInput({
     }),
     [],
   );
-  const finishSentence = useCallback(() => ctrlRef.current.finish?.(), []);
 
   return {
     state,
@@ -1058,7 +1051,6 @@ export function useVoiceInput({
     start,
     stop,
     toggleMute,
-    finishSentence,
     meta,
     micStatus,
   };

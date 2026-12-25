@@ -260,7 +260,7 @@ const VOICE_MESSAGES: Partial<Record<BombVoiceState, string>> = {
   // need.
   "no-speech": "ما سمعت شي… قول إجابتك وأنا أسمعك.",
   "permission-denied":
-    "لم يتم السماح باستخدام الميكروفون. فعّل الإذن أو استخدم الكتابة.",
+    "المايك ما انسمح له. اضغط المايك واسمح له، أو اكتب إجابتك.",
   unsupported: "التعرّف الصوتي غير مدعوم في هذا المتصفح. استخدم الكتابة.",
   reconnecting: "جارٍ إعادة الاتصال. سيتاح الميكروفون بعد الاتصال.",
   error: "المايك وقف — اضغط عشان يرجع",
@@ -296,6 +296,8 @@ interface PendingCommand {
   /** Identity of this send, so an answer to an older one is never read as its. */
   token: object;
   kind: "answer" | "skip";
+  /** Said rather than typed: the field is not part of this send. */
+  spoken: boolean;
   text?: string;
   /** The runtime revision this phone held when it sent. */
   revision: number;
@@ -327,6 +329,9 @@ export function BombGameplayPanel({
   // all converge on `submitAnswer`, so closing the window there closes it for
   // all three at once — no second guard in the voice hook.
   const [sending, setSending] = useState(false);
+  // Only a typed answer closes the field: the mic also hears the room, and its
+  // tries must not take the keyboard from a player who is typing.
+  const [typedSending, setTypedSending] = useState(false);
   const answerInputRef = useRef<HTMLInputElement>(null);
   const sendingRef = useRef(false);
   // The one command in flight. Its verdict comes from its own acknowledgement,
@@ -463,6 +468,7 @@ export function BombGameplayPanel({
     // the next one.
     queuedRef.current = undefined;
     setSending(false);
+    setTypedSending(false);
     clearMissedTimer();
     setNotice(undefined);
     setMissed(undefined);
@@ -490,6 +496,7 @@ export function BombGameplayPanel({
       pendingRef.current = undefined;
       sendingRef.current = false;
       setSending(false);
+      setTypedSending(false);
       clearMissedTimer();
       setNotice(outcome);
       const heardText =
@@ -516,7 +523,8 @@ export function BombGameplayPanel({
       }
       // Disabling the field closed the phone keyboard; a player who has to
       // try again should not have to tap the field to get it back.
-      if (outcome) window.setTimeout(() => answerInputRef.current?.focus(), 0);
+      if (outcome && !pending?.spoken)
+        window.setTimeout(() => answerInputRef.current?.focus(), 0);
       // The next spoken try, if one came in meanwhile, goes now. A move of the
       // question clears the queue before this runs, so it never answers the
       // wrong item.
@@ -563,7 +571,11 @@ export function BombGameplayPanel({
 
   /** Follows one send to the server's answer, and only that send. */
   const follow = useCallback(
-    (kind: "answer" | "skip", text?: string): GameplayCommandDelivery => {
+    (
+      kind: "answer" | "skip",
+      spoken: boolean,
+      text?: string,
+    ): GameplayCommandDelivery => {
       const token = {};
       const sentRoundId = roundId;
       const sentItemIndex = itemIndex;
@@ -572,6 +584,7 @@ export function BombGameplayPanel({
       pendingRef.current = {
         token,
         kind,
+        spoken,
         ...(text ? { text } : {}),
         revision: runtime.revision,
       };
@@ -643,6 +656,7 @@ export function BombGameplayPanel({
       }
       sendingRef.current = true;
       setSending(true);
+      setTypedSending(!spoken);
       setNotice(undefined);
       // The speech engine's runners-up travel with the answer, and the server
       // judges them against the authored list — the phone never learns what is
@@ -671,7 +685,7 @@ export function BombGameplayPanel({
               clientJson,
             },
           },
-          follow("answer", trimmed),
+          follow("answer", spoken, trimmed),
         );
       } catch {
         // The connection refuses to send while it is down, and says so by
@@ -679,7 +693,7 @@ export function BombGameplayPanel({
         release("not-sent");
         return;
       }
-      setAnswer("");
+      if (!spoken) setAnswer("");
     },
     [answerEnabled, follow, gameplayCommand, itemIndex, roundId, release],
   );
@@ -718,7 +732,7 @@ export function BombGameplayPanel({
         gameplayCommand(
           "gameplay-command",
           { roundId, commandType: "skip", payload: { itemIndex, via, clientJson } },
-          follow("skip"),
+          follow("skip", via === "voice"),
         );
       } catch {
         release("not-sent");
@@ -1003,7 +1017,7 @@ export function BombGameplayPanel({
         }}
         onSubmit={submit}
         inputRef={answerInputRef}
-        inputDisabled={!answerEnabled || sending}
+        inputDisabled={!answerEnabled || typedSending}
         submitDisabled={
           !canSubmit || sending || !answer.trim() || connection !== "connected"
         }
