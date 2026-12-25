@@ -68,6 +68,8 @@ describe("the page a Match screen stands on", () => {
     `screen=result&${RYO}`,
     `screen=result&${RYO}&variant=tie`,
     "screen=result&mechanic=bomb",
+    "screen=challenge&mechanic=bomb",
+    "screen=challenge&mechanic=closest",
     "screen=challenge&mechanic=first-note",
     "screen=challenge&mechanic=marhala",
     "screen=challenge&mechanic=laqatha",
@@ -84,7 +86,7 @@ describe("the page a Match screen stands on", () => {
 
   it.each([
     "screen=board",
-    "screen=challenge&mechanic=bomb",
+    "screen=challenge&mechanic=rakkibha",
     "screen=waiting",
   ])("stays light around the others: %s", (query) => {
     open(query);
@@ -144,13 +146,21 @@ describe("the gap between two phases never flashes the other page", () => {
     },
   );
 
+  it.each(["bomb", "closest"])(
+    "%s stays charcoal between two questions",
+    (key) => {
+      gap(key, "recurring");
+      expect(darkPage()).toBe(true);
+    },
+  );
+
   it("any challenge stays charcoal between its lobby and its count", () => {
-    gap("bomb", "initial");
+    gap("rakkibha", "initial");
     expect(darkPage()).toBe(true);
   });
 
   it("a challenge played on the light page waits on it too", () => {
-    gap("bomb", "recurring");
+    gap("rakkibha", "recurring");
     expect(darkPage()).toBe(false);
   });
 });

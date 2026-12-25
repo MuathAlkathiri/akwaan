@@ -1,0 +1,19 @@
+[
+  "features/live-game-session/components/bomb-gameplay-panel.tsx",
+  "features/live-game-session/components/bomb-holder-setup.tsx",
+  "features/live-game-session/components/bomb-phone-screen.tsx",
+  "features/live-game-session/components/bomb-tv-screen.tsx",
+  "features/live-game-session/components/bomb-view-model.ts",
+  "features/live-game-session/match/components/bomb-result-recap.tsx",
+  "features/live-game-session/match/components/stage/bomb-dial.tsx",
+  "features/live-game-session/match/components/stage/bomb-stage.module.css",
+  "features/live-game-session/components/closest-colour-part.tsx",
+  "features/live-game-session/components/closest-gameplay-panel.tsx",
+  "features/live-game-session/components/closest-look.module.css",
+  "features/live-game-session/components/closest-phone-screen.tsx",
+  "features/live-game-session/components/closest-tv-screen.tsx",
+  "features/live-game-session/components/closest-view-model.ts",
+  "features/live-game-session/components/voice-mimic-recorder.tsx",
+  "features/live-game-session/match/components/closest-result-recap.tsx",
+  "features/live-game-session/components/bomb-look.module.css"
+]

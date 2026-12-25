@@ -273,7 +273,7 @@ function VoiceMimicReferenceAudio({
   return (
     <div
       data-testid="voice-mimic-reference-audio"
-      className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-1.5 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-brand-lavender px-5 py-2.5 text-center"
+      className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-1.5 rounded-[20px] bg-[var(--look-lavender-soft)] px-5 py-2.5 text-center text-[color:var(--look-ink)]"
     >
       <audio
         ref={audioRef}
@@ -287,14 +287,14 @@ function VoiceMimicReferenceAudio({
           setIsPlaying(false);
         }}
       />
-      <div className="flex items-center gap-2 font-display text-body font-extrabold text-[hsl(var(--brand-navy))]">
+      <div className="flex items-center gap-2 font-display text-body font-extrabold text-[color:var(--look-ink)]">
         <Volume2 className="size-5" aria-hidden />
         <span>المقطع المطلوب تقليده</span>
       </div>
       {!stopped && (
         <p
           data-testid="voice-mimic-listen-status"
-          className="font-display text-h3 font-extrabold text-[hsl(var(--brand-navy))]"
+          className="font-display text-h3 font-extrabold text-[color:var(--look-ink)]"
         >
           {turnTeamName && !judgingTeamName && (
             <span className="me-1.5">دور {turnTeamName}:</span>
@@ -314,7 +314,7 @@ function VoiceMimicReferenceAudio({
         </p>
       )}
       {hasError ? (
-        <p className="text-small font-bold text-red-600">
+        <p className="text-small font-bold text-[color:var(--look-wrong)]">
           تعذّر تشغيل المقطع المرجعي
         </p>
       ) : (
@@ -325,7 +325,7 @@ function VoiceMimicReferenceAudio({
             size="sm"
             onClick={replay}
             data-testid="voice-mimic-reference-replay-shared"
-            className="flex items-center gap-1.5 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-extrabold text-[hsl(var(--brand-navy))] hover:bg-[hsl(var(--brand-gold))]/90"
+            className="flex items-center gap-1.5 rounded-full border-0 bg-[var(--look-gold)] font-extrabold text-[color:var(--look-ink)] hover:bg-[var(--look-gold)]"
           >
             <RotateCcw className="size-4" aria-hidden />
             إعادة تشغيل الصوت
@@ -336,7 +336,7 @@ function VoiceMimicReferenceAudio({
             size="sm"
             onClick={togglePlay}
             data-testid="voice-mimic-reference-toggle-shared"
-            className="flex items-center gap-1.5 font-bold text-[hsl(var(--brand-navy))]"
+            className="flex items-center gap-1.5 font-bold text-[color:var(--look-ink)]"
           >
             {isPlaying ? (
               <>
@@ -1162,9 +1162,9 @@ export function ClosestGameplayPanel({
                       ? { "data-colour": pictureGrey ? "grey" : "shown" }
                       : {})}
                     className={cn(
-                      "box-border block w-full rounded-[26px]",
+                      "box-border block w-full rounded-[26px] bg-[var(--look-cream)]",
                       form === "hue" ? "max-h-[400px]" : "max-h-[330px]",
-                      "border-[3px] border-[hsl(var(--brand-navy))] bg-white object-contain shadow-[6px_7px_0_hsl(var(--brand-navy))] transition-[filter] duration-500 motion-reduce:transition-none",
+                      "object-contain transition-[filter] duration-500 motion-reduce:transition-none",
                       form === "hue" && pictureGrey && "grayscale",
                     )}
                   />
@@ -1233,13 +1233,13 @@ export function ClosestGameplayPanel({
         <span
           role="img"
           aria-label="لونكم"
-          className="block size-9 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))]"
+          className="box-border block size-10 rounded-full border-4 border-[color:var(--look-lavender-soft)]"
           style={{ background: hueColour(ownSubmittedValue) }}
         />
       ) : form === "line" && item?.slider ? (
-        <span dir="ltr" className="relative block h-[18px] w-40 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-white">
+        <span dir="ltr" className="relative block h-[18px] w-40 rounded-full bg-[var(--look-lavender-soft)]">
           <i
-            className="absolute -top-2 block size-[30px] -translate-x-1/2 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))]"
+            className="absolute -top-2 block size-[30px] -translate-x-1/2 rounded-full border-4 border-white bg-[var(--look-purple)]"
             style={{
               left: `${Math.max(0, Math.min(100, ((ownSubmittedValue - item.slider.min) / (item.slider.max - item.slider.min)) * 100))}%`,
             }}
@@ -1263,7 +1263,7 @@ export function ClosestGameplayPanel({
             data-testid="closest-phone-voice"
             className="box-border flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[clamp(12px,2.8dvh,22px)]"
           >
-            <h1 className="m-0 mt-2 flex-none text-center font-play text-[28px] font-bold leading-10">
+            <h1 className="m-0 mt-2 flex-none text-center text-[30px] font-normal leading-10 [font-family:var(--look-title-font)]">
               {CLOSEST_COPY.yourTurn}
             </h1>
             <div className="flex min-h-0 flex-1 flex-col" data-testid="closest-answer-controls">
@@ -1325,7 +1325,7 @@ export function ClosestGameplayPanel({
                   part={colourPart}
                   hue={chosen ? Number(estimate) : null}
                   label={pictureAlt}
-                  className="box-border rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white"
+                  className="box-border rounded-[20px]"
                 />
               ),
             }

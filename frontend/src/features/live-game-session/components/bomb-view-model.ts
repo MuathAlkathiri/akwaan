@@ -183,7 +183,8 @@ export function forName(name: string): string {
 
 /** «القنبلة راحت للفريق الثاني». */
 export function bombWentToLine(teamName: string): string {
-  return `القنبلة راحت ${forName(teamName)}`;
+  // One line beside the title: a long name leaves no room for the bomb's own.
+  return `${teamName.length > 12 ? "" : "القنبلة "}راحت ${forName(teamName)}`;
 }
 
 /** «ساعتهم وقفت على 21». */

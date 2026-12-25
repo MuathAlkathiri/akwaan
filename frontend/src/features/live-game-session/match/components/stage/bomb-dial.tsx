@@ -2,11 +2,14 @@
 
 import look from "@/components/look/look.module.css";
 import { cn } from "@/lib/utils";
+import boom from "./bomb-stage.module.css";
 import styles from "./stage.module.css";
 
 const NAVY = "hsl(var(--brand-navy))";
 const GOLD = "hsl(var(--brand-gold))";
 const CORAL = "#FF7B6B";
+/** The light edge that lifts the dark bomb off the charcoal page. */
+const EDGE = "var(--look-cream)";
 /** The ring's circumference (r = 36). */
 const RING = 2 * Math.PI * 36;
 
@@ -90,6 +93,13 @@ export function BombDial({
           <path
             d="M74 26Q84 10 98 14"
             fill="none"
+            stroke={EDGE}
+            strokeWidth="11"
+            strokeLinecap="round"
+          />
+          <path
+            d="M74 26Q84 10 98 14"
+            fill="none"
             stroke={NAVY}
             strokeWidth="6"
             strokeLinecap="round"
@@ -102,14 +112,23 @@ export function BombDial({
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          <rect x="56" y="20" width="24" height="16" rx="5" fill={NAVY} />
+          <rect
+            x="56"
+            y="20"
+            width="24"
+            height="16"
+            rx="5"
+            fill={NAVY}
+            stroke={EDGE}
+            strokeWidth="3"
+          />
           <circle
             cx="62"
             cy="72"
             r="46"
             fill={NAVY}
-            stroke="#FFFFFF"
-            strokeWidth="3"
+            stroke={EDGE}
+            strokeWidth="3.5"
           />
           <circle
             cx="62"
@@ -142,27 +161,98 @@ export function BombDial({
   );
 }
 
-/** The burst's puffs around its middle: angle, distance and radius. */
-const PUFFS = [
-  [0, 92, 44],
-  [38, 96, 40],
-  [76, 90, 46],
-  [115, 96, 41],
-  [152, 92, 45],
-  [190, 97, 39],
-  [228, 91, 46],
-  [266, 96, 40],
-  [304, 92, 45],
-  [335, 97, 38],
+/** The bomb alone, with no clock on it: who will hold it, before the start. */
+export function BombMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="8 -4 112 124"
+      aria-hidden
+      data-testid="bomb-mark"
+      className={cn("flex-none overflow-visible", className)}
+    >
+      <path
+        d="M74 26Q84 10 98 14"
+        fill="none"
+        stroke={EDGE}
+        strokeWidth="13"
+        strokeLinecap="round"
+      />
+      <g fill={NAVY} stroke={EDGE} strokeWidth="4">
+        <rect x="56" y="20" width="24" height="16" rx="5" />
+        <circle cx="62" cy="72" r="46" />
+      </g>
+      <path
+        d="M74 26Q84 10 98 14"
+        fill="none"
+        stroke={NAVY}
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M34 66a28 28 0 0 1 18 -20"
+        fill="none"
+        stroke={GOLD}
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      <path
+        className={styles.spark}
+        d="M102 -2Q104 11 117 13Q104 15 102 28Q100 15 87 13Q100 11 102 -2Z"
+        fill={GOLD}
+        stroke={NAVY}
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/** The fireball's layers, from the smoke behind to the light in the middle. */
+const FIRE = [
+  {
+    fill: "#4B4466",
+    puffs: [
+      [244, 177, 40], [203, 226, 30], [138, 239, 46], [78, 211, 34], [52, 154, 40],
+      [72, 96, 30], [128, 62, 46], [195, 70, 34], [240, 115, 40],
+    ],
+  },
+  {
+    fill: "#F0564A",
+    puffs: [
+      [220, 156, 42], [199, 196, 34], [155, 214, 46], [109, 202, 42], [82, 166, 34],
+      [87, 122, 46], [121, 91, 42], [169, 88, 34], [208, 114, 46], [150, 150, 78],
+    ],
+  },
+  {
+    fill: "#F5A742",
+    puffs: [
+      [190, 170, 34], [163, 191, 28], [128, 187, 38], [106, 162, 34], [110, 130, 28],
+      [137, 109, 38], [172, 113, 34], [194, 138, 28], [150, 150, 58],
+    ],
+  },
+  {
+    fill: "#FFE7AE",
+    puffs: [
+      [175, 155, 24], [162, 171, 30], [139, 172, 24], [125, 156, 30], [129, 136, 24],
+      [149, 126, 30], [170, 135, 24], [150, 150, 38],
+    ],
+  },
 ] as const;
 
-const puff = ([angle, far, radius]: (typeof PUFFS)[number], scale: number) => ({
-  cx: Math.round(150 + Math.cos((angle * Math.PI) / 180) * far * scale),
-  cy: Math.round(150 + Math.sin((angle * Math.PI) / 180) * far * scale),
-  r: Math.round(radius * scale),
-});
+/** What flies out of it: angle, distance, length, thickness and colour. */
+const SPARKS = [
+  [12, 280, 22, 10, "#EFCF8E"],
+  [58, 276, 14, 12, "#FF6B5E"],
+  [97, 282, 24, 9, "#F7F4ED"],
+  [141, 278, 13, 13, "#EFCF8E"],
+  [188, 284, 20, 10, "#FF6B5E"],
+  [229, 276, 15, 12, "#EFCF8E"],
+  [268, 280, 26, 9, "#F7F4ED"],
+  [312, 278, 14, 14, "#FF6B5E"],
+  [338, 283, 18, 10, "#EFCF8E"],
+] as const;
 
-/** «بوووم!»: a cloud of red and gold where the bomb went off. */
+/** «بوووم!»: a soft ball of fire and smoke where the bomb went off. */
 export function BoomBurst({
   size = 330,
   className,
@@ -173,7 +263,7 @@ export function BoomBurst({
   return (
     <div
       data-testid="bomb-boom"
-      className={cn("relative", styles.boom, className)}
+      className={cn("relative [container-type:inline-size]", className)}
       style={{ width: size, height: size }}
     >
       <svg
@@ -181,35 +271,67 @@ export function BoomBurst({
         aria-hidden
         className="size-full overflow-visible"
       >
-        {/* The dark edge first, so the puffs read as one drawn cloud. */}
-        <g fill={NAVY} stroke={NAVY} strokeWidth="12">
-          {PUFFS.map((item) => (
-            <circle key={item[0]} {...puff(item, 1)} />
-          ))}
-        </g>
-        <g fill={CORAL}>
-          <circle cx="150" cy="150" r="96" />
-          {PUFFS.map((item) => (
-            <circle key={item[0]} {...puff(item, 1)} />
-          ))}
-        </g>
-        <g fill={GOLD}>
-          <circle cx="150" cy="150" r="74" />
-          {PUFFS.map((item) => (
-            <circle key={item[0]} {...puff(item, 0.74)} />
-          ))}
-        </g>
+        {SPARKS.map(([angle, x, width, height, fill], index) => (
+          <g key={angle} transform={`rotate(${angle} 150 150)`}>
+            <rect
+              className={boom.fly}
+              style={{ animationDelay: `${index * 0.02}s` }}
+              x={x}
+              y={150 - height / 2}
+              width={width}
+              height={height}
+              rx={height / 2}
+              fill={fill}
+            />
+          </g>
+        ))}
+        {FIRE.map(({ fill, puffs }, index) => (
+          <g
+            key={fill}
+            fill={fill}
+            className={boom.puff}
+            style={{ animationDelay: `${index * 0.06}s` }}
+          >
+            {puffs.map(([cx, cy, r]) => (
+              <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />
+            ))}
+          </g>
+        ))}
       </svg>
-      <strong
-        className={cn(
-          look.call,
-          "absolute inset-0 flex -rotate-[7deg] items-center justify-center leading-none",
-        )}
-        style={{ fontSize: Math.round(size * 0.23) }}
-      >
-        بوووم!
-      </strong>
+      <span className="absolute inset-0 flex -rotate-[5deg] items-center justify-center">
+        <strong
+          className={cn(
+            look.call,
+            boom.word,
+            "whitespace-nowrap text-[23cqw] leading-none",
+          )}
+        >
+          بوووم!
+        </strong>
+      </span>
     </div>
+  );
+}
+
+/** The same fire, small and still: where the bomb went off, in a list. */
+export function BoomMark({ size = 34 }: { size?: number }) {
+  return (
+    <svg
+      viewBox="0 0 300 300"
+      width={size}
+      height={size}
+      aria-hidden
+      data-testid="bomb-result-boom"
+      className="flex-none"
+    >
+      {FIRE.map(({ fill, puffs }) => (
+        <g key={fill} fill={fill}>
+          {puffs.map(([cx, cy, r]) => (
+            <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} />
+          ))}
+        </g>
+      ))}
+    </svg>
   );
 }
 
