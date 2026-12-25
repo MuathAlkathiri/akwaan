@@ -585,9 +585,7 @@ export function LatPhoneBurn({
         )}
       >
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(2.3dvh,18px)]">
-          <span className={styles.pot}>
-            <BurntPot size={190} className="h-[min(190px,24dvh)] w-auto" />
-          </span>
+          <BurntPot size={190} className="h-[min(190px,24dvh)] w-auto" />
           <h1
             className={cn(
               PHONE_TITLE,

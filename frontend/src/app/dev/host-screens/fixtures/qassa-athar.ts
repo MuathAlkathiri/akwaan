@@ -328,4 +328,19 @@ export const qassaAthar: MechanicBenchFixture = {
       ],
     },
   },
+  resultVariants: {
+    // Two each, and one nobody found.
+    tie: {
+      winnerTeamId: null,
+      tie: true,
+      details: {
+        totals: { "team-a": 2, "team-b": 2 },
+        rounds: [
+          { roundIndex: 0, nameAr: "وحيد القرن", winnerTeamId: "team-a", points: 2, guessesUsed: 5, outcome: "won" },
+          { roundIndex: 1, nameAr: "الأخطبوط", winnerTeamId: null, points: 0, guessesUsed: 8, outcome: "exhausted" },
+          { roundIndex: 2, nameAr: "الجمل", winnerTeamId: "team-b", points: 2, guessesUsed: 4, outcome: "won" },
+        ],
+      },
+    },
+  },
 };

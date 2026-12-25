@@ -218,7 +218,7 @@ export function RyoResultRecap({
                             {item.correct ? "جاوبوا صح" : "جاوبوا غلط"}
                             <span
                               className={cn(
-                                "inline-flex size-5 items-center justify-center rounded-full",
+                                "inline-flex size-5 items-center justify-center rounded-full text-[color:var(--look-ink)]",
                                 item.correct ? "bg-sem-success" : "bg-sem-error",
                               )}
                             >

@@ -268,7 +268,7 @@ export function QassaAtharTable({
           role="row"
           data-testid={`qassa-athar-row-${number}`}
           data-kind="timeout"
-          className="box-border flex min-w-0 items-center gap-2.5 rounded-xl bg-white/[0.08] px-3 text-[20px] font-bold"
+          className="box-border flex min-w-0 items-center gap-2.5 rounded-xl bg-[color-mix(in_srgb,var(--look-on)_15%,transparent)] px-3 text-[20px] font-bold"
           style={{ gridRow, gridColumn: "2 / -1" }}
         >
           <TeamDot slot={slotOf(row.teamId)} size={15} />
@@ -300,7 +300,7 @@ export function QassaAtharTable({
         key={`e-${number}`}
         aria-hidden
         data-testid={`qassa-athar-empty-${number}`}
-        className="box-border min-w-0 rounded-xl bg-white/[0.06]"
+        className="box-border min-w-0 rounded-xl bg-[color-mix(in_srgb,var(--look-on)_12%,transparent)]"
         style={{ gridRow, gridColumn: "2 / -1" }}
       />,
     ];
@@ -343,7 +343,7 @@ export function QassaAtharTable({
               "box-border flex min-w-0 items-center justify-center rounded-2xl text-center text-[21px] font-normal leading-[27px] [font-family:var(--look-title-font)]",
               current
                 ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
-                : "bg-white/[0.08] text-[color:var(--look-lavender)]",
+                : "bg-[color-mix(in_srgb,var(--look-on)_15%,transparent)] text-[color:var(--look-lavender)]",
               passed && "line-through opacity-60",
             )}
             style={{
