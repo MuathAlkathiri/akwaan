@@ -1,0 +1,16 @@
+/*
+ * One phone in the middle of the charcoal page. A challenge plays on cream, as
+ * the Match's phones do; the pages around it (the dare, a brief, the result)
+ * let the charcoal and its glow through, and turn their text light.
+ */
+.frame {
+  --look-on: var(--look-ink);
+  --look-on-soft: #4a4668;
+  color: var(--look-on);
+  background: var(--look-cream);
+}
+.frame:has([data-trial-page="dark"]) {
+  --look-on: #ffffff;
+  --look-on-soft: var(--look-lavender-soft);
+  background: transparent;
+}

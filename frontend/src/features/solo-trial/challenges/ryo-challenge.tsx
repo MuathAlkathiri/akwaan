@@ -132,7 +132,7 @@ function RyoRound({
             <li
               key={option.id}
               className={cn(
-                "rounded-xl border-2 border-brand-navy bg-white px-2.5 font-question text-[16px] font-bold leading-[30px]",
+                "rounded-xl bg-[var(--look-lavender-soft)] px-3 font-question text-[16px] font-bold leading-[32px]",
                 compact &&
                   "[@media(max-height:720px)]:text-[15px] [@media(max-height:720px)]:leading-6",
               )}
@@ -143,7 +143,7 @@ function RyoRound({
         </ul>
       }
       line={
-        <p className="m-0 rounded-2xl border-[2.5px] border-brand-navy bg-brand-lavender px-4 py-1 text-center text-[19px] font-medium leading-8">
+        <p className="m-0 rounded-2xl bg-[var(--look-lavender-soft)] px-4 py-1 text-center text-[19px] font-medium leading-8">
           «<BidiText>{turn.opponentLine}</BidiText>»
         </p>
       }

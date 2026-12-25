@@ -51,8 +51,8 @@ function Points({
       <strong
         data-testid={testId}
         className={cn(
-          "min-w-[52px] rounded-xl border-[2.5px] border-brand-navy px-2 text-center text-[21px] font-bold leading-[32px]",
-          value > 0 ? "bg-brand-mint" : "bg-white",
+          "min-w-[52px] rounded-xl px-2 text-center text-[22px] font-extrabold leading-[36px] [font-family:var(--look-number-font)]",
+          value > 0 ? "bg-[var(--look-right)] text-white" : "bg-[var(--look-lavender-soft)]",
         )}
       >
         <bdi dir="ltr">{signedPoint(value)}</bdi>
