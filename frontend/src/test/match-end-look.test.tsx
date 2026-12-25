@@ -18,6 +18,7 @@ import { HostScreensBench } from "@/app/dev/host-screens/bench";
 import { LiveSessionClockContext } from "@/features/live-game-session/hooks/live-session-clock-context";
 import { LiveSessionContext } from "@/features/live-game-session/hooks/live-session-context";
 import { MatchEndPhone } from "@/features/live-game-session/match/components/match-end-phone";
+import { MobileGameplayShell } from "@/features/live-game-session/match/components/mobile-gameplay-shell";
 import { UnifiedMatchComplete } from "@/features/live-game-session/match/components/unified-match-complete";
 import { resultTimeline, titlesTimeline } from "@/features/live-game-session/match/match-end";
 import type { MatchTitles } from "@/features/live-game-session/match/types";
@@ -285,6 +286,61 @@ describe("titles follow the server", () => {
     at(T.crownAt + 3000, tv);
     expect(screen.getByTestId("match-end-titles")).toBeInTheDocument();
     expect(screen.getByTestId(`match-title-${titles.awarded[0]!.key}`)).toBeInTheDocument();
+  });
+});
+
+describe("the bar at the top of a player's phone", () => {
+  /** The whole phone: the bar and the page under it. */
+  const whole = (participantId: string, teamId = "team-a") => (
+    <MobileGameplayShell participantId={participantId} turnAlert={false}>
+      {phone(participantId, teamId)}
+    </MobileGameplayShell>
+  );
+  const joined = (options?: Parameters<typeof snapshot>[0]) => ({
+    ...snapshot(options),
+    participants: [
+      { id: "p-a1", teamId: "team-a", displayName: "محمد" },
+      { id: "p-b1", teamId: "team-b", displayName: "خالد" },
+    ] as never[],
+  });
+
+  it.each([0, T.worldAt(2), T.rollAt, T.crownAt - 1])(
+    "carries the team and no score at %i ms, on either side",
+    (ms) => {
+      for (const [id, team, name] of [
+        ["p-a1", "team-a", "أسود الشمال"],
+        ["p-b1", "team-b", "صقور الرياض"],
+      ] as const) {
+        at(ms, whole(id, team), joined());
+        const shell = screen.getByTestId("mobile-gameplay-shell");
+        expect(screen.getByTestId("phone-frame-header")).toHaveTextContent(name);
+        expect(screen.queryByTestId("phone-frame-score")).toBeNull();
+        expect(shell.textContent).not.toMatch(/\d/);
+        cleanup();
+      }
+    },
+  );
+
+  it("brings the score at the crown, with the page's own result", () => {
+    const view = at(T.crownAt - 1, whole("p-b1", "team-b"), joined());
+    expect(screen.queryByTestId("phone-frame-score")).toBeNull();
+    expect(screen.queryByTestId("match-end-totals")).toBeNull();
+    view.go(T.crownAt);
+    // Own team first.
+    expect(screen.getByTestId("phone-frame-score")).toHaveTextContent("5 : 6");
+    expect(screen.getByTestId("match-end-totals")).toBeInTheDocument();
+  });
+
+  it("has the score at once on a phone reloaded after the crown", () => {
+    at(T.crownAt + 60_000, whole("p-a1"), joined());
+    expect(screen.getByTestId("phone-frame-score")).toHaveTextContent("6 : 5");
+  });
+
+  it("has the score at once when the Match carries no end time", () => {
+    const snap = joined();
+    snap.match.stage.enteredAt = "";
+    at(0, whole("p-a1"), snap);
+    expect(screen.getByTestId("phone-frame-score")).toHaveTextContent("6 : 5");
   });
 });
 
