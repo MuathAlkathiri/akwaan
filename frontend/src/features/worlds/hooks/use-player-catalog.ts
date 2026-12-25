@@ -6,6 +6,7 @@ import {
   fetchPlayableWorld,
   fetchPlayableWorlds,
 } from "../api/player-catalog.api";
+import type { PlayableWorld } from "../types";
 
 export const playerCatalogKeys = {
   worlds: ["player-catalog", "worlds"] as const,
@@ -29,11 +30,16 @@ export function usePlayableWorld(worldId?: string) {
  * that fetches this throws the player out of the game mid-Match. Any component a
  * phone can reach must pass `false`.
  */
-export function usePlayableWorlds(enabled = true) {
+export function usePlayableWorlds(
+  enabled = true,
+  /** Shown until the first answer; never kept, so it cannot outlive it. */
+  placeholderData?: PlayableWorld[],
+) {
   return useQuery({
     queryKey: playerCatalogKeys.worlds,
     queryFn: fetchPlayableWorlds,
     enabled,
+    placeholderData,
   });
 }
 

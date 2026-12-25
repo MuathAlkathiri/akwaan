@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { LegalSection, LegalShell } from "@/components/akwaan/legal-shell";
 import { SUPPORT_EMAIL } from "@/lib/support";
+import { pageMetadata } from "@/lib/page-metadata";
 
 const SECTIONS = [
   "حالات استرجاع المبلغ كاملًا",
@@ -8,10 +8,7 @@ const SECTIONS = [
   "تقديم الطلب ومعالجته",
 ] as const;
 
-export const metadata: Metadata = {
-  title: "سياسة الاسترجاع",
-  description: "شروط استرجاع مدفوعات جلسات أكوان الرقمية وطريقة تقديم الطلب ومدته.",
-};
+export const metadata = pageMetadata("/refund");
 
 export default function RefundPage() {
   return (

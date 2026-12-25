@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { SitePage } from "@/components/akwaan/site-page";
 import { LookTitle } from "@/components/look/look-title";
 import { FaqPriceAnswer } from "@/features/payments/components/faq-price-answer";
 import { priceAnswer } from "@/features/payments/components/price-answer";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "الأسئلة الشائعة",
-  description:
-    "أجوبة سريعة عن أكوان: كم لاعب تحتاج اللعبة، هل كل واحد يحتاج حساب، هل تشتغل على أي جوال، وش يصير لو انقطع أحد، وكم تطول المباراة.",
-};
+export const metadata = pageMetadata("/faq");
 
 const PRICE_QUESTION = "كم تكلفة أكوان؟";
 
