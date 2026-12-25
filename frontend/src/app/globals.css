@@ -1253,3 +1253,5 @@ html[dir="ltr"] {
 .akwaan-float-slot:focus-within .akwaan-float-y {
   animation-play-state: paused;
 }
+
+/* Temporary: proves that a frontend-only change skips the backend tests. */
