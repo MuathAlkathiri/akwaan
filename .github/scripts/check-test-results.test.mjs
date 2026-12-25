@@ -11,6 +11,7 @@ import {
   mkdtempSync,
   readFileSync,
   realpathSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -167,6 +168,7 @@ function run(t, { args, results = {}, known = {}, testFiles = [] }) {
   const root = temporaryFolder();
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const [name, content] of Object.entries(results)) {
+    if (content === undefined) continue;
     const text =
       typeof content === "string" ? content : JSON.stringify(content);
     write(
@@ -395,13 +397,22 @@ test("missing and unreadable reports fail the job", (t) => {
 /** A whole run in which everything passed, changed by the test that needs it. */
 function whole(
   t,
-  { results = {}, known = {}, jobs = {}, testFiles = [] } = {},
+  { results = {}, known = {}, jobs = {}, backend = "run", testFiles = [] } = {},
 ) {
-  const ended = { "backend-unit": "success", checks: "success", ...jobs };
-  const needs = Object.entries(ended).map(([name, result]) => [
-    name,
-    { result, outputs: {} },
-  ]);
+  const ended = {
+    scope: "success",
+    "backend-integration": "success",
+    "backend-unit": "success",
+    frontend: "success",
+    checks: "success",
+    ...jobs,
+  };
+  const needs = Object.entries(ended)
+    .filter(([, result]) => result)
+    .map(([name, result]) => [
+      name,
+      { result, outputs: name === "scope" && backend ? { backend } : {} },
+    ]);
   return run(t, {
     args: [
       "report",
@@ -413,6 +424,13 @@ function whole(
       "backend-integration-1.json": integration(report("jest", "ok")),
       "frontend-1.json": report("vitest", "ok"),
       ...results,
+      // A job that did not run left nothing behind.
+      ...(jobs["backend-unit"] === "skipped" && {
+        "backend-unit-1.json": undefined,
+      }),
+      ...(jobs["backend-integration"] === "skipped" && {
+        "backend-integration-1.json": undefined,
+      }),
     },
     known,
     testFiles: [
@@ -601,3 +619,202 @@ for (const result of ["failure", "cancelled", "skipped"]) {
     );
   });
 }
+
+const BACKEND_SKIPPED = {
+  "backend-unit": "skipped",
+  "backend-integration": "skipped",
+};
+
+test("the report passes without the backend when only the frontend changed, and says so", (t) => {
+  const ended = whole(t, { backend: "skip", jobs: BACKEND_SKIPPED });
+  assertGreen(ended);
+  for (const text of [ended.out, ended.summary]) {
+    assert.match(
+      text,
+      /backend was skipped because only the frontend changed/i,
+    );
+    assert.doesNotMatch(text, /did not run/);
+  }
+});
+
+test("a skipped backend gives no advice on its lists", (t) => {
+  const ended = whole(t, {
+    backend: "skip",
+    jobs: BACKEND_SKIPPED,
+    known: { "backend-unit": ["backend/src/gone.spec.ts › one"] },
+  });
+  assertGreen(ended);
+  assert.doesNotMatch(ended.out, /gone\.spec\.ts/);
+});
+
+test("the frontend is judged as strictly when the backend is skipped", (t) => {
+  assertRed(
+    whole(t, {
+      backend: "skip",
+      jobs: BACKEND_SKIPPED,
+      testFiles: ["frontend/src/lost.test.ts"],
+    }),
+    "RED: 1 problem,",
+    "frontend/src/lost.test.ts",
+  );
+  assertRed(
+    whole(t, {
+      backend: "skip",
+      jobs: { ...BACKEND_SKIPPED, frontend: "skipped" },
+    }),
+    "frontend: skipped",
+  );
+});
+
+test("a skipped backend that the scope job did not ask for fails the report", (t) => {
+  for (const backend of ["run", "", "SKIP"]) {
+    const ended = whole(t, { backend, jobs: BACKEND_SKIPPED });
+    assertRed(ended, "backend/src/ok.spec.ts");
+    assert.doesNotMatch(ended.out, /only the frontend changed/);
+  }
+});
+
+for (const result of ["failure", "cancelled", "skipped", undefined]) {
+  test(`a scope job that ended as «${result}» fails the report and excuses nothing`, (t) => {
+    const jobs = { ...BACKEND_SKIPPED, scope: result };
+    assertRed(
+      whole(t, { backend: "skip", jobs }),
+      `scope: ${result ?? "missing"}`,
+      "backend/src/ok.spec.ts",
+    );
+    // Also when everything else ran and passed.
+    assertRed(
+      whole(t, { backend: "", jobs: { scope: result } }),
+      "RED: 1 problem,",
+      `scope: ${result ?? "missing"}`,
+    );
+  });
+}
+
+for (const result of ["failure", "cancelled", undefined]) {
+  test(`a backend job that ended as «${result}» fails the report, also when it was to be skipped`, (t) => {
+    const ended = whole(t, {
+      backend: "skip",
+      jobs: { ...BACKEND_SKIPPED, "backend-unit": result },
+      results: { "backend-unit-1.json": undefined },
+    });
+    assertRed(ended, "backend/src/ok.spec.ts");
+  });
+}
+
+test("a test job that is missing fails the report, whatever results are there", (t) => {
+  assertRed(
+    whole(t, { jobs: { "backend-unit": undefined } }),
+    "RED: 1 problem,",
+    "backend-unit: missing",
+  );
+});
+
+/**
+ * Asks for the scope of a pull request: `change` edits a branch of a repository
+ * that has both workspaces, and GitHub's merge of it is checked out.
+ */
+function scopeOf(t, change, { base = "staging", merge = true, depth } = {}) {
+  const root = temporaryFolder();
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const origin = path.join(root, "origin");
+  mkdirSync(origin);
+  const git = (...args) =>
+    execFileSync(
+      "git",
+      ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args],
+      { cwd: origin, stdio: "pipe" },
+    );
+  const commit = (message) => {
+    git("add", "--all");
+    git("commit", "--quiet", "--allow-empty", `--message=${message}`);
+  };
+  git("init", "--quiet", "--initial-branch=base");
+  for (const file of [
+    "frontend/a.ts",
+    "backend/a.ts",
+    "backend/stays.ts",
+    "package-lock.json",
+    "README.md",
+  ]) {
+    write(path.join(origin, file), `${file}\n`.repeat(20));
+  }
+  commit("start");
+  git("switch", "--quiet", "--create=change");
+  change(origin);
+  commit("change");
+  if (merge) {
+    // The base moved on: what others merged there is not this pull request's.
+    git("switch", "--quiet", "base");
+    write(path.join(origin, "backend/other/a.ts"), "");
+    commit("other work");
+    git("merge", "--quiet", "--no-ff", "--no-edit", "change");
+  }
+
+  const checkout = path.join(root, "checkout");
+  const depthArgs = depth ? [`--depth=${depth}`] : [];
+  git("clone", "--quiet", ...depthArgs, `file://${origin}`, checkout);
+  const output = path.join(root, "output");
+  write(output, "");
+  const ended = spawnSync(
+    process.execPath,
+    [script, "scope", `--base=${base}`],
+    {
+      cwd: checkout,
+      encoding: "utf8",
+      env: { ...process.env, GITHUB_OUTPUT: output },
+    },
+  );
+  const out = ended.stdout + ended.stderr;
+  assert.equal(ended.status, 0, out);
+  return { out, output: readFileSync(output, "utf8") };
+}
+
+const edit =
+  (...files) =>
+  (root) => {
+    for (const file of files) write(path.join(root, file), "changed\n");
+  };
+const move = (from, to) => (root) => {
+  mkdirSync(path.dirname(path.join(root, to)), { recursive: true });
+  renameSync(path.join(root, from), path.join(root, to));
+};
+
+test("only frontend files into staging: the backend is skipped", (t) => {
+  for (const change of [
+    edit("frontend/a.ts"),
+    edit("frontend/a.ts", "frontend/src/شاشة جديدة.tsx"),
+    move("frontend/a.ts", "frontend/src/b.ts"),
+    (root) => rmSync(path.join(root, "frontend/a.ts")),
+  ]) {
+    // The workflow fetches the merge and its two parents, and no more.
+    assert.equal(scopeOf(t, change, { depth: 2 }).output, "backend=skip\n");
+  }
+});
+
+for (const [why, change, options] of [
+  ["a release to main", edit("frontend/a.ts"), { base: "main" }],
+  ["an unknown base", edit("frontend/a.ts"), { base: "" }],
+  ["a backend file", edit("frontend/a.ts", "backend/a.ts")],
+  ["the lock file", edit("frontend/a.ts", "package-lock.json")],
+  ["the workflows", edit("frontend/a.ts", ".github/workflows/tests.yml")],
+  ["a document in the root", edit("README.md")],
+  ["a folder that only starts like it", edit("frontend-tools/a.ts")],
+  ["a folder of that name further down", edit("backend/frontend/a.ts")],
+  ["a file moved out of the frontend", move("frontend/a.ts", "backend/b.ts")],
+  ["a file moved into the frontend", move("backend/a.ts", "frontend/b.ts")],
+  ["a line break in a name", edit("backend/x\nfrontend/a.ts")],
+  ["no change at all", () => {}],
+  ["a commit that is not a merge", edit("frontend/a.ts"), { merge: false }],
+  ["a merge without its parents", edit("frontend/a.ts"), { depth: 1 }],
+]) {
+  test(`the backend runs for ${why}`, (t) => {
+    const { out, output } = scopeOf(t, change, options);
+    assert.equal(output, "backend=run\n", out);
+  });
+}
+
+test("a file name cannot give GitHub an order through the log", (t) => {
+  const { out } = scopeOf(t, edit("backend/x\n::error::fake"));
+  assert.doesNotMatch(out, /^::/m);
+});

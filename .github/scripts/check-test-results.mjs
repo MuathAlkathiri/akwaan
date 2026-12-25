@@ -10,9 +10,11 @@
 // hides two things from this check: a broken `beforeAll` looks like a failure of
 // each test it was meant for, and a worker that died is replaced without a word.
 //
+//   check-test-results.mjs scope --base <the branch the pull request goes to>
 //   check-test-results.mjs job --suite <suite> --results <file> --outcome <success or failure>
 //   check-test-results.mjs report --results <folder> --jobs <the `needs` context as JSON>
 //
+// `scope` decides, before any test, whether the backend's jobs may be skipped.
 // `job` judges one job right after its tests. `report` judges the whole run,
 // checks that no test file was left out, says which lines to take off a list and
 // names the tests that passed only on another try.
@@ -25,10 +27,12 @@ const SUITES = {
   "backend-unit": {
     title: "Backend unit",
     folders: ["backend", ":!backend/test/integration"],
+    backend: true,
   },
   "backend-integration": {
     title: "Backend integration",
     folders: ["backend/test/integration"],
+    backend: true,
   },
   frontend: {
     title: "Frontend",
@@ -212,6 +216,49 @@ function annotate(kind, entries) {
   }
 }
 
+/**
+ * Every path that the checked-out merge changes in its base. A renamed file
+ * counts with its old and its new path.
+ */
+function changedFiles() {
+  const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
+  // Only a merge has a second parent, and only then is the first one the base.
+  git("rev-parse", "--verify", "--quiet", "HEAD^2");
+  return git("diff", "--name-only", "--no-renames", "-z", "HEAD^1", "HEAD")
+    .split("\0")
+    .filter(Boolean);
+}
+
+/** Why the backend's tests must run, or null when nothing can touch them. */
+function whyBackendRuns(base) {
+  if (base !== "staging") return "Only a pull request to staging may skip it";
+  let files;
+  try {
+    files = changedFiles();
+  } catch (error) {
+    return `The changed files are unknown (${oneLine(error.message)})`;
+  }
+  if (!files.length) return "The list of changed files is empty";
+  const outside = files.find((file) => !file.startsWith("frontend/"));
+  // Quoted, because the name comes from the pull request and this is a log.
+  return outside
+    ? `This is outside frontend/: ${JSON.stringify(outside)}`
+    : null;
+}
+
+function decideScope({ base }) {
+  const why = whyBackendRuns(base);
+  console.log(
+    why
+      ? `Everything runs. ${why}.`
+      : "The backend is skipped: only the frontend changed.",
+  );
+  appendFileSync(
+    process.env.GITHUB_OUTPUT,
+    `backend=${why ? "run" : "skip"}\n`,
+  );
+}
+
 function judgeJob({ suite, results, outcome }) {
   const found = readReport(results, suite);
   const { listed, fresh } = compare(found, readKnownFailures(suite));
@@ -320,16 +367,38 @@ function judgeSuite(suite, folder) {
   };
 }
 
+const BACKEND_SKIPPED =
+  "The backend was skipped because only the frontend changed.";
+
+/** A suite that was left out on purpose: nothing to judge, and no advice. */
+const skippedSuite = (suite) => ({
+  suite,
+  skipped: true,
+  problems: [],
+  removable: [],
+  retried: [],
+  row: [SUITES[suite].title, "skipped", "-", "-", "-", "-", "-"],
+});
+
 function judgeRun({ results, jobs }) {
-  const suites = Object.keys(SUITES).map((suite) => judgeSuite(suite, results));
-  const ended = Object.entries(JSON.parse(jobs)).map(([name, { result }]) => ({
-    name,
-    result,
-  }));
+  const needs = JSON.parse(jobs);
+  const maySkip =
+    needs.scope?.result === "success" &&
+    needs.scope.outputs?.backend === "skip";
+  const suites = Object.keys(SUITES).map((suite) =>
+    maySkip && SUITES[suite].backend && needs[suite]?.result === "skipped"
+      ? skippedSuite(suite)
+      : judgeSuite(suite, results),
+  );
+  const ended = [
+    ...new Set(["scope", ...Object.keys(SUITES), ...Object.keys(needs)]),
+  ].map((name) => ({ name, result: needs[name]?.result ?? "missing" }));
   const problems = suites.flatMap((suite) => suite.problems);
   for (const { name, result } of ended) {
     // A test job fails because of its suite's problems, which are already here.
-    const explained = suites.some((s) => s.suite === name && s.problems.length);
+    const explained = suites.some(
+      (s) => s.suite === name && (s.skipped || s.problems.length),
+    );
     if (result !== "success" && !explained) {
       problems.push({
         what: `Job ${name}: ${result}`,
@@ -363,12 +432,19 @@ function judgeRun({ results, jobs }) {
   const pad = (cell, i) =>
     i ? String(cell).padStart(head[i].length + 2) : cell.padEnd(20);
   console.log([head, ...rows].map((row) => row.map(pad).join("")).join("\n"));
+  const skipped = suites.some((suite) => suite.skipped) && BACKEND_SKIPPED;
+  if (skipped) console.log(`\n${skipped}`);
   printProblems(problems, 8);
   for (const { heading, entries } of notes) {
     console.log(`\n${heading}:`);
     for (const entry of entries) console.log(`  ${withPlace(entry)}`);
   }
-  verdict(problems, "every test file ran, and every test passed or is listed.");
+  verdict(
+    problems,
+    skipped
+      ? "every frontend test file ran, and every test passed or is listed."
+      : "every test file ran, and every test passed or is listed.",
+  );
   for (const { title, entries } of notes) {
     annotate(
       "warning",
@@ -378,7 +454,7 @@ function judgeRun({ results, jobs }) {
   if (process.env.GITHUB_STEP_SUMMARY) {
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
-      summaryOf({ head, rows, ended, problems, notes }),
+      summaryOf({ head, rows, ended, skipped, problems, notes }),
     );
   }
 }
@@ -386,13 +462,14 @@ function judgeRun({ results, jobs }) {
 const withPlace = ({ file, line, text }) =>
   line ? `${file}:${line}  ${text}` : text;
 
-function summaryOf({ head, rows, ended, problems, notes }) {
+function summaryOf({ head, rows, ended, skipped, problems, notes }) {
   const table = [head, head.map((_, i) => (i ? "---:" : "---")), ...rows];
   const block = (texts) => ["````text", ...texts, "````"].join("\n");
   const parts = [
     problems.length ? "## ❌ Red" : "## ✅ Green",
     table.map((row) => `| ${row.join(" | ")} |`).join("\n"),
   ];
+  if (skipped) parts.push(skipped);
   if (problems.length) {
     const text = ({ what, detail }) =>
       `${what}\n${excerpt(detail, 4).replace(/^(?=.)/gm, "    ")}`;
@@ -412,9 +489,11 @@ const { positionals, values } = parseArgs({
     results: { type: "string" },
     outcome: { type: "string" },
     jobs: { type: "string" },
+    base: { type: "string" },
   },
 });
 
-if (positionals[0] === "job" && SUITES[values.suite]) judgeJob(values);
+if (positionals[0] === "scope") decideScope(values);
+else if (positionals[0] === "job" && SUITES[values.suite]) judgeJob(values);
 else if (positionals[0] === "report") judgeRun(values);
-else throw new Error("Use `job` with a known --suite, or `report`.");
+else throw new Error("Use `scope`, `job` with a known --suite, or `report`.");
