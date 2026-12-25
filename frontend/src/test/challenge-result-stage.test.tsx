@@ -635,7 +635,7 @@ describe("RYO result recap", () => {
     expect(screen.getByTestId("challenge-result-continue")).toHaveTextContent(
       "التحدي الجاي",
     );
-    expect(screen.queryByText("كابتن الفريق الثاني يختار")).toBeNull();
+    expect(screen.queryByText("قائد الفريق الثاني يختار")).toBeNull();
     unmount();
     renderRouter(
       match({ challengeResult: ryoResult(), completedPositionCount: 12 }),

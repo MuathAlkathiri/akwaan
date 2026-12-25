@@ -392,7 +392,7 @@ export const closest: MechanicBenchFixture = {
         },
       } as BenchRuntime,
     },
-    // Everyone else: «كابتن … ينقلنا…».
+    // Everyone else: «قائد … ينقلنا…».
     "reveal-other": {
       participantId: "p-b1",
       runtime: {

@@ -1,16 +1,14 @@
 "use client";
 
 import { Crown, X } from "lucide-react";
-import { useContext, useEffect, useState } from "react";
-import { toast } from "sonner";
+import { useContext, useEffect } from "react";
 import { teamIdentity, TEAM_SLOT_ORDER } from "@/lib/team-identity";
 import look from "@/components/look/look.module.css";
 import { cn } from "@/lib/utils";
 import type { LiveSessionSnapshot } from "../../model";
 import { LiveSessionContext } from "../../hooks/live-session-context";
-import { setTeamCaptain } from "../../api/live-session-api";
 import type { PreflightTeam } from "../types";
-import { CaptainControlContext } from "./captain-control";
+import { CaptainControlContext, useChooseCaptain } from "./captain-control";
 
 export interface TeamPanelPlayer {
   id: string;
@@ -88,10 +86,9 @@ export function PreflightTeamPanel({
   teamIndex: number;
   onClose: () => void;
 }) {
-  const live = useContext(LiveSessionContext);
-  const snapshot = live?.snapshot;
+  const snapshot = useContext(LiveSessionContext)?.snapshot;
   const canChangeCaptain = useContext(CaptainControlContext);
-  const [captainPending, setCaptainPending] = useState(false);
+  const { pending: captainPending, choose: chooseCaptain } = useChooseCaptain();
   const players = resolvePreflightTeamPlayers(snapshot, team);
 
   useEffect(() => {
@@ -101,27 +98,6 @@ export function PreflightTeamPanel({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
-
-  const chooseCaptain = async (
-    teamId: string,
-    participantId: string | null,
-  ) => {
-    if (!snapshot || captainPending) return;
-    setCaptainPending(true);
-    try {
-      await setTeamCaptain(
-        snapshot.sessionId,
-        teamId,
-        participantId,
-        snapshot.revision,
-      );
-      live?.resync?.();
-    } catch {
-      toast.error("تعذر تغيير القائد. حدّث الصفحة وحاول مرة ثانية.");
-    } finally {
-      setCaptainPending(false);
-    }
-  };
 
   return (
     <div

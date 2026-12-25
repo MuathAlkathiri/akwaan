@@ -146,6 +146,7 @@ export function MatchStageRouter({
       (phonePick ?? (
         <ParticipantWaiting
           {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
+          {...(participantId ? { participantId } : {})}
         />
       ))
     ) : (
@@ -160,6 +161,7 @@ export function MatchStageRouter({
       // Being gathered for a challenge that does not want phones would be a lie.
       <ParticipantWaiting
         {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
+        {...(participantId ? { participantId } : {})}
       />
     ) : isPhone && phoneStart ? (
       phoneStart
@@ -180,6 +182,7 @@ export function MatchStageRouter({
           ? { challengeResult: match.challengeResult }
           : {})}
         {...(phoneTeamName ? { teamName: phoneTeamName } : {})}
+        {...(participantId ? { participantId } : {})}
       />
     ) : (
       <UnifiedChallengeResultStage actor={actor} />

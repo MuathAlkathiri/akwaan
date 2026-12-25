@@ -73,7 +73,7 @@ describe("what the Match says about a player", () => {
   it("names the player, and the captaincy only when the name is missing", () => {
     expect(personNameOf({ displayName: "سارة", teamName: "النسور" })).toBe("سارة");
     expect(personNameOf({ displayName: undefined, teamName: "النسور" })).toBe(
-      "كابتن النسور",
+      "قائد النسور",
     );
   });
 });

@@ -14,6 +14,7 @@ import look from "@/components/look/look.module.css";
 import { LookCharacter, type LookPose } from "@/components/look/look-character";
 import { LookStage } from "@/components/look/look-stage";
 import { LookTitle } from "@/components/look/look-title";
+import { CaptainBadge, CaptainCrown } from "./captain-crown";
 import { PhoneFrameBody, PhoneFrameHeader } from "./stage/phone-frame";
 import sideways from "./phone-sideways.module.css";
 import { TeamMascot } from "./stage/team-mascot";
@@ -112,6 +113,7 @@ export function JoinWait({ participantId }: { participantId?: string }) {
   // Four and five teammates stand on one line, so nobody ends up under the
   // button on a short phone.
   const crowded = mates.length > 3;
+  const isCaptain = team.captainParticipantId === me.id;
   // The line about the microphone takes its room from the player's own
   // character on a short phone, never from the teammates under it.
   const micLine = mic === "unasked" || mic === "blocked";
@@ -130,30 +132,45 @@ export function JoinWait({ participantId }: { participantId?: string }) {
         )}
       >
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center">
-          <Player
-            avatarKey={me.avatarKey}
-            slot={slot}
-            pose="cheer"
-            className={
-              micLine
-                ? crowded
-                  ? "h-[clamp(44px,calc(75cqh_-_400px),150px)]"
-                  : "h-[clamp(44px,calc(75cqh_-_360px),226px)]"
-                : crowded
-                  ? "h-[min(19cqh,150px)]"
-                  : "h-[min(29cqh,226px)]"
-            }
-          />
+          <span className="relative block flex-none">
+            <Player
+              avatarKey={me.avatarKey}
+              slot={slot}
+              pose="cheer"
+              className={
+                micLine
+                  ? crowded
+                    ? "h-[clamp(44px,calc(75cqh_-_400px),150px)]"
+                    : isCaptain
+                      ? // The badge under the name takes its room from here.
+                        "h-[clamp(44px,calc(75cqh_-_430px),172px)]"
+                      : "h-[clamp(44px,calc(75cqh_-_360px),226px)]"
+                  : crowded
+                    ? "h-[min(19cqh,150px)]"
+                    : isCaptain
+                      ? "h-[min(22cqh,172px)]"
+                      : "h-[min(29cqh,226px)]"
+              }
+            />
+            {isCaptain && <CaptainCrown wearer={me.avatarKey ?? slot} />}
+          </span>
           <LookTitle
             mark={
               <>
                 <bdi>{me.displayName}</bdi>!
               </>
             }
-            className="!mt-[min(2.053cqh,16px)] text-[40px] leading-[56px] [overflow-wrap:anywhere]"
+            className={cn(
+              "!mt-[min(2.053cqh,16px)] [overflow-wrap:anywhere]",
+              // A long name on two lines, not three over the teammates.
+              me.displayName.length > 12
+                ? "text-[29px] leading-[40px]"
+                : "text-[40px] leading-[56px]",
+            )}
           >
             حيّاك يا{" "}
           </LookTitle>
+          {isCaptain && <CaptainBadge className="mt-[min(1.2cqh,12px)]" />}
           <p
             className={cn(
               "m-0 mt-3 text-[20px] leading-[31px] text-[color:var(--look-on-soft)]",
@@ -166,7 +183,13 @@ export function JoinWait({ participantId }: { participantId?: string }) {
           </p>
           {mates.length > 0 && (
             <>
-              <strong className="mb-[min(1.54cqh,12px)] text-[20px] leading-[30px]">
+              <strong
+                className={cn(
+                  "mb-[min(1.54cqh,12px)] text-[20px] leading-[30px]",
+                  // On the shortest phones the captain's badge takes its line.
+                  isCaptain && "[@container_(max-height:520px)]:hidden",
+                )}
+              >
                 معك في الفريق
               </strong>
               <ul
