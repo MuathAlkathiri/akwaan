@@ -387,6 +387,7 @@
 | 25 | `how-tilted` | كم مايل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 | 26 | `what-is-missing` | وش الناقص؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 | 27 | `who-did-it` | مين الحرامي؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 28 | `odd-one-among` | مين الغريب؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1316,6 +1317,36 @@ form: with four choices it is too easy.
         }
       ],
       "capacity": 90
+    },
+    {
+      "familyKey": "odd-one-among",
+      "name": "مين الغريب؟",
+      "description": "أربع رسمات، ثلاث منها مع بعض ووحدة ما هي منهم.",
+      "playerSolve": "دوّر الشي اللي يجمع ثلاثة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "animals",
+          "name": "حيوانات",
+          "brief": "Four animals: a bat among birds, a wolf among cats."
+        },
+        {
+          "key": "things",
+          "name": "أشياء",
+          "brief": "Four things: a radio among instruments, a balloon among balls."
+        }
+      ],
+      "capacity": 72
     }
   ]
 }

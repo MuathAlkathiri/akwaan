@@ -398,6 +398,7 @@
 | 33 | `stack-height` | كم واحد بطوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 | 34 | `how-much-left` | كم باقي؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 | 35 | `how-many-fill` | كم واحد يعبّيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 36 | `count-the-legs` | كم رجل عندهم؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1954,6 +1955,36 @@ out of generation; `pausedReason` says why.
         }
       ],
       "capacity": 90
+    },
+    {
+      "familyKey": "count-the-legs",
+      "name": "كم رجل عندهم؟",
+      "description": "حيوانات على بطاقات، واللاعب يجمع رجولهم.",
+      "playerSolve": "عد رجول كل حيوان، وانتبه للثعبان.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "three-animals",
+          "name": "ثلاثة حيوانات",
+          "brief": "The legs of three very different animals."
+        },
+        {
+          "key": "four-animals",
+          "name": "أربعة حيوانات",
+          "brief": "The legs of four very different animals."
+        }
+      ],
+      "capacity": 150
     }
   ]
 }

@@ -383,6 +383,7 @@ All puzzles in this Scope must be self-contained in the visible diagram. The pla
 | 23 | `ball-drop-floor` | وين تطيح الكورة؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 24 | `hidden-line-exit` | وين بيطلع الخط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
 | 25 | `cup-game` | لعبة الكاسات | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 26 | `odd-mover` | مين يتحرك غير؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -1427,6 +1428,31 @@ for it. Numbers are accepted in Western digits, Arabic digits and words.
         }
       ],
       "capacity": 90
+    },
+    {
+      "familyKey": "odd-mover",
+      "name": "مين يتحرك غير؟",
+      "description": "أربع رسمات، ثلاث منها تتحرك بنفس الطريقة ووحدة لا.",
+      "playerSolve": "تخيّل كل وحدة وهي تتحرك.",
+      "modality": "composed-visual",
+      "scalability": "MEDIUM",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "how-they-move",
+          "name": "كيف تتحرك",
+          "brief": "Three that fly, jump or roll, and one that does not."
+        }
+      ],
+      "capacity": 26
     }
   ]
 }

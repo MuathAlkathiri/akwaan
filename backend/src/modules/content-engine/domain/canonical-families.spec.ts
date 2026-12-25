@@ -564,7 +564,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
             ],
           },
           'paths-motion': {
-            'read-your-opponent': ['mirror-beam'],
+            'read-your-opponent': ['mirror-beam', 'odd-mover'],
             bomb: ['bomb-thread-end'],
             closest: [
               'ball-bounce-count',
@@ -594,7 +594,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         };
         others['spot-the-error'] = {
           'moving-xo': ['broken-grid-pattern', 'broken-rule-step', 'who-did-it'],
-          'read-your-opponent': ['false-scale', 'lying-guard'],
+          'read-your-opponent': ['false-scale', 'lying-guard', 'odd-one-among'],
           bomb: ['bomb-odd-one-out', 'what-is-missing'],
           closest: [
             'balance-missing',
@@ -617,6 +617,7 @@ describe('Canonical Families Parser & Resolver (Slice 1)', () => {
         const ryoNumbers = drawable('numbers-estimation', 'read-your-opponent');
         const ryoWords = drawable('wordplay-letters', 'read-your-opponent');
         expect(ryoNumbers).toEqual([
+          'count-the-legs',
           'direct-fraction',
           'everyday-conversions',
           'mental-arithmetic',

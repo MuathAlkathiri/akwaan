@@ -65,6 +65,10 @@ export const COMPOSED_PUZZLE_FAMILIES = [
   'who-did-it',
   'cup-game',
   'picture-proverb',
+  // اقرأ خصمك, funny ones (owner, 2026-12-25)
+  'odd-one-among',
+  'odd-mover',
+  'count-the-legs',
 ] as const;
 
 export type ComposedPuzzleFamily = (typeof COMPOSED_PUZZLE_FAMILIES)[number];
@@ -113,6 +117,11 @@ import {
   composeObservation,
 } from './composed-observation';
 import { PATHS_VARIANTS, PathsFamily, composePaths } from './composed-paths';
+import {
+  FUN_RYO_VARIANTS,
+  composeFunRyo,
+  isFunRyoFamily,
+} from './composed-ryo-fun';
 import { FUN_XO_VARIANTS, composeFunXo, isFunXoFamily } from './composed-xo-fun';
 import {
   NUMBERS_VARIANTS,
@@ -159,6 +168,7 @@ export const COMPOSED_PUZZLE_VARIANTS = {
   ...WORDLE_VARIANTS,
   ...NUMBERS_VARIANTS,
   ...FUN_XO_VARIANTS,
+  ...FUN_RYO_VARIANTS,
 } as const satisfies Record<ComposedPuzzleFamily, readonly string[]>;
 
 export interface ComposedPuzzle extends ComposedPuzzleDrawing {
@@ -1625,6 +1635,9 @@ export function composePuzzle(
   const variant = chooseVariant(familyKey, seed, variantKey);
   if (isFunXoFamily(familyKey)) {
     return composeFunXo(familyKey, seed, variant, place) as ComposedPuzzle;
+  }
+  if (isFunRyoFamily(familyKey)) {
+    return composeFunRyo(familyKey, seed, variant, place) as ComposedPuzzle;
   }
   if (familyKey in NUMBERS_VARIANTS) {
     return composeNumbers(

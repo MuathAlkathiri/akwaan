@@ -2,6 +2,7 @@ import { createHash } from 'crypto';
 import { BombFamily, isComposedBombFamily } from './composed-bomb';
 import { ClosestFamily, isComposedClosestFamily } from './composed-closest';
 import { isFunBombFamily } from './composed-bomb-fun';
+import { isFunRyoFamily } from './composed-ryo-fun';
 import { isFunXoFamily } from './composed-xo-fun';
 import { isFunClosestFamily } from './composed-closest-fun';
 import {
@@ -131,7 +132,8 @@ export const isComposedFamily = (
 export const isWalkedFamily = (familyKey: string | null | undefined): boolean =>
   isFunClosestFamily(familyKey) ||
   isFunBombFamily(familyKey) ||
-  isFunXoFamily(familyKey);
+  isFunXoFamily(familyKey) ||
+  isFunRyoFamily(familyKey);
 
 export const COMPOSED_VISUAL_WIDTH = 1200;
 export const COMPOSED_VISUAL_HEIGHT = 675;
