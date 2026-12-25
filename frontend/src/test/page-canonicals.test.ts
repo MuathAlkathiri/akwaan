@@ -56,13 +56,23 @@ const publicPages = routes
     })),
   );
 
+/** Written for searches that do not name the game. */
+const SEARCH_PAGES = ["/group-games", "/guess-the-song", "/anime-quiz"];
+
 const absolute = (url: unknown) =>
   new URL(String(url), SITE_URL).toString().replace(/\/$/, "");
 
 describe("each public page's own address", () => {
   it("finds the public pages", () => {
     expect(publicPages.map((page) => page.address)).toEqual(
-      expect.arrayContaining(["/", "/how-to-play", "/worlds", "/faq", "/shop"]),
+      expect.arrayContaining([
+        "/",
+        "/how-to-play",
+        "/worlds",
+        "/faq",
+        "/shop",
+        ...SEARCH_PAGES,
+      ]),
     );
   });
 
@@ -108,6 +118,24 @@ describe("each public page's own address", () => {
     for (const { metadata } of modules)
       expect(metadata?.alternates?.canonical).toBeUndefined();
   }, 60_000);
+});
+
+describe("the search pages", () => {
+  it.each(SEARCH_PAGES)(
+    "%s names the site once in its title",
+    async (route) => {
+      const { metadata } = await load(route);
+      // `absolute` keeps the layout's «| أكوان» off a title that has it.
+      const { absolute: title } = metadata?.title as { absolute: string };
+      expect(title.match(/أكوان/g)).toHaveLength(1);
+    },
+  );
+
+  it("are in the sitemap", () => {
+    expect(sitemap().map((entry) => entry.url)).toEqual(
+      expect.arrayContaining(SEARCH_PAGES.map((path) => `${SITE_URL}${path}`)),
+    );
+  });
 });
 
 describe("the sitemap", () => {
