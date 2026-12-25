@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import shell from "@/features/live-game-session/match/components/match-shell.module.css";
 
@@ -95,6 +95,17 @@ describe("the page a Match screen stands on", () => {
     open(query);
     expect(screen.getByTestId("fit-stage").querySelector("[data-look-stage]")).toBeNull();
     expect(darkPage()).toBe(false);
+  });
+
+  // The row under the two sides shows them (owner, 2026-12-25).
+  it("names the Match's Worlds once in the waiting room, not in its header", () => {
+    open("screen=waiting");
+    const header = screen.getByTestId("match-header");
+    expect(screen.getByTestId("room-scopes")).toHaveTextContent("كرة القدم");
+    expect(header).not.toHaveTextContent("كرة القدم");
+    expect(
+      within(header).getByTestId("room-second-screen"),
+    ).toBeInTheDocument();
   });
 
   it("lights the whole page in the World's colour", () => {

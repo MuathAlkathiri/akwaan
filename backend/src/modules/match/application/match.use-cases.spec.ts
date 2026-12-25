@@ -3,6 +3,7 @@ import { ScoringService } from '../../scoring/application/scoring.service';
 import { ScoringRuleRegistry } from '../../scoring/application/scoring-rule.registry';
 import { SCORING_RULE_IDS } from '../../scoring/domain/scoring-rule';
 import { WorldChallengeSlotKey } from '../../world-content/domain/world-content.constants';
+import { ConfiguredWorldOccurrence } from '../domain/configured-world-occurrence';
 import { Match, MatchState } from '../domain/match';
 import {
   MatchDomainError,
@@ -69,9 +70,18 @@ describe('MatchUseCases transitions', () => {
       /** False makes the ledger refuse, as an empty balance would. */
       tokenCharged?: boolean;
       /** What the setup content check says about the picked Scopes. */
-      setupCheck?: (ownerAccountId: string) => Promise<void>;
+      setupCheck?: (
+        ownerAccountId: string,
+        checked: ConfiguredWorldOccurrence[],
+      ) => Promise<void>;
       /** Open positions with no questions to play, as the board reads them. */
       contentState?: PositionContentState;
+      /** Refuses a setup on its nth check, as a World edited meanwhile would. */
+      poolCheck?: (scopeIds: string[]) => Promise<void>;
+      /** Which Worlds the creation fence was taken for, in order. */
+      fenced?: string[][];
+      /** Every spend the ledger was asked for. */
+      spent?: string[];
     } = {},
   ) => {
     let stored: MatchState | null = null;
@@ -144,7 +154,8 @@ describe('MatchUseCases transitions', () => {
     // World Content eligibility is proven in its own tests; these assert the
     // transitions, so the pool simply accepts what it is given.
     const contentPool = {
-      assertOccurrencePool: () => Promise.resolve(),
+      assertOccurrencePool: (input: { scopeIds: string[] }) =>
+        options.poolCheck?.(input.scopeIds) ?? Promise.resolve(),
     } as unknown as MatchContentPool;
     const useCases = new MatchUseCases(
       matches,
@@ -203,25 +214,39 @@ describe('MatchUseCases transitions', () => {
       // Match keeps these assertions about the Match's own transitions; the
       // one that cannot is asserted here too, with a ledger that refuses.
       {
-        spendForMatch: () =>
-          Promise.resolve(
+        spendForMatch: ({ matchId }: { matchId: string }) => {
+          options.spent?.push(matchId);
+          return Promise.resolve(
             options.tokenCharged === false
               ? { charged: false }
               : { charged: true, balanceAfter: 9 },
-          ),
+          );
+        },
       } as unknown as import('../../entitlements/application/token-ledger.service').TokenLedgerService,
       {
         claimFreeMatch: () => Promise.resolve(false),
       } as unknown as import('../../entitlements/application/launch-campaign.service').LaunchCampaignService,
-      undefined,
+      options.fenced
+        ? ({
+            run: (
+              worldIds: string[],
+              work: (session: unknown) => Promise<void>,
+            ) => {
+              options.fenced!.push(worldIds);
+              return work({});
+            },
+          } as unknown as import('./match-creation.fence').MatchCreationFence)
+        : undefined,
       options.contentState
         ? ({
             positionContentState: () => Promise.resolve(options.contentState),
           } as unknown as MatchContentAvailability)
         : undefined,
       {
-        assertOccurrences: (ownerAccountId: string) =>
-          options.setupCheck?.(ownerAccountId) ?? Promise.resolve(),
+        assertOccurrences: (
+          ownerAccountId: string,
+          checked: ConfiguredWorldOccurrence[],
+        ) => options.setupCheck?.(ownerAccountId, checked) ?? Promise.resolve(),
       } as unknown as import('./match-setup-content-check.service').MatchSetupContentCheck,
     );
     return { useCases, published, current: load, matches };
@@ -682,5 +707,177 @@ describe('MatchUseCases transitions', () => {
         expect(context.published).toEqual([]);
       },
     );
+  });
+
+  // Owner, 2026-12-25: Scopes are chosen in the room, not when a World is picked.
+  describe('changing the Scopes of one World in the room', () => {
+    const NEW = ['n1', 'n2', 'n3', 'n4'];
+    const change = (
+      context: ReturnType<typeof setup>,
+      overrides: Partial<{
+        actorId: string;
+        commandId: string;
+        expectedMatchRevision: number;
+        occurrenceIndex: number;
+        selectedScopeIds: string[];
+      }> = {},
+    ) =>
+      context.useCases.changeOccurrenceScopes({
+        ...command('change', 0),
+        occurrenceIndex: 1,
+        selectedScopeIds: NEW,
+        ...overrides,
+      });
+    const scopesOf = (context: ReturnType<typeof setup>) =>
+      context
+        .current()!
+        .occurrences.map((occurrence) => occurrence.selectedScopeIds);
+
+    it('replaces that World alone, tells every screen, and charges nothing', async () => {
+      const spent: string[] = [];
+      const context = setup({ sessionStatus: 'waiting', spent });
+      const created = await createUnified(context);
+      const before = scopesOf(context);
+
+      const changed = await change(context);
+
+      expect(scopesOf(context)).toEqual([before[0], NEW, before[2]]);
+      expect(changed.revision).toBe(created.revision + 1);
+      expect(changed.stage).toBe(MatchStage.BOARD);
+      expect(changed.selectingTeamId).toBe(created.selectingTeamId);
+      expect(reasons(context.published)).toEqual(['created', 'scopes-changed']);
+      expect(spent).toEqual([created.id]);
+    });
+
+    it('gives the same answer to a resent command, even with the old revision', async () => {
+      const context = setup({ sessionStatus: 'waiting' });
+      await createUnified(context);
+      const first = await change(context);
+
+      const again = await change(context, {
+        selectedScopeIds: ['x1', 'x2', 'x3', 'x4'],
+      });
+
+      expect(again.revision).toBe(first.revision);
+      expect(scopesOf(context)[1]).toEqual(NEW);
+      expect(reasons(context.published)).toEqual(['created', 'scopes-changed']);
+    });
+
+    const refused = async (
+      context: ReturnType<typeof setup>,
+      code: string,
+      overrides: Parameters<typeof change>[1] = {},
+    ) => {
+      const before = scopesOf(context);
+      const announced = context.published.length;
+      await expect(change(context, overrides)).rejects.toMatchObject({
+        response: { code },
+      });
+      expect(scopesOf(context)).toEqual(before);
+      expect(context.published).toHaveLength(announced);
+    };
+
+    it('refuses anybody but the controller of the room', async () => {
+      const context = setup({ sessionStatus: 'waiting' });
+      await createUnified(context);
+      await refused(context, 'MATCH_FORBIDDEN', { actorId: 'someone' });
+    });
+
+    it('refuses a change made on an older picture of the Match', async () => {
+      const context = setup({ sessionStatus: 'waiting' });
+      await createUnified(context);
+      await refused(context, 'MATCH_STALE_REVISION', {
+        expectedMatchRevision: 7,
+      });
+    });
+
+    it.each(['active', 'paused', 'finished', 'cancelled', 'expired'])(
+      'refuses once the room is %s',
+      async (status) => {
+        const options = { sessionStatus: 'waiting' };
+        const context = setup(options);
+        await createUnified(context);
+        options.sessionStatus = status;
+        await refused(context, 'MATCH_SCOPES_LOCKED');
+      },
+    );
+
+    it('refuses four Scopes this account has used up, and checks only that World', async () => {
+      const checks: Array<[string, ConfiguredWorldOccurrence[]]> = [];
+      let short = false;
+      const context = setup({
+        sessionStatus: 'waiting',
+        setupCheck: (owner, checked) => {
+          checks.push([owner, checked]);
+          return short
+            ? Promise.reject(
+                new MatchScopeContentShortError(1, {
+                  slotKey: 'slot_2',
+                  challengeTypeSlug: 'moving-xo',
+                  challengeName: 'إكس أو',
+                  scopeId: 'n1',
+                  scopeName: 'الخدع البصرية',
+                  unseen: 1,
+                  message:
+                    'نطاق الخدع البصرية ما فيه أسئلة كافية، اختر نطاق ثاني',
+                }),
+              )
+            : Promise.resolve();
+        },
+      });
+      await createUnified(context);
+      short = true;
+
+      await refused(context, 'MATCH_SCOPE_CONTENT_SHORT');
+      expect(checks.at(-1)).toEqual([
+        CONTROLLER,
+        [{ occurrenceIndex: 1, worldId: WORLD_ID, selectedScopeIds: NEW }],
+      ]);
+    });
+
+    it('refuses what creation refuses: a wrong count, a repeat, another World', async () => {
+      const context = setup({
+        sessionStatus: 'waiting',
+        poolCheck: (scopeIds) =>
+          scopeIds.includes('foreign')
+            ? Promise.reject(
+                new MatchDomainError('SCOPE_NOT_IN_OCCURRENCE_WORLD', 'no'),
+              )
+            : Promise.resolve(),
+      });
+      await createUnified(context);
+      await refused(context, 'SCOPE_SELECTION_COUNT_INVALID', {
+        selectedScopeIds: NEW.slice(0, 3),
+      });
+      await refused(context, 'SCOPE_SELECTION_DUPLICATED', {
+        selectedScopeIds: ['n1', 'n1', 'n2', 'n3'],
+      });
+      await refused(context, 'SCOPE_NOT_IN_OCCURRENCE_WORLD', {
+        selectedScopeIds: ['n1', 'n2', 'n3', 'foreign'],
+      });
+      await refused(context, 'MATCH_OCCURRENCE_NOT_FOUND', {
+        occurrenceIndex: 5,
+      });
+    });
+
+    it('validates again inside the fence of that World', async () => {
+      const fenced: string[][] = [];
+      let checks = 0;
+      const context = setup({
+        sessionStatus: 'waiting',
+        fenced,
+        // Deleted between the first check and the fence.
+        poolCheck: (scopeIds) =>
+          scopeIds === undefined || !scopeIds.includes('n1') || ++checks === 1
+            ? Promise.resolve()
+            : Promise.reject(
+                new MatchDomainError('SCOPE_NOT_IN_OCCURRENCE_WORLD', 'gone'),
+              ),
+      });
+      await createUnified(context);
+
+      await refused(context, 'SCOPE_NOT_IN_OCCURRENCE_WORLD');
+      expect(fenced).toEqual([[WORLD_ID], [WORLD_ID]]);
+    });
   });
 });

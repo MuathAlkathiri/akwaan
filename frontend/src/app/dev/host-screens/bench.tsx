@@ -137,6 +137,33 @@ const SCOPES = [
   ["ماينكرافت", "جي تي أيه", "ريزدنت إيفل", "فالورانت"],
 ];
 
+/** Each World's Scopes in the catalog: football has more to swap in. */
+const catalogScopes = (occurrenceIndex: number): PlayableScope[] =>
+  [
+    ...SCOPES[occurrenceIndex]!,
+    ...[
+      ["منتخبات", "ملاعب", "انتقالات", "حراس مرمى", "مدربين"],
+      ["دراغون بول", "بليتش"],
+      [],
+    ][occurrenceIndex]!,
+  ].map((name, index) => ({
+    id: `scope-${occurrenceIndex}-${index}`,
+    worldId: WORLDS[occurrenceIndex]!.id,
+    name,
+    slug: `scope-${occurrenceIndex}-${index}`,
+    sortOrder: index,
+    readyContentItemCount: 30,
+    usableSlots: [
+      {
+        slotKey: "slot_1",
+        challengeTypeSlug: "bomb",
+        family: "shared",
+        displayName: "القنبلة",
+        sortOrder: 0,
+      },
+    ],
+  }));
+
 /** The board's named states, laid over the default one. */
 function boardVariant(
   board: UnifiedBoardPosition[],
@@ -516,6 +543,7 @@ function buildSnapshot(
       "match:continue",
       "match:adjust-score",
       "match:switch-turn",
+      ...(screen === "waiting" ? ["match:change-scopes"] : []),
       ],
   } as unknown as LiveSessionMatchSnapshot;
 
@@ -745,6 +773,9 @@ function MatchBench({ screen }: { screen: string }) {
       staleTime: Number.POSITIVE_INFINITY,
     });
     queryClient.setQueryData(playerCatalogKeys.worlds, BENCH_CATALOG);
+    WORLDS.forEach(({ id }, index) =>
+      queryClient.setQueryData(playerCatalogKeys.scopes(id), catalogScopes(index)),
+    );
     // The room's door, so the waiting room draws its QR and code.
     queryClient.setQueryData(["live-game-session", "session-bench", "join-access"], {
       joinCode: "AKW4N7Q",

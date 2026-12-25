@@ -2,25 +2,20 @@
 
 import { LaunchAllowance } from "@/features/entitlements/components/launch-allowance";
 import { OutOfMatchesDialog } from "@/features/entitlements/components/out-of-matches-dialog";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { ArrowLeft } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/auth-provider";
-import { LookButton } from "@/components/look/look-button";
 import { LookStage } from "@/components/look/look-stage";
 import {
   SCOPES_PER_OCCURRENCE,
   createDraft,
   type DraftOccurrence,
 } from "@/features/match-setup/state/match-setup-draft";
-import { useMatchSetup } from "@/features/match-setup/state/use-match-setup";
-import { cn } from "@/lib/utils";
-import { HomeAllChallenges } from "./home/home-all-challenges";
 import {
-  challengesOnTheWay,
-  homeChallenges,
-  signatureOf,
-} from "./home/home-challenges";
+  useMatchSetup,
+  type MatchSetupController,
+} from "@/features/match-setup/state/use-match-setup";
+import { HomeAllChallenges } from "./home/home-all-challenges";
+import { challengesOnTheWay, homeChallenges } from "./home/home-challenges";
 import { HomeComing } from "./home/home-coming";
 import { HomeHero } from "./home/home-hero";
 import { HomeHow } from "./home/home-how";
@@ -35,18 +30,13 @@ import { JoinRoomDialog } from "./home/join-room-dialog";
 import styles from "./home/worlds-home.module.css";
 import { JourneyError } from "./journey-error";
 import { PlayNowLayer } from "./play-now-layer";
-import { ScopeOrbit, ScopeTray } from "./scope-orbit";
 import { useMatchPick } from "../hooks/use-match-pick";
 import { usePlayNow } from "../hooks/use-play-now";
-import { usePlayableScopes, usePlayableWorlds } from "../hooks/use-player-catalog";
+import { usePlayableWorlds } from "../hooks/use-player-catalog";
 import { playableWorlds, upcomingWorlds } from "../utils/featured-worlds";
 import { motionAllowed } from "../utils/motion";
-import { isSelectableScope } from "../utils/scopes";
 import type { PlayableWorld } from "../types";
 import { useWorldRemaining } from "../api/world-remaining";
-
-/** How long the orbit takes to fall back into its World before the overlay leaves. */
-const ORBIT_CLOSE_MS = 320;
 
 function scrollToWorlds() {
   document
@@ -78,17 +68,7 @@ export function WorldsHome() {
     worlds.map((world) => world.id),
     isAuthenticated,
   );
-  const [focusedWorld, setFocusedWorld] = useState<{
-    world: PlayableWorld;
-    occurrenceIndex: number;
-  }>();
   const [joinOpen, setJoinOpen] = useOpenFromJoinLink();
-  const [pendingScopeIds, setPendingScopeIds] = useState<string[]>([]);
-  // The orbit closes with an animation; the overlay leaves once it has played.
-  const [closing, setClosing] = useState(false);
-  const closeTimer = useRef<number | undefined>(undefined);
-  const returnFocusWorldId = useRef<string | undefined>(undefined);
-
   const pick = useMatchPick(worlds, isAuthenticated);
   const playNow = usePlayNow({
     catalogue: query.isSuccess
@@ -100,7 +80,7 @@ export function WorldsHome() {
     pick,
     launch: setup.launch,
   });
-  const covered = Boolean(focusedWorld || playNow.layer);
+  const covered = Boolean(playNow.layer);
   // Where the host goes once the «هذي عوالمكم» layer has left: back to the
   // button, or down to the Worlds. Acted on after it closes, because until
   // then the page is inert and can neither take focus nor scroll.
@@ -133,81 +113,19 @@ export function WorldsHome() {
       ?.focus({ preventScroll: true });
     if (destination === "worlds") scrollToWorlds();
   }, [playNow.layer, playNow.outOfMatches]);
-  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+  useDrawnScopes(setup, worlds, query.isSuccess, pick);
 
-  useEffect(() => {
-    if (focusedWorld || !returnFocusWorldId.current) return;
-    const worldId = returnFocusWorldId.current;
-    const frame = requestAnimationFrame(() => {
-      const trigger = Array.from(
-        document.querySelectorAll<HTMLButtonElement>("[data-world-id]"),
-      ).find((element) => element.dataset.worldId === worldId);
-      trigger?.focus();
-      returnFocusWorldId.current = undefined;
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [focusedWorld]);
-
-  const openWorld = (world: PlayableWorld, occurrenceIndex?: number) => {
-    const existing =
-      occurrenceIndex === undefined
-        ? draft.occurrences.find((item) => item.worldId === world.id)
-        : draft.occurrences[occurrenceIndex];
-    const target = existing ?? draft.occurrences.find((item) => !item.worldId);
-    if (!target) return;
-    returnFocusWorldId.current = world.id;
-    window.clearTimeout(closeTimer.current);
-    setClosing(false);
-    setPendingScopeIds(
-      target.worldId === world.id ? target.selectedScopeIds : [],
-    );
-    setFocusedWorld({ world, occurrenceIndex: target.occurrenceIndex });
-  };
-
-  const closeWorld = () => {
-    if (!focusedWorld || closing) return;
-    if (!motionAllowed()) {
-      setFocusedWorld(undefined);
+  // A World goes straight into its place; its Scopes are drawn for it, and
+  // changed in the room (owner, 2026-12-25).
+  const pickWorld = (world: PlayableWorld) => {
+    const place = draft.occurrences.find((item) => !item.worldId);
+    if (!place || draft.occurrences.some((item) => item.worldId === world.id))
       return;
-    }
-    setClosing(true);
-    closeTimer.current = window.setTimeout(() => {
-      setFocusedWorld(undefined);
-      setClosing(false);
-    }, ORBIT_CLOSE_MS);
-  };
-
-  const confirmScopes = () => {
-    if (!focusedWorld || pendingScopeIds.length !== SCOPES_PER_OCCURRENCE)
-      return;
-    const current = draft.occurrences[focusedWorld.occurrenceIndex];
     dispatch({
       type: "choose-world",
-      occurrenceIndex: focusedWorld.occurrenceIndex,
-      worldId: focusedWorld.world.id,
+      occurrenceIndex: place.occurrenceIndex,
+      worldId: world.id,
     });
-    const previous =
-      current.worldId === focusedWorld.world.id ? current.selectedScopeIds : [];
-    previous
-      .filter((id) => !pendingScopeIds.includes(id))
-      .forEach((scopeId) =>
-        dispatch({
-          type: "toggle-scope",
-          occurrenceIndex: focusedWorld.occurrenceIndex,
-          scopeId,
-        }),
-      );
-    pendingScopeIds
-      .filter((id) => !previous.includes(id))
-      .forEach((scopeId) =>
-        dispatch({
-          type: "toggle-scope",
-          occurrenceIndex: focusedWorld.occurrenceIndex,
-          scopeId,
-        }),
-      );
-    dispatch({ type: "confirm-scopes" });
-    closeWorld();
   };
 
   const leaveForWorlds = () => {
@@ -225,16 +143,6 @@ export function WorldsHome() {
       aria-hidden={covered ? true : undefined}
     >
       {/* All of these open on the body, outside this page. */}
-      {focusedWorld && (
-        <WorldScopeOverlay
-          state={focusedWorld}
-          selectedScopeIds={pendingScopeIds}
-          onSelectedScopeIdsChange={setPendingScopeIds}
-          onBack={closeWorld}
-          onConfirm={confirmScopes}
-          closing={closing}
-        />
-      )}
       {playNow.layer && (
         <PlayNowLayer
           state={playNow.layer}
@@ -287,7 +195,7 @@ export function WorldsHome() {
               restored={setup.restored}
               covered={covered}
               submitting={setup.submitting}
-              onOpen={openWorld}
+              onPick={pickWorld}
               onRemove={(occurrenceIndex) =>
                 dispatch({ type: "clear-occurrence", occurrenceIndex })
               }
@@ -306,6 +214,68 @@ export function WorldsHome() {
       </LookStage>
     </div>
   );
+}
+
+/**
+ * Draws the four Scopes of every World in the draft that has none: the one just
+ * picked, or one a refresh caught in the middle of its draw.
+ */
+function useDrawnScopes(
+  { draft, act, restored }: MatchSetupController,
+  worlds: readonly PlayableWorld[],
+  ready: boolean,
+  pick: ReturnType<typeof useMatchPick>,
+) {
+  const drawing = useRef(new Set<string>());
+  const { issue, occurrences } = draft;
+  const nameOf = (worldId: string | null) =>
+    worlds.find((world) => world.id === worldId)?.name ?? "هالعالم";
+
+  useEffect(() => {
+    // The server refused some Scopes at creation. Nobody chose them here, so
+    // nobody is asked to swap them: the World gets another four.
+    if (issue?.occurrenceIndex === undefined || !issue.code?.includes("SCOPE"))
+      return;
+    const { occurrenceIndex } = issue;
+    act({
+      type: "redraw-scopes",
+      occurrenceIndex,
+      message: `بدّلنا نطاقات ${nameOf(occurrences[occurrenceIndex]?.worldId ?? null)}، جرّبوا مرة ثانية.`,
+    });
+  });
+
+  useEffect(() => {
+    if (!restored || !ready) return;
+    for (const { worldId, selectedScopeIds } of occurrences) {
+      if (
+        !worldId ||
+        selectedScopeIds.length === SCOPES_PER_OCCURRENCE ||
+        drawing.current.has(worldId)
+      )
+        continue;
+      drawing.current.add(worldId);
+      const drop = (message: string) =>
+        act({ type: "drop-world", worldId, message });
+      pick(worldId)
+        .then(
+          (drawn) =>
+            drawn
+              ? act({
+                  type: "fill-scopes",
+                  worldId,
+                  scopeIds: drawn[0].selectedScopeIds,
+                })
+              : drop(
+                  `${nameOf(worldId)} ما بقى فيه 4 نطاقات جديدة لكم. اختاروا عالم ثاني.`,
+                ),
+          () =>
+            drop(
+              `ما قدرنا نجهّز ${nameOf(worldId)}. تأكد من اتصالك وجرّب مرة ثانية.`,
+            ),
+        )
+        .finally(() => drawing.current.delete(worldId));
+    }
+  });
 }
 
 /**
@@ -334,193 +304,6 @@ function useOpenFromJoinLink() {
     );
   }, [setOpen]);
   return state;
-}
-
-/**
- * A World opened over the home page: the page stays where it is, dimmed and
- * out of reach behind, and the World's orbit takes the middle of the screen.
- *
- * It closes the way it opened, the capsules falling back into the World, from
- * the back button, Escape, or a press anywhere that is not a Scope or one of
- * the controls.
- */
-function WorldScopeOverlay({
-  state,
-  selectedScopeIds,
-  onSelectedScopeIdsChange,
-  onBack,
-  onConfirm,
-  closing,
-}: {
-  state: { world: PlayableWorld; occurrenceIndex: number };
-  selectedScopeIds: string[];
-  onSelectedScopeIdsChange: (ids: string[]) => void;
-  onBack: () => void;
-  onConfirm: () => void;
-  closing: boolean;
-}) {
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const query = usePlayableScopes(state.world.id);
-  const scopes = useMemo(
-    () =>
-      (query.data ?? [])
-        .filter(isSelectableScope)
-        .slice()
-        .sort((a, b) => a.sortOrder - b.sortOrder),
-    [query.data],
-  );
-  const toggle = (scopeId: string) =>
-    onSelectedScopeIdsChange(
-      selectedScopeIds.includes(scopeId)
-        ? selectedScopeIds.filter((id) => id !== scopeId)
-        : selectedScopeIds.length < SCOPES_PER_OCCURRENCE
-          ? [...selectedScopeIds, scopeId]
-          : selectedScopeIds,
-    );
-  const complete = selectedScopeIds.length === SCOPES_PER_OCCURRENCE;
-  const signature = signatureOf(query.data);
-
-  useEffect(() => {
-    headingRef.current?.focus();
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = overflow;
-    };
-  }, []);
-
-  // On the body, so nothing on the page (the site header included) can sit
-  // above it or clip it.
-  return createPortal(
-    <section
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="scope-focus-title"
-      data-testid="scope-focus-mode"
-      className="fixed inset-0 z-[100] flex flex-col"
-      onKeyDown={(event) => {
-        if (event.key === "Escape") onBack();
-      }}
-      onClick={(event) => {
-        // Anywhere that is not a Scope or a control takes you back.
-        const target = event.target as Element;
-        if (target.closest("button, a, input, [data-orbit-keep]")) return;
-        onBack();
-      }}
-    >
-      <div
-        aria-hidden="true"
-        className={cn(
-          "absolute inset-0 bg-[#1e1e22]/[0.97]",
-          closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
-        )}
-      />
-
-      <header
-        className={cn(
-          "relative mx-auto flex w-full max-w-[1440px] flex-wrap items-start justify-between gap-4 px-5 pt-5 sm:px-8",
-          closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
-        )}
-      >
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <h1
-            ref={headingRef}
-            id="scope-focus-title"
-            tabIndex={-1}
-            className="text-display font-normal text-white outline-none [font-family:var(--look-title-font)]"
-          >
-            اختر نطاقات{" "}
-            <span className="text-[color:var(--look-gold)]">
-              {state.world.name}
-            </span>
-          </h1>
-          <p className="text-body text-white/80">
-            حدد النطاقات اللي تبغون تدخل في المباراة.
-          </p>
-          {signature && (
-            <span data-orbit-keep className="self-start">
-              <span className="rounded-full bg-[var(--look-gold)] px-3.5 pb-1.5 pt-0.5 text-body font-extrabold text-[color:var(--look-ink)]">
-                {signature.name}
-              </span>
-            </span>
-          )}
-        </div>
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex min-h-11 items-center gap-2 rounded-[14px] bg-[var(--look-cream)] px-4 text-body font-bold text-[color:var(--look-ink)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)]"
-        >
-          <ArrowLeft className="size-[18px] rotate-180" aria-hidden />
-          رجوع للعوالم
-        </button>
-      </header>
-
-      <div className="relative min-h-0 flex-1 px-3 py-2">
-        {query.isLoading ? (
-          <p className="grid h-full place-items-center text-body font-bold text-white">
-            نجهز النطاقات...
-          </p>
-        ) : query.isError ? (
-          <div data-orbit-keep className="mx-auto mt-10 max-w-md">
-            <JourneyError
-              title="تعذر تحميل النطاقات"
-              description="تأكد من اتصالك وجرّب مرة ثانية."
-              onRetry={() => void query.refetch()}
-              retrying={query.isFetching}
-            />
-          </div>
-        ) : scopes.length ? (
-          <ScopeOrbit
-            world={state.world}
-            scopes={scopes}
-            selectedScopeIds={selectedScopeIds}
-            complete={complete}
-            onToggle={toggle}
-            closing={closing}
-            fit="box"
-            tone="dark"
-          />
-        ) : (
-          <p
-            data-orbit-keep
-            className="mx-auto mt-10 max-w-md rounded-[22px] bg-[var(--look-cream)] p-10 text-center text-body text-[#4a4668]"
-          >
-            ما فيه نطاقات جاهزة في هالعالم للحين.
-          </p>
-        )}
-      </div>
-
-      <div
-        className={cn(
-          "relative mx-auto w-full max-w-5xl px-4 pb-5",
-          closing ? "akwaan-orbit-fade-out" : "akwaan-orbit-fade-in",
-        )}
-      >
-        <ScopeTray
-          scopes={scopes}
-          selectedScopeIds={selectedScopeIds}
-          onToggle={toggle}
-          status={
-            <span
-              data-testid="scope-count"
-              className="text-body font-bold text-[hsl(var(--brand-navy))]"
-            >
-              <span className="akwaan-numeral text-h3 font-extrabold">
-                {selectedScopeIds.length}
-              </span>{" "}
-              من {SCOPES_PER_OCCURRENCE} مختارة
-            </span>
-          }
-          action={
-            <LookButton disabled={!complete} onClick={onConfirm}>
-              تأكيد النطاقات
-            </LookButton>
-          }
-        />
-      </div>
-    </section>,
-    document.body,
-  );
 }
 
 export function EmptyWorlds() {

@@ -92,6 +92,13 @@ export interface MatchRepository {
     limit: number;
   }): Promise<MatchListPage>;
 
-  /** Optimistic save; throws when the stored revision moved on. */
-  save(match: Match, expectedRevision: number): Promise<void>;
+  /**
+   * Optimistic save; throws when the stored revision moved on.
+   * `session`: write inside the caller's transaction (a fenced change).
+   */
+  save(
+    match: Match,
+    expectedRevision: number,
+    session?: ClientSession,
+  ): Promise<void>;
 }

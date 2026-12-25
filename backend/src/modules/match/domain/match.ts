@@ -16,7 +16,12 @@ import {
   MatchStatus,
   WorldSelectionMethod,
 } from './match.constants';
-import { MatchDomainError, MatchStaleRevisionError } from './match.errors';
+import {
+  MatchDomainError,
+  MatchReplayScopesFixedError,
+  MatchScopesLockedError,
+  MatchStaleRevisionError,
+} from './match.errors';
 import {
   MatchBoardPositionConfiguration,
   UnifiedMatchBoardPosition,
@@ -810,6 +815,79 @@ export class Match {
       (candidate) => candidate.index === occurrenceIndex,
     );
     return [...(occurrence?.selectedScopeIds ?? [])];
+  }
+
+  /**
+   * Whether a World's four Scopes may still be replaced: nothing has been
+   * prepared, played or paused, so no question has been drawn from them. A
+   * replay keeps the questions it was played with, and so its Scopes.
+   *
+   * Whether the room has begun is the live session's to answer, not this.
+   */
+  get canChangeScopes(): boolean {
+    return (
+      !this.isReplay &&
+      this.state.status === MatchStatus.ACTIVE &&
+      this.state.stage === MatchStage.BOARD &&
+      !this.state.pausedChallenge &&
+      this.state.challengeResults.length === 0 &&
+      this.state.occurrences.every((occurrence) =>
+        Object.values(occurrence.slots).every(
+          (slot) => slot?.status === MatchSlotStatus.AVAILABLE,
+        ),
+      )
+    );
+  }
+
+  /**
+   * Replaces the four Scopes one World occurrence draws from. The board stays
+   * as it was: which mechanic is in each position belongs to the World.
+   */
+  replaceOccurrenceScopes(input: {
+    commandId: string;
+    now: Date;
+    occurrenceIndex: number;
+    selectedScopeIds: readonly string[];
+  }): void {
+    if (this.replay(input.commandId)) return;
+    if (this.isReplay) throw new MatchReplayScopesFixedError();
+    if (!this.canChangeScopes) throw new MatchScopesLockedError();
+    const configured = unifiedMatchSetupPolicy.assertConfiguration(
+      this.configurationWith(input.occurrenceIndex, input.selectedScopeIds),
+    );
+    const occurrence = this.state.occurrences.find(
+      (candidate) => candidate.index === input.occurrenceIndex,
+    )!;
+    occurrence.selectedScopeIds =
+      configured[input.occurrenceIndex].selectedScopeIds;
+    occurrence.selectedScopesAt = input.now;
+    this.commit(input.commandId);
+  }
+
+  /** This Match's setup as it would be with one World's Scopes replaced. */
+  configurationWith(
+    occurrenceIndex: number,
+    selectedScopeIds: readonly string[],
+  ): ConfiguredWorldOccurrence[] {
+    if (
+      !this.state.occurrences.some(
+        (candidate) => candidate.index === occurrenceIndex,
+      )
+    ) {
+      throw new MatchDomainError(
+        'MATCH_OCCURRENCE_NOT_FOUND',
+        `This match has no World occurrence ${occurrenceIndex}`,
+      );
+    }
+    return this.state.occurrences.map((occurrence) => ({
+      occurrenceIndex: occurrence.index,
+      worldId: occurrence.worldId,
+      selectedScopeIds: [
+        ...(occurrence.index === occurrenceIndex
+          ? selectedScopeIds
+          : occurrence.selectedScopeIds),
+      ],
+    }));
   }
 
   hasCompleteScopeSelection(occurrenceIndex: number): boolean {

@@ -11,6 +11,7 @@ export const MATCH_CHANGED_EVENT = 'live-session:match-changed';
 /** Why the Match changed, so a client can pick an animation without guessing. */
 export type MatchTransitionReason =
   | 'created'
+  | 'scopes-changed'
   | 'challenge-prepared'
   | 'preflight-cancelled'
   | 'double-updated'

@@ -1349,6 +1349,93 @@ describe('Unified Match API integration', () => {
     });
   });
 
+  /** Owner, 2026-12-25: Scopes are chosen in the room, before it begins. */
+  describe("changing one World's Scopes in the waiting room", () => {
+    const openRoom = async () => {
+      const created = unwrap<{ snapshot: LiveGameSessionSnapshot }>(
+        await bearer(http().post('/live-game-sessions'))
+          .send({ modeKey: 'core-timed-turns', modeVersion: 1 })
+          .expect(201),
+      );
+      const { sessionId } = created.snapshot;
+      return { sessionId, match: await createUnified(sessionId) };
+    };
+    const change = (sessionId: string, body: Record<string, unknown>) =>
+      bearer(
+        http().post(matchRoute(sessionId, '/unified/occurrences/scopes')),
+      ).send(body);
+
+    it('stores the new four, survives a reload, charges nothing and is safe to resend', async () => {
+      const { sessionId, match } = await openRoom();
+      expect(match.match.availableActions).toContain('match:change-scopes');
+      const spends = () =>
+        database.collection('token_ledger_entries').countDocuments({});
+      const before = await spends();
+      const next = anime.scopeIds.slice(2, 6);
+      const body = {
+        commandId: uuid(),
+        expectedMatchRevision: match.match.revision,
+        occurrenceIndex: 0,
+        selectedScopeIds: next,
+      };
+
+      await change(sessionId, body).expect(201);
+      await change(sessionId, body).expect(201);
+
+      const after = await snapshotOf(sessionId);
+      expect(after.match.revision).toBe(match.match.revision + 1);
+      expect(after.match.unified.occurrences[0].selectedScopeIds).toEqual(next);
+      expect(after.match.unified.occurrences.slice(1)).toEqual(
+        match.match.unified.occurrences.slice(1),
+      );
+      expect(after.match.unified.board.positions).toEqual(
+        match.match.unified.board.positions,
+      );
+      expect(await spends()).toBe(before);
+      expect(
+        matchEvents(sessionId).filter(
+          (entry) => entry.payload.reason === 'scopes-changed',
+        ),
+      ).toHaveLength(1);
+    });
+
+    it('refuses a foreign Scope and another account, and keeps the old four', async () => {
+      const { sessionId, match } = await openRoom();
+      const body = {
+        commandId: uuid(),
+        expectedMatchRevision: match.match.revision,
+        occurrenceIndex: 0,
+        selectedScopeIds: [...anime.scopeIds.slice(0, 3), football.scopeIds[0]],
+      };
+      const foreign = await change(sessionId, body).expect(400);
+      expect(foreign.body.code).toBe('SCOPE_NOT_IN_OCCURRENCE_WORLD');
+      const otherToken = await loginForToken(app, fixtureCredentials.user);
+      await http()
+        .post(matchRoute(sessionId, '/unified/occurrences/scopes'))
+        .set('Authorization', `Bearer ${otherToken}`)
+        .send({ ...body, selectedScopeIds: anime.scopeIds.slice(2, 6) })
+        .expect(403);
+
+      const after = await snapshotOf(sessionId);
+      expect(after.match.unified.occurrences).toEqual(
+        match.match.unified.occurrences,
+      );
+    });
+
+    it('refuses once the session is under way', async () => {
+      const { sessionId } = await startSession();
+      const match = await createUnified(sessionId);
+      expect(match.match.availableActions).not.toContain('match:change-scopes');
+      const late = await change(sessionId, {
+        commandId: uuid(),
+        expectedMatchRevision: match.match.revision,
+        occurrenceIndex: 0,
+        selectedScopeIds: anime.scopeIds.slice(2, 6),
+      }).expect(400);
+      expect(late.body.code).toBe('MATCH_SCOPES_LOCKED');
+    });
+  });
+
   it('is authenticated and controller-only', async () => {
     const { sessionId } = await startSession();
     await http()

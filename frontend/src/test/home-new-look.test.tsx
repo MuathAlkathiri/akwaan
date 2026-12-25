@@ -19,7 +19,11 @@ const mocks = vi.hoisted(() => ({
   signatures: {} as Record<string, [slug: string, name: string]>,
 }));
 
+vi.mock("@/features/worlds/api/player-catalog.api", () => ({
+  fetchPlayableScopes: async (worldId: string) => scopesOf(worldId),
+}));
 vi.mock("@/features/worlds/hooks/use-player-catalog", () => ({
+  playerCatalogKeys: { scopes: (id: string) => ["scopes", id] },
   usePlayableWorlds: () => ({
     data: mocks.worlds,
     isLoading: false,
@@ -265,7 +269,7 @@ describe("the Worlds on the wheel", () => {
     },
   );
 
-  it("is walked with the arrow keys and opened with a press", () => {
+  it("is walked with the arrow keys and picked with a press", () => {
     renderHome();
     const middle = () =>
       within(wheel())
@@ -278,22 +282,24 @@ describe("the Worlds on the wheel", () => {
     expect(middle()).toHaveFocus();
     fireEvent.keyDown(middle(), { key: "ArrowRight" });
     expect(middle()).toBe(first);
-    // A side World comes to the middle first; the one in the middle opens.
+    // A side World comes to the middle first; the one in the middle is picked.
+    fireEvent.click(first);
+    expect(first).toHaveAttribute("aria-pressed", "true");
+    // Its Scopes are chosen in the room, so nothing opens here.
     expect(screen.queryByRole("dialog")).toBeNull();
-    fireEvent.click(middle());
-    expect(screen.getByTestId("scope-focus-mode")).toBeInTheDocument();
   });
 
-  it("brings a side World to the middle without opening it", () => {
+  it("brings a side World to the middle without picking it", () => {
     renderHome();
     fireEvent.click(
       within(wheel()).getByRole("button", { name: "عالم الأنمي" }),
     );
-    expect(screen.queryByRole("dialog")).toBeNull();
+    const anime = within(wheel()).getByRole("button", { name: "عالم الأنمي" });
+    expect(anime).toHaveAttribute("aria-pressed", "false");
     expect(screen.getByTestId("world-name")).toHaveTextContent("عالم الأنمي");
     expect(screen.getByTestId("world-signature")).toHaveTextContent("الكومبو");
     fireEvent.click(screen.getByTestId("world-pick"));
-    expect(screen.getByTestId("scope-focus-mode")).toBeInTheDocument();
+    expect(anime).toHaveAttribute("aria-pressed", "true");
   });
 });
 

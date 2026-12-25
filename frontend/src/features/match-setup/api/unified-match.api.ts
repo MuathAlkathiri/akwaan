@@ -50,6 +50,27 @@ export async function replayFinishedMatch(
 }
 
 /**
+ * Replaces one World's four Scopes while the room is still waiting (owner,
+ * 2026-12-25). Free. The server refuses it once the room has begun, and for a
+ * replay, whose questions are fixed.
+ */
+export async function changeOccurrenceScopes(input: {
+  sessionId: string;
+  expectedMatchRevision: number;
+  occurrenceIndex: number;
+  selectedScopeIds: string[];
+  /** The same for every send of one choice, so a repeat changes nothing. */
+  commandId: string;
+}): Promise<LiveSessionSnapshot> {
+  const { sessionId, ...body } = input;
+  const response = await apiClient.post<LiveSessionSnapshot>(
+    `/live-game-sessions/${sessionId}/match/unified/occurrences/scopes`,
+    body,
+  );
+  return response.data;
+}
+
+/**
  * Holds one board position without starting it.
  *
  * For a phone-required mechanic this is what a tile click does: the server reserves

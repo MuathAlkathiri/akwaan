@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -60,7 +60,7 @@ const snapshot = (players: Player[], actions = ["begin"]) =>
 
 const command = vi.fn();
 
-function mount(players: Player[], actions?: string[]) {
+function mount(players: Player[], actions?: string[], match?: unknown) {
   return render(
     <QueryClientProvider
       client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
@@ -68,7 +68,7 @@ function mount(players: Player[], actions?: string[]) {
       <LiveSessionContext.Provider
         value={
           {
-            snapshot: snapshot(players, actions),
+            snapshot: { ...snapshot(players, actions), match },
             connection: "connected",
             command,
           } as unknown as React.ContextType<typeof LiveSessionContext>
@@ -97,6 +97,33 @@ describe("the waiting room", () => {
       createdAt: "2026-01-01T00:00:00.000Z",
       expiresAt: "2026-01-01T02:00:00.000Z",
     });
+  });
+
+  // The row's own rules are in room-scopes.test.tsx.
+  it("stands the Match's Worlds between the two sides and the way in", () => {
+    const occurrences = ["w1", "w2", "w3"].map((worldId, occurrenceIndex) => ({
+      occurrenceIndex,
+      worldId,
+      worldName: worldId,
+      selectedScopeIds: [],
+      selectedScopes: [],
+    }));
+    mount([], undefined, {
+      revision: 1,
+      availableActions: [],
+      unified: { occurrences },
+    });
+    const row = screen.getByTestId("room-scopes");
+    expect(within(row).getAllByTestId("room-world")).toHaveLength(3);
+    const follows = Node.DOCUMENT_POSITION_FOLLOWING;
+    expect(
+      row.compareDocumentPosition(screen.getByTestId("waiting-room-start")) &
+        follows,
+    ).toBeTruthy();
+    expect(
+      screen.getByTestId("waiting-room-qr").compareDocumentPosition(row) &
+        follows,
+    ).toBeTruthy();
   });
 
   it("shows the code so the room can join", async () => {

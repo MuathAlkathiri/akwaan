@@ -315,6 +315,43 @@ describe('MatchSnapshotComposer', () => {
     expect(playerView.match?.availableActions).toEqual([]);
   });
 
+  it.each([
+    ['waiting', true],
+    ['ready', true],
+    ['active', false],
+  ])(
+    'offers the Scopes to the controller of a %s room only while they can change: %s',
+    async (status, offered) => {
+      const hostView = { ...snapshot(), status } as LiveGameSessionSnapshot;
+      const playerView = { ...snapshot(), status } as LiveGameSessionSnapshot;
+      await composerFor(unifiedMatch()).enrich(hostView, controller);
+      await composerFor(unifiedMatch()).enrich(playerView, player);
+
+      expect(
+        hostView.match!.availableActions.includes('match:change-scopes'),
+      ).toBe(offered);
+      expect(playerView.match!.availableActions).not.toContain(
+        'match:change-scopes',
+      );
+    },
+  );
+
+  it('does not offer the Scopes of a replay', async () => {
+    const replay = Match.restore(
+      {
+        ...unifiedMatch().serialize(),
+        replay: { sourceMatchId: 'finished', positions: [] },
+      },
+      [],
+    );
+    const value = {
+      ...snapshot(),
+      status: 'waiting',
+    } as LiveGameSessionSnapshot;
+    await composerFor(replay).enrich(value, controller);
+    expect(value.match!.availableActions).not.toContain('match:change-scopes');
+  });
+
   describe('the picker of the next challenge (batch 2)', () => {
     const phoneOf = (participantId: string): LiveSessionActor => ({
       kind: 'participant',

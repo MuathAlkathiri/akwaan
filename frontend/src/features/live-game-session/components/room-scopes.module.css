@@ -1,0 +1,91 @@
+/* On the big screen the whole room is fitted to one height, so every line spent
+   here is taken from the QR codes above. */
+.row {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1360px;
+  margin: 8px auto 0;
+  padding: 0 4px;
+}
+.row h2 {
+  margin: 0 0 4px;
+  color: var(--look-on-soft);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+.row ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  border-radius: 22px;
+  background: var(--look-surface-3);
+}
+.row li > div {
+  min-width: 0;
+  flex: 1;
+}
+.row .planet {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.row h3,
+.row p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row h3 {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 26px;
+}
+.row p {
+  color: var(--look-on-soft);
+  font-size: 16px;
+  line-height: 24px;
+}
+.row .change {
+  min-height: 44px;
+  flex: none;
+  padding: 0 20px;
+  font-size: 18px;
+}
+.note {
+  flex: none;
+  color: var(--look-on-soft);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .row {
+    padding: 0 24px;
+  }
+}
+@media (min-width: 768px) {
+  .row ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+/* A phone on its side draws the room at half size, and is still tapped. */
+@media (min-width: 768px) and (max-height: 500px) {
+  .row .change {
+    min-height: 72px;
+    padding: 0 28px;
+  }
+}
