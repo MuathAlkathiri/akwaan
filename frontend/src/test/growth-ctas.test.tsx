@@ -309,6 +309,6 @@ describe("staging growth CTAs", () => {
     play.mockRestore();
     const video = screen.getByTestId("how-to-play-video");
     expect(video).toBeInTheDocument();
-    expect(video).toHaveAttribute("src", "/video/how-to-play.mp4");
+    expect(video).toHaveAttribute("src", "/video/how-to-play-v2.mp4");
   });
 });

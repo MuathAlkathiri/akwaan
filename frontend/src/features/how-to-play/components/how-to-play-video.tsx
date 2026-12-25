@@ -4,13 +4,14 @@ import { useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const VIDEO_SRC = "/video/how-to-play.mp4";
+const VIDEO_SRC = "/video/how-to-play-v2.mp4";
 /**
  * The video's own first frame (ffmpeg at 0s, 1280px). Being the first frame,
  * pressing play continues the picture already on screen instead of swapping
- * a card for a grey loading box.
+ * a card for a grey loading box. A new film gets a new file name, so browsers
+ * do not keep playing the cached old one.
  */
-const POSTER_SRC = "/video/how-to-play-poster.jpg";
+const POSTER_SRC = "/video/how-to-play-v2-poster.jpg";
 
 /**
  * The explainer video under one play button.
@@ -62,7 +63,7 @@ export function HowToPlayVideo({ className }: { className?: string }) {
             <Play className="ms-[8%] size-[42%] fill-current" aria-hidden />
           </span>
           <span className="absolute inset-x-0 bottom-3 text-center text-small font-bold text-white [text-shadow:0_1px_6px_#0e0c22] sm:bottom-4">
-            شرح في 40 ثانية
+            شرح في 3 دقايق
           </span>
         </button>
       )}

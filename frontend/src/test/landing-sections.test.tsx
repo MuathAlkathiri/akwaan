@@ -115,8 +115,8 @@ describe("the how to play walkthrough", () => {
     // Mounted from the start with its poster, so there is never an empty box,
     // but nothing downloads or plays until asked.
     const video = screen.getByTestId("how-to-play-video") as HTMLVideoElement;
-    expect(video).toHaveAttribute("src", "/video/how-to-play.mp4");
-    expect(video).toHaveAttribute("poster", "/video/how-to-play-poster.jpg");
+    expect(video).toHaveAttribute("src", "/video/how-to-play-v2.mp4");
+    expect(video).toHaveAttribute("poster", "/video/how-to-play-v2-poster.jpg");
     expect(video).toHaveAttribute("preload", "none");
     expect(video.autoplay).toBe(false);
     expect(video.controls).toBe(false);
