@@ -1,0 +1,20 @@
+[
+  "features/solo-trial/trial-frame.tsx",
+  "features/solo-trial/trial-frame.module.css",
+  "features/solo-trial/trial-page.tsx",
+  "features/solo-trial/trial-start.tsx",
+  "features/solo-trial/brief.tsx",
+  "features/solo-trial/brief-drawings.tsx",
+  "features/solo-trial/drawings.tsx",
+  "features/solo-trial/result-screen.tsx",
+  "features/solo-trial/trial-card-image.ts",
+  "features/solo-trial/trial-media.tsx",
+  "features/solo-trial/challenges/shared.tsx",
+  "features/solo-trial/challenges/closest-challenge.tsx",
+  "features/solo-trial/challenges/colour-challenge.tsx",
+  "features/solo-trial/challenges/race-challenge.tsx",
+  "features/solo-trial/challenges/ryo-challenge.tsx",
+  "features/solo-trial/challenges/ryo-phone.tsx",
+  "features/solo-trial/challenges/ryo-why.tsx",
+  "features/solo-trial/challenges/top5-challenge.tsx"
+]

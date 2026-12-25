@@ -2,12 +2,12 @@
 
 import { useState, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
-import { WorldRays } from "@/components/akwaan/world-rays";
 import { Top5PhoneDecide } from "@/features/live-game-session/components/top5-phone-screen";
 import { Top5BigCard } from "@/features/live-game-session/components/top5-tv-screen";
 import { top5CardLine } from "@/features/live-game-session/components/top5-view-model";
 import topFiveStyles from "@/features/live-game-session/components/top5.module.css";
 import { Stamp } from "@/features/live-game-session/components/marhala-phone-screen";
+import { KeyWordTitle } from "@/features/live-game-session/match/components/key-word-title";
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
 import { cn } from "@/lib/utils";
 import type { Top5Card, TrialChallengeOf } from "../pack";
@@ -150,7 +150,7 @@ function Places({
   opponentName: string;
 }) {
   return (
-    <div className="flex flex-none justify-between gap-3 px-[18px] pb-1 font-play text-[16px] font-bold leading-7 text-brand-navy">
+    <div className="flex flex-none justify-between gap-3 px-[18px] pb-1 font-play text-[16px] font-bold leading-7">
       {(["player", "opponent"] as const).map((side) => {
         const taken = heldBy(dealt, side);
         return (
@@ -170,12 +170,12 @@ function Places({
                 <span
                   key={place}
                   className={cn(
-                    "box-border h-[18px] w-3 rounded-[4px] border-2 border-brand-navy",
+                    "box-border h-[18px] w-3 rounded-[4px]",
                     place < taken
                       ? side === "player"
                         ? "bg-team-1-base"
                         : "bg-team-2-base"
-                      : "bg-white",
+                      : "bg-[var(--look-lavender)]",
                   )}
                 />
               ))}
@@ -261,9 +261,8 @@ function TableScreen({
     }
   })();
   return (
-    <main className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(12px,2.6dvh,22px)] text-center font-play text-brand-navy">
-      <WorldRays color="#EAE4FA" centerY="26%" className="-z-10" />
-      <p className="m-0 flex-none text-[18px] font-medium leading-[27px] text-brand-slate">
+    <main className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(12px,2.6dvh,22px)] text-center font-play">
+      <p className="m-0 flex-none text-[18px] font-medium leading-[27px] text-[color:var(--look-on-soft)]">
         {top5CardLine(at + 1, cardCount)}
       </p>
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[2.2dvh] px-2.5">
@@ -284,7 +283,7 @@ function TableScreen({
           {line === null ? (
             <>
               <TeamMascot slot="2" className="h-[52px] w-auto" />
-              <strong className="text-[25px] font-bold leading-9">
+              <strong className="text-[27px] font-normal leading-9 [font-family:var(--look-title-font)]">
                 <bdi>{opponentName}</bdi> يفكر...
               </strong>
             </>
@@ -293,14 +292,14 @@ function TableScreen({
             // was right.
             <strong
               className={cn(
-                "whitespace-nowrap rounded-2xl border-[3px] border-brand-navy font-bold leading-[46px] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+                "whitespace-nowrap rounded-2xl font-normal [font-family:var(--look-title-font)]",
                 beat === "auto"
-                  ? "bg-white px-4 text-[19px]"
-                  : "px-5 text-[25px]",
+                  ? "bg-[var(--look-lavender-soft)] px-4 text-[20px] leading-[50px]"
+                  : "px-5 text-[27px] leading-[50px]",
                 beat !== "auto" &&
                   (card.action === "keep"
-                    ? "bg-[hsl(var(--brand-gold))]"
-                    : "bg-[#EAE4FA]"),
+                    ? "bg-[var(--look-gold)]"
+                    : "bg-[var(--look-purple)] text-white"),
                 topFiveStyles.chipIn,
               )}
             >
@@ -330,10 +329,10 @@ function Held({
   return (
     <section
       data-testid={`trial-held-${side}`}
-      className="box-border flex min-w-0 flex-1 basis-0 flex-col rounded-[20px] border-[2.5px] border-brand-navy bg-white p-2"
+      className="box-border flex min-w-0 flex-1 basis-0 flex-col rounded-[20px] bg-[var(--look-lavender-soft)] p-2"
     >
-      <h2 className="m-0 flex flex-none items-center justify-center gap-1.5 font-play text-[17px] font-bold leading-7">
-        <TeamMascot slot={slotOf(side)} className="h-6 w-auto" />
+      <h2 className="m-0 flex flex-none items-center justify-center gap-1.5 text-[19px] font-normal leading-8 [font-family:var(--look-title-font)]">
+        <TeamMascot slot={slotOf(side)} className="h-8 w-auto" />
         <bdi>{title}</bdi>
       </h2>
       <ul className="m-0 mt-1 flex min-h-0 flex-1 list-none flex-col gap-[3px] p-0">
@@ -345,12 +344,12 @@ function Held({
               key={place}
               aria-hidden={!card}
               className={cn(
-                "box-border flex max-h-[40px] min-h-0 min-w-0 flex-1 items-center justify-center rounded-[10px] border-2 px-1.5 text-[16px] font-bold",
+                "box-border flex max-h-[40px] min-h-0 min-w-0 flex-1 items-center justify-center rounded-[10px] px-1.5 text-[16px] font-bold",
                 !card
-                  ? "border-dashed border-brand-dash bg-white"
+                  ? "bg-[color-mix(in_srgb,var(--look-lavender)_60%,transparent)]"
                   : slipped
-                    ? "border-brand-navy bg-[#EAE4FA]"
-                    : "border-brand-navy bg-white",
+                    ? "bg-[var(--look-purple)] text-white"
+                    : "bg-white",
               )}
             >
               {card && <bdi className="min-w-0 truncate">{card.name}</bdi>}
@@ -403,7 +402,7 @@ function Top5Reveal({
       )}
       <main
         data-testid="trial-top5-reveal"
-        className="flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play text-brand-navy"
+        className="flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play"
       >
         <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-[1.8dvh]">
           <div
@@ -422,14 +421,12 @@ function Top5Reveal({
                   : `التحدي ل${opponentName}`}
               </Stamp>
             ) : (
-              <h1 className="m-0 text-[27px] font-bold leading-10">
-                أفضل 5 طلعت عند مين؟
-              </h1>
+              <KeyWordTitle text="أفضل 5 طلعت عند مين؟" className="text-[31px]" />
             )}
           </div>
           <p
             className={cn(
-              "m-0 text-[16px] font-medium leading-6 text-brand-slate [text-wrap:balance]",
+              "m-0 text-[16px] font-medium leading-6 text-[color:var(--look-on-soft)] [text-wrap:balance]",
               // A short phone has room for it or for what the opponent says.
               taunt && "[@media(max-height:700px)]:hidden",
             )}
@@ -455,7 +452,7 @@ function Top5Reveal({
                   قراراتك الصح {result.right} من {result.turns}، جبت{" "}
                   {result.points} من {result.max}
                 </p>
-                <p className="m-0 text-[15px] leading-6 text-brand-slate [text-wrap:balance]">
+                <p className="m-0 text-[15px] leading-6 text-[color:var(--look-on-soft)] [text-wrap:balance]">
                   <Traps cards={cards} five={five} />
                 </p>
                 {taunt && (
@@ -530,7 +527,7 @@ function FiveRow({
       <li
         className={cn(
           row,
-          "justify-center border-2 border-dashed border-brand-dash bg-white text-[20px] font-bold text-brand-slate",
+          "justify-center bg-[var(--look-lavender-soft)] text-[20px] font-bold text-[color:var(--look-on-soft)]",
         )}
       >
         ؟
@@ -541,9 +538,10 @@ function FiveRow({
     <li
       className={cn(
         row,
-        "border-[2.5px] border-brand-navy",
         topFiveStyles.chipIn,
-        owner === "player" ? "bg-brand-mint" : "bg-white",
+        owner === "player"
+          ? "bg-[var(--look-gold)]"
+          : "bg-[var(--look-lavender-soft)]",
       )}
     >
       <span aria-hidden className="flex-none">

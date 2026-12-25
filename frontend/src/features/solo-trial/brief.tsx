@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { WorldRays } from "@/components/akwaan/world-rays";
+import { KeyWordTitle } from "@/features/live-game-session/match/components/key-word-title";
 import { BriefDrawing, type BriefArt } from "./brief-drawings";
 import { TrialButton, useScreen } from "./challenges/shared";
 import type { RyoTurn, TrialChallenge } from "./pack";
@@ -118,21 +118,21 @@ export function TrialBrief({
 }) {
   useScreen(`${tag} ${title}`);
   return (
-    <main className="flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-[min(2dvh,18px)] text-center font-play text-brand-navy">
-      <WorldRays color="#EAE4FA" centerY="42%" className="-z-10" />
+    <main
+      data-trial-page="dark"
+      className="flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(14px,3dvh,26px)] pt-[min(2dvh,18px)] text-center font-play"
+    >
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(2.4dvh,22px)]">
         {tag && (
-          <p className="m-0 text-[18px] font-medium leading-7 text-brand-slate">
+          <p className="m-0 text-[18px] font-medium leading-7 text-[color:var(--look-on-soft)]">
             {tag}
           </p>
         )}
-        <h1 className="akwaan-logo-title m-0 text-[42px] leading-[58px]">
-          {title}
-        </h1>
+        <KeyWordTitle text={title} className="text-[42px]" />
         {standing && (
           <p
             data-testid="trial-standing"
-            className="m-0 rounded-full border-[2.5px] border-brand-navy bg-white px-5 text-[19px] font-bold leading-[34px]"
+            className="m-0 rounded-full bg-[var(--look-surface-3)] px-5 text-[19px] font-bold leading-[34px] text-white"
           >
             أنت {standing.player} - <bdi>{opponentName}</bdi>{" "}
             {standing.opponent}
@@ -142,9 +142,9 @@ export function TrialBrief({
           {steps.map(({ text, art }, index) => (
             <li
               key={art}
-              className="box-border flex min-h-[clamp(82px,13.5dvh,112px)] items-center gap-3 rounded-[22px] border-[3px] border-brand-navy bg-white px-3 py-2 text-right shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+              className="box-border flex min-h-[clamp(82px,13.5dvh,112px)] items-center gap-3 rounded-[22px] bg-[var(--look-cream)] px-3 py-2 text-right text-[color:var(--look-ink)]"
             >
-              <span className="flex size-8 flex-none items-center justify-center rounded-full bg-brand-navy text-[19px] font-bold leading-none text-white">
+              <span className="flex size-8 flex-none items-center justify-center rounded-full bg-[var(--look-purple)] text-[19px] font-extrabold leading-none text-white [font-family:var(--look-number-font)]">
                 {index + 1}
               </span>
               <p className="m-0 min-w-0 flex-1 text-[clamp(18px,2.8dvh,21px)] font-bold leading-[1.5] [text-wrap:balance]">

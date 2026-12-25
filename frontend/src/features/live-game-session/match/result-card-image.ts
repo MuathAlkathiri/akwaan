@@ -56,11 +56,7 @@ export interface ResultCardInput {
 export const WIDTH = 1080;
 export const HEIGHT = 1350;
 
-export const NAVY = "#1B173B";
 export const GOLD = "#D9B168";
-export const SLATE = "#4A5468";
-export const PURPLE = "#57429F";
-export const PANEL = "#F5F2FD";
 export const TEAM: Record<TeamSlot, string> = { "1": "#1F5BFF", "2": "#E00B6E" };
 
 export const ROBOT = `<g stroke="#1B173B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 24V10" fill="none"/><circle cx="60" cy="9" r="6" fill="#1F5BFF"/><rect x="38" y="92" width="44" height="30" rx="12" fill="#1F5BFF"/><rect x="16" y="24" width="88" height="72" rx="32" fill="#1F5BFF"/><rect x="28" y="44" width="64" height="32" rx="16" fill="#DDE3F5"/><path d="M47 57v6M73 57v6" stroke-width="7" fill="none"/></g>`;
@@ -103,22 +99,6 @@ export function roundedRect(
   ctx.closePath();
 }
 
-export function dot(
-  ctx: CanvasRenderingContext2D,
-  cx: number,
-  cy: number,
-  size: number,
-  fill: string,
-) {
-  ctx.beginPath();
-  ctx.arc(cx, cy, size / 2 - 2, 0, Math.PI * 2);
-  ctx.fillStyle = fill;
-  ctx.fill();
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = NAVY;
-  ctx.stroke();
-}
-
 /** The play face, as the page loaded it; a plain sans when it has none. */
 export function playFamily(): string {
   if (typeof getComputedStyle !== "function") return "sans-serif";
@@ -148,26 +128,8 @@ export function fitFont(
   return current;
 }
 
-export function drawRays(ctx: CanvasRenderingContext2D, height: number) {
-  ctx.fillStyle = "#3B3278";
-  ctx.fillRect(0, 0, WIDTH, height);
-  const cx = WIDTH / 2;
-  const cy = HEIGHT * 0.52;
-  const step = Math.PI / 12;
-  ctx.fillStyle = "#2E2860";
-  for (let k = 0; k < 12; k += 1) {
-    // A conic gradient starts at twelve o'clock and turns clockwise.
-    const from = -Math.PI / 2 + k * 2 * step;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, 2400, from, from + step);
-    ctx.closePath();
-    ctx.fill();
-  }
-}
-
-/* This card's own colours: a canvas reads no CSS variables. */
-const LOOK = {
+/* The cards' own colours: a canvas reads no CSS variables. */
+export const LOOK = {
   ground: "#2B2B31",
   ink: "#1B173B",
   outline: "#120F2B",
@@ -175,16 +137,16 @@ const LOOK = {
   cream: "#F7F4ED",
   inkSoft: "#4A4668",
 };
-const GLOW: Record<TeamSlot | "tie", [number, number, number]> = {
+export const GLOW: Record<TeamSlot | "tie", [number, number, number]> = {
   "1": [35, 71, 181],
   "2": [163, 36, 92],
   tie: [74, 42, 158],
 };
 /** The width a drawing takes for its height: the characters' own frame. */
-const CHARACTER_RATIO = 280 / 310;
+export const CHARACTER_RATIO = 280 / 310;
 
 /** One of the page's own faces, as it loaded; the play face when it has none. */
-function lookFamily(variable: string): string {
+export function lookFamily(variable: string): string {
   if (typeof getComputedStyle !== "function") return playFamily();
   const value = [document.documentElement, document.body]
     .map((element) =>
@@ -212,7 +174,7 @@ export function prepareResultCard(): Promise<
 }
 
 /** A character as a picture: its own size, and its colours spelled out. */
-async function characterImage(
+export async function characterImage(
   element: ReactElement,
   slot: TeamSlot,
 ): Promise<HTMLImageElement | null> {
@@ -238,7 +200,7 @@ async function characterImage(
 }
 
 /** The charcoal page and its one glow, gone before the edges. */
-function drawGround(
+export function drawGround(
   ctx: CanvasRenderingContext2D,
   [r, g, b]: [number, number, number],
 ) {
@@ -278,7 +240,7 @@ export function textRuns(text: string): string[] {
 }
 
 /** One line of text, by the canvas's own alignment, filled or outlined. */
-function putText(
+export function putText(
   ctx: CanvasRenderingContext2D,
   how: "fillText" | "strokeText",
   text: string,
@@ -306,7 +268,7 @@ function putText(
 }
 
 /** Text at `x`, shrunk until it fits. The canvas's own alignment is kept. */
-function fitted(
+export function fitted(
   ctx: CanvasRenderingContext2D,
   text: string,
   x: number,
@@ -334,7 +296,7 @@ function fitted(
 }
 
 /** «المباراة» in cream and whose it is in gold, both in a thick outline. */
-function drawHeadline(
+export function drawHeadline(
   ctx: CanvasRenderingContext2D,
   headline: string,
   y: number,

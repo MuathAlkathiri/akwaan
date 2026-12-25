@@ -3,12 +3,18 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { WorldRays } from "@/components/akwaan/world-rays";
+import { LookButton } from "@/components/look/look-button";
+import { LookTitle } from "@/components/look/look-title";
 import { TeamMascot } from "@/features/live-game-session/match/components/stage/team-mascot";
 import { downloadBlob, shareImageOrDownload, shareOrCopy } from "@/lib/share";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { OpponentSays, TrialButton, useScreen } from "./challenges/shared";
+import {
+  OpponentSays,
+  TRIAL_TEXT_BUTTON,
+  TrialButton,
+  useScreen,
+} from "./challenges/shared";
 import type { TrialPack } from "./pack";
 import type { Side, TrialResult } from "./rules";
 import { resultTaunt } from "./taunts";
@@ -16,11 +22,6 @@ import type { TrialEvent } from "./track";
 import { renderTrialCardPng, trialShareText } from "./trial-card-image";
 
 const SITE_LABEL = `${new URL(SITE_URL).host}/try`;
-
-const WHITE_BUTTON =
-  "box-border flex h-[clamp(46px,7.6dvh,60px)] w-full flex-none items-center justify-center rounded-[22px] border-[3px] border-brand-navy bg-white text-[21px] font-bold text-brand-navy no-underline shadow-[4px_5px_0_hsl(var(--brand-navy))] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))]";
-const TEXT_BUTTON =
-  "min-h-[44px] px-3 text-[18px] font-bold text-brand-navy underline decoration-2 underline-offset-[6px]";
 
 export interface Round {
   name: string;
@@ -39,16 +40,18 @@ function RoundChip({
   return (
     <li
       className={cn(
-        "box-border flex min-w-0 flex-1 flex-col items-center justify-between gap-1 rounded-2xl border-[2.5px] border-brand-navy px-1 py-[min(0.9dvh,7px)]",
-        winner === "player" ? "bg-brand-mint" : "bg-white",
+        "box-border flex min-w-0 flex-1 flex-col items-center justify-between gap-1 rounded-2xl px-1 py-[min(0.9dvh,7px)]",
+        winner === "player"
+          ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+          : "bg-[var(--look-surface-3)] text-white",
       )}
     >
-      <span className="whitespace-nowrap text-[15px] font-bold leading-6">
+      <span className="whitespace-nowrap text-[17px] font-normal leading-6 [font-family:var(--look-title-font)]">
         {name}
       </span>
       <span className="sr-only">: </span>
       {winner === null ? (
-        <span className="flex h-[clamp(26px,4.6dvh,38px)] items-center text-[17px] font-bold">
+        <span className="flex h-[clamp(30px,5.4dvh,46px)] items-center text-[17px] font-bold">
           تعادل
         </span>
       ) : (
@@ -56,7 +59,8 @@ function RoundChip({
           <span aria-hidden>
             <TeamMascot
               slot={winner === "player" ? "1" : "2"}
-              className="block h-[clamp(26px,4.6dvh,38px)] w-auto"
+              pose="cheer"
+              className="block h-[clamp(30px,5.4dvh,46px)] w-auto"
             />
           </span>
           <span className="sr-only">
@@ -154,15 +158,17 @@ export function ResultScreen({
   const lost = result.winner === "opponent";
 
   return (
-    <main className="relative isolate flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(10px,2dvh,18px)] pt-3 text-center font-play text-brand-navy">
-      <WorldRays color="#EAE4FA" centerY="30%" className="-z-10" />
+    <main
+      data-trial-page="dark"
+      className="relative isolate flex min-h-0 flex-1 flex-col px-[18px] pb-[clamp(10px,2dvh,18px)] pt-3 text-center font-play"
+    >
       <Link
         href="/"
         aria-label="أكوان، الصفحة الرئيسية"
         className="mx-auto flex-none"
       >
         <Image
-          src="/brand/logo-header.svg"
+          src="/brand/logo-header-dark.svg"
           alt=""
           width={132}
           height={62}
@@ -182,23 +188,29 @@ export function ResultScreen({
         >
           <TeamMascot
             slot="1"
-            className={cn("w-auto", lost ? "h-[6dvh]" : "h-[10dvh]")}
+            pose={won ? "cheer" : lost ? "sad" : "stand"}
+            className={cn("w-auto", lost ? "h-[9dvh]" : "h-[12dvh]")}
           />
           <TeamMascot
             slot="2"
-            className={cn("w-auto", won ? "h-[6dvh]" : "h-[10dvh]")}
+            pose={lost ? "cheer" : won ? "sad" : "stand"}
+            className={cn("w-auto", won ? "h-[9dvh]" : "h-[12dvh]")}
           />
         </div>
-        <h1 className="akwaan-logo-title m-0 text-[38px] leading-[54px]">
+        <LookTitle
+          className="text-[clamp(36px,10.4vw,42px)]"
+          mark={
+            <bdi dir="ltr">
+              {lost ? `${opponent}-${player}` : `${player}-${opponent}`}
+            </bdi>
+          }
+        >
           {won
             ? `غلبت ${opponentName} `
             : lost
               ? `${opponentName} غلبك `
               : `تعادلت مع ${opponentName} `}
-          <bdi dir="ltr">
-            {lost ? `${opponent}-${player}` : `${player}-${opponent}`}
-          </bdi>
-        </h1>
+        </LookTitle>
         <ul
           className={cn(
             "m-0 flex w-full list-none gap-2 p-0",
@@ -216,11 +228,11 @@ export function ResultScreen({
         <p
           data-testid="trial-score-total"
           className={cn(
-            "m-0 rounded-3xl border-[3px] border-brand-navy bg-white px-7 text-[24px] font-bold leading-none shadow-[4px_5px_0_hsl(var(--brand-navy))]",
+            "m-0 text-[24px] font-bold leading-none",
             cardUrl && "hidden",
           )}
         >
-          <strong className="akwaan-numeral text-[clamp(52px,10dvh,76px)] leading-[1.35]">
+          <strong className="text-[clamp(56px,10.5dvh,84px)] font-extrabold leading-[1.25] text-[color:var(--look-gold)] [font-family:var(--look-number-font)]">
             {result.score}
           </strong>{" "}
           من {result.max}
@@ -240,15 +252,15 @@ export function ResultScreen({
           <img
             src={cardUrl}
             alt="بطاقة نتيجتك"
-            className="h-[56dvh] rounded-2xl border-[3px] border-brand-navy"
+            className="h-[56dvh] rounded-[20px] ring-2 ring-white/20"
           />
-          <p className="m-0 text-[17px] leading-7 text-brand-slate">
+          <p className="m-0 text-[17px] leading-7 text-[color:var(--look-on-soft)]">
             إذا ما انحفظت، اضغط على الصورة مطوّل واحفظها
           </p>
           <button
             type="button"
             onClick={() => setCardUrl(undefined)}
-            className={TEXT_BUTTON}
+            className={TRIAL_TEXT_BUTTON}
           >
             رجوع
           </button>
@@ -261,24 +273,26 @@ export function ResultScreen({
           <div>
             {/* An ordinary link: the count is sent on its own and waits for
                 nothing. */}
-            <Link
-              href="/"
-              onClick={() => onEvent("with-friends")}
-              className={WHITE_BUTTON}
+            <LookButton
+              asChild
+              tone="cream"
+              className="h-[clamp(48px,7.6dvh,62px)] w-full rounded-[20px] text-[23px]"
             >
-              العب أكوان مع أصحابك
-            </Link>
-            <p className="m-0 mt-1.5 text-[16px] leading-6 text-brand-slate">
+              <Link href="/" onClick={() => onEvent("with-friends")}>
+                العب أكوان مع أصحابك
+              </Link>
+            </LookButton>
+            <p className="m-0 mt-1.5 text-[16px] leading-6 text-[color:var(--look-on-soft)]">
               عوالم وتحديات أكثر، على شاشة كبيرة وجوالاتكم
             </p>
           </div>
           <div className="flex justify-center gap-2">
             {card && (
-              <button type="button" onClick={save} className={TEXT_BUTTON}>
+              <button type="button" onClick={save} className={TRIAL_TEXT_BUTTON}>
                 احفظ الصورة
               </button>
             )}
-            <button type="button" onClick={onReplay} className={TEXT_BUTTON}>
+            <button type="button" onClick={onReplay} className={TRIAL_TEXT_BUTTON}>
               العب مرة ثانية
             </button>
           </div>
@@ -286,13 +300,13 @@ export function ResultScreen({
       )}
       <p
         role="status"
-        className="m-0 min-h-[24px] text-[16px] leading-6 text-brand-slate"
+        className="m-0 min-h-[24px] text-[16px] leading-6 text-[color:var(--look-on-soft)]"
       >
         {notice ||
           (shared !== result &&
             `تنشر أول نتيجة لك: ${shared.score} من ${shared.max}`)}
       </p>
-      <p className="m-0 text-[15px] leading-[22px] text-brand-slate [text-wrap:balance]">
+      <p className="m-0 text-[15px] leading-[22px] text-[color:var(--look-on-soft)] [text-wrap:balance]">
         {pack.disclaimer}
       </p>
     </main>

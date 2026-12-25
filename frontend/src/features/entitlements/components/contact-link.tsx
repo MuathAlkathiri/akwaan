@@ -17,7 +17,7 @@ export function ContactLink({
       data-testid="launch-allowance-contact"
       className={
         className ??
-        "inline-flex min-h-11 items-center justify-center rounded-full border-[3px] border-brand-navy bg-white px-5 text-body font-bold text-brand-navy no-underline transition-transform hover:-translate-y-0.5"
+        "inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--look-lavender)] px-5 text-body font-bold text-[color:var(--look-ink)] no-underline transition-transform hover:-translate-y-0.5"
       }
     >
       {children}

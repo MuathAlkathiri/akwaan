@@ -61,7 +61,7 @@ describe("تذكّر اللون, alone", () => {
     look();
     choose(axe!.hue - 5);
     press("ثبّتها");
-    expect(screen.getByText("أنت الأقرب!")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "أنت الأقرب!" })).toBeInTheDocument();
     const swatch = (name: string) => screen.getByLabelText(name);
     expect(swatch("لونك")).toHaveStyle({
       background: hueColour(axe!.hue - 5),
@@ -134,7 +134,7 @@ describe("تذكّر اللون, alone", () => {
       lock.click();
       lock.click();
     });
-    expect(screen.getByText("أنت الأقرب!")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "أنت الأقرب!" })).toBeInTheDocument();
     press("التالي");
     expect(screen.getByAltText(robot!.picture!.alt)).toBeInTheDocument();
   });
@@ -144,14 +144,14 @@ describe("تذكّر اللون, alone", () => {
     look();
     choose(axe!.hue);
     pass(15_100);
-    expect(screen.getByText("أنت الأقرب!")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "أنت الأقرب!" })).toBeInTheDocument();
   });
 
   it("gives the item away when the pointer never moved", () => {
     start();
     look();
     pass(15_100);
-    expect(screen.getByText("مقمق أقرب")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "مقمق أقرب" })).toBeInTheDocument();
     expect(screen.getByText("ما اخترت لون")).toBeInTheDocument();
   });
 
@@ -160,7 +160,7 @@ describe("تذكّر اللون, alone", () => {
     look();
     choose(axe!.hue - 20);
     press("ثبّتها");
-    expect(screen.getByText("نفس القرب!")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "نفس القرب!" })).toBeInTheDocument();
     expect(screen.getByTestId("trial-score")).toHaveTextContent("0 : 0");
   });
 });

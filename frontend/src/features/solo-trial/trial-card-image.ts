@@ -1,18 +1,22 @@
+import { createElement } from "react";
+import { TeamCharacter } from "@/components/look/look-character";
 import {
+  CHARACTER_RATIO,
   CROWN,
+  GLOW,
   GOLD,
   HEIGHT,
-  MONSTER,
-  NAVY,
-  PANEL,
-  PURPLE,
-  ROBOT,
-  SLATE,
+  LOOK,
   WIDTH,
-  drawRays,
+  characterImage,
+  drawGround,
+  drawHeadline,
   fitFont,
+  fitted,
   loadImage,
+  lookFamily,
   playFamily,
+  putText,
   roundedRect,
   svgUrl,
 } from "@/features/live-game-session/match/result-card-image";
@@ -37,9 +41,6 @@ export function trialShareText(
   return `تعادلت مع ${opponentName} ويقول كان يسخّن. مين يكسره؟`;
 }
 
-/** The card's own panel height, under the two podiums. */
-const PANEL_HEIGHT = 410;
-
 /** The 4:5 (1080×1350) picture, or `null` where the browser cannot draw one. */
 export async function renderTrialCardPng({
   result,
@@ -57,145 +58,134 @@ export async function renderTrialCardPng({
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
-  const family = playFamily();
+  const body = playFamily();
+  const titles = lookFamily("--font-lalezar");
+  const numbers = lookFamily("--font-changa");
   try {
-    await document.fonts?.load(`700 40px ${family}`, "أكوان 0123");
+    await Promise.all([
+      document.fonts?.load(`700 40px ${body}`, "أكوان 0123"),
+      document.fonts?.load(`400 40px ${titles}`, "أكوان"),
+      document.fonts?.load(`800 40px ${numbers}`, "0123"),
+    ]);
   } catch {
     // Drawn in whatever face the browser has.
   }
-  const [logo, robot, monster, crown] = await Promise.all([
+  // The player on the right, as everywhere in the trial.
+  const sides = [
+    { side: "player", slot: "1", name: "أنا", cx: 768 },
+    { side: "opponent", slot: "2", name: opponentName, cx: 312 },
+  ] as const;
+  const { winner } = result;
+  const [logo, crown, figures] = await Promise.all([
     loadImage("/brand/logo-header.svg"),
-    loadImage(svgUrl(artDocument(ROBOT, "0 0 120 130"))),
-    loadImage(svgUrl(artDocument(MONSTER, "0 0 120 130"))),
-    loadImage(svgUrl(artDocument(CROWN, "0 0 92 66"))),
+    loadImage(
+      svgUrl(artDocument(CROWN.split(GOLD).join(LOOK.gold), "0 0 92 66")),
+    ),
+    Promise.all(
+      sides.map(({ side, slot }) =>
+        characterImage(
+          createElement(TeamCharacter, {
+            slot,
+            pose: !winner ? "stand" : side === winner ? "cheer" : "sad",
+          }),
+          slot,
+        ),
+      ),
+    ),
   ]);
 
-  const panelTop = HEIGHT - PANEL_HEIGHT;
-  drawRays(ctx, panelTop);
+  drawGround(ctx, GLOW[!winner ? "tie" : winner === "player" ? "1" : "2"]);
   ctx.direction = "rtl";
-  ctx.textBaseline = "middle";
-  ctx.textAlign = "center";
-
-  // The logo on its white tile.
-  roundedRect(ctx, 410, 36, 260, 132, 36);
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fill();
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = NAVY;
-  ctx.stroke();
-  if (logo) ctx.drawImage(logo, 448, 46, 184, 112);
-
-  const headline =
-    result.winner === "player"
+  ctx.textBaseline = "alphabetic";
+  if (logo) ctx.drawImage(logo, 452, 34, 176, 107);
+  drawHeadline(
+    ctx,
+    winner === "player"
       ? `غلبت ${opponentName}!`
-      : result.winner === "opponent"
+      : winner === "opponent"
         ? `${opponentName} غلبني!`
-        : `تعادلت مع ${opponentName}!`;
-  ctx.fillStyle = "#FFFFFF";
-  fitFont(ctx, headline, 700, 84, family, 980);
-  ctx.fillText(headline, WIDTH / 2, 236);
+        : `تعادلت مع ${opponentName}!`,
+    212,
+    titles,
+  );
 
-  // The two podiums: the player on the right, as everywhere in the trial.
-  const sides = [
-    { side: "player", name: "أنا", art: robot, left: 540 },
-    { side: "opponent", name: opponentName, art: monster, left: 160 },
-  ] as const;
-  for (const { side, name, art, left } of sides) {
-    const width = 380;
-    const won = result.winner === side;
-    const level = result.winner === null;
-    const barHeight = level ? 300 : won ? 330 : 270;
-    const top = panelTop - barHeight;
-    const artWidth = level ? 200 : won ? 222 : 184;
-    const artHeight = (artWidth * 130) / 120;
-    const artTop = top + 8 - artHeight;
-    if (art) {
-      ctx.drawImage(
-        art,
-        left + (width - artWidth) / 2,
-        artTop,
-        artWidth,
-        artHeight,
-      );
-    }
-    if (won && crown) {
-      const crownWidth = artWidth * 0.54;
-      ctx.save();
-      ctx.translate(left + width / 2, artTop - artHeight * 0.02);
-      ctx.rotate((-6 * Math.PI) / 180);
-      ctx.drawImage(
-        crown,
-        -crownWidth / 2,
-        -crownWidth * 0.52,
-        crownWidth,
-        (crownWidth * 66) / 92,
-      );
-      ctx.restore();
-    }
-    roundedRect(ctx, left, top, width, barHeight + 10, [44, 44, 0, 0]);
-    ctx.fillStyle = won || level ? GOLD : "#FFFFFF";
+  // The two characters over the challenges each of them took.
+  const floor = 684;
+  sides.forEach(({ side, slot, name, cx }, index) => {
+    const won = side === winner;
+    const height = !winner ? 330 : won ? 344 : 280;
+    const width = height * CHARACTER_RATIO;
+    ctx.beginPath();
+    ctx.ellipse(cx, floor, width * 0.32, 12, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(0,0,0,0.3)";
     ctx.fill();
-    ctx.lineWidth = 7;
-    ctx.strokeStyle = NAVY;
-    ctx.stroke();
-    ctx.fillStyle = NAVY;
-    ctx.font = `700 176px ${family}`;
-    ctx.fillText(String(result.wins[side]), left + width / 2, top + 108);
-    fitFont(ctx, name, 700, 44, family, width - 60, 26);
-    ctx.fillText(name, left + width / 2, top + 226);
-  }
+    const figure = figures[index];
+    if (figure)
+      ctx.drawImage(figure, cx - width / 2, floor - height, width, height);
+    if (crown && won) {
+      // On the head itself: over the robot's one antenna, between the alien's.
+      const lift = slot === "1" ? 6 : 34;
+      ctx.drawImage(crown, cx - 62, floor - height - lift, 124, 89);
+    }
+    ctx.textAlign = "center";
+    fitted(ctx, String(result.wins[side]), cx, 756, {
+      size: 124,
+      weight: 800,
+      family: numbers,
+      maxWidth: 380,
+      fill: won ? LOOK.gold : LOOK.cream,
+    });
+    fitted(ctx, name, cx, 842, {
+      size: 48,
+      family: titles,
+      maxWidth: 380,
+      fill: LOOK.cream,
+      min: 26,
+    });
+  });
 
-  // The panel: the number friends compare, what the opponent has to say about
-  // it, and where to answer him.
-  ctx.fillStyle = PANEL;
-  ctx.fillRect(0, panelTop, WIDTH, PANEL_HEIGHT);
-  ctx.fillStyle = NAVY;
-  ctx.fillRect(0, panelTop, WIDTH, 7);
-
-  const score = String(result.score);
-  const outOf = `من ${result.max}`;
-  ctx.font = `700 150px ${family}`;
-  const scoreWidth = ctx.measureText(score).width;
-  ctx.font = `700 64px ${family}`;
-  const outOfWidth = ctx.measureText(outOf).width;
-  const start = (WIDTH + scoreWidth + 28 + outOfWidth) / 2;
-  const scoreY = panelTop + 98;
-  ctx.textAlign = "right";
-  ctx.fillStyle = NAVY;
-  ctx.font = `700 150px ${family}`;
-  ctx.fillText(score, start, scoreY);
-  ctx.fillStyle = SLATE;
-  ctx.font = `700 64px ${family}`;
-  ctx.fillText(outOf, start - scoreWidth - 28, scoreY + 30);
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = NAVY;
-  const taunt = `«${resultTaunt(result)}»`;
-  const faceWidth = 78;
-  fitFont(ctx, taunt, 700, 44, family, 800, 30);
-  const bubbleWidth = ctx.measureText(taunt).width + 64;
-  const bubbleRight = (WIDTH + bubbleWidth - faceWidth - 18) / 2;
-  roundedRect(ctx, bubbleRight - bubbleWidth, panelTop + 178, bubbleWidth, 84, 30);
-  ctx.fillStyle = "#FFFFFF";
+  // The number friends compare, on its own cream card, with what the opponent
+  // has to say about it.
+  const top = 892;
+  roundedRect(ctx, 48, top, 984, 290, 44);
+  ctx.fillStyle = LOOK.cream;
   ctx.fill();
-  ctx.lineWidth = 5;
-  ctx.stroke();
-  ctx.fillStyle = NAVY;
-  ctx.fillText(taunt, bubbleRight - bubbleWidth / 2, panelTop + 221);
-  if (monster)
-    ctx.drawImage(
-      monster,
-      bubbleRight + 18,
-      panelTop + 178,
-      faceWidth,
-      (faceWidth * 130) / 120,
-    );
-  ctx.font = `700 56px ${family}`;
-  ctx.fillText("تقدر عليه؟", WIDTH / 2, panelTop + 312);
+  const score = String(result.score);
+  const outOf = ` من ${result.max}`;
+  ctx.font = `800 146px ${numbers}`;
+  const scoreWidth = ctx.measureText(score).width;
+  ctx.font = `400 62px ${titles}`;
+  const start = (WIDTH + scoreWidth + ctx.measureText(outOf).width) / 2;
+  ctx.textAlign = "right";
+  ctx.fillStyle = LOOK.ink;
+  putText(ctx, "fillText", outOf, start - scoreWidth, top + 104);
+  ctx.font = `800 146px ${numbers}`;
+  putText(ctx, "fillText", score, start, top + 92);
+
+  const taunt = `«${resultTaunt(result)}»`;
+  fitFont(ctx, taunt, 700, 44, body, 860, 28);
+  const bubbleWidth = Math.min(860, ctx.measureText(taunt).width) + 64;
+  roundedRect(ctx, (WIDTH - bubbleWidth) / 2, top + 182, bubbleWidth, 80, 30);
+  ctx.fillStyle = "#E4DDF7";
+  ctx.fill();
+  ctx.textAlign = "center";
+  ctx.fillStyle = LOOK.ink;
+  putText(ctx, "fillText", taunt, WIDTH / 2, top + 222, 860);
+
+  // «تقدر عليه؟ playakwaan.com/try»
+  const footY = 1262;
+  ctx.font = `400 52px ${titles}`;
+  const lead = "تقدر عليه؟ ";
+  const leadWidth = ctx.measureText(lead).width;
+  const siteWidth = ctx.measureText(siteLabel).width;
+  const right = (WIDTH + leadWidth + siteWidth) / 2;
+  ctx.textAlign = "right";
+  ctx.fillStyle = LOOK.cream;
+  putText(ctx, "fillText", lead, right, footY);
   ctx.direction = "ltr";
-  ctx.fillStyle = PURPLE;
-  ctx.font = `700 48px ${family}`;
-  ctx.fillText(siteLabel, WIDTH / 2, panelTop + 372);
+  ctx.textAlign = "left";
+  ctx.fillStyle = LOOK.gold;
+  putText(ctx, "fillText", siteLabel, right - leadWidth - siteWidth, footY);
 
   return new Promise((resolve) => {
     try {

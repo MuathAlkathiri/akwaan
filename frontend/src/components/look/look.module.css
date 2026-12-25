@@ -110,3 +110,7 @@
   --look-on-soft: var(--look-lavender-soft);
   background: var(--look-ground);
 }
+/* The best player's page is gold from the top of the phone to its foot. */
+.phoneShell:has([data-title="mvp"]) {
+  background: var(--look-gold);
+}

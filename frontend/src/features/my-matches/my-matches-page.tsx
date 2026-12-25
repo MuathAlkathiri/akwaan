@@ -6,7 +6,9 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { RequireAuth } from "@/components/auth/require-auth";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PAGE_PILL, PageBanner } from "@/components/akwaan/page-banner";
+import { SitePage } from "@/components/akwaan/site-page";
+import { LookButton } from "@/components/look/look-button";
+import { LookTitle } from "@/components/look/look-title";
 import {
   MATCH_SETUP_ROUTE,
   MatchSetupFailure,
@@ -51,11 +53,16 @@ function MyMatchesContent() {
     page === 1;
 
   return (
-    <div dir="rtl" className="flex flex-1 flex-col font-body text-[#1B173B]">
-      <PageBanner
-        title="مبارياتي"
-        lead="كل مبارياتكم هنا، واللي ما كملت كمّلوها"
-      />
+    <SitePage>
+      <div
+        dir="rtl"
+        className="flex flex-col items-center gap-4 px-[18px] pt-7 text-center sm:px-6 sm:pt-11"
+      >
+        <LookTitle mark="مبارياتي" className="text-[34px] sm:text-[44px]" />
+        <p className="m-0 text-balance text-[17px] leading-[1.7] text-[color:var(--look-on-soft)] sm:text-[19px]">
+          كل مبارياتكم هنا، واللي ما كملت كمّلوها
+        </p>
+      </div>
 
       {query.isLoading ? (
         <Container>
@@ -65,13 +72,9 @@ function MyMatchesContent() {
         <Container>
           <div className="mx-auto grid max-w-md justify-items-center gap-4 py-10 text-center">
             <p className="font-bold">تعذر تحميل مبارياتك.</p>
-            <button
-              type="button"
-              onClick={() => void query.refetch()}
-              className={cn(PAGE_PILL, "h-[52px] bg-white text-lg")}
-            >
+            <LookButton onClick={() => void query.refetch()}>
               حاول مرة ثانية
-            </button>
+            </LookButton>
           </div>
         </Container>
       ) : nothingYet ? (
@@ -83,21 +86,18 @@ function MyMatchesContent() {
             <TeamMascot slot="1" className="block h-28 w-[104px]" />
             <TeamMascot slot="2" className="block h-28 w-[104px]" />
           </span>
-          <h2 className="m-0 font-display text-[30px] font-extrabold leading-[1.6]">
-            ما لعبتوا للحين
-          </h2>
-          <p className="mb-[18px] mt-0 text-lg text-[#4A5468]">
+          <LookTitle as="h2" mark="للحين" className="text-[30px]">
+            ما لعبتوا{" "}
+          </LookTitle>
+          <p className="mb-[18px] mt-1 text-lg text-[color:var(--look-on-soft)]">
             اختاروا 3 عوالم، ونادوا الشلة
           </p>
-          <Link
-            href="/#worlds"
-            className={cn(
-              PAGE_PILL,
-              "h-16 w-[280px] max-w-full bg-[#D9B168] text-[21px]",
-            )}
+          <LookButton
+            asChild
+            className="min-h-[62px] w-[280px] max-w-full text-[24px]"
           >
-            ابدأ أول مباراة
-          </Link>
+            <Link href="/#worlds">ابدأ أول مباراة</Link>
+          </LookButton>
         </div>
       ) : (
         <Container>
@@ -129,34 +129,36 @@ function MyMatchesContent() {
               className="mt-[34px] flex flex-wrap items-center justify-center gap-4"
             >
               {page > 1 && (
-                <button
-                  type="button"
+                <LookButton
+                  tone="quiet"
                   onClick={() => setPage((value) => value - 1)}
-                  className={cn(PAGE_PILL, "h-[52px] min-w-[180px] bg-white text-lg")}
+                  className="min-w-[180px] bg-[var(--look-track)]"
                 >
                   الأحدث
-                </button>
+                </LookButton>
               )}
               {query.data?.pagination.hasMore && (
-                <button
-                  type="button"
+                <LookButton
+                  tone="quiet"
                   onClick={() => setPage((value) => value + 1)}
-                  className={cn(PAGE_PILL, "h-[52px] min-w-[180px] bg-white text-lg")}
+                  className="min-w-[180px] bg-[var(--look-track)]"
                 >
                   الأقدم
-                </button>
+                </LookButton>
               )}
             </nav>
           )}
         </Container>
       )}
-    </div>
+    </SitePage>
   );
 }
 
 function Container({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto box-border w-full max-w-[1240px] px-[18px] pb-10 pt-[26px] sm:px-6 sm:pb-14 sm:pt-[38px]">
+    <div
+      dir="rtl"
+      className="mx-auto box-border w-full max-w-[1240px] px-[18px] pb-28 pt-[26px] sm:px-6 sm:pb-32 sm:pt-[38px]">
       {children}
     </div>
   );
@@ -171,7 +173,7 @@ function MyMatchesSkeleton() {
       aria-hidden
     >
       {[0, 1, 2].map((card) => (
-        <Skeleton key={card} className="h-[420px] w-full rounded-[28px]" />
+        <Skeleton key={card} className="h-[420px] w-full rounded-[24px] border-0 bg-[var(--look-surface-3)]" />
       ))}
     </div>
   );
@@ -272,13 +274,10 @@ function MatchCard({
   return (
     <article
       data-testid={completed ? "my-match-completed" : "my-match-active"}
-      className={cn(
-        "box-border flex min-w-0 flex-col gap-4 rounded-[28px] border-[3px] border-[#1B173B] px-5 pb-[22px] pt-[18px] shadow-[5px_6px_0_#1B173B]",
-        completed ? "bg-white" : "bg-[#EAE4FA]",
-      )}
+      className="box-border flex min-w-0 flex-col gap-4 rounded-[24px] bg-[var(--look-surface-3)] px-5 pb-[22px] pt-[18px] text-white"
     >
       <div className="flex min-w-0 items-center justify-between gap-3">
-        <span className="shrink-0 whitespace-nowrap text-[15px] text-[#4A5468]">
+        <span className="shrink-0 whitespace-nowrap text-[15px] text-[#d9d9e0]">
           {completed
             ? dayLabel(match.completedAt ?? match.createdAt)
             : sinceLabel(match.updatedAt ?? match.createdAt)}
@@ -288,7 +287,7 @@ function MatchCard({
             {tie ? "تعادل" : winner ? `فاز ${winner.name}` : "خلصت"}
           </span>
         ) : total > done ? (
-          <span className="shrink-0 whitespace-nowrap rounded-full border-[2.5px] border-[#1B173B] bg-[#D9B168] px-3.5 text-sm font-bold leading-7">
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-[var(--look-gold)] px-3.5 text-sm font-bold leading-7 text-[color:var(--look-ink)]">
             {remainingChallengesLabel(total - done)}
           </span>
         ) : null}
@@ -304,10 +303,7 @@ function MatchCard({
         )}
         <strong
           dir="ltr"
-          className={cn(
-            "flex-none self-center whitespace-nowrap rounded-2xl border-[2.5px] border-[#1B173B] px-[18px] py-1 text-[33px] leading-[46px]",
-            completed ? "bg-[#D9B168]" : "bg-white",
-          )}
+          className="flex-none self-center whitespace-nowrap rounded-2xl bg-[var(--look-surface)] px-[18px] py-1 text-[33px] leading-[46px]"
         >
           <span className="akwaan-numeral">{second?.displayScore ?? 0}</span>
           {" : "}
@@ -332,15 +328,15 @@ function MatchCard({
             <i
               key={index}
               className={cn(
-                "h-[11px] min-w-0 flex-1 rounded-[9px] border-2 border-[#1B173B]",
-                index < done ? "bg-[#D9B168]" : "bg-white",
+                "h-[9px] min-w-0 flex-1 rounded-full",
+                index < done ? "bg-[var(--look-gold)]" : "bg-[var(--look-track)]",
               )}
             />
           ))}
         </span>
       )}
 
-      <ul className="m-0 flex list-none gap-2 border-t-2 border-dashed border-[#CFC5EC] p-0 pt-3">
+      <ul className="m-0 flex list-none gap-2 border-t border-[var(--look-track)] p-0 pt-3">
         {match.occurrences.map((occurrence) => (
           <WorldChip
             key={occurrence.occurrenceIndex}
@@ -353,7 +349,7 @@ function MatchCard({
       {mvp && (
         <span
           data-testid="my-match-mvp"
-          className="flex min-w-0 items-center justify-center gap-2.5 rounded-[14px] border-2 border-[#CFC5EC] px-3 py-1.5 text-base font-bold"
+          className="flex min-w-0 items-center justify-center gap-2.5 rounded-[14px] bg-[var(--look-surface)] px-3 py-1.5 text-base font-bold"
         >
           {/* A player with no character drawn yet wears their team's. */}
           <HolderAvatar
@@ -368,7 +364,7 @@ function MatchCard({
           <span className="min-w-0 truncate" title={mvp.holder.name}>
             {mvp.holder.name}
           </span>
-          <span dir="ltr" className="text-[#57429F]">
+          <span dir="ltr" className="text-[color:var(--look-gold)]">
             MVP
           </span>
         </span>
@@ -378,44 +374,35 @@ function MatchCard({
         {completed ? (
           <div className="flex flex-col items-center gap-1">
             <div className="flex w-full gap-2.5">
-              <button
-                type="button"
+              <LookButton
+                tone="quiet"
                 onClick={replay}
-                className={cn(
-                  PAGE_PILL,
-                  "h-[52px] min-w-0 flex-1 bg-white px-3 text-lg",
-                )}
+                className="min-w-0 flex-1 bg-[var(--look-track)] px-2 text-lg"
               >
                 نبغى ثأر!
-              </button>
-              <button
-                type="button"
+              </LookButton>
+              <LookButton
+                tone="quiet"
                 onClick={replaySame}
                 disabled={replaying}
-                className={cn(
-                  PAGE_PILL,
-                  "h-[52px] min-w-0 flex-1 bg-white px-3 text-lg disabled:opacity-60",
-                )}
+                className="min-w-0 flex-1 bg-[var(--look-track)] px-2 text-lg"
               >
                 {replaying ? "نجهّزها…" : "العبوها من جديد"}
-              </button>
+              </LookButton>
             </div>
             <a
               href={matchProblemMailto(matchNumberOf(match))}
-              className="inline-flex h-9 items-center px-3 text-[15px] text-[#4A5468] underline underline-offset-4"
+              className="inline-flex h-9 items-center px-3 text-[15px] text-[#d9d9e0] underline underline-offset-4"
             >
               صار خلل؟
             </a>
           </div>
         ) : match.resumable ? (
-          <Link
-            href={`/matches/${match.liveSessionId}`}
-            className={cn(PAGE_PILL, "h-14 w-full bg-[#D9B168] text-[19px]")}
-          >
-            كمّلوا المباراة
-          </Link>
+          <LookButton asChild className="min-h-14 w-full">
+            <Link href={`/matches/${match.liveSessionId}`}>كمّلوا المباراة</Link>
+          </LookButton>
         ) : (
-          <p className="m-0 rounded-full border-[2.5px] border-dashed border-[#9C92C4] bg-white py-3 text-center text-[15px] font-bold text-[#4A5468]">
+          <p className="m-0 rounded-full bg-[var(--look-surface)] py-3 text-center text-[15px] font-bold text-[#d9d9e0]">
             {match.resumeState === "session_expired"
               ? "انتهت صلاحية الجلسة"
               : "غير متاحة للمتابعة"}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { hueColour } from "@/features/live-game-session/closest-colour";
 import { ClosestPhonePointer } from "@/features/live-game-session/components/closest-phone-screen";
+import { KeyWordTitle } from "@/features/live-game-session/match/components/key-word-title";
 import { cn } from "@/lib/utils";
 import { TrialDrawing } from "../drawings";
 import type { ColourItem, TrialChallengeOf } from "../pack";
@@ -133,7 +134,7 @@ function ColourSubject({
       draggable={false}
       data-testid="trial-picture"
       className={cn(
-        "mx-auto box-border w-auto max-w-full flex-none rounded-2xl border-[3px] border-brand-navy object-contain",
+        "mx-auto box-border w-auto max-w-full flex-none rounded-[20px] object-contain",
         // No fade: a colour on its way out would be a longer look.
         grey && "grayscale",
         className,
@@ -170,10 +171,8 @@ export function ColourRound({
 
   if (!hidden) {
     return (
-      <main className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[3dvh] px-[18px] pb-[6dvh] text-center font-play text-brand-navy">
-        <h1 className="m-0 text-[34px] font-bold leading-[50px]">
-          احفظ اللون!
-        </h1>
+      <main className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[3dvh] px-[18px] pb-[6dvh] text-center font-play">
+        <KeyWordTitle text="احفظ اللون!" className="text-[40px]" />
         {item.picture ? (
           <TrialMedia
             media={{ type: "image", ...item.picture }}
@@ -186,10 +185,10 @@ export function ColourRound({
         )}
         <span
           aria-hidden
-          className="box-border h-4 w-full max-w-[240px] overflow-hidden rounded-full border-[2.5px] border-brand-navy bg-white"
+          className="box-border h-4 w-full max-w-[240px] overflow-hidden rounded-full bg-[var(--look-lavender)]"
         >
           <span
-            className="block h-full bg-[hsl(var(--brand-gold))]"
+            className="block h-full rounded-full bg-[var(--look-gold-deep)]"
             style={{ width: `${look.fraction * 100}%` }}
           />
         </span>
@@ -241,8 +240,8 @@ function Swatch({ label, hue }: { label: string; hue: number | null }) {
         role="img"
         aria-label={label}
         className={cn(
-          "box-border flex size-[clamp(64px,12dvh,92px)] items-center justify-center rounded-full border-[3px] border-brand-navy text-[34px] font-bold shadow-[3px_4px_0_hsl(var(--brand-navy))]",
-          hue === null && "border-dashed bg-white shadow-none",
+          "box-border flex size-[clamp(64px,12dvh,92px)] items-center justify-center rounded-full text-[34px] font-bold",
+          hue === null && "border-[3px] border-dashed border-[color:var(--look-lavender)]",
         )}
         style={hue === null ? undefined : { background: hueColour(hue) }}
       >
@@ -273,15 +272,18 @@ export function ColourReveal({
 }) {
   const { winner, points } = scoreColourItem(item, hue);
   return (
-    <main className="flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play text-brand-navy">
+    <main className="flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play">
       <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-[2.4dvh]">
-        <h1 className="m-0 text-[32px] font-bold leading-[46px]">
-          {winner === "player"
-            ? "أنت الأقرب!"
-            : winner === "opponent"
-              ? `${opponentName} أقرب`
-              : "نفس القرب!"}
-        </h1>
+        <KeyWordTitle
+          text={
+            winner === "player"
+              ? "أنت الأقرب!"
+              : winner === "opponent"
+                ? `${opponentName} أقرب`
+                : "نفس القرب!"
+          }
+          className="text-[36px]"
+        />
         <ColourSubject
           item={item}
           address={address}
@@ -292,7 +294,7 @@ export function ColourReveal({
           <Swatch label="الصح" hue={item.hue} />
           <Swatch label={`لون ${opponentName}`} hue={item.opponentHue} />
         </div>
-        <p className="m-0 text-[19px] leading-[30px] text-brand-slate">
+        <p className="m-0 text-[19px] leading-[30px] text-[color:var(--look-on-soft)]">
           {hue === null ? "ما اخترت لون" : `جبت ${points} من 10`}
         </p>
         {taunt && <OpponentSays opponentName={opponentName} line={taunt} />}

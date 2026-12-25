@@ -46,8 +46,8 @@ export function TrialMedia({
 
   if (failed) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-3xl border-[3px] border-dashed border-brand-dash px-4 py-5 text-center font-play">
-        <p className="m-0 text-[19px] leading-[30px] text-brand-slate">
+      <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-[color:var(--look-lavender)] px-4 py-5 text-center font-play">
+        <p className="m-0 text-[19px] leading-[30px] text-[color:var(--look-on-soft)]">
           {media.type === "image" ? "الصورة ما فتحت" : "الصوت ما اشتغل"}
         </p>
         <button
@@ -56,7 +56,7 @@ export function TrialMedia({
             setFailed(false);
             setAttempt(attempt + 1);
           }}
-          className="box-border h-[52px] rounded-full border-[2.5px] border-brand-navy bg-white px-6 text-[20px] font-bold shadow-[3px_4px_0_hsl(var(--brand-navy))]"
+          className="box-border h-[52px] rounded-full bg-[var(--look-lavender-soft)] px-6 text-[21px] font-normal text-[color:var(--look-ink)] [font-family:var(--look-title-font)]"
         >
           حاول مرة ثانية
         </button>
@@ -120,7 +120,7 @@ function Picture(props: AttemptProps) {
       {!loaded && (
         <p
           role="status"
-          className="m-0 py-8 font-play text-[19px] leading-[30px] text-brand-slate"
+          className="m-0 py-8 font-play text-[19px] leading-[30px] text-[color:var(--look-on-soft)]"
         >
           نجهّز الصورة…
         </p>
@@ -140,7 +140,7 @@ function Picture(props: AttemptProps) {
         className={
           loaded
             ? cn(
-                "max-h-[min(28dvh,270px)] max-w-full rounded-2xl border-[3px] border-brand-navy bg-brand-lavender object-contain",
+                "max-h-[min(28dvh,270px)] max-w-full rounded-[20px] object-contain",
                 props.className,
               )
             : "absolute size-px opacity-0"
@@ -198,7 +198,7 @@ function Clip(props: AttemptProps) {
         type="button"
         onClick={play}
         disabled={state === "waiting"}
-        className="box-border flex h-[clamp(60px,10dvh,76px)] items-center justify-center gap-3 rounded-full border-[3px] border-brand-navy bg-[hsl(var(--brand-gold))] px-7 font-play text-[24px] font-bold shadow-[4px_5px_0_hsl(var(--brand-navy))] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))]"
+        className="box-border flex h-[clamp(60px,10dvh,76px)] items-center justify-center gap-3 rounded-full bg-[var(--look-gold)] px-7 text-[25px] font-normal text-[color:var(--look-ink)] transition-transform [font-family:var(--look-title-font)] active:scale-[0.98] motion-reduce:transition-none"
       >
         {state === "new" || state === "waiting" ? (
           <Play className="size-6 fill-current" aria-hidden />
