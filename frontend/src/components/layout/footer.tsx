@@ -47,18 +47,16 @@ const LEGAL_LINKS = [
  */
 export function Footer() {
   return (
-    <footer className="relative z-10 mt-auto overflow-hidden border-t border-[hsl(var(--brand-navy)/.08)] bg-white">
-      <FooterOrbit />
-
+    <footer className="relative z-10 mt-auto overflow-hidden bg-[linear-gradient(var(--look-edge),var(--look-page)_200px)] text-white">
       {/* Narrower than the header's full-bleed width on purpose: at 1440px the
           blocks drifted so far apart they stopped reading as one composition. */}
-      <div className="relative mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-9">
+      <div className="relative mx-auto max-w-[1312px] px-4 pb-8 pt-10 sm:px-8">
         <div className="flex flex-col gap-8 text-right md:flex-row md:items-start md:justify-between md:gap-10">
           {/* Brand — right, and highest on the page. */}
           <div className="md:max-w-[17rem]">
             <div className="relative h-9 w-[6.4rem] sm:h-10 sm:w-28">
               <Image
-                src="/brand/logo-header.svg"
+                src="/brand/logo-header-dark.svg"
                 alt="أكوان"
                 fill
                 sizes="(min-width: 640px) 112px, 102px"
@@ -66,7 +64,7 @@ export function Footer() {
               />
             </div>
             {/* Quieter than the mark, and broken where the sentence breaks. */}
-            <p className="mt-3 text-small text-[hsl(var(--brand-navy)/.6)]">
+            <p className="mt-3 text-small text-white/75">
               لعبة جماعية تجمع المعرفة،
               <br />
               التحدي والحماس.
@@ -74,7 +72,7 @@ export function Footer() {
             {SOCIAL_LINKS.length > 0 && (
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {/* One name on every platform, so it is written once. */}
-                <p className="w-full text-small font-bold text-brand-slate">
+                <p className="w-full text-small font-bold text-white/85">
                   تابعنا <span dir="ltr">{PRIMARY_SOCIAL_LINK.handle}</span>
                 </p>
                 {SOCIAL_LINKS.map((item) => (
@@ -84,7 +82,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`تابع أكوان على ${item.label} ${item.handle}`}
-                    className="inline-flex items-center gap-2 max-lg:min-h-11 rounded-full border-2 border-[hsl(var(--brand-navy))] bg-brand-lavender px-3.5 py-1.5 text-small font-extrabold text-[hsl(var(--brand-navy))] shadow-[2px_3px_0_hsl(var(--brand-navy))] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+                    className="inline-flex items-center gap-2 max-lg:min-h-11 rounded-full bg-[var(--look-cream)] px-4 py-2 text-small font-bold text-[color:var(--look-ink)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--look-gold)]"
                   >
                     <SocialIcon platform={item.id} />
                     <span>{item.label}</span>
@@ -119,7 +117,7 @@ export function Footer() {
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
                   dir="ltr"
-                  className="inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2"
+                  className={FOOTER_LINK_CLASS}
                 >
                   {SUPPORT_EMAIL}
                 </a>
@@ -128,7 +126,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t border-[hsl(var(--brand-navy)/.08)] pt-5 text-center text-small text-muted-foreground">
+        <div className="mt-8 border-t border-white/[.12] pt-5 text-start text-small text-white/65">
           © 2026 أكوان. جميع الحقوق محفوظة.
         </div>
       </div>
@@ -137,7 +135,7 @@ export function Footer() {
 }
 
 const FOOTER_LINK_CLASS =
-  "inline-block rounded-sm text-small text-[hsl(var(--brand-navy)/.72)] max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center transition-colors hover:text-[hsl(var(--brand-navy))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--brand-gold))] focus-visible:ring-offset-2";
+  "inline-block rounded-sm text-body font-semibold text-white/85 underline-offset-[6px] transition-colors hover:text-white hover:underline hover:decoration-[var(--look-gold)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--look-gold)] max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center";
 
 /** One titled list of links, so both groups are built the same way. */
 function FooterNav({
@@ -153,7 +151,7 @@ function FooterNav({
     <nav aria-labelledby={id}>
       <h2
         id={id}
-        className="text-small font-black text-[hsl(var(--brand-navy))]"
+        className="text-body font-black text-[color:var(--look-gold)]"
       >
         {title}
       </h2>
@@ -181,43 +179,5 @@ function FooterLink({
     >
       {children}
     </Link>
-  );
-}
-
-/**
- * One orbit arc behind the brand, in the same stroke language the shell's
- * background already uses. Decoration only, and only where there is room for it:
- * on a phone the footer is a stack of text and has none to spare.
- */
-function FooterOrbit() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 520 200"
-      fill="none"
-      className="pointer-events-none absolute -top-10 right-[-7rem] h-44 w-[520px] max-md:hidden"
-    >
-      <ellipse
-        cx="260"
-        cy="100"
-        rx="238"
-        ry="60"
-        transform="rotate(-16 260 100)"
-        stroke="hsl(var(--brand-gold))"
-        strokeWidth="1"
-        opacity=".13"
-      />
-      <ellipse
-        cx="264"
-        cy="98"
-        rx="250"
-        ry="80"
-        transform="rotate(-22 264 98)"
-        stroke="hsl(var(--brand-navy))"
-        strokeWidth=".75"
-        strokeDasharray="3 7"
-        opacity=".05"
-      />
-    </svg>
   );
 }

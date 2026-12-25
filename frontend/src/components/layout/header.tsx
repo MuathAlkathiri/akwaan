@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { JoinByCodeLink } from "@/features/worlds/components/home/join-by-code-link";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/auth/auth-provider";
 import { TokenChip } from "@/components/layout/token-chip";
@@ -15,8 +16,9 @@ import { cssZoomOf } from "./host-scale";
  *  public nav mirrors the approved Pencil homepage design. */
 const userNavItems = [
   { label: "الرئيسية", href: "/" },
-  { label: "كيف تلعب", href: "/how-to-play" },
   { label: "العوالم", href: "/#worlds" },
+  { label: "التحديات", href: "/#challenges" },
+  { label: "كيف تلعب", href: "/how-to-play" },
   // Public on purpose: a visitor deciding whether to play, and the payment
   // gateway's reviewers, must see what it costs without an account.
   { label: "الأسعار", href: "/shop" },
@@ -233,6 +235,14 @@ function MatchHeaderBar({
   );
 }
 
+const FOCUS =
+  "outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--look-gold)]";
+/** A line of the phone's menu that is not one of the nav's own links. */
+const MENU_ITEM = cn(
+  "flex min-h-12 items-center whitespace-nowrap rounded-sm px-3 text-start text-[17px] font-bold text-white no-underline hover:text-[var(--look-gold)]",
+  FOCUS,
+);
+
 function SiteHeader({ merged }: { merged: boolean }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -263,8 +273,9 @@ function SiteHeader({ merged }: { merged: boolean }) {
           }}
           aria-current={isActive ? "page" : undefined}
           className={cn(
-            "relative whitespace-nowrap border-b-2 border-transparent px-1 py-2.5 text-base text-[#565270] no-underline transition-colors duration-200 hover:text-[#1B173B] max-[899px]:flex max-[899px]:min-h-11 max-[899px]:items-center",
-            isActive && "border-[#D9B168] font-bold text-[#1B173B]",
+            "relative whitespace-nowrap rounded-sm border-b-2 border-transparent px-1 py-2 text-[17px] font-bold text-white no-underline transition-colors duration-200 hover:text-[var(--look-gold)] max-[1023px]:flex max-[1023px]:min-h-12 max-[1023px]:items-center max-[1023px]:px-3",
+            FOCUS,
+            isActive && "border-[var(--look-gold-deep)]",
           )}
         >
           {item.label}
@@ -272,31 +283,30 @@ function SiteHeader({ merged }: { merged: boolean }) {
       );
     });
 
-  // One header, one surface. It shares the page canvas instead of floating in a
-  // second card, so the brand, navigation and Home content read as one system.
-  // Under 900px the nav folds into the menu.
+  // One charcoal strip over every page of the site, the first of the new look's
+  // grounds. Under 1024px the nav folds into the menu.
   return (
     <header
       data-testid="site-header"
       data-merged={merged || undefined}
       className={cn(
-        "sticky top-0 z-20 w-full shrink-0 bg-white",
-        "border-b border-[#ECEAF3]",
+        "sticky top-0 z-20 w-full shrink-0 bg-[var(--look-page)]",
+        "text-white",
       )}
     >
-      <div className="relative mx-auto box-border flex h-[76px] max-w-[1440px] items-center justify-between gap-4 px-[clamp(16px,5vw,72px)] font-body">
-        <div className="relative flex shrink-0 items-center">
+      <div className="relative mx-auto box-border flex h-[66px] max-w-[1440px] items-center gap-3 px-[clamp(14px,4.6vw,64px)] font-body [@media(max-height:480px)]:h-[54px] min-[801px]:h-[76px]">
+        <div className="relative flex shrink-0 items-center lg:me-6">
           <Link
             href="/"
-            className="relative block h-[54px] w-[82px]"
+            className={cn("relative block h-[44px] w-[68px] rounded-lg min-[801px]:h-[46px] min-[801px]:w-[72px]", FOCUS)}
             aria-label="أكوان - الرئيسية"
           >
             <Image
-              src="/brand/logo-header.svg"
+              src="/brand/logo-header-dark.svg"
               alt="أكوان"
               fill
               priority
-              sizes="82px"
+              sizes="72px"
               className="object-contain"
             />
           </Link>
@@ -307,27 +317,42 @@ function SiteHeader({ merged }: { merged: boolean }) {
 
         <nav
           aria-label="التنقل"
-          className="hidden items-center gap-[clamp(20px,2.5vw,36px)] min-[900px]:flex"
+          className="hidden items-center gap-[clamp(12px,1.7vw,26px)] lg:flex"
         >
           {navItems()}
         </nav>
 
-        <div className="flex shrink-0 items-center justify-end gap-3">
+        <div className="ms-auto flex shrink-0 items-center justify-end gap-1.5 min-[380px]:gap-3">
           {/* Matches left, and the door to more: the code field lives in the
               panel it opens, so it shows on phones too. */}
           <TokenChip />
+          <JoinByCodeLink
+            className={cn(
+              "inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-3 pb-1 text-small font-extrabold text-[color:var(--look-gold)] no-underline shadow-[inset_0_0_0_2px_var(--look-gold)] transition-colors hover:bg-[var(--look-gold)] hover:text-[color:var(--look-ink)] min-[901px]:px-4 min-[901px]:text-base",
+              // Signed in, a small phone's row belongs to the Matches left; the
+              // menu holds this link too.
+              isAuthenticated && "max-[519px]:hidden",
+              FOCUS,
+            )}
+          />
           {isAuthenticated ? (
             <button
               type="button"
               onClick={logout}
-              className="hidden min-h-11 px-1 text-base text-[#565270] transition-colors hover:text-[#1B173B] min-[900px]:inline-flex min-[900px]:items-center"
+              className={cn(
+                "hidden min-h-11 rounded-sm px-1 text-base font-bold text-white/85 transition-colors hover:text-[var(--look-gold)] lg:inline-flex lg:items-center",
+                FOCUS,
+              )}
             >
               خروج
             </button>
           ) : isLoginPage ? null : (
             <Link
               href="/login"
-              className="inline-flex h-11 items-center whitespace-nowrap rounded-full border-[2.5px] border-[#1B173B] bg-[#1B173B] px-4 text-[15px] font-bold text-white no-underline transition-colors hover:bg-[#1B173B]/90"
+              className={cn(
+                "inline-flex min-h-11 items-center whitespace-nowrap rounded-sm px-1 text-small font-bold text-white no-underline transition-colors hover:text-[var(--look-gold)] min-[901px]:px-2 min-[901px]:text-[17px]",
+                FOCUS,
+              )}
             >
               تسجيل الدخول
             </Link>
@@ -340,7 +365,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileOpen((open) => !open)}
-            className="grid size-11 shrink-0 place-items-center rounded-full text-[#1B173B] transition-colors hover:bg-[#1B173B]/5 min-[900px]:hidden"
+            className={cn("-me-2 grid size-11 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden", FOCUS)}
           >
             {mobileOpen ? (
               <X className="size-6" aria-hidden />
@@ -353,16 +378,22 @@ function SiteHeader({ merged }: { merged: boolean }) {
         {mobileOpen && (
           <nav
             id="mobile-navigation"
-            className="absolute inset-x-3 top-[calc(100%_-_2px)] grid gap-1 rounded-2xl border-[2.5px] border-[#1B173B] bg-white p-3 text-right shadow-[4px_5px_0_#1B173B] min-[900px]:hidden"
+            className="absolute inset-x-3 top-full grid max-h-[calc(100dvh/var(--host-zoom,1)_-_5.5rem)] gap-0.5 overflow-y-auto rounded-2xl bg-[var(--look-surface-3)] p-2 text-right shadow-[0_18px_40px_rgb(0_0_0/0.45)] lg:hidden"
           >
             {navItems(true)}
+            {isAuthenticated ? (
+              <JoinByCodeLink
+                onPress={() => setMobileOpen(false)}
+                className={cn(MENU_ITEM, "min-[520px]:hidden")}
+              />
+            ) : null}
             {isAuthenticated && !isAdmin ? (
               // The chip opens a panel; inside a dropdown on a phone that is a
               // box inside a box, so the menu goes to the shop page instead.
               <Link
                 href="/shop"
                 onClick={() => setMobileOpen(false)}
-                className="relative flex min-h-11 items-center whitespace-nowrap px-1 py-2 text-base font-bold text-[#1B173B]"
+                className={MENU_ITEM}
               >
                 زد مبارياتك
               </Link>
@@ -374,7 +405,7 @@ function SiteHeader({ merged }: { merged: boolean }) {
                   setMobileOpen(false);
                   logout();
                 }}
-                className="flex min-h-11 items-center px-1 text-start text-base text-[#565270]"
+                className={cn(MENU_ITEM, "text-white/80")}
               >
                 خروج
               </button>
