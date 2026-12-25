@@ -104,9 +104,10 @@ describe("read-your-opponent renders authored content", () => {
       />,
     );
 
-    expect(
-      screen.getByText("من هو الهداف التاريخي لأبطال اوروبا ؟"),
-    ).toBeTruthy();
+    // One heading: its key word is underlined in an element of its own.
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "من هو الهداف التاريخي لأبطال اوروبا ؟",
+    );
     // The room's screen lists the options; the phones hold the buttons.
     const options = screen.getByTestId("ryo-tv-options");
     expect(options.textContent).toContain("كريستيانو رونالدو");
@@ -127,6 +128,8 @@ describe("read-your-opponent renders authored content", () => {
       />,
     );
 
-    expect(screen.getByText("كم عدد الأهداف؟")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "كم عدد الأهداف؟",
+    );
   });
 });

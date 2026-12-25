@@ -1,0 +1,20 @@
+[
+  "features/live-game-session/components/ryo-gameplay-panel.tsx",
+  "features/live-game-session/components/ryo-phone-screen.tsx",
+  "features/live-game-session/components/ryo-round-phone.tsx",
+  "features/live-game-session/components/ryo-round-tv.tsx",
+  "features/live-game-session/components/ryo-tv-screen.tsx",
+  "features/live-game-session/match/components/ryo-result-recap.tsx",
+  "features/live-game-session/match/components/challenge-lobby.tsx",
+  "features/live-game-session/match/components/challenge-lobby-backdrop.tsx",
+  "features/live-game-session/match/components/challenge-preflight.tsx",
+  "features/live-game-session/match/components/preflight-team-panel.tsx",
+  "features/live-game-session/match/components/unified-preflight-stage.tsx",
+  "features/live-game-session/match/components/lobby-phone.tsx",
+  "features/live-game-session/match/components/lobby-team-characters.tsx",
+  "features/live-game-session/match/components/challenge-card.tsx",
+  "features/live-game-session/match/components/challenge-card-motion.tsx",
+  "features/live-game-session/match/components/challenge-motion-kit.tsx",
+  "features/live-game-session/match/components/challenge-motion-scenes.tsx",
+  "lib/team-identity.ts"
+]

@@ -1,7 +1,7 @@
 /**
- * The two team characters of the challenge lobby: a robot for the first team
- * and a one-eyed monster for the second, drawn in each team's own colour.
- * Decorative: the team's name beside them says who they are.
+ * The two teams' heads, as the sign-in page and the home page draw them: a
+ * robot for the first team and a one-eyed monster for the second, in each
+ * team's own colour. The game itself draws `TeamCharacter`, whole.
  */
 
 const OUTLINE = "stroke-lobby-ink";
@@ -72,6 +72,3 @@ export function LobbyMonster({ className }: { className?: string }) {
     </svg>
   );
 }
-
-/** The character of the team at `index` in the preflight's team order. */
-export const LOBBY_TEAM_CHARACTERS = [LobbyRobot, LobbyMonster] as const;

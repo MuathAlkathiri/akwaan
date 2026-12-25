@@ -6,6 +6,7 @@ import { DeciderSlotContext } from "./stage/decider-highlight";
 import { ArrowLeftRight } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import shellStyles from "./match-shell.module.css";
 import stageStyles from "./stage/stage.module.css";
 import endStyles from "./match-end.module.css";
 import { teamIdentityOf } from "@/lib/team-identity";
@@ -23,12 +24,21 @@ import { FitStage } from "./fit-stage";
 import { useLaptopBoard } from "./use-laptop-board";
 import { SELF_FRAMED_MODES } from "./unified-challenge-stage";
 import { useChallengeLobby } from "../lobby-challenges";
-import { ChallengeLobbyBackdrop } from "./challenge-lobby-backdrop";
+import { ChallengeLobbyBackdrop, LookPageBackdrop } from "./challenge-lobby-backdrop";
 import { BoardBackdropSlotContext } from "./unified-board";
 import {
   OpenOnSecondScreen,
   RoomWorlds,
 } from "../../components/room-header";
+
+/**
+ * Challenges in the new look from their count to their result: their page stays
+ * charcoal through every wait in between. Add a challenge once it is converted;
+ * until then `match-shell.module.css` goes by the screen inside.
+ */
+const LOOK_CHALLENGE_KEYS: ReadonlySet<string> = new Set([
+  "read-your-opponent",
+]);
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */
 export function MatchShell({
@@ -104,6 +114,16 @@ export function MatchShell({
   const atEnd =
     started && actor !== "participant" && match?.stage.key === "match_complete";
   const laptopBoard = useLaptopBoard() && onBoard;
+  // The stages a charcoal page can stand under; the stylesheet decides.
+  const mayBeDark = namesDecider;
+  const lookChallengeKey =
+    match?.stage.key === "challenge"
+      ? snapshot?.gameplay?.mode.key
+      : match?.stage.key === "challenge_result"
+        ? match.challengeResult?.challengeKey
+        : undefined;
+  const lookPage =
+    mayBeDark && LOOK_CHALLENGE_KEYS.has(lookChallengeKey ?? "");
   const boardControlsAvailable =
     actor === "controller" && match?.stage.key === "board";
   const canScore =
@@ -177,7 +197,6 @@ export function MatchShell({
             }),
           )
         }
-        onNavy={showsLobby}
         onArmDouble={(teamId) =>
           void runControl("double", () =>
             armUnifiedMatchDouble({
@@ -195,6 +214,7 @@ export function MatchShell({
       dir="rtl"
       className={cn(
         "relative flex min-h-dvh flex-col",
+        mayBeDark && shellStyles.page,
         fixedScreen && "md:h-dvh md:overflow-hidden",
         // Plain paper over the site's stars and discs: the laptop board is
         // dense enough without them. From 1024px the board's World panels
@@ -207,8 +227,13 @@ export function MatchShell({
       )}
       data-testid="match-shell"
       data-challenge-lobby={showsLobby || undefined}
+      data-look-page={showsLobby || lookPage || undefined}
     >
-      {showsLobby && <ChallengeLobbyBackdrop />}
+      {showsLobby ? (
+        <ChallengeLobbyBackdrop />
+      ) : (
+        mayBeDark && <LookPageBackdrop className={shellStyles.backdrop} />
+      )}
       {inRoom && (
         <div
           aria-hidden
@@ -346,6 +371,7 @@ export function MatchShell({
         <div
           className={cn(
             "mx-auto flex w-full max-w-[92rem] flex-1 flex-col px-3 pb-10 pt-3 sm:px-5",
+            mayBeDark && shellStyles.region,
             fixedScreen && "md:min-h-0 md:pb-4",
             // The end's podiums stand on the foot of the screen.
             atEnd && "md:pb-0",
