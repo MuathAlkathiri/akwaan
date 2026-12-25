@@ -15,6 +15,7 @@ import {
 } from "../match/components/stage/bomb-dial";
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
 import {
+  FieldMascot,
   FieldTurnStatus,
   PlayField,
   PlayTopRow,
@@ -22,7 +23,6 @@ import {
 } from "../match/components/stage/play-field";
 import { useStageGlow } from "../match/components/stage/stage-context";
 import styles from "../match/components/stage/stage.module.css";
-import { TeamMascot } from "../match/components/stage/team-mascot";
 import {
   BOMB_COPY,
   bombBoomTitle,
@@ -399,15 +399,7 @@ function field(
     ...(rest.above ? { above: rest.above } : {}),
     ...(rest.pose
       ? {
-          mascot: (
-            <span className="-mb-2 block size-[116px]">
-              <TeamMascot
-                slot={team.slot}
-                pose={rest.pose}
-                className="size-full"
-              />
-            </span>
-          ),
+          mascot: <FieldMascot slot={team.slot} pose={rest.pose} />,
         }
       : {}),
   };

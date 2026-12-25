@@ -320,7 +320,7 @@ export function DrawnPhone({
           {state === "pointer" && (
             <span className="flex flex-col items-center gap-[30px] pt-5">
               {mark === "swatch" ? (
-                <span className="box-border block size-[74px] rounded-full border-[2.5px] border-dashed border-[color:var(--look-line)] bg-white text-center font-play text-[42px] font-bold leading-[68px] text-[hsl(var(--brand-navy))]">
+                <span className="box-border block size-[74px] rounded-full border-[3px] border-dashed border-[color:var(--look-lavender)] bg-white text-center font-play text-[42px] font-bold leading-[68px] text-[hsl(var(--brand-navy))]">
                   ؟
                 </span>
               ) : (

@@ -33,11 +33,10 @@ import {
   ChallengeTvCount,
 } from "../match/components/stage/challenge-count-screens";
 import type { FieldTeam } from "../match/components/stage/play-field";
-import { TeamDot } from "../match/components/stage/play-field";
+import { FieldMascot, TeamDot } from "../match/components/stage/play-field";
 import { PlayerLine } from "../match/components/stage/player-badge";
 import { usePlaySound } from "../match/components/stage/play-sound";
 import { useStageRayColor } from "../match/components/stage/stage-context";
-import { TeamMascot } from "../match/components/stage/team-mascot";
 import type { LookPose } from "@/components/look/look-character";
 import { FirstNoteClue } from "./first-note-clue";
 import { FirstNotePlayer } from "./first-note-player";
@@ -411,15 +410,7 @@ export function FirstNoteGameplayPanel({
       raised,
       ...(pose
         ? {
-            mascot: (
-              <span className="-mb-2 block size-[116px]">
-                <TeamMascot
-                  slot={slotOf(teamId)}
-                  pose={pose}
-                  className="size-full"
-                />
-              </span>
-            ),
+            mascot: <FieldMascot slot={slotOf(teamId)} pose={pose} />,
           }
         : {}),
     });

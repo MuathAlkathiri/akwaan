@@ -369,10 +369,12 @@ export function RyoResultRecap({
         </div>
 
         {/* A tablet held upright has no third column: the way on goes above. */}
-        <div className="flex flex-col items-center gap-3 self-center pb-8 text-center max-[1023px]:order-first max-[1023px]:col-span-2">
-          <span className="text-[20px] font-medium leading-[26px] text-[color:var(--look-on-soft)]">
-            اللي بعده
-          </span>
+        <div className="flex flex-col items-center gap-3 self-center pb-8 text-center empty:pb-0 max-[1023px]:order-first max-[1023px]:col-span-2">
+          {continueAction && (
+            <span className="text-[20px] font-medium leading-[26px] text-[color:var(--look-on-soft)]">
+              اللي بعده
+            </span>
+          )}
           {continueAction ? (
             <button
               type="button"

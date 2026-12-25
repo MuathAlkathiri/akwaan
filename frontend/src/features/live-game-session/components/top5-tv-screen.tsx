@@ -8,6 +8,7 @@ import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
 import {
+  FieldMascot,
   FieldTurnStatus,
   PlayField,
   PlayTopRow,
@@ -181,15 +182,11 @@ export function Top5TvScreen({
           : {
               phoneClassName: "-mb-[78px]",
               mascot: (
-                <span
-                  className={cn("-mb-2 block size-[116px]", live && styles.hit)}
-                >
-                  <TeamMascot
-                    slot={team.slot}
-                    pose="sad"
-                    className="size-full"
-                  />
-                </span>
+                <FieldMascot
+                  slot={team.slot}
+                  pose="sad"
+                  {...(live ? { className: styles.hit } : {})}
+                />
               ),
             }),
         top,
@@ -375,7 +372,7 @@ export function Top5Holder({
     <span
       data-testid="top5-holder"
       data-slot={slot}
-      className="-mb-3 block h-[212px] min-h-[96px] w-[212px] shrink"
+      className="mb-1 block h-[212px] min-h-[96px] w-[212px] shrink"
     >
       <TeamMascot slot={slot} pose={pose} className="size-full" />
     </span>

@@ -371,7 +371,7 @@ export function MatchShell({
           <div
             ref={setDeciderSlot}
             data-testid="decider-slot"
-            className="relative z-10 mx-auto flex w-full max-w-[92rem] flex-none items-center justify-center gap-5 px-3 pt-3 empty:pt-0 sm:px-5 md:h-[72px] md:empty:pt-3"
+            className="relative z-10 mx-auto flex w-full max-w-[92rem] flex-none items-center justify-center gap-5 px-3 pt-3 empty:pt-0 sm:px-5 md:h-[72px] md:empty:pt-3 md:has-[[data-testid=reveal-audio-locked]]:px-[210px]"
           />
         )}
 
