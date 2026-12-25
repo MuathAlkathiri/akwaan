@@ -483,6 +483,32 @@ describe("after the review", () => {
   );
 });
 
+describe("the one dark ground", () => {
+  const read = (file: string) =>
+    readFileSync(resolve(process.cwd(), "src/features", file), "utf8");
+  const SETUP = "match-setup/components";
+  const MATCH = "live-game-session/match/components";
+
+  it("paints nothing darker around the setup, the room and the board", () => {
+    expect(read(`${SETUP}/match-setup.module.css`)).toContain(
+      "100vmax var(--look-ground)",
+    );
+    const shell = read(`${MATCH}/match-shell.module.css`);
+    expect(shell).not.toContain("--look-page");
+    expect(shell.match(/background: var\(--look-ground\)/g)).toHaveLength(2);
+  });
+
+  // `--look-surface-2` is the ground's own colour: a card in it cannot be seen.
+  it.each([
+    `${SETUP}/occurrence-world-step.tsx`,
+    `${SETUP}/setup-section.tsx`,
+    `${MATCH}/scope-accordion.tsx`,
+    `${MATCH}/next-pick-phone.tsx`,
+  ])("lifts the cards of %s off it", (file) => {
+    expect(read(file)).not.toContain("--look-surface-2");
+  });
+});
+
 describe("the list of converted screens", () => {
   it("names every screen this wave owns", () => {
     const list = JSON.parse(

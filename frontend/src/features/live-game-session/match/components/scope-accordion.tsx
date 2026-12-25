@@ -83,7 +83,7 @@ export function ScopeAccordion({
           aria-controls={listId}
           onClick={toggle}
           className={cn(
-            "flex min-h-[52px] w-full items-center justify-between gap-2.5 rounded-t-[20px] bg-[var(--look-surface-3)] px-4 py-1 text-white focus-visible:relative focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)]",
+            "flex min-h-[52px] w-full items-center justify-between gap-2.5 rounded-t-[20px] bg-[var(--look-edge)] px-4 py-1 text-white focus-visible:relative focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--look-gold)]",
             !open && "rounded-b-[20px]",
           )}
         >
@@ -95,7 +95,7 @@ export function ScopeAccordion({
             <span
               aria-hidden
               className={cn(
-                "grid size-[30px] place-items-center rounded-full bg-[var(--look-edge)] text-[color:var(--look-gold)] transition-transform motion-reduce:transition-none",
+                "grid size-[30px] place-items-center rounded-full bg-[var(--look-track)] text-[color:var(--look-gold)] transition-transform motion-reduce:transition-none",
                 open && "rotate-180",
               )}
             >
@@ -109,14 +109,14 @@ export function ScopeAccordion({
         data-testid={`world-scopes-${occurrenceIndex}`}
         aria-label="النطاقات"
         className={cn(
-          "relative grid grid-cols-2 gap-[1.5px] overflow-hidden rounded-b-[20px] bg-[var(--look-edge)]",
+          "relative grid grid-cols-2 gap-[1.5px] overflow-hidden rounded-b-[20px] bg-[var(--look-track)]",
           !open && "invisible",
         )}
       >
         {scopes.map((scope) => (
           <li
             key={scope.scopeId}
-            className="grid min-w-0 place-items-center bg-[var(--look-surface-2)] px-2.5 py-1.5 text-center text-body font-medium leading-5 [overflow-wrap:anywhere]"
+            className="grid min-w-0 place-items-center bg-[var(--look-surface-3)] px-2.5 py-1.5 text-center text-body font-medium leading-5 [overflow-wrap:anywhere]"
           >
             <bdi>{scope.name || scope.scopeId}</bdi>
           </li>

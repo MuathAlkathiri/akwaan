@@ -56,7 +56,7 @@ export function NextPickPhone({
           <section
             key={group.occurrenceIndex}
             data-testid="next-pick-world"
-            className="flex min-h-0 flex-col rounded-[24px] bg-[var(--look-surface-2)] px-3.5 pb-[clamp(8px,2dvh,16px)] pt-[clamp(6px,1.5dvh,12px)]"
+            className="flex min-h-0 flex-col rounded-[24px] bg-[var(--look-surface-3)] px-3.5 pb-[clamp(8px,2dvh,16px)] pt-[clamp(6px,1.5dvh,12px)]"
           >
             <h2 className="m-0 mb-[clamp(2px,1dvh,8px)] flex-none truncate text-[21px] font-normal leading-[clamp(30px,4.6dvh,44px)] [font-family:var(--look-title-font)]">
               {group.worldName}

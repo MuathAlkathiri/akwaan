@@ -38,7 +38,7 @@ export function SetupSection({
 /** Nothing to choose from here. */
 export function SetupEmpty({ children }: { children: ReactNode }) {
   return (
-    <p className="m-0 rounded-[28px] bg-[var(--look-surface-2)] p-10 text-center text-body leading-ui text-[color:var(--look-on-soft)]">
+    <p className="m-0 rounded-[28px] bg-[var(--look-surface-3)] p-10 text-center text-body leading-ui text-[color:var(--look-on-soft)]">
       {children}
     </p>
   );
@@ -51,7 +51,7 @@ export function SetupLoading() {
       {Array.from({ length: 6 }, (_, index) => (
         <div
           key={index}
-          className="h-56 animate-pulse rounded-[28px] bg-[var(--look-surface-2)] motion-reduce:animate-none"
+          className="h-56 animate-pulse rounded-[28px] bg-[var(--look-surface-3)] motion-reduce:animate-none"
         />
       ))}
     </div>
