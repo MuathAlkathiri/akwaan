@@ -34,9 +34,8 @@ export const NUMBER_BOMB_VARIANTS = [
   'growing-dots',
 ] as const;
 
-/** What the catalog still deals: no locks, no equations (owner, 2026-12-25). */
+/** What the catalog still deals: no locks, no sums (owner, 2026-12-25). */
 export const EASY_NUMBER_BOMB_VARIANTS = [
-  'domino-gap',
   'next-number',
   'growing-dots',
 ] as const;

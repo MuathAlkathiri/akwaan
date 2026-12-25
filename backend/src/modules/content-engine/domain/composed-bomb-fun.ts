@@ -72,6 +72,24 @@ const COLOUR_ANSWERS: Record<string, readonly string[]> = {
   purple: ['بنفسجي', 'بنفسجية', 'موف', 'أرجواني'],
 };
 
+/**
+ * A large «؟» beside the missing band, with a line to it: a mark inside the
+ * band is too small for a sofa. An outer band is marked from the corner, an
+ * inner one from under the arch, so the line stays short.
+ */
+const rainbowMark = (r: number): string => {
+  const outer = r > 340;
+  const [x, y, size] = outer ? [1080, 120, 200] : [600, 545, 170];
+  const angle = outer ? Math.PI / 4 : Math.PI / 2;
+  const [toX, toY] = [600 + r * Math.cos(angle), 610 - r * Math.sin(angle)];
+  const [fromX, fromY] = outer ? [1025, 185] : [600, 470];
+  return (
+    `<path data-mark-to="${Math.round(r)}" d="M${fromX} ${fromY}L${toX.toFixed(1)} ${toY.toFixed(1)}" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>` +
+    `<circle cx="${toX.toFixed(1)}" cy="${toY.toFixed(1)}" r="15" fill="${INK}"/>` +
+    label('؟', x, y, size)
+  );
+};
+
 const ALPHABET: ReadonlyArray<readonly [string, ...string[]]> = [
   ['أ', 'ألف', 'ا'],
   ['ب', 'باء', 'با'],
@@ -228,10 +246,7 @@ function missing(
           key === lost
             ? '#D9D4C7'
             : NAMED_COLOURS.find((colour) => colour.key === key)!.colour;
-        return (
-          `<path data-band="${key === lost ? 'missing' : key}" d="M${600 - r} 610A${r} ${r} 0 0 1 ${600 + r} 610" fill="none" stroke="${fill}" stroke-width="59"/>` +
-          (key === lost ? label('؟', 600, 610 - r, 46) : '')
-        );
+        return `<path data-band="${key === lost ? 'missing' : key}" d="M${600 - r} 610A${r} ${r} 0 0 1 ${600 + r} 610" fill="none" stroke="${fill}" stroke-width="59"/>`;
       })
       .join('');
     return done(
@@ -239,7 +254,7 @@ function missing(
       'وش اللون الناقص من قوس قزح؟',
       { answers: [...COLOUR_ANSWERS[lost]] },
       'قوس قزح ناقصه لون',
-      bands,
+      bands + rainbowMark(485 - order.indexOf(lost) * 58),
     );
   }
   if (variantKey === 'keypad') {

@@ -634,7 +634,8 @@ Arabic `name`, and a `brief` the generator can act on.
 
 The owner asked that every Puzzles Scope serve all four challenges. The engine
 draws these families itself and proves each answer from its own drawing; none
-is shared between إكس أو and اقرأ خصمك: `bomb-number-puzzles` (القنبلة).
+is shared between إكس أو and اقرأ خصمك: `bomb-number-puzzles` (القنبلة). Since
+2026-12-25 it draws the next number and the growing dots only, 53 questions.
 
 القنبلة asks a drawing by name only when the drawing is listed in
 `backend/assets/drawn-things/bomb-names.txt` with every name a player may type
@@ -1813,7 +1814,7 @@ out of generation; `pausedReason` says why.
     {
       "familyKey": "bomb-number-puzzles",
       "name": "ألغاز الأرقام",
-      "description": "رقم أو نقاط تنشاف من نظرة: الرقم الجاي، النقاط اللي تزيد، والدومينو الناقص. الأقفال والمعادلات موقوفة (مراجعة المالك 2026-12-25).",
+      "description": "رقم أو نقاط تنشاف من نظرة: الرقم الجاي، والنقاط اللي تزيد. الأقفال والمعادلات والدومينو موقوفة (مراجعة المالك 2026-12-25).",
       "playerSolve": "شوف كم تزيد كل مرة، وزدها مرة.",
       "modality": "composed-visual",
       "scalability": "HIGH",
@@ -1851,7 +1852,9 @@ out of generation; `pausedReason` says why.
         {
           "key": "domino-gap",
           "name": "الدومينو الناقص",
-          "brief": "Four dominoes of one total, the last half blank."
+          "brief": "Four dominoes of one total, the last half blank.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: tiles that add up to one total are a sum; keep the easy patterns."
         },
         {
           "key": "fewest-coins",
@@ -1892,7 +1895,7 @@ out of generation; `pausedReason` says why.
           "brief": "Three cards of dots that grow or shrink by one step; the fourth."
         }
       ],
-      "capacity": 90
+      "capacity": 53
     },
     {
       "familyKey": "stack-height",

@@ -101,6 +101,14 @@ describe('القنبلة: the five funny picture families (owner, 2026-12-25)', 
       expect(bands.filter((band) => band === 'missing')).toHaveLength(1);
       expect(item.variant).toBe(`rainbow:${lost[0]}`);
       expect(lost).toHaveLength(1);
+      // The mark is large, outside the band, and its line ends in the band.
+      const hole = /data-band="missing" d="M[\d.]+ 610A([\d.]+) /.exec(
+        item.svg,
+      )!;
+      expect(item.svg).toContain(`data-mark-to="${hole[1]}"`);
+      expect(
+        Number(/font-size="(\d+)"[^>]*>؟</.exec(item.svg)![1]),
+      ).toBeGreaterThanOrEqual(170);
     }
   });
 

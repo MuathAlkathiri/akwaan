@@ -143,6 +143,8 @@ describe('the eased families', () => {
       const doubles = run.slice(1).every((value, at) => value === run[at] * 2);
       expect(doubles || new Set(steps).size === 1).toBe(true);
     }
+    expect(EASY_NUMBER_BOMB_VARIANTS).toEqual(['next-number', 'growing-dots']);
+    expect(EASY_RUNS.length + DOT_RUNS.length).toBe(53);
     for (const variant of EASY_NUMBER_BOMB_VARIANTS)
       for (const seed of SEEDS)
         expect(
