@@ -1,6 +1,9 @@
 "use client";
 
+import { useContext } from "react";
+import { createPortal } from "react-dom";
 import { Volume1 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { useLiveSession } from "../../hooks/live-session-context";
 import { useLiveSessionClock } from "../../hooks/live-session-clock-context";
 import type { GameplayRuntimeSnapshot } from "../../model";
@@ -13,6 +16,7 @@ import {
 } from "./countdown-sound";
 import { useMobileParticipantId } from "./mobile-gameplay-shell";
 import { QuestionReveal } from "./question-reveal";
+import { DeciderSlotContext } from "./stage/decider-highlight";
 import { useRevealCue } from "./use-reveal-cue";
 
 /**
@@ -90,15 +94,32 @@ export function QuestionRevealLayer({
           </div>
         )
       ) : null}
-      {stage && audioLocked ? (
-        <p
-          data-testid="reveal-audio-locked"
-          className="pointer-events-none absolute bottom-2 start-2 z-30 inline-flex max-sm:static max-sm:mx-auto max-sm:w-fit items-center gap-1.5 rounded-full bg-brand-navy/80 px-3 py-1 text-small font-bold text-white"
-        >
-          <Volume1 className="size-4" aria-hidden />
-          اضغط لتشغيل الأصوات
-        </p>
-      ) : null}
+      {stage && audioLocked ? <SoundPrompt /> : null}
     </>
   );
+}
+
+/**
+ * «اضغط لتشغيل الأصوات», until the first tap. It stands at the start of the
+ * strip under the header, which only ever names a player, in its middle: on the
+ * stage it covered a team's character or phone. A screen without that strip
+ * keeps it in the stage's corner.
+ */
+export function SoundPrompt() {
+  const strip = useContext(DeciderSlotContext);
+  const prompt = (
+    <p
+      data-testid="reveal-audio-locked"
+      className={cn(
+        "pointer-events-none z-30 m-0 inline-flex items-center gap-1.5 rounded-full bg-[var(--look-surface-3)] px-3 py-1 text-small font-bold text-white",
+        strip
+          ? "md:absolute md:start-5 md:top-1/2 md:-translate-y-1/2"
+          : "absolute bottom-2 start-2 max-sm:static max-sm:mx-auto max-sm:w-fit",
+      )}
+    >
+      <Volume1 className="size-4" aria-hidden />
+      اضغط لتشغيل الأصوات
+    </p>
+  );
+  return strip ? createPortal(prompt, strip) : prompt;
 }

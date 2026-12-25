@@ -3,6 +3,7 @@
 import { useContext, type CSSProperties, type ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
 import { WorldRays } from "@/components/akwaan/world-rays";
+import type { LookPose } from "@/components/look/look-character";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { NextArrow } from "./drawn-phone";
@@ -11,6 +12,7 @@ import {
   useHasDeciderSlot,
   type Decider,
 } from "./decider-highlight";
+import { TitleText } from "../key-word-title";
 import { personPhrase, type PersonPhraseKind } from "../../person-phrases";
 import { PlayerAvatar } from "./player-badge";
 import { ChallengeAbortSlotContext } from "./stage-context";
@@ -109,7 +111,7 @@ export function PlayTopRow({
                   : "text-[32px] leading-[46px]",
           )}
         >
-          {typeof title === "string" ? <BidiText>{title}</BidiText> : title}
+          {typeof title === "string" ? <TitleText>{title}</TitleText> : title}
         </h1>
         {subtitle && (
           <span
@@ -318,11 +320,36 @@ function FieldPlate({ team }: { team: FieldTeam }) {
       {team.mascot !== undefined ? (
         team.mascot
       ) : (
-        <span className="-mb-2 block size-[116px]">
-          <TeamMascot slot={team.slot} className="size-full" />
-        </span>
+        <FieldMascot slot={team.slot} />
       )}
     </div>
+  );
+}
+
+/**
+ * A team's character under its name, standing on the foot of the screen. A
+ * screen that draws it in another pose hands this as the team's `mascot`.
+ */
+export function FieldMascot({
+  slot,
+  pose,
+  className,
+}: {
+  slot: TeamSlot;
+  pose?: LookPose;
+  className?: string;
+}) {
+  return (
+    <span
+      data-testid="field-mascot"
+      className={cn("mb-1 block size-[116px]", className)}
+    >
+      <TeamMascot
+        slot={slot}
+        {...(pose ? { pose } : {})}
+        className="size-full"
+      />
+    </span>
   );
 }
 

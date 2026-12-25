@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { BidiText, bidiSegments } from "@/components/akwaan/bidi-text";
 import { LookTitle } from "@/components/look/look-title";
 import look from "@/components/look/look.module.css";
@@ -27,6 +27,36 @@ export function splitKeyWord(text: string): [rest: string, mark: string] {
   return [title.slice(0, title.length - mark.length), mark];
 }
 
+/**
+ * `BidiText` for words in the titles' face. That face draws «…» as one dot, so
+ * the dots take the play face.
+ */
+export function TitleText({ children }: { children: string }) {
+  if (!children.includes("…")) return <BidiText>{children}</BidiText>;
+  return (
+    <>
+      {bidiSegments(children).map(({ text, ltr }, index) => {
+        const words = text.split(/(…)/).map((part, at) =>
+          part === "…" ? (
+            <span key={at} className="font-play">
+              …
+            </span>
+          ) : (
+            part
+          ),
+        );
+        return ltr ? (
+          <span key={index} dir="ltr" style={{ unicodeBidi: "isolate" }}>
+            {words}
+          </span>
+        ) : (
+          <Fragment key={index}>{words}</Fragment>
+        );
+      })}
+    </>
+  );
+}
+
 /** `LookTitle` for a title that is one string: its last word is underlined. */
 export function KeyWordTitle({
   text,
@@ -42,9 +72,9 @@ export function KeyWordTitle({
     <LookTitle
       {...(as ? { as } : {})}
       {...(className ? { className } : {})}
-      mark={<BidiText>{mark}</BidiText>}
+      mark={<TitleText>{mark}</TitleText>}
     >
-      {rest ? <BidiText>{rest}</BidiText> : null}
+      {rest ? <TitleText>{rest}</TitleText> : null}
     </LookTitle>
   );
 }

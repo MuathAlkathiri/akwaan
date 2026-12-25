@@ -1,5 +1,4 @@
-import { BidiText } from "@/components/akwaan/bidi-text";
-import { UnderlinedWord, splitKeyWord } from "./key-word-title";
+import { TitleText, UnderlinedWord, splitKeyWord } from "./key-word-title";
 
 /**
  * A headline's words with the gold line under its last one, for a row that
@@ -15,10 +14,10 @@ export function UnderlinedTitle({
   const [rest, mark] = splitKeyWord(text);
   return (
     <>
-      {rest && <BidiText>{rest}</BidiText>}
-      {rest && /\s$/.test(rest) ? " " : null}
+      {/* `rest` ends with its own space. */}
+      {rest && <TitleText>{rest}</TitleText>}
       <UnderlinedWord tone={tone}>
-        <BidiText>{mark}</BidiText>
+        <TitleText>{mark}</TitleText>
       </UnderlinedWord>
     </>
   );

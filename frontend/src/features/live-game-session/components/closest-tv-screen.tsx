@@ -346,13 +346,7 @@ export function ClosestTvQuestion({
         {...(scope ? { scope } : {})}
         challengeName={CLOSEST_COPY.challenge}
         progress={progress}
-        title={
-          <>
-            <UnderlinedTitle text={title.replace(/…$/, "")} />
-            {/* The titles' face draws «…» as one dot. */}
-            {title.endsWith("…") && <span className="font-play">…</span>}
-          </>
-        }
+        title={<UnderlinedTitle text={title} />}
         question={question}
         titleSize={title.length > 48 ? "sm" : "lg"}
         {...(!timerInCentre && timer
