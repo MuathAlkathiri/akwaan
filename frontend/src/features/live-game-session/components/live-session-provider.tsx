@@ -297,9 +297,7 @@ export function LiveSessionProvider({
       itemIndex: number;
       heard: string;
       clientJson?: string;
-    }) => {
-      socketRef.current?.probeBombAnswer({ sessionId, ...input });
-    },
+    }) => socketRef.current?.probeBombAnswer({ sessionId, ...input }),
     [sessionId],
   );
 

@@ -80,3 +80,22 @@ describe("probing a reading while it is still being spoken", () => {
     expect(send).not.toHaveBeenCalled();
   });
 });
+
+describe("asking about a finished reading", () => {
+  it("waits out the interval, then gives the server's verdict", async () => {
+    const send = vi.fn().mockResolvedValue(true);
+    const probe = createBombInterimProbe(send);
+    probe.offer("باص");
+    const verdict = probe.ask("باص");
+    expect(send).toHaveBeenCalledTimes(1);
+
+    await vi.advanceTimersByTimeAsync(BOMB_PROBE_INTERVAL_MS);
+
+    expect(send).toHaveBeenCalledTimes(2);
+    await expect(verdict).resolves.toBe(true);
+  });
+
+  it("reads no verdict as a miss", async () => {
+    await expect(createBombInterimProbe(vi.fn()).ask("سكب")).resolves.toBe(false);
+  });
+});

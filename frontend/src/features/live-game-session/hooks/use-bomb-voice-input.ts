@@ -27,25 +27,74 @@ export const VOICE_SKIP_ENABLED = true;
 /**
  * Spoken words that mean "skip", not "this is my answer", in their normalised
  * spelling (see `normalizeSpokenWord`): «تخطى» arrives as «تخطي», «سكيپ» as
- * «سكيب». Common room chatter («عدي», «باس», «غيره») is deliberately excluded.
+ * «سكيب». The one list; the server is never told what a skip sounds like.
+ *
+ * Any natural word for it counts (owner, 2026-12-25), with the spellings a
+ * recogniser really writes («باص» for «باس», «سكايب» for «سكيب»). Some of them
+ * are also names and things, so the caller asks the server whether what was
+ * heard is the answer before it skips. «بس» stays out although «باس» can
+ * arrive as it: it is the most common word in the room.
  */
 export const VOICE_SKIP_WORDS = new Set([
   "تخطي",
+  "تخطيه",
+  "تخطيها",
+  "تخطاه",
+  "تخطاها",
+  "اتخطي",
+  "اتخطاه",
+  "اتخطاها",
+  "نتخطي",
+  "نتخطاه",
+  "نتخطاها",
+  "خطي",
+  "خطيه",
+  "خطيها",
   "تجاوز",
+  "تجاوزه",
+  "تجاوزها",
   "سكيب",
   "سكب",
+  "اسكب",
+  "اسكيب",
+  "سكايب",
+  "سكيبه",
+  "سكيبها",
+  "باس",
+  "باص",
+  "عدي",
+  "عديه",
+  "عديها",
+  "نعدي",
+  "نعديها",
+  "مرر",
+  "مرره",
+  "مررها",
+  "التالي",
+  "غيره",
+  "غيرها",
   "skip",
   "pass",
+  "next",
 ]);
 
-/** Two-word ways to say "skip", matched only as the whole utterance. */
-const SKIP_PHRASES = new Set(["اللي بعده", "الي بعده"]);
+/** Ways to say "skip" that take two words; neither is one alone. */
+const SKIP_PHRASES = new Set([
+  "اللي بعده",
+  "الي بعده",
+  "اللي بعدها",
+  "الي بعدها",
+  "اللي بعدو",
+  "غير السوال",
+  "غير الصوره",
+]);
 
 /**
  * What a player says around «سكيب» when they mean only «سكيب»: «ياخي سكيب»,
- * «يلا تخطي». Nothing here can be the name the bomb is asking for.
+ * «خلاص يلا سكب», «ما اعرفه تخطي», «تخطي السؤال». Nothing here can be the name
+ * the bomb is asking for.
  */
-const SKIP_LEAD_INS = new Set([
+const SKIP_FILLERS = new Set([
   "يا",
   "ياخي",
   "يخي",
@@ -54,23 +103,39 @@ const SKIP_LEAD_INS = new Set([
   "يالله",
   "يله",
   "خلاص",
+  "خلص",
   "طيب",
   "اوكي",
+  "اوك",
   "ok",
   "okay",
   "لا",
+  "ما",
+  "مدري",
+  "ادري",
+  "اعرف",
+  "اعرفه",
+  "اعرفها",
+  "السوال",
+  "الصوره",
+  "it",
 ]);
 
 /** How long after a spoken skip another one is ignored. */
 export const VOICE_SKIP_COOLDOWN_MS = 1_500;
-/** Minimum time a picture must be on screen before voice skip is accepted. */
+/**
+ * How long a picture is on screen before a voice skip leaves the phone. One
+ * said sooner waits for this moment; it is never thrown away.
+ */
 export const VOICE_SKIP_MIN_ITEM_AGE_MS = 1_500;
 /**
- * How long a reading that is only «تخطي» must stand unchanged before the phone
- * asks its engine to finish the sentence. An iPhone in a talking room keeps a
- * sentence open far longer than the player waits, so the final this skip needs
- * never came and they reached for the button. The engine still decides: what
- * skips is its own last word, under the same rules as any other final.
+ * How long a reading that asks to skip must stand unchanged before it is
+ * obeyed. The engine's own "final" is not waited for: in a talking room an
+ * iPhone gives it late, and Chrome, on Android and on a laptop, never does.
+ *
+ * It is also the pause that ends one thing said and begins the next. «ميسي»,
+ * a pause, then «سكب» reaches the phone as one growing sentence, «ميسي سكب»:
+ * the player tried a name and then asked to skip.
  */
 export const VOICE_SKIP_SETTLE_MS = 700;
 
@@ -121,6 +186,7 @@ function normalizeSpokenWord(value: string): string {
     .replace(/[أإآ]/g, "ا")
     .replace(/ى/g, "ي")
     .replace(/ة/g, "ه")
+    .replace(/ؤ/g, "و")
     .replace(/پ/g, "ب")
     .toLowerCase();
 }
@@ -133,26 +199,30 @@ function spokenWords(transcript: string): string[] {
 }
 
 /**
- * True when the whole utterance is a request to skip: «سكيب», «تخطى», «سكيب
- * سكيب», «ياخي سكيب», «اللي بعده».
+ * True when the whole utterance is a request to skip: «سكيب», «سكيب سكيب»,
+ * «خلاص يلا سكب», «اللي بعده».
  *
- * Short on purpose. In a loud majlis the engine also hears the room, and a
- * skip costs the team three seconds and the item: «سكيب» inside someone else's
- * long sentence, or beside a word that could be the answer («عدي الدوسري»), is
- * never a skip. One or two words where every word is a skip word or a lead-in,
- * at least one of them a skip word; a skip word said three times over is the
- * same request.
+ * Every word must be a skip word or a filler. A skip word beside anything that
+ * could be a name («عدي الدوسري»), or inside the room's own talk, is not one.
  */
 export function isSpokenSkip(transcript: string): boolean {
-  const words = spokenWords(transcript);
-  if (words.length === 0 || words.length > 2) return false;
-  if (SKIP_PHRASES.has(words.join(" "))) return true;
-  const skips = words.filter((word) => VOICE_SKIP_WORDS.has(word)).length;
-  if (skips === 0) return false;
-  if (skips === words.length) return true;
-  return words.every(
-    (word) => VOICE_SKIP_WORDS.has(word) || SKIP_LEAD_INS.has(word),
-  );
+  return wordsAreSkip(spokenWords(transcript));
+}
+
+function wordsAreSkip(words: string[]): boolean {
+  let asked = false;
+  for (let index = 0; index < words.length; index += 1) {
+    const word = words[index]!;
+    if (SKIP_PHRASES.has(`${word} ${words[index + 1] ?? ""}`)) {
+      asked = true;
+      index += 1;
+    } else if (VOICE_SKIP_WORDS.has(word)) {
+      asked = true;
+    } else if (!SKIP_FILLERS.has(word) && !HESITATION_WORDS.has(word)) {
+      return false;
+    }
+  }
+  return asked;
 }
 
 /** True when everything heard was hesitation: nothing for the server to judge. */
@@ -177,11 +247,15 @@ export function useBombVoiceInput({
   connection: LiveSessionConnectionState;
   lifecycleKey: string;
   onAnswer: (answer: string, alternatives: string[]) => void;
-  onSkip: () => void;
+  /**
+   * The player asked to skip. `heard` is the whole reading: the caller asks the
+   * server whether it is the answer before it skips («باص» can be a bus).
+   */
+  onSkip: (heard: string) => void;
   /**
    * The sentence in progress, each time its reading changes. The caller asks
    * the server whether the answer is in it yet; a reading that is only a
-   * command or a hesitation is never offered.
+   * hesitation is never offered.
    */
   onReading?: (reading: string) => void;
   /** Defaults to `VOICE_SKIP_ENABLED`; injectable for tests. */
@@ -204,67 +278,107 @@ export function useBombVoiceInput({
   }, [lifecycleKey]);
 
   const settleTimerRef = useRef<number>();
-  const finishRef = useRef<() => void>(() => {});
   const clearSettle = useCallback(() => {
-    if (settleTimerRef.current === undefined) return;
     window.clearTimeout(settleTimerRef.current);
     settleTimerRef.current = undefined;
   }, []);
-  // A sentence said to the old picture is not finished for the new one.
-  useEffect(() => clearSettle, [clearSettle, lifecycleKey]);
+  // A skip that has been asked for and is waiting for the picture's first
+  // moment to pass. Nothing said after it takes it back.
+  const heldTimerRef = useRef<number>();
+  // The sentence in progress, and how many of its words were said before the
+  // last pause in it.
+  const sentenceRef = useRef({ reading: "", at: 0, said: 0 });
+  const forgetSentence = useCallback(() => {
+    clearSettle();
+    sentenceRef.current = { reading: "", at: 0, said: 0 };
+  }, [clearSettle]);
+  // What was said to the old picture is not a request about the new one.
+  useEffect(
+    () => () => {
+      forgetSentence();
+      window.clearTimeout(heldTimerRef.current);
+      heldTimerRef.current = undefined;
+    },
+    [forgetSentence, lifecycleKey],
+  );
+
+  /** Takes in a new reading of the sentence: does it ask to skip? */
+  const asksToSkip = useCallback(
+    (reading: string): boolean => {
+      const sentence = sentenceRef.current;
+      const now = Date.now();
+      const words = spokenWords(reading);
+      if (reading !== sentence.reading) {
+        const before = spokenWords(sentence.reading).length;
+        if (before > 0 && now - sentence.at >= VOICE_SKIP_SETTLE_MS) {
+          sentence.said = before;
+        }
+        sentence.reading = reading;
+        sentence.at = now;
+      }
+      if (!voiceSkipEnabled) return false;
+      return wordsAreSkip(words) || wordsAreSkip(words.slice(sentence.said));
+    },
+    [voiceSkipEnabled],
+  );
+
+  const onSkipRef = useRef(onSkip);
+  onSkipRef.current = onSkip;
+  const requestSkip = useCallback((heard: string) => {
+    const now = Date.now();
+    // Inside the cooldown, or with one already waiting, it is the same request
+    // again: not a skip, and not an answer either.
+    if (now - lastSkipAtRef.current < VOICE_SKIP_COOLDOWN_MS) return;
+    if (heldTimerRef.current !== undefined) return;
+    const send = () => {
+      heldTimerRef.current = undefined;
+      lastSkipAtRef.current = Date.now();
+      onSkipRef.current(heard);
+    };
+    const early = itemAppearedAtRef.current + VOICE_SKIP_MIN_ITEM_AGE_MS - now;
+    if (early <= 0) send();
+    else heldTimerRef.current = window.setTimeout(send, early);
+  }, []);
 
   const onFinalTranscript = useCallback(
     (finalTranscript: string, alternatives: string[]) => {
-      clearSettle();
-      // Only the top reading of a final can skip. A runner-up that happens to
-      // sound like "تخطي" would throw the item away and cost the team three
-      // seconds, which is a bad trade for a guess the engine itself ranked
-      // second; and an interim reading is never a skip, only a final.
-      if (voiceSkipEnabled && isSpokenSkip(finalTranscript)) {
-        const now = Date.now();
-        if (now - itemAppearedAtRef.current < VOICE_SKIP_MIN_ITEM_AGE_MS) {
-          return;
-        }
-        // Inside the cooldown it is the same request again: not a skip, and
-        // not an answer either.
-        if (now - lastSkipAtRef.current < VOICE_SKIP_COOLDOWN_MS) return;
-        lastSkipAtRef.current = now;
-        onSkip();
+      // Only the top reading can skip. A runner-up that happens to sound like
+      // "تخطي" would throw the item away and cost the team three seconds,
+      // which is a bad trade for a guess the engine itself ranked second.
+      const skip = asksToSkip(finalTranscript);
+      forgetSentence();
+      if (skip) {
+        requestSkip(finalTranscript);
         return;
       }
       // Cut off mid-thought: the mic is already listening again for the name.
       if (isOnlyHesitation(finalTranscript)) return;
       onAnswer(finalTranscript, alternatives);
     },
-    [clearSettle, onAnswer, onSkip, voiceSkipEnabled],
+    [asksToSkip, forgetSentence, onAnswer, requestSkip],
   );
 
-  const sentenceIsSkipRef = useRef(false);
   const onSentenceProgress = useCallback(
     (sentence: string) => {
       clearSettle();
-      sentenceIsSkipRef.current = voiceSkipEnabled && isSpokenSkip(sentence);
-      if (!sentenceIsSkipRef.current) return;
+      if (!asksToSkip(sentence)) return;
       settleTimerRef.current = window.setTimeout(() => {
         settleTimerRef.current = undefined;
-        finishRef.current();
+        requestSkip(sentence);
       }, VOICE_SKIP_SETTLE_MS);
     },
-    [clearSettle, voiceSkipEnabled],
+    [asksToSkip, clearSettle, requestSkip],
   );
 
   const onInterimTranscript = useCallback(
     (reading: string) => {
-      // "تخطي" half-heard is a command on its way, not a guess at the name. It
-      // never skips from here: only a final reading does.
-      if (sentenceIsSkipRef.current) return;
       if (isOnlyHesitation(reading)) return;
       onReading?.(reading);
     },
     [onReading],
   );
 
-  const voice = useVoiceInput({
+  return useVoiceInput({
     enabled,
     connection,
     lifecycleKey,
@@ -276,6 +390,4 @@ export function useBombVoiceInput({
     autoListen: true,
     onFinalTranscript,
   });
-  finishRef.current = voice.finishSentence;
-  return voice;
 }

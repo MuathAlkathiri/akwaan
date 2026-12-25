@@ -49,6 +49,11 @@ const LIVENESS_PROBE_TIMEOUT_MS = 2_500;
 
 /** How long to wait for a replacement connection before giving the answer back. */
 const RECONNECT_WAIT_MS = 8_000;
+/**
+ * How long a spoken skip waits to hear whether what was said is the answer.
+ * The team's clock is running, so a slow line reads as "it is not".
+ */
+const BOMB_PROBE_TIMEOUT_MS = 800;
 
 /**
  * How long to wait for authoritative state before a retry is decided.
@@ -481,7 +486,8 @@ export class LiveSessionSocket {
    *
    * Not a command. It carries no revision and is never retried or followed: a
    * miss changes nothing on the server, and the next reading asks again. A hit
-   * arrives as the ordinary snapshot of the answer it became.
+   * arrives as the ordinary snapshot of the answer it became. Resolves to
+   * whether it was a hit; no verdict in time reads as a miss.
    */
   probeBombAnswer(payload: {
     sessionId: string;
@@ -489,11 +495,18 @@ export class LiveSessionSocket {
     itemIndex: number;
     heard: string;
     clientJson?: string;
-  }): void {
-    if (!this.socket?.connected) return;
-    this.socket.emit("live-session:bomb-probe", {
-      ...payload,
-      commandId: crypto.randomUUID(),
+  }): Promise<boolean> {
+    const socket = this.socket;
+    if (!socket?.connected) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      socket
+        .timeout(BOMB_PROBE_TIMEOUT_MS)
+        .emit(
+          "live-session:bomb-probe",
+          { ...payload, commandId: crypto.randomUUID() },
+          (error: unknown, reply?: { matched?: boolean }) =>
+            resolve(!error && reply?.matched === true),
+        );
     });
   }
 
