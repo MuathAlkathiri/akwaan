@@ -4,11 +4,15 @@ import type { ReactNode } from "react";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 import { CrossIcon, HandIcon } from "../match/components/stage/drawn-phone";
+import sideways from "../match/components/phone-sideways.module.css";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import styles from "../match/components/stage/stage.module.css";
+import cinema from "./laqatha-stage.module.css";
+import { LaqathaCoin } from "./laqatha-tv-screen";
+import { PHONE_FIELD, PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 
 /**
  * The race on a phone: what a grab is worth now (it falls with every clue)
@@ -29,19 +33,27 @@ export function LaqathaPhoneGrab({
     <PhoneFrameBody>
       <main
         data-testid="laqatha-claim-cta"
-        className="box-border flex flex-1 flex-col items-center px-[18px] pb-[min(4.4dvh,34px)] pt-[min(1.5dvh,12px)] text-center"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col items-center px-[18px] pb-[min(4.4dvh,34px)] pt-[min(1.5dvh,12px)] text-center",
+          sideways.page,
+        )}
       >
         <div className="my-auto flex items-center gap-4">
-          <strong
-            data-testid="laqatha-phone-reward"
-            className="akwaan-numeral box-border flex h-[min(12.8dvh,100px)] min-w-[100px] items-center justify-center rounded-[28px] border-[3.5px] border-[hsl(var(--brand-navy))] bg-white text-[66px] font-bold shadow-[5px_6px_0_hsl(var(--brand-navy))]"
-          >
-            {reward}
-          </strong>
-          <span className="text-right font-play text-[22px] font-bold leading-[34px]">
+          <LaqathaCoin
+            key={reward}
+            value={reward}
+            testId="laqatha-phone-reward"
+            className={cn(
+              "size-[clamp(72px,11.8dvh,92px)] text-[clamp(44px,7.2dvh,56px)]",
+              cinema.flip,
+            )}
+          />
+          <span className="text-start text-[25px] font-normal leading-[32px] [font-family:var(--look-title-font)]">
             نقاط الحين
             <br />
-            <span className="text-[18px] font-medium text-brand-slate">
+            <span
+              className={cn("font-play text-[17px] font-medium", PHONE_SOFT)}
+            >
               تنقص مع كل دليل
             </span>
           </span>
@@ -52,16 +64,23 @@ export function LaqathaPhoneGrab({
           disabled={disabled}
           onClick={onGrab}
           className={cn(
-            "box-border flex size-[clamp(48px,39.7dvh,310px)] flex-none flex-col items-center justify-center gap-1 rounded-full border-[5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[46px] font-bold leading-[60px] text-[hsl(var(--brand-navy))] shadow-[0_13px_0_hsl(var(--brand-navy))] transition-transform active:translate-y-[6px] active:shadow-[0_7px_0_hsl(var(--brand-navy))] disabled:opacity-70",
+            "box-border flex size-[clamp(48px,39.7dvh,310px)] flex-none flex-col items-center justify-center gap-1 rounded-full text-[clamp(36px,6dvh,46px)] font-normal leading-[1.3] text-[color:var(--look-ink)] transition-transform [font-family:var(--look-title-font)] justify-self-center active:scale-95 disabled:opacity-70 motion-reduce:active:scale-100",
+            sideways.press,
+            cinema.grab,
             !disabled && styles.buz,
           )}
         >
-          <span className="block size-[clamp(30px,12dvh,96px)] [&>svg]:size-full">
+          <span className="block size-[clamp(56px,12dvh,96px)] [&>svg]:size-full">
             <HandIcon size={96} />
           </span>
           {sending ? "لحظة…" : "القطها!"}
         </button>
-        <p className="m-0 mt-auto pt-[min(3.3dvh,26px)] font-play text-[19px] leading-[30px] text-brand-slate">
+        <p
+          className={cn(
+            "m-0 mt-auto pt-[min(3.3dvh,26px)] text-[19px] font-medium leading-[30px]",
+            PHONE_SOFT,
+          )}
+        >
           عرفتوا الفيلم؟ القطوها قبلهم
         </p>
       </main>
@@ -91,10 +110,10 @@ export function LaqathaPhoneType({
   sending: boolean;
 }) {
   return (
-    <PhoneFrameBody>
+    <PhoneFrameBody className={sideways.frame}>
       <div
         data-testid="laqatha-answer"
-        className="flex items-center gap-3.5 px-[18px] pt-1"
+        className="flex flex-none items-center gap-3.5 px-[18px] pt-1"
       >
         {timer && (
           <RingTimer
@@ -105,16 +124,18 @@ export function LaqathaPhoneType({
           />
         )}
         <div className="min-w-0 flex-1 font-play">
-          <strong className="block text-[24px] font-bold leading-[35px]">
+          <strong className="block text-[26px] font-normal leading-[35px] [font-family:var(--look-title-font)]">
             لقطتها!
           </strong>
-          <span className="text-[18px] leading-[27px] text-brand-slate">
+          <span
+            className={cn("text-[18px] font-medium leading-[27px]", PHONE_SOFT)}
+          >
             لك <bdi dir="ltr">+{reward}</bdi> لو صح
           </span>
         </div>
       </div>
-      <main className="box-border flex flex-1 flex-col px-[18px] py-[min(3.3dvh,26px)]">
-        <h1 className="m-0 mb-[min(2.8dvh,22px)] text-center font-question text-[34px] font-bold leading-[50px]">
+      <main className="box-border flex min-h-0 flex-1 flex-col justify-center px-[18px] py-[min(3.3dvh,26px)]">
+        <h1 className="m-0 mb-[min(2.8dvh,22px)] text-center text-[clamp(28px,4.4dvh,36px)] font-normal leading-[1.4] [font-family:var(--look-title-font)]">
           وش اسم الفيلم؟
         </h1>
         <label>
@@ -131,7 +152,10 @@ export function LaqathaPhoneType({
             }}
             placeholder="اكتب اسم الفيلم"
             data-testid="laqatha-answer-input"
-            className="box-border h-[clamp(48px,9.2dvh,72px)] w-full rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-5 font-play text-[23px] font-medium text-[hsl(var(--brand-navy))] outline-none focus-visible:border-[hsl(var(--brand-gold))]"
+            className={cn(
+              PHONE_FIELD,
+              "h-[clamp(48px,9.2dvh,72px)] text-[23px]",
+            )}
           />
         </label>
         <div className="mt-[min(2dvh,16px)]">
@@ -140,7 +164,10 @@ export function LaqathaPhoneType({
             data-testid="laqatha-answer-submit"
             disabled={disabled || !answer.trim()}
             onClick={onSubmit}
-            className="box-border h-[clamp(48px,9.7dvh,76px)] w-full rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[26px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:opacity-60"
+            className={cn(
+              PHONE_GOLD,
+              "h-[clamp(48px,9.7dvh,72px)] text-[27px]",
+            )}
           >
             {sending ? "نرسل…" : "أرسل الجواب"}
           </button>
@@ -173,11 +200,21 @@ export function LaqathaPhoneWait({
         className="box-border flex flex-1 flex-col items-center justify-center gap-[min(1.8dvh,14px)] px-6 pb-[min(5.1dvh,40px)] pt-[min(1.5dvh,12px)] text-center"
       >
         {figure}
-        <h1 className="m-0 mt-[min(1dvh,8px)] break-words font-play text-[32px] font-bold leading-[46px] [text-wrap:balance]">
+        <h1
+          className={cn(
+            PHONE_TITLE,
+            "mt-[min(1dvh,8px)] text-[clamp(26px,4.2dvh,34px)] leading-[1.4]",
+          )}
+        >
           {title}
         </h1>
         {line && (
-          <p className="m-0 font-play text-[20px] leading-8 text-brand-slate [text-wrap:balance]">
+          <p
+            className={cn(
+              "m-0 text-[20px] font-medium leading-8 [text-wrap:balance]",
+              PHONE_SOFT,
+            )}
+          >
             {line}
           </p>
         )}
@@ -209,7 +246,7 @@ export function LaqathaPlayerFigure({
       slot={slot}
       size={120}
       ring={5}
-      className="!size-[min(15.4dvh,120px)]"
+      className="!size-[min(15.4dvh,120px)] [&_svg]:!size-[82%]"
     />
   );
 }
@@ -217,7 +254,7 @@ export function LaqathaPlayerFigure({
 /** The red cross of a team that is out of this movie. */
 export function LaqathaOutFigure() {
   return (
-    <span className="box-border flex size-[min(15.4dvh,120px)] items-center justify-center rounded-full border-4 border-[hsl(var(--brand-navy))] bg-brand-coral">
+    <span className="box-border flex size-[min(15.4dvh,120px)] items-center justify-center rounded-full bg-[var(--look-wrong)] [&_svg]:size-[47%] [&_svg]:stroke-white">
       <CrossIcon size={56} />
     </span>
   );

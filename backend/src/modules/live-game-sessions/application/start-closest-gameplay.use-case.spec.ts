@@ -1,6 +1,16 @@
 import { normalizeRuntimeSlider } from './start-closest-gameplay.use-case';
 
 describe('«تقليد الصوت» recording length in play', () => {
+  it('keeps the approved colour part out of the slider a player is sent', () => {
+    const slider = normalizeRuntimeSlider({
+      mode: 'colour-hue',
+      min: 0,
+      max: 360,
+      paint: { picture: '/uploads/a.png' },
+    });
+    expect(slider).toEqual({ mode: 'colour-hue', min: 0, max: 360 });
+  });
+
   const recordSeconds = (maxRecordSeconds?: number) => {
     const slider = normalizeRuntimeSlider({
       mode: 'voice-mimic',

@@ -106,6 +106,8 @@ describe("تذكّر اللون, alone", () => {
     expect(paint()).toBe(hueColour(drawn.hue));
     pass(3_100);
     expect(paint()).toBe("#B9BDC9");
+    choose(200);
+    expect(paint()).toBe(hueColour(200));
     expect(screen.getByText(drawn.prompt)).toBeInTheDocument();
     choose(drawn.hue);
     press("ثبّتها");

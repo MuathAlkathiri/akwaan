@@ -19,10 +19,8 @@ import {
   MARHALA_FINISH_POSITION,
   MARHALA_QUESTION_MS,
   marhalaPositionOf,
-  marhalaPossibleLandings,
   marhalaPromptText,
   marhalaSteps,
-  marhalaTileKind,
   readMarhalaView,
   type MarhalaDifficulty,
 } from "../match/marhala.presentation";
@@ -32,6 +30,7 @@ import {
   marhalaCurrentBeat,
   marhalaDiceLine,
   useMarhalaServerNow,
+  marhalaLevelStations,
 } from "./marhala-screen";
 import {
   MarhalaQuestionAudio,
@@ -352,16 +351,7 @@ function MarhalaPhonePanelBody({
             label: band.label,
             dice: marhalaDiceLine(range),
             available: view.availableDifficulties.includes(band.difficulty),
-            stations: marhalaPossibleLandings(ownPosition, range).map(
-              (position) => {
-                const kind = marhalaTileKind(position);
-                return {
-                  position,
-                  kind:
-                    kind === "boost" ? "up" : kind === "trap" ? "down" : "plain",
-                } as const;
-              },
-            ),
+            stations: marhalaLevelStations(ownPosition, range),
           };
         })}
         {...(mayChoose ? { onChoose: choose } : {})}

@@ -80,21 +80,6 @@
   }
 }
 
-/* The confetti used to come to rest along the card's top edge. There is no edge
-   any more, so it lands scattered behind the result instead of in a line. */
-.page [data-testid="fit-stage"] [data-look-stage] > [aria-hidden] > i:nth-child(3n + 1) {
-  top: 9%;
-  rotate: 24deg;
-}
-.page [data-testid="fit-stage"] [data-look-stage] > [aria-hidden] > i:nth-child(3n + 2) {
-  top: 27%;
-  rotate: -18deg;
-}
-.page [data-testid="fit-stage"] [data-look-stage] > [aria-hidden] > i:nth-child(4n + 3) {
-  top: 40%;
-  rotate: 40deg;
-}
-
 /* «السؤال التالي بعد لحظة…», said straight on the charcoal. */
 .page[data-look-page] [data-testid="challenge-preparing"] {
   color: var(--look-on-soft);

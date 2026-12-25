@@ -1,6 +1,5 @@
 "use client";
 
-import { STICKER } from "@/components/akwaan/sticker";
 import { useShopCatalogue } from "@/features/payments/api/shop";
 import { cn } from "@/lib/utils";
 
@@ -17,8 +16,7 @@ export function LaunchBadge({ className }: { className?: string }) {
     <span
       data-testid="launch-badge"
       className={cn(
-        "pointer-events-none -rotate-3 whitespace-nowrap rounded-full bg-brand-gold px-2.5 text-small font-bold text-brand-navy",
-        STICKER.small,
+        "pointer-events-none whitespace-nowrap rounded-full bg-[var(--look-surface-3)] px-2.5 text-small font-bold text-[color:var(--look-gold)]",
         className,
       )}
     >

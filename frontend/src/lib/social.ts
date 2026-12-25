@@ -34,6 +34,3 @@ export const SOCIAL_LINKS: SocialLink[] = [
     href: "https://www.snapchat.com/add/playakwaan",
   },
 ];
-
-/** First in the list. Its handle stands for all of them where only one fits. */
-export const PRIMARY_SOCIAL_LINK = SOCIAL_LINKS[0];

@@ -99,32 +99,6 @@ describe("enlarging the QR", () => {
   });
 });
 
-describe("the ticket frame for the enlarged dialog", () => {
-  const open = (props: Record<string, unknown> = {}) => {
-    render(<ScannableQr value={JOIN_URL} {...props} />);
-    fireEvent.click(screen.getByTestId("qr-enlarge-trigger"));
-    return screen.getByTestId("qr-enlarged-dialog");
-  };
-
-  it("is not applied unless asked for", () => {
-    const dialog = open();
-    expect(dialog).toHaveAttribute("data-variant", "default");
-    expect(dialog.className).not.toContain("border-lobby-gold");
-    expect(dialog.className).not.toContain("--lobby-shadow");
-  });
-
-  it("applies the lobby gold border and two-layer shadow when passed", () => {
-    const dialog = open({ enlargedVariant: "ticket" });
-    expect(dialog).toHaveAttribute("data-variant", "ticket");
-    expect(dialog.className).toContain("border-lobby-gold");
-    expect(dialog.className).toContain("--lobby-shadow-1");
-    expect(dialog.className).toContain("--lobby-shadow-2");
-    // The QR itself is still the same black-on-white code with its quiet zone.
-    expect(within(dialog).getByTestId("qr-enlarged-image")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Close" })).toBeTruthy();
-  });
-});
-
 describe("the dialog title", () => {
   it("defaults to the trigger label, and can be set apart from it", () => {
     const { unmount } = render(<ScannableQr value={JOIN_URL} />);

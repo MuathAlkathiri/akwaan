@@ -16,15 +16,19 @@ import {
 import { TeamMascot } from "./stage/team-mascot";
 import styles from "./marhala-stage.module.css";
 
-const NAVY = "#1B173B";
-const GREEN = "#5FD6A0";
-const CORAL = "#FF7B6B";
-const GOLD = "#D9B168";
-const SLATE = "#4A5468";
+const INK = "var(--look-ink)";
+const GOLD = "var(--look-gold)";
+const FLOOR_LINE = "var(--look-lavender-soft)";
 
 /** Horizontal distance between two stations, and the rows' height. */
 const STEP_X = 150;
 const ROW_Y = 214;
+
+/** How far above a station's centre its floor's top lies, and its height. */
+const FLOOR_UP = 30;
+const FLOOR_HEIGHT = 74;
+/** From an end station's centre to the end of its floor. */
+const FLOOR_END = 72;
 
 /** A hop between stations on the room's screen. */
 export const MARHALA_HOP_MS = 280;
@@ -58,54 +62,103 @@ function rowCount(spec: MarhalaBoardSpec): number {
   return Math.ceil(spec.length / spec.rowLength);
 }
 
+/** A ladder or slide runs from the top of one floor to the top of the other. */
 function linkEnds(
   route: Pick<MarhalaRoute, "from" | "to">,
   spec: MarhalaBoardSpec,
 ) {
   const a = marhalaStationPoint(route.from, spec);
   const b = marhalaStationPoint(route.to, spec);
-  const sx = Math.sign(b.x - a.x);
-  const sy = Math.sign(b.y - a.y);
-  const start = { x: a.x + sx * 24, y: a.y + sy * 42 };
-  const end = { x: b.x - sx * 24, y: b.y - sy * 42 };
-  const length = Math.round(Math.hypot(end.x - start.x, end.y - start.y));
-  const angle =
-    Math.round(
-      ((Math.atan2(end.y - start.y, end.x - start.x) * 180) / Math.PI) * 10,
-    ) / 10;
-  return { start, end, length, angle };
+  return {
+    start: { x: a.x, y: a.y - FLOOR_UP },
+    end: { x: b.x, y: b.y - FLOOR_UP },
+  };
+}
+
+const r = Math.round;
+
+/** The slide's own curve: off its floor, down, and out along the lower one. */
+function slidePath(
+  route: Pick<MarhalaRoute, "from" | "to">,
+  spec: MarhalaBoardSpec,
+) {
+  const { start, end } = linkEnds(route, spec);
+  const w = start.x - end.x;
+  return `M${start.x} ${start.y}C${r(start.x - w * 0.45)} ${start.y + 6} ${r(end.x + w * 0.42)} ${end.y - 15} ${end.x} ${end.y - 3}`;
 }
 
 /** Everything about a board that does not change while it is played on. */
 function drawBoard(spec: MarhalaBoardSpec) {
   const tiles = marhalaBoardTiles(spec);
-  const track = tiles
-    .map((tile, index) => {
-      const point = marhalaStationPoint(tile.position, spec);
-      return `${index === 0 ? "M" : "L"}${point.x} ${point.y}`;
-    })
-    .join("");
-  // The small arrows on the track, half way between two stations.
-  const chevrons = tiles.slice(0, -1).map((tile) => {
-    const a = marhalaStationPoint(tile.position, spec);
-    const b = marhalaStationPoint(tile.position + 1, spec);
-    const mx = (a.x + b.x) / 2;
-    const my = (a.y + b.y) / 2;
-    if (a.y === b.y) {
-      const d = Math.sign(b.x - a.x);
-      return `M${mx - d * 5} ${my + 9}L${mx + d * 6} ${my}L${mx - d * 5} ${my - 9}`;
-    }
-    return `M${mx - 9} ${my + 5}L${mx} ${my - 6}L${mx + 9} ${my + 5}`;
+  const floors = Array.from({ length: rowCount(spec) }, (_unused, row) => {
+    const points = tiles
+      .filter((tile) => tile.row === row + 1)
+      .map((tile) => marhalaStationPoint(tile.position, spec));
+    const xs = points.map((point) => point.x);
+    const left = Math.min(...xs) - FLOOR_END;
+    const right = Math.max(...xs) + FLOOR_END;
+    const top = points[0]!.y - FLOOR_UP;
+    // The lit edge drips along its underside, two drips to a station.
+    const drips = r((right - left) / 52);
+    const step = (right - left) / drips;
+    const edge = Array.from({ length: drips }, (_n, index) => {
+      const depth = [11, 5, 14, 8][index % 4]!;
+      return `q${(-step / 4).toFixed(1)} ${depth} ${(-step / 2).toFixed(1)} ${depth}t${(-step / 2).toFixed(1)} -${depth}`;
+    }).join("");
+    return {
+      left,
+      right,
+      top,
+      light: `M${left} ${top + 14}a14 14 0 0 1 14 -14H${right - 14}a14 14 0 0 1 14 14V${top + 19}${edge}z`,
+    };
   });
+  // A lift at every row's end carries the path to the next floor.
+  const lifts = tiles
+    .filter(
+      (tile) =>
+        tile.position % spec.rowLength === 0 && tile.position < spec.length,
+    )
+    .map((tile) => {
+      const { x, y } = marhalaStationPoint(tile.position, spec);
+      return {
+        x,
+        bottom: y - FLOOR_UP,
+        top: y - FLOOR_UP - ROW_Y + FLOOR_HEIGHT - 8,
+      };
+    });
   const width = STEP_X * (spec.rowLength - 1) + 150;
   const height = ROW_Y * (rowCount(spec) - 1) + 198;
   return {
     tiles,
-    track,
-    chevrons,
+    floors,
+    lifts,
     routes: marhalaRoutes(tiles),
     viewBox: `-74 -136 ${width} ${height}`,
   };
+}
+
+function Lift({ x, top, bottom }: { x: number; top: number; bottom: number }) {
+  const chevrons = [0, 1, 2].map((index) => bottom - 26 - index * 34);
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path
+        d={`M${x - 56} ${top}V${bottom}M${x + 56} ${top}V${bottom}`}
+        stroke="var(--look-lavender)"
+        strokeOpacity={0.55}
+        strokeWidth={7}
+      />
+      {chevrons.map((y, index) => (
+        <path
+          key={y}
+          className={styles.lift}
+          style={{ animationDelay: `${index * 0.25}s` }}
+          d={`M${x - 19} ${y}l19 -17 19 17`}
+          stroke={GOLD}
+          strokeWidth={9}
+        />
+      ))}
+    </g>
+  );
 }
 
 function Slide({
@@ -115,28 +168,20 @@ function Slide({
   route: MarhalaRoute;
   spec: MarhalaBoardSpec;
 }) {
-  const { start, length: l, angle } = linkEnds(route, spec);
-  const curve = `M0 0C${Math.round(0.2 * l)} 0 ${Math.round(0.25 * l)} -12 ${Math.round(l / 2)} 0S${Math.round(0.8 * l)} 0 ${l} 0`;
-  const count = Math.floor(l / 44) - 1;
-  const first = (l - (count - 1) * 44) / 2 - 5;
-  const chevrons = Array.from(
-    { length: Math.max(0, count) },
-    (_unused, index) => `M${Math.round(first + index * 44)} -9l10 9-10 9`,
-  ).join("");
+  const curve = slidePath(route, spec);
   return (
     <g
       fill="none"
-      transform={`translate(${start.x} ${start.y}) rotate(${angle})`}
+      strokeLinecap="round"
       data-route={`trap-${route.from}-${route.to}`}
     >
-      <path d={curve} stroke={NAVY} strokeWidth={46} />
-      <path d={curve} stroke={CORAL} strokeWidth={35} />
+      <path d={curve} stroke="var(--slide-edge)" strokeWidth={41} />
+      <path d={curve} stroke="var(--slide)" strokeWidth={26} />
       <path
-        d={chevrons}
-        stroke={NAVY}
-        strokeWidth={5.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d={curve}
+        stroke="var(--slide-light)"
+        strokeWidth={8}
+        strokeDasharray="9 27"
       />
     </g>
   );
@@ -149,95 +194,189 @@ function Ladder({
   route: MarhalaRoute;
   spec: MarhalaBoardSpec;
 }) {
-  const { start, length: l, angle } = linkEnds(route, spec);
-  const rails = `M0 -18H${l}M0 18H${l}`;
-  const rungs = Array.from(
-    { length: Math.max(0, Math.floor((l - 14) / 21) + 1) },
-    (_unused, index) => `M${14 + index * 21} -18v36`,
-  ).join("");
+  const { start, end } = linkEnds(route, spec);
+  const length = Math.hypot(end.x - start.x, end.y - start.y);
+  const dx = (end.x - start.x) / length;
+  const dy = (end.y - start.y) / length;
+  // Across the ladder, half its width.
+  const nx = -dy * 21;
+  const ny = dx * 21;
+  // It leans a little past the floor it reaches.
+  const top = { x: end.x + dx * 24, y: end.y + dy * 24 };
+  const count = Math.floor(length / 29);
+  const rungs = Array.from({ length: Math.max(0, count - 1) }, (_u, index) => {
+    const at = ((index + 1) * length) / count;
+    const x = start.x + dx * at;
+    const y = start.y + dy * at;
+    return `M${r(x + nx)} ${r(y + ny)}L${r(x - nx)} ${r(y - ny)}`;
+  }).join("");
+  const rails = `M${r(start.x + nx)} ${r(start.y + ny)}L${r(top.x + nx)} ${r(top.y + ny)}M${r(start.x - nx)} ${r(start.y - ny)}L${r(top.x - nx)} ${r(top.y - ny)}`;
   return (
     <g
       fill="none"
-      transform={`translate(${start.x} ${start.y}) rotate(${angle})`}
+      strokeLinecap="round"
       data-route={`boost-${route.from}-${route.to}`}
     >
-      <path d={rails} stroke={NAVY} strokeWidth={16} />
-      <path d={rungs} stroke={NAVY} strokeWidth={15} />
-      <path d={rails} stroke={GREEN} strokeWidth={8} />
-      <path d={rungs} stroke={GREEN} strokeWidth={7} />
+      <path d={rungs} stroke="var(--ladder-light)" strokeWidth={10} />
+      <path d={rails} stroke="var(--ladder)" strokeWidth={14} />
     </g>
   );
 }
 
+/**
+ * A station: its number on the floor it belongs to. A ladder's or a slide's
+ * foot is capped in its colour and says where it leads; one the team could
+ * reach becomes a lit sign with an arrow over it.
+ */
 function Station({
   position,
   destination,
   spec,
+  reachable,
+  reducedMotion,
 }: {
   position: number;
   destination: number;
   spec: MarhalaBoardSpec;
+  reachable: boolean;
+  reducedMotion: boolean;
 }) {
   const { x, y } = marhalaStationPoint(position, spec);
-  const label = { direction: "rtl", textAnchor: "middle", fontWeight: 700 } as const;
-  if (position === spec.length) {
-    return (
-      <g data-station={position} data-kind="finish">
-        <rect x={x - 51} y={y - 49} width={112} height={112} rx={26} fill={NAVY} />
-        <rect x={x - 56} y={y - 56} width={112} height={112} rx={26} fill={GOLD} stroke={NAVY} strokeWidth={5} />
-        <path
-          transform={`translate(${x} ${y})`}
-          d="M0.0 -36.0L7.6 -18.4L26.6 -16.7L12.2 -4.0L16.5 14.7L0.0 4.9L-16.5 14.7L-12.2 -4.0L-26.6 -16.7L-7.6 -18.4Z"
-          fill="#FFFFFF"
-          stroke={NAVY}
-          strokeWidth={4}
-          strokeLinejoin="round"
-        />
-        <text x={x} y={y + 43} {...label} fontSize={22} fill={NAVY}>
-          النهاية
-        </text>
-      </g>
-    );
-  }
-  const up = destination > position;
-  const down = destination < position;
-  const fill = up ? GREEN : down ? CORAL : "#FFFFFF";
+  const finish = position === spec.length;
+  const start = position === MARHALA_START_POSITION;
+  const up = !finish && destination > position;
+  const down = !finish && destination < position;
+  const top = y - FLOOR_UP;
+  const ink = reachable ? INK : "var(--look-on)";
+  const name = {
+    direction: "rtl",
+    textAnchor: "middle",
+    fontWeight: 700,
+    className: styles.name,
+  } as const;
   return (
-    <g data-station={position} data-kind={up ? "boost" : down ? "trap" : "normal"}>
-      <rect x={x - 45} y={y - 43} width={100} height={100} rx={26} fill={NAVY} />
-      <rect x={x - 50} y={y - 50} width={100} height={100} rx={26} fill={fill} stroke={NAVY} strokeWidth={5} />
-      {position === MARHALA_START_POSITION ? (
+    <g
+      data-station={position}
+      data-kind={finish ? "finish" : up ? "boost" : down ? "trap" : "normal"}
+    >
+      {finish && (
+        <g>
+          <path
+            d={`M${x + 40} ${top}V${top - 100}`}
+            stroke="var(--look-cream)"
+            strokeWidth={10}
+            strokeLinecap="round"
+          />
+          <path
+            d={`M${x + 36} ${top - 98}h-86l20 28 -20 28h86z`}
+            fill={GOLD}
+            stroke={GOLD}
+            strokeWidth={4}
+            strokeLinejoin="round"
+          />
+          <path
+            transform={`translate(${x + 5} ${top - 70})`}
+            d="M0-18L5-6 18-5 8 3 11 16 0 9-11 16-8 3-18-5-5-6Z"
+            fill={INK}
+          />
+        </g>
+      )}
+      {(up || down) && (
+        <rect
+          x={x - 46}
+          y={top - 5}
+          width={92}
+          height={19}
+          rx={9.5}
+          fill={up ? "var(--ladder)" : "var(--slide)"}
+        />
+      )}
+      {reachable && (
         <>
-          <text x={x} y={y + 4} {...label} fontSize={44} fill={NAVY}>
-            {position}
-          </text>
-          <text x={x} y={y + 33} {...label} fontSize={23} fill={SLATE}>
-            البداية
-          </text>
+          <rect
+            data-testid={`marhala-candidate-${position}`}
+            x={x - 62}
+            y={top + 6}
+            width={124}
+            height={66}
+            rx={20}
+            fill={
+              up ? "var(--ladder-light)" : down ? "var(--slide-light)" : GOLD
+            }
+          />
+          <path
+            d={`M${x - 20} ${top - 38}h40l-20 25z`}
+            fill={GOLD}
+            className={cn(!reducedMotion && styles.point)}
+          />
         </>
+      )}
+      {finish || start ? (
+        <text x={x} y={top + 57} {...name} fontSize={30} fill={ink}>
+          {finish ? (
+            "النهاية"
+          ) : (
+            <>
+              البداية <tspan className={styles.number}>{position}</tspan>
+            </>
+          )}
+        </text>
       ) : up || down ? (
         <>
-          <text x={x} y={y + 3} {...label} fontSize={44} fill={NAVY}>
+          <text
+            x={x + 27}
+            y={top + 59}
+            textAnchor="middle"
+            className={styles.number}
+            fontSize={39}
+            fill={ink}
+          >
             {position}
           </text>
           <path
             d={
               up
-                ? `M${x - 22} ${y + 37}v-20M${x - 31} ${y + 25}l8.5-8.5 8.5 8.5`
-                : `M${x - 22} ${y + 17}v20M${x - 31} ${y + 28}l8.5 8.5 8.5-8.5`
+                ? `M${x - 7} ${top + 55}v-22M${x - 16} ${top + 41}l9-9 9 9`
+                : `M${x - 7} ${top + 33}v22M${x - 16} ${top + 47}l9 9 9-9`
             }
             fill="none"
-            stroke={NAVY}
-            strokeWidth={5}
+            stroke={
+              reachable
+                ? INK
+                : up
+                  ? "var(--ladder-light)"
+                  : "var(--slide-light)"
+            }
+            strokeWidth={6}
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <text x={x + 14} y={y + 37} {...label} fontSize={30} fill={NAVY}>
+          <text
+            x={x - 37}
+            y={top + 56}
+            textAnchor="middle"
+            className={styles.number}
+            fontSize={29}
+            fill={
+              reachable
+                ? INK
+                : up
+                  ? "var(--ladder-light)"
+                  : "var(--slide-light)"
+            }
+          >
             {destination}
           </text>
         </>
       ) : (
-        <text x={x} y={y + 18} {...label} fontSize={50} fill={NAVY}>
+        <text
+          x={x}
+          y={top + 59}
+          textAnchor="middle"
+          className={styles.number}
+          fontSize={reachable ? 46 : 39}
+          fill={ink}
+        >
           {position}
         </text>
       )}
@@ -249,10 +388,10 @@ function Station({
 export type MarhalaTokenMotion = "hop" | "ladder" | "slide";
 
 /**
- * The المرحلة board as the room's screen draws it: 21 stations on a white
- * track that snakes from the start (bottom right) to the gold finish (top
- * left), the two ladders and four slides drawn diagonally between rows, and
- * each team's character standing on its station.
+ * The المرحلة board as the room's screen draws it: three floors of a building,
+ * a lift at the end of each, from the start (bottom right) to the gold flag
+ * (top left). Ladders and slides lean between the floors, and each team's
+ * character stands on its station.
  *
  * Presentation only. Where a token stands is the caller's (the server's
  * position, or the replay's frame of a resolved turn); the board draws it.
@@ -276,24 +415,30 @@ export function MarhalaBoard({
   positions: Readonly<Record<string, number>>;
   /** The team in play: its character bounces. */
   activeTeamId?: string;
-  /** The stations the active team could reach, ringed in gold. */
+  /** The stations the active team could reach, lit as signs. */
   candidates?: readonly number[];
   movingTeamId?: string;
   motion?: MarhalaTokenMotion;
-  /** Stations hopped so far this move, for the dashed trail. */
+  /** Stations hopped so far this move, for the dotted trail. */
   trail?: readonly number[];
   /** The ladder or slide being taken, lit gold under it. */
   route?: Pick<MarhalaRoute, "from" | "to">;
   reducedMotion?: boolean;
   className?: string;
 }) {
-  const { tiles, track, chevrons, routes, viewBox } = useMemo(
+  const { tiles, floors, lifts, routes, viewBox } = useMemo(
     () => drawBoard(spec),
     [spec],
   );
   const slides = routes.filter((entry) => entry.kind === "trap");
   const ladders = routes.filter((entry) => entry.kind === "boost");
-  const lit = route ? linkEnds(route, spec) : undefined;
+  const litEnds = route ? linkEnds(route, spec) : undefined;
+  const lit =
+    route && litEnds
+      ? route.to < route.from
+        ? slidePath(route, spec)
+        : `M${litEnds.start.x} ${litEnds.start.y}L${litEnds.end.x} ${litEnds.end.y}`
+      : undefined;
   return (
     <svg
       role="img"
@@ -301,22 +446,19 @@ export function MarhalaBoard({
       data-testid="marhala-board"
       viewBox={viewBox}
       preserveAspectRatio="xMidYMid meet"
-      className={cn("absolute inset-0 size-full", className)}
+      className={cn("absolute inset-0 size-full", styles.board, className)}
     >
-      <path d={track} transform="translate(5 7)" fill="none" stroke={NAVY} strokeWidth={40} strokeLinejoin="round" />
-      <path d={track} fill="none" stroke={NAVY} strokeWidth={44} strokeLinejoin="round" />
-      <path d={track} fill="none" stroke="#FFFFFF" strokeWidth={34} strokeLinejoin="round" />
-      {chevrons.map((d) => (
-        <path key={d} d={d} fill="none" stroke={NAVY} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+      {lifts.map((lift) => (
+        <Lift key={`${lift.x}:${lift.top}`} {...lift} />
       ))}
       {lit && (
         <path
           data-testid="marhala-route-lit"
-          d={`M${lit.start.x} ${lit.start.y}L${lit.end.x} ${lit.end.y}`}
+          d={lit}
+          fill="none"
           stroke={GOLD}
-          strokeWidth={74}
+          strokeWidth={66}
           strokeLinecap="round"
-          opacity={0.85}
         />
       )}
       {slides.map((entry) => (
@@ -325,28 +467,31 @@ export function MarhalaBoard({
       {ladders.map((entry) => (
         <Ladder key={entry.from} route={entry} spec={spec} />
       ))}
-      {tiles.map((tile) => (
-        <Station key={tile.position} position={tile.position} destination={tile.destination} spec={spec} />
-      ))}
-      {candidates.map((station) => {
-        const { x, y } = marhalaStationPoint(station, spec);
-        return (
+      {floors.map((floor) => (
+        <g key={floor.top}>
           <rect
-            key={`candidate-${station}`}
-            data-testid={`marhala-candidate-${station}`}
-            x={x - 62}
-            y={y - 62}
-            width={124}
-            height={124}
-            rx={36}
-            fill="none"
-            stroke={GOLD}
-            strokeWidth={9}
-            className={cn(!reducedMotion && styles.ring)}
+            x={floor.left}
+            y={floor.top}
+            width={floor.right - floor.left}
+            height={FLOOR_HEIGHT}
+            rx={20}
+            fill="var(--floor)"
           />
-        );
-      })}
-      {trail && trail.length > 1 &&
+          <path d={floor.light} fill={FLOOR_LINE} />
+        </g>
+      ))}
+      {tiles.map((tile) => (
+        <Station
+          key={tile.position}
+          position={tile.position}
+          destination={tile.destination}
+          spec={spec}
+          reachable={candidates.includes(tile.position)}
+          reducedMotion={reducedMotion}
+        />
+      ))}
+      {trail &&
+        trail.length > 1 &&
         trail.slice(1).map((station, index) => {
           const a = marhalaStationPoint(trail[index]!, spec);
           const b = marhalaStationPoint(station, spec);
@@ -357,10 +502,10 @@ export function MarhalaBoard({
               key={`trail-${station}`}
               d={`M${a.x} ${a.y - 58}Q${midX} ${top - 62} ${b.x} ${b.y - 58}`}
               fill="none"
-              stroke={NAVY}
-              strokeWidth={7}
+              stroke="var(--look-cream)"
+              strokeWidth={8}
               strokeLinecap="round"
-              strokeDasharray="2 15"
+              strokeDasharray="1 17"
             />
           );
         })}
@@ -401,7 +546,14 @@ export function MarhalaBoard({
               )}
               key={moving === "hop" ? `hop-${position}` : "still"}
             >
-              <svg x={0} y={0} width={99} height={108} viewBox="0 0 120 130" overflow="visible">
+              <svg
+                x={0}
+                y={0}
+                width={99}
+                height={108}
+                viewBox="0 0 120 130"
+                overflow="visible"
+              >
                 <TeamMascot slot={team.slot} />
               </svg>
             </g>

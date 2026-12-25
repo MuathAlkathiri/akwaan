@@ -1,0 +1,159 @@
+/* «القطها»: a little cinema. A cream screen, two curtains, a gold rail and a
+   row of seats; the price of a grab is a gold coin. */
+.cinema {
+  --curtain: #c23350;
+  --curtain-fold: #a32640;
+  --valance: #d9415f;
+  --seat: #33232f;
+}
+.curtain {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  bottom: 40px;
+  width: 50.2%;
+  border-radius: 0 0 18px 18px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--curtain) 0 22px,
+    var(--curtain-fold) 0 44px
+  );
+  transform: scaleX(0.075);
+  transition: transform 0.75s cubic-bezier(0.55, 0, 0.2, 1);
+}
+.curtain:nth-of-type(1) {
+  right: 0;
+  transform-origin: 100% 0;
+}
+.curtain:nth-of-type(2) {
+  left: 0;
+  transform-origin: 0 0;
+}
+.closed .curtain {
+  transform: none;
+}
+.rail {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  inset-inline: -8px;
+  height: 46px;
+  border-radius: 8px 8px 0 0;
+  background:
+    radial-gradient(ellipse 50% 100% at 50% 0, var(--valance) 98%, transparent)
+      0 13px / calc(100% / 9) 32px repeat-x,
+    linear-gradient(var(--look-gold), var(--look-gold)) 0 0 / 100% 15px
+      no-repeat;
+}
+.seats {
+  position: absolute;
+  z-index: 4;
+  bottom: 0;
+  inset-inline: 10px;
+  display: flex;
+  height: 50px;
+  gap: 8px;
+}
+.seats i {
+  flex: 1;
+  border-radius: 20px 20px 0 0;
+  background: var(--seat);
+}
+
+.coin {
+  background: radial-gradient(
+    circle,
+    var(--look-gold) 65%,
+    var(--look-gold-deep) 66%
+  );
+  color: var(--look-ink);
+  font-family: var(--look-number-font);
+  font-weight: 800;
+}
+/* The grab button is the same coin, large. */
+.grab {
+  background: radial-gradient(
+    circle,
+    var(--look-gold) 66%,
+    var(--look-gold-deep) 67%
+  );
+}
+/* A sideways phone gives the button its whole second column. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .grab.grab {
+    width: 62dvh;
+    height: 62dvh;
+  }
+}
+/* A new clue is a cheaper coin: it turns over as it lands. */
+.flip {
+  animation: flip 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes flip {
+  0% {
+    transform: scaleX(-1) scale(1.25);
+  }
+  60% {
+    transform: scaleX(1) scale(1.12);
+  }
+  100% {
+    transform: none;
+  }
+}
+.clueIn {
+  animation: clueIn 0.45s ease-out both;
+}
+@keyframes clueIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* The grab: the character jumps from its team's side and holds the coin up. */
+.jump {
+  animation: jump 0.7s 0.25s cubic-bezier(0.3, 0.9, 0.4, 1) both;
+}
+@keyframes jump {
+  0% {
+    transform: translateX(calc(340px * var(--from, 1)));
+    opacity: 0;
+  }
+  50% {
+    transform: translate(calc(140px * var(--from, 1)), -44px);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+.hold {
+  animation: hold 0.6s ease-in-out infinite alternate;
+}
+@keyframes hold {
+  to {
+    transform: translateY(-10px);
+  }
+}
+.pop {
+  animation: pop 0.5s 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    transition: none;
+  }
+  .flip,
+  .clueIn,
+  .jump,
+  .hold,
+  .pop {
+    animation: none;
+  }
+}

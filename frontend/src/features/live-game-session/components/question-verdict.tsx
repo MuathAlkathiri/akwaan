@@ -39,7 +39,7 @@ export function QuestionVerdict({
 }) {
   const ryo = variant === "ryo";
   const pill =
-    "flex-1 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-3 py-2.5 font-play text-[16px] font-bold text-[hsl(var(--brand-navy))] active:scale-95";
+    "flex-1 rounded-full bg-white px-3 py-2.5 font-play text-[16px] font-bold text-[color:var(--look-ink)] active:scale-95";
   const { recordContentSignal } = useLiveSession();
   const [given, setGiven] = useState<Verdict | null>(null);
   const [confirmingDefect, setConfirmingDefect] = useState(false);
@@ -62,7 +62,7 @@ export function QuestionVerdict({
       <p
         data-testid="question-verdict-done"
         className={cn(
-          "text-small font-bold text-muted-foreground",
+          "text-small font-bold text-[color:var(--look-on-soft)]",
           ryo && "text-center font-play",
           className,
         )}
@@ -88,7 +88,7 @@ export function QuestionVerdict({
         className={
           ryo
             ? pill
-            : "rounded-full border-2 border-border bg-card px-4 py-2 text-small font-black text-foreground active:scale-95"
+            : "rounded-full bg-[var(--look-lavender-soft)] px-4 py-2 text-small font-black text-[color:var(--look-ink)] active:scale-95"
         }
       >
         {ryo ? "عجبني السؤال" : "عجبني"}
@@ -100,8 +100,8 @@ export function QuestionVerdict({
           onClick={() => send("defect")}
           className={
             ryo
-              ? cn(pill, "bg-brand-lavender")
-              : "rounded-full border-2 border-border bg-muted px-4 py-2 text-small font-black text-muted-foreground active:scale-95"
+              ? cn(pill, "bg-[var(--look-lavender)]")
+              : "rounded-full bg-[var(--look-lavender)] px-4 py-2 text-small font-black text-[color:var(--look-ink)] active:scale-95"
           }
         >
           أكيد، فيه غلط
@@ -114,7 +114,7 @@ export function QuestionVerdict({
           className={
             ryo
               ? pill
-              : "rounded-full px-3 py-2 text-small font-bold text-muted-foreground underline underline-offset-4"
+              : "rounded-full px-3 py-2 text-small font-bold text-[color:var(--look-on-soft)] underline underline-offset-4"
           }
         >
           فيه غلط؟
