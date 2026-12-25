@@ -279,6 +279,7 @@ export function WorldsHome() {
               remaining={remaining.data}
               onSignature={onSignature}
               draft={draft}
+              restored={setup.restored}
               covered={covered}
               submitting={setup.submitting}
               onOpen={openWorld}

@@ -315,10 +315,16 @@ describe("the list of challenges", () => {
     ]);
   });
 
-  it("never advertises a paused challenge", () => {
-    mocks.signatures["id-music"] = ["rakkibha", "ركّبها"];
+  it.each([
+    ["rakkibha", "ركّبها"],
+    ["odd-piece", "القطعة الدخيلة"],
+    ["ekshifni", "اكشفني"],
+    ["distributed-information", "بدليل واحد"],
+  ])("never advertises the paused %s", (slug, name) => {
+    mocks.signatures["id-music"] = [slug, name];
     renderHome();
-    expect(names()).not.toContain("ركّبها");
+    expect(names()).not.toContain(name);
+    expect(document.body.textContent).not.toContain(name);
   });
 
   it("plays the story of the one pressed", async () => {

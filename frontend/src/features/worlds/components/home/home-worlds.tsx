@@ -52,6 +52,8 @@ function placeOf(index: number, middle: number, count: number): number {
 
 interface Selection {
   draft: MatchSetupDraft;
+  /** The draft kept from before has been read back. */
+  restored: boolean;
   /** Something is open over the page, so nothing may move under it. */
   covered: boolean;
   submitting: boolean;
@@ -92,7 +94,7 @@ export function HomeWorlds({
   remaining?: ReadonlyMap<string, number>;
   onSignature: (worldId: string, signature: WorldSignature) => void;
 }) {
-  const { draft, covered, onOpen } = selection;
+  const { draft, covered, onOpen, restored } = selection;
   const count = worlds.length;
   const [middle, setMiddle] = useState(count > 1 ? 1 : 0);
   const [spoken, setSpoken] = useState("");
@@ -120,9 +122,12 @@ export function HomeWorlds({
     worlds,
     draft,
     covered,
+    restored,
     from: (worldId) => buttons.current.get(worldId)?.querySelector("img"),
     to: (index) => sockets.current[index],
     onLeave: (worldId) => {
+      // With all three in, the wheel rests on the last pick.
+      if (full) return;
       const start = worlds.findIndex((entry) => entry.id === worldId);
       for (let step = 1; step < count; step += 1) {
         const next = (start + step) % count;
@@ -135,6 +140,7 @@ export function HomeWorlds({
   });
 
   const onKeyDown = (event: KeyboardEvent) => {
+    dragged.current = false;
     const step = { ArrowLeft: 1, ArrowRight: -1 }[event.key];
     if (!step) return;
     event.preventDefault();
@@ -354,7 +360,7 @@ function WorldInfo({
         data-testid="world-pick"
         tone={full || picked ? "quiet" : "gold"}
         disabled={submitting || (full && !picked)}
-        aria-label={picked ? `إزالة ${world.name}` : undefined}
+        aria-label={picked ? `إزالة ${world.name}` : `اختره: ${title}`}
         onClick={() =>
           picked ? onRemove(occurrenceIndex) : onOpen(world, occurrenceIndex)
         }
@@ -395,6 +401,9 @@ function Counter({
     <aside
       data-testid="world-selection-sidebar"
       aria-label="العوالم المختارة"
+      // On a phone the front of the counter then follows the player down the
+      // page, so the count and the way on stay in sight.
+      data-pinned={chosen > 0}
       className={styles.counter}
     >
       <p className={styles.count}>
@@ -556,6 +565,7 @@ function useLanding({
   worlds,
   draft,
   covered,
+  restored,
   from,
   to,
   onLeave,
@@ -563,6 +573,7 @@ function useLanding({
   worlds: readonly PlayableWorld[];
   draft: MatchSetupDraft;
   covered: boolean;
+  restored: boolean;
   from: (worldId: string) => HTMLImageElement | null | undefined;
   to: (occurrenceIndex: number) => HTMLElement | null;
   /** The World is on its way: the wheel may turn to the next one. */
@@ -576,6 +587,7 @@ function useLanding({
     () => new Set(picked),
   );
   const known = useRef<ReadonlySet<string>>(new Set(picked));
+  const opened = useRef(false);
   const latest = useRef({ from, to, onLeave });
   latest.current = { from, to, onLeave };
 
@@ -586,7 +598,10 @@ function useLanding({
     const fresh = now.filter((id) => !known.current.has(id));
     known.current = new Set(now);
     const settle = () => setLanded(new Set(now));
-    if (fresh.length !== 1) {
+    // What the page opened with did not just get picked.
+    const opening = !opened.current;
+    opened.current = restored;
+    if (opening || fresh.length !== 1) {
       settle();
       return;
     }
@@ -607,7 +622,7 @@ function useLanding({
       window.clearTimeout(turn);
       flight.cancel();
     };
-  }, [key, covered]);
+  }, [key, covered, restored]);
 
   // Worlds that left the draft leave the counter in the same frame.
   return new Set(

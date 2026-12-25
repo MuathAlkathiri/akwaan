@@ -21,10 +21,27 @@ const SHARED: readonly HomeChallenge[] = [
   { slug: "closest", name: "مين أقرب" },
 ];
 
+/**
+ * Paused by the owner, so not promised here even while a World's board still
+ * carries one. The board decides for itself; this is only what the page says.
+ */
+const PAUSED: ReadonlySet<string> = new Set([
+  "odd-piece",
+  "ekshifni",
+  "rakkibha",
+  "distributed-information",
+]);
+
 /** The mechanic behind the name `worldSignatureFromScopes` settles on. */
 export function signatureOf(
-  scopes: readonly PlayableScope[] | undefined,
+  all: readonly PlayableScope[] | undefined,
 ): WorldSignature {
+  const scopes = all?.map((scope) => ({
+    ...scope,
+    usableSlots: scope.usableSlots.filter(
+      ({ challengeTypeSlug }) => !PAUSED.has(challengeTypeSlug),
+    ),
+  }));
   const name = worldSignatureFromScopes(scopes);
   if (!name) return null;
   for (const scope of scopes ?? []) {

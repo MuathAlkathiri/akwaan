@@ -436,6 +436,63 @@ describe("home is a dashboard of Worlds", () => {
     ).not.toBeDisabled();
   });
 
+  const pick = (name: string) => {
+    openWorld(name);
+    chooseFourScopes();
+    fireEvent.click(
+      screen.getAllByRole("button", { name: /تأكيد النطاقات/ })[0],
+    );
+  };
+
+  it("keeps the count in sight once a World is picked", () => {
+    renderHome();
+    const bar = screen.getByTestId("world-selection-sidebar");
+    expect(bar).toHaveAttribute("data-pinned", "false");
+    pick("أنمي");
+    expect(bar).toHaveAttribute("data-pinned", "true");
+  });
+
+  it("finds a World picked earlier in its place, with the wheel at rest", () => {
+    const { unmount } = renderHome();
+    pick("أنمي");
+    unmount();
+    renderHome();
+    expect(screen.getByText("1/3")).toBeInTheDocument();
+    expect(planet("أنمي")).toHaveAttribute("aria-current", "true");
+  });
+
+  it("stays on the third pick, since no other can follow it", () => {
+    renderHome();
+    ["كرة القدم", "أنمي", "ألعاب الفيديو"].forEach(pick);
+    expect(planet("ألعاب الفيديو")).toHaveAttribute("aria-current", "true");
+    expect(screen.getByTestId("world-pick")).toBeEnabled();
+  });
+
+  it("names the World on the pick button", () => {
+    renderHome();
+    centreWorld("أنمي");
+    expect(screen.getByTestId("world-pick")).toHaveAccessibleName(
+      "اختره: عالم أنمي",
+    );
+  });
+
+  it("opens a World from the keyboard right after a swipe", () => {
+    renderHome();
+    const wheel = screen.getByTestId("world-wheel");
+    // jsdom's PointerEvent carries no position, so a MouseEvent stands in.
+    for (const [type, clientX] of [
+      ["pointerdown", 100],
+      ["pointerup", 200],
+    ] as const)
+      fireEvent(wheel, new MouseEvent(type, { bubbles: true, clientX }));
+    const middle = within(wheel)
+      .getAllByRole("button")
+      .find((button) => button.getAttribute("aria-current") === "true")!;
+    fireEvent.keyDown(middle, { key: "Enter" });
+    fireEvent.click(middle);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
   it("takes a World back out from the middle of the wheel", () => {
     renderHome();
     openWorld("أنمي");
