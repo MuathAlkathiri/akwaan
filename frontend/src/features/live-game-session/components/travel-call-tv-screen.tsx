@@ -1,13 +1,15 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookStage } from "@/components/look/look-stage";
+import look from "@/components/look/look.module.css";
 import { cn } from "@/lib/utils";
 import type { TeamSlot } from "@/lib/team-identity";
 import { DrawnPhone } from "../match/components/stage/drawn-phone";
 import { PlayTopRow, TeamDot } from "../match/components/stage/play-field";
+import { useStageGlow } from "../match/components/stage/stage-context";
 import { TeamMascot } from "../match/components/stage/team-mascot";
-import { WorldRays } from "@/components/akwaan/world-rays";
 import {
   TRAVEL_CALL_CHALLENGE_NAME,
   TRAVEL_CALL_MAX_MESSAGES,
@@ -22,9 +24,6 @@ import {
   TravelCallStruck,
 } from "./travel-call-parts";
 
-const FRAME =
-  "box-border rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))]";
-
 /** The challenge on the room's screen: the top row over the two teams' field. */
 export function TravelCallTvScreen({
   scope,
@@ -34,6 +33,7 @@ export function TravelCallTvScreen({
   end,
   children,
   testId,
+  rayColor,
 }: {
   scope?: string;
   round: { current: number; total: number };
@@ -43,12 +43,13 @@ export function TravelCallTvScreen({
   /** The two teams' field. */
   children: ReactNode;
   testId: string;
+  rayColor: string;
 }) {
   return (
-    <section
-      dir="rtl"
+    <LookStage
+      glow={useStageGlow(rayColor)}
       data-testid={testId}
-      className="flex min-h-[635px] flex-1 flex-col overflow-hidden bg-white font-play text-[hsl(var(--brand-navy))]"
+      className="relative isolate flex min-h-[635px] flex-1 flex-col overflow-hidden rounded-[28px] font-play"
     >
       <PlayTopRow
         {...(scope ? { scope } : {})}
@@ -60,11 +61,33 @@ export function TravelCallTvScreen({
         {...(end ? { end } : {})}
       />
       {children}
-    </section>
+    </LookStage>
   );
 }
 
-/** A team looking at its map: its own character on the lit phone. */
+/** A team's drawn phone with its character standing on it. */
+export function StandingPhone({
+  slot,
+  pose = "stand",
+  children,
+}: {
+  slot: TeamSlot;
+  pose?: ComponentProps<typeof TeamMascot>["pose"];
+  children: ReactNode;
+}) {
+  return (
+    <>
+      <TeamMascot
+        slot={slot}
+        pose={pose}
+        className="mx-auto -mb-1 size-[84px]"
+      />
+      <div style={{ zoom: 0.8 }}>{children}</div>
+    </>
+  );
+}
+
+/** A team looking at its map: a pin on the lit phone. */
 export function SearchingPhone({
   slot,
   tilt,
@@ -75,10 +98,18 @@ export function SearchingPhone({
   return (
     <span className="relative block">
       <DrawnPhone slot={slot} state="waiting" tilt={tilt} />
-      <TeamMascot
-        slot={slot}
-        className="absolute left-1/2 top-[72px] w-24 -translate-x-1/2"
-      />
+      <svg
+        viewBox="0 0 60 80"
+        aria-hidden
+        className="absolute left-1/2 top-[76px] w-[72px] -translate-x-1/2"
+        style={{ rotate: `${tilt}deg` }}
+      >
+        <path
+          d="M30 76C22 60 5 48 5 29a25 25 0 0150 0c0 19-17 31-25 47z"
+          fill={`hsl(var(--team-${slot}-base))`}
+        />
+        <circle cx="30" cy="29" r="11" fill="white" />
+      </svg>
     </span>
   );
 }
@@ -115,7 +146,7 @@ export function WritingPhone({
             key={index}
             slot={slot}
             sent={index < sent}
-            width={52}
+            width={46}
           />
         ))}
       </span>
@@ -127,7 +158,7 @@ export function WritingPhone({
 export function TravelCallTvMap({ map }: { map: ReactNode }) {
   return (
     <div className="box-border flex h-full w-full items-center justify-center px-1 py-5">
-      <div className={cn(FRAME, "h-full max-h-[540px] w-full")}>{map}</div>
+      <div className="h-full max-h-[540px] w-full">{map}</div>
     </div>
   );
 }
@@ -149,11 +180,9 @@ export interface TravelCallStory {
 export function TravelCallTvStories({
   stories,
   center,
-  rayColor,
 }: {
   stories: readonly TravelCallStory[];
   center: ReactNode;
-  rayColor: string;
 }) {
   const [first, second] = stories.map((story) => (
     <StoryColumn key={story.id} story={story} />
@@ -161,9 +190,8 @@ export function TravelCallTvStories({
   return (
     <section
       aria-label="الفريقين"
-      className="relative isolate min-h-0 flex-1 overflow-hidden border-t-[2.5px] border-[hsl(var(--brand-navy))]"
+      className="relative isolate min-h-0 flex-1 overflow-hidden"
     >
-      <WorldRays color={rayColor} centerY="44%" className="-z-10" />
       <div className="absolute inset-0 mx-auto box-border flex max-w-[1420px] gap-3.5 px-[22px]">
         {first}
         <div className="flex min-w-0 flex-1 items-center justify-center self-stretch">
@@ -192,14 +220,14 @@ function StoryColumn({ story }: { story: TravelCallStory }) {
     <div
       data-testid={`travel-call-story-${slot}`}
       className={cn(
-        "flex w-[308px] flex-none flex-col pb-3 pt-4",
-        room > 370 ? "gap-1" : long ? "gap-1.5" : "gap-2.5",
+        "flex w-[308px] flex-none flex-col pt-4",
+        long ? "gap-1.5" : "gap-2",
       )}
     >
       <div className="flex items-center justify-between gap-2.5">
         <strong
           className={cn(
-            "flex min-w-0 items-center gap-[9px] font-bold",
+            "flex min-w-0 items-center gap-[9px] font-normal [font-family:var(--look-title-font)]",
             name.length > 12
               ? "text-[19px] leading-[25px]"
               : "text-[26px] leading-[37px]",
@@ -210,35 +238,59 @@ function StoryColumn({ story }: { story: TravelCallStory }) {
         </strong>
         <span
           className={cn(
-            "flex-none rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] px-[18px] text-[26px] font-bold leading-[42px] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-            points > 0 ? "bg-brand-mint" : "bg-white",
+            "flex-none rounded-full px-[18px] text-[24px] font-normal leading-[40px] [font-family:var(--look-title-font)]",
+            points > 0
+              ? "bg-[var(--look-right)] text-white"
+              : "bg-[var(--look-surface-3)] text-[color:var(--look-on-soft)]",
           )}
         >
           {travelCallPointsLabel(points)}
         </span>
       </div>
       <p className="m-0 text-[18px] font-bold leading-[27px]">{line}</p>
-      <p className="m-0 text-[17px] font-medium leading-6 text-brand-slate">
-        <bdi>{messages.length > 0 ? author : "ما وصلت ولا رسالة"}</bdi>
-      </p>
-      <ul
-        aria-label={author}
+      {/* The team's own phone, opened wide enough to be read. */}
+      <div
         className={cn(
-          "m-0 flex list-none flex-col p-0",
-          room > 370 ? "gap-1" : long ? "gap-1.5" : "gap-2",
+          look.light,
+          "flex min-h-0 flex-1 flex-col rounded-t-[28px] bg-[var(--look-device)] px-2 pt-2",
         )}
       >
-        {messages.map((message, index) => (
-          <TravelCallBubble key={index} className={size}>
-            {message}
-          </TravelCallBubble>
-        ))}
-      </ul>
-      {blocked && (
-        <TravelCallStruck size={long ? 22 : 26} className={size}>
-          {blocked}
-        </TravelCallStruck>
-      )}
+        <div
+          className={cn(
+            "relative flex min-h-0 flex-1 flex-col rounded-t-[20px] px-2.5 pb-2 text-[color:var(--look-on)]",
+            room > 370
+              ? "gap-1 pt-1"
+              : long
+                ? "gap-1.5 pt-1.5"
+                : "gap-2 pt-2.5",
+            slot === "1"
+              ? "bg-[color-mix(in_srgb,hsl(var(--team-1-base))_15%,white)]"
+              : "bg-[color-mix(in_srgb,hsl(var(--team-2-base))_16%,white)]",
+          )}
+        >
+          <p className="m-0 text-[17px] font-bold leading-6 text-[color:var(--look-on-soft)]">
+            <bdi>{messages.length > 0 ? author : "ما وصلت ولا رسالة"}</bdi>
+          </p>
+          <ul
+            aria-label={author}
+            className={cn(
+              "m-0 flex list-none flex-col p-0",
+              room > 370 ? "gap-1" : long ? "gap-1.5" : "gap-2",
+            )}
+          >
+            {messages.map((message, index) => (
+              <TravelCallBubble key={index} className={cn(size, "bg-white")}>
+                {message}
+              </TravelCallBubble>
+            ))}
+          </ul>
+          {blocked && (
+            <TravelCallStruck size={long ? 22 : 26} className={size}>
+              {blocked}
+            </TravelCallStruck>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
@@ -253,7 +305,7 @@ function Traveller() {
     >
       <g
         fill={fill}
-        stroke="hsl(var(--brand-navy))"
+        stroke="var(--look-ink)"
         strokeWidth="4.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -296,7 +348,7 @@ export function TravelCallTvMessages({
               return (
                 <li
                   key={index}
-                  className="flex items-center justify-between rounded-[20px_5px_20px_20px] border-[3px] border-dashed border-brand-slate bg-white/70 px-[18px] py-2 text-[21px] font-medium leading-[38px] text-brand-slate"
+                  className="flex items-center justify-between rounded-[20px_5px_20px_20px] bg-[color-mix(in_srgb,var(--look-on)_9%,transparent)] px-[18px] py-2 text-[21px] font-medium leading-[38px] text-[color:var(--look-on-soft)]"
                 >
                   <span>
                     {TRAVEL_CALL_MESSAGE_NAMES[index] ?? "رسالة ثانية"}
@@ -310,8 +362,8 @@ export function TravelCallTvMessages({
                 key={index}
                 data-newest={newest}
                 className={cn(
-                  "flex items-center gap-3.5 rounded-[20px_5px_20px_20px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-[18px] py-2.5",
-                  newest && "shadow-[5px_6px_0_hsl(var(--brand-navy))]",
+                  "flex items-center gap-3.5 rounded-[20px_5px_20px_20px] bg-[var(--look-cream)] px-[18px] py-2.5 text-[color:var(--look-ink)]",
+                  newest && "ring-4 ring-[color:var(--look-gold)]",
                 )}
               >
                 <span
@@ -326,8 +378,10 @@ export function TravelCallTvMessages({
                 </span>
                 <span
                   className={cn(
-                    "flex-none rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2.5 text-[19px] font-bold leading-[31px]",
-                    newest ? "bg-[hsl(var(--brand-gold))]" : "bg-white",
+                    "flex-none rounded-full px-3 text-[19px] font-bold leading-[33px]",
+                    newest
+                      ? "bg-[var(--look-gold)]"
+                      : "bg-[var(--look-lavender-soft)]",
                   )}
                 >
                   {points}
@@ -337,9 +391,7 @@ export function TravelCallTvMessages({
           })}
         </ol>
       </div>
-      <div className={cn(FRAME, "h-full max-h-[530px] w-[426px] flex-none")}>
-        {map}
-      </div>
+      <div className="h-full max-h-[530px] w-[426px] flex-none">{map}</div>
     </div>
   );
 }

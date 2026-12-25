@@ -42,6 +42,7 @@ const LOOK_CHALLENGE_KEYS: ReadonlySet<string> = new Set([
   "marhala",
   "laqatha",
   "qassa-athar",
+  "travel-call",
 ]);
 
 /** The Match frame: a compact header HUD (brand + live score) and the turn row. */

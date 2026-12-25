@@ -30,6 +30,7 @@ import {
   pointInView,
   type TravelCallMapFile,
 } from "../match/travel-call-map.geometry";
+import styles from "./travel-call.module.css";
 
 export type { LatLng } from "../match/travel-call-map.geometry";
 
@@ -50,9 +51,8 @@ const PHOTO_LEAST = 0.64;
 /** How far a pin turns about its tip from another beside it: 24°. */
 const LEAN = 0.42;
 
-const NAVY = "hsl(var(--brand-navy))";
-const GOLD = "hsl(var(--brand-gold))";
-const SEA = "#CDEBF0";
+const INK = "var(--look-ink)";
+const GOLD = "var(--map-lit)";
 const TEAM_NAME: Record<TeamSlot, string> = {
   "1": "الفريق الأول",
   "2": "الفريق الثاني",
@@ -62,10 +62,13 @@ const TEAM_FILL: Record<TeamSlot, string> = {
   "2": "hsl(var(--team-2-base))",
 };
 const TEAM_PALE: Record<TeamSlot, string> = {
-  "1": "#DDE6FF",
-  "2": "#FBDAE9",
+  "1": "color-mix(in srgb, hsl(var(--team-1-base)) 18%, white)",
+  "2": "color-mix(in srgb, hsl(var(--team-2-base)) 18%, white)",
 };
-const TEAM_LINE: Record<TeamSlot, string> = { "1": "#8FB0FF", "2": "#FF9CC9" };
+const TEAM_LINE: Record<TeamSlot, string> = {
+  "1": "color-mix(in srgb, hsl(var(--team-1-base)) 45%, white)",
+  "2": "color-mix(in srgb, hsl(var(--team-2-base)) 45%, white)",
+};
 
 // ── The files: each is downloaded once and kept ───────────────────────────
 
@@ -412,7 +415,8 @@ export function TravelCallMap({
       ref={ref}
       dir="ltr"
       data-testid="travel-call-map"
-      className={cn("relative h-full w-full", className)}
+      data-lit={result}
+      className={cn("relative h-full w-full", styles.map, className)}
     >
       <div
         data-testid="travel-call-map-surface"
@@ -429,11 +433,12 @@ export function TravelCallMap({
         onPointerCancel={onPointerCancel}
         onKeyDown={onKeyDown}
         className={cn(
-          "absolute inset-0 select-none overflow-hidden rounded-[17px] outline-none",
+          "absolute inset-0 select-none overflow-hidden rounded-[20px] outline-none",
+          styles.sea,
           onPin &&
-            "cursor-crosshair focus-visible:ring-4 focus-visible:ring-[hsl(var(--brand-gold))]",
+            "cursor-crosshair focus-visible:ring-4 focus-visible:ring-[color:var(--look-gold)]",
         )}
-        style={{ background: SEA, ...(onPin ? { touchAction: "none" } : {}) }}
+        style={onPin ? { touchAction: "none" } : undefined}
       >
         {map && mapView && (
           <svg
@@ -455,7 +460,7 @@ export function TravelCallMap({
                 className="pointer-events-none absolute inset-0 size-full"
               >
                 {[
-                  { stroke: NAVY, strokeWidth: 7 },
+                  { stroke: INK, strokeWidth: 7 },
                   {
                     stroke: TEAM_LINE[pin.slot],
                     strokeWidth: 3.5,
@@ -513,7 +518,7 @@ export function TravelCallMap({
       )}
       {!map && (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center gap-3 font-play text-[18px] font-bold text-[hsl(var(--brand-navy))]"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-3 font-play text-[18px] font-bold text-white"
           style={{ bottom: photoArea?.height }}
         >
           {failed ? (
@@ -522,7 +527,7 @@ export function TravelCallMap({
               <button
                 type="button"
                 onClick={retry}
-                className="min-h-12 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-6"
+                className="min-h-12 rounded-full bg-[var(--look-gold)] px-6 text-[color:var(--look-ink)]"
               >
                 حاول مرة ثانية
               </button>
@@ -552,23 +557,23 @@ function MapDrawing({
       <g id={id} strokeLinejoin="round" strokeLinecap="round">
         <path
           d={map.faint}
-          fill="#E3DFF0"
-          stroke="#B9B2D9"
+          fill="var(--map-far)"
+          stroke="var(--map-far-edge)"
           strokeWidth={big ? 1.6 : 1}
           vectorEffect="non-scaling-stroke"
         />
         <path
           data-testid="travel-call-map-land"
           d={map.land}
-          fill="#FEFDFB"
-          stroke="#1D173B"
+          fill="var(--map-land)"
+          stroke="var(--map-land)"
           strokeWidth={big ? 2.2 : 1.4}
           vectorEffect="non-scaling-stroke"
         />
         <path
           d={map.borders}
           fill="none"
-          stroke="#8C86B0"
+          stroke="var(--map-border)"
           strokeWidth={big ? 1.5 : 1}
           vectorEffect="non-scaling-stroke"
         />
@@ -588,7 +593,7 @@ function LitCountry({ outline, big }: { outline: string; big: boolean }) {
       <path
         d={outline}
         fill="none"
-        stroke={NAVY}
+        stroke={INK}
         strokeWidth={big ? 9 : 7}
         vectorEffect="non-scaling-stroke"
       />
@@ -617,7 +622,7 @@ function SpeckRing({ x, y, size }: { x: number; y: number; size: number }) {
       style={{ left: x - middle, top: y - middle }}
     >
       {[
-        { stroke: NAVY, strokeWidth: 9 },
+        { stroke: INK, strokeWidth: 9 },
         { stroke: GOLD, strokeWidth: 4 },
       ].map((line) => (
         <circle
@@ -661,7 +666,7 @@ function MapPhoto({
       dir="rtl"
       data-side={corner.side}
       data-end={corner.end}
-      className="pointer-events-none absolute m-0 box-border overflow-hidden rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white shadow-[4px_5px_0_hsl(var(--brand-navy))]"
+      className="pointer-events-none absolute m-0 box-border overflow-hidden rounded-[18px] border-[3px] border-[color:var(--look-cream)] bg-[var(--look-cream)] shadow-[0_10px_26px_rgb(0_0_0/0.35)]"
       style={{
         width: PHOTO.width,
         [corner.side]: PHOTO.edge,
@@ -679,7 +684,7 @@ function MapPhoto({
       />
       {photo.caption && (
         <figcaption
-          className="px-2.5 py-1 text-center font-play text-[19px] font-bold leading-[30px] text-[hsl(var(--brand-navy))] [text-wrap:balance]"
+          className="px-2.5 py-1 text-center font-play text-[19px] font-bold leading-[30px] text-[color:var(--look-ink)] [text-wrap:balance]"
           style={{ minHeight: PHOTO.caption }}
         >
           <BidiText>{photo.caption}</BidiText>
@@ -762,12 +767,12 @@ function PinMark({
           cy={height}
           rx={head * 0.2}
           ry={head * 0.08}
-          fill={NAVY}
+          fill={INK}
           opacity=".3"
         />
         <g
           transform={`rotate(${(lean * 180) / Math.PI} ${centre} ${height})`}
-          stroke={NAVY}
+          stroke={INK}
           strokeWidth="3"
         >
           <path
@@ -798,7 +803,7 @@ function PinMark({
           dir="rtl"
           data-at={side}
           className={cn(
-            "absolute whitespace-nowrap rounded-xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2.5 font-play text-[20px] font-bold leading-[30px]",
+            "absolute whitespace-nowrap rounded-full px-3 font-play text-[20px] font-bold leading-[34px]",
             slot === "1"
               ? "bg-team-1-fill text-team-1-fill-foreground"
               : "bg-team-2-fill text-team-2-fill-foreground",
@@ -844,14 +849,14 @@ function AnswerStar({ x, y, size }: { x: number; y: number; size: number }) {
           cx="24"
           cy="24"
           r="21"
-          fill="#fff"
-          stroke={NAVY}
+          fill="var(--look-gold)"
+          stroke={INK}
           strokeWidth="3"
         />
         <path
           d="M24 9.5l4.4 9 9.9 1.4-7.2 7 1.7 9.8L24 32l-8.8 4.7 1.7-9.8-7.2-7 9.9-1.4z"
-          fill="hsl(var(--brand-gold))"
-          stroke={NAVY}
+          fill={INK}
+          stroke={INK}
           strokeWidth="2.6"
           strokeLinejoin="round"
         />
@@ -892,20 +897,22 @@ function Magnifier({
       aria-hidden
       data-testid="travel-call-magnifier"
       data-side={side}
-      className="pointer-events-none absolute box-border overflow-hidden rounded-full border-[3px] border-[hsl(var(--brand-navy))] shadow-[0_0_0_4px_hsl(var(--brand-gold))]"
+      className={cn(
+        "pointer-events-none absolute box-border overflow-hidden rounded-full border-[3px] border-[color:var(--look-cream)] shadow-[0_8px_22px_rgb(0_0_0/0.4)]",
+        styles.sea,
+      )}
       style={{
         width: MAGNIFIER,
         height: MAGNIFIER,
         top: MAGNIFIER_EDGE,
         [side]: MAGNIFIER_EDGE,
-        background: SEA,
       }}
     >
       <svg viewBox={viewBox} className="block size-full">
         <use href={`#${drawingId}`} />
       </svg>
       <span
-        className="absolute left-1/2 top-1/2 box-border size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.5px] border-[hsl(var(--brand-navy))]"
+        className="absolute left-1/2 top-1/2 box-border size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[color:var(--look-ink)]"
         style={{ background: TEAM_FILL[slot] }}
       />
     </div>

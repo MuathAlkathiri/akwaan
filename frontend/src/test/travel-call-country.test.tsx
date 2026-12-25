@@ -251,16 +251,18 @@ const SCREENS: Case[] = [
 ];
 
 describe("every screen of a round says which of the two is asked", () => {
+  /** The page's words: a title's last one stands apart, over its gold line. */
+  const asked = () => (document.body.textContent ?? "").replace(/\s+/g, " ");
   it.each(SCREENS)("%s", async (_, modeState, phoneOf, who, actions) => {
     await show(modeState, phoneOf, actions);
-    expect(screen.getByText(`${who} في أي دولة؟`)).toBeInTheDocument();
+    expect(asked()).toContain(`${who} في أي دولة؟`);
   });
 
   it.each(SCREENS)(
     "%s, for a landmark",
     async (_, modeState, phoneOf, who, actions) => {
       await show({ ...modeState, answer: "landmark" }, phoneOf, actions);
-      expect(screen.getByText(`وين ${who} بالضبط؟`)).toBeInTheDocument();
+      expect(asked()).toContain(`وين ${who} بالضبط؟`);
       expect(screen.queryByText(/دولة/)).toBeNull();
     },
   );

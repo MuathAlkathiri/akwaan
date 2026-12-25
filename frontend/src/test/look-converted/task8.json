@@ -3,5 +3,13 @@
   "features/live-game-session/components/qassa-athar-phone-screen.tsx",
   "features/live-game-session/components/qassa-athar-tv-screen.tsx",
   "features/live-game-session/components/qassa-athar.module.css",
-  "features/live-game-session/match/components/qassa-athar-result-recap.tsx"
+  "features/live-game-session/match/components/qassa-athar-result-recap.tsx",
+  "features/live-game-session/components/travel-call-gameplay-panel.tsx",
+  "features/live-game-session/components/travel-call-map.tsx",
+  "features/live-game-session/components/travel-call-parts.tsx",
+  "features/live-game-session/components/travel-call-phone-screen.tsx",
+  "features/live-game-session/components/travel-call-traveller-phone.tsx",
+  "features/live-game-session/components/travel-call-tv-screen.tsx",
+  "features/live-game-session/components/travel-call.module.css",
+  "features/live-game-session/match/components/travel-call-result-recap.tsx"
 ]
