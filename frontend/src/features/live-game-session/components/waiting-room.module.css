@@ -1,6 +1,7 @@
-/* The room's three parts: a side, the way in, a side. Beside each other wherever
-   there is width for them; one under the other on phones and upright tablets,
-   where a side would be too narrow for a name. */
+/* The room's three parts: a side, the way in, a side. On the host's phone they
+   stand beside each other where there is width for them, and one under the
+   other on phones and upright tablets, where a side would be too narrow for a
+   name. */
 .room {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -29,9 +30,20 @@
   }
 }
 
+/* The big screen: the code above the two sides, and a QR inside each. */
 @media (min-width: 1000px) {
   .room {
     min-width: 1080px;
-    grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .join {
+    grid-column: 1 / -1;
+  }
+  .first,
+  .second {
+    grid-row-start: 2;
+  }
+  .second {
+    grid-column-start: 2;
   }
 }

@@ -3,7 +3,7 @@
 import { Pencil } from "lucide-react";
 import Image from "next/image";
 import { StandaloneHomeLogo } from "@/components/install/standalone-home";
-import { useState, type ReactNode } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { LookButton } from "@/components/look/look-button";
 import { LookCharacter } from "@/components/look/look-character";
 import { LookStage } from "@/components/look/look-stage";
@@ -52,7 +52,9 @@ export function JoinPhone({
       <LookStage
         data-testid={testId}
         className={cn(
-          "box-border flex h-full flex-col overflow-hidden font-play [container-type:size]",
+          // Nothing scrolls on a normal phone; on a very short one the button must
+          // still be within reach.
+          "box-border flex h-full flex-col overflow-y-auto overflow-x-hidden font-play [container-type:size]",
           sideways.phone,
         )}
       >
@@ -146,6 +148,8 @@ export function JoinNameStep({
   onCharacter,
   characterLost,
   notice,
+  team,
+  onChangeTeam,
   nextLabel = "التالي",
   busy,
   onNext,
@@ -160,13 +164,17 @@ export function JoinNameStep({
   characterLost: boolean;
   /** Anything else the player must know before going on (a full room). */
   notice?: string;
+  /** The team this player's QR already chose: this screen is then the join. */
+  team?: { name: string; slot: TeamSlot };
+  /** Left out when there is no other team with room. */
+  onChangeTeam?: () => void;
   nextLabel?: string;
   busy?: boolean;
   onNext: () => void;
 }) {
   return (
     <JoinPhone testId="join-name">
-      <JoinHeader step={1} />
+      <JoinHeader {...(team ? {} : { step: 1 as const })} />
       <form
         noValidate
         onSubmit={(event) => {
@@ -196,6 +204,18 @@ export function JoinNameStep({
           aria-describedby={nameError ? "join-name-error" : undefined}
           placeholder="اسمك هنا"
           onChange={(event) => onName(event.target.value)}
+          {...(team
+            ? {
+                // The open keyboard covers the team's card, so its key only
+                // closes it: the join is a tap below the team's name.
+                enterKeyHint: "done" as const,
+                onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
+                  if (event.key !== "Enter") return;
+                  event.preventDefault();
+                  event.currentTarget.blur();
+                },
+              }
+            : {})}
           className={cn(
             FIELD,
             "h-[clamp(48px,8.464cqh,66px)] px-5 text-center text-[25px]",
@@ -248,7 +268,9 @@ export function JoinNameStep({
                 data-taken={isTaken ? "true" : "false"}
                 onClick={() => onCharacter(key)}
                 className={cn(
-                  "box-border flex h-[clamp(48px,10.4cqh,82px)] items-center justify-center rounded-[20px] p-0 transition-transform focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white motion-reduce:transition-none",
+                  "box-border flex items-center justify-center rounded-[20px] p-0 transition-transform focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white motion-reduce:transition-none",
+                  // Shorter when the team's card has to fit under them.
+                  team ? "h-[clamp(44px,8.8cqh,82px)]" : "h-[clamp(48px,10.4cqh,82px)]",
                   isTaken
                     ? "cursor-not-allowed bg-transparent"
                     : selected
@@ -274,6 +296,36 @@ export function JoinNameStep({
           </div>
         )}
         <div className={cn("mt-auto pt-3", sideways.go)}>
+          {team && (
+            <div
+              className={cn(
+                "mb-[min(1.54cqh,12px)] flex items-center gap-2.5 rounded-[20px] py-1 pe-1 ps-3 ring-[3px] ring-inset",
+                CARD[team.slot],
+              )}
+            >
+              <TeamMascot
+                slot={team.slot}
+                className="block h-[44px] w-auto flex-none"
+              />
+              <p
+                role="status"
+                data-testid="join-linked-team"
+                className="m-0 min-w-0 flex-1 text-[18px] font-bold leading-[24px] text-white [overflow-wrap:anywhere]"
+              >
+                بتدخل مع <bdi>{team.name}</bdi>
+              </p>
+              {onChangeTeam && (
+                <LookButton
+                  tone="cream"
+                  disabled={busy}
+                  onClick={onChangeTeam}
+                  className="min-h-11 flex-none px-4 py-0 text-[17px] font-bold [font-family:inherit] hover:translate-y-0"
+                >
+                  غيّر الفريق
+                </LookButton>
+              )}
+            </div>
+          )}
           <LookButton
             type="submit"
             data-testid="join-next"

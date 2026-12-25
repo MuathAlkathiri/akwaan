@@ -197,7 +197,7 @@ const PEOPLE = [
 ] as const;
 
 /** How many are in the room, by `?room=`. */
-const ROOM_SIZE: Record<string, number> = { empty: 0, one: 1, four: 4, full: 12 };
+const ROOM_SIZE: Record<string, number> = { empty: 0, one: 1, four: 4, six: 6, full: 12 };
 
 const PARTICIPANTS = PEOPLE.map(([id, displayName, teamId, avatarKey]) => ({
   id: id!,
@@ -670,7 +670,23 @@ function JoinBench({ step }: { step: string | null }) {
       character={character}
       taken={["astronaut", "star", "rocket", "moon", "planet"]}
       onCharacter={setCharacter}
-      characterLost={step === "taken"}
+      characterLost={step === "taken" || step === "linked-taken"}
+      {...(step === "linked-taken"
+        ? { notice: "ما قدرنا ندخلك. جرّب مرة ثانية" }
+        : {})}
+      {...(step?.startsWith("linked") && step !== "linked-full"
+        ? {
+            team:
+              step === "linked-second"
+                ? { name: "صقور الرياض", slot: "2" as const }
+                : { name: TWENTY_A, slot: "1" as const },
+            onChangeTeam: noop,
+            nextLabel: "ادخل",
+          }
+        : {})}
+      {...(step === "linked-full"
+        ? { notice: `${TWENTY_A} مليان، تقدر تدخل مع صقور الرياض` }
+        : {})}
       busy={false}
       onNext={noop}
     />
