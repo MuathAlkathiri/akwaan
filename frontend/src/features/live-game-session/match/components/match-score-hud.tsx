@@ -10,7 +10,8 @@ import { useLaptopBoard } from "./use-laptop-board";
 export interface HudTeam {
   id: string;
   name: string;
-  score: number;
+  /** `null` while the score may not be shown yet: the bar keeps its place empty. */
+  score: number | null;
 }
 
 export type DoubleStatus = "available" | "armed" | "consumed";

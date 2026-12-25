@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { WorldRays } from "@/components/akwaan/world-rays";
+import { BidiText } from "@/components/akwaan/bidi-text";
+import { MarhalaDie } from "@/features/live-game-session/components/marhala-die";
 import {
   MarhalaPhoneAnswer,
   MarhalaPhoneLevel,
@@ -13,7 +14,7 @@ import {
   MarhalaBoard,
   type MarhalaTokenMotion,
 } from "@/features/live-game-session/match/components/marhala-board";
-import { DieFace } from "@/features/live-game-session/match/components/stage/drawn-phone";
+import { KeyWordTitle } from "@/features/live-game-session/match/components/key-word-title";
 import {
   MARHALA_DICE_MS,
   MARHALA_DIFFICULTY_LABEL,
@@ -409,18 +410,15 @@ function RaceStage({
   action?: ReactNode;
 }) {
   return (
-    <main className="relative isolate flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play text-brand-navy">
-      <WorldRays color="#EAE4FA" centerY="50%" className="-z-10" />
+    <main className="relative isolate flex min-h-0 flex-1 flex-col overflow-hidden px-[18px] pb-[clamp(14px,3dvh,26px)] text-center font-play">
       <div className="flex min-h-[120px] flex-1 flex-col items-center justify-center gap-1">
-        <h1 className="m-0 text-[30px] font-bold leading-[44px] [text-wrap:balance]">
-          <bdi>{title}</bdi>
-        </h1>
+        <KeyWordTitle text={title} className="text-[34px]" />
         {line && (
-          <p className="m-0 text-[19px] leading-[30px] text-brand-slate [text-wrap:balance]">
-            <bdi>{line}</bdi>
+          <p className="m-0 text-[19px] leading-[30px] text-[color:var(--look-on-soft)] [text-wrap:balance]">
+            <BidiText>{line}</BidiText>
           </p>
         )}
-        {die !== undefined && <DieFace value={die} size={56} />}
+        {die !== undefined && <MarhalaDie value={die} className="mt-1 size-14" />}
       </div>
       <div
         className="relative -mx-[14px] flex-none"

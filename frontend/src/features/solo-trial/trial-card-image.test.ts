@@ -49,6 +49,8 @@ describe("the share picture", () => {
         get: (_target, key) =>
           key === "measureText"
             ? () => ({ width: 100 })
+            : key === "createRadialGradient"
+              ? () => ({ addColorStop: () => undefined })
             : key === "fillText"
               ? (text: string) => written.push(text)
               : () => undefined,
@@ -83,7 +85,13 @@ describe("the share picture", () => {
     });
     expect(blob).toBeInstanceOf(Blob);
     expect(size).toBe("1080x1350");
-    expect(written).toContain("غلبت مقمق!");
+    // The name in gold after the verb, as on the Match's card.
+    expect(written).toContain("غلبت ");
+    expect(written).toContain("مقمق!");
+    // Both characters whole, the winner cheering.
+    expect(
+      sources.filter((source) => source.includes(encodeURIComponent('width="560"'))),
+    ).toHaveLength(2);
     expect(written).toContain("78");
     expect(written).toContain("«حظ. خل واحد من أصحابك يجرب ونشوف.»");
     expect(written).toContain("playakwaan.com/try");

@@ -168,6 +168,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         data-testid="app-main"
         className={cn(
           "relative z-10 flex-1",
+          // A page drawn edge to edge fills what is between the bars.
+          "has-[[data-site-page]]:flex has-[[data-site-page]]:flex-col",
           isPublicPage && "flex flex-col",
           isAdmin
             ? "min-h-screen"
@@ -179,7 +181,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {bare ? (
           children
         ) : (
-          <div className="container py-8 md:py-12">{children}</div>
+          <div className="container py-8 has-[[data-site-page]]:contents md:py-12">
+            {children}
+          </div>
         )}
       </main>
       {/* The footer belongs to the website, not to a game surface: a live Match

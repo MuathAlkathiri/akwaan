@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { STICKER } from "@/components/akwaan/sticker";
+import { LookTitle } from "@/components/look/look-title";
+import { SitePage } from "./site-page";
 
 const PAGES = [
   { key: "terms", href: "/terms", label: "شروط الاستخدام" },
@@ -16,8 +17,8 @@ export const legalAnchor = (index: number) => `section-${index + 1}`;
 /**
  * The one frame all three legal pages share.
  *
- * Deliberately the quietest pages on the site: no stars, no tilt, no
- * decoration. The words are a contract, so the frame only does two things —
+ * Deliberately the quietest pages on the site: one column of words, no
+ * characters, no decoration. The words are a contract, so the frame only does two things —
  * lets a reader move between the three documents, and jump to a section of
  * the one they are on. The text itself is the page's own and is never
  * rephrased here.
@@ -34,64 +35,65 @@ export function LegalShell({
   sections: readonly string[];
   children: React.ReactNode;
 }) {
+  const space = title.lastIndexOf(" ") + 1;
   return (
-    <main className="relative z-10 mx-auto w-full max-w-[1180px] px-4 pb-20 pt-8 text-right sm:px-8 sm:pt-12">
-      <nav aria-label="الصفحات القانونية" className="flex flex-wrap gap-3">
-        {PAGES.map((page) => (
-          <Link
-            key={page.key}
-            href={page.href}
-            aria-current={page.key === current ? "page" : undefined}
-            className={cn(
-              "inline-flex min-h-11 items-center rounded-full border-[3px] border-brand-navy px-5 text-body font-bold text-brand-navy no-underline",
-              page.key === current ? "bg-brand-gold" : "bg-white",
-            )}
-          >
-            {page.label}
-          </Link>
-        ))}
-      </nav>
+    <SitePage>
+      <main className="mx-auto w-full max-w-[792px] px-4 pb-20 pt-8 text-right sm:pt-12">
+        <nav aria-label="الصفحات القانونية" className="flex flex-wrap gap-2.5">
+          {PAGES.map((page) => (
+            <Link
+              key={page.key}
+              href={page.href}
+              aria-current={page.key === current ? "page" : undefined}
+              className={cn(
+                "inline-flex min-h-11 items-center rounded-full px-5 text-body font-bold no-underline",
+                page.key === current
+                  ? "bg-[var(--look-gold)] text-[color:var(--look-ink)]"
+                  : "bg-[var(--look-surface-3)] text-white hover:bg-[var(--look-edge)]",
+              )}
+            >
+              {page.label}
+            </Link>
+          ))}
+        </nav>
 
-      <div className="mt-8 flex flex-col items-start gap-8 lg:flex-row-reverse">
-        <aside className="w-full shrink-0 rounded-[20px] border-[3px] border-brand-navy bg-brand-lavender p-5 lg:sticky lg:top-28 lg:w-[280px]">
-          <h2 className="font-display text-lead font-extrabold text-brand-navy">
+        <div className="mt-9">
+          <LookTitle mark={title.slice(space)}>{title.slice(0, space)}</LookTitle>
+        </div>
+
+        <nav
+          aria-labelledby="legal-contents"
+          className="mt-8 rounded-[20px] bg-[var(--look-surface-3)] p-5"
+        >
+          <h2
+            id="legal-contents"
+            className="text-lead font-extrabold text-white"
+          >
             في هذي الصفحة
           </h2>
-          <ol className="m-0 mt-3 flex list-none flex-col gap-2 p-0 max-lg:gap-0">
+          <ol className="m-0 mt-2 grid list-none p-0 sm:grid-cols-2 sm:gap-x-6">
             {sections.map((section, index) => (
               <li key={section}>
                 <a
                   href={`#${legalAnchor(index)}`}
-                  className="text-body font-semibold text-brand-navy underline-offset-4 hover:underline max-lg:flex max-lg:min-h-11 max-lg:items-center"
+                  className="flex min-h-11 items-center text-body font-semibold text-[color:var(--look-lavender-soft)] underline-offset-4 hover:underline"
                 >
                   {index + 1}. {section}
                 </a>
               </li>
             ))}
           </ol>
-        </aside>
+        </nav>
 
-        <article
-          className={cn(
-            "w-full min-w-0 flex-1 rounded-3xl bg-brand-paper px-5 py-8 sm:px-10 sm:py-10",
-            STICKER.base,
-          )}
-        >
-          <div className="mx-auto max-w-[760px]">
-            <h1 className="font-display text-display font-black text-brand-navy">
-              {title}
-            </h1>
-            <div className="mt-8 space-y-9 text-body text-brand-navy">
-              {children}
-            </div>
-          </div>
+        <article className="mt-10 space-y-9 text-body text-[#ececf1]">
+          {children}
         </article>
-      </div>
-    </main>
+      </main>
+    </SitePage>
   );
 }
 
-/** One numbered section. The numeral is purple; nothing else is coloured. */
+/** One numbered section. The numeral is gold; nothing else is coloured. */
 export function LegalSection({
   index,
   title,
@@ -103,8 +105,8 @@ export function LegalSection({
 }) {
   return (
     <section id={legalAnchor(index)} className="scroll-mt-28 space-y-3">
-      <h2 className="flex items-baseline gap-3 font-display text-h3 font-extrabold text-brand-navy">
-        <span aria-hidden className="text-brand-purple">
+      <h2 className="flex items-baseline gap-3 text-h3 font-extrabold text-white">
+        <span aria-hidden className="text-[color:var(--look-gold)]">
           {index + 1}
         </span>
         {title}

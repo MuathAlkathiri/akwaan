@@ -392,24 +392,28 @@ export function EndConfetti({ slot }: { slot: TeamSlot }) {
 }
 
 /**
- * The header's score bar at the end. The big screen says who won at the crown,
- * so until then the bar carries the two names and no number.
+ * Whether the crown has landed on the room's screen: the moment the end of the
+ * Match says who won, and the first in which any screen may show the score.
  */
-export function EndScoreHud(props: ComponentProps<typeof MatchScoreHud>) {
+export function useCrowned(): boolean {
   const { snapshot } = useLiveSession();
   const elapsed = useStageElapsed() ?? Number.POSITIVE_INFINITY;
-  const worlds = snapshot?.match?.unified.occurrences.length ?? 0;
-  if (elapsed >= resultTimeline(worlds).crownAt) {
-    return <MatchScoreHud {...props} />;
-  }
+  const match = snapshot?.match;
+  if (match?.stage.key !== "match_complete") return false;
+  return elapsed >= resultTimeline(match.unified.occurrences.length).crownAt;
+}
+
+/** The header's score bar at the end: the two names alone until the crown. */
+export function EndScoreHud(props: ComponentProps<typeof MatchScoreHud>) {
+  const crowned = useCrowned();
   return (
     <MatchScoreHud
       {...props}
-      teams={props.teams.map((team) => ({
-        ...team,
-        // The bar only prints it; its type has no word for «not yet».
-        score: null as unknown as number,
-      }))}
+      teams={
+        crowned
+          ? props.teams
+          : props.teams.map((team) => ({ ...team, score: null }))
+      }
     />
   );
 }

@@ -7,6 +7,7 @@ import look from "@/components/look/look.module.css";
 import shellStyles from "./mobile-gameplay-shell.module.css";
 import { cn } from "@/lib/utils";
 import { teamIdentityOf } from "@/lib/team-identity";
+import { useCrowned } from "./match-end-pieces";
 import { PhoneFrameHeader } from "./stage/phone-frame";
 import {
   ChallengeTeamSlotContext,
@@ -243,10 +244,13 @@ export function MobileGameplayShell({
     (ryoOnStage || pickOnStage || lobbyOnStage || endOnStage) &&
     team !== undefined &&
     identity !== undefined;
+  // The bar must not say who won before the room's screen does.
+  const crowned = useCrowned();
+  const scoreHidden = endOnStage && !crowned;
   const totals = snapshot?.match?.scoring?.matchTotals ?? [];
   const otherTeam = snapshot?.teams.find((item) => item.id !== team?.id);
   const score =
-    framed && team && otherTeam && snapshot
+    framed && !scoreHidden && team && otherTeam && snapshot
       ? {
           own:
             totals.find((entry) => entry.teamId === team.id)?.displayTotal ?? 0,

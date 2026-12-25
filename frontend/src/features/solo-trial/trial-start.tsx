@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { TapGuard } from "./challenges/shared";
 import type { TrialPack } from "./pack";
 import { trackTrial, trialSource } from "./track";
-import { Intro, TRIAL_FRAME, TrialPage } from "./trial-page";
+import { TrialFrame } from "./trial-frame";
+import { Intro, TrialPage } from "./trial-page";
 
 /**
  * The link's own visits, under a name of their own: who came is known before
@@ -23,7 +23,7 @@ export function TrialStart({ packs }: { packs: readonly TrialPack[] }) {
 
   if (chosen) return <TrialPage pack={chosen} startAtOnce />;
   return (
-    <TapGuard className={TRIAL_FRAME}>
+    <TrialFrame>
       <Intro pack={packs[0]!} compact>
         <p className="m-0 text-[21px] font-bold leading-[34px]">
           وش تبي تلعب؟
@@ -38,7 +38,7 @@ export function TrialStart({ packs }: { packs: readonly TrialPack[] }) {
           ))}
         </div>
       </Intro>
-    </TapGuard>
+    </TrialFrame>
   );
 }
 
@@ -55,7 +55,7 @@ function WorldCard({
     <button
       type="button"
       onClick={onChoose}
-      className="flex min-w-0 flex-col items-center overflow-hidden rounded-[22px] border-[3px] border-brand-navy bg-white p-0 font-play text-brand-navy shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))]"
+      className="flex min-w-0 flex-col items-center overflow-hidden rounded-[24px] border-0 bg-[var(--look-cream)] p-0 text-[color:var(--look-ink)] transition-transform hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       {/* Keeps the planet's place, whether or not it comes. */}
       <span className="my-1 block aspect-[480/506] h-[clamp(118px,20dvh,176px)] flex-none">
@@ -72,7 +72,7 @@ function WorldCard({
           />
         )}
       </span>
-      <span className="flex h-[clamp(42px,6.6dvh,54px)] w-full flex-none items-center justify-center border-t-[3px] border-brand-navy bg-brand-gold text-[24px] font-bold">
+      <span className="flex h-[clamp(42px,6.6dvh,54px)] w-full flex-none items-center justify-center bg-[var(--look-gold)] text-[25px] font-normal [font-family:var(--look-title-font)]">
         {pack.title}
       </span>
     </button>
