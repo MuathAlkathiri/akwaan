@@ -574,7 +574,7 @@ describe("the phones that read", () => {
     });
     const red = screen.getByText("ملعب كبير").closest("li")!.className;
     expect(red).toBe(blue);
-    expect(red).toContain("bg-[#EFECF8]");
+    expect(red).toContain("--look-lavender-soft");
   });
 });
 

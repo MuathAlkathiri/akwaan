@@ -3,10 +3,10 @@ import { BidiText } from "@/components/akwaan/bidi-text";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
 
-/** The coral of a forbidden word or a blocked message, and of nothing else. */
-export const TRAVEL_CALL_BLOCKED = "bg-[#FF7B6B]";
+/** The red of a forbidden word or a blocked message, and of nothing else. */
+export const TRAVEL_CALL_BLOCKED = "bg-[var(--look-wrong)] text-white";
 
-/** Always drawn with the coral, so colour never says it alone. */
+/** Always drawn with the red, so colour never says it alone. */
 export function TravelCallCross({ size }: { size: number }) {
   return (
     <svg
@@ -17,17 +17,10 @@ export function TravelCallCross({ size }: { size: number }) {
       aria-hidden
       className="flex-none"
     >
-      <circle
-        cx="13"
-        cy="13"
-        r="11.5"
-        fill="#fff"
-        stroke="hsl(var(--brand-navy))"
-        strokeWidth="2.4"
-      />
+      <circle cx="13" cy="13" r="12" fill="white" />
       <path
         d="M9 9l8 8M17 9l-8 8"
-        stroke="hsl(var(--brand-navy))"
+        stroke="var(--look-wrong)"
         strokeWidth="3"
         strokeLinecap="round"
       />
@@ -55,8 +48,8 @@ export function TravelCallEnvelope({
       className="block flex-none"
     >
       {sent ? (
-        <g stroke="hsl(var(--brand-navy))" strokeWidth="3">
-          <rect x="2" y="2" width="42" height="28" rx="6" fill="#fff" />
+        <g stroke="var(--look-ink)" strokeWidth="3">
+          <rect x="2" y="2" width="42" height="28" rx="6" fill="white" />
           <path d="M4 5l19 14L42 5" fill="none" strokeLinejoin="round" />
           <circle
             cx="23"
@@ -73,10 +66,9 @@ export function TravelCallEnvelope({
           width="42"
           height="28"
           rx="6"
-          fill="none"
-          stroke="#4A5468"
-          strokeWidth="2.4"
-          strokeDasharray="5 5"
+          fill={`hsl(var(--team-${slot}-base) / 0.16)`}
+          stroke={`hsl(var(--team-${slot}-base) / 0.75)`}
+          strokeWidth="2"
         />
       )}
     </svg>
@@ -94,7 +86,7 @@ export function TravelCallBubble({
   return (
     <li
       className={cn(
-        "box-border max-w-full flex-none self-start border-[2.5px] border-[hsl(var(--brand-navy))] bg-[#EFECF8] font-question font-bold [direction:rtl] [overflow-wrap:anywhere]",
+        "box-border max-w-full flex-none self-start bg-[var(--look-lavender-soft)] font-question font-bold text-[color:var(--look-ink)] [direction:rtl] [overflow-wrap:anywhere]",
         className,
       )}
       style={{ borderRadius: "16px 4px 16px 16px" }}
@@ -117,7 +109,7 @@ export function TravelCallStruck({
   return (
     <span
       className={cn(
-        "box-border flex max-w-full items-center gap-2 self-start rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] font-bold [overflow-wrap:anywhere]",
+        "box-border flex max-w-full items-center gap-2 self-start rounded-2xl font-bold [overflow-wrap:anywhere]",
         TRAVEL_CALL_BLOCKED,
         className,
       )}

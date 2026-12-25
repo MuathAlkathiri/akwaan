@@ -7,10 +7,11 @@ import { cn } from "@/lib/utils";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
+import { PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 import { TravelCallBubble } from "./travel-call-parts";
+import styles from "./travel-call.module.css";
 
-const BUTTON =
-  "box-border flex min-h-[clamp(52px,7.4dvh,62px)] w-full flex-none items-center justify-center rounded-[18px] border-[3px] px-3 text-center font-play text-[clamp(20px,5.8vw,23px)] font-bold leading-8";
+const FOOT = "min-h-[clamp(52px,7.4dvh,62px)] px-3 text-center leading-8";
 
 /** The gold button at the foot of the phone. */
 export function TravelCallButton({
@@ -30,10 +31,7 @@ export function TravelCallButton({
       data-testid={testId}
       disabled={disabled}
       onClick={onClick}
-      className={cn(
-        BUTTON,
-        "border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] text-[hsl(var(--brand-navy))] shadow-[4px_5px_0_hsl(var(--brand-navy))] disabled:border-brand-dash disabled:bg-white disabled:text-brand-slate disabled:shadow-none",
-      )}
+      className={cn(PHONE_GOLD, FOOT, "text-[clamp(22px,6.4vw,26px)]")}
     >
       {children}
     </button>
@@ -52,8 +50,8 @@ export function TravelCallStill({
     <p
       role="status"
       className={cn(
-        BUTTON,
-        "m-0 gap-2.5 border-dashed border-brand-slate !text-[19px] text-brand-slate",
+        FOOT,
+        "m-0 box-border flex w-full flex-none items-center justify-center gap-2.5 rounded-[20px] bg-[var(--look-lavender-soft)] font-play text-[19px] font-bold text-[color:var(--look-ink)]",
       )}
     >
       {person && (
@@ -110,7 +108,10 @@ export function TravelCallPhonePlay({
     <PhoneFrameBody>
       <main
         data-testid="travel-call-phone-play"
-        className="flex min-h-0 flex-1 flex-col gap-[clamp(5px,1.4dvh,12px)] px-[18px] pb-[clamp(8px,1.8dvh,16px)] [@media(max-height:719px)]:gap-[5px]"
+        className={cn(
+          "flex min-h-0 flex-1 flex-col gap-[clamp(5px,1.4dvh,12px)] px-[18px] pb-[clamp(8px,1.8dvh,16px)] [@media(max-height:719px)]:gap-[5px]",
+          styles.play,
+        )}
       >
         <div className="flex flex-none items-center gap-3.5">
           {timer && (
@@ -123,10 +124,20 @@ export function TravelCallPhonePlay({
             </span>
           )}
           <div className="min-w-0">
-            <h1 className="m-0 text-[clamp(21px,6.4vw,25px)] font-bold leading-[1.35]">
+            <h1
+              className={cn(
+                PHONE_TITLE,
+                "text-[clamp(23px,6.9vw,28px)] leading-[1.3]",
+              )}
+            >
               {title}
             </h1>
-            <p className="m-0 text-[clamp(15px,4.3vw,17px)] font-medium leading-[1.4] text-brand-slate">
+            <p
+              className={cn(
+                PHONE_SOFT,
+                "m-0 text-[clamp(15px,4.3vw,17px)] font-medium leading-[1.4]",
+              )}
+            >
               {line}
             </p>
           </div>
@@ -137,7 +148,7 @@ export function TravelCallPhonePlay({
           className="m-0 flex min-h-0 flex-1 list-none flex-col gap-[clamp(4px,0.8dvh,7px)] overflow-y-auto p-0"
         >
           {messages.length === 0 && empty && (
-            <li className="my-auto self-center text-[17px] font-medium text-brand-slate">
+            <li className="my-auto self-center text-[17px] font-medium text-[color:var(--look-on-soft)]">
               {empty}
             </li>
           )}
@@ -155,23 +166,26 @@ export function TravelCallPhonePlay({
           ))}
         </ul>
         <div
-          className="relative -mx-[3px] box-border flex-none rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))]"
-          style={{ height: "min(calc((100vw - 36px) * 1.107 + 6px), 57dvh)" }}
+          className={cn(
+            "relative box-border flex-none",
+            styles.finger,
+            styles.picture,
+          )}
         >
           {map}
           {hint && hintFirst && (
             <p
               aria-hidden
-              className="pointer-events-none absolute inset-x-2 bottom-2 m-0 hidden rounded-xl bg-white/90 text-center text-[15px] font-medium leading-[26px] [@media(max-height:719px)]:block"
+              className="pointer-events-none absolute inset-x-2 bottom-2 m-0 hidden rounded-xl bg-[var(--look-cream)] text-center text-[15px] font-bold leading-[26px] [@media(max-height:719px)]:block"
             >
               {hint}
             </p>
           )}
         </div>
-        <div className="flex flex-none flex-col gap-1.5">
+        <div className={cn("flex flex-none flex-col gap-1.5", styles.foot)}>
           {foot}
           {hint && (
-            <p className="m-0 text-center text-[15px] font-medium leading-[22px] text-brand-slate [@media(max-height:719px)]:sr-only">
+            <p className="m-0 text-center text-[15px] font-medium leading-[22px] text-[color:var(--look-on-soft)] [@media(max-height:719px)]:sr-only">
               {hint}
             </p>
           )}
@@ -206,7 +220,10 @@ export function TravelCallPhoneReveal({
     <PhoneFrameBody>
       <main
         data-testid="travel-call-phone-reveal"
-        className="flex min-h-0 flex-1 flex-col gap-3 px-[18px] pb-[18px]"
+        className={cn(
+          "flex min-h-0 flex-1 flex-col gap-3 px-[18px] pb-[18px]",
+          styles.reveal,
+        )}
       >
         <div className="flex flex-none items-center gap-3.5">
           {photo && (
@@ -214,21 +231,36 @@ export function TravelCallPhoneReveal({
             <img
               src={photo.src}
               alt={photo.alt}
-              className="box-border h-[clamp(76px,11dvh,92px)] w-[clamp(112px,35vw,136px)] flex-none rounded-2xl border-[3px] border-[hsl(var(--brand-navy))] object-cover"
+              className="box-border h-[clamp(76px,11dvh,92px)] w-[clamp(112px,35vw,136px)] flex-none rounded-2xl object-cover"
             />
           )}
           <div className="min-w-0">
-            <h1 className="m-0 line-clamp-2 break-words text-[clamp(21px,6.6vw,27px)] font-bold leading-[1.35]">
+            <h1
+              className={cn(
+                PHONE_TITLE,
+                "line-clamp-2 text-[clamp(23px,7.2vw,30px)] leading-[1.35]",
+              )}
+            >
               <BidiText>{placeName}</BidiText>
             </h1>
             {under && (
-              <p className="m-0 text-[17px] font-medium leading-[25px] text-brand-slate">
+              <p
+                className={cn(
+                  PHONE_SOFT,
+                  "m-0 text-[17px] font-medium leading-[25px]",
+                )}
+              >
                 <BidiText>{under}</BidiText>
               </p>
             )}
           </div>
         </div>
-        <div className="-mx-[3px] box-border max-h-[340px] min-h-[180px] flex-1 rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))]">
+        <div
+          className={cn(
+            "box-border max-h-[340px] min-h-[180px] flex-1",
+            styles.picture,
+          )}
+        >
           {map}
         </div>
         <div className="my-auto flex flex-none flex-col items-center gap-2.5 text-center">
@@ -236,8 +268,10 @@ export function TravelCallPhoneReveal({
             <strong
               data-testid="travel-call-phone-points"
               className={cn(
-                "rounded-[20px] border-[3px] border-[hsl(var(--brand-navy))] px-7 text-[clamp(28px,9vw,38px)] font-bold leading-[1.5] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-                scored ? "bg-brand-mint" : "bg-white",
+                "rounded-full px-7 text-[clamp(26px,8.4vw,36px)] font-normal leading-[1.5] [font-family:var(--look-title-font)]",
+                scored
+                  ? "bg-[var(--look-right)] text-white"
+                  : "bg-white text-[color:var(--look-ink)]",
               )}
             >
               {points}

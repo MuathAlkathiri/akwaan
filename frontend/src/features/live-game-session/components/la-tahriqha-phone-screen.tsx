@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useContext,
   useEffect,
   useState,
   type CSSProperties,
@@ -8,12 +9,18 @@ import {
   type RefObject,
 } from "react";
 import { BidiText } from "@/components/akwaan/bidi-text";
+import { LookStage } from "@/components/look/look-stage";
 import type { TeamSlot } from "@/lib/team-identity";
 import { cn } from "@/lib/utils";
+import sideways from "../match/components/phone-sideways.module.css";
 import { BurntPot } from "../match/components/stage/drawn-phone";
 import { PhoneFrameBody } from "../match/components/stage/phone-frame";
 import { PlayerAvatar } from "../match/components/stage/player-badge";
 import { RingTimer } from "../match/components/stage/ring-timer";
+import {
+  ChallengeTeamSlotContext,
+  useStageGlow,
+} from "../match/components/stage/stage-context";
 import { TeamMascot } from "../match/components/stage/team-mascot";
 import stageStyles from "../match/components/stage/stage.module.css";
 import {
@@ -24,9 +31,17 @@ import {
 import { FitLabel, type LabelSizes } from "./fit-label";
 import { LaTahriqhaFlame } from "./la-tahriqha-tv-screen";
 import styles from "./la-tahriqha.module.css";
+import { PHONE_FIELD, PHONE_GOLD, PHONE_SOFT, PHONE_TITLE } from "./phone-look";
 import { personPhrase } from "../match/person-phrases";
 
-const NAVY = "hsl(var(--brand-navy))";
+/** An ingredient of the team's own dish. */
+const CHOSEN = "bg-[var(--look-gold)] text-[color:var(--look-ink)]";
+
+/** A card put in the dish: the team's own fill, as in every challenge. */
+const PICKED: Record<TeamSlot, string> = {
+  "1": "bg-team-1-fill text-team-1-fill-foreground",
+  "2": "bg-team-2-fill text-team-2-fill-foreground",
+};
 
 /** Names on the eight cards, and on the chosen tiles before the lock. */
 const CARD_LABEL: LabelSizes = {
@@ -51,7 +66,7 @@ function CrossIcon({ size }: { size: number }) {
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      stroke={NAVY}
+      stroke="currentColor"
       strokeWidth="3.2"
       strokeLinecap="round"
       aria-hidden
@@ -137,14 +152,15 @@ export function LatPhoneTop({
         <strong
           data-testid="la-tahriqha-phone-dish"
           className={cn(
-            "block break-words font-question font-bold",
-            compact ? "text-[20px] leading-[30px]" : "text-[24px] leading-[35px]",
+            PHONE_TITLE,
+            "block",
+            compact ? "text-[21px] leading-[30px]" : "text-[27px] leading-[36px]",
           )}
         >
           <BidiText>{dishName}</BidiText>
         </strong>
         {line && !compact && (
-          <span className="flex min-w-0 items-center gap-2 text-[18px] leading-[27px] text-brand-slate">
+          <span className="flex min-w-0 items-center gap-2 text-[18px] leading-[27px] text-[color:var(--look-on-soft)]">
             {line}
           </span>
         )}
@@ -164,7 +180,7 @@ function PointsStatus({ count }: { count: number }) {
       {count >= 3
         ? `لو كلها صح تاخذون ${laTahriqhaPointsLabel(laTahriqhaDishPoints(count))}`
         : "اكتبوا 3 مكونات على الأقل"}
-      <span className="flex items-center justify-center gap-1.5 text-[18px] font-medium leading-7">
+      <span className="flex items-center justify-center gap-1.5 text-[18px] font-medium leading-7 text-[color:var(--look-wrong)]">
         <LaTahriqhaFlame size={22} />
         وحدة غلط وينحرق الطبق
       </span>
@@ -246,7 +262,8 @@ export function LatPhonePick({
                   onClick={() => onRemove(item.key)}
                   disabled={disabled}
                   className={cn(
-                    "flex items-center gap-2 rounded-[14px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-3.5 font-play font-bold text-[hsl(var(--brand-navy))] disabled:opacity-60",
+                    CHOSEN,
+                    "flex items-center gap-2 rounded-[14px] px-3.5 font-play font-bold disabled:opacity-60",
                     compact ? "h-9 text-[17px]" : "h-11 text-[19px]",
                   )}
                 >
@@ -256,7 +273,7 @@ export function LatPhonePick({
               </li>
             ))}
             <li
-              className="ms-auto flex-none self-center ps-1 text-[18px] font-bold text-brand-slate"
+              className="ms-auto flex-none self-center ps-1 text-[18px] font-bold text-[color:var(--look-on-soft)]"
               data-testid="la-tahriqha-phone-count"
             >
               <bdi dir="ltr">{`${chosen.length}/${max}`}</bdi>
@@ -287,7 +304,8 @@ export function LatPhonePick({
             onBlur={onBlur}
             disabled={disabled}
             className={cn(
-              "box-border w-full rounded-[18px] border-[3px] border-[hsl(var(--brand-navy))] bg-white px-[18px] font-play text-[23px] font-medium text-[hsl(var(--brand-navy))] shadow-[0_0_0_4px_hsl(var(--brand-gold))] outline-none placeholder:font-normal placeholder:text-brand-slate",
+              PHONE_FIELD,
+              "text-[22px]",
               compact ? "h-[50px]" : "h-[min(7.7dvh,60px)] min-h-[50px]",
             )}
           />
@@ -298,7 +316,7 @@ export function LatPhonePick({
             role="alert"
             data-testid="la-tahriqha-phone-refusal"
             className={cn(
-              "box-border flex flex-none items-center gap-3 rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] bg-[#F8E9C6] px-4 text-[18px] leading-7",
+              "box-border flex flex-none items-center gap-3 rounded-2xl bg-[color-mix(in_srgb,var(--look-gold)_50%,white)] px-4 text-[18px] leading-7",
               compact ? "py-1.5" : "py-[min(1.4dvh,11px)]",
               styles.no,
             )}
@@ -308,13 +326,11 @@ export function LatPhonePick({
                 cx="12"
                 cy="12"
                 r="10.5"
-                fill="hsl(var(--brand-gold))"
-                stroke={NAVY}
-                strokeWidth="2"
+                fill="var(--look-gold-deep)"
               />
               <path
                 d="M12 6.5v7M12 17.2v.1"
-                stroke={NAVY}
+                stroke="var(--look-ink)"
                 strokeWidth="2.8"
                 strokeLinecap="round"
               />
@@ -345,7 +361,7 @@ export function LatPhonePick({
                 onClick={() => onPick(entry)}
                 disabled={disabled}
                 className={cn(
-                  "box-border w-full rounded-[15px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-white px-4 text-start font-play text-[20px] font-bold text-[hsl(var(--brand-navy))] disabled:opacity-60",
+                  "box-border w-full rounded-[15px] bg-[var(--look-lavender-soft)] px-4 text-start font-play text-[20px] font-bold text-[color:var(--look-ink)] disabled:opacity-60",
                   compact ? "h-[44px]" : "h-[clamp(46px,6.4dvh,50px)]",
                 )}
               >
@@ -383,8 +399,10 @@ export function LatPhoneReady({
   busy?: boolean;
   readOnly?: boolean;
 }) {
-  const tile =
-    "box-border flex h-[clamp(48px,10dvh,78px)] w-full items-center gap-2 rounded-[19px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-4 font-play text-[22px] font-bold text-[hsl(var(--brand-navy))]";
+  const tile = cn(
+    CHOSEN,
+    "box-border flex h-[clamp(48px,10dvh,78px)] w-full items-center gap-2 rounded-[19px] px-4 font-play text-[22px] font-bold",
+  );
   return (
     <PhoneFrameBody>
       {top}
@@ -393,6 +411,7 @@ export function LatPhoneReady({
         className={cn(
           "box-border flex min-h-0 flex-1 flex-col justify-between gap-[min(1.54dvh,12px)] px-[18px] pt-[min(2.3dvh,18px)]",
           readOnly ? "pb-[min(5.1dvh,40px)]" : "pb-[min(3.3dvh,26px)]",
+          styles.play,
         )}
       >
         <div
@@ -421,7 +440,7 @@ export function LatPhoneReady({
                 onClick={() => onRemove(item.key)}
                 className={cn(
                   tile,
-                  "justify-between shadow-[3px_4px_0_hsl(var(--brand-navy))] disabled:opacity-60",
+                  "justify-between disabled:opacity-60",
                 )}
               >
                 <span className="flex min-w-0 flex-1 items-center self-stretch">
@@ -437,25 +456,27 @@ export function LatPhoneReady({
               data-testid="la-tahriqha-phone-add"
               onClick={add.onAdd}
               disabled={busy}
-              className="col-span-full box-border flex h-[clamp(48px,8.2dvh,64px)] items-center justify-center gap-2.5 rounded-[19px] border-[2.5px] border-dashed border-[hsl(var(--brand-navy))] bg-[#F5F2FD] font-play text-[21px] font-bold text-[hsl(var(--brand-navy))]"
+              className="col-span-full box-border flex h-[clamp(48px,8.2dvh,64px)] items-center justify-center gap-2.5 rounded-[19px] bg-[var(--look-lavender-soft)] font-play text-[21px] font-bold text-[color:var(--look-ink)]"
             >
               <span aria-hidden>+</span>
               <span>{add.label}</span>
             </button>
           )}
         </div>
-        <PointsStatus count={chosen.length} />
-        {!readOnly && onLock && (
-          <button
-            type="button"
-            data-testid="la-tahriqha-phone-lock"
-            onClick={onLock}
-            disabled={!canLock || busy}
-            className="box-border h-[clamp(48px,9.7dvh,76px)] w-full flex-none rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[26px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_2px_0_hsl(var(--brand-navy))] disabled:bg-brand-lavender disabled:opacity-70 disabled:shadow-none"
-          >
-            ثبّتوا الطبق
-          </button>
-        )}
+        <div className="flex flex-none flex-col gap-[min(1.54dvh,12px)]">
+          <PointsStatus count={chosen.length} />
+          {!readOnly && onLock && (
+            <button
+              type="button"
+              data-testid="la-tahriqha-phone-lock"
+              onClick={onLock}
+              disabled={!canLock || busy}
+              className={cn(PHONE_GOLD, "h-[clamp(48px,9.7dvh,76px)] text-[28px]")}
+            >
+              ثبّتوا الطبق
+            </button>
+          )}
+        </div>
       </main>
     </PhoneFrameBody>
   );
@@ -499,35 +520,43 @@ export function LatPhoneWait({
     <PhoneFrameBody tone="lavender">
       <main
         data-testid="la-tahriqha-phone-wait"
-        className="box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(4.4dvh,34px)] pt-[min(2.6dvh,20px)]"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(4.4dvh,34px)] pt-[min(2.6dvh,20px)]",
+          sideways.page,
+        )}
       >
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(1.54dvh,12px)] text-center">
           <span className="block h-[min(16.7dvh,130px)] w-[120px]">
             <TeamMascot slot={otherSlot} className="size-full" />
           </span>
-          <h1 className="m-0 font-play text-[30px] font-bold leading-[44px]">
+          <h1 className={cn(PHONE_TITLE, "text-[32px] leading-[44px]")}>
             ثبّتوا طبقكم
           </h1>
-          <span className="text-[20px] leading-[31px] text-brand-slate">
+          <span className={cn("text-[20px] leading-[31px]", PHONE_SOFT)}>
             {line}
           </span>
         </div>
-        <strong className="mb-[min(1.3dvh,10px)] text-[19px] leading-7">
-          طبقكم
-        </strong>
-        <ul
-          data-testid="la-tahriqha-phone-own-dish"
-          className="m-0 flex list-none flex-wrap gap-2 p-0"
-        >
-          {chosen.map((item) => (
-            <li
-              key={item.key}
-              className="rounded-[13px] border-[2.5px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] px-4 text-[20px] font-bold leading-10"
-            >
-              <BidiText>{item.label}</BidiText>
-            </li>
-          ))}
-        </ul>
+        <div className={sideways.press}>
+          <strong className="mb-[min(1.3dvh,10px)] block text-[21px] font-normal leading-7 [font-family:var(--look-title-font)]">
+            طبقكم
+          </strong>
+          <ul
+            data-testid="la-tahriqha-phone-own-dish"
+            className="m-0 flex list-none flex-wrap gap-2 p-0"
+          >
+            {chosen.map((item) => (
+              <li
+                key={item.key}
+                className={cn(
+                  CHOSEN,
+                  "rounded-[13px] px-4 text-[20px] font-bold leading-[42px]",
+                )}
+              >
+                <BidiText>{item.label}</BidiText>
+              </li>
+            ))}
+          </ul>
+        </div>
       </main>
     </PhoneFrameBody>
   );
@@ -544,33 +573,43 @@ export function LatPhoneBurn({
   nav?: ReactNode;
 }) {
   return (
-    <PhoneFrameBody>
+    <LookStage
+      glow={useStageGlow()}
+      className="flex min-h-0 flex-1 flex-col font-play"
+    >
       <main
         data-testid="la-tahriqha-phone-burn"
-        className="box-border flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(2.3dvh,18px)] px-[18px] pb-[min(4.4dvh,34px)] pt-[min(2.6dvh,20px)] text-center"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col px-[18px] pb-[min(4.4dvh,34px)] pt-[min(2.6dvh,20px)] text-center",
+          nav && sideways.page,
+        )}
       >
-        <BurntPot size={190} className="h-[min(190px,24dvh)] w-auto" />
-        <strong
-          className={cn(
-            "inline-block whitespace-nowrap rounded-2xl border-[3.5px] border-[hsl(var(--brand-navy))] bg-[#FF7B6B] px-[26px] pb-[min(1dvh,8px)] pt-0.5 font-play text-[36px] font-bold leading-[56px] shadow-[4px_5px_0_hsl(var(--brand-navy))]",
-            stageStyles.stamp,
-          )}
-          style={{ transform: "rotate(-4deg)" }}
-        >
-          انحرق طبقكم!
-        </strong>
-        <span className="mt-[min(1.3dvh,10px)] text-[22px] leading-[35px]">
-          «<BidiText>{pick}</BidiText>» مو من الخمسة
-          <br />
-          <span className="text-brand-slate">
-            {correctCount > 0
-              ? `${correctCount} صح، بس الغلطة تحرق الطبق كله`
-              : "والغلطة تحرق الطبق كله"}
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[min(2.3dvh,18px)]">
+          <span className={styles.pot}>
+            <BurntPot size={190} className="h-[min(190px,24dvh)] w-auto" />
           </span>
-        </span>
-        {nav}
+          <h1
+            className={cn(
+              PHONE_TITLE,
+              "text-[42px] leading-[56px] text-[color:var(--look-low)]",
+              stageStyles.stamp,
+            )}
+          >
+            انحرق طبقكم!
+          </h1>
+          <span className="text-[22px] leading-[35px]">
+            «<BidiText>{pick}</BidiText>» مو من الخمسة
+            <br />
+            <span className={PHONE_SOFT}>
+              {correctCount > 0
+                ? `${correctCount} صح، بس الغلطة تحرق الطبق كله`
+                : "والغلطة تحرق الطبق كله"}
+            </span>
+          </span>
+        </div>
+        {nav && <div className={cn("flex-none", sideways.press)}>{nav}</div>}
       </main>
-    </PhoneFrameBody>
+    </LookStage>
   );
 }
 
@@ -598,12 +637,16 @@ export function LatPhoneCards({
   canLock?: boolean;
   count: number;
 }) {
+  const picked = PICKED[useContext(ChallengeTeamSlotContext) ?? "1"];
   return (
     <PhoneFrameBody>
       {top}
       <main
         data-testid={readOnly ? "la-tahriqha-phone-mate" : "la-tahriqha-phone-cards"}
-        className="box-border flex min-h-0 flex-1 flex-col justify-between gap-[min(1.3dvh,10px)] px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1.8dvh,14px)]"
+        className={cn(
+          "box-border flex min-h-0 flex-1 flex-col justify-between gap-[min(1.3dvh,10px)] px-[18px] pb-[min(3.3dvh,26px)] pt-[min(1.8dvh,14px)]",
+          styles.play,
+        )}
       >
         <ul
           aria-label="المكونات"
@@ -613,10 +656,8 @@ export function LatPhoneCards({
           {cards.map((card) => {
             const on = chosen.has(card.localId);
             const className = cn(
-              "box-border flex h-[clamp(40px,7.4dvh,58px)] w-full items-center justify-center rounded-2xl border-[2.5px] border-[hsl(var(--brand-navy))] px-2 text-center font-question text-[18px] font-bold leading-6 text-[hsl(var(--brand-navy))]",
-              on
-                ? "bg-[hsl(var(--brand-gold))] shadow-[3px_4px_0_hsl(var(--brand-navy))]"
-                : "bg-white",
+              "box-border flex h-[clamp(40px,7.4dvh,58px)] w-full items-center justify-center rounded-2xl px-2 text-center font-question text-[18px] font-bold leading-6 transition-colors motion-reduce:transition-none",
+              on ? picked : "bg-white text-[color:var(--look-ink)]",
             );
             return (
               <li key={card.localId}>
@@ -645,18 +686,20 @@ export function LatPhoneCards({
             );
           })}
         </ul>
-        <PointsStatus count={count} />
-        {!readOnly && onLock && (
-          <button
-            type="button"
-            data-testid="la-tahriqha-phone-lock"
-            onClick={onLock}
-            disabled={!canLock || busy}
-            className="box-border h-[clamp(48px,8.5dvh,68px)] w-full flex-none rounded-[22px] border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[26px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] disabled:bg-brand-lavender disabled:opacity-70 disabled:shadow-none"
-          >
-            ثبّتوا الطبق
-          </button>
-        )}
+        <div className="flex flex-none flex-col gap-[min(1.54dvh,12px)]">
+          <PointsStatus count={count} />
+          {!readOnly && onLock && (
+            <button
+              type="button"
+              data-testid="la-tahriqha-phone-lock"
+              onClick={onLock}
+              disabled={!canLock || busy}
+              className={cn(PHONE_GOLD, "h-[clamp(48px,8.5dvh,68px)] text-[28px]")}
+            >
+              ثبّتوا الطبق
+            </button>
+          )}
+        </div>
       </main>
     </PhoneFrameBody>
   );
@@ -676,14 +719,17 @@ export function LatPhoneNav({
       data-testid="la-tahriqha-phone-next"
       disabled={nav.busy}
       onClick={nav.onClick}
-      className="mt-auto box-border flex h-[clamp(56px,9.5dvh,72px)] w-full flex-none items-center justify-center gap-3.5 rounded-full border-[3px] border-[hsl(var(--brand-navy))] bg-[hsl(var(--brand-gold))] font-play text-[25px] font-bold text-[hsl(var(--brand-navy))] shadow-[5px_6px_0_hsl(var(--brand-navy))] disabled:opacity-60"
+      className={cn(PHONE_GOLD, "h-[clamp(56px,9.5dvh,72px)] text-[28px]")}
     >
       {nav.label}
     </button>
   ) : (
     <span
       data-testid="la-tahriqha-phone-navigator"
-      className="mt-auto flex min-h-[clamp(48px,8dvh,64px)] flex-none items-center justify-center gap-2.5 text-[18px] font-medium text-brand-slate"
+      className={cn(
+        "flex min-h-[clamp(48px,8dvh,64px)] items-center justify-center gap-2.5 text-[18px] font-medium",
+        PHONE_SOFT,
+      )}
     >
       <PlayerAvatar avatarKey={nav.avatarKey} slot={nav.slot} size={36} />
       <bdi>{nav.text}</bdi>
