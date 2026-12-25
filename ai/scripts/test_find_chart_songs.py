@@ -8,6 +8,7 @@ from find_chart_songs import (
     is_known,
     parse_chart,
     pick_store_track,
+    proposal,
     same_title,
     singer_of,
     title_key,
@@ -149,6 +150,29 @@ class ArabicTitleTest(unittest.TestCase):
     def test_a_second_site_confirms_only_one_clear_match(self):
         self.assertEqual(arabic_title(["Habibi Howa"], "Habibi Howa", None, ["قلبي", "حبيبي هوه"]), ("حبيبي هوه", "songs site"))
         self.assertEqual(arabic_title(["Taal"], "Taal", None, ["تعال", "طول"]), (None, None))
+
+
+class ProposalTest(unittest.TestCase):
+    song = {"singerAr": "صباح محمود", "singerNames": ["صباح محمود", "Sabah Mahmod"], "days": 783, "peak": 1, "titleAr": "عفتني",
+            "titleSource": "chart", "titleStore": "Eftny", "year": 2014, "yearConfirmed": True, "trackId": 9, "artistId": 7,
+            "artistStore": "Sabah Mahmod", "previewUrl": "https://audio-ssl.itunes.apple.com/a.m4a"}
+
+    def test_has_the_library_shape_and_waits_for_the_owner(self):
+        self.assertEqual(proposal(self.song, "iraqi-music"), {
+            "scopeKey": "iraqi-music", "trackId": 9, "artistId": 7, "titleAr": "عفتني", "titleSource": "chart",
+            "titleStore": "Eftny", "alternates": [], "singerAr": "صباح محمود", "singerLatin": "Sabah Mahmod",
+            "year": 2014, "yearSource": "store and deezer", "fame": {"source": "saudi-chart", "days": 783, "peak": 1},
+            "status": "proposed", "flags": [], "lyric": None, "previewUrl": "https://audio-ssl.itunes.apple.com/a.m4a"})
+
+    def test_leaves_an_unconfirmed_year_empty(self):
+        made = proposal({**self.song, "yearConfirmed": False}, "iraqi-music")
+        self.assertEqual((made["year"], made["yearSource"]), (None, None))
+
+    def test_flags_a_song_with_another_singer_but_not_a_duo(self):
+        flags = lambda **over: proposal({**self.song, **over}, "x")["flags"]
+        self.assertEqual(flags(artistStore="Sabah Mahmod & Someone"), ["more-than-one-singer"])
+        self.assertEqual(flags(titleStore="Eftny (feat. Someone)"), ["more-than-one-singer"])
+        self.assertEqual(flags(artistStore="Ra'ad & Methaq", singerNames=["رعد وميثاق", "Ra'ad & Methaq"]), [])
 
 
 class KnownTest(unittest.TestCase):

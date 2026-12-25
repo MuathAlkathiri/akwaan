@@ -11,6 +11,7 @@ import {
   ContentEngineMediaFetchController,
   ContentEngineMediaFetchLinkController,
 } from '../../content-engine/presentation/content-engine-media-fetch.controller';
+import { ContentEngineSongLibraryController } from '../../content-engine/presentation/content-engine-song-library.controller';
 import { ContentEngineReviewController } from '../../content-engine/presentation/content-engine-review.controller';
 import { ContentEngineInventoryController } from '../../content-engine/presentation/content-engine-inventory.controller';
 import { TokensController } from '../../entitlements/presentation/tokens.controller';
@@ -36,6 +37,7 @@ const CONTROLLERS = [
   ContentEngineAutopilotController,
   ContentEngineJobsController,
   ContentEngineMediaLibraryController,
+  ContentEngineSongLibraryController,
   ContentEngineMediaFetchController,
   ContentEngineMediaFetchLinkController,
   ContentEngineReviewController,

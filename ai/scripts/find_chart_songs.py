@@ -15,7 +15,9 @@ answers of every site are cached under `<out>/cache`; rerun after deleting
 `{"trackId": 1}` or `{"titles": ["…"], "singerAr": "…"}`.
 
 Writes `songs.json`: `kept`, and what was `dropped`, `notFound` in the store,
-or `notChecked` because a site refused. A refusal is never "not found".
+or `notChecked` because a site refused. A refusal is never "not found". And
+`proposals.json`: the kept songs as the song library stores them. Nothing here
+writes to a database; `backend/src/scripts/apply-song-library.ts` does, on ask.
 """
 
 import argparse
@@ -265,6 +267,32 @@ def is_known(track_id, titles, singer_ar, known):
     return False
 
 
+def proposal(song, scope):
+    """A kept song as the song library stores it, waiting for the owner."""
+    names = song["singerNames"]
+    credits = re.split(r"\s*(?:&|,|،|\bfeat\.?)\s*", song["artistStore"])
+    alone = len(credits) == 1 or name_key(song["artistStore"]) in {name_key(name) for name in names}
+    together = not alone or re.search(r"\bfeat\b|\bft\b", song["titleStore"], re.I)
+    return {
+        "scopeKey": scope,
+        "trackId": song["trackId"],
+        "artistId": song["artistId"],
+        "titleAr": song["titleAr"],
+        "titleSource": song["titleSource"],
+        "titleStore": song["titleStore"],
+        "alternates": [],
+        "singerAr": song["singerAr"],
+        "singerLatin": next((name for name in names if not ARABIC.search(name)), song["artistStore"]),
+        "year": song["year"] if song["yearConfirmed"] else None,
+        "yearSource": "store and deezer" if song["yearConfirmed"] else None,
+        "fame": {"source": "saudi-chart", "days": song["days"], "peak": song["peak"]},
+        "status": "proposed",
+        "flags": ["more-than-one-singer"] if together else [],
+        "lyric": None,
+        "previewUrl": song["previewUrl"],
+    }
+
+
 # --- the sites --------------------------------------------------------------
 
 
@@ -453,6 +481,7 @@ def run(singers, known, out, min_days):
         year, confirmed = years(copies or [track["releaseYear"]], second)
         result["kept"].append({
             **song,
+            "singerNames": [singer["nameAr"], *singer["chartNames"], *singer.get("storeNames", [])],
             "titleAr": title_ar,
             "titleSource": source,
             "titleStore": track["trackName"],
@@ -481,10 +510,12 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--min-days", type=int, default=MIN_DAYS)
     args = parser.parse_args(argv)
-    singers = json.loads(args.singers.read_text(encoding="utf-8"))["singers"]
+    listed = json.loads(args.singers.read_text(encoding="utf-8"))
     known = json.loads(args.known.read_text(encoding="utf-8")) if args.known else []
-    result = run(singers, known, args.out, args.min_days)
+    result = run(listed["singers"], known, args.out, args.min_days)
     (args.out / "songs.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    proposals = [proposal(song, listed["scope"]) for song in result["kept"]]
+    (args.out / "proposals.json").write_text(json.dumps(proposals, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(result["counts"]))
 
 

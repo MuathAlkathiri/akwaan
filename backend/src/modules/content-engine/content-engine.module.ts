@@ -101,6 +101,12 @@ import { ImageDownloadService } from '../ai-agent/infrastructure/assets/image-do
 import { CandidateMediaReviewService } from './application/candidate-media-review.service';
 import { MediaDiscoveryService } from './application/media-discovery.service';
 import { MediaLibraryService } from './application/media-library.service';
+import { SongLibraryService } from './application/song-library.service';
+import { ContentEngineSongLibraryController } from './presentation/content-engine-song-library.controller';
+import {
+  EngineSongLibraryDocument,
+  EngineSongLibrarySchema,
+} from './schemas/engine-song-library.schema';
 import { ContentEngineMediaLibraryController } from './presentation/content-engine-media-library.controller';
 import { YoutubeProbeController } from './presentation/youtube-probe.controller';
 import { YoutubeProbeService } from './application/youtube-probe.service';
@@ -244,6 +250,10 @@ import {
         schema: EngineMediaLibrarySchema,
       },
       {
+        name: EngineSongLibraryDocument.name,
+        schema: EngineSongLibrarySchema,
+      },
+      {
         name: EngineDifferenceSceneDocument.name,
         schema: EngineDifferenceSceneSchema,
       },
@@ -285,6 +295,7 @@ import {
     ContentEngineInventoryController,
     ContentEngineAutopilotController,
     ContentEngineMediaLibraryController,
+    ContentEngineSongLibraryController,
     YoutubeProbeController,
     ContentEngineAnswerAliasController,
   ],
@@ -600,6 +611,7 @@ import {
     YoutubeListenService,
     MediaFetchServiceService,
     MediaLibraryService,
+    SongLibraryService,
     CandidateMediaEnrichmentService,
     GEMINI_IMAGE_TEXT_CLEANER_PROVIDER,
     ENGINE_CREDIT_CHECK_PROVIDER,
