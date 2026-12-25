@@ -239,10 +239,11 @@ async function draw({ html, width, height, scale = 1, transparent = false }) {
 
 /**
  * The link preview. Everything stands inside the middle 630 pixels, which is
- * what an app that crops to a square keeps.
+ * what an app that crops to a square keeps. A JPEG: the grain makes a PNG too
+ * heavy for chat apps.
  */
 save(
-  "src/app/opengraph-image.png",
+  "src/app/opengraph-image.jpg",
   await sharp(
     await draw({
       width: 1200,
@@ -250,8 +251,8 @@ save(
       html: `<style>
         @font-face{font-family:Title;src:url(${dataUrl("src/app/fonts/Lalezar/Lalezar-Regular.ttf", "font/ttf")});size-adjust:115%;ascent-override:92%;descent-override:38%;line-gap-override:0%}
         body{background:
+          url(${dataUrl("src/components/look/grain.webp", "image/webp")}),
           radial-gradient(ellipse 600px 330px at 50% 46%,#4a2a9ecc,#4a2a9e57 55%,transparent),
-          radial-gradient(rgb(255 255 255/.055) 1.5px,transparent 1.7px) 0 0/22px 22px,
           ${look("surface-2")}}
         img{position:absolute;left:50%;transform:translateX(-50%)}
         h1{position:absolute;inset:124px 0 auto;text-align:center;font:400 86px/1.35 Title;color:#fff}
@@ -263,7 +264,7 @@ save(
       <img src="${dataUrl("public/home/sofa.webp", "image/webp")}" style="top:281px;width:618px">`,
     }),
   )
-    .png({ palette: true, quality: 100, dither: 0.3, effort: 10 })
+    .jpeg({ quality: 86, chromaSubsampling: "4:4:4", mozjpeg: true })
     .toBuffer(),
 );
 

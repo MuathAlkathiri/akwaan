@@ -82,7 +82,7 @@ export function siteStructuredData(): Record<string, unknown> {
     name: SITE_NAME,
     alternateName: [...ALTERNATE_NAMES],
     url: SITE_URL,
-    image: `${SITE_URL}/opengraph-image.png`,
+    image: `${SITE_URL}/opengraph-image.jpg`,
     description: SITE_DESCRIPTION,
     inLanguage: "ar",
     gamePlatform: "Web browser",

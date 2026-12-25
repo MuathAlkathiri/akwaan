@@ -34,9 +34,14 @@ describe("the pictures that carry the site elsewhere", () => {
   });
 
   it("keeps the link preview small enough for chat apps", () => {
-    const path = "src/app/opengraph-image.png";
-    expect(pngSize(path)).toEqual([1200, 630]);
-    expect(readFileSync(at(path)).length).toBeLessThan(300 * 1024);
+    const file = readFileSync(at("src/app/opengraph-image.jpg"));
+    // A JPEG says its size in its frame header: height, then width.
+    const frame = [0xc0, 0xc2]
+      .map((kind) => file.indexOf(Buffer.from([0xff, kind, 0x00, 0x11])))
+      .find((index) => index > 0)!;
+    expect(file.readUInt16BE(frame + 7)).toBe(1200);
+    expect(file.readUInt16BE(frame + 5)).toBe(630);
+    expect(file.length).toBeLessThan(300 * 1024);
   });
 
   it("keeps serving the pictures older sign-in emails load", () => {
