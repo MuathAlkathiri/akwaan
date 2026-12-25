@@ -628,6 +628,27 @@ export function AnswerPayloadFields({
         </div>
       )}
 
+      {/* Only an item that came with key words, a proverb, is judged by them. */}
+      {value.mode === "match" && value.keyWords !== undefined && (
+        <div>
+          <label
+            htmlFor="answer-key-words"
+            className="mb-1.5 block text-small font-medium"
+          >
+            الكلمات اللي لازم تكون في الجواب (سطر لكل كلمة)
+          </label>
+          <Textarea
+            id="answer-key-words"
+            value={value.keyWords}
+            rows={3}
+            onChange={(event) => set({ keyWords: event.target.value })}
+          />
+          <p className="mt-1 text-caption text-muted-foreground">
+            الجواب صحيح إذا كانت كلها فيه بأي ترتيب. افصل صيغ الكلمة بخط: قط|قطة.
+          </p>
+        </div>
+      )}
+
       {value.mode === "vote" && (
         <div>
           <label className="mb-1.5 block text-small font-medium">

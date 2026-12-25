@@ -16,6 +16,7 @@ import {
   seededRandom,
   shuffled,
 } from './composed-kit';
+import { DrawPlace, nextOf } from './composed-fun-kit';
 
 /**
  * Drawn visual puzzles for `puzzles.numbers-estimation` (Moving XO).
@@ -807,15 +808,32 @@ function drawPipCard(
   );
 }
 
+/** [groups, dots in each, dots left over]: 8 to 20 dots in all. */
+export const dotGroups = (
+  variantKey: string,
+): Array<readonly [number, number, number]> =>
+  [2, 3, 4, 5, 6].flatMap((groups) =>
+    [2, 3, 4, 5, 6].flatMap((each) =>
+      (variantKey === 'groups-plus-extra' ? [1, 2, 3] : [0])
+        .filter((extra) => extra < each)
+        .map((extra) => [groups, each, extra] as const)
+        .filter(([many, dots, more]) => {
+          const total = many * dots + more;
+          return total >= 8 && total <= 20;
+        }),
+    ),
+  );
+
 function composeSubitizing(
   seed: string,
   variantKey: string,
+  place?: DrawPlace,
 ): ComposedPuzzleDrawing {
   const random = seededRandom(`numbers:subitizing:${variantKey}:${seed}`);
   const colour = pick(NAMED_COLOURS, random);
 
   if (variantKey === 'dice-clusters') {
-    const numDice = pick([4, 5, 6] as const, random);
+    const numDice = pick([3, 4] as const, random);
     const faces = Array.from({ length: numDice }, () =>
       pick([2, 3, 4, 5, 6] as const, random),
     );
@@ -825,8 +843,8 @@ function composeSubitizing(
       [total - 3, total - 2, total - 1, total + 1, total + 2, total + 3],
       random,
     );
-    const size = 148;
-    const gap = 30;
+    const size = 230;
+    const gap = 40;
     const cols = numDice <= 4 ? numDice : 3;
     const rows = Math.ceil(numDice / cols);
     const totalW = cols * size + (cols - 1) * gap;
@@ -852,7 +870,7 @@ function composeSubitizing(
       familyKey: 'structured-subitizing-count',
       variantKey,
       variant: `${variantKey}:${faces.join('+')}=${total}`,
-      prompt: 'كم مجموع النقاط في كل وجوه النرد الظاهرة؟',
+      prompt: 'كم نقطة على النرد؟',
       options,
       correctOptionId,
       distractorRationale: sameReason(
@@ -867,12 +885,14 @@ function composeSubitizing(
     };
   }
 
-  const groups = pick([3, 4, 5, 6] as const, random);
-  const perGroup = pick([4, 5, 6] as const, random);
-  const extra =
-    variantKey === 'groups-plus-extra'
-      ? pick([1, 2, 3] as const, random)
-      : 0;
+  const [groups, perGroup, extra] = nextOf(
+    dotGroups(variantKey),
+    `dot-groups:${variantKey}`,
+    seed,
+    place,
+    undefined,
+    ([many, each, more]) => String(many * each + more),
+  );
   const total = groups * perGroup + extra;
   const { options, correctOptionId } = numericChoices(
     total,
@@ -891,8 +911,8 @@ function composeSubitizing(
     ...Array.from({ length: groups }, () => ({ count: perGroup, dashed: false })),
     ...(extra > 0 ? [{ count: extra, dashed: true }] : []),
   ];
-  const size = 142;
-  const gap = 28;
+  const size = 230;
+  const gap = 40;
   const cols = allCards.length <= 4 ? allCards.length : Math.ceil(allCards.length / 2);
   const rows = Math.ceil(allCards.length / cols);
   const totalW = cols * size + (cols - 1) * gap;
@@ -919,7 +939,7 @@ function composeSubitizing(
     familyKey: 'structured-subitizing-count',
     variantKey,
     variant: `${variantKey}:${groups}x${perGroup}+${extra}=${total}`,
-    prompt: 'كم العدد الإجمالي للنقاط في هذه المجموعات المنظمة؟',
+    prompt: 'كم نقطة في الصورة؟',
     options,
     correctOptionId,
     distractorRationale: sameReason(
@@ -1101,6 +1121,7 @@ export function composeNumbers(
   familyKey: NumbersFamily,
   seed: string,
   variantKey: string,
+  place?: DrawPlace,
 ): ComposedPuzzleDrawing {
   switch (familyKey) {
     case 'colour-pattern-position':
@@ -1112,7 +1133,7 @@ export function composeNumbers(
     case 'time-angle-intuition':
       return composeTimeAngle(seed, variantKey);
     case 'structured-subitizing-count':
-      return composeSubitizing(seed, variantKey);
+      return composeSubitizing(seed, variantKey, place);
     case 'visual-quantity-estimate':
       return composeQuantityEstimate(seed, variantKey);
   }

@@ -384,7 +384,7 @@
 | 19 | `must-be-true` | لازم يكون صح | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (3 statements) |
 | 20 | `deceptive-ratio` | النسبة الخادعة | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
 | 21 | `age-trap` | فخ العمر | **EXCELLENT** | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 numbers) |
-| 22 | `symbol-arithmetic` | حساب بالرموز | **EXCELLENT** | **GOOD** | DO_NOT_FORCE | DO_NOT_FORCE | Emoji in text | Multiple Choice (4 numbers) |
+| 22 | `symbol-arithmetic` | بكم البرجر؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 numbers) |
 | 23 | `colour-pattern-position` | النمط الملوّن | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 colours/numbers) |
 | 24 | `mental-arithmetic` | حساب ذهني | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
 | 25 | `sequence-next` | كمّل السلسلة | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Text only | Multiple Choice (4 options) |
@@ -395,6 +395,10 @@
 | 30 | `copy-the-mark` | انقل العلامة | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Slider (Between Anchors) |
 | 31 | `colour-recall` | تذكّر اللون | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | 1D Colour Slider |
 | 32 | `bomb-number-puzzles` | ألغاز الأرقام | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 33 | `stack-height` | كم واحد بطوله؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 34 | `how-much-left` | كم باقي؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 35 | `how-many-fill` | كم واحد يعبّيه؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 36 | `count-the-legs` | كم رجل عندهم؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -556,8 +560,8 @@ Per-family notes:
   discard. Keep the numbers small enough to reason about without paper.
 - `deceptive-ratio` and `age-trap` — the instinctive wrong answer must be one of
   the options. That is the whole point of the family.
-- `symbol-arithmetic` — two or three equations, whole-number values, solvable in
-  the head. Not a system of equations to work through on paper.
+- `symbol-arithmetic` — since 2026-12-25 a drawn اقرأ خصمك family: two things,
+  two sums, whole numbers up to 10. إكس أو no longer uses it.
 - `colour-pattern-position` — show at least two full cycles so the pattern is
   discoverable, and ask for a position beyond what is shown.
 
@@ -630,7 +634,8 @@ Arabic `name`, and a `brief` the generator can act on.
 
 The owner asked that every Puzzles Scope serve all four challenges. The engine
 draws these families itself and proves each answer from its own drawing; none
-is shared between إكس أو and اقرأ خصمك: `bomb-number-puzzles` (القنبلة).
+is shared between إكس أو and اقرأ خصمك: `bomb-number-puzzles` (القنبلة). Since
+2026-12-25 it draws the next number and the growing dots only, 53 questions.
 
 القنبلة asks a drawing by name only when the drawing is listed in
 `backend/assets/drawn-things/bomb-names.txt` with every name a player may type
@@ -770,7 +775,9 @@ out of generation; `pausedReason` says why.
           "brief": "Two balanced scales with numbered kg weights."
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: معادلات متخفية."
     },
     {
       "familyKey": "number-relationship-grid",
@@ -824,7 +831,9 @@ out of generation; `pausedReason` says why.
           "brief": "Two pointers on a circular dial forming a multiple of 15 degrees."
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: درس هندسة."
     },
     {
       "familyKey": "between-two-anchors",
@@ -918,7 +927,7 @@ out of generation; `pausedReason` says why.
           "brief": "Four to six drawn dice faces to sum quickly."
         }
       ],
-      "capacity": 200
+      "capacity": 120
     },
     {
       "familyKey": "ratio-intuition",
@@ -1007,7 +1016,9 @@ out of generation; `pausedReason` says why.
           "name": "تنتهي بـ",
           "brief": "How many numbers in a stated range end in one of two given digits, in an everyday setting: tickets, seats, room numbers."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: ما أحد يعرف يقدّرها."
     },
     {
       "familyKey": "everyday-quantities",
@@ -1056,7 +1067,9 @@ out of generation; `pausedReason` says why.
           "name": "نوم ووجبات",
           "brief": "Hours slept or meals eaten over a stated long stretch of days, from a stated nightly or daily figure."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: حساب ممل."
     },
     {
       "familyKey": "quick-total",
@@ -1105,7 +1118,9 @@ out of generation; `pausedReason` says why.
           "name": "تحويشة تزيد",
           "brief": "Saving one riyal the first day, two the second, and so on for a stated number of days. How much in all?"
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: حساب ممل."
     },
     {
       "familyKey": "gathering-pairs",
@@ -1159,7 +1174,9 @@ out of generation; `pausedReason` says why.
           "name": "مكالمات",
           "brief": "Everyone phones everyone else once; a call between two counts as one call. Say so plainly."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: مسألة مدرسة."
     },
     {
       "familyKey": "tournament-matches",
@@ -1208,7 +1225,9 @@ out of generation; `pausedReason` says why.
           "name": "إقصاء ذهاب وإياب",
           "brief": "A knockout where every tie is two matches, and the final is one. How many matches in all?"
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: مسألة مدرسة."
     },
     {
       "familyKey": "calendar-position",
@@ -1408,52 +1427,54 @@ out of generation; `pausedReason` says why.
     },
     {
       "familyKey": "symbol-arithmetic",
-      "name": "حساب بالرموز",
-      "description": "معادلتان أو ثلاث قصيرة تستخدم رموزاً (إيموجي) بدل الأرقام، والمطلوب قيمة رمز واحد.",
-      "playerSolve": "استنتاج قيمة كل رمز خطوة خطوة من المعادلة الأبسط إلى الأعقد.",
-      "modality": "symbol-deduction",
+      "name": "بكم البرجر؟",
+      "description": "سطرين مرسومين: شي مع نفسه، ثم معه شي ثاني. المطلوب قيمة الثاني. رقمين بس.",
+      "playerSolve": "نص الأول، واطرحه من الثاني.",
+      "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
-        "moving-xo": "EXCELLENT",
-        "read-your-opponent": "GOOD",
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
         "bomb": "DO_NOT_FORCE",
         "closest": "DO_NOT_FORCE"
       },
       "answerModes": [
         "multiple_choice"
       ],
-      "pausedFor": [
-        "read-your-opponent"
-      ],
-      "status": "paused",
-      "pausedReason": "Owner decision 2026-12-16: numbers-estimation Moving XO uses drawn visual puzzles only.",
       "variants": [
         {
           "key": "two-fruits",
           "name": "فاكهتين",
-          "brief": "Two emoji, two equations, ask for one of them."
+          "brief": "Two fruits: one added to itself, then the other added to it."
         },
         {
           "key": "three-in-a-chain",
           "name": "ثلاثة بالتسلسل",
-          "brief": "Three emoji where each equation unlocks the next, then ask for the last."
+          "brief": "Three emoji where each equation unlocks the next, then ask for the last.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: two numbers only."
         },
         {
           "key": "final-sum",
           "name": "احسب الأخير",
-          "brief": "Two or three emoji found from equations, then ask for a new sum of them."
+          "brief": "Two or three emoji found from equations, then ask for a new sum of them.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: two numbers only."
         },
         {
           "key": "doubles",
           "name": "المضاعف",
-          "brief": "An emoji added to itself, then combined with another; whole-number values in the head."
+          "brief": "An emoji added to itself, then combined with another; whole-number values in the head.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: two numbers only."
         },
         {
           "key": "price-list",
-          "name": "قائمة أسعار",
-          "brief": "Emoji as items with a stated total for two orders; what does one item cost?"
+          "name": "بكم؟",
+          "brief": "Two foods: the price of two of one, then of one of each."
         }
-      ]
+      ],
+      "capacity": 150
     },
     {
       "familyKey": "colour-pattern-position",
@@ -1488,7 +1509,9 @@ out of generation; `pausedReason` says why.
           "brief": "A drawn repeating chain of colours; how many of one colour appear in the first N beads?"
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: نسأل عن اللون الجاي، مو رقم 30."
     },
     {
       "familyKey": "mental-arithmetic",
@@ -1538,7 +1561,9 @@ out of generation; `pausedReason` says why.
           "brief": "Double, or half, of a two- or three-digit number."
         }
       ],
-      "capacity": 60
+      "capacity": 60,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: جدول ضرب."
     },
     {
       "familyKey": "sequence-next",
@@ -1588,7 +1613,9 @@ out of generation; `pausedReason` says why.
           "brief": "The gap grows by one each time: +1, +2, +3."
         }
       ],
-      "capacity": 40
+      "capacity": 40,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: نمط أسهل."
     },
     {
       "familyKey": "everyday-conversions",
@@ -1682,7 +1709,9 @@ out of generation; `pausedReason` says why.
           "name": "كم ربع في",
           "brief": "How many halves or quarters are in a small whole number."
         }
-      ]
+      ],
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: جدول ضرب."
     },
     {
       "familyKey": "number-riddle",
@@ -1785,8 +1814,8 @@ out of generation; `pausedReason` says why.
     {
       "familyKey": "bomb-number-puzzles",
       "name": "ألغاز الأرقام",
-      "description": "لغز أرقام صغير مرسوم وجوابه رقم مكتوب: الرمز السري، الميزان المجهول، الدومينو الناقص، أقل عدد من القطع، الرقم المفقود، الآلة الغامضة، السلسلة المتناوبة. خمسة أشكال سريعة وثلاثة تاخذ ٥ إلى ٨ ثواني، فتصير ثلث الدفعة تقريبًا (قرار المالك 2026-11-27). المحرك يثبت الجواب ويتأكد إن ما فيه قراءة ثانية معقولة.",
-      "playerSolve": "استنتاج الرقم من التلميحات أو القاعدة.",
+      "description": "رقم أو نقاط تنشاف من نظرة: الرقم الجاي، والنقاط اللي تزيد. الأقفال والمعادلات والدومينو موقوفة (مراجعة المالك 2026-12-25).",
+      "playerSolve": "شوف كم تزيد كل مرة، وزدها مرة.",
       "modality": "composed-visual",
       "scalability": "HIGH",
       "mechanicFit": {
@@ -1802,45 +1831,211 @@ out of generation; `pausedReason` says why.
         {
           "key": "secret-code",
           "name": "الرمز السري",
-          "brief": "A two-digit lock; the sum of its digits and their difference."
+          "brief": "A two-digit lock; the sum of its digits and their difference.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "secret-code-product",
           "name": "الرمز السري بالضرب",
-          "brief": "A two-digit lock; the product of its digits and their difference."
+          "brief": "A two-digit lock; the product of its digits and their difference.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "hidden-symbol",
           "name": "الميزان المجهول",
-          "brief": "Two cards of symbols with totals; the value of the second symbol."
+          "brief": "Two cards of symbols with totals; the value of the second symbol.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "domino-gap",
           "name": "الدومينو الناقص",
-          "brief": "Four dominoes of one total, the last half blank."
+          "brief": "Four dominoes of one total, the last half blank.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: tiles that add up to one total are a sum; keep the easy patterns."
         },
         {
           "key": "fewest-coins",
           "name": "أقل عدد من القطع",
-          "brief": "Three coin values and a sum; the fewest coins, mostly where biggest-first is wrong."
+          "brief": "Three coin values and a sum; the fewest coins, mostly where biggest-first is wrong.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "number-grid",
           "name": "الرقم المفقود",
-          "brief": "A 4×4 grid of 1 to 4; a square neither its row nor its column fixes alone. Slow."
+          "brief": "A 4×4 grid of 1 to 4; a square neither its row nor its column fixes alone. Slow.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "mystery-machine",
           "name": "الآلة الغامضة",
-          "brief": "Three numbers in and out of a machine; the fourth out. Every rule that fits must agree. Slow."
+          "brief": "Three numbers in and out of a machine; the fourth out. Every rule that fits must agree. Slow.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
         },
         {
           "key": "alternating-sequence",
           "name": "السلسلة المتناوبة",
-          "brief": "Five numbers built by two steps in turn; the sixth. Slow."
+          "brief": "Five numbers built by two steps in turn; the sixth. Slow.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the easy patterns; no locks, no equations."
+        },
+        {
+          "key": "next-number",
+          "name": "وش الرقم الجاي؟",
+          "brief": "Four numbers with one step between them; the fifth."
+        },
+        {
+          "key": "growing-dots",
+          "name": "النقاط تزيد",
+          "brief": "Three cards of dots that grow or shrink by one step; the fourth."
         }
       ],
-      "capacity": 500
+      "capacity": 53
+    },
+    {
+      "familyKey": "stack-height",
+      "name": "كم واحد بطوله؟",
+      "description": "شي طويل وجنبه شي صغير على نفس الأرض. كم واحد من الصغير فوق بعض يوصل لطول الكبير؟ المحرك يرسم الاثنين بمقاس محسوب من حبر الرسمة نفسها.",
+      "playerSolve": "مشّ الصغير على طول الكبير بعينك.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "tall-animals",
+          "name": "حيوان طويل",
+          "brief": "A small thing beside a tall animal."
+        },
+        {
+          "key": "tall-plants",
+          "name": "شجرة أو نبتة",
+          "brief": "A small thing beside a tree, a palm, a cactus or a sunflower."
+        },
+        {
+          "key": "tall-things",
+          "name": "مبنى أو شي طويل",
+          "brief": "A small thing beside a castle, a house, a snowman, a door or a trophy."
+        }
+      ],
+      "capacity": 150
+    },
+    {
+      "familyKey": "how-much-left",
+      "name": "كم باقي؟",
+      "description": "شي نعرفه كلنا ناقص منه جزء، والجواب كم بالمية باقي. النسب السهلة 25 و50 و75 وجيرانها ما تنرسم.",
+      "playerSolve": "قارن الباقي بالشكل الكامل حوله.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "pizza",
+          "name": "بيتزا",
+          "brief": "A pizza with a wedge left."
+        },
+        {
+          "key": "fuel",
+          "name": "بنزين",
+          "brief": "A fuel gauge between empty and full."
+        },
+        {
+          "key": "juice",
+          "name": "عصير",
+          "brief": "A glass of juice part drunk."
+        },
+        {
+          "key": "chocolate",
+          "name": "شوكولاتة",
+          "brief": "A chocolate bar part eaten."
+        }
+      ],
+      "capacity": 80
+    },
+    {
+      "familyKey": "how-many-fill",
+      "name": "كم واحد يعبّيه؟",
+      "description": "مرمى أو صندوق فاضي وجنبه شي واحد بمقاسه. كم واحد منه يعبّيه صفوف؟ المساحة مقسومة على مقاس الشي بالضبط.",
+      "playerSolve": "قدّر كم واحد تحت، وكم صف.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "goal",
+          "name": "المرمى",
+          "brief": "Balls that fill a football goal."
+        },
+        {
+          "key": "food-box",
+          "name": "صندوق فواكه",
+          "brief": "Fruit or cookies that fill a box."
+        },
+        {
+          "key": "animal-box",
+          "name": "صندوق حيوانات",
+          "brief": "Small animals that fill a box."
+        }
+      ],
+      "capacity": 90
+    },
+    {
+      "familyKey": "count-the-legs",
+      "name": "كم رجل عندهم؟",
+      "description": "حيوانات على بطاقات، واللاعب يجمع رجولهم.",
+      "playerSolve": "عد رجول كل حيوان، وانتبه للثعبان.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "three-animals",
+          "name": "ثلاثة حيوانات",
+          "brief": "The legs of three very different animals."
+        },
+        {
+          "key": "four-animals",
+          "name": "أربعة حيوانات",
+          "brief": "The legs of four very different animals."
+        }
+      ],
+      "capacity": 150
     }
   ]
 }

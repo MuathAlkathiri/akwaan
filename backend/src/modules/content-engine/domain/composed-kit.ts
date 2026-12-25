@@ -32,6 +32,8 @@ export interface ComposedPuzzleDrawing {
   variantKey: string;
   /** The template plus what was drawn, for the reviewer and the tests. */
   variant: string;
+  /** One question however it is drawn: the library's memory of it. */
+  itemKey?: string;
   prompt: string;
   options: Array<{ id: string; label: string }>;
   correctOptionId: string;
@@ -40,6 +42,8 @@ export interface ComposedPuzzleDrawing {
    * Such a puzzle has no options and no correct option.
    */
   acceptedAnswers?: string[];
+  /** The words a typed proverb must hold, for «وش المثل؟» alone. */
+  keyWords?: string[];
   /** Why each wrong option is wrong, for the reviewer. */
   distractorRationale: Array<{ optionId: string; why: string }>;
   altText: string;

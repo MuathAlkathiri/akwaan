@@ -11,6 +11,7 @@ import {
   seededRandom,
   shuffled,
 } from './composed-kit';
+import { DrawPlace, nextOf } from './composed-fun-kit';
 
 /**
  * القنبلة in الأرقام والتقدير: a small number puzzle a glance sets up and a
@@ -29,6 +30,14 @@ export const NUMBER_BOMB_VARIANTS = [
   'number-grid',
   'mystery-machine',
   'alternating-sequence',
+  'next-number',
+  'growing-dots',
+] as const;
+
+/** What the catalog still deals: no locks, no sums (owner, 2026-12-25). */
+export const EASY_NUMBER_BOMB_VARIANTS = [
+  'next-number',
+  'growing-dots',
 ] as const;
 
 export const SLOW_NUMBER_BOMB_VARIANTS = [
@@ -253,11 +262,11 @@ function dominoGap(random: () => number): NumberBomb {
     if (tops.length < 4) continue;
     const tiles = tops.map((top) => [top, total - top]);
     const last = tiles[3];
-    const s = 120;
+    const s = 170;
     let body = '';
     tiles.forEach(([top, bottom], index) => {
-      const cx = W / 2 + (1.5 - index) * 200;
-      const y = 120;
+      const cx = W / 2 + (1.5 - index) * 270;
+      const y = 162;
       body +=
         `<g data-tile="${index}">${card(cx - s / 2, y, s, 2 * s + 10)}` +
         `<line x1="${cx - s / 2 + 12}" y1="${y + s + 5}" x2="${cx + s / 2 - 12}" y2="${y + s + 5}" stroke="${INK}" stroke-width="6"/>` +
@@ -268,7 +277,7 @@ function dominoGap(random: () => number): NumberBomb {
     return {
       variantKey: 'domino-gap',
       variant: `${total}:${tops.join(',')}`,
-      prompt: 'كل القطع نفس المجموع. كم نقطة في المكان الفاضي؟',
+      prompt: 'كم نقطة ناقصة عشان تتساوى القطع؟',
       answer: last[1],
       altText: 'أربع قطع دومينو، والأخيرة ناقص نصها',
       concept:
@@ -601,9 +610,113 @@ function alternatingSequence(random: () => number): NumberBomb {
   }
 }
 
+// ---------------------------------------------------------------------------
+// «وش الرقم الجاي؟» — one step a glance finds
+// ---------------------------------------------------------------------------
+
+/** Four numbers and the fifth: one step, up or down, or doubling. */
+export const EASY_RUNS: ReadonlyArray<readonly number[]> = [
+  ...[1, 2, 3, 4, 5, 10].flatMap((step) =>
+    [step, step * 2, step * 3, step + 1].map((start) => [start, step]),
+  ),
+  ...[
+    [20, -2],
+    [18, -2],
+    [15, -3],
+    [30, -5],
+    [25, -5],
+    [50, -10],
+    [90, -10],
+    [100, -20],
+    [100, -10],
+    [10, -1],
+    [9, -1],
+    [24, -4],
+  ],
+]
+  .map(([start, step]) => [0, 1, 2, 3, 4].map((at) => start + at * step))
+  .concat([1, 2, 3, 5].map((start) => [1, 2, 4, 8, 16].map((x) => x * start)))
+  .filter(
+    (run, at, all) =>
+      all.findIndex((other) => other.join() === run.join()) === at,
+  );
+
+function nextNumber(seed: string, place?: DrawPlace): NumberBomb {
+  const run = nextOf(EASY_RUNS, 'next-number', seed, place);
+  const shown = run.slice(0, 4);
+  const answer = run[4];
+  const body = [...shown, null]
+    .map((value, index) => {
+      const cx = W / 2 + (2 - index) * 222;
+      return (
+        card(cx - 98, 240, 196, 196, value === null ? '#FFF4D6' : '#FFFFFF') +
+        text(
+          value === null ? '؟' : ltr(String(value)),
+          cx,
+          370,
+          90,
+          value === null ? RED : INK,
+        )
+      );
+    })
+    .join('');
+  return {
+    variantKey: 'next-number',
+    variant: shown.join(','),
+    prompt: 'وش الرقم الجاي؟',
+    answer,
+    altText: 'أربعة أرقام في صف وبعدها خانة فاضية',
+    concept: 'See the one step between the numbers and take it again.',
+    factualClaim: `${shown.join(', ')}, then ${answer}.`,
+    svg: frame(body),
+  };
+}
+
+/** Dots on four cards, growing or shrinking by one step; the last is blank. */
+export const DOT_RUNS: ReadonlyArray<readonly number[]> = [1, 2, 3]
+  .flatMap((step) =>
+    [1, 2, 3, 4].flatMap((start) => {
+      const up = [0, 1, 2, 3].map((at) => start + at * step);
+      return [up, [...up].reverse()];
+    }),
+  )
+  .filter((run) => Math.max(...run) <= 9);
+
+function growingDots(seed: string, place?: DrawPlace): NumberBomb {
+  const run = nextOf(DOT_RUNS, 'growing-dots', seed, place);
+  const colour = nextOf([RED, BLUE, GREEN], 'dots-colour', seed);
+  const body = run
+    .map((count, index) => {
+      const cx = W / 2 + (1.5 - index) * 280;
+      const blank = index === 3;
+      const dots = Array.from({ length: count }, (_, at) => {
+        const row = Math.floor(at / 3);
+        const inRow = Math.min(3, count - row * 3);
+        const rows = Math.ceil(count / 3);
+        return `<circle data-card="${index}" cx="${round(cx + ((at % 3) - (inRow - 1) / 2) * 70)}" cy="${round(337 + (row - (rows - 1) / 2) * 70)}" r="26" fill="${colour}" stroke="${INK}" stroke-width="5"/>`;
+      }).join('');
+      return (
+        card(cx - 126, 200, 252, 275, blank ? '#FFF4D6' : '#FFFFFF') +
+        (blank ? text('؟', cx, 380, 120, RED) : dots)
+      );
+    })
+    .join('');
+  return {
+    variantKey: 'growing-dots',
+    variant: run.join(','),
+    prompt: 'كم نقطة في البطاقة الأخيرة؟',
+    answer: run[3],
+    altText: 'ثلاث بطاقات نقاط تتغير، والرابعة عليها علامة استفهام',
+    concept: 'See how many dots each card adds and fill the last one.',
+    factualClaim: `The cards hold ${run.join(', ')} dots.`,
+    svg: frame(body),
+  };
+}
+
 export function composeNumberBomb(
   seed: string,
   variantKey: string,
+  place?: DrawPlace,
 ): NumberBomb {
   const random = seededRandom(`bomb-number-puzzles:${variantKey}:${seed}`);
   switch (variantKey) {
@@ -621,6 +734,10 @@ export function composeNumberBomb(
       return numberGrid(random);
     case 'mystery-machine':
       return mysteryMachine(random);
+    case 'next-number':
+      return nextNumber(seed, place);
+    case 'growing-dots':
+      return growingDots(seed, place);
     default:
       return alternatingSequence(random);
   }

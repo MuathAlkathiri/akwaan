@@ -147,7 +147,7 @@ import {
   matchCatalogAnswer,
 } from '../domain/catalog-answers';
 import { isFcCardFamily } from '../domain/fc-card-angles';
-import { isComposedFamily } from '../domain/composed-visuals';
+import { isComposedFamily, isWalkedFamily } from '../domain/composed-visuals';
 import {
   formatVehiclePhotoLibrary,
   VehiclePhotoHostSummary,
@@ -2911,8 +2911,9 @@ export class CandidateGeneratorService {
           familyBankSliderMode(banked.entry.slider!)
         );
       });
-    // «اقرأ خصمك» Bank-Direct: every slot of a text batch is a bank entry that
-    // fixes the whole question, its options and why each wrong one is wrong.
+    // «اقرأ خصمك» Bank-Direct: every slot of the batch is a picture the engine
+    // draws or a bank entry that fixes the whole question, its options and why
+    // each wrong one is wrong.
     // Its wording was approved, so nobody is asked to word it again.
     const bankDirectRyo =
       !fullyComposed &&
@@ -2920,8 +2921,10 @@ export class CandidateGeneratorService {
       count > 0 &&
       fcSlots.length === count &&
       fcSlots.every((slot, ordinal) => {
+        // Drawn by the engine: it needs no writer either.
+        if (isComposedFamily(slot?.familyKey))
+          return Boolean(this.composedVisuals);
         if (slot?.evidenceType !== 'none') return false;
-        if (isComposedFamily(slot.familyKey)) return false;
         const banked = bank.plans.get(ordinal);
         return Boolean(banked && isRyoBankDirectEntry(banked.entry));
       });
@@ -3472,7 +3475,10 @@ export class CandidateGeneratorService {
             factualClaims: [],
           }))
         : bankDirectClosest || bankDirectRyo
-          ? fcSlots.map((_slot, ordinal) => {
+          ? fcSlots.map((slot, ordinal) => {
+              // Drawn below, with its own options.
+              if (isComposedFamily(slot.familyKey))
+                return { draft: {}, factualClaims: [] };
               const { entry } = bank.plans.get(ordinal)!;
               return bankDirectRyo
                 ? this.bankDirectRyoCandidate(entry, `${seedId}:${ordinal}`)
@@ -3678,7 +3684,16 @@ export class CandidateGeneratorService {
                     .slice(0, ordinal)
                     .filter((slot) => slot.familyKey === COUNTRY_FLAG_FAMILY)
                     .length
-                : ordinal,
+                : isWalkedFamily(assignedSlot.familyKey)
+                  ? // Each of its templates walks a list of its own.
+                    (input.generationPlan?.slots ?? [])
+                      .slice(0, ordinal)
+                      .filter(
+                        (slot) =>
+                          slot.familyKey === assignedSlot.familyKey &&
+                          slot.variantKey === assignedSlot.variantKey,
+                      ).length
+                  : ordinal,
             // A dish or a flag already in the library is not drawn again.
             usedEntityIds: input.existingEntityIds,
           },

@@ -3235,6 +3235,7 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
         correctValue?: number;
         acceptedTolerance?: number;
         acceptedAnswers?: string[];
+        keyWords?: string[];
       }
     | undefined;
   const mode = answerPayload?.mode;
@@ -3459,6 +3460,16 @@ function MechanicAnswerBody({ candidate }: { candidate: ReviewCandidate }) {
             </span>
           ))}
         </div>
+        {answerPayload?.keyWords?.length ? (
+          <p className="text-caption text-muted-foreground">
+            يكفي تكون فيه:{" "}
+            <bdi className="font-bold">
+              {answerPayload.keyWords
+                .map((word) => word.split("|")[0])
+                .join(" + ")}
+            </bdi>
+          </p>
+        ) : null}
         {answerKey && (
           <p
             className="text-caption text-muted-foreground"

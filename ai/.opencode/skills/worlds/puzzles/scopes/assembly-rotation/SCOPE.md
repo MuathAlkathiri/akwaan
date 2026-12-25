@@ -53,6 +53,7 @@ Every family answers on a **text-only** phone within the **15-second** window, w
 | 19 | `cut-pieces` | كم قطعة تطلع؟ | Composed picture | `closest` |
 | 20 | `fold-line` | وين الطية؟ | Composed picture | `closest` |
 | 21 | `balance-point` | وين يتزن؟ | Composed picture | `closest` |
+| 22 | `whose-head` | راس مين؟ | Composed picture | `match` |
 
 ---
 

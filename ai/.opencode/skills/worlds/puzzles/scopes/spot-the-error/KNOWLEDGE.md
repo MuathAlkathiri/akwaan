@@ -376,7 +376,7 @@
 | 14 | `lying-guard` | الشاهد الكذاب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 doors) |
 | 15 | `false-scale` | الميزان الكذاب | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 scales) |
 | 16 | `broken-rule-step` | أي خطوة كسرت القانون؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 steps) |
-| 17 | `broken-grid-pattern` | وين الخلل في النمط؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 squares) |
+| 17 | `broken-grid-pattern` | مين خرّب المراية؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 squares) |
 | 18 | `bomb-odd-one-out` | وين الغلط؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
 | 19 | `bomb-spot-difference` | وش الفرق؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Generated picture (image model) | Match (typed) |
 | 20 | `mirrored-count` | كم شكل مقلوب؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (شكل) |
@@ -384,6 +384,10 @@
 | 22 | `balance-missing` | كم ناقص عشان يتعادل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (كيلو) |
 | 23 | `pattern-break` | وين انكسر النمط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
 | 24 | `shadow-break` | وين الظل الغلط؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider (between two anchors) |
+| 25 | `how-tilted` | كم مايل؟ | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | Composed picture | Closest slider |
+| 26 | `what-is-missing` | وش الناقص؟ | DO_NOT_FORCE | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | Composed picture | Match (typed) |
+| 27 | `who-did-it` | مين الحرامي؟ | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
+| 28 | `odd-one-among` | مين الغريب؟ | DO_NOT_FORCE | **EXCELLENT** | DO_NOT_FORCE | DO_NOT_FORCE | Composed picture | Multiple Choice (4 options) |
 
 ---
 
@@ -740,7 +744,9 @@ form: with four choices it is too easy.
           "brief": "The right time is shown on a digital clock."
         }
       ],
-      "capacity": 300
+      "capacity": 300,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: حساب بساعتين."
     },
     {
       "familyKey": "lying-guard",
@@ -775,7 +781,9 @@ form: with four choices it is too easy.
           "brief": "Three guards, only one tells the truth."
         }
       ],
-      "capacity": 300
+      "capacity": 300,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: كلام صغير ومنطق طويل."
     },
     {
       "familyKey": "false-scale",
@@ -805,7 +813,9 @@ form: with four choices it is too easy.
           "brief": "At least one scale is level, and the false one may be drawn level."
         }
       ],
-      "capacity": 200
+      "capacity": 200,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: معادلات متخفية."
     },
     {
       "familyKey": "broken-rule-step",
@@ -835,11 +845,13 @@ form: with four choices it is too easy.
           "brief": "Sides, colour and turn all change."
         }
       ],
-      "capacity": 300
+      "capacity": 300,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: القانون نفسه مو مفهوم."
     },
     {
       "familyKey": "broken-grid-pattern",
-      "name": "وين الخلل في النمط؟",
+      "name": "مين خرّب المراية؟",
       "description": "لوحة ٤×٤ من أشكال ملونة ماشية على نمط (صفوف وأعمدة، قطري، أو مراية)، ومربع واحد كاسره، وأربع مربعات عليها حروف. المحرك يتأكد إن مربع واحد بس ممكن يكون الغلط.",
       "playerSolve": "قراءة النمط من المربعات السليمة وإيجاد اللي خالفه.",
       "modality": "composed-visual",
@@ -857,12 +869,16 @@ form: with four choices it is too easy.
         {
           "key": "rows-and-columns",
           "name": "صفوف وأعمدة",
-          "brief": "Shape by column, colour by row."
+          "brief": "Shape by column, colour by row.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the mirror board only."
         },
         {
           "key": "diagonal",
           "name": "قطري",
-          "brief": "Shape and colour repeat along the diagonals."
+          "brief": "Shape and colour repeat along the diagonals.",
+          "status": "paused",
+          "pausedReason": "Owner review 2026-12-25: keep the mirror board only."
         },
         {
           "key": "mirror",
@@ -992,7 +1008,9 @@ form: with four choices it is too easy.
           "brief": "Eight by four."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: الأشكال صغيرة مرة."
     },
     {
       "familyKey": "total-off-by",
@@ -1042,7 +1060,9 @@ form: with four choices it is too easy.
           "brief": "Larger prices, larger error."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: فاتورة مو لعبة."
     },
     {
       "familyKey": "balance-missing",
@@ -1092,7 +1112,9 @@ form: with four choices it is too easy.
           "brief": "A large difference."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: جمع وطرح."
     },
     {
       "familyKey": "pattern-break",
@@ -1142,7 +1164,9 @@ form: with four choices it is too easy.
           "brief": "The run counts down."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: أرقام صغيرة وحساب."
     },
     {
       "familyKey": "shadow-break",
@@ -1192,7 +1216,159 @@ form: with four choices it is too easy.
           "brief": "The wrong shadow falls late."
         }
       ],
-      "capacity": 120
+      "capacity": 120,
+      "status": "paused",
+      "pausedReason": "Owner review 2026-12-25: ما ينشاف على التلفزيون."
+    },
+    {
+      "familyKey": "how-tilted",
+      "name": "كم مايل؟",
+      "description": "بيت أو شجرة أو شي المفروض يوقف سيدا وهو مايل. الجواب كم درجة، من 0 إلى 45، وخط متقطع يوري الوقفة الصح.",
+      "playerSolve": "الواقف 0، ونص الطريق للأرض 45.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "EXCELLENT"
+      },
+      "answerModes": [
+        "closest"
+      ],
+      "variants": [
+        {
+          "key": "buildings",
+          "name": "مباني",
+          "brief": "A house, a castle or a door leans."
+        },
+        {
+          "key": "nature",
+          "name": "طبيعة",
+          "brief": "A tree, a palm, a snowman or a cactus leans."
+        },
+        {
+          "key": "things",
+          "name": "أشياء",
+          "brief": "A trophy, a chair, an extinguisher or a penguin leans."
+        }
+      ],
+      "capacity": 90
+    },
+    {
+      "familyKey": "what-is-missing",
+      "name": "وش الناقص؟",
+      "description": "شي كلنا نحفظه وناقصه واحد: ساعة، قوس قزح، أرقام الجوال، حروف، أيام، فصول. الجواب كلمة أو رقم.",
+      "playerSolve": "مرّ على المجموعة اللي تحفظها ولاحظ الفراغ.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "EXCELLENT",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "match"
+      ],
+      "variants": [
+        {
+          "key": "clock",
+          "name": "ساعة",
+          "brief": "A clock face with one hour missing."
+        },
+        {
+          "key": "rainbow",
+          "name": "قوس قزح",
+          "brief": "A rainbow with one band grey."
+        },
+        {
+          "key": "keypad",
+          "name": "أرقام الجوال",
+          "brief": "A phone keypad with one digit missing."
+        },
+        {
+          "key": "letters",
+          "name": "حروف",
+          "brief": "Five letters in alphabet order, one missing."
+        },
+        {
+          "key": "weekdays",
+          "name": "أيام",
+          "brief": "Four days in order, one missing."
+        },
+        {
+          "key": "steps",
+          "name": "عدّ بخطوة",
+          "brief": "Counting by 2, 5, 10 or 100 with one missing."
+        },
+        {
+          "key": "known-four",
+          "name": "أربعة نعرفهم",
+          "brief": "The seasons or the directions, one missing."
+        }
+      ],
+      "capacity": 80
+    },
+    {
+      "familyKey": "who-did-it",
+      "name": "مين الحرامي؟",
+      "description": "أربعة حيوانات مشتبه فيها، وفوقها أدلة: قبعة، نظارة، شي ماسكه. واحد بس يطابق الأدلة كلها.",
+      "playerSolve": "استبعد مع كل دليل.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "EXCELLENT",
+        "read-your-opponent": "DO_NOT_FORCE",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "two-clues",
+          "name": "دليلين",
+          "brief": "Two clues, one suspect fits both."
+        },
+        {
+          "key": "three-clues",
+          "name": "ثلاثة أدلة",
+          "brief": "Three clues, one suspect fits them all."
+        }
+      ],
+      "capacity": 90
+    },
+    {
+      "familyKey": "odd-one-among",
+      "name": "مين الغريب؟",
+      "description": "أربع رسمات، ثلاث منها مع بعض ووحدة ما هي منهم.",
+      "playerSolve": "دوّر الشي اللي يجمع ثلاثة.",
+      "modality": "composed-visual",
+      "scalability": "HIGH",
+      "mechanicFit": {
+        "moving-xo": "DO_NOT_FORCE",
+        "read-your-opponent": "EXCELLENT",
+        "bomb": "DO_NOT_FORCE",
+        "closest": "DO_NOT_FORCE"
+      },
+      "answerModes": [
+        "multiple_choice"
+      ],
+      "variants": [
+        {
+          "key": "animals",
+          "name": "حيوانات",
+          "brief": "Four animals: a bat among birds, a wolf among cats."
+        },
+        {
+          "key": "things",
+          "name": "أشياء",
+          "brief": "Four things: a radio among instruments, a balloon among balls."
+        }
+      ],
+      "capacity": 72
     }
   ]
 }

@@ -41,6 +41,12 @@ import {
   isWordplayV2ClosestFamily,
 } from './composed-closest-wordplay-v2';
 import {
+  FUN_CLOSEST_VARIANTS,
+  composeFunClosest,
+  isFunClosestFamily,
+} from './composed-closest-fun';
+import { DrawPlace, nextOf } from './composed-fun-kit';
+import {
   ClosestSlider,
   PATH_CLOSEST_VARIANTS,
   PathClosestFamily,
@@ -61,6 +67,7 @@ export const CLOSEST_VARIANTS = {
   ...ERROR_CLOSEST_VARIANTS,
   ...WORD_CLOSEST_VARIANTS,
   ...WORDPLAY_V2_CLOSEST_VARIANTS,
+  ...FUN_CLOSEST_VARIANTS,
   'key-door-route': ['key-door', 'star-first'],
   'cube-pile-count': ['square', 'long', 'tall'],
   'length-illusion-ratio': ['arrows', 'rails', 'circles'],
@@ -82,6 +89,8 @@ export interface ComposedReading {
   familyKey: ClosestFamily;
   variantKey: string;
   variant: string;
+  /** One question however it is drawn: the library's memory of it. */
+  itemKey?: string;
   value: number;
   prompt: string;
   slider: ClosestSlider;
@@ -332,38 +341,46 @@ function composeKeyDoor(seed: string, variantKey: string): ComposedReading {
 
 type Heights = number[][];
 
+/** Whether each cube has a face that no other cube stands against. */
+export const everyCubeShows = (heights: Heights): boolean =>
+  heights.every((row, x) =>
+    row.every((height, y) =>
+      Array.from({ length: height }, (_, z) => z).every(
+        (z) =>
+          z === height - 1 ||
+          (heights[x + 1]?.[y] ?? 0) <= z ||
+          (row[y + 1] ?? 0) <= z,
+      ),
+    ),
+  );
+
+/** How many columns stand side by side, the tallest, and which way they face. */
+const PILES: Record<
+  string,
+  { columns: number; tallest: number; left: boolean }
+> = {
+  square: { columns: 4, tallest: 4, left: false },
+  long: { columns: 5, tallest: 4, left: true },
+  tall: { columns: 3, tallest: 6, left: true },
+};
+
 /**
- * Heights that never rise toward the viewer, so the top of every column is
- * in sight and the count is the sum. Cubes under others are there: nothing
- * floats.
+ * Every pile of a template: columns one deep, 8 to 20 cubes. Nothing stands
+ * behind anything, so no cube is hidden (owner, 2026-12-25).
  */
-function buildPile(
-  nx: number,
-  ny: number,
-  tallest: number,
-  random: () => number,
-): Heights {
-  for (;;) {
-    const heights: Heights = [];
-    for (let x = 0; x < nx; x += 1) {
-      heights.push([]);
-      for (let y = 0; y < ny; y += 1) {
-        const ceiling = Math.min(
-          x > 0 ? heights[x - 1][y] : tallest,
-          y > 0 ? heights[x][y - 1] : tallest,
-        );
-        const drop =
-          x === 0 && y === 0
-            ? pick([0, 0, 1], random)
-            : pick([0, 0, 1, 1, 2], random);
-        heights[x].push(Math.max(0, ceiling - drop));
-      }
-    }
-    const total = heights.flat().reduce((sum, h) => sum + h, 0);
-    if (total >= 14 && total <= 42 && heights[0][0] >= tallest - 1) {
-      return heights;
-    }
-  }
+export function pilesOf(variantKey: string): Heights[] {
+  const { columns, tallest, left } = PILES[variantKey] ?? PILES.square;
+  let rows: number[][] = [[]];
+  for (let at = 0; at < columns; at += 1)
+    rows = rows.flatMap((row) =>
+      Array.from({ length: tallest }, (_, h) => [...row, h + 1]),
+    );
+  return rows
+    .map((row) => (left ? row.map((height) => [height]) : [row]))
+    .filter((heights) => {
+      const total = pileCount(heights);
+      return total >= 8 && total <= 20 && Math.max(...heights.flat()) > 2;
+    });
 }
 
 export const pileCount = (heights: Heights): number =>
@@ -374,8 +391,8 @@ export function pileSvg(heights: Heights): string {
   const ny = heights[0].length;
   const tallest = Math.max(...heights.flat());
   const size = Math.min(
-    84,
-    Math.floor(560 / ((nx + ny) * 0.5 + tallest)),
+    110,
+    Math.floor(590 / ((nx + ny) * 0.5 + tallest)),
     Math.floor(1000 / ((nx + ny) * 0.866)),
   );
   const spanY = ((nx + ny) * 0.5 + tallest) * size;
@@ -423,26 +440,29 @@ export function pileSvg(heights: Heights): string {
   return frame(body);
 }
 
-function composeCubePile(seed: string, variantKey: string): ComposedReading {
-  const random = seededRandom(`cube-pile-count:${variantKey}:${seed}`);
-  const [nx, ny, tallest] =
-    variantKey === 'long'
-      ? [5, 3, 4]
-      : variantKey === 'tall'
-        ? [3, 3, 5]
-        : [4, 4, 4];
-  const heights = buildPile(nx, ny, tallest, random);
+function composeCubePile(
+  seed: string,
+  variantKey: string,
+  place?: DrawPlace,
+): ComposedReading {
+  const heights = nextOf(
+    pilesOf(variantKey),
+    `pile:${variantKey}`,
+    seed,
+    place,
+    undefined,
+    (pile) => String(pileCount(pile)),
+  );
   const value = pileCount(heights);
   return {
     familyKey: 'cube-pile-count',
     variantKey,
     variant: `${variantKey}:${heights.map((row) => row.join('')).join('/')}`,
     value,
-    prompt: 'كم مكعب في الكومة كلها؟ المكعبات اللي تحت غيرها موجودة بعد.',
-    slider: { mode: 'numeric-range', min: 0, max: 60, step: 1, unit: 'مكعب' },
+    prompt: 'كم مكعب في الكومة؟',
+    slider: { mode: 'numeric-range', min: 0, max: 30, step: 1, unit: 'مكعب' },
     altText: 'كومة مكعبات متدرجة مرسومة بالمنظور',
-    concept:
-      'Count a stepped pile of cubes, including the ones hidden under the visible tops.',
+    concept: 'Count a small stepped pile of cubes, every one of them in sight.',
     strategy:
       'Count column by column: the height of each stack, then add the stacks up.',
     domainDescription: 'whole cubes in one pile',
@@ -455,18 +475,21 @@ function composeCubePile(seed: string, variantKey: string): ComposedReading {
 // «كم طوله؟» — a length read against a reference the eye is fooled about
 // ---------------------------------------------------------------------------
 
-/** The share of the reference the second figure is drawn at. */
-export const ILLUSION_VALUES = Array.from({ length: 17 }, (_, i) => 60 + i * 5);
+/** The blue length, where the red one is 10. */
+export const ILLUSION_VALUES = Array.from(
+  { length: 14 },
+  (_, i) => 5 + i,
+).filter((value) => value !== 10);
 
 const tag = (value: string, x: number, y: number, fill: string): string =>
-  `<g data-tag="${value}"><circle cx="${round(x)}" cy="${round(y)}" r="34" fill="#FFFFFF" stroke="${fill}" stroke-width="7"/>` +
-  text(value, x, y + 12, value === '؟' ? 38 : 26, fill) +
+  `<g data-tag="${value}"><circle cx="${round(x)}" cy="${round(y)}" r="40" fill="#FFFFFF" stroke="${fill}" stroke-width="7"/>` +
+  text(value, x, y + 15, value === '؟' ? 46 : 40, fill) +
   `</g>`;
 
 function arrowsSvg(ratio: number, redFirst: boolean): string {
-  const reference = 420;
+  const reference = 440;
   const lines = [
-    { colour: RED, length: reference, tagText: '100' },
+    { colour: RED, length: reference, tagText: '10' },
     { colour: BLUE, length: (reference * ratio) / 100, tagText: '؟' },
   ];
   // The longer line gets the fins that shorten it, and the shorter the fins
@@ -476,21 +499,21 @@ function arrowsSvg(ratio: number, redFirst: boolean): string {
   let body = '';
   order.forEach((index, row) => {
     const line = lines[index];
-    const y = 210 + row * 250;
-    const centre = W / 2 + (row === 0 ? -50 : 70);
+    const y = 220 + row * 290;
+    const centre = W / 2 + (row === 0 ? -40 : 40);
     const a = centre - line.length / 2;
     const b = centre + line.length / 2;
     const inward = index === longer; // <—> reads short
-    const fin = 46;
+    const fin = 60;
     const ends = [
       [a, inward ? 1 : -1],
       [b, inward ? -1 : 1],
     ] as const;
-    body += `<g data-line="${index === 0 ? 'reference' : 'asked'}" data-length="${round(line.length)}"><line x1="${round(a)}" y1="${y}" x2="${round(b)}" y2="${y}" stroke="${line.colour}" stroke-width="12" stroke-linecap="round"/>`;
+    body += `<g data-line="${index === 0 ? 'reference' : 'asked'}" data-length="${round(line.length)}"><line x1="${round(a)}" y1="${y}" x2="${round(b)}" y2="${y}" stroke="${line.colour}" stroke-width="20" stroke-linecap="round"/>`;
     for (const [x, sign] of ends) {
-      body += `<path d="M ${round(x + sign * fin)} ${y - fin} L ${round(x)} ${y} L ${round(x + sign * fin)} ${y + fin}" fill="none" stroke="${line.colour}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+      body += `<path d="M ${round(x + sign * fin)} ${y - fin} L ${round(x)} ${y} L ${round(x + sign * fin)} ${y + fin}" fill="none" stroke="${line.colour}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
-    body += `</g>` + tag(line.tagText, b + 110, y, line.colour);
+    body += `</g>` + tag(line.tagText, centre, y - 82, line.colour);
   });
   return frame(body);
 }
@@ -510,25 +533,25 @@ function railsSvg(ratio: number): string {
   const bars =
     ratio >= 100
       ? [
-          { colour: RED, length: reference, y: 230, tagText: '100' },
+          { colour: RED, length: reference, y: 230, tagText: '10' },
           { colour: BLUE, length: asked, y: 500, tagText: '؟' },
         ]
       : [
           { colour: BLUE, length: asked, y: 230, tagText: '؟' },
-          { colour: RED, length: reference, y: 500, tagText: '100' },
+          { colour: RED, length: reference, y: 500, tagText: '10' },
         ];
   for (const bar of bars) {
     body +=
-      `<line data-line="${bar.colour === RED ? 'reference' : 'asked'}" data-length="${round(bar.length)}" x1="${round(apexX - bar.length / 2)}" y1="${bar.y}" x2="${round(apexX + bar.length / 2)}" y2="${bar.y}" stroke="${bar.colour}" stroke-width="14" stroke-linecap="round"/>` +
+      `<line data-line="${bar.colour === RED ? 'reference' : 'asked'}" data-length="${round(bar.length)}" x1="${round(apexX - bar.length / 2)}" y1="${bar.y}" x2="${round(apexX + bar.length / 2)}" y2="${bar.y}" stroke="${bar.colour}" stroke-width="24" stroke-linecap="round"/>` +
       tag(bar.tagText, apexX + spread + 150, bar.y, bar.colour);
   }
   return frame(body);
 }
 
 function circlesSvg(ratio: number, redRight: boolean): string {
-  const reference = 110;
+  const reference = 120;
   const discs = [
-    { colour: RED, d: reference, tagText: '100' },
+    { colour: RED, d: reference, tagText: '10' },
     { colour: BLUE, d: (reference * ratio) / 100, tagText: '؟' },
   ];
   // The truly bigger disc is ringed by big circles, which shrink it.
@@ -537,7 +560,7 @@ function circlesSvg(ratio: number, redRight: boolean): string {
   discs.forEach((disc, index) => {
     const right = index === 0 ? redRight : !redRight;
     const cx = W / 2 + (right ? 280 : -280);
-    const cy = 330;
+    const cy = 305;
     const ringBig = index === bigger;
     const count = ringBig ? 6 : 8;
     const ringR = ringBig ? 62 : 22;
@@ -548,7 +571,7 @@ function circlesSvg(ratio: number, redRight: boolean): string {
     }
     body +=
       `<circle data-line="${index === 0 ? 'reference' : 'asked'}" data-length="${round(disc.d)}" cx="${round(cx)}" cy="${cy}" r="${round(disc.d / 2)}" fill="${disc.colour}" stroke="${INK}" stroke-width="5"/>` +
-      tag(disc.tagText, cx, 600, disc.colour);
+      tag(disc.tagText, cx, 622, disc.colour);
   });
   return frame(body);
 }
@@ -556,25 +579,27 @@ function circlesSvg(ratio: number, redRight: boolean): string {
 function composeLengthIllusion(
   seed: string,
   variantKey: string,
+  place?: DrawPlace,
 ): ComposedReading {
   const random = seededRandom(`length-illusion-ratio:${variantKey}:${seed}`);
-  const value = pick(ILLUSION_VALUES, random);
+  const value = nextOf(ILLUSION_VALUES, `illusion:${variantKey}`, seed, place);
+  const ratio = value * 10;
   const circles = variantKey === 'circles';
   const svg =
     variantKey === 'arrows'
-      ? arrowsSvg(value, random() < 0.5)
+      ? arrowsSvg(ratio, random() < 0.5)
       : variantKey === 'rails'
-        ? railsSvg(value)
-        : circlesSvg(value, random() < 0.5);
+        ? railsSvg(ratio)
+        : circlesSvg(ratio, random() < 0.5);
   return {
     familyKey: 'length-illusion-ratio',
     variantKey,
     variant: `${variantKey}:${value}`,
     value,
     prompt: circles
-      ? 'قطر الدائرة الحمراء 100. كم قطر الدائرة الزرقاء؟'
-      : 'طول الخط الأحمر 100. كم طول الخط الأزرق؟',
-    slider: { mode: 'numeric-range', min: 40, max: 160, step: 5 },
+      ? 'الحمرا عرضها 10. كم عرض الزرقا؟'
+      : 'الأحمر طوله 10. كم طول الأزرق؟',
+    slider: { mode: 'numeric-range', min: 0, max: 30, step: 1 },
     altText: circles
       ? 'دائرتين حولهم دوائر بأحجام مختلفة تخدع العين'
       : 'خطين بطولين مختلفين حولهم رسم يخدع العين',
@@ -582,9 +607,8 @@ function composeLengthIllusion(
       'Judge one length against another while the drawing around them pulls the eye the wrong way.',
     strategy:
       'Ignore the fins, rails or rings and compare the two coloured lengths alone.',
-    domainDescription:
-      'the blue length as a share of the red one, the red being 100',
-    factualClaim: `The blue ${circles ? 'disc' : 'line'} is drawn at ${value}% of the red.`,
+    domainDescription: 'the blue length, the red one being 10',
+    factualClaim: `The blue ${circles ? 'disc' : 'line'} is drawn ${value} long where the red is 10.`,
     svg,
   };
 }
@@ -663,6 +687,8 @@ export function composeClosest(
   familyKey: ClosestFamily,
   seed: string,
   variantKey?: string,
+  /** Where it sits in its batch, for a family walked through a list. */
+  place?: DrawPlace,
 ): ComposedReading {
   const variants = CLOSEST_VARIANTS[familyKey] as readonly string[];
   const chosen =
@@ -673,6 +699,8 @@ export function composeClosest(
             seededRandom(`${familyKey}:variant:${seed}`)() * variants.length,
           )
         ];
+  if (isFunClosestFamily(familyKey))
+    return composeFunClosest(familyKey, seed, chosen, place);
   if (isWordplayV2ClosestFamily(familyKey))
     return composeWordplayV2Closest(
       familyKey as WordplayV2ClosestFamily,
@@ -696,14 +724,19 @@ export function composeClosest(
       chosen,
     );
   if (isPathClosestFamily(familyKey))
-    return composePathClosest(familyKey as PathClosestFamily, seed, chosen);
+    return composePathClosest(
+      familyKey as PathClosestFamily,
+      seed,
+      chosen,
+      place,
+    );
   switch (familyKey) {
     case 'key-door-route':
       return composeKeyDoor(seed, chosen);
     case 'cube-pile-count':
-      return composeCubePile(seed, chosen);
+      return composeCubePile(seed, chosen, place);
     case 'length-illusion-ratio':
-      return composeLengthIllusion(seed, chosen);
+      return composeLengthIllusion(seed, chosen, place);
     default:
       return composeWrongClock(seed, chosen);
   }
